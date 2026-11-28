@@ -4,31 +4,31 @@
 
 ## What this paper is
 
-On a small Berger sphere I quantize the homogeneous Yang–Mills fields and get the undressed reduced model: an operator `H = -1/2 Δ + V` on colour-invariant functions of `q ∈ g^3`. I show that `V` is half the squared gradient of a superpotential `W`, which is the Chern–Simons functional rescaled by the coupling. Using that, I work out the six physical shapes of oscillation about the winding-one vacuum in closed form. Then I fence in which shape carries the lowest excitation of the reduced model: the rigid twist Helike (charge ±2) or the charge-0 breathing competitor.
+On a small Berger sphere I quantize the homogeneous Yang–Mills fields and get the undressed reduced model: an operator `H = -1/2 Δ + V` on colour-invariant functions of `q ∈ g^3`. This paper retains the homogeneous modes only; that truncation is a choice, separate from the smallness of the running coupling. I show that `V` is half the squared gradient of a superpotential `W`, which is the Chern–Simons functional rescaled by the coupling. Using that, I work out the six physical shapes of oscillation about the winding-one vacuum in closed form. One Hessian direction does three jobs there: the breathing competitor is the softest normal mode at the winding-one well, the sole downhill direction of the superpotential, and the source of the difference in harmonic zero-point energies between the two wells. The gradient path and the charge bounds use other parts of the same superpotential geometry. Then I fence in which shape carries the lowest excitation of the reduced model: Helike, the charge-±2 normal-mode doublet in which frame and colour rotate together, or the charge-0 breathing competitor.
 
 Main results, as stated in the introduction (T1)–(T8):
 
 | | Result | Where | Standing |
 |---|---|---|---|
-| T1 | `V = 1/2 |∇W|^2`, `W = CS/(2√t g^2)`; `H` factorizes, `E_0 > nS/2` strictly | `thm:floor` | proved here (for g ≠ su(2) the discreteness rests on the Austing–Wheater cubic bound, which I cite) |
+| T1 | `V = 1/2 |∇W|^2`, `W = CS/(2√t g^2)`; `H` factorizes; the exact ground energy satisfies `E_0 > nS/2` (the harmonic zero-point energy of the origin well) strictly | `thm:floor` | proved here (for g ≠ su(2) the discreteness rests on the Austing–Wheater cubic bound, which I cite) |
 | T2 | Vacua correspond to Hom(su(2), g): finitely many Morse–Bott orbits; inertia and offset per spin; long-root well has offset `ω_C` and index 1 | `thm:vacua` | proved here (Whitehead's first lemma, Sylvester's law and root-system facts cited) |
 | T3 | Six shapes at `q_MC`: `ω_C`, `μ_+`, `ω_H = 2/√t` (×2), `√t + 1/√t` (×2); `ω_C` is the lowest for every t; the well offset is exactly `ω_C` | `thm:six`, `cor:order`, `prop:saddle`, `prop:offset` | proved here |
 | T4 | A gradient line joins the wells with Agmon action `1/(2√t)`, attaining the Bogomolny bound; the straight segment has excess `(1-1/t)^2/18`; transports to every compact simple g with action `I/(2√t)` | `thm:path-action`, `prop:path-straight`, `thm:path-transport` | proved here (unstable-manifold theorem cited) |
-| T5 | At the origin, t > 1: the charge ±2 pair is unshifted to all orders; the charge-0 level moves by `-2κ_ad(1+1/t)g^2` | `thm:origin-split` | proved here as quasimode statements; counting the levels and assigning them to wells needs (S) |
-| T6 | Harmonic switch `s_0*(t) = (t+2)(√(t+8)-√t)/(4√t)`, in the window iff t > 1; H8 at small g; and a finite-coupling crossing | `thm:switch0`, `thm:switch-small` | harmonic part proved here; finite-coupling part conditional on (S) and, for the crossing, on (M) |
-| T7 | Charge barrier `|∇W|^2 ≥ |X_hor|^2/t` (sharp); charge floor `E_{0,m} ≥ σ + m^2/(4tσ)` | `thm:fences-barrier`, `thm:fences-floor` | proved here |
-| T8 | Certified ceiling `E_{1,0} < 5.12221 < 274/(30√3)` at t = 3, s = 1, g² ∈ {0.002, 0.004, 0.03, 0.05, 0.07}; every charge with \|m\| ≥ 7 is fenced out | `thm:fences-ceiling`, `cor:fences-seven`, App. A | computer-assisted (Arb), independently audited |
+| T5 | At the origin, t > 1: the charge-±2 quasimode centres are unchanged to all algebraic orders (exponentially small residual); the charge-0 quasimode centre moves by `-2κ_ad(1+1/t)g^2` (residual `O(g^3)`) | `thm:origin-split` | proved here as quasimode statements (spectrum nearby); no exactly flat eigenvalue, no counting, no assignment of an eigenvalue to a well |
+| T6 | Harmonic switch `s_0*(t) = (t+2)(√(t+8)-√t)/(4√t)`, in the window iff t > 1; H8 at small g; an exact inter-sector degeneracy `E_{1,0} = E_{0,±2}` at some `s* ∈ (1, 1.15)` with endpoint order reversal | `thm:switch0`, `thm:switch-small` | harmonic part proved here; finite-coupling part conditional on (S) only; (M) is proved here at t = 3, s = 23/20 |
+| T7 | Charge barrier `|∇W|^2 ≥ |X_hor|^2/t` (sharp); charge floor `E_{0,m} ≥ σ + m^2/(4tσ)` for `|m| ≤ 2√t σ`, and `|m|/√t` beyond | `thm:fences-barrier`, `thm:fences-floor` | proved here |
+| T8 | Certified bound `E_{1,0} < 5.12221 < 274/(30√3)` on the second charge-0 eigenvalue (a level number, not a mode identity) at t = 3, s = 1, g² ∈ {0.002, 0.004, 0.03, 0.05, 0.07}; every charge with \|m\| ≥ 7 is fenced out | `thm:fences-ceiling`, `cor:fences-seven`, App. A | computer-assisted (Arb interval enclosure and pencil inequalities); a separate floating-point computation cross-checks the code |
 
 ## Standing
 
 Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
 
 These remain open (Section 10):
-1. Step 4: certified lower bounds in charges 1 ≤ |m| ≤ 6. Charge ±2 is the tight case.
+1. Step 4: certified lower bounds in charges 1 ≤ |m| ≤ 6. Charge ±2 has the smallest harmonic margin (the tight case at harmonic order; no ordering of finite-coupling margins is proved).
 2. H8 at the registered couplings.
 3. The physical comparison (H2b, H2).
-4. Uniqueness of the switch.
-5. The inputs (S) and (M).
+4. Uniqueness of the switch, and transversality at the degeneracy.
+5. The semiclassical input (S). The minimum-set input (M) is proved at the stated control (t = 3, s = 23/20).
 
 ## Build
 
@@ -38,7 +38,7 @@ PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 ```
 
-The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 58 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
+The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 68 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
 
 ## Files and the source notes each section draws on
 
@@ -57,8 +57,8 @@ Paths are relative to the repository root.
 | `sections/s8-switch.tex` | harmonic switch, (S) at s = 1.15, (M), H8 and a switch at small coupling | `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md`, `research/lowest-note-threshold-20261127/receipt.json` |
 | `sections/s9-fences.tex` | charge barrier, charge floor, min–max lemma, certified ceiling | `docs/research/h8-charge-tail-proof-2026-11-27.md`, `scripts/check_h8_charge_tail.py`, `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json` |
 | `sections/s10-open.tex` | the five open problems | `docs/research/h8-rest-of-the-route-2026-11-27.md` |
-| `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `research/borrowed-routes-20261128/` (audit; not in this checkout) |
+| `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md` (audit); all pinned at revision `5e47b7d` |
 | `sections/appB-notation.tex` | symbol table | — |
 | `refs.tex` | bibliography; every entry is cited | — |
 
-The referee notes from this drafting pass are `REFEREE-MATH.md` and `REFEREE-STYLE.md`.
+My point-by-point response to the 28 November report is `REVISION-2026-11-28.md`.

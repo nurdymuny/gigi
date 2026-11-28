@@ -31,9 +31,11 @@ $E_{kc}$ & matrix unit in $\R^{3\times3}$ & \S5\\
 $\det q$, $\cof q$ & determinant and cofactor matrix; $\partial\det q/\partial q_{kc}=\cof(q)_{kc}$ & \S2\\
 $\mathcal C(q)$ & cubic invariant $\langle X_1,[X_2,X_3]\rangle$; equals $\det q$ for $\su(2)$ & \S2\\
 $g$ & coupling constant, $g>0$ & \S2\\
-$p$, $\hbar$ & scaled field $p=gq$; semiclassical parameter $\hbar=g^2$ & \S6\\
+$p$, $\hbar$ & scaled field $p=gq$; semiclassical parameter $\hbar=g^2$ & \S4, \S6\\
 $\pmc$ & scaled winding-one vacuum $g\qmc=\mathrm{diag}(u,1,1)$ & \S6\\
-$W_1$, $V_1$ & $W$ and $V$ in the scaled variable $p$ & \S6\\
+$W_1$, $V_1$ & $W$ and $V$ in the scaled variable $p$, for $\su(2)$ & \S6\\
+$V^1$ & the reduced potential in $p=gq$ for general $\g$ and $s$: $V(q)=g^{-2}V^1(gq)$, $V^1$ independent of $g$ & \S4, \S8\\
+$B_\g$ & Killing form of $\g$ (negative definite) & \S4\\
 $\kad$ & adjoint Casimir: $\sum_c\|[X,e_c]\|^2=\kad\|X\|^2$ ($\kad=2$ for $\su(2)$ with the cross product) & \S7\\
 \bottomrule
 \end{tabular}}
@@ -71,8 +73,15 @@ $\qmc$ & winding-one vacuum $\mathrm{diag}(t^{-1/2},1,1)/g$, the Maurer--Cartan 
 $\varphi$, $q_\varphi$ & homomorphism $\su(2)\to\g$; the vacuum $X_k=a_k\varphi(e_k)$ & \S4\\
 $a=(a_1,a_2,a_3)$ & $(1/(g\sqrt t),1/g,1/g)$ & \S4\\
 $\mathcal V_l$, $m_l(\varphi)$ & irreducible $\su(2)$-representation of spin $l$; its multiplicity in $\g_{\mathbb C}$ under $\mathrm{ad}\circ\varphi$ & \S4\\
+weight & eigenvalue of $J_3=i\,\mathrm{ad}Z_3$ on $\g_{\mathbb C}$ (half an eigenvalue of $\mathrm{ad}\,h$); the spin of an irreducible summand is its highest weight & \S4\\
+$\varphi_\theta$ & long-root homomorphism, from the $\mathfrak{sl}_2$-triple $(e_\theta,h_\theta,f_\theta)$ of a long root $\theta$ & \S4\\
 $\varepsilon_l(t)$ & sum of $|$negative eigenvalues$|$ of $J$ on one spin-$l$ copy; $\varepsilon_1=\wC$ & \S4\\
-$\mathrm{Off}(\varphi,t)$ & zero-point offset of the well $q_\varphi$ above $nS/2$ & \S4\\
+$\mathrm{Off}(\varphi,t)$ & harmonic zero-point offset of the well $q_\varphi$ above $nS/2$ & \S4\\
+$\mathcal O_i$, $p_i$ & zero orbits of $V^1$ in $p=gq$ ($\mathcal O_0=\{0\}$), independent of $g$; a representative, $q_i=p_i/g$ & \S4\\
+$K_i$, $N_i$ & stabilizer of $p_i$ in $G$; normal space $(T_{p_i}\mathcal O_i)^\perp$ & \S4\\
+$h_i$, $\lambda_k$ & transverse oscillator $\tfrac12(-\Delta_y+\langle y,\mathrm{Hess}\,V^1(p_i)y\rangle)$ on $L^2(N_i)$; the union of its $K_i$-invariant levels over $i$, with multiplicity, indexed from $k=0$ & \S4\\
+$\gamma_\vartheta$, $\rho_\vartheta$ & $\exp\vartheta Z_1\in G$; the compensated circle action $\mathrm{Ad}(\gamma_\vartheta)\circ R_\vartheta$ fixing $q_\varphi$ & \S4\\
+$\nu_1(t)$ & limit of $E_{1,0}-E_{0,0}$ under (S): $\min(\wC,2\sqrt t)$ & \S4\\
 $I$, $\iota_*$ & metric factor of an embedding $\iota:\su(2)\to\g$, $\langle\iota a,\iota b\rangle=I\langle a,b\rangle$; the induced map on fields & \S6\\
 $d$ & Agmon distance from $0$ to the orbit of $\pmc$, $1/(2\sqrt t)$ in $p$ & \S6\\
 $\mathcal A$, $\mathcal A_{\rm straight}$ & Agmon action of a path; action of the straight segment $\ell\mapsto\ell\pmc$ & \S6\\
@@ -87,7 +96,7 @@ Symbol (continued) & Meaning & Defined \\
 \multicolumn{3}{@{}l}{\emph{The six shapes}}\\
 $\wC$ & competitor frequency $\tfrac12(\sqrt{t+8}-\sqrt t)$, charge $0$ & \S5\\
 $\mu_\pm$ & $\tfrac12(\sqrt t\pm\sqrt{t+8})$; $\mu_+$ is the partner frequency, $\mu_-=-\wC$ & \S5\\
-$\wH$ & Helike frequency $2/\sqrt t$ at $s=1$, charge $\pm2$; $\wH^2=2s(1+2/t-s)$ in general & \S5\\
+$\wH$ & frequency of Helike, the charge-$\pm2$ doublet: $2/\sqrt t$ at $s=1$; $\wH^2=2s(1+2/t-s)$ in general & \S5\\
 $\sqrt t+1/\sqrt t$ & frequency of the charge-$\pm1$ pair & \S5\\
 $\kad$, $e_2$ & adjoint Casimir; second-order shift $-2\kad(1+1/t)$ of the origin's charge-$0$ level & \S7\\
 \multicolumn{3}{@{}l}{\emph{Sources and the switch}}\\
@@ -95,8 +104,12 @@ $s$ & source parameter; background $\qbg=s\,\qmc$; sources vanish at $s=1$ & \S2
 $\qbg$ & sourced background & \S2\\
 $s_0^*(t)$ & harmonic switch $(t+2)(\sqrt{t+8}-\sqrt t)/(4\sqrt t)$ & \S8\\
 $\wC(s)$, $\mu_+(s)$, $\wH(s)$, $\omega_1(s)$ & normal frequencies at $\qbg$ & \S8\\
-$s^*$ & a finite-coupling switch (exact crossing of $E_{1,0}$ and $E_{0,\pm2}$) & \S8\\
-(S), (M) & semiclassical harmonic-limit input; minimum-set input at $s=1.15$ & \S4, \S8\\
+$s^*$ & a finite-coupling switch: exact inter-sector degeneracy $E_{1,0}=E_{0,\pm2}$, with the order of the two levels reversed between $s=1$ and $s=1.15$ & \S8\\
+(S) & semiclassical harmonic-limit hypothesis: eigenvalue convergence and counting per sector, not eigenfunction localization & \S4\\
+(M) & minimum-set statement at $t=3$, $s=1.15$: the minimum set of $V^1$ is exactly the colour orbit of $p_{\rm bg}$ & \S8\\
+$x$, $X$ & in the proof of (M): least singular value of $p$; $X=\sqrt3\,x$ (not the rows $X_k$) & \S8\\
+$\alpha_1$, $\alpha_2$ & in the proof of (M): quadratic coefficients $621/200$, $23/150$ of the sourced $V^1$ at $t=3$, $s=23/20$ (its cubic coefficient is $S=5/\sqrt3$) & \S8\\
+$B(X)$, $F(X)$ & in the proof of (M): $B=(5X-X^2)/3-23/150$; $F=\tfrac12\bigl(\alpha_1X^2/3-\max(B,0)^2\bigr)$, the scalar lower bound for $V^1$ (not $B_\g$ or $F_m$) & \S8\\
 \multicolumn{3}{@{}l}{\emph{Charge barrier and certification}}\\
 $\mathbf X(q)$ & circle generator $(0,-X_3,X_2)$ & \S9\\
 $\Gamma_Y(q)$ & colour-orbit tangent $([Y,X_1],[Y,X_2],[Y,X_3])$, $Y\in\g$ & \S9\\
@@ -105,7 +118,7 @@ $F_m$ & charge-$m$ floor: $\sigma+m^2/(4t\sigma)$ if $|m|\le2\sqrt t\,\sigma$, e
 $U$ & target $274/(30\sqrt3)=F_7$ at $t=3$ & \S9, App.~A\\
 $\varphi_0$, $\psi_1$ & trial functions: Gaussian at $0$; colour average of the Gaussian at $\qmc$ & \S9\\
 $\mathbf M$, $\mathbf K$ & Gram and energy matrices of the trial pencil & \S9\\
-$\mu_2$, $\mu^*$ & larger Rayleigh--Ritz value of the pencil; its certified upper end & \S9\\
+$\mu_2$, $\mu^*$ & larger Rayleigh--Ritz value of the pencil, an upper bound for the second charge-$0$ eigenvalue $E_{1,0}$ (a level number, not a mode identity); a grid value certified as an upper bound for $\mu_2$ after bisection, not claimed to be the least such value & \S9\\
 \multicolumn{3}{@{}l}{\emph{Hypotheses of the register}}\\
 H1 ($S_C$) & at most two charge-$0$ levels below $\rho_C$ at the sourced controls & \S10\\
 H2, H2b & uniform fast-mode dressing at small $R$; its $O(g^2)$ kinetic part & \S1, \S10\\

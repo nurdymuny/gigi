@@ -2,8 +2,8 @@
 
 For every compact simple Lie algebra $\g$, every squashing $t>0$ and every coupling $g>0$, the zero set of the
 unsourced reduced potential is a finite union of orbits labelled by the Lie-algebra homomorphisms
-$\su(2)\to\g$; each orbit is a Morse--Bott critical orbit of the superpotential, and its Morse index and zero-point
-offset are sums of universal contributions, one for each spin in the decomposition of $\g$.
+$\su(2)\to\g$; each orbit is a Morse--Bott critical orbit of the superpotential, and its Morse index and harmonic
+zero-point offset are sums of universal contributions, one for each spin in the decomposition of $\g$.
 
 \begin{plain}
 The potential energy of the reduced model is zero exactly where the three field components close up into a copy of the
@@ -59,7 +59,7 @@ Let $\g$ be compact simple with a positive $\mathrm{Ad}$-invariant inner product
     \[
       (3,0,0)\ \ (l=0),\qquad (4,2,0)\ \ (l=\tfrac12),\qquad (2l+3,\ 2l+1,\ 2l-1)\ \ (l\ge1).
     \]
-    Define the zero-point offset of the well,
+    Define the harmonic zero-point offset of the well,
     $\operatorname{Off}(\varphi,t)=\tfrac12\sum_{\mu\neq0}|\mu|-\tfrac{nS}2$, with $\mu$ running over the eigenvalues of
     $\operatorname{Hess}W(q_\varphi)$ with multiplicity. Then
     \[
@@ -100,7 +100,13 @@ Sections~\ref{sec:six} and~\ref{sec:path}.
     is invertible, then $P^*AP$ and $A$ have the same numbers of positive, zero and negative eigenvalues.
   \item \emph{Standard facts}~\cite{humphreys1972,knapp2002}: complete
     reducibility of complex $\su(2)$-representations and their classification by spin, with $\dim \mathcal V_l=2l+1$;
-    $\mathcal V_1\otimes \mathcal V_l=\mathcal V_{l+1}\oplus \mathcal V_l\oplus \mathcal V_{l-1}$ (last term absent for $l<1$); the Killing form of a compact
+    the Clebsch--Gordan rule for tensoring with spin $1$, in three cases:
+    $\mathcal V_1\otimes \mathcal V_l=\mathcal V_{l+1}\oplus \mathcal V_l\oplus \mathcal V_{l-1}$ for $l\ge1$,
+    $\mathcal V_1\otimes \mathcal V_{1/2}=\mathcal V_{3/2}\oplus \mathcal V_{1/2}$, and
+    $\mathcal V_1\otimes \mathcal V_0=\mathcal V_1$; a finite-dimensional complex $\su(2)$-representation is determined by
+    its weights (the eigenvalues of $J_3$ in the normalization of Step~4, equivalently half the eigenvalues of $h$ for
+    the corresponding $\mathfrak{sl}_2$-triple $(e,h,f)$, up to an overall sign), a spin-$l$ summand having the weights $l,l-1,\dots,-l$, each once, so that the
+    spin of each irreducible summand is its highest weight; the Killing form of a compact
     semisimple Lie algebra is negative definite; orbits of a compact group acting linearly are compact embedded
     submanifolds; the root system of a complex simple Lie algebra is reduced; and the compact real form is spanned by
     $i\mathfrak h_\R$ and $e_\alpha-e_{-\alpha}$, $i(e_\alpha+e_{-\alpha})$ for a Chevalley basis.
@@ -139,18 +145,18 @@ $\mathrm{Ad}$-invariant, and differentiating along the orbit gives $T_q(\mathrm{
 Since $\operatorname{Hess}V=(\operatorname{Hess}W)^2$ at $q$ (Proposition~\ref{prop:Videntity}) and $\operatorname{Hess}W$ is
 symmetric, the two kernels agree.
 
-For the local structure, write $F=\nabla W$, $T=T_q(\mathrm{Ad}(G)\cdot q)$, and $P$ for the orthogonal projection onto
-$T^\perp=\operatorname{ran}\operatorname{Hess}W(q)$. On the affine slice $\Sigma=q+T^\perp$ the map $P\circ F|_\Sigma$
+For the local structure, write $\Phi=\nabla W$, $T=T_q(\mathrm{Ad}(G)\cdot q)$, and $P$ for the orthogonal projection onto
+$T^\perp=\operatorname{ran}\operatorname{Hess}W(q)$. On the affine slice $\Sigma=q+T^\perp$ the map $P\circ \Phi|_\Sigma$
 has derivative $\operatorname{Hess}W(q)|_{T^\perp}\colon T^\perp\to T^\perp$ at $q$, which is invertible; by the
-inverse function theorem $q$ is the only zero of $F$ in $\Sigma_\varepsilon=\Sigma\cap B(q,\varepsilon)$ for some
+inverse function theorem $q$ is the only zero of $\Phi$ in $\Sigma_\varepsilon=\Sigma\cap B(q,\varepsilon)$ for some
 $\varepsilon>0$. The map $G\times\Sigma_\varepsilon\to\R^{3n}$, $(h,s)\mapsto\mathrm{Ad}(h)s$, has derivative at $(e,q)$
 with image $T+T^\perp=\R^{3n}$, so its image contains a neighbourhood $U$ of $q$, and $\mathrm{Ad}(G)\cdot U$ is a
 neighbourhood of the orbit. A zero $z=\mathrm{Ad}(h)s$ there, with $s\in\Sigma_\varepsilon$, has $s\in\mathcal Z$ by
 invariance, so $s=q$ and $z$ lies on the orbit.
 
 \paragraph{Step 3 (A2).} $\mathcal Z$ is closed, as the zero set of a polynomial map. It is bounded: at $q_\varphi$,
-$\|X_k\|=a_k\|Z_k\|$. The Killing form $B$ is negative definite, so $\langle\cdot,\cdot\rangle\le C_\g(-B)$ for some
-$C_\g<\infty$. Moreover $-B(Z_k,Z_k)=\operatorname{tr}(J_k^2)$ with $J_k=i\,\mathrm{ad}Z_k$ on $\g_{\mathbb C}$; the
+$\|X_k\|=a_k\|Z_k\|$. The Killing form $B_\g$ is negative definite, so $\langle\cdot,\cdot\rangle\le C_\g(-B_\g)$ for some
+$C_\g<\infty$. Moreover $-B_\g(Z_k,Z_k)=\operatorname{tr}(J_k^2)$ with $J_k=i\,\mathrm{ad}Z_k$ on $\g_{\mathbb C}$; the
 $J_k$ satisfy $[J_1,J_2]=iJ_3$ cyclically, so
 $\operatorname{tr}(J_k^2)=\sum_jj(j+1)(2j+1)/3$ over the constituents $V_j$ of $\mathrm{ad}\circ\varphi$, which is at
 most $n(n^2-1)/12$ because $\sum(2j+1)=n$ and $j\le(n-1)/2$. So $\mathcal Z$ is compact. By Step~2 each orbit is open in
@@ -174,7 +180,8 @@ matrices on the frame index. Then $L=-\sum_lS_l\otimes J_l$, so $1-L=1+\mathbf S
 explicit spin-$1$ block of Step~6, where $L$ has eigenvalues $2$ and $-1$.) On $\mathbb C^3\otimes \mathcal V_l$, with total spin
 $K$, $\mathbf S\cdot\mathbf J=\tfrac12\bigl(K(K+1)-2-l(l+1)\bigr)$. Hence $1-L$ equals $l+1$ on $K=l+1$ (multiplicity
 $2l+3$), $0$ on $K=l$ (multiplicity $2l+1$), and $-l$ on $K=l-1$ (multiplicity $2l-1$); the last is absent for $l<1$
-and the middle one for $l=0$. This is the table of (A4) for $1-L$. On $\mathbb C^3\otimes U$,
+and the middle one for $l=0$, by the three Clebsch--Gordan cases of Section~\ref{subsec:vacua-borrowed} (for $l=\tfrac12$
+only $K=\tfrac32,\tfrac12$ occur; for $l=0$ only $K=1$). This is the table of (A4) for $1-L$. On $\mathbb C^3\otimes U$,
 $\operatorname{Hess}W=D^*(1-L)D$ with $D$ positive definite, so by Sylvester's law it has the same inertia, for every
 $t>0$. The Morse index of $W$ at the orbit is the number of negative eigenvalues, $\sum_{l\ge1}m_l(2l-1)$.
 
@@ -215,12 +222,15 @@ computed symbolically; I record this as a check, not as an input to the proof of
 \paragraph{Step 7 (A5).} Let $\theta$ be a long root of $\g_{\mathbb C}$ with respect to a Cartan subalgebra coming from
 a maximal torus of $G$, and let $(e_\theta,h_\theta,f_\theta)$ be its $\mathfrak{sl}_2$-triple. Its compact real form
 gives a homomorphism $\varphi_\theta\colon\su(2)\to\g$; all long roots are Weyl-conjugate, so its class does not
-depend on the choice. The spins of $\mathrm{ad}\circ\varphi_\theta$ are half the eigenvalues of
-$\mathrm{ad}\,h_\theta$, which are $0$ on the Cartan subalgebra and $\langle\alpha,\theta^\vee\rangle=2(\alpha,\theta)/(\theta,\theta)$
-on the root space $\g_\alpha$. For $\alpha\neq\pm\theta$, $\alpha$ is not proportional to $\theta$ (the root system is
+depend on the choice. The weights of $\mathrm{ad}\circ\varphi_\theta$ on $\g_{\mathbb C}$ are half the eigenvalues of
+$\mathrm{ad}\,h_\theta$, with multiplicity; these eigenvalues are $0$ on the Cartan subalgebra and
+$\langle\alpha,\theta^\vee\rangle=2(\alpha,\theta)/(\theta,\theta)$ on the root space $\g_\alpha$. The spin of each
+irreducible summand is its highest weight (Section~\ref{subsec:vacua-borrowed}). For $\alpha\neq\pm\theta$, $\alpha$ is not proportional to $\theta$ (the root system is
 reduced), so by strict Cauchy--Schwarz $|(\alpha,\theta)|<|\alpha||\theta|\le|\theta|^2$, and
 $\langle\alpha,\theta^\vee\rangle\in\{-1,0,1\}$. So the eigenvalue $2$ occurs only on the one-dimensional $\g_\theta$, and
-no eigenvalue exceeds $2$: $m_l=0$ for $l\ge\tfrac32$ and $m_1=1$. By Steps~4--6 the Morse index is $1$ and
+no eigenvalue exceeds $2$. In terms of weights: no weight exceeds $1$, and the weight $1$ has multiplicity one. A summand
+of spin $l$ has highest weight $l$, so $m_l=0$ for $l\ge\tfrac32$; every summand of spin $1$ contains the weight $1$ once,
+and summands of spin $0$ or $\tfrac12$ do not contain it, so $m_1=1$. By Steps~4--6 the Morse index is $1$ and
 $\operatorname{Off}(\varphi_\theta,t)=\varepsilon_1(t)=\wC(t)$.
 
 For the lower bound, let $\varphi\neq0$. Since $\su(2)$ is simple, $\varphi$ is injective, and $\varphi(\su(2))$ is an
@@ -245,13 +255,24 @@ Theorem~\ref{thm:vacua} is classical. Turning it into a statement about eigenval
 limit for wells that are group orbits, in symmetry sectors. I state this as a named input.
 
 \begin{hypothesis}[(S): harmonic limit for orbit wells, per sector]\label{hyp:S}
-Let $\mathcal O_0=\{0\},\mathcal O_1,\dots,\mathcal O_r$ be the vacuum orbits of Theorem~\ref{thm:vacua}. For each $i$
-pick $q_i\in\mathcal O_i$ with stabilizer $K_i\subset G$ and normal space $N_i=(T_{q_i}\mathcal O_i)^\perp$, let
-$h_i=\tfrac12\bigl(-\Delta_y+\langle y,\operatorname{Hess}V(q_i)\,y\rangle\bigr)$ on $L^2(N_i)$, and keep its
-$K_i$-invariant eigenfunctions (in the charge-$m$ version, those of charge $m$ for the circle action of Step~9 below).
-Then for each fixed $k$, as $g\to0$, the $k$-th colour-singlet eigenvalue of $\Hred$ tends to the $k$-th element, with
-multiplicity, of the union over $i$ of these harmonic levels; and likewise in each charge-$m$ sector.
+Work in the scaled coordinates $p=gq$, in which $V(q)=g^{-2}V^1(p)$ with $V^1$ independent of $g$. Let
+$\mathcal O_0=\{0\},\mathcal O_1,\dots,\mathcal O_r$ be the zero orbits of $V^1$; by (A1) they are the vacuum orbits of
+Theorem~\ref{thm:vacua} multiplied by $g$, and do not depend on $g$. For each $i$ pick $p_i\in\mathcal O_i$, independent
+of $g$ (so the vacuum in the original coordinates is $q_i=p_i/g$), with stabilizer $K_i\subset G$ and normal space
+$N_i=(T_{p_i}\mathcal O_i)^\perp$. Let
+$h_i=\tfrac12\bigl(-\Delta_y+\langle y,\operatorname{Hess}V^1(p_i)\,y\rangle\bigr)$ on $L^2(N_i)$; since
+$\operatorname{Hess}V^1(p_i)=\operatorname{Hess}V(q_i)$, $h_i$ does not depend on $g$. Keep its $K_i$-invariant
+eigenfunctions (in the charge-$m$ version, those of charge $m$ for the circle action of Step~9 below), and let
+$\lambda_0\le\lambda_1\le\dots$ be the union over $i$ of their eigenvalues, listed with multiplicity and indexed from
+$0$. Then for each fixed $k=0,1,2,\dots$, as $g\to0$, the $k$-th colour-singlet eigenvalue of $\Hred$ (indexed from $0$,
+with multiplicity, as $E_{k,m}$) tends to $\lambda_k$; and likewise in each charge-$m$ sector, $E_{k,m}\to\lambda_k^{(m)}$.
 \end{hypothesis}
+
+\noindent\emph{What (S) says.} (S) is a statement about eigenvalues only: convergence of each low eigenvalue, and
+therefore the count of eigenvalues below any fixed non-level $c$, against the union of the harmonic levels. It is not an
+eigenfunction localization statement. By itself it does not say that the eigenfunction of a given eigenvalue
+concentrates in a given well, and it does not assign an eigenvalue to an individual well when two or more wells supply
+equal or nearby levels; such an assignment needs a separate isolation or projection argument.
 
 \noindent\emph{Standing of (S).} For a single isolated non-degenerate minimum on all of $L^2$, without symmetry sectors,
 it is Theorem~1.1 of Simon~\cite{simon1983} after the rescaling $q=p/g$, $\hbar=g^2$. Simon's hypothesis (A4), a positive
@@ -269,10 +290,12 @@ Moreover, as $g\to0$, $E_{0,0}-nS/2\to0$ and
 \[
   E_{1,0}-E_{0,0}\ \longrightarrow\ \nu_1(t):=\min\bigl(\wC(t),\,2\sqrt t\bigr),
 \]
-and $\nu_1(t)=\wC(t)$ if and only if $t\ge\tfrac13$. For $t>\tfrac13$ the limiting level $\wC$ is the ground level of
-the long-root well.
+and $\nu_1(t)=\wC(t)$ if and only if $t\ge\tfrac13$. For $t>\tfrac13$ the long-root well supplies a harmonic level at
+the limit $\nu_1=\wC$ (its transverse ground level, by (A5)).
 \end{corollary}
-\noindent\emph{Standing:} conditional on (S). No rate and no explicit $g_0$; $g_0$ may depend on $\g$.
+\noindent\emph{Standing:} conditional on (S). No rate and no explicit $g_0$; $g_0$ may depend on $\g$. The statement
+is about eigenvalues: the last sentence names a harmonic level in the union of (S) that the limit equals, not a well in
+which the $E_{1,0}$ eigenfunction lives.
 
 \begin{proof}
 \emph{Step 8 (the setting of (S)).} By (A2) and (A3) there are finitely many orbit wells, each transversally
@@ -280,12 +303,25 @@ non-degenerate. In $p=gq$, $V(q)=g^{-2}V^1(p)$ with $V^1$ independent of $g$, an
 $\kappa=\min(t,1/t)$ (Theorem~\ref{thm:A}), so $V^1$ grows at infinity. By (A4) the harmonic levels below do
 not depend on $g$.
 
-\emph{Step 9 (charge on a well).} Fix $q_\varphi$. $\mathrm{Ad}(\exp\vartheta Z_1)$ fixes $Z_1$ and rotates $(Z_2,Z_3)$ by
-$\vartheta$, and $a_2=a_3$, so $R_\vartheta q_\varphi=\mathrm{Ad}(\exp(-\vartheta Z_1))q_\varphi$. Hence
-$\rho_\vartheta=\mathrm{Ad}(\exp\vartheta Z_1)\circ R_\vartheta$ fixes $q_\varphi$; it is orthogonal, preserves $V$, commutes with
-$\operatorname{Hess}V(q_\varphi)$, preserves $N_\varphi$, and normalizes $K$ (it fixes $q_\varphi$ and commutes with
-$\mathrm{Ad}$). On colour-singlet functions $\rho_\vartheta$ acts as $R_\vartheta$, which is the charge. Since $\exp(2\pi Z_1)$
-is central in the image of $SU(2)$ it lies in $K$, so only integer charges occur on $K$-invariant functions.
+\emph{Step 9 (charge on a well).} Fix $q_\varphi$ with stabilizer $K=\{k\in G:\mathrm{Ad}(k)q_\varphi=q_\varphi\}$, and
+put $\gamma_\vartheta=\exp\vartheta Z_1\in G$. $\mathrm{Ad}(\gamma_\vartheta)$ fixes $Z_1$ and rotates $(Z_2,Z_3)$ by $\vartheta$, and
+$a_2=a_3$, so $R_\vartheta q_\varphi=\mathrm{Ad}(\gamma_\vartheta^{-1})q_\varphi$: the frame rotation carries the base point to
+the compensated point. Hence $\rho_\vartheta=\mathrm{Ad}(\gamma_\vartheta)\circ R_\vartheta$ fixes $q_\varphi$; it is
+orthogonal, preserves $V$, and so commutes with $\operatorname{Hess}V(q_\varphi)$. It maps the orbit to itself, since
+$\rho_\vartheta\mathrm{Ad}(k)q_\varphi=\mathrm{Ad}(\gamma_\vartheta k\gamma_\vartheta^{-1})q_\varphi$ for $k\in G$ (using that
+$R_\vartheta$ commutes with $\mathrm{Ad}(G)$); so it preserves $T_{q_\varphi}\mathcal O_\varphi$ and $N_\varphi$.
+
+The compensating colour factor $\mathrm{Ad}(\gamma_\vartheta)$ need not commute with $\mathrm{Ad}(G)$, but $\gamma_\vartheta$
+normalizes $K$. Because $R_\vartheta$ commutes with $\mathrm{Ad}(G)$, the point $R_\vartheta q_\varphi$ has the same
+stabilizer $K$ as $q_\varphi$; because $R_\vartheta q_\varphi=\mathrm{Ad}(\gamma_\vartheta^{-1})q_\varphi$, that stabilizer is
+also $\gamma_\vartheta^{-1}K\gamma_\vartheta$. So $\gamma_\vartheta^{-1}K\gamma_\vartheta=K$, and
+$\rho_\vartheta\,\mathrm{Ad}(k)\,\rho_\vartheta^{-1}=\mathrm{Ad}(\gamma_\vartheta k\gamma_\vartheta^{-1})$ with
+$\gamma_\vartheta k\gamma_\vartheta^{-1}\in K$ for every $k\in K$. Therefore $\rho_\vartheta$ maps $K$-invariant functions on
+$N_\varphi$ to $K$-invariant functions, and commutes with the harmonic oscillator of (S) on $N_\varphi$. On colour-singlet functions on the
+full space $\rho_\vartheta$ acts as $R_\vartheta$, which is the charge. Since $\exp(2\pi Z_1)$ is central in the image of
+$SU(2)$, it fixes every $Z_k$ and so lies in $K$; as $\rho_{2\pi}=\mathrm{Ad}(\exp 2\pi Z_1)$, only integer charges occur
+on $K$-invariant functions. All maps in this step are linear and commute with the scaling $p=gq$, so the same
+statements hold at $p_\varphi=gq_\varphi$, the representative used in (S).
 
 \emph{Step 10 (harmonic levels, measured from $nS/2$).} At $\mathcal O_0$, $K=G$ and the oscillator has frequency
 $\omega_k$ on the $n$ directions of row $k$; $X_1$ quanta have charge $0$, the circular combinations of $X_2,X_3$ have
@@ -314,7 +350,8 @@ exactly $N_c$ singlet eigenvalues of $\Hred-nS/2$ lie below $c$; by (S) on the c
 charge $0$. The charge decomposition reduces $\Hred$, so no charged eigenvalue lies below $nS/2+c$. By (S) in charge
 $0$, $E_{0,0}-nS/2\to0$ and $E_{1,0}-nS/2\to\nu_1<c$. Choosing $g_0$ so that all four statements hold gives
 $E_{1,0}<nS/2+c\le\inf_{m\neq0}E_{0,m}$, and the limit of $E_{1,0}-E_{0,0}$ is $\nu_1$. By (iii) it equals $\wC$ if and
-only if $t\ge\tfrac13$; for $t>\tfrac13$ it is supplied by the long-root well's Gaussian, by (A5).
+only if $t\ge\tfrac13$; for $t>\tfrac13$ the long-root well supplies a harmonic level at this limit, its Gaussian ground
+level at offset $\wC$, by (A5).
 \end{proof}
 
 \noindent The proof uses (S) only on the full singlet sector and on the charge-$0$ sector, never uniformly over the
@@ -332,7 +369,7 @@ only add levels above $\wC$.
     $l\ge\tfrac32$, its Gaussian would share the level $\wC$, still in charge $0$. I expect only the long-root class
     qualifies (a route through the dominant Weyl chamber and Kostant's conjugacy of $\mathfrak{sl}_2$-triples), but I
     have not written the passage from $G_{\mathbb C}$- to $G$-conjugacy with a verified citation, so I do not claim it.
-  \item \emph{Eigenvectors, $C$-parity, uniformity in $\g$.} Corollary~\ref{cor:vacuaB} is about eigenvalues; it does
+  \item \emph{Eigenvectors, $C$-parity, uniformity in $\g$.} Corollary~\ref{cor:vacuaB} is about eigenvalues, as (S) is; it does
     not prove that the $E_{1,0}$ eigenfunction localizes in the long-root well, does not fix charge-conjugation
     parity when $\operatorname{Out}(\g)\neq1$, and gives no bound on $g_0$ uniform in $\g$.
   \item \emph{The physical theory.} Everything here is the homogeneous-mode reduced model at $s=1$. In full

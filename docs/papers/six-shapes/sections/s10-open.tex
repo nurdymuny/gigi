@@ -3,25 +3,29 @@
 
 Five problems stand between the results above and an ordering of the carriers: certified lower bounds in charges $1$
 to $6$, H8 at the registered couplings, the physical comparison, uniqueness of the switch, and the orbit-well
-semiclassical input.
+semiclassical input (S).
 
 \begin{plain}
-I have a ceiling on the competitor's level and floors on every charge, but the floors in the six lowest charges are not
-yet high enough to meet the ceiling. Everything else listed here either follows once they are, or belongs to the
-physical theory rather than the reduced model.
+I have a certified ceiling on the second-lowest charge-$0$ level and floors in every charge, but the floors in the six
+lowest charges are not yet high enough to meet the ceiling. Raising them would settle which charge carries the lowest
+excitation at the five registered couplings, and nothing more. It would not show that the switch is unique, it would
+not supply the semiclassical input (S), and it would not reach the physical theory; those are separate problems.
 \end{plain}
 
 Throughout this section $t=3$ and $s=1$ unless I say otherwise.
 
 \paragraph{1. Floors in charges $1$ to $6$ (Step~4 of my register).}
 (T8) gives $E_{1,0}<\mu^*$ with $\mu^*\le5.12221$ at each registered coupling, and (T7) gives
-$E_{0,m}\ge(225+m^2)/(30\sqrt3)$, which exceeds $\mu^*$ only for $|m|\ge7$. What is missing is
+$E_{0,m}\ge(225+m^2)/(30\sqrt3)$ for $|m|\le15$ (and $E_{0,m}\ge|m|/\sqrt3$ beyond), which exceeds $\mu^*$ only for
+$|m|\ge7$. What is missing is
 \[
   E_{0,m}>\mu^*\qquad(1\le|m|\le6)
 \]
-at each of $g^2\in\{0.002,0.004,0.03,0.05,0.07\}$, certified. The tight case is $|m|=2$: the lowest charge-$\pm2$
-harmonic level is $3S/2+2/\sqrt3\approx5.4848$, so the room above $\mu^*$ is about $0.36$, the harmonic margin
-$2/\sqrt3-\wC=0.3624$. The charge-$\pm1$ case has harmonic room of about $1.5$. A Rayleigh--Ritz value is only an upper
+at each of $g^2\in\{0.002,0.004,0.03,0.05,0.07\}$, certified. The charge with the smallest \emph{harmonic} margin is $|m|=2$:
+the lowest charge-$\pm2$ harmonic level is $3S/2+2/\sqrt3\approx5.4848$, so the room above $\mu^*$ is about $0.36$, the
+harmonic margin $2/\sqrt3-\wC=0.3624$. The charge-$\pm1$ case has harmonic room of about $1.5$. These are margins
+between harmonic levels; no ordering of the finite-coupling margins is proved, so each of the six charges needs its own
+certified floor. A Rayleigh--Ritz value is only an upper
 bound and cannot serve here. The natural tool is the Lehmann--Goerisch method with Plum's homotopy~\cite{plum1991}: it
 gives certified lower bounds for the lowest eigenvalues of a sector once a lower bound for the next eigenvalue is known,
 and the homotopy supplies that bound by deforming from a base problem with known spectrum. In each charge sector the
@@ -44,12 +48,19 @@ physical lowest excitation has charge $0$. Even then a uniform bound on the dres
 carry the comparison from the reduced model to the room. \emph{Open.}
 
 \paragraph{4. Uniqueness of the switch.}
-The harmonic frequencies cross once, transversally, at $s_0^*(3)\approx1.1436$, with $d(\wC-\wH)/ds=2.569$ there.
-If (S) and the analogue of (M) held uniformly on compact $s$-intervals away from $s=1$, every switch at small $g$
-would lie near $s_0^*$; that uniform version is not proved. That there is exactly one
-needs control of the two levels uniform in $s$ on $[1,1.15]$, including through the charge-$0$ avoided crossing
-between the two wells' ground states just above $s=1$. The switch values at the registered couplings,
-$s^*=1.1674$, $1.1809$, $1.1931$ at $g^2=0.03$, $0.05$, $0.07$, remain estimates conditional on H1. \emph{Open.}
+The harmonic frequencies cross once, transversally, at $s_0^*(3)\approx1.1436$, with $d(\wC-\wH)/ds=2.569$ there; that
+is exact in the harmonic approximation. At finite small $g$, (T6) gives, under (S), an exact inter-sector degeneracy
+$E_{1,0}=E_{0,\pm2}$ somewhere in $(1,1.15)$ and a reversal of the order of these two levels between the endpoints;
+it gives neither transversality nor a sign change immediately to the left of the degeneracy. If (S) and the analogue
+of (M) held uniformly on a compact $s$-interval $I\subset(1,1.15]$, there would be no degeneracy on $I$ away from
+$s_0^*$ for small $g$; that would not exclude degeneracies approaching $s=1$, nor near the other end of the source
+window if the claim is to cover all of it. That uniform version is not proved either. That there is exactly one
+degeneracy needs control of the two levels uniform in $s$ on $[1,1.15]$, including near $s-1\approx0.95\,g^2$, where the
+two wells' local charge-$0$ ground energies meet at leading order. That meeting is a statement about the two local
+well energies; I have not shown that the exact charge-$0$ levels have an avoided crossing there. The values
+$s^*=1.1674$, $1.1809$, $1.1931$ at $g^2=0.03$, $0.05$, $0.07$ are registered perturbative predictions at order $g^2$,
+not observed or certified degeneracies, and the conditional small-coupling result does not establish them.
+\emph{Open.}
 
 \paragraph{5. The orbit-well semiclassical input (S).}
 (T6) and the finite-coupling half of the vacuum picture use (S): in each charge sector, the low eigenvalues tend, as
@@ -57,12 +68,15 @@ $g\to0$, to the transverse harmonic levels of the minimizing wells. For an isola
 Simon's theorem~\cite{simon1983}. My wells are group orbits, and colour singlets are functions on a slice with a
 smooth positive orbit-volume weight; the IMS localization argument should carry over in slice coordinates, and
 Helffer and Sj\"ostrand treat wells that are submanifolds~\cite{helffersjostrand1987}. Verifying their hypotheses
-sector by sector, with the weight, is not written out here. The input (M), that the background orbit is the minimum set
-at $s=1.15$, is supported by the outside bound of $S_C$ but is also not proved. \emph{Open} (both are named inputs).
+sector by sector, with the weight, is not written out here. The other input of (T6), (M), that the minimum set of the
+sourced potential at $t=3$, $s=23/20$ is exactly the colour orbit of the background, is now proved at that control
+(Section~\ref{sec:switch}), by a singular-value reduction to a one-variable polynomial; it is proved at that one control
+only, not uniformly in $s$. (S) remains a named input. \emph{Open} for (S).
 
 \paragraph{Also open.}
 The small-coupling ordering for a general compact simple $\g$ (conditional on (S), Section~\ref{sec:vacua}) has limiting charge-$0$
 gap $\min(\wC,2\sqrt t)$; for $0<t<1/3$ this is the origin's breathing level $2\sqrt t$, not the competitor, so the
 limiting gap is the competitor's frequency only for $t\ge1/3$ (and even there the corollary concerns eigenvalues, not
-where the eigenfunction localizes). Nothing here is uniform in the gauge algebra
+where the eigenfunction localizes, and (S) is a statement about eigenvalue limits, not about eigenfunction
+localization). Nothing here is uniform in the gauge algebra
 beyond what (T1), (T2), (T4), (T5) and (T7) state.

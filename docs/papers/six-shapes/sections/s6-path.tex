@@ -16,7 +16,7 @@ Figure~\ref{fig:landscape} shows the line, its Chern--Simons number and the grad
 \begin{figure}[t]
 \centering
 \includegraphics[width=1.0\linewidth]{figures/fig2-landscape.pdf}
-\caption{The landscape between the two vacua at $t=3$. (a) The potential $g^2V$ along the straight Maurer--Cartan line $\lambda\qmc$: the two vacua at $\lambda=0,1$, the sphaleron at $\lambda=\tfrac12$, and the sourced background at $\lambda=s=1.15$. (b) The Chern--Simons number $3\lambda^2-2\lambda^3$ on the same line. (c) The plane $\mathrm{diag}(x,y,y)$ in $p=gq$, drawn in $(x,\sqrt2\,y)$ so that the metric $dx^2+2\,dy^2$ is Euclidean, with level sets of $W$. The gradient line (blue) leaves the winding-one vacuum along the competitor, the one downhill direction of $W$, and bends away from the straight line (dashed) on its way to zero field. Its action is exactly $1/(2\sqrt t)$.}
+\caption{The landscape between the two vacua at $t=3$. (a) The potential $g^2V$ along the straight Maurer--Cartan line $\lambda\qmc$: the two vacua at $\lambda=0,1$; the straight-line barrier maximum at $\lambda=\tfrac12$, a maximum along this line only and, for $t\ne1$, not a critical point of the full reduced potential (Proposition~\ref{prop:mcline}(iii)); and the location $\lambda=s=1.15$ of the sourced background, marked on this unsourced plot, where it is not a stationary point of the plotted potential. (b) The Chern--Simons number $3\lambda^2-2\lambda^3$ on the same line. (c) The plane $\mathrm{diag}(x,y,y)$ in $p=gq$, drawn in $(x,\sqrt2\,y)$ so that the metric $dx^2+2\,dy^2$ is Euclidean, with level sets of $W$. The gradient line (blue; a numerical trace of the orbit proved to exist in Proposition~\ref{prop:path-line}) leaves the winding-one vacuum along the competitor, the one downhill direction of $W$, and bends away from the straight line (dashed) on its way to zero field. Its action is exactly $1/(2\sqrt t)$ (Theorem~\ref{thm:path-action}), a variational result independent of the labels in~(a).}
 \label{fig:landscape}
 \end{figure}
 
@@ -189,7 +189,10 @@ At $t=3$: $d=1/(2\sqrt3)=0.288675\ldots$ and $\mathcal A_{\rm straight}=\sqrt{35
 
 \begin{remark}[Barrier height]\label{rem:path-height}
 Along the straight segment $V_1(\ell \pmc)=\frac12\ell^2(1-\ell)^2(1+2u^2)$, with maximum $(1+2/t)/32$ at $\ell=\frac12$.
-This is an upper bound (proved here, elementary) for the mountain-pass value
+The point $\ell=\frac12$ is a maximum along the line, not a critical point of $V_1$ unless $t=1$
+(Proposition~\ref{prop:mcline}(iii)): at $t=3$, $g=1$ the full diagonal gradient there is
+$(\sqrt3/6,-1/12,-1/12)$, which pairs to zero with the tangent $(1/\sqrt3,1,1)$ of the line but is not zero. I call
+it the straight-line barrier maximum. Its height is an upper bound (proved here, elementary) for the mountain-pass value
 $\inf_\gamma\max_r V_1(\gamma(r))$ over paths from $0$ to the orbit; in $q$ it reads $g^{-2}(1+2/t)/32$. I do not
 compute the mountain-pass value itself. It is a different object from $d$: the minimal-action path minimizes
 $\int\sqrt{2V_1}\,|dp|$, not the height of $V_1$ along the path.
@@ -293,8 +296,9 @@ and Theorem~\ref{thm:path-action} are the same structure in the reduced model: $
 change in $W$, and it is attained by a gradient line. On the round sphere the line is the logistic curve of
 Proposition~\ref{prop:path-straight}. I claim no identification of normalizations with the four-dimensional
 instanton action. The sphaleron \cite{klinkhamermanton1984} is a saddle of the static energy at the top of a barrier
-between vacua; its reduced analogue would be the mountain-pass value of Remark~\ref{rem:path-height}, which I leave
-open.
+between vacua; its reduced analogue would be a critical point at the mountain-pass value of
+Remark~\ref{rem:path-height}, which I leave open. The straight-line barrier maximum is not that object: for $t\ne1$ it
+is not a critical point of $V_1$.
 \end{remark}
 
 \noindent The path joins the two wells. Section~\ref{sec:origin} turns to the origin well itself and asks which of its

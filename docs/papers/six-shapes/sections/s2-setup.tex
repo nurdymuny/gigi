@@ -6,10 +6,11 @@ Yang--Mills theory on the Berger sphere $S^3_t$ to fields that are constant in a
 defines it, proves that its spectrum is discrete, and fixes the Maurer--Cartan line along which its two wells are joined.
 
 \begin{plain}
-A small closed space has few slow fields. On the three-sphere the slowest are the homogeneous ones, and they are
-described by three vectors in the Lie algebra, one for each direction of space. Everything in this paper is about
-the quantum mechanics of those three vectors. That is a reduced model: the physical theory also contains the
-infinitely many faster fields, and what they do to the results below is a separate question (Remark~\ref{rem:scope}).
+This paper retains the homogeneous modes: the fields that look the same at every point of the three-sphere when
+measured in its own frame. They are described by three vectors in the Lie algebra, one for each direction of space.
+Everything in this paper is about the quantum mechanics of those three vectors. That is a reduced model: the physical
+theory also contains infinitely many non-homogeneous fields, and a small coupling does not by itself remove them; what
+they do to the results below is a separate question (Remark~\ref{rem:scope}).
 \end{plain}
 
 \subsection{The Berger sphere and homogeneous fields}\label{sec:berger}
@@ -282,7 +283,8 @@ Let $\g=\su(2)$ and write $\bar q=\qmc$.
 \omega\circ(\lambda \bar q)-g\cof(\lambda \bar q)=(\lambda-\lambda^2)\,\omega\circ \bar q,\qquad
 V_0(\lambda \bar q)=\Bigl(1+\frac2t\Bigr)\frac{(\lambda-\lambda^2)^2}{2g^2}.
 \]
-This is a double well with zeros at $\lambda=0,1$ and maximum on $[0,1]$ at $\lambda=\tfrac12$.
+Along the line this is a double well with zeros at $\lambda=0,1$ and maximum on $[0,1]$ at $\lambda=\tfrac12$, the
+\emph{straight-line barrier maximum}. By (iii) it is a critical point of $V_0$ on $\g^3$ only when $t=1$.
 \item The diagonal gradient of $V_0$ at $\lambda \bar q$ has components
 \[
 \frac{\partial V_0}{\partial q_{11}}=\frac{\lambda(1-\lambda)(t-2\lambda)}{g\sqrt t},\qquad
@@ -319,9 +321,10 @@ $-s(1-s)((t+1)s-1)/(gt)=b\cdot s/g=b\,(s\bar q)_{22}$, using $b=(1-s)(1-(t+1)s)/
 $V(s\bar q)=(1+2/t)(s-s^2)^2/(2g^2)-\tfrac12(a\,s^2/(tg^2)+2b\,s^2/g^2)$, which simplifies to the stated expression.
 \end{proof}
 
-The topological meaning of the line is fixed in Section~\ref{sec:superpotential}: along it the Chern--Simons
+The Chern--Simons reading of the line is fixed in Section~\ref{sec:superpotential}: along it the Chern--Simons
 functional is $\CS(\lambda)=3\lambda^2-2\lambda^3$, from $0$ at $\lambda=0$ to $1$ at the winding-one vacuum
-$\lambda=1$, through $\tfrac12$ at the midpoint (Corollary~\ref{cor:csline}). The controls of~\cite{davisreport} sit at
+$\lambda=1$, through $\tfrac12$ at the midpoint (Corollary~\ref{cor:csline}). Only the endpoints are flat, and the
+intermediate values are not winding numbers. The controls of~\cite{davisreport} sit at
 $\qbg=s\qmc$ with $s$ slightly above $1$, inside the window; by Proposition~\ref{prop:mcline}(iv) the background well
 lies below $V=0$ there.
 
@@ -329,7 +332,8 @@ lies below $V=0$ there.
 Every result of this paper is a statement about the operator $H$ of Definition~\ref{def:H}. Two features separate it
 from the physical theory. First, the quotient used is by \emph{constant} colour rotations only: the two zeros $0$ and
 $\qmc$ of $V_0$ are one point of the space of connections modulo all gauge transformations, but two distinct wells of
-$H$. Second, the faster (non-homogeneous) modes are absent. Comparing the low spectrum of $H$ with that of the full
+$H$. Second, the non-homogeneous modes are absent; a small coupling does not remove them, so their absence is a
+truncation and not a consequence of asymptotic freedom. Comparing the low spectrum of $H$ with that of the full
 Hamiltonian on $S^3_t$, to the order $g^2$ at which several of the questions below are decided, is a separate
 hypothesis that I do not address here (it is the strong comparison H2b of my programme; see
 Section~\ref{sec:open}). Every later section works inside this scope, and I do not repeat it beyond a pointer to this

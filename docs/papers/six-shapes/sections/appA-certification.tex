@@ -2,23 +2,25 @@
 \section{The certified computation}\label{app:certification}
 
 This appendix describes the ball-arithmetic computation behind Theorem~\ref{thm:fences-ceiling}: how the two integrals
-over $SO(3)$ are reduced to a rectangle and enclosed, how the pencil test is decided, and how an independent audit
-checked the code and the numbers.
+over $SO(3)$ are reduced to a rectangle and enclosed, how the pencil test is decided, how to replay the computation
+byte for byte, and which checks of the code are independent of it.
 
 \begin{plain}
 Each number in the computation is carried as a small interval that is guaranteed to contain the true value, and every
 operation widens the interval enough to stay honest. The integrals over the rotation group are cut into many small
-boxes; on each box the integrand is replaced by a polynomial with a proven error bound. A second person then tried to
-break the code, recomputed the numbers with a separate program, and deliberately planted errors to see which of them
-the checks would catch.
+boxes; on each box the integrand is replaced by a polynomial with a proven error bound. That enclosure, together with
+four strict inequalities, is the proof. Separately, the code was attacked on purpose: a program written apart from it
+recomputed the numbers in ordinary floating point, and planted errors showed which mistakes the checks would catch.
+Those checks test the code; they are not part of the proof, and they are not an external verification.
 \end{plain}
 
 \noindent Setting and notation are those of Section~\ref{subsec:fences-lemma}: $t=3$, $s=1$, $\g=\su(2)$, $\alpha=1$,
 $A=|J|+P_{\ker J}$, $a=\qmc$, and the trial pair $(\varphi_0,\psi_1)$. The script is
-\url{scripts/h8_step3_certify.py} in my repository~\cite{davisreport} (sha256
-\texttt{70d66ef1510e061a958a0319dade6c26efbe6b798398e0e510d4332cbbfe6851}), run with python-flint~0.9.0, which exposes
+\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/scripts/h8_step3_certify.py}{\nolinkurl{scripts/h8_step3_certify.py}} in my repository~\cite{davisreport} at the immutable revision
+\texttt{5e47b7d} (SHA-256 \texttt{70d66ef1510e061a\allowbreak 958a0319dade6c26\allowbreak efbe6b798398e0e5\allowbreak 10d4332cbbfe6851}; the hash
+convention is in Section~\ref{subsec:cert-replay}), run with python-flint~0.9.0~\cite{pythonflint}, which exposes
 Arb~\cite{johansson}, at $64$ bits of working precision. Its receipt is
-\url{research/h8-step3-certified-20261128/receipt.json}.
+\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/research/h8-step3-certified-20261128/receipt.json}{\nolinkurl{research/h8-step3-certified-20261128/receipt.json}} at the same revision.
 
 \subsection{Inputs in ball arithmetic}\label{subsec:cert-inputs}
 
@@ -133,7 +135,11 @@ The verdict at a value $U$ is the conjunction of the strict ball inequalities $\
 $(\mathbf K-U\mathbf M)_{11}<0$, $\mathbf K_{22}-U\mathbf M_{22}<0$ (redundant given the others, and harmless) and
 $\det(\mathbf K-U\mathbf M)>0$; an Arb comparison $x>0$ is true only if the whole ball is positive. This is the
 square-root-free form of Lemma~\ref{lem:fences-minmax}(5). For $\mu^*$ the script bisects on the integer $k$ in
-$\mu=k/10^5$ and records the smallest grid value at which the test passes, together with its balls.
+$\mu=k/10^5$, between $\lfloor10^5\,\mathbf K_{22}/\mathbf M_{22}\rfloor$ (the lower end of the Rayleigh quotient of
+$\psi_1$) and $\lceil10^5U\rceil$, keeping the upper end at a passing value; it then runs the ball test again at the final
+$k$ and records $\mu^*=k/10^5$, as an exact rational, only if that test passes. The bisection assumes nothing that the
+proof uses: $\mu^*$ is a grid value certified after bisection, and without a monotonicity argument for the implemented
+interval predicate it need not be the smallest grid value that would pass. Only $E_{1,0}<\mu^*$ is claimed.
 
 \begin{table}[ht]
 \centering\small
@@ -141,23 +147,59 @@ $\mu=k/10^5$ and records the smallest grid value at which the test passes, toget
 \toprule
 $g^2$ & $\mathbf M_{22}$ & $\mathbf K_{22}$ & $\mathbf K_{22}-U\mathbf M_{22}$ (direct) & boxes & seconds\\
 \midrule
-$0.002$ & $0.0012265$ & $0.0062821$ & $-1.8520\times10^{-4}$ & $1063$ & $254$\\
-$0.004$ & $0.0034725$ & $0.017786$ & $-5.2524\times10^{-4}$ & $1063$ & $340$\\
+$0.002$ & $0.0012265$ & $0.0062821$ & $-1.8515\times10^{-4}$ & $1063$ & $254$\\
+$0.004$ & $0.0034725$ & $0.017786$ & $-5.2512\times10^{-4}$ & $1063$ & $340$\\
 $0.03$ & $0.072321$ & $0.37013$ & $-0.011226$ & $1163$ & $372$\\
-$0.05$ & $0.15739$ & $0.8048$ & $-0.025080$ & $1513$ & $422$\\
+$0.05$ & $0.15739$ & $0.80484$ & $-0.025080$ & $1513$ & $422$\\
 $0.07$ & $0.263875$ & $1.3480$ & $-0.043451$ & $2113$ & $608$\\
 \bottomrule
 \end{tabular}
-\caption{Midpoints of the certified enclosures of the group integrals. Their relative radii are between
-$3\times10^{-6}$ and $1.3\times10^{-5}$; all other entries are at working precision. Full balls, the structure checks
-and the runtimes are in the receipt; total runtime $1996$\,s.}
+\caption{Midpoints of the certified enclosures of the group integrals, rounded to the digits shown. These displays are
+approximations, not bounds; the exact balls are in the receipt. The relative radii of $\mathbf M_{22}$ and
+$\mathbf K_{22}$ are between $3\times10^{-6}$ and $1.3\times10^{-5}$; all other entries are at working precision. The
+structure checks and the runtimes are in the receipt; total runtime $1996.5$\,s.}
 \label{tab:cert-entries}
 \end{table}
 
-\subsection{The independent audit}\label{subsec:cert-audit}
+\subsection{Replaying the certificate}\label{subsec:cert-replay}
 
-A second party audited the script, the receipt and the lemma with the aim of breaking them, and found no soundness
-defect. The audit consisted of four parts.
+Every file the theorem depends on is pinned at revision
+\texttt{5e47b7d4f51facbf\allowbreak 600f3bc8b0166935\allowbreak c549e76f} of my repository~\cite{davisreport}:
+\begingroup\raggedright
+\begin{itemize}
+\item the certificate script, \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/scripts/h8_step3_certify.py}{\nolinkurl{scripts/h8_step3_certify.py}};
+\item its receipt, \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/research/h8-step3-certified-20261128/receipt.json}{\nolinkurl{research/h8-step3-certified-20261128/receipt.json}} (SHA-256 of the tracked bytes
+\texttt{a2ed357f56db5ecd\allowbreak fa08cd043f872e7d\allowbreak 2c967ed5f96b1963\allowbreak c6443d4cb2a9be2a});
+\item the audit note with the cross-checks, \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}{\nolinkurl{docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}}.
+\end{itemize}
+\par\endgroup
+The receipt was produced, from the repository root, by
+\begin{center}\small
+\texttt{python scripts/h8\_step3\_certify.py OUT.json --g2 0.002,0.004,0.03,0.05,0.07}\\
+\texttt{--tol 3e-4 --max-boxes 6000 --time-cap 600}
+\end{center}
+with python-flint~0.9.0 (recorded by the script in the receipt field \texttt{python\_flint}) and Arb precision
+$64$ bits (field \texttt{arb\_prec\_bits}). These are the script's defaults, and the receipt records them in the field
+\texttt{params}: relative width tolerance $3\times10^{-4}$ of $\mathbf M_{22}$, at most $6000$ boxes, and a time cap of
+$600$\,s per coupling. The couplings are the exact decimals $g^2=0.002$, $0.004$, $0.03$, $0.05$, $0.07$, read as
+strings into Arb balls, with $t=3$, $s=1$, $\alpha=1$ and $U=274/(30\sqrt3)$ fixed in the script. The tolerance, the box
+limit and the cap change only the width of the enclosures, never their validity; at $g^2=0.07$ the cap is reached, so a
+replay there reproduces the verdict and $\mu^*$ but not necessarily the box count (Section~\ref{subsec:cert-audit}).
+
+\emph{Hash convention.} The recorded hash is the SHA-256 of the script's bytes as the script reads itself at run time,
+which for the pinned revision are the tracked bytes with LF line endings; \texttt{git show
+5e47b7d:scripts/h8\_step3\_certify.py} piped to \texttt{sha256sum} reproduces it. A Windows checkout with line-ending
+conversion turns these into CRLF bytes and gives a different hash, and a replay from such a checkout writes that
+different hash into its receipt. For a byte-identical replay use a checkout without conversion, for instance
+\texttt{git clone -c core.autocrlf=false}, or extract the file with \texttt{git show} as above.
+
+\subsection{The audit}\label{subsec:cert-audit}
+
+The script, the receipt and the lemma were audited with the aim of breaking them, and no soundness defect was found.
+The audit is internal to my project and is not an external verification. What it adds that does not rest on
+the script is an alternative implementation, an alternative quadrature and point checks at higher precision; all three
+are cross-checks of the code, and the proof remains the ball enclosure and the pencil inequalities. The audit
+consisted of four parts, recorded in the audit note.
 
 \emph{Code reading.} Every quantity entering the verdict was confirmed to be a rigorous ball; each Taylor-model
 operation was checked against the semantics of Section~\ref{subsec:cert-taylor}, including the odd-monomial case of box
@@ -165,18 +207,20 @@ integration; cover completeness and the Haar normalization ($\sin\beta/(4\pi)$ o
 $1$) were confirmed; and the identification of the computed entries with those of Lemma~\ref{lem:fences-minmax} was
 checked index by index.
 
-\emph{Independent implementation.} A separate floating-point program sharing no code with the script (Hessian by finite
+\emph{Alternative implementation.} A separate floating-point program sharing no code with the script (Hessian by finite
 differences, Gaussian moments written in a different form, rotations by Rodrigues' formula) agreed with the script's
 point values of $\log N_1$ and $h$ to $10^{-12}$, including at large rotations where $\log N_1\approx-778$. Integrating
 over the full rotation-vector ball with the Weyl density, without the reduction of Lemma~\ref{lem:cert-euler}, it found
 $\mathbf M_{22}$, $\mathbf K_{22}$ and $\mathbf K_{22}-U\mathbf M_{22}$ inside every receipt ball at all five couplings,
 within $10^{-3}$ of a radius of the midpoint, with two quadrature grids agreeing to eleven digits; its values of $\mu_2$,
 $5.1221667$, $5.1219123$, $5.1179046$, $5.1138853$ and $5.1139178$, lie inside the certified intervals. A $40$-digit
-check placed $\mathbf M_{12}$ and $\mathbf K_{12}$ inside the receipt balls.
+point check placed $\mathbf M_{12}$ and $\mathbf K_{12}$ inside the receipt balls. This program, its quadrature and the
+point checks are described, with their numbers, in the audit note; their code is not part of the pinned revision, and
+their floating-point agreement is evidence that the script computes what it claims, not a second proof.
 
 \emph{Re-run.} A full re-run reproduced the first four couplings bit for bit. At $g^2=0.07$ refinement stops at the time
 cap, so the box count depends on machine load ($2063$ against $2113$); the verdict, $\mu^*=5.11399$ and the lower end
-$11.294$ of $\det(\mathbf K-U\mathbf M)$ reproduced, and the independent values lie inside both runs' balls. That coupling
+$11.294$ of $\det(\mathbf K-U\mathbf M)$ reproduced, and the alternative values lie inside both runs' balls. That coupling
 is reproducible in verdict, not bit for bit.
 
 \emph{Mutation tests.} Copies of the script with one planted error were run at $g^2=0.07$ under a shortened cap:
@@ -187,17 +231,17 @@ planted error & caught by\\
 \midrule
 Haar factor $\sin\beta$ dropped & verdict (not certified)\\
 $U=5.10$, below $\mu_2$ & verdict (not certified)\\
-factor $2$ for $\gamma<0$ dropped & independent integral\\
-sign of the $-2g\,\rho\cdot\mathbb E\cof z$ term flipped & independent point check\\
-all remainders set to $0$ & independent integral (enclosure misses by about $2500$ radii)\\
-strip $\beta\in[0,\pi/8]$ dropped & independent integral\\
+factor $2$ for $\gamma<0$ dropped & alternative integral\\
+sign of the $-2g\,\rho\cdot\mathbb E\cof z$ term flipped & alternative point check\\
+all remainders set to $0$ & alternative integral (enclosure misses by about $2500$ radii)\\
+strip $\beta\in[0,\pi/8]$ dropped & alternative integral\\
 cover restricted to $\gamma\in[0,\pi/2]$ & not caught numerically; code reading\\
 \bottomrule
 \end{tabular}
 \end{center}
 Two lessons follow. The pass/fail test at $U$ is a weak discriminator, because its margin of about $0.15$ is nearly
 invariant under rescaling $\mathbf M_{22}$ and $\mathbf K_{22}$ together; the weight of the certificate rests on the
-enclosures being correct, which the code reading and the independent integrals establish. And the far half
+enclosures being correct, which the code reading and the alternative integrals support. And the far half
 $\gamma\in[\pi/2,\pi]$ carries less of $\mathbf M_{22}$ than the final enclosure width, so completeness of the cover rests
 on the code reading (an exact dyadic partition, with failed boxes forcing a negative verdict), not on numerics.
 
@@ -211,9 +255,11 @@ appendix use true radii. Neither changes a verdict.
 Theorem~\ref{thm:fences-ceiling} is as reliable as: Lemma~\ref{lem:fences-minmax}, proved in Section~\ref{sec:fences}
 from Theorem~\ref{thm:A}, Lemma~\ref{lem:sym} and the min--max principle; the Euler-angle reduction,
 Lemma~\ref{lem:cert-euler}, proved above; Arb's ball arithmetic and its matrix inverse and determinant enclosures, and
-python-flint~0.9.0; and the Taylor-model code in the script, read by its author and by the auditor, cross-checked at
-points and in the integrals by an independent implementation, and exercised by mutation tests. The independent
-floating-point checks are evidence for the code, not part of the proof. Related scripts:
-\url{scripts/h8_step3_certify.py} (the certificate),
-\url{docs/research/borrowed-routes-20261128/h8_step3_pencil_floating_purepy.py} (the earlier floating
-estimate, not an enclosure), and the audit report \url{docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}.
+python-flint~0.9.0; and the Taylor-model code in the script, read line by line in the audit, cross-checked at
+points and in the integrals by an alternative implementation, and exercised by mutation tests. The proof is the
+enclosure together with the pencil inequalities; the floating-point checks are evidence for the code, not part of the
+proof. All files at revision \texttt{5e47b7d}: \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/scripts/h8_step3_certify.py}{\nolinkurl{scripts/h8_step3_certify.py}} (the certificate),
+\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/research/h8-step3-certified-20261128/receipt.json}{\nolinkurl{research/h8-step3-certified-20261128/receipt.json}} (its receipt),
+\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/docs/research/borrowed-routes-20261128/h8_step3_pencil_floating_purepy.py}{\nolinkurl{docs/research/borrowed-routes-20261128/h8_step3_pencil_floating_purepy.py}} (the earlier floating
+estimate, not an enclosure), and the audit note
+\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}{\nolinkurl{docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}}.

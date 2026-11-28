@@ -2,25 +2,27 @@
 \section{The switch}\label{sec:switch}
 
 When the sources are switched on, Helike's frequency at the background falls through the competitor's at one explicit
-value $s_0^*(t)$ of the source parameter; at small coupling and $t=3$, granted two named inputs, the exact levels
-follow suit: the lowest excitation at $s=1$ has charge $0$, and the second charge-$0$ level crosses the lowest
-charge-$\pm2$ level exactly at some $s^*\in(1,1.15)$.
+value $s_0^*(t)$ of the source parameter; at small coupling and $t=3$, granted the semiclassical input (S) at $s=1$
+and at $s=1.15$, the exact levels follow suit: the lowest excitation at $s=1$ has charge $0$, and the second charge-$0$
+level and the lowest charge-$\pm2$ level reverse their order between $s=1$ and $s=1.15$, with an exact inter-sector
+degeneracy at some $s^*\in(1,1.15)$.
 
 \begin{plain}
 At the winding-one vacuum the breathing competitor is the softest shape and Helike is the next one up. Pushing the
 background outward with the sources stiffens the competitor and softens Helike, and they trade places at a point I can
 write down. At very weak coupling the quantum levels are governed by these frequencies, so the trade happens in the
-spectrum too, somewhere just below $s=1.15$. That last step uses a semiclassical theorem in a form I have not proved
-for wells that are group orbits, and a statement about where the sourced potential is lowest; both are stated below
-as hypotheses.
+spectrum too: the two levels change order between $s=1$ and $s=1.15$, so they are equal somewhere in between. That
+last step uses a semiclassical theorem in a form I have not proved for wells that are group orbits; I state it below
+as a hypothesis. The other thing it needs, that at $s=1.15$ the sourced potential is lowest only on the background
+orbit, I prove here with one-variable polynomial signs.
 \end{plain}
 
-Figure~\ref{fig:switch} shows the two frequencies and their crossing.
+Figure~\ref{fig:switch} shows the two frequencies and their harmonic crossing.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig3-switch.pdf}
-\caption{The harmonic switch at $t=3$. The competitor's frequency $\wC(s)$ and Helike's $\wH(s)$ cross at $s_0^*=1.1436$. Below it the competitor is lower; above it, Helike. The controls sit at $s=1.15$. The ticks mark the registered switch locations at $g^2=0.03,0.05,0.07$, which rise from $s_0^*$ as the coupling grows.}
+\caption{The harmonic switch at $t=3$. The competitor's frequency $\wC(s)$ and Helike's $\wH(s)$ cross at $s_0^*=1.1436$. Below it the competitor is lower; above it, Helike. This harmonic crossing is exact in the harmonic approximation. The controls sit at $s=1.15$. The ticks at $s=1.1674,1.1809,1.1931$ are registered perturbative predictions (order $g^2$) for $g^2=0.03,0.05,0.07$; they are not observed or certified crossings, and Theorem~\ref{thm:switch-small} does not establish them.}
 \label{fig:switch}
 \end{figure}
 
@@ -194,28 +196,100 @@ $(1-\delta)(E_{k,m}(s)+C_s)\le E_{k,m}(s')+C_s\le(1+\delta)(E_{k,m}(s)+C_s)$, an
 \subsection{The switch at small coupling}\label{subsec:switch-small}
 
 The harmonic statements become statements about $E_{k,m}$ through a semiclassical limit. The input at $s=1$ is
-Hypothesis~\ref{hyp:S} of Section~\ref{sec:vacua}. At $s=1.15$ I use the same statement for the sourced potential,
-which has the form $V(q)=g^{-2}V^1(gq)$ with $V^1$ independent of $g$, by Lemma~\ref{lem:window}:
+Hypothesis~\ref{hyp:S} of Section~\ref{sec:vacua}. At $s=1.15$ the sourced potential has the form
+$V(q)=g^{-2}V^1(gq)$ with $V^1$ independent of $g$, by Lemma~\ref{lem:window}. Before stating the semiclassical input
+there I settle where $V^1$ is lowest. By Lemma~\ref{lem:window}, at $t=3$ and $s=23/20$,
+\begin{equation}\label{eq:switch-V1}
+V^1(p)=\tfrac12\alpha_2\|p\|_F^2+\tfrac12(\alpha_1-\alpha_2)(pp^{\mathsf T})_{11}-S\det p+\tfrac12\|\cof p\|_F^2,\qquad
+(\alpha_1,\alpha_2,S)=\Bigl(\tfrac{621}{200},\tfrac{23}{150},\tfrac5{\sqrt3}\Bigr),
+\end{equation}
+where I used $\sum_k\alpha_k\|p_k\|^2=\alpha_2\|p\|_F^2+(\alpha_1-\alpha_2)\|p_1\|^2$ and $\|p_1\|^2=(pp^{\mathsf T})_{11}$.
+
+\begin{lemma}[(M): the minimum set at $s=1.15$]\label{lem:switch-M}\label{hyp:M}
+Let $t=3$ and $s=1.15=23/20$. Then $\min V^1=-12167/64000$, and the minimum set of $V^1$ is exactly the colour orbit
+$p_{\rm bg}SO(3)$ of $p_{\rm bg}=g\qbg=s\operatorname{diag}(3^{-1/2},1,1)$.
+\end{lemma}
+\noindent\emph{Standing:} proved here. The derivative factorization, the minimum value and the attaining singular
+values were also checked in exact rational arithmetic. No oscillator level is computed.
+
+\begin{proof}
+\emph{Step 1: reduction to singular values.} Let $0\le x\le y\le z$ be the singular values of $p$. Then
+$\|p\|_F^2=x^2+y^2+z^2$, $|\det p|=xyz$, and $\|\cof p\|_F^2=x^2y^2+y^2z^2+z^2x^2$ (for invertible $p$,
+$\cof p=(\det p)\,p^{-\mathsf T}$ has singular values $yz,zx,xy$; the general case follows by continuity). The entry
+$(pp^{\mathsf T})_{11}$ is a Rayleigh quotient of $pp^{\mathsf T}$, whose least eigenvalue is $x^2$, so
+$(pp^{\mathsf T})_{11}\ge x^2$, with equality exactly when the first frame axis lies in the least eigenspace of
+$pp^{\mathsf T}$. Since $\alpha_1-\alpha_2=1771/600>0$ and $S>0$,
+\[
+V^1(p)\ge G(x,y,z):=\tfrac12\alpha_1x^2+\tfrac12\alpha_2(y^2+z^2)-S\,xyz+\tfrac12x^2(y^2+z^2)+\tfrac12y^2z^2,
+\]
+with equality exactly when $(pp^{\mathsf T})_{11}=x^2$ and $\det p=xyz$ (positive orientation). In particular a
+matrix with $\det p\le0$ has $V^1(p)\ge0$.
+
+\emph{Step 2: equalizing the two larger singular values.} Put $P=yz\ge0$. For fixed $x$ and $P$, $G$ depends on
+$y^2+z^2\ge2P$ with coefficient $\tfrac12(\alpha_2+x^2)>0$, so
+\[
+G(x,y,z)\ge h_x(P):=\tfrac12\alpha_1x^2+(\alpha_2+x^2-Sx)\,P+\tfrac12P^2,
+\]
+with equality exactly when $y=z$. Replacing $y,z$ by $\sqrt{yz},\sqrt{yz}$ keeps them at least $x$.
+
+\emph{Step 3: one variable.} I now drop the constraint that the repeated singular value $\sqrt P$ be at least $x$;
+this can only lower the infimum. Write $X=\sqrt3\,x$, so that $Sx=5X/3$ and $x^2=X^2/3$, and put
+\[
+B(X)=\frac{5X-X^2}{3}-\frac{23}{150}=Sx-x^2-\alpha_2,\qquad
+F(X)=\frac12\Bigl(\frac{\alpha_1X^2}{3}-\max\bigl(B(X),0\bigr)^2\Bigr).
+\]
+The quadratic $h_x$ has its minimum over $P\ge0$ at $P=\max(B(X),0)$ only, with value $F(X)$. Hence
+$V^1(p)\ge F(\sqrt3\,x)$ for every $p$.
+
+\emph{Step 4: the minimum of $F$.} Where $B(X)\le0$, $F(X)=\alpha_1X^2/6\ge0$. The set $I=\{X\ge0:B(X)>0\}$ is the open
+interval between the two roots of $X^2-5X+23/50$, which lies in $(0,5)$. On $I$, $F$ is a polynomial and
+\[
+9F'(X)=\Bigl(X-\frac{23}{20}\Bigr)\Bigl(-2X^2+\frac{127}{10}X-2\Bigr).
+\]
+The quadratic factor $q(X)$ has negative leading coefficient and $q(0)=-2$, $q(1)=87/10$, $q(5)=23/2$, so it has one
+root $r_1\in(0,1)$ and one root above $5$; it is negative on $[0,r_1)$ and positive on $(r_1,5]$. Since
+$B(23/20)=(23/20)^2>0$, the point $23/20$ lies in $I$, and $r_1<1<23/20$. So on $I$, $F$ increases left of $r_1$,
+decreases on $(r_1,23/20)$ and increases right of $23/20$: if $r_1\in I$ it is a local maximum, and the only interior
+minimum is at $X=23/20$. On the closure of $I$ the minimum of the continuous function $F$ is therefore attained either
+at an endpoint, where $B=0$ and $F\ge0$, or at $23/20$, where, using $\alpha_1/3=207/200$,
+\[
+F\Bigl(\frac{23}{20}\Bigr)=\frac12\Bigl(\frac{23}{20}\Bigr)^2\Bigl(\frac{207}{200}-\frac{529}{400}\Bigr)
+=-\frac{529\cdot115}{320000}=-\frac{12167}{64000}<0 .
+\]
+The monotonicity just described makes this the strict minimum: $F(X)>-12167/64000$ for every $X\ge0$ with
+$X\ne23/20$. Hence $V^1\ge-12167/64000$ everywhere.
+
+\emph{Step 5: the value is attained, and a cross-check.} By Proposition~\ref{prop:mcline}(iv),
+$V^1(p_{\rm bg})=g^2V(\qbg)=-(t+2)s^3(s-1)/(2t)$, which at $t=3$, $s=23/20$ is
+$-\tfrac56\cdot\tfrac{12167}{8000}\cdot\tfrac3{20}=-12167/64000$. The lower bound of Step~4 and the critical value from
+Section~\ref{sec:setup} agree exactly, so $\min V^1=-12167/64000$. Since $\det(pR)=\det p$, $\|pR\|_F=\|p\|_F$,
+$\|\cof(pR)\|_F=\|\cof p\|_F$ and $(pR(pR)^{\mathsf T})_{11}=(pp^{\mathsf T})_{11}$ for $R\in SO(3)$, $V^1$ takes this
+value on the whole orbit $p_{\rm bg}SO(3)$.
+
+\emph{Step 6: the equality case.} Let $V^1(p)=-12167/64000$. Then every inequality above is an equality. Step~4 gives
+$X=23/20$, that is $x=s/\sqrt3$; Step~3 gives $P=B(23/20)=s^2$; Step~2 gives $y=z$, so $y=z=s$, and the relaxed order
+constraint $y\ge x$ holds strictly. Step~1 gives $\det p=xyz>0$ and $(pp^{\mathsf T})_{11}=x^2$. As $x^2=s^2/3$ is a simple
+eigenvalue of $pp^{\mathsf T}$, the first frame axis spans its eigenspace and the eigenvalue $s^2$ fills the orthogonal
+complement, so $pp^{\mathsf T}=\operatorname{diag}(s^2/3,s^2,s^2)=p_{\rm bg}p_{\rm bg}^{\mathsf T}$. Put
+$R=p_{\rm bg}^{-1}p$. Then $RR^{\mathsf T}=p_{\rm bg}^{-1}pp^{\mathsf T}p_{\rm bg}^{-1}=1$ and
+$\det R=\det p/\det p_{\rm bg}>0$, so $R\in SO(3)$ and $p=p_{\rm bg}R\in p_{\rm bg}SO(3)$.
+\end{proof}
+
+With the minimum set known, the semiclassical input at the control is the following.
 
 \begin{hypothesis}[(S) at $s=1.15$]\label{hyp:Ssrc}
-Let $t=3$ and $s=1.15$, and suppose the minimum set of $V^1$ is a finite union of colour orbits, each transversally
-non-degenerate. Then, for each fixed $k$ and $m$, as $g\to0$, $E_{k,m}-g^{-2}\min V^1$ tends to the $k$-th element, with
-multiplicity, of the union over these orbits of the transverse harmonic levels in colour-singlet charge $m$, as in
+Let $t=3$ and $s=1.15$. By Lemma~\ref{lem:switch-M} the minimum set of $V^1$ is the single colour orbit of
+$p_{\rm bg}$, which is transversally non-degenerate (Lemma~\ref{lem:switch-hessian} and Remark~\ref{rem:switch-values}).
+For each fixed $k$ and $m$, as $g\to0$, $E_{k,m}-g^{-2}\min V^1$ tends to the $k$-th element, with multiplicity and
+indexed from $0$, of the transverse harmonic levels of this orbit in colour-singlet charge $m$, as in
 Hypothesis~\ref{hyp:S}.
-\end{hypothesis}
-
-\begin{hypothesis}[(M): the minimum set at $s=1.15$]\label{hyp:M}
-At $t=3$ and $s=1.15$ the minimum set of $V^1$ is exactly the colour orbit of $p_{\rm bg}=g\qbg=1.15\operatorname{diag}(3^{-1/2},1,1)$.
 \end{hypothesis}
 
 \noindent\emph{Standing of the inputs.} (S) is discussed after Hypothesis~\ref{hyp:S}: for an isolated non-degenerate
 minimum on all of $L^2$ it is Theorem~1.1 of Simon~\cite{simon1983}; for orbit wells in colour and charge sectors I do
-not prove it, and Hypothesis~\ref{hyp:Ssrc} is the same statement at another value of $s$. As for (M): by
-Proposition~\ref{prop:mcline}(iv), $\qbg$ is a critical point, with $V(\qbg)<0$; by Lemma~\ref{lem:switch-hessian} and
-Remark~\ref{rem:switch-values} its orbit is transversally non-degenerate, with six positive frequencies; and by
-Theorem~\ref{thm:A}, $V^1$ grows at infinity. So the content of (M) is that no other point is as low. The proved outside
-bound for the charge-$0$ counting function at the controls in~\cite{davisreport} places the global minimum of $V^1$
-inside a tube around this orbit, which supports (M); I have not turned that into a proof, and I take (M) as an input.
+not prove it, and Hypothesis~\ref{hyp:Ssrc} is the same statement at another value of $s$. The minimum-set statement
+(M) at this control is no longer an input: it is Lemma~\ref{lem:switch-M}, proved here. It is proved only at $t=3$,
+$s=23/20$; it does not replace (S), and it does not extend the conclusion below to the tested finite couplings.
 
 \begin{theorem}[H8 and a switch at small coupling]\label{thm:switch-small}
 Let $t=3$ and $\g=\su(2)$.
@@ -225,19 +299,22 @@ Let $t=3$ and $\g=\su(2)$.
 E_{1,0}<\inf_{m\ne0}E_{0,m},
 \]
 and $E_{1,0}-E_{0,0}\to\wC=0.792287\ldots$ while $E_{0,\pm2}-E_{0,0}\to2/\sqrt3=1.154701\ldots$ as $g\to0$.
-\item Assume in addition Hypotheses~\ref{hyp:Ssrc} and~\ref{hyp:M}. There is $g_0\in(0,g_1]$ such that for every
+\item Assume in addition Hypothesis~\ref{hyp:Ssrc}, that is, (S) at the control $s=1.15$. There is $g_0\in(0,g_1]$
+such that for every
 $0<g<g_0$ the continuous function
 \[
 D(s)=E_{1,0}(s,g)-E_{0,2}(s,g),\qquad s\in[1,1.15],
 \]
-is negative at $s=1$ and positive at $s=1.15$. Consequently there is $s^*\in(1,1.15)$ with
-$E_{1,0}(s^*,g)=E_{0,2}(s^*,g)=E_{0,-2}(s^*,g)$, which can be chosen so that $D>0$ on $(s^*,1.15]$. The degeneracy at
-$s^*$ is an exact crossing between different charge sectors.
+is negative at $s=1$ and positive at $s=1.15$. Consequently the two ordered levels reverse their order between the
+endpoints, and there is $s^*\in(1,1.15)$ with $E_{1,0}(s^*,g)=E_{0,2}(s^*,g)=E_{0,-2}(s^*,g)$, which can be chosen as
+the last zero, so that $D>0$ on $(s^*,1.15]$. This is an exact inter-sector degeneracy with endpoint order reversal;
+nothing is asserted about the sign of $D$ immediately to the left of $s^*$ or about transversality.
 \end{enumerate}
 \end{theorem}
-\noindent\emph{Standing:} conditional. Part~(i) is conditional on (S); part~(ii) on (S), Hypothesis~\ref{hyp:Ssrc} and
-(M). The rest of the argument is proved here. No value of $g_0$ is given, so the theorem says nothing at the registered
-couplings $g^2\in\{0.03,0.05,0.07\}$; uniqueness of $s^*$ is not claimed.
+\noindent\emph{Standing:} conditional. Part~(i) is conditional on (S) at $s=1$; part~(ii) in addition on (S) at the
+control, Hypothesis~\ref{hyp:Ssrc}. The minimum-set statement (M) is Lemma~\ref{lem:switch-M}, proved here, and the rest
+of the argument is proved here. No value of $g_0$ is given, so the theorem does not extend to the tested finite
+couplings $g^2\in\{0.03,0.05,0.07\}$; uniqueness of $s^*$, a sign change at $s^*$ and transversality are not claimed.
 
 \begin{proof}
 (i) This is Corollary~\ref{cor:vacuaB} for $\g=\su(2)$ at $t=3\ge\tfrac13$, where $\nu_1=\wC$. For the limit of
@@ -249,7 +326,7 @@ quantum on top of the offset $\wC$ (Proposition~\ref{prop:offset}), so it is at 
 
 (ii) \emph{At $s=1$.} By (i), $D(1)=(E_{1,0}-E_{0,0})-(E_{0,2}-E_{0,0})\to\wC-2/\sqrt3=-0.362414\ldots<0$. So $D(1)<0$ for $g$ below some $g_2>0$.
 
-\emph{At $s=1.15$.} By (M) there is one well, the orbit of $\qbg$, transversally non-degenerate with the frequencies of
+\emph{At $s=1.15$.} By Lemma~\ref{lem:switch-M} there is one well, the orbit of $\qbg$, transversally non-degenerate with the frequencies of
 Remark~\ref{rem:switch-values}. Its stabilizer in $SO(3)$ is trivial ($\qbg$ is diagonal of full rank), so colour-singlet
 functions near the orbit are functions on the six-dimensional slice, and the transverse oscillator has quanta
 $\wC(1.15)=1.106657$ and $\mu_+(1.15)=2.677744$ of charge $0$, $\wH(1.15)=1.090107$ of charge $\pm2$, and
@@ -264,39 +341,46 @@ D(1.15)\longrightarrow\wC(1.15)-\wH(1.15)=0.016550\ldots>0\qquad(g\to0).
 \]
 So $D(1.15)>0$ for $g$ below some $g_3>0$.
 
-\emph{The crossing.} Put $g_0=\min(g_1,g_2,g_3)$ and fix $0<g<g_0$. Since $t=3$ and $1.15<5/4=(t+2)/(t+1)$, the interval
+\emph{The degeneracy.} Put $g_0=\min(g_1,g_2,g_3)$ and fix $0<g<g_0$. Since $t=3$ and $1.15<5/4=(t+2)/(t+1)$, the interval
 $[1,1.15]$ lies in the window, and $D$ is continuous on it by Lemma~\ref{lem:switch-bridge}. By the intermediate value
 theorem the closed set $\{s\in[1,1.15]:D(s)\le0\}$ is non-empty and does not contain $1.15$; its largest element $s^*$
 satisfies $D(s^*)=0$, $s^*\in(1,1.15)$, and $D>0$ on $(s^*,1.15]$. The equality with $E_{0,-2}$ is
 Lemma~\ref{lem:sym}. The two levels belong to the reducing subspaces $\mathcal H_0$ and $\mathcal H_{\pm2}$, which $H$
-does not couple, so their coincidence at $s^*$ is an exact degeneracy rather than an avoided crossing.
+does not couple, so their coincidence at $s^*$ is an exact inter-sector degeneracy. The choice of $s^*$ as the last
+zero gives $D>0$ to its right only; the argument gives no information on the left of $s^*$ beyond $D(1)<0$.
 \end{proof}
 
 \begin{remark}[Why only the endpoints are used]\label{rem:switch-endpoints}
 At small $g$ the second charge-$0$ level changes identity just above $s=1$: at $s=1$ it is the ground level of the
 $\qmc$ well, which sits $\wC$ above the origin's, and for $s=1+\varepsilon$ the background well deepens by
 $(t+2)\varepsilon/(2g^2t)+O(\varepsilon^2/g^2)$ (Proposition~\ref{prop:mcline}(iv)) while the origin well stays at
-$V=0$. The two wells' ground levels therefore meet, at leading harmonic order, near $\varepsilon\approx0.95\,g^2$ at $t=3$,
-where the charge-$0$ sector has an avoided crossing. The proof above never follows a level through $s$; it uses
-eigenvalues at the two endpoints at fixed $g$ and continuity of ordered eigenvalues, which holds through avoided
-crossings.
+$V=0$. The two wells' local ground energies therefore meet, at leading order, near $\varepsilon\approx0.95\,g^2$ at
+$t=3$. That is a leading-order meeting of two local well energies; I do not establish an avoided crossing of the exact
+charge-$0$ levels there. The proof above never follows a level through $s$; it uses eigenvalues at the two endpoints
+at fixed $g$ and continuity of ordered eigenvalues, which holds whatever the levels do in between.
 \end{remark}
 
 \begin{remark}[Where the switch sits, and what is not claimed]\label{rem:switch-notclaimed}
 \begin{enumerate}
-\item \emph{Location.} If (S) and the analogue of (M) held uniformly on compact $s$-intervals in $(1,1.25)$ away from
-$s=1$, every switch at small $g$ would lie near the harmonic root $s_0^*(3)=1.14357$, where the frequency crossing is
-transversal (Theorem~\ref{thm:switch0}(c)). I have not proved that uniform version, and I do not claim uniqueness of
-$s^*$ (Section~\ref{sec:open}).
-\item \emph{The registered couplings.} The switch values $s^*=1.1674$, $1.1809$, $1.1931$ that my numerical work
-records at $g^2=0.03$, $0.05$, $0.07$~\cite{davisreport} rise from $s_0^*$ as the coupling grows. They are numerical
-observations at finite coupling and are not covered by Theorem~\ref{thm:switch-small}.
+\item \emph{Location.} Suppose (S) and the analogue of (M) held uniformly on a compact $s$-interval $J\subset(1,1.25)$
+away from $s=1$. Then at small $g$ every zero of $D$ in $J$ would lie near the harmonic root $s_0^*(3)=1.14357$, where
+the frequency crossing is transversal (Theorem~\ref{thm:switch0}(c)). This rules out stray zeros only on such
+intervals: it does not rule out zeros of $D$ that approach $s=1$ as $g\to0$, where the charge-$0$ identity change of
+Remark~\ref{rem:switch-endpoints} sits (nor, for a statement on the full source window, zeros approaching its other
+end). I have not proved that uniform version, (M) is proved only at $s=23/20$, and I do not claim uniqueness of $s^*$
+(Section~\ref{sec:open}).
+\item \emph{The registered couplings.} The values $1.1674$, $1.1809$, $1.1931$ at $g^2=0.03$, $0.05$, $0.07$ are
+registered perturbative predictions, from an order-$g^2$ formula~\cite{davisreport}, that rise from $s_0^*$ as the
+coupling grows. They are not observed or certified crossings and are not covered by Theorem~\ref{thm:switch-small}. A
+separate smoke calculation at $g^2=0.05$ gave an interpolated readout near $1.17724$, with competitor weights below the
+declared identification threshold and no convergence check; it neither supplies nor confirms $1.1809$. By contrast the
+harmonic crossing $s_0^*(3)=1.14357\ldots$ is exact in the harmonic approximation.
 \item \emph{H8 at the registered couplings.} Part~(i) holds only below an unquantified $g_1$. At the registered
 couplings Section~\ref{sec:fences} removes every charge $|m|\ge7$ with a certified bound; charges $1\le|m|\le6$ remain
 open.
 \item \emph{The origin well.} Near $q=0$ the charge-$0$ and charge-$\pm2$ two-quantum levels tie at $2/\sqrt t$; the
-charge-$\pm2$ level is unshifted to all orders and the charge-$0$ level moves down at order $g^2$
-(Theorem~\ref{thm:origin-split}). Both therefore stay consistent with part~(i) through order $g^2$.
+charge-$\pm2$ quasimode centre is unshifted to all algebraic orders (quasimode error $e^{-c/g^2}$) and the charge-$0$
+quasimode centre moves down at order $g^2$ (Theorem~\ref{thm:origin-split}). Both therefore stay consistent with part~(i) through order $g^2$.
 \item \emph{The physical theory.} All of this is the reduced model with sources that have no gauge-invariant lift
 (Remark~\ref{rem:sources}). In the physical theory $\qmc$ and $0$ are one gauge orbit, the two charge channels tie at
 harmonic order, and their order needs the full $O(g^2)$ dressing, including H2b.

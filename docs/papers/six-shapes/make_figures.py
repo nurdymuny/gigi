@@ -144,13 +144,14 @@ def fig_landscape():
     a2.set_ylabel(r"Chern–Simons number")
     a2.set_xlabel(r"$\lambda$  (field $= \lambda\, q_{\rm MC}$)")
     for ax in (a1, a2):
-        for x, lab in ((0, "winding 0"), (0.5, "sphaleron"), (1, "winding 1")):
+        for x, lab in ((0, "winding 0"), (0.5, "barrier max. on the line"), (1, "winding 1")):
             ax.axvline(x, color=RULE, lw=0.8, zorder=0)
         ax.axvline(1.15, color=MUTED, lw=0.9, ls=":", zorder=0)
     a1.text(-0.02, 0.17, "winding 0", fontsize=7.5, color=MUTED, va="top", ha="right")
-    a1.text(0.48, 0.17, "sphaleron", fontsize=7.5, color=MUTED, va="top", ha="right")
+    a1.text(0.48, 0.17, "barrier max.\non the line", fontsize=7.5, color=MUTED, va="top", ha="right")
     a1.text(0.98, 0.17, "winding 1", fontsize=7.5, color=MUTED, va="top", ha="right")
-    a1.text(1.17, 0.11, "background\n$\\lambda=s=1.15$", fontsize=7, color=MUTED, va="top")
+    a1.text(1.13, 0.135, "sourced background's\nlocation $s=1.15$\n(not stationary here)", fontsize=6.8, color=MUTED,
+            va="top", ha="right", bbox=dict(fc="white", ec="none", pad=0.6))
     a1.set_ylim(-0.01, 0.18)
     plt.setp(a1.get_xticklabels(), visible=False)
     a1.set_title("(a), (b)  along the straight Maurer–Cartan line", loc="left", color=INK)
@@ -215,7 +216,7 @@ def fig_switch():
     for g2, sv in (("0.03", 1.1674), ("0.05", 1.1809), ("0.07", 1.1931)):
         ax.plot([sv], [0.765], marker="|", color=INK, ms=8, mew=1.0)
         ax.text(sv, 0.745, g2, fontsize=6.5, color=MUTED, ha="center", va="top")
-    ax.text(1.162, 0.765, "registered $s^*$ at $g^2=$  ", fontsize=6.8, color=MUTED, va="center", ha="right")
+    ax.text(1.162, 0.765, "registered perturbative predictions at $g^2=$  ", fontsize=6.8, color=MUTED, va="center", ha="right")
     ax.text(1.003, 0.98, "competitor lowest", fontsize=7.5, color=MUTED, style="italic")
     ax.text(1.205, 1.17, "Helike lowest", fontsize=7.5, color=MUTED, style="italic")
     ax.set_xlabel("source strength $s$  ($s=1$: no sources)")
@@ -231,8 +232,8 @@ def fig_origin():
     ax.plot(g2, np.full_like(g2, W_H), color=HEL, lw=1.8, ls=(0, (5, 2)))
     ax.plot(g2, W_H - (16 / 3) * g2, color=COMP, lw=1.8)
     ax.axhline(W_C, color=MUTED, lw=0.9, ls=":")
-    ax.text(0.0298, W_H + 0.006, "Helike's pair: unshifted to every order", color=INK, fontsize=8, ha="right", va="bottom")
-    ax.text(0.0015, 1.02, "origin breathing level:\nslope $-2\\kappa_{\\rm ad}(1+1/t)=-16/3$",
+    ax.text(0.0298, W_H + 0.006, "Helike's pair: quasimode centre unchanged to all algebraic orders", color=INK, fontsize=8, ha="right", va="bottom")
+    ax.text(0.0015, 1.02, "origin breathing quasimode centre:\nslope $-2\\kappa_{\\rm ad}(1+1/t)=-16/3$",
             color=INK, fontsize=8, va="top")
     ax.text(0.0298, W_C + 0.006, "the other well's ground state ($\\omega_C$, harmonic)", color=MUTED, fontsize=7.5,
             ha="right", va="bottom")
@@ -250,13 +251,13 @@ def fig_fences():
     sigma = 3 * S / 2
     floor = lambda m: sigma + m ** 2 / (4 * T * sigma)
     thresh = 274 / (30 * math.sqrt(3))
-    ceiling = 5.12221                                    # largest certified upper end over the five couplings
+    ceiling = 5.12221                                    # largest certified upper end mu* over the five couplings (exact 512221/10^5, strict)
     m = np.arange(0, 10)
     fig, ax = plt.subplots(figsize=(5.4, 3.2))
     ax.axhline(thresh, color=MUTED, lw=0.9, ls="--")
     ax.text(0.1, thresh + 0.012, r"$274/(30\sqrt{3})=5.2731$, the floor at $|m|=7$", fontsize=7.5, color=MUTED, va="bottom")
     ax.axhline(ceiling, color=COMP, lw=1.7)
-    ax.text(0.1, ceiling - 0.015, "certified ceiling on the competitor's level: $\\leq 5.1222$", fontsize=8, color=INK, va="top")
+    ax.text(0.1, ceiling - 0.015, "certified ceiling: $E_{1,0}<5.12221$\n(the second charge-0 eigenvalue)", fontsize=8, color=INK, va="top")
     mm = np.linspace(0, 9.4, 300)
     ax.plot(mm, floor(mm), color=INK, lw=1.0)
     open_m = m[(m >= 1) & (m <= 6)]; excl = m[m >= 7]

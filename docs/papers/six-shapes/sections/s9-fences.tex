@@ -3,15 +3,17 @@
 
 Every charge-$m$ level of the unsourced reduced operator lies at least $\sigma+m^2/(4t\sigma)$ above zero, with
 $\sigma=nS/2$, for $|m|\le2\sqrt t\,\sigma$ (and at least $|m|/\sqrt t$ beyond), for every $t$, $g$ and $\g$; and at $t=3$ and the five registered couplings a certified computation puts
-the second charge-$0$ level below $274/(30\sqrt3)$, so that no charge $|m|\ge7$ can carry the lowest excitation there.
+the second charge-$0$ eigenvalue below $5.12221$, hence below $274/(30\sqrt3)$, so that no charge $|m|\ge7$ can carry the
+lowest excitation there.
 
 \begin{plain}
 A state with circle charge $m$ must turn about the long axis, and turning costs energy. The cost is controlled by how
 far the field can move around the circle without the move being a mere colour rotation, and one exact identity bounds
 that distance by the slope of the superpotential. Combined with the zero-point energy, this gives a floor in every
 charge that grows like $m^2$. From the other side, a trial state built by averaging a Gaussian over colour gives a
-ceiling on the competitor's level; a computer with rigorous rounding checks it at five couplings. Where floor and
-ceiling cross, every charge from $7$ upward is fenced out.
+ceiling on the second-lowest charge-$0$ level, the level that the harmonic picture attaches to the competitor's well; a computer with rigorous
+rounding checks it at five couplings. The ceiling is on the level, not on which shape the level belongs to. Where floor
+and ceiling cross, every charge from $7$ upward is fenced out.
 \end{plain}
 
 Figure~\ref{fig:fences} shows both fences.
@@ -19,7 +21,7 @@ Figure~\ref{fig:fences} shows both fences.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig5-fences.pdf}
-\caption{The fences at $t=3$, $s=1$, at each registered coupling (reduced model). The charge barrier $\sigma+m^2/(4t\sigma)$ is a lower bound on the lowest level of charge $m$. The certified ceiling ($\le5.1222$, Theorem~\ref{thm:fences-ceiling}, Appendix~\ref{app:certification}) is an upper bound on the competitor's level $E_{1,0}$. At $|m|=7$ the barrier equals $274/(30\sqrt3)$ exactly, above the ceiling, so every $|m|\ge7$ is excluded. For $|m|=1,\dots,6$ the barrier lies below the ceiling, so these charges need certified floors (Step~4).}
+\caption{The fences at $t=3$, $s=1$, at each registered coupling (reduced model). The charge barrier $\sigma+m^2/(4t\sigma)$ is a lower bound on the lowest level of charge $m$. The certified ceiling, $E_{1,0}<5.12221$ (Theorem~\ref{thm:fences-ceiling}, Appendix~\ref{app:certification}), is a strict upper bound on the second charge-$0$ eigenvalue $E_{1,0}$, common to the five couplings; it is a bound on an eigenvalue and says nothing about the overlap of its eigenfunction with the competitor. At $|m|=7$ the barrier equals $274/(30\sqrt3)$ exactly, above the ceiling, so every $|m|\ge7$ is excluded. For $|m|=1,\dots,6$ the barrier lies below the ceiling, so these charges need certified floors (Step~4).}
 \label{fig:fences}
 \end{figure}
 
@@ -87,13 +89,15 @@ The identity is a completion of squares: rotating colour about $X_1$ by $g\sqrt 
 contribution to rows $2$ and $3$ exactly, and only the row-$1$ residual is discarded.
 
 \begin{corollary}[The pointwise ruler is sharp]\label{cor:fences-ruler}
-For every $m$ and $g$, $\inf_q\bigl[V(q)+m^2/(2|\mathbf X_{\rm hor}(q)|^2)\bigr]=|m|/\sqrt t$, attained on the equality
-ray at $\rho^2=|m|\sqrt t$.
+For every integer $m\ne0$ and every real $g$, with the convention that the cost $m^2/(2|\mathbf X_{\rm hor}(q)|^2)$ is
+$+\infty$ where $\mathbf X_{\rm hor}(q)=0$, $\inf_q\bigl[V(q)+m^2/(2|\mathbf X_{\rm hor}(q)|^2)\bigr]=|m|/\sqrt t$,
+attained on the equality ray at $\rho^2=|m|\sqrt t$.
 \end{corollary}
 \noindent\emph{Standing:} proved here.
 
 \begin{proof}
-By Theorem~\ref{thm:fences-barrier}, $V+m^2/(2|\mathbf X_{\rm hor}|^2)\ge|\mathbf X_{\rm hor}|^2/(2t)
+Where $\mathbf X_{\rm hor}=0$ the bracket is $+\infty$ by the convention, so only points with $\mathbf X_{\rm hor}\ne0$
+matter. There, by Theorem~\ref{thm:fences-barrier}, $V+m^2/(2|\mathbf X_{\rm hor}|^2)\ge|\mathbf X_{\rm hor}|^2/(2t)
 +m^2/(2|\mathbf X_{\rm hor}|^2)\ge|m|/\sqrt t$ by the inequality of arithmetic and geometric means, with equality on the
 ray of Theorem~\ref{thm:fences-barrier} when $|\mathbf X_{\rm hor}|^2=\rho^2=|m|\sqrt t$.
 \end{proof}
@@ -107,7 +111,8 @@ For every compact simple $\g$, every $t>0$, every $g>0$ and every $m\ne0$,
 E_{0,m}\ \ge\ F_m:=\begin{cases}\sigma+\dfrac{m^2}{4t\sigma}, & |m|\le2\sqrt t\,\sigma,\\[2ex]
 \dfrac{|m|}{\sqrt t}, & |m|\ge2\sqrt t\,\sigma,\end{cases}\qquad \sigma=\frac{nS}2 .
 \]
-For $\g=\su(2)$ and $t=3$, $\sigma=5\sqrt3/2$ and $F_m=(225+m^2)/(30\sqrt3)$ for $|m|\le15$.
+For $\g=\su(2)$ and $t=3$, $\sigma=5\sqrt3/2$, $2\sqrt t\,\sigma=15$, and $F_m=(225+m^2)/(30\sqrt3)$ for $|m|\le15$
+only; for $|m|\ge15$ the linear branch $F_m=|m|/\sqrt3$ applies.
 \end{theorem}
 \noindent\emph{Standing:} proved here. The two branches agree at $|m|=2\sqrt t\,\sigma$, and $F_m$ is increasing in $|m|$.
 
@@ -154,10 +159,13 @@ small-charge range, so the floor is consistent there but not sharp for small $|m
 pointwise ruler of Corollary~\ref{cor:fences-ruler}; inequality (B) carries the zero-point energy $\sigma$, and it needs
 $W$ itself, not only $V$, to be invariant along $\mathbf X-\Gamma_{Y_*}$, which is the structure behind Witten's
 deformation~\cite{witten1982}. Theorem~\ref{thm:fences-floor} computes no eigenvalue; it removes a charge from the
-competition only when compared with a certified upper bound on the competing level, which is the next subsection.
+competition only when compared with a certified upper bound on the second charge-$0$ eigenvalue, which is the next
+subsection.
 I checked the identity of Lemma~\ref{lem:fences-identity} in exact symbolic algebra for $\su(2)$ (nine coordinates) and
 $\su(3)$ (twenty-four), and the arithmetic of the floor in a proof assistant; the written proofs above are the
-mathematics, and those checks are receipts (\url{scripts/check_h8_charge_tail.py}).
+mathematics, and those checks are receipts
+(\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/scripts/check_h8_charge_tail.py}{\nolinkurl{scripts/check_h8_charge_tail.py}} at revision
+\texttt{5e47b7d}~\cite{davisreport}).
 \end{remark}
 
 \subsection{A min--max lemma with a colour-averaged Gaussian}\label{subsec:fences-lemma}
@@ -307,35 +315,42 @@ Let $t=3$, $s=1$, $\g=\su(2)$ and $\alpha=1$. At each $g^2\in\{0.002,\allowbreak
 Lemma~\ref{lem:fences-minmax}(5) hold with $U=274/(30\sqrt3)=5.273132\ldots$, and also with $U=\mu^*$ from
 Table~\ref{tab:fences-ceiling}. Hence
 \[
-E_{1,0}(g)<\mu^*(g)<\frac{274}{30\sqrt3}\qquad\text{at each of the five couplings.}
+E_{1,0}(g)<\mu^*(g)\le\frac{512221}{10^5}=5.12221<\frac{274}{30\sqrt3}\qquad\text{at each of the five couplings.}
 \]
 \end{theorem}
 \noindent\emph{Standing:} computer-assisted. It rests on Lemma~\ref{lem:fences-minmax} (proved here, from
 Theorem~\ref{thm:A} and Lemma~\ref{lem:sym}), on the soundness of the Arb ball arithmetic~\cite{johansson} as exposed by
-python-flint~0.9.0, and on the correctness of the certification script, which has been read line by line, re-run and
-tested by an independent audit (Appendix~\ref{app:certification}). Nothing is claimed between the five couplings, for
-$\alpha\ne1$, or as a lower bound on $E_{1,0}$.
+python-flint~0.9.0, and on the correctness of the certification script, whose exact source, command and receipt are
+pinned in Appendix~\ref{app:certification}. The proof is the ball enclosure together with the pencil inequalities; the
+code reading, re-run, separately written floating-point implementation and mutation tests recorded there are checks of
+the code, not part of the proof. $E_{1,0}$ is the second eigenvalue of $H$ on $\mathcal H_0$ (indices from $0$): the
+theorem bounds that eigenvalue and says nothing about the overlap of its eigenfunction with the competitor at these
+couplings. Nothing is claimed between the five couplings, for $\alpha\ne1$, or as a lower bound on $E_{1,0}$.
 
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-$g^2$ & $\det(\mathbf K-U\mathbf M)$, lower end & certified $\mu_2\in$ & $\mu^*$ & $U-\mu^*$\\
+$g^2$ & $\det(\mathbf K-U\mathbf M)>$ & certified $\mu_2\in$ & $\mu^*$ & $U-\mu^*>$\\
 \midrule
-$0.002$ & $0.068152$ & $[5.122071,\ 5.12221]$ & $5.12221$ & $0.15092$\\
+$0.002$ & $0.068151$ & $[5.122071,\ 5.12221]$ & $5.12221$ & $0.15092$\\
 $0.004$ & $0.19174$ & $[5.121802,\ 5.12196]$ & $5.12196$ & $0.15117$\\
 $0.03$ & $3.6683$ & $[5.117808,\ 5.11796]$ & $5.11796$ & $0.15517$\\
-$0.05$ & $7.4502$ & $[5.113689,\ 5.11395]$ & $5.11395$ & $0.15918$\\
+$0.05$ & $7.4501$ & $[5.113689,\ 5.11395]$ & $5.11395$ & $0.15918$\\
 $0.07$ & $11.294$ & $[5.108386,\ 5.11399]$ & $5.11399$ & $0.15914$\\
 \bottomrule
 \end{tabular}
-\caption{The certified pencil at $t=3$, $s=1$, $\alpha=1$, $U=274/(30\sqrt3)$. The second column is the certified lower
-end of $\det(\mathbf K-U\mathbf M)$; in every row also $\det\mathbf M>0$ and $(\mathbf K-U\mathbf M)_{11}<0$ hold as strict
-ball inequalities. The upper end $\mu^*$ is the smallest $k/10^5$ at which the same test passes with $U$ replaced by
-$k/10^5$; the lower end of the interval for $\mu_2$ is the Rayleigh quotient $\mathbf K_{22}/\mathbf M_{22}$ of
-$\psi_1$, a lower bound for $\mu_2$ only, not for $E_{1,0}$. At $g^2=0.07$ the refinement stopped at its time cap; that
-widens the enclosure but does not affect its validity. Receipt:
-\url{research/h8-step3-certified-20261128/receipt.json}.}
+\caption{The certified pencil at $t=3$, $s=1$, $\alpha=1$, $U=274/(30\sqrt3)$. Every displayed bound is rounded
+outward from the exact ball in the receipt: lower bounds are rounded down and upper bounds up, and $\mu^*$ is an exact
+grid value $k/10^5$. The second column is a lower bound for the certified lower end of $\det(\mathbf K-U\mathbf M)$; in
+every row also $\det\mathbf M>0$ and $(\mathbf K-U\mathbf M)_{11}<0$ hold as strict ball inequalities. The upper end
+$\mu^*=k/10^5$ is the grid value found by bisection on $k$, at which the same test, with $U$ replaced by $k/10^5$, is then
+run again and passes. Without a monotonicity argument for the implemented interval predicate it need not be the
+smallest grid value that would pass, and nothing here uses minimality. The lower end of the interval for $\mu_2$ is the
+Rayleigh quotient $\mathbf K_{22}/\mathbf M_{22}$ of $\psi_1$, a lower bound for $\mu_2$ only, not for $E_{1,0}$. At
+$g^2=0.07$ the refinement stopped at its time cap; that widens the enclosure but does not affect its validity. Receipt:
+\href{https://github.com/nurdymuny/gigi/blob/5e47b7d/research/h8-step3-certified-20261128/receipt.json}{\nolinkurl{receipt.json}} at revision \texttt{5e47b7d}
+(Appendix~\ref{app:certification}).}
 \label{tab:fences-ceiling}
 \end{table}
 
@@ -343,7 +358,9 @@ widens the enclosure but does not affect its validity. Receipt:
 The script of Appendix~\ref{app:certification} computes ball enclosures of the six entries of $\mathbf M$ and $\mathbf K$
 and of the combination $\mathbf K_{22}-U\mathbf M_{22}$ directly, and verifies $\mathbf M_{11}>0$, $\det\mathbf M>0$,
 $(\mathbf K-U\mathbf M)_{11}<0$ and $\det(\mathbf K-U\mathbf M)>0$ as strict inequalities between balls, for $U$ and
-for $\mu^*$. Lemma~\ref{lem:fences-minmax}(5) then gives $E_{1,0}<\mu^*$, and $\mu^*<U$ is read off.
+for $\mu^*$. Lemma~\ref{lem:fences-minmax}(5) then gives $E_{1,0}<\mu^*$. The five values of $\mu^*$ are the exact
+rationals $k/10^5$ of Table~\ref{tab:fences-ceiling}, the largest being $512221/10^5$, and $512221/10^5<U$ because
+$(274\cdot10^5)^2=7.5076\times10^{14}>3\,(30\cdot512221)^2=7.0840\times10^{14}$.
 \end{proof}
 
 \begin{corollary}[Every charge $|m|\ge7$ is fenced out]\label{cor:fences-seven}
@@ -359,14 +376,16 @@ it uses is proved here.
 \begin{proof}
 By Theorem~\ref{thm:fences-floor} and the monotonicity of $F_m$, for $|m|\ge7$,
 $E_{0,m}\ge F_m\ge F_7=(225+49)/(30\sqrt3)=274/(30\sqrt3)$, and by Theorem~\ref{thm:fences-ceiling},
-$E_{1,0}<274/(30\sqrt3)$.
+$E_{1,0}<274/(30\sqrt3)$. The quadratic formula for $F_m$ is used only for $7\le|m|\le15$; for $|m|\ge15$ the bound is
+the linear branch $F_m=|m|/\sqrt3\ge15/\sqrt3=F_{15}$, so the exclusion extends to every larger charge.
 \end{proof}
 
 \begin{remark}[What the fences leave open]\label{rem:fences-open}
 \begin{enumerate}
 \item \emph{Charges $1$ to $6$.} H8 at the registered couplings, $E_{1,0}<\inf_{m\ne0}E_{0,m}$, also needs certified
-floors $E_{0,m}>\mu^*$ for $1\le|m|\le6$. The floor $F_m$ exceeds $\mu^*$ only from $|m|=7$, and the tight case is
-$|m|=2$, whose harmonic level $3S/2+2/\sqrt3=5.4848$ leaves about $0.36$ above $\mu^*$ (Section~\ref{sec:open}).
+floors $E_{0,m}>\mu^*$ for $1\le|m|\le6$. The floor $F_m$ exceeds $\mu^*$ only from $|m|=7$. The charge with the
+smallest \emph{harmonic} margin is $|m|=2$, whose harmonic level $3S/2+2/\sqrt3=5.4848$ lies about $0.36$ above $\mu^*$
+(Section~\ref{sec:open}); this is a statement about harmonic levels, not a proven ordering of the finite-coupling margins.
 Recording $\mu^*$ rather than only the test at $U$ is what leaves that room.
 \item \emph{The registered couplings only.} The certificate is per coupling and says nothing uniform in $g$; the small-coupling
 statement of Theorem~\ref{thm:switch-small}(i) has no explicit $g_1$, and the two results do not meet.

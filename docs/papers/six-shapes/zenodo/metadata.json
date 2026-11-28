@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "The Six Shapes of the Small Room: The Chern–Simons Superpotential, Helike, and the Breathing Competitor",
+    "creators": [
+      {"name": "Davis, Bee Rosa", "affiliation": "Davis Geometric", "orcid": "0009-0009-8034-4308"}
+    ],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": [
+      "Yang–Mills matrix quantum mechanics", "Berger sphere", "Chern–Simons functional", "superpotential",
+      "Witten factorization", "Morse–Bott", "normal modes", "Bogomolny bound", "quasimodes",
+      "computer-assisted proof", "interval arithmetic", "min–max", "Helike", "glueball ordering"
+    ],
+    "subjects": [],
+    "notes": "MSC 2020: 81T13, 81Q10, 35P15, 58E05, 65G30. All results concern the undressed reduced model of homogeneous fields on the Berger sphere; the physical comparison is stated as open. This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {"identifier": "10.5281/zenodo.24472820", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "10.5281/zenodo.24386613", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "LOWEST_NOTE_DOI", "relation": "isPartOf", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/six-shapes-v1", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+    ],
+    "custom": {
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/six-shapes-v1",
+      "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}, {"id": "lean", "title": {"en": "Lean"}}]
+    }
+  }
+}

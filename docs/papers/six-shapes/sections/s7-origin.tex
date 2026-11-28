@@ -1,16 +1,19 @@
 \section{Rigid twist and soft breath: the origin splitting}
 \label{sec:origin}
 
-At the origin of the reduced model, for $t>1$, the two-quantum charge-$\pm2$ pair (Helike's channel) stays at
-$2/\sqrt t$ to all orders in $g$, while the charge-$0$ level that shares its harmonic energy moves down by $2\kad(1+1/t)\,g^2+O(g^3)$; both
-statements are about quasimodes (spectrum near these values), not about counted eigenvalues.
+At the origin of the reduced model, for $t>1$, the two-quantum charge-$\pm2$ pair (Helike's channel) has a quasimode
+centred at $2/\sqrt t$ with error $e^{-c/g^2}$, so its centre is unchanged to all algebraic orders in $g$, while the
+charge-$0$ quasimode that shares its harmonic energy has centre moved down by $2\kad(1+1/t)\,g^2$ with an $O(g^3)$
+residual; both statements place spectrum near these values, and neither is an exactly flat eigenvalue or a count of
+eigenvalues.
 
 \begin{plain}
 At zero coupling three colour-singlet states at the origin share one energy: a breathing state of charge $0$ and a
 twisting pair of charge $\pm2$. Switching on the coupling breaks the tie in one direction only. After conjugating by
 the ground state, the coupling enters through a single first-order operator, and that operator annihilates the
-twisting pair exactly, so the twist does not move at any order. The breathing state does move, downward, by an amount
-set by the adjoint Casimir.
+twisting pair exactly, so the centre of the twist's approximate state does not move at any order in the coupling;
+what is left is an exponentially small error from cutting the state off far away. The breathing state does move,
+downward, by an amount set by the adjoint Casimir.
 \end{plain}
 
 Figure~\ref{fig:origin} plots the two levels against the coupling.
@@ -18,7 +21,7 @@ Figure~\ref{fig:origin} plots the two levels against the coupling.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig4-origin.pdf}
-\caption{The origin splitting at $t=3$, $s=1$, for $SU(2)$ (reduced model). Helike's charge-$\pm2$ pair stays at $2/\sqrt t$ to every order in $g$. The origin's charge-0 breathing level moves with slope $-2\kappa_{\rm ad}(1+1/t)=-16/3$; only the first-order term is drawn, so the line is not a prediction at larger $g^2$. Dotted: the other well's ground state at its harmonic offset $\wC$.}
+\caption{The origin splitting at $t=3$, $s=1$, for $SU(2)$ (reduced model). The charge-$\pm2$ quasimode centre of Helike's pair stays at $2/\sqrt t$ to all algebraic orders in $g$ (the quasimode error is $e^{-c/g^2}$; the drawn line is not an exactly flat eigenvalue). The origin's charge-0 breathing quasimode centre moves with slope $-2\kappa_{\rm ad}(1+1/t)=-16/3$; only the first-order term is drawn, the residual is $O(g^3)$, and the line is not a prediction at larger $g^2$. Dotted: the other well's ground state at its harmonic offset $\wC$.}
 \label{fig:origin}
 \end{figure}
 
@@ -170,8 +173,10 @@ $0<g<\min(g_1,\kad(1+1/t)/K)$ every spectral point found in~(2) lies strictly be
 in~(1).
 \end{theorem}
 
-\noindent\emph{Standing:} proved here. The theorem places spectrum near these values; it does not count levels or
-assign them to a well (Remark~\ref{rem:origin-counting}).
+\noindent\emph{Standing:} proved here, as a quasimode statement. In charge $\pm2$ the quasimode is exponentially
+accurate, so the centre $nS/2+2/\sqrt t$ is unchanged to all algebraic orders in $g$; this is not an eigenvalue that is
+exactly independent of $g$. In charge $0$ the residual is of order $g^3$ about the stated centre. The theorem places
+spectrum near these values; it does not count levels or assign them to a well (Remark~\ref{rem:origin-counting}).
 
 \begin{proof}
 Let $\chi\in C_c^\infty(\g^3)$ be radial, $\chi=1$ on $\|q\|\le\delta/(2g)$, $\chi=0$ outside $\|q\|\le\delta/g$, with
@@ -209,12 +214,22 @@ $Kg^3+e^{-c/g^2}<2\kad(1+1/t)g^2$, which holds for $Kg<\kad(1+1/t)$ and $g$ smal
 
 \begin{remark}[Counting and assignment; cited boundary]\label{rem:origin-counting}
 Theorem~\ref{thm:origin-split} does not show that these are the only levels near $nS/2+2u$ in each sector, nor that
-they belong to the well at $0$ rather than to the $\qmc$ well. That needs the harmonic-approximation localization:
-Simon's theorem \cite{simon1983} for the non-degenerate point well at $0$, and the multiple-well analysis of
-Helffer--Sj\"ostrand \cite{helffersjostrand1987} for its interaction with the $\qmc$ orbit, which is a group orbit
-rather than a point. In the form needed here it is Hypothesis~\ref{hyp:S} (applied in each charge sector). I do
-not prove it here. With it, the levels of Theorem~\ref{thm:origin-split} are the lowest two-quantum singlet levels of the
-$q=0$ well, and in that well the charge-$0$ level lies below the charge-$\pm2$ pair for small $g$.
+the eigenfunctions near these values are concentrated at $0$ rather than on the $\qmc$ orbit. What ties the spectral
+points to the origin is the localized trial states $\psi_0,\psi_{\pm2}$ themselves. Hypothesis~\ref{hyp:S} (applied
+in each charge sector) is a statement about convergence and counting of eigenvalues; I do not prove it, and on its own
+it does not assign a spectral point to an individual well when the union of harmonic levels has a cluster at or near
+$2u$. An assignment needs in addition an isolation argument, which runs as follows. Suppose that in charge $m\in\{0,\pm2\}$
+the value $\lambda=nS/2+2u$ is a simple element of the union of harmonic levels in (S), at index $k$, at distance
+$\gamma>0$ from the other elements. Then (S) gives, for small $g$, exactly one eigenvalue $E_{k,m}$ within $\gamma/2$ of
+$\lambda$, and the quasimode of Theorem~\ref{thm:origin-split} forces the spectral point found there to be $E_{k,m}$.
+If $P$ is its eigenprojection, the spectral theorem gives $\|(1-P)\psi\|\le(2\varepsilon/\gamma)\|\psi\|$ for the
+corresponding trial state, so the eigenfunction is close to the state localized at $0$. At $t=3$ for $\su(2)$ the
+simplicity holds: in charge $\pm2$ the next harmonic levels are at least $nS/2+4u$ at the origin and at least
+$nS/2+\wC+2/\sqrt3$ on the $\qmc$ orbit (proof of Theorem~\ref{thm:switch-small}(i)); in charge $0$ the neighbours
+are $nS/2+\wC$ and $nS/2+2\wC$, from the $\qmc$ orbit, with $\wC<2u<2\wC$ (numbers in Remark~\ref{rem:switch-values}),
+the origin's other charge-$0$ singlet levels being $nS/2$ and at least $nS/2+4u$. With (S), and through this isolation,
+the levels of Theorem~\ref{thm:origin-split} at $t=3$ are $E_{2,0}$ and $E_{0,\pm2}$, and $E_{2,0}<E_{0,\pm2}$ for
+small $g$.
 \end{remark}
 
 \begin{remark}[Scope]\label{rem:origin-scope}
@@ -231,8 +246,12 @@ ordinary second-order Rayleigh--Schr\"odinger perturbation theory in the Fock ba
 origin, for $\g=\su(2)$ with the cross product. There $V=\frac12\|\omega q\|^2-gS\det q+\frac{g^2}2\|\cof q\|^2$ (using
 $\sum_k\omega_k\,q_k\cdot\cof_kq=S\det q$), and the second-order shift of a state $\phi$ at harmonic energy $E_\phi$ is
 $g^2\bigl[\frac12\langle\phi,\|\cof q\|^2\phi\rangle-S^2\langle\phi,\det q\,(H_0-E_\phi)^{-1}\det q\,\phi\rangle\bigr]$, the
-resolvent taken off the degenerate level; intermediate states at $E_\phi$ do not occur because $\det q\,\phi$ is a
-colour singlet. Subtracting the vacuum shift, the script \texttt{scripts/check\_h8\_origin\_fock.py} (receipt
+resolvent taken off the degenerate level. Intermediate states at $E_\phi$ do not occur, for the following reason.
+The cubic $\det q$ is a colour singlet, so it preserves colour, but it is odd under $q\mapsto-q$, so it flips parity:
+$\det q\,\phi$ is an odd colour singlet. For $t>1$ every harmonic state at $E_\phi=2u$ is even (its row degrees satisfy
+$d_1t+d_2+d_3=2$, which forces $(d_1,d_2+d_3)=(0,2)$), except at $t=2$, where the one-quantum states of degree one in
+$X_1$ also sit at $2u=\sqrt t$; these are odd but are not colour singlets (Lemma~\ref{lem:origin-nondeg}). So
+$\det q\,\phi$ has no component at $E_\phi$. Subtracting the vacuum shift, the script \texttt{scripts/check\_h8\_origin\_fock.py} (receipt
 \texttt{research/independent-checks-20261127/h8\_origin\_fock.json}) obtains, in units of $g^2$, a charge-$0$ shift of
 $-16/3$ at $t=3$, $-6$ at $t=2$, $-20/3$ at $t=3/2$ and $-24/5$ at $t=5$, each equal to $-4(1+1/t)$ to floating-point
 accuracy ($<10^{-8}$), and a shift of $0$ (below $10^{-14}$) for both real members of the charge-$\pm2$ pair. This is a
@@ -240,4 +259,5 @@ floating-point check of the coefficient for one algebra at four values of $t$, n
 \end{remark}
 
 \noindent The origin is the well whose charge-$0$ and charge-$\pm2$ levels tie at harmonic order. Section~\ref{sec:switch}
-returns to the winding-one well, where they do not tie, and moves the background with the sources until they cross.
+returns to the winding-one well, where they do not tie, and moves the background with the sources until their order
+reverses.

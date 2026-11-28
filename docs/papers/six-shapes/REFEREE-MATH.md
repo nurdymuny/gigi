@@ -4,7 +4,7 @@
 (H8-s1-carrier, the 27 Nov h8-* proof notes, h7-cubic-quartic, H7-closure/referee, H8-step3-closure/certified/
 audit/referee, the origin Fock check, By Enough) and against CLOSED-SET.md. I re-derived the key steps by hand and
 ran independent checks: sympy for the sourced Hessian, and numpy with finite differences for su(3), sharing no code with
-the repo scripts. Other agents were editing the section files at the same time, so every edit below is a small
+the repo scripts. The section files were still being edited during the pass, so every edit below is a small
 string replacement made on the current text. The paper still compiles cleanly (pdflatex, temp output dir).
 
 **Verdict: sound, with one formula error, one false side claim and several standing/wording overstatements, all

@@ -5,7 +5,9 @@
 cd docs/papers/six-shapes
 pdflatex paper.tex && pdflatex paper.tex      # TeX Live 2025; uses ../dgstyle.tex
 ```
-The draft is 68 pages and builds with no errors, undefined references or overfull lines.
+The draft is 72 pages and builds with no errors, undefined references or overfull lines.
+Appendix C contains the two-endpoint proof of (S) and the signed-charge count. Run
+`python -B scripts/check_h8_orbit_well_count.py -v` from the repository root for the light checks.
 
 ## What to read, and in what order
 1. **Abstract and §1 (Introduction).** The list of main results (T1)–(T8) is the contract of the paper. Each item names
@@ -23,12 +25,12 @@ The draft is 68 pages and builds with no errors, undefined references or overful
   - the cofactor annihilation and the coefficient −2κ_ad(1+1/t) (§7);
   - the switch closed form s₀*(3) ≈ 1.1436 (§8);
   - the charge barrier (§9).
-- **Standings.** No statement may be stronger than its proof. Conditional results must name their hypotheses ((S) in §4
-  and §8; (M) is now proved at the control, Lemma (M) in §8). The register is `docs/research/closed-set-20261127/CLOSED-SET.md`.
+- **Standings.** No statement may be stronger than its proof. Conditional results must name their hypotheses ((S) in §4;
+  it is proved for SU(2), t = 3 at s = 1 and s = 23/20 in Appendix C, and (M) is proved at the control, Proposition (M) in §8). The register is `docs/research/closed-set-20261127/CLOSED-SET.md`.
 - **Scope.** Everything concerns the reduced model. Check that no sentence suggests a statement about the full theory.
 - **Style.** Is it as plain as possible without losing a detail? Mark anything that is dense without need, or plain at
   the cost of precision.
-- **Length.** 68 pages is long. Mark proofs that could move to an appendix or a supplement (candidates: the
+- **Length.** 72 pages is long. Mark proofs that could move to an appendix or a supplement (candidates: the
   classification in §4, the transport in §6, the certification in Appendix A).
 - **Figures.** Five, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
   `python make_figures.py`). Check that each one shows what its caption claims, and no more:
@@ -48,4 +50,4 @@ See `README.md` (section-by-section sources and scripts).
 - H8 at the registered couplings.
 - The physical comparison, which needs the fast-mode kinetic term.
 - Uniqueness of the switch.
-- The semiclassical input (S) for wells that are group orbits.
+- The semiclassical input (S) beyond the fixed SU(2), t = 3 endpoints s = 1 and s = 1.15, or uniformly in s.

@@ -106,16 +106,21 @@ Symbols are collected in Appendix~\ref{app:notation}.
   statements, $t>1$, every $\g$). At $q=0$ the charge-$\pm2$ quasimode centres are unchanged to all algebraic orders in
   $g$: they sit at the two-quantum harmonic value $nS/2+2/\sqrt t$, with exponentially small residual. The charge-$0$
   quasimode centre is $nS/2+2/\sqrt t-2\kad(1+1/t)g^2$, with residual $O(g^3)$, $\kad$ the adjoint Casimir. Each
-  quasimode puts spectrum of its sector within its residual of its centre; neither statement makes a finite-coupling
-  eigenvalue exactly flat, counts the eigenvalues there, or assigns an individual eigenvalue to the origin well.
+  quasimode puts spectrum of its sector within its residual of its centre; by themselves these statements neither make
+  a finite-coupling eigenvalue exactly flat, nor count the eigenvalues there, nor assign an individual eigenvalue to the
+  origin well. General level counting still needs (S). For $SU(2)$ at $t=3$, $s=1$ the count of
+  Appendix~\ref{app:orbit-count} supplies it, and the quasimodes become eigenvalue statements
+  (Corollary~\ref{cor:origin-eigen}, proved here): measured from the vacuum, Helike's level is $2u+O(e^{-c/g^2})$ and the
+  origin's breathing level is $2u-\tfrac{16}{3}g^2+O(g^3)$, with $u=1/\sqrt3$. So for small $g$ the second and the third
+  charge-0 levels both lie below Helike's, and the vacuum energy has no perturbative correction.
 \item[(T6)] \emph{The switch} (Theorems~\ref{thm:switch0} and~\ref{thm:switch-small}, Section~\ref{sec:switch}). Harmonic part,
-  proved here: in the sourced model the competitor and
+  proved here: for $t>1$ in the sourced window the competitor and
   Helike frequencies coincide exactly at $s_0^*(t)=(t+2)(\sqrt{t+8}-\sqrt t)/(4\sqrt t)$, which lies in
-  $(1,(t+2)/(t+1))$ if and only if $t>1$; $s_0^*(3)=(5\sqrt{33}-15)/12\approx1.1436$. Finite-coupling part,
-  conditional on the semiclassical input (S) only: at $t=3$, under (S), for all small $g>0$ the lowest excitation at
-  $s=1$ has charge $0$ (H8 at small coupling); under (S) at $s=1$ and at $s=1.15$ there is in addition some
-  $s^*\in(1,1.15)$ with an exact inter-sector degeneracy $E_{1,0}(s^*)=E_{0,\pm2}(s^*)$ and reversed order of these
-  two levels between the endpoints. The minimum-set input (M) that this uses is proved here at $t=3$, $s=23/20$.
+  $(1,(t+2)/(t+1))$ if and only if $t>1$; $s_0^*(3)=(5\sqrt{33}-15)/12\approx1.1436$. Finite-coupling part: for $SU(2)$
+  at $t=3$, I prove the semiclassical count (S) at $s=1$ and $s=1.15$ (Theorem~\ref{thm:orbit-count}) and the sourced
+  minimum set (M) at $s=1.15$ (Proposition~\ref{prop:source-minimum}). For all sufficiently small $g>0$ the lowest
+  excitation at $s=1$ has charge $0$ (H8 at small coupling), and there is some $s^*\in(1,1.15)$ with an exact
+  inter-sector degeneracy $E_{1,0}(s^*)=E_{0,\pm2}(s^*)$ and reversed order of these two levels between the endpoints.
 \item[(T7)] \emph{The charge barrier} (Theorems~\ref{thm:fences-barrier} and~\ref{thm:fences-floor}, Section~\ref{sec:fences}; proved here, every $t>0$, $g$, $\g$, at every $q$).
   $|\nabla W|^2\ge|X_{\rm hor}|^2/t$, sharply, where $X_{\rm hor}$ is the horizontal part of the circle generator; hence
   the bottom of the spectrum in charge $m$ is at least $\sigma+m^2/(4t\sigma)$ for $|m|\le2\sqrt t\,\sigma$. At $t=3$
@@ -133,11 +138,11 @@ All results concern the reduced model. In full Yang--Mills theory $\qmc$ and $0$
 are two wells; at the physical vacuum the charge-$0$ and charge-$\pm2$ levels tie at harmonic order, and their order
 needs the complete $O(g^2)$ dressing, whose fast-mode kinetic part (H2b in my register) is not computed. So nothing here
 orders the physical carriers. H8 at the registered couplings is not proved: (T8) removes the charges $|m|\ge7$ there,
-and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open. The finite-coupling half of (T6) is
-conditional on (S); it gives an exact inter-sector degeneracy and an order reversal between the endpoints, not
-transversality or a sign change at the degeneracy, and uniqueness of the switch is not claimed. The switch values that
-my numerical work records at the registered couplings are registered perturbative predictions, not results of this
-paper. Nothing here is a claim about the mass gap.
+and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open. The
+small-coupling theorem (T6) gives an exact inter-sector degeneracy and an order reversal between the endpoints, not
+transversality or a sign change at the degeneracy; it gives neither a numerical coupling threshold nor uniqueness of
+the switch. The switch values that my numerical work records at the registered couplings are registered perturbative
+predictions, not results of this paper. Nothing here is a claim about the mass gap.
 Section~\ref{sec:setup} fixes the operator and its symmetries, Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
 (T1)--(T8) in order, and Section~\ref{sec:open} lists what
 remains open.

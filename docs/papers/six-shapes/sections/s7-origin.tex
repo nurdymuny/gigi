@@ -212,24 +212,62 @@ statement follows since the two points differ by $2\kad(1+1/t)g^2$ and the error
 $Kg^3+e^{-c/g^2}<2\kad(1+1/t)g^2$, which holds for $Kg<\kad(1+1/t)$ and $g$ small.
 \end{proof}
 
-\begin{remark}[Counting and assignment; cited boundary]\label{rem:origin-counting}
-Theorem~\ref{thm:origin-split} does not show that these are the only levels near $nS/2+2u$ in each sector, nor that
-the eigenfunctions near these values are concentrated at $0$ rather than on the $\qmc$ orbit. What ties the spectral
-points to the origin is the localized trial states $\psi_0,\psi_{\pm2}$ themselves. Hypothesis~\ref{hyp:S} (applied
-in each charge sector) is a statement about convergence and counting of eigenvalues; I do not prove it, and on its own
-it does not assign a spectral point to an individual well when the union of harmonic levels has a cluster at or near
-$2u$. An assignment needs in addition an isolation argument, which runs as follows. Suppose that in charge $m\in\{0,\pm2\}$
-the value $\lambda=nS/2+2u$ is a simple element of the union of harmonic levels in (S), at index $k$, at distance
-$\gamma>0$ from the other elements. Then (S) gives, for small $g$, exactly one eigenvalue $E_{k,m}$ within $\gamma/2$ of
-$\lambda$, and the quasimode of Theorem~\ref{thm:origin-split} forces the spectral point found there to be $E_{k,m}$.
-If $P$ is its eigenprojection, the spectral theorem gives $\|(1-P)\psi\|\le(2\varepsilon/\gamma)\|\psi\|$ for the
-corresponding trial state, so the eigenfunction is close to the state localized at $0$. At $t=3$ for $\su(2)$ the
-simplicity holds: in charge $\pm2$ the next harmonic levels are at least $nS/2+4u$ at the origin and at least
-$nS/2+\wC+2/\sqrt3$ on the $\qmc$ orbit (proof of Theorem~\ref{thm:switch-small}(i)); in charge $0$ the neighbours
-are $nS/2+\wC$ and $nS/2+2\wC$, from the $\qmc$ orbit, with $\wC<2u<2\wC$ (numbers in Remark~\ref{rem:switch-values}),
-the origin's other charge-$0$ singlet levels being $nS/2$ and at least $nS/2+4u$. With (S), and through this isolation,
-the levels of Theorem~\ref{thm:origin-split} at $t=3$ are $E_{2,0}$ and $E_{0,\pm2}$, and $E_{2,0}<E_{0,\pm2}$ for
-small $g$.
+\begin{remark}[Counting and assignment]\label{rem:origin-counting}
+Theorem~\ref{thm:origin-split} places spectrum near the quasimode energies but does not count it. At
+$SU(2)$, $t=3$, $s=1$, Theorem~\ref{thm:orbit-count} does count it: in a fixed small window around
+$\sigma+2u$ there is one eigenvalue in each of charges $0,+2,-2$, and no other. The origin supplies
+one oscillator state in each of these sectors and the orbit supplies none in the window
+(Table~\ref{tab:orbit-ledger}). The quasimode estimates therefore apply to these unique eigenvalues. In charge $0$
+the window lies between the orbit levels $\sigma+\wC$ and $\sigma+2\wC$, and in charge $\pm2$ it is the lowest level,
+so these eigenvalues are $E_{2,0}$ and $E_{0,\pm2}$, and $E_{2,0}<E_{0,\pm2}$ for small $g$. If $P$ is the
+eigenprojection of such an eigenvalue, $\gamma>0$ its distance from the rest of the spectrum of its sector and
+$\varepsilon$ the quasimode residual, the spectral theorem gives $\|(1-P)\psi\|\le(2\varepsilon/\gamma)\|\psi\|$ for
+the corresponding trial state, so the eigenfunction is close to the state localized at $0$. For other parameters or
+colour algebras, a count using (S) would not by itself distinguish eigenfunctions inside a resonant cluster shared by
+two wells.
+\end{remark}
+
+With the count in hand, the quasimode statements become statements about named eigenvalues, measured from the actual
+vacuum.
+
+\begin{corollary}[The levels below Helike, as eigenvalues]\label{cor:origin-eigen}
+Take $\g=\su(2)$, $t=3$, $s=1$, $u=1/\sqrt3$ and $\sigma=nS/2=5\sqrt3/2$. There are $c>0$ and $g_2>0$ such that for
+$0<g<g_2$:
+\begin{enumerate}
+\item $E_{0,0}=\sigma+O(e^{-c/g^2})$;
+\item $E_{1,0}-E_{0,0}\to\wC=\tfrac12(\sqrt{11}-\sqrt3)$ as $g\to0$;
+\item $E_{2,0}-E_{0,0}=2u-\tfrac{16}{3}\,g^2+O(g^3)$;
+\item $E_{0,\pm2}-E_{0,0}=2u+O(e^{-c/g^2})$.
+\end{enumerate}
+In particular $E_{1,0}<E_{2,0}<E_{0,\pm2}$: the second and the third charge-0 levels both lie strictly below Helike's.
+\end{corollary}
+
+\noindent\emph{Standing:} proved here, from Theorems~\ref{thm:origin-split} and~\ref{thm:orbit-count}. No explicit
+$g_2$ is given, and nothing is claimed at the registered couplings.
+
+\begin{proof}
+\emph{Windows.} By Table~\ref{tab:orbit-ledger}, the limiting charge-0 levels below $\sigma+1.6$ are
+$\sigma,\ \sigma+\wC,\ \sigma+2u,\ \sigma+2\wC$, each simple ($\wC=0.7923$, $2u=1.1547$, $2\wC=1.5846$), and the
+limiting charge-$(\pm2)$ levels below $\sigma+1.9$ are $\sigma+2u$ alone. Choose thresholds between consecutive limiting
+levels. By Theorem~\ref{thm:orbit-count}, for small $g$ each window around one of these levels contains exactly one
+eigenvalue of the corresponding sector: $E_{0,0}$, $E_{1,0}$, $E_{2,0}$ in charge $0$, and $E_{0,\pm2}$ in charge
+$\pm2$. This gives (2).
+\emph{The vacuum.} The cut-off state $\psi=\chi e^{-W}$ of the proof of Theorem~\ref{thm:origin-split}, with $\varphi=1$,
+has $(\Hred-\sigma)\psi=[\Hred,\chi]e^{-W}$, because $L$ annihilates constants. So its residual is
+$O(e^{-c/g^2})\|\psi\|$. It is a charge-0 colour singlet, and its centre $\sigma$ lies in the window of $E_{0,0}$, so
+$|E_{0,0}-\sigma|=O(e^{-c/g^2})$. This is (1).
+\emph{Pinning.} For a self-adjoint operator, a normalized $\psi$ with $\|(A-\mu)\psi\|\le\varepsilon$ has spectrum in
+$[\mu-\varepsilon,\mu+\varepsilon]$. Once that interval lies in a window holding exactly one eigenvalue, that eigenvalue
+is within $\varepsilon$ of $\mu$. Theorem~\ref{thm:origin-split} supplies quasimodes centred at $\sigma+2u-\tfrac{16}{3}g^2$
+(residual $O(g^3)$; $2\kad(1+1/t)=16/3$ here, with $\kad=2$) and at $\sigma+2u$ (residual $O(e^{-c/g^2})$). Subtracting
+(1) gives (3) and (4).
+\emph{Ordering.} $\wC<2u-\tfrac{16}{3}g^2+O(g^3)<2u+O(e^{-c/g^2})$ for small $g>0$.
+\end{proof}
+
+\begin{remark}[The vacuum has no perturbative correction]\label{rem:origin-vacuum}
+Item (1), together with the strict floor of Theorem~\ref{thm:floor}, proves at $\su(2)$, $t=3$, $s=1$ the statement
+outlined in Remark~\ref{rem:upper}: the unsourced vacuum energy lies strictly above $\sigma$, but by an amount smaller
+than every power of $g$. The count replaces the mountain-pass argument used there.
 \end{remark}
 
 \begin{remark}[Scope]\label{rem:origin-scope}

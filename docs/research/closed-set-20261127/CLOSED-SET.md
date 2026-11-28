@@ -62,6 +62,10 @@ Tags: [P] proved here, [PC] proved and cited, [C] computed, [Cd] conditional, [D
     where used. The value g² ≈ 0.0075 is a first-order crossover estimate, not a proved bracket. At the registered
     couplings the proposed bracket uses s₁ ∈ (s*, 1.25) where Helike is lowest.] For s > s* Helike carries the note; for s < s* the competitor does.
     s* = 1.1674, 1.1809, 1.1931 at g² = 0.03, 0.05, 0.07. At s = 1 the carrier is the charge-0 competitor.
+    [D, two fixed endpoints only] For the reduced SU(2) operator at t = 3, (S) is proved at s = 1 and s = 23/20.
+    The small-coupling H8 ordering holds at s = 1; D(s) = E_{1,0}(s,g) − E_{0,2}(s,g) has opposite signs
+    at those two endpoints for all sufficiently small g. Continuity gives an exact inter-sector degeneracy
+    somewhere in between. This gives no explicit g threshold, location, uniqueness, or claim at registered couplings.
 
 **E. The bridge, the room, the limit**
 19. [D] The source bridge is s → 1⁺. The sources vanish at s = 1, and s = 1 is inside Theorem A's window. Kato:
@@ -114,7 +118,7 @@ Tags: [P] proved here, [PC] proved and cited, [C] computed, [Cd] conditional, [D
 | # | Hypothesis | Line | Needed for |
 |---|---|---|---|
 | H1 | S_C | 11 | the carrier form (a finite computation, R2) |
-| H8 | at s = 1, the lowest excitation has charge 0 | 18 | the carrier form. Harmonic ordering is derived; the H8 note's finite-g reduced claim remains conjectural. Physical channels tie at harmonic order and need the complete O(g²) splitting, including H2b. The reduced part of that splitting at q = 0 is closed (charge 0 lower by 2κ(1 + 1/t)g², charge ±2 unshifted); H2b is not. The reduced charge tail is bounded: every charge-m level is at least (225 + m²)/(30√3) at t = 3 (|m| ≤ 15); it removes charges only once E_{2,0} has a certified upper bound. |
+| H8 | at s = 1, the lowest excitation has charge 0 | 18 | the carrier form. The reduced SU(2), t = 3 ordering is proved for sufficiently small g at s = 1; it is not certified at the registered couplings. Physical channels tie at harmonic order and need the complete O(g²) splitting, including H2b. The reduced part of that splitting at q = 0 is closed (charge 0 lower by 2κ(1 + 1/t)g², charge ±2 unshifted); H2b is not. The reduced charge tail is bounded: every charge-m level is at least (225 + m²)/(30√3) at t = 3 (|m| ≤ 15); it removes charges only once E_{2,0} has a certified upper bound. |
 | H2 | M3, uniform dressing at small R | 16 | the small-room end of H3 |
 | H3 | M2, Δ(R)/Λ ≥ c for every R | 20 | the gap |
 | H4′ | the sphere family: the continuum limit in every room, and an ℝ⁴ end with full Euclidean symmetry | 23 | existence |
@@ -139,6 +143,28 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 | it is Yang–Mills (the Wilson theory with the correct running) | 1, 14, 21 |
 
 ## Change log
+
+- **28 Nov, the origin quasimodes become eigenvalues (deduction).** At reduced SU(2), t = 3, s = 1, the count of
+  Appendix C (thm:orbit-count) isolates single eigenvalues around the origin's quasimode centres. For small g:
+  - E_{0,0} = 3S/2 + O(e^{−c/g²}), from the φ = 1 quasimode; with the strict floor, the vacuum has no perturbative
+    correction at any order;
+  - E_{1,0} − E_{0,0} → ω_C;
+  - E_{2,0} − E_{0,0} = 2u − (16/3)g² + O(g³);
+  - E_{0,±2} − E_{0,0} = 2u + O(e^{−c/g²}).
+
+  Hence E_{1,0} < E_{2,0} < E_{0,±2}. There is no explicit threshold and no claim at the registered couplings; H8 at
+  those couplings and H2b stay open. Proof: *The Six Shapes of the Small Room*, Corollary cor:origin-eigen (§7);
+  `docs/research/h8-quasimodes-to-eigenvalues-2026-11-28.md`.
+
+- **28 Nov, (S) proved at the two endpoints for reduced SU(2), t = 3.** At s = 1 and s = 23/20,
+  every fixed-index eigenvalue in the colour-singlet space and in each fixed signed charge sector
+  has the transverse oscillator limit, with multiplicity. Proof: *The Six Shapes of the Small Room*,
+  Appendix C. A normal tube at the full-rank
+  orbit removes colour motion, while the point well retains its invariant Cartesian oscillator. Cutoff
+  trial states and IMS localization give both count bounds. The full singlet count rules out extra states
+  in unlisted charges. Together with (M) at s = 23/20, this removes both inputs from the restricted
+  small-coupling result in §8 of that paper. No status changes for H1, general (S), uniformity in s,
+  H8 at the registered couplings, or H2b. The seven top-level hypotheses are unchanged.
 
 - **28 Nov, input (M) proved at the control (deduction).** At t = 3, s = 23/20 the minimum set of the scaled sourced
   potential V¹ is exactly the background orbit p_bg·SO(3). The proof:

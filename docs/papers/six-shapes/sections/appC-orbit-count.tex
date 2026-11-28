@@ -1,0 +1,207 @@
+% Appendix C: two fixed endpoints, not a uniform source theorem.
+\section{The orbit-well harmonic limit at the two endpoints}
+\label{app:orbit-count}
+
+\begin{theorem}[The count at fixed source]\label{thm:orbit-count}
+Take $\g=\su(2)$, $t=3$, and fix either $s=1$ or $s=23/20$. Write $h=g^2$, $p=gq$ and
+$v=\min V^1$, with $V(q)=g^{-2}V^1(gq)$. In the full colour-singlet space and separately
+in every fixed signed charge sector, the ordered eigenvalues of $\Hred-v/h$ converge,
+with multiplicity, to those of the direct sum of the transverse oscillators at the
+minimizing wells, restricted to the corresponding singlets and charges. In particular,
+at any fixed threshold $L$ outside the limiting spectrum in the chosen space, the
+number of eigenvalues strictly below $L$ equals the oscillator count for all
+sufficiently small $g$.
+\end{theorem}
+
+\noindent This proves (S) at the two stated points. The idea of harmonic comparison is
+classical \cite{simon1983,helffersjostrand1987}. Here the point and the orbit require different
+projections, and the count on the full singlet space will be as important as the sector counts.
+
+\begin{proof}
+\emph{Scale and wells.} The unitary map $f(q)\mapsto g^{-9/2}f(p/g)$ preserves both symmetry
+actions. It takes $\Hred-v/h$ to
+\[
+ A_h=\frac{-h^2\Delta_p/2+V^1(p)-v}{h}.
+\]
+Its form on the chosen space is the restriction of
+\[
+ a_h[f]=\frac h2\int|\nabla f|^2\,dp+\frac1h\int(V^1-v)|f|^2\,dp.
+\]
+The operator has compact resolvent by Theorem~\ref{thm:A} and Lemma~\ref{lem:sym}. At $s=1$
+the wells are the point $0$ and the orbit $\pmc SO(3)$ (Theorem~\ref{thm:vacua}); at $s=23/20$
+the only minimizing well is the background orbit (Proposition~\ref{prop:source-minimum}).
+Their normal Hessians $B_i$ are positive (Theorem~\ref{thm:vacua} and
+Lemma~\ref{lem:switch-hessian}). The scaled Hessian at $p$ is the original Hessian at $p/g$,
+by the chain rule. Denote the normal space at a chosen representative by $N_i$ and the
+normal oscillator by $Q_i=-\Delta_y/2+y^{\mathsf T} B_i y/2$ on $N_i$.
+
+\emph{The point.} At $0$, use the nine Cartesian coordinates and Lebesgue measure. Colour
+fixes the base point, so it acts on the oscillator variables; retain only colour-invariant
+states. The charge action is the spatial circle on these variables. There is no cut or
+boundary at $\det p=0$.
+
+\emph{The orbit.} Let $a$ be the diagonal representative of the full-rank minimizing orbit.
+Its effective colour stabilizer in $SO(3)$ is trivial. Put $N=(T_a(aSO(3)))^\perp$.
+The map
+\[
+ (n,O)\longmapsto (a+n)O^{\mathsf T},\qquad n\in N,\quad O\in SO(3),
+\]
+gives a normal tube for $|n|<r_0$ with $r_0>0$. In fact, the normal bundle is trivialized
+by right rotations since each orbit point has a unique $O$. The Euclidean tubular
+neighborhood map is addition of the normal vector. Its inverse gives the unique nearest
+orbit point and its normal displacement. These assertions also follow by the inverse
+function theorem at the zero section and compactness of the orbit; one may shrink $r_0$
+so the tube has no overlap. In particular $|n|$ is distance to the orbit there.
+
+On singlets, $f$ is a function of $n$ alone. With Haar measure normalized to one,
+the volume density $J(n)>0$ and the normal block $G^{ij}(n)$ of the inverse metric in its
+kinetic form are smooth and independent of $O$, since right colour rotations are
+isometries. At $n=0$ the normal- and orbit-coordinate tangent vectors are orthogonal,
+and the normal metric is Euclidean. Thus $G^{ij}(n)=\delta^{ij}+O(|n|)$ and
+$J(n)=J(0)(1+O(|n|))$, uniformly in a smaller tube. There is no derivative along
+the orbit in the singlet form. The circle on this chart acts on $n$ by conjugation
+by $R_\theta$ (and by inverse pullback on functions): $a$ commutes with $R_\theta$,
+and the remaining right rotation acts trivially on singlets. This action preserves $N$,
+its radius, $B_i$ and the metric and volume in the singlet form. Both the point and orbit
+charts therefore preserve the prescribed charge under restriction, dilation and
+extension by zero with invariant cutoffs.
+
+\emph{The local comparison.} Use radius $r=h^{2/5}$, small enough that the tubes of radius
+$2r$ about distinct wells are disjoint. In each tube,
+\[
+ V^1-v=\tfrac12 n^{\mathsf T}B_i n+O(|n|^3)
+\]
+in its normal coordinates, uniformly by smoothness and colour invariance. Write
+$\|f\|_{\rm flat}$ for the local norm at constant density $J(0)$ (density one at the point).
+For functions supported inside the tube of radius $2r$, use the unitary normal dilation
+$n=\sqrt h\,y$ for that constant density and extend by zero to the full normal space.
+Call the result $\widetilde f$. Its norm is $\|f\|_{\rm flat}$; the physical squared norm
+is between $(1-Cr)\|f\|_{\rm flat}^2$ and $(1+Cr)\|f\|_{\rm flat}^2$. In either chart the
+quadratic form $q_i$ of $Q_i$ satisfies the two comparisons
+\begin{equation}\label{eq:orbit-form-comparison}
+ (1-Cr)q_i[\widetilde f]-C r^3 h^{-1}\|\widetilde f\|^2
+ \ \le a_h[f]\le\
+ (1+Cr)q_i[\widetilde f]+C r^3 h^{-1}\|\widetilde f\|^2 .
+\end{equation}
+Indeed the kinetic and quadratic terms differ from their constant-density flat forms
+by relative $O(r)$; they are nonnegative. The Taylor remainder differs by at most
+$O(r^3/h)$ times the squared norm. These inequalities apply in the form domain by
+approximation from smooth functions; the symmetry projections are compact-group
+averages and preserve the smooth form core. Since $r/\sqrt h\to\infty$ and
+$r^3/h=h^{1/5}\to0$, the comparison captures a fixed low-energy window.
+
+\emph{At least the proposed count.} For each well take the oscillator eigenspace below $L$
+in the chosen symmetry space. Dilate its functions back to the well and multiply by a smooth
+radial cutoff equal to one to radius $r$ and zero before radius $2r$. In dilated variables
+the cutoffs converge to one on each compact set, and their gradients are $O(\sqrt h/r)$.
+The eigenfunctions are Gaussian times polynomials, so on the fixed finite-dimensional
+trial space the norm and oscillator-form matrices converge to their uncut values.
+For an orbit extend constantly in $O$ and for the point retain the original colour
+projection. The trial spaces from distinct wells have disjoint supports; hence their
+Gram and form matrices have no cross terms. The norm comparison and
+\eqref{eq:orbit-form-comparison} give a trial space of dimension equal to the proposed
+count with all Rayleigh quotients below $L$ for small $h$. This gives the lower bound on
+the count by min--max (it is vacuous if there are no oscillator eigenvalues below $L$).
+
+\emph{At most the proposed count.} Choose a smooth invariant squared partition of unity
+$\sum_i\chi_i^2+\chi_{\rm out}^2=1$, with $\chi_i=1$ to distance $r$ from its well and zero
+before distance $2r$. It can be built from sine and cosine of a smooth transition in the
+normal radius, constant near both ends. The tubes are disjoint and all gradients are
+$O(r^{-1})$. Expanding the kinetic form, the cross terms cancel by
+$\sum_j\chi_j\nabla\chi_j=0$, so
+\[
+ a_h[f]=\sum_i a_h[\chi_i f]+a_h[\chi_{\rm out}f]
+       -\frac h2\int\Big(\sum_i|\nabla\chi_i|^2+|\nabla\chi_{\rm out}|^2\Big)|f|^2\,dp .
+\]
+The last term costs at most $C h/r^2=C h^{1/5}$ times the squared norm. On
+$\operatorname{supp}\chi_{\rm out}$, $V^1-v\ge c r^2$ for small $r$: near each well this
+follows from the positive normal Hessian, and outside fixed smaller tubes it follows from
+confinement and the absence of other minimizers. Thus the exterior form is at least
+$c h^{-1/5}$ times its squared norm.
+
+For each $i$, project the dilated $\chi_i f$ onto the oscillator space below $L$ in the
+chosen sector. The joint map has rank at most the proposed count. On its kernel each
+oscillator form is bounded below by $(L+2\delta)$ times its squared norm for some $\delta>0$:
+one can take a positive gap to the next oscillator level, since there are finitely many
+wells and $L$ is not an oscillator level. For $L<0$ the assertion is immediate by positivity,
+so take $L\ge0$. By \eqref{eq:orbit-form-comparison} and the norm comparison each localized
+well form is at least $(L+\delta)$ times its \emph{physical} squared norm for sufficiently
+small $h$. The exterior bound is greater than $L+\delta$ as well. The localized squared
+norms sum to $\|f\|^2$; the IMS cost is eventually less than $\delta\|f\|^2$. Thus a nonzero
+vector in the kernel cannot have Rayleigh quotient below $L$. If the spectral space below
+$L$ had larger dimension than the proposed count, it would contain such a kernel vector.
+This proves the upper bound. Bracketing each limiting oscillator level by thresholds off
+the spectrum gives convergence of the ordered levels with their multiplicities.
+\end{proof}
+
+\subsection{The signed-charge ledger}\label{subsec:orbit-ledger}
+
+In this count I use complex wavefunctions. A real rotating pair supplies one creation
+variable of each signed charge, not two of each. At $s=1$ put $u=1/\sqrt3$, $\sigma=5\sqrt3/2$
+and $\alpha=\wC/u=(\sqrt{33}-3)/2$.
+
+\emph{At the origin.} Let $(n_1,n_+,n_-)$ be the degrees of the creation variables in the
+axial row and the two circular rows. Their energy above $\sigma$ is
+$u(3n_1+n_++n_-)$ and the charge is $n_+-n_-$, with the circular rows named according to
+the charge convention. Each degree-$n$ row is $\operatorname{Sym}^n V_1$, with one
+copy of spins $n,n-2,\ldots$ by the decomposition into harmonic homogeneous polynomials.
+Each resulting spin triple $(j_1,j_+,j_-)$ contains one colour scalar exactly when
+$|j_1-j_+|\le j_-\le j_1+j_+$, by the multiplicity-one Clebsch--Gordan rule. Summing over
+these triples counts every singlet: the oscillator degree spaces and the spin summands
+are direct sums. In particular the volume invariant of degree $(1,1,1)$ counts once;
+it would be lost by imposing invariance under $O(3)$ rather than $SO(3)$.
+
+\emph{At the orbit.} Use six occupations $(c,b,j_+,j_-,k_+,k_-)$ for the competitor,
+the partner, the two charges of Helike and the charge-one pair. Relative to $\sigma$ and
+in units of $u$, the energy and signed charge are
+\[
+ \bigl((1+c+b)\alpha+3b+2(j_++j_-)+4(k_++k_-),\
+       2(j_+-j_-)+k_+-k_-\bigr).
+\]
+The initial $1$ in $1+c+b$ is the harmonic offset, not a breathing quantum. Every tuple
+counts once; distinct tuples at the same energy and charge count with multiplicity.
+The two wells have disjoint lists of limiting energies at this point, since the origin
+list is integral in units of $u$ and every orbit level contains a positive integral
+multiple of the irrational $\alpha$. For the cutoff in Table~\ref{tab:orbit-ledger}, the
+rational bounds $1.372<\alpha<1.373$ (by squaring) suffice to place every candidate.
+At the sourced control the same six occupation
+labels use the sourced frequencies of Lemma~\ref{lem:switch-hessian} and the sourced
+transverse zero-point energy instead.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Well & $(E-\sigma)/u$ & Signed charges (with multiplicity) \\
+\midrule
+Origin & $0$ & $0$ \\
+Origin & $2$ & $0,\ \pm2$ \\
+Origin & $4$ & $0$ twice, $\pm1,\ \pm2,\ \pm4$ \\
+Origin & $5$ & $0$ (volume invariant) \\
+Orbit & $\alpha,\ 2\alpha,\ 3\alpha,\ 4\alpha$ & $0$ at each energy \\
+Orbit & $\alpha+2,\ 2\alpha+2$ & $\pm2$ at each energy \\
+Orbit & $\alpha+4$ & $0,\ \pm1,\ \pm4$ \\
+\bottomrule
+\end{tabular}
+\caption{The 26 limiting levels below $\sigma+11u/2$ at $s=1$, 13 from each well.
+There are 10 of charge $0$ and respectively 2, 4 and 2 of each sign at $|m|=1,2,4$.}
+\label{tab:orbit-ledger}
+\end{table}
+
+\emph{Nothing left over at large charge.} For an energy threshold off the full limiting
+spectrum, only finitely many signed charges occur in the oscillator list below it.
+Apply Theorem~\ref{thm:orbit-count} to those finitely many sectors and to the full
+singlet space. The sector dimensions already sum to the total dimension below the
+threshold for small enough $g$. Orthogonality of different charges then excludes
+any unlisted sector, without a uniform-in-charge estimate. In particular, the two
+states below $\sigma+3u/2$ are both neutral, the origin ground state and the harmonic
+ground state of the orbit well.
+
+The light check \path{scripts/check_h8_orbit_well_count.py} compares the origin spin
+count with a count of colour-weight monomials. The weight-zero count minus the
+weight-one count is the scalar multiplicity, since every positive integer spin
+contributes equally to those two weights. The two rules agree on all 729 degree
+triples through degree eight in each row. The check also reproduces
+Table~\ref{tab:orbit-ledger} using exact integer comparisons to the threshold, and
+checks the inequalities for the sourced endpoint in exact rational arithmetic.
+The proof of the analytic count does not depend on the script.

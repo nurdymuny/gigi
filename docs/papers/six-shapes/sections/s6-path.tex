@@ -317,6 +317,15 @@ of the line.
 
 \noindent\emph{Standing:} proved here. The reduced gradient line is therefore not only a reduced-model object: it is a
 solution of the full four-dimensional self-duality equations, homogeneous on each slice, for every stretch $t$.
+On the round sphere this is known. Ivanova and Lechtenfeld wrote the self-duality equations for left-invariant
+connections on $\R\times S^3$ as Nahm-type equations with a linear term and recovered the BPST instanton with action
+$8\pi^2$ \cite{ivanovalechtenfeld2008}; the cubic superpotential of the diagonal sector appears in
+\cite{ilp2017jhep}; and van Baal and van den Heuvel identified the tunnelling path of the instanton on $S^3\times\R$,
+from $A=0$ to a pure gauge through the sphaleron, in the homogeneous directions \cite{vanbaalvandenheuvel1994}. That
+self-duality on a cylinder is the gradient flow of Chern--Simons is standard \cite{floer1988,donaldson2002}. What
+I have not found in the literature is the Berger case $t\ne1$: the three linear coefficients $\omega_k$ are unequal,
+no rescaling reduces the system to the round one, and the line leaves the diagonal and equal-component sectors, so
+its existence (Proposition~\ref{prop:path-line}) is the new input.
 The light check \path{scripts/check_six_shapes_instanton.py} verifies $B=-\nabla W$ symbolically, integrates the line
 in all nine coordinates at $t=0.5,1,2,3,5$ (action $d$, and $\operatorname{Vol}(S^3_t)\,d=8\pi^2$, to about $10^{-13}$),
 and compares the $t=1$ profile with $r^2/(r^2+1)$.
@@ -371,9 +380,11 @@ Theorem~\ref{thm:neutral-tunnelling} is that instanton's action per unit volume 
 theory the two ends are gauge copies of one vacuum (Remark~\ref{rem:scope}), and there are also instantons that are not
 homogeneous on the slices (at $t=1$, BPST instantons with other centres); they have the same action, so in a full
 semiclassical treatment they would share this exponent, but the prefactor $C_*$ of Corollary~\ref{cor:neutral-prefactor} counts only the homogeneous family, whose
-collective coordinates are the colour orientation and the time translation. The sphaleron \cite{klinkhamermanton1984} is a saddle of the static energy at the top of a barrier
-between vacua; its reduced analogue would be a critical point at the mountain-pass value of
-Remark~\ref{rem:path-height}, which I leave open. The straight-line barrier maximum is not that object: for $t\ne1$ it
+collective coordinates are the colour orientation and the time translation. It is not the one-loop prefactor of the
+full theory, which integrates over all collective coordinates of the instanton \cite{thooft1976}. The sphaleron \cite{klinkhamermanton1984} is a saddle of the static energy at the top of a barrier
+between vacua. On the round sphere it is known and lies on the homogeneous tunnelling path
+\cite{vanbaalvandenheuvel1994}; for $t\ne1$ its reduced analogue would be a critical point at the mountain-pass value
+of Remark~\ref{rem:path-height}, which I leave open. The straight-line barrier maximum is not that object: for $t\ne1$ it
 is not a critical point of $V_1$.
 \end{remark}
 

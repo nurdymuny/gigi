@@ -292,14 +292,86 @@ gauge copies of one physical vacuum; what the dressing does to them is part of H
 (Section~\ref{sec:open}).
 \end{remark}
 
+\begin{proposition}[The gradient line is a Yang--Mills instanton]\label{prop:path-instanton}
+Let $\g=\su(2)$, $t>0$, and let $q(\tau)=p(\tau)/g$, with $p(\tau)$ the gradient line of
+Proposition~\ref{prop:path-line}. On the cylinder $\R\times S^3_t$ with the product metric $d\tau^2+g_t$, put
+\[
+ \mathbb A=\sum_k X_k(\tau)\,\theta^k,\qquad X_k(\tau)=\text{row }k\text{ of }q(\tau),
+\]
+a connection in temporal gauge on the trivial bundle. Then:
+\begin{enumerate}
+\item[(i)] $\mathbb A$ is self-dual for the orientation $d\tau\wedge\theta^1\wedge\theta^2\wedge\theta^3$ (anti-self-dual
+for the opposite one). No rescaling of $\tau$ is needed.
+\item[(ii)] Its curvature decays exponentially at both ends, it joins the flat connections $\tfrac1g\,x^{-1}dx$
+($\CS=1$, as $\tau\to-\infty$) and $0$ ($\CS=0$, as $\tau\to+\infty$), and its Yang--Mills action is
+\[
+ S_{\rm YM}(\mathbb A)=\frac12\int_{\R\times S^3_t}|F_{\mathbb A}|^2
+   =\operatorname{Vol}(S^3_t)\,\frac{d}{g^2}=\frac{8\pi^2}{g^2}\qquad\text{for every }t>0,
+\]
+the action of one BPST instanton in the normalization of Section~\ref{sec:setup}.
+\item[(iii)] At $t=1$, under the conformal identification of $\R\times S^3_1$ with $\R^4\setminus\{0\}$, $\mathbb A$ is the
+BPST instanton \cite{bpst1975} centred at the origin, in regular gauge, with its scale set by the time translation
+of the line.
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Standing:} proved here. The reduced gradient line is therefore not only a reduced-model object: it is a
+solution of the full four-dimensional self-duality equations, homogeneous on each slice, for every stretch $t$.
+The light check \path{scripts/check_six_shapes_instanton.py} verifies $B=-\nabla W$ symbolically, integrates the line
+in all nine coordinates at $t=0.5,1,2,3,5$ (action $d$, and $\operatorname{Vol}(S^3_t)\,d=8\pi^2$, to about $10^{-13}$),
+and compares the $t=1$ profile with $r^2/(r^2+1)$.
+
+\begin{proof}
+(i) In temporal gauge the curvature of $\mathbb A$ is
+$F_{\mathbb A}=d\tau\wedge\sum_k\dot X_k\,\theta^k+F_{A(\tau)}$, where $F_{A(\tau)}$ is the curvature on the slice. By
+Lemma~\ref{lem:curv}, $F_{A}=\sum_{\rm cyclic}B_k\,\theta^l\wedge\theta^m$ with
+$B_k=gY_k-\omega_kX_k=-\nabla_{X_k}W(q)$, the last equality from \eqref{eq:W}. Write $E_k=\dot X_k$. For the orientation
+$d\tau\wedge\theta^1\wedge\theta^2\wedge\theta^3$ of an orthonormal coframe, $*(d\tau\wedge\theta^k)=\theta^l\wedge\theta^m$
+for $(k,l,m)$ cyclic, and $*$ squares to the identity on $2$-forms. So $*F_{\mathbb A}=F_{\mathbb A}$ is equivalent to
+$E_k=B_k$ for each $k$, that is, to $\dot q=-\nabla W(q)$. In the variable $p=gq$, with
+$W(q)=g^{-2}W_1(gq)$, this is $\dot p=-\nabla W_1(p)$, the equation of Proposition~\ref{prop:path-line}. Reversing the
+orientation exchanges self-dual and anti-self-dual.
+
+(ii) The origin is a nondegenerate minimum of $W_1$ (its Hessian is $\operatorname{diag}(\omega)$ on each row), so
+$p(\tau)\to0$ exponentially as $\tau\to+\infty$. As $\tau\to-\infty$ the line leaves the orbit along the unstable
+direction of Proposition~\ref{prop:saddle}, so it approaches $\pmc$ exponentially, and $q_{\rm MC}$ is the
+Maurer--Cartan field $\tfrac1g x^{-1}dx$ (Section~\ref{sec:mcline}). Both $E$ and $B$ are polynomial in $(q,\dot q)$
+and vanish at the ends, so they decay exponentially. On the line $E=B$, so the action density per unit volume is
+$\tfrac12(|E|^2+|B|^2)=|\dot q|\,|\nabla W|=-\tfrac{d}{d\tau}W(q(\tau))$. Integrating over the slice and over $\tau$,
+\[
+ S_{\rm YM}=\operatorname{Vol}(S^3_t)\bigl(W(\qmc)-W(0)\bigr)=\operatorname{Vol}(S^3_t)\,\frac{1}{2\sqrt t\,g^2},
+\]
+by \eqref{eq:path-WP}. The metric $t(\sigma^1)^2+(\sigma^2)^2+(\sigma^3)^2$ has volume form
+$\sqrt t\,\sigma^1\wedge\sigma^2\wedge\sigma^3$, and at $t=1$ it is the round metric of radius $2$
+(Remark~\ref{rem:radius}), of volume $2\pi^2\cdot2^3$. So $\operatorname{Vol}(S^3_t)=16\pi^2\sqrt t$ and
+$S_{\rm YM}=8\pi^2/g^2$. In the basis $T_a$ the bracket has structure constants $\varepsilon_{abc}$, the convention in
+which the BPST instanton has action $8\pi^2/g^2$; the factor $\sqrt t$ in the volume cancels the $\sqrt t$ in
+$W(\qmc)$, as it must for a topological quantity.
+
+(iii) At $t=1$, $u=1$ and the line is $p(\tau)=\ell(\tau)\,\pmc$ with $\ell(\tau)=(1+e^{\tau-\tau_0})^{-1}$
+(Proposition~\ref{prop:path-straight}, where both coordinates equal $\ell$). Hence
+$\mathbb A=\ell(\tau)\cdot\tfrac1g\,x^{-1}dx$. The cylinder of radius $2$ is
+conformal to $\R^4\setminus\{0\}$ by $r=e^{-(\tau-\tau_0)/2}$ (the metric $d\tau^2+4g_{S^3(1)}$ is
+$4r^{-2}(dr^2+r^2g_{S^3(1)})$), and self-duality is conformally invariant. In these coordinates
+$\ell=r^2/(r^2+1)$, and $\mathbb A=\frac{r^2}{r^2+1}\cdot\frac1g\,x^{-1}dx$ with $x^{-1}dx$ pulled back by $y\mapsto y/|y|$.
+This is the BPST instanton of unit scale centred at the origin, in regular gauge \cite{bpst1975}; translating $\tau_0$
+changes the scale. The orientation conventions of (i) and of the identification fix whether it appears as an
+instanton or an anti-instanton.
+\end{proof}
+
 \begin{remark}[Relation to the instanton bound and the sphaleron]\label{rem:path-instanton}
 On $\R\times S^3$ the anti-self-dual equations are the gradient flow of the Chern--Simons functional, and the
 Yang--Mills action of a solution is bounded below by the change in Chern--Simons, with equality exactly on
 (anti-)self-dual fields; the BPST instanton \cite{bpst1975} is the round-sphere example. Lemma~\ref{lem:path-bogomolny}
 and Theorem~\ref{thm:path-action} are the same structure in the reduced model: $W\propto\CS$, the action bound is the
-change in $W$, and it is attained by a gradient line. On the round sphere the line is the logistic curve of
-Proposition~\ref{prop:path-straight}. I claim no identification of normalizations with the four-dimensional
-instanton action. The sphaleron \cite{klinkhamermanton1984} is a saddle of the static energy at the top of a barrier
+change in $W$, and it is attained by a gradient line. Proposition~\ref{prop:path-instanton} makes this an
+identification, not an analogy: the line is a self-dual Yang--Mills field on $\R\times S^3_t$, its action is
+$8\pi^2/g^2$ for every $t$, and on the round sphere it is the BPST instanton. So the exponent $d/g^2$ of
+Theorem~\ref{thm:neutral-tunnelling} is that instanton's action per unit volume of $S^3_t$. Two cautions. In the full
+theory the two ends are gauge copies of one vacuum (Remark~\ref{rem:scope}), and there are also instantons that are not
+homogeneous on the slices (at $t=1$, BPST instantons with other centres); they have the same action, so in a full
+semiclassical treatment they would share this exponent, but the prefactor $C_*$ of Corollary~\ref{cor:neutral-prefactor} counts only the homogeneous family, whose
+collective coordinates are the colour orientation and the time translation. The sphaleron \cite{klinkhamermanton1984} is a saddle of the static energy at the top of a barrier
 between vacua; its reduced analogue would be a critical point at the mountain-pass value of
 Remark~\ref{rem:path-height}, which I leave open. The straight-line barrier maximum is not that object: for $t\ne1$ it
 is not a critical point of $V_1$.

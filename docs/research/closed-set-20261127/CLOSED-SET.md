@@ -144,6 +144,23 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 
 ## Change log
 
+- **28 Nov, the gradient line is a Yang–Mills instanton [P] (SU(2), every t > 0).** Lift the reduced gradient line
+  of §6 to the connection 𝔸 = Σ X_k(τ) θ^k on ℝ × S³_t in temporal gauge. Then:
+  - 𝔸 is self-dual for the orientation dτ∧θ¹∧θ²∧θ³, exactly, with no time rescaling: E_k = Ẋ_k and, by the curvature
+    lemma, B_k = gY_k − ω_k X_k = −∇_{X_k}W, so E = B is the gradient flow q̇ = −∇W;
+  - its action is Vol(S³_t)·d/g² = 16π²√t · 1/(2√t g²) = 8π²/g² for every t, the one-instanton (BPST) value; the √t of
+    the Berger volume cancels the √t in W(q_MC), as it must for a topological number;
+  - at t = 1, under the conformal map r = e^{−(τ−τ₀)/2}, it is the BPST instanton centred at the origin in regular
+    gauge, profile r²/(r² + 1); τ₀ is the scale.
+
+  So the handoff exponent d/g² is this instanton's action per unit volume. Not claimed: anything about the full
+  theory's tunnelling. There the ends are gauge copies of one vacuum, and instantons that are not homogeneous on the
+  slices have the same action, so the reduced prefactor C* counts only the homogeneous family (colour orientation and
+  time translation as collective coordinates). Proof: *The Six Shapes of the Small Room*, Proposition
+  prop:path-instanton (§6); remark rem:path-instanton revised from analogy to identification. Check:
+  `scripts/check_six_shapes_instanton.py`, receipt `research/six-shapes-instanton-20261128/receipt.json`.
+  No hypothesis changes status.
+
 - **28 Nov, (M) on the whole source window [P] (reduced SU(2), t = 3).** For every s ∈ (1, 5/4) the minimum set of
   the scaled sourced potential V¹ is exactly the background orbit p_bg·SO(3), with minimum −(5/6)s³(s − 1) = V¹(p_bg).
   The proof of (M) at 23/20 uses s only through α₁ = s(5 − 2s), α₂ = s(5 − 4s)/3 and the root X = s; with s symbolic,

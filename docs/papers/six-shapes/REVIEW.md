@@ -5,9 +5,10 @@
 cd docs/papers/six-shapes
 pdflatex paper.tex && pdflatex paper.tex      # TeX Live 2025; uses ../dgstyle.tex
 ```
-The draft is 72 pages and builds with no errors, undefined references or overfull lines.
-Appendix C contains the two-endpoint proof of (S) and the signed-charge count. Run
-`python -B scripts/check_h8_orbit_well_count.py -v` from the repository root for the light checks.
+Appendix C contains the two-endpoint proof of (S) and the signed-charge count.
+Appendix D proves the neutral wavefunction handoff with a separate weight table in §8.
+Run `python -B scripts/check_h8_orbit_well_count.py -v` from the repository root
+for the exact count, source-tilt and oscillator-isolation checks.
 
 ## What to read, and in what order
 1. **Abstract and §1 (Introduction).** The list of main results (T1)–(T8) is the contract of the paper. Each item names
@@ -30,7 +31,7 @@ Appendix C contains the two-endpoint proof of (S) and the signed-charge count. R
 - **Scope.** Everything concerns the reduced model. Check that no sentence suggests a statement about the full theory.
 - **Style.** Is it as plain as possible without losing a detail? Mark anything that is dense without need, or plain at
   the cost of precision.
-- **Length.** 72 pages is long. Mark proofs that could move to an appendix or a supplement (candidates: the
+- **Length.** Mark proofs that could move to a supplement (candidates: the
   classification in §4, the transport in §6, the certification in Appendix A).
 - **Figures.** Five, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
   `python make_figures.py`). Check that each one shows what its caption claims, and no more:

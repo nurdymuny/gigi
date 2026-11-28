@@ -311,14 +311,86 @@ does not couple, so their coincidence at $s^*$ is an exact inter-sector degenera
 zero gives $D>0$ to its right only; the argument gives no information on the left of $s^*$ beyond $D(1)<0$.
 \end{proof}
 
-\begin{remark}[Why only the endpoints are used]\label{rem:switch-endpoints}
-At $s=1$ the second charge-$0$ level tends to the harmonic ground energy of the
-$\qmc$ well, which sits $\wC$ above the origin's, and for $s=1+\varepsilon$ the background well deepens by
-$(t+2)\varepsilon/(2g^2t)+O(\varepsilon^2/g^2)$ (Proposition~\ref{prop:mcline}(iv)) while the origin well stays at
-$V=0$. The two wells' local ground energies therefore meet, at leading order, near $\varepsilon\approx0.95\,g^2$ at
-$t=3$. That is a leading-order meeting of two local well energies; I do not establish an avoided crossing of the exact
-charge-$0$ levels there. The proof above never follows a level through $s$; it uses eigenvalues at the two endpoints
-at fixed $g$ and continuity of ordered eigenvalues, which holds whatever the levels do in between.
+\subsection{The neutral well handoff}\label{subsec:neutral-handoff}
+
+Just above $s=1$ a different exchange takes place, \emph{within} charge zero.
+Here I follow the wavefunctions, not only the energy ordering.
+
+\begin{plain}
+At zero source, the first two neutral states come from the ground states of two
+different wells. On the scale where the source is of order $g^2$, it lowers one
+floor without changing either well's leading local shape. Across the balance point
+the two shapes trade places in the energy ordering. At a source I locate to leading
+order, the ground state puts half its probability near the winding-one orbit.
+This is not the origin's breathing excitation changing shape.
+\end{plain}
+
+Use $p=gq$ and fix a small normal tube $\mathcal U_{\rm w}$ about the unsourced orbit
+$\pmc SO(3)$, disjoint from a neighborhood of the origin as in
+Appendix~\ref{app:orbit-count}. For a normalized wavefunction $\Psi$ in the scaled
+coordinate, its winding-one weight is
+\begin{equation}\label{eq:handoff-weight}
+ {\cal W}(\Psi)=\int_{\mathcal U_{\rm w}}|\Psi(p)|^2\,dp.
+\end{equation}
+This is an invariant probability, not an overlap with a selected eigenvector.
+
+\begin{theorem}[Wavefunction weights exchange at the two wells]\label{thm:neutral-handoff}
+Take $SU(2)$, $t=3$, $s=1+\lambda g^2$, and set
+\[
+ \lambda_*=\tfrac65\wC=\tfrac35(\sqrt{11}-\sqrt3)=0.950744\ldots ,
+ \qquad 0\le\lambda\le\tfrac32\lambda_* ,
+\]
+where $\wC$ is evaluated at $s=1$. For all sufficiently small $g>0$, the lowest
+two neutral levels are simple and form a pair separated by a fixed positive
+gap from the other neutral levels, uniformly in this interval. Their energies
+are the ordered pair of
+\[
+ e_{\rm o}=\sigma,\qquad e_{\rm w}=\sigma+\wC-\tfrac56\lambda
+\]
+up to $O(g)$, where $\sigma=5\sqrt3/2$. Let $W_j={\cal W}(\Psi_{j,0})$ for their
+normalized eigenfunctions, $j=0,1$. As $g\to0$, their weights obey
+Table~\ref{tab:handoff-weights}, with the limits away from $\lambda_*$ uniform
+on closed subintervals not containing it. For each sufficiently small $g>0$
+there is a source $s_{1/2}$ at which $W_0=1/2$ exactly. Any such point in this
+interval satisfies
+\[
+ s_{1/2}=1+\lambda_*g^2+O(g^3),\qquad W_1=1/2+O(g).
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Source on the scale $s=1+\lambda g^2$ & Ground weight $W_0$ & First excited weight $W_1$\\
+\midrule
+Fixed $\lambda<\lambda_*$ & $\longrightarrow 0$ & $\longrightarrow 1$\\
+Tuned $s=s_{1/2}(g)$ & $1/2$ & $1/2+O(g)$\\
+Fixed $\lambda>\lambda_*$ & $\longrightarrow 1$ & $\longrightarrow 0$\\
+\bottomrule
+\end{tabular}
+\caption{Probability near the winding-one orbit for the two lowest neutral
+states in Theorem~\ref{thm:neutral-handoff}. At the tuned source, both states
+have mass near both wells. The rows are limits or bounds from the proof, not
+samples of a finite-coupling curve.}
+\label{tab:handoff-weights}
+\end{table}
+
+\noindent\emph{Standing:} proved in Appendix~\ref{app:neutral-handoff}, using the
+normal charts of Appendix~\ref{app:orbit-count} on the moving source scale.
+The light check \path{scripts/check_h8_orbit_well_count.py} checks the source
+tilt and the isolated pair in the harmonic model by exact arithmetic.
+
+\begin{remark}[Two different exchanges]\label{rem:switch-endpoints}
+The handoff is between the ground profiles of two wells, both neutral. The
+origin's breathing excitation is above this pair; at $s=1$ it is the third
+neutral level (Corollary~\ref{cor:origin-eigen}). The same-charge gap is
+strictly positive at fixed $g$ and tends to zero at $\lambda=\lambda_*$. The
+proof does not give a tunnelling law, the width of the mixing region, or
+uniqueness of the half-weight point. The inter-sector degeneracy of
+Theorem~\ref{thm:switch-small} is a separate statement: it compares the first
+neutral excitation with charge $\pm2$ and does not follow from the neutral
+weight exchange.
 \end{remark}
 
 \begin{remark}[Where the switch sits, and what is not claimed]\label{rem:switch-notclaimed}

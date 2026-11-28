@@ -21,6 +21,13 @@ Main results, as stated in the introduction (T1)–(T8):
 
 ## Standing
 
+The neutral handoff (§8, Appendix D) is separate from the inter-sector switch in
+(T6). On the scale `s = 1 + λg²`, the two lowest neutral states exchange their
+probabilities of occupying the winding-one tube near `λ = 6ω_C/5`. An exact
+half-weight point has `s = 1 + (6ω_C/5)g² + O(g³)`. This is proved for reduced
+SU(2) at t = 3 and sufficiently small g; it gives no tunnelling width or
+finite-coupling threshold.
+
 Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
 
 These remain open (Section 10):
@@ -38,7 +45,7 @@ PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 ```
 
-The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 72 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
+The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
 
 ## Files and the source notes each section draws on
 
@@ -60,6 +67,7 @@ Paths are relative to the repository root.
 | `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md` (audit); all pinned at revision `5e47b7d` |
 | `sections/appB-notation.tex` | symbol table | — |
 | `sections/appC-orbit-count.tex` | proof of (S) at the two endpoints and exact signed-charge ledger | `scripts/check_h8_orbit_well_count.py` |
+| `sections/appD-neutral-handoff.tex` | isolated neutral pair, wavefunction weights, and the half-weight source | `scripts/check_h8_orbit_well_count.py` (source and oscillator checks only) |
 | `refs.tex` | bibliography; every entry is cited | — |
 
 My point-by-point response to the 28 November report is `REVISION-2026-11-28.md`.

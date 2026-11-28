@@ -1,0 +1,158 @@
+% Appendix D: the neutral exchange on the moving source scale.
+\section{Proof of the neutral well handoff}\label{app:neutral-handoff}
+
+I work in the scaled Cartesian coordinate $p=gq$, put $h=g^2$, and take $s=1+\lambda h$.
+All estimates below are uniform for $0\le\lambda\le3\lambda_*/2$, where
+$\lambda_*=\tfrac65\wC$ and $\wC=(\sqrt{11}-\sqrt3)/2$ is the unsourced value at $t=3$.
+The source window of Lemma~\ref{lem:window} contains this interval in $s$ for small $h$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:neutral-handoff}]
+\emph{Tilt, with the shapes held fixed at leading order.}
+Write $V_s^1(p)=g^2V_s(p/g)$ and take $A_{h,\lambda}$ to be the unitarily rescaled
+Hamiltonian, with no subtraction of its minimum. Let $r_1=\|p_1\|^2$ and
+$r_{23}=\|p_2\|^2+\|p_3\|^2$ for the three rows of $p$. At $t=3$, the two source
+coefficients in \eqref{eq:src}, with $\varepsilon=s-1$, are
+$-\varepsilon+2\varepsilon^2$ and $\varepsilon+4\varepsilon^2/3$. Hence, exactly,
+\begin{equation}\label{eq:handoff-tilt}
+ A_{h,\lambda}=-\tfrac h2\Delta_p+\tfrac1h V_1^1(p)+\lambda U(p)+h\lambda^2 Z(p),
+ \qquad U=\tfrac12(r_1-r_{23}),\quad Z=-r_1-\tfrac23r_{23}.
+\end{equation}
+Here $V_1^1$ is the \emph{unsourced} potential in the scaled coordinate. Use its two
+wells $0$ and $\pmc SO(3)$, as in Appendix~\ref{app:orbit-count}. The perturbations
+preserve colour and charge, and $U$ takes the values $0$ at $0$ and $-5/6$ on the
+winding-one orbit. Thus on a normal tube of radius $2r$ about each well, the added
+potential is the constant $\lambda U(a_i)$ plus $O(r+h)$, where $a_i$ denotes
+the chosen representative. I keep the tubes centred at the \emph{unsourced} wells:
+this estimate needs no change of centre with $\lambda$.
+
+\emph{Only two neutral levels are in the comparison.}
+Set $r=h^{2/5}$. In the two normal charts, the estimates
+\eqref{eq:orbit-form-comparison} apply after subtracting $\lambda U(a_i)$ times
+the physical squared norm. The extra local error is bounded by $C(r+h)$ times
+that norm. The IMS partition can be the very same one as in
+Appendix~\ref{app:orbit-count}. The exterior estimate survives the tilt:
+$|U|+|Z|\le C\|p\|^2\le C'(1+V_1^1(p))$ by Theorem~\ref{thm:A} at $s=1$
+in the scaled coordinate. Consequently
+\[
+ \tfrac1h V_{1+\lambda h}^1(p)\ge (1-Ch)\tfrac1h V_1^1(p)-C
+\]
+for $h$ small. The exterior form on the support of the exterior cutoff is
+therefore bounded below by $c h^{-1/5}-C$ times its squared norm. The IMS cost
+is still $O(h^{1/5})$.
+
+The two local neutral ground energies after the constant shifts are
+$e_{\rm o}=\sigma$ and $e_{\rm w}=\sigma+\wC-\tfrac56\lambda$. Their first neutral
+excitations cost, respectively, $2u$ and $\wC$ above those grounds
+(Appendix~\ref{app:orbit-count}, with $u=1/\sqrt3$). Put $e_+=\max(e_{\rm o},e_{\rm w})$
+and $\delta=\min(2u-\wC,\wC/2)>0$. The next origin oscillator level is at least
+$e_++(2u-\wC)$ because $e_+\le\sigma+\wC$. The next orbit oscillator level is
+$e_{\rm w}+\wC$. It exceeds $e_+$ by $\wC$ for $\lambda\le\lambda_*$, and by at
+least $\wC/2$ for $\lambda\ge\lambda_*$ in the stated interval.
+
+In charge zero set the spectral threshold $T_\lambda=e_++\delta/2$. Cutoff
+oscillator ground states give two independent trial states below it by the local
+comparison. Conversely, localize a neutral test function by IMS, dilate each
+well piece, and project that piece onto its neutral oscillator ground state.
+On the joint kernel of these two linear maps each local oscillator form,
+including its constant shift, costs at least $e_++\delta$ times its norm squared.
+The local form and norm errors tend to zero uniformly; the exterior cost
+diverges; the IMS cost tends to zero. Thus on this kernel every Rayleigh
+quotient is greater than $T_\lambda$ for small $h$. Min--max gives exactly two
+neutral states below $T_\lambda$. Let $P$ be their orthogonal spectral projection.
+
+\emph{Two local wavefunctions approximate that spectral space.}
+For $i={\rm o},{\rm w}$ let $f_i$ be the Gaussian ground state of the unsourced
+oscillator at well $i$, dilated back by $n=\sqrt h\,y$, cut off between radii $r$
+and $2r$, extended by zero and normalized in the physical measure $dp$.
+In the orbit chart it is constant along the colour variable. Both states are
+neutral, because their ground Gaussians and cutoffs are invariant under the
+circle. Their supports are disjoint. For the fixed winding-one tube used in
+\eqref{eq:handoff-weight}, let $M_{\rm w}$ be multiplication by its indicator.
+For small $h$,
+\[
+ M_{\rm w}f_{\rm o}=0,\qquad M_{\rm w}f_{\rm w}=f_{\rm w}.
+\]
+
+Each state is in the operator domain, and its residual satisfies
+\begin{equation}\label{eq:handoff-residual}
+ \|(A_{h,\lambda}-e_i)f_i\|\le C\sqrt h .
+\end{equation}
+To see the operator estimate, the singlet kinetic term in the smooth orbit
+chart is $-h(2J)^{-1}\partial_i(JG^{ij}\partial_j)$, the differential expression
+of the normal form in Appendix~\ref{app:orbit-count}. In the point chart $J=1$
+and $G^{ij}=\delta^{ij}$. After dilation the coefficients of second derivatives
+differ from their oscillator coefficients by $O(\sqrt h\,|y|)$, and those of
+first derivatives are $O(\sqrt h)$, since $J$, $G^{ij}$ and their first
+derivatives are smooth with $J>0$. The potential Taylor error is
+$O(\sqrt h\,|y|^3)$ and the source error after subtracting its constant is
+$O(\sqrt h\,|y|+h)$. Derivatives of the Gaussian are a polynomial times the
+Gaussian, with finite moments for all these bounds. Derivatives of the cutoff
+contribute only on $|y|\ge r/\sqrt h$; their polynomial factors in $h^{-1}$ are
+dominated by the Gaussian tail $\exp(-c r^2/h)$. Finally the physical norm tends
+to the oscillator norm in the constant reference density, so normalizing does
+not change the estimate. This proves \eqref{eq:handoff-residual} uniformly.
+
+By the spectral theorem, $\|(1-P)f_i\|\le 2C\sqrt h/\delta$, since the spectrum
+outside $P$ in the neutral sector is at least $T_\lambda$. Write $F$ for the
+isometry from $\mathbb C^2$ with columns $f_{\rm o}, f_{\rm w}$, and set
+$G_0=F^*PF=I+O(h)$; the latter error is the Gram matrix of the discarded
+components, with a minus sign. The isometry $B=PF G_0^{-1/2}$ has range $P$
+and satisfies $\|B-F\|=O(\sqrt h)$. It follows that
+\begin{equation}\label{eq:handoff-compression}
+ \begin{split}
+ B^* A_{h,\lambda} B&=\operatorname{diag}(e_{\rm o},e_{\rm w})+O(\sqrt h),\\
+ B^* M_{\rm w} B&=\operatorname{diag}(0,1)+O(\sqrt h)
+ \end{split}
+\end{equation}
+in matrix norm. For the first line use $A_{h,\lambda}PF=PF\operatorname{diag}(e_{\rm o},e_{\rm w})
++O(\sqrt h)$, by \eqref{eq:handoff-residual} and commutation with $P$, and
+$G_0^{\pm1/2}=I+O(h)$ with the two energies bounded. The second line follows
+from $\|B-F\|=O(\sqrt h)$ and the exact weights on the local states. This
+comparison controls the eigenfunctions without imposing a tunnelling matrix
+element.
+
+\emph{The weights exchange.}
+The first matrix in \eqref{eq:handoff-compression} has eigenvalues within
+$O(\sqrt h)$ of the ordered local energies, by the variational principle for
+Hermitian matrices. For $|\lambda-\lambda_*|$ bounded away from zero, the
+diagonal splitting is bounded away from zero. In the eigenvalue equation
+the component of an eigenvector in the wrong coordinate is then
+$O(\sqrt h)$, with constant depending on this separation. Applying the second
+matrix in \eqref{eq:handoff-compression} gives the limiting weights in
+Table~\ref{tab:handoff-weights}. Moreover $B$ is close to $F$, so up to phase
+each ordered eigenfunction tends in norm to the corresponding localized
+Gaussian on that side, in the sense of its $h$-dependent local profile.
+The two limiting shapes are the separate well ground states.
+
+\emph{A half-weight point at finite coupling.}
+For each fixed $h>0$, the confining real Schr\"odinger operator in the
+connected Cartesian space has a positivity-improving heat semigroup
+(by the Feynman--Kac formula), hence a simple positive ground state
+\cite{reedsimon4}. Colour and circle symmetries preserve its normalized
+positive representative, so it is neutral. Thus the two lowest neutral
+eigenvalues cannot coincide. The ground projection is norm-continuous
+in $s$ for fixed $h$: the potential differences are small relative to the
+form of a fixed $s$ plus a positive constant, by the quadratic confinement
+bound in Theorem~\ref{thm:A}. Factoring the shifted form by the square root
+of that positive operator puts the perturbed form between the two factors
+with a bounded middle operator $I+o(1)$ in norm. Inverting gives norm
+resolvent continuity, hence continuity of the isolated ground projection
+\cite{kato}. In particular its weight for the bounded operator $M_{\rm w}$
+is continuous even though $M_{\rm w}$ is an indicator.
+
+For small $h$, the ground weights at $\lambda=3\lambda_*/4$ and
+$5\lambda_*/4$ lie on opposite sides of $1/2$. By continuity there is at
+least one $\lambda_{1/2}(h)$ between them with exact ground weight $1/2$.
+For any such point in the whole stated interval, the ground eigenvector
+$\xi$ in the orthonormal basis $B$ has
+$|\xi_{\rm w}|^2=1/2+O(\sqrt h)$ by \eqref{eq:handoff-compression}; both
+components are bounded away from zero. Its eigenvalue equation with the
+first matrix in \eqref{eq:handoff-compression} implies
+$|E_{0,0}-e_{\rm o}|+|E_{0,0}-e_{\rm w}|=O(\sqrt h)$, by taking each
+component and dividing by its nonzero magnitude. It follows that
+$\lambda_{1/2}=\lambda_*+O(\sqrt h)$, so
+$s_{1/2}=1+\lambda_*g^2+O(g^3)$. The sum of both weights is the trace
+of $B^*M_{\rm w}B$, equal to $1+O(\sqrt h)$; the first excited weight is
+therefore $1/2+O(g)$ at the half-weight point. This proves the two-well
+exchange with the probability test, not just with the two energy limits.
+\end{proof}

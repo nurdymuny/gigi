@@ -262,8 +262,9 @@ def fig_handoff():
     ax.plot(eta, 1 - eta, color=COMP, lw=1.75, ls=(0, (5, 2)))
     ax.text(0.10, 0.88, r"winding-one, $e_{\rm w}$", color=INK, fontsize=8, va="bottom")
     ax.text(0.10, 0.065, r"origin, $e_{\rm o}$", color=INK, fontsize=8)
-    ax.annotate("leading balance", xy=(1, 0), xytext=(1.43, 0.54),
-                fontsize=8, ha="right", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.65))
+    ax.annotate("leading balance", xy=(1, 0), xytext=(1.125, 0.56),
+                fontsize=8, ha="center", va="bottom",
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.65, shrinkA=1, shrinkB=2))
     ax.set(xlim=(0, 1.5), ylim=(-0.55, 1.07), xlabel=r"source $\lambda/\lambda_*$",
            ylabel=r"local energy $(e-\sigma)/\omega_C$")
     ax.set_xticks([0, 0.75, 1, 1.25, 1.5], ["0", r"$3/4$", "1", r"$5/4$", r"$3/2$"])
@@ -285,7 +286,7 @@ def fig_handoff():
                          for mass in (0.95, 0.80, 0.50)])
     fields = (
         ("Before", r"$\lambda=3\lambda_*/4$", (0, 1), (r"$W_0\to0$", r"$W_1\to1$")),
-        ("At half weight", r"$s=s_{1/2}(g)$", (0.5, 0.5), (r"$W_0=1/2$", r"$W_1=1/2+O(g)$")),
+        ("At half weight", r"$s=s_{1/2}(g)$", (0.5, 0.5), (r"$W_0=1/2$", "$W_1=1/2$\n$+\\,O(g)$")),
         ("After", r"$\lambda=5\lambda_*/4$", (1, 0), (r"$W_0\to1$", r"$W_1\to0$")),
     )
     fig, axes = plt.subplots(2, 3, figsize=(6.35, 5.1))
@@ -311,7 +312,7 @@ def fig_handoff():
                 ax.set_xlabel(r"$x$", labelpad=1)
             if row == 0:
                 ax.set_title(f"{name}\n{source}", fontsize=9.5, pad=6)
-            ax.text(0.94, 0.46, value, transform=ax.transAxes, ha="right", fontsize=8,
+            ax.text(0.97, 0.05, value, transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
                     bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.6))
     fig.text(0.055, 0.71, "ground state", rotation=90, va="center", ha="center", fontsize=9)
     fig.text(0.055, 0.258, "first excited", rotation=90, va="center", ha="center", fontsize=9)

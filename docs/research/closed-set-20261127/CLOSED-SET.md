@@ -144,6 +144,30 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 
 ## Change log
 
+- **28 Nov, the neutral well handoff, its tunnelling gap and its prefactor [P] (reduced SU(2), t = 3).** On the
+  source scale s = 1 + λg², 0 ≤ λ ≤ 3λ*/2, with λ* = (6/5)ω_C = 0.950744…, for all sufficiently small g:
+  - **Handoff.** The two lowest neutral levels are simple, form a pair isolated by a fixed gap, and are the ordered
+    pair of e_o = σ and e_w = σ + ω_C − (5/6)λ up to O(g). Their winding-one weights tend to (0, 1) below λ* and
+    (1, 0) above it. At some s_{1/2} the ground weight is exactly 1/2, and any such point has
+    s_{1/2} = 1 + λ*g² + O(g³) and W_1 = 1/2 + O(g).
+    Proof: *The Six Shapes of the Small Room*, Theorem thm:neutral-handoff, Appendix D.
+  - **Gap profile, width, exponent.** G(s_w) = G_{1/2}/(2√(w(1−w)))·(1 + o(1)) for w ∈ [1/4, 3/4], the 25–75 percent
+    width is (12/(5√3) + o(1))·g²·G_{1/2}, the minimum gap is (1 + o(1))·G_{1/2}, and −g² log G_{1/2} → 1/(2√3), the
+    action of the gradient path. Proof: Theorem thm:neutral-tunnelling, Appendix D.
+  - **Prefactor.** G_{1/2} ~ min G ~ C*·g^{−5/2}·e^{−1/(2√3 g²)}, with C* > 0 given by a flux integral over the
+    halfway orbit and reduced to a single-path quadrature. Proof: Corollary cor:neutral-prefactor, Appendix F. The
+    orbit-well extension of the point-well comparison method is written compactly there and is the part a referee
+    should read most closely.
+  - **The decimal [C].** 0.9905565925 < C* < 0.9905565995 by outward Arb enclosure on one exact path, with the two
+    infinite-time ends bounded analytically (`scripts/certify_six_shapes_prefactor.py`, PASS: rounds to 0.99056). The
+    floating replay `scripts/check_six_shapes_prefactor.py` and an independent integration in the unrenormalized
+    (x, y) coordinates agree to about 10⁻⁷. These are evaluations of an exact coefficient, not spectral computations.
+
+  What this does not give: no explicit threshold in g, nothing at the registered couplings, and nothing at the fixed
+  leading balance λ = λ* at nonzero g (only at the tuned s_{1/2}). It is a statement within charge 0, separate from
+  the inter-sector degeneracy of thm:switch-small. No status changes for H1, H8 at the registered couplings, general
+  (S), uniformity in s, or H2b. The seven top-level hypotheses are unchanged.
+
 - **28 Nov, the origin quasimodes become eigenvalues (deduction).** At reduced SU(2), t = 3, s = 1, the count of
   Appendix C (thm:orbit-count) isolates single eigenvalues around the origin's quasimode centres. For small g:
   - E_{0,0} = 3S/2 + O(e^{−c/g²}), from the φ = 1 quasimode; with the strict floor, the vacuum has no perturbative

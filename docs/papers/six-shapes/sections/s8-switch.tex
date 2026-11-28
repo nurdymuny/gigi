@@ -2,17 +2,17 @@
 \section{The switch}\label{sec:switch}
 
 When the sources are switched on, Helike's frequency at the background falls through the competitor's at one explicit
-value $s_0^*(t)$ of the source parameter; at small coupling and $t=3$, granted two named inputs, the exact levels
-follow suit: the lowest excitation at $s=1$ has charge $0$, and the second charge-$0$ level crosses the lowest
-charge-$\pm2$ level exactly at some $s^*\in(1,1.15)$.
+value $s_0^*(t)$ of the source parameter. At small coupling and $t=3$ the exact levels
+follow suit: the lowest excitation at $s=1$ has charge $0$, and the second charge-$0$ level meets the lowest
+charge-$\pm2$ level at some $s^*\in(1,1.15)$.
 
 \begin{plain}
 At the winding-one vacuum the breathing competitor is the softest shape and Helike is the next one up. Pushing the
 background outward with the sources stiffens the competitor and softens Helike, and they trade places at a point I can
 write down. At very weak coupling the quantum levels are governed by these frequencies, so the trade happens in the
-spectrum too, somewhere just below $s=1.15$. That last step uses a semiclassical theorem in a form I have not proved
-for wells that are group orbits, and a statement about where the sourced potential is lowest; both are stated below
-as hypotheses.
+spectrum too, somewhere between $s=1$ and $s=1.15$. I prove where the potential is lowest at the sourced
+endpoint, and in Appendix~\ref{app:orbit-count} I show that the local oscillator count at each endpoint
+includes all the low states.
 \end{plain}
 
 Figure~\ref{fig:switch} shows the two frequencies and their crossing.
@@ -20,7 +20,7 @@ Figure~\ref{fig:switch} shows the two frequencies and their crossing.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig3-switch.pdf}
-\caption{The harmonic switch at $t=3$. The competitor's frequency $\wC(s)$ and Helike's $\wH(s)$ cross at $s_0^*=1.1436$. Below it the competitor is lower; above it, Helike. The controls sit at $s=1.15$. The ticks mark the registered switch locations at $g^2=0.03,0.05,0.07$, which rise from $s_0^*$ as the coupling grows.}
+\caption{The harmonic switch at $t=3$. The competitor's frequency $\wC(s)$ and Helike's $\wH(s)$ cross at $s_0^*\approx1.1436$. Below it the competitor is lower; above it, Helike. The controls sit at $s=1.15$. The ticks at $g^2=0.03,0.05,0.07$ are registered perturbative predictions, not observed or certified crossings.}
 \label{fig:switch}
 \end{figure}
 
@@ -193,72 +193,100 @@ $(1-\delta)(E_{k,m}(s)+C_s)\le E_{k,m}(s')+C_s\le(1+\delta)(E_{k,m}(s)+C_s)$, an
 
 \subsection{The switch at small coupling}\label{subsec:switch-small}
 
-The harmonic statements become statements about $E_{k,m}$ through a semiclassical limit. The input at $s=1$ is
-Hypothesis~\ref{hyp:S} of Section~\ref{sec:vacua}. At $s=1.15$ I use the same statement for the sourced potential,
-which has the form $V(q)=g^{-2}V^1(gq)$ with $V^1$ independent of $g$, by Lemma~\ref{lem:window}:
+Theorem~\ref{thm:orbit-count} turns the harmonic data into spectral counts at the two
+endpoints. At $s=1$ the wells were already known (Theorem~\ref{thm:vacua}). At the
+sourced endpoint, a singular-value argument identifies the whole minimum set.
 
-\begin{hypothesis}[(S) at $s=1.15$]\label{hyp:Ssrc}
-Let $t=3$ and $s=1.15$, and suppose the minimum set of $V^1$ is a finite union of colour orbits, each transversally
-non-degenerate. Then, for each fixed $k$ and $m$, as $g\to0$, $E_{k,m}-g^{-2}\min V^1$ tends to the $k$-th element, with
-multiplicity, of the union over these orbits of the transverse harmonic levels in colour-singlet charge $m$, as in
-Hypothesis~\ref{hyp:S}.
-\end{hypothesis}
+\begin{proposition}[The minimum set at the sourced control (M)]\label{prop:source-minimum}
+For $\g=\su(2)$, $t=3$, $s=23/20$, the minimum of $V^1(p)=g^2 V(p/g)$ is
+$-12167/64000$. Its minimum set is exactly $p_{\rm bg} SO(3)$, where
+$p_{\rm bg}=s\operatorname{diag}(1/\sqrt3,1,1)$.
+\end{proposition}
+\noindent\emph{Standing:} proved here, at this control.
 
-\begin{hypothesis}[(M): the minimum set at $s=1.15$]\label{hyp:M}
-At $t=3$ and $s=1.15$ the minimum set of $V^1$ is exactly the colour orbit of $p_{\rm bg}=g\qbg=1.15\operatorname{diag}(3^{-1/2},1,1)$.
-\end{hypothesis}
+\begin{proof}
+By Lemma~\ref{lem:window}, the potential in scaled coordinates is
+\[
+ V^1(p)=\tfrac12\alpha_2\|p\|_F^2
+ +\tfrac12(\alpha_1-\alpha_2)(pp^{\mathsf T})_{11}
+ -S\det p+\tfrac12\|\cof p\|_F^2,
+\]
+where $\alpha_1=621/200>\alpha_2=23/150>0$ and $S=5/\sqrt3$. Nonpositive determinant
+cannot yield a negative value. Fix the singular values, with $x$ the smallest and $y,z$
+the other two. The first-row penalty is minimized by aligning the first axis with the
+least eigenspace of $pp^{\mathsf T}$; the determinant term is minimized by positive
+orientation, and the other terms depend only on singular values. The diagonal matrix
+with entries $x,y,z\ge0$ thus gives a lower bound for any such $p$. For fixed $x$ and $yz$,
+the coefficient of $y^2+z^2$ in the diagonal potential is $(\alpha_2+x^2)/2>0$,
+and its other terms are fixed. The minimum at this product has $y=z=\sqrt{yz}$,
+which preserves $y,z\ge x$.
 
-\noindent\emph{Standing of the inputs.} (S) is discussed after Hypothesis~\ref{hyp:S}: for an isolated non-degenerate
-minimum on all of $L^2$ it is Theorem~1.1 of Simon~\cite{simon1983}; for orbit wells in colour and charge sectors I do
-not prove it, and Hypothesis~\ref{hyp:Ssrc} is the same statement at another value of $s$. As for (M): by
-Proposition~\ref{prop:mcline}(iv), $\qbg$ is a critical point, with $V(\qbg)<0$; by Lemma~\ref{lem:switch-hessian} and
-Remark~\ref{rem:switch-values} its orbit is transversally non-degenerate, with six positive frequencies; and by
-Theorem~\ref{thm:A}, $V^1$ grows at infinity. So the content of (M) is that no other point is as low. The proved outside
-bound for the charge-$0$ counting function at the controls in~\cite{davisreport} places the global minimum of $V^1$
-inside a tube around this orbit, which supports (M); I have not turned that into a proof, and I take (M) as an input.
+Write $X=\sqrt3\,x$ and allow the square of the repeated singular value to be any
+nonnegative number (dropping its lower bound $x^2$). Minimizing over this number gives
+\[
+ B(X)=\frac{5X-X^2}{3}-\frac{23}{150},\qquad
+ F(X)=\tfrac12\left(\frac{\alpha_1 X^2}{3}-\max(B(X),0)^2\right).
+\]
+Where $B\le0$ the value is nonnegative. Where $B>0$, so that $0<X<5$,
+\[
+ 9F'(X)=(X-23/20)(-2X^2+127X/10-2).
+\]
+The quadratic is negative at $0$, positive at $1$ and $5$, and tends to $-\infty$
+at infinity. It has one root in $(0,1)$ and one above $5$. The first root, if in
+the active interval, gives a local maximum, from the signs of the two factors.
+The only possible negative minimum is thus at $X=s$. There $B(s)=s^2$ and
+$F(s)=-12167/64000<0$, with $y=z=s>x=s/\sqrt3$, so the relaxed minimum is attained
+with the original constraint. Equality forces positive orientation and
+$pp^{\mathsf T}=\operatorname{diag}(s^2/3,s^2,s^2)$, which identifies precisely
+$p_{\rm bg} SO(3)$.
+\end{proof}
 
 \begin{theorem}[H8 and a switch at small coupling]\label{thm:switch-small}
 Let $t=3$ and $\g=\su(2)$.
 \begin{enumerate}[label=(\roman*)]
-\item Assume (S) (Hypothesis~\ref{hyp:S}). There is $g_1>0$ such that for $0<g<g_1$, at $s=1$,
+\item There is $g_1>0$ such that for $0<g<g_1$, at $s=1$, the ground state is simple and neutral, and
 \[
 E_{1,0}<\inf_{m\ne0}E_{0,m},
 \]
 and $E_{1,0}-E_{0,0}\to\wC=0.792287\ldots$ while $E_{0,\pm2}-E_{0,0}\to2/\sqrt3=1.154701\ldots$ as $g\to0$.
-\item Assume in addition Hypotheses~\ref{hyp:Ssrc} and~\ref{hyp:M}. There is $g_0\in(0,g_1]$ such that for every
+\item There is $g_0\in(0,g_1]$ such that for every
 $0<g<g_0$ the continuous function
 \[
 D(s)=E_{1,0}(s,g)-E_{0,2}(s,g),\qquad s\in[1,1.15],
 \]
 is negative at $s=1$ and positive at $s=1.15$. Consequently there is $s^*\in(1,1.15)$ with
 $E_{1,0}(s^*,g)=E_{0,2}(s^*,g)=E_{0,-2}(s^*,g)$, which can be chosen so that $D>0$ on $(s^*,1.15]$. The degeneracy at
-$s^*$ is an exact crossing between different charge sectors.
+$s^*$ is between different charge sectors. The endpoint ordering reverses; a transversal crossing at the
+selected $s^*$ is not asserted.
 \end{enumerate}
 \end{theorem}
-\noindent\emph{Standing:} conditional. Part~(i) is conditional on (S); part~(ii) on (S), Hypothesis~\ref{hyp:Ssrc} and
-(M). The rest of the argument is proved here. No value of $g_0$ is given, so the theorem says nothing at the registered
-couplings $g^2\in\{0.03,0.05,0.07\}$; uniqueness of $s^*$ is not claimed.
+\noindent\emph{Standing:} proved here, using (S) only at the two endpoints of
+Theorem~\ref{thm:orbit-count}. No values of $g_0$ or $g_1$ are given, so the theorem
+does not certify the ordering or a switch at any of the registered finite couplings.
 
 \begin{proof}
-(i) This is Corollary~\ref{cor:vacuaB} for $\g=\su(2)$ at $t=3\ge\tfrac13$, where $\nu_1=\wC$. For the limit of
-$E_{0,\pm2}-E_{0,0}$: by (S) in the charge-$2$ sector the limit is the lowest charge-$2$ harmonic level over the two
-wells. At the origin it is $2/\sqrt t$, the two-quantum singlet $\|X_2\|^2-\|X_3\|^2+2i\langle X_2,X_3\rangle$ (Step~10
-of the proof of Corollary~\ref{cor:vacuaB}). On the orbit of $\qmc$ every charged level carries at least one charged
-quantum on top of the offset $\wC$ (Proposition~\ref{prop:offset}), so it is at least $\wC+\min(\wH,\sqrt t+1/\sqrt t)
-=\wC+2/\sqrt3$. The minimum is $2/\sqrt3$. By (S) in charge $0$, $E_{0,0}-3S/2\to0$.
+(i) The count in Appendix~\ref{app:orbit-count} gives exactly two singlet states below
+$\sigma+3/(2\sqrt3)$ for small $g$, both of charge $0$, with distinct limiting energies
+$\sigma$ and $\sigma+\wC$. For the charge-$2$ limit the first origin oscillator state is
+at $\sigma+2/\sqrt3$; the orbit adds at least one charged quantum to its offset $\wC$,
+so its first charged level is strictly higher. The sign-paired spectrum follows from
+Lemma~\ref{lem:sym}. This proves the ordering and the limits.
 
 (ii) \emph{At $s=1$.} By (i), $D(1)=(E_{1,0}-E_{0,0})-(E_{0,2}-E_{0,0})\to\wC-2/\sqrt3=-0.362414\ldots<0$. So $D(1)<0$ for $g$ below some $g_2>0$.
 
-\emph{At $s=1.15$.} By (M) there is one well, the orbit of $\qbg$, transversally non-degenerate with the frequencies of
+\emph{At $s=1.15$.} By Proposition~\ref{prop:source-minimum} there is one well, the orbit of $\qbg$, transversally non-degenerate with the frequencies of
 Remark~\ref{rem:switch-values}. Its stabilizer in $SO(3)$ is trivial ($\qbg$ is diagonal of full rank), so colour-singlet
 functions near the orbit are functions on the six-dimensional slice, and the transverse oscillator has quanta
 $\wC(1.15)=1.106657$ and $\mu_+(1.15)=2.677744$ of charge $0$, $\wH(1.15)=1.090107$ of charge $\pm2$, and
-$\omega_1(1.15)=2.429678$ of charge $\pm1$. Its ground level $e_0$ has charge $0$, because the Gaussian is invariant
-under the circle, which fixes $\qbg$. The second charge-$0$ level is $e_0+\wC(1.15)$: every other charge-$0$ excited state is either the single
-partner quantum, at $2.677744$, or has at least two quanta, the cheapest being two Helike quanta of opposite charge at
-$2.180214$. The lowest
-charge-$2$ level is $e_0+\wH(1.15)$: every other charge-$2$ state has at least two quanta. By
-Hypothesis~\ref{hyp:Ssrc},
+$\omega_1(1.15)=2.429678$ of charge $\pm1$. The ordering here does not depend on
+decimals. At $s=23/20$, $\wH^2=713/600$, and $M_s-\wH^2 I$ has first minor
+$2737/600$ and determinant $19573/90000$, both positive. Thus $\wH^2<\wC^2$.
+Also $\wC^2\le (M_s)_{22}=529/200<4\wH^2$ and $\omega_1^2=1771/300>\wH^2$.
+The oscillator ground $e_0$ is neutral since its Gaussian is circle invariant.
+The first neutral excitation is $\wC$ above $e_0$: the partner is higher and
+any two quanta cost at least $2\wH>\wC$. The first charge-$2$ excitation is $\wH$
+above $e_0$. Both $e_0$ and the common potential shift cancel from $D$.
+By Theorem~\ref{thm:orbit-count},
 \[
 D(1.15)\longrightarrow\wC(1.15)-\wH(1.15)=0.016550\ldots>0\qquad(g\to0).
 \]
@@ -273,24 +301,22 @@ does not couple, so their coincidence at $s^*$ is an exact degeneracy rather tha
 \end{proof}
 
 \begin{remark}[Why only the endpoints are used]\label{rem:switch-endpoints}
-At small $g$ the second charge-$0$ level changes identity just above $s=1$: at $s=1$ it is the ground level of the
+At $s=1$ the second charge-$0$ level tends to the harmonic ground energy of the
 $\qmc$ well, which sits $\wC$ above the origin's, and for $s=1+\varepsilon$ the background well deepens by
 $(t+2)\varepsilon/(2g^2t)+O(\varepsilon^2/g^2)$ (Proposition~\ref{prop:mcline}(iv)) while the origin well stays at
 $V=0$. The two wells' ground levels therefore meet, at leading harmonic order, near $\varepsilon\approx0.95\,g^2$ at $t=3$,
-where the charge-$0$ sector has an avoided crossing. The proof above never follows a level through $s$; it uses
-eigenvalues at the two endpoints at fixed $g$ and continuity of ordered eigenvalues, which holds through avoided
-crossings.
+which suggests a same-charge avoided crossing but does not prove one. The proof above never follows a level
+through $s$; it uses only the endpoint orderings at fixed $g$ and continuity of the ordered eigenvalues.
 \end{remark}
 
 \begin{remark}[Where the switch sits, and what is not claimed]\label{rem:switch-notclaimed}
 \begin{enumerate}
 \item \emph{Location.} If (S) and the analogue of (M) held uniformly on compact $s$-intervals in $(1,1.25)$ away from
-$s=1$, every switch at small $g$ would lie near the harmonic root $s_0^*(3)=1.14357$, where the frequency crossing is
+$s=1$, any switches on those intervals at small $g$ would have to approach the harmonic root $s_0^*(3)=1.14357$, where the frequency crossing is
 transversal (Theorem~\ref{thm:switch0}(c)). I have not proved that uniform version, and I do not claim uniqueness of
 $s^*$ (Section~\ref{sec:open}).
-\item \emph{The registered couplings.} The switch values $s^*=1.1674$, $1.1809$, $1.1931$ that my numerical work
-records at $g^2=0.03$, $0.05$, $0.07$~\cite{davisreport} rise from $s_0^*$ as the coupling grows. They are numerical
-observations at finite coupling and are not covered by Theorem~\ref{thm:switch-small}.
+\item \emph{The registered couplings.} The values $1.1674$, $1.1809$, $1.1931$ at $g^2=0.03$, $0.05$, $0.07$
+are registered perturbative predictions (Figure~\ref{fig:switch}), not verified finite-coupling crossings.
 \item \emph{H8 at the registered couplings.} Part~(i) holds only below an unquantified $g_1$. At the registered
 couplings Section~\ref{sec:fences} removes every charge $|m|\ge7$ with a certified bound; charges $1\le|m|\le6$ remain
 open.

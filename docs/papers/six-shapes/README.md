@@ -14,8 +14,8 @@ Main results, as stated in the introduction (T1)–(T8):
 | T2 | Vacua correspond to Hom(su(2), g): finitely many Morse–Bott orbits; inertia and offset per spin; long-root well has offset `ω_C` and index 1 | `thm:vacua` | proved here (Whitehead's first lemma, Sylvester's law and root-system facts cited) |
 | T3 | Six shapes at `q_MC`: `ω_C`, `μ_+`, `ω_H = 2/√t` (×2), `√t + 1/√t` (×2); `ω_C` is the lowest for every t; the well offset is exactly `ω_C` | `thm:six`, `cor:order`, `prop:saddle`, `prop:offset` | proved here |
 | T4 | A gradient line joins the wells with Agmon action `1/(2√t)`, attaining the Bogomolny bound; the straight segment has excess `(1-1/t)^2/18`; transports to every compact simple g with action `I/(2√t)` | `thm:path-action`, `prop:path-straight`, `thm:path-transport` | proved here (unstable-manifold theorem cited) |
-| T5 | At the origin, t > 1: the charge ±2 pair is unshifted to all orders; the charge-0 level moves by `-2κ_ad(1+1/t)g^2` | `thm:origin-split` | proved here as quasimode statements; counting the levels and assigning them to wells needs (S) |
-| T6 | Harmonic switch `s_0*(t) = (t+2)(√(t+8)-√t)/(4√t)`, in the window iff t > 1; H8 at small g; and a finite-coupling crossing | `thm:switch0`, `thm:switch-small` | harmonic part proved here; finite-coupling part conditional on (S) and, for the crossing, on (M) |
+| T5 | At the origin, t > 1: the charge ±2 quasimodes have exponentially small spectral error; the charge-0 quasimode shifts by `-2κ_ad(1+1/t)g^2` at second order | `thm:origin-split` | proved here; the count at SU(2), t = 3, s = 1 identifies these as unique levels in their respective sectors near the limiting energy |
+| T6 | Harmonic switch `s_0*(t) = (t+2)(√(t+8)-√t)/(4√t)`, in the window iff t > 1; at SU(2), t = 3, H8 at s = 1 and an exact inter-sector degeneracy in (1, 1.15) for sufficiently small g | `thm:switch0`, `thm:switch-small`, App. C | proved here using the two fixed endpoint counts; no numerical g threshold or uniqueness claim |
 | T7 | Charge barrier `|∇W|^2 ≥ |X_hor|^2/t` (sharp); charge floor `E_{0,m} ≥ σ + m^2/(4tσ)` | `thm:fences-barrier`, `thm:fences-floor` | proved here |
 | T8 | Certified ceiling `E_{1,0} < 5.12221 < 274/(30√3)` at t = 3, s = 1, g² ∈ {0.002, 0.004, 0.03, 0.05, 0.07}; every charge with \|m\| ≥ 7 is fenced out | `thm:fences-ceiling`, `cor:fences-seven`, App. A | computer-assisted (Arb), independently audited |
 
@@ -28,7 +28,7 @@ These remain open (Section 10):
 2. H8 at the registered couplings.
 3. The physical comparison (H2b, H2).
 4. Uniqueness of the switch.
-5. The inputs (S) and (M).
+5. The harmonic count (S) outside the two proved endpoints, and control uniform in the source.
 
 ## Build
 
@@ -38,7 +38,7 @@ PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 ```
 
-The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 58 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
+The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
 
 ## Files and the source notes each section draws on
 
@@ -54,11 +54,12 @@ Paths are relative to the repository root.
 | `sections/s5-six-shapes.tex` | Hessian at `q_MC`, the six shapes, saddle, offset | `docs/research/helike-bundle-framing-math-2026-11-27.md`, `docs/research/helike-vacuum-shape-diagnostic-2026-11-26.md` |
 | `sections/s6-path.tex` | Agmon action, gradient line, transport to every g | `docs/research/h8-interwell-proof-2026-11-27.md`, `docs/research/h8-group-transport-proof-2026-11-27.md`, `scripts/check_h8_interwell.py`, `scripts/check_h8_group_transport.py`, `formal/h7-cubic-quartic/H8Interwell.lean` |
 | `sections/s7-origin.tex` | origin splitting | `docs/research/h8-origin-splitting-proof-2026-11-27.md`, `scripts/check_h8_origin_splitting.py`, `scripts/check_h8_origin_fock.py`, `research/independent-checks-20261127/h8_origin_fock.json` |
-| `sections/s8-switch.tex` | harmonic switch, (S) at s = 1.15, (M), H8 and a switch at small coupling | `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md`, `research/lowest-note-threshold-20261127/receipt.json` |
+| `sections/s8-switch.tex` | harmonic switch, proof of (M) at s = 1.15, H8 and an inter-sector degeneracy at small coupling | `REFEREE-REPORT-2026-11-28.md`, `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md` |
 | `sections/s9-fences.tex` | charge barrier, charge floor, min–max lemma, certified ceiling | `docs/research/h8-charge-tail-proof-2026-11-27.md`, `scripts/check_h8_charge_tail.py`, `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json` |
 | `sections/s10-open.tex` | the five open problems | `docs/research/h8-rest-of-the-route-2026-11-27.md` |
 | `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `research/borrowed-routes-20261128/` (audit; not in this checkout) |
 | `sections/appB-notation.tex` | symbol table | — |
+| `sections/appC-orbit-count.tex` | proof of (S) at the two endpoints and exact signed-charge ledger | `scripts/check_h8_orbit_well_count.py` |
 | `refs.tex` | bibliography; every entry is cited | — |
 
 The referee notes from this drafting pass are `REFEREE-MATH.md` and `REFEREE-STYLE.md`.

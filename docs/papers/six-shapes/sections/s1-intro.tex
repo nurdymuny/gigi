@@ -77,18 +77,19 @@ Symbols are collected in Appendix~\ref{app:notation}.
   has action $\mathcal A_{\rm straight}$ with $\mathcal A_{\rm straight}^2-d^2=(1-1/t)^2/18$. Through every injective homomorphism $\su(2)\to\g$ the curve transports,
   with action $I/(2\sqrt t)$ to its endpoint orbit ($I$ the metric factor of the embedding), and no path in $\g^3$ to
   that orbit is shorter.
-\item[(T5)] \emph{Origin splitting} (Theorem~\ref{thm:origin-split}, Section~\ref{sec:origin}; proved here as quasimode statements, $t>1$, every $\g$; counting the
-  eigenvalues near each quasimode and assigning them to the well needs the localization input (S), which I do not
-  prove). The two-quantum charge-$\pm2$ level at
-  $q=0$ is $nS/2+2/\sqrt t$, unshifted to all orders in $g$; the charge-$0$ level is
-  $nS/2+2/\sqrt t-2\kad(1+1/t)g^2+O(g^3)$, with $\kad$ the adjoint Casimir.
+\item[(T5)] \emph{Origin splitting} (Theorem~\ref{thm:origin-split}, Section~\ref{sec:origin}; proved here as
+  quasimode statements, $t>1$, every $\g$). In the charge-$\pm2$ sectors the quasimode centers are
+  $nS/2+2/\sqrt t$, up to exponentially small spectral error. The charge-$0$ quasimode places spectrum within
+  $O(g^3)$ of $nS/2+2/\sqrt t-2\kad(1+1/t)g^2$, with $\kad$ the adjoint Casimir.
+  General level counting still needs (S); Appendix~\ref{app:orbit-count} proves the count at the two endpoints used in (T6).
 \item[(T6)] \emph{The switch} (Theorems~\ref{thm:switch0} and~\ref{thm:switch-small}, Section~\ref{sec:switch}). Harmonic part,
-  proved here: in the sourced model the competitor and
+  proved here: for $t>1$ in the sourced window the competitor and
   Helike frequencies coincide exactly at $s_0^*(t)=(t+2)(\sqrt{t+8}-\sqrt t)/(4\sqrt t)$, which lies in
-  $(1,(t+2)/(t+1))$ if and only if $t>1$; $s_0^*(3)=(5\sqrt{33}-15)/12\approx1.1436$. Finite-coupling part,
-  conditional: at $t=3$, under the semiclassical input (S), for all small $g>0$ the lowest excitation at $s=1$ has
-  charge $0$ (H8 at small coupling); under (S) at $s=1$ and at $s=1.15$ and the minimum-set input (M) there is in addition an exact crossing at
-  some $s^*\in(1,1.15)$.
+  $(1,(t+2)/(t+1))$; $s_0^*(3)=(5\sqrt{33}-15)/12\approx1.1436$. For $SU(2)$ at $t=3$, I prove the
+  semiclassical count (S) at $s=1$ and $s=1.15$ (Theorem~\ref{thm:orbit-count}) and the sourced minimum set
+  (M) at $s=1.15$ (Proposition~\ref{prop:source-minimum}). For all sufficiently small $g>0$ the lowest excitation
+  at $s=1$ has charge $0$ and the ordering against the charge-$\pm2$ pair reverses at $s=1.15$. There is an
+  exact inter-sector degeneracy at some $s^*\in(1,1.15)$.
 \item[(T7)] \emph{The charge barrier} (Theorems~\ref{thm:fences-barrier} and~\ref{thm:fences-floor}, Section~\ref{sec:fences}; proved here, every $t>0$, $g$, $\g$, at every $q$).
   $|\nabla W|^2\ge|X_{\rm hor}|^2/t$, sharply, where $X_{\rm hor}$ is the horizontal part of the circle generator; hence
   the bottom of the spectrum in charge $m$ is at least $\sigma+m^2/(4t\sigma)$ for $|m|\le2\sqrt t\,\sigma$. At $t=3$
@@ -104,8 +105,9 @@ All results concern the reduced model. In full Yang--Mills theory $\qmc$ and $0$
 are two wells; at the physical vacuum the charge-$0$ and charge-$\pm2$ levels tie at harmonic order, and their order
 needs the complete $O(g^2)$ dressing, whose fast-mode kinetic part (H2b in my register) is not computed. So nothing here
 orders the physical carriers. H8 at the registered couplings is not proved: (T8) removes the charges $|m|\ge7$ there,
-and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open. The finite-coupling half of (T6) is
-conditional, and uniqueness of the switch is not claimed. Nothing here is a claim about the mass gap.
+and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open.
+The small-coupling theorem (T6) gives neither a numerical coupling threshold nor uniqueness of the switch.
+Nothing here is a claim about the mass gap.
 Section~\ref{sec:setup} fixes the operator and its symmetries, Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
 (T1)--(T8) in order, and Section~\ref{sec:open} lists what
 remains open.

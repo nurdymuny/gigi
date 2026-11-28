@@ -33,7 +33,13 @@ source is unique there. Appendix F gives the leading gap
 `C* g^(-5/2) exp[-1/(2√3 g²)]` with an exact positive flux formula for
 `C*`. Its outward one-path enclosure is
 `0.9905565925 < C* < 0.9905565995`, certifying the rounded `0.99056`.
-The theorem does not give a numerical finite-coupling threshold.
+The asymptotic theorem does not give a numerical finite-coupling threshold.
+The separate finite estimate in Section 8 and Appendix F fixes
+`g = 10^-20`: with `h = g²` and `T_h = h^(-5/4) exp[-1/(2√3 h)]`,
+the half-weight gap divided by `T_h` is in `(0.98748, 0.99363)` and
+the 25–75 percent source width divided by `h T_h` is in `(1.368, 1.377)`.
+These do not bound the global minimum over the source window or certify
+the inter-sector crossing at a named coupling.
 
 Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
 
@@ -77,6 +83,7 @@ Paths are relative to the repository root.
 | `sections/appD-neutral-handoff.tex` | isolated neutral pair, well weights, gap profile, width law, and matching logarithmic bounds from a connecting tube | `scripts/check_h8_orbit_well_count.py` (exact source, oscillator, and proof-algebra checks; no spectral calculation) |
 | `sections/appE-figure-sources.tex` | source ledger for all figures; §8 gives the handoff input table | `make_figures.py`, formulas, registration and certified receipt |
 | `sections/appF-neutral-prefactor.tex` | transverse quadraticity, matched tails, projected flux and certified rounding | `python scripts/certify_six_shapes_prefactor.py` (outward Arb enclosure); `python scripts/check_six_shapes_prefactor.py` (floating-point cross-check) |
+| Appendix F, finite-coupling subsection | whole-cut action, true matched flux, spectral projection, and named-coupling gap and width | [Exterior and projection proof](../../research/six-shapes-finite-cut-action-2026-11-28.md); [common-domain local proof](../../research/six-shapes-finite-local-flux-2026-11-28.md); `python scripts/certify_six_shapes_finite_cut_action.py` and `python scripts/certify_six_shapes_finite_local_flux.py` |
 | `refs.tex` | bibliography; every entry is cited | — |
 
 My point-by-point response to the 28 November report is `REVISION-2026-11-28.md`.

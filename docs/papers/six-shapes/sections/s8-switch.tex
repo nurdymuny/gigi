@@ -613,6 +613,35 @@ are proved in Appendix~\ref{app:neutral-prefactor}. The decimal is
 certified by interval evaluation of the flux expression, not by
 estimating a spectral gap.
 
+\begin{corollary}[Neutral gap and width at a named coupling]
+\label{cor:neutral-finite}
+In the reduced neutral $SU(2)$ problem at $t=3$, take $g=10^{-20}$,
+$h=g^2$, and $T_h=h^{-5/4}e^{-1/(2\sqrt3 h)}$. In the moving interval
+$0\le\lambda\le3\lambda_*/2$, each weight $w\in[1/4,3/4]$ is
+attained at a unique source $s_w=1+\lambda_w h$.
+With $G_{1/2}=E_{1,0}(s_{1/2})-E_{0,0}(s_{1/2})$,
+\begin{align}
+ 0.98748 &< G_{1/2}/T_h < 0.99363, \label{eq:finite-neutral-gap}\\
+ 1.368 &< (s_{3/4}-s_{1/4})/(hT_h) < 1.377. \label{eq:finite-neutral-width}
+\end{align}
+Before rounding these endpoints outwards, the gap is within $0.31\%$
+of $C_*T_h$ and the source width is within $0.32\%$ of
+$(12/(5\sqrt3))C_*hT_h$.
+\end{corollary}
+
+\begin{plain}
+At this coupling I can bound the gap itself, rather than only the
+coefficient it approaches after rescaling. The two numbers here measure
+different things: the energy separation at equal well weights, and how
+far I have to move the source for the winding weight to go from one
+quarter to three quarters.
+\end{plain}
+
+\noindent\emph{Standing:} the finite estimates and their replay are
+given in Appendix~\ref{app:neutral-prefactor}, \S\ref{app:neutral-finite}.
+These intervals do not bound the global minimum over the source window
+or certify the separate inter-sector crossing at this coupling.
+
 \begin{remark}[Two different exchanges]\label{rem:switch-endpoints}
 The handoff is between the ground profiles of two wells, both neutral. The
 origin's breathing excitation is above this pair; at $s=1$ it is the third

@@ -518,3 +518,97 @@ with all scalar constants enclosed as well, gives
 The checker verifies these printed endpoints against the internal
 ball. They are strictly inside $(0.990555,0.990565)$, so the exact
 coefficient rounds to $0.99056$ at five decimal places.
+
+\subsection{A finite-coupling enclosure}\label{app:neutral-finite}
+
+For Corollary~\ref{cor:neutral-finite} I keep the actual normalized
+Dirichlet states, rather than replacing them by their leading
+transport tails. Here $h=10^{-40}$ throughout. I use comparison
+domains between $D_i\le0.22$ and $D_i<0.24$; the cutoffs are one
+on $D_i\le0.18$ and vanish for $D_i\ge0.21$. The proof has three
+separate estimates.
+
+\emph{The rest of the dividing surface.}
+On the full cut $W_1=d/2$, outside the midpoint chart of polar
+tangent radius $5\times10^{-15}$, one has
+$D_{\rm o}+D_{\rm w}-d\ge6\times10^{-30}$. To see why the
+penalty is quantitative, follow a complete candidate from the
+winding orbit through the cut point to the origin. Use the Agmon
+speed, regularized at the wells. With control
+$a=\dot p+\nabla W_1$, the excess kinetic-plus-potential action is
+$\tfrac12\int|a|^2$. In the five directions normal to the two
+outgoing branches and their colour translates, the Hessian costs
+at least $u=1/\sqrt3$. The distance $m$ to this sheet therefore
+satisfies $m'\le-0.57m+|a|$ up to departure or a cap. A route
+with the stated small defect cannot depart laterally. Any ascent
+of $W_1$ consumes at least twice that ascent in defect action;
+this excludes using the outward branch and returning to the
+origin at that budget. The same argument excludes returning to
+the cut from the inward cap. Near the reference crossing the
+polar map converts the resulting distance bound into the stated
+chart radius. The bulk Agmon envelope costs less than
+$\exp(8\times10^9)$ per state, leaving the flux outside the chart
+below $e^{-4\times10^{10}}e^{-d/h}$. This estimate does not
+require the phase to be smooth on that exterior.
+
+\emph{The true states in the midpoint chart.}
+Write $B_i=h^{-k_i/4}b_i e^{-\phi_i/h}$ for the leading transported
+state with the normalized well Gaussian. On these domains its
+local cutoff has residual less than $10^{-29}$ in energy units.
+The isolated one-well spectrum controls the normalized state in
+the core. For $F_i=v_i/B_i$ the comparison is with the backward
+diffusion of drift $-\nabla\phi_i+h\nabla\log b_i$ and reaction
+$h(\lambda^2Z-\Delta b_i/(2b_i))-(E_i-e_i^{(0)})$.
+Stopping first near each well and then on the two paths to the
+cut controls the launch, transport and exit terms on the same
+Dirichlet domains. In the central integration disk the relative
+amplitude errors are at most $6.7\times10^{-6}$ on the origin
+side and $8\times10^{-6}$ on the winding side. The scaled normal
+derivatives follow from a Poisson ball estimate. Outside that
+disk the quadratic action and the weighted side-exit estimate
+bound the annulus by $10^{-11}$ of the leading flux. The
+Wronskian integral in the chart lies between $0.997$ and $1.003$
+times its leading Gaussian value, uniformly for
+$|\lambda-\lambda_*|\le3\times10^{-8}$.
+
+\emph{From flux to the two observables.}
+The third neutral level is separated from the two comparison
+ground energies by more than $0.17$ in these energy units.
+The projection and orthonormalization errors have action scale
+at least $0.36>d$ in the quadratic cutoff terms. On the
+handoff band the detuning is exponentially small, so the
+energy difference multiplying the overlap in
+\eqref{eq:prefactor-projected} is harmless at the flux scale.
+The same projection puts the band inside
+$|\lambda-\lambda_*|<3\times10^{-8}$, and the change of the
+leading transport coefficient on it is at most a factor
+$\exp(10|\lambda-\lambda_*|)$ in either direction.
+Writing $w$ for the ground-state winding weight one obtains
+\[
+ \big|G\,dw/d\lambda-2(5/6)w(1-w)\big|<10^{-7},
+ \qquad 1/4\le w\le3/4 .
+\]
+The source endpoints bracket the band. This positive slope
+throughout the band establishes unique weight crossings.
+At half weight the two-level formula gives the gap from twice
+the interaction, with the explicit weight error. Integrating
+$ds=h\,d\lambda$ using the weight derivative gives the
+width in \eqref{eq:finite-neutral-width}. In particular this
+step does not identify the finite half-weight source with the
+fixed leading balance $\lambda=\lambda_*$.
+
+The detailed inequalities are in the two companion notes under
+\path{docs/research} in the code-and-data supplement:
+\begin{quote}\small
+\path{six-shapes-finite-cut-action-2026-11-28.md}\\
+\path{six-shapes-finite-local-flux-2026-11-28.md}
+\end{quote}
+The same supplement contains the outward-arithmetic replays:
+\begin{quote}\small
+\path{scripts/certify_six_shapes_finite_cut_action.py}\\
+\path{scripts/certify_six_shapes_finite_local_flux.py}
+\end{quote}
+The latter rechecks the common launch, transport, derivative and
+integration budgets and recomputes the enclosure of $C_*$.
+The interval arithmetic verifies constants in the analytic
+argument; no matrix spectrum or parameter grid enters these bounds.

@@ -22,6 +22,7 @@ Paths are relative to the archive root, which mirrors the repository (github.com
 | T5 the origin splitting | `scripts/check_h8_origin_splitting.py`; independent Fock-basis check `scripts/check_h8_origin_fock.py` | `research/h8-origin-splitting-20261127/`, `research/independent-checks-20261127/` |
 | T6 the switch; (M) at the control | `scripts/check_six_shapes_minimum.py` (exact algebra of the proof of (M), plus direct sampling) | `research/six-shapes-minimum-20261128/` |
 | Tuned neutral gap prefactor (Appendix F) | `scripts/certify_six_shapes_prefactor.py` (outward enclosure); `scripts/check_six_shapes_prefactor.py` (floating-point cross-check) | paper's convergence and enclosure tables |
+| Neutral gap and source width at a named coupling (Appendix F) | `docs/research/six-shapes-finite-cut-action-2026-11-28.md`, `docs/research/six-shapes-finite-local-flux-2026-11-28.md`; `scripts/certify_six_shapes_finite_cut_action.py`, `scripts/certify_six_shapes_finite_local_flux.py` | outward arithmetic and deliberate bad controls printed by the checks; no spectral simulation |
 | T7 the charge barrier | `scripts/check_h8_charge_tail.py`; proof note `h8-charge-tail-*` | `research/h8-charge-tail-20261127/` |
 | T8 the certified ceiling | `scripts/h8_step3_certify.py` (Arb ball arithmetic); lemma `docs/research/borrowed-routes-20261128/H8-step3-closure.md`; audit `H8-step3-certified-audit.md` | `research/h8-step3-certified-20261128/receipt.json` |
 | Figures 1–5 and the Appendix D data tables | `docs/papers/six-shapes/make_figures.py` (closed forms and the T8 receipt; writes the figures and `sections/appD-figure-data.tex`) | the figures; Appendix D |
@@ -33,6 +34,8 @@ python scripts/check_six_shapes_minimum.py /tmp/m.json
 python scripts/check_h8_origin_fock.py /tmp/fock.json
 python scripts/check_six_shapes_prefactor.py
 python scripts/certify_six_shapes_prefactor.py
+python scripts/certify_six_shapes_finite_cut_action.py
+python scripts/certify_six_shapes_finite_local_flux.py
 python docs/papers/six-shapes/make_figures.py
 ```
 The `check_h7_*` and `check_h8_*` scripts read the paper and notes and stamp their receipts with the git revision, so

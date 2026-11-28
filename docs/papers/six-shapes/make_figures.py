@@ -102,7 +102,7 @@ def fig_six_shapes():
         (part, PART, "partner", "breathes against", f"charge 0,  $\\mu_+={MU_P:.3f}$"),
         (pair, PAIR, "charge-1 pair", "tilts", f"charge $\\pm1$,  $\\sqrt{{t}}+1/\\sqrt{{t}}={W_PAIR:.3f}$"),
     ]
-    planes = [((0, 1), "axis 1 (stretched)\nagainst axis 2"), ((1, 2), "the two equal\naxes 2 and 3")]
+    planes = [((0, 1), "across: axis 1 (stretched)\nup: axis 2"), ((1, 2), "across: axis 2\nup: axis 3\n(the two equal axes)")]
     fig, axes = plt.subplots(2, 4, figsize=(6.8, 3.55))
     eps = 0.30
     for c, (u, col, name, verb, sub) in enumerate(cols):
@@ -122,8 +122,6 @@ def fig_six_shapes():
             if r == 0:
                 ax.set_title(name, fontsize=9.5, color=INK, weight="bold", pad=30)
                 ax.text(0, 1.55, f"{verb}\n{sub}", fontsize=7.0, color=MUTED, ha="center", va="bottom", linespacing=1.25)
-            ax.text(1.42, -0.08, f"axis {i+1}", fontsize=6.0, color=MUTED, ha="right", va="top")
-            ax.text(0.06, 1.42, f"axis {j+1}", fontsize=6.0, color=MUTED, ha="left", va="top")
     fig.text(0.5, 0.06, "grey: the winding-one vacuum;  solid and dashed: the two opposite phases of one vibration",
              ha="center", fontsize=7.5, color=MUTED)
     fig.subplots_adjust(wspace=0.05, hspace=0.12, left=0.13)
@@ -132,7 +130,7 @@ def fig_six_shapes():
 
 # ---------------------------------------------------------------- Figure 2: the landscape and the path
 def fig_landscape():
-    lam = np.linspace(-0.25, 1.35, 600)
+    lam = np.linspace(-0.22, 1.22, 600)
     V = (1 + 2 / T) * (lam - lam ** 2) ** 2 / 2          # g^2 V along the Maurer-Cartan line
     CS = 3 * lam ** 2 - 2 * lam ** 3
     fig = plt.figure(figsize=(6.6, 4.4))
@@ -144,15 +142,12 @@ def fig_landscape():
     a2.set_ylabel(r"Chern–Simons number")
     a2.set_xlabel(r"$\lambda$  (field $= \lambda\, q_{\rm MC}$)")
     for ax in (a1, a2):
-        for x, lab in ((0, "winding 0"), (0.5, "barrier max. on the line"), (1, "winding 1")):
+        ax.grid(False)
+        for x in (0, 0.5, 1):
             ax.axvline(x, color=RULE, lw=0.8, zorder=0)
-        ax.axvline(1.15, color=MUTED, lw=0.9, ls=":", zorder=0)
-    a1.text(-0.02, 0.17, "winding 0", fontsize=7.5, color=MUTED, va="top", ha="right")
-    a1.text(0.48, 0.17, "barrier max.\non the line", fontsize=7.5, color=MUTED, va="top", ha="right")
-    a1.text(0.98, 0.17, "winding 1", fontsize=7.5, color=MUTED, va="top", ha="right")
-    a1.text(1.13, 0.135, "sourced background's\nlocation $s=1.15$\n(not stationary here)", fontsize=6.8, color=MUTED,
-            va="top", ha="right", bbox=dict(fc="white", ec="none", pad=0.6))
-    a1.set_ylim(-0.01, 0.18)
+    a2.set_xticks([0, 0.5, 1])
+    a2.set_xticklabels(["0\nwinding 0", "1/2\nbarrier max.\non the line", "1\nwinding 1"], fontsize=7.5)
+    a1.set_ylim(-0.006, 0.068); a1.set_yticks([0, 0.025, 0.05])
     plt.setp(a1.get_xticklabels(), visible=False)
     a1.set_title("(a), (b)  along the straight Maurer–Cartan line", loc="left", color=INK)
     # (c) the plane diag(x, y, y) in p = gq, drawn in (x, sqrt2 y) so the metric dx^2 + 2dy^2 is Euclidean
@@ -176,20 +171,20 @@ def fig_landscape():
         p = p - 1e-4 * np.linalg.solve(Gm, grad)
         path.append(p.copy())
         if p @ p < 1e-5: break
-    path = np.array(path)
+    path = np.array(path); DATA["path"] = path
     a3.plot(path[:, 0], math.sqrt(2) * path[:, 1], color=COMP, lw=1.8)
     a3.annotate("", xy=(pmc[0] + 0.16 * v[0], math.sqrt(2) * (pmc[1] + 0.16 * v[1])),
                 xytext=(pmc[0], math.sqrt(2) * pmc[1]), arrowprops=dict(arrowstyle="-|>", color=COMP, lw=1.2))
     k = int(np.argmin(np.abs(np.sqrt(2) * path[:, 1] - 0.85)))
-    a3.text(path[k, 0] + 0.05, math.sqrt(2) * path[k, 1], "gradient line:\naction exactly $1/(2\\sqrt{t})$",
-            fontsize=7.5, color=INK, va="center")
+    a3.text(-0.18, 1.0, "gradient line\n(blue): action\nexactly $1/(2\\sqrt{t})$",
+            fontsize=7.5, color=INK, va="center", ha="left", bbox=dict(fc="white", ec="none", pad=0.8))
     a3.plot([0], [0], "o", color=INK, ms=4); a3.text(0.02, -0.12, "zero field", fontsize=7.5, color=MUTED)
     a3.plot([pmc[0]], [math.sqrt(2) * pmc[1]], "o", color=INK, ms=4)
     a3.text(pmc[0] - 0.04, math.sqrt(2) * pmc[1] + 0.08, "winding-one vacuum", fontsize=7.5, color=MUTED, ha="right")
     a3.text(pmc[0] + 0.06, math.sqrt(2) * pmc[1] - 0.10, "competitor:\nfirst step\ndownhill", fontsize=7.5, color=INK, va="top")
     a3.set_xlabel(r"$x$"); a3.set_ylabel(r"$\sqrt{2}\,y$")
     a3.set_title("(c)  the plane diag$(x,y,y)$, $p=gq$", loc="left", color=INK)
-    a3.set_aspect("equal"); a3.set_xlim(-0.2, 0.95); a3.set_ylim(-0.25, 1.75)
+    a3.set_aspect("equal"); a3.set_xlim(-0.2, 1.02); a3.set_ylim(-0.25, 1.75)
     save(fig, "fig2-landscape")
 
 
@@ -200,28 +195,35 @@ def harmonic(s, t=T):
     return math.sqrt(w2[0]), math.sqrt(2 * s * (1 + 2 / t - s))
 
 
+S0 = (T + 2) * (math.sqrt(T + 8) - math.sqrt(T)) / (4 * math.sqrt(T))     # the harmonic switch s_0^*(t)
+REGISTERED = (("0.03", 1.1674), ("0.05", 1.1809), ("0.07", 1.1931))       # registered O(g^2) predictions (data table only)
+
+
 def fig_switch():
-    s = np.linspace(1.0, 1.245, 400)
+    s = np.linspace(1.0, 1.24, 400)
     wc, wh = np.array([harmonic(x) for x in s]).T
-    s0 = (T + 2) * (math.sqrt(T + 8) - math.sqrt(T)) / (4 * math.sqrt(T))
-    fig, ax = plt.subplots(figsize=(5.4, 3.0))
-    ax.plot(s, wc, color=COMP, lw=1.8)
-    ax.plot(s, wh, color=HEL, lw=1.8, ls=(0, (5, 2)))
-    ax.text(1.02, harmonic(1.02)[0] - 0.035, "competitor (charge 0)", color=INK, fontsize=8)
-    ax.text(1.02, harmonic(1.02)[1] + 0.012, "Helike (charge $\\pm2$)", color=INK, fontsize=8)
-    ax.plot([s0], [harmonic(s0)[0]], "o", color=INK, ms=4.5, zorder=5)
-    ax.annotate(f"harmonic switch\n$s_0^*={s0:.4f}$", xy=(s0, harmonic(s0)[0]), xytext=(s0 + 0.03, harmonic(s0)[0] - 0.13),
-                fontsize=8, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
-    ax.axvline(1.15, color=RULE, lw=0.8); ax.text(1.152, 0.86, "controls\n$s=1.15$", fontsize=7, color=MUTED)
-    for g2, sv in (("0.03", 1.1674), ("0.05", 1.1809), ("0.07", 1.1931)):
-        ax.plot([sv], [0.765], marker="|", color=INK, ms=8, mew=1.0)
-        ax.text(sv, 0.745, g2, fontsize=6.5, color=MUTED, ha="center", va="top")
-    ax.text(1.162, 0.765, "registered perturbative predictions at $g^2=$  ", fontsize=6.8, color=MUTED, va="center", ha="right")
-    ax.text(1.003, 0.98, "competitor lowest", fontsize=7.5, color=MUTED, style="italic")
-    ax.text(1.205, 1.17, "Helike lowest", fontsize=7.5, color=MUTED, style="italic")
+    w0 = harmonic(S0)[0]
+    fig, ax = plt.subplots(figsize=(5.4, 3.1))
+    ax.grid(False)
+    ax.axvspan(1.0, S0, color=COMP, alpha=0.06, lw=0, zorder=0)
+    ax.axvspan(S0, 1.24, color=HEL, alpha=0.06, lw=0, zorder=0)
+    ax.plot(s, wc, color=COMP, lw=1.9, zorder=3)
+    ax.plot(s, wh, color=HEL, lw=1.9, ls=(0, (5, 2)), zorder=3)
+    # direct labels at the right-hand line ends
+    ax.text(1.243, wc[-1], "competitor\n$\\omega_C(s)$, charge 0", color=INK, fontsize=8, va="center", ha="left")
+    ax.text(1.243, wh[-1], "Helike\n$\\omega_H(s)$, charge $\\pm2$", color=INK, fontsize=8, va="center", ha="left")
+    # the crossing: the one thing to look at
+    ax.plot([S0, S0], [0.74, w0], color=INK, lw=0.7, ls=(0, (2, 2)), zorder=2)
+    ax.plot([S0], [w0], "o", color=INK, ms=6.5, zorder=5, mec="white", mew=1.2)
+    ax.annotate(f"the switch\n$s_0^*={S0:.4f}$", xy=(S0, w0), xytext=(S0 - 0.012, w0 + 0.085), ha="right",
+                fontsize=8.5, color=INK, arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkA=0, shrinkB=4))
+    ax.text(1.004, 0.755, "competitor lowest", fontsize=7.5, color=MUTED, va="bottom")
+    ax.text(1.236, 0.755, "Helike lowest", fontsize=7.5, color=MUTED, va="bottom", ha="right")
     ax.set_xlabel("source strength $s$  ($s=1$: no sources)")
     ax.set_ylabel("harmonic frequency")
-    ax.set_ylim(0.72, 1.25)
+    ax.set_title("$t=3$, harmonic approximation at the sourced background $s\\,q_{\\rm MC}$", loc="left", color=MUTED,
+                 fontsize=8)
+    ax.set_xlim(1.0, 1.24); ax.set_ylim(0.74, 1.30)
     save(fig, "fig3-switch")
 
 
@@ -229,19 +231,22 @@ def fig_switch():
 def fig_origin():
     g2 = np.linspace(0, 0.03, 200)
     fig, ax = plt.subplots(figsize=(5.4, 3.0))
-    ax.plot(g2, np.full_like(g2, W_H), color=HEL, lw=1.8, ls=(0, (5, 2)))
-    ax.plot(g2, W_H - (16 / 3) * g2, color=COMP, lw=1.8)
+    ax.grid(False)
+    ax.plot(g2, np.full_like(g2, W_H), color=HEL, lw=1.9, ls=(0, (5, 2)))
+    ax.plot(g2, W_H - (16 / 3) * g2, color=COMP, lw=1.9)
     ax.axhline(W_C, color=MUTED, lw=0.9, ls=":")
-    ax.text(0.0298, W_H + 0.006, "Helike's pair: quasimode centre unchanged to all algebraic orders", color=INK, fontsize=8, ha="right", va="bottom")
-    ax.text(0.0015, 1.02, "origin breathing quasimode centre:\nslope $-2\\kappa_{\\rm ad}(1+1/t)=-16/3$",
-            color=INK, fontsize=8, va="top")
-    ax.text(0.0298, W_C + 0.006, "the other well's ground state ($\\omega_C$, harmonic)", color=MUTED, fontsize=7.5,
+    ax.text(0.0298, W_H + 0.008, "Helike's level  $E_{0,\\pm2}-E_{0,0}=2u+O(e^{-c/g^2})$", color=INK, fontsize=8,
             ha="right", va="bottom")
+    xb = 0.016
+    ax.text(0.0008, 1.025, "breathing level  $E_{2,0}-E_{0,0}=2u-\\frac{16}{3}g^2+O(g^3)$",
+            color=INK, fontsize=8, ha="left", va="top")
+    ax.text(0.0298, W_C + 0.008, "$E_{1,0}-E_{0,0}\\to\\omega_C$ as $g\\to0$ (the other well)", color=MUTED,
+            fontsize=7.5, ha="right", va="bottom")
     ax.set_xlabel("coupling $g^2$")
-    ax.set_ylabel("excitation above the vacuum")
-    ax.set_title("$t=3$, $s=1$, the zero-field well, reduced model; first order in $g^2$, higher orders not drawn",
+    ax.set_ylabel("level above the vacuum")
+    ax.set_title("$SU(2)$, $t=3$, $s=1$, reduced model; leading terms drawn (valid for small $g$, no explicit range)",
                  loc="left", color=MUTED, fontsize=7.5)
-    ax.set_xlim(0, 0.0305); ax.set_ylim(0.74, 1.2)
+    ax.set_xlim(0, 0.0305); ax.set_ylim(0.74, 1.22)
     save(fig, "fig4-origin")
 
 
@@ -276,7 +281,115 @@ def fig_fences():
     save(fig, "fig5-fences")
 
 
+# ---------------------------------------------------------------- Appendix D: the data behind every figure
+DATA = {}
+REG_SRC = "docs/research/helike-flux-background-registration-2026-11-24.md"
+CERT_SRC = "research/h8-step3-certified-20261128/receipt.json"
+
+
+def tex_table(label, caption, cols, head, rows):
+    out = ["\\begin{table}[h]", "\\centering\\small", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
+           f"\\begin{{tabular}}{{{cols}}}", "\\toprule", " & ".join(head) + " \\\\", "\\midrule"]
+    out += [" & ".join(r) + " \\\\" for r in rows]
+    out += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+    return "\n".join(out)
+
+
+def write_figure_data():
+    """Write sections/appD-figure-data.tex: for every figure, the formula or file each plotted quantity comes from and
+    the plotted values at representative points. Generated by this script, so the tables and figures cannot drift."""
+    f = lambda x, n=4: f"${x:.{n}f}$"
+    sci = lambda x: "$%s\\times10^{%d}$" % tuple(f"{x:.0e}".split("e")[0:1] + [int(f"{x:.0e}".split("e")[1])])
+    L = ["% generated by make_figures.py -- do not edit by hand",
+         "\\section{The data behind the figures}\\label{app:figure-data}",
+         "Every figure is drawn by \\texttt{make\\_figures.py} (in the code archive) from closed forms in the text or "
+         "from a committed receipt; nothing is fitted. For each figure, the table below gives where each plotted "
+         "quantity comes from and its values at representative points. The script writes these tables as well, so "
+         "the tables and the figures cannot drift apart. Throughout, $t=3$, $u=1/\\sqrt t$, and decimals are "
+         "rounded to the digits shown.", ""]
+    # Figure 1
+    rows = []
+    for name, val, formula, charge, drawn in (
+            ("competitor", W_C, "$\\tfrac12(\\sqrt{t+8}-\\sqrt t)$", "0", "the unique mode"),
+            ("Helike", W_H, "$2/\\sqrt t$", "$\\pm2$", "the member $E_{22}-E_{33}$"),
+            ("partner", MU_P, "$\\tfrac12(\\sqrt{t+8}+\\sqrt t)$", "0", "the unique mode"),
+            ("charge-1 pair", W_PAIR, "$\\sqrt t+1/\\sqrt t$", "$\\pm1$", "the member $E_{12}+uE_{21}$")):
+        rows.append([name, formula, f(val, 4), charge, drawn])
+    L.append(tex_table("tab:data-fig1",
+        "Data for Figure~\\ref{fig:six-shapes}. Modes are eigenvectors of $\\operatorname{Hess}W$ at "
+        "$\\pmc=\\operatorname{diag}(u,1,1)$ (computed numerically, $g=1$; the frequencies agree with the closed forms "
+        f"to {sci(max(abs(abs(ev[np.argmin(np.abs(np.abs(ev)-v))])-v) for v in (W_C, W_H, MU_P, W_PAIR)))}). "
+        "Drawn: the cross-sections of $\\{x:x^{\\mathsf T}(pp^{\\mathsf T})^{-1}x=1\\}$ for $p=\\pmc\\pm0.3\\,v$, $v$ a "
+        "unit mode; source: Theorem~\\ref{thm:six} and Table~\\ref{tab:six}.",
+        "llrcl", ["shape", "frequency", "value", "charge", "member drawn"], rows))
+    # Figure 2
+    vline = lambda l: (1 + 2 / T) * (l - l ** 2) ** 2 / 2
+    cs = lambda l: 3 * l ** 2 - 2 * l ** 3
+    rows = [[f(l, 2), f(vline(l), 5), f(cs(l), 3)] for l in (-0.2, 0, 0.25, 0.5, 0.75, 1.0, 1.2)]
+    path = DATA["path"]
+    Wp = lambda x, y: 0.5 * (OMEGA[0] * x ** 2 + 2 * OMEGA[1] * y ** 2) - x * y ** 2
+    act = Wp(U, 1.0) - Wp(0, 0)
+    L.append(tex_table("tab:data-fig2",
+        "Data for Figure~\\ref{fig:landscape}. Panels (a), (b): $g^2V(\\lambda\\qmc)=\\tfrac12(1+2/t)(\\lambda-"
+        "\\lambda^2)^2$ and $\\CS=3\\lambda^2-2\\lambda^3$ (Proposition~\\ref{prop:mcline}). Panel (c): level sets of "
+        "$W=\\tfrac12(\\sqrt t\\,x^2+2u\\,y^2)-xy^2$ on $\\operatorname{diag}(x,y,y)$; the gradient line is the "
+        "metric gradient flow of $W$ (metric $dx^2+2\\,dy^2$), integrated by explicit Euler with step $10^{-4}$ from "
+        f"$10^{{-4}}$ off the vacuum along the competitor, {len(path) - 1} steps, ending at distance "
+        f"{sci(np.hypot(path[-1, 0], math.sqrt(2) * path[-1, 1]))} from zero field. Its action is the drop in $W$, "
+        f"$W(\\pmc)-W(0)=1/(2\\sqrt t)={act:.5f}$ (Theorem~\\ref{{thm:path-action}}).",
+        "rrr", ["$\\lambda$", "$g^2V$ on the line", "$\\CS$"], rows))
+    # Figure 3
+    pts = sorted(set([1.0, 1.04, 1.08, 1.12, S0, 1.15, 1.16, 1.20, 1.24]))
+    rows = []
+    for x in pts:
+        wc, wh = harmonic(x)
+        tag = " (switch)" if x == S0 else (" (controls)" if abs(x - 1.15) < 1e-12 else "")
+        rows.append([f(x, 4) + tag, f(wc), f(wh), f"${wc - wh:+.4f}$"])
+    h = 1e-6
+    slope = ((harmonic(S0 + h)[0] - harmonic(S0 + h)[1]) - (harmonic(S0 - h)[0] - harmonic(S0 - h)[1])) / (2 * h)
+    L.append(tex_table("tab:data-fig3",
+        "Data for Figure~\\ref{fig:switch}. $\\wH(s)^2=2s(1+2/t-s)$ and $\\wC(s)^2$ is the smaller eigenvalue of the "
+        "charge-0 block $M_s$ of \\eqref{eq:switch-Ms}; see \\eqref{eq:switch-wH}. They cross at "
+        "$s_0^*=(t+2)(\\sqrt{t+8}-\\sqrt t)/(4\\sqrt t)$ with $d(\\wC-\\wH)/ds=" + f"{slope:.3f}" + "$ there. Not drawn: the "
+        "registered order-$g^2$ predictions $s^*=" + ", ".join(f"{v}" for _, v in REGISTERED) + "$ at $g^2=" +
+        ", ".join(g for g, _ in REGISTERED) + "$ (\\texttt{" + REG_SRC.replace("_", "\\_") + "}), which are "
+        "predictions, not observed or certified crossings.",
+        "lrrr", ["$s$", "$\\wC(s)$", "$\\wH(s)$", "$\\wC-\\wH$"], rows))
+    # Figure 4
+    rows = [[f(g, 3), f(W_H), f(W_H - 16 / 3 * g), f(W_C)] for g in (0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03)]
+    L.append(tex_table("tab:data-fig4",
+        "Data for Figure~\\ref{fig:origin}: the leading terms of Corollary~\\ref{cor:origin-eigen} ($SU(2)$, $s=1$), "
+        "with $2u=2/\\sqrt t$ and the slope $-2\\kappa_{\\rm ad}(1+1/t)=-16/3$ of Theorem~\\ref{thm:origin-split}. The "
+        "corollary holds for all sufficiently small $g$ with no explicit threshold, so the columns are leading terms, "
+        "not certified values at these couplings.",
+        "rrrr", ["$g^2$", "Helike $2u$", "breathing $2u-\\tfrac{16}{3}g^2$", "limit $\\wC$"], rows))
+    # Figure 5
+    rec = json.loads((ROOT / CERT_SRC).read_text())
+    sig = 3 * S / 2; U5 = 274 / (30 * math.sqrt(3))
+    rows = []
+    for m in range(10):
+        b = sig + m ** 2 / (4 * T * sig)
+        st = "vacuum floor" if m == 0 else ("open (below ceiling)" if b < 5.12221 else "excluded")
+        rows.append([str(m), f"${225 + m * m}/(30\\sqrt3)$", f(b), st])
+    L.append(tex_table("tab:data-fig5a",
+        "Data for Figure~\\ref{fig:fences}: the charge barrier $\\sigma+m^2/(4t\\sigma)=(225+m^2)/(30\\sqrt3)$ at "
+        "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-barrier}), compared with the certified ceiling $5.12221$.",
+        "rlrl", ["$|m|$", "barrier (exact)", "decimal", "status"], rows))
+    rows = []
+    for c in rec["couplings"]:
+        lo, hi = c["mu2_enclosure"]
+        rows.append([c["g2"], f"{lo:.5f}", f"{hi:.5f}", f"{U5 - hi:.4f}", c["verdict"].split(":")[0]])
+    L.append(tex_table("tab:data-fig5b",
+        "Data for Figure~\\ref{fig:fences}: the certified upper ends for $E_{1,0}$ at each registered coupling, read "
+        "from \\texttt{" + CERT_SRC.replace("_", "\\_") + "} (Theorem~\\ref{thm:fences-ceiling}, "
+        "Appendix~\\ref{app:certification}). The drawn ceiling is the largest upper end, $5.12221$. Margin: "
+        "$274/(30\\sqrt3)$ minus the upper end.",
+        "lrrrl", ["$g^2$", "enclosure, lower", "upper end", "margin", "verdict"], rows))
+    L.append("\\clearpage")
+    (HERE / "sections" / "appD-figure-data.tex").write_text("\n".join(L) + "\n")
+
+
 if __name__ == "__main__":
-    fig_six_shapes(); fig_landscape(); fig_switch(); fig_origin(); fig_fences()
+    fig_six_shapes(); fig_landscape(); fig_switch(); fig_origin(); fig_fences(); write_figure_data()
     print("eigenvalues of Hess W at q_MC:", np.round(np.sort(ev), 5))
     print("written:", sorted(p.name for p in OUT.iterdir()))

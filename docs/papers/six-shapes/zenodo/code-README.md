@@ -23,7 +23,7 @@ Paths are relative to the archive root, which mirrors the repository (github.com
 | T6 the switch; (M) at the control | `scripts/check_six_shapes_minimum.py` (exact algebra of the proof of (M), plus direct sampling) | `research/six-shapes-minimum-20261128/` |
 | T7 the charge barrier | `scripts/check_h8_charge_tail.py`; proof note `h8-charge-tail-*` | `research/h8-charge-tail-20261127/` |
 | T8 the certified ceiling | `scripts/h8_step3_certify.py` (Arb ball arithmetic); lemma `docs/research/borrowed-routes-20261128/H8-step3-closure.md`; audit `H8-step3-certified-audit.md` | `research/h8-step3-certified-20261128/receipt.json` |
-| Figures 1–5 | `docs/papers/six-shapes/make_figures.py` (closed forms and the T8 receipt) | the figures |
+| Figures 1–5 and the Appendix D data tables | `docs/papers/six-shapes/make_figures.py` (closed forms and the T8 receipt; writes the figures and `sections/appD-figure-data.tex`) | the figures; Appendix D |
 
 ## Rerunning
 Quick checks (seconds to a minute):

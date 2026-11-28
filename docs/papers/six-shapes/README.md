@@ -38,7 +38,7 @@ PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
 ```
 
-The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 72 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
+The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 74 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
 
 ## Files and the source notes each section draws on
 

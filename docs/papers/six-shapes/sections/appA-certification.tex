@@ -1,0 +1,219 @@
+% Appendix A: the certified computation. ASCII only.
+\section{The certified computation}\label{app:certification}
+
+This appendix describes the ball-arithmetic computation behind Theorem~\ref{thm:fences-ceiling}: how the two integrals
+over $SO(3)$ are reduced to a rectangle and enclosed, how the pencil test is decided, and how an independent audit
+checked the code and the numbers.
+
+\begin{plain}
+Each number in the computation is carried as a small interval that is guaranteed to contain the true value, and every
+operation widens the interval enough to stay honest. The integrals over the rotation group are cut into many small
+boxes; on each box the integrand is replaced by a polynomial with a proven error bound. A second person then tried to
+break the code, recomputed the numbers with a separate program, and deliberately planted errors to see which of them
+the checks would catch.
+\end{plain}
+
+\noindent Setting and notation are those of Section~\ref{subsec:fences-lemma}: $t=3$, $s=1$, $\g=\su(2)$, $\alpha=1$,
+$A=|J|+P_{\ker J}$, $a=\qmc$, and the trial pair $(\varphi_0,\psi_1)$. The script is
+\url{scripts/h8_step3_certify.py} in my repository~\cite{davisreport} (sha256
+\texttt{70d66ef1510e061a958a0319dade6c26efbe6b798398e0e510d4332cbbfe6851}), run with python-flint~0.9.0, which exposes
+Arb~\cite{johansson}, at $64$ bits of working precision. Its receipt is
+\url{research/h8-step3-certified-20261128/receipt.json}.
+
+\subsection{Inputs in ball arithmetic}\label{subsec:cert-inputs}
+
+Every number in the script is an Arb ball (a midpoint and a radius whose interval contains the true value) or a matrix
+of balls, and every operation is a ball operation. The constants $\pi$, $\sqrt3$, $\sqrt{11}$, $u$, $\omega$, $\wC$,
+$r=(\sqrt3+\sqrt{11})/4$, $U=274/(30\sqrt3)$ and $(2\pi)^{9/2}$ are ball expressions. The coupling enters as the ball
+around the decimal $g^2$ and $g$ as its ball square root. Floating-point numbers appear only in the heap that orders
+refinement, the stopping rule, the bisection bracket for $\mu^*$ and reported statistics; none of these enters a
+verdict, and each candidate $\mu^*$ is re-tested in balls before it is reported.
+
+\emph{The matrix $A$.} The script assembles $A=J+2\wC\,ee^T+\alpha\sum_kk\,k^T/\|k\|^2$ from the exact entries of $J$
+(Proposition~\ref{prop:blocks}), with $e$ the competitor eigenvector and $k$ the three colour-tangent vectors. This
+equals $|J|+\alpha P_{\ker J}$ exactly because of the eigenstructure in Table~\ref{tab:six}, which the script confirms in
+balls: all nine residuals $Jv-\lambda v$ contain $0$ and the nine eigenvectors are mutually orthogonal. In any case
+Lemma~\ref{lem:fences-minmax} needs only $A>0$ and $[A,L_\varphi]=0$: $A>0$ is certified by Sylvester's criterion (all
+nine leading minors have positive lower ends), and $[A,L_\varphi]=0$ holds exactly; its ball check at $\varphi=0.7$
+contains $0$.
+
+\emph{The pair formula.} All six entries come from one routine implementing \eqref{eq:fences-pair} in the shifted
+variable $x=q-a$. Because $W$ is cubic and $\nabla W(a)=0$, $\nabla W(a+x)=Jx-g\cof x$ exactly. With $d=a_1-a_2$,
+$w=\Sigma A_1d$ and $m=c-a$, the routine evaluates
+\begin{align*}
+\log\langle G_1,G_2\rangle&=\log(2\pi)^{9/2}-\tfrac12\log\det C-\tfrac12\,d^TA_1\Sigma A_2d,\\
+\text{kinetic}&=\tfrac12\bigl[\tr A_1-\tr(A_1\Sigma A_1)\bigr]+\tfrac12(w-d)^TA_1A_2w,\\
+\mathbb E\,V&=\tfrac12\Bigl[\|\rho\|^2-2g\,\rho\cdot\mathbb E\cof z+\tr(G^TG\Sigma)+g^2\,\mathbb E\|\cof z\|^2\Bigr],
+\end{align*}
+with $\rho=Jm-g\cof m$, $G=J-g\,D\!\cof(m)$ and $z\sim N(0,\Sigma)$. The first two lines are \eqref{eq:fences-pair}
+rewritten; in the third, $\mathbb E\cof z$ is linear in $\Sigma$, $\mathbb E\|\cof z\|^2$ is a quadratic form in $\Sigma$
+given by the fourth-moment pairings, and the cross term $\mathbb E[(Gz)\cdot\cof z]$ is a third moment and vanishes. At
+every coupling the receipt confirms that $\mathbf M_{11}$ overlaps $\pi^{9/2}3^{3/4}$ and $\mathbf K_{11}/\mathbf M_{11}$
+overlaps $3S/2+15g^2/4$.
+
+\subsection{Reduction of the group integrals to a rectangle}\label{subsec:cert-euler}
+
+\begin{lemma}[Euler-angle reduction]\label{lem:cert-euler}
+Let $R_1(\theta)$ rotate coordinates $2,3$ and $R_2(\theta)$ rotate coordinates $1,3$. For $N=N_1$ and $N=N_H$,
+\[
+\int_{SO(3)}N\,dO=2\int_0^\pi\!\!\int_0^\pi N\bigl(R_1(\gamma)R_2(\beta)\bigr)\,\frac{\sin\beta}{4\pi}\,d\gamma\,d\beta .
+\]
+\end{lemma}
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+Proper Euler angles $O=R_1(\varphi_1)R_2(\beta)R_1(\varphi_2)$ parametrize $SO(3)$ bijectively off a null set, with Haar
+density $\sin\beta\,d\beta\,d\varphi_1\,d\varphi_2/(8\pi^2)$ on $[0,\pi]\times[0,2\pi)^2$. Two symmetries of $N$ do the
+reduction.
+\emph{Circle conjugation:} $N(R_1OR_1^T)=N(O)$ for $R_1=R_1(\varphi)$. Indeed $R_1$ is the circle rotation
+$R_\varphi$ of Section~\ref{subsec:fences-lemma}, $\phi(L_\varphi y)=\phi(y)$ with $L_\varphi y=R_1yR_1^T$, and
+$H$ commutes with $L_\varphi$; substituting $x=L_\varphi y$ in $\langle\phi,\phi(\cdot\,O^T)\rangle$ and in
+$\langle\phi,H\phi(\cdot\,O^T)\rangle$ gives the claim. Hence
+$N(R_1(\varphi_1)R_2(\beta)R_1(\varphi_2))=N(R_1(\varphi_1+\varphi_2)R_2(\beta))$, and integrating out $\varphi_1-\varphi_2$
+gives $\int N\,dO=\int_0^\pi\int_{-\pi}^{\pi}N(R_1(\gamma)R_2(\beta))\sin\beta\,d\gamma\,d\beta/(4\pi)$.
+\emph{Reflection:} $N(O^T)=N(O)$, by the substitution $y=xO^T$ and the symmetry of the real inner product (for $N_H$ also
+the symmetry of $H$ on Schwartz functions). Conjugation by $R_1(\pi)=\operatorname{diag}(1,-1,-1)$ sends $R_2(\beta)$ to
+$R_2(-\beta)$. Therefore
+$N(R_1(\gamma)R_2(\beta))=N(R_1(\gamma)R_2(-\beta))$ by conjugation with $R_1(\pi)$ and circle conjugation,
+$=N(R_2(\beta)R_1(-\gamma))$ by reflection, $=N(R_1(-\gamma)R_2(\beta))$ by circle conjugation. So the integrand is even
+in $\gamma$.
+\end{proof}
+
+The rectangle $[0,\pi]^2$ covers the whole group, so no tail estimate is needed at any coupling. This matters: a
+Gaussian tail bound on $SO(3)$ is effective only at the two smallest couplings, and at $g^2\ge0.03$ the integrand is not
+small anywhere on the group. The script also checks both symmetries in balls at three random points per coupling
+(receipt field \texttt{conjugation\_reduction\_checks}).
+
+\subsection{Enclosure on a box}\label{subsec:cert-taylor}
+
+On a box $\beta\in\beta_m\pm\rho_\beta$, $\gamma\in\gamma_m\pm\rho_\gamma$ each intermediate quantity $X$ is propagated
+as a \emph{Taylor model} $(P,r)$: $P$ is a polynomial of total degree at most $4$ in $(\delta\beta,\delta\gamma)$ whose
+coefficients are balls (scalars, vectors or $9\times9$ matrices) computed at the box centre, and $r$ is a number such that
+for every point $\delta$ of the box some choice of coefficients inside their balls gives $\|X(\delta)-P(\delta)\|_F\le r$.
+The operations and their remainders are:
+\begin{itemize}
+\item sum: $r_1+r_2$; product with a constant matrix $K$: $\|K\|_Fr$;
+\item product of models: the exact product truncated to degree $4$, plus a bound on the dropped terms of degree above
+$4$ from the coefficient norms times powers of the box radii, plus $\bar Xr_Y+r_X\bar Y+r_Xr_Y$, where $\bar X$ bounds
+the polynomial part on the box; all by submultiplicativity of the Frobenius norm;
+\item trace: $|\tr E|\le3\|E\|_F$; entry: $|E_{ij}|\le\|E\|_F$; transpose and reshaping preserve the norm; for the
+$27\times27$ tensors, $\|I_3\otimes E\|_F=\sqrt3\|E\|_F$;
+\item $\sin$ and $\cos$ of the angles: the exact Taylor polynomial at the ball midpoint plus the Lagrange remainder
+$\rho^5/5!$;
+\item inverse and $\log\det$ of $C$: $X=P_0(I+Y)$ with $Y=P_0^{-1}(X-P_0)$, where $P_0^{-1}$ and $\det P_0$ are Arb's
+rigorous matrix inverse and determinant enclosures. The script requires $\bar Y<1$ in balls (otherwise the box fails),
+takes the Neumann series to degree $4$ with tail $\bar Y^5/(1-\bar Y)$, certifies $\det P_0>0$, and takes
+$\log\det(I+Y)=\sum_k(-1)^{k+1}\tr Y^k/k$ to degree $4$ with tail $3\bar Y^5/(5(1-\bar Y))$; $\det(I+Y)>0$ on the
+connected set $\|Y\|_F<1$;
+\item $\exp$: $e^{F_0}$ times the degree-$4$ Horner series of the non-constant part $G$, with tail
+$\bar G^5e^{\bar G}/5!$.
+\end{itemize}
+Every remainder is monotone in nonnegative inputs, which are taken at their upper ends, so each operation preserves the
+semantics above.
+
+\emph{Integrating a box.} Over the symmetric box, a monomial $\delta\beta^p\delta\gamma^q$ with $p,q$ both even integrates
+to $4\rho_\beta^{p+1}\rho_\gamma^{q+1}/((p+1)(q+1))$, and because it is nonnegative its ball coefficient contributes a
+ball even though the coefficient choice may depend on the point. A monomial with an odd exponent integrates to $0$ at
+the coefficient midpoint, and the point-dependent part is bounded by the coefficient radius times
+$\sup|\delta\beta^p\delta\gamma^q|$ times the area. The remainder contributes $\pm r$ times the area. The integrands are
+$F_1=N_1\sin\beta/(4\pi)$, $F_H=hF_1$ and $F_G=(h-U)F_1$, with $h=N_H/N_1$ the bracket of \eqref{eq:fences-pair}.
+The function $h$ changes sign, so $\mathbf K_{22}-U\mathbf M_{22}$ involves cancellation; $F_G$ is therefore enclosed
+directly as one Taylor model rather than by subtracting two wide balls, which on true Arb radii is $1.3$ to $3.0$ times
+narrower.
+
+\emph{Cover and refinement.} The initial grid is $8\times8$ boxes on $[0,\pi]^2$; the box contributing most to the total
+width is bisected along its longer side, until the summed width falls below $3\times10^{-4}$ relative to
+$\mathbf M_{22}$ or a time cap of $600$\,s is reached. Bisection is exact, so the boxes always partition the rectangle. A
+box that fails (singular $P_0$, $\bar Y\ge1$, or a non-finite value) is kept with infinite width, and any failed box at
+the end makes the coupling uncertified. No box failed. The tolerance and the cap affect only the width of the enclosure.
+
+\subsection{The pencil test and the receipts}\label{subsec:cert-pencil}
+
+The verdict at a value $U$ is the conjunction of the strict ball inequalities $\mathbf M_{11}>0$, $\det\mathbf M>0$,
+$(\mathbf K-U\mathbf M)_{11}<0$, $\mathbf K_{22}-U\mathbf M_{22}<0$ (redundant given the others, and harmless) and
+$\det(\mathbf K-U\mathbf M)>0$; an Arb comparison $x>0$ is true only if the whole ball is positive. This is the
+square-root-free form of Lemma~\ref{lem:fences-minmax}(5). For $\mu^*$ the script bisects on the integer $k$ in
+$\mu=k/10^5$ and records the smallest grid value at which the test passes, together with its balls.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$g^2$ & $\mathbf M_{22}$ & $\mathbf K_{22}$ & $\mathbf K_{22}-U\mathbf M_{22}$ (direct) & boxes & seconds\\
+\midrule
+$0.002$ & $0.0012265$ & $0.0062821$ & $-1.8520\times10^{-4}$ & $1063$ & $254$\\
+$0.004$ & $0.0034725$ & $0.017786$ & $-5.2524\times10^{-4}$ & $1063$ & $340$\\
+$0.03$ & $0.072321$ & $0.37013$ & $-0.011226$ & $1163$ & $372$\\
+$0.05$ & $0.15739$ & $0.8048$ & $-0.025080$ & $1513$ & $422$\\
+$0.07$ & $0.263875$ & $1.3480$ & $-0.043451$ & $2113$ & $608$\\
+\bottomrule
+\end{tabular}
+\caption{Midpoints of the certified enclosures of the group integrals. Their relative radii are between
+$3\times10^{-6}$ and $1.3\times10^{-5}$; all other entries are at working precision. Full balls, the structure checks
+and the runtimes are in the receipt; total runtime $1996$\,s.}
+\label{tab:cert-entries}
+\end{table}
+
+\subsection{The independent audit}\label{subsec:cert-audit}
+
+A second party audited the script, the receipt and the lemma with the aim of breaking them, and found no soundness
+defect. The audit consisted of four parts.
+
+\emph{Code reading.} Every quantity entering the verdict was confirmed to be a rigorous ball; each Taylor-model
+operation was checked against the semantics of Section~\ref{subsec:cert-taylor}, including the odd-monomial case of box
+integration; cover completeness and the Haar normalization ($\sin\beta/(4\pi)$ on $[0,\pi]^2$, doubled, total measure
+$1$) were confirmed; and the identification of the computed entries with those of Lemma~\ref{lem:fences-minmax} was
+checked index by index.
+
+\emph{Independent implementation.} A separate floating-point program sharing no code with the script (Hessian by finite
+differences, Gaussian moments written in a different form, rotations by Rodrigues' formula) agreed with the script's
+point values of $\log N_1$ and $h$ to $10^{-12}$, including at large rotations where $\log N_1\approx-778$. Integrating
+over the full rotation-vector ball with the Weyl density, without the reduction of Lemma~\ref{lem:cert-euler}, it found
+$\mathbf M_{22}$, $\mathbf K_{22}$ and $\mathbf K_{22}-U\mathbf M_{22}$ inside every receipt ball at all five couplings,
+within $10^{-3}$ of a radius of the midpoint, with two quadrature grids agreeing to eleven digits; its values of $\mu_2$,
+$5.1221667$, $5.1219123$, $5.1179046$, $5.1138853$ and $5.1139178$, lie inside the certified intervals. A $40$-digit
+check placed $\mathbf M_{12}$ and $\mathbf K_{12}$ inside the receipt balls.
+
+\emph{Re-run.} A full re-run reproduced the first four couplings bit for bit. At $g^2=0.07$ refinement stops at the time
+cap, so the box count depends on machine load ($2063$ against $2113$); the verdict, $\mu^*=5.11399$ and the lower end
+$11.294$ of $\det(\mathbf K-U\mathbf M)$ reproduced, and the independent values lie inside both runs' balls. That coupling
+is reproducible in verdict, not bit for bit.
+
+\emph{Mutation tests.} Copies of the script with one planted error were run at $g^2=0.07$ under a shortened cap:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+planted error & caught by\\
+\midrule
+Haar factor $\sin\beta$ dropped & verdict (not certified)\\
+$U=5.10$, below $\mu_2$ & verdict (not certified)\\
+factor $2$ for $\gamma<0$ dropped & independent integral\\
+sign of the $-2g\,\rho\cdot\mathbb E\cof z$ term flipped & independent point check\\
+all remainders set to $0$ & independent integral (enclosure misses by about $2500$ radii)\\
+strip $\beta\in[0,\pi/8]$ dropped & independent integral\\
+cover restricted to $\gamma\in[0,\pi/2]$ & not caught numerically; code reading\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two lessons follow. The pass/fail test at $U$ is a weak discriminator, because its margin of about $0.15$ is nearly
+invariant under rescaling $\mathbf M_{22}$ and $\mathbf K_{22}$ together; the weight of the certificate rests on the
+enclosures being correct, which the code reading and the independent integrals establish. And the far half
+$\gamma\in[\pi/2,\pi]$ carries less of $\mathbf M_{22}$ than the final enclosure width, so completeness of the cover rests
+on the code reading (an exact dyadic partition, with failed boxes forcing a negative verdict), not on numerics.
+
+\emph{Reporting corrections.} The script's docstring still describes the midpoint polynomial as degree $2$; the code
+runs degree-$4$ Taylor models, and the script is left unchanged so that its recorded hash stays valid. Some radii in my
+working note were quoted from Arb's printed strings, which absorb the rounding of the midpoint; the figures in this
+appendix use true radii. Neither changes a verdict.
+
+\subsection{Trust base}\label{subsec:cert-trust}
+
+Theorem~\ref{thm:fences-ceiling} is as reliable as: Lemma~\ref{lem:fences-minmax}, proved in Section~\ref{sec:fences}
+from Theorem~\ref{thm:A}, Lemma~\ref{lem:sym} and the min--max principle; the Euler-angle reduction,
+Lemma~\ref{lem:cert-euler}, proved above; Arb's ball arithmetic and its matrix inverse and determinant enclosures, and
+python-flint~0.9.0; and the Taylor-model code in the script, read by its author and by the auditor, cross-checked at
+points and in the integrals by an independent implementation, and exercised by mutation tests. The independent
+floating-point checks are evidence for the code, not part of the proof. Related scripts:
+\url{scripts/h8_step3_certify.py} (the certificate),
+\url{docs/research/borrowed-routes-20261128/h8_step3_pencil_floating_purepy.py} (the earlier floating
+estimate, not an enclosure), and the audit report \url{docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}.

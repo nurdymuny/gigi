@@ -1,0 +1,297 @@
+% s8: the switch. ASCII only.
+\section{The switch}\label{sec:switch}
+
+When the sources are switched on, Helike's frequency at the background falls through the competitor's at one explicit
+value $s_0^*(t)$ of the source parameter; at small coupling and $t=3$, granted two named inputs, the exact levels
+follow suit: the lowest excitation at $s=1$ has charge $0$, and the second charge-$0$ level crosses the lowest
+charge-$\pm2$ level exactly at some $s^*\in(1,1.15)$.
+
+\begin{plain}
+At the winding-one vacuum the breathing competitor is the softest shape and Helike is the next one up. Pushing the
+background outward with the sources stiffens the competitor and softens Helike, and they trade places at a point I can
+write down. At very weak coupling the quantum levels are governed by these frequencies, so the trade happens in the
+spectrum too, somewhere just below $s=1.15$. That last step uses a semiclassical theorem in a form I have not proved
+for wells that are group orbits, and a statement about where the sourced potential is lowest; both are stated below
+as hypotheses.
+\end{plain}
+
+\noindent In this section $\g=\su(2)$, $H$ is the reduced operator of Definition~\ref{def:H} on colour singlets with
+the sources of Definition~\ref{def:V}, and, as in Remark~\ref{rem:scope}, nothing here orders the carriers of the
+physical theory. I write $\qbg=s\,\qmc$ and $E_{k,m}=E_{k,m}(s,g)$ (Section~\ref{sec:operator}); so $E_{1,0}$ is the
+second charge-$0$ eigenvalue, $E_{0,m}$ the bottom of charge $m$, and $E_{k,m}=E_{k,-m}$ by Lemma~\ref{lem:sym}.
+
+\subsection{The normal frequencies at the background}\label{subsec:switch-frequencies}
+
+\begin{lemma}[Normal frequencies at $\qbg$]\label{lem:switch-hessian}
+Let $\g=\su(2)$, $t>0$, $s>0$ and $g>0$, and let $V$ be the sourced potential \eqref{eq:Vs}. In the orthonormal
+coordinates $x=\delta q_{11}$ and $y=(\delta q_{22}+\delta q_{33})/\sqrt2$ the charge-$0$ block of
+$\operatorname{Hess}V(\qbg)$ is
+\begin{equation}\label{eq:switch-Ms}
+M_s=\begin{pmatrix} s(t+2) & -\sqrt2\,s\,\beta_s\\ -\sqrt2\,s\,\beta_s & 2s^2\end{pmatrix},\qquad
+\beta_s=\frac{t+2-2s}{\sqrt t}=\sqrt t+\frac{2(1-s)}{\sqrt t}.
+\end{equation}
+The Helike doublet $E_{22}-E_{33}$, $E_{23}+E_{32}$ (charge $\pm2$) and the pair $E_{12}+uE_{21}$, $E_{13}+uE_{31}$
+(charge $\pm1$) are eigenvectors of $\operatorname{Hess}V(\qbg)$, with eigenvalues
+\begin{equation}\label{eq:switch-wH}
+\wH(s)^2=2s\Bigl(1+\frac2t-s\Bigr),\qquad \omega_1(s)^2=\frac{s(t+1)(t+2-s)}{t},
+\end{equation}
+and the three colour-rotation directions of Table~\ref{tab:six} lie in the kernel, which they span whenever
+$\det M_s$, $\wH(s)^2$ and $\omega_1(s)^2$ are nonzero (in particular for $t\ge1$, $1\le s<(t+2)/(t+1)$). The decomposition is independent of
+$g$, and the charges are those of Table~\ref{tab:six}.
+\end{lemma}
+\noindent\emph{Standing:} proved here (direct computation, checked symbolically; the formula for $\wH(s)^2$ is also
+in~\cite{davisreport}).
+
+\begin{proof}
+By Lemma~\ref{lem:window}, $V=\tfrac12\sum_k\alpha_k\|q_k\|^2-gS\det q+\tfrac{g^2}2\|\cof q\|^2$. Substituting
+$q=\qbg+\delta$ with $\qbg=g^{-1}s\operatorname{diag}(u,1,1)$ and expanding to second order in $\delta$, every factor of
+$g$ cancels (each $\det$ term carries one entry of $\qbg$, each $\|\cof\|^2$ term two), which gives the
+$g$-independence. The diagonal entries $\delta_{11},\delta_{22},\delta_{33}$ decouple from the off-diagonal ones; on the
+diagonal block the vector $(0,1,-1)$ is an eigenvector, with eigenvalue $\wH(s)^2$, and on its orthogonal complement,
+spanned by the coordinates $x,y$, the form is \eqref{eq:switch-Ms}. Each off-diagonal pair $(\delta_{kc},\delta_{ck})$
+gives a $2\times2$ block: for $\{k,c\}=\{2,3\}$ it has eigenvalue $\wH(s)^2$ on $E_{23}+E_{32}$ and $0$ on
+$E_{23}-E_{32}$; for $\{k,c\}=\{1,2\}$ and $\{1,3\}$ it is $\frac{s(t+2-s)}{t}\bigl(\begin{smallmatrix}t&\sqrt t\\
+\sqrt t&1\end{smallmatrix}\bigr)$, with eigenvalue $\omega_1(s)^2$ on $E_{1c}+uE_{c1}$ and $0$ on $uE_{1c}-E_{c1}$. I
+checked all nine eigenpairs symbolically in $(s,t,g)$. The eigenvectors are the matrix units of Table~\ref{tab:six},
+whose charges are fixed by Lemma~\ref{lem:charges}; $\qbg$ is fixed by the circle, so these charges are those of the
+normal modes. At $s=1$, $M_1=\bigl(\begin{smallmatrix}t+2&-\sqrt{2t}\\-\sqrt{2t}&2\end{smallmatrix}\bigr)$ is the square
+of the block $\bigl(\begin{smallmatrix}\sqrt t&-\sqrt2\\-\sqrt2&0\end{smallmatrix}\bigr)$ of Theorem~\ref{thm:six}, as
+Proposition~\ref{prop:Videntity} requires.
+\end{proof}
+
+For $t\ge1$ and $s_-<s<(t+2)/(t+1)$, with $s_-<1$ given below (in particular for $1\le s<(t+2)/(t+1)$), the matrix
+$M_s$ is positive definite: its trace $s(t+2+2s)$ is positive, and
+\[
+\det M_s=-\frac{2s^2}{t}\Bigl(4s^2-(t+2)(t+4)s+(t+2)^2\Bigr)
+\]
+is positive between the roots $s_\mp=(t+2)\bigl(t+4\mp\sqrt{t(t+8)}\bigr)/8$. Here $s_-=2(t+2)/(t+4+\sqrt{t(t+8)})<1$
+because $t<\sqrt{t(t+8)}$, and $s_+>(t+2)^2/4\ge(t+2)/(t+1)$ for $t\ge1$. For $0<s<s_-$ the determinant is negative
+and $\qbg$ is a saddle of $V$; nothing below uses that range. I write
+$\wC(s)^2<\mu_+(s)^2$ for the two eigenvalues of $M_s$ (both positive for $s_-<s<(t+2)/(t+1)$, and $\wC(s)$ their
+square root there); they are distinct in the window, since $M_s$ is a multiple of the
+identity only at $s=(t+2)/2$. At $s=1$ these are $\wC$ and $\mu_+$ of Theorem~\ref{thm:six}. Also
+$\omega_1(s)^2-\wH(s)^2=s(t-1)(t+2+s)/t>0$ for $t>1$, so in the window the charge-$\pm1$ pair stays above Helike.
+
+\subsection{The harmonic switch}\label{subsec:switch-harmonic}
+
+\begin{theorem}[The harmonic switch]\label{thm:switch0}
+Let $t>0$, $t\ne1$, and $0<s<1+2/t$ (so that $\wH(s)^2>0$). Then $\wH(s)^2$ is an eigenvalue of $M_s$ if and only if
+\begin{equation}\label{eq:switch-s0}
+s=s_0^*(t):=\frac{(t+2)\bigl(\sqrt{t+8}-\sqrt t\bigr)}{4\sqrt t}=\frac{t+2}{2\sqrt t}\,\wC
+=\frac{2(t+2)}{\sqrt t\,\bigl(\sqrt t+\sqrt{t+8}\bigr)},
+\end{equation}
+with $\wC=\wC(1)=\tfrac12(\sqrt{t+8}-\sqrt t)$. Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item $s_0^*(t)>1$ for every $t>0$, and $s_0^*(t)<(t+2)/(t+1)$ if and only if $t>1$.
+\item Let $t>1$. At $s=s_0^*$, $\wH(s)^2$ is the smaller eigenvalue $\wC(s)^2$. On the window,
+$\wC(s)<\wH(s)$ for $0<s<s_0^*$ with $s\ge1$, and $\wC(s)>\wH(s)$ for $s_0^*<s<(t+2)/(t+1)$.
+\item At $t=3$: $s_0^*(3)=(5\sqrt{33}-15)/12=1.14357\ldots$, and $\frac{d}{ds}\bigl(\wC(s)-\wH(s)\bigr)=2.5692\ldots$ at
+$s=s_0^*$, so the crossing of the two frequencies is transversal.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Standing:} proved here, at harmonic order (a statement about the frequencies of the potential, not about
+eigenvalues of $H$). The decimal values in (c) are evaluations of the closed forms.
+
+\begin{proof}
+Expanding the determinant (checked symbolically) gives the identity
+\begin{equation}\label{eq:switch-secular}
+t^2\det\bigl(M_s-\wH(s)^2\bigr)=4s^2(t-1)\bigl(2t\,s^2+t(t+2)\,s-(t+2)^2\bigr).
+\end{equation}
+For $s>0$ and $t\ne1$ the right side vanishes exactly at the positive root of the quadratic factor; with $\sigma=2s$
+this factor is $\tfrac12\bigl(t\sigma^2+t(t+2)\sigma-2(t+2)^2\bigr)$. The positive root is
+\[
+s=\frac{-t(t+2)+\sqrt{t^2(t+2)^2+8t(t+2)^2}}{4t}=\frac{(t+2)\bigl(\sqrt{t(t+8)}-t\bigr)}{4t},
+\]
+which is the first form in \eqref{eq:switch-s0}; the others follow from $(\sqrt{t+8}-\sqrt t)(\sqrt{t+8}+\sqrt t)=8$.
+
+(a) Write $a=\sqrt t$, $c=\sqrt{t+8}$, so $s_0^*=2(t+2)/(a(a+c))=2(t+2)/(t+ac)$. Then $s_0^*>1$ is $t+4>ac$, that is
+$(t+4)^2>t(t+8)$, that is $16>0$. And $s_0^*<(t+2)/(t+1)$ is $2(t+1)<t+ac$, that is $t+2<ac$, that is
+$(t+2)^2<t(t+8)$, that is $t>1$.
+
+(b) Let $t>1$, so by (a) $s_0^*$ lies in the window and $M_{s_0^*}$ has two distinct eigenvalues. One of them is
+$\wH^2$, and it is the smaller one provided $\wH(s)^2$ is less than their mean $\tfrac12\tr M_s=\tfrac12s(t+2+2s)$. That
+inequality reads $4(1+2/t-s)<t+2+2s$, that is
+\[
+s>\frac{(4-t)(t+2)}{6t}.
+\]
+At $s=s_0^*=2(t+2)/(a(a+c))$ this is $12a>(a+c)(4-t)$. For $t\ge4$ the right side is $\le0$. On $1\le t<4$ the left side
+is strictly increasing, the right side is strictly decreasing (its derivative is
+$(a+c)\bigl[(4-t)/(2ac)-1\bigr]<0$ because $2ac\ge6>4-t$), and the two sides are equal at $t=1$ ($12=4\cdot3$). So the
+inequality is strict for every $t>1$, and $\wH(s_0^*)^2=\wC(s_0^*)^2$.
+
+Put $f(s)=\wC(s)^2-\wH(s)^2$, continuous on the window. By the first part, $\wH(s)^2$ is an eigenvalue of $M_s$ only at
+$s_0^*$, so $f$ vanishes only there. Near $s_0^*$ the other factor $\mu_+(s)^2-\wH(s)^2$ of
+$\det(M_s-\wH(s)^2)=f(s)\,\bigl(\mu_+(s)^2-\wH(s)^2\bigr)$ is positive, and by \eqref{eq:switch-secular} with $t>1$
+the determinant has the sign of the quadratic factor, which has positive leading coefficient and a simple root at
+$s_0^*$: negative just below, positive just above. So $f$ changes sign from negative to positive at $s_0^*$, and having
+no other zero in the window, it is negative on $[1,s_0^*)$ and positive on $(s_0^*,(t+2)/(t+1))$. At $s=1$ this agrees
+with $\wC<\wH$ (Corollary~\ref{cor:order}).
+
+(c) At $t=3$, $s_0^*=5(\sqrt{11}-\sqrt3)/(4\sqrt3)=(5\sqrt{33}-15)/12$. The derivative is that of the explicit function
+$\sqrt{\lambda_-(M_s)}-\sqrt{2s(5/3-s)}$, where $\lambda_-$ is the smaller root of the characteristic polynomial of
+\eqref{eq:switch-Ms}; evaluating it at $s_0^*$ gives $2.569240\ldots$ (receipt
+\url{research/lowest-note-threshold-20261127/receipt.json}, field \texttt{d\_sep\_ds\_at\_s0}).
+\end{proof}
+
+\begin{remark}[The round sphere]\label{rem:switch-round}
+At $t=1$ the factor $t-1$ in \eqref{eq:switch-secular} vanishes and $\wH(s)^2=2s(3-s)$ is an eigenvalue of $M_s$ for
+every $s$; one checks $\det M_s=2s^2(3-s)(4s-3)$, so the other eigenvalue is $s(4s-3)$. At $s=1$ the coinciding
+eigenvalue is $\mu_+^2=4$, not $\wC^2=1$: on the round sphere Helike and the breathing partner belong to one $J=2$
+multiplet (Remark~\ref{rem:six-checks}), and there is no switch with the competitor.
+\end{remark}
+
+\begin{remark}[Values at $t=3$]\label{rem:switch-values}
+At $t=3$ and $s=1$ the four frequencies are $\wC=0.792287$, $\mu_+=2.524338$, $\wH=1.154701$ and
+$\omega_1=2.309401$. At $s=1.15$ they are $\wC(1.15)=1.106657$, $\mu_+(1.15)=2.677744$, $\wH(1.15)=1.090107$ and
+$\omega_1(1.15)=2.429678$ (evaluations of Lemma~\ref{lem:switch-hessian}; they agree with the receipt cited above and with
+the frequencies computed in~\cite{davisreport}). So the order of the two lowest frequencies is reversed between $s=1$
+and $s=1.15$, with gaps $\wH-\wC=0.362414$ at $s=1$ and $\wC-\wH=0.016550$ at $s=1.15$.
+\end{remark}
+
+\subsection{Continuity in the source parameter}\label{subsec:switch-continuity}
+
+\begin{lemma}[The source bridge]\label{lem:switch-bridge}
+Let $\g=\su(2)$, $t\ge1$, $g>0$ and $m\in\mathbb Z$. For each $k\ge0$ the map $s\mapsto E_{k,m}(s,g)$ is continuous on
+$(0,(t+2)/(t+1))$.
+\end{lemma}
+\noindent\emph{Standing:} proved here. In Kato's terminology~\cite[Ch.~VII]{kato}, $s\mapsto H$ is a holomorphic
+family whose perturbation is a polynomial in $s$ times a fixed quadratic multiplication operator; I need only
+continuity of the ordered eigenvalues and give the direct argument. Spectral projections of an individually ordered
+level need not be continuous at a crossing, and nothing below uses them.
+
+\begin{proof}
+Write $\mathfrak h_s$ for the form of $H$ at source parameter $s$, on $\mathcal D_m$, the charge-$m$ colour-singlet
+projections of $C_c^\infty(\R^9)$. Averaging over the compact groups preserves $C_c^\infty$ and commutes with $H$
+(Lemma~\ref{lem:sym}), so $\mathcal D_m$ is a form core for the restriction of $H$ to $\mathcal H_m$, and by the
+min--max principle for forms~\cite[Section~XIII.1]{reedsimon4}, together with discreteness (Theorem~\ref{thm:A}),
+$E_{k,m}(s)$ is the $k$-th min--max value of $\mathfrak h_s$ on $\mathcal D_m$. By \eqref{eq:Vs},
+\[
+\bigl|\mathfrak h_{s'}[\psi]-\mathfrak h_s[\psi]\bigr|
+=\tfrac12\Bigl|\int\bigl((a(s')-a(s))\|q_1\|^2+(b(s')-b(s))(\|q_2\|^2+\|q_3\|^2)\bigr)|\psi|^2\Bigr|
+\le\tfrac12\varepsilon\int\|q\|^2|\psi|^2,
+\]
+with $\varepsilon=\max(|a(s')-a(s)|,|b(s')-b(s)|)$, which tends to $0$ as $s'\to s$ because $a,b$ are polynomials in
+$s$. By Theorem~\ref{thm:A} at $s$, $\tfrac{\kappa_s}2\int\|q\|^2|\psi|^2\le\mathfrak h_s[\psi]+C_s\|\psi\|^2$ with
+$\kappa_s>0$ and $C_s=S^4/(32g^2)$. Hence, with $\delta=\varepsilon/\kappa_s$,
+\[
+(1-\delta)\bigl(\mathfrak h_s[\psi]+C_s\|\psi\|^2\bigr)\le\mathfrak h_{s'}[\psi]+C_s\|\psi\|^2
+\le(1+\delta)\bigl(\mathfrak h_s[\psi]+C_s\|\psi\|^2\bigr)
+\]
+for every $\psi\in\mathcal D_m$. Min--max is monotone in the form, so
+$(1-\delta)(E_{k,m}(s)+C_s)\le E_{k,m}(s')+C_s\le(1+\delta)(E_{k,m}(s)+C_s)$, and $\delta\to0$ as $s'\to s$.
+\end{proof}
+
+\subsection{The switch at small coupling}\label{subsec:switch-small}
+
+The harmonic statements become statements about $E_{k,m}$ through a semiclassical limit. The input at $s=1$ is
+Hypothesis~\ref{hyp:S} of Section~\ref{sec:vacua}. At $s=1.15$ I use the same statement for the sourced potential,
+which has the form $V(q)=g^{-2}V^1(gq)$ with $V^1$ independent of $g$, by Lemma~\ref{lem:window}:
+
+\begin{hypothesis}[(S) at $s=1.15$]\label{hyp:Ssrc}
+Let $t=3$ and $s=1.15$, and suppose the minimum set of $V^1$ is a finite union of colour orbits, each transversally
+non-degenerate. Then, for each fixed $k$ and $m$, as $g\to0$, $E_{k,m}-g^{-2}\min V^1$ tends to the $k$-th element, with
+multiplicity, of the union over these orbits of the transverse harmonic levels in colour-singlet charge $m$, as in
+Hypothesis~\ref{hyp:S}.
+\end{hypothesis}
+
+\begin{hypothesis}[(M): the minimum set at $s=1.15$]\label{hyp:M}
+At $t=3$ and $s=1.15$ the minimum set of $V^1$ is exactly the colour orbit of $p_{\rm bg}=g\qbg=1.15\operatorname{diag}(3^{-1/2},1,1)$.
+\end{hypothesis}
+
+\noindent\emph{Standing of the inputs.} (S) is discussed after Hypothesis~\ref{hyp:S}: for an isolated non-degenerate
+minimum on all of $L^2$ it is Theorem~1.1 of Simon~\cite{simon1983}; for orbit wells in colour and charge sectors I do
+not prove it, and Hypothesis~\ref{hyp:Ssrc} is the same statement at another value of $s$. As for (M): by
+Proposition~\ref{prop:mcline}(iv), $\qbg$ is a critical point, with $V(\qbg)<0$; by Lemma~\ref{lem:switch-hessian} and
+Remark~\ref{rem:switch-values} its orbit is transversally non-degenerate, with six positive frequencies; and by
+Theorem~\ref{thm:A}, $V^1$ grows at infinity. So the content of (M) is that no other point is as low. The proved outside
+bound for the charge-$0$ counting function at the controls in~\cite{davisreport} places the global minimum of $V^1$
+inside a tube around this orbit, which supports (M); I have not turned that into a proof, and I take (M) as an input.
+
+\begin{theorem}[H8 and a switch at small coupling]\label{thm:switch-small}
+Let $t=3$ and $\g=\su(2)$.
+\begin{enumerate}[label=(\roman*)]
+\item Assume (S) (Hypothesis~\ref{hyp:S}). There is $g_1>0$ such that for $0<g<g_1$, at $s=1$,
+\[
+E_{1,0}<\inf_{m\ne0}E_{0,m},
+\]
+and $E_{1,0}-E_{0,0}\to\wC=0.792287\ldots$ while $E_{0,\pm2}-E_{0,0}\to2/\sqrt3=1.154701\ldots$ as $g\to0$.
+\item Assume in addition Hypotheses~\ref{hyp:Ssrc} and~\ref{hyp:M}. There is $g_0\in(0,g_1]$ such that for every
+$0<g<g_0$ the continuous function
+\[
+D(s)=E_{1,0}(s,g)-E_{0,2}(s,g),\qquad s\in[1,1.15],
+\]
+is negative at $s=1$ and positive at $s=1.15$. Consequently there is $s^*\in(1,1.15)$ with
+$E_{1,0}(s^*,g)=E_{0,2}(s^*,g)=E_{0,-2}(s^*,g)$, which can be chosen so that $D>0$ on $(s^*,1.15]$. The degeneracy at
+$s^*$ is an exact crossing between different charge sectors.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Standing:} conditional. Part~(i) is conditional on (S); part~(ii) on (S), Hypothesis~\ref{hyp:Ssrc} and
+(M). The rest of the argument is proved here. No value of $g_0$ is given, so the theorem says nothing at the registered
+couplings $g^2\in\{0.03,0.05,0.07\}$; uniqueness of $s^*$ is not claimed.
+
+\begin{proof}
+(i) This is Corollary~\ref{cor:vacuaB} for $\g=\su(2)$ at $t=3\ge\tfrac13$, where $\nu_1=\wC$. For the limit of
+$E_{0,\pm2}-E_{0,0}$: by (S) in the charge-$2$ sector the limit is the lowest charge-$2$ harmonic level over the two
+wells. At the origin it is $2/\sqrt t$, the two-quantum singlet $\|X_2\|^2-\|X_3\|^2+2i\langle X_2,X_3\rangle$ (Step~10
+of the proof of Corollary~\ref{cor:vacuaB}). On the orbit of $\qmc$ every charged level carries at least one charged
+quantum on top of the offset $\wC$ (Proposition~\ref{prop:offset}), so it is at least $\wC+\min(\wH,\sqrt t+1/\sqrt t)
+=\wC+2/\sqrt3$. The minimum is $2/\sqrt3$. By (S) in charge $0$, $E_{0,0}-3S/2\to0$.
+
+(ii) \emph{At $s=1$.} By (i), $D(1)=(E_{1,0}-E_{0,0})-(E_{0,2}-E_{0,0})\to\wC-2/\sqrt3=-0.362414\ldots<0$. So $D(1)<0$ for $g$ below some $g_2>0$.
+
+\emph{At $s=1.15$.} By (M) there is one well, the orbit of $\qbg$, transversally non-degenerate with the frequencies of
+Remark~\ref{rem:switch-values}. Its stabilizer in $SO(3)$ is trivial ($\qbg$ is diagonal of full rank), so colour-singlet
+functions near the orbit are functions on the six-dimensional slice, and the transverse oscillator has quanta
+$\wC(1.15)=1.106657$ and $\mu_+(1.15)=2.677744$ of charge $0$, $\wH(1.15)=1.090107$ of charge $\pm2$, and
+$\omega_1(1.15)=2.429678$ of charge $\pm1$. Its ground level $e_0$ has charge $0$, because the Gaussian is invariant
+under the circle, which fixes $\qbg$. The second charge-$0$ level is $e_0+\wC(1.15)$: every other charge-$0$ excited state is either the single
+partner quantum, at $2.677744$, or has at least two quanta, the cheapest being two Helike quanta of opposite charge at
+$2.180214$. The lowest
+charge-$2$ level is $e_0+\wH(1.15)$: every other charge-$2$ state has at least two quanta. By
+Hypothesis~\ref{hyp:Ssrc},
+\[
+D(1.15)\longrightarrow\wC(1.15)-\wH(1.15)=0.016550\ldots>0\qquad(g\to0).
+\]
+So $D(1.15)>0$ for $g$ below some $g_3>0$.
+
+\emph{The crossing.} Put $g_0=\min(g_1,g_2,g_3)$ and fix $0<g<g_0$. Since $t=3$ and $1.15<5/4=(t+2)/(t+1)$, the interval
+$[1,1.15]$ lies in the window, and $D$ is continuous on it by Lemma~\ref{lem:switch-bridge}. By the intermediate value
+theorem the closed set $\{s\in[1,1.15]:D(s)\le0\}$ is non-empty and does not contain $1.15$; its largest element $s^*$
+satisfies $D(s^*)=0$, $s^*\in(1,1.15)$, and $D>0$ on $(s^*,1.15]$. The equality with $E_{0,-2}$ is
+Lemma~\ref{lem:sym}. The two levels belong to the reducing subspaces $\mathcal H_0$ and $\mathcal H_{\pm2}$, which $H$
+does not couple, so their coincidence at $s^*$ is an exact degeneracy rather than an avoided crossing.
+\end{proof}
+
+\begin{remark}[Why only the endpoints are used]\label{rem:switch-endpoints}
+At small $g$ the second charge-$0$ level changes identity just above $s=1$: at $s=1$ it is the ground level of the
+$\qmc$ well, which sits $\wC$ above the origin's, and for $s=1+\varepsilon$ the background well deepens by
+$(t+2)\varepsilon/(2g^2t)+O(\varepsilon^2/g^2)$ (Proposition~\ref{prop:mcline}(iv)) while the origin well stays at
+$V=0$. The two wells' ground levels therefore meet, at leading harmonic order, near $\varepsilon\approx0.95\,g^2$ at $t=3$,
+where the charge-$0$ sector has an avoided crossing. The proof above never follows a level through $s$; it uses
+eigenvalues at the two endpoints at fixed $g$ and continuity of ordered eigenvalues, which holds through avoided
+crossings.
+\end{remark}
+
+\begin{remark}[Where the switch sits, and what is not claimed]\label{rem:switch-notclaimed}
+\begin{enumerate}
+\item \emph{Location.} If (S) and the analogue of (M) held uniformly on compact $s$-intervals in $(1,1.25)$ away from
+$s=1$, every switch at small $g$ would lie near the harmonic root $s_0^*(3)=1.14357$, where the frequency crossing is
+transversal (Theorem~\ref{thm:switch0}(c)). I have not proved that uniform version, and I do not claim uniqueness of
+$s^*$ (Section~\ref{sec:open}).
+\item \emph{The registered couplings.} The switch values $s^*=1.1674$, $1.1809$, $1.1931$ that my numerical work
+records at $g^2=0.03$, $0.05$, $0.07$~\cite{davisreport} rise from $s_0^*$ as the coupling grows. They are numerical
+observations at finite coupling and are not covered by Theorem~\ref{thm:switch-small}.
+\item \emph{H8 at the registered couplings.} Part~(i) holds only below an unquantified $g_1$. At the registered
+couplings Section~\ref{sec:fences} removes every charge $|m|\ge7$ with a certified bound; charges $1\le|m|\le6$ remain
+open.
+\item \emph{The origin well.} Near $q=0$ the charge-$0$ and charge-$\pm2$ two-quantum levels tie at $2/\sqrt t$; the
+charge-$\pm2$ level is unshifted to all orders and the charge-$0$ level moves down at order $g^2$
+(Theorem~\ref{thm:origin-split}). Both therefore stay consistent with part~(i) through order $g^2$.
+\item \emph{The physical theory.} All of this is the reduced model with sources that have no gauge-invariant lift
+(Remark~\ref{rem:sources}). In the physical theory $\qmc$ and $0$ are one gauge orbit, the two charge channels tie at
+harmonic order, and their order needs the full $O(g^2)$ dressing, including H2b.
+\end{enumerate}
+\end{remark}
+
+\noindent The switch is proved only below an unquantified coupling. Section~\ref{sec:fences} works instead at the
+registered couplings themselves, where it can fence out the large charges but not yet the small ones.

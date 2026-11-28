@@ -1,0 +1,340 @@
+% s2: the small room and its reduced operator. ASCII only.
+\section{The small room and its reduced operator}\label{sec:setup}
+
+The object of this paper is a Schr\"odinger operator $H=-\tfrac12\Delta+V$ on $\g^3$, obtained by restricting
+Yang--Mills theory on the Berger sphere $S^3_t$ to fields that are constant in a left-invariant frame; this section
+defines it, proves that its spectrum is discrete, and fixes the Maurer--Cartan line along which its two wells are joined.
+
+\begin{plain}
+A small closed space has few slow fields. On the three-sphere the slowest are the homogeneous ones, and they are
+described by three vectors in the Lie algebra, one for each direction of space. Everything in this paper is about
+the quantum mechanics of those three vectors. That is a reduced model: the physical theory also contains the
+infinitely many faster fields, and what they do to the results below is a separate question (Remark~\ref{rem:scope}).
+\end{plain}
+
+\subsection{The Berger sphere and homogeneous fields}\label{sec:berger}
+
+\paragraph{The colour algebra.} Throughout, $\g$ is a compact simple real Lie algebra of dimension $n$, with a
+positive Ad-invariant inner product $\langle\cdot,\cdot\rangle$, and $G$ is a compact connected Lie group with Lie
+algebra $\g$. For $\g=\su(2)$ I fix a basis $T_1,T_2,T_3$ with $[T_a,T_b]=\sum_c\varepsilon_{abc}T_c$ and take the
+inner product in which it is orthonormal (for $T_a=-\tfrac i2\sigma_a$ this is $\langle X,Y\rangle=-2\tr(XY)$);
+then $n=3$.
+
+\paragraph{The Berger sphere.} Identify $S^3$ with $SU(2)$ and write the Maurer--Cartan form as
+$x^{-1}dx=\sum_k\sigma^kT_k$. The left-invariant $1$-forms $\sigma^k$ satisfy the Maurer--Cartan equation
+$d(x^{-1}dx)=-x^{-1}dx\wedge x^{-1}dx$, which in components reads
+\begin{equation}\label{eq:mcsigma}
+d\sigma^k=-\sigma^l\wedge\sigma^m\qquad\text{for every cyclic permutation }(k,l,m)\text{ of }(1,2,3).
+\end{equation}
+For $t>0$ the Berger sphere $S^3_t$ is $SU(2)$ with the left-invariant metric $t(\sigma^1)^2+(\sigma^2)^2+(\sigma^3)^2$.
+It is round at $t=1$ and stretched along the circles tangent to the dual of $\sigma^1$ for $t>1$. The forms
+\[
+\theta^1=\sqrt t\,\sigma^1,\qquad\theta^2=\sigma^2,\qquad\theta^3=\sigma^3
+\]
+are an orthonormal coframe, and I orient $S^3_t$ by $\theta^1\wedge\theta^2\wedge\theta^3$. Put
+\begin{equation}\label{eq:omega}
+\omega=(\omega_1,\omega_2,\omega_3)=\Bigl(\sqrt t,\frac1{\sqrt t},\frac1{\sqrt t}\Bigr),\qquad
+S=\omega_1+\omega_2+\omega_3=\sqrt t+\frac2{\sqrt t}.
+\end{equation}
+By \eqref{eq:mcsigma}, $d\theta^k=-\omega_k\,\theta^l\wedge\theta^m$ for $(k,l,m)$ cyclic. I also write
+$u=t^{-1/2}$, so that $\omega=(\sqrt t,u,u)$ and $S=\sqrt t+2u$.
+
+\begin{remark}[Normalization]\label{rem:radius}
+At $t=1$ this metric is the round metric of radius $2$, because $T_a=-\tfrac i2\sigma_a$ has length $\tfrac12$ as a
+unit quaternion. I keep this normalization because it makes the coefficients $\omega_k$ in $d\theta^k$ exactly the
+frequencies of the model. Rescaling the metric by $\tfrac14$ gives the unit-radius normalization of
+\cite{davisfloor,davisbyenough}; eigenvalues of second-order operators are multiplied by $4$, and the connection
+coefficients in the unit orthonormal coframe are $2q$. This is the dictionary recorded in~\cite{davisreport}.
+\end{remark}
+
+\paragraph{Homogeneous fields.} A connection on the trivial $G$-bundle over $S^3_t$ is homogeneous if its
+coefficients in the coframe $\theta^k$ are constant:
+\begin{equation}\label{eq:homog}
+A=\sum_{k=1}^3\theta^k\otimes X_k,\qquad q=(X_1,X_2,X_3)\in\g^3\cong\R^{3n}.
+\end{equation}
+For $\g=\su(2)$ I write $X_k=\sum_aq_{ka}T_a$ and identify $q$ with the real $3\times3$ matrix $(q_{ka})$, whose rows
+are space directions and whose columns are colour directions. I write $q_k$ for the $k$-th row, $\|\cdot\|$ for the
+Euclidean norm on $\g^3$ (the Frobenius norm when $\g=\su(2)$), and
+\begin{equation}\label{eq:YC}
+Y_k=\tfrac12\sum_{l,m}\varepsilon_{klm}[X_l,X_m],\qquad
+\mathcal C(q)=\langle X_1,[X_2,X_3]\rangle,\qquad Q(q)=\sum_k\|Y_k\|^2 .
+\end{equation}
+So $Y_1=[X_2,X_3]$ cyclically, and Ad-invariance gives $\langle X_k,Y_k\rangle=\mathcal C(q)$ for each $k$. For
+$\g=\su(2)$ in the basis above, $Y_k$ is the $k$-th row of the cofactor matrix $\cof q$ and $\mathcal C(q)=\det q$.
+
+With coupling $g>0$ the curvature is $F=dA+\tfrac g2[A\wedge A]$.
+
+\begin{lemma}[Curvature of a homogeneous field]\label{lem:curv}
+For $A$ as in \eqref{eq:homog},
+\[
+F=\sum_{(k,l,m)\ \mathrm{cyclic}}\bigl(gY_k-\omega_kX_k\bigr)\,\theta^l\wedge\theta^m ,
+\]
+so the magnetic energy density $\tfrac12|F|^2$ is the constant
+\begin{equation}\label{eq:V0}
+V_0(q)=\tfrac12\sum_k\|\omega_kX_k-gY_k\|^2 ,
+\qquad\text{and for }\g=\su(2):\quad V_0(q)=\tfrac12\|\omega\circ q-g\cof q\|^2,
+\end{equation}
+where $(\omega\circ q)_{ka}=\omega_kq_{ka}$. \emph{Standing:} proved here.
+\end{lemma}
+
+\begin{proof}
+$dA=\sum_kd\theta^k\otimes X_k=-\sum_k\omega_k\,\theta^l\wedge\theta^m\otimes X_k$ with $(k,l,m)$ cyclic. Next,
+$[A\wedge A]=\sum_{l,m}\theta^l\wedge\theta^m\otimes[X_l,X_m]=2\sum_k\theta^l\wedge\theta^m\otimes Y_k$, the
+factor $2$ coming from the two orders of $(l,m)$. Adding gives $F$. The $2$-forms $\theta^l\wedge\theta^m$,
+$(k,l,m)$ cyclic, are orthonormal, so $\tfrac12|F|^2=\tfrac12\sum_k\|gY_k-\omega_kX_k\|^2$. For $\su(2)$,
+$Y_k=(\cof q)_k$.
+\end{proof}
+
+\subsection{The reduced potential, the sources and the window}\label{sec:sources}
+
+Part of my numerical work~\cite{davisreport} holds a background field in place with constant external sources. They
+enter the reduced model only, they vanish at the point where most of this paper lives, and I include them here so
+that every later statement has a fixed reference.
+
+\begin{definition}[Reduced potential]\label{def:V}
+For $s>0$ put $\mathrm{src}=(a,b,b)$ with
+\begin{equation}\label{eq:src}
+a=(1-s)(t-2s),\qquad b=(1-s)\Bigl(\frac{1-s}{t}-s\Bigr),
+\end{equation}
+and define
+\begin{equation}\label{eq:Vs}
+V(q)=V_0(q)-\tfrac12\bigl(a\|X_1\|^2+b\|X_2\|^2+b\|X_3\|^2\bigr).
+\end{equation}
+At $s=1$ the sources vanish and $V=V_0$; I call this the \emph{unsourced} reduced model.
+\end{definition}
+
+\begin{lemma}[Expanded potential and the window]\label{lem:window}
+Put $\alpha_1=\omega_1^2-a$ and $\alpha_2=\alpha_3=\omega_2^2-b$. Then
+\begin{equation}\label{eq:Vexp}
+V(q)=\tfrac12\sum_k\alpha_k\|X_k\|^2-gS\,\mathcal C(q)+\tfrac{g^2}2\,Q(q),
+\end{equation}
+\[
+\alpha_1=s(t+2-2s),\qquad \alpha_2=\frac{s\,[(t+2)-s(t+1)]}{t},\qquad \alpha_1-\alpha_2=\frac{s(t-1)(t+2-s)}{t}.
+\]
+Consequently $\kappa:=\min_k\alpha_k>0$ in each of the two cases
+\begin{enumerate}[label=(\alph*)]
+\item the \emph{window} $t\ge1$, $0<s<(t+2)/(t+1)$, where $\kappa=\alpha_2$;
+\item $s=1$ and every $t>0$, where $\alpha_k=\omega_k^2$ and $\kappa=\min(t,1/t)$.
+\end{enumerate}
+\emph{Standing:} proved here (elementary).
+\end{lemma}
+
+\begin{proof}
+Expanding the square in \eqref{eq:V0} gives
+$\tfrac12\sum_k\omega_k^2\|X_k\|^2-g\sum_k\omega_k\langle X_k,Y_k\rangle+\tfrac{g^2}2\sum_k\|Y_k\|^2$, and
+$\sum_k\omega_k\langle X_k,Y_k\rangle=S\,\mathcal C$. The formulas for $\alpha_1,\alpha_2$ and their difference are
+direct expansion of \eqref{eq:src}. In case (a), $\alpha_2>0$ is exactly $s<(t+2)/(t+1)$, and
+$\alpha_1-\alpha_2\ge0$ because $t\ge1$ and $s<(t+2)/(t+1)\le t+2$. Case (b) is $a=b=0$.
+\end{proof}
+
+\begin{remark}[What the sources are]\label{rem:sources}
+The sources are a device of the reduced model: they have no gauge-invariant lift that I know of. They are chosen so
+that the background $\qbg=s\,\qmc$ of Section~\ref{sec:mcline} is a critical point of $V$ for every $s$
+(Proposition~\ref{prop:mcline}). The window is the set where the quadratic part of $V$ is positive definite.
+Sections~\ref{sec:superpotential} onward work at $s=1$, except where a section says otherwise.
+\end{remark}
+
+\subsection{The operator, colour and charge}\label{sec:operator}
+
+\begin{definition}[Reduced operator]\label{def:H}
+$H=-\tfrac12\Delta+V$ on $L^2(\g^3,dq)$, with $dq$ Lebesgue measure for the inner product $\|\cdot\|$, is the
+Friedrichs extension of the operator defined on $C_c^\infty(\g^3)$. I call it the \emph{natural realization}.
+\end{definition}
+
+The natural realization lives on the whole linear space $\g^3$. No boundary condition is imposed anywhere, in
+particular not on the set $\det q=0$ where, for $\su(2)$, a polar chart of the quotient by colour folds; a
+Dirichlet condition there defines a different operator, which this paper does not use.
+
+\paragraph{Colour.} Constant gauge transformations $h\in G$ preserve the ansatz \eqref{eq:homog} and act by
+$X_k\mapsto\mathrm{Ad}(h)X_k$. For $\su(2)$ this is $q\mapsto qO^T$ with $O=\mathrm{Ad}(h)\in SO(3)$. A function
+$\psi$ is a \emph{colour singlet} if $\psi(\mathrm{Ad}(h)q)=\psi(q)$ for all $h\in G$; these form a closed subspace
+$\mathcal H\subset L^2(\g^3)$.
+
+\paragraph{Charge.} For $t\ne1$ the isometry group of $S^3_t$ contains the circle of right translations
+$x\mapsto x\exp(\varphi T_1)$, which rotates $(\sigma^2,\sigma^3)$ and fixes $\sigma^1$. On homogeneous fields it
+acts by
+\[
+R_\varphi q=(X_1,\ \cos\varphi\,X_2-\sin\varphi\,X_3,\ \sin\varphi\,X_2+\cos\varphi\,X_3),
+\]
+that is, by rotating rows $2$ and $3$. Put $(U_\varphi\psi)(q)=\psi(R_\varphi^{-1}q)$. A function has \emph{charge}
+$m\in\mathbb Z$ if $U_\varphi\psi=e^{im\varphi}\psi$ for all $\varphi$, and $\mathcal H_m$ denotes the colour singlets
+of charge $m$. For $\su(2)$, $R_\varphi q$ is the matrix product of the rotation $R_\varphi\in SO(3)$ of rows $2,3$ with $q$; on colour singlets
+$\psi(R_\varphi^Tq)=\psi(R_\varphi^Tq\,R_\varphi)$, so the charge is the simultaneous rotation of frame and colour
+about the long axis. I write $E_{k,m}$ for the $k$-th eigenvalue ($k=0,1,\dots$, with multiplicity) of $H$ on
+$\mathcal H_m$, and $E_0=\inf\operatorname{spec}H$.
+
+\begin{lemma}[Symmetries]\label{lem:sym}
+The colour action, the circle $U_\varphi$ and the half-turn $P$, given by $(P\psi)(q)=\psi(-X_1,X_2,-X_3)$, act
+unitarily on $L^2(\g^3)$, preserve $C_c^\infty$, commute with $-\tfrac12\Delta$ and leave $V$ invariant. Hence they commute with $H$, the subspaces
+$\mathcal H$ and $\mathcal H_m$ reduce $H$, and $P$ maps $\mathcal H_m$ onto $\mathcal H_{-m}$, so
+$E_{k,m}=E_{k,-m}$. \emph{Standing:} proved here.
+\end{lemma}
+
+\begin{proof}
+Each map is an orthogonal linear map of $\g^3$, which gives unitarity and commutation with $\Delta$. By
+\eqref{eq:Vexp} it suffices that each preserves the three norms $\|X_k\|^2$ up to permuting $X_2,X_3$ (which have the
+same coefficient), and preserves $\mathcal C$ and $Q$. Ad-invariance handles colour. $R_\varphi$ is a frame rotation of
+determinant one, and $\mathcal C(q)=\tfrac16\sum\varepsilon_{klm}\langle X_k,[X_l,X_m]\rangle$ and $Q$ are invariant
+under $SO(3)$ acting on the frame index. The map $(X_1,X_2,X_3)\mapsto(-X_1,X_2,-X_3)$ is a frame rotation by $\pi$
+about the second axis, so it has the same invariance; it conjugates $R_\varphi$ to $R_{-\varphi}$ and therefore
+exchanges charges $m$ and $-m$. All three actions commute with the colour action, so they preserve $\mathcal H$.
+\end{proof}
+
+\subsection{Theorem A: the spectrum is discrete}\label{sec:thmA}
+
+The confinement bound rests on one estimate per algebra: the cubic $\mathcal C$ is controlled by the quartic $Q$. For
+$\su(2)$ it is an inequality between singular values. For a general $\g$ it is a theorem of Austing and Wheater.
+
+\begin{lemma}[Cubic--quartic bound]\label{lem:cq}
+There is a constant $c_\g\in(0,\infty)$, depending only on $\g$ and its inner product, such that
+\begin{equation}\label{eq:cq}
+|\mathcal C(q)|\le c_\g\,Q(q)^{3/4}\qquad\text{for every }q\in\g^3 .
+\end{equation}
+For $\g=\su(2)$ one may take $c_{\su(2)}=3^{-3/4}$. \emph{Standing:} for $\su(2)$, proved here; for general $\g$,
+proved here from the cited inequality~\cite[eq.~(2.2)]{austingwheater2003}.
+\end{lemma}
+
+\begin{proof}
+\emph{The case $\su(2)$.} Let $\sigma_1,\sigma_2,\sigma_3\ge0$ be the singular values of $q$. The singular values of
+$\cof q$ are $\sigma_2\sigma_3,\sigma_3\sigma_1,\sigma_1\sigma_2$, so by the inequality of arithmetic and geometric means
+$Q=\|\cof q\|^2\ge3(\sigma_1\sigma_2\sigma_3)^{4/3}=3|\det q|^{4/3}$, which is \eqref{eq:cq} with $c=3^{-3/4}$.
+
+\emph{The borrowed inequality.} Austing and Wheater~\cite[eq.~(2.2)]{austingwheater2003} prove: for the gauge algebra
+of a Yang--Mills matrix integral (their hypothesis: a fixed compact Lie algebra, with the matrices $X_\mu$ in it,
+represented as Hermitian matrices), there are constants $C_1,C_2$, independent of the matrices, such that
+\[
+\bigl|i\,\tr\bigl([X_1,X_2]X_3\bigr)\bigr|\le C_1\Bigl|\tr\bigl([X_1,X_2]^2+[X_2,X_3]^2+[X_3,X_1]^2\bigr)\Bigr|+C_2 .
+\]
+Their proof diagonalizes the largest matrix into a Cartan subalgebra and inducts on the simple roots; it covers the
+commuting directions, where the set $Q=1$ is not compact.
+
+\emph{Translation.} Fix a faithful unitary representation $\rho$ of $\g$ (the adjoint representation will do) and
+put $A_k=i\rho(X_k)$, which is Hermitian. Simplicity gives $\eta>0$ with
+$\langle X,Y\rangle=-\eta\tr(\rho(X)\rho(Y))$. Since $\rho([X_l,X_m])=-[A_l,A_m]$, cyclicity of the trace gives
+$|\mathcal C|=\eta\,|\tr(A_1[A_2,A_3])|=\eta\,|i\tr([A_1,A_2]A_3)|$, and since each $[A_l,A_m]$ is anti-Hermitian,
+$Q=\eta\sum_{l<m}\tr([A_l,A_m]^\dagger[A_l,A_m])=\eta\,|\tr([A_1,A_2]^2+[A_2,A_3]^2+[A_3,A_1]^2)|$. So the cited
+inequality reads $|\mathcal C|\le C_1Q+\eta C_2$, for every $q$.
+
+\emph{Homogeneity.} If $Q(q)>0$, apply this to $rq$ with $r=Q(q)^{-1/4}$. The cubic scales by $r^3$ and $Q$ by $r^4$,
+so $r^3|\mathcal C(q)|\le C_1+\eta C_2$, which is \eqref{eq:cq} with $c_\g=C_1+\eta C_2$. If $Q(q)=0$ every bracket
+vanishes, so $\mathcal C(q)=\langle X_1,Y_1\rangle=0$.
+\end{proof}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Let $(t,s)$ be in the window, or $s=1$ and $t>0$, and let $\kappa>0$ be as in Lemma~\ref{lem:window}. Then for every
+$g>0$ and every $q\in\g^3$,
+\begin{equation}\label{eq:thmA}
+V(q)\ \ge\ \frac\kappa2\|q\|^2-\frac{27\,S^4c_\g^4}{32\,g^2};
+\end{equation}
+for $\g=\su(2)$ the constant is $S^4/(32g^2)$, which in particular gives the bound
+$V\ge\tfrac\kappa2\|q\|^2-S^4/(2g^2)$ stated in~\cite{davisreport}. Consequently $H$ is self-adjoint and bounded
+below with compact resolvent; its spectrum is discrete with finite multiplicities, and the same holds for its
+restriction to $\mathcal H$ and to every $\mathcal H_m$.
+
+\emph{Standing:} for $\su(2)$ on the window, proved in~\cite{davisreport} and here; for general $\g$, proved here from
+Lemma~\ref{lem:cq}, hence resting on~\cite[eq.~(2.2)]{austingwheater2003}; at $s=1$, proved here for every $t>0$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:Vexp} and Lemma~\ref{lem:cq},
+\[
+V(q)\ge\tfrac\kappa2\|q\|^2+\tfrac{g^2}2Q-gSc_\g Q^{3/4}.
+\]
+With $z=gQ^{1/4}/(Sc_\g)\ge0$ the last two terms equal $\frac{S^4c_\g^4}{g^2}\bigl(\tfrac12z^4-z^3\bigr)$, and
+\[
+\tfrac12z^4-z^3+\tfrac{27}{32}=\tfrac1{32}(2z-3)^2(4z^2+4z+3)\ge0,
+\]
+which gives \eqref{eq:thmA}. For $\su(2)$, $c^4=3^{-3}$ and $27c^4/32=1/32$.
+
+The form $\mathfrak h[\psi]=\tfrac12\|\nabla\psi\|^2+\int V|\psi|^2$ on $C_c^\infty$ is bounded below by
+$-27S^4c_\g^4/(32g^2)$, so its Friedrichs extension $H$ is self-adjoint and bounded below. Let $B$ be the closure of
+$C_c^\infty$ in the form norm. By \eqref{eq:thmA}, a set bounded in that norm is bounded in $H^1(\g^3)$ and in
+$\int\|q\|^2|\psi|^2$. The second bound makes the $L^2$ mass outside the ball of radius $L$ at most a constant times
+$L^{-2}$, uniformly on the set; the first gives compactness in $L^2$ of the ball (Rellich). So the embedding of $B$ in
+$L^2$ is compact, and $H$ has compact resolvent (compare~\cite[Section XIII.14]{reedsimon4}). The subspaces $\mathcal H$
+and $\mathcal H_m$ reduce $H$ (Lemma~\ref{lem:sym}), and the restriction of a compact operator to a reducing subspace
+is compact.
+\end{proof}
+
+\begin{remark}\label{rem:thmA}
+Only the existence of $c_\g$ is used; I assert no value of $c_\g$ for $\g\ne\su(2)$ and no uniformity in $\g$. The
+window needs $t\ge1$ only to order $\alpha_1$ and $\alpha_2$; at $s=1$ no ordering is needed. Theorem~\ref{thm:A}
+says nothing about the size or the carrier of any gap.
+\end{remark}
+
+\subsection{The Maurer--Cartan line}\label{sec:mcline}
+
+On $S^3=SU(2)$ the Maurer--Cartan form is a flat connection gauge equivalent to $A=0$ by the degree-one map
+$x\mapsto x$, and it is homogeneous. Rescaled by the coupling, $\tfrac1g\,x^{-1}dx=\tfrac1g\sum_k\sigma^kT_k$ has, in
+the coframe $\theta^k$, the coefficient matrix
+\begin{equation}\label{eq:qmc}
+\qmc=\frac1g\operatorname{diag}\Bigl(\frac1{\sqrt t},1,1\Bigr).
+\end{equation}
+For a general $\g$, the same matrix in the image of an embedding $\su(2)\to\g$ is a vacuum; Section~\ref{sec:vacua}
+treats all of them.
+
+\begin{proposition}[The Maurer--Cartan line]\label{prop:mcline}
+Let $\g=\su(2)$ and write $\bar q=\qmc$.
+\begin{enumerate}[label=(\roman*)]
+\item $\omega\circ \bar q=g\cof \bar q$. Hence $V_0(\bar q)=0$, and $F=0$ for the field \eqref{eq:qmc}.
+\item For every real $\lambda$,
+\[
+\omega\circ(\lambda \bar q)-g\cof(\lambda \bar q)=(\lambda-\lambda^2)\,\omega\circ \bar q,\qquad
+V_0(\lambda \bar q)=\Bigl(1+\frac2t\Bigr)\frac{(\lambda-\lambda^2)^2}{2g^2}.
+\]
+This is a double well with zeros at $\lambda=0,1$ and maximum on $[0,1]$ at $\lambda=\tfrac12$.
+\item The diagonal gradient of $V_0$ at $\lambda \bar q$ has components
+\[
+\frac{\partial V_0}{\partial q_{11}}=\frac{\lambda(1-\lambda)(t-2\lambda)}{g\sqrt t},\qquad
+\frac{\partial V_0}{\partial q_{22}}=\frac{\partial V_0}{\partial q_{33}}=-\frac{\lambda(1-\lambda)\bigl((t+1)\lambda-1\bigr)}{g\,t},
+\]
+and its off-diagonal components vanish. In particular the midpoint $\lambda=\tfrac12$ is a critical point of $V_0$
+if and only if $t=1$; at $t=3$, $g=1$ the gradient there is $(\sqrt3/6,-1/12,-1/12)$.
+\item For every $s>0$ the background $\qbg=s\,\qmc$ is a critical point of the sourced potential \eqref{eq:Vs}, and
+$V(\qbg)=-\dfrac{(t+2)\,s^3(s-1)}{2g^2t}$.
+\end{enumerate}
+\emph{Standing:} proved here (direct computation, checked symbolically).
+\end{proposition}
+
+\begin{proof}
+(i) Write $\bar q=\operatorname{diag}(\bar q_{1},\bar q_{2},\bar q_{3})$. Then
+\[
+\cof \bar q=\operatorname{diag}(\bar q_{2}\bar q_{3},\bar q_{3}\bar q_{1},\bar q_{1}\bar q_{2})=g^{-2}\operatorname{diag}(1,t^{-1/2},t^{-1/2}),
+\]
+and $\omega\circ \bar q=g^{-1}\operatorname{diag}(1,t^{-1/2},t^{-1/2})$. By Lemma~\ref{lem:curv}, $F=0$.
+
+(ii) $\cof$ is homogeneous of degree two, so $g\cof(\lambda \bar q)=\lambda^2\,\omega\circ \bar q$ by (i). Then
+$V_0(\lambda \bar q)=\tfrac12(\lambda-\lambda^2)^2\|\omega\circ \bar q\|^2$ and $\|\omega\circ \bar q\|^2=(1+2/t)/g^2$.
+
+(iii) By Proposition~\ref{prop:Videntity} below, $\nabla V_0=(\operatorname{Hess}W)\nabla W$, and by (ii)
+$\nabla W(\lambda \bar q)=(\lambda-\lambda^2)\,\omega\circ \bar q$ is diagonal. At a diagonal matrix $d$,
+$\operatorname{Hess}W$ maps diagonal matrices to diagonal matrices by
+$\delta\mapsto\omega\circ\delta-g\,\delta\cof$, with $(\delta\cof)_{kk}=\sum_{j\ne k}d_l\delta_{jj}$, $l$ the third
+index. Substituting $d=\lambda \bar q$ and $\delta=(\lambda-\lambda^2)\,\omega\circ \bar q$ gives the displayed components.
+At $\lambda=\tfrac12$ they are $(t-1)/(4g\sqrt t)$ and $-(t-1)/(8gt)$.
+
+(iv) The sourced gradient is $\nabla V_0-\mathrm{src}\circ q$. At $q=s\bar q$, by (iii) with $\lambda=s$, the first
+diagonal component is $s(1-s)(t-2s)/(g\sqrt t)=a\cdot s/(g\sqrt t)=a\,(s\bar q)_{11}$, and the others are
+$-s(1-s)((t+1)s-1)/(gt)=b\cdot s/g=b\,(s\bar q)_{22}$, using $b=(1-s)(1-(t+1)s)/t$. The value follows from (ii):
+$V(s\bar q)=(1+2/t)(s-s^2)^2/(2g^2)-\tfrac12(a\,s^2/(tg^2)+2b\,s^2/g^2)$, which simplifies to the stated expression.
+\end{proof}
+
+The topological meaning of the line is fixed in Section~\ref{sec:superpotential}: along it the Chern--Simons
+functional is $\CS(\lambda)=3\lambda^2-2\lambda^3$, from $0$ at $\lambda=0$ to $1$ at the winding-one vacuum
+$\lambda=1$, through $\tfrac12$ at the midpoint (Corollary~\ref{cor:csline}). The controls of~\cite{davisreport} sit at
+$\qbg=s\qmc$ with $s$ slightly above $1$, inside the window; by Proposition~\ref{prop:mcline}(iv) the background well
+lies below $V=0$ there.
+
+\begin{remark}[Scope: the reduced model]\label{rem:scope}
+Every result of this paper is a statement about the operator $H$ of Definition~\ref{def:H}. Two features separate it
+from the physical theory. First, the quotient used is by \emph{constant} colour rotations only: the two zeros $0$ and
+$\qmc$ of $V_0$ are one point of the space of connections modulo all gauge transformations, but two distinct wells of
+$H$. Second, the faster (non-homogeneous) modes are absent. Comparing the low spectrum of $H$ with that of the full
+Hamiltonian on $S^3_t$, to the order $g^2$ at which several of the questions below are decided, is a separate
+hypothesis that I do not address here (it is the strong comparison H2b of my programme; see
+Section~\ref{sec:open}). Every later section works inside this scope, and I do not repeat it beyond a pointer to this
+remark.
+\end{remark}
+
+\noindent With the operator fixed, Section~\ref{sec:superpotential} sets $s=1$ and shows that $V_0$ is half the squared
+gradient of a single cubic, which organizes the rest of the paper.

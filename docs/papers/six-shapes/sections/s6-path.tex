@@ -1,0 +1,291 @@
+\section{The path between the vacua}
+\label{sec:path}
+
+The two vacua $0$ and $\qmc$ of the reduced model are joined by a gradient line of the superpotential whose
+action is exactly $1/(2\sqrt t)$ in scaled units, and no path, in any larger colour space, does better.
+
+\begin{plain}
+Between two zeros of $V=\frac12|\nabla W|^2$ the cheapest way across, measured by the tunnelling action, can never cost
+less than the drop in $W$. I find a path that pays exactly that drop: it follows the steepest descent of $W$, and to
+do so it has to bend away from the straight line. The straight line is too expensive by an explicit amount, except on
+the round sphere, where the two coincide.
+\end{plain}
+
+Throughout this section $s=1$. In the full theory $0$ and $\qmc$ are related by a large gauge transformation, so the
+two wells and the path between them belong to the reduced model only (Remark~\ref{rem:scope}).
+
+\subsection{Setting and the action functional}
+
+Fix $t>0$. I first take $\g=\su(2)$ in the matrix picture of Section~\ref{sec:berger}: in the basis $T_a$ the bracket
+is the cross product on $\R^3$, $q$ is the real $3\times3$ matrix whose $k$-th row is $X_k$, colour acts by right
+multiplication by $SO(3)$, and $\mathcal C(q)=\det q$. I use the scaled variable $p=gq$, in which the coupling drops
+out of the classical geometry, and put
+\begin{equation}\label{eq:path-W1}
+W_1(p)=\frac12\sum_{k=1}^3\omega_k\|p_k\|^2-\det p,\qquad V_1(p)=\frac12\|\nabla W_1(p)\|^2,
+\end{equation}
+with the Frobenius metric on $\R^{3\times3}$. In the original variable the superpotential \eqref{eq:W} and the potential are
+$W(q)=g^{-2}W_1(gq)$ and $V(q)=\frac12\|\nabla W(q)\|^2=g^{-2}V_1(gq)$. Hence
+\begin{equation}\label{eq:path-hbar}
+\Hred=-\tfrac12\Delta_q+V(q)=g^{-2}\Bigl(-\tfrac{\hbar^2}{2}\Delta_p+V_1(p)\Bigr),\qquad \hbar=g^2 .
+\end{equation}
+Since $\nabla W_1(p)_k=\omega_kp_k-\cof_k p$, where $\cof_k p=p_{k+1}\times p_{k+2}$ (indices mod 3) is the $k$-th
+row of the cofactor matrix, the matrix
+\[
+\pmc=\operatorname{diag}(u,1,1)=g\qmc
+\]
+satisfies $\nabla W_1(\pmc)=0$; it is the winding-one vacuum in scaled units (the matrix $\hat m$ of
+Section~\ref{sec:six}). Both $0$ and the orbit $\pmc\,SO(3)$ are
+zero sets of $V_1$, and $W_1$ is constant on the orbit, with
+\begin{equation}\label{eq:path-WP}
+W_1(0)=0,\qquad W_1(\pmc)=\tfrac12\bigl(\sqrt t\,u^2+2u\bigr)-u=\tfrac{u}{2}.
+\end{equation}
+
+\begin{definition}[Agmon action to the orbit]\label{def:path-action}
+For a continuous piecewise $C^1$ path $\gamma:[0,1]\to\R^{3\times3}$ put
+$\mathcal A(\gamma)=\int_0^1\sqrt{2V_1(\gamma(r))}\,\|\gamma'(r)\|\,dr$, and
+\[
+d=\inf\{\mathcal A(\gamma):\gamma(0)=0,\ \gamma(1)\in \pmc\,SO(3)\}.
+\]
+\end{definition}
+
+This is the zero-energy Agmon distance for $-\frac{\hbar^2}{2}\Delta_p+V_1$, the normalization of
+\eqref{eq:path-hbar}; for the operator $-\hbar^2\Delta+V$ the integrand would carry $\sqrt{V}$ instead.
+
+\subsection{The lower bound}
+
+\begin{lemma}[Bogomolny bound]\label{lem:path-bogomolny}
+For every continuous piecewise $C^1$ path $\gamma$ in $\R^{3\times3}$,
+$\mathcal A(\gamma)\ge|W_1(\gamma(1))-W_1(\gamma(0))|$. Consequently $d\ge u/2=1/(2\sqrt t)$.
+\end{lemma}
+
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+Since $\sqrt{2V_1}=\|\nabla W_1\|$, the Cauchy--Schwarz inequality and the chain rule on each $C^1$ piece give
+$\mathcal A(\gamma)=\int_0^1\|\nabla W_1(\gamma)\|\,\|\gamma'\|\,dr\ge\bigl|\int_0^1\nabla W_1(\gamma)\cdot\gamma'\,dr\bigr|
+=|W_1(\gamma(1))-W_1(\gamma(0))|$. The colour action $p\mapsto pR$, $R\in SO(3)$, preserves each $\|p_k\|$ and $\det p$,
+so $W_1\equiv u/2$ on $\pmc\,SO(3)$; with \eqref{eq:path-WP} this gives $d\ge u/2$. The paths are arbitrary in all nine
+coordinates.
+\end{proof}
+
+\subsection{The gradient line}
+
+On the plane $\Pi=\{\operatorname{diag}(x,y,y)\}$ the Frobenius metric restricts to $dx^2+2\,dy^2$ (the coordinate $y$
+moves two diagonal entries), and
+\begin{equation}\label{eq:path-plane}
+W_1|_\Pi=w(x,y)=\frac{x^2}{2u}+uy^2-xy^2,\qquad
+\nabla W_1(\operatorname{diag}(x,y,y))=\operatorname{diag}\bigl(x/u-y^2,\,(u-x)y,\,(u-x)y\bigr).
+\end{equation}
+The ambient gradient is tangent to $\Pi$, so $\Pi$ is invariant under the ambient negative-gradient flow
+$\dot p=-\nabla W_1(p)$, which on $\Pi$ reads
+\begin{equation}\label{eq:path-flow}
+\dot x=f(x,y)=y^2-x/u,\qquad \dot y=h(x,y)=(x-u)y.
+\end{equation}
+Note that $h=-\frac12\partial_yw$, not $-\partial_yw$: the factor $\frac12$ is the inverse of the induced metric
+coefficient. Along \eqref{eq:path-flow}, $\frac{d}{d\tau}w=-(f^2+2h^2)=-\|\nabla W_1\|^2$.
+
+\begin{proposition}[Gradient line between the wells]\label{prop:path-line}
+For every $t>0$ there is a solution $p(\tau)=\operatorname{diag}(x(\tau),y(\tau),y(\tau))$ of $\dot p=-\nabla W_1(p)$,
+defined for all $\tau\in\R$, with $0<x(\tau)<u$ and $0<y(\tau)<1$ for every $\tau$, and
+\[
+\lim_{\tau\to-\infty}p(\tau)=\pmc,\qquad\lim_{\tau\to+\infty}p(\tau)=0 .
+\]
+The flow time is infinite in both directions; the action is finite (Theorem~\ref{thm:path-action}).
+\end{proposition}
+
+\noindent\emph{Standing:} proved here, using one cited theorem (the unstable-manifold theorem for a hyperbolic
+equilibrium of a polynomial vector field in the plane;
+see \cite[Section~2.7]{perko2001}). The local algebra, the face inequalities and the decay comparison are also checked in exact
+arithmetic by \texttt{scripts/check\_h8\_interwell.py} and in Lean (\texttt{H8Interwell.lean}); the global orbit
+argument is not formalized.
+
+\begin{proof}
+\emph{Step 1: the branch leaving $\pmc$.} The Jacobian matrix of $(f,h)$ at $(u,1)$ is
+$\begin{pmatrix}-1/u&2\\1&0\end{pmatrix}$, with determinant $-2<0$. So $(u,1)$ is a hyperbolic saddle of
+\eqref{eq:path-flow} with exactly one positive eigenvalue
+$\lambda_+=\frac12\bigl(\sqrt{u^{-2}+8}-u^{-1}\bigr)$ and eigenvector $(\lambda_+,1)$, because
+$\lambda_+^2+\lambda_+/u-2=0$. By the unstable-manifold theorem, applied to the polynomial planar system
+\eqref{eq:path-flow} (in which the equilibrium has no zero eigenvalue; the gauge zero modes of the nine-dimensional
+problem are transverse to $\Pi$), there is a nonconstant solution tending to $(u,1)$ as $\tau\to-\infty$, tangent there
+to the direction $-(\lambda_+,1)$. Both components of that direction are negative, so for all sufficiently negative
+$\tau$ the solution lies in the open rectangle $Q=(0,u)\times(0,1)$. By invariance of $\Pi$ it is a solution of the
+ambient flow.
+
+\emph{Step 2: the branch stays in $Q$.} Fix a time $\tau_0$ at which $(x,y)(\tau_0)\in Q$. While the solution exists,
+$y(\tau)=y(\tau_0)\exp\int_{\tau_0}^{\tau}(x-u)\,dr>0$, and the integrating factor for $\dot x+x/u=y^2$ gives
+$x(\tau)=e^{-(\tau-\tau_0)/u}x(\tau_0)+\int_{\tau_0}^{\tau}e^{-(\tau-r)/u}y(r)^2\,dr>0$. Suppose the solution first reaches
+$\partial Q$ at $\tau_1>\tau_0$. It cannot be at $(u,1)$: that is an equilibrium, and uniqueness forbids reaching it in
+finite time. If $x(\tau_1)=u$ and $y(\tau_1)<1$ then $\dot x(\tau_1)=y^2-1<0$, contradicting $x<u$ on $(\tau_0,\tau_1)$.
+If $y(\tau_1)=1$ and $x(\tau_1)<u$ then $\dot y(\tau_1)=x-u<0$, a contradiction in the same way. So the solution remains
+in the compact set $\overline Q$ and therefore exists for all $\tau\ge\tau_0$, and it stays in $Q$.
+
+\emph{Step 3: it converges to $0$.} Reset $\tau_0=0$ and write $(x_0,y_0)\in Q$. Since $x<u$, $y$ is decreasing, so
+$0<y\le y_0<1$. Hence $x(\tau)\le e^{-\tau/u}x_0+uy_0^2(1-e^{-\tau/u})\le M$, where $M=\max(x_0,uy_0^2)<u$. With
+$\delta=u-M>0$ this gives $\dot y\le-\delta y$, so $0<y(\tau)\le y_0e^{-\delta\tau}$. Splitting the integral in the
+formula for $x$ at $\tau/2$,
+\[
+0<x(\tau)\le e^{-\tau/u}x_0+uy_0^2\bigl(e^{-\tau/(2u)}+e^{-\delta\tau}\bigr)\longrightarrow0 .
+\]
+Thus $p(\tau)\to0$ as $\tau\to+\infty$, and no other limit set is possible.
+\end{proof}
+
+\subsection{The exact action}
+
+\begin{theorem}[Inter-well action]\label{thm:path-action}
+For every $t>0$,
+\[
+d=\frac u2=\frac{1}{2\sqrt t}.
+\]
+The bound of Lemma~\ref{lem:path-bogomolny} is attained by the gradient line of Proposition~\ref{prop:path-line}, whose
+action over $\tau\in\R$ equals $W_1(\pmc)-W_1(0)$. In the original variable $q$ the action is $d/g^2=1/(2\sqrt t\,g^2)$.
+\end{theorem}
+
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+On the gradient line $p'=-\nabla W_1(p)$, so pointwise
+$\sqrt{2V_1(p)}\,\|p'\|=\|\nabla W_1(p)\|^2=-\frac{d}{d\tau}W_1(p)$. Its action over $[\tau_-,\tau_+]$ is therefore
+$W_1(p(\tau_-))-W_1(p(\tau_+))$, which tends to $u/2$ as $\tau_\mp\to\mp\infty$. To produce admissible finite paths,
+truncate the line at $\tau_\pm$ and add straight connectors from $p(\tau_+)$ to $0$ and from $p(\tau_-)$ to $\pmc$.
+Near a critical point $c$ of $W_1$, smoothness gives $\|\nabla W_1(z)\|\le L\|z-c\|$ on a fixed ball, so a straight
+connector of length $r$ ending at $c$ has action at most $Lr^2/2$. Both connector actions tend to $0$. Reversing
+orientation gives paths from $0$ to $\pmc$ with actions tending to $u/2$, so $d\le u/2$. Lemma~\ref{lem:path-bogomolny}
+gives the reverse inequality. The statement in $q$ follows from $W(q)=g^{-2}W_1(gq)$.
+\end{proof}
+
+\begin{proposition}[The straight line is not optimal]\label{prop:path-straight}
+The straight segment $\ell\mapsto\ell \pmc$, $0\le\ell\le1$, has action
+\[
+\mathcal A_{\rm straight}=\frac{\sqrt{(u^2+2)(1+2u^2)}}{6},\qquad
+\mathcal A_{\rm straight}^2-d^2=\frac{(u^2-1)^2}{18}=\frac{(1-1/t)^2}{18}.
+\]
+So the straight segment costs strictly more than $d$ unless $t=1$. At $t=1$ the gradient line is the segment itself,
+$x=y=(1+e^{\tau-\tau_0})^{-1}$. For $t\neq1$ the gradient is not tangent to the segment.
+\end{proposition}
+
+\noindent\emph{Standing:} proved here (elementary).
+
+\begin{proof}
+On the segment $\nabla W_1(\ell \pmc)=\ell(1-\ell)\operatorname{diag}(1,u,u)$, so
+$\|\nabla W_1\|=\ell(1-\ell)\sqrt{1+2u^2}$, and $\|\pmc\|=\sqrt{u^2+2}$. Since $\int_0^1\ell(1-\ell)\,d\ell=\frac16$, the
+action is as stated, and
+$36(\mathcal A_{\rm straight}^2-d^2)=(1+2u^2)(u^2+2)-9u^2=2(u^2-1)^2$. At $t=1$, $u=1$, and with $x=y$ the system
+\eqref{eq:path-flow} reduces to $\dot x=x^2-x$, solved by the stated logistic curve. For general $t$, a direction
+$(\dot x,\dot y)$ is tangent to the segment exactly when $\dot x=u\dot y$, and
+$f(u\ell,\ell)-u\,h(u\ell,\ell)=\ell(\ell-1)(1-u^2)$, which vanishes for $0<\ell<1$ only if $u=1$.
+\end{proof}
+
+At $t=3$: $d=1/(2\sqrt3)=0.288675\ldots$ and $\mathcal A_{\rm straight}=\sqrt{35}/18=0.328671\ldots$.
+
+\begin{remark}[Barrier height]\label{rem:path-height}
+Along the straight segment $V_1(\ell \pmc)=\frac12\ell^2(1-\ell)^2(1+2u^2)$, with maximum $(1+2/t)/32$ at $\ell=\frac12$.
+This is an upper bound (proved here, elementary) for the mountain-pass value
+$\inf_\gamma\max_r V_1(\gamma(r))$ over paths from $0$ to the orbit; in $q$ it reads $g^{-2}(1+2/t)/32$. I do not
+compute the mountain-pass value itself. It is a different object from $d$: the minimal-action path minimizes
+$\int\sqrt{2V_1}\,|dp|$, not the height of $V_1$ along the path.
+\end{remark}
+
+\subsection{Transport to every compact simple colour algebra}
+
+Now let $\g$ be a compact simple real Lie algebra with its positive $\operatorname{Ad}$-invariant inner product
+$\langle\cdot,\cdot\rangle$, and $E=\g^3$ with the product metric. In the scaled variable $p=gq=(p_1,p_2,p_3)\in E$
+the reduced superpotential is
+\begin{equation}\label{eq:path-WG}
+W_\g(p)=\frac12\sum_k\omega_k\|p_k\|^2-\langle p_1,[p_2,p_3]\rangle,\qquad
+(\nabla W_\g)_k=\omega_kp_k-[p_{k+1},p_{k+2}],
+\end{equation}
+where the gradient formula uses $\operatorname{Ad}$-invariance,
+$\langle p_1,[p_2,p_3]\rangle=\langle p_2,[p_3,p_1]\rangle=\langle p_3,[p_1,p_2]\rangle$, and tests every direction of
+$E$ (it is not a projected gradient). Let $\mathcal A_\g$ and $V_\g=\frac12\|\nabla W_\g\|^2$ be defined as in
+Definition~\ref{def:path-action}.
+
+Let $\iota:\su(2)\to\g$ be an injective Lie-algebra homomorphism, and put $Z_a=\iota(T_a)$, with $T_a$ the orthonormal
+basis of $\su(2)$ from Section~\ref{sec:berger} ($[T_2,T_3]=T_1$ cyclically).
+
+\begin{lemma}[The pulled-back metric is a multiple of the original]\label{lem:path-gram}
+There is $I>0$ with $\langle Z_a,Z_b\rangle=I\,\delta_{ab}$.
+\end{lemma}
+
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+Invariance, $\langle[x,y],z\rangle=\langle x,[y,z]\rangle$, and antisymmetry of the bracket give
+$\langle Z_1,Z_2\rangle=\langle[Z_2,Z_3],Z_2\rangle=\langle Z_2,[Z_3,Z_2]\rangle=-\langle Z_2,[Z_2,Z_3]\rangle=-\langle Z_2,Z_1\rangle$,
+so $\langle Z_1,Z_2\rangle=0$, and cyclically. Also
+$\langle Z_3,Z_3\rangle=\langle[Z_1,Z_2],Z_3\rangle=\langle Z_1,[Z_2,Z_3]\rangle=\langle Z_1,Z_1\rangle$, and cyclically. The
+common value is positive because $\iota$ is injective and $\langle\cdot,\cdot\rangle$ is positive definite.
+\end{proof}
+
+The number $I$ is a metric factor. It equals an integer embedding index only after normalizations of the inner
+products on both algebras are fixed; I do not identify the two in general. For $v\in\R^3$ put
+$\iota_*v=\sum_av_aZ_a$, and for a real $3\times3$ matrix $p$ with rows $p_k$ put $(\iota_*p)_k=\iota_*p_k$. Let
+\[
+\mathcal O_\iota=\{(\operatorname{Ad}_h(uZ_1),\operatorname{Ad}_hZ_2,\operatorname{Ad}_hZ_3):h\in G\},
+\]
+the $G$-orbit of $\iota_*\pmc$, where $G$ is the compact connected group with Lie algebra $\g$. This is the scaled vacuum
+orbit labelled by $\iota$ in the classification of vacua by $\operatorname{Hom}(\su(2),\g)$ (Theorem~\ref{thm:vacua}).
+
+\begin{theorem}[Transport of the inter-well action]\label{thm:path-transport}
+For every $t>0$ and every injective $\iota:\su(2)\to\g$,
+\[
+d_\g(0,\mathcal O_\iota):=\inf\{\mathcal A_\g(\gamma):\gamma(0)=0,\ \gamma(1)\in\mathcal O_\iota\}=\frac{I\,u}{2}=\frac{I}{2\sqrt t},
+\]
+the infimum taken over all continuous piecewise $C^1$ paths in $E$. The image $\iota_*p(\tau)$ of the gradient line of
+Proposition~\ref{prop:path-line} is a negative-gradient line of $W_\g$ from $\iota_*\pmc$ to $0$ attaining it. In particular,
+paths that use colour directions outside $\iota(\su(2))$ cannot reach $\mathcal O_\iota$ more cheaply. In $q$ the
+action is $I/(2\sqrt t\,g^2)$.
+\end{theorem}
+
+\noindent\emph{Standing:} proved here, from Theorem~\ref{thm:path-action}. Exact checks for $SU(3)$ (fundamental
+block, conjugated block, spin-one embedding with $I=4$) and $SU(4)$ (two blocks, $I=2$) in the script
+\path{scripts/check_h8_group_transport.py}; Lean checks the transfer algebra only.
+
+\begin{proof}
+By Lemma~\ref{lem:path-gram} and bracket preservation, $\|\iota_*p_k\|^2=I\|p_k\|^2$ and
+$\langle\iota_*p_1,[\iota_*p_2,\iota_*p_3]\rangle=\langle\iota_*p_1,\iota_*(p_2\times p_3)\rangle=I\det p$, so
+$W_\g(\iota_*p)=I\,W_1(p)$. From \eqref{eq:path-WG}, $(\nabla W_\g)_k(\iota_*p)=\iota_*(\omega_kp_k-p_{k+1}\times p_{k+2})$,
+that is,
+\[
+\nabla W_\g(\iota_*p)=\iota_*\nabla W_1(p),
+\]
+with no factor $I$. Hence the image of $\iota_*$ is invariant under the ambient negative-gradient flow, and
+$\iota_*p(\tau)$ solves it whenever $p(\tau)$ does; by Proposition~\ref{prop:path-line} it runs from $\iota_*\pmc$ to
+$0$. Since $\|\iota_*v\|=\sqrt I\|v\|$, the action density on an image curve is
+$\sqrt I\,\|\nabla W_1\|\cdot\sqrt I\,\|p'\|$, so the transported line has action $I\,u/2$ (not $\sqrt I\,u/2$);
+truncation and connectors as in Theorem~\ref{thm:path-action} give $d_\g\le Iu/2$. For the lower bound, the argument of
+Lemma~\ref{lem:path-bogomolny} applies verbatim in $E$: $\mathcal A_\g(\gamma)\ge|W_\g(\gamma(1))-W_\g(\gamma(0))|$.
+Since $\operatorname{Ad}(G)$ preserves $\langle\cdot,\cdot\rangle$ and the bracket, $W_\g$ is constant on
+$\mathcal O_\iota$, equal to $W_\g(\iota_*\pmc)=Iu/2$, and $W_\g(0)=0$.
+\end{proof}
+
+Every compact simple real Lie algebra contains a copy of $\su(2)$, for instance the compact form of the
+$\mathfrak{sl}_2$ attached to any root \cite[Section~8.3]{humphreys1972}. The
+theorem needs only the Lie-algebra embedding; a group homomorphism $SU(2)\to G$ with kernel $\{\pm1\}$ is enough.
+The result fixes the endpoint orbit $\mathcal O_\iota$. It does not compare different embeddings, it does not
+exclude a second path of equal action, and it asserts no bound uniform in $\g$ or in $t\to\infty$.
+
+\subsection{Context: tunnelling and instantons}
+
+\begin{remark}[Tunnelling scale; context only]\label{rem:path-tunnel}
+By \eqref{eq:path-hbar}, the semiclassical parameter is $\hbar=g^2$, and Theorem~\ref{thm:path-action} identifies the
+Agmon distance from $0$ to the orbit as $d=1/(2\sqrt t)$. Agmon's estimates \cite{agmon1982} and the
+semiclassical analysis of multiple wells \cite{simon1983,helffersjostrand1987} make $e^{-d/g^2}$ the natural scale
+of eigenfunction decay between the wells and of the inter-well interaction. I do not prove a tunnelling splitting, a
+prefactor, or that this scale controls any level of $\Hred$. In the reduced model the two wells are gauge copies of
+one physical vacuum; what the dressing does to them is part of H2b (Section~\ref{sec:open}).
+\end{remark}
+
+\begin{remark}[Relation to the instanton bound and the sphaleron]\label{rem:path-instanton}
+On $\R\times S^3$ the anti-self-dual equations are the gradient flow of the Chern--Simons functional, and the
+Yang--Mills action of a solution is bounded below by the change in Chern--Simons, with equality exactly on
+(anti-)self-dual fields; the BPST instanton \cite{bpst1975} is the round-sphere example. Lemma~\ref{lem:path-bogomolny}
+and Theorem~\ref{thm:path-action} are the same structure in the reduced model: $W\propto\CS$, the action bound is the
+change in $W$, and it is attained by a gradient line. On the round sphere the line is the logistic curve of
+Proposition~\ref{prop:path-straight}. I claim no identification of normalizations with the four-dimensional
+instanton action. The sphaleron \cite{klinkhamermanton1984} is a saddle of the static energy at the top of a barrier
+between vacua; its reduced analogue would be the mountain-pass value of Remark~\ref{rem:path-height}, which I leave
+open.
+\end{remark}
+
+\noindent The path joins the two wells. Section~\ref{sec:origin} turns to the origin well itself and asks which of its
+lowest charged and uncharged levels the coupling moves.

@@ -1,0 +1,114 @@
+% appB: notation. ASCII only.
+\section{Notation}\label{app:notation}
+
+This table lists every symbol used across the paper, with the section where it is defined. Energies are in the units of
+the reduced operator, which are half Yang--Mills energies on $S^3_t$ in the normalization of Remark~\ref{rem:radius}.
+
+\noindent{\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.6\textwidth}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The room}}\\
+$S^3_t$ & Berger sphere: $SU(2)$ with metric $t(\sigma^1)^2+(\sigma^2)^2+(\sigma^3)^2$ & \S1, \S2\\
+$t$ & stretch of the Berger sphere, $t>0$; round at $t=1$; registered value $t=3$ & \S1\\
+$\sigma^k$, $\theta^k$ & left-invariant coframe; orthonormal coframe of $S^3_t$ & \S2\\
+$R$ & radius of the room & \S1\\
+$u$ & $t^{-1/2}$ & \S2\\
+$\omega=(\omega_1,\omega_2,\omega_3)$ & $(\sqrt t,u,u)$, the frequencies at $q=0$ & \S2\\
+$S$ & $\omega_1+\omega_2+\omega_3=\sqrt t+2/\sqrt t$ & \S2\\
+\multicolumn{3}{@{}l}{\emph{Colour and fields}}\\
+$G$, $\g$ & compact simple gauge group and its Lie algebra, with positive $\mathrm{Ad}$-invariant inner product
+  $\langle\cdot,\cdot\rangle$ & \S2\\
+$n$ & $\dim\g$ ($n=3$ for $\su(2)$) & \S2\\
+$T_a$ ($=e_a$) & orthonormal basis of $\su(2)$ with $[T_1,T_2]=T_3$ cyclically; written $e_a$ from \S4 on & \S2\\
+$Y_k$, $Q(q)$ & $Y_1=[X_2,X_3]$ cyclically; $Q=\sum_k\|Y_k\|^2$ & \S2\\
+$\kappa$, $c_\g$ & smallest quadratic coefficient of $V$; cubic--quartic constant & \S2\\
+$q$, $q_{ka}$ & homogeneous field $A=q_{ka}\theta^kT_a$; a real $3\times3$ matrix for $\su(2)$ (rows space, columns
+  colour), or $q=(X_1,X_2,X_3)\in\g^3$ & \S2\\
+$X_k$ & $k$-th row of $q$, an element of $\g$ & \S2\\
+$E_{kc}$ & matrix unit in $\R^{3\times3}$ & \S5\\
+$\det q$, $\cof q$ & determinant and cofactor matrix; $\partial\det q/\partial q_{kc}=\cof(q)_{kc}$ & \S2\\
+$\mathcal C(q)$ & cubic invariant $\langle X_1,[X_2,X_3]\rangle$; equals $\det q$ for $\su(2)$ & \S2\\
+$g$ & coupling constant, $g>0$ & \S2\\
+$p$, $\hbar$ & scaled field $p=gq$; semiclassical parameter $\hbar=g^2$ & \S6\\
+$\pmc$ & scaled winding-one vacuum $g\qmc=\mathrm{diag}(u,1,1)$ & \S6\\
+$W_1$, $V_1$ & $W$ and $V$ in the scaled variable $p$ & \S6\\
+$\kad$ & adjoint Casimir: $\sum_c\|[X,e_c]\|^2=\kad\|X\|^2$ ($\kad=2$ for $\su(2)$ with the cross product) & \S7\\
+\bottomrule
+\end{tabular}}
+
+\medskip\noindent{\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.6\textwidth}p{0.11\textwidth}@{}}
+\toprule
+Symbol (continued) & Meaning & Defined \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The operator}}\\
+$V$ & reduced potential; at $s=1$, $V=\tfrac12\sum_{k,c}(\omega_kq_{kc}-g\cof(q)_{kc})^2$ for $\su(2)$ & \S2\\
+$W$ & superpotential $\tfrac12\sum_k\omega_k\|X_k\|^2-g\,\mathcal C(q)$; $V=\tfrac12|\nabla W|^2$ at $s=1$ & \S3\\
+$\CS$ & Chern--Simons functional; $W=\CS/(2\sqrt t\,g^2)$ on homogeneous $\su(2)$ fields & \S3\\
+$H$ & reduced operator $-\tfrac12\Delta+V$ on colour-invariant $L^2$, natural (Friedrichs) realization & \S2\\
+$\mathrm{src}=(a,b,b)$ & source coefficients; $V$ and $H$ at $s\ne1$ include them & \S2, \S8\\
+$a_i$, $a_i^*$ & $\partial_i+\partial_iW$ and $-\partial_i+\partial_iW$; $H=\tfrac12\sum_ia_i^*a_i+nS/2$ & \S3\\
+$\sigma$ & zero-point floor $nS/2$ ($3S/2$ for $\su(2)$) & \S3\\
+$J_q$, $J$ & $\mathrm{Hess}\,W(q)$; at a zero of $V$ the normal frequencies are the $|\mu|$, $\mu\neq0$ eigenvalues & \S5\\
+$\mathcal H$, $\mathcal H_m$ & colour-singlet subspace of $L^2$; its charge-$m$ subspace & \S2\\
+$m$ & circle charge, $m\in\mathbb Z$ ($t\neq1$) & \S2\\
+$U_\varphi$, $R_\varphi$ & circle action; $R_\varphi$ rotates rows $2,3$; on singlets $(U_\varphi\psi)(q)=\psi(R_\varphi^{T}qR_\varphi)$ (angle $\vartheta$ in \S4) & \S2\\
+$E_0$ & $\inf\operatorname{spec}H$, the ground energy & \S2\\
+$E_{k,m}$ & $k$-th eigenvalue ($k=0,1,\dots$, with multiplicity) of $H$ on $\mathcal H_m$; $E_{0,0}=E_0$, and
+  $E_{1,0}$ is the second charge-$0$ level & \S2\\
+\bottomrule
+\end{tabular}}
+
+\medskip\noindent{\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.6\textwidth}p{0.11\textwidth}@{}}
+\toprule
+Symbol (continued) & Meaning & Defined \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Vacua and wells}}\\
+$\qmc$ & winding-one vacuum $\mathrm{diag}(t^{-1/2},1,1)/g$, the Maurer--Cartan form & \S2\\
+$\varphi$, $q_\varphi$ & homomorphism $\su(2)\to\g$; the vacuum $X_k=a_k\varphi(e_k)$ & \S4\\
+$a=(a_1,a_2,a_3)$ & $(1/(g\sqrt t),1/g,1/g)$ & \S4\\
+$\mathcal V_l$, $m_l(\varphi)$ & irreducible $\su(2)$-representation of spin $l$; its multiplicity in $\g_{\mathbb C}$ under $\mathrm{ad}\circ\varphi$ & \S4\\
+$\varepsilon_l(t)$ & sum of $|$negative eigenvalues$|$ of $J$ on one spin-$l$ copy; $\varepsilon_1=\wC$ & \S4\\
+$\mathrm{Off}(\varphi,t)$ & zero-point offset of the well $q_\varphi$ above $nS/2$ & \S4\\
+$I$, $\iota_*$ & metric factor of an embedding $\iota:\su(2)\to\g$, $\langle\iota a,\iota b\rangle=I\langle a,b\rangle$; the induced map on fields & \S6\\
+$d$ & Agmon distance from $0$ to the orbit of $\pmc$, $1/(2\sqrt t)$ in $p$ & \S6\\
+$\mathcal A$, $\mathcal A_{\rm straight}$ & Agmon action of a path; action of the straight segment $\ell\mapsto\ell\pmc$ & \S6\\
+\bottomrule
+\end{tabular}}
+
+\medskip\noindent{\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.6\textwidth}p{0.11\textwidth}@{}}
+\toprule
+Symbol (continued) & Meaning & Defined \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The six shapes}}\\
+$\wC$ & competitor frequency $\tfrac12(\sqrt{t+8}-\sqrt t)$, charge $0$ & \S5\\
+$\mu_\pm$ & $\tfrac12(\sqrt t\pm\sqrt{t+8})$; $\mu_+$ is the partner frequency, $\mu_-=-\wC$ & \S5\\
+$\wH$ & Helike frequency $2/\sqrt t$ at $s=1$, charge $\pm2$; $\wH^2=2s(1+2/t-s)$ in general & \S5\\
+$\sqrt t+1/\sqrt t$ & frequency of the charge-$\pm1$ pair & \S5\\
+$\kad$, $e_2$ & adjoint Casimir; second-order shift $-2\kad(1+1/t)$ of the origin's charge-$0$ level & \S7\\
+\multicolumn{3}{@{}l}{\emph{Sources and the switch}}\\
+$s$ & source parameter; background $\qbg=s\,\qmc$; sources vanish at $s=1$ & \S2\\
+$\qbg$ & sourced background & \S2\\
+$s_0^*(t)$ & harmonic switch $(t+2)(\sqrt{t+8}-\sqrt t)/(4\sqrt t)$ & \S8\\
+$\wC(s)$, $\mu_+(s)$, $\wH(s)$, $\omega_1(s)$ & normal frequencies at $\qbg$ & \S8\\
+$s^*$ & a finite-coupling switch (exact crossing of $E_{1,0}$ and $E_{0,\pm2}$) & \S8\\
+(S), (M) & semiclassical harmonic-limit input; minimum-set input at $s=1.15$ & \S4, \S8\\
+\multicolumn{3}{@{}l}{\emph{Charge barrier and certification}}\\
+$\mathbf X(q)$ & circle generator $(0,-X_3,X_2)$ & \S9\\
+$\Gamma_Y(q)$ & colour-orbit tangent $([Y,X_1],[Y,X_2],[Y,X_3])$, $Y\in\g$ & \S9\\
+$\mathbf X_{\rm hor}$ & horizontal part of $\mathbf X$: $|\mathbf X_{\rm hor}|^2=\min_Y\|\mathbf X-\Gamma_Y\|^2$ & \S9\\
+$F_m$ & charge-$m$ floor: $\sigma+m^2/(4t\sigma)$ if $|m|\le2\sqrt t\,\sigma$, else $|m|/\sqrt t$ & \S9\\
+$U$ & target $274/(30\sqrt3)=F_7$ at $t=3$ & \S9, App.~A\\
+$\varphi_0$, $\psi_1$ & trial functions: Gaussian at $0$; colour average of the Gaussian at $\qmc$ & \S9\\
+$\mathbf M$, $\mathbf K$ & Gram and energy matrices of the trial pencil & \S9\\
+$\mu_2$, $\mu^*$ & larger Rayleigh--Ritz value of the pencil; its certified upper end & \S9\\
+\multicolumn{3}{@{}l}{\emph{Hypotheses of the register}}\\
+H1 ($S_C$) & at most two charge-$0$ levels below $\rho_C$ at the sourced controls & \S10\\
+H2, H2b & uniform fast-mode dressing at small $R$; its $O(g^2)$ kinetic part & \S1, \S10\\
+H8 & at $s=1$ the lowest excitation has charge $0$ ($E_{0,0}$ simple and $E_{1,0}<\inf_{m\ne0}E_{0,m}$) & \S1, \S10\\
+\bottomrule
+\end{tabular}}

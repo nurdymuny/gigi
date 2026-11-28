@@ -1,0 +1,111 @@
+% s1: introduction. ASCII only.
+\section{Introduction}\label{sec:intro}
+
+On a small Berger sphere the homogeneous Yang--Mills field has a superpotential, the Chern--Simons functional, and in
+this paper I use it to compute the six physical shapes of oscillation about the winding-one vacuum exactly and to fence
+in which of them carries the lowest excitation of the reduced model.
+
+\begin{plain}
+A small space has only a few slow ways to move, and they can be solved. Two of them compete to be the lowest note: a
+rigid twist (Helike) and a breathing motion that carries topology (the competitor). The superpotential turns most of the
+competition into geometry; the rest I either certify by computer, state under a named hypothesis, or leave open.
+\end{plain}
+
+\paragraph{The small room.}
+The Yang--Mills mass-gap problem asks for a quantum Yang--Mills theory on $\R^4$, for every compact simple gauge group,
+whose energy spectrum above the vacuum starts at a positive number. My programme~\cite{davislowestnote} approaches it
+through geometry: follow the gap along a family of closed spaces of radius $R$, starting where $R$ is small. There
+asymptotic freedom~\cite{grosswilczek1973,politzer1973} makes the
+effective coupling $g^2(R)$ small, and the low spectrum is governed by finitely many slow modes. This is the
+small-volume tradition of L\"uscher on the torus~\cite{luscher1983}, of van Baal and van den Heuvel on the three-sphere
+\cite{vanbaalvandenheuvel1994,vanbaal2001}, and of the quantum mechanics of spatially constant fields
+\cite{pavel2007}. My room is the Berger sphere $S^3_t$, the group $SU(2)$ with left-invariant metric
+$t(\sigma^1)^2+(\sigma^2)^2+(\sigma^3)^2$ for a stretch $t>0$; it is round at $t=1$. For $t\neq1$ the stretching leaves
+one circle of isometries, and its integer charge $m$ labels states. The slow fields are the homogeneous ones,
+$A=q_{ka}\theta^kT_a$, with $\theta^k$ the orthonormal coframe, $T_a$ a basis of the colour algebra, and $q$ a real
+$3\times3$ matrix (rows: space, columns: colour). Quantizing them gives the \emph{reduced model}, the operator
+$H=-\tfrac12\Delta+V$ on colour-invariant functions of $q\in\R^{3\times3}$, or of $q=(X_1,X_2,X_3)\in\g^3$ for a
+compact simple colour algebra $\g$ of dimension $n$ (Section~\ref{sec:setup}). Its energies are half Yang--Mills energies. It is
+undressed: the non-homogeneous (fast) modes are not integrated out.
+
+\paragraph{The two carriers.}
+In earlier work I found two candidates for the lowest excitation. The first is \emph{Helike}, the homogeneous real
+doublet $(E_{22}-E_{33},\,E_{23}+E_{32})$ in which the space frame and colour turn together. It has circle charge
+$\pm2$, the largest charge in its homogeneous block, and it is an exact eigenvector of the Yang--Mills Hessian with a
+closed-form eigenvalue; on the domains stated there it is the floor of that Hessian
+\cite{davisbyenough,davisfloor}. Its shape is fixed by symmetry alone, which is what I mean by a rigid twist. The
+second is the \emph{competitor}, a charge-$0$ breathing mode in the plane $\mathrm{diag}(x,y,y)$. At the winding-one
+vacuum $\qmc=\mathrm{diag}(t^{-1/2},1,1)/g$, a gauge copy of $A=0$ in the full theory, it is the one direction along
+which the Chern--Simons functional runs downhill towards winding zero. My working paper~\cite{davisreport} compared the
+two on sourced backgrounds $\qbg=s\,\qmc$ with $s>1$, where a source term (scaffolding of the reduced model only) holds
+the field past the vacuum; the sources vanish at $s=1$. The question of this paper is the unsourced one: \emph{at $s=1$,
+which of the six physical modes at $\qmc$ carries the lowest note of the reduced model, and how far can that be
+proved?}
+
+\paragraph{Main results.}
+Each result carries its standing: \emph{proved here}; \emph{proved and cited} (the borrowed theorem and its
+hypotheses are named where it is used); \emph{computer-assisted} (certified in interval arithmetic, Appendix~\ref{app:certification});
+\emph{conditional} on a named hypothesis; or \emph{open}. Throughout, $u=t^{-1/2}$, $\omega=(\sqrt t,u,u)$, $S=\sqrt t+2u$, and $\sigma=nS/2$ (so $\sigma=3S/2$ for
+$\su(2)$). I write $E_{k,m}$ for the $k$-th eigenvalue ($k=0,1,\dots$) of $H$ on colour singlets of charge $m$; in my
+register, \emph{H8} is the statement that the lowest excitation has charge $0$; its core is
+$E_{1,0}<\inf_{m\ne0}E_{0,m}$, and Section~\ref{sec:open} states it in full.
+Symbols are collected in Appendix~\ref{app:notation}.
+\begin{enumerate}
+\item[(T1)] \emph{Superpotential and vacuum floor} (Theorem~\ref{thm:floor}, Section~\ref{sec:superpotential}; proved here). For every $t>0$ and $g>0$,
+  $V=\tfrac12|\nabla W|^2$ with $W=\tfrac12\sum_k\omega_k\|X_k\|^2-g\langle X_1,[X_2,X_3]\rangle$; for $\su(2)$,
+  $W=\CS/(2\sqrt t\,g^2)$ on homogeneous fields. Since $\Delta W=nS$ is constant,
+  $H=\tfrac12\sum_ia_i^*a_i+nS/2$ exactly, with $a_i=\partial_i+\partial_iW$, and the ground energy satisfies
+  $E_0>nS/2$ strictly. For $\g\neq\su(2)$ the discreteness this uses rests on the cubic bound of
+  Austing and Wheater~\cite{austingwheater2003} (proved and cited).
+\item[(T2)] \emph{Vacua for every compact simple $\g$} (Theorem~\ref{thm:vacua}, Section~\ref{sec:vacua}; proved here, with Whitehead's first lemma
+  cited~\cite{jacobson1962} and standard facts on $\su(2)$-representations and root systems). The zero set of $V$ is
+  $\{q_\varphi:\varphi\in\mathrm{Hom}(\su(2),\g)\}$, a finite union of adjoint orbits, each Morse--Bott. On each spin-$l$
+  summand the inertia of $\mathrm{Hess}\,W$ is $(3,0,0)$, $(4,2,0)$, $(2l+3,2l+1,2l-1)$ for $l=0,\tfrac12,\ge1$; the
+  zero-point offset of a nonzero well is at least $\wC$, with equality and Morse index one at the long-root well.
+\item[(T3)] \emph{The six shapes} (Theorem~\ref{thm:six}, Corollary~\ref{cor:order}, Propositions~\ref{prop:saddle} and~\ref{prop:offset},
+  Section~\ref{sec:six}; proved here). At $\qmc$ the nine directions are three gauge directions
+  and six physical modes: the competitor, charge $0$, $\wC=\tfrac12(\sqrt{t+8}-\sqrt t)$; its partner, charge $0$,
+  $\mu_+=\tfrac12(\sqrt{t+8}+\sqrt t)$; Helike, charge $\pm2$, $\wH=2/\sqrt t$ (twice); a pair of charge $\pm1$,
+  $\sqrt t+1/\sqrt t$ (twice). For every $t>0$, $\wC<\wH$ and $\wC$ is the lowest of the six. The orbit of $\qmc$ is an
+  index-one critical orbit of $W$ whose unstable direction is the competitor, and the harmonic zero-point energy of the
+  $\qmc$ well exceeds that of the origin by exactly $\wC$.
+\item[(T4)] \emph{The path between the wells} (Theorems~\ref{thm:path-action} and~\ref{thm:path-transport},
+  Proposition~\ref{prop:path-straight}, Section~\ref{sec:path}; proved here, using the standard unstable-manifold theorem).
+  In $p=gq$, a negative-gradient line of $W$ leaves $\qmc$ along the competitor inside the invariant plane
+  $\mathrm{diag}(x,y,y)$ and reaches $0$; its
+  Agmon action is exactly $d=1/(2\sqrt t)$, the drop of $W$, so the Bogomolny bound is attained. The straight segment
+  has action $\mathcal A_{\rm straight}$ with $\mathcal A_{\rm straight}^2-d^2=(1-1/t)^2/18$. Through every injective homomorphism $\su(2)\to\g$ the curve transports,
+  with action $I/(2\sqrt t)$ to its endpoint orbit ($I$ the metric factor of the embedding), and no path in $\g^3$ to
+  that orbit is shorter.
+\item[(T5)] \emph{Origin splitting} (Theorem~\ref{thm:origin-split}, Section~\ref{sec:origin}; proved here as quasimode statements, $t>1$, every $\g$; counting the
+  eigenvalues near each quasimode and assigning them to the well needs the localization input (S), which I do not
+  prove). The two-quantum charge-$\pm2$ level at
+  $q=0$ is $nS/2+2/\sqrt t$, unshifted to all orders in $g$; the charge-$0$ level is
+  $nS/2+2/\sqrt t-2\kad(1+1/t)g^2+O(g^3)$, with $\kad$ the adjoint Casimir.
+\item[(T6)] \emph{The switch} (Theorems~\ref{thm:switch0} and~\ref{thm:switch-small}, Section~\ref{sec:switch}). Harmonic part,
+  proved here: in the sourced model the competitor and
+  Helike frequencies coincide exactly at $s_0^*(t)=(t+2)(\sqrt{t+8}-\sqrt t)/(4\sqrt t)$, which lies in
+  $(1,(t+2)/(t+1))$ if and only if $t>1$; $s_0^*(3)=(5\sqrt{33}-15)/12\approx1.1436$. Finite-coupling part,
+  conditional: at $t=3$, under the semiclassical input (S), for all small $g>0$ the lowest excitation at $s=1$ has
+  charge $0$ (H8 at small coupling); under (S) at $s=1$ and at $s=1.15$ and the minimum-set input (M) there is in addition an exact crossing at
+  some $s^*\in(1,1.15)$.
+\item[(T7)] \emph{The charge barrier} (Theorems~\ref{thm:fences-barrier} and~\ref{thm:fences-floor}, Section~\ref{sec:fences}; proved here, every $t>0$, $g$, $\g$, at every $q$).
+  $|\nabla W|^2\ge|X_{\rm hor}|^2/t$, sharply, where $X_{\rm hor}$ is the horizontal part of the circle generator; hence
+  the bottom of the spectrum in charge $m$ is at least $\sigma+m^2/(4t\sigma)$ for $|m|\le2\sqrt t\,\sigma$. At $t=3$
+  and $\su(2)$ this is $(225+m^2)/(30\sqrt3)$.
+\item[(T8)] \emph{The certified ceiling} (Theorem~\ref{thm:fences-ceiling}, Corollary~\ref{cor:fences-seven}, Section~\ref{sec:fences} and
+  Appendix~\ref{app:certification}; computer-assisted, independently audited). At
+  $t=3$, $s=1$ and each $g^2\in\{0.002,0.004,0.03,0.05,0.07\}$ the second charge-$0$ eigenvalue satisfies
+  $E_{1,0}<5.12221<274/(30\sqrt3)$. With (T7), every charge $|m|\ge7$ has its lowest level above $E_{1,0}$.
+\end{enumerate}
+
+\paragraph{What is not claimed.}
+All results concern the reduced model. In full Yang--Mills theory $\qmc$ and $0$ are one gauge orbit, while here they
+are two wells; at the physical vacuum the charge-$0$ and charge-$\pm2$ levels tie at harmonic order, and their order
+needs the complete $O(g^2)$ dressing, whose fast-mode kinetic part (H2b in my register) is not computed. So nothing here
+orders the physical carriers. H8 at the registered couplings is not proved: (T8) removes the charges $|m|\ge7$ there,
+and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open. The finite-coupling half of (T6) is
+conditional, and uniqueness of the switch is not claimed. Nothing here is a claim about the mass gap.
+Section~\ref{sec:setup} fixes the operator and its symmetries, Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
+(T1)--(T8) in order, and Section~\ref{sec:open} lists what
+remains open.

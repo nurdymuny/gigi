@@ -1,0 +1,269 @@
+% s3: the Chern--Simons superpotential. ASCII only.
+\section{The Chern--Simons superpotential}\label{sec:superpotential}
+
+In the unsourced reduced model the potential is half the squared gradient of a cubic $W$, which on homogeneous
+fields is the Chern--Simons functional divided by $2\sqrt t\,g^2$; as a consequence $H$ factorizes exactly, its
+ground energy is at least $nS/2$, and for every $g>0$ it is strictly above that floor.
+
+\begin{plain}
+The magnetic energy of a homogeneous field is the steepness of one landscape, the Chern--Simons functional. Steepness
+squared is a sum of squares, so the operator is a sum of squares plus a constant, and the constant is a floor under
+every energy. The only state that could sit exactly on the floor is the exponential of minus the landscape, and that
+function blows up along a cone where the cubic wins. So the true ground state sits strictly above the floor.
+\end{plain}
+
+This structure is the one Witten found for supersymmetric quantum mechanics~\cite{witten1982}: operators of the form
+$-\tfrac12\Delta+\tfrac12|\nabla W|^2$ are, up to the term $\tfrac12\Delta W$, sums $\tfrac12\sum a_j^*a_j$, and their low
+spectrum is organized by the critical points of $W$. Two features are special here. The correction $\Delta W$ is a
+constant, so the factorization is exact with no fermions; and $W$ is a topological functional.
+
+Throughout this section $s=1$, so $V=V_0$, and $\g$ is any compact simple algebra as in Section~\ref{sec:berger}.
+
+\subsection{The superpotential}\label{sec:W}
+
+\begin{definition}[Superpotential]\label{def:W}
+For $g\ge0$ put
+\begin{equation}\label{eq:W}
+W(q)=\tfrac12\sum_{k=1}^3\omega_k\|X_k\|^2-g\,\mathcal C(q),
+\qquad\text{for }\g=\su(2):\quad W(q)=\tfrac12\sum_k\omega_k\|q_k\|^2-g\det q .
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Gradient, Hessian and Laplacian of $W$]\label{lem:gradW}
+For every $q\in\g^3$ and $\delta=(\delta_1,\delta_2,\delta_3)\in\g^3$,
+\begin{equation}\label{eq:gradW}
+\nabla_kW(q)=\omega_kX_k-gY_k,\qquad
+\bigl(\operatorname{Hess}W(q)\,\delta\bigr)_k=\omega_k\delta_k-g\sum_{l,m}\varepsilon_{klm}[X_l,\delta_m],
+\end{equation}
+where $\nabla_k$ is the gradient in the $k$-th factor of $\g^3$. For $\g=\su(2)$, $\nabla W=\omega\circ q-g\cof q$.
+Moreover
+\begin{equation}\label{eq:lapW}
+\Delta W=nS\qquad\text{at every }q,
+\end{equation}
+and $\operatorname{tr}\operatorname{Hess}W(q)=nS$. \emph{Standing:} proved here.
+\end{lemma}
+
+\begin{proof}
+The quadratic part has gradient $\omega_kX_k$. For the cubic, $\partial_\delta\langle X_1,[X_2,X_3]\rangle$ in the
+first factor is $\langle\delta,[X_2,X_3]\rangle=\langle\delta,Y_1\rangle$; in the second it is
+$\langle X_1,[\delta,X_3]\rangle=\langle[X_3,X_1],\delta\rangle=\langle Y_2,\delta\rangle$ by Ad-invariance, and the third
+is the same cyclically. So $\nabla_k\mathcal C=Y_k$. For $\su(2)$ this is the classical identity
+$\partial\det q/\partial q_{ka}=(\cof q)_{ka}$. Differentiating $Y_k=\tfrac12\sum\varepsilon_{klm}[X_l,X_m]$ in the
+direction $\delta$ gives $\sum_{l,m}\varepsilon_{klm}[X_l,\delta_m]$, which is the Hessian.
+
+$\mathcal C$ is linear in each $X_k$ separately. In orthonormal coordinates adapted to $\g^3=\g\oplus\g\oplus\g$, every
+pure second derivative of $\mathcal C$ therefore vanishes, so $\Delta\mathcal C=0$ and $\Delta W$ is the Laplacian of
+the quadratic part: $\sum_k\omega_k\dim\g=nS$. The trace of the Hessian is the Laplacian.
+\end{proof}
+
+\begin{proposition}[Superpotential identity]\label{prop:Videntity}
+For every $g\ge0$,
+\begin{equation}\label{eq:VW}
+V_0=\tfrac12\|\nabla W\|^2,\qquad\text{and in general}\quad V=\tfrac12\|\nabla W\|^2-\tfrac12\sum_k\mathrm{src}_k\|X_k\|^2.
+\end{equation}
+At every zero of $V_0$, $\operatorname{Hess}V_0=(\operatorname{Hess}W)^2$. \emph{Standing:} proved here.
+\end{proposition}
+
+\begin{proof}
+Compare \eqref{eq:gradW} with \eqref{eq:V0} and \eqref{eq:Vs}. For the Hessian,
+\[
+\partial_a\partial_bV_0=\sum_i\partial_a\partial_iW\,\partial_b\partial_iW+\sum_i\partial_iW\,\partial_a\partial_b\partial_iW,
+\]
+and the second sum vanishes where $\nabla W=0$, i.e.\ where $V_0=0$.
+\end{proof}
+
+So the zeros of $V_0$ are exactly the critical points of $W$, and the harmonic frequencies of $H$ at a zero are the
+absolute values of the eigenvalues of $\operatorname{Hess}W$ there. Sections~\ref{sec:vacua} and~\ref{sec:six}
+use this.
+
+\paragraph{The Chern--Simons functional.} For a connection $A$ on the trivial $SU(2)$-bundle over $S^3_t$ with
+curvature $F=dA+\tfrac g2[A\wedge A]$, the Chern--Simons functional~\cite{chernsimons1974} is
+\begin{equation}\label{eq:CS}
+\CS(A)=c_0\int_{S^3_t}\Bigl(\langle A\wedge dA\rangle+\frac g3\langle A\wedge[A\wedge A]\rangle\Bigr),
+\end{equation}
+where $\langle\cdot\wedge\cdot\rangle$ pairs the Lie-algebra values with the inner product and multiplies the forms.
+Its first variation is $2c_0\int\langle a\wedge F\rangle$, and under a gauge transformation by a map $S^3\to SU(2)$ of
+degree $d$ it changes by $d$ times a universal constant; I fix the real constant $c_0$ so that this change is exactly
+$d$, with the sign chosen so that the Maurer--Cartan field $\tfrac1g\,x^{-1}dx$, the gauge transform of $A=0$ by the
+identity map, has $\CS=+1$. Then $\CS(0)=0$ and $\CS(\tfrac1g\,x^{-1}dx)=1$.
+
+\begin{proposition}[$W$ is the Chern--Simons functional]\label{prop:WCS}
+Let $\g=\su(2)$. For every homogeneous field \eqref{eq:homog},
+\begin{equation}\label{eq:WCS}
+W(q)=\frac{\CS(A)}{2\sqrt t\,g^2}.
+\end{equation}
+\emph{Standing:} proved here, given the normalization of $\CS$ above (which is standard~\cite{chernsimons1974}).
+\end{proposition}
+
+\begin{proof}
+Write $\mathrm{vol}=\theta^1\wedge\theta^2\wedge\theta^3$, so that $\theta^k\wedge\theta^l\wedge\theta^m=\mathrm{vol}$
+for $(k,l,m)$ cyclic. From the proof of Lemma~\ref{lem:curv}, $dA=-\sum_k\omega_k\theta^l\wedge\theta^m\otimes X_k$ and
+$[A\wedge A]=2\sum_k\theta^l\wedge\theta^m\otimes Y_k$ (sums over cyclic $(k,l,m)$). Only the terms with matching
+$k$ survive the wedge with $A=\sum_j\theta^j\otimes X_j$, so
+\[
+\langle A\wedge dA\rangle=-\sum_k\omega_k\|X_k\|^2\,\mathrm{vol},\qquad
+\langle A\wedge[A\wedge A]\rangle=2\sum_k\langle X_k,Y_k\rangle\,\mathrm{vol}=6\,\mathcal C(q)\,\mathrm{vol}.
+\]
+The integrand of \eqref{eq:CS} is therefore $\bigl(-\sum_k\omega_k\|X_k\|^2+2g\,\mathcal C\bigr)\mathrm{vol}=-2W(q)\,\mathrm{vol}$, a
+constant, and
+\[
+\CS(A)=\Lambda\,W(q)\qquad\text{with }\Lambda=-2c_0\operatorname{Vol}(S^3_t)\text{ independent of }q .
+\]
+To find $\Lambda$, evaluate at $q=\qmc$, which is the Maurer--Cartan field (Section~\ref{sec:mcline}) and so has
+$\CS=1$. With $\bar q=\qmc$, $\sum_k\omega_k\bar q_{k}^2=(\sqrt t\cdot t^{-1}+2t^{-1/2})/g^2=3/(\sqrt t\,g^2)$ and
+$\det\bar q=1/(\sqrt t\,g^3)$, so
+\[
+W(\qmc)=\frac3{2\sqrt t\,g^2}-\frac1{\sqrt t\,g^2}=\frac1{2\sqrt t\,g^2}.
+\]
+Hence $\Lambda=2\sqrt t\,g^2$.
+\end{proof}
+
+\begin{corollary}[Chern--Simons along the line]\label{cor:csline}
+For every real $\lambda$,
+\[
+W(\lambda\qmc)=\frac{3\lambda^2-2\lambda^3}{2\sqrt t\,g^2},\qquad \CS(\lambda\qmc)=3\lambda^2-2\lambda^3 .
+\]
+In particular $W(0)=0$, $W(\qmc)=1/(2\sqrt t\,g^2)$, and the midpoint has $\CS=\tfrac12$.
+\emph{Standing:} proved here.
+\end{corollary}
+
+\begin{proof}
+The quadratic part of $W$ scales by $\lambda^2$ and $\det$ by $\lambda^3$; use the two values computed in the proof of
+Proposition~\ref{prop:WCS}, then \eqref{eq:WCS}.
+\end{proof}
+
+\begin{remark}[Other algebras]\label{rem:WCSg}
+For a general $\g$ the same computation shows that the Chern--Simons functional of a homogeneous field is a
+$q$-independent multiple of $W(q)$. The multiple depends on how the inner product on $\g$ is normalized against the
+trace form that makes $\CS$ integral; for an embedding $\iota:\su(2)\to\g$ that is isometric on the image, the field
+$\iota(\qmc)$ again has $W=1/(2\sqrt t\,g^2)$. I use only the $\su(2)$ statement \eqref{eq:WCS} and the definition
+\eqref{eq:W}; nothing below depends on identifying the multiple for other $\g$.
+\end{remark}
+
+\subsection{Exact factorization and the vacuum floor}\label{sec:floor}
+
+For $j=1,\dots,3n$ let $x_j$ be orthonormal linear coordinates on $\g^3$ and define, on $C_c^\infty(\g^3)$,
+\[
+a_j=\partial_j+(\partial_jW),\qquad a_j^*=-\partial_j+(\partial_jW),
+\]
+where $\partial_j=\partial/\partial x_j$ and $(\partial_jW)$ acts by multiplication. Then $a_j^*$ is the formal adjoint of
+$a_j$. Let $\mathfrak h$ be the closed form of $H$ (Definition~\ref{def:H}, with $s=1$) and $\mathcal Q(\mathfrak h)$ its
+domain, the closure of $C_c^\infty$ in the form norm.
+
+\begin{theorem}[Factorization and strict vacuum floor]\label{thm:floor}
+Let $\g$ be compact simple of dimension $n$ with a positive Ad-invariant inner product, $t>0$, $s=1$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Factorization.} For every $g\ge0$, on $C_c^\infty(\g^3)$,
+\begin{equation}\label{eq:factor}
+H=\frac12\sum_{j=1}^{3n}a_j^*a_j+\frac{nS}2 ,
+\end{equation}
+and for every $\psi\in\mathcal Q(\mathfrak h)$ each $a_j\psi$ lies in $L^2$ and
+\begin{equation}\label{eq:factorform}
+\mathfrak h[\psi]-\frac{nS}2\|\psi\|^2=\frac12\sum_{j=1}^{3n}\|a_j\psi\|^2 .
+\end{equation}
+\item \emph{Floor.} $E_0\ge nS/2$, and the bottom of the spectrum of $H$ on any nonzero reducing subspace, in
+particular on $\mathcal H$ and on each $\mathcal H_m$, is at least $nS/2$.
+\item \emph{Strictness.} If $g>0$, then
+\[
+E_0>\frac{nS}2=\frac n2\Bigl(\sqrt t+\frac2{\sqrt t}\Bigr),
+\]
+and the bottom of the spectrum on every nonzero reducing subspace is also $>nS/2$.
+\item \emph{Equality at zero coupling.} If $g=0$, then $E_0=nS/2$, attained by the Gaussian $e^{-W}$.
+\end{enumerate}
+For $\g=\su(2)$ the floor is $\tfrac32S$. \emph{Standing:} proved here. (iii) uses Theorem~\ref{thm:A} at $s=1$, hence for
+$\g\ne\su(2)$ it rests on~\cite[eq.~(2.2)]{austingwheater2003}.
+\end{theorem}
+
+\begin{proof}
+(i) On $C_c^\infty$, $a_j^*a_j\psi=-\partial_j^2\psi-\partial_j\bigl((\partial_jW)\psi\bigr)+(\partial_jW)\partial_j\psi
++(\partial_jW)^2\psi=-\partial_j^2\psi+\bigl((\partial_jW)^2-\partial_j^2W\bigr)\psi$. Summing over $j$ and halving,
+\[
+\tfrac12\sum_ja_j^*a_j=-\tfrac12\Delta+\tfrac12\|\nabla W\|^2-\tfrac12\Delta W=H-\tfrac{nS}2
+\]
+by Proposition~\ref{prop:Videntity} and Lemma~\ref{lem:gradW}. Pairing with $\psi\in C_c^\infty$ and integrating by
+parts gives \eqref{eq:factorform} on $C_c^\infty$. Now let $\psi\in\mathcal Q(\mathfrak h)$ and choose
+$\psi_\nu\in C_c^\infty$ converging to $\psi$ in the form norm. Then $\partial_j\psi_\nu\to\partial_j\psi$ in $L^2$, and,
+because $V_0=\tfrac12\|\nabla W\|^2$, also $(\partial_jW)\psi_\nu\to(\partial_jW)\psi$ in $L^2$. So
+$a_j\psi_\nu\to a_j\psi$ in $L^2$ and \eqref{eq:factorform} passes to the limit. No integration by parts is performed
+on the limit $\psi$.
+
+(ii) The right side of \eqref{eq:factorform} is nonnegative, so $\mathfrak h\ge nS/2$, which is $E_0\ge nS/2$. On a
+reducing subspace the form is the restriction of the same form, so its bottom is at least $E_0$.
+
+(iii) Let $g>0$. By Theorem~\ref{thm:A} (case $s=1$, valid for every $t>0$), $H$ has compact resolvent, so $E_0$ is an
+eigenvalue with a normalized eigenfunction $\psi\in\mathcal Q(\mathfrak h)$. Suppose $E_0=nS/2$. Then
+\eqref{eq:factorform} forces $a_j\psi=0$ for every $j$. Lemma~\ref{lem:kernel} below gives $\psi=c\,e^{-W}$ almost
+everywhere with $c\ne0$, and Lemma~\ref{lem:cone} shows that $e^{-W}\notin L^2$. This contradiction proves
+$E_0>nS/2$; the statement for reducing subspaces follows as in (ii).
+
+(iv) At $g=0$, $W=\tfrac12\sum_k\omega_k\|X_k\|^2$ is positive definite, so $e^{-W}\in L^2$. It lies in the operator
+domain, and $a_je^{-W}=0$ for every $j$, so by \eqref{eq:factor} $He^{-W}=\tfrac{nS}2e^{-W}$. With (ii), $E_0=nS/2$.
+\end{proof}
+
+\begin{lemma}[The formal zero mode]\label{lem:kernel}
+If $\psi\in L^2_{\mathrm{loc}}(\g^3)$ has distributional derivatives in $L^2_{\mathrm{loc}}$ and $a_j\psi=0$ for every
+$j$, then $\psi=c\,e^{-W}$ almost everywhere for a constant $c$. \emph{Standing:} proved here.
+\end{lemma}
+
+\begin{proof}
+$e^{W}$ is smooth and positive, so the weak product rule applies:
+$\partial_j(e^W\psi)=e^W(\partial_j\psi+(\partial_jW)\psi)=e^Wa_j\psi=0$ for every $j$. A locally integrable function
+on the connected space $\g^3$ all of whose distributional first derivatives vanish is almost everywhere constant
+(mollify: the mollified functions are constant on every smaller ball, and overlapping balls identify the constants).
+So $e^W\psi=c$.
+\end{proof}
+
+\begin{lemma}[A positive-measure cone]\label{lem:cone}
+If $g>0$, then $\int_{\g^3}e^{-2W(q)}\,dq=\infty$. \emph{Standing:} proved here.
+\end{lemma}
+
+\begin{proof}
+Since $\g$ is not abelian there are $Y,Z\in\g$ with $B=[Y,Z]\ne0$. At $q_*=(B,Y,Z)$,
+$\mathcal C(q_*)=\langle B,[Y,Z]\rangle=\|B\|^2>0$. Put $\theta_*=q_*/\|q_*\|$. By continuity there are an open cap $U$
+of the unit sphere in $\g^3$ about $\theta_*$, of positive surface measure $|U|$, and $c_1>0$ with $\mathcal C(\theta)\ge c_1$
+for $\theta\in U$. For unit $\theta$ the quadratic part of $W$ is at most $\alpha:=\tfrac12\max_k\omega_k$, so
+\[
+W(r\theta)\le\alpha r^2-gc_1r^3\qquad(\theta\in U,\ r>0).
+\]
+For $r\ge R:=\max\bigl(1,2\alpha/(gc_1)\bigr)$ the right side is at most $-\tfrac12gc_1r^3\le0$, so
+$e^{-2W(r\theta)}\ge1$. In polar coordinates, with $D=3n$,
+\[
+\int_{\g^3}e^{-2W}\,dq\ \ge\ |U|\int_R^\infty r^{D-1}\,dr=\infty .
+\]
+\end{proof}
+
+\begin{remark}[What the floor theorem does and does not say]\label{rem:floor}
+\begin{enumerate}[label=(\alph*)]
+\item A single ray on which $W\to-\infty$ would not suffice; it has measure zero. The open cone is what makes
+$e^{-W}$ non-normalizable.
+\item Compactness of the resolvent is used essentially: excluding an $L^2$ zero mode does not by itself exclude the
+value from the spectrum. For $-\tfrac12\,d^2/dx^2$ on the line there is no $L^2$ zero mode, yet the normalized Gaussians
+of width $L$ have energy $1/(4L^2)\to0$.
+\item No quantitative lower bound on $E_0-nS/2$ is asserted. Theorem~\ref{thm:floor} concerns the ground energy only;
+it says nothing about the excitation gap or the charge of the first excited state, which are the subject of
+Sections~\ref{sec:six}--\ref{sec:fences}.
+\item Strictness comes from the cubic alone: at $g=0$ the cubic term is absent and equality holds, as (iv) shows.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[An upper bound for $\su(2)$]\label{rem:upper}
+For any $\chi$ such that $\chi e^{-W}\in\mathcal Q(\mathfrak h)$, \eqref{eq:factorform} gives the exact identity
+\[
+\mathfrak h[\chi e^{-W}]-\frac{nS}2\|\chi e^{-W}\|^2=\frac12\int\|\nabla\chi\|^2e^{-2W}\,dq ,
+\]
+because $a_j(\chi e^{-W})=(\partial_j\chi)e^{-W}$. In my working notes I use it for $\g=\su(2)$ with $\chi$ a cut-off,
+equal to $1$ on the part of the basin of $q=0$ where $W<(1-\eta)W(\qmc)$ and vanishing where $W\ge W(\qmc)$, to get
+$E_0\le\tfrac32S+C_\eta g^{-p}e^{-2(1-\eta)W(\qmc)}$ for each $\eta>0$, with $2W(\qmc)=1/(\sqrt t\,g^2)$ and some fixed
+power $p$. The argument needs that this basin component is bounded, which follows from a mountain-pass property of
+$W$ along rays. \emph{Standing:} outlined here, not written in full; no result of this paper uses it. Together with
+Theorem~\ref{thm:floor}(iii) it would say that the unsourced vacuum energy has no perturbative correction at any
+order in $g^2$, while still lying strictly above $\tfrac32S$.
+\end{remark}
+
+\begin{remark}[The Witten picture]\label{rem:witten}
+In the language of~\cite{witten1982}, $q=0$ is the minimum of $W$, with $\operatorname{Hess}W=\operatorname{diag}(\omega_k)>0$,
+and its harmonic ground level is exactly the floor $nS/2$. Section~\ref{sec:vacua} shows that every other critical
+orbit of $W$ is a saddle whose harmonic ground level exceeds $nS/2$ by the sum of the absolute values of the negative
+eigenvalues of $\operatorname{Hess}W$, and that for the winding-one orbit through $\qmc$ this excess is exactly the
+competitor frequency $\wC$.
+\end{remark}

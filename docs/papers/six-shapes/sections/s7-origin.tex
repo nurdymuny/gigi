@@ -1,0 +1,233 @@
+\section{Rigid twist and soft breath: the origin splitting}
+\label{sec:origin}
+
+At the origin of the reduced model, for $t>1$, the two-quantum charge-$\pm2$ pair (Helike's channel) stays at
+$2/\sqrt t$ to all orders in $g$, while the charge-$0$ level that shares its harmonic energy moves down by $2\kad(1+1/t)\,g^2+O(g^3)$; both
+statements are about quasimodes (spectrum near these values), not about counted eigenvalues.
+
+\begin{plain}
+At zero coupling three colour-singlet states at the origin share one energy: a breathing state of charge $0$ and a
+twisting pair of charge $\pm2$. Switching on the coupling breaks the tie in one direction only. After conjugating by
+the ground state, the coupling enters through a single first-order operator, and that operator annihilates the
+twisting pair exactly, so the twist does not move at any order. The breathing state does move, downward, by an amount
+set by the adjoint Casimir.
+\end{plain}
+
+Here $s=1$ and I work near $q=0$. As throughout, this is a statement about the reduced operator
+(Remark~\ref{rem:scope}); whether the fast-mode dressing preserves the sign of the splitting is part of H2b
+(Section~\ref{sec:open}).
+
+\subsection{Setting}
+
+I use the notation of Sections~\ref{sec:setup} and~\ref{sec:superpotential} for a general compact simple $\g$ of
+dimension $n$: $q=(X_1,X_2,X_3)\in\g^3$, $\omega=(\sqrt t,u,u)$, $S=\sqrt t+2u$, the cubic $\mathcal C$, the
+superpotential $W$ of \eqref{eq:W}, and $\Hred=-\frac12\Delta+\frac12\|\nabla W\|^2$ in its Friedrichs realization.
+One new constant enters. The adjoint Casimir $\kad>0$ is defined by $\sum_c\|[X,e_c]\|^2=\kad\|X\|^2$ for an orthonormal basis $(e_c)$; it is
+$\kad=2$ for $\su(2)$ with the cross product, and $\kad=N$ for $\su(N)$ in the normalization
+$\tr(t_at_b)=\frac12\delta_{ab}$ in the fundamental. By $\operatorname{Ad}$-invariance,
+\begin{equation}\label{eq:origin-gradC}
+\partial_{X_1}\mathcal C=[X_2,X_3],\qquad\partial_{X_2}\mathcal C=[X_3,X_1],\qquad\partial_{X_3}\mathcal C=[X_1,X_2].
+\end{equation}
+Colour and the charge circle commute with $\Hred$, and colour singlets of a given charge form a reducing subspace
+(Lemma~\ref{lem:sym}); the overall sign convention for the charge plays no role below.
+
+Since $\Delta W=\sum_k n\,\omega_k=nS$ is constant, $\Hred=\frac12\sum_ia_i^*a_i+\frac{nS}{2}$ with
+$a_i=\partial_i+\partial_iW$ (Theorem~\ref{thm:floor}). A direct computation gives, for
+every smooth $\varphi$,
+\begin{equation}\label{eq:origin-conj}
+\Bigl(\Hred-\frac{nS}{2}\Bigr)\bigl(e^{-W}\varphi\bigr)=e^{-W}L\varphi,\qquad
+L=-\frac12\Delta+\nabla W\cdot\nabla=L_0+gL_1,
+\end{equation}
+\[
+L_0=-\frac12\Delta+\sum_k\omega_kX_k\cdot\partial_{X_k},\qquad L_1=-\nabla\mathcal C\cdot\nabla .
+\]
+The quartic part $\frac12g^2\|\nabla\mathcal C\|^2$ of the potential does not appear in $L$: the perturbation is
+exactly first order in $g$. The operator $L_0$ is the Ornstein--Uhlenbeck operator, symmetric in $L^2(\gamma)$ with
+$\gamma\propto\exp(-\sum_k\omega_k\|X_k\|^2)$; its eigenfunctions are the Hermite polynomials, and one of row degrees
+$(d_1,d_2,d_3)$ has eigenvalue $d_1\sqrt t+(d_2+d_3)u$. Since $\nabla\mathcal C$ is quadratic, $L_1$ raises degree by at
+most one, so all computations below take place in polynomials of bounded degree.
+
+At $g=0$ the lowest colour-singlet excitations at the origin for $t>1$ are the quadratics in rows $2,3$, at $2u$.
+By Schur's lemma the invariant symmetric bilinear forms on $\g$ are multiples of $\langle\cdot,\cdot\rangle$, so these
+singlets are spanned by $\|X_2\|^2$, $\|X_3\|^2$, $\langle X_2,X_3\rangle$ (up to constants). Put
+\[
+P_\pm=\|X_2\|^2-\|X_3\|^2\pm2i\langle X_2,X_3\rangle,\qquad r=\|X_2\|^2+\|X_3\|^2-\frac nu .
+\]
+$P_\pm$ is the complex bilinear square of $X_2\pm iX_3$, so it has charge $\pm2$; $r$ has charge $0$, and the constant
+centres it so that $L_0r=2ur$.
+
+\subsection{The charge-two pair does not move}
+
+\begin{lemma}[Cofactor annihilation]\label{lem:origin-annihilate}
+$L_1P_\pm=0$ and $L_0P_\pm=2uP_\pm$. Hence $LP_\pm=2u\,P_\pm$ exactly, for every $g$.
+\end{lemma}
+
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+By \eqref{eq:origin-gradC},
+$\nabla\mathcal C\cdot\nabla(\|X_2\|^2-\|X_3\|^2)=2\langle X_2,[X_3,X_1]\rangle-2\langle X_3,[X_1,X_2]\rangle=2\mathcal C-2\mathcal C=0$,
+and $\nabla\mathcal C\cdot\nabla\langle X_2,X_3\rangle=\langle[X_3,X_1],X_3\rangle+\langle X_2,[X_1,X_2]\rangle=0$, since each term
+has the form $\langle Y,[Z,Y]\rangle=0$ by invariance and antisymmetry. For $\su(2)$ these are the cofactor expansions of
+$\det q$ along rows $2$ and $3$, and the vanishing of an expansion with a repeated row. Next,
+$\Delta\|X_2\|^2=\Delta\|X_3\|^2=2n$ and $\Delta\langle X_2,X_3\rangle=0$, while
+$\sum_k\omega_kX_k\cdot\partial_{X_k}$ multiplies each of the three quadratics by $2u$. So $L_0P_\pm=2uP_\pm$.
+\end{proof}
+
+The first identity uses only that $\mathcal C$ is trilinear in three distinct rows; the second uses
+$\operatorname{Ad}$-invariance. The exact identity does not give an eigenfunction of $\Hred$: $W$ is unbounded below
+on a cone (the cubic term), so $e^{-W}P_\pm\notin L^2$. Spectral information follows from cut-off quasimodes
+(Theorem~\ref{thm:origin-split}).
+
+\subsection{The charge-zero level moves down}
+
+\begin{lemma}[Non-degeneracy]\label{lem:origin-nondeg}
+Let $t>1$. In the charge-$0$ colour-singlet polynomials, the eigenspace of $L_0$ for the eigenvalue $2u$ is spanned
+by $r$.
+\end{lemma}
+
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+A Hermite eigenvalue $d_1\sqrt t+(d_2+d_3)u$ equals $2u$ iff $d_1t+(d_2+d_3)=2$. For $t>1$ this forces
+$(d_1,d_2+d_3)=(0,2)$, or $(1,0)$ when $t=2$. A polynomial of degree one in $X_1$ alone is never a colour singlet,
+since the adjoint representation of a simple algebra has no invariant vector. Among the quadratic singlets in rows
+$2,3$, the charge-$0$ combinations orthogonal to the constants are multiples of $r$, by the Schur description above.
+\end{proof}
+
+\begin{proposition}[Second-order coefficient]\label{prop:origin-e2}
+Let $t>1$. There are polynomials $\varphi_1,\varphi_2$, charge-$0$ colour singlets of degree at most $3$ and $4$,
+such that with
+\[
+\varphi=r+g\varphi_1+g^2\varphi_2,\qquad E_0(g)=2u+g^2e_2,\qquad e_2=-2\kad\Bigl(1+\frac1t\Bigr),
+\]
+one has $(L-E_0(g))\varphi=g^3(L_1\varphi_2-e_2\varphi_1)-g^4e_2\varphi_2$. Explicitly $\varphi_1=4\mathcal C/\sqrt t$.
+The value of $e_2$ is the unique one for which an expansion of this form exists.
+\end{proposition}
+
+\noindent\emph{Standing:} proved here. Exact symbolic checks for $\su(2)$ (all nine coordinates, including the
+construction of $\varphi_2$) and $\su(3)$ (all $24$ coordinates, $e_2=-6(1+1/t)$) in the script
+\path{scripts/check_h8_origin_splitting.py}; Lean checks the closed form and sign of $e_2$ and the invariance
+identities.
+
+\begin{proof}
+Write $E=2u+ge_1+g^2e_2$ and expand $(L_0+gL_1-E)(r+g\varphi_1+g^2\varphi_2)$ in powers of $g$.
+
+\emph{Order $g$:} $(L_0-2u)\varphi_1=e_1r-L_1r$. By \eqref{eq:origin-gradC},
+$L_1r=-\nabla\mathcal C\cdot\nabla(\|X_2\|^2+\|X_3\|^2)=-4\mathcal C$. Since $L_0-2u$ is symmetric in $L^2(\gamma)$, the
+equation is solvable only if the right side is orthogonal to $r$; as $\mathcal C$ is odd under $q\mapsto-q$ and $r$ is even,
+this forces $e_1=0$. Because $\mathcal C$ is multilinear in three distinct rows, $\Delta\mathcal C=0$ and
+$L_0\mathcal C=(\sqrt t+2u)\mathcal C$, so $\varphi_1=4\mathcal C/\sqrt t$ solves it.
+
+\emph{Order $g^2$:} $(L_0-2u)\varphi_2=e_2r-L_1\varphi_1=e_2r+\frac{4}{\sqrt t}\|\nabla\mathcal C\|^2$. The right side is a
+charge-$0$ singlet polynomial, and $L_0-2u$ is diagonal on Hermite polynomials and, by Lemma~\ref{lem:origin-nondeg},
+invertible on the $L^2(\gamma)$-orthogonal complement of $r$ in that space. So the equation is solvable, with
+$\varphi_2$ of degree at most $4$, exactly when
+\begin{equation}\label{eq:origin-solv}
+e_2\|r\|_\gamma^2=-\frac4{\sqrt t}\bigl\langle r,\|\nabla\mathcal C\|^2\bigr\rangle_\gamma .
+\end{equation}
+Under $\gamma$ the coordinates of $X_k$ are independent centred Gaussians of variance $\sigma_k^2=1/(2\omega_k)$. For
+distinct rows $a\neq b$, averaging over $X_b$ gives
+$\mathbb E_{X_b}\|[X_a,X_b]\|^2=\sigma_b^2\sum_c\|[X_a,e_c]\|^2=\sigma_b^2\kad\|X_a\|^2$. Write
+$\|\nabla\mathcal C\|^2=\|[X_2,X_3]\|^2+\|[X_3,X_1]\|^2+\|[X_1,X_2]\|^2$ and $r=r_2+r_3$ with
+$r_k=\|X_k\|^2-\mathbb E\|X_k\|^2$, and note $\sigma_2=\sigma_3$, $\|r_2\|_\gamma=\|r_3\|_\gamma$, $r_2\perp r_3$. Conditioning
+on the variables not appearing in $r_k$,
+\[
+\langle r_2,\|[X_2,X_3]\|^2\rangle_\gamma=\sigma_3^2\kad\|r_2\|_\gamma^2,\qquad
+\langle r_2,\|[X_1,X_2]\|^2\rangle_\gamma=\sigma_1^2\kad\|r_2\|_\gamma^2,\qquad
+\langle r_2,\|[X_3,X_1]\|^2\rangle_\gamma=0,
+\]
+and symmetrically for $r_3$. Hence $\langle r,\|\nabla\mathcal C\|^2\rangle_\gamma=\kad(\sigma_3^2+\sigma_1^2)\|r\|_\gamma^2$
+with $\sigma_3^2=\sqrt t/2$ and $\sigma_1^2=1/(2\sqrt t)$, and \eqref{eq:origin-solv} gives
+$e_2=-\frac4{\sqrt t}\kad\bigl(\frac{\sqrt t}2+\frac1{2\sqrt t}\bigr)=-2\kad(1+1/t)$. The remainder formula follows by
+collecting the orders $g^3$ and $g^4$.
+\end{proof}
+
+Only the adjoint Casimir enters $e_2$; $\dim\g$ does not. For $\su(2)$ with the cross product, $e_2=-4(1+1/t)$, which
+is $-16/3$ at $t=3$ and $-6$ at $t=2$. For $\su(N)$ in the physics normalization, $e_2=-2N(1+1/t)$.
+
+\subsection{From formal series to spectrum}
+
+\begin{theorem}[Origin splitting]\label{thm:origin-split}
+Fix a compact simple metric Lie algebra $\g$ and $t>1$. There are $c>0$, $K>0$ and $g_1>0$ such that for
+$0<g<g_1$ the restriction of $\Hred$ to colour singlets has
+\begin{enumerate}
+\item spectrum in charge $+2$ and in charge $-2$ within $e^{-c/g^2}$ of $\dfrac{nS}{2}+\dfrac{2}{\sqrt t}$;
+\item spectrum in charge $0$ within $Kg^3$ of $\dfrac{nS}{2}+\dfrac{2}{\sqrt t}-2\kad\Bigl(1+\dfrac1t\Bigr)g^2$.
+\end{enumerate}
+In particular, after shrinking $g_1$ so that $e^{-c/g^2}<\kad(1+1/t)g^2$ for $0<g<g_1$, for
+$0<g<\min(g_1,\kad(1+1/t)/K)$ every spectral point found in~(2) lies strictly below every spectral point found
+in~(1).
+\end{theorem}
+
+\noindent\emph{Standing:} proved here. The theorem places spectrum near these values; it does not count levels or
+assign them to a well (Remark~\ref{rem:origin-counting}).
+
+\begin{proof}
+Let $\chi\in C_c^\infty(\g^3)$ be radial, $\chi=1$ on $\|q\|\le\delta/(2g)$, $\chi=0$ outside $\|q\|\le\delta/g$, with
+$\|\nabla\chi\|=O(g)$ and $\|\Delta\chi\|=O(g^2)$. Let $c_\g$ be a constant with $|\mathcal C(q)|\le c_\g\|q\|^3$, and
+choose $\delta$ with $c_\g\delta\le\omega_{\min}/4$, where $\omega_{\min}=\min_k\omega_k$. On the support of $\chi$,
+$g|\mathcal C|\le c_\g\delta\|q\|^2$, so $W\ge\frac{\omega_{\min}}4\|q\|^2$. Put
+\[
+\psi_0=\chi e^{-W}\varphi,\qquad\psi_{\pm2}=\chi e^{-W}P_\pm,
+\]
+with $\varphi$ from Proposition~\ref{prop:origin-e2}. These are smooth and compactly supported, hence in the domain of
+$\Hred$, and they are colour singlets of charge $0$ and $\pm2$, since $\chi$, $W$ and the polynomials are. By
+\eqref{eq:origin-conj}, for a polynomial $\phi$ and a number $E$,
+\[
+\Bigl(\Hred-\frac{nS}2-E\Bigr)\chi e^{-W}\phi=\chi e^{-W}(L-E)\phi+[\Hred,\chi]\,e^{-W}\phi,\qquad
+[\Hred,\chi]f=-\tfrac12(\Delta\chi)f-\nabla\chi\cdot\nabla f .
+\]
+\emph{Interior term.} For charge $\pm2$ with $E=2u$ it vanishes by Lemma~\ref{lem:origin-annihilate}. For charge $0$
+with $E=E_0(g)$ it equals $\chi e^{-W}$ times $g^3$ times a polynomial of fixed degree whose coefficients are bounded
+for $g\le1$ (Proposition~\ref{prop:origin-e2}); since $e^{-2W}\le e^{-\omega_{\min}\|q\|^2/2}$ on the support, its norm is
+$O(g^3)$.
+\emph{Cutoff term.} It is supported in $\delta/(2g)\le\|q\|\le\delta/g$, where
+$e^{-W}\le\exp(-\omega_{\min}\delta^2/(16g^2))$; the factors $\nabla\chi$, $\Delta\chi$, $\nabla\phi$, $\phi\nabla W$ and
+the volume of the shell grow at most polynomially in $1/g$. So its norm is $O(e^{-c/g^2})$ for any
+$c<\omega_{\min}\delta^2/16$.
+\emph{Norm.} By dominated convergence $\|\psi_0\|\to\|e^{-W_0}r\|>0$ and $\|\psi_{\pm2}\|\to\|e^{-W_0}P_\pm\|>0$ as $g\to0$,
+where $W_0=W|_{g=0}$.
+
+So $\|(\Hred-nS/2-E)\psi\|\le\varepsilon\|\psi\|$ with $\varepsilon=O(g^3)$ in charge $0$ and $\varepsilon=O(e^{-c/g^2})$ in
+charge $\pm2$. For a self-adjoint operator $A$ and $\psi\neq0$ in its domain,
+$\operatorname{dist}(E,\operatorname{spec}A)\le\|(A-E)\psi\|/\|\psi\|$ (spectral theorem). Applying this to the
+restriction of $\Hred$ to each reducing subspace (colour singlets of fixed charge) gives (1) and (2). The ordering
+statement follows since the two points differ by $2\kad(1+1/t)g^2$ and the error bars sum to less than that once
+$Kg^3+e^{-c/g^2}<2\kad(1+1/t)g^2$, which holds for $Kg<\kad(1+1/t)$ and $g$ small.
+\end{proof}
+
+\begin{remark}[Counting and assignment; cited boundary]\label{rem:origin-counting}
+Theorem~\ref{thm:origin-split} does not show that these are the only levels near $nS/2+2u$ in each sector, nor that
+they belong to the well at $0$ rather than to the $\qmc$ well. That needs the harmonic-approximation localization:
+Simon's theorem \cite{simon1983} for the non-degenerate point well at $0$, and the multiple-well analysis of
+Helffer--Sj\"ostrand \cite{helffersjostrand1987} for its interaction with the $\qmc$ orbit, which is a group orbit
+rather than a point. In the form needed here it is Hypothesis~\ref{hyp:S} (applied in each charge sector). I do
+not prove it here. With it, the levels of Theorem~\ref{thm:origin-split} are the lowest two-quantum singlet levels of the
+$q=0$ well, and in that well the charge-$0$ level lies below the charge-$\pm2$ pair for small $g$.
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:origin-scope}
+The result is for $t>1$. For $t<1$ the singlet $\|X_1\|^2$ at $2\sqrt t$ lies lower, and the comparison is a
+different one; $t=1$ restores the $SO(3)$ symmetry, where charge must be replaced by spin. The statement is for each
+fixed $\g$; I assert no uniformity in the group. It concerns the origin, not the $\qmc$ well, where the competitor
+quantum and Helike are compared in Section~\ref{sec:six}. It is a statement about the undressed reduced operator; the
+physical theory needs the fast-mode dressing (H2b) not to reverse a splitting of $-2\kad(1+1/t)g^2$.
+\end{remark}
+
+\begin{remark}[Independent verification]\label{rem:origin-fock}
+The value of $e_2$ was checked by a second method that does not use the conjugation \eqref{eq:origin-conj}:
+ordinary second-order Rayleigh--Schr\"odinger perturbation theory in the Fock basis of the harmonic oscillator at the
+origin, for $\g=\su(2)$ with the cross product. There $V=\frac12\|\omega q\|^2-gS\det q+\frac{g^2}2\|\cof q\|^2$ (using
+$\sum_k\omega_k\,q_k\cdot\cof_kq=S\det q$), and the second-order shift of a state $\phi$ at harmonic energy $E_\phi$ is
+$g^2\bigl[\frac12\langle\phi,\|\cof q\|^2\phi\rangle-S^2\langle\phi,\det q\,(H_0-E_\phi)^{-1}\det q\,\phi\rangle\bigr]$, the
+resolvent taken off the degenerate level; intermediate states at $E_\phi$ do not occur because $\det q\,\phi$ is a
+colour singlet. Subtracting the vacuum shift, the script \texttt{scripts/check\_h8\_origin\_fock.py} (receipt
+\texttt{research/independent-checks-20261127/h8\_origin\_fock.json}) obtains, in units of $g^2$, a charge-$0$ shift of
+$-16/3$ at $t=3$, $-6$ at $t=2$, $-20/3$ at $t=3/2$ and $-24/5$ at $t=5$, each equal to $-4(1+1/t)$ to floating-point
+accuracy ($<10^{-8}$), and a shift of $0$ (below $10^{-14}$) for both real members of the charge-$\pm2$ pair. This is a
+floating-point check of the coefficient for one algebra at four values of $t$, not a proof.
+\end{remark}
+
+\noindent The origin is the well whose charge-$0$ and charge-$\pm2$ levels tie at harmonic order. Section~\ref{sec:switch}
+returns to the winding-one well, where they do not tie, and moves the background with the sources until they cross.

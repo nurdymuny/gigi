@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath, amsthm, amssymb}
+\newcommand{\dgshorttitle}{The Six Shapes of the Small Room}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------------------------------------------------------- shared notation (one place)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\qmc}{q_{\mathrm{MC}}}
+\newcommand{\qbg}{q_{\mathrm{bg}}}
+\newcommand{\pmc}{p_{\mathrm{MC}}}
+\newcommand{\wC}{\omega_C}
+\newcommand{\wH}{\omega_H}
+\newcommand{\kad}{\kappa_{\mathrm{ad}}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\Hred}{H}
+
+\title{The Six Shapes of the Small Room\\[4pt]
+{\large The Chern--Simons superpotential, Helike, and the breathing competitor}}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}}
+\date{November 2026 (draft)}
+
+\begin{document}
+\maketitle
+\input{sections/s0-abstract}
+\input{sections/s1-intro}
+\input{sections/s2-setup}
+\input{sections/s3-superpotential}
+\input{sections/s4-vacua}
+\input{sections/s5-six-shapes}
+\input{sections/s6-path}
+\input{sections/s7-origin}
+\input{sections/s8-switch}
+\input{sections/s9-fences}
+\input{sections/s10-open}
+\appendix
+\input{sections/appA-certification}
+\input{sections/appB-notation}
+\input{refs}
+\end{document}

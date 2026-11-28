@@ -1,0 +1,259 @@
+\section{The six shapes at the winding-one vacuum}\label{sec:six}
+
+At the winding-one vacuum $\qmc$ of the $SU(2)$ reduced model, the nine homogeneous directions split into three gauge
+directions and six physical normal modes with explicit charges and closed-form frequencies, and for every $t>0$ the
+lowest of them is the charge-$0$ competitor, at $\wC=\tfrac12(\sqrt{t+8}-\sqrt t)$, which is the single downhill
+direction of the superpotential and equals the exact zero-point offset of the well.
+
+\begin{plain}
+Near the winding-one vacuum, the second zero of the potential after $q=0$, the field can oscillate in six physically
+different ways, and their frequencies can be written down exactly. The lowest is always the breathing shape, which is also the one direction in which the Chern--Simons
+height goes down; and the extra zero-point energy this well carries over the one at $q=0$ is exactly that lowest
+frequency. Helike, the shape in which frame and colour turn together, sits strictly above it at $2/\sqrt t$.
+\end{plain}
+
+\noindent Everything in this section is a statement about the Hessian of the reduced potential at its zeros, that is,
+about the harmonic approximation of the undressed reduced model at $s=1$. It is exact as such and holds for every
+$g>0$. It is not by itself a statement about eigenvalues of $\Hred$: that needs a semiclassical input
+(Corollary~\ref{cor:vacuaB}, and Section~\ref{sec:switch} for $SU(2)$), and the physical theory needs more
+(Remark~\ref{rem:scope}).
+
+\subsection{Coordinates and the charge}\label{subsec:six-coords}
+
+For $\g=\su(2)$, with the orthonormal basis $e_c=T_c$ of Section~\ref{sec:berger}, I write $X_k=\sum_cq_{kc}e_c$, so $q\in\R^{3\times3}$
+with row $k$ the frame direction and column $c$ the colour. Then $\mathcal C(q)=\det q$, and with $u=t^{-1/2}$,
+$\omega=(\sqrt t,u,u)$,
+\[
+  W(q)=\tfrac12\sum_k\omega_k\|q_k\|^2-g\det q,\qquad \nabla W=\omega\circ q-g\cof q ,
+\]
+where $(\omega\circ q)_{kc}=\omega_kq_{kc}$ and $\cof q$ is the cofactor matrix; by Section~\ref{sec:superpotential},
+$W=\CS/(2\sqrt t\,g^2)$ on homogeneous fields. Colour acts by $q\mapsto qO^{T}$, $O\in SO(3)$. By
+Theorem~\ref{thm:vacua} the zero set of $V=\tfrac12|\nabla W|^2$ is $\{0\}\cup\qmc SO(3)$ with
+\[
+  \qmc=\frac1g\operatorname{diag}(u,1,1).
+\]
+I write $E_{kc}$ for the matrix units and $J_q=\operatorname{Hess}W(q)$, a symmetric operator on $\R^{3\times3}$.
+
+The charge circle rotates rows $2,3$. On colour-singlet functions it agrees with $q\mapsto R_\varphi qR_\varphi^T$,
+where $R_\varphi\in SO(3)$ rotates the $(2,3)$ plane by $\varphi$; this map fixes $\qmc$ (which commutes with
+$R_\varphi$), so it acts on tangent vectors at $\qmc$ by $\delta\mapsto R_\varphi\delta R_\varphi^T$. A real
+two-dimensional invariant subspace on which this acts by rotation through $m\varphi$ is said to have charge $\pm m$.
+
+\begin{lemma}[Charges of the matrix units]\label{lem:charges}
+Under $\delta\mapsto R_\varphi\delta R_\varphi^T$: $E_{11}$, $E_{22}+E_{33}$ and $E_{23}-E_{32}$ are fixed (charge $0$);
+$\operatorname{span}\{E_{22}-E_{33},E_{23}+E_{32}\}$ has charge $\pm2$; and each of
+$\operatorname{span}\{E_{12},E_{13}\}$ and $\operatorname{span}\{E_{21},E_{31}\}$ has charge $\pm1$, rotating in the same
+sense.
+\end{lemma}
+\noindent\emph{Standing:} proved here.
+\begin{proof}
+$R_\varphi=1\oplus r_\varphi$ with $r_\varphi\in SO(2)$. The $(1,1)$ entry is untouched. The lower $2\times2$ block
+$b\mapsto r_\varphi br_\varphi^T$ fixes the identity and the antisymmetric matrices, and rotates the traceless symmetric
+matrices through $2\varphi$. Row $1$, columns $2,3$ transforms as $v\mapsto r_\varphi v$, and so does column $1$, rows
+$2,3$.
+\end{proof}
+
+\subsection{The Hessian at the winding-one vacuum}\label{subsec:six-hessian}
+
+\begin{proposition}[Block form of $J_{\qmc}$]\label{prop:blocks}
+$J_{\qmc}$ does not depend on $g$, and $\R^{3\times3}$ is the orthogonal sum of the following $J_{\qmc}$-invariant
+subspaces, on which $J_{\qmc}$ acts as stated.
+\begin{enumerate}
+  \item On the diagonal matrices, in the orthonormal basis $E_{11}$, $(E_{22}+E_{33})/\sqrt2$, $(E_{22}-E_{33})/\sqrt2$:
+    \[
+      \begin{pmatrix}\sqrt t&-\sqrt2&0\\-\sqrt2&0&0\\0&0&2u\end{pmatrix}.
+    \]
+  \item For each pair $k\neq c$ with third index $l$, on $\operatorname{span}\{E_{kc},E_{ck}\}$ (with $k<c$):
+    \[
+      \begin{pmatrix}\omega_k&\hat m_l\\\hat m_l&\omega_c\end{pmatrix},\qquad \hat m=(u,1,1),
+    \]
+    which has eigenvalue $0$ on $\hat m_kE_{kc}-\hat m_cE_{ck}$ and eigenvalue $\omega_k+\omega_c$ on
+    $\hat m_cE_{kc}+\hat m_kE_{ck}$.
+\end{enumerate}
+\end{proposition}
+\noindent\emph{Standing:} proved here.
+\begin{proof}
+By Lemma~\ref{lem:gradW}, $J_q\delta=\omega\circ\delta-g\,D\!\cof(q)[\delta]$. The second derivatives of $\det$ are linear
+in $q$, so $g\,D\!\cof(\qmc)=D\!\cof(\hat m)$ with $\hat m=\operatorname{diag}(u,1,1)=g\qmc$, and $J_{\qmc}$ is independent of
+$g$. Linearizing the cofactor at a diagonal matrix $\hat m$: $\delta\cof_{kk}=\sum_{j\neq k}\hat m_l\,\delta_{jj}$, with
+$l$ the index different from $j,k$; and, for $k\neq c$ with third index $l$, $\delta\cof_{kc}=-\hat m_l\,\delta_{ck}$
+(the transposition of $k$ and $c$ has sign $-1$). Hence
+\[
+  (J\delta)_{kk}=\omega_k\delta_{kk}-\sum_{j\neq k}\hat m_l\delta_{jj},\qquad
+  (J\delta)_{kc}=\omega_k\delta_{kc}+\hat m_l\delta_{ck}\quad(k\neq c).
+\]
+On the diagonal this is the matrix
+$\begin{pmatrix}\sqrt t&-1&-1\\-1&u&-u\\-1&-u&u\end{pmatrix}$ in the basis $E_{11},E_{22},E_{33}$; applying it to
+$E_{22}-E_{33}$ gives $2u(E_{22}-E_{33})$, to $E_{11}$ gives $\sqrt t\,E_{11}-\sqrt2\,(E_{22}+E_{33})/\sqrt2$, and to
+$(E_{22}+E_{33})/\sqrt2$ gives $-\sqrt2\,E_{11}$. This is item~1. Off the diagonal the formula couples only $\delta_{kc}$
+and $\delta_{ck}$, giving the $2\times2$ blocks of item~2. Their determinant is $\omega_k\omega_c-\hat m_l^2$, which is
+$1/t-u^2=0$ for $\{k,c\}=\{2,3\}$ and $1-1=0$ for $\{k,c\}=\{1,2\},\{1,3\}$. The kernel vector is
+$(\hat m_k,-\hat m_c)$, because $\omega_k\hat m_k=\hat m_c\hat m_l$ for distinct $k,c,l$ (the vacuum equations of
+Theorem~\ref{thm:vacua}(A1)); the other eigenvalue is the trace $\omega_k+\omega_c$, on the orthogonal vector.
+\end{proof}
+
+The three kernel vectors $\hat m_kE_{kc}-\hat m_cE_{ck}$ are $\hat m A$ for the three antisymmetric $A$: they are the
+infinitesimal colour rotations $\delta=\qmc A$, up to the factor $g$. This agrees with Theorem~\ref{thm:vacua}(A3).
+
+\subsection{The six shapes}\label{subsec:six-shapes}
+
+Put
+\[
+  \mu_\pm=\tfrac12\bigl(\sqrt t\pm\sqrt{t+8}\bigr),\qquad \mu_+\mu_-=-2,\qquad
+  \wC=|\mu_-|=\tfrac12\bigl(\sqrt{t+8}-\sqrt t\bigr)=\frac2{\mu_+},\qquad \wH=\frac2{\sqrt t}.
+\]
+
+\begin{theorem}[The six shapes at $\qmc$]\label{thm:six}
+For every $t>0$ and $g>0$, the eigenvalues of $J_{\qmc}$ are those of Table~\ref{tab:six}, with the eigenvectors and
+charges listed there: three zero eigenvalues on the colour-rotation directions, and six nonzero eigenvalues. The
+normal frequencies of $V$ at $\qmc$ are the moduli of the nonzero eigenvalues:
+\[
+  \wC\ (\text{charge }0),\qquad \mu_+\ (\text{charge }0),\qquad \wH=\frac2{\sqrt t}\ (\text{charge }\pm2),\qquad
+  \sqrt t+\frac1{\sqrt t}\ (\text{charge }\pm1).
+\]
+\end{theorem}
+\noindent\emph{Standing:} proved here.
+\begin{proof}
+On $\operatorname{span}\{E_{11},(E_{22}+E_{33})/\sqrt2\}$ the block
+$\bigl(\begin{smallmatrix}\sqrt t&-\sqrt2\\-\sqrt2&0\end{smallmatrix}\bigr)$ has trace $\sqrt t$ and determinant $-2$,
+so eigenvalues $\mu_\pm$. An eigenvector $xE_{11}+y(E_{22}+E_{33})/\sqrt2$ for $\mu$ satisfies $(\sqrt t-\mu)x=\sqrt2\,y$;
+since $\sqrt t-\mu_\mp=\mu_\pm$, the eigenvector for $\mu_-$ is proportional to $2E_{11}+\mu_+(E_{22}+E_{33})$ and that
+for $\mu_+$ to $2E_{11}+\mu_-(E_{22}+E_{33})$. The vector $E_{22}-E_{33}$ has eigenvalue $2u=\wH$ by
+Proposition~\ref{prop:blocks}(1), and $E_{23}+E_{32}$ has eigenvalue $\omega_2+\omega_3=2u$ by item~2 (here
+$\hat m_2=\hat m_3=1$). For $(k,c)=(1,2)$ and $(1,3)$, item~2 gives eigenvalue $\sqrt t+u$ on $E_{12}+uE_{21}$ and
+$E_{13}+uE_{31}$, and $0$ on $uE_{12}-E_{21}$, $uE_{13}-E_{31}$; for $(2,3)$ it gives $0$ on $E_{23}-E_{32}$. The charges
+follow from Lemma~\ref{lem:charges}: the competitor and its partner lie in $\operatorname{span}\{E_{11},E_{22}+E_{33}\}$;
+the pair $E_{12}+uE_{21}$, $E_{13}+uE_{31}$ is the image of a charge-$\pm1$ rotation acting the same way on both
+$\operatorname{span}\{E_{12},E_{13}\}$ and $\operatorname{span}\{E_{21},E_{31}\}$, so it has charge $\pm1$. By
+Proposition~\ref{prop:Videntity}, $\operatorname{Hess}V(\qmc)=J_{\qmc}^2$, so the normal frequencies are $|\mu|$ for the nonzero
+eigenvalues $\mu$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+mode & eigenvector of $J_{\qmc}$ & charge & eigenvalue & $t=3$ & $t=1$\\
+\midrule
+competitor & $2E_{11}+\mu_+(E_{22}+E_{33})$ & $0$ & $\mu_-=-\wC$ & $-0.79229$ & $-1$\\
+partner & $2E_{11}+\mu_-(E_{22}+E_{33})$ & $0$ & $\mu_+=2/\wC$ & $2.52434$ & $2$\\
+Helike & $E_{22}-E_{33}$,\ $E_{23}+E_{32}$ & $\pm2$ & $2/\sqrt t$ (twice) & $1.15470$ & $2$\\
+charge-one pair & $E_{12}+uE_{21}$,\ $E_{13}+uE_{31}$ & $\pm1$ & $\sqrt t+1/\sqrt t$ (twice) & $2.30940$ & $2$\\
+\midrule
+gauge & $E_{23}-E_{32}$ & $0$ & $0$ & $0$ & $0$\\
+gauge & $uE_{12}-E_{21}$,\ $uE_{13}-E_{31}$ & $\pm1$ & $0$ (twice) & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{The nine homogeneous directions at the winding-one vacuum $\qmc=g^{-1}\operatorname{diag}(u,1,1)$, $u=t^{-1/2}$:
+eigenvectors and eigenvalues of $J_{\qmc}=\operatorname{Hess}W(\qmc)$, independent of $g$. The six physical normal
+frequencies of the reduced potential are the moduli of the nonzero eigenvalues. Numerical values are rounded to five
+decimals.}
+\label{tab:six}
+\end{table}
+
+\begin{corollary}[The competitor is the lowest shape, for every $t$]\label{cor:order}
+For every $t>0$,
+\[
+  \wC<\wH,\qquad \wC<\sqrt2<2\le\sqrt t+\frac1{\sqrt t},\qquad \wC<\sqrt2<\mu_+ .
+\]
+So the charge-$0$ competitor is strictly the lowest physical normal mode at $\qmc$. Moreover
+$\wC/\wH=2\sqrt t/(\sqrt t+\sqrt{t+8})<1$, and this ratio tends to $1$ only as $t\to\infty$.
+\end{corollary}
+\noindent\emph{Standing:} proved here.
+\begin{proof}
+$\wC<\wH$ is $2/\mu_+<2/\sqrt t$, that is $\mu_+>\sqrt t$, that is $\sqrt{t+8}>\sqrt t$. Next
+$\wC=4/(\sqrt{t+8}+\sqrt t)<4/\sqrt8=\sqrt2$, and $\sqrt t+1/\sqrt t\ge2$ by the inequality of arithmetic and geometric
+means. Finally $\mu_+=2/\wC>2/\sqrt2=\sqrt2$. The ratio is $(2/\mu_+)/(2/\sqrt t)=\sqrt t/\mu_+$.
+\end{proof}
+
+\begin{remark}[Checks at $t=1$ and against Section~\ref{sec:vacua}]\label{rem:six-checks}
+At $t=1$ the frame symmetry is all of $SO(3)$ and the charge label is replaced by angular momentum $J$. The competitor
+has frequency $1$ and eigenvector $2E_{11}+2(E_{22}+E_{33})$, proportional to $\qmc$ itself: it is the breathing mode
+along the Maurer--Cartan line, and its frequency agrees with $V(\lambda\qmc)=\tfrac32(\lambda-\lambda^2)^2/g^2$ at
+$\lambda=1$, since $V''(1)=3/g^2$ and $\|\qmc\|^2=3/g^2$. The other five frequencies all equal $2$: the partner, the
+Helike doublet and the charge-one pair form one $J=2$ quintet. For every $t$ the nine eigenvalues are the roots of the
+spin-$1$ characteristic polynomial of Step~6 of Section~\ref{sec:vacua}, and the inertia $(5,3,1)$ is that of
+Theorem~\ref{thm:vacua}(A4) for $l=1$. The trace of $J_{\qmc}$ is $\mu_++\mu_-+2\cdot\tfrac2{\sqrt t}+2(\sqrt t+u)=3S$, as
+Lemma~\ref{lem:gradW} requires. At $t=3$: $\wC=(\sqrt{11}-\sqrt3)/2=0.79229\ldots$.
+\end{remark}
+
+\subsection{The index-one saddle and the exact offset}\label{subsec:six-saddle}
+
+\begin{proposition}[The competitor is the downhill direction of $W$]\label{prop:saddle}
+For every $t>0$ and $g>0$: $W(\qmc)=1/(2\sqrt t\,g^2)$; $0$ is a strict local minimum of $W$ with
+$J_0=\operatorname{diag}(\omega_k)\otimes1_3>0$; and $\qmc$ is a critical point of $W$ whose Hessian has exactly one
+negative eigenvalue, $\mu_-=-\wC$, three zero eigenvalues along the colour orbit and five positive ones. So the orbit
+$\qmc SO(3)$ is a Morse--Bott critical orbit of $W$ of index one, and its unique downhill direction is the competitor
+$2E_{11}+\mu_+(E_{22}+E_{33})$. This direction is parallel to the Maurer--Cartan tangent
+$\operatorname{diag}(u,1,1)$ if and only if $t=1$.
+\end{proposition}
+\noindent\emph{Standing:} proved here.
+\begin{proof}
+$W(\qmc)=g^{-2}\bigl[\tfrac12(\sqrt t\,u^2+u+u)-u\bigr]=g^{-2}\bigl[\tfrac32u-u\bigr]=1/(2\sqrt t\,g^2)$. At $q=0$ the cubic
+term has vanishing Hessian, so $J_0=\operatorname{diag}(\omega_k)\otimes1_3$, which is positive definite. The statement
+at $\qmc$ is Theorem~\ref{thm:six} with Table~\ref{tab:six}; the Morse--Bott property is Theorem~\ref{thm:vacua}(A3).
+The competitor is proportional to $\operatorname{diag}(2,\mu_+,\mu_+)$ and the tangent to $\operatorname{diag}(1,\sqrt t,\sqrt t)$;
+they are parallel if and only if $\mu_+=2\sqrt t$, that is $\sqrt{t+8}=3\sqrt t$, that is $t=1$.
+\end{proof}
+
+So for $t\neq1$ the straight Maurer--Cartan line $\lambda\mapsto\lambda\qmc$ leaves $\qmc$ in a direction with a
+nonzero component along the partner. Along that line
+$W(\lambda\qmc)=(3\lambda^2-2\lambda^3)/(2\sqrt t\,g^2)$ still
+decreases away from $\lambda=1$, but it is not the steepest way down. The gradient line of $W$ that does leave $\qmc$
+along the competitor, and its action, are the subject of Section~\ref{sec:path}.
+
+\begin{proposition}[The offset between the wells is exactly $\wC$]\label{prop:offset}
+Let $e_0(q)=\tfrac12\sum_{\mu\neq0}|\mu|$, the sum over the nonzero eigenvalues of $J_q$, be the harmonic ground energy of
+the transverse oscillator at a zero $q$ of $V$. Then for every $t>0$ and $g>0$,
+\[
+  e_0(0)=\tfrac32S=\tfrac32\Bigl(\sqrt t+\frac2{\sqrt t}\Bigr),\qquad e_0(\qmc)-e_0(0)=|\mu_-|=\wC .
+\]
+\end{proposition}
+\noindent\emph{Standing:} proved here. This is Theorem~\ref{thm:vacua}(A4)--(A5) for $\g=\su(2)$, written out.
+\begin{proof}
+By Lemma~\ref{lem:gradW}, $\operatorname{tr}J_q=3S$ for every $q$. $J_0$ is positive, so $e_0(0)=\tfrac12\operatorname{tr}J_0=\tfrac32S$.
+At $\qmc$, by Proposition~\ref{prop:saddle}, exactly one eigenvalue is negative and three vanish, so
+$\sum_{\mu\neq0}|\mu|=\operatorname{tr}J_{\qmc}+2|\mu_-|=3S+2\wC$.
+\end{proof}
+
+\noindent As a numerical check at $t=3$: $\tfrac12(0.79229+2.52434+2\cdot1.15470+2\cdot2.30940)=5.12241$ and
+$\tfrac32S=4.33013$, with difference $0.79229=\wC$.
+
+\begin{remark}[Two readings of the number $\wC$]\label{rem:two-readings}
+In Witten's picture for $-\tfrac12\Delta+\tfrac12|\nabla W|^2$~\cite{witten1982}, low levels sit at critical points of $W$
+and are organized by the Morse index, and $\tfrac12\Delta W$ is the constant that the factorization of
+Section~\ref{sec:superpotential} subtracts; here $\Delta W=3S$ is constant, so the offset of a well is controlled by the
+negative eigenvalues of its Hessian alone. Proposition~\ref{prop:offset} therefore says that the same number $\wC$ appears
+twice at harmonic order: as the frequency of the lowest shape at $\qmc$ (the one-well reading), and as the energy of the
+$\qmc$ well's ground level above the vacuum at $q=0$ (the whole-model reading). The two readings give the same first
+charge-$0$ excitation at harmonic order for $t\ge\tfrac13$; for $t<\tfrac13$ the origin's level $2\sqrt t$ is lower
+(Remark~\ref{rem:vacua-not}). That this is the actual limit of $E_{1,0}-E_{0,0}$ is conditional on (S)
+(Corollary~\ref{cor:vacuaB}; Section~\ref{sec:switch}). In full Yang--Mills on $S^3_t$ the two wells are related by a
+gauge transformation of degree one, so the offset $\wC$ is a feature of the left-invariant truncation; how the
+non-homogeneous modes compensate it is not proved here (Section~\ref{sec:open}).
+\end{remark}
+
+\subsection{Helike as the homogeneous member of the twist}\label{subsec:six-helike}
+
+\begin{remark}[Helike and the maximal-charge twist]\label{rem:helike}
+In~\cite{davisbyenough} I studied the \emph{twist} (Helike): in every Peter--Weyl sector $j$ of the Yang--Mills Hessian
+on the Berger sphere, a field in which two frame directions across the long circle and two internal directions turn
+together, of the form
+$f\,(\hat\theta^a+i\hat\theta^b)\otimes(\tau_a+i\tau_b)$, which is the unique state of maximal
+charge in its sector and hence an exact eigenvector there~\cite{davisbyenough}. In the present convention the long axis is frame direction $1$, and the homogeneous ($j=0$)
+member of the twist is $(e^{(2)}+ie^{(3)})\otimes(e_2+ie_3)$ in frame $\otimes$ colour, whose real and imaginary parts are
+$E_{22}-E_{33}$ and $E_{23}+E_{32}$: the Helike doublet of Table~\ref{tab:six}. Among the homogeneous directions,
+charges are at most $2$ in modulus (Lemma~\ref{lem:charges}), so the doublet is the unique pair of maximal charge in
+this block, and it is an eigenspace of $J_{\qmc}$ for that reason as much as by computation. It is not of maximal charge
+in the whole Hilbert space: states with several quanta carry larger charges.
+
+Two cautions on the comparison. The operator of~\cite{davisbyenough} is the Yang--Mills Hessian at a homogeneous
+background, sector by sector, while the frequency here is that of the reduced potential at $\qmc$; I use from that
+paper only the identification of the doublet's direction, not its eigenvalue formula or its floor theorem. And the floor
+statements there (Helike the lowest eigenvalue of every sector) hold on stated domains of fields, which do not include
+the present situation; here, at $\qmc$, Helike is not the lowest shape (Corollary~\ref{cor:order}). With the sources of
+Section~\ref{sec:switch} switched on, her frequency moves as $\wH(s)^2=2s(1+2/t-s)$~\cite{davisreport}, which equals
+$4/t=\wH^2$ at $s=1$.
+\end{remark}
+
+\noindent The competitor is the one way down from $\qmc$. Section~\ref{sec:path} follows it all the way to the origin.

@@ -1,0 +1,368 @@
+% s9: the fences. ASCII only.
+\section{The fences: a barrier for every charge and a certified ceiling}\label{sec:fences}
+
+Every charge-$m$ level of the unsourced reduced operator lies at least $\sigma+m^2/(4t\sigma)$ above zero, with
+$\sigma=nS/2$, for $|m|\le2\sqrt t\,\sigma$ (and at least $|m|/\sqrt t$ beyond), for every $t$, $g$ and $\g$; and at $t=3$ and the five registered couplings a certified computation puts
+the second charge-$0$ level below $274/(30\sqrt3)$, so that no charge $|m|\ge7$ can carry the lowest excitation there.
+
+\begin{plain}
+A state with circle charge $m$ must turn about the long axis, and turning costs energy. The cost is controlled by how
+far the field can move around the circle without the move being a mere colour rotation, and one exact identity bounds
+that distance by the slope of the superpotential. Combined with the zero-point energy, this gives a floor in every
+charge that grows like $m^2$. From the other side, a trial state built by averaging a Gaussian over colour gives a
+ceiling on the competitor's level; a computer with rigorous rounding checks it at five couplings. Where floor and
+ceiling cross, every charge from $7$ upward is fenced out.
+\end{plain}
+
+\noindent Both results concern the undressed reduced operator at $s=1$. The barrier holds for every compact simple
+$\g$; the ceiling is for $\g=\su(2)$, $t=3$ and five values of $g$. Neither says anything about charges
+$1\le|m|\le6$, which is the remaining step for H8 at the registered couplings, and neither is a statement about the
+physical theory on $S^3_t$, where the fast modes and the comparison H2b enter (Remark~\ref{rem:scope},
+Section~\ref{sec:open}).
+
+\subsection{The horizontal barrier}\label{subsec:fences-barrier}
+
+I keep the notation of Sections~\ref{sec:setup} and~\ref{sec:superpotential} for a general compact simple $\g$ of
+dimension $n$, with $V=\tfrac12\|\nabla W\|^2$, $\sigma=nS/2$ and, by Lemma~\ref{lem:gradW},
+\[
+\nabla W=\bigl(\omega_1X_1-g[X_2,X_3],\ \omega_2X_2-g[X_3,X_1],\ \omega_3X_3-g[X_1,X_2]\bigr).
+\] Two families of vector fields on $\g^3$ generate the symmetries:
+\[
+\mathbf X(q)=(0,-X_3,X_2),\qquad \Gamma_Y(q)=\bigl([Y,X_1],[Y,X_2],[Y,X_3]\bigr)\quad(Y\in\g).
+\]
+$\mathbf X$ is the generator of the charge circle $R_\varphi$, and $\Gamma_Y$ the generator of the colour action
+$\mathrm{Ad}(\exp\tau Y)$. The circle is a symmetry of $W$ because $\omega_2=\omega_3$ and
+$[\cos\varphi X_2+\sin\varphi X_3,-\sin\varphi X_2+\cos\varphi X_3]=[X_2,X_3]$. Part of the motion along $\mathbf X$ can
+be a colour rotation; what remains is measured by the \emph{horizontal norm}
+\[
+|\mathbf X_{\rm hor}(q)|^2=\min_{Y\in\g}\|\mathbf X(q)-\Gamma_Y(q)\|^2,
+\]
+the squared distance from $\mathbf X(q)$ to the colour tangent space at $q$. It is defined at every $q$, with no rank
+condition.
+
+\begin{lemma}[A completed square]\label{lem:fences-identity}
+For every $q\in\g^3$, $t>0$ and real $g$, with $Y_*=-g\sqrt t\,X_1$,
+\[
+t\,\|\nabla W(q)\|^2=\|\mathbf X(q)-\Gamma_{Y_*}(q)\|^2+t^2\Bigl\|X_1-\frac g{\sqrt t}[X_2,X_3]\Bigr\|^2 .
+\]
+\end{lemma}
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+Since $[X_1,X_1]=0$, the rows of $\mathbf X-\Gamma_{Y_*}$ are $0$, $-(X_3-g\sqrt t[X_1,X_2])$ and
+$X_2+g\sqrt t[X_1,X_3]=X_2-g\sqrt t[X_3,X_1]$. Because $g\sqrt t=g/u$, the second and third rows of $\nabla W$ are
+$u(X_2-g\sqrt t[X_3,X_1])$ and $u(X_3-g\sqrt t[X_1,X_2])$, so $\|\mathbf X-\Gamma_{Y_*}\|^2$ is $u^{-2}=t$ times the sum
+of their squared norms. The first row of $\nabla W$ is $\sqrt t(X_1-(g/\sqrt t)[X_2,X_3])$, and $t$ times its squared norm
+is the last term.
+\end{proof}
+
+\begin{theorem}[The horizontal barrier]\label{thm:fences-barrier}
+For every compact simple $\g$, every $t>0$, every real $g$ and every $q\in\g^3$,
+\[
+\|\nabla W(q)\|^2\ \ge\ \frac{|\mathbf X_{\rm hor}(q)|^2}{t}.
+\]
+Equality holds at $q=(0,\rho e,0)$ for every unit $e\in\g$, every $\rho\in\R$ and every $g$.
+\end{theorem}
+\noindent\emph{Standing:} proved here. The proof never divides by a Gram eigenvalue and never uses $\det q\ne0$, so it
+holds on every rank stratum and, for $\su(2)$, on both determinant sheets.
+
+\begin{proof}
+By the definition of the minimum and Lemma~\ref{lem:fences-identity},
+$|\mathbf X_{\rm hor}|^2\le\|\mathbf X-\Gamma_{Y_*}\|^2\le t\|\nabla W\|^2$. At $q=(0,\rho e,0)$ all three brackets
+vanish, so $\nabla W=(0,u\rho e,0)$ and $\|\nabla W\|^2=\rho^2/t$; the circle vector is $(0,0,\rho e)$, while every colour
+tangent is $(0,\rho[Y,e],0)$, orthogonal to it, so $|\mathbf X_{\rm hor}|^2=\rho^2$.
+\end{proof}
+
+The identity is a completion of squares: rotating colour about $X_1$ by $g\sqrt t\,X_1$ cancels the cubic's
+contribution to rows $2$ and $3$ exactly, and only the row-$1$ residual is discarded.
+
+\begin{corollary}[The pointwise ruler is sharp]\label{cor:fences-ruler}
+For every $m$ and $g$, $\inf_q\bigl[V(q)+m^2/(2|\mathbf X_{\rm hor}(q)|^2)\bigr]=|m|/\sqrt t$, attained on the equality
+ray at $\rho^2=|m|\sqrt t$.
+\end{corollary}
+\noindent\emph{Standing:} proved here.
+
+\begin{proof}
+By Theorem~\ref{thm:fences-barrier}, $V+m^2/(2|\mathbf X_{\rm hor}|^2)\ge|\mathbf X_{\rm hor}|^2/(2t)
++m^2/(2|\mathbf X_{\rm hor}|^2)\ge|m|/\sqrt t$ by the inequality of arithmetic and geometric means, with equality on the
+ray of Theorem~\ref{thm:fences-barrier} when $|\mathbf X_{\rm hor}|^2=\rho^2=|m|\sqrt t$.
+\end{proof}
+
+So no pointwise argument can give more than $|m|/\sqrt t$. The next theorem goes beyond it by using the zero-point
+energy, which is not a pointwise quantity.
+
+\begin{theorem}[The charge floor]\label{thm:fences-floor}
+For every compact simple $\g$, every $t>0$, every $g>0$ and every $m\ne0$,
+\[
+E_{0,m}\ \ge\ F_m:=\begin{cases}\sigma+\dfrac{m^2}{4t\sigma}, & |m|\le2\sqrt t\,\sigma,\\[2ex]
+\dfrac{|m|}{\sqrt t}, & |m|\ge2\sqrt t\,\sigma,\end{cases}\qquad \sigma=\frac{nS}2 .
+\]
+For $\g=\su(2)$ and $t=3$, $\sigma=5\sqrt3/2$ and $F_m=(225+m^2)/(30\sqrt3)$ for $|m|\le15$.
+\end{theorem}
+\noindent\emph{Standing:} proved here. The two branches agree at $|m|=2\sqrt t\,\sigma$, and $F_m$ is increasing in $|m|$.
+
+\begin{proof}
+Let $\mathcal D_m$ be the colour-averaged charge-$m$ projections of $C_c^\infty(\g^3)$. Both averages are over compact
+groups acting orthogonally, so they preserve $C_c^\infty$ and commute with $H$ (Lemma~\ref{lem:sym}); $\mathcal D_m$ is
+a form core for $H$ on $\mathcal H_m$, and $E_{0,m}$ is the infimum of the form over unit vectors of $\mathcal D_m$. Fix
+such a $\psi$ and write
+\[
+K=\tfrac12\|\nabla\psi\|^2,\qquad P=\int V|\psi|^2,\qquad E=K+P,\qquad a\psi=\nabla\psi+\psi\,\nabla W .
+\]
+
+\emph{The charge identity.} Charge $m$ gives $\mathbf X\cdot\nabla\psi=\pm im\psi$ (the sign depends on the orientation
+convention and plays no role), and colour invariance gives $\Gamma_Y\cdot\nabla\psi=0$ for every $Y$. With $Y_*$ as in
+Lemma~\ref{lem:fences-identity}, $(\mathbf X-\Gamma_{Y_*})\cdot\nabla\psi=\pm im\psi$ pointwise. Since $W$ is invariant
+under the circle and under colour, $(\mathbf X-\Gamma_{Y_*})\cdot\nabla W=0$, so also
+$(\mathbf X-\Gamma_{Y_*})\cdot a\psi=\pm im\psi$. Lemma~\ref{lem:fences-identity} gives
+$\|\mathbf X-\Gamma_{Y_*}\|^2\le t\|\nabla W\|^2=2tV$. Hence, pointwise,
+\[
+|m|\,|\psi|\le\sqrt{2tV}\,|\nabla\psi|,\qquad |m|\,|\psi|\le\sqrt{2tV}\,|a\psi| .
+\]
+
+\emph{Two inequalities.} Multiply each by $|\psi|$, integrate and apply the Cauchy--Schwarz inequality. With
+$c=m^2/(4t)$:
+\begin{enumerate}[label=(\Alph*)]
+\item $m^2\le2tP\cdot2K$, that is $c\le P(E-P)$;
+\item $m^2\le2tP\,\|a\psi\|^2$. Integration by parts on $C_c^\infty$, with $\Delta W=\tr\operatorname{Hess}W=nS$
+(Lemma~\ref{lem:gradW}), gives $\tfrac12\|a\psi\|^2=E-\sigma$; so $c\le P(E-\sigma)$.
+\end{enumerate}
+The identity in (B) also gives $E\ge\sigma$, the floor of the factorization in Section~\ref{sec:superpotential}.
+
+\emph{Minimizing.} From (A) when $P\ge\sigma$ and from (B) when $P\le\sigma$, $E\ge\max(P,\sigma)+c/P$. For $P\le\sigma$
+the right side is at least $\sigma+c/\sigma$. For $P\ge\sigma$ it is $P+c/P$, whose minimum over $P\ge\sigma$ is
+$\sigma+c/\sigma$ if $\sqrt c\le\sigma$ and $2\sqrt c$ otherwise; and $\sigma+c/\sigma\ge2\sqrt c$ always. So
+$E\ge\sigma+c/\sigma=\sigma+m^2/(4t\sigma)$ when $\sqrt c\le\sigma$, that is $|m|\le2\sqrt t\,\sigma$, and $E\ge2\sqrt c
+=|m|/\sqrt t$ otherwise. Taking the infimum over $\psi$ gives the theorem. At $t=3$ and $n=3$, $\sigma=\tfrac32\cdot5/\sqrt3
+=5\sqrt3/2$, $4t\sigma=30\sqrt3$, $\sigma=225/(30\sqrt3)$ and $2\sqrt t\,\sigma=15$.
+\end{proof}
+
+\begin{remark}[Checks and what the floor does not do]\label{rem:fences-floor}
+At $g=0$ the operator is the oscillator; for even $m$ the lowest charge-$m$ singlet is $P^{m/2}$ with
+$P=\|X_2\|^2-\|X_3\|^2+2i\langle X_2,X_3\rangle$, at energy $\sigma+|m|u$, and $F_m\le\sigma+|m|u$ throughout the
+small-charge range, so the floor is consistent there but not sharp for small $|m|$. Inequality (A) alone is the
+pointwise ruler of Corollary~\ref{cor:fences-ruler}; inequality (B) carries the zero-point energy $\sigma$, and it needs
+$W$ itself, not only $V$, to be invariant along $\mathbf X-\Gamma_{Y_*}$, which is the structure behind Witten's
+deformation~\cite{witten1982}. Theorem~\ref{thm:fences-floor} computes no eigenvalue; it removes a charge from the
+competition only when compared with a certified upper bound on the competing level, which is the next subsection.
+I checked the identity of Lemma~\ref{lem:fences-identity} in exact symbolic algebra for $\su(2)$ (nine coordinates) and
+$\su(3)$ (twenty-four), and the arithmetic of the floor in a proof assistant; the written proofs above are the
+mathematics, and those checks are receipts (\url{scripts/check_h8_charge_tail.py}).
+\end{remark}
+
+\subsection{A min--max lemma with a colour-averaged Gaussian}\label{subsec:fences-lemma}
+
+From here to the end of the section, $\g=\su(2)$, $t=3$ and $s=1$. Then $u=1/\sqrt3$, $\omega=(\sqrt3,u,u)$,
+$S=5/\sqrt3$ and $\sigma=3S/2=5\sqrt3/2$. I identify $q$ with a real $3\times3$ matrix, with the Frobenius inner
+product, so that $W(q)=\tfrac12\sum_k\omega_k\|q_k\|^2-g\det q$ and $V=\tfrac12\|\omega\circ q-g\cof q\|^2$. Colour acts
+by $q\mapsto qO^T$, $O\in SO(3)$, and $dO$ is normalized Haar measure. On colour singlets the charge is the action of
+$L_\varphi q=R_\varphi qR_\varphi^T$, with $R_\varphi=\operatorname{diag}(1,R_2(\varphi))$ (Section~\ref{sec:operator}).
+I write $\Omega$ for the $9\times9$ diagonal matrix with $\omega_k$ on row $k$, and $M_O$ for the orthogonal matrix of
+$q\mapsto qO^T$.
+
+Let $a=\qmc=g^{-1}\operatorname{diag}(u,1,1)$ and $J=\operatorname{Hess}W(a)$, whose spectrum, eigenvectors and kernel are
+in Table~\ref{tab:six}: $J$ does not depend on $g$, its kernel $\ker J$ is the colour tangent space at $a$, and its
+negative eigenvalue $-\wC$, $\wC=(\sqrt{11}-\sqrt3)/2$, has the unit eigenvector $e\propto(1,r,r)$ in
+$(q_{11},q_{22},q_{33})$ with $r=\mu_+/2=(\sqrt3+\sqrt{11})/4$. For $\alpha>0$ put
+\[
+A=|J|+\alpha P_{\ker J},\qquad \varphi_0(q)=e^{-\frac12q^T\Omega q},\qquad \phi(q)=e^{-\frac12(q-a)^TA(q-a)},\qquad
+\psi_1(q)=\int_{SO(3)}\phi(qO^T)\,dO ,
+\]
+where $|J|$ is the spectral absolute value and $P_{\ker J}$ the orthogonal projection onto $\ker J$. So $A>0$, with
+eigenvalues $4/\sqrt3$ (twice), $2/\sqrt3$ (twice), $\mu_+$, $\wC$ and $\alpha$ (three times), and
+$\lambda_{\min}(A)=\min(\alpha,\wC)$. The state $\psi_1$ is a Gaussian centred on the winding-one vacuum, averaged over
+colour so that it becomes a singlet; the averaging is the projection of Peierls and Yoccoz~\cite{peierlsyoccoz1957}, from
+whom I borrow only the idea. Put
+\[
+N_1(O)=\langle\phi,\phi(\cdot\,O^T)\rangle,\qquad N_H(O)=\langle\phi,H\phi(\cdot\,O^T)\rangle,
+\]
+\[
+\mathbf M=\begin{pmatrix}\langle\varphi_0,\varphi_0\rangle&\langle\varphi_0,\phi\rangle\\
+\langle\varphi_0,\phi\rangle&\int N_1\,dO\end{pmatrix},\qquad
+\mathbf K=\begin{pmatrix}\langle\varphi_0,H\varphi_0\rangle&\langle\varphi_0,H\phi\rangle\\
+\langle\varphi_0,H\phi\rangle&\int N_H\,dO\end{pmatrix}.
+\]
+
+\begin{lemma}[Projected-Gaussian min--max]\label{lem:fences-minmax}
+For every $g>0$ and $\alpha>0$:
+\begin{enumerate}[label=(\arabic*)]
+\item $\varphi_0,\psi_1\in\mathcal S(\R^9)\cap\mathcal H_0$, both lie in the domain of $H$, and $H$ acts on them as
+$-\tfrac12\Delta+V$.
+\item $\mathbf M$ and $\mathbf K$ are the Gram and energy matrices of $(\varphi_0,\psi_1)$; $N_1$ and $N_H$ are
+real-analytic functions on $SO(3)$, given in closed form by \eqref{eq:fences-pair} below.
+\item $\varphi_0$ and $\psi_1$ are linearly independent, so $\mathbf M>0$.
+\item $E_{1,0}\le\mu_2$, the larger root of $\det(\mathbf K-\mu\mathbf M)=0$.
+\item For every real $U$: if $\mathbf M_{11}>0$, $\det\mathbf M>0$, $(\mathbf K-U\mathbf M)_{11}<0$ and
+$\det(\mathbf K-U\mathbf M)>0$, then $E_{1,0}<U$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Standing:} proved here, using Theorem~\ref{thm:A} at $s=1$ (compact resolvent) and Lemma~\ref{lem:sym}
+(the symmetry reduction), both proved in Section~\ref{sec:setup}, and the min--max principle~\cite[Theorems~XIII.1
+and~XIII.64]{reedsimon4}. Item~(5) is a sufficient condition, not a necessary one: a poor trial space can fail it even
+when $E_{1,0}<U$.
+
+\begin{proof}
+\emph{Schwartz class.} Write $\phi_O(q)=\phi(qO^T)$. Since $qO^T-a=(q-aO)O^T$ and $\|aO\|=\|a\|$,
+\[
+\phi_O(q)=e^{-\frac12(q-aO)^TM_O^TAM_O(q-aO)}\le e^{-\frac12\lambda_{\min}(A)(\|q\|-\|a\|)_+^2}.
+\]
+Every derivative $\partial^\beta\phi_O$ is a polynomial of degree $|\beta|$ in $q$, with coefficients polynomial in the
+entries of $O$, times $\phi_O$; these coefficients are bounded on the compact group. Dominated convergence lets me
+differentiate under the integral to every order, and $|q^\gamma\partial^\beta\psi_1|\le C_{\gamma\beta}$, so
+$\psi_1\in\mathcal S$. $\varphi_0$ is a centred Gaussian with $\Omega>0$.
+
+\emph{Domain.} Let $f\in\mathcal S\cap\mathcal H_0$, $\chi\in C_c^\infty$ radial with $\chi=1$ near $0$, and
+$\chi_n(q)=\chi(\|q\|/n)$. Colour and circle act orthogonally, so $\chi_nf\in C_c^\infty\cap\mathcal H_0$. Since $V$ is a
+polynomial, $(-\tfrac12\Delta+V)f\in L^2$, and
+$(-\tfrac12\Delta+V)(\chi_nf)=\chi_n(-\tfrac12\Delta+V)f-\nabla\chi_n\cdot\nabla f-\tfrac12(\Delta\chi_n)f$ converges to
+$(-\tfrac12\Delta+V)f$ in $L^2$, because $\|\nabla\chi_n\|_\infty=O(1/n)$ and $\|\Delta\chi_n\|_\infty=O(1/n^2)$. So
+$f$ lies in the domain of the closure of $-\tfrac12\Delta+V$ on $C_c^\infty$, which the Friedrichs extension $H$
+contains.
+
+\emph{Singlet.} $\psi_1(qP^T)=\int\phi(q(OP)^T)\,dO=\psi_1(q)$ by right invariance of Haar measure, and
+$\varphi_0(qP^T)=\varphi_0(q)$ because colour preserves row norms.
+
+\emph{Charge $0$.} $W\circ L_\varphi=W$, since $\omega_2=\omega_3$ and $\det R_\varphi=1$; and $L_\varphi a=a$. So
+$L_\varphi^TJL_\varphi=J$, the orthogonal map $L_\varphi$ commutes with $J$, hence with $|J|$, $P_{\ker J}$ and $A$, and
+$\phi(L_\varphi q)=\phi(q)$. With $R=R_\varphi$ and the substitution $O\mapsto ROR^T$ (Haar measure is conjugation
+invariant), $\psi_1(R^TqR)=\int\phi(R^TqRO^T)\,dO=\int\phi(R^T q(ROR^T)^TR)\,dO=\int\phi(q(ROR^T)^T)\,dO=\psi_1(q)$.
+$\varphi_0$ is invariant for the same row-weight reason. This proves (1).
+
+\emph{Linear independence.} $\psi_1>0$, so $\psi_1\ne0$; I show that $\psi_1/\varphi_0$ is unbounded. Since $e\perp\ker J$,
+$e^TAe=\wC$, while
+\[
+e^T\Omega e=\frac{\sqrt3+2ur^2}{1+2r^2}=\frac{19+\sqrt{33}}{\sqrt3\,(11+\sqrt{33})}=0.85319\ldots .
+\]
+The inequality $e^T\Omega e>\wC$ has a rational proof: $\wC<0.8$ is $\sqrt{11}<1.6+\sqrt3$, which follows from
+$\sqrt3>1.7$; and $e^T\Omega e>0.85$ follows from $19+\sqrt{33}>24.7445$ (as $5.7445^2<33$) and
+$0.85(11\sqrt3+3\sqrt{11})<0.85(19.0531+9.9501)=24.6527$ (as $1.7321^2>3$ and $3.3167^2>11$). Choose $\delta>0$ with
+$(\sqrt{\wC}+\delta)^2<e^T\Omega e$ and let $N_\delta=\{O:\|M_Oe-e\|_A<\delta\}$, with $\|x\|_A=(x^TAx)^{1/2}$. It is an
+open neighbourhood of the identity, so its Haar measure $h_\delta$ is positive. For $O\in N_\delta$ and $\rho>0$,
+$\|\rho M_Oe-a\|_A\le\rho(\sqrt{\wC}+\delta)+\|a\|_A$, and therefore
+\[
+\frac{\psi_1(\rho e)}{\varphi_0(\rho e)}\ge h_\delta\exp\Bigl(\tfrac12\rho^2e^T\Omega e
+-\tfrac12\bigl(\rho(\sqrt{\wC}+\delta)+\|a\|_A\bigr)^2\Bigr)\longrightarrow\infty\qquad(\rho\to\infty).
+\]
+So $\varphi_0,\psi_1$ are independent and $\mathbf M>0$ by the strict Cauchy--Schwarz inequality. This proves (3).
+
+\emph{The matrix entries.} By the Schwartz bounds, $H\psi_1=\int(H\phi_O)\,dO$ pointwise, and $H\phi_O=(H\phi)_O$,
+because $\Delta$ commutes with $M_O$ and $V(qO^T)=V(q)$. All integrands below are bounded by a polynomial times
+$e^{-c(\|q\|-\|a\|)_+^2}$ uniformly in $O$, so Fubini's theorem applies. The substitution $y=qO^T$ and colour
+invariance of $\varphi_0$ give $\langle\varphi_0,\psi_1\rangle=\langle\varphi_0,\phi\rangle$ and
+$\langle\varphi_0,H\psi_1\rangle=\langle\varphi_0,H\phi\rangle$. The substitution $y=qO_1^T$ gives
+$\langle\phi_{O_1},(H\phi)_{O_2}\rangle=N_H(O_2O_1^T)$, and right invariance in $O_2$ gives
+$\langle\psi_1,H\psi_1\rangle=\int N_H\,dO$; likewise $\langle\psi_1,\psi_1\rangle=\int N_1\,dO$.
+
+\emph{The pair formula.} For $G_i(q)=e^{-\frac12(q-a_i)^TA_i(q-a_i)}$ with $A_i>0$ put $C=A_1+A_2$, $\Sigma=C^{-1}$,
+$c=\Sigma(A_1a_1+A_2a_2)$ and $\kappa=(a_1-a_2)^T(A_1^{-1}+A_2^{-1})^{-1}(a_1-a_2)\ge0$. Completing the square, and
+Green's formula $\langle G_1,-\tfrac12\Delta G_2\rangle=\tfrac12\langle\nabla G_1,\nabla G_2\rangle$ with
+$\nabla G_i=-A_i(q-a_i)G_i$ and $q-a_i=(c-a_i)+z$, $z\sim N(0,\Sigma)$, give
+\begin{equation}\label{eq:fences-pair}
+\langle G_1,G_2\rangle=\frac{(2\pi)^{9/2}}{\sqrt{\det C}}\,e^{-\kappa/2},\qquad
+\frac{\langle G_1,HG_2\rangle}{\langle G_1,G_2\rangle}=\tfrac12\tr(A_1A_2\Sigma)+\tfrac12(c-a_1)^TA_1A_2(c-a_2)
++\mathbb E_{N(c,\Sigma)}V .
+\end{equation}
+$V$ is a polynomial of degree $4$; writing $q=c+z$, its expectation is a finite sum of Gaussian moments of order at most
+$4$, evaluated by Isserlis' theorem~\cite{isserlis1918} (odd moments vanish; the fourth
+moment is the sum over the three pairings). The entries of $\mathbf M,\mathbf K$ use $(A_1,a_1;A_2,a_2)=(\Omega,0;\Omega,0)$,
+$(\Omega,0;A,a)$, and, for $N_1(O)$ and $N_H(O)$, $(A,a;M_O^TAM_O,aO)$. In the last case the data are polynomial in the
+entries of $O$ and $\det C\ge(2\lambda_{\min}(A))^9>0$, so $N_1$ and $N_H$ are real-analytic on $SO(3)$. The first case is
+elementary:
+\[
+\mathbf M_{11}=\pi^{9/2}3^{3/4},\qquad \frac{\mathbf K_{11}}{\mathbf M_{11}}=\frac{3S}2+\frac{15g^2}4 ,
+\]
+since $\det\Omega=3^{-3/2}$; the kinetic and quadratic parts each give $3S/4$, the cross term is odd, and
+$\mathbb E(\cof q)_{kc}^2=2v_{k'}v_{k''}$ with $v_k=1/(2\omega_k)$ and $k',k''$ the other two rows, which sums to $7.5$.
+This proves (2).
+
+\emph{Min--max.} Every nonzero vector of $\mathcal V=\operatorname{span}\{\varphi_0,\psi_1\}$ has Rayleigh quotient at
+most $\mu_2=\max_{x\ne0}x^T\mathbf Kx/x^T\mathbf Mx$. For any $\chi\in\mathcal H_0$ there is, since $\dim\mathcal V=2$,
+a unit $\psi\in\mathcal V$ orthogonal to $\chi$, and $\psi$ is in the domain of $H$ by (1); so
+$\inf\{\langle\psi,H\psi\rangle:\psi\perp\chi,\ \|\psi\|=1\}\le\mu_2$ and, taking the supremum over $\chi$, the
+second min--max value of $H$ on $\mathcal H_0$ is at most $\mu_2$. By Theorem~\ref{thm:A}, $H$ on $\mathcal H_0$ has
+compact resolvent, so its essential spectrum is empty~\cite[Theorem~XIII.64]{reedsimon4} and its second min--max
+value is its second eigenvalue $E_{1,0}$~\cite[Theorem~XIII.1]{reedsimon4}. This proves (4). For (5): with
+$\mathbf M>0$, Sylvester's criterion applied to $U\mathbf M-\mathbf K$ shows that the stated conditions make
+$\mathbf K-U\mathbf M$ negative definite, so every Rayleigh quotient on $\mathcal V$ is below $U$, and $\mu_2<U$.
+\end{proof}
+
+\subsection{The certified ceiling}\label{subsec:fences-ceiling}
+
+All entries of $\mathbf M$ and $\mathbf K$ are explicit except the two integrals $\int N_1\,dO$ and $\int N_H\,dO$ over
+$SO(3)$, which have analytic integrands. Appendix~\ref{app:certification} describes how I enclose them in ball
+arithmetic and check condition~(5).
+
+\begin{theorem}[The certified ceiling]\label{thm:fences-ceiling}
+Let $t=3$, $s=1$, $\g=\su(2)$ and $\alpha=1$. At each $g^2\in\{0.002,\allowbreak 0.004,\allowbreak 0.03,\allowbreak 0.05,\allowbreak 0.07\}$ the hypotheses of
+Lemma~\ref{lem:fences-minmax}(5) hold with $U=274/(30\sqrt3)=5.273132\ldots$, and also with $U=\mu^*$ from
+Table~\ref{tab:fences-ceiling}. Hence
+\[
+E_{1,0}(g)<\mu^*(g)<\frac{274}{30\sqrt3}\qquad\text{at each of the five couplings.}
+\]
+\end{theorem}
+\noindent\emph{Standing:} computer-assisted. It rests on Lemma~\ref{lem:fences-minmax} (proved here, from
+Theorem~\ref{thm:A} and Lemma~\ref{lem:sym}), on the soundness of the Arb ball arithmetic~\cite{johansson} as exposed by
+python-flint~0.9.0, and on the correctness of the certification script, which has been read line by line, re-run and
+tested by an independent audit (Appendix~\ref{app:certification}). Nothing is claimed between the five couplings, for
+$\alpha\ne1$, or as a lower bound on $E_{1,0}$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$g^2$ & $\det(\mathbf K-U\mathbf M)$, lower end & certified $\mu_2\in$ & $\mu^*$ & $U-\mu^*$\\
+\midrule
+$0.002$ & $0.068152$ & $[5.122071,\ 5.12221]$ & $5.12221$ & $0.15092$\\
+$0.004$ & $0.19174$ & $[5.121802,\ 5.12196]$ & $5.12196$ & $0.15117$\\
+$0.03$ & $3.6683$ & $[5.117808,\ 5.11796]$ & $5.11796$ & $0.15517$\\
+$0.05$ & $7.4502$ & $[5.113689,\ 5.11395]$ & $5.11395$ & $0.15918$\\
+$0.07$ & $11.294$ & $[5.108386,\ 5.11399]$ & $5.11399$ & $0.15914$\\
+\bottomrule
+\end{tabular}
+\caption{The certified pencil at $t=3$, $s=1$, $\alpha=1$, $U=274/(30\sqrt3)$. The second column is the certified lower
+end of $\det(\mathbf K-U\mathbf M)$; in every row also $\det\mathbf M>0$ and $(\mathbf K-U\mathbf M)_{11}<0$ hold as strict
+ball inequalities. The upper end $\mu^*$ is the smallest $k/10^5$ at which the same test passes with $U$ replaced by
+$k/10^5$; the lower end of the interval for $\mu_2$ is the Rayleigh quotient $\mathbf K_{22}/\mathbf M_{22}$ of
+$\psi_1$, a lower bound for $\mu_2$ only, not for $E_{1,0}$. At $g^2=0.07$ the refinement stopped at its time cap; that
+widens the enclosure but does not affect its validity. Receipt:
+\url{research/h8-step3-certified-20261128/receipt.json}.}
+\label{tab:fences-ceiling}
+\end{table}
+
+\begin{proof}
+The script of Appendix~\ref{app:certification} computes ball enclosures of the six entries of $\mathbf M$ and $\mathbf K$
+and of the combination $\mathbf K_{22}-U\mathbf M_{22}$ directly, and verifies $\mathbf M_{11}>0$, $\det\mathbf M>0$,
+$(\mathbf K-U\mathbf M)_{11}<0$ and $\det(\mathbf K-U\mathbf M)>0$ as strict inequalities between balls, for $U$ and
+for $\mu^*$. Lemma~\ref{lem:fences-minmax}(5) then gives $E_{1,0}<\mu^*$, and $\mu^*<U$ is read off.
+\end{proof}
+
+\begin{corollary}[Every charge $|m|\ge7$ is fenced out]\label{cor:fences-seven}
+At $t=3$, $s=1$ and each $g^2\in\{0.002,\allowbreak 0.004,\allowbreak 0.03,\allowbreak 0.05,\allowbreak 0.07\}$,
+\[
+E_{0,m}>E_{1,0}\qquad\text{for every }|m|\ge7 .
+\]
+So, at these couplings, the lowest excitation above the ground state is not of charge $|m|\ge7$.
+\end{corollary}
+\noindent\emph{Standing:} computer-assisted, with the standing of Theorem~\ref{thm:fences-ceiling}; the charge floor
+it uses is proved here.
+
+\begin{proof}
+By Theorem~\ref{thm:fences-floor} and the monotonicity of $F_m$, for $|m|\ge7$,
+$E_{0,m}\ge F_m\ge F_7=(225+49)/(30\sqrt3)=274/(30\sqrt3)$, and by Theorem~\ref{thm:fences-ceiling},
+$E_{1,0}<274/(30\sqrt3)$.
+\end{proof}
+
+\begin{remark}[What the fences leave open]\label{rem:fences-open}
+\begin{enumerate}
+\item \emph{Charges $1$ to $6$.} H8 at the registered couplings, $E_{1,0}<\inf_{m\ne0}E_{0,m}$, also needs certified
+floors $E_{0,m}>\mu^*$ for $1\le|m|\le6$. The floor $F_m$ exceeds $\mu^*$ only from $|m|=7$, and the tight case is
+$|m|=2$, whose harmonic level $3S/2+2/\sqrt3=5.4848$ leaves about $0.36$ above $\mu^*$ (Section~\ref{sec:open}).
+Recording $\mu^*$ rather than only the test at $U$ is what leaves that room.
+\item \emph{The registered couplings only.} The certificate is per coupling and says nothing uniform in $g$; the small-coupling
+statement of Theorem~\ref{thm:switch-small}(i) has no explicit $g_1$, and the two results do not meet.
+\item \emph{The physical theory.} Both fences are statements about the reduced operator. Transferring them to the
+Hamiltonian on $S^3_t$ needs the comparison H2b of Remark~\ref{rem:scope}, which is not addressed here.
+\end{enumerate}
+\end{remark}
+
+\noindent Section~\ref{sec:open} collects these gaps, with the ones left by the earlier sections, in one list.

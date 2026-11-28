@@ -1,0 +1,64 @@
+# The Six Shapes of the Small Room
+
+*The Chern–Simons superpotential, Helike, and the breathing competitor.* B. R. Davis (Davis Geometric), draft, November 2026.
+
+## What this paper is
+
+On a small Berger sphere I quantize the homogeneous Yang–Mills fields and get the undressed reduced model: an operator `H = -1/2 Δ + V` on colour-invariant functions of `q ∈ g^3`. I show that `V` is half the squared gradient of a superpotential `W`, which is the Chern–Simons functional rescaled by the coupling. Using that, I work out the six physical shapes of oscillation about the winding-one vacuum in closed form. Then I fence in which shape carries the lowest excitation of the reduced model: the rigid twist Helike (charge ±2) or the charge-0 breathing competitor.
+
+Main results, as stated in the introduction (T1)–(T8):
+
+| | Result | Where | Standing |
+|---|---|---|---|
+| T1 | `V = 1/2 |∇W|^2`, `W = CS/(2√t g^2)`; `H` factorizes, `E_0 > nS/2` strictly | `thm:floor` | proved here (for g ≠ su(2) the discreteness rests on the Austing–Wheater cubic bound, which I cite) |
+| T2 | Vacua correspond to Hom(su(2), g): finitely many Morse–Bott orbits; inertia and offset per spin; long-root well has offset `ω_C` and index 1 | `thm:vacua` | proved here (Whitehead's first lemma, Sylvester's law and root-system facts cited) |
+| T3 | Six shapes at `q_MC`: `ω_C`, `μ_+`, `ω_H = 2/√t` (×2), `√t + 1/√t` (×2); `ω_C` is the lowest for every t; the well offset is exactly `ω_C` | `thm:six`, `cor:order`, `prop:saddle`, `prop:offset` | proved here |
+| T4 | A gradient line joins the wells with Agmon action `1/(2√t)`, attaining the Bogomolny bound; the straight segment has excess `(1-1/t)^2/18`; transports to every compact simple g with action `I/(2√t)` | `thm:path-action`, `prop:path-straight`, `thm:path-transport` | proved here (unstable-manifold theorem cited) |
+| T5 | At the origin, t > 1: the charge ±2 pair is unshifted to all orders; the charge-0 level moves by `-2κ_ad(1+1/t)g^2` | `thm:origin-split` | proved here as quasimode statements; counting the levels and assigning them to wells needs (S) |
+| T6 | Harmonic switch `s_0*(t) = (t+2)(√(t+8)-√t)/(4√t)`, in the window iff t > 1; H8 at small g; and a finite-coupling crossing | `thm:switch0`, `thm:switch-small` | harmonic part proved here; finite-coupling part conditional on (S) and, for the crossing, on (M) |
+| T7 | Charge barrier `|∇W|^2 ≥ |X_hor|^2/t` (sharp); charge floor `E_{0,m} ≥ σ + m^2/(4tσ)` | `thm:fences-barrier`, `thm:fences-floor` | proved here |
+| T8 | Certified ceiling `E_{1,0} < 5.12221 < 274/(30√3)` at t = 3, s = 1, g² ∈ {0.002, 0.004, 0.03, 0.05, 0.07}; every charge with \|m\| ≥ 7 is fenced out | `thm:fences-ceiling`, `cor:fences-seven`, App. A | computer-assisted (Arb), independently audited |
+
+## Standing
+
+Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
+
+These remain open (Section 10):
+1. Step 4: certified lower bounds in charges 1 ≤ |m| ≤ 6. Charge ±2 is the tight case.
+2. H8 at the registered couplings.
+3. The physical comparison (H2b, H2).
+4. Uniqueness of the switch.
+5. The inputs (S) and (M).
+
+## Build
+
+```
+cd docs/papers/six-shapes
+PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
+PATH=/usr/local/texlive/2025/bin/universal-darwin:$PATH pdflatex paper.tex
+```
+
+The build needs `../dgstyle.tex`. The bibliography is a hand-written `thebibliography` in `refs.tex`, so there is no BibTeX step. The current build is 58 pages, with no errors, no undefined references and no overfull boxes. Don't run several builds in this folder at once, because they overwrite each other's `paper.aux`. Use `-output-directory` for scratch builds.
+
+## Files and the source notes each section draws on
+
+Paths are relative to the repository root.
+
+| File | Content | Source notes and checks |
+|---|---|---|
+| `sections/s0-abstract.tex` | abstract | — |
+| `sections/s1-intro.tex` | the small room, the two carriers, (T1)–(T8), what is not claimed | `docs/papers/helike-quantum-probe/report.tex` (davisreport); `docs/research/h8-rest-of-the-route-2026-11-27.md` |
+| `sections/s2-setup.tex` | Berger sphere, homogeneous fields, operator, symmetries, Theorem A, Maurer–Cartan line | `docs/research/h7-cubic-quartic-proof-2026-11-27.md`, `research/h7-cubic-quartic-20261127/`, `scripts/check_h7_cubic_quartic.py`; davisreport |
+| `sections/s3-superpotential.tex` | superpotential identity, `W = CS`, factorization, strict floor | `docs/research/h8-vacuum-floor-proof-2026-11-27.md`, `research/h8-vacuum-floor-20261127/`, `scripts/check_h8_vacuum_floor.py` |
+| `sections/s4-vacua.tex` | vacua for every compact simple g, hypothesis (S), Corollary B | `docs/research/h8-vacuum-floor-proof-2026-11-27.md`, `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md` |
+| `sections/s5-six-shapes.tex` | Hessian at `q_MC`, the six shapes, saddle, offset | `docs/research/helike-bundle-framing-math-2026-11-27.md`, `docs/research/helike-vacuum-shape-diagnostic-2026-11-26.md` |
+| `sections/s6-path.tex` | Agmon action, gradient line, transport to every g | `docs/research/h8-interwell-proof-2026-11-27.md`, `docs/research/h8-group-transport-proof-2026-11-27.md`, `scripts/check_h8_interwell.py`, `scripts/check_h8_group_transport.py`, `formal/h7-cubic-quartic/H8Interwell.lean` |
+| `sections/s7-origin.tex` | origin splitting | `docs/research/h8-origin-splitting-proof-2026-11-27.md`, `scripts/check_h8_origin_splitting.py`, `scripts/check_h8_origin_fock.py`, `research/independent-checks-20261127/h8_origin_fock.json` |
+| `sections/s8-switch.tex` | harmonic switch, (S) at s = 1.15, (M), H8 and a switch at small coupling | `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md`, `research/lowest-note-threshold-20261127/receipt.json` |
+| `sections/s9-fences.tex` | charge barrier, charge floor, min–max lemma, certified ceiling | `docs/research/h8-charge-tail-proof-2026-11-27.md`, `scripts/check_h8_charge_tail.py`, `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json` |
+| `sections/s10-open.tex` | the five open problems | `docs/research/h8-rest-of-the-route-2026-11-27.md` |
+| `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `research/borrowed-routes-20261128/` (audit; not in this checkout) |
+| `sections/appB-notation.tex` | symbol table | — |
+| `refs.tex` | bibliography; every entry is cited | — |
+
+The referee notes from this drafting pass are `REFEREE-MATH.md` and `REFEREE-STYLE.md`.

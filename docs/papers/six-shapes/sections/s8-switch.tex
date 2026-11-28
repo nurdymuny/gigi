@@ -348,9 +348,10 @@ are the ordered pair of
  e_{\rm o}=\sigma,\qquad e_{\rm w}=\sigma+\wC-\tfrac56\lambda
 \]
 up to $O(g)$, where $\sigma=5\sqrt3/2$. Let $W_j={\cal W}(\Psi_{j,0})$ for their
-normalized eigenfunctions, $j=0,1$. As $g\to0$, their weights obey
-Table~\ref{tab:handoff-weights}, with the limits away from $\lambda_*$ uniform
-on closed subintervals not containing it. For each sufficiently small $g>0$
+normalized eigenfunctions, $j=0,1$. As $g\to0$, $(W_0,W_1)$ tends to $(0,1)$
+for fixed $\lambda<\lambda_*$ and to $(1,0)$ for fixed $\lambda>\lambda_*$
+(Figure~\ref{fig:neutral-handoff}). These limits are uniform on closed
+subintervals not containing $\lambda_*$. For each sufficiently small $g>0$
 there is a source $s_{1/2}$ at which $W_0=1/2$ exactly. Any such point in this
 interval satisfies
 \[
@@ -358,28 +359,71 @@ interval satisfies
 \]
 \end{theorem}
 
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Source on the scale $s=1+\lambda g^2$ & Ground weight $W_0$ & First excited weight $W_1$\\
-\midrule
-Fixed $\lambda<\lambda_*$ & $\longrightarrow 0$ & $\longrightarrow 1$\\
-Tuned $s=s_{1/2}(g)$ & $1/2$ & $1/2+O(g)$\\
-Fixed $\lambda>\lambda_*$ & $\longrightarrow 1$ & $\longrightarrow 0$\\
-\bottomrule
-\end{tabular}
-\caption{Probability near the winding-one orbit for the two lowest neutral
-states in Theorem~\ref{thm:neutral-handoff}. At the tuned source, both states
-have mass near both wells. The rows are limits or bounds from the proof, not
-samples of a finite-coupling curve.}
-\label{tab:handoff-weights}
-\end{table}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.83\linewidth,height=0.25\textheight,keepaspectratio]{figures/fig-handoff-energies.pdf}
+\caption{Leading local ground energies of the two wells in Figure~\ref{fig:landscape}.
+The solid guides locate the outer columns of Figure~\ref{fig:neutral-handoff};
+the dotted guide is the leading balance, not an exact finite-$g$ crossing.
+Inputs: Table~\ref{tab:handoff-inputs}.}
+\label{fig:handoff-energies}
+\par\medskip
+\includegraphics[width=0.95\linewidth,height=0.51\textheight,keepaspectratio]{figures/fig-neutral-handoff.pdf}
+\caption{Where the two neutral states live, in the same plane as
+Figure~\ref{fig:landscape}(c): origin lower left, winding-one upper right.
+The dotted segment is a reference, not a trajectory. The curves enclose 50, 80 and
+95 percent of each normalized planar harmonic Gaussian at a common display scale.
+Blue shows leading well occupation (lighter for half); grey is the unoccupied
+reference. $W_j$ is the winding-one probability. The middle column uses the
+\emph{tuned} $s_{1/2}(g)$, not fixed $\lambda=\lambda_*$ or a simulated curve.
+Inputs: Table~\ref{tab:handoff-inputs}.}
+\label{fig:neutral-handoff}
+\end{figure}
 
 \noindent\emph{Standing:} proved in Appendix~\ref{app:neutral-handoff}, using the
 normal charts of Appendix~\ref{app:orbit-count} on the moving source scale.
 The light check \path{scripts/check_h8_orbit_well_count.py} checks the source
 tilt and the isolated pair in the harmonic model by exact arithmetic.
+
+\clearpage
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Source $\eta=\lambda/\lambda_*$ & $(e_{\rm o}-\sigma)/\wC$ &
+$(e_{\rm w}-\sigma)/\wC$ & $W_0$ & $W_1$ \\
+\midrule
+$0$ & $0$ & $1$ & -- & -- \\
+$3/4$ (before) & $0$ & $1/4$ & $\to0$ & $\to1$ \\
+$1$ (leading balance) & $0$ & $0$ & -- & -- \\
+$5/4$ (after) & $0$ & $-1/4$ & $\to1$ & $\to0$ \\
+$3/2$ & $0$ & $-1/2$ & -- & -- \\
+$\eta_{1/2}=1+O(g)$ (tuned) & $0$ & $1-\eta_{1/2}$ & $1/2$ & $1/2+O(g)$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact inputs for Figures~\ref{fig:handoff-energies} and
+\ref{fig:neutral-handoff}. The energy columns are the leading local
+formulas $0$ and $1-\eta$; the weight entries come from
+Theorem~\ref{thm:neutral-handoff}. A dash means no weight is drawn,
+not zero. In particular the leading balance does not set the finite-$g$ weights.}
+\label{tab:handoff-inputs}
+\end{table}
+
+\paragraph{Contour inputs.}
+In the orthonormal plotting coordinates $\xi=(x,\sqrt2\,y)$, the centres are
+$\xi_{\rm o}=(0,0)$ and $\xi_{\rm w}=(1/\sqrt3,\sqrt2)$. The origin and orbit
+Gaussian precision matrices before display rescaling are
+\[
+ A_{\rm o}=\operatorname{diag}(\sqrt3,1/\sqrt3),\qquad
+ A_{\rm w}=|J|=\frac{J^2+2I}{\sqrt{11}},\qquad
+ J=\begin{pmatrix}\sqrt3&-\sqrt2\\-\sqrt2&0\end{pmatrix}
+\]
+(Proposition~\ref{prop:blocks}). For centre $\xi_i$ and enclosed mass $c$,
+the contour equation is $(\xi-\xi_i)^{\mathsf T}A_i(\xi-\xi_i)
+=-0.13^2\log(1-c)$ for $c=0.50,0.80,0.95$. The factor $0.13$ sets
+the display scale, not a coupling at which any weights were computed.
+Appendix~\ref{app:figure-sources} gives the inputs for the other figures.
 
 \begin{remark}[Two different exchanges]\label{rem:switch-endpoints}
 The handoff is between the ground profiles of two wells, both neutral. The

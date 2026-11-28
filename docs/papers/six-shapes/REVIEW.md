@@ -6,7 +6,8 @@ cd docs/papers/six-shapes
 pdflatex paper.tex && pdflatex paper.tex      # TeX Live 2025; uses ../dgstyle.tex
 ```
 Appendix C contains the two-endpoint proof of (S) and the signed-charge count.
-Appendix D proves the neutral wavefunction handoff with a separate weight table in §8.
+Appendix D proves the neutral wavefunction handoff. Read the landscape in §6
+with the local energies and repeated sections in §8 for the visual sequence.
 Run `python -B scripts/check_h8_orbit_well_count.py -v` from the repository root
 for the exact count, source-tilt and oscillator-isolation checks.
 
@@ -33,13 +34,16 @@ for the exact count, source-tilt and oscillator-isolation checks.
   the cost of precision.
 - **Length.** Mark proofs that could move to a supplement (candidates: the
   classification in §4, the transport in §6, the certification in Appendix A).
-- **Figures.** Five, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
-  `python make_figures.py`). Check that each one shows what its caption claims, and no more:
+- **Figures.** Seven, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
+  `python make_figures.py`). Appendix E lists the provenance for every figure, and §8 has the handoff input table.
+  Check that each one shows what its caption claims, and no more:
   1. the six shapes (§5);
   2. the landscape and the gradient path (§6);
   3. the origin splitting, first order only (§7);
   4. the harmonic switch (§8);
-  5. the fences (§9).
+  5. the neutral handoff's local energies (§8);
+  6. its two well profiles and their changing weights (§8);
+  7. the fences (§9).
 
   One colour per shape throughout: competitor blue, Helike orange, partner green, charge-1 pair violet.
 

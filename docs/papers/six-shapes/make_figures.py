@@ -3,9 +3,10 @@ receipt; nothing is fitted. usage: python make_figures.py   (writes figures/*.pd
 
 Palette (the house colours of ../dgstyle.tex, validated for colour-vision deficiency): one colour per shape, fixed in
 every figure. competitor = chord blue, Helike = tangent orange, breathing partner = arc green, charge-1 pair = blend
-violet. Every curve is labelled directly in text ink, and line style is a second channel for print."""
+violet. Line style and direct labels are second channels for print."""
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -245,19 +246,95 @@ def fig_origin():
     save(fig, "fig4-origin")
 
 
-# ---------------------------------------------------------------- Figure 5: the fences
+# ---------------------------------------------------------------- The neutral handoff
+def fig_handoff():
+    # The two thin curves are local energies, not ordered finite-g eigenvalues.
+    eta = np.array([0.0, 1.5])
+    fig, ax = plt.subplots(figsize=(5.6, 2.55))
+    for x in (0.75, 1, 1.25):
+        ax.axvline(x, color=RULE, lw=0.85, ls=":" if x == 1 else "-")
+    ax.plot(eta, np.zeros_like(eta), color=INK, lw=1.5)
+    ax.plot(eta, 1 - eta, color=COMP, lw=1.75, ls=(0, (5, 2)))
+    ax.text(0.10, 0.88, r"winding-one, $e_{\rm w}$", color=INK, fontsize=8, va="bottom")
+    ax.text(0.10, 0.065, r"origin, $e_{\rm o}$", color=INK, fontsize=8)
+    ax.annotate("leading balance", xy=(1, 0), xytext=(1.43, 0.54),
+                fontsize=8, ha="right", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.65))
+    ax.set(xlim=(0, 1.5), ylim=(-0.55, 1.07), xlabel=r"source $\lambda/\lambda_*$",
+           ylabel=r"local energy $(e-\sigma)/\omega_C$")
+    ax.set_xticks([0, 0.75, 1, 1.25, 1.5], ["0", r"$3/4$", "1", r"$5/4$", r"$3/2$"])
+    ax.set_yticks([-0.5, 0, 0.5, 1])
+    save(fig, "fig-handoff-energies")
+
+    # Match the repeated sections in Figure 1 and the coordinates of Figure 2(c).
+    # The normalized 2-D local Gaussian has mass 1-exp(-r^2) inside its r-ellipse.
+    J = np.array([[OMEGA[0], -math.sqrt(2)], [-math.sqrt(2), 0]])
+    precision = (np.diag(OMEGA[:2]), (J @ J + 2 * np.eye(2)) / math.sqrt(11))
+    points = ((0, 0), (U, math.sqrt(2)))
+    angles = np.linspace(0, 2 * np.pi, 240)
+    circle = np.stack([np.cos(angles), np.sin(angles)])
+    profiles = []
+    for centre, matrix in zip(points, precision):
+        values, vectors = np.linalg.eigh(matrix)
+        ellipse = 0.13 * (vectors @ (circle / np.sqrt(values[:, None])))
+        profiles.append([np.asarray(centre)[:, None] + math.sqrt(-math.log1p(-mass)) * ellipse
+                         for mass in (0.95, 0.80, 0.50)])
+    fields = (
+        ("Before", r"$\lambda=3\lambda_*/4$", (0, 1), (r"$W_0\to0$", r"$W_1\to1$")),
+        ("At half weight", r"$s=s_{1/2}(g)$", (0.5, 0.5), (r"$W_0=1/2$", r"$W_1=1/2+O(g)$")),
+        ("After", r"$\lambda=5\lambda_*/4$", (1, 0), (r"$W_0\to1$", r"$W_1\to0$")),
+    )
+    fig, axes = plt.subplots(2, 3, figsize=(6.35, 5.1))
+    for col, (name, source, weights, values) in enumerate(fields):
+        for row, (weight, value) in enumerate(zip(weights, values)):
+            ax = axes[row, col]
+            ax.plot([0, U], [0, math.sqrt(2)], ls=":", lw=0.9, color=MUTED, zorder=1)
+            for centre, rings, w in zip(points, profiles, (1 - weight, weight)):
+                for j, (x, y) in enumerate(rings):
+                    ax.plot(x, y, color=RULE, lw=0.65, zorder=2)
+                    if w > 0:
+                        ax.fill(x, y, color=COMP, lw=0, alpha=w * (0.10 + 0.04 * j), zorder=2)
+                        ax.plot(x, y, color=COMP, lw=0.7 + 0.65 * w, alpha=0.32 + 0.68 * w, zorder=3)
+                ax.plot(*centre, "o", color=INK if w else MUTED, ms=2.6, zorder=4)
+            ax.set(xlim=(-0.28, 0.91), ylim=(-0.31, 1.78), xticks=(0, U), yticks=(0, math.sqrt(2)))
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_xticklabels(["0", r"$1/\sqrt{3}$"] if row == 1 else [])
+            ax.set_yticklabels(["0", r"$\sqrt{2}$"] if col == 0 else [])
+            ax.tick_params(length=2.6, labelsize=7)
+            if col == 0:
+                ax.set_ylabel(r"$\sqrt{2}\,y$", labelpad=4)
+            if row == 1:
+                ax.set_xlabel(r"$x$", labelpad=1)
+            if row == 0:
+                ax.set_title(f"{name}\n{source}", fontsize=9.5, pad=6)
+            ax.text(0.94, 0.46, value, transform=ax.transAxes, ha="right", fontsize=8,
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.6))
+    fig.text(0.055, 0.71, "ground state", rotation=90, va="center", ha="center", fontsize=9)
+    fig.text(0.055, 0.258, "first excited", rotation=90, va="center", ha="center", fontsize=9)
+    fig.subplots_adjust(left=0.18, right=0.99, bottom=0.10, top=0.90, wspace=0.18, hspace=0.16)
+    save(fig, "fig-neutral-handoff")
+
+
+# ---------------------------------------------------------------- The fences
 def fig_fences():
-    rec = json.loads((ROOT / "research/h8-step3-certified-20261128/receipt.json").read_text())  # noqa: F841 (provenance)
+    rec = json.loads((ROOT / "research/h8-step3-certified-20261128/receipt.json").read_text())
+    rows = rec["couplings"]
+    registered = list(map(Fraction, ("0.002", "0.004", "0.03", "0.05", "0.07")))
+    if not rec["all_certified"] or [Fraction(str(row["g2"])) for row in rows] != registered:
+        raise ValueError("The fence chart requires the five registered certificate rows")
+    estimates = [row["mu2_certified_upper"] for row in rows]
+    if not all(row["K-mu*M_negative_definite"] for row in estimates):
+        raise ValueError("A fence ceiling is not certified")
     sigma = 3 * S / 2
     floor = lambda m: sigma + m ** 2 / (4 * T * sigma)
     thresh = 274 / (30 * math.sqrt(3))
-    ceiling = 5.12221                                    # largest certified upper end mu* over the five couplings (exact 512221/10^5, strict)
+    ceiling = float(max(Fraction(row["mu_star_exact"]) for row in estimates))
     m = np.arange(0, 10)
     fig, ax = plt.subplots(figsize=(5.4, 3.2))
     ax.axhline(thresh, color=MUTED, lw=0.9, ls="--")
     ax.text(0.1, thresh + 0.012, r"$274/(30\sqrt{3})=5.2731$, the floor at $|m|=7$", fontsize=7.5, color=MUTED, va="bottom")
     ax.axhline(ceiling, color=COMP, lw=1.7)
-    ax.text(0.1, ceiling - 0.015, "certified ceiling: $E_{1,0}<5.12221$\n(the second charge-0 eigenvalue)", fontsize=8, color=INK, va="top")
+    ax.text(0.1, ceiling - 0.015, f"certified ceiling: $E_{{1,0}}<{ceiling:.5f}$\n(the second charge-0 eigenvalue)",
+            fontsize=8, color=INK, va="top")
     mm = np.linspace(0, 9.4, 300)
     ax.plot(mm, floor(mm), color=INK, lw=1.0)
     open_m = m[(m >= 1) & (m <= 6)]; excl = m[m >= 7]
@@ -277,6 +354,6 @@ def fig_fences():
 
 
 if __name__ == "__main__":
-    fig_six_shapes(); fig_landscape(); fig_switch(); fig_origin(); fig_fences()
+    fig_six_shapes(); fig_landscape(); fig_switch(); fig_origin(); fig_handoff(); fig_fences()
     print("eigenvalues of Hess W at q_MC:", np.round(np.sort(ev), 5))
     print("written:", sorted(p.name for p in OUT.iterdir()))

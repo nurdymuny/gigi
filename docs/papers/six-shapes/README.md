@@ -68,6 +68,7 @@ Paths are relative to the repository root.
 | `sections/appB-notation.tex` | symbol table | — |
 | `sections/appC-orbit-count.tex` | proof of (S) at the two endpoints and exact signed-charge ledger | `scripts/check_h8_orbit_well_count.py` |
 | `sections/appD-neutral-handoff.tex` | isolated neutral pair, wavefunction weights, and the half-weight source | `scripts/check_h8_orbit_well_count.py` (source and oscillator checks only) |
+| `sections/appE-figure-sources.tex` | source ledger for all figures; §8 gives the handoff input table | `make_figures.py`, formulas, registration and certified receipt |
 | `refs.tex` | bibliography; every entry is cited | — |
 
 My point-by-point response to the 28 November report is `REVISION-2026-11-28.md`.

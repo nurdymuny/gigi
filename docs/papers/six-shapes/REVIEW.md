@@ -5,7 +5,7 @@
 cd docs/papers/six-shapes
 pdflatex paper.tex && pdflatex paper.tex      # TeX Live 2025; uses ../dgstyle.tex
 ```
-The draft is 58 pages and builds with no errors, undefined references or overfull lines.
+The draft is 60 pages and builds with no errors, undefined references or overfull lines.
 
 ## What to read, and in what order
 1. **Abstract and §1 (Introduction).** The list of main results (T1)–(T8) is the contract of the paper. Each item names
@@ -28,9 +28,17 @@ The draft is 58 pages and builds with no errors, undefined references or overful
 - **Scope.** Everything concerns the reduced model. Check that no sentence suggests a statement about the full theory.
 - **Style.** Is it as plain as possible without losing a detail? Mark anything that is dense without need, or plain at
   the cost of precision.
-- **Length.** 58 pages is long. Mark proofs that could move to an appendix or a supplement (candidates: the
+- **Length.** 60 pages is long. Mark proofs that could move to an appendix or a supplement (candidates: the
   classification in §4, the transport in §6, the certification in Appendix A).
-- **Figures.** None yet. Mark where a figure would carry the argument.
+- **Figures.** Five, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
+  `python make_figures.py`). Check that each one shows what its caption claims, and no more:
+  1. the six shapes (§5);
+  2. the landscape and the gradient path (§6);
+  3. the origin splitting, first order only (§7);
+  4. the harmonic switch (§8);
+  5. the fences (§9).
+
+  One colour per shape throughout: competitor blue, Helike orange, partner green, charge-1 pair violet.
 
 ## Source notes behind each section
 See `README.md` (section-by-section sources and scripts). The referee reports are `REFEREE-MATH.md` and

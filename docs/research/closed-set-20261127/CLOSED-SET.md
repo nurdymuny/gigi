@@ -195,7 +195,8 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
   *Attribution (same day, after a literature check):* the round case t = 1 is known — Ivanova–Lechtenfeld, Phys. Lett.
   B 670 (2008) 91 (left-invariant self-duality as Nahm-type equations with a linear term, BPST, action 8π²) and van
   Baal–van den Heuvel, Nucl. Phys. B 417 (1994) 215 (the homogeneous tunnelling path through the sphaleron on S³×ℝ).
-  New relative to what I found: the Berger case t ≠ 1 (unequal ω, a line that leaves the diagonal). The open sphaleron
+  New relative to what I found: the Berger case t ≠ 1 (unequal ω; the line stays in the diagonal plane diag(x, y, y)
+  but leaves the equal-component segment). The open sphaleron
   question is restricted to t ≠ 1. The paper now cites these.
 
 - **28 Nov, (M) on the whole source window [P] (reduced SU(2), t = 3).** For every s ∈ (1, 5/4) the minimum set of

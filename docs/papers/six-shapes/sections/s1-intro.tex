@@ -98,7 +98,9 @@ Symbols are collected in Appendix~\ref{app:notation}.
   Proposition~\ref{prop:path-straight}, Section~\ref{sec:path}; proved here, using the standard unstable-manifold theorem).
   In $p=gq$, a negative-gradient line of $W$ leaves $\qmc$ along the competitor inside the invariant plane
   $\mathrm{diag}(x,y,y)$ and reaches $0$; its
-  Agmon action is exactly $d=1/(2\sqrt t)$, the drop of $W$, so the Bogomolny bound is attained. The straight segment
+  Agmon action is exactly $d=1/(2\sqrt t)$, the drop of $W$, so the Bogomolny bound is attained. Lifted to the cylinder
+  $\R\times S^3_t$, the line is a self-dual Yang--Mills field with action $8\pi^2/g^2$ for every $t$, the BPST instanton
+  at $t=1$ (Proposition~\ref{prop:path-instanton}; the round case is known). The straight segment
   has action $\mathcal A_{\rm straight}$ with $\mathcal A_{\rm straight}^2-d^2=(1-1/t)^2/18$. Through every injective homomorphism $\su(2)\to\g$ the curve transports,
   with action $I/(2\sqrt t)$ to its endpoint orbit ($I$ the metric factor of the embedding), and no path in $\g^3$ to
   that orbit is shorter.
@@ -121,6 +123,9 @@ Symbols are collected in Appendix~\ref{app:notation}.
   minimum set (M) at $s=1.15$ (Proposition~\ref{prop:source-minimum}). For all sufficiently small $g>0$ the lowest
   excitation at $s=1$ has charge $0$ (H8 at small coupling), and there is some $s^*\in(1,1.15)$ with an exact
   inter-sector degeneracy $E_{1,0}(s^*)=E_{0,\pm2}(s^*)$ and reversed order of these two levels between the endpoints.
+  With (M) on the whole window (Corollary~\ref{cor:source-minimum-window}) and (S) uniform in $s$
+  (Propositions~\ref{prop:orbit-count-uniform} and~\ref{prop:two-well-uniform}), this $s^*$ is unique,
+  $s^*=s_0^*+O(g)$, and the order reverses transversally (Theorem~\ref{thm:switch-unique}).
   Separately, on the scale $s=1+\lambda g^2$, the two lowest neutral states exchange their well weights near
   $\lambda=\tfrac65\wC$ and do not meet at nonzero $g$ (Theorem~\ref{thm:neutral-handoff}).
   Theorem~\ref{thm:neutral-tunnelling} gives the logarithmic gap rate $1/(2\sqrt3)$ and the
@@ -153,9 +158,8 @@ are two wells; at the physical vacuum the charge-$0$ and charge-$\pm2$ levels ti
 needs the complete $O(g^2)$ dressing, whose fast-mode kinetic part (H2b in my register) is not computed. So nothing here
 orders the physical carriers. H8 at the registered couplings is not proved: (T8) removes the charges $|m|\ge7$ there,
 and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open. The
-small-coupling theorem (T6) gives an exact inter-sector degeneracy and an order reversal between the endpoints, not
-transversality or a sign change at the degeneracy; it gives neither a numerical coupling threshold nor uniqueness of
-the switch. The switch values that my numerical work records at the registered couplings are registered perturbative
+small-coupling theorems (T6) give a unique, transversal switch near $s_0^*$, but no numerical coupling
+threshold. The switch values that my numerical work records at the registered couplings are registered perturbative
 predictions, not results of this paper. Nothing here is a claim about the mass gap.
 Section~\ref{sec:setup} fixes the operator and its symmetries, Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
 (T1)--(T8) in order, and Section~\ref{sec:open} lists what

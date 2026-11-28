@@ -1,0 +1,417 @@
+% Appendix F: the constant in the reduced neutral tunnelling law.
+\clearpage
+\section{The neutral tunnelling prefactor}\label{app:neutral-prefactor}
+
+I prove Corollary~\ref{cor:neutral-prefactor} in the Cartesian measure
+$dp$ of Appendix~\ref{app:neutral-handoff}. Set $h=g^2$ and write
+$hA_{h,\lambda}=-h^2\Delta/2+V_h$ with
+$V_h=V+h\lambda U+h^2\lambda^2 Z$ and $V=V_1^1$.
+I use the submanifold-well construction of the local action phase
+\cite{helffersjostrand1987}, and the weighted comparison and flux
+method of \cite[Secs.~4, 6]{kleinrosenberger2021}. The latter reference
+treats point wells; below I give the estimates for the point and orbit
+in this problem. All operators, projections and energies named $A$
+or $E$ below are in the original energy units, not those of $hA$.
+
+\subsection{Five positive directions at the cut}
+
+Let $\gamma(\tau)$ be the gradient line of Proposition~\ref{prop:path-line},
+oriented from the orbit $\mathcal O=\pmc SO(3)$ to the origin, so
+$\dot\gamma=-\nabla W_1$. Set $\tau=0$ where $W_1=d/2$, and put
+ $\mathcal N=\gamma(0)SO(3)$. Let $D_{\rm o}$ and $D_{\rm w}$
+be the Agmon distances from the origin and orbit for $V$.
+Equality in the action bound requires a negative gradient trajectory in
+this orientation. The orbit has one unstable normal direction for
+$-\nabla W_1$ (Proposition~\ref{prop:saddle}). By the unstable-manifold
+theorem over the critical orbit, its two outgoing branches from any orbit
+point are colour translates of the two planar branches at $\pmc$.
+The other branch starts in $x>u$, $y>1$ ($u=1/\sqrt3$); in
+\eqref{eq:path-flow}, the vector field points inwards on both faces of
+this region. That branch cannot reach the origin. Thus the only minimum
+connections, up to motion at zero cost on the well and translation in
+flow time, are the colour translates of $\gamma$.
+The interior matrices are invertible, so right multiplication by colour
+has a three-dimensional orbit there with trivial stabilizer.
+
+The origin action phase is $\phi_{\rm o}=W_1$ on the open basin of
+the origin: the gradient path attains the action lower bound for every
+point of the basin. Near $\mathcal O$ the outgoing phase $\phi_{\rm w}$
+is smooth and has normal Hessian $|J_{\rm w}|$, where
+$J_{\rm w}=\nabla^2 W_1|_{\mathcal O}$;
+this is the local submanifold-well phase in \cite{helffersjostrand1987}.
+It extends as a smooth phase up to and past $\mathcal N$ as follows.
+For the Hamiltonian $|\xi|^2/2-V$, use shifted momentum
+$\zeta=\xi+\nabla W_1(p)$. Its equations become
+\[
+ \dot p=-\nabla W_1+\zeta,\qquad \dot\zeta=J(p)\zeta,\qquad
+ J(p)=\nabla^2W_1(p).
+\]
+On the connecting family $\zeta=0$. For tangent variations $(X,Y)$
+the linearized equations and an exact identity are
+\begin{equation}\label{eq:prefactor-positive}
+ \dot X=-JX+Y,\qquad \dot Y=JY,\qquad
+ \frac{d}{d\tau}\langle X,Y\rangle=|Y|^2.
+\end{equation}
+The initial shifted graph is the gradient of
+$F=\phi_{\rm w}+W_1-d$. At the orbit its Hessian
+$S=J_{\rm w}+|J_{\rm w}|$ has rank five and is positive on its range.
+The same holds at a nearby starting point on the incoming
+segment: $F\ge0$ by the action bound, $F=0$ on the connecting
+family, and five positive eigenvalues persist by continuity.
+If at a later point a projected variation has $X=0$,
+\eqref{eq:prefactor-positive} forces $Y=0$ throughout and hence the
+original variation was zero. The graph projection therefore remains
+invertible along the segment. The same identity shows that the kernel
+of the transported $S$ consists exactly of variations starting in its
+original kernel. These are the downhill and three colour directions.
+At the cut $W_1=d/2$ the downhill direction is normal and the five
+remaining directions transverse to $\mathcal N$ have a positive
+Hessian $S_\perp$ of the combined action.
+
+For clarity, these local phases agree with the action distances on
+a neighborhood of the connecting family. The orbit phase calibrates
+nearby paths by following its characteristics back into the local
+well tube. At a point on the exact path any competing shortest path
+must attain the superpotential bound, hence follow the same segment
+by uniqueness of the gradient flow. A path leaving the phase
+neighborhood before reaching such a point costs strictly more.
+Indeed the Agmon length space obtained by collapsing the zero-distance
+orbit is proper (the potential confines at infinity); a minimizing
+route through any proposed exit point exists by compactness of
+bounded-length paths. Equality would put that exit point on the
+calibrated segment. On a compact exit boundary disjoint from the
+segment, continuity makes the excess uniform. Shrinking the target
+neighborhood gives the same strict excess for nearby targets, so
+minimizers stay where the phase calibrates them. This also supplies
+the strict detour estimate for the comparison cutoffs below.
+
+\subsection{Comparison to the true single-well tails}
+
+Choose bounded, smooth, invariant Dirichlet domains $\Omega_i$
+($i={\rm o},{\rm w}$) containing their own well and a neighborhood of
+$\mathcal N$, but not the other well. They can be chosen between
+sublevels of $D_i$ with radii strictly between $d/2$ and $d$:
+smooth an approximation of the distance on a compact set, average
+over the symmetries, and take a regular level. Denote their normalized
+positive ground states by $v_i$ and their $A$-energies by $E_i$.
+In the colour-singlet neutral sector the gap above each ground is
+bounded below, uniformly for $\lambda$ near $\lambda_*$ and small $h$.
+The normal-chart oscillator and exterior localization estimates of
+Appendices~\ref{app:orbit-count} and \ref{app:neutral-handoff} apply
+with only one well: at the orbit the singlet is constant along colour,
+and the remaining six normal oscillators have a positive gap.
+In the rest of this appendix all local expansions are uniform for
+$\lambda$ in a fixed compact neighborhood of $\lambda_*$.
+
+On the region where $\phi_i=D_i$ is smooth, use amplitudes in the
+form $h^{-k_i/4}e^{-\phi_i/h}(b_i+h b_{i,1}+\cdots)$ with normal
+dimensions $k_{\rm o}=9$, $k_{\rm w}=6$. The eikonal equation is
+$|\nabla\phi_i|^2/2=V$. The leading transport equation in the units
+of $A$ is
+\begin{equation}\label{eq:prefactor-transport}
+ \nabla\phi_i\cdot\nabla b_i+
+ \left(\tfrac12\Delta\phi_i+\lambda U-e_i^{(0)}\right)b_i=0,
+ \qquad
+ e_i^{(0)}=\tfrac12\Delta\phi_i|_{\mathrm{well}}+\lambda U|_{\mathrm{well}} .
+\end{equation}
+The coefficient in parentheses vanishes at the well. The backward
+characteristics of $\nabla\phi_i$ contract normally there, so the
+solution from the positive Gaussian normalization is a convergent
+transport integral. At higher orders, divide the unknown amplitude
+by $b_i$. The resulting equation is a derivative along the same
+characteristics with a known smooth right-hand side plus the next
+energy correction. Its restriction to the well is constant by
+colour invariance; select that energy correction to make the
+restriction zero, then integrate from the well. Normal contraction
+makes the resulting functions smooth, and the integration constants
+are set by normalization via the Gaussian expansion of the norm.
+This constructs arbitrary finite-order expansions without an
+additional tangential eigenfunction on the orbit. Multiply by a
+cutoff supported where the phase is smooth and equal to one near
+the well, near the target cut, and on the intervening characteristics.
+The resulting normalized quasimode has residual $O(h^N)$ for
+arbitrarily large $N$ by taking enough terms; the cutoff residual
+away from the well is exponentially small in ordinary norm.
+The single-well gap gives the same arbitrary-order ordinary-norm
+approximation to $v_i$ and to $hE_i$, with fixed polynomial losses.
+
+An ordinary-norm estimate alone does not compare tails at the cut.
+Here is the weighted estimate that retains their leading amplitude.
+In $\Omega_i$, $V\ge cD_i$ since both vanish quadratically in the normal
+directions at its only well, and are positive off it. For a large
+constant $B$, use
+\[
+ \Phi_h(D_i)=D_i-Bh\log(1+D_i/(Bh)).
+\]
+The bound $|\nabla D_i|^2/2\le V$ implies
+$V-|\nabla\Phi_h|^2/2\ge cBh/2$ for $D_i\ge Bh$. Thus for $B$
+large, $V_h-hE_i-|\nabla\Phi_h|^2/2\ge c_0 h$ there, and its
+negative part in the core $D_i<Bh$ is $O(h)$. The weighted energy
+identity for $hA-hE_i$ consequently bounds $e^{D_i/h}v_i$ and its
+scaled gradient by a power of $h^{-1}$: use that the weight in the
+core is bounded and $e^{(D_i-\Phi_h)/h}$ is only polynomial.
+
+For the error $w$ between $v_i$ and its normalized transport
+approximation, take an interior cutoff $\chi$ supported in the
+smooth phase region and equal to one on the characteristics from
+the well to a fixed compact neighborhood $K$ of the cut orbit,
+including a neighborhood of the well. Use a transport approximation
+whose cutoff is one on $\operatorname{supp}\chi$. Put
+$Y_\chi=\operatorname{supp}\nabla\chi$ and let $\rho$ denote
+the Agmon distance between two points. The strict detour estimate
+gives $D_i(y)+\rho(x,y)-D_i(x)\ge c_1>0$ for
+$x\in K$, $y\in Y_\chi$. Choose a small $\delta>0$ and define
+\[
+ \Psi_h(x)=\inf_{y\in Y_\chi}
+       \{\Phi_h(D_i(y))+(1-\delta)\rho(x,y)\},\qquad
+ \Lambda_h=\min\{\Phi_h(D_i)+Lh\log(1/h),\Psi_h\}.
+\]
+On $K$ the first entry wins for each fixed $L$ and small $h$;
+on $Y_\chi$ one has $\Lambda_h\le\Phi_h(D_i)$.
+On the second branch
+$|\nabla\Psi_h|^2/2\le(1-\delta)^2V$, so the same exterior
+positive $c_0h$ estimate holds outside $D_i<Bh$ after increasing
+$B$. These inequalities hold almost everywhere and suffice in
+the weighted form identity.
+
+Apply that identity to $f=\chi w$. The right-hand side consists
+of the interior residual and the commutator supported on $Y_\chi$.
+The interior residual after weighting is arbitrarily high order
+by taking enough terms (the raised weight loses only $h^{-L}$).
+The commutator after weighting is bounded by a fixed power of
+$h^{-1}$ independent of $L$, by the preceding tail estimate.
+The core contribution is also arbitrarily high order: there the
+weight is at most a constant times $h^{-L}$ and the ordinary-norm
+error already has arbitrary order. More explicitly, writing
+$P_h=hA$ and $F_h=e^{\Lambda_h/h}f$, the identity and
+Cauchy--Schwarz bound
+\[
+ \|F_h\|+h^{1/2}\|\nabla F_h\|
+ \le C\bigl(h^{-1}\|e^{\Lambda_h/h}(P_h-hE_i)f\|
+       +\|\mathbf1_{\{D_i<Bh\}}F_h\|\bigr).
+\]
+Removing the added weight on $K$ gains $h^L$, with a fixed
+polynomial loss from $\Phi_h-D_i$. Choosing $L$ and then the
+transport order gives $\|e^{\phi_i/h}w\|_{L^2(K)}=O(h^M)$ for
+any prescribed $M$. Interior elliptic estimates in balls
+of radius $h$ turn this into the same arbitrary-order bound
+in the sup norm for the weighted error and its scaled first
+derivatives on a slightly smaller neighborhood: the exponential
+weight varies by a bounded factor on these balls and rescaling
+loses only fixed powers of $h$. In particular the true states
+satisfy, uniformly on the cut near $\mathcal N$,
+\begin{align}
+ v_i &= h^{-k_i/4}e^{-\phi_i/h}(b_i+O(h)),\nonumber\\
+ h\partial_n v_i &= h^{-k_i/4}e^{-\phi_i/h}
+       (-b_i\partial_n\phi_i+O(h)).\label{eq:prefactor-matched-tails}
+\end{align}
+This is the logarithmic-weight comparison of
+\cite[Thm.~6.5]{kleinrosenberger2021} applied with the explicit
+normal-well estimate and detour check above.
+
+\subsection{The projected matrix and the flux}
+
+Write $T_h=h^{-5/4}e^{-d/h}$ for the scale in the energy units of $A$.
+Choose smooth invariant cutoffs $\chi_i$ supported in $\Omega_i$,
+equal to one on $D_i\le a$ for some $a>d/2$, with gradients supported
+at $D_i\ge a$. Extend $f_i=\chi_i v_i$ by zero. In the estimates below
+the integer $m$ is allowed to increase between uses. The previous
+weighted bounds give
+\[
+ r_i=(A-E_i)f_i=[A,\chi_i]v_i=O_{L^2}(h^{-m}e^{-a/h}),\qquad
+ \langle f_{\rm o},f_{\rm w}\rangle=O(h^{-m}e^{-d/h}).
+\]
+The overlap estimate uses $D_{\rm o}+D_{\rm w}\ge d$.
+The same bound applies to $\langle f_i,r_j\rangle$ for $i\ne j$.
+On the diagonal, the norm loss and $\langle f_i,r_i\rangle=
+(h/2)\int v_i^2|\nabla\chi_i|^2\,dp$ are
+$O(h^{-m}e^{-2a/h})=o(T_h)$.
+
+Let $P$ be the exact projection onto the two neutral levels.
+The exterior spectral gap gives
+$\|(1-P)f_i\|\le C\|r_i\|$. Since $A$ commutes with $P$,
+removing $(1-P)f_i$ changes the Gram and energy matrices by terms
+quadratic in the residual bounds. For the energy matrix use
+$A(1-P)f_j=E_j(1-P)f_j+(1-P)r_j$.
+In particular both changes are $o(T_h)$ because $2a>d$.
+If $S_f=(\langle f_i,f_j\rangle)_{ij}$, orthonormalize the projected
+basis by the inverse square root of its Gram matrix. To first order
+this multiplies on either side by $I-(S_f-I)/2$.
+All products of two Gram or interaction errors are $o(T_h)$.
+The resulting Hermitian matrix has diagonal $E_i+o(T_h)$
+and off-diagonal entry
+\begin{equation}\label{eq:prefactor-projected}
+ b_h=\langle f_{\rm o},r_{\rm w}\rangle+
+ \tfrac12(E_{\rm w}-E_{\rm o})\langle f_{\rm o},f_{\rm w}\rangle
+ +o(T_h).
+\end{equation}
+This keeps the overlap correction before imposing tuning.
+
+Now use the exact half-weight source $s_{1/2}(g)$ of
+Theorem~\ref{thm:neutral-tunnelling}. In the projected localized
+basis the winding-one indicator has matrix $\operatorname{diag}(0,1)+o(1)$,
+by localization at the two wells. Hence the squared ground
+coefficients here are $1/2+o(1)$. For a two-by-two Hermitian matrix
+with diagonal difference $D_h$ and off-diagonal $b_h$, the relative
+diagonal difference $|D_h|/G_{1/2}$ is the difference in squared
+ground coefficients in absolute value, and
+$G_{1/2}^2=D_h^2+4|b_h|^2$. Thus $D_h=o(G_{1/2})$ and
+$G_{1/2}=(2+o(1))|b_h|$. Initially \eqref{eq:prefactor-projected}
+and the weighted bounds give $|b_h|=O(h^{-m}e^{-d/h})$
+since both $E_i$ are bounded. This also bounds $|E_{\rm w}-E_{\rm o}|$,
+so the overlap correction is $o(T_h)$ at the tuned source.
+
+Choose a compact smooth dividing surface $\Sigma$ around the
+origin which equals $D_{\rm o}=W_1=d/2$ near $\mathcal N$.
+On the rest of the surface it can be obtained by smoothing the Agmon
+level within a sufficiently small collar; choose its origin side
+contained in $D_{\rm o}<a$. This is possible by the properness
+of $D_{\rm o}$ and the regularity near $\mathcal N$.
+Outside the origin side the product on the support of $r_{\rm w}$
+has $D_{\rm o}+D_{\rm w}>d+c_2$ for some $c_2>0$,
+since $D_{\rm w}\ge a$ and the collar is thin.
+Inside the origin side $f_{\rm o}=v_{\rm o}$. Green's identity there
+turns $\langle f_{\rm o},r_{\rm w}\rangle$ into the boundary
+Wronskian of $v_{\rm o}$ and $f_{\rm w}$, up to a sign and the
+volume term $(E_{\rm o}-E_{\rm w})\int v_{\rm o} f_{\rm w}\,dp$.
+This volume term is $o(T_h)$ by the detuning and overlap estimates.
+On $\Sigma$ off a small neighborhood of $\mathcal N$ the action sum
+is strictly larger than $d$, by the classification of minimum
+connections and compactness. The weighted bounds and interior
+derivative estimates give exponentially smaller flux there.
+Near $\mathcal N$ the two cutoffs equal one, so the leading
+off-diagonal magnitude is given by
+$(h/2)\int_\Sigma(v_{\rm o}\partial_n v_{\rm w}
+                  -v_{\rm w}\partial_n v_{\rm o})\,d\Sigma$
+localized to that neighborhood, where $n$ points outwards from the
+origin. In particular the sign on the reference family is positive.
+
+At $\mathcal N$ one has
+$\partial_n\phi_{\rm o}=-\partial_n\phi_{\rm w}=|\nabla W_1|$.
+Insert \eqref{eq:prefactor-matched-tails} and use the Gaussian
+Laplace expansion in the five directions normal to $\mathcal N$ in
+$\Sigma$. The three colour directions contribute surface measure.
+The leading power is $h^{-9/4-6/4+5/2}=h^{-5/4}$, since the factor
+$h$ in the Wronskian cancels the derivative's $1/h$.
+The tuned $\lambda(h)$ tends to $\lambda_*$, so the uniformly
+matched transport amplitudes can be evaluated at $\lambda_*$.
+Twice the leading off-diagonal magnitude gives $G_{1/2}\sim C_*T_h$,
+with the exact normalization
+\begin{equation}\label{eq:prefactor-flux}
+ C_* = 2(2\pi)^{5/2}\int_{\mathcal N}
+       \frac{|\nabla W_1|\,b_{\rm o}b_{\rm w}}
+            {\sqrt{\det S_\perp}}\,d\operatorname{vol}_{\mathcal N}.
+\end{equation}
+The integrand is strictly positive. The factor two converts the
+off-diagonal magnitude into the gap; it is not an extra path.
+The profile and width law \eqref{eq:tunnel-width} now give
+\eqref{eq:prefactor-gap}. This proves the asymptotics in the
+stated interval without tuning to the fixed leading value
+$\lambda=\lambda_*$ at nonzero $h$.
+
+\subsection{One-path evaluation of the coefficient}
+
+I reduce the flux integral to a quadrature along the given
+gradient trajectory, with no spectral computation. Write
+$p(\tau)=\gamma(\tau)=\operatorname{diag}(x,y,y)$.
+In the following formulas $b_i$ denotes the leading amplitude
+transported at $\lambda_*$ and $S=\nabla^2(\phi_{\rm w}+\phi_{\rm o})$
+along the path. Differentiating the graph in
+\eqref{eq:prefactor-positive} gives $\dot S=JS+SJ-S^2$. Also
+$\Delta W_1=2\sigma$ and \eqref{eq:prefactor-transport} gives
+\[
+ \frac{\dot b_{\rm o}}{b_{\rm o}}=\lambda_*U,\qquad
+ \frac{\dot b_{\rm w}}{b_{\rm w}}
+   =2\sigma-\lambda_*U-\tfrac12\operatorname{tr} S.
+\]
+The directions in $\ker S$ are the path direction and the tangent
+space to the colour orbit. They move by $\dot X=-JX$.
+Consequently the logarithmic derivative of
+$|\dot\gamma|\operatorname{vol}(\gamma SO(3))$ is
+$-\operatorname{tr}_{\ker S}J$. The logarithmic derivative of the
+product $\det' S$ of its positive eigenvalues is
+$2\operatorname{tr}_{(\ker S)^\perp}J-\operatorname{tr}S$,
+by the Riccati equation in an orthonormal moving frame.
+Together with $\operatorname{tr}J=2\sigma$, these show that
+\[
+ \frac{|\dot\gamma|\,\operatorname{vol}(\gamma SO(3))
+          b_{\rm o} b_{\rm w}}{\sqrt{\det' S}}
+\quad\text{is constant along the exact path.}
+\]
+Thus the midpoint formula can be evaluated at the winding-one
+end. The Gaussian amplitudes there and at the origin are normalized
+in the original measure:
+\[
+ b_{\rm w}(\mathcal O)=
+ \frac{(\det'|J_{\rm w}|)^{1/4}}
+      {\pi^{3/2}\sqrt{\operatorname{vol}(\mathcal O)}},
+ \qquad b_{\rm o}(0_{\text{field}})=\frac{u^{3/4}}{\pi^{9/4}} .
+\]
+Here $\det'|J_{\rm w}|=128/9$ by the six normal frequencies,
+and $\det' S\to2^5\det'|J_{\rm w}|/\wC$ as the trajectory
+approaches $\mathcal O$. The colour metric in the usual rotation
+generators is diagonal with entries $x^2+y^2,x^2+y^2,2y^2$.
+Hence $\operatorname{vol}(\mathcal O)=8\pi^2\sqrt2(1+u^2)$,
+using rotation volume $8\pi^2$ in the unit generator metric.
+These identities give
+\begin{equation}\label{eq:prefactor-endpoint}
+ C_*=\frac{2\pi\sqrt{\wC\,\operatorname{vol}(\mathcal O)}}
+             {(\det'|J_{\rm w}|)^{1/4}}\,L_*,
+ \qquad L_*=\lim_{\tau\to-\infty}|\dot\gamma(\tau)|b_{\rm o}(\gamma(\tau)).
+\end{equation}
+The loss of speed at the orbit cancels the increase in origin
+amplitude. This cancellation is useful for quadrature.
+
+Specifically put $r=1-y$, $z=(u-x)/r$, so
+$\dot r=r z(1-r)$ and $\dot z=2-r-z/u-z^2(1-r)$.
+With $\Omega=\wC$,
+\begin{align}
+ L_*&=\Omega\sqrt{\Omega^2+2}\,\frac{u^{3/4}}{\pi^{9/4}}\,
+       \exp\!\left[-\int_{-\infty}^{\infty}R(\tau)\,d\tau\right],
+       \label{eq:prefactor-integral}\\
+ R&=\lambda_*\bigl((u-rz)^2/2-(1-r)^2\bigr)+z(1-r).\nonumber
+\end{align}
+Indeed $R=\lambda_*U+\dot r/r$, $r\to1$ at the origin, and
+$|\dot\gamma|/r\to\Omega\sqrt{\Omega^2+2}$ at the orbit.
+The constant term of $R$ at $r=0$ is zero because
+$\lambda_*U(\mathcal O)=-\Omega$ and $z\to\Omega$.
+Thus both ends of the integral converge.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Initial $r$ & $\int R\,d\tau$ & $C_*$ from \eqref{eq:prefactor-endpoint}\\
+\midrule
+$10^{-4}$ & $0.8314311948$ & $0.9905565966$\\
+$10^{-5}$ & $0.8314311954$ & $0.9905565960$\\
+$10^{-6}$ & $0.8314311954$ & $0.9905565960$\\
+$10^{-7}$ & $0.8314311954$ & $0.9905565960$\\
+\bottomrule
+\end{tabular}
+\caption{Floating-point replay of the one-path quadrature for
+$C_*$. The starting offsets are successive approximations to
+the same path, not a parameter or spectral grid. Digits beyond
+the rounded $0.99056$ are replay diagnostics, not certified bounds.}
+\label{tab:prefactor-quadrature}
+\end{table}
+
+The replay \path{scripts/check_six_shapes_prefactor.py} starts at
+$r=\epsilon$, $z=\Omega-\beta_2\epsilon-\beta_3\epsilon^2$, where
+\[
+ \beta_2=\frac{1-\Omega^2}{3\Omega+1/u},\qquad
+ \beta_3=\frac{3\Omega\beta_2+2\beta_2^2}{4\Omega+1/u}.
+\]
+These are the quadratic and cubic coefficients of
+$x=u-\Omega r+\beta_2r^2+\beta_3r^3+\cdots$ from the exact
+gradient equations. The missing initial integral is included
+to first order:
+$[-\beta_2+\lambda_*(2-u\Omega)-\Omega]\epsilon/\Omega$.
+The adaptive DOP853 integration advances for $68$ units of
+$\tau$ with relative tolerance $4\cdot10^{-14}$ and absolute
+tolerance $2\cdot10^{-16}$ in each of $(r,z,\int R)$.
+It checks proximity to $(r,z)=(1,u)$ and the stability across
+offsets. A separate, unrenormalized integration of $(x,y,\int U)$
+checks the coefficient through \eqref{eq:prefactor-endpoint}.
+These are numerical evaluations of an exact positive coefficient;
+they do not replace any estimate in the proof.

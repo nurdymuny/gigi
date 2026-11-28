@@ -25,7 +25,14 @@ The neutral handoff (§8, Appendix D) is separate from the inter-sector switch i
 (T6). On the scale `s = 1 + λg²`, the two lowest neutral states exchange their
 probabilities of occupying the winding-one tube near `λ = 6ω_C/5`. An exact
 half-weight point has `s = 1 + (6ω_C/5)g² + O(g³)`. This is proved for reduced
-SU(2) at t = 3 and sufficiently small g; it gives no tunnelling width or
+SU(2) at t = 3 and sufficiently small g. The exact connecting path gives
+the logarithmic rate `-g² log(min G) → 1/(2√3)` for the minimum neutral gap
+on that moving source interval. The source width between 25% and 75% winding-one
+weight is asymptotic to `12g²/(5√3)` times the minimum gap. The half-weight
+source is unique there. Appendix F gives the leading gap
+`C* g^(-5/2) exp[-1/(2√3 g²)]` with an exact positive flux formula for
+`C*`. Its one-path quadrature gives `C* ≈ 0.99056`; the decimal is
+not interval-certified, and the theorem does not give a numerical
 finite-coupling threshold.
 
 Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
@@ -67,8 +74,9 @@ Paths are relative to the repository root.
 | `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md` (audit); all pinned at revision `5e47b7d` |
 | `sections/appB-notation.tex` | symbol table | — |
 | `sections/appC-orbit-count.tex` | proof of (S) at the two endpoints and exact signed-charge ledger | `scripts/check_h8_orbit_well_count.py` |
-| `sections/appD-neutral-handoff.tex` | isolated neutral pair, wavefunction weights, and the half-weight source | `scripts/check_h8_orbit_well_count.py` (source and oscillator checks only) |
+| `sections/appD-neutral-handoff.tex` | isolated neutral pair, well weights, gap profile, width law, and matching logarithmic bounds from a connecting tube | `scripts/check_h8_orbit_well_count.py` (exact source, oscillator, and proof-algebra checks; no spectral calculation) |
 | `sections/appE-figure-sources.tex` | source ledger for all figures; §8 gives the handoff input table | `make_figures.py`, formulas, registration and certified receipt |
+| `sections/appF-neutral-prefactor.tex` | five transverse directions, matched single-well tails, projected flux and leading prefactor | `python scripts/check_six_shapes_prefactor.py` replays the quadrature table (SciPy, no spectral grid) |
 | `refs.tex` | bibliography; every entry is cited | — |
 
 My point-by-point response to the 28 November report is `REVISION-2026-11-28.md`.

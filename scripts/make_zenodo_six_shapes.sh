@@ -8,7 +8,7 @@
 #
 # Produces OUT_DIR/zenodo-upload: six-shapes.pdf, six-shapes-latex.zip, six-shapes-code-and-data.zip, MANIFEST.txt; and,
 # not uploaded, description.html, metadata.json, UPLOAD.md. Then it unzips both archives into empty folders: the LaTeX
-# must compile, the exact (M) check and the origin Fock check must pass, and the figures must regenerate.
+# must compile, the exact (M) check, origin Fock check, and prefactor replay must pass, and the figures must regenerate.
 set -euo pipefail
 OUT=$(mkdir -p "$1" && cd "$1" && pwd); LN=${2:-LOWEST_NOTE_DOI}; PY=${3:-python3}
 REPO=$(cd "$(dirname "$0")/.." && pwd); cd "$REPO"
@@ -36,6 +36,7 @@ EOF
 C=$STAGE/code/six-shapes-code-and-data; mkdir -p $C
 FILES=(LICENSE docs/papers/six-shapes/make_figures.py)
 for f in $(git ls-files 'scripts/check_h7_*.py' 'scripts/check_h8_*.py' scripts/h8_step3_certify.py scripts/check_six_shapes_minimum.py \
+             scripts/check_six_shapes_prefactor.py \
              'docs/research/h7-*-2026-11-27.md' 'docs/research/h8-*-2026-11-27.md' \
              docs/research/closed-set-20261127/CLOSED-SET.md docs/research/closed-set-20261127/H8-s1-carrier.md \
              'docs/research/borrowed-routes-20261128/H7-*' 'docs/research/borrowed-routes-20261128/H8-step3-*' \
@@ -64,6 +65,7 @@ echo "latex archive compiles"
 CC=$V/code/six-shapes-code-and-data
 (cd $CC && $PY scripts/check_six_shapes_minimum.py $V/m.json >/dev/null) && echo "(M) check passes"
 (cd $CC && $PY scripts/check_h8_origin_fock.py $V/fock.json >/dev/null) && echo "origin Fock check passes"
+(cd $CC && $PY scripts/check_six_shapes_prefactor.py) || { echo "prefactor quadrature did not replay"; exit 1; }
 (cd $CC && MPLBACKEND=Agg $PY docs/papers/six-shapes/make_figures.py >/dev/null 2>&1 && ls docs/papers/six-shapes/figures/fig5-fences.pdf >/dev/null) \
   && echo "figures regenerate"
 if [ "${CERT:-0}" = "1" ]; then

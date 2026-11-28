@@ -1,5 +1,5 @@
 % Appendix D: the neutral exchange on the moving source scale.
-\section{Proof of the neutral well handoff}\label{app:neutral-handoff}
+\section{Proof of the neutral well handoff and tunnelling law}\label{app:neutral-handoff}
 
 I work in the scaled Cartesian coordinate $p=gq$, put $h=g^2$, and take $s=1+\lambda h$.
 All estimates below are uniform for $0\le\lambda\le3\lambda_*/2$, where
@@ -155,4 +155,217 @@ $s_{1/2}=1+\lambda_*g^2+O(g^3)$. The sum of both weights is the trace
 of $B^*M_{\rm w}B$, equal to $1+O(\sqrt h)$; the first excited weight is
 therefore $1/2+O(g)$ at the half-weight point. This proves the two-well
 exchange with the probability test, not just with the two energy limits.
+\end{proof}
+
+\subsection{The gap profile and the source width}
+
+\begin{proof}[Proof of Theorem~\ref{thm:neutral-tunnelling}, except for the exponent]
+Use $A=A_{h,\lambda}$ from \eqref{eq:handoff-tilt}, set $a=5/6$, and write
+$M=M_{\rm w}$. Here $P$ projects onto the isolated pair, $u_0,u_1$ are real
+orthonormal eigenfunctions in that pair, and $w=\langle u_0,Mu_0\rangle$.
+Primes in this proof mean differentiation in $\lambda$, not in $s$.
+At fixed $h$, the forms of $A$ are a real-analytic family on the common
+form domain, since the perturbations are quadratic and form bounded by
+confinement. The two eigenvalues are simple in the neutral sector, so
+normalized eigenfunctions can be differentiated locally there \cite{kato}.
+
+Let $Q=\partial_\lambda A=U+2h\lambda Z$. Uniformly over the source interval,
+\begin{equation}\label{eq:tunnel-slope-compression}
+ PQP=-a PMP+o(1)
+\end{equation}
+as forms on the two-dimensional range of $P$, in matrix norm. Indeed, put
+$V=V_1^1$. From \eqref{eq:handoff-tilt}, $A\ge (1-Ch)V/h-C$ as forms,
+so any unit vector in that range has $\int V|u|^2=O(h)$. In fixed small
+neighborhoods of the wells, $U+aM$ has supremum arbitrarily close to zero.
+On their complement, $1+V\le C_{\rm nbhd}V$, since there are exactly two
+compact well sets, $V$ is positive off them, and it grows at infinity.
+The bound $|U|+|Z|\le C(1+V)$ controls the complementary integral and
+the $hZ$ term. First let $h$ tend to zero, then shrink the neighborhoods.
+Polarization gives \eqref{eq:tunnel-slope-compression}.
+The second line of \eqref{eq:handoff-compression} gives trace $1+o(1)$
+and determinant $o(1)$ for the compression of $M$. In the eigenbasis,
+these say $\langle u_1,Mu_1\rangle=1-w+o(1)$ and
+$|\langle u_1,Mu_0\rangle|^2=w(1-w)+o(1)$.
+Feynman--Hellmann therefore gives
+\begin{equation}\label{eq:tunnel-G-prime}
+ G'=a(2w-1)+o(1).
+\end{equation}
+
+For the eigenvector derivative, the component along $u_1$ is
+$-\langle u_1,Qu_0\rangle/G$. The part outside $P$ has norm $O(1)$
+uniformly: choose $C_0$ with $A+C_0\ge 1$, and note that
+$Q$ is uniformly bounded as a form by $A+C_0$, while $u_0$ has
+bounded energy. The neutral reduced resolvent multiplied by
+$(A+C_0)^{1/2}$ on $P^\perp$ is bounded, by the spectral gap to the
+complement and the spectral theorem. This justifies the derivative formula
+even for the unbounded multiplication operator $Q$. Differentiating the
+expectation of $M$ and using \eqref{eq:tunnel-slope-compression} gives
+\begin{equation}\label{eq:tunnel-w-prime}
+ G w'=2a\,w(1-w)+o(1)+O(G).
+\end{equation}
+If $w\in[1/4,3/4]$, both ground components in the basis $B$ of
+\eqref{eq:handoff-compression} are bounded away from zero. The two
+components of the eigenvalue equation then give
+$E_{0,0}=e_{\rm o}+O(\sqrt h)=e_{\rm w}+O(\sqrt h)$, so $G=O(\sqrt h)$
+there. In particular $w'>0$ throughout this band. The limiting endpoint
+weights from Theorem~\ref{thm:neutral-handoff} bracket the band, and a
+return across any level in it would require a crossing with nonpositive
+derivative. Thus every $w$ in the band is attained once.
+
+On this band, divide \eqref{eq:tunnel-G-prime} by
+\eqref{eq:tunnel-w-prime} and integrate from $w=1/2$ to obtain
+\[
+ \frac{d\log G}{dw}=\frac{2w-1}{2w(1-w)}+o(1),\qquad
+ \frac{G(s_w)}{G_{1/2}}=\frac{1+o(1)}{2\sqrt{w(1-w)}} .
+\]
+The errors here are uniform on the closed band. Outside the band,
+\eqref{eq:tunnel-G-prime} is negative before it and positive after it.
+Thus the minimum lies in the band and is $(1+o(1))G_{1/2}$.
+Finally, $ds=h\,d\lambda$ and \eqref{eq:tunnel-w-prime} give
+\[
+ s_{3/4}-s_{1/4}
+ =\frac{hG_{1/2}}{4a}(1+o(1))\!
+   \int_{1/4}^{3/4}\frac{dw}{[w(1-w)]^{3/2}}
+ =\left(\frac{12}{5\sqrt3}+o(1)\right)hG_{1/2}.
+\]
+The integral is $8/\sqrt3$, from the primitive
+$2(2w-1)/\sqrt{w(1-w)}$. No effective off-diagonal matrix element has
+been assumed.
+\end{proof}
+
+\subsection{The logarithmic tunnelling rate}
+
+\begin{proof}[Proof of \eqref{eq:tunnel-exponent}]
+Work at the tuned source $s_{1/2}$. Write $A=-h\Delta/2+V_h/h$,
+where $V_h=V+h\lambda U+h^2\lambda^2 Z$, and use normalized $u_0>0$
+and $u_1$ from the neutral pair. The well sets of $V$ are $0$ and
+$\mathcal O=\pmc SO(3)$. The Agmon distances for $V$ from these two
+sets are denoted by $D_{\rm o}$ and $D_{\rm w}$, and $d=1/(2\sqrt3)$
+is the distance between the sets by Theorem~\ref{thm:path-action}.
+I use the ground-state identity
+\begin{equation}\label{eq:tunnel-ground-transform}
+ \langle f u_0,(A-E_{0,0})f u_0\rangle
+     =\frac h2\int u_0^2|\nabla f|^2\,dp ,
+\end{equation}
+obtained by integrating the equation for $u_0$ against $f^2u_0$.
+It extends to bounded Lipschitz multipliers of bounded gradient by
+form approximation.
+
+\emph{Upper bound from the parting surface.}
+Let $D=\min(D_{\rm o},D_{\rm w})$. The distances are locally Lipschitz,
+with $|\nabla D|^2/2\le V$ almost everywhere, by comparison with
+short straight connectors. Also $D_{\rm o}+D_{\rm w}\ge d$.
+Take a bounded invariant multiplier $f$ rising from zero to one only in a
+fixed thin collar $|D_{\rm o}-d/2|\le r$, with $r>0$ small.
+The collar is compact since $V$ confines quadratically, so $f$ has
+bounded gradient. There $D\ge d/2-r$.
+
+For completeness, the Agmon estimate on the collar follows by testing
+the equation for $hA$ with the exponential weight
+$\varphi=(1-\theta)D$, $0<\theta<1$, initially truncated above at a
+constant \cite{agmon1982,simon1984tunnel}. In the weighted energy identity
+the coefficient of $|e^{\varphi/h}u_0|^2$ is
+$V_h-hE_{0,0}-|\nabla\varphi|^2/2\ge c_\theta V-Ch$.
+It is bounded below by a fixed positive constant outside small fixed
+neighborhoods of the wells for small $h$. Inside those neighborhoods the
+negative part is $O(h)$, and the weight exponent has arbitrarily small
+supremum as the neighborhoods shrink. The identity thus bounds the
+weighted integral on the collar; the truncation can be above the
+maximum weight on that collar. By choosing $r,\theta$ and the
+neighborhoods sufficiently small, this gives
+$\int_{\rm collar}u_0^2\,dp\le C_\epsilon e^{-(d-\epsilon)/h}$ for every
+$\epsilon>0$. Subtract the $u_0^2\,dp$ mean of $f$ in
+\eqref{eq:tunnel-ground-transform}. The resulting state is neutral and
+orthogonal to $u_0$. Its squared norm is bounded below by a positive
+constant because $u_0$ has asymptotically half its mass near each well,
+by \eqref{eq:handoff-compression}. Min--max then gives
+$G_{1/2}\le C_\epsilon e^{-(d-\epsilon)/h}$.
+
+\emph{A fixed connecting tube and two endpoint seeds.}
+Let $f_{\rm o},f_{\rm w}$ be the nonnegative Gaussian quasimodes used
+in \eqref{eq:handoff-compression}. In a fixed ball $B_i$ around the
+origin or the chosen representative $\pmc$, $\int_{B_i} f_i^2\,dp$
+is bounded below. At the orbit this uses a patch of fixed tangential
+size and the Gaussian dilation only in the six normal directions.
+Moreover $\|f_i\|_\infty\le Ch^{-9/4}$ for both wells, by normalization
+in nine directions at the point and six at the orbit.
+The ground vector has both coefficients $1/\sqrt2+o(1)$ in the
+quasimode basis: the magnitudes follow from the weight, and positivity
+fixes the signs. The first excited vector has opposite relative
+signs by orthogonality. Hence, if $b_{ij}=\int_{B_i}f_i u_j\,dp$,
+then $b_{i0}\ge c>0$ and the ratios $b_{i1}/b_{i0}$ tend to $+1$ and
+$-1$, in one choice of overall sign. In particular
+$\int_{B_i}u_0\,dp\ge c h^{9/4}$. The balls may be arbitrarily small,
+but are fixed as $h\to0$.
+
+For any $\eta>0$ I choose these balls and a bounded connected Lipschitz
+tube $\mathcal T$ containing them and the exact gradient path, as follows.
+Truncate the path close to the well endpoints, so its gradient time is
+finite. On that segment every point has a cheaper direction towards one
+well whose action is at most $d/2$, since the two action lengths to the
+full endpoints add to $d$. Following the truncated path in either
+direction at speed $\sqrt{2V}$ has time-parametrized cost
+$\int (|\dot\gamma|^2/2+V(\gamma))\,dt$ equal to its geometric action.
+Join any $x\in\mathcal T$ to a nearby point of the truncated segment
+and join the chosen far end of that segment to its well, then to any
+$y\in B_i$ of that well. A straight connector of length at most $\rho$
+taking time $\rho$ costs at most $\rho(1/2+\sup V)$ on the fixed
+compact region. By taking the truncation close enough to the ends and
+the tube and balls thin enough, the total connector cost is less than
+$\eta/2$. The paths can be given a common finite time $T$ by waiting
+at the chosen well, where $V=0$. This construction takes place in the
+original Cartesian space, not in a possibly singular quotient.
+
+\emph{A positive kernel bound through the tube.}
+Here is the path estimate with its normalization. In the Feynman--Kac
+kernel of $e^{-TA}$, the free kernel has Gaussian cost
+$|x-y|^2/(2Th)$ and variance $hT$. With $\ell$ the straight
+interpolant from $x$ to $y$ in time $T$, translate the centered bridge
+of variance parameter $h$ by $\gamma-\ell$. On the symmetric event
+that the unshifted bridge stays within a fixed small uniform distance
+of zero, the Cameron--Martin density integrates to at least the
+probability of that event times
+$\exp(-\int|\dot\gamma-\dot\ell|^2\,dt/(2h))$:
+the linear Gaussian exponent is odd, so its conditional exponential
+has mean at least one. The event has probability at least $1/2$ for
+small $h$. The free cost and the translation cost sum to
+$\int|\dot\gamma|^2\,dt/(2h)$ because the cross term integrates to zero.
+Restricting the potential weight to this event costs at most
+$(\int V(\gamma)\,dt+\eta/2)/h+O(1)$, by uniform continuity on
+the compact enlarged tube and the uniform $V_h-V=O(h)$ there.
+This is the positive-path argument of \cite{simon1984tunnel}
+applied to the tuned point and orbit. It gives, uniformly in
+$x\in\mathcal T$ and $y\in B_i$ of the chosen endpoint,
+\[
+ K_T(x,y)\ge c_\eta h^{-9/2}\exp\!\left(-\frac{d/2+\eta}{h}\right).
+\]
+There is no cancellation in the kernel, and the choice of endpoint
+may depend on $x$. Since $u_0=e^{TE_{0,0}}e^{-TA}u_0$, its positive
+seed in the chosen ball gives
+\begin{equation}\label{eq:tunnel-tube-floor}
+ u_0(x)\ge c_\eta h^{-9/4}\exp\!\left(-\frac{d/2+\eta}{h}\right),
+ \qquad x\in\mathcal T .
+\end{equation}
+
+\emph{The contrast forces a gap.}
+Set $F=u_1/u_0$ and let $\bar F$ be its unweighted mean on $\mathcal T$.
+The weighted average of $F$ in $B_i$ with density $f_i u_0/b_{i0}$ is
+$b_{i1}/b_{i0}$. This density has $L^2$ norm at most $Ch^{-9/4}$.
+Subtracting the same constant $\bar F$ from both averages, then using
+Cauchy--Schwarz and the Poincar\'e inequality on the fixed connected
+tube, gives
+\[
+ 1\le C h^{-9/4}\|F-\bar F\|_{L^2(\mathcal T)}
+   \le C_\eta h^{-9/4}\|\nabla F\|_{L^2(\mathcal T)} .
+\]
+Apply \eqref{eq:tunnel-ground-transform} to cutoffs of $u_1/u_0$ equal
+to $u_1/u_0$ on $\mathcal T$, then pass to the form limit on the left
+and retain only the nonnegative integral on $\mathcal T$. Thus
+$G_{1/2}\ge (h/2)\int_{\mathcal T}u_0^2|\nabla F|^2\,dp$.
+Using \eqref{eq:tunnel-tube-floor} yields
+$G_{1/2}\ge c_\eta h\,e^{-(d+2\eta)/h}$.
+The factor $h$ can be absorbed by enlarging $2\eta$ to any fixed
+$\epsilon>2\eta$. The upper and lower bounds imply
+$-h\log G_{1/2}\to d$. The profile and width proved above transfer
+that limit to the minimum and width, since $h\log h\to0$.
 \end{proof}

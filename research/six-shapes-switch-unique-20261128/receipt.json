@@ -1,0 +1,21 @@
+{
+ "symbolic": {
+  "W_s_at_a_is_0": true,
+  "dW_s_ds_at_a_is_0": true,
+  "grad_dW_s_ds_at_a_is_0": true,
+  "charge0_block_equals_s2_Ms": true
+ },
+ "interval": {
+  "J": [
+   1.0935677693908452,
+   1.15
+  ],
+  "subintervals": 400,
+  "slope_lower_bound_on_J": 2.5220126218375,
+  "wC_lower_bound_on_J": 0.9917409348679606,
+  "mu_minus_wC_lower_bound_on_J": 1.5701807518345174,
+  "two_wH_minus_wC_lower_bound_on_J": 1.0728719564478866,
+  "wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115": 0.7894104424702141
+ },
+ "pass": true
+}

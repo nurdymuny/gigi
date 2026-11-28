@@ -213,3 +213,121 @@ triples through degree eight in each row. The check also reproduces
 Table~\ref{tab:orbit-ledger} using exact integer comparisons to the threshold, and
 checks the inequalities for the sourced endpoint in exact rational arithmetic.
 The proof of the analytic count does not depend on the script.
+
+\subsection{The count uniformly in the source}\label{subsec:orbit-count-uniform}
+
+Theorem~\ref{thm:orbit-count} is proved at two fixed sources. With (M) on the whole window
+(Corollary~\ref{cor:source-minimum-window}) the same argument runs uniformly in $s$, once one change is made: the
+threshold count is replaced by a statement about each fixed level. In this subsection $\g=\su(2)$, $t=3$, $h=g^2$,
+$V^1_s(p)=g^2V_s(p/g)$, $v(s)=-\tfrac56s^3(s-1)$, and $\alpha_1=s(5-2s)$, $\alpha_2=s(5-4s)/3$ as in
+Lemma~\ref{lem:window}. For $s$ in the window let $\wC(s)<\mu_+(s)$ be the frequencies of the charge-$0$ block $M_s$ of
+\eqref{eq:switch-Ms}, and $\wH(s)$, $\omega_1(s)$ those of \eqref{eq:switch-wH}, and put
+$Z_{\rm w}(s)=\tfrac12(\wC+\mu_++2\wH+2\omega_1)(s)$.
+
+For a symmetry space $\mathcal X$, either the full singlet space $\mathcal H$ or one charge sector $\mathcal H_m$, let
+$\lambda^{\mathcal X}_0(s)\le\lambda^{\mathcal X}_1(s)\le\cdots$ be the numbers
+$c\,\wC+b\,\mu_++(j_++j_-)\wH+(k_++k_-)\omega_1$ ($c,b,j_\pm,k_\pm\ge0$), listed with multiplicity, over all tuples for
+$\mathcal H$ and over those with $2(j_+-j_-)+(k_+-k_-)=m$ for $\mathcal H_m$: the orbit oscillator ledger at source $s$.
+Let $\nu^{\mathcal X}_0(s)\le\nu^{\mathcal X}_1(s)\le\cdots$ be the singlet levels in $\mathcal X$ of the origin oscillator
+with frequencies $\sqrt{\alpha_1}$ (row $1$) and $\sqrt{\alpha_2}$ (rows $2,3$): the origin ledger of
+Subsection~\ref{subsec:orbit-ledger} with $3u,u$ replaced by $\sqrt{\alpha_1},\sqrt{\alpha_2}$ (the Clebsch--Gordan count
+there does not depend on the frequencies). Put $\sigma_{\rm o}(s)=\tfrac12(3\sqrt{\alpha_1}+6\sqrt{\alpha_2})$ and
+$c_{\rm o}(s)=V^1_s(0)-v(s)=\tfrac56s^3(s-1)\ge0$, the excess of the origin over the minimum.
+
+\begin{proposition}[(S) uniformly on a fixed sourced interval]\label{prop:orbit-count-uniform}
+Fix $\delta\in(0,0.15)$ and put $J_\delta=[1+\delta,1.15]$. For every $\mathcal X$ and every fixed $k\ge0$, the $k$-th
+eigenvalue $E^{\mathcal X}_k$ of $H$ on $\mathcal X$ satisfies
+\[
+ \sup_{s\in J_\delta}\bigl|E^{\mathcal X}_k(s,g)-h^{-1}v(s)-Z_{\rm w}(s)-\lambda^{\mathcal X}_k(s)\bigr|\longrightarrow0
+ \qquad(g\to0).
+\]
+In particular $E_{k,m}-E_{0,0}\to\lambda^{(m)}_k(s)$ uniformly on $J_\delta$.
+\end{proposition}
+
+\begin{proposition}[Two-well version, uniform down to $s=1$]\label{prop:two-well-uniform}
+Let $\Lambda^{\mathcal X}_k(s,h)$ be the $k$-th element, with multiplicity, of the union of
+$\{Z_{\rm w}(s)+\lambda^{\mathcal X}_j(s)\}_j$ and $\{c_{\rm o}(s)/h+\sigma_{\rm o}(s)+\nu^{\mathcal X}_j(s)\}_j$. Then for
+every $\mathcal X$ and fixed $k$,
+\[
+ \sup_{s\in[1,1.15]}\bigl|E^{\mathcal X}_k(s,g)-h^{-1}v(s)-\Lambda^{\mathcal X}_k(s,h)\bigr|\longrightarrow0
+ \qquad(g\to0).
+\]
+\end{proposition}
+
+\begin{corollary}[Where the switch can sit]\label{cor:switch-location}
+Let $D(s)=E_{1,0}(s,g)-E_{0,2}(s,g)$. For every $\eta>0$ there is $g_\eta>0$ such that for $0<g<g_\eta$, $D<0$ on
+$[1,s_0^*-\eta]$ and $D>0$ on $[s_0^*+\eta,1.15]$, where $s_0^*=1.14357\ldots$ is the harmonic switch of
+Theorem~\ref{thm:switch0}. So every zero of $D$ in $[1,1.15]$ lies within $\eta$ of $s_0^*$.
+\end{corollary}
+\noindent\emph{Standing:} proved here, at the level of detail of the proof of Theorem~\ref{thm:orbit-count}: every
+geometric constant of that proof is shown below to be uniform in $s$, and the analytic constants of its form comparison
+are inherited from it. Uniqueness of the zero is Theorem~\ref{thm:switch-unique}.
+
+\begin{proof}
+\emph{Why levels and not a threshold.} The proof of Theorem~\ref{thm:orbit-count} counts eigenvalues below a threshold
+that is a fixed distance from the oscillator levels. That cannot be uniform in $s$: within one sector the harmonic levels
+cross, for example $2\wC=2\wH$ in charge $0$ and $\omega_1+\wC=\omega_1+\wH$ in charge $\pm1$, exactly at $s_0^*$
+(Theorem~\ref{thm:switch0}). So I prove convergence of the $k$-th eigenvalue directly, by min--max with a projection of
+rank $k$, which needs no gap.
+
+\emph{The classical input, uniformly.} For $s\in(1,5/4)$ the minimum set of $V^1_s$ is $\mathcal O_s=s\,\mathcal O_1$,
+$\mathcal O_1=a\,SO(3)$, $a=\operatorname{diag}(1/\sqrt3,1,1)$, with value $v(s)$
+(Corollary~\ref{cor:source-minimum-window}); at $s=1$ it is $\{0\}\cup\mathcal O_1$ (Theorem~\ref{thm:vacua}). Since
+$\mathcal O_s$ is a dilate of one orbit, the normal space $N$ at $sa$ does not depend on $s$, the normal-tube map is the
+$s$-dilate of the one at $s=1$, the tube radius is $r_0(s)=s\,r_0(1)\ge r_0(1)$, and in the normal chart
+$J_s(n)=s^3J_1(n/s)$ and $G^{ij}_s(n)=G^{ij}_1(n/s)$. So $G^{ij}=\delta^{ij}+O(|n|)$ and $J=J(0)(1+O(|n|))$ hold with one
+constant on $[1,1.15]$. The $s$-dependence of $V^1_s$ is purely quadratic, so its cubic and quartic part
+$-S\det p+\tfrac12\|\cof p\|^2$ is the same for every $s$ and one Taylor constant $C_3$ bounds the cubic remainder at the
+orbit and at the origin for all $s$. The normal Hessian at the orbit has eigenvalues $\wC^2,\mu_+^2,\wH^2,\wH^2,
+\omega_1^2,\omega_1^2$ (Lemma~\ref{lem:switch-hessian}); on $[1,1.15]$ these are bounded below by
+$b_{\min}=\wC(1)^2>0$ and above by $b_{\max}=\mu_+(1.15)^2$. At the origin the Hessian is
+$\operatorname{diag}(\alpha_1I_3,\alpha_2I_6)$ with $\alpha_1\ge3$ and $\alpha_2\ge\alpha_2(1.15)=0.1533$. For the
+exterior, Theorem~\ref{thm:A} in scaled form gives $V^1_s(p)\ge\tfrac12\alpha_2\|p\|^2-C$, so $F=V^1_s-v\ge1$ outside a
+ball of radius $R$ independent of $s$. On $J_\delta$, $F$ is continuous and positive on the compact set
+$\{\|p\|\le R,\ \operatorname{dist}(p,\mathcal O_s)\ge r_1\}$, so $F\ge c_1(\delta,r_1)>0$ there; the origin lies in this
+set with $F(s,0)=c_{\rm o}(s)$, so $c_1(\delta,r_1)\le c_{\rm o}(1+\delta)$, which tends to $0$ with $\delta$. In the
+two-well version the zero set on $[1,1.15]\times\R^9$ is $\{p\in\mathcal O_s\}\cup\{(1,0)\}$, and $F\ge c_1(r_1)>0$ on
+$\{\|p\|\le R,\ \operatorname{dist}(p,\mathcal O_s)\ge r_1,\ \|p\|\ge r_1\}$ uniformly including $s=1$. Near the wells, for
+$r\le|n|\le r_1$ with $r_1<r_0(1)$ and $r_1\le b_{\min}/(4C_3)$, $F\ge\tfrac14b_{\min}|n|^2$; near the origin
+$F\ge c_{\rm o}(s)+\tfrac14\alpha_2(1.15)|p|^2$. The two tubes are disjoint, since
+$\operatorname{dist}(0,\mathcal O_s)=s\sqrt{7/3}\ge1.52$.
+
+\emph{Local comparison.} Take $r=h^{2/5}$ and $h$ so small that $2r<r_1$. With these $s$-uniform inputs, the
+derivation of \eqref{eq:orbit-form-comparison} gives the same two-sided form and norm comparisons on the orbit tube, in
+every $\mathcal X$, with $C$ independent of $s\in[1,1.15]$. At the origin (Cartesian chart, density one) the comparison
+holds with the origin oscillator plus the exact constant $c_{\rm o}(s)/h$. The singlet and charge restrictions commute
+with dilation and invariant cutoffs as in the proof of Theorem~\ref{thm:orbit-count}.
+
+\emph{Upper bound.} Take the $k+1$ lowest local levels (orbit only on $J_\delta$; both wells in the two-well version),
+their orthonormal sector eigenfunctions (Hermite products in the normal-mode basis, whose Gaussian tails are uniform
+because $b_{\min}\le B_s\le b_{\max}$), dilated, cut off between $r$ and $2r$ and constant along colour. Pieces in
+different wells have disjoint supports, the Gram matrix is $I+O(r)$, and each piece has form at most its local level
+plus $C(r+r^3/h)$ plus an exponentially small cutoff error. Min--max gives $E^{\mathcal X}_k\le h^{-1}v+\Lambda_k+o(1)$
+uniformly.
+
+\emph{Lower bound.} Use the invariant IMS partition of the proof of Theorem~\ref{thm:orbit-count}, built from the normal
+radius about $\mathcal O_s$ (and $|p|$ about $0$); its cost is at most $Ch^{1/5}$ uniformly. Among the $k$ lowest local
+levels, $k_i$ come from well $i$. Project each dilated well piece onto its $k_i$ lowest sector eigenfunctions; the joint
+map has rank at most $k$. If $E^{\mathcal X}_k<h^{-1}v+\Lambda_k-\varepsilon$, the spectral subspace up to
+$E^{\mathcal X}_k$ has dimension $k+1$ and contains $f\ne0$ in the kernel. There each local form is at least $\Lambda_k$
+minus $C(r+r^3/h)$, and the exterior form is at least $\min(c_1,\tfrac14b_{\min}r^2)/h\ge ch^{-1/5}$, so
+$a[f]\ge(\Lambda_k-o(1))\|f\|^2$, a contradiction for small $h$. On $J_\delta$ the origin is part of the exterior, whose
+cost is at least $c_1(\delta)/h$; this is where $(s-1)/g^2\to\infty$ enters. Taking $\mathcal X=\mathcal H_0$, $k=0$ gives
+$E_{0,0}-h^{-1}v\to Z_{\rm w}$ on $J_\delta$, and subtracting gives the statement about excitations. This proves both
+propositions.
+
+\emph{The corollary.} By Proposition~\ref{prop:two-well-uniform} for $(\mathcal H_0,k=1)$ and $(\mathcal H_2,k=0)$,
+$D-D_{\lim}\to0$ uniformly on $[1,1.15]$, where $D_{\lim}$ is the second neutral union level minus the lowest charge-$2$
+union level. Write $x=c_{\rm o}/h+\sigma_{\rm o}-Z_{\rm w}$ for the height of the origin's ground above the orbit's. At
+the orbit the lowest neutral excitation is $\wC$ and the lowest charge-$2$ excitation is $\wH$; at the origin every
+singlet charge-$2$ excitation is at least $2\sqrt{\alpha_2}$. If $x\ge\wC$, the second neutral level is the orbit's
+$\wC$ and the lowest charge-$2$ level is the orbit's $\wH$, because $\wC+2\sqrt{\alpha_2}>\wH$ on $[1,1.15]$ (an interval
+bound gives $\wC+2\sqrt{\alpha_2}-\wH\ge0.789$); so $D_{\lim}=\wC(s)-\wH(s)$. If $x<\wC$, then
+$\tfrac56s^3(s-1)/h<\wC+Z_{\rm w}-\sigma_{\rm o}$, which is bounded, so $s-1=O(h)$ and every frequency is within $o(1)$
+of its value at $s=1$, where $\wH=2\sqrt{\alpha_2}=2u$ and $Z_{\rm w}-\sigma_{\rm o}=\wC$ (Proposition~\ref{prop:offset}).
+Then $|x|\le\wC+o(1)$, the second neutral level is at most the higher of the two grounds, the lowest charge-$2$ level is
+at least the lower ground plus $2u-o(1)$, and $D_{\lim}\le\wC-2u+o(1)=-0.3624+o(1)$. By
+Theorem~\ref{thm:switch0}, $\wC-\wH$ is negative on $[1,s_0^*)$ and positive on $(s_0^*,1.15]$, so it is bounded away
+from $0$ on each of $[1,s_0^*-\eta]$ and $[s_0^*+\eta,1.15]$. The corollary follows. The interval bound is in
+\path{scripts/check_six_shapes_switch_unique.py}.
+\end{proof}

@@ -144,6 +144,38 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 
 ## Change log
 
+- **28 Nov, the switch is unique and transversal for small g [P, two steps in outline] (reduced SU(2), t = 3).**
+  Four results, in *The Six Shapes of the Small Room*:
+  - **lem:handoff-charged-gap [P] (App. D).** On the handoff window s ≤ 1 + (3/2)λ*g², every charged level stays
+    above the neutral pair: inf_{m≠0} E_{0,m} − E_{1,0} ≥ 2u − ω_C − Cg^{2/5}, with 2u − ω_C = (7 − √33)/(2√3) = 0.3624.
+    So D < 0 there, for every charge at once.
+  - **prop:orbit-count-uniform and prop:two-well-uniform [P, at the level of detail of thm:orbit-count] (App. C).**
+    The count (S) holds for each fixed level uniformly in s: on [1+δ, 1.15] with the orbit ledger alone, and on all
+    of [1, 1.15] with the union of the orbit ledger and the origin ledger lifted by (5/6)s³(s−1)/g². Every geometric
+    constant is shown uniform (the orbit is a dilate of one orbit; the s-dependence of V¹ is quadratic). The threshold
+    form is replaced by a k-th-level min–max, because harmonic levels cross inside one sector at s₀*.
+  - **cor:switch-location [P] (App. C).** For small g, D < 0 on [1, s₀* − η] and D > 0 on [s₀* + η, 1.15]. This
+    removes zeros approaching s = 1, across the neutral handoff.
+  - **thm:switch-unique [P, two steps in outline] (§8).** For small g, D = E_{1,0} − E_{0,±2} has exactly one zero s*
+    in (1, 1.15), s* = s₀* + O(g), and D′(s*) → (ω_C − ω_H)′(s₀*) = 2.569. The key step is the dilation p = s p′.
+    It pins the minimum set to a fixed orbit, so the common floor h⁻¹v(s) cancels exactly from D. In that frame
+    ∂_sW_s vanishes to second order on the orbit and |∂_sW_s| ≤ C·W_s globally, so Feynman–Hellmann gives
+    D′ = (ω_C − ω_H)′ + O(g). In outline: the dilated-frame quasimode residual (the argument of eq:handoff-residual
+    with the listed changes) and the constants inherited from App. C.
+  - Checks: `scripts/check_six_shapes_switch_unique.py`, receipt
+    `research/six-shapes-switch-unique-20261128/receipt.json`. Exact symbolic algebra: W_s(a) = 0, ∂_sW_s(a) = 0,
+    ∇∂_sW_s(a) = 0, charge-0 block s²M_s. Outward-rounded interval bounds: (ω_C − ω_H)′ ≥ 2.522 on
+    J = [s₀* − 1/20, 1.15]; isolation gaps ω_C ≥ 0.99, μ₊ − ω_C ≥ 1.57, 2ω_H − ω_C ≥ 1.07 on J;
+    ω_C + 2√α₂ − ω_H ≥ 0.789 on [1, 1.15].
+  - How these were made: drafted and refereed adversarially (no fatal issues; the referees' fixes are applied), then
+    checked again by me.
+  - Status: §10 item 4 (uniqueness of the switch) moves from Open to **closed for small g**. Still open: an explicit
+    g*, and anything at the registered couplings (the values 1.1674, 1.1809, 1.1931 stay registered predictions). No
+    hypothesis changes status.
+  - Side note: the 0.950 in the dressed-switch estimate (2.208 − 1.258 = 0.949476…) is not λ* = 0.950744….
+    They differ by 1.27×10⁻³, they come from different crossings, and the 1.258 is a regulated number whose spread is
+    ±0.37. It is a coincidence.
+
 - **28 Nov, the gradient line is a Yang–Mills instanton [P] (SU(2), every t > 0).** Lift the reduced gradient line
   of §6 to the connection 𝔸 = Σ X_k(τ) θ^k on ℝ × S³_t in temporal gauge. Then:
   - 𝔸 is self-dual for the orientation dτ∧θ¹∧θ²∧θ³, exactly, with no time rescaling: E_k = Ẋ_k and, by the curvature

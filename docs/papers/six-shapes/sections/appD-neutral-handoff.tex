@@ -157,6 +157,94 @@ therefore $1/2+O(g)$ at the half-weight point. This proves the two-well
 exchange with the probability test, not just with the two energy limits.
 \end{proof}
 
+\subsection{No charged level meets the neutral pair on the moving scale}
+
+\begin{lemma}[No charged level meets the neutral pair]\label{lem:handoff-charged-gap}
+Take $SU(2)$, $t=3$, $s=1+\lambda g^2$ with $0\le\lambda\le\tfrac32\lambda_*$, as in Theorem~\ref{thm:neutral-handoff},
+and put $e_+=\max(e_{\rm o},e_{\rm w})$, $e_-=\min(e_{\rm o},e_{\rm w})$. There are $C,g_4>0$ such that for
+$0<g<g_4$, uniformly in $\lambda$ in this interval,
+\begin{align}
+ E_{0,m}&\ge e_-+2u-Cg^{2/5}\qquad\text{for every } m\ne0, \label{eq:hcg-charged}\\
+ E_{1,0}&\le e_++Cg, \label{eq:hcg-neutral}
+\end{align}
+and consequently
+\begin{equation}\label{eq:hcg-gap}
+ \inf_{m\ne0}E_{0,m}-E_{1,0}\ \ge\ 2u-\bigl|\wC-\tfrac56\lambda\bigr|-Cg^{2/5}
+ \ \ge\ 2u-\wC-Cg^{2/5},\qquad 2u-\wC=\frac{7-\sqrt{33}}{2\sqrt3}=0.362413\ldots .
+\end{equation}
+In particular, for all sufficiently small $g$, no charged level meets $E_{1,0}$ for $s\in[1,1+\tfrac32\lambda_*g^2]$,
+the function $D(s)=E_{1,0}-E_{0,2}$ of Theorem~\ref{thm:switch-small} is negative there, and every zero of $D$ in
+$[1,1.15]$ satisfies $s>1+\tfrac32\lambda_*g^2$.
+\end{lemma}
+\noindent\emph{Standing:} proved here, from the estimates of Appendices~\ref{app:orbit-count} and~\ref{app:neutral-handoff}.
+
+\begin{proof}
+Write $h=g^2$ and $r=h^{2/5}$. As stated before \eqref{eq:handoff-tilt}, $A_{h,\lambda}$ is the rescaled Hamiltonian
+with no minimum subtracted, and the rescaling preserves colour and charge, so $E_{k,m}$ is the $k$-th eigenvalue of
+$A_{h,\lambda}$ on $\mathcal H_m$.
+
+\emph{Charged floors of the two well oscillators.} Let $Q_{\rm o},Q_{\rm w}$ be the unsourced normal oscillators at
+$0$ and at $a=\pmc$, with ground energies $\sigma$ and $\sigma+\wC$ (Subsection~\ref{subsec:orbit-ledger}). The
+circle commutes with each, so each splits into weight-$0$ real directions and real $2$-planes on which the circle
+rotates with integer weight $k_j\ne0$ and the oscillator is isotropic with frequency $\omega_j$. A state with planar
+angular momenta $\ell_j$ has charge $m=\sum_jk_j\ell_j$ and energy at least $\sum_j\omega_j|\ell_j|\ge
+\min_j(\omega_j/|k_j|)\,|m|$ above the ground. At the origin $\operatorname{Hess}W_1(0)=\operatorname{diag}(\omega)$
+on each row, so for each colour component the rows $2,3$ form a plane with $\omega=u$ and $k=1$, and row $1$ has
+$\omega=3u$ and weight $0$. At the orbit (Table~\ref{tab:six}) the competitor $\wC$ and the partner $\mu_+$ have
+weight $0$, Helike has $\omega=2u$ and $k=2$, and the charge-one pair has $\omega=4u$ and $k=1$. So
+$\min_j\omega_j/|k_j|=u$ at both wells, and every state of charge $m$ costs at least $u|m|$. For $|m|=1$ the floor
+is higher. At the orbit, odd charge needs an odd number of charge-one quanta, each costing $4u$. At the origin, on
+colour singlets, charge $\pm1$ needs an odd number of circular quanta: if a row-$1$ quantum is present the cost is at
+least $3u+u$; one circular quantum alone transforms as $V_1$ under colour and has no singlet; three lie in
+$\operatorname{Sym}^2V_1\otimes V_1=(V_0\oplus V_2)\otimes V_1$, which has no singlet either. So the charge-$\pm1$
+floor is $4u$ at both wells, in agreement with Table~\ref{tab:orbit-ledger}. Hence, for every $m\ne0$ and every
+function $\phi$ of charge $m$ (a colour singlet at the origin),
+\begin{equation}\label{eq:hcg-osc}
+ q_i[\phi]\ge(\varepsilon_i+2u)\|\phi\|^2,\qquad \varepsilon_{\rm o}=\sigma,\ \varepsilon_{\rm w}=\sigma+\wC,
+\end{equation}
+first on the Hermite eigenfunctions of that sector and then on its form domain.
+
+\emph{The lower bound \eqref{eq:hcg-charged}.} Fix $m\ne0$ and $f$ in the form domain of $A_{h,\lambda}$ on
+$\mathcal H_m$. Use the invariant IMS partition $\sum_i\chi_i^2+\chi_{\rm out}^2=1$ of
+Appendix~\ref{app:orbit-count}, with tubes centred at the unsourced wells as in the proof of
+Theorem~\ref{thm:neutral-handoff}. The cutoffs are colour and circle invariant, so each $\chi_if\in\mathcal H_m$, and
+the normal charts preserve the charge. The tilt adds only multiplication operators, so the IMS identity holds
+unchanged, with localization cost at most $Ch^{1/5}\|f\|^2$. On each tube, \eqref{eq:orbit-form-comparison} after
+subtracting $\lambda U(a_i)$ times the physical norm, with the extra local error $C(r+h)$ of that proof, gives for
+$\phi=\widetilde{\chi_if}$
+\[
+ a_{h,\lambda}[\chi_if]\ge(1-Cr)\,q_i[\phi]-Cr^3h^{-1}\|\phi\|^2+\bigl(\lambda U(a_i)-C(r+h)\bigr)\|\chi_if\|^2 .
+\]
+These constants do not depend on the sector, and on the tilt only through $\lambda\le\tfrac32\lambda_*$. With
+\eqref{eq:hcg-osc}, the norm comparison $(1\mp Cr)\|\phi\|^2\lessgtr\|\chi_if\|^2$, $U(0)=0$, $U(a)=-5/6$ and
+$r^3/h=h^{1/5}$, this is at least $(e_i+2u-Ch^{1/5})\|\chi_if\|^2\ge(e_-+2u-Ch^{1/5})\|\chi_if\|^2$. The exterior
+piece is at least $(ch^{-1/5}-C)\|\chi_{\rm out}f\|^2$, which exceeds $e_-+2u$ for small $h$. Adding the pieces,
+$a_{h,\lambda}[f]\ge(e_-+2u-Ch^{1/5})\|f\|^2$, and min--max on $\mathcal H_m$ gives \eqref{eq:hcg-charged} with
+constants independent of $m$ and $\lambda$.
+
+\emph{The upper bound \eqref{eq:hcg-neutral}.} The neutral cutoff Gaussians $f_{\rm o},f_{\rm w}$ of the proof of
+Theorem~\ref{thm:neutral-handoff} are orthonormal singlets of charge $0$ with disjoint supports, so
+$\langle f_{\rm o},A_{h,\lambda}f_{\rm w}\rangle=0$, and by \eqref{eq:handoff-residual}
+$\langle f_i,A_{h,\lambda}f_i\rangle\le e_i+C\sqrt h$. On their span the Rayleigh quotient is at most
+$e_++C\sqrt h$, and min--max in $\mathcal H_0$ gives $E_{1,0}\le e_++Cg$.
+
+\emph{The gap.} Subtracting, $\inf_{m\ne0}E_{0,m}-E_{1,0}\ge2u-(e_+-e_-)-Cg^{2/5}$ with
+$e_+-e_-=|\wC-\tfrac56\lambda|$. Since $\tfrac56\lambda_*=\wC$, on the interval $\tfrac56\lambda\in[0,\tfrac32\wC]$,
+so $|\wC-\tfrac56\lambda|\le\wC$. Finally $2u-\wC=(7-\sqrt{33})/(2\sqrt3)>0$. By Lemma~\ref{lem:sym}
+$E_{0,2}=E_{0,-2}$, so $D\le-(2u-\wC)+Cg^{2/5}<0$ on the interval for small $g$.
+\end{proof}
+
+\begin{remark}[What the lemma does not reach]\label{rem:handoff-charged-gap}
+The lemma excludes zeros of $D$ with $s-1\le\tfrac32\lambda_*g^2\approx1.426\,g^2$, not every zero on the scale
+$s-1=O(g^2)$. Steps that use $\lambda$ only through an upper bound would extend it to every fixed
+$\Lambda<\tfrac65(\wC+2u)=2.336\ldots$, once the constants of this appendix are checked to depend only on such a bound;
+that check is not written here. The lower bound is expected to be sharp for charge $\pm2$ (the lower well carries a
+charge-$\pm2$ oscillator state at $e_-+2u$), but the residual estimate for that excited quasimode is not written out.
+Corollary~\ref{cor:switch-location}, from the count uniform in $s$, excludes zeros everywhere outside a neighbourhood
+of $s_0^*$; the lemma adds an explicit rate $g^{2/5}$ and a bound for every charge at once on the handoff window.
+Uniqueness and transversality are Theorem~\ref{thm:switch-unique}.
+\end{remark}
+
 \subsection{The gap profile and the source width}
 
 \begin{proof}[Proof of Theorem~\ref{thm:neutral-tunnelling}, except for the exponent]

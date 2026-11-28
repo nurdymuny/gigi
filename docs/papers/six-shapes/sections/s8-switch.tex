@@ -290,8 +290,8 @@ $pp^{\mathsf T}=\operatorname{diag}(s^2/3,s^2,s^2)$, that is, $p\in p_{\rm bg}SO
 The other zero of the unsourced potential, the origin, has $V^1(0)=0$ for every $s$. Its excess over the minimum,
 $\tfrac56s^3(s-1)$, is positive on the window but tends to $0$ as $s\to1$, so on the scale $s-1=O(g^2)$ the origin
 well stays in the low spectrum. That regime is the neutral handoff (Theorem~\ref{thm:neutral-handoff}); the corollary
-controls only the classical minimum set. It is the classical input that a count (S) uniform in $s$ would use away from
-$s=1$; that count is not proved here. The identities above are checked in exact symbolic arithmetic by
+controls only the classical minimum set. It is the classical input of the count uniform in $s$
+(Propositions~\ref{prop:orbit-count-uniform} and~\ref{prop:two-well-uniform}). The identities above are checked in exact symbolic arithmetic by
 \path{scripts/check_six_shapes_minimum_window.py}.
 \end{remark}
 
@@ -355,6 +355,93 @@ satisfies $D(s^*)=0$, $s^*\in(1,1.15)$, and $D>0$ on $(s^*,1.15]$. The equality 
 Lemma~\ref{lem:sym}. The two levels belong to the reducing subspaces $\mathcal H_0$ and $\mathcal H_{\pm2}$, which $H$
 does not couple, so their coincidence at $s^*$ is an exact inter-sector degeneracy. The choice of $s^*$ as the last
 zero gives $D>0$ to its right only; the argument gives no information on the left of $s^*$ beyond $D(1)<0$.
+\end{proof}
+
+\subsection{The switch is unique}\label{subsec:switch-unique}
+
+\begin{theorem}[Exactly one switch, and it is transversal]\label{thm:switch-unique}
+Take $\g=\su(2)$, $t=3$. There is $g_*>0$ such that for every $0<g<g_*$:
+\begin{enumerate}
+\item[(i)] $D(s)=E_{1,0}(s,g)-E_{0,\pm2}(s,g)$ has exactly one zero $s^*=s^*(g)$ in $(1,1.15)$, with $D<0$ on $[1,s^*)$
+and $D>0$ on $(s^*,1.15]$. So the degeneracy of Theorem~\ref{thm:switch-small} is unique.
+\item[(ii)] $s^*=s_0^*+O(g)$, with $s_0^*=(5\sqrt{33}-15)/12=1.143568\ldots$ (Theorem~\ref{thm:switch0}).
+\item[(iii)] On $J=[s_0^*-\tfrac1{20},1.15]$, $D$ is real-analytic and
+$\sup_J|D'-(\wC-\wH)'|=O(g)$. Hence $D'(s^*)\to(\wC-\wH)'(s_0^*)=2.569240\ldots$: the order of the two levels reverses
+transversally.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Standing:} proved here, with two steps written in outline: the quasimode residual in the dilated frame
+(the argument of \eqref{eq:handoff-residual} with the changes listed), and the inherited constants of
+Proposition~\ref{prop:two-well-uniform}. No explicit $g_*$ is given. This closes item~4 of Section~\ref{sec:open} for
+small $g$; nothing is claimed at the registered couplings.
+
+\begin{plain}
+The two levels cross once, and cleanly. Far from the crossing, the counting results pin each level to its harmonic
+value, which is enough to fix the sign. Near the crossing I need the slope as well. The trick is to measure the field in
+units of the background, $p=s\,p'$: the bottom of the landscape then stays on one fixed orbit while $s$ changes, and the
+large common term, the depth of the minimum divided by $g^2$, drops out of the difference exactly. What is left is the
+slope of the harmonic frequencies, $2.569$.
+\end{plain}
+
+\begin{proof}
+Write $h=g^2$, $a=\operatorname{diag}(1/\sqrt3,1,1)$, $\mathcal O_1=a\,SO(3)$ and $\Delta\omega=\wC-\wH$. Interval bounds
+on $J$ (outward rounding, \path{scripts/check_six_shapes_switch_unique.py}) give $\Delta\omega'\ge2.52$, and isolation
+gaps $\wC\ge0.99$, $\mu_+-\wC\ge1.57$ and $2\wH-\wC\ge1.07$.
+
+\emph{Localizing the zeros.} By Corollary~\ref{cor:switch-location} with $\eta=\tfrac1{20}$, for small $g$ every zero of
+$D$ in $[1,1.15]$ lies in $J$, and $D<0$ on $[1,s_0^*-\tfrac1{20}]$. Also $D(1.15)>0$
+(Theorem~\ref{thm:switch-small}).
+
+\emph{The dilated frame.} The minimizer moves radially, $p_{\rm bg}(s)=s\,a$ (Corollary~\ref{cor:source-minimum-window}).
+Let $(\mathcal U_sf)(p')=s^{9/2}f(sp')$; it is unitary and commutes with colour and the circle, which act linearly. With
+$A_s=-\tfrac h2\Delta_p+h^{-1}V^1_s$, unitarily equivalent to $H$ on each sector,
+\[
+ \widetilde A_s=\mathcal U_s\bigl(A_s-h^{-1}v(s)\bigr)\mathcal U_s^{-1}=-\frac{h}{2s^2}\Delta_{p'}+h^{-1}W_s,
+ \qquad W_s(p')=V^1_s(sp')-v(s).
+\]
+So $E_{k,m}(s)-h^{-1}v(s)=F_{k,m}(s)$, the eigenvalues of $\widetilde A_s$ in the same sector, and
+$D=F_{1,0}-F_{0,2}$ exactly. For $s$ in the window, $W_s\ge0$ and $W_s^{-1}(0)=\mathcal O_1$, a fixed orbit. Exact
+symbolic computation on the nine-variable potential gives $W_s(a)=0$, $\partial_sW_s(a)=0$,
+$\nabla_{p'}\partial_sW_s(a)=0$, and, in the coordinates of Lemma~\ref{lem:switch-hessian}, charge-$0$ Hessian block
+$s^2M_s$; in general $\operatorname{Hess}_{p'}W_s(a)=s^2\operatorname{Hess}_pV^1_s(sa)$. So the harmonic model on the normal
+space is $\widetilde O_s=-\tfrac1{2s^2}\Delta_y+\tfrac12y^{\mathsf T}B(s)y$ with $B(s)=s^2\operatorname{Hess}V^1_s(sa)|_N$:
+mass $s^2$ and stiffness $s^2\omega_j(s)^2$, hence the frequencies of Lemma~\ref{lem:switch-hessian}. Write
+$\varepsilon_{k,m}(s)$ for its charge-$m$ singlet levels; in particular $\varepsilon_{1,0}=Z_{\rm w}+\wC$ and
+$\varepsilon_{0,2}=Z_{\rm w}+\wH$.
+
+\emph{Why no $1/h$ survives.} In the undilated frame $\partial_sA_s=h^{-1}(U+2(s-1)Z)$ is of order $1/h$, and its
+expectation in either state is $h^{-1}v'(s)$ to leading order: the derivative of the common floor. Isolating the
+$O(1)$ remainder there would need each eigenfunction to second order. In the dilated frame
+$\partial_s\widetilde A_s=-\tfrac2s\bigl(-\tfrac h{2s^2}\Delta\bigr)+h^{-1}\partial_sW_s$, and $\partial_sW_s$ vanishes to
+second order on the fixed orbit, so $h^{-1}\partial_sW_s=\tfrac12y^{\mathsf T}B'(s)y+O(\sqrt h|y|^3)$ is of order one in
+the oscillator variable. Moreover $|\partial_sW_s|\le C_JW_s$ on $\R^9$ for $s\in J$, with no additive constant: near
+$\mathcal O_1$ both sides are comparable to the squared distance (the normal Hessian is positive on the window); at
+infinity both grow like $\|p'\|^2+\|\cof p'\|^2$, since $|\det p|\le C\|\cof p\|^{3/2}$; and on the compact remainder
+$W_s$ is bounded below. Hence $|\partial_s\widetilde a_s[f]|\le C\,\widetilde a_s[f]$ uniformly in $h$ and $s\in J$.
+
+\emph{Isolation and differentiability.} By Proposition~\ref{prop:orbit-count-uniform} on $J$ and the gaps above,
+there is $\delta>0$ such that for small $g$ and all $s\in J$, $F_{1,0}(s)$ is the only eigenvalue of $\widetilde A_s$ on
+$\mathcal H_0$ within $\delta$ of $\varepsilon_{1,0}(s)$, and $F_{0,2}(s)$ the only one on $\mathcal H_2$ within $\delta$
+of $\varepsilon_{0,2}(s)$. The forms $\widetilde a_s$ have an $s$-independent domain and depend analytically on $s$, a
+holomorphic family of type (B) \cite{kato}; so these isolated simple eigenvalues are real-analytic, and
+$F'(s)=\partial_s\widetilde a_s[\Psi]$ for the normalized eigenfunction $\Psi$.
+
+\emph{Quasimodes and the derivative.} Let $f_{k,m}$ be the charge-$m$ oscillator eigenfunction of $\widetilde O_s$ for
+$\varepsilon_{k,m}$, dilated by $n=\sqrt h\,y$ in the normal chart of the fixed orbit $\mathcal O_1$, constant along
+colour, cut off between $h^{2/5}$ and $2h^{2/5}$, and normalized. The argument of \eqref{eq:handoff-residual}, with the
+kinetic factor $s^{-2}$, no source term to subtract (since $W_s$ already vanishes on the orbit), and constants uniform
+on the compact $J$, gives $\|(\widetilde A_s-\varepsilon_{k,m})f_{k,m}\|\le C\sqrt h$ (written in outline). By the
+spectral theorem and the isolation, the eigenfunction $\Psi$ satisfies $\|\Psi-f_{k,m}\|_{\rm form}=O(\sqrt h)$ (the
+reduced resolvent costs a factor $\delta^{-2}$), so by the form bound,
+$|\partial_s\widetilde a_s[\Psi]-\partial_s\widetilde a_s[f_{k,m}]|=O(\sqrt h)$. In the oscillator variable,
+$\partial_s\widetilde a_s[f_{k,m}]=\langle\varphi,\partial_s\widetilde O_s\varphi\rangle+O(\sqrt h)$, and by
+Feynman--Hellmann for the oscillator family this is $\varepsilon_{k,m}'(s)+O(\sqrt h)$. The zero-point parts cancel in
+the difference: $\varepsilon_{1,0}'-\varepsilon_{0,2}'=\Delta\omega'$. So $\sup_J|D'-\Delta\omega'|=O(g)$.
+
+\emph{Conclusion.} For small $g$, $D'\ge1$ on $J$, so $D$ is strictly increasing there. Together with $D<0$ on
+$[1,s_0^*-\tfrac1{20}]$ and $D(1.15)>0$, $D$ has exactly one zero in $(1,1.15)$, it lies in $J$, and the signs are as
+stated. Since $|D(s_0^*)|=|D(s_0^*)-\Delta\omega(s_0^*)|=O(\sqrt h)$ by the quasimode bound and $D'\ge1$,
+$|s^*-s_0^*|=O(g)$, and $D'(s^*)=\Delta\omega'(s^*)+O(g)\to\Delta\omega'(s_0^*)$. By Lemma~\ref{lem:sym}, $E_{0,2}=E_{0,-2}$.
 \end{proof}
 
 \subsection{The neutral well handoff}\label{subsec:neutral-handoff}
@@ -542,13 +629,11 @@ weight exchange.
 
 \begin{remark}[Where the switch sits, and what is not claimed]\label{rem:switch-notclaimed}
 \begin{enumerate}
-\item \emph{Location.} Suppose (S) and the analogue of (M) held uniformly on a compact $s$-interval $J\subset(1,1.25)$
-away from $s=1$. Then at small $g$ every zero of $D$ in $J$ would lie near the harmonic root $s_0^*(3)=1.14357$, where
-the frequency crossing is transversal (Theorem~\ref{thm:switch0}(c)). This rules out stray zeros only on such
-intervals: it does not rule out zeros of $D$ that approach $s=1$ as $g\to0$, where the charge-$0$ identity change of
-Remark~\ref{rem:switch-endpoints} sits (nor, for a statement on the full source window, zeros approaching its other
-end). I have not proved that uniform version: (S) is proved only at $s=1$ and $s=23/20$ and (M) only at $s=23/20$; and I do not claim uniqueness of $s^*$
-(Section~\ref{sec:open}).
+\item \emph{Location.} For small $g$ the switch is unique and transversal, and it sits at $s_0^*+O(g)$
+(Theorem~\ref{thm:switch-unique}). The proof uses three things: (M) on the whole window
+(Corollary~\ref{cor:source-minimum-window}); the count uniform in $s$
+(Propositions~\ref{prop:orbit-count-uniform} and~\ref{prop:two-well-uniform}), which keeps zeros away from $s=1$ even
+across the neutral handoff; and a derivative taken in a dilated frame. No explicit threshold in $g$ is given.
 \item \emph{The registered couplings.} The values $1.1674$, $1.1809$, $1.1931$ at $g^2=0.03$, $0.05$, $0.07$ are
 registered perturbative predictions, from an order-$g^2$ formula~\cite{davisreport}, that rise from $s_0^*$ as the
 coupling grows. They are not observed or certified crossings and are not covered by Theorem~\ref{thm:switch-small}. A

@@ -452,7 +452,8 @@ path, not halfway along the straight segment between the wells. The ground
 state has a small but nonzero amplitude through a tube around that path.
 The other neutral state must reverse sign between the wells. The cost of
 doing so is measured against the square of that amplitude. This fixes
-the exponential rate of the gap; it does not give its prefactor.
+the exponential rate of the gap. To find what multiplies the exponential,
+I measure how quickly the action increases in the directions off the path.
 \end{plain}
 
 \noindent\emph{Standing:} proved in Appendix~\ref{app:neutral-handoff}.
@@ -460,13 +461,32 @@ The light check \path{scripts/check_h8_orbit_well_count.py} verifies
 source, harmonic and width identities by exact arithmetic; it does not
 measure the gap.
 
+\begin{corollary}[The neutral tunnelling prefactor]\label{cor:neutral-prefactor}
+In the setting of Theorem~\ref{thm:neutral-tunnelling}, there is a positive
+constant $C_*$ given by the flux integral \eqref{eq:prefactor-flux}. With
+$d=1/(2\sqrt3)$,
+\begin{equation}\label{eq:prefactor-gap}
+ G_{1/2}\sim\min_s G(s)\sim C_*g^{-5/2}e^{-d/g^2},
+ \qquad
+ s_{3/4}-s_{1/4}\sim\frac{12C_*}{5\sqrt3}\,g^{-1/2}e^{-d/g^2}.
+\end{equation}
+The minimum is over the moving source interval of that theorem.
+The one-path quadrature in Table~\ref{tab:prefactor-quadrature}
+gives $C_*\simeq0.99056$ (numerical, not an interval enclosure).
+\end{corollary}
+
+\noindent\emph{Standing:} the asymptotics and exact expression for $C_*$
+are proved in Appendix~\ref{app:neutral-prefactor}. The decimal is a
+numerical evaluation of that expression, not an estimated spectral gap.
+
 \begin{remark}[Two different exchanges]\label{rem:switch-endpoints}
 The handoff is between the ground profiles of two wells, both neutral. The
 origin's breathing excitation is above this pair; at $s=1$ it is the third
 neutral level (Corollary~\ref{cor:origin-eigen}). The same-charge gap is
 strictly positive at fixed $g$. Theorem~\ref{thm:neutral-tunnelling} resolves
-its exponential scale at the tuned $s_{1/2}(g)$; it does not give that
-scale at the fixed leading balance $\lambda=\lambda_*$ or determine a prefactor.
+its exponential scale at the tuned $s_{1/2}(g)$, and
+Corollary~\ref{cor:neutral-prefactor} gives its prefactor. Neither
+gives that scale at the fixed leading balance $\lambda=\lambda_*$.
 The inter-sector degeneracy of
 Theorem~\ref{thm:switch-small} is a separate statement: it compares the first
 neutral excitation with charge $\pm2$ and does not follow from the neutral

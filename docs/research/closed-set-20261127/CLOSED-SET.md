@@ -140,6 +140,18 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 
 ## Change log
 
+- **28 Nov, input (M) proved at the control (deduction).** At t = 3, s = 23/20 the minimum set of the scaled sourced
+  potential V¹ is exactly the background orbit p_bg·SO(3). The proof:
+  - a singular-value reduction (frame axis in the least eigenspace, positive orientation, equal repeated value);
+  - the scalar function F(X) with 9F′(X) = (X − 23/20)(−2X² + 127X/10 − 2);
+  - a single negative minimum, F(23/20) = −12167/64000, which equals V¹(p_bg) = −(t+2)s³(s−1)/(2t);
+  - equality forcing the orbit.
+
+  The algebra was checked in exact rational arithmetic. The small-coupling H8/switch deduction at this control is now
+  conditional on (S) alone. It still does not extend to the registered finite couplings, and (S) stays open.
+  Proof: *The Six Shapes of the Small Room*, §8 (from the 28 November referee report). The seven hypotheses are
+  unchanged.
+
 - **27 Nov, small-coupling H8 and switch (conditional deduction, reduced model).** Two named inputs:
   (S) the semiclassical harmonic limit per charge sector for wells that are group orbits (Simon 1983 for isolated
   minima; the orbit case by IMS in slice coordinates), and (M) the background orbit as the minimum set at s = 1.15

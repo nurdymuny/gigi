@@ -801,3 +801,23 @@ Every check listed under "Checks before any grid value" is rerun by the register
   The Hamiltonian, the measure and every acceptance rule stay as they are.
 - **It would not, by itself, release the grid.** The domain gate's rigorous cutoff machinery (degree cap 10) is
   written for the log chart. Porting it is a separate step.
+
+#### 5.11 results: check 2, the controls (28 November)
+
+Both controls **pass every registered check**. Run: `scripts/run_helike_sqrtg_checks.py --controls`, Rust `helike
+cone-sqrtg`, ladder Mq 4, 6, 8 (order Mq + 6) from the bare harmonic start; seam at order Mq + 8. Receipts:
+`research/sqrtg-20261127/controls/`.
+
+| g² | Helike gap | competitor gap | parity vs log chart Mq 10 (H / C) | seam | steps 6→8 (H / C) |
+|---|---|---|---|---|---|
+| 0.002 | 1.0890423 | 1.1011435 | 4.5×10⁻⁸ / 3.2×10⁻⁷ | 8.5×10⁻¹³ | 8.1×10⁻⁷ / 9.2×10⁻⁷ |
+| 0.004 | 1.0879679 | 1.0955537 | 7.3×10⁻⁷ / 5.3×10⁻⁶ | 1.3×10⁻¹² | 3.3×10⁻⁶ / 4.0×10⁻⁶ |
+
+The registered checks:
+- parity ≤ 10⁻⁴;
+- seam ≤ 10⁻⁸;
+- off-sheet vacuum weight ≤ 10⁻¹²;
+- all rungs settled.
+
+All are true at both points. Check 3 (the smoke point, s = 1.18, g² = 0.03; prediction: competitor step 6 → 8 ≤ 0.001)
+is next.

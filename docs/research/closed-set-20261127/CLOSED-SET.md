@@ -144,6 +144,19 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 
 ## Change log
 
+- **28 Nov, (M) on the whole source window [P] (reduced SU(2), t = 3).** For every s ∈ (1, 5/4) the minimum set of
+  the scaled sourced potential V¹ is exactly the background orbit p_bg·SO(3), with minimum −(5/6)s³(s − 1) = V¹(p_bg).
+  The proof of (M) at 23/20 uses s only through α₁ = s(5 − 2s), α₂ = s(5 − 4s)/3 and the root X = s; with s symbolic,
+  9F′(X) = (X − s)(−2X² + (15 − 2s)X + 20s − 25), the quadratic has one root in (0, 1) and one above 5 for all
+  s ∈ (2/3, 5/4), B(s) = s², and α₁ > α₂ > 0 exactly up to the window edge 5/4 = (t + 2)/(t + 1).
+  Proof: *The Six Shapes of the Small Room*, Corollary cor:source-minimum-window (§8). Check:
+  `scripts/check_six_shapes_minimum_window.py` (exact symbolic identities and sign conditions, plus direct sampling at
+  seven s); receipt `research/six-shapes-minimum-window-20261128/receipt.json`. Separately, 80 local minimizations
+  per s at seven values of s reach the claimed minimum to 10⁻⁸ and never go below it.
+  What this does not give: the count (S) uniform in s is still open, and near s = 1 the origin's excess
+  (5/6)s³(s − 1) → 0, so on the scale s − 1 = O(g²) the origin stays in the low spectrum (that is the neutral handoff).
+  Status of input (M): proved on the whole window at t = 3, not only at the control. No status changes elsewhere.
+
 - **28 Nov, the neutral well handoff, its tunnelling gap and its prefactor [P] (reduced SU(2), t = 3).** On the
   source scale s = 1 + λg², 0 ≤ λ ≤ 3λ*/2, with λ* = (6/5)ω_C = 0.950744…, for all sufficiently small g:
   - **Handoff.** The two lowest neutral levels are simple, form a pair isolated by a fixed gap, and are the ordered

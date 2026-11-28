@@ -249,6 +249,52 @@ one-variable problem is attained on the background orbit, as it must be. The der
 value and the attaining singular values were also checked in exact rational arithmetic.
 \end{remark}
 
+The value $s=23/20$ enters the proof only through $\alpha_1$, $\alpha_2$ and the root $X=s$. Keeping $s$ as a
+parameter gives (M) on the whole source window.
+
+\begin{corollary}[(M) on the whole window]\label{cor:source-minimum-window}
+For $\g=\su(2)$, $t=3$ and every $s\in(1,5/4)$, the minimum of $V^1$ is
+\[
+ V^1(p_{\rm bg})=-\tfrac56\,s^3(s-1)<0,
+\]
+and its minimum set is exactly $p_{\rm bg}SO(3)$, $p_{\rm bg}=s\operatorname{diag}(1/\sqrt3,1,1)$. The right end
+$5/4=(t+2)/(t+1)$ is the edge of the window of Lemma~\ref{lem:window}.
+\end{corollary}
+\noindent\emph{Standing:} proved here, for $t=3$ and the whole window.
+
+\begin{proof}
+Repeat the proof of Proposition~\ref{prop:source-minimum} with $s$ symbolic. By Lemma~\ref{lem:window} at $t=3$,
+\[
+ \alpha_1=s(5-2s),\qquad \alpha_2=\tfrac13 s(5-4s),\qquad \alpha_1-\alpha_2=\tfrac23 s(5-s).
+\]
+For $s\in(1,5/4)$ this gives $\alpha_1>\alpha_2>0$, which is all the reduction to diagonal matrices with a repeated
+value uses: $\alpha_2>0$ makes the value at nonpositive determinant nonnegative, and the coefficient
+$(\alpha_2+x^2)/2$ of $y^2+z^2$ stays positive. With $X=\sqrt3\,x$ the relaxed problem has
+$B(X)=(5X-X^2)/3-\alpha_2$, $F(X)=\tfrac12\bigl(\alpha_1X^2/3-\max(B,0)^2\bigr)$ and, where $B>0$ (so $0<X<5$),
+\[
+ 9F'(X)=(X-s)\,Q_s(X),\qquad Q_s(X)=-2X^2+(15-2s)X+20s-25 .
+\]
+For $s\in(2/3,5/4)$, $Q_s(0)=20s-25<0$, $Q_s(1)=18s-12>0$ and $Q_s(5)=10s>0$, and $Q_s\to-\infty$; so $Q_s$ has
+one root in $(0,1)$ and one above $5$. As in the proof of Proposition~\ref{prop:source-minimum}, the first root gives
+at most a local maximum and the only possible negative minimum is at $X=s$. There
+$B(s)=\bigl(5s-s^2-5s+4s^2\bigr)/3=s^2>0$ and
+\[
+ F(s)=\tfrac12\Bigl(\tfrac13 s^2(5s-2s^2)-s^4\Bigr)=-\tfrac56\,s^3(s-1)<0,
+\]
+which is $V^1(p_{\rm bg})=-(t+2)s^3(s-1)/(2t)$ at $t=3$. The attaining singular values are $x=s/\sqrt3<y=z=s$, so
+the relaxed minimum is attained under the original constraint, and equality forces positive orientation and
+$pp^{\mathsf T}=\operatorname{diag}(s^2/3,s^2,s^2)$, that is, $p\in p_{\rm bg}SO(3)$.
+\end{proof}
+
+\begin{remark}[What the corollary does not make uniform]\label{rem:source-minimum-window}
+The other zero of the unsourced potential, the origin, has $V^1(0)=0$ for every $s$. Its excess over the minimum,
+$\tfrac56s^3(s-1)$, is positive on the window but tends to $0$ as $s\to1$, so on the scale $s-1=O(g^2)$ the origin
+well stays in the low spectrum. That regime is the neutral handoff (Theorem~\ref{thm:neutral-handoff}); the corollary
+controls only the classical minimum set. It is the classical input that a count (S) uniform in $s$ would use away from
+$s=1$; that count is not proved here. The identities above are checked in exact symbolic arithmetic by
+\path{scripts/check_six_shapes_minimum_window.py}.
+\end{remark}
+
 \begin{theorem}[H8 and a switch at small coupling]\label{thm:switch-small}
 Let $t=3$ and $\g=\su(2)$.
 \begin{enumerate}[label=(\roman*)]

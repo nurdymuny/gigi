@@ -2,7 +2,7 @@
 """Exact, small checks of the SU(2), t=3 orbit-well count. No eigensolver."""
 from collections import Counter
 from fractions import Fraction
-from functools import lru_cache
+from functools import cmp_to_key, lru_cache
 from itertools import product
 import unittest
 
@@ -68,6 +68,19 @@ def ledger_from_rows(rows):
     return Counter((r, d, m) for r, d, charges in rows for m in charges)
 
 
+def compare_energies(left, right):
+    """Order r*alpha+d exactly, including the rational source shifts in r."""
+    def sign(x):
+        return (x > 0) - (x < 0)
+
+    a = left[0] - right[0]
+    b = 2 * (left[1] - right[1]) - 3 * a
+    # Twice the difference is a*sqrt(33)+b. Square only opposite signs.
+    if a * b >= 0:
+        return sign(a) or sign(b)
+    return sign(a) * sign(33 * a * a - b * b)
+
+
 class OrbitWellCount(unittest.TestCase):
     def test_colour_count_all_grades_through_eight(self):
         for degrees in product(range(9), repeat=3):
@@ -121,6 +134,47 @@ class OrbitWellCount(unittest.TestCase):
         self.assertGreater((a - helike_sq) * (c - helike_sq) - off_diag_sq, 0)
         self.assertLess(c, 4 * helike_sq)
         self.assertGreater(charge_one_sq, helike_sq)
+
+    def test_handoff_tilt_in_the_moving_source(self):
+        for h, lam in product(
+            (Fraction(1, 100), Fraction(1, 256)),
+            (Fraction(0), Fraction(3, 7), Fraction(4, 3)),
+        ):
+            s = 1 + lam * h
+            a = (1 - s) * (3 - 2 * s)
+            b = (1 - s) * ((1 - s) / 3 - s)
+            for r1, r23 in ((0, 0), (Fraction(1, 3), 2), (Fraction(7, 5), Fraction(11, 3))):
+                u = Fraction(r1 - r23, 2)
+                z = -r1 - Fraction(2, 3) * r23
+                self.assertEqual(-(a * r1 + b * r23) / (2 * h), lam * u + h * lam**2 * z)
+            # The values of U at the point and the orbit come from their row norms.
+            self.assertEqual(-(a * Fraction(1, 3) + b * 2) / (2 * h),
+                             -Fraction(5, 6) * lam - Fraction(5, 3) * h * lam**2)
+
+    def test_handoff_anchors_and_isolation_from_the_neutral_ledger(self):
+        # eta = lambda/lambda_*. The orbit shift in u units is -eta*alpha.
+        # Omitted orbit levels start above 11/2 and stay above 2 after that shift.
+        self.assertGreater(compare_energies((-Fraction(3, 2), Fraction(11, 2)), (0, 2)), 0)
+        energy_key = cmp_to_key(compare_energies)
+        delta = min(((-1, 2), (Fraction(1, 2), 0)), key=energy_key)
+        for eta in (Fraction(0), Fraction(3, 4), Fraction(1), Fraction(5, 4), Fraction(3, 2)):
+            with self.subTest(eta=eta):
+                levels = [
+                    ((r - (eta if r else 0), d), r)
+                    for (r, d, m), count in (origin_ledger(11) + orbit_ledger(11)).items()
+                    if m == 0
+                    for _ in range(count)
+                ]
+                levels.sort(key=lambda level: energy_key(level[0]))
+                ordered = [r for _, r in levels[:2]]
+                if eta == 1:
+                    self.assertEqual(sorted(ordered), [0, 1])
+                    self.assertEqual(compare_energies(levels[0][0], levels[1][0]), 0)
+                else:
+                    self.assertEqual(ordered, [0, 1] if eta < 1 else [1, 0])
+                higher, third = levels[1][0], levels[2][0]
+                gap = (third[0] - higher[0], third[1] - higher[1])
+                self.assertGreaterEqual(compare_energies(gap, delta), 0)
 
 
 if __name__ == "__main__":

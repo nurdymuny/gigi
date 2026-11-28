@@ -5,9 +5,11 @@
 cd docs/papers/six-shapes
 pdflatex paper.tex && pdflatex paper.tex      # TeX Live 2025; uses ../dgstyle.tex
 ```
-The draft is 74 pages and builds with no errors, undefined references or overfull lines.
-Appendix C contains the two-endpoint proof of (S) and the signed-charge count. Run
-`python -B scripts/check_h8_orbit_well_count.py -v` from the repository root for the light checks.
+Appendix C contains the two-endpoint proof of (S) and the signed-charge count.
+Appendix D proves the neutral wavefunction handoff. Read the landscape in §6
+with the local energies and repeated sections in §8 for the visual sequence.
+Run `python -B scripts/check_h8_orbit_well_count.py -v` from the repository root
+for the exact count, source-tilt and oscillator-isolation checks.
 
 ## What to read, and in what order
 1. **Abstract and §1 (Introduction).** The list of main results (T1)–(T8) is the contract of the paper. Each item names
@@ -30,20 +32,20 @@ Appendix C contains the two-endpoint proof of (S) and the signed-charge count. R
 - **Scope.** Everything concerns the reduced model. Check that no sentence suggests a statement about the full theory.
 - **Style.** Is it as plain as possible without losing a detail? Mark anything that is dense without need, or plain at
   the cost of precision.
-- **Length.** 74 pages is long. Mark proofs that could move to an appendix or a supplement (candidates: the
+- **Length.** Mark proofs that could move to a supplement (candidates: the
   classification in §4, the transport in §6, the certification in Appendix A).
-- **Figures.** Five, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
-  `python make_figures.py`). Check that each one shows what its caption claims, and no more:
+- **Figures.** Seven, made by `make_figures.py` from closed forms and the committed certification receipt (rerun:
+  `python make_figures.py`). Appendix E lists the provenance for every figure, and its "Plotted values" tables give the drawn numbers at representative points (written by `make_figures.py` in the same run as the figures); §8 has the handoff input table.
+  Check that each one shows what its caption claims, and no more:
   1. the six shapes (§5);
   2. the landscape and the gradient path (§6);
-  3. the levels at the zero-field well, leading terms only (§7);
+  3. the origin splitting, first order only (§7);
   4. the harmonic switch (§8);
-  5. the fences (§9).
+  5. the neutral handoff's local energies (§8);
+  6. its two well profiles and their changing weights (§8);
+  7. the fences (§9).
 
-  One colour per shape throughout: competitor blue, Helike orange, partner green, charge-1 pair violet. Appendix D
-  gives, for every figure, where each plotted quantity comes from (formula, theorem or receipt) and its values at
-  representative points. `make_figures.py` writes those tables (`sections/appD-figure-data.tex`) in the same run as
-  the figures, so check the plotted values against them rather than reading them off the plot.
+  One colour per shape throughout: competitor blue, Helike orange, partner green, charge-1 pair violet.
 
 ## Source notes behind each section
 See `README.md` (section-by-section sources and scripts).

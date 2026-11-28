@@ -1,0 +1,82 @@
+% Appendix E: figure provenance. ASCII only.
+\clearpage
+\section{Numerical inputs to the figures}\label{app:figure-sources}
+
+Table~\ref{tab:figure-sources} separates inputs to the drawings from the results
+illustrated by them. The generator is \path{docs/papers/six-shapes/make_figures.py}.
+All seven figures use $t=3$. A plotting mesh or a display amplitude is not a
+measurement; only the ceiling in Figure~\ref{fig:fences} uses a stored interval
+certificate. No finite-coupling spectral grid supplies the handoff figures.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}@{}}
+\toprule
+Figure & Numbers and their sources \\
+\midrule
+\ref{fig:six-shapes} &
+Table~\ref{tab:six} gives the four displayed frequencies:
+$\wC=(\sqrt{11}-\sqrt3)/2$,
+$\mu_+=(\sqrt{11}+\sqrt3)/2$, $2/\sqrt3$ and $4/\sqrt3$.
+The outlines are sections of the ellipsoid $\xi^{\mathsf T}(pp^{\mathsf T})^{-1}\xi=1$,
+at $p_{\rm MC}$ and $p_{\rm MC}\pm0.30v$.
+The generator extracts the unit directions $v$ from the Hessian of $W$ by
+centred differences of step $10^{-4}$ and a matrix diagonalization;
+the frequencies printed in the figure use the closed forms.
+The amplitude $0.30$ is a drawing choice. \\
+\addlinespace
+\ref{fig:landscape} &
+Along $p=\ell p_{\rm MC}$, use $g^2V=\tfrac56(\ell-\ell^2)^2$ and
+$\CS=3\ell^2-2\ell^3$ (Proposition~\ref{prop:mcline},
+Corollary~\ref{cor:csline}). At $\ell=0,1/2,1$, the first quantity is
+$0,5/96,0$, and the second is $0,1/2,1$.
+The sourced background's location $\ell=23/20$ is not drawn, since it is not a
+stationary point of this \emph{unsourced} potential; there the values are
+$1587/64000$ and $3703/4000$. Panel (c) contours the planar $W$ at 15 levels on
+$[-0.2,0.5]$. Its blue trace integrates \eqref{eq:path-flow} by
+explicit Euler, step $10^{-4}$, starting $10^{-4}$ along the downhill unit
+direction and stopping at $x^2+y^2<10^{-5}$ (cap $400{,}000$ steps).
+The exact action $1/(2\sqrt3)$ is from Theorem~\ref{thm:path-action},
+not a quadrature on that trace. \\
+\addlinespace
+\ref{fig:origin} &
+At $s=1$ the three lines drawn above the vacuum are $2/\sqrt3$,
+$2/\sqrt3-(16/3)g^2$, and $\wC$, for $0\le g^2\le0.03$.
+They are the leading terms of the levels in Corollary~\ref{cor:origin-eigen}:
+the algebraic quasimode centres (Theorem~\ref{thm:origin-split}) and the other
+well's harmonic offset (Proposition~\ref{prop:offset}).
+The sloped line omits the remainder; the plot is not a finite-coupling scan. \\
+\addlinespace
+\ref{fig:switch} &
+The generator evaluates $\sqrt{\lambda_{\min}(M_s)}$ and
+$\sqrt{2s(5/3-s)}$ on $1\le s\le1.24$, from
+\eqref{eq:switch-Ms}--\eqref{eq:switch-wH}. The marked root
+$(5\sqrt{33}-15)/12$ is from Theorem~\ref{thm:switch0}.
+The values $1.1674,1.1809,1.1931$ for $g^2=0.03,0.05,0.07$ are not drawn; they
+are listed in Table~\ref{tab:data-fig3}, copied from the
+prediction table in the \href{https://github.com/nurdymuny/gigi/blob/123cbbafc2fd954b727be7624e4c1e928534f934/docs/research/helike-flux-background-registration-2026-11-24.md}{dated registration},
+not observed crossing points. \\
+\addlinespace
+\ref{fig:handoff-energies}, \ref{fig:neutral-handoff} &
+Table~\ref{tab:handoff-inputs} gives the plotted energy and weight values;
+the paragraph following that table gives the contour matrices, masses,
+and display scale. Theorem~\ref{thm:neutral-handoff} gives the weights and
+their error statements, not a fit. \\
+\addlinespace
+\ref{fig:fences} &
+The lower curve is $(225+m^2)/(30\sqrt3)$ on the displayed range
+(Theorem~\ref{thm:fences-floor}); the curve joins integer charge values.
+The dashed level is $F_7=274/(30\sqrt3)$. The solid ceiling is the maximum of
+the five exact upper ends in Table~\ref{tab:fences-ceiling}, read from
+\path{research/h8-step3-certified-20261128/receipt.json}:
+$(512221,512196,511796,511395,511399)/10^5$ in coupling order
+$0.002,0.004,0.03,0.05,0.07$. \\
+\bottomrule
+\end{tabular}
+\caption{Input ledger for every figure. Equations give the generated curves;
+the registered ticks and certified ceiling are the only external numerical
+inputs. The visual recipe for each panel is in the named generator.}
+\label{tab:figure-sources}
+\end{table}
+
+\input{sections/appE-figure-values}

@@ -3,9 +3,10 @@ receipt; nothing is fitted. usage: python make_figures.py   (writes figures/*.pd
 
 Palette (the house colours of ../dgstyle.tex, validated for colour-vision deficiency): one colour per shape, fixed in
 every figure. competitor = chord blue, Helike = tangent orange, breathing partner = arc green, charge-1 pair = blend
-violet. Every curve is labelled directly in text ink, and line style is a second channel for print."""
+violet. Line style and direct labels are second channels for print."""
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -250,19 +251,95 @@ def fig_origin():
     save(fig, "fig4-origin")
 
 
-# ---------------------------------------------------------------- Figure 5: the fences
+# ---------------------------------------------------------------- The neutral handoff
+def fig_handoff():
+    # The two thin curves are local energies, not ordered finite-g eigenvalues.
+    eta = np.array([0.0, 1.5])
+    fig, ax = plt.subplots(figsize=(5.6, 2.55))
+    for x in (0.75, 1, 1.25):
+        ax.axvline(x, color=RULE, lw=0.85, ls=":" if x == 1 else "-")
+    ax.plot(eta, np.zeros_like(eta), color=INK, lw=1.5)
+    ax.plot(eta, 1 - eta, color=COMP, lw=1.75, ls=(0, (5, 2)))
+    ax.text(0.10, 0.88, r"winding-one, $e_{\rm w}$", color=INK, fontsize=8, va="bottom")
+    ax.text(0.10, 0.065, r"origin, $e_{\rm o}$", color=INK, fontsize=8)
+    ax.annotate("leading balance", xy=(1, 0), xytext=(1.43, 0.54),
+                fontsize=8, ha="right", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.65))
+    ax.set(xlim=(0, 1.5), ylim=(-0.55, 1.07), xlabel=r"source $\lambda/\lambda_*$",
+           ylabel=r"local energy $(e-\sigma)/\omega_C$")
+    ax.set_xticks([0, 0.75, 1, 1.25, 1.5], ["0", r"$3/4$", "1", r"$5/4$", r"$3/2$"])
+    ax.set_yticks([-0.5, 0, 0.5, 1])
+    save(fig, "fig-handoff-energies")
+
+    # Match the repeated sections in Figure 1 and the coordinates of Figure 2(c).
+    # The normalized 2-D local Gaussian has mass 1-exp(-r^2) inside its r-ellipse.
+    J = np.array([[OMEGA[0], -math.sqrt(2)], [-math.sqrt(2), 0]])
+    precision = (np.diag(OMEGA[:2]), (J @ J + 2 * np.eye(2)) / math.sqrt(11))
+    points = ((0, 0), (U, math.sqrt(2)))
+    angles = np.linspace(0, 2 * np.pi, 240)
+    circle = np.stack([np.cos(angles), np.sin(angles)])
+    profiles = []
+    for centre, matrix in zip(points, precision):
+        values, vectors = np.linalg.eigh(matrix)
+        ellipse = 0.13 * (vectors @ (circle / np.sqrt(values[:, None])))
+        profiles.append([np.asarray(centre)[:, None] + math.sqrt(-math.log1p(-mass)) * ellipse
+                         for mass in (0.95, 0.80, 0.50)])
+    fields = (
+        ("Before", r"$\lambda=3\lambda_*/4$", (0, 1), (r"$W_0\to0$", r"$W_1\to1$")),
+        ("At half weight", r"$s=s_{1/2}(g)$", (0.5, 0.5), (r"$W_0=1/2$", r"$W_1=1/2+O(g)$")),
+        ("After", r"$\lambda=5\lambda_*/4$", (1, 0), (r"$W_0\to1$", r"$W_1\to0$")),
+    )
+    fig, axes = plt.subplots(2, 3, figsize=(6.35, 5.1))
+    for col, (name, source, weights, values) in enumerate(fields):
+        for row, (weight, value) in enumerate(zip(weights, values)):
+            ax = axes[row, col]
+            ax.plot([0, U], [0, math.sqrt(2)], ls=":", lw=0.9, color=MUTED, zorder=1)
+            for centre, rings, w in zip(points, profiles, (1 - weight, weight)):
+                for j, (x, y) in enumerate(rings):
+                    ax.plot(x, y, color=RULE, lw=0.65, zorder=2)
+                    if w > 0:
+                        ax.fill(x, y, color=COMP, lw=0, alpha=w * (0.10 + 0.04 * j), zorder=2)
+                        ax.plot(x, y, color=COMP, lw=0.7 + 0.65 * w, alpha=0.32 + 0.68 * w, zorder=3)
+                ax.plot(*centre, "o", color=INK if w else MUTED, ms=2.6, zorder=4)
+            ax.set(xlim=(-0.28, 0.91), ylim=(-0.31, 1.78), xticks=(0, U), yticks=(0, math.sqrt(2)))
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_xticklabels(["0", r"$1/\sqrt{3}$"] if row == 1 else [])
+            ax.set_yticklabels(["0", r"$\sqrt{2}$"] if col == 0 else [])
+            ax.tick_params(length=2.6, labelsize=7)
+            if col == 0:
+                ax.set_ylabel(r"$\sqrt{2}\,y$", labelpad=4)
+            if row == 1:
+                ax.set_xlabel(r"$x$", labelpad=1)
+            if row == 0:
+                ax.set_title(f"{name}\n{source}", fontsize=9.5, pad=6)
+            ax.text(0.94, 0.46, value, transform=ax.transAxes, ha="right", fontsize=8,
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.86, pad=0.6))
+    fig.text(0.055, 0.71, "ground state", rotation=90, va="center", ha="center", fontsize=9)
+    fig.text(0.055, 0.258, "first excited", rotation=90, va="center", ha="center", fontsize=9)
+    fig.subplots_adjust(left=0.18, right=0.99, bottom=0.10, top=0.90, wspace=0.18, hspace=0.16)
+    save(fig, "fig-neutral-handoff")
+
+
+# ---------------------------------------------------------------- The fences
 def fig_fences():
-    rec = json.loads((ROOT / "research/h8-step3-certified-20261128/receipt.json").read_text())  # noqa: F841 (provenance)
+    rec = json.loads((ROOT / "research/h8-step3-certified-20261128/receipt.json").read_text())
+    rows = rec["couplings"]
+    registered = list(map(Fraction, ("0.002", "0.004", "0.03", "0.05", "0.07")))
+    if not rec["all_certified"] or [Fraction(str(row["g2"])) for row in rows] != registered:
+        raise ValueError("The fence chart requires the five registered certificate rows")
+    estimates = [row["mu2_certified_upper"] for row in rows]
+    if not all(row["K-mu*M_negative_definite"] for row in estimates):
+        raise ValueError("A fence ceiling is not certified")
     sigma = 3 * S / 2
     floor = lambda m: sigma + m ** 2 / (4 * T * sigma)
     thresh = 274 / (30 * math.sqrt(3))
-    ceiling = 5.12221                                    # largest certified upper end mu* over the five couplings (exact 512221/10^5, strict)
+    ceiling = float(max(Fraction(row["mu_star_exact"]) for row in estimates))
     m = np.arange(0, 10)
     fig, ax = plt.subplots(figsize=(5.4, 3.2))
     ax.axhline(thresh, color=MUTED, lw=0.9, ls="--")
     ax.text(0.1, thresh + 0.012, r"$274/(30\sqrt{3})=5.2731$, the floor at $|m|=7$", fontsize=7.5, color=MUTED, va="bottom")
     ax.axhline(ceiling, color=COMP, lw=1.7)
-    ax.text(0.1, ceiling - 0.015, "certified ceiling: $E_{1,0}<5.12221$\n(the second charge-0 eigenvalue)", fontsize=8, color=INK, va="top")
+    ax.text(0.1, ceiling - 0.015, f"certified ceiling: $E_{{1,0}}<{ceiling:.5f}$\n(the second charge-0 eigenvalue)",
+            fontsize=8, color=INK, va="top")
     mm = np.linspace(0, 9.4, 300)
     ax.plot(mm, floor(mm), color=INK, lw=1.0)
     open_m = m[(m >= 1) & (m <= 6)]; excl = m[m >= 7]
@@ -284,7 +361,6 @@ def fig_fences():
 # ---------------------------------------------------------------- Appendix D: the data behind every figure
 DATA = {}
 REG_SRC = "docs/research/helike-flux-background-registration-2026-11-24.md"
-CERT_SRC = "research/h8-step3-certified-20261128/receipt.json"
 
 
 def tex_table(label, caption, cols, head, rows):
@@ -296,32 +372,17 @@ def tex_table(label, caption, cols, head, rows):
 
 
 def write_figure_data():
-    """Write sections/appD-figure-data.tex: for every figure, the formula or file each plotted quantity comes from and
+    """Write sections/appE-figure-values.tex: for every figure, the formula or file each plotted quantity comes from and
     the plotted values at representative points. Generated by this script, so the tables and figures cannot drift."""
     f = lambda x, n=4: f"${x:.{n}f}$"
     sci = lambda x: "$%s\\times10^{%d}$" % tuple(f"{x:.0e}".split("e")[0:1] + [int(f"{x:.0e}".split("e")[1])])
-    L = ["% generated by make_figures.py -- do not edit by hand",
-         "\\section{The data behind the figures}\\label{app:figure-data}",
-         "Every figure is drawn by \\texttt{make\\_figures.py} (in the code archive) from closed forms in the text or "
-         "from a committed receipt; nothing is fitted. For each figure, the table below gives where each plotted "
-         "quantity comes from and its values at representative points. The script writes these tables as well, so "
-         "the tables and the figures cannot drift apart. Throughout, $t=3$, $u=1/\\sqrt t$, and decimals are "
-         "rounded to the digits shown.", ""]
-    # Figure 1
-    rows = []
-    for name, val, formula, charge, drawn in (
-            ("competitor", W_C, "$\\tfrac12(\\sqrt{t+8}-\\sqrt t)$", "0", "the unique mode"),
-            ("Helike", W_H, "$2/\\sqrt t$", "$\\pm2$", "the member $E_{22}-E_{33}$"),
-            ("partner", MU_P, "$\\tfrac12(\\sqrt{t+8}+\\sqrt t)$", "0", "the unique mode"),
-            ("charge-1 pair", W_PAIR, "$\\sqrt t+1/\\sqrt t$", "$\\pm1$", "the member $E_{12}+uE_{21}$")):
-        rows.append([name, formula, f(val, 4), charge, drawn])
-    L.append(tex_table("tab:data-fig1",
-        "Data for Figure~\\ref{fig:six-shapes}. Modes are eigenvectors of $\\operatorname{Hess}W$ at "
-        "$\\pmc=\\operatorname{diag}(u,1,1)$ (computed numerically, $g=1$; the frequencies agree with the closed forms "
-        f"to {sci(max(abs(abs(ev[np.argmin(np.abs(np.abs(ev)-v))])-v) for v in (W_C, W_H, MU_P, W_PAIR)))}). "
-        "Drawn: the cross-sections of $\\{x:x^{\\mathsf T}(pp^{\\mathsf T})^{-1}x=1\\}$ for $p=\\pmc\\pm0.3\\,v$, $v$ a "
-        "unit mode; source: Theorem~\\ref{thm:six} and Table~\\ref{tab:six}.",
-        "llrcl", ["shape", "frequency", "value", "charge", "member drawn"], rows))
+    L = ["% generated by make_figures.py -- do not edit by hand; input at the end of appE-figure-sources.tex",
+         "\\subsection*{Plotted values}",
+         "The tables below give the drawn quantities at representative points, so a reader can check a curve without "
+         "reading it off the plot. \\texttt{make\\_figures.py} writes them in the same run as the figures, so the two "
+         "cannot drift apart. Figure~\\ref{fig:six-shapes} draws the frequencies of Table~\\ref{tab:six}, the "
+         "handoff figures draw Table~\\ref{tab:handoff-inputs}, and the per-coupling ceilings are in "
+         "Table~\\ref{tab:fences-ceiling}; they are not repeated here. Decimals are rounded to the digits shown.", ""]
     # Figure 2
     vline = lambda l: (1 + 2 / T) * (l - l ** 2) ** 2 / 2
     cs = lambda l: 3 * l ** 2 - 2 * l ** 3
@@ -364,7 +425,6 @@ def write_figure_data():
         "not certified values at these couplings.",
         "rrrr", ["$g^2$", "Helike $2u$", "breathing $2u-\\tfrac{16}{3}g^2$", "limit $\\wC$"], rows))
     # Figure 5
-    rec = json.loads((ROOT / CERT_SRC).read_text())
     sig = 3 * S / 2; U5 = 274 / (30 * math.sqrt(3))
     rows = []
     for m in range(10):
@@ -373,23 +433,13 @@ def write_figure_data():
         rows.append([str(m), f"${225 + m * m}/(30\\sqrt3)$", f(b), st])
     L.append(tex_table("tab:data-fig5a",
         "Data for Figure~\\ref{fig:fences}: the charge barrier $\\sigma+m^2/(4t\\sigma)=(225+m^2)/(30\\sqrt3)$ at "
-        "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-barrier}), compared with the certified ceiling $5.12221$.",
+        "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-barrier}), compared with the certified ceiling $5.12221$ of Table~\\ref{tab:fences-ceiling}.",
         "rlrl", ["$|m|$", "barrier (exact)", "decimal", "status"], rows))
-    rows = []
-    for c in rec["couplings"]:
-        lo, hi = c["mu2_enclosure"]
-        rows.append([c["g2"], f"{lo:.5f}", f"{hi:.5f}", f"{U5 - hi:.4f}", c["verdict"].split(":")[0]])
-    L.append(tex_table("tab:data-fig5b",
-        "Data for Figure~\\ref{fig:fences}: the certified upper ends for $E_{1,0}$ at each registered coupling, read "
-        "from \\texttt{" + CERT_SRC.replace("_", "\\_") + "} (Theorem~\\ref{thm:fences-ceiling}, "
-        "Appendix~\\ref{app:certification}). The drawn ceiling is the largest upper end, $5.12221$. Margin: "
-        "$274/(30\\sqrt3)$ minus the upper end.",
-        "lrrrl", ["$g^2$", "enclosure, lower", "upper end", "margin", "verdict"], rows))
     L.append("\\clearpage")
-    (HERE / "sections" / "appD-figure-data.tex").write_text("\n".join(L) + "\n")
+    (HERE / "sections" / "appE-figure-values.tex").write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
-    fig_six_shapes(); fig_landscape(); fig_switch(); fig_origin(); fig_fences(); write_figure_data()
+    fig_six_shapes(); fig_landscape(); fig_switch(); fig_origin(); fig_handoff(); fig_fences(); write_figure_data()
     print("eigenvalues of Hess W at q_MC:", np.round(np.sort(ev), 5))
     print("written:", sorted(p.name for p in OUT.iterdir()))

@@ -382,8 +382,6 @@ Inputs: Table~\ref{tab:handoff-inputs}.}
 
 \noindent\emph{Standing:} proved in Appendix~\ref{app:neutral-handoff}, using the
 normal charts of Appendix~\ref{app:orbit-count} on the moving source scale.
-The light check \path{scripts/check_h8_orbit_well_count.py} checks the source
-tilt and the isolated pair in the harmonic model by exact arithmetic.
 
 \clearpage
 
@@ -425,13 +423,51 @@ the contour equation is $(\xi-\xi_i)^{\mathsf T}A_i(\xi-\xi_i)
 the display scale, not a coupling at which any weights were computed.
 Appendix~\ref{app:figure-sources} gives the inputs for the other figures.
 
+\subsubsection*{Width of the neutral handoff}
+
+\begin{theorem}[Tunnelling gap and width of the neutral handoff]\label{thm:neutral-tunnelling}
+In the setting and source interval of Theorem~\ref{thm:neutral-handoff}, put
+$G(s)=E_{1,0}(s)-E_{0,0}(s)$ in the original Hamiltonian's energy units.
+For each $w\in[1/4,3/4]$ there is exactly one source $s_w$ at which $W_0=w$.
+Writing $G_{1/2}=G(s_{1/2})$, as $g\to0$ one has
+\begin{align}
+ G(s_w)&=\frac{G_{1/2}}{2\sqrt{w(1-w)}}(1+o(1)),
+       &&\text{uniformly for }w\in[1/4,3/4],\label{eq:tunnel-profile}\\
+ s_{3/4}-s_{1/4}
+   &=\left(\frac{12}{5\sqrt3}+o(1)\right)g^2G_{1/2},
+ &\min_s G(s)&=(1+o(1))G_{1/2}.\label{eq:tunnel-width}
+\end{align}
+Moreover,
+\begin{equation}\label{eq:tunnel-exponent}
+ \lim_{g\to0}-g^2\log G_{1/2}
+ =\lim_{g\to0}-g^2\log \min_s G(s)
+ =\lim_{g\to0}-g^2\log(s_{3/4}-s_{1/4})=\frac{1}{2\sqrt3}.
+\end{equation}
+The minimum in these formulas is over the stated moving source interval.
+\end{theorem}
+
+\begin{plain}
+The midpoint that controls the gap is halfway in action along the curved
+path, not halfway along the straight segment between the wells. The ground
+state has a small but nonzero amplitude through a tube around that path.
+The other neutral state must reverse sign between the wells. The cost of
+doing so is measured against the square of that amplitude. This fixes
+the exponential rate of the gap; it does not give its prefactor.
+\end{plain}
+
+\noindent\emph{Standing:} proved in Appendix~\ref{app:neutral-handoff}.
+The light check \path{scripts/check_h8_orbit_well_count.py} verifies
+source, harmonic and width identities by exact arithmetic; it does not
+measure the gap.
+
 \begin{remark}[Two different exchanges]\label{rem:switch-endpoints}
 The handoff is between the ground profiles of two wells, both neutral. The
 origin's breathing excitation is above this pair; at $s=1$ it is the third
 neutral level (Corollary~\ref{cor:origin-eigen}). The same-charge gap is
-strictly positive at fixed $g$ and tends to zero at $\lambda=\lambda_*$. The
-proof does not give a tunnelling law, the width of the mixing region, or
-uniqueness of the half-weight point. The inter-sector degeneracy of
+strictly positive at fixed $g$. Theorem~\ref{thm:neutral-tunnelling} resolves
+its exponential scale at the tuned $s_{1/2}(g)$; it does not give that
+scale at the fixed leading balance $\lambda=\lambda_*$ or determine a prefactor.
+The inter-sector degeneracy of
 Theorem~\ref{thm:switch-small} is a separate statement: it compares the first
 neutral excitation with charge $\pm2$ and does not follow from the neutral
 weight exchange.

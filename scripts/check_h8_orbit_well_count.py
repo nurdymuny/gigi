@@ -176,6 +176,34 @@ class OrbitWellCount(unittest.TestCase):
                 gap = (third[0] - higher[0], third[1] - higher[1])
                 self.assertGreaterEqual(compare_energies(gap, delta), 0)
 
+    def test_handoff_width_primitive_and_quarter_band(self):
+        # For q=w(1-w), differentiate 2(2w-1)/sqrt(q) over q^(3/2).
+        for w in (Fraction(1, 4), Fraction(1, 3), Fraction(1, 2), Fraction(3, 4)):
+            q, q_prime = w * (1 - w), 1 - 2 * w
+            self.assertEqual(4 * q - (2 * w - 1) * q_prime, 1)
+
+        # At the quarter weights sqrt(q)=sqrt(3)/4. Use coefficients of 1/sqrt(3).
+        lo, hi = (8 * (2 * w - 1) for w in (Fraction(1, 4), Fraction(3, 4)))
+        a = Fraction(5, 6)
+        self.assertEqual((hi - lo) / (4 * a), Fraction(12, 5))
+
+        # Independent normalization check: in a constant-coupling pair the two
+        # signed detunings are +/- G_half/sqrt(3), giving the same source width.
+        self.assertEqual(Fraction(1, 3) / (1 + Fraction(1, 3)), Fraction(1, 4))
+        self.assertEqual(2 / a, (hi - lo) / (4 * a))
+
+    def test_tube_bridge_cost_does_not_count_straight_motion_twice(self):
+        # Two non-collinear constant velocities in time intervals of length 1.
+        # The bridge shift has zero endpoint displacement and no cross term.
+        velocities = ((Fraction(1, 2), Fraction(2)), (Fraction(3, 2), Fraction(-1)))
+        straight = tuple((a + b) / 2 for a, b in zip(*velocities))
+        shift = tuple(tuple(v - u for v, u in zip(row, straight)) for row in velocities)
+        kinetic = lambda rows: sum(v * v for row in rows for v in row) / 2
+        free_cost = kinetic((straight, straight))
+        self.assertEqual(kinetic(velocities), free_cost + kinetic(shift))
+        self.assertGreater(kinetic(shift), 0)
+        self.assertGreater(free_cost, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -415,3 +415,106 @@ offsets. A separate, unrenormalized integration of $(x,y,\int U)$
 checks the coefficient through \eqref{eq:prefactor-endpoint}.
 These are numerical evaluations of an exact positive coefficient;
 they do not replace any estimate in the proof.
+
+\subsection{An outward enclosure for the rounded value}
+
+To certify the decimal, I bound the two infinite-time ends
+analytically and use outward Arb arithmetic
+\cite{johansson,pythonflint} only on a finite segment of the
+same exact path. The code is \path{scripts/certify_six_shapes_prefactor.py}.
+
+\emph{Winding-one end.}
+For $0\le r\le\epsilon=10^{-5}$ put
+$q_\pm(r)=\Omega-\beta_2r\pm r^2$.
+For either barrier, the polynomial
+\[
+ \mathcal R_q=2-r-q/u-q^2(1-r)-r q(1-r)q'
+\]
+has no constant or linear term, because
+$\Omega^2+\Omega/u=2$ and $(3\Omega+1/u)\beta_2=1-\Omega^2$.
+Horner evaluation of $\mathcal R_q/r^2$ on $[0,\epsilon]$ gives
+strictly positive sign for $q_-$ and strictly negative sign for $q_+$.
+With logarithmic time $\theta=\log(r/(1-r))$ we have
+$d\theta/d\tau=z>0$ and the equation for $z$ is strictly decreasing
+in $z$ on this positive region. Hence comparison starting at any
+finite negative $\theta$, and then sending it to $-\infty$, traps
+the exact branch between the barriers: the initial discrepancy
+tends to zero since $z,q_\pm\to\Omega$, and its wrong-sign part cannot
+grow. This brackets the initial $z$ for the middle integration.
+It also bounds the first integral by inserting
+$(z-\Omega)/r\in[-\beta_2-\epsilon,-\beta_2+\epsilon]$ into
+\[
+ \frac{d}{dr}\int R\,d\tau
+ =\frac{(z-\Omega)/r+\lambda_*(2-uz)-z+
+                 \lambda_*r(z^2/2-1)}{z(1-r)}.
+\]
+The apparent singularity at $r=0$ has been removed before
+the interval evaluation.
+
+\emph{Finite segment.}
+After translating $\theta$ so it starts at $0$ when $r=\epsilon$,
+the exact coordinates obey
+\begin{align*}
+ r&=\frac{1}{1+[(1-\epsilon)/\epsilon]e^{-\theta}},&
+ \frac{dz}{d\theta}&=\frac{2-r}{z}-\frac1u-z(1-r),\\
+ \frac{d}{d\theta}\int R\,d\tau
+   &=1-r+\frac{\lambda_*}{z}
+      \left(\frac{(u-rz)^2}{2}-(1-r)^2\right).
+\end{align*}
+Use $448$ steps of length $1/16$, with $128$-bit working precision.
+For each step a Picard box contains the entire trace: the initial
+ball plus the interval of elapsed time times the range of the
+vector field is strictly inside the $z$ box. The exact logistic
+formula supplies the $r$ range. Compute degree-ten Taylor
+polynomials about the starting midpoint of $z$, and bound their
+degree-eleven remainder coefficients on the whole box using
+the same Taylor recurrence. This is a Taylor-theorem bound,
+not a comparison of two unvalidated numerical runs.
+On every box the derivative of the $z$ right-hand side with
+respect to $z$ is at most $-1$. An initial radius $\eta$ thus
+contributes at most $\eta e^{-1/16}$ to the next $z$ radius and
+at most $\eta/16$ times the maximum absolute $z$ derivative of
+the integral rate to the integral error. Both errors are added
+outwards. The resulting middle interval includes initial
+uncertainty, all Taylor remainders, and roundoff.
+
+\emph{Origin end.}
+At the terminal point $(x_T,y_T)$ the enclosure verifies
+$x_T<u/2$ and $y_T^2<1/2$. The exact planar equations preserve
+$0\le x\le u/2$ and $0\le y\le y_T$: on the upper $x$ face
+$\dot x=y^2-1/2<0$, and $\dot y\le-(u/2)y$.
+For time $v\ge0$ from that endpoint, $y^2\le y_T^2e^{-uv}$ and
+the integrating factor for $x$ gives $x\le Be^{-uv}$, where
+$B=|x_T|+y_T^2/(1/u-u)$.
+The tail of $R=\lambda_*U+\dot r/r$ is therefore
+$-\log r_T$ plus an error of magnitude at most
+$\lambda_*(B^2/2+y_T^2)/u$. This bounds the integral up to
+infinite time, not just to the last numerical step.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contribution to $\int R\,d\tau$ & Lower bound & Upper bound\\
+\midrule
+Winding-one end & $7.367098\times10^{-6}$ & $7.367534\times10^{-6}$\\
+Finite segment & $0.8314237556$ & $0.8314237623$\\
+Origin end & $6.9143299\times10^{-8}$ & $6.9143316\times10^{-8}$\\
+Full integral & $0.8314311919$ & $0.8314311989$\\
+\bottomrule
+\end{tabular}
+\caption{Outward bounds from \protect\path{scripts/certify_six_shapes_prefactor.py}.
+The sum uses the internal Arb balls before coarsening to the decimal
+endpoints in the table. These are bounds on one path, not on a spectral grid.}
+\label{tab:prefactor-enclosure}
+\end{table}
+
+Substituting the outward full integral into
+\eqref{eq:prefactor-integral} and \eqref{eq:prefactor-endpoint},
+with all scalar constants enclosed as well, gives
+\begin{equation}\label{eq:prefactor-certified}
+ 0.9905565925<C_*<0.9905565995 .
+\end{equation}
+The checker verifies these printed endpoints against the internal
+ball. They are strictly inside $(0.990555,0.990565)$, so the exact
+coefficient rounds to $0.99056$ at five decimal places.

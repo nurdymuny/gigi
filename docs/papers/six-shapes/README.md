@@ -31,9 +31,9 @@ on that moving source interval. The source width between 25% and 75% winding-one
 weight is asymptotic to `12g²/(5√3)` times the minimum gap. The half-weight
 source is unique there. Appendix F gives the leading gap
 `C* g^(-5/2) exp[-1/(2√3 g²)]` with an exact positive flux formula for
-`C*`. Its one-path quadrature gives `C* ≈ 0.99056`; the decimal is
-not interval-certified, and the theorem does not give a numerical
-finite-coupling threshold.
+`C*`. Its outward one-path enclosure is
+`0.9905565925 < C* < 0.9905565995`, certifying the rounded `0.99056`.
+The theorem does not give a numerical finite-coupling threshold.
 
 Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
 
@@ -76,7 +76,7 @@ Paths are relative to the repository root.
 | `sections/appC-orbit-count.tex` | proof of (S) at the two endpoints and exact signed-charge ledger | `scripts/check_h8_orbit_well_count.py` |
 | `sections/appD-neutral-handoff.tex` | isolated neutral pair, well weights, gap profile, width law, and matching logarithmic bounds from a connecting tube | `scripts/check_h8_orbit_well_count.py` (exact source, oscillator, and proof-algebra checks; no spectral calculation) |
 | `sections/appE-figure-sources.tex` | source ledger for all figures; §8 gives the handoff input table | `make_figures.py`, formulas, registration and certified receipt |
-| `sections/appF-neutral-prefactor.tex` | five transverse directions, matched single-well tails, projected flux and leading prefactor | `python scripts/check_six_shapes_prefactor.py` replays the quadrature table (SciPy, no spectral grid) |
+| `sections/appF-neutral-prefactor.tex` | transverse quadraticity, matched tails, projected flux and certified rounding | `python scripts/certify_six_shapes_prefactor.py` (outward Arb enclosure); `python scripts/check_six_shapes_prefactor.py` (floating-point cross-check) |
 | `refs.tex` | bibliography; every entry is cited | — |
 
 My point-by-point response to the 28 November report is `REVISION-2026-11-28.md`.

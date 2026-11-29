@@ -14,7 +14,8 @@ The builder makes the PDF, both archives and `MANIFEST.txt`, then checks from em
 - all figures and the Appendix E values regenerate;
 - with `CERT=1`, the five registered certified ceilings reproduce or improve (about 35 minutes).
 
-Pass the verified version DOI of *The Lowest Note* as the second argument if it is already public.
+Pass the verified version DOI of *The Lowest Note* as the second argument: it is public as
+`10.5281/zenodo.24599460`.
 Otherwise leave that argument empty; the related-work field is omitted, not filled with a placeholder.
 Upload only after the `CERT=1` build ends with `built:`, produces a fresh manifest,
 and writes `RELEASE_CHECKS_PASSED` in `BUILD_STATUS.txt`.

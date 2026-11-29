@@ -421,6 +421,92 @@ $1/4$ to $3/4$, which gives $8/\sqrt3$. These are finite
 enclosures at the named coupling for the reduced neutral
 operator; they are not a published revision of the paper.
 
+## The actual minimum on the moving source window
+
+At $g=10^{-20}$, keep the full window
+$0\le\lambda\le3\lambda_*/2$ and differentiate with respect to
+$\lambda$ (so $ds=h\,d\lambda$). Write $G=E_{1,0}-E_{0,0}$,
+$a=5/6$, and $\varepsilon=10^{-8}$. The same two-state compression
+bound is uniform on this window:
+$\|PQP+aPMP\|<\varepsilon$ and
+$|\operatorname{tr}(PMP)-1|<2\varepsilon$. Feynman--Hellmann gives
+
+$$
+G'=a(2w-1)+r,\qquad
+|r|< b=2(a+1)\varepsilon .
+$$
+
+In particular $G'<0$ below quarter weight and $G'>0$ above
+three-quarter weight. The weight derivative established above
+and the endpoint bracketing imply the intermediate band is a
+single closed source interval. Every minimum of the gap over the
+stated window is interior to this band. At any stationary point
+in it, $|w-1/2|<b/(2a)=2.2\times10^{-8}$.
+
+**Uniqueness.** Let $u_j$, $j=0,1$, be the two exact neutral
+eigenstates, $E_j=E_{j,0}$, and use the neutral reduced resolvent.
+Differentiating each eigenvalue equation twice gives
+
+$$
+E_j''=\langle u_j,2h Z u_j\rangle
+ +2\langle Q u_j,(E_j-A)^{-1}_{u_j^\perp}Q u_j\rangle .
+$$
+
+The pairing with the resolvent is interpreted in form sense, as
+in the weight derivative. The contribution of $u_1$ to $E_0''$ is
+negative and that of $u_0$ to $E_1''$ is positive. Consequently
+
+$$
+G''=\frac{4|\langle u_1,Q u_0\rangle|^2}{G}+\mathcal R .
+$$
+
+Both exact levels are below $e_++10^{-8}$ by the two disjoint
+oscillator trials, so the remainder of the neutral spectrum is
+more than $0.17$ above either one. Since $-50\le E_j<6$,
+$\sup_{x\ge E_j+0.17}(x+51)/(x-E_j)<400$.
+The form bound on $Q$ gives
+$\|(A+51)^{-1/2}Q u_j\|\le34\sqrt{57}$.
+The explicit $2hZ$ terms are bounded using
+$|Z|\le |p|^2\le64+288V$ and $\int V|u_j|^2\le112h$.
+Thus $|\mathcal R|<2\times10^8$. On the band,
+$|\langle u_1,Q u_0\rangle|\ge
+a\sqrt{3/16-3\varepsilon}-\varepsilon>0.36$, and
+$G<3\exp(18\times10^9-d/h)<10^{-12}$. The resulting
+$G''>0$ throughout the band proves there is exactly one
+minimum, and it is nondegenerate.
+
+**Value and location.** Set $m=5/16-10^{-7}>0$, so $G w'>m$
+on the band. Between $w=1/2$ and the minimizing weight, write
+$x=|w-1/2|$. In the direction of decreasing gap the upper
+bound on the decrease of $\log G$ per unit weight is
+$(b-2ax)/m$, on either side of half weight. Integrating up to
+$b/(2a)$ gives
+
+$$
+0\le 1-\frac{G_{\min}}{G_{1/2}}
+\le \log\frac{G_{1/2}}{G_{\min}}
+<\frac{b^2}{4am}<1.3\times10^{-15}.
+$$
+
+If the two locations coincide, the difference is simply zero.
+The previously printed enclosure
+$0.98748<G_{\min}/T_h<0.99363$ holds for the actual minimum as
+well: at the lower end use the unrounded bound
+$0.9969(0.9905565925)(1-1.3\times10^{-15})>0.98748$.
+For the location in source units, $|G'|\le2b$ between the two
+weights, so $G(w)/G_{1/2}\le\exp(b^2/(am))$ there.
+Integrate $ds/dw=hG/(Gw')$ and use the lower bound
+$s_{3/4}-s_{1/4}>1.368hT_h$ to get
+
+$$
+|s_{\min}-s_{1/2}|<5.2\times10^{-8}(s_{3/4}-s_{1/4}) .
+$$
+
+These statements concern the neutral pair at the one named
+coupling on this moving window; they do not locate the separate
+crossing with the charge-two sector or assert a minimum outside
+this window.
+
 ## Replay
 
 Run the following from the pinned checkout. Both use one-dimensional
@@ -434,6 +520,8 @@ $W(0.469)=0.1440402197\ldots$ on opposite sides of $d/2$.
 With contraction $0.57$ and radius $3.4\times10^{-14}$,
 the side-exit cost exceeds the target. Removing the contraction
 or substituting radius $3.2\times10^{-14}$ is rejected.
+The minimum-gap check also rejects removal of the positive
+within-pair term in the convexity estimate.
 For the interaction-matrix method see [Klein and Rosenberger,
 Sec. 6](https://arxiv.org/abs/2005.13852). Their general method
 is asymptotic; the finite numbers in this note come from the

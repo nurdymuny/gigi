@@ -624,23 +624,31 @@ With $G_{1/2}=E_{1,0}(s_{1/2})-E_{0,0}(s_{1/2})$,
  0.98748 &< G_{1/2}/T_h < 0.99363, \label{eq:finite-neutral-gap}\\
  1.368 &< (s_{3/4}-s_{1/4})/(hT_h) < 1.377. \label{eq:finite-neutral-width}
 \end{align}
-Before rounding these endpoints outwards, the gap is within $0.31\%$
-of $C_*T_h$ and the source width is within $0.32\%$ of
+Before rounding these endpoints outwards, the half-weight gap is within
+$0.31\%$ of $C_*T_h$ and the source width is within $0.32\%$ of
 $(12/(5\sqrt3))C_*hT_h$.
+The gap has a unique, nondegenerate minimum $G_{\min}$ on this
+source window. Its winding weight $w_{\min}$ satisfies
+\begin{equation}\label{eq:finite-neutral-minimum}
+ |w_{\min}-1/2|<2.2\times10^{-8},\qquad
+ 0\le 1-G_{\min}/G_{1/2}<1.3\times10^{-15}.
+\end{equation}
+The numerical interval \eqref{eq:finite-neutral-gap} also holds
+with $G_{1/2}$ replaced by $G_{\min}$.
 \end{corollary}
 
 \begin{plain}
-At this coupling I can bound the gap itself, rather than only the
-coefficient it approaches after rescaling. The two numbers here measure
-different things: the energy separation at equal well weights, and how
-far I have to move the source for the winding weight to go from one
-quarter to three quarters.
+The gap is smallest almost exactly where the ground state puts half
+its probability near the winding well. Equal weight need not locate the minimum
+exactly, but the error in the gap is bounded. The width measures something
+different: how far I have to move the source for the winding weight to go
+from one quarter to three quarters.
 \end{plain}
 
 \noindent\emph{Standing:} the finite estimates and their replay are
 given in Appendix~\ref{app:neutral-prefactor}, \S\ref{app:neutral-finite}.
-These intervals do not bound the global minimum over the source window
-or certify the separate inter-sector crossing at this coupling.
+The minimum is over this moving window only. These bounds do not
+certify the separate inter-sector crossing at this coupling.
 
 \begin{remark}[Two different exchanges]\label{rem:switch-endpoints}
 The handoff is between the ground profiles of two wells, both neutral. The

@@ -92,6 +92,33 @@ def spectral_budgets(u, omega):
             "conditional width factor")
 
 
+def minimum_gap_budgets(u, *, pair_multiplier=4):
+    h = arb("1e-40")
+    a = arb(5) / 6
+    epsilon = arb("1e-8")
+    slope_error = 2 * (a + 1) * epsilon
+    shift = slope_error / (2 * a)
+    weight_rate = 2 * a * 3 / 16 - arb("1e-7")
+    require(a / 2 > slope_error and weight_rate > 0, "minimum is interior to the weight band")
+    require(shift < arb("2.21e-8"), "minimum weight localization")
+
+    gap_cap = arb("1e-12")
+    require(arb(3).log() + arb("18e9") - u / (2 * h) < gap_cap.log(), "gap cap on the weight band")
+    q01 = a * (arb(3) / 16 - 3 * epsilon).sqrt() - epsilon
+    require(q01 > arb(".36"), "within-pair source matrix element")
+    require(arb("57.17") / arb(".17") < 400, "form resolvent norm")
+    z_terms = 4 * h * (64 + 288 * 112 * h)
+    require(4 * 400 * 34**2 * 57 + z_terms < 2 * 10**8, "exterior gap curvature remainder")
+    require(pair_multiplier * q01**2 / gap_cap > 2 * 10**8, "positive minimum-gap curvature")
+
+    log_drop = slope_error**2 / (4 * a * weight_rate)
+    require(log_drop < arb("1.3e-15"), "relative gap drop")
+    require(arb(".9969") * arb(".9905565925") * (1 - arb("1.3e-15")) > arb(".98748"),
+            "absolute lower gap endpoint")
+    source_shift = shift * (4 * log_drop).exp() * arb(".99363") / (weight_rate * arb("1.368"))
+    require(source_shift < arb("5.2e-8"), "minimum source displacement relative to handoff width")
+
+
 def main():
     with ctx.workprec(128), series_cap(11):
         u = 1 / arb(3).sqrt()
@@ -109,10 +136,19 @@ def main():
             else:
                 raise ArithmeticError(f"bad control passed: {label}")
         spectral_budgets(u, omega)
+        minimum_gap_budgets(u)
+        try:
+            minimum_gap_budgets(u, pair_multiplier=0)
+        except ArithmeticError as exc:
+            require(str(exc) == "positive minimum-gap curvature", "wrong failure without within-pair term")
+        else:
+            raise ArithmeticError("convexity passed without the within-pair term")
         print(f"W(.468) = {left}; W(.469) = {right}; midpoint level = {u / 4}")
         print("PASS: full-cut action, cap, flux-tail, and projection-scale budgets.")
         print("PASS: removing transverse contraction or reducing the tube fails the gate.")
         print("PASS: spectral separation and weight-slope budgets; local flux remains an input.")
+        print("PASS: unique minimum within 2.2e-8 of half weight, relative gap drop below 1.3e-15.")
+        print("PASS: removing the positive within-pair term fails the convexity gate.")
 
 
 if __name__ == "__main__":

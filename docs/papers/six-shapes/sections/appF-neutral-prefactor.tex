@@ -571,7 +571,7 @@ Wronskian integral in the chart lies between $0.997$ and $1.003$
 times its leading Gaussian value, uniformly for
 $|\lambda-\lambda_*|\le3\times10^{-8}$.
 
-\emph{From flux to the two observables.}
+\emph{From flux to the half-weight gap and width.}
 The third neutral level is separated from the two comparison
 ground energies by more than $0.17$ in these energy units.
 The projection and orthonormalization errors have action scale
@@ -597,6 +597,50 @@ width in \eqref{eq:finite-neutral-width}. In particular this
 step does not identify the finite half-weight source with the
 fixed leading balance $\lambda=\lambda_*$.
 
+\emph{The actual minimum on the window.}
+Primes now mean derivatives in $\lambda$. Put $a=5/6$,
+$\varepsilon=10^{-8}$, $Q=\partial_\lambda A$, and let $P$
+project onto the neutral pair and $M$ multiply by the winding
+indicator. The compression estimates are uniform on the window:
+$\|PQP+aPMP\|<\varepsilon$ and
+$|\tr(PMP)-1|<2\varepsilon$, with trace on the pair.
+Feynman--Hellmann gives
+\[
+ |G'-a(2w-1)|< b,\qquad b=2(a+1)\varepsilon .
+\]
+The signs outside the weight band and unique weight crossings
+put every minimum inside the band. At a stationary point
+$|w-1/2|<b/(2a)=2.2\times10^{-8}$.
+
+For uniqueness, differentiate the two simple eigenvalues
+in the neutral sector. The within-pair terms in their reduced
+resolvents have opposite signs, giving
+\[
+ G''=\frac{4|\langle u_1,Q u_0\rangle|^2}{G}+\mathcal R .
+\]
+The remainder contains the $2hZ$ terms and the neutral spectrum
+outside the pair. Each level $E_j$ is below $6$ and is more than
+$0.17$ below that exterior spectrum. On it the form resolvent
+has norm at most $(E_j+51+0.17)/0.17<400$ when weighted by
+$(A+51)^{1/2}$ on both sides.
+Since $\|(A+51)^{-1/2}Q u_j\|\le34\sqrt{57}$ and
+$|Z|\le64+288V$, this gives $|\mathcal R|<2\times10^8$.
+On the band the compression of $M$ gives
+$|\langle u_1,Q u_0\rangle|\ge a\sqrt{3/16-3\varepsilon}
+-\varepsilon>0.36$. The bulk two-state bound there gives
+$G<3e^{18\times10^9-d/h}<10^{-12}$.
+Hence $G''>0$ there, so the minimum is unique and nondegenerate.
+
+Use $m=5/16-10^{-7}$, so $G w'>m$ on the band.
+On either side of half weight the decrease in $\log G$
+per unit weight toward the minimum is at most
+$(b-2a x)/m$ where $x=|w-1/2|$. Integrating to $b/(2a)$
+bounds $\log(G_{1/2}/G_{\min})$ by $b^2/(4am)<1.3\times10^{-15}$.
+This proves \eqref{eq:finite-neutral-minimum}. The unrounded lower
+endpoint still satisfies
+$0.9969(0.9905565925)(1-1.3\times10^{-15})>0.98748$,
+and the upper endpoint transfers since $G_{\min}\le G_{1/2}$.
+
 The detailed inequalities are in the two companion notes under
 \path{docs/research} in the code-and-data supplement:
 \begin{quote}\small
@@ -608,7 +652,9 @@ The same supplement contains the outward-arithmetic replays:
 \path{scripts/certify_six_shapes_finite_cut_action.py}\\
 \path{scripts/certify_six_shapes_finite_local_flux.py}
 \end{quote}
-The latter rechecks the common launch, transport, derivative and
-integration budgets and recomputes the enclosure of $C_*$.
+The first checks the minimum-gap bounds and rejects removal of
+the within-pair curvature term. The second rechecks the common
+launch, transport, derivative and integration budgets and
+recomputes the enclosure of $C_*$.
 The interval arithmetic verifies constants in the analytic
 argument; no matrix spectrum or parameter grid enters these bounds.

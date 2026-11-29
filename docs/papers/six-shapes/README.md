@@ -36,10 +36,12 @@ source is unique there. Appendix F gives the leading gap
 The asymptotic theorem does not give a numerical finite-coupling threshold.
 The separate finite estimate in Section 8 and Appendix F fixes
 `g = 10^-20`: with `h = g²` and `T_h = h^(-5/4) exp[-1/(2√3 h)]`,
-the half-weight gap divided by `T_h` is in `(0.98748, 0.99363)` and
-the 25–75 percent source width divided by `h T_h` is in `(1.368, 1.377)`.
-These do not bound the global minimum over the source window or certify
-the inter-sector crossing at a named coupling.
+both the half-weight gap and the unique minimum on that window, divided by
+`T_h`, are in `(0.98748, 0.99363)`. The minimum is within
+`2.2e-8` of half weight and differs from the half-weight gap by
+less than `1.3e-15` in relative terms. The 25–75 percent source width
+divided by `h T_h` is in `(1.368, 1.377)`.
+These do not certify the separate inter-sector crossing at a named coupling.
 
 Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
 

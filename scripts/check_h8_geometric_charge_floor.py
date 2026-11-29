@@ -16,7 +16,7 @@ TARGETS = (
     ("0.05", "5.11395"), ("0.07", "5.11399"),
 )
 DIGITS = 10
-REGISTERED_CHARGES = (4, 5, 6)
+REGISTERED_CHARGES = (3, 4, 5, 6)
 
 
 def floor_squared(charge, t, sigma_squared):
@@ -32,11 +32,26 @@ def split_floor_squared(charge, t):
     return (Fraction(3 * t, 2) + transverse)**2 / t
 
 
+def odd_split_terms_squared(charge, t):
+    if charge % 2 == 0:
+        raise ValueError("odd axial parity requires odd charge")
+    # The axial cost is now 5 sqrt(t)/2; the transverse cost is unchanged.
+    return Fraction(25*t, 4), Fraction(9 + charge*charge, t)
+
+
 def sqrt_enclosure(value, digits):
     scale = 10**digits
     squared = value * scale**2
     n = isqrt(squared.numerator // squared.denominator)
     return Fraction(n, scale), Fraction(n + (n*n != squared), scale)
+
+
+def sqrt_sum_enclosure(terms, digits):
+    inner = [sqrt_enclosure(term, digits + 6) for term in terms]
+    scale = 10**digits
+    lo = scale * sum(a for a, _ in inner)
+    hi = scale * sum(b for _, b in inner)
+    return Fraction(lo // 1, scale), Fraction(-((-hi) // 1), scale)
 
 
 def fixed_decimal(value, digits=DIGITS):
@@ -50,7 +65,7 @@ def fixed_decimal(value, digits=DIGITS):
 
 def certify(receipt, charge=6):
     if charge not in REGISTERED_CHARGES:
-        raise ValueError("only charge magnitudes 4, 5 and 6 are registered for this comparison")
+        raise ValueError("only charge magnitudes 3 through 6 are registered for this comparison")
     if receipt.get("setting") != SETTING:
         raise ValueError("T8 setting changed")
     if receipt.get("all_certified") is not True:
@@ -70,14 +85,21 @@ def certify(receipt, charge=6):
     # sigma = 5 sqrt(3)/2, as in the published t = 3 proof.
     charges = (-charge, charge)
     t = SETTING["t"]
-    if charge == 4:
+    if charge == 3:
+        floors = {odd_split_terms_squared(m, t) for m in charges}
+    elif charge == 4:
         floors = {split_floor_squared(m, t) for m in charges}
     else:
         floors = {floor_squared(m, t, Fraction(75, 4)) for m in charges}
     if len(floors) != 1:
         raise ValueError("charge-sign floors disagree")
-    squared = floors.pop()
-    lo, hi = sqrt_enclosure(squared, DIGITS)
+    floor = floors.pop()
+    if charge == 3:
+        lo, hi = sqrt_sum_enclosure(floor, DIGITS)
+        exact_floor = {"floor_terms_squared": [str(term) for term in floor]}
+    else:
+        lo, hi = sqrt_enclosure(floor, DIGITS)
+        exact_floor = {"floor_squared": str(floor)}
     checked = []
     for coupling, ceiling in TARGETS:
         margin = lo - Fraction(ceiling)
@@ -89,11 +111,13 @@ def certify(receipt, charge=6):
         "kind": "form_lower_bound_not_eigenvalue",
         "setting": {"t": 3, "s": 1, "model": "reduced colour-singlet SU(2)"},
         "charges": list(charges),
-        "floor_squared": str(squared),
+        **exact_floor,
         "floor_enclosure": [fixed_decimal(lo), fixed_decimal(hi)],
         "couplings": checked,
     }
-    if charge == 4:
+    if charge == 3:
+        result["method"] = "odd_axial_parity_projection"
+    elif charge == 4:
         result["method"] = "axial_transverse_projection"
     return result
 

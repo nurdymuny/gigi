@@ -147,6 +147,66 @@ class RegisteredControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
                     gate.certify(self.receipt, charge=4)
 
+    def assert_charge_three_result(self, result):
+        self.assertEqual(result["status"], "CERTIFIED")
+        self.assertEqual(result["charges"], [-3, 3])
+        self.assertEqual(result["method"], "odd_axial_parity_projection")
+        terms = tuple(map(Fraction, result["floor_terms_squared"]))
+        self.assertEqual(terms, (Fraction(75, 4), Fraction(6)), "odd axial and transverse radicands")
+        self.assertNotIn("floor_squared", result)
+        lo, hi = map(Fraction, result["floor_enclosure"])
+        self.assertEqual(lo, Fraction("6.7796167617"))
+        self.assertEqual(hi, Fraction("6.7796167618"))
+        a, b = terms
+        lo_cross, hi_cross = lo**2 - a - b, hi**2 - a - b
+        self.assertGreater(lo_cross, 0)
+        self.assertLess(lo_cross**2, 4*a*b)
+        self.assertGreater(hi_cross**2, 4*a*b)
+        expected = [
+            ("0.002", "5.12221", "1.6574067617"),
+            ("0.004", "5.12196", "1.6576567617"),
+            ("0.03", "5.11796", "1.6616567617"),
+            ("0.05", "5.11395", "1.6656667617"),
+            ("0.07", "5.11399", "1.6656267617"),
+        ]
+        self.assertEqual([(row["g2"], row["neutral_ceiling"], row["margin_lower"])
+                          for row in result["couplings"]], expected)
+
+    def test_charge_three_cli_exact_comparison(self):
+        with TemporaryDirectory() as root:
+            output = Path(root) / "three.json"
+            with patch("sys.argv", ["checker", "--charge", "3", "--output", str(output)]), redirect_stdout(
+                io.StringIO()
+            ):
+                code = gate.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(code, 0, result)
+        self.assert_charge_three_result(result)
+
+    def test_charge_three_evaluates_both_signs(self):
+        with self.assertRaisesRegex(ValueError, "odd axial parity requires odd charge"):
+            gate.odd_split_terms_squared(4, 3)
+        with patch.object(gate, "odd_split_terms_squared", wraps=gate.odd_split_terms_squared) as floor:
+            gate.certify(self.receipt, charge=3)
+        self.assertEqual([call.args for call in floor.call_args_list], [(-3, 3), (3, 3)])
+        distinct = [(Fraction(75, 4), Fraction(6)), (Fraction(27, 4), Fraction(6))]
+        with patch.object(gate, "odd_split_terms_squared", side_effect=distinct):
+            with self.assertRaisesRegex(ValueError, "charge-sign floors disagree"):
+                gate.certify(self.receipt, charge=3)
+
+    def test_charge_three_without_odd_upgrade_or_at_tie_refuses(self):
+        for terms in ((Fraction(27, 4), Fraction(6)), (Fraction("5.12221")**2, Fraction(0))):
+            with self.subTest(terms=terms), patch.object(gate, "odd_split_terms_squared", return_value=terms):
+                with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
+                    gate.certify(self.receipt, charge=3)
+
+    def test_charge_three_missing_transverse_drift_fails_the_contract(self):
+        # The weaker floor would still clear; the exact radicand must catch the change.
+        with patch.object(gate, "odd_split_terms_squared", return_value=(Fraction(75, 4), Fraction(3))):
+            result = gate.certify(self.receipt, charge=3)
+        with self.assertRaisesRegex(AssertionError, "odd axial and transverse radicands"):
+            self.assert_charge_three_result(result)
+
     def test_strict_comparison_refuses_tie(self):
         with patch.object(gate, "floor_squared", return_value=Fraction("5.12221") ** 2):
             with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
@@ -259,6 +319,47 @@ class ExactGeometry(unittest.TestCase):
         self.assert_zero(self.contract(turning, turning) - a**2*self.contract(normal, normal))
         self.assert_zero(self.contract(turning, normal))
 
+    def test_colour_half_turn_forces_only_the_in_plane_odd_sign(self):
+        # A non-axis-aligned exact fixture with nonzero normal and in-plane axial components.
+        x, b, c = (s.Matrix([v]) for v in ((3, 4, -2), (1, 2, -1), (2, -1, 3)))
+        n = b.cross(c)
+        colour = 2*n.T*n/n.dot(n) - s.eye(3)
+        self.assertEqual(colour.det(), 1)
+        self.assertEqual(colour.T*colour, s.eye(3))
+        self.assertEqual(b*colour, -b)
+        self.assertEqual(c*colour, -c)
+        self.assertEqual(n*colour, n)
+        q = s.Matrix.vstack(x, b, c)
+        spatial = s.diag(1, -1, -1)*q
+        turned = spatial*colour
+        self.assertEqual(turned[1:, :], q[1:, :])
+        self.assertEqual(turned[0, :]*colour, x)
+
+        def charged_shape(point, magnitude):
+            z = point[1, :] + s.I*point[2, :]
+            p = z.dot(z)**(magnitude//2)
+            return p*point[0, :].dot(z) if magnitude % 2 else p
+
+        for magnitude in (3, 4):
+            initial = s.expand(charged_shape(q, magnitude))
+            self.assertNotEqual(initial, 0)
+            self.assert_zero(charged_shape(turned, magnitude) - (-1)**magnitude*initial)
+
+        # Odd charge without colour invariance does not force an axial flip.
+        nonsinglet = lambda point: (point[1, 0] + s.I*point[2, 0])**3
+        self.assertNotEqual(nonsinglet(q), 0)
+        self.assert_zero(nonsinglet(spatial) + nonsinglet(q))
+        self.assert_zero(nonsinglet(turned) - nonsinglet(q))
+
+        # A full axial inversion, unlike the half-turn, does not fix the shifted centre.
+        a, g = s.Integer(2), s.Rational(3, 5)
+        base = (a*x - g*n).dot(a*x - g*n)
+        rotated = a*turned[0, :] - g*n
+        inverted = -a*x - g*n
+        self.assertEqual(rotated.dot(rotated), base)
+        self.assertEqual(inverted.dot(inverted) - base, 4*a*g*x.dot(n))
+        self.assertNotEqual(inverted.dot(inverted), base)
+
     def test_harmonic_singlet_energy_and_charge_ledger(self):
         q = self.q
         z = q[1, :] + s.I * q[2, :]
@@ -270,6 +371,7 @@ class ExactGeometry(unittest.TestCase):
             choose = lambda v: v if sign == 1 else s.conjugate(v)
             rows += [(choose(q[0, :].dot(z)), sign, self.a + u),
                      (choose(p), 2*sign, 2*u),
+                     (choose(q[0, :].dot(z)*p), 3*sign, self.a + 3*u),
                      (choose(p**2), 4*sign, 4*u),
                      (choose(q[0, :].dot(z)*p**2), 5*sign, self.a + 5*u),
                      (choose(p**3), 6*sign, 6*u)]
@@ -312,6 +414,9 @@ class ExactGeometry(unittest.TestCase):
 
     def test_charge_four_partial_pairings_by_gaussian_moments(self):
         self.check_bessel_pairings(4)
+
+    def test_charge_three_raised_axial_cost_by_gaussian_moments(self):
+        self.check_bessel_pairings(3)
 
     def check_bessel_pairings(self, charge):
         # Oscillator coordinates y = sqrt(omega) q: the Gaussian weight is exp(-|y|^2).
@@ -360,12 +465,14 @@ class ExactGeometry(unittest.TestCase):
         self.assert_zero(k - p)
         self.assert_zero(sum(moments[3:])/u - circle_norm2)
         self.assertEqual(s.sign((4*p*k - sigma**2 - charge**2/a**2).subs(a, s.sqrt(3))), 1)
-        if charge == 4:
+        if charge in (3, 4):
             pa, pb = sum(potential[:3]), sum(potential[3:])
             ka, kb = sum(kinetic[:3]), sum(kinetic[3:])
-            self.assert_zero(4*pa*ka - sigma_a**2)
+            axial_energy = sigma_a + (a if charge == 3 else 0)
+            self.assert_zero(pa + ka - axial_energy)
+            self.assert_zero(4*pa*ka - axial_energy**2)
             self.assert_zero(2*a**2*pb - circle_norm2)
-            self.assertEqual(s.sign((4*pb*kb - sigma_b**2 - 16/a**2).subs(a, s.sqrt(3))), 1)
+            self.assertEqual(s.sign((4*pb*kb - sigma_b**2 - charge**2/a**2).subs(a, s.sqrt(3))), 1)
 
 
 if __name__ == "__main__":

@@ -144,6 +144,32 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 
 ## Change log
 
+- **28 Nov, the neutral handoff at a named coupling, g = 10⁻²⁰ [P + C] (reduced SU(2), t = 3).** The first result in
+  the paper stated at a specific coupling rather than "for small g". On the moving window s = 1 + λg²,
+  0 ≤ λ ≤ (3/2)λ*, with h = g² = 10⁻⁴⁰ and T_h = h^{−5/4} e^{−1/(2√3 h)}:
+  - each winding weight w ∈ [1/4, 3/4] is reached at exactly one source s_w;
+  - 0.98748 < G_{1/2}/T_h < 0.99363 (within 0.31% of C*·T_h before outward rounding);
+  - 1.368 < (s_{3/4} − s_{1/4})/(h·T_h) < 1.377 (within 0.32% of (12/(5√3))·C*·h·T_h);
+  - the gap has a unique, nondegenerate minimum on the window, with |w_min − 1/2| < 2.2×10⁻⁸ and
+    0 ≤ 1 − G_min/G_{1/2} < 1.3×10⁻¹⁵, so the gap bounds hold for G_min as well.
+
+  Proof: *The Six Shapes of the Small Room*, Corollary cor:neutral-finite (§8) and Appendix F, subsection
+  app:neutral-finite. Every o(1) of the asymptotic proofs becomes an explicit budget: the exterior and cut-action
+  penalties, the true-state amplitude errors in the midpoint chart, the projection and orthonormalization errors, and
+  a convexity argument (G″ > 0 on the band) for the uniqueness of the minimum. Notes:
+  `docs/research/six-shapes-finite-cut-action-2026-11-28.md`,
+  `docs/research/six-shapes-finite-local-flux-2026-11-28.md`. Outward-arithmetic replays:
+  `scripts/certify_six_shapes_finite_cut_action.py` and `scripts/certify_six_shapes_finite_local_flux.py`. Both
+  replay PASS (29 Nov), including the gates that fail when the within-pair curvature term or the transverse
+  contraction is removed. The interval arithmetic verifies constants in the analytic argument; no matrix spectrum or
+  parameter grid enters.
+  Review status: the arithmetic of the appendix section rechecks by hand (b/(2a) = 2.2×10⁻⁸; b²/(4am) = 1.29×10⁻¹⁵;
+  0.9969 × 0.99055659 = 0.987485 > 0.98748; the width interval contains 1.3725). The analytic inputs in the two notes
+  have not yet had an independent referee read.
+  What this does not give: anything at the registered couplings (0.002–0.07), and nothing about the inter-sector
+  crossing at this coupling. The coupling 10⁻²⁰ is chosen so that every budget closes; it is not physical. No
+  hypothesis changes status.
+
 - **28 Nov, the switch is unique and transversal for small g [P, two steps in outline] (reduced SU(2), t = 3).**
   Four results, in *The Six Shapes of the Small Room*:
   - **lem:handoff-charged-gap [P] (App. D).** On the handoff window s ≤ 1 + (3/2)λ*g², every charged level stays

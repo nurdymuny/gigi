@@ -821,3 +821,31 @@ The registered checks:
 
 All are true at both points. Check 3 (the smoke point, s = 1.18, g² = 0.03; prediction: competitor step 6 → 8 ≤ 0.001)
 is next.
+
+#### 5.11 results: check 3, the smoke point (29 November)
+
+Run: `scripts/run_helike_sqrtg_checks.py --smoke`, Rust `helike cone-sqrtg`, s = 1.18, t = 3, g² = 0.03, ladder
+Mq 4, 6, 8 (order Mq + 6) from the bare harmonic start; seam at order Mq + 8. Wall time 71,673 s (about 20 hours).
+Receipts: `research/sqrtg-20261127/smoke/` (`frame.json`, `ladder.json`, `seam.json`, `report.json`).
+
+| Mq | dim | iterations | E₀ | Helike gap | competitor gap | off-sheet weight |
+|---|---|---|---|---|---|---|
+| 4 | 210 | 5 | −2.7953724 | 1.0571164 | 1.0895031 | 1.0×10⁻¹⁶ |
+| 6 | 924 | 3 | −2.7954691 | 1.0556820 | 1.0854191 | 2.9×10⁻¹⁵ |
+| 8 | 3003 | 2 | −2.7954777 | 1.0554540 | 1.0850236 | 5.0×10⁻¹⁴ |
+
+The registered predictions:
+- **competitor step Mq 6 → 8 ≤ 0.001: met.** The step is 3.96×10⁻⁴; Helike's step is 2.28×10⁻⁴.
+- **dressed w̃ of the competitor ≥ 0.95: not measured.** This run does not compute w̃, so the prediction is
+  undecided. It is not a pass.
+- (The control-parity prediction belongs to check 2, above.)
+
+The standing checks hold: seam 1.4×10⁻¹¹ (≤ 10⁻⁸), off-sheet vacuum weight ≤ 10⁻¹² on every rung, all rungs settled,
+and the Helike pair splitting at Mq 8 is 0.
+
+At this point Helike's gap (1.05545) is below the competitor's (1.08502). That is the order expected beyond the
+switch, since s = 1.18 is above both the harmonic switch 1.1436 and the registered g² = 0.03 prediction 1.1674. This
+run only reads gaps at one point and does not locate a crossing, so it neither confirms nor tests 1.1674.
+
+Next, per the registered order: the w̃ measurement at the smoke point, which would decide the third prediction, and
+then the grid as a fresh registered run (step 4), which needs the Rust port of the operator.

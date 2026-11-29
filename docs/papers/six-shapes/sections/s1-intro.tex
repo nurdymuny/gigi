@@ -22,8 +22,8 @@ one circle of isometries, and its integer charge $m$ labels states. This paper r
 $A=q_{ka}\theta^kT_a$, with $\theta^k$ the orthonormal coframe, $T_a$ a basis of the colour algebra, and $q$ a real
 $3\times3$ matrix (rows: space, columns: colour). Quantizing them gives the \emph{reduced model}, the operator
 $H=-\tfrac12\Delta+V$ on colour-invariant functions of $q\in\R^{3\times3}$, or of $q=(X_1,X_2,X_3)\in\g^3$ for a
-compact simple colour algebra $\g$ of dimension $n$ (Section~\ref{sec:setup}). Its energies are half Yang--Mills
-energies. It is undressed: the non-homogeneous modes are absent, neither kept nor integrated out.
+compact simple colour algebra $\g$ of dimension $n$ (Section~\ref{sec:setup}). Its energies are half the Yang--Mills
+energies of the homogeneous modes on the unit-radius $S^3_t$ (Remark~\ref{rem:radius}). It is undressed: the non-homogeneous modes are absent, neither kept nor integrated out.
 
 \paragraph{Why this operator.}
 The Yang--Mills mass-gap problem asks for a quantum Yang--Mills theory on $\R^4$, for every compact simple gauge group,
@@ -125,7 +125,8 @@ Symbols are collected in Appendix~\ref{app:notation}.
   inter-sector degeneracy $E_{1,0}(s^*)=E_{0,\pm2}(s^*)$ and reversed order of these two levels between the endpoints.
   With (M) on the whole window (Corollary~\ref{cor:source-minimum-window}) and (S) uniform in $s$
   (Propositions~\ref{prop:orbit-count-uniform} and~\ref{prop:two-well-uniform}), this $s^*$ is unique,
-  $s^*=s_0^*+O(g)$, and the order reverses transversally (Theorem~\ref{thm:switch-unique}).
+  $s^*=s_0^*+O(g)$, and the order reverses transversally (Theorem~\ref{thm:switch-unique}; proved here, with two
+  steps written in outline and computer-assisted slope and isolation bounds).
   Separately, on the scale $s=1+\lambda g^2$, the two lowest neutral states exchange their well weights near
   $\lambda=\tfrac65\wC$ and do not meet at nonzero $g$ (Theorem~\ref{thm:neutral-handoff}).
   Theorem~\ref{thm:neutral-tunnelling} gives the logarithmic gap rate $1/(2\sqrt3)$ and the
@@ -159,7 +160,7 @@ All results concern the reduced model. In full Yang--Mills theory $\qmc$ and $0$
 are two wells; at the physical vacuum the charge-$0$ and charge-$\pm2$ levels tie at harmonic order, and their order
 needs the complete $O(g^2)$ dressing, whose fast-mode kinetic part (H2b in my register) is not computed. So nothing here
 orders the physical carriers. H8 at the registered couplings is not proved: (T8) removes the charges $|m|\ge7$ there,
-and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Section~\ref{sec:open}) are open. The
+and certified lower bounds in charges $1\le|m|\le6$ (Section~\ref{sec:open}, item~1) are open. The
 small-coupling theorems (T6) give a unique, transversal switch near $s_0^*$, but no numerical coupling
 threshold. The switch values that my numerical work records at the registered couplings are registered perturbative
 predictions, not results of this paper. Nothing here is a claim about the mass gap.

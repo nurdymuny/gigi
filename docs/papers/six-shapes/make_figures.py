@@ -434,7 +434,7 @@ def write_figure_data():
         rows.append([str(m), f"${225 + m * m}/(30\\sqrt3)$", f(b), st])
     L.append(tex_table("tab:data-fig5a",
         "Data for Figure~\\ref{fig:fences}: the charge barrier $\\sigma+m^2/(4t\\sigma)=(225+m^2)/(30\\sqrt3)$ at "
-        "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-barrier}), compared with the certified ceiling $5.12221$ of Table~\\ref{tab:fences-ceiling}.",
+        "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-floor}), compared with the certified ceiling $5.12221$ of Table~\\ref{tab:fences-ceiling}.",
         "rlrl", ["$|m|$", "barrier (exact)", "decimal", "status"], rows))
     L.append("\\clearpage")
     ledger = HERE / "sections" / "appE-figure-values.tex"

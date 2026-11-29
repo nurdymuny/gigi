@@ -252,7 +252,7 @@ $e^TAe=\wC$, while
 e^T\Omega e=\frac{\sqrt3+2ur^2}{1+2r^2}=\frac{19+\sqrt{33}}{\sqrt3\,(11+\sqrt{33})}=0.85319\ldots .
 \]
 The inequality $e^T\Omega e>\wC$ has a rational proof: $\wC<0.8$ is $\sqrt{11}<1.6+\sqrt3$, which follows from
-$\sqrt3>1.7$; and $e^T\Omega e>0.85$ follows from $19+\sqrt{33}>24.7445$ (as $5.7445^2<33$) and
+$\sqrt3>1.73$ and $\sqrt{11}<3.32$ (as $1.73^2<3$ and $3.32^2>11$), since $1.6+1.73=3.33$; and $e^T\Omega e>0.85$ follows from $19+\sqrt{33}>24.7445$ (as $5.7445^2<33$) and
 $0.85(11\sqrt3+3\sqrt{11})<0.85(19.0531+9.9501)=24.6527$ (as $1.7321^2>3$ and $3.3167^2>11$). Choose $\delta>0$ with
 $(\sqrt{\wC}+\delta)^2<e^T\Omega e$ and let $N_\delta=\{O:\|M_Oe-e\|_A<\delta\}$, with $\|x\|_A=(x^TAx)^{1/2}$. It is an
 open neighbourhood of the identity, so its Haar measure $h_\delta$ is positive. For $O\in N_\delta$ and $\rho>0$,
@@ -348,7 +348,9 @@ $\mu^*=k/10^5$ is the grid value found by bisection on $k$, at which the same te
 run again and passes. Without a monotonicity argument for the implemented interval predicate it need not be the
 smallest grid value that would pass, and nothing here uses minimality. The lower end of the interval for $\mu_2$ is the
 Rayleigh quotient $\mathbf K_{22}/\mathbf M_{22}$ of $\psi_1$, a lower bound for $\mu_2$ only, not for $E_{1,0}$. At
-$g^2=0.07$ the refinement stopped at its time cap; that widens the enclosure but does not affect its validity. Receipt:
+$g^2=0.07$ the tolerance was met at the same check at which the run passed its time cap (the 29 November replay
+stops by tolerance, at the same box count); on a slower machine the cap can stop refinement earlier, which widens
+the enclosure but does not affect its validity. Receipt:
 \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/research/h8-step3-certified-20261128/receipt.json}{\nolinkurl{receipt.json}} at revision \texttt{5e47b7d}
 (Appendix~\ref{app:certification}).}
 \label{tab:fences-ceiling}

@@ -1,5 +1,5 @@
-% Appendix C: two fixed endpoints, not a uniform source theorem.
-\section{The orbit-well harmonic limit at the two endpoints}
+% Appendix C: the orbit-well count at fixed sources and uniformly in the source.
+\section{The orbit-well harmonic limit: fixed sources and uniform in the source}
 \label{app:orbit-count}
 
 \begin{plain}
@@ -21,7 +21,7 @@ number of eigenvalues strictly below $L$ equals the oscillator count for all
 sufficiently small $g$.
 \end{theorem}
 
-\noindent This proves (S) at the two stated points. The idea of harmonic comparison is
+\noindent\emph{Standing:} proved here. This proves (S) at the two stated points. The idea of harmonic comparison is
 classical \cite{simon1983,helffersjostrand1987}. Here the point and the orbit require different
 projections, and the count on the full singlet space will be as important as the sector counts.
 
@@ -241,7 +241,7 @@ eigenvalue $E^{\mathcal X}_k$ of $H$ on $\mathcal X$ satisfies
  \sup_{s\in J_\delta}\bigl|E^{\mathcal X}_k(s,g)-h^{-1}v(s)-Z_{\rm w}(s)-\lambda^{\mathcal X}_k(s)\bigr|\longrightarrow0
  \qquad(g\to0).
 \]
-In particular $E_{k,m}-E_{0,0}\to\lambda^{(m)}_k(s)$ uniformly on $J_\delta$.
+In particular $E_{k,m}-E_{0,0}\to\lambda^{\mathcal H_m}_k(s)$ uniformly on $J_\delta$.
 \end{proposition}
 
 \begin{proposition}[Two-well version, uniform down to $s=1$]\label{prop:two-well-uniform}
@@ -261,7 +261,8 @@ Theorem~\ref{thm:switch0}. So every zero of $D$ in $[1,1.15]$ lies within $\eta$
 \end{corollary}
 \noindent\emph{Standing:} proved here, at the level of detail of the proof of Theorem~\ref{thm:orbit-count}: every
 geometric constant of that proof is shown below to be uniform in $s$, and the analytic constants of its form comparison
-are inherited from it. Uniqueness of the zero is Theorem~\ref{thm:switch-unique}.
+are inherited from it, not re-derived (this inheritance is one of the two steps listed as written in outline in
+Theorem~\ref{thm:switch-unique}). Uniqueness of the zero is Theorem~\ref{thm:switch-unique}.
 
 \begin{proof}
 \emph{Why levels and not a threshold.} The proof of Theorem~\ref{thm:orbit-count} counts eigenvalues below a threshold
@@ -288,7 +289,7 @@ $\{\|p\|\le R,\ \operatorname{dist}(p,\mathcal O_s)\ge r_1\}$, so $F\ge c_1(\del
 set with $F(s,0)=c_{\rm o}(s)$, so $c_1(\delta,r_1)\le c_{\rm o}(1+\delta)$, which tends to $0$ with $\delta$. In the
 two-well version the zero set on $[1,1.15]\times\R^9$ is $\{p\in\mathcal O_s\}\cup\{(1,0)\}$, and $F\ge c_1(r_1)>0$ on
 $\{\|p\|\le R,\ \operatorname{dist}(p,\mathcal O_s)\ge r_1,\ \|p\|\ge r_1\}$ uniformly including $s=1$. Near the wells, for
-$r\le|n|\le r_1$ with $r_1<r_0(1)$ and $r_1\le b_{\min}/(4C_3)$, $F\ge\tfrac14b_{\min}|n|^2$; near the origin
+$r\le|n|\le r_1$ with $r_1<r_0(1)$ and $r_1\le\min(b_{\min},\alpha_2(1.15))/(4C_3)$, $F\ge\tfrac14b_{\min}|n|^2$; near the origin
 $F\ge c_{\rm o}(s)+\tfrac14\alpha_2(1.15)|p|^2$. The two tubes are disjoint, since
 $\operatorname{dist}(0,\mathcal O_s)=s\sqrt{7/3}\ge1.52$.
 
@@ -310,7 +311,7 @@ radius about $\mathcal O_s$ (and $|p|$ about $0$); its cost is at most $Ch^{1/5}
 levels, $k_i$ come from well $i$. Project each dilated well piece onto its $k_i$ lowest sector eigenfunctions; the joint
 map has rank at most $k$. If $E^{\mathcal X}_k<h^{-1}v+\Lambda_k-\varepsilon$, the spectral subspace up to
 $E^{\mathcal X}_k$ has dimension $k+1$ and contains $f\ne0$ in the kernel. There each local form is at least $\Lambda_k$
-minus $C(r+r^3/h)$, and the exterior form is at least $\min(c_1,\tfrac14b_{\min}r^2)/h\ge ch^{-1/5}$, so
+minus $C(r+r^3/h)$, and the exterior form is at least $\min(c_1,\tfrac14\min(b_{\min},\alpha_2(1.15))\,r^2)/h\ge ch^{-1/5}$, so
 $a[f]\ge(\Lambda_k-o(1))\|f\|^2$, a contradiction for small $h$. On $J_\delta$ the origin is part of the exterior, whose
 cost is at least $c_1(\delta)/h$; this is where $(s-1)/g^2\to\infty$ enters. Taking $\mathcal X=\mathcal H_0$, $k=0$ gives
 $E_{0,0}-h^{-1}v\to Z_{\rm w}$ on $J_\delta$, and subtracting gives the statement about excitations. This proves both

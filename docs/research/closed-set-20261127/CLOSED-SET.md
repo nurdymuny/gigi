@@ -62,10 +62,12 @@ Tags: [P] proved here, [PC] proved and cited, [C] computed, [Cd] conditional, [D
     where used. The value g² ≈ 0.0075 is a first-order crossover estimate, not a proved bracket. At the registered
     couplings the proposed bracket uses s₁ ∈ (s*, 1.25) where Helike is lowest.] For s > s* Helike carries the note; for s < s* the competitor does.
     s* = 1.1674, 1.1809, 1.1931 at g² = 0.03, 0.05, 0.07. At s = 1 the carrier is the charge-0 competitor.
-    [D, two fixed endpoints only] For the reduced SU(2) operator at t = 3, (S) is proved at s = 1 and s = 23/20.
-    The small-coupling H8 ordering holds at s = 1; D(s) = E_{1,0}(s,g) − E_{0,2}(s,g) has opposite signs
-    at those two endpoints for all sufficiently small g. Continuity gives an exact inter-sector degeneracy
-    somewhere in between. This gives no explicit g threshold, location, uniqueness, or claim at registered couplings.
+    [P + C, reduced SU(2), t = 3; two steps in outline] (S) is proved at s = 1 and s = 23/20 and uniformly on
+    [1, 1.15]; (M) holds for every s in (1, 5/4). For all sufficiently small g, H8 holds at s = 1, and
+    D(s) = E_{1,0}(s,g) − E_{0,2}(s,g) has exactly one zero s* in (1, 1.15), with s* = s₀* + O(g) and a transversal
+    sign change (thm:switch-unique; slope and isolation bounds computer-assisted; the dilated-frame quasimode residual
+    and the constants inherited from thm:orbit-count written in outline). No explicit g threshold and no claim at the
+    registered couplings, where the values above remain registered predictions.
 
 **E. The bridge, the room, the limit**
 19. [D] The source bridge is s → 1⁺. The sources vanish at s = 1, and s = 1 is inside Theorem A's window. Kato:
@@ -118,7 +120,7 @@ Tags: [P] proved here, [PC] proved and cited, [C] computed, [Cd] conditional, [D
 | # | Hypothesis | Line | Needed for |
 |---|---|---|---|
 | H1 | S_C | 11 | the carrier form (a finite computation, R2) |
-| H8 | at s = 1, the lowest excitation has charge 0 | 18 | the carrier form. The reduced SU(2), t = 3 ordering is proved for sufficiently small g at s = 1; it is not certified at the registered couplings. Physical channels tie at harmonic order and need the complete O(g²) splitting, including H2b. The reduced part of that splitting at q = 0 is closed (charge 0 lower by 2κ(1 + 1/t)g², charge ±2 unshifted); H2b is not. The reduced charge tail is bounded: every charge-m level is at least (225 + m²)/(30√3) at t = 3 (|m| ≤ 15); it removes charges only once E_{2,0} has a certified upper bound. |
+| H8 | at s = 1, the lowest excitation has charge 0 | 18 | the carrier form. The reduced SU(2), t = 3 ordering is proved for sufficiently small g at s = 1; it is not certified at the registered couplings. Physical channels tie at harmonic order and need the complete O(g²) splitting, including H2b. The reduced part of that splitting at q = 0 is closed (charge 0 lower by 2κ(1 + 1/t)g², charge ±2 unshifted); H2b is not. The reduced charge tail is bounded: every charge-m level is at least (225 + m²)/(30√3) at t = 3 (|m| ≤ 15); at the five registered couplings the certified bound E_{1,0} < μ* ≤ 5.12221 (0-based indexing: the second charge-0 level) removes every |m| ≥ 7; charges 1 ≤ |m| ≤ 6 remain open. |
 | H2 | M3, uniform dressing at small R | 16 | the small-room end of H3 |
 | H3 | M2, Δ(R)/Λ ≥ c for every R | 20 | the gap |
 | H4′ | the sphere family: the continuum limit in every room, and an ℝ⁴ end with full Euclidean symmetry | 23 | existence |
@@ -143,6 +145,20 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
 | it is Yang–Mills (the Wilson theory with the correct running) | 1, 14, 21 |
 
 ## Change log
+
+- **29 Nov, final review: the register catches up with the paper.** An independent review of the whole paper (nine
+  referees, each checked by an adversarial verifier) found the register behind the paper in three places, now fixed:
+  - **The certified ceiling (Step 3) was never entered.** [C, computer-assisted] At t = 3, s = 1 and each
+    g² ∈ {0.002, 0.004, 0.03, 0.05, 0.07}, E_{1,0} < μ* with μ* ≤ 5.12221 < 274/(30√3) = 5.2731 (exact rational upper
+    ends 5.12221, 5.12196, 5.11796, 5.11395, 5.11399), by Arb ball arithmetic (python-flint 0.9.0) and a
+    projected-Gaussian min–max. With the barrier, every |m| ≥ 7 is excluded at those couplings; |m| = 1..6 stay
+    open. Receipt `research/h8-step3-certified-20261128/receipt.json` (revision 5e47b7d); fresh replay 29 Nov,
+    `docs/papers/six-shapes/zenodo/REPLAY-2026-11-29.md`, identical at all five couplings. Paper: thm:fences-ceiling,
+    cor:fences-seven. The 27 Nov sentence "Step 3 (the upper bound) is still open" is superseded by this entry.
+  - **Indexing.** The paper indexes levels from 0, so the second charge-0 level is E_{1,0}. Older entries here that
+    write E_{2,0} for that level (27 Nov) use 1-based indexing; the current lines now use the paper's.
+  - **Line 18 and the H8 row** now state the unique transversal switch (thm:switch-unique) and the certified ceiling.
+  No status changes beyond bringing the register up to the paper. The seven top-level hypotheses are unchanged.
 
 - **28 Nov, the neutral handoff at a named coupling, g = 10⁻²⁰ [P + C] (reduced SU(2), t = 3).** The first result in
   the paper stated at a specific coupling rather than "for small g". On the moving window s = 1 + λg²,
@@ -182,7 +198,7 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
     form is replaced by a k-th-level min–max, because harmonic levels cross inside one sector at s₀*.
   - **cor:switch-location [P] (App. C).** For small g, D < 0 on [1, s₀* − η] and D > 0 on [s₀* + η, 1.15]. This
     removes zeros approaching s = 1, across the neutral handoff.
-  - **thm:switch-unique [P, two steps in outline] (§8).** For small g, D = E_{1,0} − E_{0,±2} has exactly one zero s*
+  - **thm:switch-unique [P + C, two steps in outline] (§8).** For small g, D = E_{1,0} − E_{0,±2} has exactly one zero s*
     in (1, 1.15), s* = s₀* + O(g), and D′(s*) → (ω_C − ω_H)′(s₀*) = 2.569. The key step is the dilation p = s p′.
     It pins the minimum set to a fixed orbit, so the common floor h⁻¹v(s) cancels exactly from D. In that frame
     ∂_sW_s vanishes to second order on the orbit and |∂_sW_s| ≤ C·W_s globally, so Feynman–Hellmann gives
@@ -255,7 +271,7 @@ The Clay statement rests on **H3, H4′, H6 and H7**, with H2 as the route into 
   - **The decimal [C].** 0.9905565925 < C* < 0.9905565995 by outward Arb enclosure on one exact path, with the two
     infinite-time ends bounded analytically (`scripts/certify_six_shapes_prefactor.py`, PASS: rounds to 0.99056). The
     floating replay `scripts/check_six_shapes_prefactor.py` and an independent integration in the unrenormalized
-    (x, y) coordinates agree to about 10⁻⁷. These are evaluations of an exact coefficient, not spectral computations.
+    (x, y) coordinates agree with the enclosure to about 4×10⁻⁷ (script tolerance 2×10⁻⁶). These are evaluations of an exact coefficient, not spectral computations.
 
   What this does not give: no explicit threshold in g, nothing at the registered couplings, and nothing at the fixed
   leading balance λ = λ* at nonzero g (only at the tuned s_{1/2}). It is a statement within charge 0, separate from

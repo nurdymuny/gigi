@@ -153,8 +153,8 @@ multiplet (Remark~\ref{rem:six-checks}), and there is no switch with the competi
 \begin{remark}[Values at $t=3$]\label{rem:switch-values}
 At $t=3$ and $s=1$ the four frequencies are $\wC=0.792287$, $\mu_+=2.524338$, $\wH=1.154701$ and
 $\omega_1=2.309401$. At $s=1.15$ they are $\wC(1.15)=1.106657$, $\mu_+(1.15)=2.677744$, $\wH(1.15)=1.090107$ and
-$\omega_1(1.15)=2.429678$ (evaluations of Lemma~\ref{lem:switch-hessian}; they agree with the receipt cited above and with
-the frequencies computed in~\cite{davisreport}). So the order of the two lowest frequencies is reversed between $s=1$
+$\omega_1(1.15)=2.429678$ (evaluations of Lemma~\ref{lem:switch-hessian}; $\wC(1.15)$, $\wH(1.15)$ and their gap agree with the receipt
+cited above, and all values agree with the frequencies computed in~\cite{davisreport}). So the order of the two lowest frequencies is reversed between $s=1$
 and $s=1.15$, with gaps $\wH-\wC=0.362414$ at $s=1$ and $\wC-\wH=0.016550$ at $s=1.15$.
 \end{remark}
 
@@ -165,7 +165,7 @@ Let $\g=\su(2)$, $t\ge1$, $g>0$ and $m\in\mathbb Z$. For each $k\ge0$ the map $s
 $(0,(t+2)/(t+1))$.
 \end{lemma}
 \noindent\emph{Standing:} proved here. In Kato's terminology~\cite[Ch.~VII]{kato}, $s\mapsto H$ is a holomorphic
-family whose perturbation is a polynomial in $s$ times a fixed quadratic multiplication operator; I need only
+family whose perturbation is a polynomial in $s$ with fixed quadratic multiplication operators as coefficients; I need only
 continuity of the ordered eigenvalues and give the direct argument. Spectral projections of an individually ordered
 level need not be continuous at a crossing, and nothing below uses them.
 
@@ -250,9 +250,9 @@ value and the attaining singular values were also checked in exact rational arit
 \end{remark}
 
 The value $s=23/20$ enters the proof only through $\alpha_1$, $\alpha_2$ and the root $X=s$. Keeping $s$ as a
-parameter gives (M) on the whole source window.
+parameter gives (M) on the whole sourced half $(1,5/4)$ of the window.
 
-\begin{corollary}[(M) on the whole window]\label{cor:source-minimum-window}
+\begin{corollary}[(M) on the sourced window]\label{cor:source-minimum-window}
 For $\g=\su(2)$, $t=3$ and every $s\in(1,5/4)$, the minimum of $V^1$ is
 \[
  V^1(p_{\rm bg})=-\tfrac56\,s^3(s-1)<0,
@@ -260,7 +260,7 @@ For $\g=\su(2)$, $t=3$ and every $s\in(1,5/4)$, the minimum of $V^1$ is
 and its minimum set is exactly $p_{\rm bg}SO(3)$, $p_{\rm bg}=s\operatorname{diag}(1/\sqrt3,1,1)$. The right end
 $5/4=(t+2)/(t+1)$ is the edge of the window of Lemma~\ref{lem:window}.
 \end{corollary}
-\noindent\emph{Standing:} proved here, for $t=3$ and the whole window.
+\noindent\emph{Standing:} proved here, for $t=3$ and every $s\in(1,5/4)$.
 
 \begin{proof}
 Repeat the proof of Proposition~\ref{prop:source-minimum} with $s$ symbolic. By Lemma~\ref{lem:window} at $t=3$,
@@ -288,7 +288,7 @@ $pp^{\mathsf T}=\operatorname{diag}(s^2/3,s^2,s^2)$, that is, $p\in p_{\rm bg}SO
 
 \begin{remark}[What the corollary does not make uniform]\label{rem:source-minimum-window}
 The other zero of the unsourced potential, the origin, has $V^1(0)=0$ for every $s$. Its excess over the minimum,
-$\tfrac56s^3(s-1)$, is positive on the window but tends to $0$ as $s\to1$, so on the scale $s-1=O(g^2)$ the origin
+$\tfrac56s^3(s-1)$, is positive for $s\in(1,5/4)$ but tends to $0$ as $s\to1$, so on the scale $s-1=O(g^2)$ the origin
 well stays in the low spectrum. That regime is the neutral handoff (Theorem~\ref{thm:neutral-handoff}); the corollary
 controls only the classical minimum set. It is the classical input of the count uniform in $s$
 (Propositions~\ref{prop:orbit-count-uniform} and~\ref{prop:two-well-uniform}). The identities above are checked in exact symbolic arithmetic by
@@ -371,8 +371,9 @@ transversally.
 \end{enumerate}
 \end{theorem}
 \noindent\emph{Standing:} proved here, with two steps written in outline: the quasimode residual in the dilated frame
-(the argument of \eqref{eq:handoff-residual} with the changes listed), and the inherited constants of
-Proposition~\ref{prop:two-well-uniform}. No explicit $g_*$ is given. This closes item~4 of Section~\ref{sec:open} for
+(the argument of \eqref{eq:handoff-residual} with the changes listed), and the analytic constants of the form
+comparison that Proposition~\ref{prop:two-well-uniform} inherits from Theorem~\ref{thm:orbit-count}. The slope and
+isolation bounds on $J$ are computer-assisted (outward-rounded interval arithmetic). No explicit $g_*$ is given. This closes item~4 of Section~\ref{sec:open} for
 small $g$; nothing is claimed at the registered couplings.
 
 \begin{plain}
@@ -394,22 +395,25 @@ $D$ in $[1,1.15]$ lies in $J$, and $D<0$ on $[1,s_0^*-\tfrac1{20}]$. Also $D(1.1
 
 \emph{The dilated frame.} The minimizer moves radially, $p_{\rm bg}(s)=s\,a$ (Corollary~\ref{cor:source-minimum-window}).
 Let $(\mathcal U_sf)(p')=s^{9/2}f(sp')$; it is unitary and commutes with colour and the circle, which act linearly. With
-$A_s=-\tfrac h2\Delta_p+h^{-1}V^1_s$, unitarily equivalent to $H$ on each sector,
+$A_s=-\tfrac h2\Delta_p+h^{-1}V^1_s$, unitarily equivalent to $H$ on each sector, and with
+$v(s)=-\tfrac56s^3(s-1)$ the minimum value (Corollary~\ref{cor:source-minimum-window}),
 \[
  \widetilde A_s=\mathcal U_s\bigl(A_s-h^{-1}v(s)\bigr)\mathcal U_s^{-1}=-\frac{h}{2s^2}\Delta_{p'}+h^{-1}W_s,
  \qquad W_s(p')=V^1_s(sp')-v(s).
 \]
 So $E_{k,m}(s)-h^{-1}v(s)=F_{k,m}(s)$, the eigenvalues of $\widetilde A_s$ in the same sector, and
-$D=F_{1,0}-F_{0,2}$ exactly. For $s$ in the window, $W_s\ge0$ and $W_s^{-1}(0)=\mathcal O_1$, a fixed orbit. Exact
+$D=F_{1,0}-F_{0,2}$ exactly. For $s\in(1,5/4)$, in particular on $J$, $W_s\ge0$ and $W_s^{-1}(0)=\mathcal O_1$, a fixed orbit. Exact
 symbolic computation on the nine-variable potential gives $W_s(a)=0$, $\partial_sW_s(a)=0$,
 $\nabla_{p'}\partial_sW_s(a)=0$, and, in the coordinates of Lemma~\ref{lem:switch-hessian}, charge-$0$ Hessian block
 $s^2M_s$; in general $\operatorname{Hess}_{p'}W_s(a)=s^2\operatorname{Hess}_pV^1_s(sa)$. So the harmonic model on the normal
 space is $\widetilde O_s=-\tfrac1{2s^2}\Delta_y+\tfrac12y^{\mathsf T}B(s)y$ with $B(s)=s^2\operatorname{Hess}V^1_s(sa)|_N$:
 mass $s^2$ and stiffness $s^2\omega_j(s)^2$, hence the frequencies of Lemma~\ref{lem:switch-hessian}. Write
 $\varepsilon_{k,m}(s)$ for its charge-$m$ singlet levels; in particular $\varepsilon_{1,0}=Z_{\rm w}+\wC$ and
-$\varepsilon_{0,2}=Z_{\rm w}+\wH$.
+$\varepsilon_{0,2}=Z_{\rm w}+\wH$, with $Z_{\rm w}$ the orbit zero-point energy of
+Subsection~\ref{subsec:orbit-count-uniform}.
 
-\emph{Why no $1/h$ survives.} In the undilated frame $\partial_sA_s=h^{-1}(U+2(s-1)Z)$ is of order $1/h$, and its
+\emph{Why no $1/h$ survives.} In the undilated frame $\partial_sA_s=h^{-1}(U+2(s-1)Z)$, with $U,Z$ as in
+\eqref{eq:handoff-tilt}, is of order $1/h$, and its
 expectation in either state is $h^{-1}v'(s)$ to leading order: the derivative of the common floor. Isolating the
 $O(1)$ remainder there would need each eigenfunction to second order. In the dilated frame
 $\partial_s\widetilde A_s=-\tfrac2s\bigl(-\tfrac h{2s^2}\Delta\bigr)+h^{-1}\partial_sW_s$, and $\partial_sW_s$ vanishes to

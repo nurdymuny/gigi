@@ -137,8 +137,9 @@ phase is constructed from the fixed-endpoint control action
 $\tfrac12\int R\cdot R$ with
 $R(Z)=\Pi_{\gamma+Z}(\dot Z+J_\gamma Z-\operatorname{cof} Z)$,
 $Z$ symmetric, $\Pi$ horizontal projection and $J=\nabla^2 W$.
-The reference arc has $J$ norm at most 4 and smallest singular
-value greater than 0.21 (the minimum is at its final endpoint).
+Along the reference arc $\|J\|\le4$, and the reference matrix
+$\gamma=\operatorname{diag}(x,y,y)$ has smallest singular value $x>0.21$
+(the minimum is at its final endpoint).
 
 For clarity, the following bounds are in the ordinary $H^1$
 norm on each prefix. With $L=DR(0)$ we have $\|L\|<5$ and

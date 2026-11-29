@@ -2,7 +2,8 @@
 \label{sec:path}
 
 The two vacua $0$ and $\qmc$ of the reduced model are joined by a gradient line of the superpotential whose
-action is exactly $1/(2\sqrt t)$ in scaled units, and no path, in any larger colour space, does better.
+action is exactly $1/(2\sqrt t)$ in scaled units; in any larger colour space no path reaches the corresponding vacuum
+orbit more cheaply than the transported line (Theorem~\ref{thm:path-transport}).
 
 \begin{plain}
 Between two zeros of $V=\frac12|\nabla W|^2$ the cheapest way across, measured by the tunnelling action, can never cost
@@ -323,7 +324,7 @@ $8\pi^2$ \cite{ivanovalechtenfeld2008}; the cubic superpotential of the diagonal
 \cite{ilp2017jhep}; and van Baal and van den Heuvel identified the tunnelling path of the instanton on $S^3\times\R$,
 from $A=0$ to a pure gauge through the sphaleron, in the homogeneous directions \cite{vanbaalvandenheuvel1994}. That
 self-duality on a cylinder is the gradient flow of Chern--Simons is standard \cite{floer1988,donaldson2002}. What
-I have not found in the literature is the Berger case $t\ne1$: the three linear coefficients $\omega_k$ are unequal,
+I have not found in the literature is the Berger case $t\ne1$: the linear coefficients $\omega=(\sqrt t,u,u)$ are not all equal,
 no rescaling reduces the system to the round one, and the line stays in the diagonal plane $\operatorname{diag}(x,y,y)$
 but leaves the equal-component segment, so its existence (Proposition~\ref{prop:path-line}) is the new input.
 The light check \path{scripts/check_six_shapes_instanton.py} verifies $B=-\nabla W$ symbolically, integrates the line
@@ -369,7 +370,8 @@ instanton or an anti-instanton.
 \end{proof}
 
 \begin{remark}[Relation to the instanton bound and the sphaleron]\label{rem:path-instanton}
-On $\R\times S^3$ the anti-self-dual equations are the gradient flow of the Chern--Simons functional, and the
+On $\R\times S^3$ the self-dual equations (for the orientation of Proposition~\ref{prop:path-instanton}(i);
+anti-self-dual for the opposite one) are the gradient flow of the Chern--Simons functional, and the
 Yang--Mills action of a solution is bounded below by the change in Chern--Simons, with equality exactly on
 (anti-)self-dual fields; the BPST instanton \cite{bpst1975} is the round-sphere example. Lemma~\ref{lem:path-bogomolny}
 and Theorem~\ref{thm:path-action} are the same structure in the reduced model: $W\propto\CS$, the action bound is the

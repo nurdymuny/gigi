@@ -1,8 +1,9 @@
 # The Six Shapes of the Small Room: code, proofs and receipts
 
 This archive holds everything behind the paper's checkable claims. Most results are proved in the text. The material
-here supports them in four ways: exact symbolic checks, numerical cross-checks, machine-checked algebra (Lean), and one
-computer-assisted theorem (the certified ceiling, T8).
+here supports them in four ways: exact symbolic checks, numerical cross-checks, machine-checked algebra (Lean), and
+outward-rounded arithmetic used in the certified ceiling (T8), prefactor enclosure, finite neutral bounds, and the
+two companion notes. The checks verify stated constants, not all the analytic steps in the paper.
 
 Paths are relative to the archive root, which mirrors the repository (github.com/nurdymuny/gigi, tag `six-shapes-v1`).
 
@@ -25,7 +26,7 @@ Paths are relative to the archive root, which mirrors the repository (github.com
 | Unique neutral gap minimum, half-weight gap and source width at a named coupling (Appendix F) | `docs/research/six-shapes-finite-cut-action-2026-11-28.md`, `docs/research/six-shapes-finite-local-flux-2026-11-28.md`; `scripts/certify_six_shapes_finite_cut_action.py`, `scripts/certify_six_shapes_finite_local_flux.py` | outward arithmetic and deliberate bad controls printed by the checks; no spectral simulation |
 | T7 the charge barrier | `scripts/check_h8_charge_tail.py`; proof note `h8-charge-tail-*` | `research/h8-charge-tail-20261127/` |
 | T8 the certified ceiling | `scripts/h8_step3_certify.py` (Arb ball arithmetic); lemma `docs/research/borrowed-routes-20261128/H8-step3-closure.md`; audit `H8-step3-certified-audit.md` | `research/h8-step3-certified-20261128/receipt.json` |
-| Figures 1–5 and the Appendix D data tables | `docs/papers/six-shapes/make_figures.py` (closed forms and the T8 receipt; writes the figures and `sections/appD-figure-data.tex`) | the figures; Appendix D |
+| Figures and the Appendix E data tables | `docs/papers/six-shapes/make_figures.py` (closed forms and the T8 receipt; writes the figures and `sections/appE-figure-values.tex`) | the figures; Appendix E |
 
 ## Rerunning
 Quick checks (seconds to a minute):

@@ -437,7 +437,9 @@ def write_figure_data():
         "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-barrier}), compared with the certified ceiling $5.12221$ of Table~\\ref{tab:fences-ceiling}.",
         "rlrl", ["$|m|$", "barrier (exact)", "decimal", "status"], rows))
     L.append("\\clearpage")
-    (HERE / "sections" / "appE-figure-values.tex").write_text("\n".join(L) + "\n")
+    ledger = HERE / "sections" / "appE-figure-values.tex"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

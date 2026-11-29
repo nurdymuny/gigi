@@ -1,0 +1,3 @@
+2665dd9726140ba13ad4f76a773962e7be4ffa2c22fad8425aeda5e5e3586911 *six-shapes.pdf
+9ba34caf05372499352f8d33999e7ff2a3fcf61a7a9bbc78e5e32f1ae517dd9f *six-shapes-latex.zip
+76b252bd31df3159d13b44c38424b84a1f272a9e9450dd5dff5e5663e1f4e8a3 *six-shapes-code-and-data.zip

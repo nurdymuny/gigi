@@ -1,0 +1,23 @@
+g2 = 0.002
+    boxes=563 evals=1062 fail=0 score/M22=2.260e-03 t=13s
+    boxes=1063 evals=2062 fail=0 score/M22=2.736e-04 t=26s
+  verdict: CERTIFIED: mu_2 < U  mu2 in [5.122071139514446, 5.12221]  mu* = 5.12221  stats: {'boxes': 1063, 'evaluations': 2062, 'failed_boxes': 0, 'seconds': 26.1, 'min_box_width_rad': 0.006135923151542565}
+g2 = 0.004
+    boxes=563 evals=1062 fail=0 score/M22=2.312e-03 t=13s
+    boxes=1063 evals=2062 fail=0 score/M22=2.975e-04 t=26s
+  verdict: CERTIFIED: mu_2 < U  mu2 in [5.12180220335722, 5.12196]  mu* = 5.12196  stats: {'boxes': 1063, 'evaluations': 2062, 'failed_boxes': 0, 'seconds': 25.7, 'min_box_width_rad': 0.006135923151542565}
+g2 = 0.03
+    boxes=563 evals=1062 fail=0 score/M22=3.379e-03 t=13s
+    boxes=1063 evals=2062 fail=0 score/M22=3.781e-04 t=25s
+  verdict: CERTIFIED: mu_2 < U  mu2 in [5.117808751761913, 5.11796]  mu* = 5.11796  stats: {'boxes': 1163, 'evaluations': 2262, 'failed_boxes': 0, 'seconds': 27.1, 'min_box_width_rad': 0.02454369260617026}
+g2 = 0.05
+    boxes=563 evals=1062 fail=0 score/M22=6.320e-03 t=13s
+    boxes=1063 evals=2062 fail=0 score/M22=9.636e-04 t=25s
+  verdict: CERTIFIED: mu_2 < U  mu2 in [5.113689728081226, 5.11395]  mu* = 5.11395  stats: {'boxes': 1513, 'evaluations': 2962, 'failed_boxes': 0, 'seconds': 36.6, 'min_box_width_rad': 0.02454369260617026}
+g2 = 0.07
+    boxes=563 evals=1062 fail=0 score/M22=1.739e-02 t=13s
+    boxes=1063 evals=2062 fail=0 score/M22=2.145e-03 t=25s
+    boxes=1563 evals=3062 fail=0 score/M22=7.441e-04 t=37s
+    boxes=2063 evals=4062 fail=0 score/M22=3.105e-04 t=49s
+  verdict: CERTIFIED: mu_2 < U  mu2 in [5.108386017382145, 5.11399]  mu* = 5.11399  stats: {'boxes': 2113, 'evaluations': 4162, 'failed_boxes': 0, 'seconds': 50.4, 'min_box_width_rad': 0.02454369260617026}
+all certified: True  runtime 166.0 s

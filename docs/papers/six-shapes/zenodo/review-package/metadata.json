@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "The Six Shapes of the Small Room: The Chern\u2013Simons Superpotential, Helike, and the Breathing Competitor",
+    "creators": [
+      {
+        "name": "Davis, Bee Rosa",
+        "affiliation": "Davis Geometric",
+        "orcid": "0009-0009-8034-4308"
+      }
+    ],
+    "description": "<p><em>The Six Shapes of the Small Room</em> studies the undressed, homogeneous Yang&ndash;Mills reduction on a Berger sphere. Its Hamiltonian acts on colour-invariant functions of the retained homogeneous modes. The results concern that reduced operator, not the full field theory or its mass gap.</p>\n<p>The Chern&ndash;Simons superpotential classifies the classical vacua and organizes the six physical normal modes at the winding-one vacuum. One charge-zero mode, the breathing competitor, is also the sole downhill direction of the superpotential and gives the difference of the two harmonic zero-point energies. The line descending from this vacuum to the origin attains the inter-well action bound.</p>\n<p>For SU(2) at the stated stretch, the paper separates two effects: a sufficiently-small-coupling crossing between different charges and the handoff between two wells within charge zero. The neutral tunnelling prefactor rounds to 0.99056. At the named coupling, the neutral minimum and width are bounded on the specified moving handoff interval only. At five other registered couplings, a computer-assisted ceiling and a charge barrier exclude charges of magnitude seven and above from carrying the lowest excitation; they do not settle the remaining low charges or the physical comparison.</p>\n<p>The record includes the preprint, its LaTeX source, the companion code and data, and a SHA-256 manifest. Appendix E identifies the sources of the plotted numbers; the computational supplement distinguishes proof arithmetic from independent cross-checks.</p>\n<p>CC BY 4.0 applies to the manuscript. The repository software retains the license included in the code archive.</p>\n",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": [
+      "Yang\u2013Mills matrix quantum mechanics",
+      "Berger sphere",
+      "Chern\u2013Simons functional",
+      "superpotential",
+      "Witten factorization",
+      "Morse\u2013Bott",
+      "normal modes",
+      "Bogomolny bound",
+      "quasimodes",
+      "computer-assisted proof",
+      "interval arithmetic",
+      "min\u2013max",
+      "Helike",
+      "glueball ordering"
+    ],
+    "subjects": [],
+    "notes": "MSC 2020: 81T13, 81Q10, 35P15, 58E05, 65G30. All results concern the undressed reduced model of homogeneous fields on the Berger sphere; the physical comparison is stated as open. This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24472820",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24386613",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/nurdymuny/gigi/tree/six-shapes-v1",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "custom": {
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/six-shapes-v1",
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        },
+        {
+          "id": "lean",
+          "title": {
+            "en": "Lean"
+          }
+        }
+      ]
+    }
+  }
+}

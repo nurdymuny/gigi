@@ -52,3 +52,21 @@ What is available now:
 M0 sees only states localized near the origin. The winding-one well's states, such as E_{1,0} ≈ σ + ω_C, are not
 represented. For charges ≠ 0 the origin's states are the lowest in the harmonic ledger, but M0 does not prove that. No
 M0 number is a bound on the true E_{0,m}.
+
+## Post-registration result: 29 November 2026
+
+Step 4 and the registered reduced H8 ordering are closed (`docs/research/h8-registered-closure-2026-11-29.md` on branch `feat/charge-six-geometric-floor`).
+Direct geometric form bounds supplied the 30 comparisons, without
+the proposed Ritz scoping run or homotopy. The final replay includes
+both signs for every magnitude 1 through 6 and the published uniform
+charge tail. No claim is made for couplings between the controls,
+for the sourced switch, or for the dressed physical theory.
+
+### What happened to M0
+
+I started the M0 scoping run before the geometric floors landed, and stopped it once they had closed the target,
+since nothing in M1 or M2 was waiting on it any longer. It completed the N = 8 basis at every registered coupling and
+was partway through N = 10 when I stopped it. Gate K5 compares N against N − 2, so it was never evaluated, and the
+run wrote no receipt. No M0 number is reported or used anywhere, and the closure above does not depend on it. The
+symmetry check K2 held on both bases it built, with the colour Casimir and L² commuting with H to below 10⁻¹². That
+is a property of the truncation, not a margin.

@@ -1,0 +1,299 @@
+"""Exact analytic controls and refusal tests for the Step 4 geometric floors."""
+
+import copy
+from contextlib import redirect_stdout
+from fractions import Fraction
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import sympy as s
+
+import check_h8_geometric_charge_floor as gate
+
+
+ROOT = Path(__file__).resolve().parent.parent
+RECEIPT = ROOT / "research/h8-step3-certified-20261128/receipt.json"
+
+
+class RegisteredControls(unittest.TestCase):
+    def setUp(self):
+        self.receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+
+    def test_exact_outward_enclosure(self):
+        expected = Fraction(123, 4)
+        self.assertEqual(gate.floor_squared(6, 3, Fraction(75, 4)), expected)
+        self.assertEqual(gate.floor_squared(-6, 3, Fraction(75, 4)), expected)
+        self.assertEqual(gate.floor_squared(0, 3, Fraction(75, 4)), Fraction(75, 4))
+        lo, hi = gate.sqrt_enclosure(expected, 10)
+        self.assertEqual(lo, Fraction("5.5452682532"))
+        self.assertEqual(hi - lo, Fraction(1, 10**10))
+        self.assertLess(lo * lo, expected)
+        self.assertGreater(hi * hi, expected)
+
+    def test_five_fixed_thresholds_both_signs(self):
+        result = gate.certify(self.receipt)
+        self.assertEqual(result["status"], "CERTIFIED")
+        self.assertEqual(result["charges"], [-6, 6])
+        self.assertEqual(result["floor_squared"], "123/4")
+        expected = [
+            ("0.002", "5.12221"), ("0.004", "5.12196"), ("0.03", "5.11796"),
+            ("0.05", "5.11395"), ("0.07", "5.11399"),
+        ]
+        self.assertEqual([(row["g2"], row["neutral_ceiling"]) for row in result["couplings"]], expected)
+        for row in result["couplings"]:
+            self.assertGreater(Fraction(row["margin_lower"]), Fraction("0.423"))
+
+    def assert_charge_five_result(self, result):
+        self.assertEqual(result["status"], "CERTIFIED")
+        self.assertEqual(result["charges"], [-5, 5])
+        self.assertEqual(Fraction(result["floor_squared"]), Fraction(325, 12), "charge-five radicand")
+        lo, hi = map(Fraction, result["floor_enclosure"])
+        self.assertEqual(lo, Fraction("5.2041649986"))
+        self.assertEqual(hi, Fraction("5.2041649987"))
+        self.assertLess(lo*lo, Fraction(325, 12))
+        self.assertGreater(hi*hi, Fraction(325, 12))
+        expected = [
+            ("0.002", "5.12221", "0.0819549986"),
+            ("0.004", "5.12196", "0.0822049986"),
+            ("0.03", "5.11796", "0.0862049986"),
+            ("0.05", "5.11395", "0.0902149986"),
+            ("0.07", "5.11399", "0.0901749986"),
+        ]
+        self.assertEqual([(row["g2"], row["neutral_ceiling"], row["margin_lower"])
+                          for row in result["couplings"]], expected)
+
+    def test_charge_five_cli_evaluates_both_signs(self):
+        with TemporaryDirectory() as root:
+            output = Path(root) / "five.json"
+            with patch("sys.argv", ["checker", "--charge", "5", "--output", str(output)]), patch.object(
+                gate, "floor_squared", wraps=gate.floor_squared
+            ) as projection, redirect_stdout(io.StringIO()):
+                self.assertEqual(gate.main(), 0)
+            self.assertEqual([call.args[0] for call in projection.call_args_list], [-5, 5])
+            self.assert_charge_five_result(json.loads(output.read_text(encoding="utf-8")))
+
+    def test_charge_five_relabelled_six_fails_the_contract(self):
+        with patch.object(gate, "floor_squared", return_value=Fraction(123, 4)):
+            result = gate.certify(self.receipt, charge=5)
+        with self.assertRaisesRegex(AssertionError, "charge-five radicand"):
+            self.assert_charge_five_result(result)
+
+    def test_charge_five_disagreeing_sign_refuses(self):
+        def sign_dependent(m, t, sigma2):
+            return sigma2 + Fraction((m if m < 0 else 6)**2, t)
+        with patch.object(gate, "floor_squared", sign_dependent):
+            with self.assertRaisesRegex(ValueError, "charge-sign floors disagree"):
+                gate.certify(self.receipt, charge=5)
+
+    def test_charge_five_weakened_bounds_refuse(self):
+        for radicand in (Fraction(75, 4), Fraction(25, 3), Fraction(250**2, 2700),
+                         Fraction("5.12221")**2):
+            with self.subTest(radicand=radicand), patch.object(
+                gate, "floor_squared", return_value=radicand
+            ):
+                with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
+                    gate.certify(self.receipt, charge=5)
+
+    def test_strict_comparison_refuses_tie(self):
+        with patch.object(gate, "floor_squared", return_value=Fraction("5.12221") ** 2):
+            with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
+                gate.certify(self.receipt)
+
+    def test_removing_either_projection_refuses(self):
+        mutations = (
+            lambda m, t, sigma2: sigma2,
+            lambda m, t, sigma2: Fraction(m * m, t),
+        )
+        for mutation in mutations:
+            with self.subTest(mutation=mutation), patch.object(gate, "floor_squared", mutation):
+                with self.assertRaisesRegex(ValueError, "does not strictly clear"):
+                    gate.certify(self.receipt)
+
+    def test_old_t7_formula_refuses(self):
+        # (225+36)/(30 sqrt(3)) is the old floor, not a new fit.
+        with patch.object(gate, "floor_squared", return_value=Fraction(261**2, 2700)):
+            with self.assertRaisesRegex(ValueError, "does not strictly clear"):
+                gate.certify(self.receipt)
+
+    def test_refuses_bad_receipts(self):
+        for mutation, message in (
+            (lambda r: r["couplings"].pop(), "five"),
+            (lambda r: r["couplings"].__setitem__(1, copy.deepcopy(r["couplings"][0])), "coupling"),
+            (lambda r: r["couplings"][0].__setitem__("g2", "0.003"), "coupling"),
+            (lambda r: r["setting"].__setitem__("s", "1.01"), "setting"),
+            (lambda r: r.__setitem__("all_certified", False), "not certified"),
+            (lambda r: r["couplings"][0].__setitem__("verdict", "ESTIMATE"), "not certified"),
+            (lambda r: r["couplings"][0]["mu2_certified_upper"].__setitem__(
+                "K-mu*M_negative_definite", False), "not certified"),
+            (lambda r: r["couplings"][0]["mu2_certified_upper"].__setitem__(
+                "mu_star_exact", "512220/100000"), "ceiling changed"),
+        ):
+            amended = copy.deepcopy(self.receipt)
+            mutation(amended)
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                gate.certify(amended)
+
+    def test_edited_source_cannot_leave_a_stale_pass(self):
+        with TemporaryDirectory() as root:
+            source = Path(root) / "edited.json"
+            output = Path(root) / "out.json"
+            self.receipt["couplings"][0]["integration"]["failed_boxes"] = 1
+            source.write_text(json.dumps(self.receipt), encoding="utf-8")
+            output.write_text('{"status": "CERTIFIED"}', encoding="utf-8")
+            with patch.object(gate, "RECEIPT", source), patch(
+                "sys.argv", ["checker", "--output", str(output)]
+            ), redirect_stdout(io.StringIO()):
+                self.assertEqual(gate.main(), 1)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["status"], "REFUSED")
+
+
+class ExactGeometry(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.q = q = s.Matrix(3, 3, s.symbols("q:9", real=True))
+        cls.a, cls.g = a, g = s.symbols("a g", positive=True)
+        cls.omega = (a, 1 / a, 1 / a)
+        cls.W0 = sum(w * q[k, :].dot(q[k, :]) for k, w in enumerate(cls.omega)) / 2
+        cls.W = cls.W0 - g * q.det()
+        cls.grad = s.Matrix(3, 3, [s.diff(cls.W, x) for x in q])
+        cls.circle = s.Matrix.vstack(s.zeros(1, 3), -q[2, :], q[1, :])
+        cls.colours = [
+            s.Matrix.vstack(*(s.Matrix([y]).cross(q[k, :]) for k in range(3)))
+            for y in s.eye(3).tolist()
+        ]
+
+    @staticmethod
+    def contract(left, right):
+        return sum(a*b for a, b in zip(left, right))
+
+    def assert_zero(self, value):
+        self.assertEqual(s.expand(value), 0)
+
+    def test_original_invariances_and_laplacian(self):
+        self.assert_zero(sum(s.diff(self.W, x, 2) for x in self.q) - 3 * (self.a + 2 / self.a))
+        potential = self.contract(self.grad, self.grad) / 2
+        for vector in [self.circle, *self.colours]:
+            self.assert_zero(self.contract(self.grad, vector))
+            self.assert_zero(sum(s.diff(v, x) for v, x in zip(vector, self.q)))
+            self.assert_zero(sum(v * s.diff(potential, x) for v, x in zip(vector, self.q)))
+
+    def test_full_completed_square_and_equality_ray(self):
+        q, a, g = self.q, self.a, self.g
+        compensation = -g * a * sum(
+            (q[0, k] * field for k, field in enumerate(self.colours)), s.zeros(3)
+        )
+        z = self.circle - compensation
+        tail = q[0, :] - g / a * q[1, :].cross(q[2, :])
+        contract = self.contract
+        self.assert_zero(contract(z, self.grad))
+        self.assert_zero(a**2 * contract(self.grad, self.grad) - contract(z, z) - a**4 * tail.dot(tail))
+        ray = dict(zip(q, [0, 0, 0, 2, 0, 0, 0, 0, 0]))
+        self.assert_zero(tail.dot(tail).subs(ray))
+        self.assertEqual(contract(z, z).subs(ray), 4)
+        wrong_z = self.circle + compensation
+        identity = dict(zip(q, s.eye(3)))
+        self.assertNotEqual(s.expand(a**2 * contract(self.grad, self.grad) - contract(wrong_z, wrong_z)
+                                     - a**4 * tail.dot(tail)).subs(identity), 0)
+
+    def test_harmonic_singlet_energy_and_charge_ledger(self):
+        q = self.q
+        z = q[1, :] + s.I * q[2, :]
+        u = 1 / self.a
+        perpendicular_r2 = sum(q[k, :].dot(q[k, :]) for k in (1, 2))
+        p = z.dot(z)
+        rows = [(s.Integer(1), 0, 0), (perpendicular_r2 - 3/u, 0, 2*u)]
+        for sign in (-1, 1):
+            choose = lambda v: v if sign == 1 else s.conjugate(v)
+            rows += [(choose(q[0, :].dot(z)), sign, self.a + u),
+                     (choose(p), 2*sign, 2*u),
+                     (choose(q[0, :].dot(z)*p**2), 5*sign, self.a + 5*u),
+                     (choose(p**3), 6*sign, 6*u)]
+        drift = self.grad.subs(self.g, 0)
+        for polynomial, m, excitation in rows:
+            with self.subTest(m=m, excitation=excitation):
+                lap = sum(s.diff(polynomial, x, 2) for x in q)
+                deriv = s.Matrix(3, 3, [s.diff(polynomial, x) for x in q])
+                self.assert_zero(self.contract(drift, deriv) - lap/2 - excitation*polynomial)
+                self.assert_zero(self.contract(self.circle, deriv) - s.I*m*polynomial)
+                for field in self.colours:
+                    self.assert_zero(self.contract(field, deriv))
+
+    def test_origin_vacuum_perturbation_through_second_order(self):
+        # Use only Gaussian-times-polynomial coefficients, not the non-L2 exp(-W).
+        det = self.q.det()
+        g = self.g
+        grad0 = self.grad.subs(g, 0)
+        grad_det = s.Matrix(3, 3, [s.diff(det, x) for x in self.q])
+        v1 = -self.contract(grad0, grad_det)
+        v2 = self.contract(grad_det, grad_det)/2
+        coefficients = [s.Integer(1), det, det**2/2]
+
+        def h0_minus_sigma(f):
+            gradient = s.Matrix(3, 3, [s.diff(f, x) for x in self.q])
+            laplacian = sum(s.diff(f, x, 2) for x in self.q)
+            return self.contract(grad0, gradient) - laplacian/2
+
+        self.assert_zero(h0_minus_sigma(coefficients[0]))
+        self.assert_zero(h0_minus_sigma(coefficients[1]) + v1*coefficients[0])
+        self.assert_zero(h0_minus_sigma(coefficients[2]) + v1*coefficients[1] + v2*coefficients[0])
+        # Deleting the second-order correction must leave a real residual.
+        self.assertNotEqual(s.expand(v1*coefficients[1] + v2*coefficients[0]), 0)
+
+    def test_charge_six_bessel_pairings_by_gaussian_moments(self):
+        self.check_bessel_pairings(6)
+
+    def test_charge_five_bessel_pairings_by_gaussian_moments(self):
+        self.check_bessel_pairings(5)
+
+    def check_bessel_pairings(self, charge):
+        # Oscillator coordinates y = sqrt(omega) q: the Gaussian weight is exp(-|y|^2).
+        y = self.q
+        x = list(y)
+        a = self.a
+        u = 1 / a
+        z = y[1, :] + s.I * y[2, :]
+        def poly(value):
+            return s.Poly(value, *x, domain=s.QQ_I)
+
+        if charge == 5:
+            f = poly(y[0, :].dot(z)*z.dot(z)**2)
+            excitation, circle_norm2 = a + 5*u, 8/u
+        else:
+            f = poly(z.dot(z)**3)
+            excitation, circle_norm2 = 6*u, 9/u
+        fbar = poly(s.conjugate(f.as_expr()))
+        ys = [poly(v) for v in x]
+        d = [f.diff(v) - p*f for v, p in zip(x, ys)]
+        dbar = [fbar.diff(v) - p*fbar for v, p in zip(x, ys)]
+        c = [poly(v) for v in self.circle]
+
+        def mean(p):
+            def moment(k):
+                return s.Integer(0) if k % 2 else s.factorial2(k - 1)/2**(k//2)
+            return s.expand(sum(coeff*s.prod(moment(k) for k in exponents)
+                                for exponents, coeff in p.terms()))
+
+        density = fbar*f
+        norm = mean(density)
+        weights = [w for w in self.omega for _ in range(3)]
+        moments = [mean(v*v*density) / norm for v in ys]
+        radial = sum(w*mean(fbar*v*dv) for w, v, dv in zip(weights, ys, d)) / norm
+        angular = -s.I*sum(mean(fbar*v*dv) for v, dv in zip(c, d)) / norm
+        sigma = 3*(a + 2*u)/2
+        p = sum(w*v for w, v in zip(weights, moments))/2
+        k = sum(w*mean(left*right) for w, left, right in zip(weights, dbar, d)) / (2*norm)
+        self.assert_zero(radial + sigma)
+        self.assert_zero(angular - charge)
+        self.assert_zero(mean(density*sum((a*b for a, b in zip(ys, c)), poly(0))))
+        self.assert_zero(2*p - (sigma + excitation))
+        self.assert_zero(k - p)
+        self.assert_zero(sum(moments[3:])/u - circle_norm2)
+        self.assertEqual(s.sign((4*p*k - sigma**2 - charge**2/a**2).subs(a, s.sqrt(3))), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -163,7 +163,64 @@ and certified lower bounds in charges $1\le|m|\le6$ (Step~4 of my register, Sect
 small-coupling theorems (T6) give a unique, transversal switch near $s_0^*$, but no numerical coupling
 threshold. The switch values that my numerical work records at the registered couplings are registered perturbative
 predictions, not results of this paper. Nothing here is a claim about the mass gap.
-Section~\ref{sec:setup} fixes the operator and its symmetries, Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
-(T1)--(T8) in order, and Section~\ref{sec:open} lists what
-remains open. Appendix~\ref{app:figure-sources} gives the numerical inputs
-and their sources for every figure.
+\subsection*{Organization of the paper}
+
+\paragraph{Sections.}
+Section~\ref{sec:setup} fixes the reduced operator, its colour and charge symmetries, the sources and the window, and
+proves that the spectrum is discrete (Theorem~\ref{thm:A}). Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
+(T1)--(T8) in order: the superpotential and the vacuum floor (Section~\ref{sec:superpotential}), the vacua
+(Section~\ref{sec:vacua}), the six shapes (Section~\ref{sec:six}), the path between the wells and its instanton
+(Section~\ref{sec:path}), the origin splitting (Section~\ref{sec:origin}), the switch and the neutral handoff
+(Section~\ref{sec:switch}), and the charge barrier and the certified ceiling (Section~\ref{sec:fences}).
+Section~\ref{sec:open} lists what remains open.
+
+\paragraph{Appendices.}
+The longer proofs are in the appendices. Appendix~\ref{app:certification} gives the computer-assisted proof of the
+certified ceiling. Appendix~\ref{app:notation} is a table of notation. Appendix~\ref{app:orbit-count} proves the
+semiclassical count (S), at fixed sources and uniformly in the source. Appendix~\ref{app:neutral-handoff} proves the
+neutral handoff and its tunnelling law. Appendix~\ref{app:figure-sources} gives the inputs and plotted values of every
+figure. Appendix~\ref{app:neutral-prefactor} proves the tunnelling prefactor and its bounds at a named coupling.
+
+\paragraph{A first reading.}
+A reader who wants the results before the proofs can read the abstract, the list (T1)--(T8) above, and then, in
+Sections~\ref{sec:superpotential}--\ref{sec:fences}, the statements of the theorems together with the boxes headed
+\emph{In plain words}, skipping every proof. The central statements are
+Theorem~\ref{thm:floor} (the vacuum floor), Theorem~\ref{thm:six} (the six shapes),
+Theorem~\ref{thm:path-action} and Proposition~\ref{prop:path-instanton} (the path and its instanton),
+Corollary~\ref{cor:origin-eigen} (the levels below Helike), Theorems~\ref{thm:switch-small}
+and~\ref{thm:switch-unique} (the switch), Theorems~\ref{thm:neutral-handoff} and~\ref{thm:neutral-tunnelling} (the
+handoff), and Theorem~\ref{thm:fences-ceiling} (the ceiling). Section~\ref{sec:open} then says what is not proved.
+The appendices are needed only to check proofs.
+
+\paragraph{Logical dependence.}
+Section~\ref{sec:setup} underlies everything, and the superpotential of Section~\ref{sec:superpotential} underlies
+every later section. Beyond that, the main dependencies are:
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\toprule
+Result & Uses \\
+\midrule
+Vacua, Section~\ref{sec:vacua} & Section~\ref{sec:superpotential} \\
+Six shapes, Section~\ref{sec:six} & Sections~\ref{sec:superpotential}, \ref{sec:vacua} \\
+Path and instanton, Section~\ref{sec:path} & Section~\ref{sec:six} (the downhill direction) \\
+Origin levels, Section~\ref{sec:origin} & Section~\ref{sec:superpotential}; the eigenvalue corollary also uses
+  Appendix~\ref{app:orbit-count} \\
+Switch, Section~\ref{sec:switch} & Appendix~\ref{app:orbit-count} and the minimum set (M) of
+  Section~\ref{sec:switch}; its uniqueness also uses the residual estimate of Appendix~\ref{app:neutral-handoff} \\
+Neutral handoff, Section~\ref{sec:switch} & Section~\ref{sec:path} and Appendices~\ref{app:orbit-count},
+  \ref{app:neutral-handoff}, \ref{app:neutral-prefactor} \\
+Barrier and ceiling, Section~\ref{sec:fences} & Section~\ref{sec:superpotential}; the ceiling also uses
+  Appendix~\ref{app:certification} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+Each result is followed by a line headed \emph{Standing}. It says whether the result is proved here, cited,
+conditional, or proved with some steps written in outline, and which of those steps. The boxes headed \emph{In plain
+words} restate results informally; no proof depends on them. Most scripts named in the text are independent
+cross-checks, not parts of proofs. Outward-rounded computation is part of the proof in three places: the certified
+ceiling (Appendix~\ref{app:certification}), the decimal value of the prefactor and the bounds at a named coupling
+(Appendix~\ref{app:neutral-prefactor}), and the interval bounds in the proof of Theorem~\ref{thm:switch-unique}.
+Throughout, \emph{reduced model} means the operator of Definition~\ref{def:H}; Remark~\ref{rem:scope} says what it
+does and does not represent in the full theory.

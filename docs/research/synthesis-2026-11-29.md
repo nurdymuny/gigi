@@ -146,3 +146,16 @@ check can decide, cheaply, with code I already have. So my plan:
 
 The full readings, the three lens reports and the skeptic's verdicts that this note rests on are in
 `synthesis-2026-11-29/readings-and-verdicts.json`.
+
+## Addendum (same day): the dressing check
+
+I ran the check, registered beforehand (`dressing-check-registration-2026-11-29.md`). Both runs are INCONCLUSIVE by
+the registered rule, and the reason matters more than the verdict. The derivatives of the one-loop *potential* at a
+classical solution depend on the gauge fixing. The scheme gate exposed this directly: off the classical solution, the
+log coefficient does not follow the energy density. So "can the dressing be absorbed into a renormalized W" has no
+gauge-invariant answer for the potential alone. The invariant question is about the O(g²) frequency shifts, which need
+the kinetic dressing, H2b.
+
+That changes the plan above. The fork is not "cheap check first". Either take on H2b, the kinetic O(g²) term, which is
+now known to be required for any dressed statement, or build the certified sector lower bound, which pays off in
+several places without it. The cross-domain idea stays parked.

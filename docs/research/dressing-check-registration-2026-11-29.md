@@ -108,3 +108,50 @@ derivatives use the centre-free stencil
 with h ∈ {0.05, 0.1} and an added step 0.2, Richardson-combined, (4S(0.05) − S(0.1))/3. The step uncertainty is the
 difference from S(0.05). The mixed entry uses the e₊ direction as before. Gradients are unchanged. The data, model,
 gates, verdict rule and A1 are unchanged. Both runs are kept.
+
+## Result of run 2 (amendment A2) and what the check can and cannot decide
+
+**Registered result: INCONCLUSIVE.** Receipt: `research/dressing-check-20261129/receipt-run2-inconclusive.json`.
+
+The centre-free stencil removed the artifact, and the seven data are now precise. With h-steps, truncation and window
+combined, ‖σ‖ = 0.26 against ‖D‖ = 148.7, so A1 holds.
+
+| datum | value | σ |
+|---|---|---|
+| ∂_{e₁}f | −1.36903 | 0.0010 |
+| ∂_{e₂}f | −3.51532 | 0.0084 |
+| ∂²_{e₁e₁}f | 97.441 | 0.034 |
+| ∂²_{e₁e₂}f | −43.929 | 0.004 |
+| ∂²_{e₂e₂}f | 32.502 | 0.051 |
+| ∂²_{n₁n₁}f (charge ±1) | 94.236 | 0.254 |
+| ∂²_{n₂n₂}f (charge ±2) | 26.921 | 0.024 |
+
+- **The fit.** The best three-parameter renormalized W (δω₁ = 15.05, δω_⊥ = 5.90, δg = 7.95) leaves a residual of 9.5%
+  of ‖D‖. That is far outside the uncertainty (up to 400σ), but inside the registered 2–10% band, so the verdict is
+  INCONCLUSIVE.
+- **Gate G2 failed** (relative residual 1.9% against 10⁻³), so the verdict could not have been read anyway.
+
+**Why G2 failed: an error in my registration, now understood.** I assumed that the log coefficient dC (the scheme
+direction) equals (b₀/8π²)·Vol·(energy density) at every field, and the energy density here is exactly 16·V₁(p),
+checked at all 37 points. That holds **on-shell only**. The docstring of `scripts/helike_m3_zero_point.py` (check K5)
+says so: off-shell, the slice value "is reported, not assumed".
+
+The data confirm it. At p_MC, ∇V₁ = 0, yet the measured dC gradient is +0.29 along e₁ and −0.33 along e₂, stable across
+the steps 0.05, 0.1 and 0.2. Along the gauge direction it is 0. So G2's known answer was wrong, not the computation.
+
+**What this means for the question.** The gradient and Hessian of the one-loop *potential* at a classical solution are
+not invariant under a change of gauge fixing. The change of the one-loop term is proportional to the classical
+equation of motion, and its first and second derivatives at the well carry terms of the form Hess V₀ · X (a field
+redefinition), which do not vanish. The log coefficient's failure to follow the energy density off-shell shows the
+same dependence directly, in a quantity whose covariant value is known. So (H-W), stated for the potential alone,
+tests an object that depends on the gauge slice, and no registered rule could make its verdict physical.
+
+The gauge-invariant version of the question concerns the O(g²) shifts of the physical normal-mode frequencies, and
+those need the kinetic O(g²) dressing as well. That is H2b. The check proposed in the synthesis note therefore cannot
+be separated from H2b, and it is not the cheap decider it looked like.
+
+What stands from these two runs:
+- the clean data above, with the gauge gate G1 passing;
+- the units gate G4 passing;
+- the slice-dimension artifact at a flat point, with its fix;
+- the measured off-shell deviation of the log coefficient from the energy density.

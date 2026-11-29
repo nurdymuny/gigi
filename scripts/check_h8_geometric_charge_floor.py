@@ -16,7 +16,7 @@ TARGETS = (
     ("0.05", "5.11395"), ("0.07", "5.11399"),
 )
 DIGITS = 10
-REGISTERED_CHARGES = (3, 4, 5, 6)
+REGISTERED_CHARGES = (2, 3, 4, 5, 6)
 
 
 def floor_squared(charge, t, sigma_squared):
@@ -37,6 +37,11 @@ def odd_split_terms_squared(charge, t):
         raise ValueError("odd axial parity requires odd charge")
     # The axial cost is now 5 sqrt(t)/2; the transverse cost is unchanged.
     return Fraction(25*t, 4), Fraction(9 + charge*charge, t)
+
+
+def paired_transverse_floor_squared(charge, t):
+    # Axial zero point plus the least singlet transverse cost (3+|m|)/sqrt(t).
+    return (Fraction(3*t, 2) + 3 + abs(charge))**2 / t
 
 
 def sqrt_enclosure(value, digits):
@@ -65,7 +70,7 @@ def fixed_decimal(value, digits=DIGITS):
 
 def certify(receipt, charge=6):
     if charge not in REGISTERED_CHARGES:
-        raise ValueError("only charge magnitudes 3 through 6 are registered for this comparison")
+        raise ValueError("only charge magnitudes 2 through 6 are registered for this comparison")
     if receipt.get("setting") != SETTING:
         raise ValueError("T8 setting changed")
     if receipt.get("all_certified") is not True:
@@ -85,7 +90,9 @@ def certify(receipt, charge=6):
     # sigma = 5 sqrt(3)/2, as in the published t = 3 proof.
     charges = (-charge, charge)
     t = SETTING["t"]
-    if charge == 3:
+    if charge == 2:
+        floors = {paired_transverse_floor_squared(m, t) for m in charges}
+    elif charge == 3:
         floors = {odd_split_terms_squared(m, t) for m in charges}
     elif charge == 4:
         floors = {split_floor_squared(m, t) for m in charges}
@@ -115,7 +122,9 @@ def certify(receipt, charge=6):
         "floor_enclosure": [fixed_decimal(lo), fixed_decimal(hi)],
         "couplings": checked,
     }
-    if charge == 3:
+    if charge == 2:
+        result["method"] = "paired_transverse_rotors"
+    elif charge == 3:
         result["method"] = "odd_axial_parity_projection"
     elif charge == 4:
         result["method"] = "axial_transverse_projection"

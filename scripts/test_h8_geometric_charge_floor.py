@@ -207,6 +207,50 @@ class RegisteredControls(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "odd axial and transverse radicands"):
             self.assert_charge_three_result(result)
 
+    def test_charge_two_cli_exact_comparison(self):
+        with TemporaryDirectory() as root:
+            output = Path(root) / "two.json"
+            with patch("sys.argv", ["checker", "--charge", "2", "--output", str(output)]), redirect_stdout(
+                io.StringIO()
+            ):
+                code = gate.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(code, 0, result)
+        self.assertEqual(result["status"], "CERTIFIED")
+        self.assertEqual(result["charges"], [-2, 2])
+        self.assertEqual(result["method"], "paired_transverse_rotors")
+        self.assertEqual(Fraction(result["floor_squared"]), Fraction(361, 12))
+        lo, hi = map(Fraction, result["floor_enclosure"])
+        self.assertEqual(lo, Fraction("5.4848275573"))
+        self.assertEqual(hi, Fraction("5.4848275574"))
+        self.assertLess(lo*lo, Fraction(361, 12))
+        self.assertGreater(hi*hi, Fraction(361, 12))
+        expected = [
+            ("0.002", "5.12221", "0.3626175573"),
+            ("0.004", "5.12196", "0.3628675573"),
+            ("0.03", "5.11796", "0.3668675573"),
+            ("0.05", "5.11395", "0.3708775573"),
+            ("0.07", "5.11399", "0.3708375573"),
+        ]
+        self.assertEqual([(row["g2"], row["neutral_ceiling"], row["margin_lower"])
+                          for row in result["couplings"]], expected)
+
+    def test_charge_two_checks_both_signs_not_the_charge_four_result(self):
+        with patch.object(gate, "paired_transverse_floor_squared", wraps=gate.paired_transverse_floor_squared) as floor:
+            gate.certify(self.receipt, charge=2)
+        self.assertEqual([call.args for call in floor.call_args_list], [(-2, 3), (2, 3)])
+        with patch.object(gate, "paired_transverse_floor_squared", side_effect=[Fraction(361, 12), Fraction(75, 4)]):
+            with self.assertRaisesRegex(ValueError, "charge-sign floors disagree"):
+                gate.certify(self.receipt, charge=2)
+
+    def test_charge_two_vacuum_without_rotation_or_tie_refuses(self):
+        for radicand in (Fraction(75, 4), Fraction("5.12221")**2):
+            with self.subTest(radicand=radicand), patch.object(
+                gate, "paired_transverse_floor_squared", return_value=radicand
+            ):
+                with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
+                    gate.certify(self.receipt, charge=2)
+
     def test_strict_comparison_refuses_tie(self):
         with patch.object(gate, "floor_squared", return_value=Fraction("5.12221") ** 2):
             with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
@@ -318,6 +362,79 @@ class ExactGeometry(unittest.TestCase):
         turning = z[1:, :]
         self.assert_zero(self.contract(turning, turning) - a**2*self.contract(normal, normal))
         self.assert_zero(self.contract(turning, normal))
+
+    def test_fixed_axial_circular_blocks_and_both_charge_actions(self):
+        q, a, g = self.q, self.a, self.g
+        b, c = q[1, :], q[2, :]
+        r = s.Symbol("r", positive=True)
+        axis = s.Matrix([[1, 0, 0]])
+        u = 1/a
+
+        def planes(b, c):
+            zb, zc = b[1] + s.I*b[2], c[1] + s.I*c[2]
+            return s.Matrix([b[0] + s.I*c[0], (zb + s.I*zc)/s.sqrt(2), (zb - s.I*zc)/s.sqrt(2)])
+
+        modes = planes(b, c)
+        coords = list(b) + list(c)
+        transform = s.Matrix([part for z in modes for part in (s.re(z), s.im(z))]).jacobian(coords)
+        self.assertEqual(transform.T*transform, s.eye(6))
+        fixed = dict(zip(q[0, :], (r, 0, 0)))
+        drift = self.grad.subs(fixed)
+        expected = s.diag(u, u+g*r, u-g*r)*modes
+        for residual in planes(drift[1, :], drift[2, :]) - expected:
+            self.assert_zero(residual)
+
+        spatial = s.Matrix([*-c, *b])
+        colour = s.Matrix([*axis.cross(b), *axis.cross(c)])
+        for residual in modes.jacobian(coords)*spatial - s.I*s.diag(1, 1, -1)*modes:
+            self.assert_zero(residual)
+        for residual in modes.jacobian(coords)*colour - s.I*s.diag(0, 1, 1)*modes:
+            self.assert_zero(residual)
+
+        longitudinal = modes[0]**2
+        paired = modes[1]*s.conjugate(modes[2])
+        unpaired = s.conjugate(modes[2])**2
+        for polynomial, colour_index in ((longitudinal, 0), (paired, 0), (unpaired, -2)):
+            for sign, p in ((1, polynomial), (-1, s.conjugate(polynomial))):
+                dp = s.Matrix([p]).jacobian(coords)
+                self.assert_zero((dp*spatial)[0] - s.I*2*sign*p)
+                self.assert_zero((dp*colour)[0] - s.I*colour_index*sign*p)
+
+    def test_soft_plane_unpaired_control_by_exact_gaussian_energy(self):
+        # Measure energy in units of u; the free plane at gr/u=1 uses a finite-width packet.
+        x, y = s.symbols("x y", real=True)
+        eps = s.Rational(1, 2)
+
+        def energy(w, l):
+            beta = w if w else eps
+            z = x + s.I*y if l >= 0 else x - s.I*y
+            f = z**abs(l)
+
+            def mean(polynomial):
+                def moment(k):
+                    return 0 if k % 2 else s.factorial2(k - 1)/(2*beta)**(k//2)
+                return s.expand(sum(c*moment(i)*moment(j) for (i, j), c in
+                                    s.Poly(polynomial, x, y).terms()))
+
+            density = s.conjugate(f)*f
+            df = [s.diff(f, v) - beta*v*f for v in (x, y)]
+            kinetic = sum(s.conjugate(d)*d for d in df)
+            potential = w**2*(x*x+y*y)*density
+            return (mean(kinetic) + mean(potential))/(2*mean(density))
+
+        for r, expected in ((s.Integer(0), (5, 5)), (eps, (5, 5)),
+                            (s.Integer(1), (s.Rational(21, 4), s.Rational(11, 2))),
+                            (s.Rational(3, 2), (6, 7))):
+            hard, soft = 1+r, abs(1-r)
+            longitudinal = energy(1, 2) + energy(hard, 0) + energy(soft, 0)
+            paired = energy(1, 0) + energy(hard, 1) + energy(soft, -1)
+            self.assertEqual((longitudinal, paired), expected)
+            self.assertGreaterEqual(longitudinal, 5)
+            self.assertGreaterEqual(paired, 5)
+
+        unpaired_at_soft = energy(1, 0) + energy(2, 0) + energy(0, -2)
+        self.assertEqual(unpaired_at_soft, s.Rational(15, 4))
+        self.assertLess(unpaired_at_soft, 5)
 
     def test_colour_half_turn_forces_only_the_in_plane_odd_sign(self):
         # A non-axis-aligned exact fixture with nonzero normal and in-plane axial components.

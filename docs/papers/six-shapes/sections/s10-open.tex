@@ -1,45 +1,19 @@
 % s10: what remains open. ASCII only.
 \section{What remains open}\label{sec:open}
 
-Five questions remain: certified lower bounds in charges $1$ to $6$, H8 at the registered couplings, the physical
-comparison, an explicit coupling threshold for the unique inter-sector switch, and the orbit-well semiclassical
-input (S) outside the proved $SU(2)$ source interval at $t=3$.
+Theorem~\ref{thm:h8-registered} settles the unsourced charge ordering at the five registered couplings.
+Three questions remain here: the physical comparison, a quantitative result for the sourced inter-sector
+switch, and extensions of the proved semiclassical count.
 
 \begin{plain}
-I have a certified ceiling on the second-lowest charge-$0$ level and floors in every charge, but the floors in the six
-smallest nonzero charges are not yet high enough to meet the ceiling. Raising them would settle which charge carries
-the lowest excitation at the five registered couplings, and nothing more. The small-coupling count does not say how
-small the coupling must be. Raising the floors would not locate the inter-sector switch at the registered couplings,
-extend (S) to other geometries, or reach the physical theory; those are separate problems.
+I can now put the first excitation in the neutral sector at each registered coupling. That tells me its charge,
+not where its probability sits. It also does not tell me where changing the source makes a charged level
+take over, or how the fast physical modes change either level.
 \end{plain}
 
 Throughout this section $t=3$ and $s=1$ unless I say otherwise.
 
-\paragraph{1. Floors in charges $1$ to $6$.}
-(T8) gives $E_{1,0}<\mu^*$ with $\mu^*\le5.12221$ at each registered coupling, and (T7) gives
-$E_{0,m}\ge(225+m^2)/(30\sqrt3)$ for $|m|\le15$ (and $E_{0,m}\ge|m|/\sqrt3$ beyond), which exceeds $\mu^*$ only for
-$|m|\ge7$. What is missing is
-\[
-  E_{0,m}>\mu^*\qquad(1\le|m|\le6)
-\]
-at each of $g^2\in\{0.002,0.004,0.03,0.05,0.07\}$, certified. The charge with the smallest \emph{harmonic} margin is $|m|=2$:
-the lowest charge-$\pm2$ harmonic level is $3S/2+2/\sqrt3\approx5.4848$, so the room above $\mu^*$ is about $0.36$, the
-harmonic margin $2/\sqrt3-\wC=0.3624$. The charge-$\pm1$ case has harmonic room of about $1.5$. These are margins
-between harmonic levels; no ordering of the finite-coupling margins is proved, so each of the six charges needs its own
-certified floor. A Rayleigh--Ritz value is only an upper
-bound and cannot serve here. The natural tool is the Lehmann--Goerisch method with Plum's homotopy~\cite{plum1991}: it
-gives certified lower bounds for the lowest eigenvalues of a sector once a lower bound for the next eigenvalue is known,
-and the homotopy supplies that bound by deforming from a base problem with known spectrum. In each charge sector the
-base problem must preserve the colour and circle symmetries, and the unbounded configuration space must be handled
-by an exterior bound from confinement. The same step, Lehmann's at the interval level, is what remains of the
-counting hypothesis H1 ($S_C$) at the sourced controls. \emph{Open.}
-
-\paragraph{2. H8 at the registered couplings.}
-H8 asks that $E_{0,0}$ be simple with a charge-$0$ eigenvector and that $E_{1,0}<\inf_{m\neq0}E_{0,m}$. The first part
-holds by positivity improvement and symmetry~\cite{reedsimon4}. With (T8) and certified floors in charges $1$ to $6$ (item~1) the second part would follow at
-the five registered couplings. Nothing would follow between them: the certificate is per coupling. \emph{Open.}
-
-\paragraph{3. The physical comparison (H2b).}
+\paragraph{1. The physical comparison (H2b).}
 In the full theory the two wells $0$ and $\qmc$ are gauge copies, and at the physical vacuum the charge-$0$ and
 charge-$\pm2$ two-quantum levels tie at $2/\sqrt t$. (T5) fixes the reduced part of the $O(g^2)$ splitting: the charge-$0$
 level moves down by $2\kad(1+1/t)g^2$ and the charge-$\pm2$ pair does not move. The dressing by the fast modes adds a
@@ -48,7 +22,7 @@ law). The kinetic part, H2b, is not computed, so the sign of the physical splitt
 physical lowest excitation has charge $0$. Even then a uniform bound on the dressing remainder (H2) would be needed to
 carry the comparison from the reduced model to the room. \emph{Open.}
 
-\paragraph{4. Uniqueness of the switch.}
+\paragraph{2. A quantitative sourced switch.}
 For small $g$ this is now settled in the reduced model: Theorem~\ref{thm:switch-unique} proves that
 $E_{1,0}=E_{0,\pm2}$ at exactly one $s^*\in(1,1.15)$, that $s^*=s_0^*+O(g)$, and that the order reverses transversally,
 with slope tending to $2.569$. Two steps are written in outline (Theorem~\ref{thm:switch-unique}, Standing). Near
@@ -58,7 +32,7 @@ location of $s^*$ at the registered couplings. The values $s^*=1.1674$, $1.1809$
 are registered perturbative predictions at order $g^2$, not observed or certified degeneracies, and the small-coupling
 result does not establish them. \emph{Closed for small $g$; open at the registered couplings.}
 
-\paragraph{5. Beyond the proved source interval.}
+\paragraph{3. Beyond the proved count.}
 Theorem~\ref{thm:orbit-count} proves (S) for $SU(2)$, $t=3$, at $s=1$ and $s=1.15$;
 Proposition~\ref{prop:source-minimum} proves (M) at the sourced endpoint, and
 Corollary~\ref{cor:source-minimum-window} extends it to every $s\in(1,5/4)$ at $t=3$. Neither argument has been
@@ -66,7 +40,9 @@ carried out here for the other gauge algebras and stretches in Corollary~\ref{co
 and~\ref{prop:two-well-uniform}), has no explicit smallness threshold for $g$.
 The moving-scale result of Theorem~\ref{thm:neutral-handoff} counts only the lowest neutral pair on its
 specified $O(g^2)$ source interval. The uniform asymptotic result does not supply the finite-coupling count $S_C$ at
-the controls. \emph{Open outside the stated scope.}
+the controls. A certified lower bound on the next neutral eigenvalue in the required window remains a route
+to $S_C$; interval Lehmann--Goerisch with a homotopy from a known spectrum~\cite{plum1991} is one possible method.
+\emph{Open outside the stated scope.}
 
 \paragraph{Also open.}
 The small-coupling ordering for a general compact simple $\g$ (conditional on (S), Section~\ref{sec:vacua}) has limiting charge-$0$

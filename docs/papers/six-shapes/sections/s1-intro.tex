@@ -73,7 +73,7 @@ hypotheses are named where it is used); \emph{computer-assisted} (certified in i
 \emph{conditional} on a named hypothesis; or \emph{open}. Throughout, $u=t^{-1/2}$, $\omega=(\sqrt t,u,u)$, $S=\sqrt t+2u$, and $\sigma=nS/2$ (so $\sigma=3S/2$ for
 $\su(2)$). I write $E_{k,m}$ for the $k$-th eigenvalue ($k=0,1,\dots$) of $H$ on colour singlets of charge $m$; in my
 register, \emph{H8} is the statement that the lowest excitation has charge $0$; its core is
-$E_{1,0}<\inf_{m\ne0}E_{0,m}$, and Section~\ref{sec:open} states it in full.
+$E_{1,0}<\inf_{m\ne0}E_{0,m}$, with a simple neutral ground state (Theorem~\ref{thm:h8-registered}).
 Symbols are collected in Appendix~\ref{app:notation}.
 \begin{enumerate}
 \item[(T1)] \emph{Superpotential and vacuum floor} (Theorem~\ref{thm:floor}, Section~\ref{sec:superpotential}; proved here). For every $t>0$ and $g>0$,
@@ -145,6 +145,12 @@ Symbols are collected in Appendix~\ref{app:notation}.
   $g^2\in\{0.002,0.004,0.03,0.05,0.07\}$ the second charge-$0$ eigenvalue satisfies $E_{1,0}<5.12221<274/(30\sqrt3)$.
   This bounds a level by its number in the charge-$0$ sector; it says nothing about which shape the corresponding
   eigenfunction resembles. With (T7), every charge $|m|\ge7$ has its lowest level above $E_{1,0}$.
+\item[(T9)] \emph{H8 at the registered couplings} (Theorem~\ref{thm:h8-registered}, Section~\ref{sec:fences}).
+  Geometric form bounds for both signs of charges $1$ through $6$ use two projections, odd axial parity and
+  paired transverse rotations. Together with the uniform (T7) tail and the computer-assisted ceiling (T8),
+  they give a simple neutral ground state and $E_{1,0}<\inf_{m\ne0}E_{0,m}$ at $t=3$, $s=1$ and all five
+  registered couplings in reduced $SU(2)$. The smallest certified separation from the neutral ceiling
+  is greater than $0.08195$.
 \end{enumerate}
 
 \begin{plain}
@@ -159,8 +165,8 @@ Figure~\ref{fig:neutral-handoff}.
 All results concern the reduced model. In full Yang--Mills theory $\qmc$ and $0$ are one gauge orbit, while here they
 are two wells; at the physical vacuum the charge-$0$ and charge-$\pm2$ levels tie at harmonic order, and their order
 needs the complete $O(g^2)$ dressing, whose fast-mode kinetic part (H2b in my register) is not computed. So nothing here
-orders the physical carriers. H8 at the registered couplings is not proved: (T8) removes the charges $|m|\ge7$ there,
-and certified lower bounds in charges $1\le|m|\le6$ (Section~\ref{sec:open}, item~1) are open. The
+orders the physical carriers. (T9) orders the reduced charge sectors at the five fixed $s=1$ controls only;
+it neither locates a sourced switch there nor identifies a well for the neutral excitation. The
 small-coupling theorems (T6) give a unique, transversal switch near $s_0^*$, but no numerical coupling
 threshold. The switch values that my numerical work records at the registered couplings are registered perturbative
 predictions, not results of this paper. Nothing here is a claim about the mass gap.
@@ -169,10 +175,10 @@ predictions, not results of this paper. Nothing here is a claim about the mass g
 \paragraph{Sections.}
 Section~\ref{sec:setup} fixes the reduced operator, its colour and charge symmetries, the sources and the window, and
 proves that the spectrum is discrete (Theorem~\ref{thm:A}). Sections~\ref{sec:superpotential}--\ref{sec:fences} prove
-(T1)--(T8) in order: the superpotential and the vacuum floor (Section~\ref{sec:superpotential}), the vacua
+(T1)--(T9) in order: the superpotential and the vacuum floor (Section~\ref{sec:superpotential}), the vacua
 (Section~\ref{sec:vacua}), the six shapes (Section~\ref{sec:six}), the path between the wells and its instanton
 (Section~\ref{sec:path}), the origin splitting (Section~\ref{sec:origin}), the switch and the neutral handoff
-(Section~\ref{sec:switch}), and the charge barrier and the certified ceiling (Section~\ref{sec:fences}).
+(Section~\ref{sec:switch}), and the charge barrier, the certified ceiling and the registered H8 result (Section~\ref{sec:fences}).
 Section~\ref{sec:open} lists what remains open.
 
 \paragraph{Appendices.}
@@ -183,14 +189,15 @@ neutral handoff and its tunnelling law. Appendix~\ref{app:figure-sources} gives 
 figure. Appendix~\ref{app:neutral-prefactor} proves the tunnelling prefactor and its bounds at a named coupling.
 
 \paragraph{A first reading.}
-A reader who wants the results before the proofs can read the abstract, the list (T1)--(T8) above, and then, in
+A reader who wants the results before the proofs can read the abstract, the list (T1)--(T9) above, and then, in
 Sections~\ref{sec:superpotential}--\ref{sec:fences}, the statements of the theorems together with the boxes headed
 \emph{In plain words}, skipping every proof. The central statements are
 Theorem~\ref{thm:floor} (the vacuum floor), Theorem~\ref{thm:six} (the six shapes),
 Theorem~\ref{thm:path-action} and Proposition~\ref{prop:path-instanton} (the path and its instanton),
 Corollary~\ref{cor:origin-eigen} (the levels below Helike), Theorems~\ref{thm:switch-small}
 and~\ref{thm:switch-unique} (the switch), Theorems~\ref{thm:neutral-handoff} and~\ref{thm:neutral-tunnelling} (the
-handoff), and Theorem~\ref{thm:fences-ceiling} (the ceiling). Section~\ref{sec:open} then says what is not proved.
+handoff), and Theorems~\ref{thm:fences-ceiling} and~\ref{thm:h8-registered} (the ceiling and the ordering).
+Section~\ref{sec:open} then says what is not proved.
 The appendices are needed only to check proofs.
 
 \paragraph{Logical dependence.}

@@ -4,7 +4,7 @@
 Every charge-$m$ level of the unsourced reduced operator lies at least $\sigma+m^2/(4t\sigma)$ above zero, with
 $\sigma=nS/2$, for $|m|\le2\sqrt t\,\sigma$ (and at least $|m|/\sqrt t$ beyond), for every $t$, $g$ and $\g$; and at $t=3$ and the five registered couplings a certified computation puts
 the second charge-$0$ eigenvalue below $5.12221$, hence below $274/(30\sqrt3)$, so that no charge $|m|\ge7$ can carry the
-lowest excitation there.
+lowest excitation there. Sharper geometric bounds below cover the six smaller charges and close H8 at these controls.
 
 \begin{plain}
 A state with circle charge $m$ must turn about the long axis, and turning costs energy. The cost is controlled by how
@@ -21,16 +21,21 @@ Figure~\ref{fig:fences} shows both fences.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig5-fences.pdf}
-\caption{The fences at $t=3$, $s=1$, at each registered coupling (reduced model). The charge barrier $\sigma+m^2/(4t\sigma)$ is a lower bound on the lowest level of charge $m$. The certified ceiling, $E_{1,0}<5.12221$ (Theorem~\ref{thm:fences-ceiling}, Appendix~\ref{app:certification}), is a strict upper bound on the second charge-$0$ eigenvalue $E_{1,0}$, common to the five couplings; it is a bound on an eigenvalue and says nothing about the overlap of its eigenfunction with the competitor. At $|m|=7$ the barrier equals $274/(30\sqrt3)$ exactly, above the ceiling, so every $|m|\ge7$ is excluded. For $|m|=1,\dots,6$ the barrier lies below the ceiling, so these charges need certified floors (Step~4). Sources and plotted values: Tables~\ref{tab:figure-sources} and~\ref{tab:data-fig5a}.}
+\caption{The original fences at $t=3$, $s=1$, at each registered coupling (reduced model).
+The charge barrier $\sigma+m^2/(4t\sigma)$ bounds the lowest level of charge $m$ in the range shown.
+The strict ceiling $E_{1,0}<5.12221$ is common to the five couplings and does not identify an eigenfunction.
+At $|m|=7$ the barrier equals $274/(30\sqrt3)$, so every $|m|\ge7$ is excluded.
+The six smaller charges lie below the ceiling \emph{in this weaker bound}; Table~\ref{tab:h8-charge-floors}
+gives the stronger bounds. Plotted inputs: Tables~\ref{tab:figure-sources} and~\ref{tab:data-fig5a}.}
 \label{fig:fences}
 \end{figure}
 
 
 \noindent Both results concern the undressed reduced operator at $s=1$. The barrier holds for every compact simple
-$\g$; the ceiling is for $\g=\su(2)$, $t=3$ and five values of $g$. Neither says anything about charges
-$1\le|m|\le6$, which is the remaining step for H8 at the registered couplings, and neither is a statement about the
-physical theory on $S^3_t$, where the fast modes and the comparison H2b enter (Remark~\ref{rem:scope},
-Section~\ref{sec:open}).
+$\g$; the ceiling is for $\g=\su(2)$, $t=3$ and five values of $g$. These two estimates alone do not decide
+charges $1\le|m|\le6$; the stronger bounds of Section~\ref{subsec:fences-low-charges} supply that step.
+None of the estimates orders the physical theory on $S^3_t$, where the fast modes and the comparison H2b
+enter (Remark~\ref{rem:scope}, Section~\ref{sec:open}).
 
 \subsection{The horizontal barrier}\label{subsec:fences-barrier}
 
@@ -381,19 +386,3 @@ $E_{0,m}\ge F_m\ge F_7=(225+49)/(30\sqrt3)=274/(30\sqrt3)$, and by Theorem~\ref{
 $E_{1,0}<274/(30\sqrt3)$. The quadratic formula for $F_m$ is used only for $7\le|m|\le15$; for $|m|\ge15$ the bound is
 the linear branch $F_m=|m|/\sqrt3\ge15/\sqrt3=F_{15}$, so the exclusion extends to every larger charge.
 \end{proof}
-
-\begin{remark}[What the fences leave open]\label{rem:fences-open}
-\begin{enumerate}
-\item \emph{Charges $1$ to $6$.} H8 at the registered couplings, $E_{1,0}<\inf_{m\ne0}E_{0,m}$, also needs certified
-floors $E_{0,m}>\mu^*$ for $1\le|m|\le6$. The floor $F_m$ exceeds $\mu^*$ only from $|m|=7$. The charge with the
-smallest \emph{harmonic} margin is $|m|=2$, whose harmonic level $3S/2+2/\sqrt3=5.4848$ lies about $0.36$ above $\mu^*$
-(Section~\ref{sec:open}); this is a statement about harmonic levels, not a proven ordering of the finite-coupling margins.
-Recording $\mu^*$ rather than only the test at $U$ is what leaves that room.
-\item \emph{The registered couplings only.} The certificate is per coupling and says nothing uniform in $g$; the small-coupling
-statement of Theorem~\ref{thm:switch-small}(i) has no explicit $g_1$, and the two results do not meet.
-\item \emph{The physical theory.} Both fences are statements about the reduced operator. Transferring them to the
-Hamiltonian on $S^3_t$ needs the comparison H2b of Remark~\ref{rem:scope}, which is not addressed here.
-\end{enumerate}
-\end{remark}
-
-\noindent Section~\ref{sec:open} collects these gaps, with the ones left by the earlier sections, in one list.

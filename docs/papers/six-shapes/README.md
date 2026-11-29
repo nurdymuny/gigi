@@ -10,7 +10,7 @@
 
 On a small Berger sphere I quantize the homogeneous Yang–Mills fields and get the undressed reduced model: an operator `H = -1/2 Δ + V` on colour-invariant functions of `q ∈ g^3`. This paper retains the homogeneous modes only; that truncation is a choice, separate from the smallness of the running coupling. I show that `V` is half the squared gradient of a superpotential `W`, which is the Chern–Simons functional rescaled by the coupling. Using that, I work out the six physical shapes of oscillation about the winding-one vacuum in closed form. One Hessian direction does three jobs there: the breathing competitor is the softest normal mode at the winding-one well, the sole downhill direction of the superpotential, and the source of the difference in harmonic zero-point energies between the two wells. The gradient path and the charge bounds use other parts of the same superpotential geometry. Then I fence in which shape carries the lowest excitation of the reduced model: Helike, the charge-±2 normal-mode doublet in which frame and colour rotate together, or the charge-0 breathing competitor.
 
-Main results, as stated in the introduction (T1)–(T8):
+Main results, as stated in the introduction (T1)–(T9):
 
 | | Result | Where | Standing |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Main results, as stated in the introduction (T1)–(T8):
 | T6 | Harmonic switch `s_0*(t) = (t+2)(√(t+8)-√t)/(4√t)`, in the window iff t > 1; at SU(2), t = 3: H8 at s = 1 and an exact inter-sector degeneracy `E_{1,0} = E_{0,±2}` at some `s* ∈ (1, 1.15)` with endpoint order reversal, for sufficiently small g | `thm:switch0`, `thm:switch-small`, `prop:source-minimum`, `thm:orbit-count` (App. C) | proved here: (S) at the two fixed endpoints s = 1 and s = 23/20 (App. C) and (M) at s = 23/20; no numerical g threshold, no location, uniqueness or transversality claim, nothing at the registered couplings |
 | T7 | Charge barrier `|∇W|^2 ≥ |X_hor|^2/t` (sharp); charge floor `E_{0,m} ≥ σ + m^2/(4tσ)` for `|m| ≤ 2√t σ`, and `|m|/√t` beyond | `thm:fences-barrier`, `thm:fences-floor` | proved here |
 | T8 | Certified bound `E_{1,0} < 5.12221 < 274/(30√3)` on the second charge-0 eigenvalue (a level number, not a mode identity) at t = 3, s = 1, g² ∈ {0.002, 0.004, 0.03, 0.05, 0.07}; every charge with \|m\| ≥ 7 is fenced out | `thm:fences-ceiling`, `cor:fences-seven`, App. A | computer-assisted (Arb interval enclosure and pencil inequalities); a separate floating-point computation cross-checks the code |
+| T9 | Simple neutral ground state and first excitation strictly below every nonzero charge at all five registered couplings in reduced SU(2), t = 3, s = 1 | `thm:h8-registered`, Tables `tab:h8-charge-floors` and `tab:h8-registered` | geometric charged floors, published tail, and exact comparisons against T8 |
 
 ## Standing
 
@@ -75,7 +76,7 @@ Paths are relative to the repository root.
 | File | Content | Source notes and checks |
 |---|---|---|
 | `sections/s0-abstract.tex` | abstract | — |
-| `sections/s1-intro.tex` | the small room, the two carriers, (T1)–(T8), what is not claimed | `docs/papers/helike-quantum-probe/report.tex` (davisreport); `docs/research/h8-rest-of-the-route-2026-11-27.md` |
+| `sections/s1-intro.tex` | the small room, the two carriers, (T1)–(T9), what is not claimed | `docs/papers/helike-quantum-probe/report.tex` (davisreport); `docs/research/h8-rest-of-the-route-2026-11-27.md` |
 | `sections/s2-setup.tex` | Berger sphere, homogeneous fields, operator, symmetries, Theorem A, Maurer–Cartan line | `docs/research/h7-cubic-quartic-proof-2026-11-27.md`, `research/h7-cubic-quartic-20261127/`, `scripts/check_h7_cubic_quartic.py`; davisreport |
 | `sections/s3-superpotential.tex` | superpotential identity, `W = CS`, factorization, strict floor | `docs/research/h8-vacuum-floor-proof-2026-11-27.md`, `research/h8-vacuum-floor-20261127/`, `scripts/check_h8_vacuum_floor.py` |
 | `sections/s4-vacua.tex` | vacua for every compact simple g, hypothesis (S), Corollary B | `docs/research/h8-vacuum-floor-proof-2026-11-27.md`, `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md` |
@@ -84,7 +85,8 @@ Paths are relative to the repository root.
 | `sections/s7-origin.tex` | origin splitting | `docs/research/h8-origin-splitting-proof-2026-11-27.md`, `scripts/check_h8_origin_splitting.py`, `scripts/check_h8_origin_fock.py`, `research/independent-checks-20261127/h8_origin_fock.json` |
 | `sections/s8-switch.tex` | harmonic switch, proof of (M) at s = 1.15, H8 and an inter-sector degeneracy at small coupling | `REFEREE-REPORT-2026-11-28.md`, `docs/research/h8-small-coupling-switch-deduction-2026-11-27.md` |
 | `sections/s9-fences.tex` | charge barrier, charge floor, min–max lemma, certified ceiling | `docs/research/h8-charge-tail-proof-2026-11-27.md`, `scripts/check_h8_charge_tail.py`, `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json` |
-| `sections/s10-open.tex` | the five open problems | `docs/research/h8-rest-of-the-route-2026-11-27.md` |
+| `sections/s9b-registered-h8.tex` | geometric lower bounds, H8 theorem and five comparisons | `docs/research/h8-registered-closure-2026-11-29.md`, `research/h8-registered-closure-20261129/receipt.json` |
+| `sections/s10-open.tex` | physical comparison, quantitative sourced switch and remaining counting problems | `docs/research/h8-rest-of-the-route-2026-11-27.md` |
 | `sections/appA-certification.tex` | the certified computation and its audit | `scripts/h8_step3_certify.py`, `research/h8-step3-certified-20261128/receipt.json`, `docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md` (audit); all pinned at revision `5e47b7d` |
 | `sections/appB-notation.tex` | symbol table | — |
 | `sections/appC-orbit-count.tex` | proof of (S) at the two endpoints and exact signed-charge ledger | `scripts/check_h8_orbit_well_count.py` |

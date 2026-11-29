@@ -349,7 +349,7 @@ def fig_fences():
     ax.plot([0], [floor(0)], "s", color=MUTED, ms=4.5, zorder=4)
     ax.text(0.25, floor(0) - 0.02, "vacuum floor $\\sigma=nS/2$", fontsize=7.5, color=MUTED, va="top")
     ax.text(4.3, floor(4.3) - 0.07, "charge barrier $\\sigma + m^2/(4t\\sigma)$", fontsize=8, color=INK)
-    ax.text(9.4, 4.27, "open: $|m|=1$–$6$, the barrier is below the ceiling,\nso certified floors are still needed (Step 4)", fontsize=7.3, color=MUTED, ha="right", va="bottom")
+    ax.text(9.4, 4.27, "open markers: not excluded by this bound\n(see the sharper floors in Section 9)", fontsize=7.3, color=MUTED, ha="right", va="bottom")
     ax.text(7.3, floor(7.6) + 0.06, "filled: $|m|\\geq7$,\nexcluded", fontsize=8, color=INK, ha="right")
     ax.set_xlabel("circle charge $|m|$")
     ax.set_ylabel("energy (reduced model)")
@@ -430,12 +430,12 @@ def write_figure_data():
     rows = []
     for m in range(10):
         b = sig + m ** 2 / (4 * T * sig)
-        st = "vacuum floor" if m == 0 else ("open (below ceiling)" if b < 5.12221 else "excluded")
+        st = "vacuum floor" if m == 0 else ("below ceiling in T7" if b < 5.12221 else "excluded by T7")
         rows.append([str(m), f"${225 + m * m}/(30\\sqrt3)$", f(b), st])
     L.append(tex_table("tab:data-fig5a",
         "Data for Figure~\\ref{fig:fences}: the charge barrier $\\sigma+m^2/(4t\\sigma)=(225+m^2)/(30\\sqrt3)$ at "
         "$t=3$, $\\sigma=3S/2$ (Theorem~\\ref{thm:fences-floor}), compared with the certified ceiling $5.12221$ of Table~\\ref{tab:fences-ceiling}.",
-        "rlrl", ["$|m|$", "barrier (exact)", "decimal", "status"], rows))
+        "rlrl", ["$|m|$", "barrier (exact)", "decimal", "T7 comparison"], rows))
     L.append("\\clearpage")
     ledger = HERE / "sections" / "appE-figure-values.tex"
     ledger.parent.mkdir(parents=True, exist_ok=True)

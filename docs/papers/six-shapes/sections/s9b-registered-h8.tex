@@ -1,0 +1,176 @@
+% s9b: finite-coupling H8. ASCII only.
+\subsection{Geometric lower bounds in the six remaining charges}\label{subsec:fences-low-charges}
+
+I now keep more of the geometry in the completed square. Throughout this subsection $\g=\su(2)$ and $s=1$,
+so the bracket is the cross product in the normalization of Section~\ref{sec:setup}. Let $a=\sqrt t$, $u=1/a$,
+$x=X_1$, $b=X_2$, and $c=X_3$. The axial block $A$ is $x$ and the transverse block $B$ is $(b,c)$.
+Write $G=\nabla W$ and $Z=\mathbf X-\Gamma_{Y_*}$ with $Y_*=-gaX_1$ as in Lemma~\ref{lem:fences-identity}.
+Since $Z_A=0$ and the last square in that lemma is $t|G_A|^2$,
+\begin{equation}\label{eq:h8-fibre-turn}
+ Z_A=0,\qquad |Z_B|^2=t|G_B|^2,\qquad G_B\cdot Z_B=0 .
+\end{equation}
+The last equality follows from the two symmetries of $W$. The determinant is linear in each row, so
+$\Delta_A W=3a$, $\Delta_B W=6u$. Put $\sigma_A=3a/2$, $\sigma_B=3u$, and $\sigma=\sigma_A+\sigma_B$.
+
+\begin{plain}
+The first row does not turn under the compensated charge rotation. I can keep its energy separate and look
+at how the other two rows turn. Odd charge rules out the axial ground state. For the transverse rows, one
+circular direction can go soft, but a singlet cannot turn in it alone: the other direction has to cancel its
+colour angular momentum.
+\end{plain}
+
+\begin{lemma}[Pooled and split projections]\label{lem:h8-projections}
+On the charge-$m$ colour-singlet form core, for $m\ne0$,
+\begin{equation}\label{eq:h8-projection-bounds}
+ E_{0,m}\ge\sqrt{\sigma^2+m^2/t},
+ \qquad
+ E_{0,m}\ge\sigma_A+\sqrt{\sigma_B^2+m^2/t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a normalized $\psi\in\mathcal D_m$ as in Theorem~\ref{thm:fences-floor}, and write
+$K_j=\|\nabla_j\psi\|^2/2$, $P_j=\|\psi G_j\|^2/2$ for $j=A,B$.
+Use the real part of the $L^2$ inner product. Integration by parts gives
+$\langle\psi G_j,\nabla_j\psi\rangle=-\sigma_j$ for each $j$. Colour invariance and charge give
+$Z_B\cdot\nabla_B\psi=\pm im\psi$, hence $\langle i\psi Z_B,\nabla_B\psi\rangle=\pm m$.
+The two reference vectors $\psi G_B$ and $i\psi Z_B$ are orthogonal, of squared norms $2P_B$ and $2tP_B$.
+Keeping their two squared projections yields $4P_BK_B\ge\sigma_B^2+m^2/t$. In $A$ there is only the drift
+projection, giving $4P_AK_A\ge\sigma_A^2$. Apply the arithmetic--geometric mean separately in the two blocks
+to obtain the split bound.
+
+For the pooled version use $\psi G$ and $i\psi Z$ against the whole gradient. Their pairings are
+$-\sigma$ and $\pm m$, and their squared norms are $2P$ and at most $2tP$ with $P=P_A+P_B$.
+The corresponding inequality is $4P(K_A+K_B)\ge\sigma^2+m^2/t$. Minimize as before and take the infimum on
+the form core. Each denominator is a nonzero global norm because its pairing is nonzero. No pointwise
+division, localization of $\psi$, or product assumption is used.
+\end{proof}
+
+\begin{lemma}[Odd axial parity]\label{lem:h8-odd-axial}
+If $m$ is odd then $K_A+P_A\ge5a/2$ on normalized charge-$m$ singlets.
+In particular,
+\begin{equation}\label{eq:h8-odd-bound}
+ E_{0,m}\ge 5a/2+\sqrt{\sigma_B^2+m^2/t}\qquad(m\text{ odd}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $b,c$ with $n_b=b\times c\ne0$. The proper colour half-turn
+$Q=2n_bn_b^{\mathsf T}/|n_b|^2-I$ fixes $n_b$ and reverses $b,c$.
+Combining it with the spatial half-turn gives
+\[
+ \psi(Qx,b,c)=\psi(x,-b,-c)=(-1)^m\psi(x,b,c).
+\]
+Since $G_A=ax-gn_b$, the axial form at fixed $b,c$ is a three-dimensional oscillator of frequency $a$ centred at
+$gn_b/a$. The colour half-turn fixes that centre. After translation it reverses precisely the two coordinates
+in the $b,c$ plane. Product Hermite functions have energy $a(k_1+k_2+k_3+3/2)$ and half-turn sign $(-1)^{k_1+k_2}$,
+where $k_1,k_2$ are the two in-plane indices. Thus odd parity forces $k_1+k_2\ge1$.
+The excluded pairs $|b\times c|^2=0$ form a polynomial zero set of measure zero. Integration in the original
+measure gives the axial bound; no derivative in $b,c$ was taken in this frame. Apply the unchanged transverse
+estimate in the proof of Lemma~\ref{lem:h8-projections} and take the infimum.
+\end{proof}
+
+\begin{lemma}[Paired transverse rotations]\label{lem:h8-paired-transverse}
+On normalized charge-$m$ singlets, $K_B+P_B\ge u(3+|m|)$. Thus
+$E_{0,m}\ge3a/2+u(3+|m|)$.
+\end{lemma}
+\begin{proof}
+Fix a nonzero $x$ of length $r$, with first colour axis $x/r$ and an oriented orthonormal perpendicular pair.
+Set $z_0=b_1+ic_1$, $z_b=b_2+ib_3$, $z_c=c_2+ic_3$ and $z_\pm=(z_b\pm iz_c)/\sqrt2$. This is an
+orthogonal change of the six real transverse coordinates. The two transverse restoring forces
+$ub+g x\times c$ and $uc-g x\times b$ become $(uz_0,(u+gr)z_+,(u-gr)z_-)$. Thus the three plane
+frequencies are $u,w_+,w_-$, with $w_\pm=|u\pm gr|$.
+
+The spatial circle acts with signs $(+,+,-)$ on the planes, and colour rotation about $x$ with weights $(0,1,1)$.
+The transverse form is diagonal in angular Fourier labels $(\ell_0,\ell_+,\ell_-)$, because each plane's
+kinetic and potential terms are rotation invariant. A nonzero component of a charge-$m$ singlet must satisfy
+\[
+ \ell_++\ell_-=0,\qquad \ell_0+\ell_+-\ell_-=\pm m .
+\]
+A plane of frequency $w$ at angular index $\ell$ contributes at least $w(1+|\ell|)$ times the squared norm.
+For a radial coefficient $v(\rho)$ of the angular component, subtracting this lower bound from the plane form
+leaves $\tfrac12\int|v'+(w\rho-|\ell|/\rho)v|^2\rho\,d\rho$, by integration by parts. At the origin the boundary
+term vanishes since the factor is $w\rho^2-|\ell|$ and a smooth mode is $O(\rho^{|\ell|})$; compact support
+removes the boundary term at infinity. At $w=0$ the bound is simply nonnegative kinetic energy.
+
+With $k=\ell_+=-\ell_-$ and $w_++w_-\ge2u$, the sum of plane bounds on the component is
+\[
+ u(1+|\ell_0|)+(w_++w_-)(1+|k|)
+ \ge u(3+|\ell_0|+2|k|)\ge u(3+|m|).
+\]
+Sum the orthogonal components and integrate in $x$; the null slice $x=0$ does not affect the result.
+No axial derivative is taken in the moving frame, and the estimate holds on either side of, and at, a
+vanishing plane frequency. The axial estimate $K_A+P_A\ge3a/2$ from Lemma~\ref{lem:h8-projections}
+then gives the asserted bound on the full form.
+\end{proof}
+
+\subsection{H8 at the registered couplings}\label{subsec:fences-registered-h8}
+
+\begin{theorem}[The registered neutral first excitation]\label{thm:h8-registered}
+In the undressed reduced $SU(2)$ model, at $t=3$, $s=1$, and each
+$g^2\in\{0.002,\allowbreak 0.004,\allowbreak 0.03,\allowbreak 0.05,\allowbreak 0.07\}$,
+the ground eigenvalue is simple and has charge zero, and
+\[
+ E_{1,0}<\inf_{m\ne0} E_{0,m}.
+\]
+Consequently the first excitation is neutral at all five couplings.
+\end{theorem}
+\noindent\emph{Standing:} the charged lower bounds are proved here. The ordering at the registered couplings uses
+the computer-assisted neutral ceiling of Theorem~\ref{thm:fences-ceiling}; the final comparisons are exact rational
+inequalities. No finite-basis calculation of the charged spectrum is used.
+
+\begin{proof}
+The original flat Schr\"odinger operator has compact resolvent (Theorem~\ref{thm:A} and its confinement proof).
+Its smooth nonnegative potential on connected $\R^9$ gives a positivity-improving heat semigroup by the
+Feynman--Kac formula. The lowest eigenvalue is therefore simple with a strictly positive eigenfunction
+\cite[Theorem~XIII.44]{reedsimon4}. Every commuting colour or spatial rotation preserves the normalized positive
+ground state, so it is a singlet of charge zero.
+
+For all other charges use the bounds in Table~\ref{tab:h8-charge-floors}. In the infinite tail the monotone
+two-branch bound of Theorem~\ref{thm:fences-floor} takes its minimum over $|m|\ge7$ at $|m|=7$.
+Thus one common lower endpoint $L_{\mathrm{reg}}=5.2041649986$ lies below all the charged floors.
+Table~\ref{tab:h8-registered} checks $E_{1,0}<\mu^*(g)<L_{\mathrm{reg}}\le\inf_{m\ne0}E_{0,m}$
+at each coupling. The finite set of six bounds and the uniform tail bound exhaust the charge decomposition.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$|m|$ & Geometric estimate & Exact lower bound on $E_{0,m}$ & Lower endpoint\\
+\midrule
+$1$ & Odd axial parity & $5\sqrt3/2+\sqrt{10/3}$ & $6.1558688772$\\
+$2$ & Paired transverse rotations & $19/(2\sqrt3)$ & $5.4848275573$\\
+$3$ & Odd axial parity & $5\sqrt3/2+\sqrt6$ & $6.7796167617$\\
+$4$ & Split projections & $19/(2\sqrt3)$ & $5.4848275573$\\
+$5$ & Pooled projections & $\sqrt{325/12}$ & $5.2041649986$\\
+$6$ & Pooled projections & $\sqrt{123}/2$ & $5.5452682532$\\
+$\ge7$ & Uniform T7 tail & $274/(30\sqrt3)$ & $5.2731324585$\\
+\bottomrule
+\end{tabular}
+\caption{The registered lower bounds at $t=3$, $s=1$ for the undressed reduced $SU(2)$ model. Each row covers both
+signs. The last column is rounded down from the exact expression, not an estimate of an eigenvalue. Charge $5$ supplies
+the smallest of the recorded lower endpoints; this does not identify the lowest charged eigenstate.}
+\label{tab:h8-charge-floors}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$g^2$ & Neutral ceiling $\mu^*(g)$ & Charge-$1$ lower margin & All charged sectors: lower separation\\
+\midrule
+$0.002$ & $5.12221$ & $1.0336588772$ & $0.0819549986$\\
+$0.004$ & $5.12196$ & $1.0339088772$ & $0.0822049986$\\
+$0.03$ & $5.11796$ & $1.0379088772$ & $0.0862049986$\\
+$0.05$ & $5.11395$ & $1.0419188772$ & $0.0902149986$\\
+$0.07$ & $5.11399$ & $1.0418788772$ & $0.0901749986$\\
+\bottomrule
+\end{tabular}
+\caption{The five H8 comparisons. The third column subtracts the neutral ceiling from the lower endpoint for
+$|m|=1$. The last subtracts it from $L_{\mathrm{reg}}$. These are conservative lower bounds on separation from
+$E_{1,0}$, not on the gap above the ground state. Exact sources and replay: Appendix~\ref{app:certification}.}
+\label{tab:h8-registered}
+\end{table}
+
+\noindent The theorem does not identify the neutral eigenfunction with a well or assert simplicity of the first excitation.
+It makes no comparison between the registered couplings, no claim about the sourced inter-sector switch there, and
+no physical ordering with fast-mode dressing. Section~\ref{sec:open} records these separate questions.

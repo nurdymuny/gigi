@@ -263,3 +263,22 @@ proof. All files at revision \texttt{5e47b7d}: \href{https://github.com/nurdymun
 \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/docs/research/borrowed-routes-20261128/h8_step3_pencil_floating_purepy.py}{\nolinkurl{docs/research/borrowed-routes-20261128/h8_step3_pencil_floating_purepy.py}} (the earlier floating
 estimate, not an enclosure), and the audit note
 \href{https://github.com/nurdymuny/gigi/blob/5e47b7d/docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}{\nolinkurl{docs/research/borrowed-routes-20261128/H8-step3-certified-audit.md}}.
+
+\subsection{Replay of the registered H8 comparisons}\label{subsec:cert-h8-replay}
+
+Theorem~\ref{thm:h8-registered} uses the original neutral ceiling; it does not replace the spectral certificate
+above. The charged floor expressions in Table~\ref{tab:h8-charge-floors} follow from the form proofs in
+Section~\ref{subsec:fences-low-charges}. Integer square root encloses each required radical outward; when
+two radicals are added, the replay first encloses them with guard digits and then rounds the sum outwards
+to ten decimal places. The replay subtracts the unchanged exact rational ceilings from the lower endpoints.
+This supplies Table~\ref{tab:h8-registered} without a new eigensolve or quadrature.
+
+At revision \texttt{06b8ec3d}, run \texttt{python}
+\nolinkurl{scripts/check_h8_geometric_charge_floor.py} \texttt{--h8}. The
+\href{https://github.com/nurdymuny/gigi/blob/06b8ec3d/research/h8-registered-closure-20261129/receipt.json}{closure receipt}
+hashes all six low-charge receipts and the pinned T8 input. A replay requires both signs for every
+low charge, all five original ceilings and the uniform tail comparator. It refuses a missing or altered
+charge receipt or a tail that ties a ceiling. The
+\href{https://github.com/nurdymuny/gigi/blob/06b8ec3d/docs/research/h8-registered-closure-2026-11-29.md}{closure note}
+records the exact controls and their results. The ground-state positivity argument and the infinite tail
+are mathematical inputs, not results inferred from a finite list of computed eigenvalues.

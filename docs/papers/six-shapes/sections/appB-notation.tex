@@ -1,4 +1,5 @@
 % appB: notation. ASCII only.
+\clearpage
 \section{Notation}\label{app:notation}
 
 This table lists every symbol used across the paper, with the section where it is defined. Energies are in the units of
@@ -119,10 +120,11 @@ $F_m$ & charge-$m$ floor: $\sigma+m^2/(4t\sigma)$ if $|m|\le2\sqrt t\,\sigma$, e
 $U$ & target $274/(30\sqrt3)=F_7$ at $t=3$ & \S9, App.~A\\
 $\varphi_0$, $\psi_1$ & trial functions: Gaussian at $0$; colour average of the Gaussian at $\qmc$ & \S9\\
 $\mathbf M$, $\mathbf K$ & Gram and energy matrices of the trial pencil & \S9\\
-$\mu_2$, $\mu^*$ & larger Rayleigh--Ritz value of the pencil, an upper bound for the second charge-$0$ eigenvalue $E_{1,0}$ (a level number, not a mode identity); a grid value certified as an upper bound for $\mu_2$ after bisection, not claimed to be the least such value & \S9\\
+$\mu_2$, $\mu^*$ & larger Ritz value of the neutral pencil (bounds $E_{1,0}$ above); its certified rational upper bound, not necessarily the least one & \S9\\
+$L_{\mathrm{reg}}$ & common lower endpoint for the registered charged floors & \S9\\
 \multicolumn{3}{@{}l}{\emph{Hypotheses of the register}}\\
 H1 ($S_C$) & at most two charge-$0$ levels below $\rho_C$ at the sourced controls & \S10\\
 H2, H2b & uniform fast-mode dressing at small $R$; its $O(g^2)$ kinetic part & \S1, \S10\\
-H8 & at $s=1$ the lowest excitation has charge $0$ ($E_{0,0}$ simple and $E_{1,0}<\inf_{m\ne0}E_{0,m}$) & \S1, \S10\\
+H8 & simple neutral ground state and $E_{1,0}<\inf_{m\ne0}E_{0,m}$ at $s=1$; registered case: Theorem~\ref{thm:h8-registered} & \S1, \S9\\
 \bottomrule
 \end{tabular}}

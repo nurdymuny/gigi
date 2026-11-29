@@ -68,3 +68,15 @@ Let r = Mc − D, with ‖·‖ the Euclidean norm over the seven numbers.
 - **FAIL:** the Chern–Simons organization stops at the undressed model.
 
 Neither outcome settles the physical ordering, because the kinetic O(g²) term is not part of this check.
+
+## Amendment A1 (same day, after a pipeline smoke test at jmax = 60, before the registered run)
+
+A smoke test at jmax = 60 exercised the code only. Its derivatives were of order 10⁴ instead of order 1, because the
+heat-trace window needs the high-j tail. Gate G2 failed there, so its verdict was not read. It also showed a hole in
+the rule above: with uncertainties that large, "‖r‖ ≤ 3‖σ‖" would pass any data. I therefore add one condition, fixed
+before the jmax = 200 run:
+
+- **Validity:** the verdict is read only if ‖σ‖ ≤ 0.1‖D‖. Otherwise the result is INCONCLUSIVE, whatever the residual.
+
+Everything else is unchanged. The registered run uses jmax = 200, as in the converged background run of
+`research/m3-zero-point-20261127`.

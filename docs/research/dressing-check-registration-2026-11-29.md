@@ -80,3 +80,31 @@ before the jmax = 200 run:
 
 Everything else is unchanged. The registered run uses jmax = 200, as in the converged background run of
 `research/m3-zero-point-20261127`.
+
+## Result of the registered run (jmax = 200) and Amendment A2
+
+**Registered result: INCONCLUSIVE.** Amendment A1 failed (‖σ‖ = 4892 against ‖D‖ = 24316, so 20%), and gate G2 failed
+(relative residual 0.44). The verdict was not read. Receipt: `research/dressing-check-20261129/receipt.json`, kept.
+
+The two gradient data were clean: ∂_{e₁}f = −1.36903 ± 0.001 and ∂_{e₂}f = −3.51532 ± 0.008. G1 passed (the gauge
+gradient was 2.5×10⁻⁷), as did G3 and G4.
+
+**Diagnosis.** At the exact flat point F_MC, the gauge slice of the j = 2 sector has 19 modes. At every displaced point
+it has 18 (full dimension 27 in both cases). At a flat connection, three gauge directions lose their gauge character
+(the larger stabilizer), so the slice is larger by one mode per copy, times multiplicity 3. The fast zero-point energy
+is therefore discontinuous at the exact centre. The jump is a constant, E(centre) ≠ lim E(F_MC + σe), the same in
+every direction.
+- It cancels in the gradients (d₊ − d₋).
+- It enters every second difference as −2·jump/h². That accounts for the Hessian entries of order 10⁴ and for the G2
+  failure.
+The jump is a gauge-fixing artifact at the flat point, not a property of the smooth Born–Oppenheimer potential
+near it.
+
+**Amendment A2 (written after seeing the INCONCLUSIVE result and this diagnosis, before any new number).** Second
+derivatives use the centre-free stencil
+
+  S(h) = [d₊(2h) − d₊(h) + d₋(2h) − d₋(h)] / (3h²),
+
+with h ∈ {0.05, 0.1} and an added step 0.2, Richardson-combined, (4S(0.05) − S(0.1))/3. The step uncertainty is the
+difference from S(0.05). The mixed entry uses the e₊ direction as before. Gradients are unchanged. The data, model,
+gates, verdict rule and A1 are unchanged. Both runs are kept.

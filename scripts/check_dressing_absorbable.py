@@ -20,7 +20,7 @@ import helike_m3_zeta as z
 
 T = 3.0
 U = 1 / math.sqrt(T)
-HS = (0.05, 0.1)
+HS = (0.05, 0.1, 0.2)   # amendment A2: centre-free second derivatives
 TAUS = (0.01, 0.02, 0.03)
 
 
@@ -86,13 +86,14 @@ def main():
         """Directional first and second derivatives in F along each direction, per step, and Richardson."""
         out = {}
         for name in DIRS:
-            per = {}
-            for h in HS:
-                dp = diff(pts[keys.index((name, h, +1))], jc, tau0, key)
-                dm = diff(pts[keys.index((name, h, -1))], jc, tau0, key)
-                per[h] = ((dp - dm) / (2 * h), (dp + dm) / h ** 2)
-            r1 = (4 * per[HS[0]][0] - per[HS[1]][0]) / 3; r2 = (4 * per[HS[0]][1] - per[HS[1]][1]) / 3
-            out[name] = {"first": r1, "second": r2, "first_h": per[HS[0]][0], "second_h": per[HS[0]][1]}
+            dd = {h: (diff(pts[keys.index((name, h, +1))], jc, tau0, key), diff(pts[keys.index((name, h, -1))], jc, tau0, key))
+                  for h in HS}
+            first = {h: (dd[h][0] - dd[h][1]) / (2 * h) for h in HS}
+            # amendment A2: the centre value jumps at the flat point (slice dimension), so never use it in 2nd derivatives
+            second = {h: (dd[2 * h][0] - dd[h][0] + dd[2 * h][1] - dd[h][1]) / (3 * h * h) for h in HS if 2 * h in dd}
+            r1 = (4 * first[0.05] - first[0.1]) / 3
+            r2 = (4 * second[0.05] - second[0.1]) / 3
+            out[name] = {"first": r1, "second": r2, "first_h": first[0.05], "second_h": second[0.05]}
         return out
 
     def data(dv, which="best"):

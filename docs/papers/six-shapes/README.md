@@ -47,14 +47,16 @@ less than `1.3e-15` in relative terms. The 25–75 percent source width
 divided by `h T_h` is in `(1.368, 1.377)`.
 These do not certify the separate inter-sector crossing at a named coupling.
 
-Draft. Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
+Every result is about the undressed reduced model only. The paper does not order the physical carriers (that needs H2b), and it makes no claim about the mass gap.
 
-These remain open (Section 10):
-1. Step 4: certified lower bounds in charges 1 ≤ |m| ≤ 6. Charge ±2 has the smallest harmonic margin (the tight case at harmonic order; no ordering of finite-coupling margins is proved).
-2. H8 at the registered couplings.
-3. The physical comparison (H2b, H2).
-4. Uniqueness of the switch, and transversality at the degeneracy.
-5. The harmonic count (S) outside the two proved endpoints (SU(2), t = 3, s = 1 and s = 23/20), and control uniform in the source.
+**Post-v1 result:** [Step 4 and H8 at the five registered couplings](../../research/h8-registered-closure-2026-11-29.md)
+are closed for reduced SU(2), t = 3, s = 1. A simple neutral ground state
+and strict separation from every charged sector make the first
+excitation neutral at those five points. The posted PDF is unchanged.
+
+The physical comparison (H2b, H2), a finite-coupling sourced-switch
+location at the registered controls, and harmonic-count extensions
+beyond the proved source interval are not settled by this closure.
 
 ## Build
 

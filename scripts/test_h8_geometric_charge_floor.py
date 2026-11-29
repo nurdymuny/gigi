@@ -251,6 +251,48 @@ class RegisteredControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
                     gate.certify(self.receipt, charge=2)
 
+    def test_charge_one_cli_exact_comparison(self):
+        with TemporaryDirectory() as root:
+            output = Path(root) / "one.json"
+            with patch("sys.argv", ["checker", "--charge", "1", "--output", str(output)]), redirect_stdout(
+                io.StringIO()
+            ):
+                code = gate.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(code, 0, result)
+        self.assertEqual(result["status"], "CERTIFIED")
+        self.assertEqual(result["charges"], [-1, 1])
+        self.assertEqual(result["method"], "odd_axial_parity_projection")
+        a, b = map(Fraction, result["floor_terms_squared"])
+        self.assertEqual((a, b), (Fraction(75, 4), Fraction(10, 3)))
+        lo, hi = map(Fraction, result["floor_enclosure"])
+        self.assertEqual((lo, hi), (Fraction("6.1558688772"), Fraction("6.1558688773")))
+        self.assertGreater(lo**2 - a - b, 0)
+        self.assertLess((lo**2 - a - b)**2, 4*a*b)
+        self.assertGreater((hi**2 - a - b)**2, 4*a*b)
+        targets = [
+            ("0.002", "5.12221", "1.0336588772"),
+            ("0.004", "5.12196", "1.0339088772"),
+            ("0.03", "5.11796", "1.0379088772"),
+            ("0.05", "5.11395", "1.0419188772"),
+            ("0.07", "5.11399", "1.0418788772"),
+        ]
+        self.assertEqual([(row["g2"], row["neutral_ceiling"], row["margin_lower"])
+                          for row in result["couplings"]], targets)
+
+    def test_charge_one_both_signs_and_refusals(self):
+        with patch.object(gate, "odd_split_terms_squared", wraps=gate.odd_split_terms_squared) as floor:
+            gate.certify(self.receipt, charge=1)
+        self.assertEqual([call.args for call in floor.call_args_list], [(-1, 3), (1, 3)])
+        for terms in ((Fraction(27, 4), Fraction(10, 3)), (Fraction("5.12221")**2, Fraction(0))):
+            with self.subTest(terms=terms), patch.object(gate, "odd_split_terms_squared", return_value=terms):
+                with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
+                    gate.certify(self.receipt, charge=1)
+        unequal = [(Fraction(75, 4), Fraction(10, 3)), (Fraction(75, 4), Fraction(6))]
+        with patch.object(gate, "odd_split_terms_squared", side_effect=unequal):
+            with self.assertRaisesRegex(ValueError, "charge-sign floors disagree"):
+                gate.certify(self.receipt, charge=1)
+
     def test_strict_comparison_refuses_tie(self):
         with patch.object(gate, "floor_squared", return_value=Fraction("5.12221") ** 2):
             with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
@@ -302,6 +344,69 @@ class RegisteredControls(unittest.TestCase):
             ), redirect_stdout(io.StringIO()):
                 self.assertEqual(gate.main(), 1)
             self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["status"], "REFUSED")
+
+
+class H8Assembly(unittest.TestCase):
+    def setUp(self):
+        self.neutral = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.paths = {}
+        for m, word in enumerate(("one", "two", "three", "four", "five", "six"), 1):
+            folder = self.root / f"h8-charge-{word}-geometric-20261129"
+            folder.mkdir()
+            self.paths[m] = folder / "receipt.json"
+            report = gate.certify(self.neutral, charge=m)
+            report["t8_sha256_lf"] = gate.RECEIPT_SHA256_LF
+            self.paths[m].write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+    def test_all_sectors_have_a_strict_margin_against_all_five_ceilings(self):
+        report = gate.certify_h8(self.neutral, self.root)
+        self.assertEqual(report["status"], "CERTIFIED")
+        self.assertEqual(report["kind"], "registered_reduced_h8_ordering")
+        self.assertEqual(report["covered_charge_magnitudes"], list(range(1, 7)))
+        self.assertEqual(report["tail"]["minimum_abs_charge"], 7)
+        self.assertEqual(Fraction(report["tail"]["floor_squared"]), Fraction(274**2, 2700))
+        self.assertEqual(report["uniform_charged_floor_lower"], "5.2041649986")
+        self.assertEqual(report["limiting_charge_magnitude"], 5)
+        self.assertEqual([row["margin_lower"] for row in report["couplings"]], [
+            "0.0819549986", "0.0822049986", "0.0862049986", "0.0902149986", "0.0901749986",
+        ])
+
+    def test_tail_junction_and_exact_strict_comparison(self):
+        self.assertEqual(gate.t7_floor_squared(7), Fraction(274**2, 2700))
+        self.assertEqual(gate.t7_floor_squared(15), Fraction(15**2, 3))
+        self.assertEqual(gate.t7_floor_squared(16), Fraction(16**2, 3))
+        for tail in (Fraction("5.12221")**2, Fraction(25)):
+            with self.subTest(tail=tail), patch.object(gate, "t7_floor_squared", return_value=tail):
+                with self.assertRaisesRegex(ValueError, r"tail does not strictly clear.*0\.002"):
+                    gate.certify_h8(self.neutral, self.root)
+
+    def test_edited_sector_receipts_cannot_certify(self):
+        archive = self.paths[4]
+        saved = archive.read_text(encoding="utf-8")
+        for edit in (
+            lambda r: r["charges"].pop(0),
+            lambda r: r["couplings"].pop(),
+            lambda r: r["couplings"].__setitem__(1, copy.deepcopy(r["couplings"][0])),
+            lambda r: r["couplings"][0].__setitem__("margin_lower", "9"),
+        ):
+            data = json.loads(saved)
+            edit(data)
+            archive.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "charge 4.*replay"):
+                gate.certify_h8(self.neutral, self.root)
+
+    def test_missing_charge_replaces_previous_closure_receipt_with_refusal(self):
+        self.paths[1].unlink()
+        output = self.root / "out.json"
+        output.write_text('{"status": "CERTIFIED"}', encoding="utf-8")
+        with patch.object(gate, "RESEARCH", self.root), patch(
+            "sys.argv", ["checker", "--h8", "--output", str(output)]
+        ), redirect_stdout(io.StringIO()):
+            self.assertEqual(gate.main(), 1)
+        result = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "REFUSED")
+        self.assertIn("charge 1", result["reason"])
 
 
 class ExactGeometry(unittest.TestCase):
@@ -457,7 +562,7 @@ class ExactGeometry(unittest.TestCase):
             p = z.dot(z)**(magnitude//2)
             return p*point[0, :].dot(z) if magnitude % 2 else p
 
-        for magnitude in (3, 4):
+        for magnitude in (1, 3, 4):
             initial = s.expand(charged_shape(q, magnitude))
             self.assertNotEqual(initial, 0)
             self.assert_zero(charged_shape(turned, magnitude) - (-1)**magnitude*initial)
@@ -535,6 +640,9 @@ class ExactGeometry(unittest.TestCase):
     def test_charge_three_raised_axial_cost_by_gaussian_moments(self):
         self.check_bessel_pairings(3)
 
+    def test_charge_one_raised_axial_cost_by_gaussian_moments(self):
+        self.check_bessel_pairings(1)
+
     def check_bessel_pairings(self, charge):
         # Oscillator coordinates y = sqrt(omega) q: the Gaussian weight is exp(-|y|^2).
         y = self.q
@@ -582,10 +690,10 @@ class ExactGeometry(unittest.TestCase):
         self.assert_zero(k - p)
         self.assert_zero(sum(moments[3:])/u - circle_norm2)
         self.assertEqual(s.sign((4*p*k - sigma**2 - charge**2/a**2).subs(a, s.sqrt(3))), 1)
-        if charge in (3, 4):
+        if charge in (1, 3, 4):
             pa, pb = sum(potential[:3]), sum(potential[3:])
             ka, kb = sum(kinetic[:3]), sum(kinetic[3:])
-            axial_energy = sigma_a + (a if charge == 3 else 0)
+            axial_energy = sigma_a + (a if charge % 2 else 0)
             self.assert_zero(pa + ka - axial_energy)
             self.assert_zero(4*pa*ka - axial_energy**2)
             self.assert_zero(2*a**2*pb - circle_norm2)

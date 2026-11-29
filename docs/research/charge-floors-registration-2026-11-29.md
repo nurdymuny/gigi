@@ -52,3 +52,12 @@ What is available now:
 M0 sees only states localized near the origin. The winding-one well's states, such as E_{1,0} ≈ σ + ω_C, are not
 represented. For charges ≠ 0 the origin's states are the lowest in the harmonic ledger, but M0 does not prove that. No
 M0 number is a bound on the true E_{0,m}.
+
+## Post-registration result: 29 November 2026
+
+[Step 4 and the registered reduced H8 ordering are closed](h8-registered-closure-2026-11-29.md).
+Direct geometric form bounds supplied the 30 comparisons, without
+the proposed Ritz scoping run or homotopy. The final replay includes
+both signs for every magnitude 1 through 6 and the published uniform
+charge tail. No claim is made for couplings between the controls,
+for the sourced switch, or for the dressed physical theory.

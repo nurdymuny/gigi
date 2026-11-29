@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 
 
-RECEIPT = Path(__file__).resolve().parent.parent / "research/h8-step3-certified-20261128/receipt.json"
+RESEARCH = Path(__file__).resolve().parent.parent / "research"
+RECEIPT = RESEARCH / "h8-step3-certified-20261128/receipt.json"
 RECEIPT_SHA256_LF = "a2ed357f56db5ecdfa08cd043f872e7d2c967ed5f96b1963c6443d4cb2a9be2a"
 SETTING = {"t": 3, "s": 1, "alpha": 1, "U": "274/(30 sqrt 3)"}
 TARGETS = (
@@ -16,7 +17,7 @@ TARGETS = (
     ("0.05", "5.11395"), ("0.07", "5.11399"),
 )
 DIGITS = 10
-REGISTERED_CHARGES = (2, 3, 4, 5, 6)
+REGISTERED_CHARGES = (1, 2, 3, 4, 5, 6)
 
 
 def floor_squared(charge, t, sigma_squared):
@@ -70,7 +71,7 @@ def fixed_decimal(value, digits=DIGITS):
 
 def certify(receipt, charge=6):
     if charge not in REGISTERED_CHARGES:
-        raise ValueError("only charge magnitudes 2 through 6 are registered for this comparison")
+        raise ValueError("only charge magnitudes 1 through 6 are registered for this comparison")
     if receipt.get("setting") != SETTING:
         raise ValueError("T8 setting changed")
     if receipt.get("all_certified") is not True:
@@ -92,7 +93,7 @@ def certify(receipt, charge=6):
     t = SETTING["t"]
     if charge == 2:
         floors = {paired_transverse_floor_squared(m, t) for m in charges}
-    elif charge == 3:
+    elif charge in (1, 3):
         floors = {odd_split_terms_squared(m, t) for m in charges}
     elif charge == 4:
         floors = {split_floor_squared(m, t) for m in charges}
@@ -101,7 +102,7 @@ def certify(receipt, charge=6):
     if len(floors) != 1:
         raise ValueError("charge-sign floors disagree")
     floor = floors.pop()
-    if charge == 3:
+    if charge in (1, 3):
         lo, hi = sqrt_sum_enclosure(floor, DIGITS)
         exact_floor = {"floor_terms_squared": [str(term) for term in floor]}
     else:
@@ -124,26 +125,96 @@ def certify(receipt, charge=6):
     }
     if charge == 2:
         result["method"] = "paired_transverse_rotors"
-    elif charge == 3:
+    elif charge in (1, 3):
         result["method"] = "odd_axial_parity_projection"
     elif charge == 4:
         result["method"] = "axial_transverse_projection"
     return result
 
 
+def t7_floor_squared(charge):
+    magnitude = abs(charge)
+    if magnitude <= 15:
+        return Fraction((225 + magnitude*magnitude)**2, 2700)
+    return Fraction(magnitude*magnitude, 3)
+
+
+def charge_receipt_paths(research):
+    return {
+        m: research / f"h8-charge-{word}-geometric-20261129/receipt.json"
+        for m, word in enumerate(("one", "two", "three", "four", "five", "six"), 1)
+    }
+
+
+def certify_h8(neutral, research):
+    floors, digests = {}, {}
+    for m, path in charge_receipt_paths(research).items():
+        replay = certify(neutral, charge=m)
+        if replay["charges"] != [-m, m]:
+            raise ValueError(f"charge {m} signs are not both covered")
+        replay["t8_sha256_lf"] = RECEIPT_SHA256_LF
+        run_bytes = (json.dumps(replay, indent=2) + "\n").encode()
+        try:
+            archived = path.read_bytes().replace(b"\r\n", b"\n")
+        except OSError as error:
+            raise ValueError(f"charge {m} receipt unavailable: {error}") from error
+        if archived != run_bytes:
+            raise ValueError(f"charge {m} receipt differs from the exact replay")
+        floors[m] = Fraction(replay["floor_enclosure"][0])
+        digests[str(m)] = sha256(archived).hexdigest()
+
+    # T7 is nondecreasing on each branch, which agrees at the junction m=15.
+    tail_squared = t7_floor_squared(7)
+    tail_lo, tail_hi = sqrt_enclosure(tail_squared, DIGITS)
+    floors[7] = tail_lo
+    limiting = min(floors, key=floors.__getitem__)
+    lo = floors[limiting]
+    checked = []
+    for coupling, ceiling in TARGETS:
+        if tail_lo <= Fraction(ceiling):
+            raise ValueError(f"T7 tail does not strictly clear ceiling at g^2={coupling}")
+        margin = lo - Fraction(ceiling)
+        if margin <= 0:
+            raise ValueError(f"a charged floor does not strictly clear ceiling at g^2={coupling}")
+        checked.append({"g2": coupling, "neutral_ceiling": ceiling, "margin_lower": fixed_decimal(margin)})
+    return {
+        "status": "CERTIFIED",
+        "kind": "registered_reduced_h8_ordering",
+        "setting": {"t": 3, "s": 1, "model": "reduced colour-singlet SU(2)"},
+        "ground_state_premise": "simple and neutral by positivity improvement and symmetry",
+        "covered_charge_magnitudes": list(range(1, 7)),
+        "covered_signs": [-1, 1],
+        "charge_receipts_sha256_lf": digests,
+        "tail": {
+            "minimum_abs_charge": 7,
+            "floor_squared": str(tail_squared),
+            "floor_enclosure": [fixed_decimal(tail_lo), fixed_decimal(tail_hi)],
+        },
+        "limiting_charge_magnitude": limiting,
+        "uniform_charged_floor_lower": fixed_decimal(lo),
+        "couplings": checked,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--charge", type=int, choices=REGISTERED_CHARGES, default=6)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--charge", type=int, choices=REGISTERED_CHARGES, default=6)
+    mode.add_argument("--h8", action="store_true", help="replay all archived charges and check the full ordering")
     parser.add_argument("--output", type=Path, help="optional JSON receipt path")
     args = parser.parse_args()
-    if args.output and args.output.resolve() == RECEIPT:
-        parser.error("refusing to overwrite the original T8 receipt")
+    inputs = {RECEIPT.resolve()}
+    if args.h8:
+        inputs.update(path.resolve() for path in charge_receipt_paths(RESEARCH).values())
+    if args.output and args.output.resolve() in inputs:
+        parser.error("refusing to overwrite an input receipt")
     try:
         source = RECEIPT.read_bytes()
         digest = sha256(source.replace(b"\r\n", b"\n")).hexdigest()
         if digest != RECEIPT_SHA256_LF:
             raise ValueError("T8 receipt does not match the pinned source digest")
-        result = certify(json.loads(source), charge=args.charge)
+        neutral = json.loads(source)
+        result = certify_h8(neutral, RESEARCH) if args.h8 else certify(neutral, charge=args.charge)
         result["t8_sha256_lf"] = digest
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
         result = {"status": "REFUSED", "reason": str(error)}

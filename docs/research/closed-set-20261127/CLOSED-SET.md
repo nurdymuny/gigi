@@ -66,8 +66,10 @@ Tags: [P] proved here, [PC] proved and cited, [C] computed, [Cd] conditional, [D
     [1, 1.15]; (M) holds for every s in (1, 5/4). For all sufficiently small g, H8 holds at s = 1, and
     D(s) = E_{1,0}(s,g) − E_{0,2}(s,g) has exactly one zero s* in (1, 1.15), with s* = s₀* + O(g) and a transversal
     sign change (thm:switch-unique; slope and isolation bounds computer-assisted; the dilated-frame quasimode residual
-    and the constants inherited from thm:orbit-count written in outline). No explicit g threshold and no claim at the
-    registered couplings, where the values above remain registered predictions.
+    and the constants inherited from thm:orbit-count written in outline). No explicit g threshold or sourced-switch
+    location at the registered couplings, where the values above remain registered predictions.
+    [P + C, post-v1] At s = 1, [the registered H8 closure](../h8-registered-closure-2026-11-29.md)
+    puts the first excitation in charge zero at all five couplings without identifying its localization.
 
 **E. The bridge, the room, the limit**
 19. [D] The source bridge is s → 1⁺. The sources vanish at s = 1, and s = 1 is inside Theorem A's window. Kato:
@@ -120,7 +122,7 @@ Tags: [P] proved here, [PC] proved and cited, [C] computed, [Cd] conditional, [D
 | # | Hypothesis | Line | Needed for |
 |---|---|---|---|
 | H1 | S_C | 11 | the carrier form (a finite computation, R2) |
-| H8 | at s = 1, the lowest excitation has charge 0 | 18 | the carrier form. The reduced SU(2), t = 3 ordering is proved for sufficiently small g at s = 1; it is not certified at the registered couplings. Physical channels tie at harmonic order and need the complete O(g²) splitting, including H2b. The reduced part of that splitting at q = 0 is closed (charge 0 lower by 2κ(1 + 1/t)g², charge ±2 unshifted); H2b is not. The reduced charge tail is bounded: every charge-m level is at least (225 + m²)/(30√3) at t = 3 (|m| ≤ 15); at the five registered couplings the certified bound E_{1,0} < μ* ≤ 5.12221 (0-based indexing: the second charge-0 level) removes every |m| ≥ 7; charges 1 ≤ |m| ≤ 6 remain open. |
+| H8 | at s = 1, the lowest excitation has charge 0 | 18 | Reduced SU(2), t = 3: proved for sufficiently small g, and now [closed at the five registered couplings](../h8-registered-closure-2026-11-29.md). A simple neutral ground state, T8, the six geometric charge floors and the uniform T7 tail prove E_{1,0} < inf of E_{0,m} over nonzero m there. This is charge ordering, not a wavefunction identification. Physical channels tie at harmonic order and need the complete O(g²) splitting. The reduced part at q = 0 is closed (charge 0 lower by 2κ(1 + 1/t)g², charge ±2 unshifted); H2b remains open. |
 | H2 | M3, uniform dressing at small R | 16 | the small-room end of H3 |
 | H3 | M2, Δ(R)/Λ ≥ c for every R | 20 | the gap |
 | H4′ | the sphere family: the continuum limit in every room, and an ℝ⁴ end with full Euclidean symmetry | 23 | existence |

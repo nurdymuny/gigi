@@ -1,0 +1,50 @@
+{
+  "status": "CERTIFIED",
+  "kind": "form_lower_bound_not_eigenvalue",
+  "setting": {
+    "t": 3,
+    "s": 1,
+    "model": "reduced colour-singlet SU(2)"
+  },
+  "charges": [
+    -1,
+    1
+  ],
+  "floor_terms_squared": [
+    "75/4",
+    "10/3"
+  ],
+  "floor_enclosure": [
+    "6.1558688772",
+    "6.1558688773"
+  ],
+  "couplings": [
+    {
+      "g2": "0.002",
+      "neutral_ceiling": "5.12221",
+      "margin_lower": "1.0336588772"
+    },
+    {
+      "g2": "0.004",
+      "neutral_ceiling": "5.12196",
+      "margin_lower": "1.0339088772"
+    },
+    {
+      "g2": "0.03",
+      "neutral_ceiling": "5.11796",
+      "margin_lower": "1.0379088772"
+    },
+    {
+      "g2": "0.05",
+      "neutral_ceiling": "5.11395",
+      "margin_lower": "1.0419188772"
+    },
+    {
+      "g2": "0.07",
+      "neutral_ceiling": "5.11399",
+      "margin_lower": "1.0418788772"
+    }
+  ],
+  "method": "odd_axial_parity_projection",
+  "t8_sha256_lf": "a2ed357f56db5ecdfa08cd043f872e7d2c967ed5f96b1963c6443d4cb2a9be2a"
+}

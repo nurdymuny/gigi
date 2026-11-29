@@ -1,0 +1,68 @@
+{
+  "status": "CERTIFIED",
+  "kind": "registered_reduced_h8_ordering",
+  "setting": {
+    "t": 3,
+    "s": 1,
+    "model": "reduced colour-singlet SU(2)"
+  },
+  "ground_state_premise": "simple and neutral by positivity improvement and symmetry",
+  "covered_charge_magnitudes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "covered_signs": [
+    -1,
+    1
+  ],
+  "charge_receipts_sha256_lf": {
+    "1": "19017acf74ea5cb80ec29b18b87dacb33dca2033d03ee95a33b6ba5555d9a4b6",
+    "2": "304e274c63b90dc3c44a4e0bcad959d75dbf540a677d53da3d4c83a55620b9cd",
+    "3": "1b575a759a701a65badbdf537c559a4f9e5f41c6ce9a7ebcb513d97383597794",
+    "4": "ad4029da89991f58b499567faaaf15df6200d1998a193e7431bc68477b58916b",
+    "5": "204b1604c38bbabbd7249e7e9e788355f5c9207035a5eb41fbd27e855db9fc63",
+    "6": "6bd47d0c22c36e9b03069fdf445266c842506d996244c387755ce9aa47f1fe42"
+  },
+  "tail": {
+    "minimum_abs_charge": 7,
+    "floor_squared": "18769/675",
+    "floor_enclosure": [
+      "5.2731324585",
+      "5.2731324586"
+    ]
+  },
+  "limiting_charge_magnitude": 5,
+  "uniform_charged_floor_lower": "5.2041649986",
+  "couplings": [
+    {
+      "g2": "0.002",
+      "neutral_ceiling": "5.12221",
+      "margin_lower": "0.0819549986"
+    },
+    {
+      "g2": "0.004",
+      "neutral_ceiling": "5.12196",
+      "margin_lower": "0.0822049986"
+    },
+    {
+      "g2": "0.03",
+      "neutral_ceiling": "5.11796",
+      "margin_lower": "0.0862049986"
+    },
+    {
+      "g2": "0.05",
+      "neutral_ceiling": "5.11395",
+      "margin_lower": "0.0902149986"
+    },
+    {
+      "g2": "0.07",
+      "neutral_ceiling": "5.11399",
+      "margin_lower": "0.0901749986"
+    }
+  ],
+  "t8_sha256_lf": "a2ed357f56db5ecdfa08cd043f872e7d2c967ed5f96b1963c6443d4cb2a9be2a"
+}

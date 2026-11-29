@@ -16,11 +16,20 @@ TARGETS = (
     ("0.05", "5.11395"), ("0.07", "5.11399"),
 )
 DIGITS = 10
-REGISTERED_CHARGES = (5, 6)
+REGISTERED_CHARGES = (4, 5, 6)
 
 
 def floor_squared(charge, t, sigma_squared):
     return sigma_squared + Fraction(charge * charge, t)
+
+
+def split_floor_squared(charge, t):
+    # sigma_A + sqrt(sigma_B^2 + m^2/t) = (3*t/2 + sqrt(9+m^2))/sqrt(t).
+    transverse_squared = 9 + charge * charge
+    transverse = isqrt(transverse_squared)
+    if transverse * transverse != transverse_squared:
+        raise ValueError("split floor requires a rational scaled transverse root in this verifier")
+    return (Fraction(3 * t, 2) + transverse)**2 / t
 
 
 def sqrt_enclosure(value, digits):
@@ -41,7 +50,7 @@ def fixed_decimal(value, digits=DIGITS):
 
 def certify(receipt, charge=6):
     if charge not in REGISTERED_CHARGES:
-        raise ValueError("only charge magnitudes 5 and 6 are registered for this comparison")
+        raise ValueError("only charge magnitudes 4, 5 and 6 are registered for this comparison")
     if receipt.get("setting") != SETTING:
         raise ValueError("T8 setting changed")
     if receipt.get("all_certified") is not True:
@@ -60,7 +69,11 @@ def certify(receipt, charge=6):
 
     # sigma = 5 sqrt(3)/2, as in the published t = 3 proof.
     charges = (-charge, charge)
-    floors = {floor_squared(m, SETTING["t"], Fraction(75, 4)) for m in charges}
+    t = SETTING["t"]
+    if charge == 4:
+        floors = {split_floor_squared(m, t) for m in charges}
+    else:
+        floors = {floor_squared(m, t, Fraction(75, 4)) for m in charges}
     if len(floors) != 1:
         raise ValueError("charge-sign floors disagree")
     squared = floors.pop()
@@ -71,7 +84,7 @@ def certify(receipt, charge=6):
         if margin <= 0:
             raise ValueError(f"lower endpoint does not strictly clear T8 ceiling at g^2={coupling}")
         checked.append({"g2": coupling, "neutral_ceiling": ceiling, "margin_lower": fixed_decimal(margin)})
-    return {
+    result = {
         "status": "CERTIFIED",
         "kind": "form_lower_bound_not_eigenvalue",
         "setting": {"t": 3, "s": 1, "model": "reduced colour-singlet SU(2)"},
@@ -80,6 +93,9 @@ def certify(receipt, charge=6):
         "floor_enclosure": [fixed_decimal(lo), fixed_decimal(hi)],
         "couplings": checked,
     }
+    if charge == 4:
+        result["method"] = "axial_transverse_projection"
+    return result
 
 
 def main():

@@ -98,6 +98,55 @@ class RegisteredControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
                     gate.certify(self.receipt, charge=5)
 
+    def test_charge_four_cli_exact_comparison(self):
+        with TemporaryDirectory() as root:
+            output = Path(root) / "four.json"
+            with patch("sys.argv", ["checker", "--charge", "4", "--output", str(output)]), redirect_stdout(
+                io.StringIO()
+            ):
+                code = gate.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(code, 0, result)
+        self.assertEqual(result["status"], "CERTIFIED")
+        self.assertEqual(result["charges"], [-4, 4])
+        self.assertEqual(result["method"], "axial_transverse_projection")
+        self.assertEqual(Fraction(result["floor_squared"]), Fraction(361, 12))
+        lo, hi = map(Fraction, result["floor_enclosure"])
+        self.assertEqual(lo, Fraction("5.4848275573"))
+        self.assertEqual(hi, Fraction("5.4848275574"))
+        self.assertLess(lo*lo, Fraction(361, 12))
+        self.assertGreater(hi*hi, Fraction(361, 12))
+        expected = [
+            ("0.002", "5.12221", "0.3626175573"),
+            ("0.004", "5.12196", "0.3628675573"),
+            ("0.03", "5.11796", "0.3668675573"),
+            ("0.05", "5.11395", "0.3708775573"),
+            ("0.07", "5.11399", "0.3708375573"),
+        ]
+        self.assertEqual([(row["g2"], row["neutral_ceiling"], row["margin_lower"])
+                          for row in result["couplings"]], expected)
+
+    def test_charge_four_split_evaluates_both_signs(self):
+        with patch.object(gate, "split_floor_squared", wraps=gate.split_floor_squared) as split:
+            gate.certify(self.receipt, charge=4)
+        self.assertEqual([call.args for call in split.call_args_list], [(-4, 3), (4, 3)])
+        with patch.object(gate, "split_floor_squared", side_effect=[Fraction(361, 12), Fraction(325, 12)]):
+            with self.assertRaisesRegex(ValueError, "charge-sign floors disagree"):
+                gate.certify(self.receipt, charge=4)
+
+    def test_charge_four_weakened_bounds_refuse(self):
+        mutants = {
+            "pooled": Fraction(289, 12),
+            "no axial drift": Fraction(25, 3),
+            "no transverse drift": Fraction(289, 12),
+            "no charge projection": Fraction(75, 4),
+            "tie": Fraction("5.12221")**2,
+        }
+        for name, radicand in mutants.items():
+            with self.subTest(mutant=name), patch.object(gate, "split_floor_squared", return_value=radicand):
+                with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
+                    gate.certify(self.receipt, charge=4)
+
     def test_strict_comparison_refuses_tie(self):
         with patch.object(gate, "floor_squared", return_value=Fraction("5.12221") ** 2):
             with self.assertRaisesRegex(ValueError, r"does not strictly clear.*0\.002"):
@@ -165,6 +214,9 @@ class ExactGeometry(unittest.TestCase):
             s.Matrix.vstack(*(s.Matrix([y]).cross(q[k, :]) for k in range(3)))
             for y in s.eye(3).tolist()
         ]
+        cls.compensation = -g*a*sum(
+            (q[0, k]*field for k, field in enumerate(cls.colours)), s.zeros(3)
+        )
 
     @staticmethod
     def contract(left, right):
@@ -183,10 +235,7 @@ class ExactGeometry(unittest.TestCase):
 
     def test_full_completed_square_and_equality_ray(self):
         q, a, g = self.q, self.a, self.g
-        compensation = -g * a * sum(
-            (q[0, k] * field for k, field in enumerate(self.colours)), s.zeros(3)
-        )
-        z = self.circle - compensation
+        z = self.circle - self.compensation
         tail = q[0, :] - g / a * q[1, :].cross(q[2, :])
         contract = self.contract
         self.assert_zero(contract(z, self.grad))
@@ -194,10 +243,21 @@ class ExactGeometry(unittest.TestCase):
         ray = dict(zip(q, [0, 0, 0, 2, 0, 0, 0, 0, 0]))
         self.assert_zero(tail.dot(tail).subs(ray))
         self.assertEqual(contract(z, z).subs(ray), 4)
-        wrong_z = self.circle + compensation
+        wrong_z = self.circle + self.compensation
         identity = dict(zip(q, s.eye(3)))
         self.assertNotEqual(s.expand(a**2 * contract(self.grad, self.grad) - contract(wrong_z, wrong_z)
                                      - a**4 * tail.dot(tail)).subs(identity), 0)
+
+    def test_exact_axial_transverse_split(self):
+        q, a = self.q, self.a
+        z = self.circle - self.compensation
+        self.assertEqual(z[0, :], s.zeros(1, 3))
+        self.assert_zero(sum(s.diff(self.W, x, 2) for x in q[0, :]) - 3*a)
+        self.assert_zero(sum(s.diff(self.W, x, 2) for x in q[1:, :]) - 6/a)
+        normal = self.grad[1:, :]
+        turning = z[1:, :]
+        self.assert_zero(self.contract(turning, turning) - a**2*self.contract(normal, normal))
+        self.assert_zero(self.contract(turning, normal))
 
     def test_harmonic_singlet_energy_and_charge_ledger(self):
         q = self.q
@@ -210,6 +270,7 @@ class ExactGeometry(unittest.TestCase):
             choose = lambda v: v if sign == 1 else s.conjugate(v)
             rows += [(choose(q[0, :].dot(z)), sign, self.a + u),
                      (choose(p), 2*sign, 2*u),
+                     (choose(p**2), 4*sign, 4*u),
                      (choose(q[0, :].dot(z)*p**2), 5*sign, self.a + 5*u),
                      (choose(p**3), 6*sign, 6*u)]
         drift = self.grad.subs(self.g, 0)
@@ -249,6 +310,9 @@ class ExactGeometry(unittest.TestCase):
     def test_charge_five_bessel_pairings_by_gaussian_moments(self):
         self.check_bessel_pairings(5)
 
+    def test_charge_four_partial_pairings_by_gaussian_moments(self):
+        self.check_bessel_pairings(4)
+
     def check_bessel_pairings(self, charge):
         # Oscillator coordinates y = sqrt(omega) q: the Gaussian weight is exp(-|y|^2).
         y = self.q
@@ -259,12 +323,12 @@ class ExactGeometry(unittest.TestCase):
         def poly(value):
             return s.Poly(value, *x, domain=s.QQ_I)
 
-        if charge == 5:
-            f = poly(y[0, :].dot(z)*z.dot(z)**2)
-            excitation, circle_norm2 = a + 5*u, 8/u
-        else:
-            f = poly(z.dot(z)**3)
-            excitation, circle_norm2 = 6*u, 9/u
+        polynomial = z.dot(z)**(charge//2)
+        if charge % 2:
+            polynomial *= y[0, :].dot(z)
+        f = poly(polynomial)
+        excitation = charge*u + (a if charge % 2 else 0)
+        circle_norm2 = (3 + charge)/u
         fbar = poly(s.conjugate(f.as_expr()))
         ys = [poly(v) for v in x]
         d = [f.diff(v) - p*f for v, p in zip(x, ys)]
@@ -281,18 +345,27 @@ class ExactGeometry(unittest.TestCase):
         norm = mean(density)
         weights = [w for w in self.omega for _ in range(3)]
         moments = [mean(v*v*density) / norm for v in ys]
-        radial = sum(w*mean(fbar*v*dv) for w, v, dv in zip(weights, ys, d)) / norm
+        radial = [w*mean(fbar*v*dv)/norm for w, v, dv in zip(weights, ys, d)]
         angular = -s.I*sum(mean(fbar*v*dv) for v, dv in zip(c, d)) / norm
         sigma = 3*(a + 2*u)/2
-        p = sum(w*v for w, v in zip(weights, moments))/2
-        k = sum(w*mean(left*right) for w, left, right in zip(weights, dbar, d)) / (2*norm)
-        self.assert_zero(radial + sigma)
+        potential = [w*v/2 for w, v in zip(weights, moments)]
+        kinetic = [w*mean(left*right)/(2*norm) for w, left, right in zip(weights, dbar, d)]
+        p, k = sum(potential), sum(kinetic)
+        sigma_a, sigma_b = 3*a/2, 3*u
+        self.assert_zero(sum(radial[:3]) + sigma_a)
+        self.assert_zero(sum(radial[3:]) + sigma_b)
         self.assert_zero(angular - charge)
         self.assert_zero(mean(density*sum((a*b for a, b in zip(ys, c)), poly(0))))
         self.assert_zero(2*p - (sigma + excitation))
         self.assert_zero(k - p)
         self.assert_zero(sum(moments[3:])/u - circle_norm2)
         self.assertEqual(s.sign((4*p*k - sigma**2 - charge**2/a**2).subs(a, s.sqrt(3))), 1)
+        if charge == 4:
+            pa, pb = sum(potential[:3]), sum(potential[3:])
+            ka, kb = sum(kinetic[:3]), sum(kinetic[3:])
+            self.assert_zero(4*pa*ka - sigma_a**2)
+            self.assert_zero(2*a**2*pb - circle_norm2)
+            self.assertEqual(s.sign((4*pb*kb - sigma_b**2 - 16/a**2).subs(a, s.sqrt(3))), 1)
 
 
 if __name__ == "__main__":

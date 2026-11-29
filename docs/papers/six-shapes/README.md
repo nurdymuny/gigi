@@ -1,6 +1,10 @@
 # The Six Shapes of the Small Room
 
-*The Chern–Simons superpotential, Helike, and the breathing competitor.* B. R. Davis (Davis Geometric), draft, November 2026.
+*The Chern–Simons superpotential, Helike, and the breathing competitor.* B. R. Davis (Davis Geometric), November 2026.
+
+**Posted:** Zenodo, [doi:10.5281/zenodo.24658553](https://doi.org/10.5281/zenodo.24658553). Source revision: tag
+`six-shapes-v1` (commit `d7a266e`). Part of *The Lowest Note*,
+[doi:10.5281/zenodo.24599460](https://doi.org/10.5281/zenodo.24599460).
 
 ## What this paper is
 

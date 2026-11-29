@@ -1,6 +1,8 @@
 # Uploading *The Six Shapes of the Small Room* to Zenodo
 
-This is a **new record**: the paper has not been posted before.
+**Published 29 November 2026: [doi:10.5281/zenodo.24658553](https://doi.org/10.5281/zenodo.24658553).** Built from tag
+`six-shapes-v1` (commit `d7a266e`) with the certificate replay; package hashes in `MANIFEST.txt`. The steps below
+are kept as the record of how it was made.
 
 ## 1. Build and verify
 ```

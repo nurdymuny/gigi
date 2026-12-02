@@ -30,6 +30,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | [The upper edge softens: results](the-upper-edge-softens-results-2026-12-02.md) | It does: second-order avoided crossing, gap 0.191 a^2, handover window ~ a^2. P4 fails as registered (her sector-4 copy is a pair; sqrt 2 missed). Post hoc: one combination softens, the other is protected by a second half-turn. [Receipts](../../research/charge-parity-20261202/README.md) |
 | [Every sector at the top edge: registration](every-sector-at-the-top-prereg-2026-12-02.md) | Pre-registered: a charge rule fixed from each sector's a = 0 data predicts which sector edges stay sharp, which soften (and at what order), and which move at first order; who holds the top edge at finite a |
 | [Every sector at the top edge: results](every-sector-at-the-top-results-2026-12-02.md) | Edge speed right in 13/13 sectors; sharp-or-soft right in 11, FAIL in sector 2, unresolved in 11. Sector 4 holds the top edge to a = 0.2; by a = 0.5 sector 2 (first order, 0.226|a|) takes it. [Receipts](../../research/charge-parity-20261202/README.md) |
+| [The mop does not come back the same way](the-mop-does-not-come-back-the-same-way-2026-12-02.md) | A mop handle carried without spin comes back rolled by the solid angle it swept (computed to 2e-9 rad); a 60-degree circle returns it rolled exactly half a turn; figure eights cancel. Three ways of not coming back: hole, curvature, double cover. [Receipt](../../research/mop-holonomy-20261202/README.md) |
 
 ## 22 November 2026: the morning notes
 

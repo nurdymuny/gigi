@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "case": "cone 30 deg, one turn",
+      "holonomy": 0.8417872143649592,
+      "predicted": 0.8417872144769323,
+      "error": 1.1197309746080464e-10,
+      "holonomy_deg": 48.23085463118647
+    },
+    {
+      "case": "cone 30 deg, two turns",
+      "holonomy": 1.6835744280583447,
+      "predicted": 1.6835744289538646,
+      "error": 8.955201025173665e-10,
+      "holonomy_deg": 96.46170922389459
+    },
+    {
+      "case": "cone 45 deg, one turn",
+      "holonomy": 1.8403023688388775,
+      "predicted": 1.8403023690212201,
+      "error": 1.8234258547522586e-10,
+      "holonomy_deg": 105.44155876239543
+    },
+    {
+      "case": "cone 45 deg, two turns",
+      "holonomy": -2.6025805705990304,
+      "predicted": -2.602580569137146,
+      "error": 1.4618843913183355e-09,
+      "holonomy_deg": -149.11688253807404
+    },
+    {
+      "case": "cone 60 deg, one turn",
+      "holonomy": 3.1415926533959966,
+      "predicted": 3.1415926535897922,
+      "error": 1.9379564619725898e-10,
+      "holonomy_deg": 179.99999998889626
+    },
+    {
+      "case": "cone 60 deg, two turns",
+      "holonomy": -1.550310685827986e-09,
+      "predicted": -1.7763568394002505e-15,
+      "error": 1.5503087702484208e-09,
+      "holonomy_deg": -8.882625923197573e-08
+    },
+    {
+      "case": "figure eight, equal lobes of opposite sense",
+      "holonomy": 2.6776661190757065e-13,
+      "predicted": 0.0,
+      "error": 2.6778579353958776e-13,
+      "holonomy_deg": 1.534189675682125e-11
+    },
+    {
+      "case": "one lobe alone",
+      "holonomy": 0.107047173790397,
+      "predicted": 0.10704717380740503,
+      "error": 1.7008172648047548e-11,
+      "holonomy_deg": 6.133351266993191
+    },
+    {
+      "case": "back-and-forth arc",
+      "holonomy": -6.67364603644556e-13,
+      "predicted": 0.0,
+      "error": 6.674660824046441e-13,
+      "holonomy_deg": -3.823717518525406e-11
+    }
+  ],
+  "passed": true
+}

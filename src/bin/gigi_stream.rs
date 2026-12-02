@@ -13722,6 +13722,33 @@ async fn gql_query(
         }
     }
 
+    if let gigi::parser::Statement::ComparePaths(req) = &stmt {
+        // Both traces come from one read snapshot; the alignment needs no lock.
+        let shared = state.clone();
+        let req = req.clone();
+        let result = tokio::task::spawn_blocking(move || {
+            let snapshot = gigi::path_compare::snapshot(&shared.engine_read(), &req)?;
+            gigi::path_compare::evaluate(&req, snapshot).map(gigi::parser::ExecResult::Rows)
+        }).await;
+        let elapsed = t0.elapsed().as_micros() as u64;
+        return match result {
+            Ok(Ok(rows)) => {
+                emit_quick("COMPARE_PATHS", elapsed, false);
+                exec_result_to_response(rows)
+            }
+            Ok(Err(error)) => {
+                let (class, status, body) = exec_error_to_response(&error);
+                state.logger.emit(state.logger.query_error(&req_id, query, elapsed, class, &error, status.as_u16()));
+                state.metrics.record_query(elapsed, "COMPARE_PATHS", false, true);
+                (status, body)
+            }
+            Err(_) => {
+                emit_quick("COMPARE_PATHS", elapsed, true);
+                (StatusCode::INTERNAL_SERVER_ERROR, Json(serde_json::json!({"error":"COMPARE_PATHS worker failed"})))
+            }
+        };
+    }
+
     // ── Bundle pre-resolve ─────────────────────────────────────────────
     //
     // By the time we reach this point, every dispatch block above has

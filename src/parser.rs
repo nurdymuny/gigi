@@ -435,6 +435,7 @@ pub enum Statement {
         time: String,
         block: Option<usize>,
     },
+    ComparePaths(crate::path_compare::Request),
     /// `RECOVER_CURVATURE cells FROM edges ON field [RINGS n]` — the two-ring
     /// closed linear curvature recovery of *Reading the Curve, Not Counting
     /// the Points* (docs/papers/two-ring-pg). One row per mesh cell: the
@@ -2570,6 +2571,7 @@ impl Parser {
             "RECOVER_CURVATURE" => self.parse_recover_curvature(),
             "PRECEDENCE" => self.parse_precedence(),
             "CADENCE" => self.parse_cadence(),
+            "COMPARE_PATHS" => self.parse_compare_paths(),
             "SPECTRAL" => self.parse_spectral(),
             // Halcyon Phase 1 (2026-06-28): SPECTRAL_GAUGE is its own
             // top-level verb, distinct from SPECTRAL ON FIBER. Same
@@ -5941,6 +5943,38 @@ impl Parser {
             }
         }
         Ok(Statement::Texture { bundle, field, along, q, min_lag, max_lag })
+    }
+
+    fn parse_compare_paths(&mut self) -> Result<Statement, String> {
+        let left = self.expect_word()?;
+        self.expect_keyword("TO")?;
+        let right = self.expect_word()?;
+        self.expect_keyword("ON")?;
+        self.expect(Token::LParen)?;
+        let mut fields = vec![self.expect_word()?];
+        while matches!(self.peek(), Some(Token::Comma)) {
+            self.advance();
+            fields.push(self.expect_word()?);
+        }
+        self.expect(Token::RParen)?;
+        self.expect_keyword("ALONG")?;
+        let clock = self.expect_word()?;
+        self.expect_keyword("CHART")?;
+        let chart = self.expect_word()?;
+        self.expect_keyword("UNIT")?;
+        let unit = self.expect_word()?;
+        self.expect_keyword("CLOCK_UNIT")?;
+        let clock_unit = self.expect_word()?;
+        self.expect_keyword("TOLERANCE")?;
+        let tolerance = self.expect_f64()?;
+        self.expect_keyword("MAX_GAP")?;
+        let max_gap = self.expect_f64()?;
+        if !self.at_end() {
+            return Err("Unexpected COMPARE_PATHS clause; use the typed GQL rows without an EMIT suffix".into());
+        }
+        Ok(Statement::ComparePaths(crate::path_compare::Request {
+            left, right, fields, clock, chart, unit, clock_unit, tolerance, max_gap,
+        }))
     }
 
     /// `RECOVER_CURVATURE cells FROM edges ON field [RINGS n]`
@@ -10947,6 +10981,10 @@ fn recover_curvature_rows(
 
 pub fn execute(engine: &mut crate::engine::Engine, stmt: &Statement) -> Result<ExecResult, String> {
     match stmt {
+        Statement::ComparePaths(req) => {
+            let snapshot = crate::path_compare::snapshot(engine, req)?;
+            crate::path_compare::evaluate(req, snapshot).map(ExecResult::Rows)
+        }
         // ── Post-Kähler Phase 1 (PK-1..4) ──
         // Read-only geometry analytics served through the mmap store-read
         // executor (`execute_gql_on_store_read`), which the HTTP /v1/gql

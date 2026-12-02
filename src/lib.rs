@@ -189,6 +189,7 @@ pub mod mmap_bundle;
 pub mod obstruction;
 pub mod observability;
 pub mod parser;
+pub mod path_compare;
 // Env-rooted path containment (2026-07-03 hardening): the single
 // guard for statement-driven file access — GIGI_EMIT_DIR writes
 // (emit_target) and GIGI_INGEST_DIR reads (ingest::resolve_ingest_source).

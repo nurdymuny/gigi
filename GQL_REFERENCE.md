@@ -2598,3 +2598,28 @@ the edges are loops, prove a representation faithful, or recognize a manifold.
 Simultaneous conjugation preserves the answer; arbitrary independent changes
 at unrelated edge endpoints need not. See
 [the mathematical contract and gates](docs/MONODROMY_GROUP_ORDER_SPEC.md).
+
+## COMPARE_PATHS - compare routes without comparing clocks
+
+```sql
+COMPARE_PATHS stroke_a TO stroke_b ON (rhx, rhy, rhz) ALONG timestamp
+  CHART c3_camera UNIT source_coordinate CLOCK_UNIT source_tick
+  TOLERANCE 2 MAX_GAP 100;
+```
+
+Use one bundle per trace and declare a common coordinate chart, coordinate
+unit and clock unit. The verb reads the full, bounded traces in clock order.
+It neither rescales coordinates nor fills missing measurements. `TOLERANCE` is
+in coordinate units; `MAX_GAP` is in clock units, and exceeding it refuses the
+query. The chart label neither registers frames nor certifies acquisition.
+
+The first GQL row is a `summary`, followed by the `match` rows of a monotone
+alignment. The summary reports separate captured durations, bounds on the
+polygonal Frechet distance, and the index of the alignment's bottleneck. An
+upper bound within tolerance yields `within_tolerance`; a lower bound greater
+than tolerance yields `different`. Between them is `unresolved`. A bound is
+about straight segments joining observed vertices, never unobserved motion.
+The full per-link evidence is available through authenticated `/v1/gql`; the
+verb is not public-allowlisted and does not accept a CSV `EMIT` suffix.
+
+[Mathematical contract, worked dataset and gate](docs/COMPARE_PATHS_SPEC.md).

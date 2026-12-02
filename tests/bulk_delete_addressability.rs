@@ -124,27 +124,17 @@ fn rows_whose_key_column_is_unreadable_are_reported_not_silently_skipped() {
     {
         let mut e = Engine::open(&d).unwrap();
         e.create_bundle(schema()).unwrap();
-        for i in 0..5 {
-            e.insert("sections", &rec(&format!("s{i}"), "doomed")).unwrap();
-        }
-        e.snapshot_with_chunk_size_report(50_000, None).expect("snapshot");
     }
 
-    // Drop the key column from the written header, the way the old encoder did.
+    // Plant the short header and its aligned payload. Editing only the header
+    // of a healthy snapshot may shift the predicate value to another column.
     let p = d.join("snapshots").join("sections.dhoom");
-    let txt = fs::read_to_string(&p).unwrap();
-    let mut lines: Vec<&str> = txt.split('\n').collect();
-    let hdr = lines[0].to_string();
-    let (name, rest) = hdr.split_once('{').unwrap();
-    let inner = rest.trim_end_matches(':').trim_end_matches('}');
-    let kept: Vec<&str> = inner
-        .split(", ")
-        .filter(|c| !c.trim_start_matches(|ch: char| !ch.is_alphanumeric()).starts_with("section_id"))
-        .collect();
-    assert!(kept.len() < inner.split(", ").count(), "the fixture must drop the key column");
-    let damaged = format!("{}{{{}}}:", name, kept.join(", "));
-    lines[0] = &damaged;
-    fs::write(&p, lines.join("\n")).unwrap();
+    fs::create_dir_all(p.parent().unwrap()).unwrap();
+    fs::write(
+        &p,
+        "sections{doc_id, content}:\ndoomed, a\ndoomed, b\ndoomed, c\ndoomed, d\ndoomed, e\n",
+    )
+    .unwrap();
 
     let mut e = Engine::open_mmap(&d).expect("reopen mmap");
     let before = e.bundle("sections").unwrap().records().count();
@@ -154,9 +144,17 @@ fn rows_whose_key_column_is_unreadable_are_reported_not_silently_skipped() {
         .records()
         .filter(|r| r.get("section_id").is_some())
         .count();
+    let predicate = eq("doc_id", "doomed");
+    let matched_before = e
+        .bundle("sections")
+        .unwrap()
+        .records()
+        .filter(|r| predicate.matches(r))
+        .count();
+    assert_eq!(matched_before, 5, "damaged fixture must preserve the predicate column");
 
     let mut store = e.bundle_mut("sections").unwrap();
-    let deleted = store.bulk_delete(&[eq("doc_id", "doomed")]);
+    let deleted = store.bulk_delete(&[predicate]);
     let unaddressable = store.unaddressable_last_bulk_delete();
     let after = e.bundle("sections").unwrap().records().count();
     drop(e);

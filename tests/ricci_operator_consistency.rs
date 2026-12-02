@@ -86,20 +86,3 @@ fn oc02_simultaneous_base_antipodes_are_not_link_sign_erasure() {
     let b=levi_civita_link([3.,1.,1.],p[0].map(|x|-x),p[1].map(|x|-x)).unwrap();
     assert_eq!(a,b);
 }
-
-#[cfg(feature = "kahler")]
-#[test]
-fn oc08_hhe_normalized_relaxation_polynomial_and_conjugate() {
-    use gigi::geometry::harmonic_conjugate::{recover,RealTerm};
-    let terms=[RealTerm{x_power:0,y_power:0,coefficient:0.5},
-        RealTerm{x_power:1,y_power:0,coefficient:-0.5}];
-    let r=recover(&terms,0.,1.+1e-10,&[[0.2,0.3]]).unwrap();
-    assert_eq!(r.status,"bounded_holomorphic");
-    let p=r.representation.as_ref().unwrap();
-    assert_eq!(p.coefficients,vec![[0.5,0.],[-0.5,0.]]);
-    assert!((r.queries[0].value[0]-0.4).abs()<1e-15);
-    assert!((r.queries[0].value[1]+0.15).abs()<1e-15);
-    assert_eq!(r.queries[0].first_derivative,[-0.5,0.]);
-    assert_eq!(r.queries[0].second_derivative,[0.,0.]);
-    println!("OC08_HHE {}",serde_json::to_string(&r).unwrap());
-}

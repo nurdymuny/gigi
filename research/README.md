@@ -9,6 +9,7 @@ Published papers cite these folders by path, so **folders here are never renamed
 | [harmonic-shape-returns-20261202/](harmonic-shape-returns-20261202/PACKET.md) | 2D and stereo packets | [The shape comes back before the arrow does](../docs/research/the-shape-comes-back-2026-12-02.md) |
 | [mop-gyro-20261202/](mop-gyro-20261202/README.md) | gyroscope analysis (registered, no recordings yet) | [registration](../docs/research/mop-gyroscope-prereg-2026-12-02.md) |
 | [mop-holonomy-20261202/](mop-holonomy-20261202/README.md) | transport script and receipt | [The mop does not come back the same way](../docs/research/the-mop-does-not-come-back-the-same-way-2026-12-02.md) |
+| [gauge-observer-20261202/](gauge-observer-20261202/gauge.py) | gauge-observer script and receipt | [The gauge is an observer: results](../docs/research/the-gauge-is-an-observer-results-2026-12-02.md) |
 | [charge-parity-20261202/](charge-parity-20261202/README.md) | half-turn and cubic scripts and receipts | [The arrow has charge one](../docs/research/the-arrow-has-charge-one-2026-12-02.md), [results](../docs/research/helike-feeds-her-rival-results-2026-12-02.md) |
 | [`adjacent-ideas-20261119/`](adjacent-ideas-20261119/) | 1 | [adjacent-ideas-grid-2026-11-19.md](../docs/research/adjacent-ideas-grid-2026-11-19.md) |
 | [`basin-floor-20261122/`](basin-floor-20261122/) | 1 | [the-basin-2026-11-22.md](../docs/research/the-basin-2026-11-22.md) |

@@ -4,3 +4,6 @@ __pycache__/
 !/motion-and-curvature.png
 !/stereo/stereo-turn.png
 !/stereo/stereo-clock.png
+/tum-rgbd-candidate/groundtruth.txt
+/tum-rgbd-candidate/freiburg1_360.tgz
+/tum-rgbd-candidate/rgbd_dataset_freiburg1_360/

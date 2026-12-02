@@ -1,0 +1,78 @@
+{
+  "experiment": "unchanged: no 3D verdict",
+  "original_timing_files": {
+    "SPEC.md": "6c06a80f636cf43ee3a4e9688625ca60ef3b4e56c651b04b61c4cc8974bcd21d",
+    "paired.py": "52f594e780bb22ecfe2ea11dbc47171043e68a2acad02f7b656be1aa9202f611",
+    "stereo-results.json": "b4364aff9140aa695dacbd250a5b389960f9d96c10ee3dcc02715699706da9a0"
+  },
+  "synthetic_height": 0.32,
+  "observer_control": [
+    {
+      "tilt_deg": 0,
+      "spatial_gap_deg": 37.325849769884975,
+      "min_sampled_projection": 0.9474175425861607,
+      "projected": "odd return",
+      "endpoint_arrow_dot": -1.0
+    },
+    {
+      "tilt_deg": 60,
+      "spatial_gap_deg": 37.325849769884975,
+      "min_sampled_projection": 0.19658064208206016,
+      "projected": "odd return",
+      "endpoint_arrow_dot": -1.0
+    },
+    {
+      "tilt_deg": 71.33707511505752,
+      "spatial_gap_deg": 37.325849769884975,
+      "min_sampled_projection": 2.6995622120477053e-17,
+      "projected": "axis unresolved"
+    },
+    {
+      "tilt_deg": 80,
+      "spatial_gap_deg": 37.325849769884975,
+      "min_sampled_projection": 0.1506211512041383,
+      "projected": "even return",
+      "endpoint_arrow_dot": 1.0
+    },
+    {
+      "tilt_deg": 90,
+      "spatial_gap_deg": 37.325849769884975,
+      "min_sampled_projection": 0.31999999999999995,
+      "projected": "even return",
+      "endpoint_arrow_dot": 1.0
+    }
+  ],
+  "measured_same_view": {
+    "original": {
+      "chord": 0.002746761711932,
+      "trace_delta": 0.009364541909308596,
+      "clearance": 0.467570904563368,
+      "max_step_deg": 22.227726823471237,
+      "status": "passed",
+      "winding": -1,
+      "ray_winding": -1,
+      "reverses": true
+    },
+    "rotated_37_deg": {
+      "chord": 0.002746761711931976,
+      "trace_delta": 0.009364541909308596,
+      "clearance": 0.4675709045633679,
+      "max_step_deg": 22.227726823471237,
+      "status": "passed",
+      "winding": -1,
+      "ray_winding": -1,
+      "reverses": true
+    },
+    "reflected": {
+      "chord": 0.002746761711932,
+      "trace_delta": 0.009364541909308596,
+      "clearance": 0.467570904563368,
+      "max_step_deg": 22.227726823471237,
+      "status": "passed",
+      "winding": 1,
+      "ray_winding": 1,
+      "reverses": true
+    }
+  },
+  "figure_sha256": "776ddef8133ea9006e6039ae10bdd51b511321db6f09c20f3387b3c012093770"
+}

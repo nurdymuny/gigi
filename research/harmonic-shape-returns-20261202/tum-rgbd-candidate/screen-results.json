@@ -1,0 +1,38 @@
+{
+  "source": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_360-groundtruth.txt",
+  "sha256": "5195714e7eb3dca88fc9223e15b5edc3ea5ecf4fd740f904071768be4a888898",
+  "rows": 2870,
+  "duration_s": 28.689899921417236,
+  "median_pose_dt_ms": 9.999990463256836,
+  "max_pose_dt_ms": 13.000011444091797,
+  "max_raw_norm_error": 7.997180225549627e-05,
+  "axis_oracle_error": 4.996003610813204e-16,
+  "optical_axis_max_azimuth_change_deg": 513.1972211986106,
+  "xy_projection_min": 0.4335669063707392,
+  "optical_axis_max_sample_turn_deg": 1.4150944466013424,
+  "status": "suitable for an observer control",
+  "archive_sha256": "c4a4d631a2b23042df3de184bcc39267de251c4a78d65c7afca76805831a4e97",
+  "archive_pose_rows_match": true,
+  "rgb": {
+    "sha256": "eba2dff8e0d3eeb4626f5b96d30d7aa92c88e952201f7274e24ab2d3d9d4e6be",
+    "frames": 756,
+    "bracketed": 755,
+    "outside_pose_span": 1,
+    "long_brackets": 0,
+    "largest_bracket_ms": 10.799884796142578
+  },
+  "depth": {
+    "sha256": "f110417c5ee7175ab804a625ee5397f257bb5062607efdc8d5d282f20e16b257",
+    "frames": 755,
+    "bracketed": 755,
+    "outside_pose_span": 0,
+    "long_brackets": 0,
+    "largest_bracket_ms": 11.00015640258789
+  },
+  "original_stereo_baseline": {
+    "SPEC.md": "6c06a80f636cf43ee3a4e9688625ca60ef3b4e56c651b04b61c4cc8974bcd21d",
+    "paired.py": "52f594e780bb22ecfe2ea11dbc47171043e68a2acad02f7b656be1aa9202f611",
+    "stereo-results.json": "b4364aff9140aa695dacbd250a5b389960f9d96c10ee3dcc02715699706da9a0"
+  },
+  "figure_sha256": "01d2fb248739a1ee765f3cf15ab6a0fa10c411fb93b70804e0698e3fe36f5a4a"
+}

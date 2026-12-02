@@ -23,3 +23,14 @@ the archive with contours and fitted arrows added.
 
 The matrix named q in the preserved model receipt is the scaled matrix p = gq
 in the paper's notation. The note follows the paper's notation.
+
+## Observer follow-ups
+
+- [Same motion, moved observer](observer/README.md): an exact projection
+  control and a coordinate relabelling check on the recorded 2D trace.
+  The experimental 3D verdict remains unresolved.
+- [Independent recorded rotation](tum-rgbd-candidate/README.md): timestamp
+  coverage and turn diagnostics from TUM's motion-capture reference.
+- [A component zero versus an unresolved axis](zero-control/README.md):
+  the measured TUM pose drives rendered views; a planted head-on view is
+  the exact zero control. Not a reconstruction of the original experiment.

@@ -24,8 +24,9 @@ ROOT = Path(__file__).resolve().parents[2]
 FIELDS = dict(id="id", capacitance="c", voltage="v")
 
 class Engine:
-    def __init__(self, binary, directory):
+    def __init__(self, binary, directory, *, public_bundles=None):
         self.binary, self.directory = binary.resolve(), directory.resolve()
+        self.public_bundles = public_bundles
         self.receipts = []
         self.process = None
     def __enter__(self):
@@ -35,6 +36,8 @@ class Engine:
         self.base = f"http://127.0.0.1:{port}"
         env = {k:v for k,v in os.environ.items() if not k.startswith(("GIGI_", "TIGRIS_", "AWS_"))}
         env.update(PORT=str(port), GIGI_DATA_DIR=str(self.directory/"data"), GIGI_SKIP_BOOT_SNAPSHOT="1")
+        if self.public_bundles is not None:
+            env["GIGI_PUBLIC_BUNDLES"] = self.public_bundles
         self.log = (self.directory/"server.log").open("wb")
         self.process = subprocess.Popen([str(self.binary)], cwd=self.directory, env=env,
             stdout=self.log, stderr=self.log, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))

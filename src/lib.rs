@@ -275,6 +275,7 @@ pub mod lattice;
 #[cfg(feature = "lattice")]
 pub mod topology;
 pub mod spectral;
+pub mod track_mode;
 // HELICITY — discrete Chern-Simons / fluid-helicity observable
 // (Navier-Stokes Tier 1). Scalar contraction of edge 1-forms; ungated
 // (only std + bundle/types), like spectral.rs.

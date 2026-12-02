@@ -1176,6 +1176,30 @@ DEPTH sensors;
 is required to erase an encoding. The Laplace-Beltrami spectral hierarchy: small λ₁ means
 slow diffusion of counter-evidence, high erasure cost.
 
+### TRACK_MODE — Compare eigenspaces without assuming rank is identity
+
+```sql
+TRACK_MODE before TO after ON h METRIC mass
+  CHART berger_t3_sector0 OPERATOR h_plus_ggt
+  FROM_RANK 0 COUNT 2 GAP 0.000001 MAX_SIN 0.001;
+```
+
+Both bundles must store complete upper triangles over integer base keys
+`vertex_a, vertex_b` in one declared chart, including every zero. The form
+field `h` and shared positive definite Gram metric `mass` are mandatory.
+The spectra are of the generalized symmetric eigenproblems in that metric.
+`GAP` is relative to the maximum absolute eigenvalue in each supplied spectrum.
+The zero-based reference rank and count must select a whole cluster.
+
+The result separates a metric-aware plane comparison from spectral ordering.
+Rows include both spectra in the summary, all target clusters, and the original
+chart basis of the reference and any unique match. Principal sines are
+basis-invariant; a unique match gets its own zero-based start rank and rank
+change, rather than inheriting the reference rank. Near thresholds, ambiguous
+matches, and merged/split eigenspaces do not acquire a guessed rank.
+No extrapolation to unprovided sectors, no automatic chart alignment, and no
+public GQL allowlisting. See [the contract and registered control](docs/TRACK_MODE_SPEC.md).
+
 ### SPECTRAL — Index connectivity ✅
 
 ```sql

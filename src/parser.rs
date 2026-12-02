@@ -436,6 +436,7 @@ pub enum Statement {
         block: Option<usize>,
     },
     ComparePaths(crate::path_compare::Request),
+    TrackMode(crate::track_mode::Request),
     /// `RECOVER_CURVATURE cells FROM edges ON field [RINGS n]` — the two-ring
     /// closed linear curvature recovery of *Reading the Curve, Not Counting
     /// the Points* (docs/papers/two-ring-pg). One row per mesh cell: the
@@ -2572,6 +2573,7 @@ impl Parser {
             "PRECEDENCE" => self.parse_precedence(),
             "CADENCE" => self.parse_cadence(),
             "COMPARE_PATHS" => self.parse_compare_paths(),
+            "TRACK_MODE" => self.parse_track_mode(),
             "SPECTRAL" => self.parse_spectral(),
             // Halcyon Phase 1 (2026-06-28): SPECTRAL_GAUGE is its own
             // top-level verb, distinct from SPECTRAL ON FIBER. Same
@@ -5974,6 +5976,40 @@ impl Parser {
         }
         Ok(Statement::ComparePaths(crate::path_compare::Request {
             left, right, fields, clock, chart, unit, clock_unit, tolerance, max_gap,
+        }))
+    }
+
+    fn parse_track_mode(&mut self) -> Result<Statement, String> {
+        let left = self.expect_word()?;
+        self.expect_keyword("TO")?;
+        let right = self.expect_word()?;
+        self.expect_keyword("ON")?;
+        let form = self.expect_word()?;
+        self.expect_keyword("METRIC")?;
+        let metric = self.expect_word()?;
+        self.expect_keyword("CHART")?;
+        let chart = self.expect_word()?;
+        self.expect_keyword("OPERATOR")?;
+        let operator = self.expect_word()?;
+        self.expect_keyword("FROM_RANK")?;
+        let from_rank = self.expect_usize()?;
+        self.expect_keyword("COUNT")?;
+        let count = self.expect_usize()?;
+        self.expect_keyword("GAP")?;
+        let gap = self.expect_f64()?;
+        self.expect_keyword("MAX_SIN")?;
+        let max_sin = self.expect_f64()?;
+        if !self.at_end() {
+            return Err("Unexpected TRACK_MODE clause; use the typed GQL rows without an EMIT suffix".into());
+        }
+        Ok(Statement::TrackMode(crate::track_mode::Request {
+            left,
+            right,
+            form,
+            metric,
+            chart,
+            operator,
+            options: crate::track_mode::Options { from_rank, count, gap, max_sin },
         }))
     }
 
@@ -10984,6 +11020,10 @@ pub fn execute(engine: &mut crate::engine::Engine, stmt: &Statement) -> Result<E
         Statement::ComparePaths(req) => {
             let snapshot = crate::path_compare::snapshot(engine, req)?;
             crate::path_compare::evaluate(req, snapshot).map(ExecResult::Rows)
+        }
+        Statement::TrackMode(req) => {
+            let snapshot = crate::track_mode::snapshot(engine, req)?;
+            crate::track_mode::evaluate(req, snapshot).map(ExecResult::Rows)
         }
         // ── Post-Kähler Phase 1 (PK-1..4) ──
         // Read-only geometry analytics served through the mmap store-read

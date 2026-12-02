@@ -1,0 +1,228 @@
+{
+  "registration": "docs/research/the-upper-edge-softens-prereg-2026-12-02.md",
+  "sources": {
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_spin_sector.py": "9c4ba749f4ff96e045022315e744086d257399b1287383a91f756472f999bf50"
+  },
+  "j": 4,
+  "U0_sign_patterns": [
+    {
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "worst_relative_commutator": 2.0716095882037445e-16
+    },
+    {
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "worst_relative_commutator": 0.9222007581071437
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "worst_relative_commutator": 0.8545471710125896
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "worst_relative_commutator": 0.9154287470903293
+    }
+  ],
+  "U0": {
+    "signs": [
+      1,
+      1,
+      1
+    ],
+    "twist_charge": 4,
+    "twist_formula_max_error": 1.5543122344752192e-15,
+    "edge": -0.37158172515020627,
+    "archive": -0.3715817251504504,
+    "difference": 2.441380431150719e-13,
+    "passed": true
+  },
+  "U1": {
+    "max_relative_commutator": 2.16659670651144e-15,
+    "half_turn_twist": 1.0000000000000002,
+    "half_turn_rival": 0.9999999999999999,
+    "passed": true
+  },
+  "degenerate_set_dimension": 3,
+  "U2": {
+    "max_spread": 1.9539925233402755e-14,
+    "passed": true
+  },
+  "P1": {
+    "first_order_block_relative": 2.902308058722307e-17,
+    "passed": true
+  },
+  "P2": {
+    "basis": "charge +4, -4, 0",
+    "W_real": [
+      [
+        0.13229910814479937,
+        -1.5577816814271728e-15,
+        0.06756660681553303
+      ],
+      [
+        -1.5577816814271728e-15,
+        0.1322991081447992,
+        -0.06756660681553314
+      ],
+      [
+        0.06756660681553303,
+        -0.06756660681553314,
+        0.9352483053667537
+      ]
+    ],
+    "W_imag": [
+      [
+        0.0,
+        5.2482722229558034e-17,
+        1.1278240720435366e-15
+      ],
+      [
+        -5.2482722229558034e-17,
+        0.0,
+        6.389095884655393e-16
+      ],
+      [
+        -1.1278240720435366e-15,
+        -6.389095884655393e-16,
+        0.0
+      ]
+    ],
+    "entries_abs": {
+      "twist(+4)-rival": 0.06756660681553303,
+      "conjugate(-4)-rival": 0.06756660681553314,
+      "twist-conjugate": 1.558665519963374e-15
+    },
+    "entries_relative": {
+      "twist(+4)-rival": 0.00030533226167055573,
+      "conjugate(-4)-rival": 0.0003053322616705562,
+      "twist-conjugate": 7.04358100589005e-18
+    },
+    "w_twist_rival_abs": 0.06756660681553303,
+    "coupled_combination_abs": 0.09555361172205729,
+    "relative": 0.00030533226167055573,
+    "verdict": "present",
+    "passed": true
+  },
+  "P3": {
+    "eig_W": [
+      0.12108454280429393,
+      0.1322991081447978,
+      0.9464628707072607
+    ],
+    "f_1em3": [
+      0.12108434788160594,
+      0.13229911388634719,
+      0.9464628440980505
+    ],
+    "f_5em4": [
+      0.12108440827773848,
+      0.13229913164991558,
+      0.946462794360059
+    ],
+    "richardson": [
+      0.12108446867387102,
+      0.13229914941348397,
+      0.9464627446220675
+    ],
+    "relative_error": 1.3321726300875405e-07,
+    "passed": true
+  },
+  "P4": {
+    "min_gap_a_1em2": 1.911101237173085e-05,
+    "at_x": -0.37157444075966145,
+    "min_gap_a_5em3": 7.032241455817712e-11,
+    "at_x_2": -0.3607962838973811,
+    "interior": [
+      true,
+      true
+    ],
+    "gap_over_a2": [
+      0.1911101237173085,
+      2.8128965823270846e-06
+    ],
+    "richardson": -0.19110449792414386,
+    "predicted_2w": 0.13513321363106606,
+    "relative_error": 2.4141933932385253,
+    "passed": false
+  },
+  "P5": [
+    {
+      "a": 0.01,
+      "handover_window": null,
+      "handover_width": null,
+      "twist_weight_left": 0.9999948699304682,
+      "twist_weight_right": 8.598543675669908e-12,
+      "min_gap": 1.7763568394002505e-15,
+      "min_gap_x": -0.1793148581629754,
+      "min_gap_interior": true,
+      "gap_over_2w_a2": 1.3145227525262375e-10
+    },
+    {
+      "a": 0.05,
+      "handover_window": null,
+      "handover_width": null,
+      "twist_weight_left": 0.9998717026322801,
+      "twist_weight_right": 5.3743822211923095e-09,
+      "min_gap": 5.465866896869898e-07,
+      "min_gap_x": -0.6725817058604548,
+      "min_gap_interior": false,
+      "gap_over_2w_a2": 0.001617919606882889
+    },
+    {
+      "a": 0.1,
+      "handover_window": null,
+      "handover_width": null,
+      "twist_weight_left": 0.9994862398568573,
+      "twist_weight_right": 8.600530966696459e-08,
+      "min_gap": 8.748136247405114e-06,
+      "min_gap_x": -0.6725817058604548,
+      "min_gap_interior": false,
+      "gap_over_2w_a2": 0.006473712873645435
+    },
+    {
+      "a": 0.2,
+      "handover_window": [
+        -0.36958172515020626,
+        -0.36858172515020626
+      ],
+      "handover_width": 0.0010000000000000009,
+      "twist_weight_left": 0.9979358103270136,
+      "twist_weight_right": 1.377198466796873e-06,
+      "min_gap": 0.0001401447674442835,
+      "min_gap_x": -0.6725817058604548,
+      "min_gap_interior": false,
+      "gap_over_2w_a2": 0.025927150638720784
+    },
+    {
+      "a": 0.5,
+      "handover_window": [
+        -0.35958172515020626,
+        -0.34658172515020624
+      ],
+      "handover_width": 0.013000000000000012,
+      "twist_weight_left": 0.9866936281490902,
+      "twist_weight_right": 5.437586226073915e-05,
+      "min_gap": 0.049599037241730315,
+      "min_gap_x": -0.35192092576788403,
+      "min_gap_interior": true,
+      "gap_over_2w_a2": 1.468152378204906
+    }
+  ],
+  "status": "CONTROLS PASS"
+}

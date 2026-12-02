@@ -15,10 +15,15 @@ results are in [Helike touches her rival at cubic order](../../docs/research/hel
 `edge.py` runs the registered edge test and writes `edge.json`; results are in
 [She reaches her edge sooner](../../docs/research/does-she-reach-her-edge-sooner-results-2026-12-02.md).
 
+`upper.py` runs the registered upper-edge test (`upper.json`); `upper_posthoc.py` is the labelled post-hoc
+three-level analysis (`upper_posthoc.json`). Results: [The upper edge softens](../../docs/research/the-upper-edge-softens-results-2026-12-02.md).
+
 ```text
 python research/charge-parity-20261202/halfturn.py
 python research/charge-parity-20261202/cubic.py
 python research/charge-parity-20261202/edge.py
+python research/charge-parity-20261202/upper.py
+python research/charge-parity-20261202/upper_posthoc.py
 ```
 
 Requires NumPy and SciPy. No GIGI engine, service or model code is changed.

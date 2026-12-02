@@ -11,8 +11,9 @@ Bee Rosa Davis · 2 December 2026 · Research note with a proof and a GIGI fixtu
 
 I was following a turning particle in a camera recording and saw the returns of its projected shape alternate: long,
 short, long, short. The flow it lives in has a half-turn symmetry, and a half-turn symmetry should make every
-half-period alike. The motion had kept the symmetry. My camera had not. A camera leaning by under two degrees was
-enough to make the record alternate, and nothing else about the record changed.
+half-period alike. Within the Jeffery model, a camera leaning by under two degrees was enough to make the record
+alternate, and nothing else about the record changed. (A second camera later showed that the motion or that camera
+breaks the symmetry too; see below.)
 
 I want the general statement, because the same thing keeps happening: in the small room, on the mop, in the camera.
 **A symmetry of the motion shows in the record exactly when the observer respects it. When it does not, the record
@@ -104,7 +105,12 @@ $10^{-13}$. The slope depends on the event phase and the orbit; the oddness and 
 
 ## What it gives an experimenter
 
-**A tilted camera can be detected, and its direction read, from the record alone, without a calibration target.**
-Equal half-periods mean an aligned observer. Alternation means a tilt; its sign gives the side, and its size the
-amount, once the slope $c$ is known from the fitted orbit. And a second recording with the camera deliberately
-re-seated should change the alternation linearly and with sign. That is a test that needs no grid.
+**Alternation in the record means the symmetry fails somewhere: in the observer or in the motion.** The theorem
+assumes symmetric motion. Under that assumption, equal half-periods mean an aligned observer, and alternation means a
+tilt, with its sign giving the side and its size the amount once the slope $c$ is known from the fitted orbit. The
+record alone cannot check the assumption. In the camera recording that prompted this note, a second, independent view
+*also* alternated, which an above-only tilt does not predict. So there the cause is not yet assigned.
+
+The test that separates the two needs no calibration grid. **Re-seat one camera deliberately and record again.** An
+observer asymmetry changes that camera's alternation linearly and with sign, and leaves the other camera's alone. A
+motion asymmetry changes neither.

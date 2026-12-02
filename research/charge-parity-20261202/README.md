@@ -12,9 +12,13 @@ The first run of this check came before its registration; this receipt reproduce
 `cubic.py` runs the cubic-coupling test registered in that note (controls C0-C2, Q1, Q2) and writes `cubic.json`;
 results are in [Helike touches her rival at cubic order](../../docs/research/helike-feeds-her-rival-results-2026-12-02.md).
 
+`edge.py` runs the registered edge test and writes `edge.json`; results are in
+[She reaches her edge sooner](../../docs/research/does-she-reach-her-edge-sooner-results-2026-12-02.md).
+
 ```text
 python research/charge-parity-20261202/halfturn.py
 python research/charge-parity-20261202/cubic.py
+python research/charge-parity-20261202/edge.py
 ```
 
 Requires NumPy and SciPy. No GIGI engine, service or model code is changed.

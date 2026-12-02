@@ -1,0 +1,98 @@
+{
+  "registration": "docs/research/does-she-reach-her-edge-sooner-prereg-2026-12-02.md",
+  "sources": {
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_spin_sector.py": "9c4ba749f4ff96e045022315e744086d257399b1287383a91f756472f999bf50"
+  },
+  "E0": {
+    "edge_a0": -4.611584248322408,
+    "paper_root": -4.611584248322406,
+    "difference": -1.7763568394002505e-15,
+    "closed_form_max_error": 1.687538997430238e-14,
+    "passed": true
+  },
+  "E1": {
+    "max_relative_commutator": 0.0,
+    "passed": true
+  },
+  "E2": {
+    "max_spread_over_h1_h2_and_sign": 7.105427357601002e-15,
+    "passed": true
+  },
+  "P1": {
+    "helike_first_order_relative": 3.7876640434736857e-17,
+    "passed": true
+  },
+  "P2": {
+    "rival_first_order_eigenvalues": [
+      -2.512597805868629,
+      2.512597805868631
+    ],
+    "c_A": 2.512597805868631,
+    "trace_relative": 2.0566412302977842e-16,
+    "passed": true
+  },
+  "P3": {
+    "dDelta_dx": 3.8818237531046407,
+    "kappa_predicted": 0.6472725104685864,
+    "g_at_1em3": 0.6465504746619999,
+    "g_at_5em4": 0.6469112931917209,
+    "g_at_1em4": 0.6472002351642914,
+    "richardson": 0.647272111721442,
+    "relative_error": 6.160421429388195e-07,
+    "kappa_positive": true,
+    "passed": true
+  },
+  "P4": {
+    "rows": [
+      {
+        "a": 0.01,
+        "edge": -4.605183016421397,
+        "shift": 0.006401231901010718,
+        "linear_prediction": 0.006472725104685864,
+        "ratio_to_linear": 0.9889546979797753
+      },
+      {
+        "a": 0.02,
+        "edge": -4.598921678678596,
+        "shift": 0.01266256964381185,
+        "linear_prediction": 0.012945450209371727,
+        "ratio_to_linear": 0.9781482635995858
+      },
+      {
+        "a": 0.05,
+        "edge": -4.580933073506495,
+        "shift": 0.03065117481591262,
+        "linear_prediction": 0.03236362552342932,
+        "ratio_to_linear": 0.9470871795164917
+      },
+      {
+        "a": 0.1,
+        "edge": -4.5533657591697425,
+        "shift": 0.05821848915266514,
+        "linear_prediction": 0.06472725104685864,
+        "ratio_to_linear": 0.8994432516610115
+      },
+      {
+        "a": 0.2,
+        "edge": -4.505801557188248,
+        "shift": 0.10578269113415928,
+        "linear_prediction": 0.12945450209371728,
+        "ratio_to_linear": 0.8171418484741377
+      },
+      {
+        "a": 0.5,
+        "edge": -4.403851161130098,
+        "shift": 0.20773308719230954,
+        "linear_prediction": 0.3236362552342932,
+        "ratio_to_linear": 0.6418721136231269
+      }
+    ],
+    "quadratic_fit_a_le_0p1": [
+      -0.6103171951486921,
+      0.6428019510167567,
+      4.080946682927565e-05
+    ]
+  },
+  "status": "CONTROLS PASS"
+}

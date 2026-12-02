@@ -26,6 +26,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | [Helike touches her rival at cubic order: results](helike-feeds-her-rival-results-2026-12-02.md) | The registered cubic test: controls pass; the coupling of Helike to two charge-1 directions is present in all three parts; her amplitude splits the rival's doublet at the predicted rate; one Q2 gate fails at x = -3 and stays scored. [Receipts](../../research/charge-parity-20261202/README.md) |
 | [Does she reach her edge sooner? Registration](does-she-reach-her-edge-sooner-prereg-2026-12-02.md) | Pre-registered: with Helike amplitude a, the half-turn still separates her from the rival; predicted edge shift kappa*|a|, kappa > 0, no first-order Helike shift |
 | [She reaches her edge sooner: results](does-she-reach-her-edge-sooner-results-2026-12-02.md) | All gates pass: a Helike amplitude a moves her lower edge toward her by 0.64727|a| at first order (measured to 6e-7), a kink at a = 0; the motion slows at larger a. [Receipts](../../research/charge-parity-20261202/README.md) |
+| [Does the upper edge soften? Registration](the-upper-edge-softens-prereg-2026-12-02.md) | Pre-registered: the upper edge (sector 4, twist charge 4 against a charge-0 state, both even under the half-turn) should become an avoided crossing with gap 2|w|a^2; the lower edge stays sharp |
 
 ## 22 November 2026: the morning notes
 

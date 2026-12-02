@@ -9,10 +9,12 @@ half-turn acts as (-1)^q on them (S3). The half-turn splits the merged tie clust
 to the analytic Helike plane (S4). It writes `halfturn.json` and exits 1 on a failed gate.
 
 The first run of this check came before its registration; this receipt reproduces it and says so in its JSON.
-The cubic-coupling test registered in the note will get its own script and results note.
+`cubic.py` runs the cubic-coupling test registered in that note (controls C0-C2, Q1, Q2) and writes `cubic.json`;
+results are in [Helike touches her rival at cubic order](../../docs/research/helike-feeds-her-rival-results-2026-12-02.md).
 
 ```text
 python research/charge-parity-20261202/halfturn.py
+python research/charge-parity-20261202/cubic.py
 ```
 
 Requires NumPy and SciPy. No GIGI engine, service or model code is changed.

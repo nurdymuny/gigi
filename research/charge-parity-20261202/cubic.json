@@ -1,0 +1,315 @@
+{
+  "registration": "docs/research/the-arrow-has-charge-one-2026-12-02.md",
+  "sources": {
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_spin_sector.py": "9c4ba749f4ff96e045022315e744086d257399b1287383a91f756472f999bf50"
+  },
+  "t": 3.0,
+  "y": 1.5,
+  "points": {
+    "before": {
+      "x": -3.0,
+      "gradient_norm": 89.04564287577996,
+      "C0": {
+        "e3_max_relative_error": 2.0209362641167863e-13,
+        "hessian_constant_k": 2.000000000000001,
+        "k_spread": 1.187938636348917e-14
+      },
+      "C1": {
+        "forbidden_relative": {
+          "HHH": 0.0,
+          "HHV": 0.0,
+          "HVB": 0.0,
+          "HBB": 1.0106867493493507e-17,
+          "VVV": 0.0,
+          "VBB": 0.0
+        },
+        "allowed_relative": {
+          "HVV": 0.1753308746928068,
+          "HHB": 0.06473704447121156,
+          "VVB": 0.39266842109102623,
+          "BBB": 0.6577530931826959
+        }
+      },
+      "C2": {
+        "max_relative_error": 5.632900968958018e-12
+      },
+      "controls": {
+        "C0": true,
+        "C1": true,
+        "C2": true
+      },
+      "Q1": {
+        "a_all_charge_one": {
+          "dim": 4,
+          "kappa": 0.08759805520460623,
+          "verdict": "present"
+        },
+        "b_rival_doublet": {
+          "dim": 2,
+          "kappa": 0.007775561202427033,
+          "verdict": "present"
+        },
+        "c_gauge_orthogonal": {
+          "dim": 2,
+          "kappa": 0.011852668255959712,
+          "verdict": "present"
+        }
+      },
+      "rival_eigenvalue": -5.148931143599112,
+      "Q2": {
+        "predicted_slope": 0.36237785883185436,
+        "doublet_of_H": [
+          -5.245314429202342,
+          -5.245314429202341
+        ],
+        "runs": [
+          {
+            "eps": 0.0001,
+            "shifts": [
+              -3.6232785883605345e-05,
+              3.624278588443275e-05
+            ],
+            "measured_slope": 0.36237785884019047,
+            "slope_relative_error": 2.3003915325483492e-11,
+            "sum_over_split": 0.00013797753620225643
+          },
+          {
+            "eps": 1e-05,
+            "shifts": [
+              -3.6237285874207714e-06,
+              3.623828588317224e-06
+            ],
+            "measured_slope": 0.3623778587868997,
+            "slope_relative_error": 1.2405462976594276e-10,
+            "sum_over_split": 1.3797876170914655e-05
+          },
+          {
+            "eps": 1e-06,
+            "shifts": [
+              -3.623773592309476e-07,
+              3.62378361096205e-07
+            ],
+            "measured_slope": 0.3623778601635763,
+            "slope_relative_error": 3.67495398098125e-09,
+            "sum_over_split": 1.382348878832584e-06
+          },
+          {
+            "eps": 1e-07,
+            "shifts": [
+              -3.6237780776104955e-08,
+              3.623779143424599e-08
+            ],
+            "measured_slope": 0.36237786105175473,
+            "slope_relative_error": 6.125927179407939e-09,
+            "sum_over_split": 1.4705839100473233e-07
+          }
+        ],
+        "gate_eps_1e-6": false
+      }
+    },
+    "after": {
+      "x": -5.0,
+      "gradient_norm": 154.82607001486903,
+      "C0": {
+        "e3_max_relative_error": 4.795335143133529e-13,
+        "hessian_constant_k": 2.0000000000000036,
+        "k_spread": 5.195843755245723e-14
+      },
+      "C1": {
+        "forbidden_relative": {
+          "HHH": 0.0,
+          "HHV": 0.0,
+          "HVB": 0.0,
+          "HBB": 1.7330944507908514e-17,
+          "VVV": 0.0,
+          "VBB": 0.0
+        },
+        "allowed_relative": {
+          "HVV": 0.1074723618481343,
+          "HHB": 0.11599846334776262,
+          "VVB": 0.3844422722760217,
+          "BBB": 0.6939701446611172
+        }
+      },
+      "C2": {
+        "max_relative_error": 8.782423047907368e-12
+      },
+      "controls": {
+        "C0": true,
+        "C1": true,
+        "C2": true
+      },
+      "Q1": {
+        "a_all_charge_one": {
+          "dim": 4,
+          "kappa": 0.04628061897600437,
+          "verdict": "present"
+        },
+        "b_rival_doublet": {
+          "dim": 2,
+          "kappa": 0.029044620853806574,
+          "verdict": "present"
+        },
+        "c_gauge_orthogonal": {
+          "dim": 2,
+          "kappa": 0.031571843091704924,
+          "verdict": "present"
+        }
+      },
+      "rival_eigenvalue": -6.423416173075225,
+      "Q2": {
+        "predicted_slope": 1.6745426724331458,
+        "doublet_of_H": [
+          -7.360408374725186,
+          -7.360408374725182
+        ],
+        "runs": [
+          {
+            "eps": 0.0001,
+            "shifts": [
+              -0.00016744926723877285,
+              0.00016745926724315296
+            ],
+            "measured_slope": 1.674542672409629,
+            "slope_relative_error": 1.4043681594234766e-11,
+            "sum_over_split": 2.9858911764032886e-05
+          },
+          {
+            "eps": 1e-05,
+            "shifts": [
+              -1.6745376719917715e-05,
+              1.6745476726143238e-05
+            ],
+            "measured_slope": 1.6745426723030474,
+            "slope_relative_error": 7.769188486979214e-11,
+            "sum_over_split": 2.986075755998308e-06
+          },
+          {
+            "eps": 1e-06,
+            "shifts": [
+              -1.6745421689279283e-06,
+              1.674543173457721e-06
+            ],
+            "measured_slope": 1.6745426711928246,
+            "slope_relative_error": 7.406924884718338e-10,
+            "sum_over_split": 2.9994153328003473e-07
+          },
+          {
+            "eps": 1e-07,
+            "shifts": [
+              -1.674542602358997e-07,
+              1.67454273558576e-07
+            ],
+            "measured_slope": 1.6745426689723786,
+            "slope_relative_error": 2.0666939608762116e-09,
+            "sum_over_split": 3.978004425434451e-08
+          }
+        ],
+        "gate_eps_1e-6": true
+      }
+    },
+    "tie": {
+      "x": -4.611584248322406,
+      "gradient_norm": 140.92222933637535,
+      "C0": {
+        "e3_max_relative_error": 8.060421124449147e-14,
+        "hessian_constant_k": 2.0000000000000004,
+        "k_spread": 5.953015858040088e-13
+      },
+      "C1": {
+        "forbidden_relative": {
+          "HHH": 0.0,
+          "HHV": 0.0,
+          "HVB": 0.0,
+          "HBB": 6.025754638970339e-18,
+          "VVV": 0.0,
+          "VBB": 0.0
+        },
+        "allowed_relative": {
+          "HVV": 0.11640758317180985,
+          "HHB": 0.10361424146135773,
+          "VVB": 0.3873488955596239,
+          "BBB": 0.6906682198897495
+        }
+      },
+      "C2": {
+        "max_relative_error": 2.5021876523029368e-12
+      },
+      "controls": {
+        "C0": true,
+        "C1": true,
+        "C2": true
+      },
+      "Q1": {
+        "a_all_charge_one": {
+          "dim": 4,
+          "kappa": 0.05324251071898681,
+          "verdict": "present"
+        },
+        "b_rival_doublet": {
+          "dim": 2,
+          "kappa": 0.02597129630996885,
+          "verdict": "present"
+        },
+        "c_gauge_orthogonal": {
+          "dim": 2,
+          "kappa": 0.029633833070911508,
+          "verdict": "present"
+        }
+      },
+      "rival_eigenvalue": -6.274951458887129,
+      "Q2": {
+        "predicted_slope": 1.435534611194366,
+        "doublet_of_H": [
+          -7.023036674479072,
+          -7.023036674479072
+        ],
+        "runs": [
+          {
+            "eps": 0.0001,
+            "shifts": [
+              -0.00014354846111785946,
+              0.0001435584611213514
+            ],
+            "measured_slope": 1.4355346111960543,
+            "slope_relative_error": 1.1760114441548887e-12,
+            "sum_over_split": 3.483024168817218e-05
+          },
+          {
+            "eps": 1e-05,
+            "shifts": [
+              -1.4355296110046822e-05,
+              1.435539611360781e-05
+            ],
+            "measured_slope": 1.4355346111827314,
+            "slope_relative_error": 8.104780698517408e-12,
+            "sum_over_split": 3.4831469826186683e-06
+          },
+          {
+            "eps": 1e-06,
+            "shifts": [
+              -1.435534110250103e-06,
+              1.4355351121153603e-06
+            ],
+            "measured_slope": 1.4355346111827316,
+            "slope_relative_error": 8.104626021226319e-12,
+            "sum_over_split": 3.489519687011615e-07
+          },
+          {
+            "eps": 1e-07,
+            "shifts": [
+              -1.4355345445693501e-07,
+              1.4355346866778973e-07
+            ],
+            "measured_slope": 1.4355346156236237,
+            "slope_relative_error": 3.0854411957725094e-09,
+            "sum_over_split": 4.949673299598051e-08
+          }
+        ],
+        "gate_eps_1e-6": true
+      }
+    }
+  },
+  "status": "CONTROLS PASS"
+}

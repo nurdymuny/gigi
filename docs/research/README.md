@@ -23,6 +23,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | --- | --- |
 | [The shape comes back before the arrow does](the-shape-comes-back-2026-12-02.md) | Local harmonic readings and a global double cover; Helike, breathing and tilt; 74 resolved projected returns and an unresolved 3D test. [Dated receipts and figures](../../research/harmonic-shape-returns-20261202/PACKET.md). |
 | [The arrow has charge one](the-arrow-has-charge-one-2026-12-02.md) | Follow-up: the line/arrow cover is charge parity; the compensated half-turn splits the By Enough tie that TRACK_MODE refused; Jeffery-orbit prediction for the camera; cubic coupling registered. [Receipts](../../research/charge-parity-20261202/README.md) |
+| [Helike touches her rival at cubic order: results](helike-feeds-her-rival-results-2026-12-02.md) | The registered cubic test: controls pass; the coupling of Helike to two charge-1 directions is present in all three parts; her amplitude splits the rival's doublet at the predicted rate; one Q2 gate fails at x = -3 and stays scored. [Receipts](../../research/charge-parity-20261202/README.md) |
 
 ## 22 November 2026: the morning notes
 

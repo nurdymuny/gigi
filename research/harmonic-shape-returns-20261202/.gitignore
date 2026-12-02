@@ -1,0 +1,6 @@
+*.avi
+__pycache__/
+!/shape-loop.png
+!/motion-and-curvature.png
+!/stereo/stereo-turn.png
+!/stereo/stereo-clock.png

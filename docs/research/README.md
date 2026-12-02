@@ -17,6 +17,12 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 2 December 2026: sameness, motion, and the observer
+
+| note | what it is |
+| --- | --- |
+| [The shape comes back before the arrow does](the-shape-comes-back-2026-12-02.md) | Local harmonic readings and a global double cover; Helike, breathing and tilt; 74 resolved projected returns and an unresolved 3D test. [Dated receipts and figures](../../research/harmonic-shape-returns-20261202/PACKET.md). |
+
 ## 22 November 2026: the morning notes
 
 | note | what it is |

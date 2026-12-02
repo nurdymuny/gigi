@@ -1,0 +1,18 @@
+{
+  "status": "passed replay; 3D answer unresolved",
+  "previous_2D_windows": 74,
+  "accepted_3D_windows": 0,
+  "actual_shift_control_best": 1,
+  "sha256": {
+    "SPEC.md": "6c06a80f636cf43ee3a4e9688625ca60ef3b4e56c651b04b61c4cc8974bcd21d",
+    "README.md": "8666eff65daf9d5ed8af92a7f0b1a4bab42fe56e9a58e9039e5703ea9a2b985e",
+    "paired.py": "52f594e780bb22ecfe2ea11dbc47171043e68a2acad02f7b656be1aa9202f611",
+    "test_stereo.py": "748052e09ff8180c3e5717c77736be48e07499bafe6a5a221b8eb75d6ffffa67",
+    "figures_stereo.py": "8390dc4429ebad51812a136592100f1c4ac8ed8d9bea1b5a873ba871be5217eb",
+    "verify_stereo.py": "71358976bbfd356b0a5bc3b87d091dbee8c9c6c8389f6b0a47162f354ebbdef0",
+    "stereo-results.json": "b4364aff9140aa695dacbd250a5b389960f9d96c10ee3dcc02715699706da9a0",
+    "pair-1-observations.npz": "e6db3927740732f774f54f88cea45c804c1cc9fb53b61a52b00b301940c3bdb0",
+    "stereo-turn.png": "d4c5f8296190baefc583ebb6a3c54efcae98da11e2fa78e39017e5dabfc3a7ec",
+    "stereo-clock.png": "c946335bd82ac2b77f5497c5ae9247ae916f48cb6ea47f9120a5e736e1e575d8"
+  }
+}

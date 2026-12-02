@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "candidate_statuses": {
+    "passed": 74,
+    "endpoint mismatch": 1
+  },
+  "axis_vectors_replayed": 60,
+  "max_direct_eigensolve_sine_error": 1.7486012637846216e-15,
+  "sources": {
+    "1": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "345",
+      "sha256": "073e1e797c85f42da133a0c461131966ea6a99e87e2637b617dea569046bc190",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_1.avi"
+    },
+    "2": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "362",
+      "sha256": "4ea4bf209e74b8011b52a28f0ba021912cfdd71c99a50879e549bb0962078025",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_2.avi"
+    },
+    "3": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "309",
+      "sha256": "81eccf41329354f72a34e4c3e8f9fd68bca1a377fab92f4e522724de87e5db26",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_3.avi"
+    },
+    "4": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "595",
+      "sha256": "f79f2ff0c45770259d0c18deff568d0563aebc88d9c215f6f7304df43baae317",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_4.avi"
+    },
+    "5": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "813",
+      "sha256": "5e37d4a7b9f960b45fcc34b6f4570da95238079711751479fd2d6ecec610eca5",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_5.avi"
+    }
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.4.0",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8",
+    "ffmpeg": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "sha256": {
+    "SPEC.md": "533e8d78c87bac108448dffcb9f740dfb5aff9b6938aa02ea22ae29220d4ad96",
+    "MODEL_BRIDGE.md": "5fcd945a32b476e157df24fbea4536ee980aff7ebe9efcee82b7785e88d930ba",
+    "README.md": "ec516e828db48671baf14d0d4f9085161d021564b57705a63aaaadf981326137",
+    "audit.py": "2a089560c7a73fc2a1f8c645a574f20b92af84e0fd02fa0e08a1e42db3333cc2",
+    "test_audit.py": "f104a38215335393b082f66cef56e93a7d8a5f9a44a9d3fbe39af94b53e0c0bd",
+    "figures.py": "c8140ff676ca7c746a054f49ffe3d36ba40dc0bf0cc1bcc207ac7dc96f0fb6bd",
+    "verify_receipt.py": "fefca867b00fbfc81eaa117b865bdd1c59980e3709b51d69362402076b1b7931",
+    "results.json": "8eaddc52c72b69d0c9d8ab2cec695de91a4f76f6f1ee07ac3c5a6f377ddee498",
+    "shape-loop.png": "c631f0a676d06a0e651dada8f262065d309f92b290d48a844193b99f34344fb9",
+    "motion-and-curvature.png": "1c349708c401aec47b559f43391a3a6f0d814389c88425714a63d1ce61ffe23f",
+    "two-returns.gif": "37077357bd59d3ef3a58a477528a341fd81b6ee6aea13b7c64073ab375bd8577",
+    "measured-1.csv": "144e46507579957f06730159496a8e626840d63772e9d2dcc75def75b1bbdff4",
+    "measured-2.csv": "9691733e663c357b0e34260708ea96017987ee5f75f37e39d1bcb46b0b5151c1",
+    "measured-3.csv": "361847623d1be28153e27a4db728073453ce6d94bb6ec4f167e7d84019ac50a9",
+    "measured-4.csv": "34118ce9d4a4ead82be80efbd3170bfe083cd6f4f6a2c853fb0205ac199f5e9e",
+    "measured-5.csv": "df172442a8a5cff07cefb120a77fc2d75ff9f9d3496e85d7d407529b5ddf82f8"
+  }
+}

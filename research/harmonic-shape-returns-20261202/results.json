@@ -1,0 +1,3183 @@
+[
+  {
+    "run": 1,
+    "source": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "345",
+      "sha256": "073e1e797c85f42da133a0c461131966ea6a99e87e2637b617dea569046bc190",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_1.avi"
+    },
+    "frames": 345,
+    "valid": 345,
+    "unresolved_axis_frames": 0,
+    "rejected_spans": [],
+    "first_double": {
+      "chord": 0.0006950859908775309,
+      "trace_delta": 0.006471831543191437,
+      "clearance": 0.46166407092520306,
+      "max_step_deg": 23.10947648632247,
+      "status": "passed",
+      "winding": -2,
+      "ray_winding": -2,
+      "reverses": false,
+      "start_frame": 20.96054199190109,
+      "end_frame": 79.73408361619268
+    },
+    "max_axis_excursion_deg": 2126.839227496509,
+    "abs_w_range": [
+      0.4702120028514202,
+      0.538752140679664
+    ],
+    "threshold_max": 0.020582627655969292,
+    "candidates": [
+      {
+        "chord": 0.002746761711932,
+        "trace_delta": 0.009364541909308596,
+        "clearance": 0.467570904563368,
+        "max_step_deg": 22.227726823471237,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 20.96054199190109,
+        "end_frame": 50.656810272206414,
+        "strides": {
+          "2": {
+            "chord": 0.002746761711932,
+            "trace_delta": 0.009364541909308596,
+            "clearance": 0.44465856164415835,
+            "max_step_deg": 43.49108057039933,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.002746761711932,
+            "trace_delta": 0.009364541909308596,
+            "clearance": 0.37226539142493237,
+            "max_step_deg": 79.54126725788059,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.002746761711932,
+          "trace_delta": 0.009364541909308596,
+          "clearance": 0.467570904563368,
+          "max_step_deg": 22.227726823471237,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0034418477028095307,
+        "trace_delta": 0.0028927541954926737,
+        "clearance": 0.46166407092520306,
+        "max_step_deg": 23.10947648632247,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 50.656810272206414,
+        "end_frame": 79.73408361619268,
+        "strides": {
+          "2": {
+            "chord": 0.0034418477028095307,
+            "trace_delta": 0.0028927541954926737,
+            "clearance": 0.44270833039155194,
+            "max_step_deg": 45.700347937310696,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0034418477028095307,
+            "trace_delta": 0.0028927541954926737,
+            "clearance": 0.3564521576092676,
+            "max_step_deg": 84.87399727230732,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0034418477028095307,
+          "trace_delta": 0.0028927541954926737,
+          "clearance": 0.46166407092520306,
+          "max_step_deg": 23.10947648632247,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.001776908610336414,
+        "trace_delta": 0.001394945765974754,
+        "clearance": 0.46424355537202505,
+        "max_step_deg": 23.42863476591524,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 79.73408361619268,
+        "end_frame": 109.04371645881511,
+        "strides": {
+          "2": {
+            "chord": 0.001776908610336414,
+            "trace_delta": 0.001394945765974754,
+            "clearance": 0.4359805592872819,
+            "max_step_deg": 46.04884344616397,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.001776908610336414,
+            "trace_delta": 0.001394945765974754,
+            "clearance": 0.35278405623660875,
+            "max_step_deg": 84.31011412195414,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.001776908610336414,
+          "trace_delta": 0.001394945765974754,
+          "clearance": 0.46424355537202505,
+          "max_step_deg": 23.42863476591524,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.020078300008625427,
+        "trace_delta": 0.004017160488863492,
+        "clearance": 0.4569404707734133,
+        "max_step_deg": 21.939198462024017,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 109.04371645881511,
+        "end_frame": 138.79542127670527,
+        "strides": {
+          "2": {
+            "chord": 0.020078300008625427,
+            "trace_delta": 0.004017160488863492,
+            "clearance": 0.43170393591792006,
+            "max_step_deg": 43.75467277549344,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.020078300008625427,
+            "trace_delta": 0.004017160488863492,
+            "clearance": 0.3509652130484944,
+            "max_step_deg": 84.12754426963461,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.020078300008625427,
+          "trace_delta": 0.004017160488863492,
+          "clearance": 0.4569404707734133,
+          "max_step_deg": 21.939198462024017,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.014244109235139746,
+        "trace_delta": 0.006637397683417991,
+        "clearance": 0.4658954100269247,
+        "max_step_deg": 22.511560995204942,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 138.79542127670527,
+        "end_frame": 168.61519028297965,
+        "strides": {
+          "2": {
+            "chord": 0.014244109235139746,
+            "trace_delta": 0.006637397683417991,
+            "clearance": 0.4437583638937122,
+            "max_step_deg": 43.58243530019944,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.014244109235139746,
+            "trace_delta": 0.006637397683417991,
+            "clearance": 0.36317695486390483,
+            "max_step_deg": 81.25142083331058,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.014244109235139746,
+          "trace_delta": 0.006637397683417991,
+          "clearance": 0.4658954100269247,
+          "max_step_deg": 22.511560995204942,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.009814316007544677,
+        "trace_delta": 0.00012925454280979945,
+        "clearance": 0.4675906753067217,
+        "max_step_deg": 22.933475783176068,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 168.61519028297965,
+        "end_frame": 197.83021034031452,
+        "strides": {
+          "2": {
+            "chord": 0.009814316007544677,
+            "trace_delta": 0.00012925454280979945,
+            "clearance": 0.4441170050472088,
+            "max_step_deg": 44.14770031874926,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.009814316007544677,
+            "trace_delta": 0.00012925454280979945,
+            "clearance": 0.3617266556826408,
+            "max_step_deg": 82.70873104841948,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.009814316007544677,
+          "trace_delta": 0.00012925454280979945,
+          "clearance": 0.4675906753067217,
+          "max_step_deg": 22.933475783176068,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.013978030566756172,
+        "trace_delta": 0.008571253619420304,
+        "clearance": 0.4804949300035467,
+        "max_step_deg": 22.68524532071711,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 197.83021034031452,
+        "end_frame": 226.65057887313935,
+        "strides": {
+          "2": {
+            "chord": 0.013978030566756172,
+            "trace_delta": 0.008571253619420304,
+            "clearance": 0.45317312767166595,
+            "max_step_deg": 44.39476047334809,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.013978030566756172,
+            "trace_delta": 0.008571253619420304,
+            "clearance": 0.3737013812391802,
+            "max_step_deg": 81.60979259140473,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.013978030566756172,
+          "trace_delta": 0.008571253619420304,
+          "clearance": 0.48049493000354665,
+          "max_step_deg": 22.68524532071711,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.014377928188647027,
+        "trace_delta": 0.0021697227006767595,
+        "clearance": 0.47676946418797234,
+        "max_step_deg": 22.401720490196215,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 226.65057887313935,
+        "end_frame": 256.28614399144544,
+        "strides": {
+          "2": {
+            "chord": 0.014377928188647027,
+            "trace_delta": 0.0021697227006767595,
+            "clearance": 0.4535958958046924,
+            "max_step_deg": 44.04836042107256,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.014377928188647027,
+            "trace_delta": 0.0021697227006767595,
+            "clearance": 0.3726463612292289,
+            "max_step_deg": 82.1753712592945,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.014377928188647027,
+          "trace_delta": 0.0021697227006767595,
+          "clearance": 0.47676946418797234,
+          "max_step_deg": 22.401720490196215,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.012853253513016805,
+        "trace_delta": 0.008633187912884609,
+        "clearance": 0.46786702394808094,
+        "max_step_deg": 22.826298177291257,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 256.28614399144544,
+        "end_frame": 286.15704039888215,
+        "strides": {
+          "2": {
+            "chord": 0.012853253513016805,
+            "trace_delta": 0.008633187912884609,
+            "clearance": 0.4410780942507159,
+            "max_step_deg": 45.56748987862739,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.012853253513016805,
+            "trace_delta": 0.008633187912884609,
+            "clearance": 0.3522583128606079,
+            "max_step_deg": 84.88901118535816,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.012853253513016805,
+          "trace_delta": 0.008633187912884609,
+          "clearance": 0.46786702394808094,
+          "max_step_deg": 22.826298177291257,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.00956374836711682,
+        "trace_delta": 0.005556490525248765,
+        "clearance": 0.49033623911235263,
+        "max_step_deg": 22.15983675566082,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 286.15704039888215,
+        "end_frame": 315.85516475626133,
+        "strides": {
+          "2": {
+            "chord": 0.00956374836711682,
+            "trace_delta": 0.005556490525248765,
+            "clearance": 0.4645088785776532,
+            "max_step_deg": 44.11506094191724,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.00956374836711682,
+            "trace_delta": 0.005556490525248765,
+            "clearance": 0.3787327506527179,
+            "max_step_deg": 81.94755488309082,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.00956374836711682,
+          "trace_delta": 0.005556490525248765,
+          "clearance": 0.49033623911235263,
+          "max_step_deg": 22.15983675566082,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "source": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "362",
+      "sha256": "4ea4bf209e74b8011b52a28f0ba021912cfdd71c99a50879e549bb0962078025",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_2.avi"
+    },
+    "frames": 362,
+    "valid": 362,
+    "unresolved_axis_frames": 0,
+    "rejected_spans": [],
+    "first_double": null,
+    "max_axis_excursion_deg": 2224.7836614997145,
+    "abs_w_range": [
+      0.4159251075108481,
+      0.5100625156094982
+    ],
+    "threshold_max": 0.014516445929792414,
+    "candidates": [
+      {
+        "chord": 0.011188685096233275,
+        "trace_delta": 0.006318628673968257,
+        "clearance": 0.40862402322613056,
+        "max_step_deg": 22.455508575274376,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 13.27224833267727,
+        "end_frame": 42.038538829492275,
+        "strides": {
+          "2": {
+            "chord": 0.011188685096233275,
+            "trace_delta": 0.006318628673968257,
+            "clearance": 0.38828785068907845,
+            "max_step_deg": 44.37822007478342,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.011188685096233275,
+            "trace_delta": 0.006318628673968257,
+            "clearance": 0.3054637883132495,
+            "max_step_deg": 85.8235944584957,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.011188685096233275,
+          "trace_delta": 0.006318628673968257,
+          "clearance": 0.40862402322613056,
+          "max_step_deg": 22.455508575274376,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.008549791957954134,
+        "trace_delta": 0.004149024980454957,
+        "clearance": 0.4147739598891296,
+        "max_step_deg": 22.27292883876922,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 42.038538829492275,
+        "end_frame": 71.70745495750504,
+        "strides": {
+          "2": {
+            "chord": 0.008549791957954134,
+            "trace_delta": 0.004149024980454957,
+            "clearance": 0.39159419242339805,
+            "max_step_deg": 44.30787041396581,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.008549791957954134,
+            "trace_delta": 0.004149024980454957,
+            "clearance": 0.31590651872565145,
+            "max_step_deg": 85.4190291967827,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.008549791957954134,
+          "trace_delta": 0.004149024980454957,
+          "clearance": 0.4147739598891296,
+          "max_step_deg": 22.27292883876922,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.013415010292958662,
+        "trace_delta": 0.008913180176912706,
+        "clearance": 0.406036534137175,
+        "max_step_deg": 22.507324703238197,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 71.70745495750504,
+        "end_frame": 101.22634339708958,
+        "strides": {
+          "2": {
+            "chord": 0.013415010292958662,
+            "trace_delta": 0.008913180176912706,
+            "clearance": 0.3865122505644742,
+            "max_step_deg": 44.47446597620943,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.013415010292958662,
+            "trace_delta": 0.008913180176912706,
+            "clearance": 0.3149463619560045,
+            "max_step_deg": 83.2701675817128,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.013415010292958662,
+          "trace_delta": 0.008913180176912706,
+          "clearance": 0.406036534137175,
+          "max_step_deg": 22.507324703238197,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.026297542487699666,
+        "trace_delta": 0.0005568054165698868,
+        "clearance": 0.4266790079691416,
+        "max_step_deg": 22.580160227743168,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 101.22634339708958,
+        "end_frame": 130.61635123798652,
+        "strides": {
+          "2": {
+            "chord": 0.026297542487699666,
+            "trace_delta": 0.0005568054165698868,
+            "clearance": 0.40569055317169106,
+            "max_step_deg": 44.23814808973493,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.026297542487699666,
+            "trace_delta": 0.0005568054165698868,
+            "clearance": 0.32985760467064307,
+            "max_step_deg": 84.01615706158208,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.026297542487699666,
+          "trace_delta": 0.0005568054165698868,
+          "clearance": 0.4266790079691416,
+          "max_step_deg": 22.58016022774317,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.012407992214938823,
+        "trace_delta": 0.0062425085732203634,
+        "clearance": 0.41582557520649593,
+        "max_step_deg": 22.53953934827078,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 130.61635123798652,
+        "end_frame": 159.27194799145633,
+        "strides": {
+          "2": {
+            "chord": 0.012407992214938823,
+            "trace_delta": 0.0062425085732203634,
+            "clearance": 0.3939384330759898,
+            "max_step_deg": 44.96887383046,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.012407992214938823,
+            "trace_delta": 0.0062425085732203634,
+            "clearance": 0.3119959503634515,
+            "max_step_deg": 86.56951558257678,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.012407992214938823,
+          "trace_delta": 0.0062425085732203634,
+          "clearance": 0.41582557520649593,
+          "max_step_deg": 22.53953934827078,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0012479945862956532,
+        "trace_delta": 0.0014047775501440536,
+        "clearance": 0.4253694494355416,
+        "max_step_deg": 22.013680234990694,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 159.27194799145633,
+        "end_frame": 189.1861409231547,
+        "strides": {
+          "2": {
+            "chord": 0.0012479945862956532,
+            "trace_delta": 0.0014047775501440536,
+            "clearance": 0.4083856299254072,
+            "max_step_deg": 43.05107770895243,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0012479945862956532,
+            "trace_delta": 0.0014047775501440536,
+            "clearance": 0.33804620249485334,
+            "max_step_deg": 80.66666021035432,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0012479945862956532,
+          "trace_delta": 0.0014047775501440536,
+          "clearance": 0.4253694494355415,
+          "max_step_deg": 22.013680234990698,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.006366576662614143,
+        "trace_delta": 0.012771932633409235,
+        "clearance": 0.42059675034536603,
+        "max_step_deg": 22.235193877813717,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 189.1861409231547,
+        "end_frame": 218.45756245679115,
+        "strides": {
+          "2": {
+            "chord": 0.006366576662614143,
+            "trace_delta": 0.012771932633409235,
+            "clearance": 0.39707175576249093,
+            "max_step_deg": 44.354826081289104,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.006366576662614143,
+            "trace_delta": 0.012771932633409235,
+            "clearance": 0.320019517342488,
+            "max_step_deg": 85.07738532143895,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.006366576662614143,
+          "trace_delta": 0.012771932633409235,
+          "clearance": 0.42059675034536603,
+          "max_step_deg": 22.235193877813717,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.012773283354218734,
+        "trace_delta": 0.007498611352617689,
+        "clearance": 0.42714187946091026,
+        "max_step_deg": 23.86034610573511,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 218.45756245679115,
+        "end_frame": 247.62044847715367,
+        "strides": {
+          "2": {
+            "chord": 0.012773283354218734,
+            "trace_delta": 0.007498611352617689,
+            "clearance": 0.4029390009876737,
+            "max_step_deg": 46.05077572650764,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.012773283354218734,
+            "trace_delta": 0.007498611352617689,
+            "clearance": 0.3207113463551272,
+            "max_step_deg": 85.79185461671823,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.012773283354218734,
+          "trace_delta": 0.007498611352617689,
+          "clearance": 0.42714187946091026,
+          "max_step_deg": 23.860346105735108,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.009004584873036015,
+        "trace_delta": 0.008169914925924214,
+        "clearance": 0.4213118017286284,
+        "max_step_deg": 23.08233572961856,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 247.62044847715367,
+        "end_frame": 276.20320577424104,
+        "strides": {
+          "2": {
+            "chord": 0.009004584873036015,
+            "trace_delta": 0.008169914925924214,
+            "clearance": 0.39852917873117905,
+            "max_step_deg": 45.41106003477428,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.009004584873036015,
+            "trace_delta": 0.008169914925924214,
+            "clearance": 0.31545941862153326,
+            "max_step_deg": 87.50708117221158,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.009004584873036015,
+          "trace_delta": 0.008169914925924214,
+          "clearance": 0.4213118017286284,
+          "max_step_deg": 23.08233572961856,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.003570072847229433,
+        "trace_delta": 0.00030295597903323094,
+        "clearance": 0.4463027672221616,
+        "max_step_deg": 22.218979541621582,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 276.20320577424104,
+        "end_frame": 306.13293977641473,
+        "strides": {
+          "2": {
+            "chord": 0.003570072847229433,
+            "trace_delta": 0.00030295597903323094,
+            "clearance": 0.42286492105420126,
+            "max_step_deg": 43.25356395666718,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.003570072847229433,
+            "trace_delta": 0.00030295597903323094,
+            "clearance": 0.34608638305168915,
+            "max_step_deg": 82.25951543815144,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.003570072847229433,
+          "trace_delta": 0.00030295597903323094,
+          "clearance": 0.4463027672221616,
+          "max_step_deg": 22.218979541621582,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.008756436980982829,
+        "trace_delta": 0.012578215476427056,
+        "clearance": 0.42358795942029126,
+        "max_step_deg": 23.36922027440706,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 306.13293977641473,
+        "end_frame": 335.68986980370323,
+        "strides": {
+          "2": {
+            "chord": 0.008756436980982829,
+            "trace_delta": 0.012578215476427056,
+            "clearance": 0.39899536160640725,
+            "max_step_deg": 46.62612112523288,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.008756436980982829,
+            "trace_delta": 0.012578215476427056,
+            "clearance": 0.3156733938621513,
+            "max_step_deg": 88.05722858741026,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.008756436980982829,
+          "trace_delta": 0.012578215476427056,
+          "clearance": 0.42358795942029126,
+          "max_step_deg": 23.36922027440706,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "source": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "309",
+      "sha256": "81eccf41329354f72a34e4c3e8f9fd68bca1a377fab92f4e522724de87e5db26",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_3.avi"
+    },
+    "frames": 309,
+    "valid": 309,
+    "unresolved_axis_frames": 0,
+    "rejected_spans": [],
+    "first_double": null,
+    "max_axis_excursion_deg": 1849.9898720382917,
+    "abs_w_range": [
+      0.2958189319739514,
+      0.4782160566603121
+    ],
+    "threshold_max": 0.024898602214006447,
+    "candidates": [
+      {
+        "chord": 0.020659345821198216,
+        "trace_delta": 0.010084641870022948,
+        "clearance": 0.33869804169178386,
+        "max_step_deg": 22.924171572465067,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 7.045212703240672,
+        "end_frame": 36.59353897766451,
+        "strides": {
+          "2": {
+            "chord": 0.020659345821198216,
+            "trace_delta": 0.010084641870022948,
+            "clearance": 0.32366407150442084,
+            "max_step_deg": 44.388023166725816,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.020659345821198216,
+            "trace_delta": 0.010084641870022948,
+            "clearance": 0.26224748058238456,
+            "max_step_deg": 85.40631903870108,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.020659345821198216,
+          "trace_delta": 0.010084641870022948,
+          "clearance": 0.33869804169178386,
+          "max_step_deg": 22.92417157246507,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.016227261626117873,
+        "trace_delta": 0.004040464321161305,
+        "clearance": 0.31071218832959363,
+        "max_step_deg": 22.701179338143923,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 36.59353897766451,
+        "end_frame": 65.82020544143846,
+        "strides": {
+          "2": {
+            "chord": 0.016227261626117873,
+            "trace_delta": 0.004040464321161305,
+            "clearance": 0.2988571501641121,
+            "max_step_deg": 44.473632749783086,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.016227261626117873,
+            "trace_delta": 0.004040464321161305,
+            "clearance": 0.24112497503001343,
+            "max_step_deg": 86.54485398441253,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.016227261626117873,
+          "trace_delta": 0.004040464321161305,
+          "clearance": 0.31071218832959363,
+          "max_step_deg": 22.701179338143923,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01645212479417646,
+        "trace_delta": 0.011404632049245004,
+        "clearance": 0.3356132321507011,
+        "max_step_deg": 25.6590941059819,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 65.82020544143846,
+        "end_frame": 95.30294804557272,
+        "strides": {
+          "2": {
+            "chord": 0.01645212479417646,
+            "trace_delta": 0.011404632049245004,
+            "clearance": 0.3173073589634116,
+            "max_step_deg": 45.90643302033175,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01645212479417646,
+            "trace_delta": 0.011404632049245004,
+            "clearance": 0.2731047830323016,
+            "max_step_deg": 80.95186196668966,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01645212479417646,
+          "trace_delta": 0.011404632049245004,
+          "clearance": 0.3356132321507011,
+          "max_step_deg": 25.6590941059819,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.030429159040442078,
+        "trace_delta": 0.0025497176189912935,
+        "clearance": 0.3037922058483629,
+        "max_step_deg": 23.79690338856075,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 95.30294804557272,
+        "end_frame": 124.07262995054863,
+        "strides": {
+          "2": {
+            "chord": 0.030429159040442078,
+            "trace_delta": 0.0025497176189912935,
+            "clearance": 0.28791277985591607,
+            "max_step_deg": 47.406631035797474,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.030429159040442078,
+            "trace_delta": 0.0025497176189912935,
+            "clearance": 0.23251675550424453,
+            "max_step_deg": 89.10558370353095,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.030429159040442078,
+          "trace_delta": 0.0025497176189912935,
+          "clearance": 0.3037922058483629,
+          "max_step_deg": 23.79690338856075,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.00871132842158795,
+        "trace_delta": 0.012489283331122977,
+        "clearance": 0.32969165518673044,
+        "max_step_deg": 22.50333666714541,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 124.07262995054863,
+        "end_frame": 154.06922827963308,
+        "strides": {
+          "2": {
+            "chord": 0.00871132842158795,
+            "trace_delta": 0.012489283331122977,
+            "clearance": 0.31496460300325846,
+            "max_step_deg": 43.453828122791236,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.00871132842158795,
+            "trace_delta": 0.012489283331122977,
+            "clearance": 0.2639606400801054,
+            "max_step_deg": 82.79030859709265,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.00871132842158795,
+          "trace_delta": 0.012489283331122977,
+          "clearance": 0.32969165518673044,
+          "max_step_deg": 22.503336667145405,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01122924585791496,
+        "trace_delta": 0.015151539076098902,
+        "clearance": 0.3014381944450276,
+        "max_step_deg": 22.926227127863154,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 154.06922827963308,
+        "end_frame": 183.602481800489,
+        "strides": {
+          "2": {
+            "chord": 0.01122924585791496,
+            "trace_delta": 0.015151539076098902,
+            "clearance": 0.28646802930930493,
+            "max_step_deg": 45.08837930792172,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01122924585791496,
+            "trace_delta": 0.015151539076098902,
+            "clearance": 0.2299181369802157,
+            "max_step_deg": 86.57647555541847,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01122924585791496,
+          "trace_delta": 0.015151539076098902,
+          "clearance": 0.3014381944450276,
+          "max_step_deg": 22.926227127863154,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.040155919093642245,
+        "trace_delta": 0.005328312939031382,
+        "status": "endpoint mismatch",
+        "start_frame": 183.602481800489,
+        "end_frame": 213.45547713590864
+      },
+      {
+        "chord": 0.0007167697252113414,
+        "trace_delta": 0.0044821813345649495,
+        "clearance": 0.2677156945774687,
+        "max_step_deg": 23.99708596680501,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 213.45547713590864,
+        "end_frame": 241.7973747828505,
+        "strides": {
+          "2": {
+            "chord": 0.0007167697252113414,
+            "trace_delta": 0.0044821813345649495,
+            "clearance": 0.2531147135268007,
+            "max_step_deg": 47.07639337716486,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0007167697252113414,
+            "trace_delta": 0.0044821813345649495,
+            "clearance": 0.19840928509117312,
+            "max_step_deg": 89.55299773569774,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0007167697252113414,
+          "trace_delta": 0.0044821813345649495,
+          "clearance": 0.26771569457746863,
+          "max_step_deg": 23.99708596680501,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0017656004660474567,
+        "trace_delta": 0.002763768446312414,
+        "clearance": 0.33637058923511176,
+        "max_step_deg": 21.965978069110424,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 241.7973747828505,
+        "end_frame": 272.3526024506438,
+        "strides": {
+          "2": {
+            "chord": 0.0017656004660474567,
+            "trace_delta": 0.002763768446312414,
+            "clearance": 0.3223496528927333,
+            "max_step_deg": 43.36067463764138,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0017656004660474567,
+            "trace_delta": 0.002763768446312414,
+            "clearance": 0.2693438556145691,
+            "max_step_deg": 81.6008783232729,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0017656004660474567,
+          "trace_delta": 0.002763768446312414,
+          "clearance": 0.33637058923511176,
+          "max_step_deg": 21.965978069110424,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.02209803441153907,
+        "trace_delta": 0.02111121009441229,
+        "clearance": 0.26880640388381394,
+        "max_step_deg": 24.03447390103623,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 272.3526024506438,
+        "end_frame": 301.4052700576316,
+        "strides": {
+          "2": {
+            "chord": 0.02209803441153907,
+            "trace_delta": 0.02111121009441229,
+            "clearance": 0.25428127454071026,
+            "max_step_deg": 46.997201626764394,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.02209803441153907,
+            "trace_delta": 0.02111121009441229,
+            "clearance": 0.20576108350326613,
+            "max_step_deg": 88.470160507887,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.02209803441153907,
+          "trace_delta": 0.02111121009441229,
+          "clearance": 0.26880640388381394,
+          "max_step_deg": 24.034473901036225,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "source": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "595",
+      "sha256": "f79f2ff0c45770259d0c18deff568d0563aebc88d9c215f6f7304df43baae317",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_4.avi"
+    },
+    "frames": 595,
+    "valid": 595,
+    "unresolved_axis_frames": 0,
+    "rejected_spans": [],
+    "first_double": null,
+    "max_axis_excursion_deg": 3627.8187840961855,
+    "abs_w_range": [
+      0.08968431753442486,
+      0.35740887899167295
+    ],
+    "threshold_max": 0.036822027026187684,
+    "candidates": [
+      {
+        "chord": 0.017816336151115886,
+        "trace_delta": 0.0133334590241127,
+        "clearance": 0.17372847461019747,
+        "max_step_deg": 21.87938923602595,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 9.073238513380447,
+        "end_frame": 38.57050958168852,
+        "strides": {
+          "2": {
+            "chord": 0.017816336151115886,
+            "trace_delta": 0.0133334590241127,
+            "clearance": 0.16746229979314153,
+            "max_step_deg": 42.7555544475309,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.017816336151115886,
+            "trace_delta": 0.0133334590241127,
+            "clearance": 0.14313448942294382,
+            "max_step_deg": 83.29681413642788,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.017816336151115886,
+          "trace_delta": 0.0133334590241127,
+          "clearance": 0.17372847461019747,
+          "max_step_deg": 21.87938923602595,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.021028664640852457,
+        "trace_delta": 0.008964942115122809,
+        "clearance": 0.1764973864697737,
+        "max_step_deg": 22.23206435482245,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 38.57050958168852,
+        "end_frame": 67.79673763665775,
+        "strides": {
+          "2": {
+            "chord": 0.021028664640852457,
+            "trace_delta": 0.008964942115122809,
+            "clearance": 0.16862819459340372,
+            "max_step_deg": 40.96083191318021,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.021028664640852457,
+            "trace_delta": 0.008964942115122809,
+            "clearance": 0.14336544065915713,
+            "max_step_deg": 80.53815527492239,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.021028664640852457,
+          "trace_delta": 0.008964942115122809,
+          "clearance": 0.1764973864697737,
+          "max_step_deg": 22.232064354822448,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.019739989648576095,
+        "trace_delta": 0.013005205139043218,
+        "clearance": 0.17459770092309645,
+        "max_step_deg": 23.28241496566948,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 67.79673763665775,
+        "end_frame": 96.16541139765022,
+        "strides": {
+          "2": {
+            "chord": 0.019739989648576095,
+            "trace_delta": 0.013005205139043218,
+            "clearance": 0.16821378737857207,
+            "max_step_deg": 45.41828248243276,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.019739989648576095,
+            "trace_delta": 0.013005205139043218,
+            "clearance": 0.14210442860640013,
+            "max_step_deg": 83.45373052628275,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.019739989648576095,
+          "trace_delta": 0.013005205139043218,
+          "clearance": 0.17459770092309645,
+          "max_step_deg": 23.282414965669485,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.007281379856421355,
+        "trace_delta": 0.011314173710683285,
+        "clearance": 0.16759941390925673,
+        "max_step_deg": 22.249621750756866,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 96.16541139765022,
+        "end_frame": 125.38543037853171,
+        "strides": {
+          "2": {
+            "chord": 0.007281379856421355,
+            "trace_delta": 0.011314173710683285,
+            "clearance": 0.1586733570162474,
+            "max_step_deg": 43.3515356729106,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.007281379856421355,
+            "trace_delta": 0.011314173710683285,
+            "clearance": 0.13221465967116885,
+            "max_step_deg": 84.88506815917845,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.007281379856421355,
+          "trace_delta": 0.011314173710683285,
+          "clearance": 0.16759941390925673,
+          "max_step_deg": 22.249621750756866,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01405442808088797,
+        "trace_delta": 0.00902605327456118,
+        "clearance": 0.16227854331660854,
+        "max_step_deg": 23.233733471056166,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 125.38543037853171,
+        "end_frame": 155.23175545283738,
+        "strides": {
+          "2": {
+            "chord": 0.01405442808088797,
+            "trace_delta": 0.00902605327456118,
+            "clearance": 0.15423744891834038,
+            "max_step_deg": 45.47566599745353,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01405442808088797,
+            "trace_delta": 0.00902605327456118,
+            "clearance": 0.13177109508904297,
+            "max_step_deg": 83.93656703230887,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01405442808088797,
+          "trace_delta": 0.00902605327456118,
+          "clearance": 0.16227854331660854,
+          "max_step_deg": 23.233733471056166,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.014062686496584875,
+        "trace_delta": 0.021988685283885298,
+        "clearance": 0.14540341801678439,
+        "max_step_deg": 24.58674635161464,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 155.23175545283738,
+        "end_frame": 184.59372943707078,
+        "strides": {
+          "2": {
+            "chord": 0.014062686496584875,
+            "trace_delta": 0.021988685283885298,
+            "clearance": 0.1372311708130654,
+            "max_step_deg": 47.61139830829353,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.014062686496584875,
+            "trace_delta": 0.021988685283885298,
+            "clearance": 0.11704784614237372,
+            "max_step_deg": 86.8110044729962,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.014062686496584875,
+          "trace_delta": 0.021988685283885298,
+          "clearance": 0.14540341801678439,
+          "max_step_deg": 24.58674635161464,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0163700677284776,
+        "trace_delta": 0.008582446423851649,
+        "clearance": 0.158300883279876,
+        "max_step_deg": 24.370191982746867,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 184.59372943707078,
+        "end_frame": 213.9611288479509,
+        "strides": {
+          "2": {
+            "chord": 0.0163700677284776,
+            "trace_delta": 0.008582446423851649,
+            "clearance": 0.15354871015588858,
+            "max_step_deg": 45.95875695331799,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0163700677284776,
+            "trace_delta": 0.008582446423851649,
+            "clearance": 0.13177239920978673,
+            "max_step_deg": 84.53782450498124,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0163700677284776,
+          "trace_delta": 0.008582446423851649,
+          "clearance": 0.158300883279876,
+          "max_step_deg": 24.370191982746867,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0043032674540084415,
+        "trace_delta": 0.0019483661404106865,
+        "clearance": 0.13616064116654988,
+        "max_step_deg": 23.710840737290475,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 213.9611288479509,
+        "end_frame": 243.8003288514861,
+        "strides": {
+          "2": {
+            "chord": 0.0043032674540084415,
+            "trace_delta": 0.0019483661404106865,
+            "clearance": 0.12925654477520906,
+            "max_step_deg": 46.404142436485174,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0043032674540084415,
+            "trace_delta": 0.0019483661404106865,
+            "clearance": 0.11107069611418664,
+            "max_step_deg": 87.01237347023225,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0043032674540084415,
+          "trace_delta": 0.0019483661404106865,
+          "clearance": 0.13616064116654988,
+          "max_step_deg": 23.710840737290475,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0002706422657635654,
+        "trace_delta": 0.015421206011217894,
+        "clearance": 0.1438635295682276,
+        "max_step_deg": 24.747110236971675,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 243.8003288514861,
+        "end_frame": 273.40175650574105,
+        "strides": {
+          "2": {
+            "chord": 0.0002706422657635654,
+            "trace_delta": 0.015421206011217894,
+            "clearance": 0.13618290839329897,
+            "max_step_deg": 46.51979882262443,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0002706422657635654,
+            "trace_delta": 0.015421206011217894,
+            "clearance": 0.12205539509494977,
+            "max_step_deg": 83.91439066926165,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0002706422657635654,
+          "trace_delta": 0.015421206011217894,
+          "clearance": 0.1438635295682276,
+          "max_step_deg": 24.747110236971675,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.029339030191107895,
+        "trace_delta": 0.0051807810353672315,
+        "clearance": 0.15254030210260777,
+        "max_step_deg": 24.361118664417372,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 273.40175650574105,
+        "end_frame": 302.7483310916668,
+        "strides": {
+          "2": {
+            "chord": 0.029339030191107895,
+            "trace_delta": 0.0051807810353672315,
+            "clearance": 0.14203121446423045,
+            "max_step_deg": 48.551418810271464,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.029339030191107895,
+            "trace_delta": 0.0051807810353672315,
+            "clearance": 0.11529471065701127,
+            "max_step_deg": 89.64368778839386,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.029339030191107895,
+          "trace_delta": 0.0051807810353672315,
+          "clearance": 0.15254030210260777,
+          "max_step_deg": 24.361118664417372,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.012196636363890678,
+        "trace_delta": 0.01726167363672752,
+        "clearance": 0.1585290955151813,
+        "max_step_deg": 22.1745559315073,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 302.7483310916668,
+        "end_frame": 331.45066346384283,
+        "strides": {
+          "2": {
+            "chord": 0.012196636363890678,
+            "trace_delta": 0.01726167363672752,
+            "clearance": 0.1511727853085152,
+            "max_step_deg": 44.02790570972878,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.012196636363890678,
+            "trace_delta": 0.01726167363672752,
+            "clearance": 0.13058887129236776,
+            "max_step_deg": 82.28479397073971,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.012196636363890678,
+          "trace_delta": 0.01726167363672752,
+          "clearance": 0.1585290955151813,
+          "max_step_deg": 22.1745559315073,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.007944517774738313,
+        "trace_delta": 0.004370334220354681,
+        "clearance": 0.14854066435381183,
+        "max_step_deg": 23.648978042414907,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 331.45066346384283,
+        "end_frame": 360.2936147996711,
+        "strides": {
+          "2": {
+            "chord": 0.007944517774738313,
+            "trace_delta": 0.004370334220354681,
+            "clearance": 0.14743445907561534,
+            "max_step_deg": 45.43424666846243,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.007944517774738313,
+            "trace_delta": 0.004370334220354681,
+            "clearance": 0.11670609688323916,
+            "max_step_deg": 89.68318402312481,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.007944517774738313,
+          "trace_delta": 0.004370334220354681,
+          "clearance": 0.14854066435381183,
+          "max_step_deg": 23.648978042414903,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.016997405178222513,
+        "trace_delta": 0.001702608096537628,
+        "clearance": 0.16893444483554865,
+        "max_step_deg": 22.087393181887794,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 360.2936147996711,
+        "end_frame": 390.406231107654,
+        "strides": {
+          "2": {
+            "chord": 0.016997405178222513,
+            "trace_delta": 0.001702608096537628,
+            "clearance": 0.162947579084607,
+            "max_step_deg": 43.19240357380425,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.016997405178222513,
+            "trace_delta": 0.001702608096537628,
+            "clearance": 0.1470923443233237,
+            "max_step_deg": 77.52003452757015,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.016997405178222513,
+          "trace_delta": 0.001702608096537628,
+          "clearance": 0.16893444483554865,
+          "max_step_deg": 22.087393181887794,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.011861556198141943,
+        "trace_delta": 0.011003442412553478,
+        "clearance": 0.14671204900571086,
+        "max_step_deg": 22.3658713270105,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 390.406231107654,
+        "end_frame": 419.56028512689034,
+        "strides": {
+          "2": {
+            "chord": 0.011861556198141943,
+            "trace_delta": 0.011003442412553478,
+            "clearance": 0.14379709003669047,
+            "max_step_deg": 43.54578209782174,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.011861556198141943,
+            "trace_delta": 0.011003442412553478,
+            "clearance": 0.1242965133910823,
+            "max_step_deg": 83.87416506660516,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.011861556198141943,
+          "trace_delta": 0.011003442412553478,
+          "clearance": 0.14671204900571083,
+          "max_step_deg": 22.365871327010503,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0018430085907975569,
+        "trace_delta": 0.004622046737703622,
+        "clearance": 0.15837339443148138,
+        "max_step_deg": 23.136106921230994,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 419.56028512689034,
+        "end_frame": 449.46273234064444,
+        "strides": {
+          "2": {
+            "chord": 0.0018430085907975569,
+            "trace_delta": 0.004622046737703622,
+            "clearance": 0.149818351328723,
+            "max_step_deg": 45.792809931232135,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0018430085907975569,
+            "trace_delta": 0.004622046737703622,
+            "clearance": 0.13308565982317797,
+            "max_step_deg": 79.7959112915779,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0018430085907975569,
+          "trace_delta": 0.004622046737703622,
+          "clearance": 0.15837339443148138,
+          "max_step_deg": 23.136106921230994,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.014807586578435117,
+        "trace_delta": 0.002387675830377766,
+        "clearance": 0.1330191058700541,
+        "max_step_deg": 23.659194801013317,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 449.46273234064444,
+        "end_frame": 478.0131330028927,
+        "strides": {
+          "2": {
+            "chord": 0.014807586578435117,
+            "trace_delta": 0.002387675830377766,
+            "clearance": 0.1276897184966368,
+            "max_step_deg": 47.198701346732555,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.014807586578435117,
+            "trace_delta": 0.002387675830377766,
+            "clearance": 0.1049796874723643,
+            "max_step_deg": 89.89610575692922,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.014807586578435117,
+          "trace_delta": 0.002387675830377766,
+          "clearance": 0.1330191058700541,
+          "max_step_deg": 23.659194801013314,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.02023178029776368,
+        "trace_delta": 0.009018413004772739,
+        "clearance": 0.11247456071829058,
+        "max_step_deg": 24.005113486839516,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 478.0131330028927,
+        "end_frame": 508.9063349880323,
+        "strides": {
+          "2": {
+            "chord": 0.02023178029776368,
+            "trace_delta": 0.009018413004772739,
+            "clearance": 0.10739080886877818,
+            "max_step_deg": 44.315358549097944,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.02023178029776368,
+            "trace_delta": 0.009018413004772739,
+            "clearance": 0.09112139795167719,
+            "max_step_deg": 79.89366960943083,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.02023178029776368,
+          "trace_delta": 0.009018413004772739,
+          "clearance": 0.11247456071829058,
+          "max_step_deg": 24.005113486839516,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.02008590599135185,
+        "trace_delta": 0.021616561625003885,
+        "clearance": 0.09477859345097553,
+        "max_step_deg": 25.08138804656322,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 508.9063349880323,
+        "end_frame": 537.3866770209054,
+        "strides": {
+          "2": {
+            "chord": 0.02008590599135185,
+            "trace_delta": 0.021616561625003885,
+            "clearance": 0.09497889323220848,
+            "max_step_deg": 49.43398533586176,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.02008590599135185,
+            "trace_delta": 0.021616561625003885,
+            "clearance": 0.06990500688196324,
+            "max_step_deg": 92.63540575147688,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.02008590599135185,
+          "trace_delta": 0.021616561625003885,
+          "clearance": 0.09477859345097553,
+          "max_step_deg": 25.08138804656322,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.02680161930006686,
+        "trace_delta": 0.018581964715447066,
+        "clearance": 0.1378785474675491,
+        "max_step_deg": 23.59944967698787,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 537.3866770209054,
+        "end_frame": 567.8905395255956,
+        "strides": {
+          "2": {
+            "chord": 0.02680161930006686,
+            "trace_delta": 0.018581964715447066,
+            "clearance": 0.13326435676122633,
+            "max_step_deg": 42.828302419068166,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.02680161930006686,
+            "trace_delta": 0.018581964715447066,
+            "clearance": 0.11258937266713101,
+            "max_step_deg": 78.63617767434872,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.02680161930006686,
+          "trace_delta": 0.018581964715447066,
+          "clearance": 0.1378785474675491,
+          "max_step_deg": 23.59944967698787,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "source": {
+      "width": 172,
+      "height": 172,
+      "avg_frame_rate": "15/2",
+      "nb_frames": "813",
+      "sha256": "5e37d4a7b9f960b45fcc34b6f4570da95238079711751479fd2d6ecec610eca5",
+      "url": "https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments/resolve/95e8b244330ed81db4b37be5c242706c6f2ea080/ELL_r06/experiments/Rep_0p02/above/outpy_9_5.avi"
+    },
+    "frames": 813,
+    "valid": 808,
+    "unresolved_axis_frames": 0,
+    "rejected_spans": [
+      [
+        52,
+        56
+      ],
+      [
+        65,
+        66
+      ]
+    ],
+    "first_double": null,
+    "max_axis_excursion_deg": 4554.001775477433,
+    "abs_w_range": [
+      0.3367514316987383,
+      0.5088882177310121
+    ],
+    "threshold_max": 0.08187350462437379,
+    "candidates": [
+      {
+        "chord": 0.0026078075371165355,
+        "trace_delta": 0.008834886307552187,
+        "clearance": 0.3570322450371703,
+        "max_step_deg": 23.293803303388174,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 1.0638561992236988,
+        "end_frame": 30.352650255946937,
+        "strides": {
+          "2": {
+            "chord": 0.0026078075371165355,
+            "trace_delta": 0.008834886307552187,
+            "clearance": 0.3398581415143361,
+            "max_step_deg": 44.73448933135389,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0026078075371165355,
+            "trace_delta": 0.008834886307552187,
+            "clearance": 0.2726294786609372,
+            "max_step_deg": 86.77811010415675,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0026078075371165355,
+          "trace_delta": 0.008834886307552187,
+          "clearance": 0.3570322450371703,
+          "max_step_deg": 23.293803303388174,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01927557271871927,
+        "trace_delta": 0.005080736444587947,
+        "clearance": 0.37655951792421294,
+        "max_step_deg": 22.88244777849273,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 89.24754275292742,
+        "end_frame": 117.83722794845815,
+        "strides": {
+          "2": {
+            "chord": 0.01927557271871927,
+            "trace_delta": 0.005080736444587947,
+            "clearance": 0.35880020457146883,
+            "max_step_deg": 43.38942647119717,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01927557271871927,
+            "trace_delta": 0.005080736444587947,
+            "clearance": 0.2858332511703513,
+            "max_step_deg": 86.59850871999527,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01927557271871927,
+          "trace_delta": 0.005080736444587947,
+          "clearance": 0.376559517924213,
+          "max_step_deg": 22.88244777849273,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.03480219888720709,
+        "trace_delta": 0.0010913194984790507,
+        "clearance": 0.3679174710996105,
+        "max_step_deg": 21.60010962336885,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 117.83722794845815,
+        "end_frame": 148.0650345240606,
+        "strides": {
+          "2": {
+            "chord": 0.03480219888720709,
+            "trace_delta": 0.0010913194984790507,
+            "clearance": 0.3491359716449657,
+            "max_step_deg": 42.2483969383048,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.03480219888720709,
+            "trace_delta": 0.0010913194984790507,
+            "clearance": 0.2999204888631979,
+            "max_step_deg": 78.38006445201502,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.03480219888720709,
+          "trace_delta": 0.0010913194984790507,
+          "clearance": 0.3679174710996105,
+          "max_step_deg": 21.60010962336885,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.016898400608598763,
+        "trace_delta": 0.007647788856918209,
+        "clearance": 0.364225921767842,
+        "max_step_deg": 21.929148104889443,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 148.0650345240606,
+        "end_frame": 177.32294613526244,
+        "strides": {
+          "2": {
+            "chord": 0.016898400608598763,
+            "trace_delta": 0.007647788856918209,
+            "clearance": 0.34611238526103294,
+            "max_step_deg": 43.75245292471179,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.016898400608598763,
+            "trace_delta": 0.007647788856918209,
+            "clearance": 0.2785842564721365,
+            "max_step_deg": 85.83274955504717,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.016898400608598763,
+          "trace_delta": 0.007647788856918209,
+          "clearance": 0.364225921767842,
+          "max_step_deg": 21.929148104889443,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.007782168376339382,
+        "trace_delta": 0.00493029226990011,
+        "clearance": 0.3748626777267875,
+        "max_step_deg": 22.64100022688236,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 177.32294613526244,
+        "end_frame": 206.30135027918786,
+        "strides": {
+          "2": {
+            "chord": 0.007782168376339382,
+            "trace_delta": 0.00493029226990011,
+            "clearance": 0.3572438742257668,
+            "max_step_deg": 42.939023751031165,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.007782168376339382,
+            "trace_delta": 0.00493029226990011,
+            "clearance": 0.2855704146284519,
+            "max_step_deg": 84.43991108472602,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.007782168376339382,
+          "trace_delta": 0.00493029226990011,
+          "clearance": 0.37486267772678755,
+          "max_step_deg": 22.64100022688236,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01569096720194274,
+        "trace_delta": 0.019899294402507796,
+        "clearance": 0.3471283404813508,
+        "max_step_deg": 23.08679295994395,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 206.30135027918786,
+        "end_frame": 235.4477237737825,
+        "strides": {
+          "2": {
+            "chord": 0.01569096720194274,
+            "trace_delta": 0.019899294402507796,
+            "clearance": 0.3267500526658008,
+            "max_step_deg": 45.82239686661686,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01569096720194274,
+            "trace_delta": 0.019899294402507796,
+            "clearance": 0.26357493382861064,
+            "max_step_deg": 87.65854338218267,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01569096720194274,
+          "trace_delta": 0.019899294402507796,
+          "clearance": 0.3471283404813508,
+          "max_step_deg": 23.08679295994395,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.00851576843133972,
+        "trace_delta": 0.0016694315890188624,
+        "clearance": 0.35168242964656415,
+        "max_step_deg": 21.616277049616905,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 235.4477237737825,
+        "end_frame": 264.69750516755346,
+        "strides": {
+          "2": {
+            "chord": 0.00851576843133972,
+            "trace_delta": 0.0016694315890188624,
+            "clearance": 0.3355192220704135,
+            "max_step_deg": 43.16202707454644,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.00851576843133972,
+            "trace_delta": 0.0016694315890188624,
+            "clearance": 0.2681784150419787,
+            "max_step_deg": 85.4342933073548,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.00851576843133972,
+          "trace_delta": 0.0016694315890188624,
+          "clearance": 0.35168242964656415,
+          "max_step_deg": 21.616277049616905,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.022415218917853585,
+        "trace_delta": 0.004053599028743536,
+        "clearance": 0.3439145068357059,
+        "max_step_deg": 23.01930293781984,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 264.69750516755346,
+        "end_frame": 294.48792748077466,
+        "strides": {
+          "2": {
+            "chord": 0.022415218917853585,
+            "trace_delta": 0.004053599028743536,
+            "clearance": 0.3266502508755573,
+            "max_step_deg": 43.81417730030489,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.022415218917853585,
+            "trace_delta": 0.004053599028743536,
+            "clearance": 0.2701861228878626,
+            "max_step_deg": 83.1542966525664,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.022415218917853585,
+          "trace_delta": 0.004053599028743536,
+          "clearance": 0.3439145068357059,
+          "max_step_deg": 23.01930293781984,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0319190885933629,
+        "trace_delta": 0.007469807133841391,
+        "clearance": 0.3408056708524196,
+        "max_step_deg": 23.603066578984166,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 294.48792748077466,
+        "end_frame": 323.9260010771986,
+        "strides": {
+          "2": {
+            "chord": 0.0319190885933629,
+            "trace_delta": 0.007469807133841391,
+            "clearance": 0.31931459098347725,
+            "max_step_deg": 46.7908504756858,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0319190885933629,
+            "trace_delta": 0.007469807133841391,
+            "clearance": 0.2618136326082253,
+            "max_step_deg": 87.18033750675157,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0319190885933629,
+          "trace_delta": 0.007469807133841391,
+          "clearance": 0.3408056708524196,
+          "max_step_deg": 23.603066578984166,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.022959351627520552,
+        "trace_delta": 0.010936560886088782,
+        "clearance": 0.34593703826914984,
+        "max_step_deg": 22.94828808361085,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 323.9260010771986,
+        "end_frame": 352.8426970031848,
+        "strides": {
+          "2": {
+            "chord": 0.022959351627520552,
+            "trace_delta": 0.010936560886088782,
+            "clearance": 0.3323429326022552,
+            "max_step_deg": 43.865558810352454,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.022959351627520552,
+            "trace_delta": 0.010936560886088782,
+            "clearance": 0.2812100345750743,
+            "max_step_deg": 80.70022666418832,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.022959351627520552,
+          "trace_delta": 0.010936560886088782,
+          "clearance": 0.3459370382691499,
+          "max_step_deg": 22.948288083610855,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.003048553357330064,
+        "trace_delta": 0.0006440398101965291,
+        "clearance": 0.35043999599082803,
+        "max_step_deg": 21.16352915478115,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 352.8426970031848,
+        "end_frame": 383.14561434107316,
+        "strides": {
+          "2": {
+            "chord": 0.003048553357330064,
+            "trace_delta": 0.0006440398101965291,
+            "clearance": 0.3356058618110613,
+            "max_step_deg": 42.03422175829553,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.003048553357330064,
+            "trace_delta": 0.0006440398101965291,
+            "clearance": 0.28831862200761194,
+            "max_step_deg": 77.75469251699515,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.003048553357330064,
+          "trace_delta": 0.0006440398101965291,
+          "clearance": 0.35043999599082803,
+          "max_step_deg": 21.163529154781152,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.004750155122519195,
+        "trace_delta": 0.009225233808018866,
+        "clearance": 0.3367458538806765,
+        "max_step_deg": 22.9923502869069,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 383.14561434107316,
+        "end_frame": 412.9773345685715,
+        "strides": {
+          "2": {
+            "chord": 0.004750155122519195,
+            "trace_delta": 0.009225233808018866,
+            "clearance": 0.32358979603801785,
+            "max_step_deg": 44.242927769404055,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.004750155122519195,
+            "trace_delta": 0.009225233808018866,
+            "clearance": 0.2710941959493136,
+            "max_step_deg": 82.19920428938028,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.004750155122519195,
+          "trace_delta": 0.009225233808018866,
+          "clearance": 0.3367458538806765,
+          "max_step_deg": 22.9923502869069,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.017458465127953626,
+        "trace_delta": 0.0041105059336534544,
+        "clearance": 0.33901711624084113,
+        "max_step_deg": 23.110906128039083,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 412.9773345685715,
+        "end_frame": 442.105888639114,
+        "strides": {
+          "2": {
+            "chord": 0.017458465127953626,
+            "trace_delta": 0.0041105059336534544,
+            "clearance": 0.322647936924839,
+            "max_step_deg": 45.81261482286723,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.017458465127953626,
+            "trace_delta": 0.0041105059336534544,
+            "clearance": 0.2739256769512019,
+            "max_step_deg": 82.57058926657196,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.017458465127953626,
+          "trace_delta": 0.0041105059336534544,
+          "clearance": 0.33901711624084113,
+          "max_step_deg": 23.110906128039083,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.023337683993380542,
+        "trace_delta": 0.01886411162910771,
+        "clearance": 0.3359775202539996,
+        "max_step_deg": 23.195283573500788,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 442.105888639114,
+        "end_frame": 471.5651344828691,
+        "strides": {
+          "2": {
+            "chord": 0.023337683993380542,
+            "trace_delta": 0.01886411162910771,
+            "clearance": 0.3186871356486784,
+            "max_step_deg": 45.95833317138649,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.023337683993380542,
+            "trace_delta": 0.01886411162910771,
+            "clearance": 0.2563709396398387,
+            "max_step_deg": 86.1480035560965,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.023337683993380542,
+          "trace_delta": 0.01886411162910771,
+          "clearance": 0.3359775202539996,
+          "max_step_deg": 23.195283573500788,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0038128231940309787,
+        "trace_delta": 0.015195445131080157,
+        "clearance": 0.33005191399351463,
+        "max_step_deg": 22.601585261454854,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 471.5651344828691,
+        "end_frame": 501.25820613626814,
+        "strides": {
+          "2": {
+            "chord": 0.0038128231940309787,
+            "trace_delta": 0.015195445131080157,
+            "clearance": 0.3127269081367391,
+            "max_step_deg": 45.013143944355505,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0038128231940309787,
+            "trace_delta": 0.015195445131080157,
+            "clearance": 0.2583117801721729,
+            "max_step_deg": 83.53720892120982,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0038128231940309787,
+          "trace_delta": 0.015195445131080157,
+          "clearance": 0.33005191399351463,
+          "max_step_deg": 22.601585261454854,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.0030120322755238793,
+        "trace_delta": 0.0009220377603867871,
+        "clearance": 0.3276672233244406,
+        "max_step_deg": 23.350449802300027,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 501.25820613626814,
+        "end_frame": 531.2810617188602,
+        "strides": {
+          "2": {
+            "chord": 0.0030120322755238793,
+            "trace_delta": 0.0009220377603867871,
+            "clearance": 0.31431887247250817,
+            "max_step_deg": 44.73087763499387,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.0030120322755238793,
+            "trace_delta": 0.0009220377603867871,
+            "clearance": 0.26403728552445704,
+            "max_step_deg": 82.80346782479536,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.0030120322755238793,
+          "trace_delta": 0.0009220377603867871,
+          "clearance": 0.3276672233244406,
+          "max_step_deg": 23.350449802300027,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.008985425392483815,
+        "trace_delta": 0.015606539453859328,
+        "clearance": 0.3352676749821275,
+        "max_step_deg": 22.914084153664167,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 531.2810617188602,
+        "end_frame": 560.8516943801435,
+        "strides": {
+          "2": {
+            "chord": 0.008985425392483815,
+            "trace_delta": 0.015606539453859328,
+            "clearance": 0.3205208750111276,
+            "max_step_deg": 45.539704707236695,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.008985425392483815,
+            "trace_delta": 0.015606539453859328,
+            "clearance": 0.26021249826338166,
+            "max_step_deg": 85.88640100758595,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.008985425392483815,
+          "trace_delta": 0.015606539453859328,
+          "clearance": 0.3352676749821275,
+          "max_step_deg": 22.914084153664167,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.010864937358090132,
+        "trace_delta": 0.0008985619122770272,
+        "clearance": 0.3581655665265454,
+        "max_step_deg": 22.35752567338333,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 560.8516943801435,
+        "end_frame": 590.2465324040672,
+        "strides": {
+          "2": {
+            "chord": 0.010864937358090132,
+            "trace_delta": 0.0008985619122770272,
+            "clearance": 0.3380203619321724,
+            "max_step_deg": 43.99260207877105,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.010864937358090132,
+            "trace_delta": 0.0008985619122770272,
+            "clearance": 0.28386808681163583,
+            "max_step_deg": 81.5460887777185,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.010864937358090132,
+          "trace_delta": 0.0008985619122770272,
+          "clearance": 0.3581655665265454,
+          "max_step_deg": 22.35752567338333,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01594535971767963,
+        "trace_delta": 0.020704277824946056,
+        "clearance": 0.34727008901968526,
+        "max_step_deg": 22.13106821166044,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 590.2465324040672,
+        "end_frame": 620.6054785154063,
+        "strides": {
+          "2": {
+            "chord": 0.01594535971767963,
+            "trace_delta": 0.020704277824946056,
+            "clearance": 0.33390343911567455,
+            "max_step_deg": 42.19130691715903,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01594535971767963,
+            "trace_delta": 0.020704277824946056,
+            "clearance": 0.2809423414201359,
+            "max_step_deg": 79.73414260964272,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01594535971767963,
+          "trace_delta": 0.020704277824946056,
+          "clearance": 0.34727008901968526,
+          "max_step_deg": 22.131068211660438,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.011207136242742943,
+        "trace_delta": 0.0031505239497743947,
+        "clearance": 0.35332186623170553,
+        "max_step_deg": 22.896636894786873,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 620.6054785154063,
+        "end_frame": 650.57572435043,
+        "strides": {
+          "2": {
+            "chord": 0.011207136242742943,
+            "trace_delta": 0.0031505239497743947,
+            "clearance": 0.3380472838447875,
+            "max_step_deg": 44.2263972191128,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.011207136242742943,
+            "trace_delta": 0.0031505239497743947,
+            "clearance": 0.29277910130237317,
+            "max_step_deg": 78.35347449643835,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.011207136242742943,
+          "trace_delta": 0.0031505239497743947,
+          "clearance": 0.35332186623170553,
+          "max_step_deg": 22.89663689478687,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.017254783943412233,
+        "trace_delta": 0.014193168114383509,
+        "clearance": 0.34205270777615193,
+        "max_step_deg": 23.480769143072788,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 650.57572435043,
+        "end_frame": 679.7697221673495,
+        "strides": {
+          "2": {
+            "chord": 0.017254783943412233,
+            "trace_delta": 0.014193168114383509,
+            "clearance": 0.3235043790841811,
+            "max_step_deg": 45.58033477771967,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.017254783943412233,
+            "trace_delta": 0.014193168114383509,
+            "clearance": 0.25455361315133407,
+            "max_step_deg": 88.446844281285,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.017254783943412233,
+          "trace_delta": 0.014193168114383509,
+          "clearance": 0.34205270777615193,
+          "max_step_deg": 23.480769143072788,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.01454984096628037,
+        "trace_delta": 0.01285697052118676,
+        "clearance": 0.35633869924424344,
+        "max_step_deg": 23.208010237124043,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 679.7697221673495,
+        "end_frame": 709.1719235834859,
+        "strides": {
+          "2": {
+            "chord": 0.01454984096628037,
+            "trace_delta": 0.01285697052118676,
+            "clearance": 0.3378966818406333,
+            "max_step_deg": 45.09171271627966,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.01454984096628037,
+            "trace_delta": 0.01285697052118676,
+            "clearance": 0.27496137787526903,
+            "max_step_deg": 85.98786849652254,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.01454984096628037,
+          "trace_delta": 0.01285697052118676,
+          "clearance": 0.35633869924424344,
+          "max_step_deg": 23.208010237124043,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.030327842819566464,
+        "trace_delta": 0.023212018611813004,
+        "clearance": 0.3472655027145022,
+        "max_step_deg": 22.760220529927967,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 709.1719235834859,
+        "end_frame": 738.975248045204,
+        "strides": {
+          "2": {
+            "chord": 0.030327842819566464,
+            "trace_delta": 0.023212018611813004,
+            "clearance": 0.329150866216115,
+            "max_step_deg": 45.47652157160707,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.030327842819566464,
+            "trace_delta": 0.023212018611813004,
+            "clearance": 0.26723002716220784,
+            "max_step_deg": 85.44278246948552,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.030327842819566464,
+          "trace_delta": 0.023212018611813004,
+          "clearance": 0.3472655027145022,
+          "max_step_deg": 22.760220529927967,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.010547537022808695,
+        "trace_delta": 0.0031888833388859857,
+        "clearance": 0.3714982854612332,
+        "max_step_deg": 22.883791595163572,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 738.975248045204,
+        "end_frame": 769.0061843936795,
+        "strides": {
+          "2": {
+            "chord": 0.010547537022808695,
+            "trace_delta": 0.0031888833388859857,
+            "clearance": 0.3540800287965509,
+            "max_step_deg": 43.68851119353333,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.010547537022808695,
+            "trace_delta": 0.0031888833388859857,
+            "clearance": 0.2949135395270712,
+            "max_step_deg": 80.66044636661995,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.010547537022808695,
+          "trace_delta": 0.0031888833388859857,
+          "clearance": 0.3714982854612332,
+          "max_step_deg": 22.883791595163572,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      },
+      {
+        "chord": 0.03790039323870659,
+        "trace_delta": 0.0015790184099423261,
+        "clearance": 0.34449895096386735,
+        "max_step_deg": 22.57079128428972,
+        "status": "passed",
+        "winding": -1,
+        "ray_winding": -1,
+        "reverses": true,
+        "start_frame": 769.0061843936795,
+        "end_frame": 798.5782222450424,
+        "strides": {
+          "2": {
+            "chord": 0.03790039323870659,
+            "trace_delta": 0.0015790184099423261,
+            "clearance": 0.33122569961591053,
+            "max_step_deg": 44.06202188966636,
+            "status": "passed",
+            "winding": -1,
+            "ray_winding": -1,
+            "reverses": true
+          },
+          "4": {
+            "chord": 0.03790039323870659,
+            "trace_delta": 0.0015790184099423261,
+            "clearance": 0.2708860511549806,
+            "max_step_deg": 87.23407926237984,
+            "status": "large phase step"
+          }
+        },
+        "reversed_time": {
+          "chord": 0.03790039323870659,
+          "trace_delta": 0.0015790184099423261,
+          "clearance": 0.34449895096386735,
+          "max_step_deg": 22.570791284289722,
+          "status": "passed",
+          "winding": 1,
+          "ray_winding": 1,
+          "reverses": true
+        }
+      }
+    ]
+  }
+]

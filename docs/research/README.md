@@ -29,6 +29,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | [Does the upper edge soften? Registration](the-upper-edge-softens-prereg-2026-12-02.md) | Pre-registered: the upper edge (sector 4, twist charge 4 against a charge-0 state, both even under the half-turn) should become an avoided crossing with gap 2|w|a^2; the lower edge stays sharp |
 | [The upper edge softens: results](the-upper-edge-softens-results-2026-12-02.md) | It does: second-order avoided crossing, gap 0.191 a^2, handover window ~ a^2. P4 fails as registered (her sector-4 copy is a pair; sqrt 2 missed). Post hoc: one combination softens, the other is protected by a second half-turn. [Receipts](../../research/charge-parity-20261202/README.md) |
 | [Every sector at the top edge: registration](every-sector-at-the-top-prereg-2026-12-02.md) | Pre-registered: a charge rule fixed from each sector's a = 0 data predicts which sector edges stay sharp, which soften (and at what order), and which move at first order; who holds the top edge at finite a |
+| [Every sector at the top edge: results](every-sector-at-the-top-results-2026-12-02.md) | Edge speed right in 13/13 sectors; sharp-or-soft right in 11, FAIL in sector 2, unresolved in 11. Sector 4 holds the top edge to a = 0.2; by a = 0.5 sector 2 (first order, 0.226|a|) takes it. [Receipts](../../research/charge-parity-20261202/README.md) |
 
 ## 22 November 2026: the morning notes
 

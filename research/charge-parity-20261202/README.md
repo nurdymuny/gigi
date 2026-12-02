@@ -18,12 +18,16 @@ results are in [Helike touches her rival at cubic order](../../docs/research/hel
 `upper.py` runs the registered upper-edge test (`upper.json`); `upper_posthoc.py` is the labelled post-hoc
 three-level analysis (`upper_posthoc.json`). Results: [The upper edge softens](../../docs/research/the-upper-edge-softens-results-2026-12-02.md).
 
+`sectors.py` runs the registered every-sector test (`sectors.json`). Results:
+[Every sector at the top edge](../../docs/research/every-sector-at-the-top-results-2026-12-02.md).
+
 ```text
 python research/charge-parity-20261202/halfturn.py
 python research/charge-parity-20261202/cubic.py
 python research/charge-parity-20261202/edge.py
 python research/charge-parity-20261202/upper.py
 python research/charge-parity-20261202/upper_posthoc.py
+python research/charge-parity-20261202/sectors.py
 ```
 
 Requires NumPy and SciPy. No GIGI engine, service or model code is changed.

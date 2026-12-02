@@ -1,0 +1,18 @@
+# Charge parity at the By Enough tie
+
+Receipts for [The arrow has charge one](../../docs/research/the-arrow-has-charge-one-2026-12-02.md).
+
+`halfturn.py` builds the published j = 0 form `A = H + G G^T` (t = 3, y = 1.5) with the unmodified builder in
+`scripts/` after checking both source hashes. It evaluates x = -3, x = -5 and the archived lower crossing, and
+checks four gates. Only the co-rotation commutes (S1). The lowest doublets carry charges 2 and 1 (S2). The
+half-turn acts as (-1)^q on them (S3). The half-turn splits the merged tie cluster 2 + 2, with its +1 half equal
+to the analytic Helike plane (S4). It writes `halfturn.json` and exits 1 on a failed gate.
+
+The first run of this check came before its registration; this receipt reproduces it and says so in its JSON.
+The cubic-coupling test registered in the note will get its own script and results note.
+
+```text
+python research/charge-parity-20261202/halfturn.py
+```
+
+Requires NumPy and SciPy. No GIGI engine, service or model code is changed.

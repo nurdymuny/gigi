@@ -7,6 +7,7 @@ Published papers cite these folders by path, so **folders here are never renamed
 | folder | files | cited by |
 | --- | --- | --- |
 | [harmonic-shape-returns-20261202/](harmonic-shape-returns-20261202/PACKET.md) | 2D and stereo packets | [The shape comes back before the arrow does](../docs/research/the-shape-comes-back-2026-12-02.md) |
+| [charge-parity-20261202/](charge-parity-20261202/README.md) | half-turn script and receipt | [The arrow has charge one](../docs/research/the-arrow-has-charge-one-2026-12-02.md) |
 | [`adjacent-ideas-20261119/`](adjacent-ideas-20261119/) | 1 | [adjacent-ideas-grid-2026-11-19.md](../docs/research/adjacent-ideas-grid-2026-11-19.md) |
 | [`basin-floor-20261122/`](basin-floor-20261122/) | 1 | [the-basin-2026-11-22.md](../docs/research/the-basin-2026-11-22.md) |
 | [`book-receipts-20261122/`](book-receipts-20261122/) | 4 | the Helike book's receipts table (four numbers that had no committed receipt): `scripts/book_receipt_*.py` |

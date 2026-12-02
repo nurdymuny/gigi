@@ -1,0 +1,139 @@
+{
+  "points": {
+    "before": {
+      "x": -3.0,
+      "commutator_relative": {
+        "co_rotation": 0.0,
+        "counter_rotation": 4.296837982842796,
+        "coframe_only": 2.148418991421398,
+        "gauge_only": 2.148418991421398
+      },
+      "clusters": [
+        {
+          "ranks": [
+            0,
+            2
+          ],
+          "eigenvalue": -9.23717474235544,
+          "charges": [
+            2.0
+          ],
+          "half_turn": [
+            1.0,
+            1.0
+          ],
+          "max_sine_vs_helike": 4.494595839834777e-16
+        },
+        {
+          "ranks": [
+            2,
+            4
+          ],
+          "eigenvalue": -5.148931143599112,
+          "charges": [
+            1.0
+          ],
+          "half_turn": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    "after": {
+      "x": -5.0,
+      "commutator_relative": {
+        "co_rotation": 0.0,
+        "counter_rotation": 3.410002766829281,
+        "coframe_only": 1.7050013834146405,
+        "gauge_only": 1.7050013834146405
+      },
+      "clusters": [
+        {
+          "ranks": [
+            0,
+            2
+          ],
+          "eigenvalue": -6.423416173075225,
+          "charges": [
+            1.0
+          ],
+          "half_turn": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "ranks": [
+            2,
+            4
+          ],
+          "eigenvalue": -4.784180126147957,
+          "charges": [
+            2.0
+          ],
+          "half_turn": [
+            1.0,
+            1.0
+          ],
+          "max_sine_vs_helike": 2.2907820454352072e-15
+        }
+      ]
+    },
+    "tie": {
+      "x": -4.611584248322406,
+      "commutator_relative": {
+        "co_rotation": 0.0,
+        "counter_rotation": 3.582848109906478,
+        "coframe_only": 1.791424054953239,
+        "gauge_only": 1.791424054953239
+      },
+      "clusters": [
+        {
+          "ranks": [
+            0,
+            4
+          ],
+          "eigenvalue": -6.274951458887129,
+          "charges": [
+            1.0,
+            2.0
+          ],
+          "half_turn": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0
+          ],
+          "plus_dim": 2,
+          "minus_dim": 2,
+          "plus_max_sine_vs_helike": 4.629709068880378e-16,
+          "helike_in_minus": 1.0720211814130817e-16,
+          "eig_on_plus": [
+            -6.27495145888713,
+            -6.274951458887129
+          ],
+          "eig_on_minus": [
+            -6.274951458887129,
+            -6.274951458887126
+          ]
+        }
+      ]
+    }
+  },
+  "gates": {
+    "S1_only_co_rotation_commutes": true,
+    "S2_charges_before_after": true,
+    "S3_half_turn_is_parity": true,
+    "S4_tie_split": true
+  },
+  "status": "PASS",
+  "t": 3.0,
+  "y": 1.5,
+  "gap": 1e-06,
+  "sources": {
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_spin_sector.py": "9c4ba749f4ff96e045022315e744086d257399b1287383a91f756472f999bf50"
+  },
+  "note": "computed before registration; this receipt reproduces the first exploratory run"
+}

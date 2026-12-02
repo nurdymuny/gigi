@@ -6,7 +6,7 @@ Bee Rosa Davis · 2 December 2026 · Research note
 
 **PROVED / COMPUTED / STRUCTURAL / OPEN.** This note gathers one day's work into one place. It states the
 mathematics once, then applies it to each paper and project it touched, with every registered result, including the
-ones that failed. Credits and citations for the data and the earlier mathematics are collected in §10. Some
+ones that failed. Credits and full references for the data, implementations and earlier mathematics are in §10. Some
 supporting receipts live in private repositories; where that is so, this note gives derived numbers only.
 
 ---
@@ -433,22 +433,83 @@ The wake amplitude $|c|$ is the line, and which mirror it reaches is the arrow.
 
 ## 10. Credits and citations
 
-To be completed with full references.
-- **The data and implementation used here:**
-  - **The spheroid recordings,** tables and thesis: Davide Di Giusto, with Laurence Bergougnoux and Élisabeth
-    Guazzelli (*J. Fluid Mech.* **1017** (2025) A41, and the thesis), supplied for review.
-  - **The resonator model and reference implementation:** Alexander Eichler and Oded Zilberberg.
-  - **The public camera clips:** the authors' archive, CC BY 4.0.
-- **The mathematics this rests on:**
-  - G. B. Jeffery (1922), for the orbits.
-  - P. Curie (1894), for the symmetry principle.
-  - J. von Neumann and E. Wigner (1929), for crossings.
-  - M. V. Berry (1984), and A. Shapere and F. Wilczek (1989), for geometric phases and holonomy.
-  - The hyperbolic constants build on Park (2026), Kristály, and Anker–Pierfelice.
-  - Fréchet bounds in COMPARE_PATHS: Eiter and Mannila.
-- **My own papers referenced:** *By Enough, But Not Too Much*; *The Floor Theorem*; *The Six Shapes of the Small
-  Room*; *Three Ways Across a Turn*; *Reading the Curve*; *The Geometry of Sameness*; and the draft *By the Length of
-  Its Ends*.
+### Data and implementations used here
+
+- **The spheroid recordings.** D. Di Giusto, L. Bergougnoux and É. Guazzelli, *Orientation of flat bodies of
+  revolution in shear flows at low Reynolds number*, J. Fluid Mech. **1017** (2025) A41,
+  [doi:10.1017/jfm.2025.10421](https://doi.org/10.1017/jfm.2025.10421).
+  - **What this note used:** the full-frame above and side films of an ELL06 run at $Re_p=0.02$, their two
+    measurement tables and the calibration photographs. Dr. Davide Di Giusto supplied them privately for review.
+    Only derived numbers appear here; no footage, images or tables are reproduced.
+  - **The public clips** of the earlier note: the authors' deposit
+    [ddg93/LeRing_JFM_experiments](https://huggingface.co/datasets/ddg93/LeRing_JFM_experiments) on Hugging Face,
+    pinned at revision `95e8b244330ed81db4b37be5c242706c6f2ea080`, CC BY 4.0.
+- **Experimental methods, shear rates and optics.** D. Di Giusto, *Dynamics of fibres in viscous and turbulent
+  flows: an experimental and numerical study*, PhD thesis, Università degli Studi di Udine and Aix-Marseille
+  Université (cotutelle, 2023). This source gave:
+  - the cell's shear rates, Table 2.2;
+  - the ELL06 example at $Re_p=0.02$, with $\dot\gamma=3.64\ \mathrm{s^{-1}}$ and $\mu=1.2$ Pa·s;
+  - the cameras and the 55 mm optics, §2.1.5.
+- **Small-inertia comparison.** D. Di Giusto, L. Bergougnoux, C. Marchioli and É. Guazzelli, *Influence of small
+  inertia on Jeffery orbits*, J. Fluid Mech. **979** (2024) A42,
+  [doi:10.1017/jfm.2023.1007](https://doi.org/10.1017/jfm.2023.1007); corrigendum
+  [doi:10.1017/jfm.2025.10815](https://doi.org/10.1017/jfm.2025.10815).
+- **The resonator model and reference implementation.** A. Eichler and O. Zilberberg, *Classical and Quantum
+  Parametric Phenomena*, Oxford Graduate Texts (Oxford University Press, 2023), ISBN 978-0-19-286270-9.
+  - **What this note used:** the coupled parametric-resonator model and its simulator, from a reference
+    implementation supplied privately by Dr. Alexander Eichler. Only derived numbers appear here; no code or
+    trajectories are reproduced.
+
+### Mathematics and physics this note rests on
+
+- **Jeffery's orbits:** G. B. Jeffery, *The motion of ellipsoidal particles immersed in a viscous fluid*,
+  Proc. R. Soc. Lond. A **102** (1922) 161–179, [doi:10.1098/rspa.1922.0078](https://doi.org/10.1098/rspa.1922.0078).
+- **Curie's symmetry principle:** P. Curie, *Sur la symétrie dans les phénomènes physiques, symétrie d'un champ
+  électrique et d'un champ magnétique*, J. Phys. Théor. Appl. **3** (1894) 393–415,
+  [doi:10.1051/jphystap:018940030039300](https://doi.org/10.1051/jphystap:018940030039300).
+- **Level crossings:** J. von Neumann and E. Wigner, *Über das Verhalten von Eigenwerten bei adiabatischen
+  Prozessen*, Phys. Z. **30** (1929) 467–470.
+- **Geometric phase:** M. V. Berry, *Quantal phase factors accompanying adiabatic changes*, Proc. R. Soc. Lond. A
+  **392** (1984) 45–57, [doi:10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023).
+- **Holonomy of shape loops:** A. Shapere and F. Wilczek, *Geometry of self-propulsion at low Reynolds number*,
+  J. Fluid Mech. **198** (1989) 557–585, [doi:10.1017/S002211208900025X](https://doi.org/10.1017/S002211208900025X).
+- **Lifting, covers and monodromy:** A. Hatcher, *Algebraic Topology* (Cambridge University Press, 2002), §1.3.
+- **The chief ray and refraction at a plane interface:** M. Born and E. Wolf, *Principles of Optics*, 7th ed.
+  (Cambridge University Press, 1999).
+- **The hyperbolic end-length constants** build on:
+  - S. Park, *Effective angular asymptotics and the sharp $D^{-3}$ horoconvex gap scale*, preprint (June 2026),
+    [arXiv:2606.10416](https://arxiv.org/abs/2606.10416v1), which gives the zero-energy length, the shifted-radius
+    law and the Gamma-ratio phase;
+  - A. Kristály, *New features of the first eigenvalue on negatively curved spaces*, Adv. Calc. Var. **15** (2022)
+    475–495, [doi:10.1515/acv-2019-0103](https://doi.org/10.1515/acv-2019-0103);
+  - J.-P. Anker and V. Pierfelice, *Wave and Klein–Gordon equations on hyperbolic spaces*, Anal. PDE **7** (2014)
+    953–995, [doi:10.2140/apde.2014.7.953](https://doi.org/10.2140/apde.2014.7.953).
+- **The plasma model's pressure term:** W. A. Newcomb, *Hydromagnetic stability of a diffuse linear pinch*,
+  Ann. Phys. **10** (1960) 232–267.
+- **GIGI's COMPARE_PATHS:** T. Eiter and H. Mannila, *Computing discrete Fréchet distance*, Technical Report
+  CD-TR 94/64, Christian Doppler Laboratory for Expert Systems, TU Wien (1994).
+- **GIGI's TRACK_MODE:** Å. Björck and G. H. Golub, *Numerical methods for computing angles between linear
+  subspaces*, Math. Comp. **27** (1973) 579–594,
+  [doi:10.1090/S0025-5718-1973-0348991-3](https://doi.org/10.1090/S0025-5718-1973-0348991-3).
+
+### My own work referred to
+
+- B. R. Davis, *By Enough, But Not Too Much* (2026), [doi:10.5281/zenodo.24472820](https://doi.org/10.5281/zenodo.24472820);
+  [companion page](https://www.davisgeometric.com/research/papers/by-enough.html).
+- B. R. Davis, *The Six Shapes of the Small Room* (2026),
+  [doi:10.5281/zenodo.24658553](https://doi.org/10.5281/zenodo.24658553).
+- B. R. Davis, *The Floor Theorem*, [davisgeometric.com/research/papers/floor-theorem](https://www.davisgeometric.com/research/papers/floor-theorem).
+- B. R. Davis, *Three Ways Across a Turn*, [davisgeometric.com/research/papers/three-ways](https://www.davisgeometric.com/research/papers/three-ways).
+- B. R. Davis, *Reading the Curve, Not Counting the Points*, [davisgeometric.com/notebook/reading-the-curve](https://www.davisgeometric.com/notebook/reading-the-curve).
+- B. R. Davis, *The geometry of sameness and coordinate translators*,
+  [docs/research/coordinate-translations-and-sameness.md](coordinate-translations-and-sameness.md).
+- B. R. Davis, *By the Length of Its Ends*, draft in preparation (2026).
+- This day's notes:
+  - [The shape comes back before the arrow does](the-shape-comes-back-2026-12-02.md);
+  - [The arrow has charge one](the-arrow-has-charge-one-2026-12-02.md);
+  - [A symmetry the observer breaks](a-symmetry-the-observer-breaks-2026-12-02.md);
+  - [The mop does not come back the same way](the-mop-does-not-come-back-the-same-way-2026-12-02.md);
+  - the registered edge tests listed in the [research index](README.md).
 
 ## 11. Open
 

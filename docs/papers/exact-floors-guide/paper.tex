@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\newcommand{\dgshorttitle}{Exact Floors on Berger Spheres: A Guide}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\PROVED}{\textsc{proved}}
+\newcommand{\CERT}{\textsc{certified}}
+\newcommand{\COMPUTED}{\textsc{computed}}
+\newcommand{\CONJ}{\textsc{conjecture}}
+\newcommand{\OPEN}{\textsc{open}}
+
+\title{Exact Floors of the Yang--Mills Hessian on Berger Spheres,\\ and What Gauge Fixing Can Move\\[4pt]
+\large A Guide to a Programme}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (draft, version 0.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is a guide to a group of papers on one classical question: at a given $SU(2)$ connection on a squashed
+three-sphere, which perturbation lowers the Yang--Mills energy fastest, and which of the numbers that answer it
+depend on the gauge fixing? I collect the results in standard terminology, state what each is proved by, and say
+where they sit relative to the stability theory of Bourguignon, Lawson and Simons, the Morse theory of Atiyah and
+Bott, and the Faddeev--Popov and Gribov picture of gauge fixing.
+\begin{itemize}
+\item On the Berger spheres $S^3_t$ there is an explicit perturbation, of maximal charge under the rotation of the
+fibre, that is an exact eigenvector of the gauge-fixed Hessian in every Peter--Weyl sector of every homogeneous field
+in a three-parameter family. Its eigenvalue has a closed form.
+\item At the Levi-Civita connection of the Berger metric it is the lowest mode of every sector for every
+$t\in[2.75,10]$. The proof is computer-assisted, with interval inertia certificates.
+\item Across the family, the fields where it is the lowest mode of every sector lie in a region bounded on both sides
+and contained in $x\le0$. Its edge against the sector-4 competitor is a root of an explicit polynomial.
+\item Its eigenvalue does not depend on the gauge-fixing weight, for a representation-theoretic reason that applies
+to any gauge-fixed Hessian $H+\alpha GG^*$. Eigenvalues that do depend on it approach their gauge-invariant values
+like $c/\alpha$, with $c$ given by a Schur complement. An exact identity ties $c$ to the residual gradient of the action.
+\end{itemize}
+Everything here is classical, apart from one reduced quantum model that is labelled as such. Nothing here is a
+statement about the Yang--Mills mass gap.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Yang--Mills Hessian; Berger sphere; gauge fixing; Faddeev--Popov operator; orbit space;
+Peter--Weyl decomposition; selection rule; interval arithmetic; pre-registration.
+
+\noindent\textbf{MSC 2020.} 58E15, 81T13, 58J50, 53C30, 15A42, 65G30.
+
+\section{The question, and the short answer}\label{sec:intro}
+
+Fix a connection $A$ on the trivial $SU(2)$ bundle over a closed three-manifold, and look at the second variation of
+the Yang--Mills energy there. The \emph{floor} is its lowest eigenvalue: the direction in which the energy bends least,
+or falls fastest. Two complications are immediate. Most of the infinitely many directions only change the gauge,
+so one must say how gauge directions are removed. And the connection need not be critical, so the second
+variation describes the shape of the energy landscape at that point, not the dynamics of a solution.
+
+For critical connections the question is classical: it is the stability problem of Bourguignon, Lawson and
+Simons~\cite{bls1979,bl1981}, and in Morse-theoretic language the index computations of Atiyah and
+Bott~\cite{atiyahbott}. Exact spectra away from critical points are rare. The papers collected here compute them on the
+Berger spheres, where the symmetry is large enough to make them exact and small enough to make them interesting.
+
+The short answer has four parts.
+
+\begin{enumerate}
+\item \textbf{An exact mode.} On $S^3_t$ every homogeneous $SU(2)$ field that is invariant under the rotation of the
+fibre has, up to constant gauge, the form $M=(x\tau_0,y\tau_1,y\tau_2)$. In the Peter--Weyl sector of spin $j/2$, one
+explicit perturbation, the top-weight state of maximal fibre charge, is an exact eigenvector of the gauge-fixed
+Hessian, with eigenvalue
+\begin{equation}\label{eq:tw}
+  \lambda(x,y,t,j)=\Bigl(x+\frac{j+2}{\sqrt t}\Bigr)^2+2\sqrt t\,x-y^2 .
+\end{equation}
+I call it the \emph{twist}; in the companion papers it is named Helike.
+\item \textbf{A floor theorem.} At the Levi-Civita connection of the Berger metric, the twist is the lowest mode of
+every sector for every $t\in[2.75,10]$ (Theorem~\ref{thm:A}).
+\item \textbf{A window.} Across the family, the twist is the lowest mode of every sector only in a region of $x$
+bounded on both sides and contained in $x\le0$ (Section~\ref{sec:window}).
+\item \textbf{A selection rule and an edge law.} The twist's eigenvalue is the same in every gauge-fixed reading
+$H+\alpha GG^*$ and on the gauge-orthogonal slice, because its charge is one step beyond any gauge parameter's. The
+other eigenvalues move with $\alpha$ at a computable rate, and that rate moves the boundaries of the window in a
+computable way (Section~\ref{sec:gauge}).
+\end{enumerate}
+
+\paragraph{What is not claimed.} The fields studied are, apart from stated exceptions, not solutions of the
+Yang--Mills equations, so the floors describe the landscape and not the evolution: numerically, the Yang--Mills flow takes the
+Berger field towards a flat connection~\cite{floor}. The results are classical, and the one quantum model
+in Section~\ref{sec:quantum} is a finite-dimensional reduction. None of this constructs the quantum theory or bears
+directly on the mass-gap problem as posed by Jaffe and Witten~\cite{jaffewitten}.
+
+\section{Setting and dictionary}\label{sec:setting}
+
+\paragraph{The sphere.} Let $e_0,e_1,e_2$ be a left-invariant frame on $SU(2)=S^3$ with $[e_a,e_b]=2\epsilon_{abc}e_c$.
+The Berger metric $g_t=(t,1,1)$ stretches the fibre direction $e_0$; $t=1$ is the round sphere. The parameter $t$ is
+the usual squashing parameter~\cite{berger1961}; the companion papers call it the \emph{stretch}.
+
+\paragraph{The fields.} A left-invariant connection is a constant map $M:\{e_0,e_1,e_2\}\to\mathfrak{su}(2)$. The
+\emph{Berger field} is the Levi-Civita connection of $g_t$ read as an $SU(2)$ connection; in the family $M=(x\tau_0,
+y\tau_1,y\tau_2)$, with $[\tau_a,\tau_b]=\epsilon_{abc}\tau_c$, it is $x=(2-t)/\sqrt t$, $y=\sqrt t$. Here $x$ is the
+field along the fibre and $y$ the field across it. The Berger field is not a Yang--Mills critical point for $t\ne1$.
+
+\paragraph{The operators.} Let $H$ be the Hessian of the Yang--Mills energy at $M$, as an operator on $L^2$
+perturbations $b$, and let $G\xi=(\hat e_i\xi+[M_i,\xi])_i$ be the infinitesimal gauge action, so that $G^*$ is the
+background Coulomb-gauge condition. I compare three readings of the same second variation.
+\begin{itemize}
+\item The \emph{slice}: the compression $S=P^*HP$ of $H$ to $\ker G^*$, the gauge-orthogonal directions.
+\item The \emph{gauge-fixed operators} $A(\alpha)=H+\alpha GG^*$ for a weight $\alpha>0$.
+\item The full $H$, which has a kernel along the gauge orbit at critical points.
+\end{itemize}
+Peter--Weyl splits every operator by the spin $j/2$ of the right regular representation, and a conserved charge
+splits each sector further into blocks of at most nine states~\cite{floor}.
+
+\paragraph{Dictionary for physicists.} The term $\alpha\norm{G^*b}^2$ is the classical background-gauge-fixing term
+$\tfrac1{2\xi}\norm{D^\mu_A b_\mu}^2$ with $\alpha=1/\xi$. Thus $\alpha=1$ is the background Feynman gauge, where
+$H+GG^*$ is the Laplace-type operator $\sum_i X_i^*X_i+R_0$ with the Bourguignon--Lawson curvature term
+$R_0=\operatorname{Ric}-2[F,\cdot\,]$~\cite{bl1981}, and the slice is the Landau limit $\xi\to0$. The operator $G^*G$ is
+the Faddeev--Popov operator of background Coulomb gauge~\cite{faddeevpopov}. Its degeneration, where the background
+acquires a continuous stabilizer, is the classical place where gauge fixing becomes singular; the Gribov problem
+concerns the global failure of the slice to meet each orbit once~\cite{gribov,singer,zwanziger}. All statements here
+are local, at one background, and do not address Gribov copies.
+
+\paragraph{Dictionary for geometers.} Where the gauge group acts locally freely, the slice $S$ is the Hessian of the
+Yang--Mills functional on the orbit space with its quotient metric (\cite{gauge}, Theorem 1.1, via
+O'Neill~\cite{oneill}). At a critical connection it is the object whose index Atiyah and Bott compute on Riemann
+surfaces~\cite{atiyahbott}, and whose positivity is the weak stability of Bourguignon and Lawson. The papers here
+mostly work away from critical points, where $H$ does not annihilate the gauge directions and the three readings
+genuinely differ.
+
+\paragraph{Names.} The companion papers use some names of their own. The ones a reader will meet are:
+\emph{floor}, the lowest eigenvalue in a sector or overall; \emph{edge}, a level-crossing locus where the floor
+changes hands; \emph{competitor} or \emph{rival}, the mode on the other side of an edge; \emph{Helike}, the twist
+mode of~\eqref{eq:tw}; \emph{the observer}, the choice of reading, so that ``the observer's share'' is the
+difference between the slice and a gauge-fixed reading; \emph{gauge-blind}, a mode in a representation that no gauge
+parameter carries.
+
+\section{The exact mode}\label{sec:twist}
+
+In the sector of spin $j/2$, let $f$ be the top-weight vector and set
+\[
+  b=f\,(\hat\theta^1+i\hat\theta^2)\otimes(\tau_1+i\tau_2),
+\]
+a perturbation that turns in space and in colour together. Its charge under the combined rotation about the fibre is
+$l+2$, where $l=j/2$, while every gauge parameter in the same sector has charge at most $l+1$ in absolute value.
+
+\begin{proposition}[the twist is exact; \PROVED~\cite{byenough}]\label{prop:twist}
+For every $(x,y,t)$ and every $j\ge0$, $b$ is an eigenvector of the slice and of $H+\alpha GG^*$ for every
+$\alpha\ge0$, with the eigenvalue~\eqref{eq:tw}.
+\end{proposition}
+
+At the Berger field~\eqref{eq:tw} becomes the \emph{floor law}~\cite{floor}
+\begin{equation}\label{eq:floorlaw}
+  \lambda_t(j)=\frac{j(j+2)-2(t-3)\,j-2(t-2)(t+4)}{t},\qquad \lambda_3(j)=\frac{j(j+2)-14}{3}.
+\end{equation}
+It reads as a lowest Landau level plus a spin term with gyromagnetic ratio two: in the companion paper's notation
+$\lambda=h_l^2-B$, where $h_l$ is a curl (helicity) eigenvalue and $B=y^2-2\sqrt t\,x$ is the field along the
+fibre~\cite{byenough}. The resemblance to the Nielsen--Olesen unstable mode~\cite{nielsenolesen,savvidy} is a
+resemblance only; the derivation is the charge argument above. On the round sphere, with $x=y$, the closed form is already
+in Kumar, Lechtenfeld and Pican\c{c}o Costa~\cite{klc2021}.
+
+The papers also prove a \emph{ladder} identity, $\operatorname{curl}\psi=h_m\psi+\chi$ for the flux-aligned states of
+weight $m$, with the gauge leak $\norm{G^*\psi}^2=2[l(l+1)-m(m+1)]\norm\psi^2$, which makes the twist the unique
+gauge-orthogonal flux-aligned state~\cite{byenough}. From it follows a sufficient condition for the twist to be the
+floor; for example, it is the slice floor of sector~$0$ at the Berger field for every $t\ge2\sqrt5-2$.
+
+\section{The floor at the Berger field}\label{sec:floor}
+
+\begin{theorem}[\CERT~\cite{floor}, version 3]\label{thm:A}
+For every $t\in[2.75,10]$ and every $j\ge0$, $\lambda_t(j)$ is the lowest eigenvalue of $H+GG^*$ in the sector of
+spin $j/2$, with multiplicity exactly two, and the lowest gauge-orthogonal eigenvalue there.
+\end{theorem}
+
+The proof uses the charge blocks, interval $LDL^{\mathsf T}$ inertia certificates for $j\le99$ ($5{,}250$ blocks,
+checked on $48{,}762$ subintervals of $t$), and a Gershgorin bound with interval bisection for $j\ge100$. At $t=3$,
+in the sectors $j=0,12,20,24$, every other eigenvalue is certified to lie at least $1/3-10^{-53}$ above the floor.
+
+Below the range the floor changes hands. Numerically the slice loses it first at $t_*\approx2.6980$, in sector
+$j=4$. For $H+GG^*$ the threshold is $t_A=s^2=2.7311222782\ldots$, with $s$ a root of an explicit polynomial of degree~16; the
+polynomial identity behind it is checked in Lean~\cite{byenough}. Only the range of
+Theorem~\ref{thm:A} is certified.
+
+\paragraph{A quotient with an exact low spectrum.} The binary icosahedral group acts on $S^3_t$ by left
+translations, which are isometries, and
+only the sectors $j=0,12,20,24,\ldots$ survive on the quotient, the Poincar\'e homology sphere. At $t=3$ the
+gauge-orthogonal spectrum below $142$ is known exactly: the spin-0 values $-14/3$ (twice), $16-2\sqrt{73}$,
+$22/3$ (twice), $16+2\sqrt{73}$, and then spin~6 from $154/3$. The floor gap $\lambda(12)-\lambda(0)=56$ is one third
+of the round sphere's first nonzero scalar Laplace eigenvalue, a coincidence that holds only at $t=3$~\cite{floor}.
+It is a classical gap in the Hessian, not a quantum mass gap.
+
+\section{The window across the family}\label{sec:window}
+
+Moving away from the Berger field, the twist can lose the floor in two ways. If the fibre field $x$ is too negative,
+a sector-0 state undercuts her. If $x$ is not negative enough, the discount $2xj/\sqrt t$ in
+$\lambda(j)-\lambda(0)=(j^2+4j)/t+2xj/\sqrt t$ is too small to carry her below the competitors in the higher sectors.
+The results below make this ``by enough, but not too much'' precise~\cite{byenough,gauge}.
+
+\begin{itemize}
+\item \PROVED. The set of $x$ where the twist is the floor of every sector lies in an explicit interval
+$[r_{\rm lo},r_{\rm hi}]$, $r_{\rm lo,hi}=-(\sqrt t+2/\sqrt t)\mp\sqrt{5t+3y^2+4}$, for the slice and for $H+GG^*$.
+\item \PROVED. For $x>0$ the twist is not the floor of $H+GG^*$ in every sector~\cite{byenough}, and it is undercut
+on the slice in all sufficiently high sectors (\cite{gauge}; also in the draft second version of~\cite{byenough}). So the region lies in $x\le0$ in both readings.
+\item \PROVED. The upper edge, where a state of sector~$4$ competes, is a root of an explicit polynomial factor $P_2$
+with $113$ terms. Its restriction to the Berger path contains the polynomial of $t_A$; both
+identities are checked in Lean~4~\cite{lean4,mathlib}.
+\item \CERT. On the box $x\in[-3,-1.5]$, $y\in[0.5,3]$, $t\in[3,10]$ the twist is the floor of every sector, by
+interval arithmetic on $1{,}640{,}935$ boxes.
+\item \PROVED\ under a stated numerical condition. At $t=3$ and $y\in\{\sqrt3,3/2\}$ the edge among $j\le12$ is
+$x^*=-0.3821684822419167$ and $-0.37158172515020627$.
+\item \COMPUTED. On every grid computed, the region is a single interval.
+\item \CONJ. For $t\ge3$ and $y>0$ the all-sector edge of $H+GG^*$ is $\min(x^*_{12},0)$. Near $t=2$ this fails,
+with competitors as high as sector $200$.
+\end{itemize}
+
+\section{What gauge fixing can move}\label{sec:gauge}
+
+The twist's eigenvalue is the same in every reading, but the competitors' are not, so the window itself depends on
+the gauge fixing. \emph{What the Gauge Cannot Reach}~\cite{gauge} gives a general structure theory for the family
+$A(\alpha)=H+\alpha GG^*$ on finite-dimensional spaces, with $V$ the field directions and $W$ the gauge parameters.
+Write $C=P^*HQ$ and $K=Q^*GG^*Q$, with $Q$ an orthonormal basis of the gauge range.
+
+\begin{theorem}[\PROVED~\cite{gauge}]\label{thm:structure}
+Let a symmetry group $\Gamma$ commute with $H$ and intertwine $G$.
+\begin{enumerate}
+\item \emph{Selection rule.} A $\Gamma$-type that occurs in $V$ but not in $W$ spans a subspace inside $\ker G^*$ on
+which $A(\alpha)=S=H$ for every $\alpha$.
+\item \emph{Nesting.} Ordered eigenvalues of $A(\alpha)$ increase with $\alpha$ and are bounded by the slice's.
+\item \emph{Rate.} An isolated slice eigenvalue appears in $A(\alpha)$ as $\lambda_S+c/\alpha+O(\alpha^{-2})$, with
+$c$ an eigenvalue of $-V_m^*CK^{-1}C^*V_m\preceq0$.
+\item \emph{Critical decoupling.} At a critical point $HG=0$, so $c=0$ and $\operatorname{spec}A(\alpha)$ is the union
+of $\operatorname{spec}S$ and $\operatorname{spec}\alpha K$.
+\item \emph{Edge law.} At a transversal edge between a gauge-blind floor and a rival, the gauge-fixed edge sits at
+$s(\alpha)=s_h-c/(\alpha\Delta_S')+O(\alpha^{-2})$, inside the gauge-blind side.
+\end{enumerate}
+\end{theorem}
+
+The matrix inequalities are Weyl's, Cauchy's and Schur's, and the $1/\alpha$ convergence is that of penalty
+methods~\cite{hornjohnson}. Item~4 is the classical shadow of the Nielsen identities~\cite{nielsen}: at a stationary
+point nothing physical depends on the gauge parameter. What is new is the use of the symmetry type to decide which
+eigenvalues are protected before any matrix is built, and of the rate to locate the edges.
+
+Two exact refinements are proved in the current draft. When a rival block has a single gauge direction, the tie
+occurs exactly at $\alpha=(\lambda_B-h_Q+C^*D_R^{-1}C)/k$, which agrees with the edge law to first order. And at any
+field, for a unit simple slice eigenvector $v$,
+\begin{equation}\label{eq:coupling}
+  G^*Hv=\tfrac12\,T^*[\nabla\mathcal W,v],\qquad -c(v)=\bigl\|(G^*G)^+\,\tfrac12 T^*[\nabla\mathcal W,v]\bigr\|^2,
+\end{equation}
+with $T$ a covariant variant of $G$; in the continuum the right side of the first identity is
+$\sum_i[v_i,g_i]$ with $g=\nabla\mathcal W$. A mode is therefore decoupled from the gauge in two different ways:
+by symmetry, at any field, or by approach to a critical point, through the residual gradient.
+
+\paragraph{The three tests.} Each was registered before it was computed~\cite{gauge}.
+\begin{itemize}
+\item \emph{Berger spheres.} The twist has the same eigenvalue in every reading, to $9\times10^{-13}$. At $t=3$,
+$y=1.5$, among sectors $j\le12$, the lower edge is $x=-5.0887$ on the slice against $-4.6116$ at $\alpha=1$.
+On the Berger path the onset moves from $t_A$ at $\alpha=1$ towards $t_*$, with a $1/\alpha$ coefficient
+$0.0263256$ predicted from the slice against $0.0263255$ by Richardson extrapolation.
+\item \emph{The 600-cell with Wilson's action~\cite{wilson}.} On the lattice whose vertices are the binary
+icosahedral group, character theory shows that $298$ of the $2{,}160$ link directions are gauge-blind at every
+background symmetric under that group. At the four floor hand-offs found, the predicted edge shifts agree with the
+measured ones to $2\times10^{-5}$ relative, and an exact lattice reflection pairs them.
+\item \emph{Generic lattice backgrounds.} At heatbath fields, which have no symmetry and are not stationary, no
+scored low mode was protected. Along one gradient flow the rate fell roughly like the square of the residual
+gradient, but the registered slope test failed, as did two other registered checks; they are reported as failed.
+\end{itemize}
+
+\section{A reduced quantum model}\label{sec:quantum}
+
+\emph{The Six Shapes of the Small Room}~\cite{sixshapes} quantizes only the spatially constant modes on $S^3_t$, a
+matrix quantum mechanics with no inhomogeneous modes kept or integrated out. Its main facts, all for that reduced
+model:
+\begin{itemize}
+\item \PROVED. The potential is $V=\tfrac12|\nabla W|^2$, where for $SU(2)$ the superpotential $W$ is the Chern--Simons
+functional rescaled by $1/(2\sqrt t\,g^2)$. The Hamiltonian factorizes exactly, and the ground-state energy lies
+strictly above the harmonic zero-point energy at the origin.
+\item \PROVED. The classical vacua are labelled by $\operatorname{Hom}(\mathfrak{su}(2),\mathfrak g)$. At the
+winding-one vacuum the six normal modes are explicit; Helike's frequency is $2/\sqrt t$, and a breathing mode
+with frequency $\tfrac12(\sqrt{t+8}-\sqrt t)$ is the lowest for every $t>0$.
+\item \PROVED\ and computer-assisted. For $SU(2)$ at $t=3$ and small coupling there is a level crossing in an auxiliary
+source parameter, a tunnelling hand-off between the wells, and a certified upper bound on the lowest charge-neutral
+excitation at five registered couplings.
+\end{itemize}
+So in the reduced quantum model it is the breathing mode, not the twist, that is softest. The paper states that
+nothing in it orders the physical excitations of the full theory and that nothing in it is a claim about the mass
+gap. A separate working paper uses the twist as a probe in a published sphere matrix model~\cite{bvq} and leaves the
+ordering of its scalar and tensor states unresolved~\cite{probe}.
+
+\section{How the results were obtained}\label{sec:method}
+
+The programme uses four kinds of evidence, and each statement says which kind it rests on.
+\begin{itemize}
+\item \textbf{Proofs} in the ordinary sense, including all the structural statements of Section~\ref{sec:gauge} and
+the exactness of the twist.
+\item \textbf{Certificates}: inertia of interval matrices by $LDL^{\mathsf T}$ factorization and Sylvester's law,
+Gershgorin bounds by interval bisection, and box coverings, all in outward-rounded arithmetic.
+\item \textbf{Formal checks}: polynomial identities for the edges in Lean~4 with Mathlib~\cite{lean4,mathlib}.
+\item \textbf{Registered computations}: before a scored computation runs, its hypotheses, tolerances and pass/fail
+gates are written down and committed, in the manner of pre-registration in the empirical
+sciences~\cite{nosek}. Results are scored against the registration, failed gates stay failed, and later analysis
+is labelled post hoc.
+\end{itemize}
+The failures are part of the record. In~\cite{byenough} the charge prediction for the competitor failed at
+$4$ of $38$ points and a ``blind competitor'' reading at $129$ of $193$; in~\cite{gauge} a sector-charge prediction
+failed at one of $27$ points, and three of the registered lattice gates failed. Each saved receipt is pinned to a
+commit of the public repository.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item The all-sector edge as a theorem, including its gauge-orthogonal form and the exact slice threshold $t_*$.
+\item The floor outside $t\in[2.75,10]$, and whether there is an upper limit on the Berger path (conjecturally none).
+\item What sets the size of the rate $c$: it is about $3\times10^{-4}$ at the 600-cell hand-offs and about $4$ at
+the lower edge of the Berger window.
+\item Why, near a field with an emerging continuous stabilizer, the nearly singular gauge direction contributes so
+little to $c$ in the flows computed, and whether that persists as the singular value tends to zero.
+\item Fields that are not homogeneous, where even the exactness of the twist is open.
+\item Other groups. For $SU(3)$ along hypercharge the twist is the floor nowhere, and for $SU(4)$ and $Sp(2)$ it lives
+on the coroot of the highest root rather than on the principal circle~\cite{byenough}.
+\item Any honest bridge from these classical floors to the quantum theory beyond the reduced model.
+\end{enumerate}
+
+\section{Reading guide}\label{sec:guide}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Paper & Read it for & Status \\
+\midrule
+\emph{The Floor Theorem}~\cite{floor} & The Berger field; Theorem~\ref{thm:A}; the Poincar\'e quotient; the floor law
+  & posted, v3 \\
+\emph{By Enough, But Not Too Much}~\cite{byenough} & The family $(x,y,t)$; the twist's closed form and ladder; the
+  window and its edges; Lean checks; other groups & posted, v1.1; v2 in draft \\
+\emph{What the Gauge Cannot Reach}~\cite{gauge} & Selection rule, rate and edge law; the exact coupling identity;
+  the 600-cell & living draft \\
+\emph{The Six Shapes of the Small Room}~\cite{sixshapes} & The reduced quantum model; superpotential; six modes
+  & posted, v1 \\
+\emph{Reading the Curve}~\cite{rtc} & A discrete Yang--Mills scheme on the Poincar\'e sphere; the $t=3$ floor-law
+  eigenvalue as an exact lattice eigenvalue
+  & posted \\
+\emph{Helike as a Probe}~\cite{probe} & A numerical probe in a published quantum matrix model & working paper \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Record.} An earlier posting of mine claimed a proof of the Yang--Mills mass gap. That claim is withdrawn,
+and \emph{The Lowest Note}~\cite{lowestnote} replaces it with a conjectural framework in which every statement carries
+a status label. Nothing in this guide depends on that framework. The code, data and receipts for every computation
+cited here are in the public repository \url{https://github.com/nurdymuny/gigi}.
+
+\begin{thebibliography}{99}\small
+\bibitem{atiyahbott} M. F. Atiyah and R. Bott, The Yang--Mills equations over Riemann surfaces, \emph{Phil. Trans. R.
+Soc. Lond. A} \textbf{308} (1983) 523--615.
+\bibitem{bvq} A. P. Balachandran, S. Vaidya and A. R. de Queiroz, A matrix model for QCD, \emph{Mod. Phys. Lett. A} (2015),
+\href{https://doi.org/10.1142/S0217732315500807}{doi:10.1142/S0217732315500807},
+\href{https://arxiv.org/abs/1412.7900}{arXiv:1412.7900}.
+\bibitem{berger1961} M. Berger, Les vari\'et\'es riemanniennes homog\`enes normales simplement connexes \`a courbure
+strictement positive, \emph{Ann. Scuola Norm. Sup. Pisa} \textbf{15} (1961) 179--246.
+\bibitem{bl1981} J.-P. Bourguignon and H. B. Lawson, Stability and isolation phenomena for Yang--Mills fields,
+\emph{Comm. Math. Phys.} \textbf{79} (1981) 189--230, \href{https://doi.org/10.1007/BF01942061}{doi:10.1007/BF01942061}.
+\bibitem{bls1979} J.-P. Bourguignon, H. B. Lawson and J. Simons, Stability and gap phenomena for Yang--Mills fields,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{76} (1979) 1550--1553.
+\bibitem{floor} B. R. Davis, The Floor Theorem for the Yang--Mills Hessian at the Berger field: a floor law across the
+Berger spheres, version 3, 2026, \href{https://doi.org/10.5281/zenodo.24471504}{doi:10.5281/zenodo.24471504}
+(concept DOI \href{https://doi.org/10.5281/zenodo.24386613}{10.5281/zenodo.24386613}).
+\bibitem{byenough} B. R. Davis, By Enough, But Not Too Much: where the twist is the floor of the Yang--Mills Hessian on
+Berger spheres, version 1.1, 2026, concept DOI
+\href{https://doi.org/10.5281/zenodo.24472820}{10.5281/zenodo.24472820}.
+\bibitem{gauge} B. R. Davis, What the Gauge Cannot Reach: a selection rule and an edge law for gauge-fixed spectra,
+living draft, 2026, \url{https://github.com/nurdymuny/gigi/tree/main/docs/papers/what-the-gauge-cannot-reach}.
+\bibitem{sixshapes} B. R. Davis, The Six Shapes of the Small Room: the Chern--Simons superpotential, Helike, and the
+breathing competitor, version 1, 2026, \href{https://doi.org/10.5281/zenodo.24658553}{doi:10.5281/zenodo.24658553}.
+\bibitem{rtc} B. R. Davis, Reading the curve, not counting the points: a two-ring Petrov--Galerkin curvature force for
+discrete Yang--Mills dynamics on the Poincar\'e homology sphere, 2026,
+\href{https://doi.org/10.5281/zenodo.24328085}{doi:10.5281/zenodo.24328085}.
+\bibitem{probe} B. R. Davis, Helike as a probe of a quantum Yang--Mills model, working paper, 2026,
+\url{https://github.com/nurdymuny/gigi/tree/main/docs/papers/helike-quantum-probe}.
+\bibitem{lowestnote} B. R. Davis, The Lowest Note: a geometric theory of the Yang--Mills mass gap (a conjectural
+framework), 2026.
+\bibitem{faddeevpopov} L. D. Faddeev and V. N. Popov, Feynman diagrams for the Yang--Mills field, \emph{Phys. Lett. B}
+\textbf{25} (1967) 29--30.
+\bibitem{gribov} V. N. Gribov, Quantization of non-Abelian gauge theories, \emph{Nucl. Phys. B} \textbf{139} (1978)
+1--19.
+\bibitem{hornjohnson} R. A. Horn and C. R. Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013.
+\bibitem{jaffewitten} A. Jaffe and E. Witten, Quantum Yang--Mills theory, in \emph{The Millennium Prize Problems},
+Clay Mathematics Institute and American Mathematical Society, 2006, 129--152.
+\bibitem{klc2021} K. Kumar, O. Lechtenfeld and G. Pican\c{c}o Costa, Instability of cosmic Yang--Mills fields,
+\emph{Nucl. Phys. B} \textbf{973} (2021) 115583,
+\href{https://doi.org/10.1016/j.nuclphysb.2021.115583}{doi:10.1016/j.nuclphysb.2021.115583}.
+\bibitem{lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated
+Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf.
+Certified Programs and Proofs (CPP 2020)}, 2020, 367--381.
+\bibitem{nielsen} N. K. Nielsen, On the gauge dependence of spontaneous symmetry breaking in gauge theories,
+\emph{Nucl. Phys. B} \textbf{101} (1975) 173--188.
+\bibitem{nielsenolesen} N. K. Nielsen and P. Olesen, An unstable Yang--Mills field mode, \emph{Nucl. Phys. B}
+\textbf{144} (1978) 376--396.
+\bibitem{nosek} B. A. Nosek, C. R. Ebersole, A. C. DeHaven and D. T. Mellor, The preregistration revolution,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{115} (2018) 2600--2606.
+\bibitem{oneill} B. O'Neill, The fundamental equations of a submersion, \emph{Michigan Math. J.} \textbf{13} (1966)
+459--469.
+\bibitem{savvidy} G. K. Savvidy, Infrared instability of the vacuum state of gauge theories and asymptotic freedom,
+\emph{Phys. Lett. B} \textbf{71} (1977) 133--134.
+\bibitem{singer} I. M. Singer, Some remarks on the Gribov ambiguity, \emph{Comm. Math. Phys.} \textbf{60} (1978) 7--12.
+\bibitem{wilson} K. G. Wilson, Confinement of quarks, \emph{Phys. Rev. D} \textbf{10} (1974) 2445--2459.
+\bibitem{zwanziger} D. Zwanziger, Local and renormalizable action from the Gribov horizon, \emph{Nucl. Phys. B}
+\textbf{323} (1989) 513--544.
+\end{thebibliography}
+
+\end{document}

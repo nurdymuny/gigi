@@ -29,7 +29,7 @@
 \title{What the Gauge Cannot Reach\\[4pt] \large A Selection Rule and an Edge Law for Gauge-Fixed Spectra}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (living draft, version 0.1)}
+\date{December 2026 (living draft, version 0.2)}
 
 \begin{document}
 \maketitle
@@ -325,6 +325,36 @@ $4.070731$ & 8-fold & $+2.736876\times10^{-3}$ & $+2.736823\times10^{-3}$ & $+0.
 Every edge moved into the gauge-blind band. At every gauge-fixed edge, the floor equals the gauge-blind value to
 $3\times10^{-13}$. The mirror edges agree to the same digits.
 
+\subsection{Without symmetry}\label{sec:modewise}
+
+The engine's own lattices are symmetric; a generic background is not. In a thermal or partly flowed configuration
+the selection rule has nothing to act through, so every mode has a rate $c=-w^*K^{-1}w$ with $w=Q^*Hv$, bounded by
+$\norm w^2/\sigma_{\max}(G)^2\le|c|\le\norm w^2/\sigma_{\min}(G)^2$. Differentiating $G^*\nabla S=0$ gives
+$G^*HX=-(\partial_XG)^*\nabla S$, and so $|c|\le\norm{\nabla S}^2/\sigma_{\min}(G)^4$.
+
+\COMPUTED{} (registered; SU(2) Wilson action on the engine's $D=4$, $L=4$ cubic graph and on the buckyball).
+\begin{itemize}
+\item \emph{Nothing is protected.} At every heatbath background, every scored low mode has $|c|\ge0.007$ of the
+slice scale (cubic) and $\ge0.26$ (buckyball).
+\item \emph{The observer's share is large.} At $\alpha=1$ the gauge-fixed floor sits below the slice floor by
+$0.03$--$0.27$ (cubic) and $0.35$--$1.08$ (buckyball), against floors of $-1.7$ to $-3.8$.
+\item \emph{Protection returns quadratically.} Under gradient flow, the floor's $|c|$ falls decade by decade with
+slopes $0.81$, $2.03$, $2.86$ and $2.00$ against $\norm{\nabla S}$. The registered slope gate on the last four
+samples ($2.35$ against $[1.7,2.3]$) failed.
+\item \emph{An unpredicted detail.} $\sigma_{\min}(G)\propto\norm{\nabla S}$ near the end of the flow, which
+approaches a flat connection with an abelian stabilizer. The bound above becomes vacuous there, yet the floor
+decouples like $\norm{\nabla S}^2$.
+\item \emph{Three registered gates failed,} and are kept as failed.
+  \begin{itemize}
+  \item A finite-difference step: round-off in action differences.
+  \item The $1\%$ rate gate at $\alpha=64,128$: on these backgrounds the asymptotic regime starts near
+  $\alpha\sim10^3$--$10^5$, and the shift converges to $c$ beyond it.
+  \item The isolation threshold: it must exceed $|c|/\alpha$, not a fixed $10^{-6}$.
+  \end{itemize}
+\end{itemize}
+So the selection rule is the exact edge of a smooth law: with symmetry, $c=0$ for gauge-blind modes; without it,
+$c=O(\norm{\nabla S}^2)$ near a critical point.
+
 \section{A spring at the end of a resonance}\label{sec:plasma}
 
 The structure needs no gauge, only a nonnegative penalty on a subspace and the constraint the penalty relaxes. Take a
@@ -364,15 +394,10 @@ the slice predicts.
 believe this is the gauge equivalence $h^{1-s}=h\cdot h^{-s}$, but the proof is not written.
 \item \OPEN{} The rates are small on the 600-cell ($|c|\sim3\times10^{-4}$ at the hand-offs) and large on the sphere
 ($|c|\approx4$ at Helike's lower edge). I do not know which features of the coupling $C$ set the scale.
-\item \OPEN{} Lattices without symmetry. Proposition~\ref{prop:rate} needs no group: a slice mode $v$ is protected to
-first order exactly when $Q^*Hv=0$.
+\item \OPEN{} Generic backgrounds near critical points where the gauge map degenerates. Section~\ref{sec:modewise}
+finds $|c_{\rm floor}|\propto\norm{\nabla S}^2$ even while $\sigma_{\min}(G)\to0$. Explaining why the floor stays
+away from the emerging stabilizer is open.
 \end{itemize}
-
-\begin{conjecture}\label{conj:modewise}
-On a gauge lattice without symmetry, the $\alpha$-dependence of an isolated slice eigenvalue is controlled by the
-coupling $\norm{Q^*Hv}^2/\sigma_{\min}(G)^2$. Along a background family, it switches on only where the floor's
-coupling $Q^*Hv$ to the gauge range does.
-\end{conjecture}
 
 \paragraph{Record.} Every \COMPUTED{} statement was registered before its computation. The registrations, results and
 receipts are in \url{docs/research/} and \url{research/gauge-observer-20261202/} of the GIGI repository. Failed gates

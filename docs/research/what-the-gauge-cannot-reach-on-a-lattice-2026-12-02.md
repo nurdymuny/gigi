@@ -127,3 +127,9 @@ At every background I tried, **the floor of the whole slice was a gauge-blind mo
   University Press, 2013), Ch. 4.
 - **Receipt:** [`research/gauge-observer-20261202/lattice.py`](../../research/gauge-observer-20261202/lattice.py) →
   `lattice.json`.
+
+**Correction (later the same day).** Above, I wrote that the engine's production lattice has no symmetry group. That
+is wrong. Its canonical lattices (`cubic`, `cubed_sphere`, the buckyball) all have large symmetry groups; what removes
+the symmetry is a generic background. The mode-by-mode test of that case is
+[registered here](the-observer-without-symmetry-prereg-2026-12-02.md), with
+[results here](the-observer-without-symmetry-results-2026-12-02.md).

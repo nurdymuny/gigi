@@ -69,3 +69,9 @@ undercut sooner. The three points the earlier computation left unresolved now ha
 
 Receipt: [`research/gauge-observer-20261202/sigma.py`](../../research/gauge-observer-20261202/sigma.py) → `sigma.json`.
 It uses the symbolic rows of `scripts/ricci_su2_exact_edge.py` and needs SymPy.
+
+**Correction after review (later the same day).** The guaranteed sectors above (for example 285 at
+$(8,\sqrt8,0.1)$, and 536, 515 and 971) come from evaluating a sufficient bound on a sampled grid. They are estimates,
+not certified tail cutoffs. The existence statement does not use them. A decreasing tail bound is in the
+[v2 review draft of *By Enough*](https://github.com/nurdymuny/gigi/blob/6c68edc5/docs/papers/by-enough/paper.pdf).
+The receipt also holds 1,811 eligible point-sector checks, not 1,792.

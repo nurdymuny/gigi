@@ -91,3 +91,9 @@ It is the sphere's Proposition 3, with the charge sector replaced by an isotypic
 
 Receipts: [`research/gauge-observer-20261202/handoff.py`](../../research/gauge-observer-20261202/handoff.py) →
 `handoff.json`.
+
+**Correction after review (later the same day).** These backgrounds are not stationary points of the action. A
+negative slice floor here is a direction of negative curvature at a non-critical field. It is not the instability of
+a solution, and "a lattice Helike" overstates it: at the sampled backgrounds the blind eigenvalue is the floor and does
+not move with the penalty. The $s\mapsto1-s$ mirror is now proved (vertex inversion followed by a gauge transformation;
+*What the Gauge Cannot Reach*, v0.3, Proposition on the exact reflection).

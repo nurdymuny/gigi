@@ -133,3 +133,9 @@ is wrong. Its canonical lattices (`cubic`, `cubed_sphere`, the buckyball) all ha
 the symmetry is a generic background. The mode-by-mode test of that case is
 [registered here](the-observer-without-symmetry-prereg-2026-12-02.md), with
 [results here](the-observer-without-symmetry-results-2026-12-02.md).
+
+**Correction after review (later the same day).** These backgrounds are not stationary points of the action. A
+negative slice floor here is a direction of negative curvature at a non-critical field. It is not the instability of
+a solution, and "a lattice Helike" overstates it: at the sampled backgrounds the blind eigenvalue is the floor and does
+not move with the penalty. The $s\mapsto1-s$ mirror is now proved (vertex inversion followed by a gauge transformation;
+*What the Gauge Cannot Reach*, v0.3, Proposition on the exact reflection).

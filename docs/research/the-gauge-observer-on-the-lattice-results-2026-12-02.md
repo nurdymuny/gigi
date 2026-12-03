@@ -67,3 +67,9 @@ $10^{-15}$ at every point.
 
 Receipts: [`research/gauge-observer-20261202/lattice.py`](../../research/gauge-observer-20261202/lattice.py) →
 `lattice.json`; `lattice_posthoc.py` → `lattice_posthoc.json`.
+
+**Correction after review (later the same day).** These backgrounds are not stationary points of the action. A
+negative slice floor here is a direction of negative curvature at a non-critical field. It is not the instability of
+a solution, and "a lattice Helike" overstates it: at the sampled backgrounds the blind eigenvalue is the floor and does
+not move with the penalty. The $s\mapsto1-s$ mirror is now proved (vertex inversion followed by a gauge transformation;
+*What the Gauge Cannot Reach*, v0.3, Proposition on the exact reflection).

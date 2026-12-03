@@ -1,11 +1,14 @@
 # What the Gauge Cannot Reach
 
-A living draft (version 0.3, 2 December 2026). It covers a selection rule and an edge law for classical gauge-fixed
+A living draft (version 0.4, 2 December 2026). It covers a selection rule and an edge law for classical gauge-fixed
 spectra $H+\alpha GG^*$, with registered tests on Berger spheres, the 600-cell and the engine's lattice graphs. The
 plasma end spring appears
 only as a boundary-penalty analogue.
 
 - **Source:** `paper.tex`, using the house style `../dgstyle.tex`. **Build:** `pdflatex paper.tex` twice.
+- **Figures:** `python make_figures.py` writes `figures/fig_*.pdf` from the saved receipts. Figure 1 also needs
+  `python make_data.py`, which writes `data/alpha_sweep.json` from the Square 3 operators (an illustration, not a
+  registered test). Both run from the repository root with numpy, scipy and matplotlib.
 - **The record:** tests were registered before their scored computations. The registrations and results are in
   `docs/research/`:
   - the gauge-observer notes;

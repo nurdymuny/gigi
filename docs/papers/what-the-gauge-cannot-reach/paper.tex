@@ -4,6 +4,7 @@
 \newcommand{\dgshorttitle}{What the Gauge Cannot Reach}
 \newcommand{\dgauthorshort}{B. R. Davis}
 \input{../dgstyle}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{url}
@@ -29,7 +30,7 @@
 \title{What the Gauge Cannot Reach\\[4pt] \large A Selection Rule and an Edge Law for Gauge-Fixed Spectra}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (living draft, version 0.3)}
+\date{December 2026 (living draft, version 0.4)}
 
 \begin{document}
 \maketitle
@@ -166,6 +167,17 @@ $(Q^*HQ+\alpha K-\lambda)^{-1}=\alpha^{-1}K^{-1}+O(\alpha^{-2})$. First-order de
 gives the claim.
 \end{proof}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_alpha_sweep.pdf}
+\caption{The readings and the slice on the 600-cell, at the background $s=0.35$. Eigenvalues of $A(\alpha)$ below
+$0.2$ over four and a half decades of penalty weight, coloured by where each eigenvector lives: in the gauge-blind
+components (orange), mostly horizontal (purple), or mostly in the gauge range (grey). The gauge-blind floor is the same
+at every $\alpha$ (Theorem~\ref{thm:selection}). Reachable modes rise toward their slice values, marked at the right
+(Theorem~\ref{thm:nesting}, Proposition~\ref{prop:rate}). At soft penalty, gauge directions enter the low spectrum near
+$\alpha\sigma_{\min}^2$ (dashed). An illustration computed from the Square~3 operators, not a registered test.}\label{fig:sweep}
+\end{figure}
+
 \begin{proposition}[critical decoupling; \PROVED]\label{prop:critical}
 For an invariant function $f$ under an isometric action, if $p$ is critical then $HG=0$, even if the action has a
 continuous stabilizer at $p$. Hence $C=0$ and $Q^*HQ=0$. Every slice rate $c_i$ vanishes, and the spectrum of
@@ -259,7 +271,18 @@ At $27$ pairs $(t,y)$, the slice scan for $j\le12$ found one interval at step $0
 corresponding finite-sector interval at $\alpha=1$. This is not a no-holes theorem or an all-sector boundary. Sector
 $j=0$ set the lower edge at all $27$ pairs; at $(t,y)=(2,1.5)$ the rival was neutral rather than charge $\pm1$, so the
 charge prediction failed there. On the Berger path, the measured onset moves from $t_A=2.7311$ at $\alpha=1$ toward
-the slice value $t_*=2.6980$. The predicted coefficient $0.0263256$ compares with $0.0263255$ by Richardson extrapolation.
+the slice value $t_*=2.6980$. The predicted coefficient $0.0263256$ compares with $0.0263255$ by Richardson extrapolation
+(Figure~\ref{fig:band}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_helike_band.pdf}
+\caption{\emph{(a)} The band of fields $x$ where the twist is the floor of the sectors $j\le12$, at the $27$ registered
+pairs $(t,y)$: on the slice (blue, shaded) and in the reading at $\alpha=1$ (purple dashes). The upper edges nearly
+coincide; the slice's lower edge lies below the reading's at every pair. \emph{(b)} The onset on the Berger path,
+$t(\alpha)$, against $1/\alpha$, approaching the slice value $t_*$. The dashed line has the slope predicted from the
+Schur rate.}\label{fig:band}
+\end{figure}
 
 \subsection{Positive \texorpdfstring{$x$}{x} loses, gauge-invariantly}
 
@@ -321,7 +344,17 @@ smallest margin $1.31$. At $(t,y,x)=(8,\sqrt8,0.1)$ the first undercut in the sc
 $j=70$ on the slice. The previously reported $j=285$ is an estimate from a sampled sufficient bound, not a certified
 tail cutoff. The existence proof does not use it. The decreasing tail bound is given in the
 \href{https://github.com/nurdymuny/gigi/blob/6c68edc5/docs/papers/by-enough/paper.pdf}{v2 review draft of \emph{By Enough}}.
-\emph{The observer delays the loss; it does not prevent it.}
+\emph{The observer delays the loss; it does not prevent it} (Figure~\ref{fig:xpos}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_positive_x.pdf}
+\caption{The observer delays the loss. For each registered point with $x>0$, the first sector in which a state
+undercuts the twist, in the reading $H+GG^*$ (rings) and on the slice (dots), computed to $j=80$; a grey bar joins
+them where they differ. At most points both readings lose in sector $0$ or $1$. At $t=8$ and $t=12$ the slice can hold
+the twist for dozens of sectors longer, and at three points past $j=80$. Theorem~\ref{thm:xpos-slice} says the slice
+loses eventually at every point.}\label{fig:xpos}
+\end{figure}
 
 \section{The 600-cell}\label{sec:lattice}
 
@@ -423,7 +456,19 @@ Each refined edge moved into the gauge-blind band. The extrapolated shifts match
 crossings to $2\times10^{-5}$ relative; the slope condition is needed for a general multiplet. At each refined
 gauge-fixed edge the floor matches the blind eigenvalue \emph{at that background} to $3.1\times10^{-13}$ relative.
 The grid-level nesting gate did not resolve the edge shifts, which are smaller than its step, and the critical-edge
-gate was vacuous: none of the four refined crossings is critical.
+gate was vacuous: none of the four refined crossings is critical. Figure~\ref{fig:handoff} shows the
+circle and the edge shifts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_handoff.pdf}
+\caption{\emph{(a)} The lowest gauge-blind slice eigenvalue (orange) and the lowest reachable one (blue) around the
+circle of symmetric backgrounds $h^s$. The reachable mode holds the floor only in the two shaded windows, which the
+exact reflection $s\mapsto11-s$ pairs (Proposition~\ref{prop:mirror}). \emph{(b)} The shift of the gauge-fixed edges at
+$\alpha=1,4,16,32,64,128$ against $1/\alpha$ (points), with the first-order prediction $-c/(\alpha\Delta_S')$ computed
+from the slice alone (dashes). Both edges move into the gauge-blind band; the departure at $\alpha=1$ is the
+second-order term.}\label{fig:handoff}
+\end{figure}
 
 \subsection{Away from symmetric backgrounds}\label{sec:modewise}
 
@@ -461,7 +506,19 @@ fell like $\norm{\nabla\mathcal W}^2$. I did not predict this.
   \end{itemize}
 \end{itemize}
 Read with Theorem~\ref{thm:selection}, the protected modes of a symmetric background are the exact case of a
-correction that, in these runs, vanished like the square of the residual gradient.
+correction that, in these runs, vanished like the square of the residual gradient
+(Figure~\ref{fig:modewise}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_modewise.pdf}
+\caption{\emph{(a)} At eight heatbath backgrounds, the rate of every scored low slice mode relative to the slice
+scale. None comes near the registered protection threshold (dashed): without symmetry, nothing was protected.
+\emph{(b)} Along the gradient flow, the floor's rate $|c|$ (blue) and the error of the gauge-fixed floor at
+$\alpha=1$ (purple) against the residual gradient, which decreases to the right; the last decade has slope $2.00$.
+\emph{(c)} The smallest nonzero singular value of $G$ along the same flow falls in proportion to the gradient as the
+flow approaches a flat connection with a continuous stabilizer.}\label{fig:modewise}
+\end{figure}
 
 \section{Discussion}\label{sec:discussion}
 

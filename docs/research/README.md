@@ -134,6 +134,58 @@ The Ricci reconstruction programme that came before this (the two-ring PG paper,
 stability studies) is a series of paired specifications and results in [`docs/`](../), named `RICCI_*_SPEC.md` and
 `RICCI_*_RESULTS.md`. They are indexed in [`docs/README.md`](../README.md#the-ricci-reconstruction-series).
 
+## Yang-Mills geometric requirements
+
+| date | note |
+| --- | --- |
+| 23 Nov | [Yang-Mills Requirements as Geometric Objects](yang-mills-geometric-identities-2026-11-23.md) |
+| 23 Nov | [Adversarial review of the Yang Mills geometric identities](yang-mills-geometric-identities-adversarial-review-2026-11-23.md): reproduced finite results, acceptance failures, and amendments needed before the excitation study |
+| 23 Nov | [Pre-registration: the lowest excitation on SU(2) ladders](../../research/ym-ladder-20261123/prereg_lowest_excitation.md) |
+| 23 Nov | [Helike as a probe of a published quantum Yang-Mills model](helike-quantum-probe-preregistration-2026-11-23.md): exact sphere-model translation, gauge-invariant probes, independent excitation comparison and gated experiment |
+| 23 Nov | [Helike quantum probe GPU amendment](helike-quantum-gpu-amendment-2026-11-23.md): RTX 5070 Laptop implementation, double precision, CPU agreement and resource gates; physics unchanged |
+| 23 Nov | [Helike quantum probe implementation record](helike-quantum-implementation-2026-11-23.md): complete invariant polynomial basis, exact Gaussian preconditioning and independently constructed oscillator reference |
+| 23 Nov | [Helike in a published quantum Yang-Mills model: first GPU survey](helike-quantum-probe-results-2026-11-23.md): 15 finite-cutoff cases replayed; directional/scalar responses separated; convergence and usefulness gate remains UNRESOLVED |
+| 24 Nov (updated) | [Illustrated Helike quantum working paper](../papers/helike-quantum-probe/README.md): 15 pages and eight reusable figures; geometric probe map, invariant co-metric, tensor module, full residual derivation and verified sector-refinement results; related-work comparison and reproducible source data |
+| 23 Nov | [Helike convergence amendment](helike-quantum-convergence-amendment-2026-11-23.md): frozen ground-energy width selection, spin-resolved levels, physical observable scaling and numerical enclosure estimates; execution outcome in the results note below |
+| 23 Nov | [Convergence correction review handoff](helike-quantum-convergence-corrections-2026-11-23.md): adversarial fixes, focused test receipts, unchanged physics and explicit review hold before a larger run |
+| 23 Nov | [Convergence amendment results](helike-quantum-convergence-results-2026-11-23.md): 24 saved GPU cases, width improvement measured, cutoff-16 attempt stopped at the fixed RAM budget; residual gate still open; complete logs and matrix evidence |
+| 24 Nov (original note date) | [Exploratory quantum edge](helike-quantum-edge-exploration-2026-11-24.md): 22 finite cases, corrected interpolation, signed-volume and shell diagnostics; exploratory interpretations kept separate from measured results |
+| 23 Nov | [Confirmatory crossing and state geometry](helike-quantum-crossing-preregistration-2026-11-23.md): six held-out couplings, complete spin projectors, state geometry and 15 gates; v3 preserves conditional separation, full survey not implemented or run |
+| 23 Nov | [Existing-control ordering pilot](quantum-order-controls-protocol-2026-11-23.md): tested conditional ordering, next distinct same-spin residuals, separate spin validation and corrected width baselines; no held-out measurements |
+| 23 Nov | [Next-level control results](quantum-order-controls-results-2026-11-23.md): six GPU cases and saved-state replay pass; next-level error prevents an overstatement at N=12; conditional tensor-lower at N=14, original convergence gate still open |
+| 24 Nov | [Sector-solver review and bounded execution](sector-review-protocol-2026-11-24.md): corrected full residuals, common sector allowance, mixed-precision disclosure and supervised evidence; existing controls only, through N=24 |
+| 24 Nov | [Sector-solver results](sector-review-results-2026-11-24.md): both controls pass the shared target-state residual check at N=20 and the stricter 0.01 check at N=22; 16 cases, four precision repeats and 36 matrix replays pass; wider scientific gates remain open |
+| 24 Nov | [Dome-envelope experiment](helike-dome-envelope-preregistration-2026-11-24.md): orbit-centered second envelope, frozen per-function comparisons and reviewed execution gates; measurement receipts in research/dome-controls-20261124 |
+| 24 Nov | [Dome-envelope results](helike-dome-envelope-results-2026-11-24.md): all 80 solves replay; five functions improve scalar residuals at all eight primary points but win per function at only three; one secondary truncation reversal leaves the scientific gate UNRESOLVED_TRUNCATION |
+| 24 Nov | [Contact sets the frame: the Bevel razor observation](helike-contact-frame-motivation-2026-11-24.md): the lived origin, direction versus contact guidance, approach versus sharpening angle, and the distinction between orbit placement and a proposed locally guided construction; retrospective motivation, no new experiment |
+| 24 Nov | [Dome projected-tail review](helike-dome-review-2026-11-24.md): finite-reference exterior sensitivity, the single-function versus joint-span distinction, and requirements for the next truncation gate |
+| 24 Nov | [Second-vacuum weak-coupling candidate](helike-second-vacuum-weak-coupling-2026-11-24.md): exact local Hessian decomposition, colour-space locking, harmonic energy count and a conditional global prediction |
+| 24 Nov | [Two-grain scope](helike-two-grain-scope-2026-11-24.md): proposed left-and-right eighteen-mode extension; oriented Chern-Simons versus auxiliary-function distinction, symmetry and domain gates; no spectral run |
+| 24 Nov | [Two-grain potential and local offset](helike-two-grain-phase1-2026-11-24.md): quadrature/invariant agreement and local offset approximately 3.37; 15 focused tests and five mechanism removals after review, with global excitation claims kept separate |
+| 24 Nov | [Local geometry and projected-tail audit](dome-local-review-protocol-2026-11-24.md): refusal fixes, independent Gaussian control, rotated geometric checks and a bounded 32-row existing-control replication; no new physical couplings |
+| 24 Nov | [Local geometry and projected-tail results](dome-local-review-results-2026-11-24.md): 32 rows replay; the 13.8% exterior change reproduces despite a tiny total-norm change; higher reference and precision checks, 41 focused tests and eight mechanism removals; old physical gate remains open |
+| 23 Nov | [A geometric evidence atlas for Yang-Mills experiments in GIGI](ym-evidence-continuum-gigi-plan-2026-11-23.md): model bundles, projector/response comparisons, explicit cross-model maps and twelve proposed integration gates; not deployed |
+
+## Latest Flux And Two-Grain Work
+
+| date | note |
+| --- | --- |
+| 24 Nov | [Positive-cone basis specification](helike-positive-cone-basis-spec-2026-11-24.md): exact energy form, fixed harmonic reference, same-control refinement; boundary realization still unresolved |
+| 24 Nov | [Positive-cone basis results](helike-positive-cone-basis-results-2026-11-24.md): valid-domain repair and unchanged weak-coupling controls pass; boundary, sector and full gap convergence remain open |
+| 24 Nov | [Cartesian boundary specification](helike-qspace-boundary-spec-2026-11-24.md): signed rank-two chart and inherited value/flux matching; no invented positive-sheet wall |
+| 24 Nov | [Cartesian boundary results](helike-qspace-boundary-results-2026-11-24.md): matching, not a wall; direct q-space oracle agreement, 36 focused tests and nine caught defects; full spectrum remains held |
+| 24 Nov | [Two-grain sphalerons and barriers](helike-two-grain-phase2-2026-11-24.md) |
+| 24 Nov | [Two-grain invariant basis budget](helike-two-grain-phase3-budget-2026-11-24.md) |
+| 24 Nov | [Reflections and intentions](helike-reflections-and-intentions-2026-11-24.md) |
+| 24 Nov | [Curl spectrum](helike-curl-spectrum-2026-11-24.md) |
+| 24 Nov | [Flux analysis](helike-flux-analysis-2026-11-24.md) |
+| 24 Nov | [Literature check](helike-literature-check-2026-11-24.md) |
+| 24 Nov | [Berger probe design](helike-berger-probe-design-2026-11-24.md) |
+| 24 Nov | [Flux-background design](helike-flux-background-design-2026-11-24.md) |
+| 24 Nov | [Original flux registration](helike-flux-background-registration-2026-11-24.md): historical frozen design; full execution held by the review amendment |
+| 24 Nov | [Flux review amendment](helike-flux-review-amendment-2026-11-24.md): physical-domain hold, independent refinement checks and fail-closed evidence |
+| 24 Nov | [Flux review results](helike-flux-review-results-2026-11-24.md): domain witness, corrected safeguards, focused test evidence and the exact remaining mathematical question |
+
 ## Where we were: status and strategy
 
 | date | note |

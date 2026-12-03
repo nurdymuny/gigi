@@ -14,3 +14,27 @@
 /docs/RICCI*.md -text
 /docs/MONODROMY*.md -text
 /docs/RICCI_HANDOFF_2026_11_17.md -text
+
+# Hash-pinned Helike quantum evidence and reproducible paper assets.
+/research/helike-quantum-probe-20261123/** -text whitespace=cr-at-eol
+/scripts/*ym_helike*.py -text
+/scripts/*quantum_order*.py -text
+/scripts/*sector_review*.py -text
+/research/sector-review-20261124/** -text whitespace=cr-at-eol,-blank-at-eol
+/research/dome-controls-20261124/** -text whitespace=cr-at-eol,-blank-at-eol
+/research/dome-local-review-20261124/** -text whitespace=cr-at-eol,-blank-at-eol
+/scripts/*dome_local_review*.py -text
+/scripts/*ym_two_grain*.py -text
+/research/two-grain-review-20261124/** -text whitespace=cr-at-eol,-blank-at-eol
+/docs/research/dome-local-review-*.md -text whitespace=cr-at-eol
+/scripts/*dome_execution*.py -text
+/docs/research/sector-*.md -text whitespace=cr-at-eol
+/research/quantum-order-controls-20261123/** -text whitespace=cr-at-eol
+/research/quantum-order-controls-20261123/**/*.txt whitespace=cr-at-eol,-blank-at-eol
+/docs/research/quantum-order-controls-*.md -text whitespace=cr-at-eol
+/docs/research/helike-quantum-*.md -text whitespace=cr-at-eol,-blank-at-eol
+/docs/research/helike-dome-*.md -text whitespace=cr-at-eol,-blank-at-eol
+/docs/papers/helike-quantum-probe/** -text whitespace=cr-at-eol
+# Retain exporter whitespace and the historical Markdown hard line breaks.
+/docs/papers/helike-quantum-probe/figures/*.svg whitespace=cr-at-eol,-blank-at-eol
+/research/helike-quantum-probe-20261123/**/source/docs/research/*.md whitespace=cr-at-eol,-blank-at-eol

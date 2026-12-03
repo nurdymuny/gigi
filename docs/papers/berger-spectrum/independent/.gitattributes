@@ -1,0 +1,4 @@
+# Keep the reviewer-supplied bytes exactly as received.
+floor_theorem_check.py -text whitespace=cr-at-eol
+floor_theorem_check_log.txt -text whitespace=cr-at-eol
+floor_theorem_check_receipt.json -text whitespace=cr-at-eol

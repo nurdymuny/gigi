@@ -8,6 +8,10 @@
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Floor Theorem for the Yang-Mills Hessian at the Berger Field: A Floor Law Across the Berger Spheres},
+  pdfauthor={Bee Rosa Davis}
+}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -21,11 +25,10 @@
 
 
 
-% Version 3 draft (21 November 2026): additions as a redline. \redlinetrue shows them (insertions blue, deletions red
-% and struck out); \redlinefalse gives the accepted text.
+% Version 3 comparison markup is retained; version 4 builds the clean text.
 \usepackage[normalem]{ulem}
 \newif\ifredline
-\redlinetrue
+\redlinefalse
 \newcommand{\redins}[1]{\ifredline{\color{blue}#1}\else#1\fi}
 \newcommand{\reddel}[1]{\ifredline{\color{red}\sout{#1}}\fi}
 
@@ -37,14 +40,14 @@
 \large A Floor Law Across the Berger Spheres}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{November 2026 (version \reddel{2}\redins{3.3\ifredline, draft\fi})}
+\date{December 2026 (version 4)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \redins{Let $A$ be the Levi-Civita connection of a Berger metric $g=(t,1,1)$ on $S^3=SU(2)$, viewed as an $SU(2)$
-connection; it is not a Yang--Mills critical point. We study the Hessian of the Yang--Mills energy at $A$, compressed
+connection. It is not a Yang--Mills critical point on the stretch interval certified here. We study the Hessian of the Yang--Mills energy at $A$, compressed
 to the gauge-orthogonal slice, sector by sector in the Peter--Weyl decomposition. In the sector of spin $j/2$ an
 explicit field, the twist $f\,(\hat\theta^1+i\hat\theta^2)\otimes(\tau_1+i\tau_2)$, is an exact gauge-orthogonal
 eigenvector with eigenvalue
@@ -57,7 +60,8 @@ round unit Poincar\'e sphere. Across all circle-symmetric fields the twist remai
 eigenvalue $(x+(j+2)/\sqrt t)^2+2\sqrt t\,x-y^2$, and it is the floor of every sector on the box $x\in[-3,-1.5]$,
 $y\in[0.5,3]$, $t\in[3,10]$. The construction reproduces the published round-sphere spectrum and Laquer's index. To
 our knowledge, these are the first exact eigenvalues of a Yang--Mills Hessian at a non-flat connection on a squashed
-three-sphere.}
+three-sphere.} The adjacent charge blocks of $H+GG^*$ also have the exact level $(j+2)^2/t-2t$ for $j\ge1$;
+in sector $j=1$ it gives the gap $6-16/t$ above the twist on the certified interval.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Yang--Mills Hessian; Berger sphere; Poincar\'e homology sphere; spectral
@@ -67,9 +71,10 @@ gap; Peter--Weyl decomposition; Weitzenb\"ock identity; computer-assisted proof.
 
 \section{Introduction}\label{sec:intro}
 
-The second variation of the Yang--Mills energy decides whether a connection is a local minimum, how
-fast nearby fields grow or decay under the gradient flow, and what spectral observables a lattice
-discretization must reproduce. At Yang--Mills fields on round spheres and symmetric spaces it is
+The second variation measures how the Yang--Mills energy bends in each direction. At a stationary field
+it tests local minimality and governs the linearized gradient flow; at a non-stationary field it is a
+local curvature measurement, not an equilibrium stability verdict. In either case it gives a spectral
+target for a lattice discretization. At Yang--Mills fields on round spheres and symmetric spaces it is
 classical. Bourguignon and Lawson~\cite{bl1981} studied stability and isolation over the round
 sphere and other locally homogeneous spaces. Laquer~\cite{laquer1984} computed the index and nullity
 of the canonical connection over every simply connected compact irreducible symmetric space; for a
@@ -584,7 +589,8 @@ the relaxed box $(x/l,1/l,1/x,t)\in[0,1]\times[0,1/50]\times[0,1/20]\times[2.75,
 
 Receipts are in \path{research/su2-floor-family-20261119/}. Independently, a first certificate on the full
 sector matrices of the fifteen sectors $j\le12$, $20$, $24$ agrees: \reddel{$1{,}091$ slices tile $[2.75,10]$ exactly in each of the fifteen sectors}\redins{in each of the fifteen sectors the slices tile $[2.75,10]$ exactly ($1{,}091$ slices in all)}, the finest $0.002$ wide near
-$t=2.75$, where the gap above the floor is smallest ($0.16$ for $j=4$, $0.18$ for $j=1$). Every slice has
+$t=2.75$, where the gap above the floor is smallest ($0.16$ for $j=4$, $2/11$ for $j=1$ in $H+GG^*$,
+see Proposition~\ref{prop:charge-neighbour}). Every slice has
 exactly four negative pivots and $\varepsilon<\delta$, the smallest margin $\delta-\varepsilon$ being $0.0018$.
 A degenerate slice at $t=3$ reproduces Table~\ref{tab:cert}
 (\path{scripts/ricci_su2_floor_interval_cert.py}, receipt
@@ -595,21 +601,22 @@ At $t=3$ this completes Proposition~\ref{prop:bottom}: $(j(j+2)-14)/3$ is the fl
 Berger field $(3,1,1)$, not only of those that survive on the Poincar\'e sphere.
 
 \begin{remark}[Below the range]\label{rem:tstar}
-There are two thresholds, one for each statement of Theorem~\ref{thm:range}.
+There are two comparisons below the certified interval, one for each operator in Theorem~\ref{thm:range}.
 \emph{Gauge-orthogonal spectrum.} In double precision, $\lambda_t(j)$ is its bottom in every sector $j\le40$ for
 every $t\in[2.7,2.75]$ tested. Below $t^*\approx2.6980$ (located by bisection) a lower eigenvalue appears, first
 in the sector $j=4$; at $t\le2$ the branch is the floor of no sector.
-\emph{The operator $H+GG^*$.} The threshold is algebraic. The charge-$0$ block of the sector $j=4$ has
-$\lambda_t(4)$ as an eigenvalue exactly when $s=\sqrt t$ is a root of its determinant, whose largest positive root
-is that of
+\emph{The operator $H+GG^*$.} The $j=4$, charge-$0$ crossing has an algebraic candidate.
+For $s=\sqrt t>0$, the largest positive zero of the determinant after subtracting $\lambda_t(4)$
+is the largest positive root of
 \[
   3s^{16}+121s^{14}+1066s^{12}-2836s^{10}-18624s^8+20992s^6+181248s^4-425984s^2+262144,
 \]
-$t_A=s^2=2.7311222782\ldots$ (\path{scripts/ricci_su2_tstar_exact.py}). In double precision, below $t_A$ that
-block has an eigenvalue under $\lambda_t(4)$, and between $t_A$ and $2.75$ no sector $j\le40$ has one
-(\path{scripts/ricci_su2_tA_scan.py}). So between $t^*$ and $t_A$ the eigenvalue of $H+GG^*$ below
-$\lambda_t(4)$ is not gauge-orthogonal, and the twist remains the floor of the slice. Only the range of
-Theorem~\ref{thm:range} is certified.
+giving $t_A=s^2=2.731122278238113623\ldots$ (\path{scripts/ricci_su2_tstar_exact.py} and the
+root enclosure in the independent-review supplement). In the double-precision scan the charge-$0$ block
+undercuts the twist just below $t_A$, and no tested sector $j\le40$ does so between $t_A$ and $2.75$
+(\path{scripts/ricci_su2_tA_scan.py}). Near the two crossings the observed orderings can therefore differ:
+the slice and $H+GG^*$ are not the same spectral comparison. The algebraic root is a block equality, not
+an all-sector floor certificate below $2.75$.
 \end{remark}
 
 \begin{corollary}\label{cor:family}
@@ -655,9 +662,66 @@ Laplacian on $f$, and $\lambda_2(0)=0$.
   \includegraphics[width=\textwidth]{figures/fig_floor_family.pdf}
   \caption{The floor law across the Berger family. (a) $\lambda_t(j)$ for $j=0,\dots,6$; dots mark where each
   twist goes free ($t_j$); shaded: the range of Theorem~\ref{thm:range}; dashed: $t^*$ of
-  Remark~\ref{rem:tstar}. (b) The floor gap on the Poincar\'e sphere, $(240-24t)/t$.}
+  Remark~\ref{rem:tstar}. (b) The twist-level difference $(240-24t)/t$ on the Poincar\'e sphere,
+  a certified floor gap on $[2.75,10]$.}
   \label{fig:family}
 \end{figure}
+
+\begin{proposition}[The adjacent charge level]\label{prop:charge-neighbour}
+On the Berger path, for every $j\ge1$ and $t>0$, the blocks of $H+GG^*$ with charges
+$q=\pm(l+1)$, $l=j/2$, have the eigenvalue
+\[
+  \mu_t(j)=\frac{(j+2)^2}{t}-2t.
+\]
+It is simple and lowest in each of these two blocks when $t>1$.
+For $j=1$ and $2.75\le t\le10$, it is also the next distinct eigenvalue above the twist in the full
+$H+GG^*$ sector. The gap there is $6-16/t$, equal to $2/11$ at $t=2.75$.
+\end{proposition}
+
+\begin{proof}
+Use the ordered states $(m,c_f,c_l)=(l,1,0),(l,0,1),(l-1,1,1)$ for $q=l+1$. In the charge basis
+$e_0,(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2$ on both internal factors (frame and Lie index),
+the rows of Lemma~\ref{lem:charge} give
+\[
+ B_{l+1}-\mu_t(j)I
+ =4\begin{pmatrix}
+ t & t & -\sqrt{lt}\\
+ t & 2t-1 & -\sqrt{lt}\\
+ -\sqrt{lt} & -\sqrt{lt} & l
+ \end{pmatrix}
+ =4\bigl(uu^*+(t-1)e_2e_2^*\bigr),
+ \qquad u=(\sqrt t,\sqrt t,-\sqrt l)^{\mathsf T},
+\]
+where $e_2=(0,1,0)^{\mathsf T}$ is the second coordinate of this block. In particular
+$(\sqrt{l/t},0,1)^{\mathsf T}$ is in the kernel for every $t>0$. For $t>1$ the shifted block
+is positive semidefinite of rank two. Charge reversal gives the other block.
+
+For $j=1$ the only remaining charges other than the twists are $\pm1/2$. At $q=1/2$ order the states
+$(m,c_f,c_l)$ as $(1/2,-1,1),(1/2,0,0),(-1/2,0,1),(1/2,1,-1),(-1/2,1,0)$.
+Substituting in the same rows, the five leading principal minors of $B_{1/2}-\mu_t(1)I$ have the
+form in the table, with $u_0=t-2$. The coefficient lists are in ascending powers of $u_0$.
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+Minor & Factor multiplying the polynomial & Coefficients \\
+\midrule
+1 & $2/t$ & $10,15,4$ \\
+2 & $4/t^2$ & $76,252,255,96,12$ \\
+3 & $32/t^3$ & $196,948,1713,1484,655,142,12$ \\
+4 & $64(t-1)/t^4$ & $296,3740,10730,13117,8169,2728,466,32$ \\
+5 & $256(t-1)^2/t^5$ & $32,1432,12804,24510,20777,9345,2324,302,16$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These minors are positive for $t\ge2$, so the two remaining blocks are strictly above $\mu_t(1)$
+there. Subtracting $\lambda_t(1)$ gives $6-16/t>0$ on the certified interval.
+\end{proof}
+
+This new level is for $H+GG^*$, not a second gauge-orthogonal floor law. The independent
+reconstruction gives a nonzero gauge projection at $(j,t)=(3,3.7)$ and does not recover $\mu_t(3)$ on
+the slice there. The comparison across all tested sectors through $j=160$ remains numerical; the
+exact gap just proved is the gap of sector $j=1$, not an inter-sector minimum.
 
 \paragraph{Further observations (double precision; not certified).} Two numerical experiments locate what
 the floor law is and is not (scripts and receipts in the repository; see the availability section).
@@ -747,16 +811,21 @@ in the block of charge $q=l$ the state of weight $m=l$ and type $(1,-1)$ has Ray
 $-8lx/\sqrt t+O(1)$, negative for large $l$ (\path{scripts/edge_wp2_symbolic.py}; at $(x,y,t)=(0.1,\sqrt{10},10)$ the
 sector $j=120$ already falls $0.58$ below the twist).\redins{ The test vector is not gauge-orthogonal, so this is a
 statement about $H+GG^*$; for the gauge-orthogonal spectrum the same behaviour is seen numerically but not proved by
-this argument, and the argument does not settle $x=0$.} So the all-sector edge \redins{of $H+GG^*$} is at most $\min(x^*_{12},0)$. That it equals
+this argument, and the argument does not settle $x=0$. The positive-$x$ loss on the slice is now proved separately by
+projecting the trial state in \href{https://doi.org/10.5281/zenodo.24785729}{\emph{What the Gauge Cannot Reach}}.}
+So the all-sector edge \redins{of $H+GG^*$} is at most $\min(x^*_{12},0)$. That it equals
 this is a conjecture for $t\ge3$; it fails near $t=2$, where a block of charge $q=l$ undercuts the twist first in the
 sector $j=16$ (\path{research/edge-theorem-20261121/}). The region is bounded below as well: $\lambda$ grows like $x^2$,
-while the gauge-orthogonal state $\hat\theta^0\otimes\tau_0$ of the sector $j=0$ has a Rayleigh quotient affine in
-$x$, so for strongly negative $x$ the twist is not the floor either (\path{scripts/edge_wp4_design_checks.py}).
+while the gauge-orthogonal state $\hat\theta^0\otimes\tau_0$ of the sector $j=0$ has Rayleigh quotient
+$4t+2y^2$, independent of $x$. Indeed varying $x$ differentiates
+$E=\tfrac12\{(y^2-2\sqrt t\,x)^2+2y^2(x-2/\sqrt t)^2\}$ twice, and the first component of a
+constant gauge variation is $[x\tau_0,\xi]$, perpendicular to $\tau_0$.
+Thus for strongly negative $x$ the twist is not the floor either.
 \reddel{Along the Berger path the crossings are exact: the $H+GG^*$ edge is crossed at $t=2.7311222782381144$ (the root
 $t_A$ of Remark~\ref{rem:tstar}, to $9\times10^{-16}$) and the gauge-orthogonal edge at $t=2.698026940521$ ($t^*$,
 to $10^{-12}$), both through the block $B_{4,0}$.}\redins{Along the Berger path, the computed $H+GG^*$ crossing agrees with
-the algebraic root $t_A=2.7311222782381144$ of Remark~\ref{rem:tstar} to $8\times10^{-16}$. The gauge-orthogonal crossing
-is located numerically, at $t^*=2.698026940521$ to $10^{-12}$; its closed form is open. Both crossings occur in the
+the algebraic root $t_A$ of Remark~\ref{rem:tstar} to about $10^{-15}$. The gauge-orthogonal crossing
+is located numerically near $t^*=2.69802694052$; its closed form is open. Both crossings occur in the
 sector $j=4$; the $H+GG^*$ crossing is through the block $B_{4,0}$.} (\path{scripts/ricci_su2_exact_edge.py}). The thresholds of
 Remark~\ref{rem:tstar} are therefore not special to the Berger field: they are where its path meets the edge. The edge is a crossing, not an avoided one: the
 twist is alone in its charge block and every competitor found has a different charge, and eigenvalues of different
@@ -813,8 +882,8 @@ $S^3$~\cite{avramidicollopy2012,klc2021}) did not contain such an edge; the clos
 
 \paragraph{The round sphere.} At $g=(1,1,1)$ the Levi-Civita connection is a Yang--Mills field (the
 meron), and the same construction gives $-2$, $1$, $6$, $7$ and $10$ as the lowest gauge-orthogonal eigenvalues of the sectors $j=0,\dots,4$, in spins $0$ to $2$. That is the
-published fluctuation spectrum~\cite{klc2021}\redins{ (\path{scripts/ricci_su2_round_sphere_check.py}, receipt
-\path{research/su2-left-invariant-sector-20261119/round_sphere_check.json})}. It has exactly one negative eigenvalue, so index one,
+published fluctuation spectrum~\cite{klc2021}\redins{ (script \path{ricci_su2_round_sphere_check.py},
+receipt \path{round_sphere_check.json})}. It has exactly one negative eigenvalue, so index one,
 as Laquer's theorem requires for a group manifold~\cite{laquer1984}. Without the commutator it gives
 the coexact $1$-form spectrum of the unit $S^3$: $j^2$ and $(j+2)^2$ with their multiplicities, and
 gauge zeros.
@@ -852,8 +921,9 @@ $59.52$ & 2 & --- & $61.92$ & $60.69$ & $57.50$ \\
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{Scope.} The result concerns the classical linearised operator. At a field that is not at
-rest, how gauge directions are separated from physical ones is a choice; the theorem is stated for the
-$L^2$ (Coulomb) slice, and the full Hessian is given alongside. The theorem is not a statement about the
+rest, keeping gauge directions with a finite penalty can change a spectral reading. The theorem compares
+the $L^2$ (Coulomb) slice with $H+GG^*$; their agreement at the floor here need not extend to other levels.
+The theorem is not a statement about the
 quantum theory and not a Yang--Mills mass gap.
 
 \paragraph{What is special.} The value $(j(j+2)-14)/3$ is tied to $t=3$, but the mechanism is not. The
@@ -882,8 +952,9 @@ of each sector.
 This work received no funding. The author declares no competing interests.
 
 \section*{Code and data availability}
-All programs and certificates are in the \textsc{GIGI} repository,
-\url{https://github.com/nurdymuny/gigi} (tag \texttt{\reddel{floor-theorem-v2}\redins{floor-theorem-v3.3}}; the scripts are on that tag, not yet on the main branch), with their outputs in
+The original programs and certificates are archived with \href{https://doi.org/10.5281/zenodo.24471504}{version 3}
+and in the \textsc{GIGI} repository, \url{https://github.com/nurdymuny/gigi}
+(tag \texttt{floor-theorem-v3.3}), with their outputs in
 \path{research/su2-left-invariant-sector-20261119/}:
 \begin{itemize}
   \item the left-invariant sector: \path{scripts/ricci_su2_left_invariant_sector.py};
@@ -920,8 +991,12 @@ For Section~\ref{sec:family}, with outputs in \path{research/su2-floor-family-20
   \item resting fields: \path{scripts/ricci_su2_resting_fields.py},
     \path{scripts/ricci_su2_resting_fields_general.py}, \path{scripts/ricci_su2_meron_family_soft.py}.
 \end{itemize}
-This paper, its source, and the code and data above are archived on Zenodo under the concept DOI
-\url{https://doi.org/10.5281/zenodo.24386613}, which resolves to the latest version.
+The independent-review supplement records 109 passing checks on version 3.3, including independent
+sampled reconstructions and, separately, replays of the original Gershgorin certificate and six selected
+finite-sector certificates ($j=0,1,2,4,37,52$). It does not replay the full finite-sector or family-box
+certificates. The supplement also contains short exact checks for Proposition~\ref{prop:charge-neighbour}
+and the corrected root. For the Zenodo version history see the concept DOI
+\url{https://doi.org/10.5281/zenodo.24386613}.
 
 \begin{thebibliography}{99}\small
 \bibitem{bar1992} C.~B\"ar, The Dirac operator on homogeneous spaces and its spectrum on $3$-dimensional lens spaces, \emph{Arch.\ Math.} 59 (1992) 65--79.

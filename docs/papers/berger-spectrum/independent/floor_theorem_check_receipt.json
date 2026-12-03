@@ -1,0 +1,1217 @@
+{
+ "script": "floor_theorem_check.py",
+ "version": "1.0 (2026-12-03)",
+ "paper": "The Floor Theorem for the Yang-Mills Hessian at the Berger Field, v3.3, doi:10.5281/zenodo.24471504",
+ "not_covered": [
+  "Theorem 6.7, sectors j <= 99: only the sectors named by --cert-sectors are rerun in Part F; the scan in Part C is double precision",
+  "Theorem 7.3, sectors j < 80: the mean-value interval certificate on D is not rerun; Part E samples D in double precision",
+  "the symbolic proofs (the Weitzenbock identity in U(su(2)), the charge-block rows, the floor formula symbolic in j and t): checked here numerically at sample points",
+  "the 200-bit inertia certificates of Theorems 5.2 and 6.4 (Table 1): Part B checks the gaps in double precision",
+  "Proposition 7.2 (the edge polynomial and its factorisation)",
+  "Table 2 (the lattice comparison) and the observations on the flow, the resting fields, the squashed meron and SU(3)"
+ ],
+ "reference_numbers": {
+  "gap_at_2.75": {
+   "j4": 0.16,
+   "j1": 0.18
+  },
+  "t_A": 2.7311222782381135,
+  "t_star": 2.698026940521,
+  "edges_HGG": {
+   "2": -0.68,
+   "3": -0.38,
+   "4": -0.22
+  },
+  "edges_slice": {
+   "2": -0.66,
+   "3": -0.36,
+   "4": -0.19
+  },
+  "x_star_t3": {
+   "y=sqrt3": -0.3821684822419167,
+   "y=1.5": -0.37158172515020627
+  },
+  "undercut_j120": -0.58,
+  "cert_j40": {
+   "blocks": 943,
+   "slices": 12596,
+   "margin": 1.7e-05
+  },
+  "cert_j41_99": {
+   "blocks": 4307,
+   "slices": 36166,
+   "margin": 0.0029
+  },
+  "gershgorin": {
+   "boxes_A": 373,
+   "lower_A": 0.00059,
+   "boxes_B": 9,
+   "lower_B": 0.85
+  },
+  "family_cert": {
+   "boxes": 1640935,
+   "slack": 1.2e-06
+  },
+  "spin6_t3": {
+   "floor": 51.333333333333336,
+   "second_slice": 59.5,
+   "second_H": 59.52
+  }
+ },
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "scipy": "1.15.3",
+ "options": {
+  "quick": false,
+  "repo": ".cache/ft_code",
+  "cert_sectors": "0,4,37,1,2,52",
+  "only": null,
+  "out": "floor_theorem_check_receipt.json"
+ },
+ "script_sha256": "e29c3c4539d4087b8f46f79cc6930f76e247c40b2787e0f7fca7d764f006756a",
+ "runtime_seconds": 950.5,
+ "gates": 109,
+ "passed": 109,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "sector 0: the Hessian equals the second differences of (1/2)|F|^2 over constant fields (relative)",
+   "ok": true,
+   "got": 8.768883035085568e-10,
+   "reference": null,
+   "tolerance": 1e-05,
+   "note": ""
+  },
+  {
+   "name": "sector 0: gauge invariance, G^T grad E = 0 (relative)",
+   "ok": true,
+   "got": 0.0,
+   "reference": null,
+   "tolerance": 1e-05,
+   "note": ""
+  },
+  {
+   "name": "sparse builder equals dense builder",
+   "ok": true,
+   "got": 5.684341886080802e-14,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "Lemma 6.5: no entry of H + GG^* joins two charges (12 random fields of the family; relative)",
+   "ok": true,
+   "got": 0.0,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "eigenvalues from the charge blocks equal those of the full sector (relative)",
+   "ok": true,
+   "got": 2.9892737041591053e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "block sizes at j = 12: at most nine, the two end blocks 1 x 1",
+   "ok": true,
+   "got": [
+    1,
+    3,
+    6,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    6,
+    3,
+    1
+   ],
+   "reference": [
+    1,
+    3,
+    6,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    6,
+    3,
+    1
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "Proposition 7.1: H T = lambda T with lambda = (x+(j+2)/sqrt t)^2 + 2 sqrt t x - y^2, 30 random (x, y, t, j)",
+   "ok": true,
+   "got": 2.1094237467877974e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "the twist is gauge-orthogonal, G^* T = 0",
+   "ok": true,
+   "got": 1.0973706058913052e-16,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "Proposition 6.1: both end blocks are 1 x 1 with entry [j(j+2) - 2(t-3)j - 2(t-2)(t+4)]/t, 200 random (j < 120, t in [0.3, 12])",
+   "ok": true,
+   "got": 5.794938269837086e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "spectrum of H: -14/3 (x2), (29 -+ sqrt 1345)/3 (x2 each), 16 -+ 2 sqrt 73, 8",
+   "ok": true,
+   "got": 7.105427357601002e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "compression of H to the gauge directions: 8, 12, 12",
+   "ok": true,
+   "got": 3.552713678800501e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "gauge-orthogonal spectrum: -14/3 (x2), 16 - 2 sqrt 73, 22/3 (x2), 16 + 2 sqrt 73",
+   "ok": true,
+   "got": 9.769962616701378e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "gauge shares: 8 is pure gauge, the pairs (29 -+ sqrt 1345)/3 are 40% and 60% gauge",
+   "ok": true,
+   "got": [
+    0.0,
+    0.0,
+    0.4,
+    0.4,
+    0.0,
+    1.0,
+    0.6,
+    0.6,
+    0.0
+   ],
+   "reference": [
+    0.0,
+    0.0,
+    0.4,
+    0.4,
+    0.0,
+    1.0,
+    0.6,
+    0.6,
+    0.0
+   ],
+   "tolerance": null,
+   "note": "exact shares 0.4046 and 0.5954"
+  },
+  {
+   "name": "with the commutator dropped: 4/3 (x6) and 12 (x3)",
+   "ok": true,
+   "got": 1.7763568394002505e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "negative gauge-orthogonal eigenvalues per sector j = 0..6 at t = 3",
+   "ok": true,
+   "got": [
+    3,
+    4,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference": [
+    3,
+    4,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "(H + GG^*) - sum X_i^* X_i is a constant 9 x 9 matrix across the sector (t = 3, 4, 1.3, 12/7, 7.7)",
+   "ok": true,
+   "got": 1.0658141036401503e-14,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "its eigenvalues: 12-8t (x2), 4(t-1), -2(sqrt(2t^2-2t+1) -+ 1) (x2 each, signs as in the paper), 3t-2 -+ sqrt(9t^2-4t+4)",
+   "ok": true,
+   "got": 1.0658141036401503e-14,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "omega^2 = sum_i ||Omega_i||^2 at t = 3",
+   "ok": true,
+   "got": 25.33333333333333,
+   "reference": 25.333333333333332,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "omega^2 = sum_i ||Omega_i||^2 at t = 4",
+   "ok": true,
+   "got": 36.0,
+   "reference": 36.0,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "12 - 8t is the lowest eigenvalue of R0(t) for t >= 12/7 (40 values up to t = 10)",
+   "ok": true,
+   "got": 3.552713678800501e-14,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "the identity holds on the whole family (6 random x, y, t)",
+   "ok": true,
+   "got": 7.105427357601002e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "R0 = Ric (x) 1 - 2[F, .] with Ric = diag(2t, 4-2t, 4-2t)",
+   "ok": true,
+   "got": 7.105427357601002e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "fibre term |X_0 b|^2 = kappa^2, kappa = (2t-4-j)/sqrt t",
+   "ok": true,
+   "got": 2.842170943040401e-14,
+   "reference": null,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "transverse term |X_1 b|^2 + |X_2 b|^2 = 2(j+t)",
+   "ok": true,
+   "got": 2.842170943040401e-14,
+   "reference": null,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "curvature term <b, R0 b> = 12 - 8t",
+   "ok": true,
+   "got": 4.263256414560601e-14,
+   "reference": null,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "one transverse ladder operator annihilates the twist, and X_0 b is parallel to b",
+   "ok": true,
+   "got": 3.552713678800501e-15,
+   "reference": null,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "t = 3: gap above the floor in the sectors j = 0, 12, 20, 24 is at least 1/3",
+   "ok": true,
+   "got": [
+    3.350889,
+    8.0,
+    13.333333,
+    16.0
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "t = 3: smallest gap over the sectors j <= 120 is 2/3, at j = 1 (Remark after Theorem 5.2)",
+   "ok": true,
+   "got": 0.6666666666666625,
+   "reference": 0.6666666666666666,
+   "tolerance": 1e-10,
+   "note": "at j = 1"
+  },
+  {
+   "name": "t = 4: gap above the floor in the sectors j = 0, 12, 20, 24, 30, 32 is at least 1/3",
+   "ok": true,
+   "got": [
+    5.911993,
+    13.0,
+    21.0,
+    25.0,
+    31.0,
+    33.0
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "t = 3 tail: (sqrt 320 - sqrt(76/3))^2 - 12 at j = 30",
+   "ok": true,
+   "got": 153.2592744945693,
+   "reference": 153.26,
+   "tolerance": 0.005,
+   "note": ""
+  },
+  {
+   "name": "t = 3 tail: sqrt 320 - sqrt(76/3) - sqrt 154",
+   "ok": true,
+   "got": 0.4456472171602961,
+   "reference": 0.45,
+   "tolerance": 0.005,
+   "note": ""
+  },
+  {
+   "name": "t = 4 tail: sqrt 342 - 6 - sqrt 156 at j = 36",
+   "ok": true,
+   "got": 0.0032460121101323125,
+   "reference": 0.0032,
+   "tolerance": 5e-05,
+   "note": ""
+  },
+  {
+   "name": "Theorem 5.2(1) is consistent with the floor: lambda(j) - bound >= 0 for 8 <= j < 400",
+   "ok": true,
+   "got": 33.98290317231447,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "sectors with a 2I-invariant vector, j <= 40 (character average over the binary icosahedral group)",
+   "ok": true,
+   "got": [
+    0,
+    12,
+    20,
+    24,
+    30,
+    32,
+    36,
+    40
+   ],
+   "reference": [
+    0,
+    12,
+    20,
+    24,
+    30,
+    32,
+    36,
+    40
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "the same from the Molien series (1 + t^30)/((1 - t^12)(1 - t^20))",
+   "ok": true,
+   "got": [
+    0,
+    12,
+    20,
+    24,
+    30,
+    32,
+    36,
+    40
+   ],
+   "reference": [
+    0,
+    12,
+    20,
+    24,
+    30,
+    32,
+    36,
+    40
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "floors at t = 3: lambda(12), lambda(20), lambda(24)",
+   "ok": true,
+   "got": [
+    51.333333333333336,
+    142.0,
+    203.33333333333334
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "floors at t = 4: lambda_4(j) = j^2/4 - 8, so 28, 92, 136 at j = 12, 20, 24",
+   "ok": true,
+   "got": [
+    28.0,
+    92.0,
+    136.0
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "t = 4, j = 0: gauge-orthogonal spectrum -8 (x2), 22 -+ 2 sqrt 129, 29/5 (x2)",
+   "ok": true,
+   "got": 2.6645352591003757e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "t = 4: R0 has eigenvalues -20 (x2), -8 (x2), 12 (x3), 10 -+ 2 sqrt 33",
+   "ok": true,
+   "got": 7.105427357601002e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "j = 12, t = 3: the floor of the slice is 154/3",
+   "ok": true,
+   "got": 51.33333333333336,
+   "reference": 51.333333333333336,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "j = 12, t = 3: the second gauge-orthogonal value (paper: 59.50)",
+   "ok": true,
+   "got": 59.504127,
+   "reference": 59.5,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "j = 12, t = 3: H has an eigenvalue at 59.52",
+   "ok": true,
+   "got": 59.51950881177389,
+   "reference": 59.52,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "where a twist goes free: t_0 .. t_4 = 2, 2.341, 2.690, 3.045, 3.403",
+   "ok": true,
+   "got": [
+    2.0,
+    2.341,
+    2.69,
+    3.045,
+    3.403
+   ],
+   "reference": [
+    2.0,
+    2.341,
+    2.69,
+    3.045,
+    3.403
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "lambda_t(j) vanishes at t_j",
+   "ok": true,
+   "got": 1.7499510962926395e-15,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "floor gap lambda_t(12) - lambda_t(0) = (240 - 24t)/t: 56, 36, 0 at t = 3, 4, 10",
+   "ok": true,
+   "got": [
+    56.0,
+    36.0,
+    0.0
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "the lift lambda_t(j) - lambda_t(0) equals j(j+2)/t at t = 3 for every j <= 40",
+   "ok": true,
+   "got": 1.7763568394002505e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "and at no other stretch tried (t = 2.9, 3.1): the difference at j = 5 is not zero",
+   "ok": true,
+   "got": [
+    0.3448275862068968,
+    -0.32258064516128826
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "minimum over j of lambda_t(j) is 4 - 3t at j = t - 4 (t = 6: -14 at j = 2)",
+   "ok": true,
+   "got": [
+    -14.0,
+    2
+   ],
+   "reference": [
+    -14.0,
+    2
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "lowest gauge-orthogonal eigenvalue of the sectors j = 0..4 at t = 1: -2, 1, 6, 7, 10",
+   "ok": true,
+   "got": 1.7763568394002505e-14,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "index one: negative gauge-orthogonal eigenvalues per sector j = 0..12",
+   "ok": true,
+   "got": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reference": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "with the commutator dropped, sector j has only the values 0 (gauge), j^2 and (j+2)^2 (j = 0..5)",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "every gap is positive",
+   "ok": true,
+   "got": 0.16165570448108202,
+   "reference": null,
+   "tolerance": null,
+   "note": "smallest at t = 2.7500, j = 4, block q = 0"
+  },
+  {
+   "name": "gap at t = 2.75 in the sector j = 4 (paper: 0.16)",
+   "ok": true,
+   "got": 0.16165570448108202,
+   "reference": 0.16,
+   "tolerance": 0.005,
+   "note": "block q = 0"
+  },
+  {
+   "name": "gap at t = 2.75 in the sector j = 1 (paper: 0.18)",
+   "ok": true,
+   "got": 0.18181818181816523,
+   "reference": 0.18,
+   "tolerance": 0.005,
+   "note": "block q = 1.5"
+  },
+  {
+   "name": "the two thinnest sectors at t = 2.75 are j = 4 and j = 1",
+   "ok": true,
+   "got": [
+    1,
+    4
+   ],
+   "reference": [
+    1,
+    4
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "the gap grows with j: at j = 160 it exceeds 0.5 j at every t",
+   "ok": true,
+   "got": 0.5431818181816539,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "the paper's closed form G equals the Gershgorin rows of the matrix built here, every row, random (l, t) (relative to l^2)",
+   "ok": true,
+   "got": 2.6645352591003757e-14,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "G > 0 on every non-twist row, l from 50 to 3000, 34 values of t",
+   "ok": true,
+   "got": 7.277660583583383,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "region x <= 20: min G/l on the grid is above the certified bound 5.9e-4",
+   "ok": true,
+   "got": 0.14555321167166768,
+   "reference": null,
+   "tolerance": null,
+   "note": "the certified bound is bisection slack; the margin on this grid is 0.1456"
+  },
+  {
+   "name": "region x >= 20: min G/(l x) on the grid is above the certified bound 0.85",
+   "ok": true,
+   "got": 2.209396619329172,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin on this grid 2.2094"
+  },
+  {
+   "name": "closed form on a fine grid (l up to 10^6): min G/l over x <= 20",
+   "ok": true,
+   "got": 0.14555321167167762,
+   "reference": null,
+   "tolerance": null,
+   "note": "attained at l = 50, t = 2.75"
+  },
+  {
+   "name": "largest positive root of the polynomial of Remark 6.8, t = s^2",
+   "ok": true,
+   "got": 2.7311222782381135,
+   "reference": 2.7311222782381135,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "crossing of the block (j, q) = (4, 0) with the twist, double precision",
+   "ok": true,
+   "got": 2.731122278238115,
+   "reference": 2.7311222782381135,
+   "tolerance": 1e-11,
+   "note": "Section 7 prints 2.7311222782381144 as the algebraic root; the root is ...8113623, and ...81144 is a double-precision crossing"
+  },
+  {
+   "name": "gauge-orthogonal threshold t^* (sector j = 4)",
+   "ok": true,
+   "got": 2.698026940521136,
+   "reference": 2.698026940521,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "slice at t = 2.70: the twist is the floor of every sector j <= 40; at t = 2.69 it fails in j = 4 only (j <= 12)",
+   "ok": true,
+   "got": [
+    [],
+    [
+     4
+    ]
+   ],
+   "reference": [
+    [],
+    [
+     4
+    ]
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "(j+2)^2/t - 2t is an eigenvalue of both blocks, j = 1..120, ten values of t in [0.4, 14] (2400 blocks; relative)",
+   "ok": true,
+   "got": 1.5576429035490946e-13,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "it is the lowest eigenvalue of those blocks at the tested t in [2.75, 10]",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "eigenvector: sqrt(l/t) |m=l; (1,0)> + |m=l-1; (1,1)>, with a relative phase of modulus one fixed by the (0,1) row",
+   "ok": true,
+   "got": 5.551115123125783e-16,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "residual |A v - mu v| / |v| for that vector, 12 random (j, t) (relative)",
+   "ok": true,
+   "got": 1.1628488834527867e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "its charge is l + 1",
+   "ok": true,
+   "got": 1.7763568394002505e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "that row check, numerically",
+   "ok": true,
+   "got": 9.094947017729282e-13,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "it belongs to H + GG^* only: at (j, t) = (3, 3.7) it is not an eigenvalue of H + alpha GG^* for alpha = 0.5, 2, nor of the slice",
+   "ok": true,
+   "got": {
+    "0.5": 1.1928163035401065,
+    "2.0": 0.4360301673364493,
+    "slice": 0.6998403268868558
+   },
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "the gap of the sector j = 1 equals 6 - 16/t on the whole grid",
+   "ok": true,
+   "got": 1.1191048088221578e-13,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "so the paper's 0.18 at t = 2.75 is 2/11",
+   "ok": true,
+   "got": 0.18181818181816523,
+   "reference": 0.18181818181818182,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "for t >= 2.755 the smallest gap over all sectors of the scan is 6 - 16/t, in the sector j = 1",
+   "ok": true,
+   "got": 1.1191048088221578e-13,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": "sectors j <= 160; below t = 2.755 the block (4, 0) is thinner"
+  },
+  {
+   "name": "exact (sympy), j = 1, 2, 3: det(B_{j, l+1} - (j+2)^2/t + 2t) = 0 identically in t",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "the state theta^0 (x) tau_0 of j = 0 is gauge-orthogonal with Rayleigh quotient 2y^2 + 4t, constant in x",
+   "ok": true,
+   "got": 7.105427357601002e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "upper edge x^* at t = 2, y = sqrt t, H + GG^* (paper: -0.68)",
+   "ok": true,
+   "got": -0.6778140317030578,
+   "reference": -0.68,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "upper edge x^* at t = 2, y = sqrt t, slice (paper: -0.66)",
+   "ok": true,
+   "got": -0.6550999959276459,
+   "reference": -0.66,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "upper edge x^* at t = 3, y = sqrt t, H + GG^* (paper: -0.38)",
+   "ok": true,
+   "got": -0.3821684822419175,
+   "reference": -0.38,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "upper edge x^* at t = 3, y = sqrt t, slice (paper: -0.36)",
+   "ok": true,
+   "got": -0.3551872086812656,
+   "reference": -0.36,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "upper edge x^* at t = 4, y = sqrt t, H + GG^* (paper: -0.22)",
+   "ok": true,
+   "got": -0.2211633933987174,
+   "reference": -0.22,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "upper edge x^* at t = 4, y = sqrt t, slice (paper: -0.19)",
+   "ok": true,
+   "got": -0.18915034442848072,
+   "reference": -0.19,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "edge of H + GG^* at t = 3, y=sqrt3 against the root of P_2 in the research note wp3",
+   "ok": true,
+   "got": -0.38216848224191746,
+   "reference": -0.3821684822419167,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "edge of H + GG^* at t = 3, y=1.5 against the root of P_2 in the research note wp3",
+   "ok": true,
+   "got": -0.37158172515020677,
+   "reference": -0.37158172515020627,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "(x, y, t) = (0.1, sqrt 10, 10): the sector j = 120 lies below the twist (paper: 0.58 below)",
+   "ok": true,
+   "got": -0.5834576663701228,
+   "reference": -0.58,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "at the same field the twist is still the floor of every sector j <= 12",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "sectors j < 80: every non-twist block lies above the twist at every point",
+   "ok": true,
+   "got": 2.3500611615934197,
+   "reference": null,
+   "tolerance": null,
+   "note": "smallest gap in sector j = 1, block q = -1.5, at (x, y, t) = (-1.500, 3.000, 3.000)"
+  },
+  {
+   "name": "sectors j >= 80: G > 0 on every row for the values of l tried (40 and up)",
+   "ok": true,
+   "got": 0.10914501058484234,
+   "reference": null,
+   "tolerance": null,
+   "note": "smallest G/l at (x, y, t) = (-1.500, 3.000, 10.000)"
+  },
+  {
+   "name": "the smallest gap on the faces x = -1.5, y = 3 and t = 3 is at the corner (-1.5, 3, 3)",
+   "ok": true,
+   "got": [
+    -1.5,
+    3.0,
+    3.0
+   ],
+   "reference": [
+    -1.5,
+    3.0,
+    3.0
+   ],
+   "tolerance": null,
+   "note": "gap 2.3501 in sector j = 1, block q = -1.5"
+  },
+  {
+   "name": "block_cert_j40.json: every sector present, every non-twist block counted (j + 3 per sector), no failure",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "block_cert_j40.json: blocks and block-slices",
+   "ok": true,
+   "got": [
+    943,
+    12596
+   ],
+   "reference": [
+    943,
+    12596
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "block_cert_j40.json: smallest margin eta - eps",
+   "ok": true,
+   "got": 1.740690453999605e-05,
+   "reference": 1.7e-05,
+   "tolerance": 8.5e-07,
+   "note": "in the sector j = 37"
+  },
+  {
+   "name": "block_cert_j41_99.json: every sector present, every non-twist block counted (j + 3 per sector), no failure",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "block_cert_j41_99.json: blocks and block-slices",
+   "ok": true,
+   "got": [
+    4307,
+    36166
+   ],
+   "reference": [
+    4307,
+    36166
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "block_cert_j41_99.json: smallest margin eta - eps",
+   "ok": true,
+   "got": 0.0028592267307097075,
+   "reference": 0.0029,
+   "tolerance": 0.000145,
+   "note": "in the sector j = 52"
+  },
+  {
+   "name": "floor_large_j.json: boxes in the two regions",
+   "ok": true,
+   "got": [
+    373,
+    9
+   ],
+   "reference": [
+    373,
+    9
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "floor_large_j.json: smallest certified lower bounds are at least those quoted (5.9e-4 and 0.85)",
+   "ok": true,
+   "got": [
+    0.0005989745729219775,
+    0.8592209344881063
+   ],
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "family_block_cert_j80.json: 80 sectors j = 0..79, every block, no failure",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "family_block_cert_j80.json: boxes",
+   "ok": true,
+   "got": 1640935,
+   "reference": 1640935,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "family_block_cert_j80.json: smallest per-box slack",
+   "ok": true,
+   "got": 1.2220726003215297e-06,
+   "reference": 1.2e-06,
+   "tolerance": 6e-08,
+   "note": ""
+  },
+  {
+   "name": "eigenvalues of the paper's blocks (ricci_su2_charge_block_direct.block) equal those built here, 20 random (j < 40, t), every q (relative)",
+   "ok": true,
+   "got": 9.85440881404092e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "the rerun equals the committed receipt: every box count and every lower bound",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "0.7 s"
+  },
+  {
+   "name": "j = 0: 3 blocks, 90 slices, no failure, as in the receipt; smallest margin 0.022799",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin differs by 0.0e+00; 8.7 s here, 137.8 s in the receipt"
+  },
+  {
+   "name": "j = 4: 7 blocks, 351 slices, no failure, as in the receipt; smallest margin 0.00671039",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin differs by 4.4e-16; 46.8 s here, 744.1 s in the receipt"
+  },
+  {
+   "name": "j = 37: 40 blocks, 366 slices, no failure, as in the receipt; smallest margin 1.74069e-05",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin differs by 1.7e-13; 31.6 s here, 753.0 s in the receipt"
+  },
+  {
+   "name": "j = 1: 4 blocks, 308 slices, no failure, as in the receipt; smallest margin 0.000439783",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin differs by 1.8e-15; 33.8 s here, 696.1 s in the receipt"
+  },
+  {
+   "name": "j = 2: 5 blocks, 374 slices, no failure, as in the receipt; smallest margin 0.00257219",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin differs by 5.3e-15; 39.6 s here, 751.5 s in the receipt"
+  },
+  {
+   "name": "j = 52: 55 blocks, 474 slices, no failure, as in the receipt; smallest margin 0.00285923",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": "margin differs by 5.7e-14; 40.7 s here, 686.1 s in the receipt"
+  }
+ ],
+ "values": {
+  "j = 12, t = 3: eigenvalues of H below the floor 154/3 (gauge-dominated)": 39,
+  "grid": "152 values of t, sectors j = 0..160, 13363 blocks at each t",
+  "smallest gap over all sectors, at t = 2.75, 3, 4, 6, 10": [
+   0.161656,
+   0.666667,
+   2.0,
+   3.333333,
+   4.4
+  ],
+  "going down from l = 50, the first l at which a row has G <= 0 somewhere on [2.75, 10]": 38.5,
+  "largest positive root (mpmath, 22 digits)": "2.731122278238113623125",
+  "row check with the paper's rows": "D1 - 4t = D3 - 4l = 4(l+1)^2/t - 2t, and the (0,1) row cancels because 4t sqrt(l/t) = 4 sqrt(t l)",
+  "multiplicity in the sector j = 3 at t = 3.7, and gauge share of the eigenvectors": [
+   2,
+   0.1051,
+   0.1051
+  ],
+  "gap above the twist": "2(j+2) - 4(j+3)/t, zero at t = 2(j+3)/(j+2): 8/3 for j = 1, 5/2 for j = 2, 12/5 for j = 3",
+  "the first sector that undercuts the twist at that field": 111,
+  "points": "247: the 27 points of the 3 x 3 x 3 grid of corners, edge and face centres, and 220 random",
+  "gap at the corner (-1.5, 3, 3), sectors j = 0, 1, 2, 3, 4, 8, 20, 40, 79": [
+   8.975,
+   2.35,
+   2.868,
+   3.56,
+   4.371,
+   8.331,
+   23.284,
+   48.041,
+   76.029
+  ],
+  "block_cert_j40.json: CPU-hours recorded": 6.74,
+  "block_cert_j41_99.json: CPU-hours recorded": 15.06,
+  "family_block_cert_j80.json: CPU-hours recorded": 63.6,
+  "the block-certificate receipts hold totals per sector, not the slices": "the slices tile [2.75, 10] by construction: four quarters, each bisected until certified or recorded as a failure"
+ }
+}

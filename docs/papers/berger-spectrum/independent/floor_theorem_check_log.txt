@@ -1,0 +1,175 @@
+floor_theorem_check.py 1.0 (2026-12-03)  --  'The Floor Theorem for the Yang-Mills Hessian at the Berger Field', version 3.3
+python 3.10.12, numpy 2.2.6, scipy 1.15.3
+options: {'quick': False, 'repo': '.cache/ft_code', 'cert_sectors': '0,4,37,1,2,52', 'only': None, 'out': 'floor_theorem_check_receipt.json'}
+
+== A1. The builder: derivatives, sparse against dense, charge blocks   [t = 0 s]
+[PASS] sector 0: the Hessian equals the second differences of (1/2)|F|^2 over constant fields (relative): got 8.76888303509e-10, gate 1.0e-05
+[PASS] sector 0: gauge invariance, G^T grad E = 0 (relative): got 0, gate 1.0e-05
+[PASS] sparse builder equals dense builder: got 5.68434188608e-14, gate 1.0e-11
+[PASS] Lemma 6.5: no entry of H + GG^* joins two charges (12 random fields of the family; relative): got 0, gate 1.0e-11
+[PASS] eigenvalues from the charge blocks equal those of the full sector (relative): got 2.98927370416e-15, gate 1.0e-11
+[PASS] block sizes at j = 12: at most nine, the two end blocks 1 x 1: got [1, 3, 6, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 8, 6, 3, 1], expected [1, 3, 6, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 8, 6, 3, 1]
+
+== A2. The twist   [t = 0 s]
+[PASS] Proposition 7.1: H T = lambda T with lambda = (x+(j+2)/sqrt t)^2 + 2 sqrt t x - y^2, 30 random (x, y, t, j): got 2.10942374679e-15, gate 1.0e-11
+[PASS] the twist is gauge-orthogonal, G^* T = 0: got 1.09737060589e-16, gate 1.0e-11
+[PASS] Proposition 6.1: both end blocks are 1 x 1 with entry [j(j+2) - 2(t-3)j - 2(t-2)(t+4)]/t, 200 random (j < 120, t in [0.3, 12]): got 5.79493826984e-15, gate 1.0e-11
+
+== B1. Proposition 3.1: the left-invariant sector at t = 3   [t = 3 s]
+[PASS] spectrum of H: -14/3 (x2), (29 -+ sqrt 1345)/3 (x2 each), 16 -+ 2 sqrt 73, 8: got 7.1054273576e-15, gate 1.0e-11
+[PASS] compression of H to the gauge directions: 8, 12, 12: got 3.5527136788e-15, gate 1.0e-11
+[PASS] gauge-orthogonal spectrum: -14/3 (x2), 16 - 2 sqrt 73, 22/3 (x2), 16 + 2 sqrt 73: got 9.7699626167e-15, gate 1.0e-11
+[PASS] gauge shares: 8 is pure gauge, the pairs (29 -+ sqrt 1345)/3 are 40% and 60% gauge: got [0, 0, 0.4, 0.4, 0, 1, 0.6, 0.6, 0], expected [0, 0, 0.4, 0.4, 0, 1, 0.6, 0.6, 0]   -- exact shares 0.4046 and 0.5954
+[PASS] with the commutator dropped: 4/3 (x6) and 12 (x3): got 1.7763568394e-15, gate 1.0e-11
+[PASS] negative gauge-orthogonal eigenvalues per sector j = 0..6 at t = 3: got [3, 4, 4, 0, 0, 0, 0], expected [3, 4, 4, 0, 0, 0, 0]
+
+== B2. Lemma 5.1 and Proposition 6.2(1): the Weitzenbock term R0(t)   [t = 3 s]
+[PASS] (H + GG^*) - sum X_i^* X_i is a constant 9 x 9 matrix across the sector (t = 3, 4, 1.3, 12/7, 7.7): got 1.06581410364e-14, gate 1.0e-10
+[PASS] its eigenvalues: 12-8t (x2), 4(t-1), -2(sqrt(2t^2-2t+1) -+ 1) (x2 each, signs as in the paper), 3t-2 -+ sqrt(9t^2-4t+4): got 1.06581410364e-14, gate 1.0e-10
+[PASS] omega^2 = sum_i ||Omega_i||^2 at t = 3: got 25.3333333333, reference 25.3333333333, |diff| 3.55e-15, gate 1.0e-10
+[PASS] omega^2 = sum_i ||Omega_i||^2 at t = 4: got 36, reference 36, |diff| 0.00e+00, gate 1.0e-10
+[PASS] 12 - 8t is the lowest eigenvalue of R0(t) for t >= 12/7 (40 values up to t = 10): got 3.5527136788e-14, gate 1.0e-10
+[PASS] the identity holds on the whole family (6 random x, y, t): got 7.1054273576e-15, gate 1.0e-10
+[PASS] R0 = Ric (x) 1 - 2[F, .] with Ric = diag(2t, 4-2t, 4-2t): got 7.1054273576e-15, gate 1.0e-10
+
+== B3. Proposition 6.2(2,3): the twist is a lowest Landau level   [t = 3 s]
+[PASS] fibre term |X_0 b|^2 = kappa^2, kappa = (2t-4-j)/sqrt t: got 2.84217094304e-14, gate 1.0e-09
+[PASS] transverse term |X_1 b|^2 + |X_2 b|^2 = 2(j+t): got 2.84217094304e-14, gate 1.0e-09
+[PASS] curvature term <b, R0 b> = 12 - 8t: got 4.26325641456e-14, gate 1.0e-09
+[PASS] one transverse ladder operator annihilates the twist, and X_0 b is parallel to b: got 3.5527136788e-15, gate 1.0e-09
+
+== B4. Theorem 5.2 and Theorem 6.4: gaps, tails, the Poincare sphere   [t = 3 s]
+[PASS] t = 3: gap above the floor in the sectors j = 0, 12, 20, 24 is at least 1/3: got [3.350889, 8, 13.333333, 16]
+[PASS] t = 3: smallest gap over the sectors j <= 120 is 2/3, at j = 1 (Remark after Theorem 5.2): got 0.666666666667, reference 0.666666666667, |diff| 4.11e-15, gate 1.0e-10   -- at j = 1
+[PASS] t = 4: gap above the floor in the sectors j = 0, 12, 20, 24, 30, 32 is at least 1/3: got [5.911993, 13, 21, 25, 31, 33]
+[PASS] t = 3 tail: (sqrt 320 - sqrt(76/3))^2 - 12 at j = 30: got 153.259274495, reference 153.26, |diff| 7.26e-04, gate 5.0e-03
+[PASS] t = 3 tail: sqrt 320 - sqrt(76/3) - sqrt 154: got 0.44564721716, reference 0.45, |diff| 4.35e-03, gate 5.0e-03
+[PASS] t = 4 tail: sqrt 342 - 6 - sqrt 156 at j = 36: got 0.00324601211013, reference 0.0032, |diff| 4.60e-05, gate 5.0e-05
+[PASS] Theorem 5.2(1) is consistent with the floor: lambda(j) - bound >= 0 for 8 <= j < 400: got 33.9829031723
+[PASS] sectors with a 2I-invariant vector, j <= 40 (character average over the binary icosahedral group): got [0, 12, 20, 24, 30, 32, 36, 40], expected [0, 12, 20, 24, 30, 32, 36, 40]
+[PASS] the same from the Molien series (1 + t^30)/((1 - t^12)(1 - t^20)): got [0, 12, 20, 24, 30, 32, 36, 40], expected [0, 12, 20, 24, 30, 32, 36, 40]
+[PASS] floors at t = 3: lambda(12), lambda(20), lambda(24): got [51.3333333333, 142, 203.333333333]
+[PASS] floors at t = 4: lambda_4(j) = j^2/4 - 8, so 28, 92, 136 at j = 12, 20, 24: got [28, 92, 136]
+[PASS] t = 4, j = 0: gauge-orthogonal spectrum -8 (x2), 22 -+ 2 sqrt 129, 29/5 (x2): got 2.6645352591e-15, gate 1.0e-11
+[PASS] t = 4: R0 has eigenvalues -20 (x2), -8 (x2), 12 (x3), 10 -+ 2 sqrt 33: got 7.1054273576e-15, gate 1.0e-10
+[PASS] j = 12, t = 3: the floor of the slice is 154/3: got 51.3333333333, reference 51.3333333333, |diff| 2.13e-14, gate 1.0e-10
+[PASS] j = 12, t = 3: the second gauge-orthogonal value (paper: 59.50): got 59.504127, reference 59.5, |diff| 4.13e-03, gate 6.0e-03
+[PASS] j = 12, t = 3: H has an eigenvalue at 59.52: got 59.5195088118, reference 59.52, |diff| 4.91e-04, gate 6.0e-03
+       j = 12, t = 3: eigenvalues of H below the floor 154/3 (gauge-dominated): 39
+
+== B5. Corollary 6.9 and Remark 6.10   [t = 4 s]
+[PASS] where a twist goes free: t_0 .. t_4 = 2, 2.341, 2.690, 3.045, 3.403: got [2, 2.341, 2.69, 3.045, 3.403], expected [2, 2.341, 2.69, 3.045, 3.403]
+[PASS] lambda_t(j) vanishes at t_j: got 1.74995109629e-15, gate 1.0e-12
+[PASS] floor gap lambda_t(12) - lambda_t(0) = (240 - 24t)/t: 56, 36, 0 at t = 3, 4, 10: got [56, 36, 0]
+[PASS] the lift lambda_t(j) - lambda_t(0) equals j(j+2)/t at t = 3 for every j <= 40: got 1.7763568394e-15, gate 1.0e-10
+[PASS] and at no other stretch tried (t = 2.9, 3.1): the difference at j = 5 is not zero: got [0.344827586207, -0.322580645161]
+[PASS] minimum over j of lambda_t(j) is 4 - 3t at j = t - 4 (t = 6: -14 at j = 2): got [-14, 2], expected [-14, 2]
+
+== B6. Section 8: the round sphere   [t = 4 s]
+[PASS] lowest gauge-orthogonal eigenvalue of the sectors j = 0..4 at t = 1: -2, 1, 6, 7, 10: got 1.7763568394e-14, gate 1.0e-10
+[PASS] index one: negative gauge-orthogonal eigenvalues per sector j = 0..12: got [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], expected [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[PASS] with the commutator dropped, sector j has only the values 0 (gauge), j^2 and (j+2)^2 (j = 0..5)
+
+== C1. Theorem A: every non-twist block of H + GG^* against the twist, 2.75 <= t <= 10   [t = 4 s]
+       grid: 152 values of t, sectors j = 0..160, 13363 blocks at each t
+[PASS] every gap is positive: got 0.161655704481   -- smallest at t = 2.7500, j = 4, block q = 0
+[PASS] gap at t = 2.75 in the sector j = 4 (paper: 0.16): got 0.161655704481, reference 0.16, |diff| 1.66e-03, gate 5.0e-03   -- block q = 0
+[PASS] gap at t = 2.75 in the sector j = 1 (paper: 0.18): got 0.181818181818, reference 0.18, |diff| 1.82e-03, gate 5.0e-03   -- block q = 1.5
+[PASS] the two thinnest sectors at t = 2.75 are j = 4 and j = 1: got [1, 4], expected [1, 4]
+       smallest gap over all sectors, at t = 2.75, 3, 4, 6, 10: [0.161656, 0.666667, 2, 3.333333, 4.4]
+[PASS] the gap grows with j: at j = 160 it exceeds 0.5 j at every t: got 0.543181818182
+
+== C2. Theorem 6.7, sectors j >= 100: the Gershgorin quantity   [t = 322 s]
+[PASS] the paper's closed form G equals the Gershgorin rows of the matrix built here, every row, random (l, t) (relative to l^2): got 2.6645352591e-14, gate 1.0e-10
+[PASS] G > 0 on every non-twist row, l from 50 to 3000, 34 values of t: got 7.27766058358
+[PASS] region x <= 20: min G/l on the grid is above the certified bound 5.9e-4: got 0.145553211672   -- the certified bound is bisection slack; the margin on this grid is 0.1456
+[PASS] region x >= 20: min G/(l x) on the grid is above the certified bound 0.85: got 2.20939661933   -- margin on this grid 2.2094
+[PASS] closed form on a fine grid (l up to 10^6): min G/l over x <= 20: got 0.145553211672   -- attained at l = 50, t = 2.75
+       going down from l = 50, the first l at which a row has G <= 0 somewhere on [2.75, 10]: 38.5
+
+== C3. Remark 6.8: the thresholds t_A and t^*   [t = 349 s]
+       largest positive root (mpmath, 22 digits): 2.731122278238113623125
+[PASS] largest positive root of the polynomial of Remark 6.8, t = s^2: got 2.73112227824, reference 2.73112227824, |diff| 0.00e+00, gate 1.0e-11
+[PASS] crossing of the block (j, q) = (4, 0) with the twist, double precision: got 2.73112227824, reference 2.73112227824, |diff| 1.33e-15, gate 1.0e-11   -- Section 7 prints 2.7311222782381144 as the algebraic root; the root is ...8113623, and ...81144 is a double-precision crossing
+[PASS] gauge-orthogonal threshold t^* (sector j = 4): got 2.69802694052, reference 2.69802694052, |diff| 1.36e-13, gate 1.0e-09
+[PASS] slice at t = 2.70: the twist is the floor of every sector j <= 40; at t = 2.69 it fails in j = 4 only (j <= 12): got [[], [4]], expected [[], [4]]
+
+== D1. A second exact level of H + GG^* on the Berger path: (j+2)^2/t - 2t in the blocks q = +-(l+1)   [t = 350 s]
+[PASS] (j+2)^2/t - 2t is an eigenvalue of both blocks, j = 1..120, ten values of t in [0.4, 14] (2400 blocks; relative): got 1.55764290355e-13, gate 1.0e-10
+[PASS] it is the lowest eigenvalue of those blocks at the tested t in [2.75, 10]
+[PASS] eigenvector: sqrt(l/t) |m=l; (1,0)> + |m=l-1; (1,1)>, with a relative phase of modulus one fixed by the (0,1) row: got 5.55111512313e-16, gate 1.0e-10
+[PASS] residual |A v - mu v| / |v| for that vector, 12 random (j, t) (relative): got 1.16284888345e-15, gate 1.0e-10
+[PASS] its charge is l + 1: got 1.7763568394e-15, gate 1.0e-10
+       row check with the paper's rows: D1 - 4t = D3 - 4l = 4(l+1)^2/t - 2t, and the (0,1) row cancels because 4t sqrt(l/t) = 4 sqrt(t l)
+[PASS] that row check, numerically: got 9.09494701773e-13, gate 1.0e-10
+[PASS] it belongs to H + GG^* only: at (j, t) = (3, 3.7) it is not an eigenvalue of H + alpha GG^* for alpha = 0.5, 2, nor of the slice: got {'0.5': 1.1928163035401065, '2.0': 0.4360301673364493, 'slice': 0.6998403268868558}
+       multiplicity in the sector j = 3 at t = 3.7, and gauge share of the eigenvectors: [2, 0.1051, 0.1051]
+       gap above the twist: 2(j+2) - 4(j+3)/t, zero at t = 2(j+3)/(j+2): 8/3 for j = 1, 5/2 for j = 2, 12/5 for j = 3
+
+== D2. Consequence: the gap of H + GG^* above the floor   [t = 362 s]
+[PASS] the gap of the sector j = 1 equals 6 - 16/t on the whole grid: got 1.11910480882e-13, gate 1.0e-10
+[PASS] so the paper's 0.18 at t = 2.75 is 2/11: got 0.181818181818, reference 0.181818181818, |diff| 1.66e-14, gate 1.0e-11
+[PASS] for t >= 2.755 the smallest gap over all sectors of the scan is 6 - 16/t, in the sector j = 1: got 1.11910480882e-13, gate 1.0e-10   -- sectors j <= 160; below t = 2.755 the block (4, 0) is thinner
+[PASS] exact (sympy), j = 1, 2, 3: det(B_{j, l+1} - (j+2)^2/t + 2t) = 0 identically in t
+
+== E1. Section 7: the family and the edges (sectors j <= 12)   [t = 365 s]
+[PASS] the state theta^0 (x) tau_0 of j = 0 is gauge-orthogonal with Rayleigh quotient 2y^2 + 4t, constant in x: got 7.1054273576e-15, gate 1.0e-10
+[PASS] upper edge x^* at t = 2, y = sqrt t, H + GG^* (paper: -0.68): got -0.677814031703, reference -0.68, |diff| 2.19e-03, gate 6.0e-03
+[PASS] upper edge x^* at t = 2, y = sqrt t, slice (paper: -0.66): got -0.655099995928, reference -0.66, |diff| 4.90e-03, gate 6.0e-03
+[PASS] upper edge x^* at t = 3, y = sqrt t, H + GG^* (paper: -0.38): got -0.382168482242, reference -0.38, |diff| 2.17e-03, gate 6.0e-03
+[PASS] upper edge x^* at t = 3, y = sqrt t, slice (paper: -0.36): got -0.355187208681, reference -0.36, |diff| 4.81e-03, gate 6.0e-03
+[PASS] upper edge x^* at t = 4, y = sqrt t, H + GG^* (paper: -0.22): got -0.221163393399, reference -0.22, |diff| 1.16e-03, gate 6.0e-03
+[PASS] upper edge x^* at t = 4, y = sqrt t, slice (paper: -0.19): got -0.189150344428, reference -0.19, |diff| 8.50e-04, gate 6.0e-03
+[PASS] edge of H + GG^* at t = 3, y=sqrt3 against the root of P_2 in the research note wp3: got -0.382168482242, reference -0.382168482242, |diff| 7.77e-16, gate 1.0e-09
+[PASS] edge of H + GG^* at t = 3, y=1.5 against the root of P_2 in the research note wp3: got -0.37158172515, reference -0.37158172515, |diff| 5.00e-16, gate 1.0e-09
+[PASS] (x, y, t) = (0.1, sqrt 10, 10): the sector j = 120 lies below the twist (paper: 0.58 below): got -0.58345766637, reference -0.58, |diff| 3.46e-03, gate 6.0e-03
+       the first sector that undercuts the twist at that field: 111
+[PASS] at the same field the twist is still the floor of every sector j <= 12
+
+== E2. Theorem 7.3: the box D = [-3, -1.5] x [0.5, 3] x [3, 10]   [t = 372 s]
+       points: 247: the 27 points of the 3 x 3 x 3 grid of corners, edge and face centres, and 220 random
+[PASS] sectors j < 80: every non-twist block lies above the twist at every point: got 2.35006116159   -- smallest gap in sector j = 1, block q = -1.5, at (x, y, t) = (-1.500, 3.000, 3.000)
+[PASS] sectors j >= 80: G > 0 on every row for the values of l tried (40 and up): got 0.109145010585   -- smallest G/l at (x, y, t) = (-1.500, 3.000, 10.000)
+[PASS] the smallest gap on the faces x = -1.5, y = 3 and t = 3 is at the corner (-1.5, 3, 3): got [-1.5, 3, 3], expected [-1.5, 3, 3]   -- gap 2.3501 in sector j = 1, block q = -1.5
+       gap at the corner (-1.5, 3, 3), sectors j = 0, 1, 2, 3, 4, 8, 20, 40, 79: [8.975, 2.35, 2.868, 3.56, 4.371, 8.331, 23.284, 48.041, 76.029]
+
+== F1. The committed receipts against the totals quoted in the paper   [t = 748 s]
+[PASS] block_cert_j40.json: every sector present, every non-twist block counted (j + 3 per sector), no failure
+[PASS] block_cert_j40.json: blocks and block-slices: got [943, 12596], expected [943, 12596]
+[PASS] block_cert_j40.json: smallest margin eta - eps: got 1.740690454e-05, reference 1.7e-05, |diff| 4.07e-07, gate 8.5e-07   -- in the sector j = 37
+       block_cert_j40.json: CPU-hours recorded: 6.74
+[PASS] block_cert_j41_99.json: every sector present, every non-twist block counted (j + 3 per sector), no failure
+[PASS] block_cert_j41_99.json: blocks and block-slices: got [4307, 36166], expected [4307, 36166]
+[PASS] block_cert_j41_99.json: smallest margin eta - eps: got 0.00285922673071, reference 0.0029, |diff| 4.08e-05, gate 1.5e-04   -- in the sector j = 52
+       block_cert_j41_99.json: CPU-hours recorded: 15.06
+[PASS] floor_large_j.json: boxes in the two regions: got [373, 9], expected [373, 9]
+[PASS] floor_large_j.json: smallest certified lower bounds are at least those quoted (5.9e-4 and 0.85): got [0.000598974572922, 0.859220934488]
+[PASS] family_block_cert_j80.json: 80 sectors j = 0..79, every block, no failure
+[PASS] family_block_cert_j80.json: boxes: got 1640935, expected 1640935
+[PASS] family_block_cert_j80.json: smallest per-box slack: got 1.22207260032e-06, reference 1.2e-06, |diff| 2.21e-08, gate 6.0e-08
+       family_block_cert_j80.json: CPU-hours recorded: 63.6
+       the block-certificate receipts hold totals per sector, not the slices: the slices tile [2.75, 10] by construction: four quarters, each bisected until certified or recorded as a failure
+
+== F2. The paper's double-precision blocks against the blocks built here   [t = 748 s]
+[PASS] eigenvalues of the paper's blocks (ricci_su2_charge_block_direct.block) equal those built here, 20 random (j < 40, t), every q (relative): got 9.85440881404e-15, gate 1.0e-10
+
+== F3. Rerun of the paper's Gershgorin certificate (ricci_su2_floor_large_j.py)   [t = 749 s]
+[PASS] the rerun equals the committed receipt: every box count and every lower bound   -- 0.7 s
+
+== F4. Rerun of the paper's interval block certificate (ricci_su2_block_interval_cert.py), chosen sectors   [t = 749 s]
+[PASS] j = 0: 3 blocks, 90 slices, no failure, as in the receipt; smallest margin 0.022799   -- margin differs by 0.0e+00; 8.7 s here, 137.8 s in the receipt
+[PASS] j = 4: 7 blocks, 351 slices, no failure, as in the receipt; smallest margin 0.00671039   -- margin differs by 4.4e-16; 46.8 s here, 744.1 s in the receipt
+[PASS] j = 37: 40 blocks, 366 slices, no failure, as in the receipt; smallest margin 1.74069e-05   -- margin differs by 1.7e-13; 31.6 s here, 753.0 s in the receipt
+[PASS] j = 1: 4 blocks, 308 slices, no failure, as in the receipt; smallest margin 0.000439783   -- margin differs by 1.8e-15; 33.8 s here, 696.1 s in the receipt
+[PASS] j = 2: 5 blocks, 374 slices, no failure, as in the receipt; smallest margin 0.00257219   -- margin differs by 5.3e-15; 39.6 s here, 751.5 s in the receipt
+[PASS] j = 52: 55 blocks, 474 slices, no failure, as in the receipt; smallest margin 0.00285923   -- margin differs by 5.7e-14; 40.7 s here, 686.1 s in the receipt
+
+== Summary   [t = 950 s]
+109 gates: 109 passed, 0 failed
+   not covered: Theorem 6.7, sectors j <= 99: only the sectors named by --cert-sectors are rerun in Part F; the scan in Part C is double precision
+   not covered: Theorem 7.3, sectors j < 80: the mean-value interval certificate on D is not rerun; Part E samples D in double precision
+   not covered: the symbolic proofs (the Weitzenbock identity in U(su(2)), the charge-block rows, the floor formula symbolic in j and t): checked here numerically at sample points
+   not covered: the 200-bit inertia certificates of Theorems 5.2 and 6.4 (Table 1): Part B checks the gaps in double precision
+   not covered: Proposition 7.2 (the edge polynomial and its factorisation)
+   not covered: Table 2 (the lattice comparison) and the observations on the flow, the resting fields, the squashed meron and SU(3)
+receipt written to floor_theorem_check_receipt.json

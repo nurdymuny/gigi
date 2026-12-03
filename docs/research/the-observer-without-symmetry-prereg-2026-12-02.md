@@ -92,3 +92,10 @@ For an isolated slice mode $v$ with eigenvalue $\lambda_S$, write $w=Q^*Hv$, its
   $\lVert\nabla S\rVert^2$. The smooth law would then need another exponent.
 
 Receipt to come: `research/gauge-observer-20261202/modewise.py` → `modewise.json`. This registration will not change.
+
+**Correction before computing** (2 December 2026, before `modewise.py` existed). The displayed identity under
+*Criticality bound* should read
+$$G^*HX=-(\partial_XG)^*\nabla S\quad\text{for every direction }X.$$
+It comes from differentiating $G^*\nabla S=0$. With $G^*Hv=(G^*Q)\,w$, this gives
+$\lVert w\rVert\le\lVert\partial G\rVert\,\lVert\nabla S\rVert/\sigma_{\min}(G)$ and the same
+$\kappa=\lVert\partial G\rVert^2/\sigma_{\min}^4$. No gate, threshold or setting changes.

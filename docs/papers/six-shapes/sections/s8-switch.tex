@@ -387,7 +387,8 @@ slope of the harmonic frequencies, $2.569$.
 \begin{proof}
 Write $h=g^2$, $a=\operatorname{diag}(1/\sqrt3,1,1)$, $\mathcal O_1=a\,SO(3)$ and $\Delta\omega=\wC-\wH$. Interval bounds
 on $J$ (outward rounding, \path{scripts/check_six_shapes_switch_unique.py}) give $\Delta\omega'\ge2.52$, and isolation
-gaps $\wC\ge0.99$, $\mu_+-\wC\ge1.57$ and $2\wH-\wC\ge1.07$.
+gaps $\wC\ge0.99$, $\mu_+-\wC\ge1.57$ and $2\wH-\wC\ge1.07$. The checker tests these four thresholds against
+the outward lower endpoints before converting them for display.
 
 \emph{Localizing the zeros.} By Corollary~\ref{cor:switch-location} with $\eta=\tfrac1{20}$, for small $g$ every zero of
 $D$ in $[1,1.15]$ lies in $J$, and $D<0$ on $[1,s_0^*-\tfrac1{20}]$. Also $D(1.15)>0$

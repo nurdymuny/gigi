@@ -1,0 +1,35 @@
+{
+ "symbolic": {
+  "W_s_at_a_is_0": true,
+  "dW_s_ds_at_a_is_0": true,
+  "grad_dW_s_ds_at_a_is_0": true,
+  "charge0_block_equals_s2_Ms": true
+ },
+ "interval": {
+  "J": [
+   1.093567769390845,
+   1.1500000000000001
+  ],
+  "subintervals": 400,
+  "slope_lower_bound_on_J": 2.5220126218374994,
+  "wC_lower_bound_on_J": 0.9917409348679604,
+  "mu_minus_wC_lower_bound_on_J": 1.5701807518345172,
+  "two_wH_minus_wC_lower_bound_on_J": 1.0728719564478864,
+  "wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115": 0.789410442470214
+ },
+ "thresholds": {
+  "slope_lower_bound_on_J": "2.52",
+  "wC_lower_bound_on_J": "0.99",
+  "mu_minus_wC_lower_bound_on_J": "1.57",
+  "two_wH_minus_wC_lower_bound_on_J": "1.07",
+  "wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115": ">0"
+ },
+ "published_gates": {
+  "slope_lower_bound_on_J": true,
+  "wC_lower_bound_on_J": true,
+  "mu_minus_wC_lower_bound_on_J": true,
+  "two_wH_minus_wC_lower_bound_on_J": true,
+  "wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115": true
+ },
+ "pass": true
+}

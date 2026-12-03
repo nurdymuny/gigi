@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the Zenodo drop for "The Six Shapes of the Small Room" (a new record).
+# Build the Zenodo package for "The Six Shapes of the Small Room".
 #
 # usage: scripts/make_zenodo_six_shapes.sh OUT_DIR [LOWEST_NOTE_DOI] [PYTHON]
 #   LOWEST_NOTE_DOI  DOI of the posted Lowest Note (filled into metadata.json as the parent work)
@@ -14,6 +14,9 @@ set -euo pipefail
 OUT=$(mkdir -p "$1" && cd "$1" && pwd); LN=${2:-}; PY=${3:-python3}
 REPO=$(cd "$(dirname "$0")/.." && pwd); cd "$REPO"
 P=docs/papers/six-shapes; Z=$P/zenodo
+SOURCE=$(git rev-parse HEAD)
+# The revision date pins the PDF timestamp on a repeat build.
+export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1796256000} FORCE_SOURCE_DATE=1
 UP=$OUT/zenodo-upload; mkdir -p "$UP"
 rm -f -- "$UP/MANIFEST.txt" "$OUT/BUILD_STATUS.txt" "$OUT/T8-replay.log" "$OUT/T8-replay.json"
 case "${CERT:-0}" in 0|1) ;; *) echo "CERT must be 0 or 1" >&2; exit 1 ;; esac
@@ -26,7 +29,8 @@ DROP=$STAGE/drop; mkdir -p "$DROP"
 
 # 1. the PDF
 (cd $P && pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null \
-       && pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null && rm -f paper.aux paper.out paper.log)
+       && pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null \
+       && pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null)
 cp $P/paper.pdf "$DROP/six-shapes.pdf"
 
 # 2. the LaTeX archive (the paper inputs ../dgstyle.tex)
@@ -46,6 +50,13 @@ EOF
 C=$STAGE/code/six-shapes-code-and-data; mkdir -p "$C"
 FILES=(LICENSE docs/papers/six-shapes/make_figures.py)
 for f in $(git ls-files 'scripts/check_h7_*.py' 'scripts/check_h8_*.py' scripts/h8_step3_certify.py scripts/check_six_shapes_minimum.py \
+             scripts/check_six_shapes_archive.py scripts/check_six_shapes_switch_unique.py \
+             scripts/test_six_shapes_switch_unique.py scripts/check_six_shapes_instanton.py scripts/check_six_shapes_minimum_window.py \
+             scripts/test_h8_geometric_charge_floor.py docs/research/h8-registered-closure-2026-11-29.md \
+             docs/research/helike-flux-background-registration-2026-11-24.md research/lowest-note-threshold-20261127/receipt.json \
+             research/six-shapes-instanton-20261128 research/six-shapes-minimum-window-20261128 research/six-shapes-switch-unique-20261128 \
+             research/six-shapes-v2-audit-20261203 'research/h8-charge-*-geometric-20261129/receipt.json' \
+             research/h8-registered-closure-20261129 \
              scripts/check_six_shapes_prefactor.py scripts/certify_six_shapes_prefactor.py \
              scripts/certify_six_shapes_finite_cut_action.py scripts/certify_six_shapes_finite_local_flux.py \
              docs/research/six-shapes-finite-cut-action-2026-11-28.md docs/research/six-shapes-finite-local-flux-2026-11-28.md \
@@ -58,18 +69,21 @@ for f in $(git ls-files 'scripts/check_h7_*.py' 'scripts/check_h8_*.py' scripts/
              research/h8-group-transport-20261127 research/h8-interwell-20261127 research/h8-origin-splitting-20261127 \
              research/h8-vacuum-floor-20261127 research/h8-step3-certified-20261128 research/independent-checks-20261127 \
              research/six-shapes-minimum-20261128 formal/h7-cubic-quartic); do FILES+=("$f"); done
-for f in "${FILES[@]}"; do mkdir -p "$C/$(dirname "$f")"; cp "$f" "$C/$f"; done
+# Preserve the committed bytes (notably the historical receipt hashes on Windows).
+git -c core.autocrlf=false archive --format=tar "$SOURCE" -- "${FILES[@]}" | (cd "$C" && tar -xf -)
 cp $Z/code-README.md "$C/README.md"; cp $Z/requirements.txt "$C/"
 (cd "$STAGE/code" && zip -qr "$DROP/six-shapes-code-and-data.zip" six-shapes-code-and-data)
+"$PY" scripts/check_six_shapes_archive.py "$DROP/six-shapes-latex.zip" "$DROP/six-shapes-code-and-data.zip"
 
 # 4. the not-uploaded files
 cp $Z/description.html $Z/UPLOAD.md "$OUT/"
-"$PY" - "$Z" "$OUT" "$LN" <<'EOF'
+"$PY" - "$Z" "$OUT" "$LN" "$SOURCE" <<'EOF'
 import json, re, sys
 from pathlib import Path
 
 source, dest = map(Path, sys.argv[1:3])
 parent = sys.argv[3]
+revision = sys.argv[4]
 if parent and not re.fullmatch(r"10[.]5281/zenodo[.][0-9]+", parent):
     raise SystemExit("pass the verified Lowest Note Zenodo DOI, or leave it empty")
 result = json.loads((source / "metadata.json").read_text(encoding="utf-8"))
@@ -82,6 +96,9 @@ for entry in list(identifiers):
             entry["identifier"] = parent
         else:
             identifiers.remove(entry)
+    if entry["identifier"].endswith("/tree/SIX_SHAPES_SOURCE"):
+        entry["identifier"] = entry["identifier"].replace("SIX_SHAPES_SOURCE", revision)
+meta["custom"]["code:codeRepository"] = meta["custom"]["code:codeRepository"].replace("SIX_SHAPES_SOURCE", revision)
 (dest / "metadata.json").write_text(json.dumps(result, indent=2) + chr(10), encoding="utf-8")
 EOF
 
@@ -93,8 +110,16 @@ V=$STAGE/verify; mkdir -p "$V/latex" "$V/code"
 echo "latex archive compiles"
 (cd "$V/code" && unzip -q "$DROP/six-shapes-code-and-data.zip")
 CC=$V/code/six-shapes-code-and-data
+(cd "$CC" && "$PY" scripts/test_six_shapes_switch_unique.py \
+   && "$PY" scripts/check_six_shapes_switch_unique.py "$V/switch.json" \
+   && "$PY" scripts/check_h8_origin_quartic.py "$V/quartic.json" \
+   && "$PY" scripts/check_h8_geometric_charge_floor.py --h8 --output "$V/h8.json" >/dev/null)
+echo "published switch gates, exact quartic and saved H8 comparisons replay"
 (cd "$CC" && "$PY" scripts/check_six_shapes_minimum.py "$V/m.json" >/dev/null)
 echo "(M) check passes"
+(cd "$CC" && "$PY" scripts/check_six_shapes_instanton.py "$V/instanton.json" >/dev/null \
+   && "$PY" scripts/check_six_shapes_minimum_window.py "$V/minimum-window.json" >/dev/null)
+echo "archived instanton and minimum-window checks pass"
 (cd "$CC" && "$PY" scripts/check_h8_origin_fock.py "$V/fock.json" >/dev/null)
 echo "origin Fock check passes"
 (cd "$CC" && "$PY" scripts/check_six_shapes_prefactor.py) || { echo "prefactor quadrature did not replay"; exit 1; }
@@ -125,10 +150,11 @@ EOF
   cp "$V/cert.json" "$OUT/T8-replay.json"
   printf '%s\n' 'RELEASE_CHECKS_PASSED: fresh T8 replay included.' > "$STAGE/BUILD_STATUS.txt"
 else
-  printf '%s\n' 'PREVIEW_ONLY: fresh T8 replay not run (CERT=0).' > "$STAGE/BUILD_STATUS.txt"
+  printf '%s\n' 'PREVIEW_ONLY: focused archive checks passed; fresh T8 ceiling replay not run (CERT=0).' > "$STAGE/BUILD_STATUS.txt"
 fi
 (
   cd "$DROP"
+  printf '# Six Shapes v2 | source %s | CERT=%s\n' "$SOURCE" "${CERT:-0}"
   if command -v sha256sum >/dev/null 2>&1; then
     sha256sum six-shapes.pdf six-shapes-latex.zip six-shapes-code-and-data.zip
   else

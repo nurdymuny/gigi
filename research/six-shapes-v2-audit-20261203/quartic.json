@@ -1,0 +1,46 @@
+{
+  "schema": "six-shapes-origin-quartic-1",
+  "t": 3,
+  "s": 1,
+  "algebra": "su(2)",
+  "scaled_coefficients": [
+    "2",
+    "0",
+    "-16/9",
+    "0",
+    "-872/243",
+    "0"
+  ],
+  "scaled_quartic_by_degree_of_psi3": {
+    "3": "-512/243",
+    "5": "-40/27"
+  },
+  "coefficient_of_sqrt3_in_e4": "-872/27",
+  "hermite_terms": [
+    6,
+    6,
+    31,
+    60,
+    259,
+    366
+  ],
+  "monomial_residual_terms": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "gates": {
+    "second_order_control": true,
+    "odd_coefficients_zero": true,
+    "polynomial_parity": true,
+    "quartic_coefficient": true,
+    "projection_breakdown": true,
+    "all_six_monomial_residuals_zero": true,
+    "wrong_quartic_sign_rejected": true,
+    "omitted_fifth_order_rejected": true
+  },
+  "pass": true
+}

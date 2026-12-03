@@ -239,7 +239,7 @@ def fig_origin():
     ax.text(0.0298, W_H + 0.008, "Helike's level  $E_{0,\\pm2}-E_{0,0}=2u+O(e^{-c/g^2})$", color=INK, fontsize=8,
             ha="right", va="bottom")
     xb = 0.016
-    ax.text(0.0008, 1.025, "breathing level  $E_{2,0}-E_{0,0}=2u-\\frac{16}{3}g^2+O(g^3)$",
+    ax.text(0.0008, 1.025, "breathing, order $g^2$:  $2u-\\frac{16}{3}g^2$",
             color=INK, fontsize=8, ha="left", va="top")
     ax.text(0.0298, W_C + 0.008, "$E_{1,0}-E_{0,0}\\to\\omega_C$ as $g\\to0$ (the other well)", color=MUTED,
             fontsize=7.5, ha="right", va="bottom")
@@ -420,11 +420,11 @@ def write_figure_data():
     # Figure 4
     rows = [[f(g, 3), f(W_H), f(W_H - 16 / 3 * g), f(W_C)] for g in (0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03)]
     L.append(tex_table("tab:data-fig4",
-        "Data for Figure~\\ref{fig:origin}: the leading terms of Corollary~\\ref{cor:origin-eigen} ($SU(2)$, $s=1$), "
-        "with $2u=2/\\sqrt t$ and the slope $-2\\kappa_{\\rm ad}(1+1/t)=-16/3$ of Theorem~\\ref{thm:origin-split}. The "
-        "corollary holds for all sufficiently small $g$ with no explicit threshold, so the columns are leading terms, "
-        "not certified values at these couplings.",
-        "rrrr", ["$g^2$", "Helike $2u$", "breathing $2u-\\tfrac{16}{3}g^2$", "limit $\\wC$"], rows))
+        "Data for Figure~\\ref{fig:origin} ($SU(2)$, $t=3$, $s=1$). The breathing column is the prediction through "
+        "order $g^2$, $2u-\\tfrac{16}{3}g^2$. It omits the $g^4$ term of Corollary~\\ref{cor:origin-eigen}. "
+        "At the last row that term alone is about $-0.0503$, versus the displayed correction $-0.16$. "
+        "The table does not give certified energies at any of the positive couplings.",
+        "rrrr", ["$g^2$", "Helike $2u$", "Breathing, order $g^2$", "limit $\\wC$"], rows))
     # Figure 5
     sig = 3 * S / 2; U5 = 274 / (30 * math.sqrt(3))
     rows = []

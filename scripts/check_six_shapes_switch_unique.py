@@ -11,6 +11,7 @@ Three parts:
   3. interval arithmetic on [1, 1.15]: wC + 2 sqrt(alpha_2) - wH > 0, used in the proof of cor:switch-location.
 usage: python scripts/check_six_shapes_switch_unique.py OUT.json"""
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -19,6 +20,21 @@ from mpmath import iv, mp
 
 mp.dps = 30
 iv.dps = 30
+
+# Compare outward lower endpoints against the manuscript thresholds before
+# converting anything for JSON. The last gate is strict in Appendix C.
+SWITCH_BOUNDS = {
+    "slope_lower_bound_on_J": "2.52",
+    "wC_lower_bound_on_J": "0.99",
+    "mu_minus_wC_lower_bound_on_J": "1.57",
+    "two_wH_minus_wC_lower_bound_on_J": "1.07",
+}
+C3 = "wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115"
+
+
+def published_gates(bounds):
+    gates = {name: bool(bounds[name] >= iv.mpf(value).b) for name, value in SWITCH_BOUNDS.items()}
+    return {**gates, C3: bool(bounds[C3] > 0)}
 
 
 def symbolic():
@@ -87,13 +103,14 @@ def freqs(s):
 
 
 def interval_checks():
-    s0 = 5 * (mp.sqrt(11) - mp.sqrt(3)) / (4 * mp.sqrt(3))
-    lo, hi = s0 - mp.mpf(1) / 20, mp.mpf("1.15")
+    r3 = iv.sqrt(3)
+    s0 = 5 * (iv.sqrt(11) - r3) / (4 * r3)
+    lo, hi = (s0 - iv.mpf(1) / 20).a, iv.mpf("1.15").b
     N = 400
     min_slope = min_gC = min_gmu = min_gH = None
     for i in range(N):
         a, b = lo + (hi - lo) * i / N, lo + (hi - lo) * (i + 1) / N
-        S = Dual(iv.mpf([a, b]), iv.mpf(1))
+        S = Dual(iv.mpf([a.a, b.b]), iv.mpf(1))
         wC, mu, wH, w1 = freqs(S)
         slope = (wC - wH).d
         vals = [slope.a, wC.v.a, (mu - wC).v.a, (2 * wH - wC).v.a]
@@ -105,29 +122,36 @@ def interval_checks():
     # part 3 on [1, 1.15]
     min_c3 = None
     for i in range(N):
-        a, b = 1 + mp.mpf("0.15") * i / N, 1 + mp.mpf("0.15") * (i + 1) / N
-        S = Dual(iv.mpf([a, b]), iv.mpf(0))
+        a, b = 1 + iv.mpf("0.15") * i / N, 1 + iv.mpf("0.15") * (i + 1) / N
+        S = Dual(iv.mpf([a.a, b.b]), iv.mpf(0))
         wC, mu, wH, w1 = freqs(S)
         alpha2 = S * (5 - 4 * S) / 3
         val = (wC + 2 * alpha2.sqrt() - wH).v.a
         min_c3 = val if min_c3 is None else min(min_c3, val)
-    f = lambda x: float(x)
-    return {"J": [f(lo), f(hi)], "subintervals": N,
-            "slope_lower_bound_on_J": f(min_slope), "wC_lower_bound_on_J": f(min_gC),
-            "mu_minus_wC_lower_bound_on_J": f(min_gmu), "two_wH_minus_wC_lower_bound_on_J": f(min_gH),
-            "wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115": f(min_c3)}
+    return (lo, hi, N, {
+        "slope_lower_bound_on_J": min_slope, "wC_lower_bound_on_J": min_gC,
+        "mu_minus_wC_lower_bound_on_J": min_gmu, "two_wH_minus_wC_lower_bound_on_J": min_gH,
+        C3: min_c3,
+    })
 
 
 def main(out):
+    path = Path(out)
+    if path.exists():
+        raise SystemExit("use a fresh receipt path")
     sym = symbolic()
-    ia = interval_checks()
-    rec = {"symbolic": sym, "interval": ia}
-    rec["pass"] = bool(all(sym.values()) and ia["slope_lower_bound_on_J"] > 2 and ia["wC_lower_bound_on_J"] > 0.9
-                       and ia["mu_minus_wC_lower_bound_on_J"] > 0.9 and ia["two_wH_minus_wC_lower_bound_on_J"] > 0.9
-                       and ia["wC_plus_2sqrt_alpha2_minus_wH_lower_bound_on_1_115"] > 0)
-    Path(out).write_text(json.dumps(rec, indent=1) + "\n")
+    lo, hi, n, bounds = interval_checks()
+    lower = lambda x: math.nextafter(float(x), -math.inf)
+    ia = {"J": [lower(lo), math.nextafter(float(hi), math.inf)], "subintervals": n,
+          **{name: lower(value) for name, value in bounds.items()}}
+    gates = published_gates(bounds)
+    rec = {"symbolic": sym, "interval": ia, "thresholds": {**SWITCH_BOUNDS, C3: ">0"},
+           "published_gates": gates, "pass": all(sym.values()) and all(gates.values())}
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(rec, indent=1, allow_nan=False) + "\n")
     print(json.dumps(rec, indent=1))
-    assert rec["pass"], rec
+    if not rec["pass"]:
+        raise SystemExit("published switch bounds did not pass")
 
 
 if __name__ == "__main__":

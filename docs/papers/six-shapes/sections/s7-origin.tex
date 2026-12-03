@@ -3,7 +3,7 @@
 
 At the origin of the reduced model, for $t>1$, the two-quantum charge-$\pm2$ pair (Helike's channel) has a quasimode
 centred at $2/\sqrt t$ with error $e^{-c/g^2}$, so its centre is unchanged to all algebraic orders in $g$, while the
-charge-$0$ quasimode that shares its harmonic energy has centre moved down by $2\kad(1+1/t)\,g^2$ with an $O(g^3)$
+charge-$0$ quasimode that shares its harmonic energy has centre moved down by $2\kad(1+1/t)\,g^2$ with an $O(g^4)$
 residual; both statements place spectrum near these values, and neither is an exactly flat eigenvalue or a count of
 eigenvalues.
 
@@ -21,7 +21,12 @@ Figure~\ref{fig:origin} plots the two levels against the coupling.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig4-origin.pdf}
-\caption{The levels at the zero-field well, $t=3$, $s=1$, for $SU(2)$ (reduced model), as given by Corollary~\ref{cor:origin-eigen}. Helike's level $E_{0,\pm2}-E_{0,0}$ stays at $2u=2/\sqrt t$ to all orders in $g$ (dashed). The breathing level $E_{2,0}-E_{0,0}$ falls with slope $-2\kappa_{\rm ad}(1+1/t)=-16/3$ (Theorem~\ref{thm:origin-split}); only the first-order term is drawn, and the remainder is $O(g^3)$. Dotted: the limit $\wC$ of $E_{1,0}-E_{0,0}$, the other well's ground state. The corollary holds for all sufficiently small $g$ with no explicit threshold, so the lines show leading terms, not certified values at the plotted couplings. Sources and plotted values: Tables~\ref{tab:figure-sources} and~\ref{tab:data-fig4}.}
+\caption{The levels at the zero-field well, $t=3$, $s=1$, for $SU(2)$ (reduced model), as given by
+Corollary~\ref{cor:origin-eigen}. Helike's level $E_{0,\pm2}-E_{0,0}$ stays at $2u=2/\sqrt t$ to all orders in $g$
+(dashed). The solid curve is only the prediction through order $g^2$, $2u-\tfrac{16}{3}g^2$; the $g^4$ correction
+is not plotted. Dotted: the limit $\wC$ of $E_{1,0}-E_{0,0}$, the other well's ground state. These are asymptotic
+terms, not certified values at the plotted couplings. Sources and values: Tables~\ref{tab:figure-sources}
+and~\ref{tab:data-fig4}.}
 \label{fig:origin}
 \end{figure}
 
@@ -160,6 +165,48 @@ collecting the orders $g^3$ and $g^4$.
 Only the adjoint Casimir enters $e_2$; $\dim\g$ does not. For $\su(2)$ with the cross product, $e_2=-4(1+1/t)$, which
 is $-16/3$ at $t=3$ and $-6$ at $t=2$. For $\su(N)$ in the physics normalization, $e_2=-2N(1+1/t)$.
 
+\paragraph{Parity and the next coefficient.}
+Write $P f(q)=f(-q)$. It preserves the colour and charge reductions and satisfies
+$P\Hred(g)P=\Hred(-g)$, since $W_g(-q)=W_{-g}(q)$. In the polynomial calculation,
+$PL_0P=L_0$ and $PL_1P=-L_1$. Set $\varphi_0=r$ and require
+$\langle r,\varphi_k\rangle_\gamma=0$ for $k\ge1$. Then the finite-order recursion is
+\begin{equation}\label{eq:origin-parity-recursion}
+ e_k=\frac{\langle r,L_1\varphi_{k-1}\rangle_\gamma}{\|r\|_\gamma^2},
+ \qquad
+ (L_0-2u)\varphi_k=-L_1\varphi_{k-1}+\sum_{j=1}^{k}e_j\varphi_{k-j}.
+\end{equation}
+The right side is orthogonal to $r$ by this choice of $e_k$. The operators preserve the singlet and charge
+conditions; $L_0-2u$ has the inverse of Lemma~\ref{lem:origin-nondeg} there, and maps no Hermite polynomial
+to another degree. Thus the solution is unique with the stated normalization and has degree at most $k+2$.
+Induction now gives $P\varphi_k=(-1)^k\varphi_k$ and $e_k=0$ at odd $k$: the projection in
+\eqref{eq:origin-parity-recursion} vanishes when $L_1\varphi_{k-1}$ is odd, and all surviving terms on the
+right have parity $(-1)^k$. In particular $e_3=0$ and adding $\varphi_3$ cancels the interior residual
+through order $g^3$. This argument is about finite polynomial quasimodes, not an assumption that the
+two-well spectrum is analytic at $g=0$.
+
+For $\su(2)$, $t=3$, put $z=\sqrt u\,q$ and $\eta=g/u^{3/2}$. Then
+$L/u=\mathcal L_0+\eta\mathcal L_1$, with
+$\mathcal L_0=-\tfrac12\Delta_z+\sum_i b_i z_i\partial_{z_i}$ for
+$b=(3,3,3,1,1,1,1,1,1)$, and $\mathcal L_1=-\nabla_z\det z\cdot\nabla_z$ (write $z$ as three rows).
+Apply \eqref{eq:origin-parity-recursion} with centre $2$ and
+$R=\sum_{i=4}^{9}H^{(b_i)}_2(z_i)=u r$, where $H^{(b)}_n$ is the monic Hermite polynomial of Gaussian
+variance $1/(2b)$. For a product with multi-index $\nu$, the inverse on the nonresonant terms divides its
+coefficient by $b\cdot\nu-2$. The only multiplication and derivative rules needed are
+\[
+ z_i H_n^{(b_i)}=H_{n+1}^{(b_i)}+\frac{n}{2b_i}H_{n-1}^{(b_i)},\qquad
+ \partial_{z_i}H_n^{(b_i)}=nH_{n-1}^{(b_i)}.
+\]
+Expanding the signed determinant in those rules gives the scaled quadratic coefficient $-16/9$ and,
+in the projection of $\mathcal L_1$ applied to the third polynomial, contributions $-512/243$ and $-40/27$
+from its total Hermite degrees $3$ and $5$, respectively. Hence the fourth-order coefficient in $\eta$ is
+$-872/243$, and restoring the factor $u$ gives
+\begin{equation}\label{eq:origin-e4}
+ e_4=-\frac{872}{243u^5}=-\frac{872\sqrt3}{27}.
+\end{equation}
+The exact rational recursion and a check by direct differentiation in monomials through order five are in
+\path{scripts/check_h8_origin_quartic.py}. With $e_5=0$ and the fifth polynomial included, the interior
+residual about $2u+e_2g^2+e_4g^4$ is $O(g^6)$ after applying the same cutoff and Gaussian bound below.
+
 \subsection{From formal series to spectrum}
 
 \begin{theorem}[Origin splitting]\label{thm:origin-split}
@@ -167,16 +214,16 @@ Fix a compact simple metric Lie algebra $\g$ and $t>1$. There are $c>0$, $K>0$ a
 $0<g<g_1$ the restriction of $\Hred$ to colour singlets has
 \begin{enumerate}
 \item spectrum in charge $+2$ and in charge $-2$ within $e^{-c/g^2}$ of $\dfrac{nS}{2}+\dfrac{2}{\sqrt t}$;
-\item spectrum in charge $0$ within $Kg^3$ of $\dfrac{nS}{2}+\dfrac{2}{\sqrt t}-2\kad\Bigl(1+\dfrac1t\Bigr)g^2$.
+\item spectrum in charge $0$ within $Kg^4$ of $\dfrac{nS}{2}+\dfrac{2}{\sqrt t}-2\kad\Bigl(1+\dfrac1t\Bigr)g^2$.
 \end{enumerate}
 In particular, after shrinking $g_1$ so that $e^{-c/g^2}<\kad(1+1/t)g^2$ for $0<g<g_1$, for
-$0<g<\min(g_1,\kad(1+1/t)/K)$ every spectral point found in~(2) lies strictly below every spectral point found
+$0<g<\min(g_1,\sqrt{\kad(1+1/t)/K})$ every spectral point found in~(2) lies strictly below every spectral point found
 in~(1).
 \end{theorem}
 
 \noindent\emph{Standing:} proved here, as a quasimode statement. In charge $\pm2$ the quasimode is exponentially
 accurate, so the centre $nS/2+2/\sqrt t$ is unchanged to all algebraic orders in $g$; this is not an eigenvalue that is
-exactly independent of $g$. In charge $0$ the residual is of order $g^3$ about the stated centre. The theorem places
+exactly independent of $g$. In charge $0$ the residual is of order $g^4$ about the stated centre. The theorem places
 spectrum near these values; it does not count levels or assign them to a well (Remark~\ref{rem:origin-counting}).
 
 \begin{proof}
@@ -187,7 +234,7 @@ $g|\mathcal C|\le c_\g\delta\|q\|^2$, so $W\ge\frac{\omega_{\min}}4\|q\|^2$. Put
 \[
 \psi_0=\chi e^{-W}\varphi,\qquad\psi_{\pm2}=\chi e^{-W}P_\pm,
 \]
-with $\varphi$ from Proposition~\ref{prop:origin-e2}. These are smooth and compactly supported, hence in the domain of
+with $\varphi$ from Proposition~\ref{prop:origin-e2} extended by $g^3\varphi_3$ as above. These are smooth and compactly supported, hence in the domain of
 $\Hred$, and they are colour singlets of charge $0$ and $\pm2$, since $\chi$, $W$ and the polynomials are. By
 \eqref{eq:origin-conj}, for a polynomial $\phi$ and a number $E$,
 \[
@@ -195,9 +242,10 @@ $\Hred$, and they are colour singlets of charge $0$ and $\pm2$, since $\chi$, $W
 [\Hred,\chi]f=-\tfrac12(\Delta\chi)f-\nabla\chi\cdot\nabla f .
 \]
 \emph{Interior term.} For charge $\pm2$ with $E=2u$ it vanishes by Lemma~\ref{lem:origin-annihilate}. For charge $0$
-with $E=E_0(g)$ it equals $\chi e^{-W}$ times $g^3$ times a polynomial of fixed degree whose coefficients are bounded
+with $E=E_0(g)$ it equals $\chi e^{-W}$ times $g^4$ times a polynomial of fixed degree whose coefficients are bounded
 for $g\le1$ (Proposition~\ref{prop:origin-e2}); since $e^{-2W}\le e^{-\omega_{\min}\|q\|^2/2}$ on the support, its norm is
-$O(g^3)$.
+$O(g^4)$. At $\su(2)$, $t=3$, including the fourth and fifth polynomials and taking $E=2u+e_2g^2+e_4g^4$
+gives the same estimate with $O(g^6)$.
 \emph{Cutoff term.} It is supported in $\delta/(2g)\le\|q\|\le\delta/g$, where
 $e^{-W}\le\exp(-\omega_{\min}\delta^2/(16g^2))$; the factors $\nabla\chi$, $\Delta\chi$, $\nabla\phi$, $\phi\nabla W$ and
 the volume of the shell grow at most polynomially in $1/g$. So its norm is $O(e^{-c/g^2})$ for any
@@ -205,12 +253,12 @@ $c<\omega_{\min}\delta^2/16$.
 \emph{Norm.} By dominated convergence $\|\psi_0\|\to\|e^{-W_0}r\|>0$ and $\|\psi_{\pm2}\|\to\|e^{-W_0}P_\pm\|>0$ as $g\to0$,
 where $W_0=W|_{g=0}$.
 
-So $\|(\Hred-nS/2-E)\psi\|\le\varepsilon\|\psi\|$ with $\varepsilon=O(g^3)$ in charge $0$ and $\varepsilon=O(e^{-c/g^2})$ in
+So $\|(\Hred-nS/2-E)\psi\|\le\varepsilon\|\psi\|$ with $\varepsilon=O(g^4)$ in charge $0$ and $\varepsilon=O(e^{-c/g^2})$ in
 charge $\pm2$. For a self-adjoint operator $A$ and $\psi\neq0$ in its domain,
 $\operatorname{dist}(E,\operatorname{spec}A)\le\|(A-E)\psi\|/\|\psi\|$ (spectral theorem). Applying this to the
 restriction of $\Hred$ to each reducing subspace (colour singlets of fixed charge) gives (1) and (2). The ordering
 statement follows since the two points differ by $2\kad(1+1/t)g^2$ and the error bars sum to less than that once
-$Kg^3+e^{-c/g^2}<2\kad(1+1/t)g^2$, which holds for $Kg<\kad(1+1/t)$ and $g$ small.
+$Kg^4+e^{-c/g^2}<2\kad(1+1/t)g^2$, which holds for $Kg^2<\kad(1+1/t)$ and $g$ small.
 \end{proof}
 
 \begin{remark}[Counting and assignment]\label{rem:origin-counting}
@@ -237,7 +285,7 @@ $0<g<g_2$:
 \begin{enumerate}
 \item $E_{0,0}=\sigma+O(e^{-c/g^2})$;
 \item $E_{1,0}-E_{0,0}\to\wC=\tfrac12(\sqrt{11}-\sqrt3)$ as $g\to0$;
-\item $E_{2,0}-E_{0,0}=2u-\tfrac{16}{3}\,g^2+O(g^3)$;
+\item $E_{2,0}-E_{0,0}=2u-\tfrac{16}{3}\,g^2-\tfrac{872\sqrt3}{27}\,g^4+O(g^6)$;
 \item $E_{0,\pm2}-E_{0,0}=2u+O(e^{-c/g^2})$.
 \end{enumerate}
 In particular $E_{1,0}<E_{2,0}<E_{0,\pm2}$: the second and the third charge-0 levels both lie strictly below Helike's.
@@ -259,10 +307,12 @@ $O(e^{-c/g^2})\|\psi\|$. It is a charge-0 colour singlet, and its centre $\sigma
 $|E_{0,0}-\sigma|=O(e^{-c/g^2})$. This is (1).
 \emph{Pinning.} For a self-adjoint operator, a normalized $\psi$ with $\|(A-\mu)\psi\|\le\varepsilon$ has spectrum in
 $[\mu-\varepsilon,\mu+\varepsilon]$. Once that interval lies in a window holding exactly one eigenvalue, that eigenvalue
-is within $\varepsilon$ of $\mu$. Theorem~\ref{thm:origin-split} supplies quasimodes centred at $\sigma+2u-\tfrac{16}{3}g^2$
-(residual $O(g^3)$; $2\kad(1+1/t)=16/3$ here, with $\kad=2$) and at $\sigma+2u$ (residual $O(e^{-c/g^2})$). Subtracting
-(1) gives (3) and (4).
-\emph{Ordering.} $\wC<2u-\tfrac{16}{3}g^2+O(g^3)<2u+O(e^{-c/g^2})$ for small $g>0$.
+is within $\varepsilon$ of $\mu$. The origin construction through order five gives the charge-zero quasimode centred
+at $\sigma+2u-\tfrac{16}{3}g^2+e_4g^4$ with residual $O(g^6)$, where $e_4$ is \eqref{eq:origin-e4}.
+In charge $\pm2$, Theorem~\ref{thm:origin-split} gives $\sigma+2u$ with residual $O(e^{-c/g^2})$. Subtracting (1)
+gives (3) and (4).
+\emph{Ordering.} The competitor limit $\wC$ is below $2u$ and the breathing level is below Helike for small $g>0$
+by the strictly negative $g^2$ term in (3).
 \end{proof}
 
 \begin{remark}[The vacuum has no perturbative correction]\label{rem:origin-vacuum}

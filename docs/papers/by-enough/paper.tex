@@ -32,7 +32,7 @@
 \title{By Enough, But Not Too Much\\[4pt] \large Where the Twist Is the Floor of the Yang--Mills Hessian on Berger Spheres}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{November 2026 (version 2, draft)}
+\date{December 2026 (version 2, draft)}
 
 \begin{document}
 \maketitle
@@ -48,9 +48,10 @@ only one that neither leaks nor has a gauge part. A sufficient condition, the fl
 the floor of the sector $0$ on the Berger field for every $t\ge2\sqrt5-2$, with no upper limit. An exact symbolic
 Weitzenb\"ock identity, proved for the whole family, gives the charge blocks of $H+GG^*$ in closed form. The set of $x$
 where the twist is the floor of every sector is bounded on both sides. In both spectra it lies in
-$[r_{\mathrm{lo}},r_{\mathrm{hi}}]$, set by a state of the sector $j=0$ (proved). For $H+GG^*$ it also lies in
-$x\le\min(x^*_{12},0)$, with $x^*_{12}$ its upper end in the sectors $j\le12$, because for $x>0$ high sectors undercut the twist (proved for $H+GG^*$; computed for the
-gauge-orthogonal spectrum), and above the smallest root of an explicit cubic from the sector-$0$ block of charge $\pm1$
+$[r_{\mathrm{lo}},r_{\mathrm{hi}}]$, set by a state of the sector $j=0$, and in $x\le0$ (proved). For every fixed $x>0$,
+the gauge-orthogonal projection of a high-sector trial state still undercuts the twist: the projection costs at most
+$O(j^{-1/2})$, while its advantage grows linearly in $j$. For $H+GG^*$ the region also lies below its upper end
+$x^*_{12}$ in the sectors $j\le12$ and above the smallest root of an explicit sector-$0$ cubic of charge $\pm1$
 (proved). On every grid computed it is one interval (computed). Where the charge-$0$ block of
 the sector $j=4$ competes, the edge computed in the sectors $j\le12$ is a root of an explicit factor $P_2$ of degrees $7$,
 $8$ and $16$ in $x$, $y$ and $\sqrt t$. Its restriction to the Berger path contains the polynomial of the threshold
@@ -104,7 +105,8 @@ charge. If it does not turn against her by enough, some other disturbance in som
 that is the upper edge. If it turns against her by too much, her cost in the coarsest sector grows like $x^2$, while
 some disturbances there do not get more expensive, and one of them undercuts her: that is the lower edge. So she is
 the floor only by enough, but not too much. What is proved: the band is bounded on both sides, positive $x$ loses
-(for the operator $H+GG^*$), and on one box of fields she is the floor of every sector. What is computed: on every grid
+in both spectra, and on one box of fields she is the floor of every sector. Removing gauge directions can delay the
+loss to a much higher sector, but it cannot prevent it. What is computed: on every grid
 I have scanned, the band is one interval.
 
 \paragraph{My reading.} I read this paper as a study of what Helike does when the field around her changes. At the
@@ -170,8 +172,9 @@ that is checked in double precision (Section~\ref{subsec:standing}).
     \PROVED, a polynomial identity).
     Both identities, and a bracket for the crossing, are checked in Lean~4: sixteen theorems in all
     (Section~\ref{subsec:lean}).
-  \item \emph{For $x>0$ the twist is never the lowest eigenvalue of $H+GG^*$ in every sector}; high sectors undercut
-    it (Theorem~\ref{thm:xpos}; \PROVED{} for $H+GG^*$, \COMPUTED{} for the gauge-orthogonal spectrum).
+  \item \emph{For $x>0$ high sectors undercut the twist in both spectra.} Theorem~\ref{thm:xpos} gives the direct
+    witness for $H+GG^*$; Theorem~\ref{thm:xpos-slice} projects the witness onto the gauge-orthogonal slice and gives
+    a sufficient sector bound without a grid (\PROVED).
   \item \emph{The region is bounded below.} In both spectra it lies in $[r_{\mathrm{lo}},r_{\mathrm{hi}}]$, from the
     sector-$0$ state $\hat\theta^0\otimes\tau_0$ (Proposition~\ref{prop:lower}; \PROVED). For $H+GG^*$ the sector-$0$
     block of charge $\pm1$ gives a sharper bound, the smallest root of an explicit cubic
@@ -237,7 +240,7 @@ scripts, receipts and pre-registrations. Section~\ref{sec:data} lists, claim by 
 Section~\ref{sec:setting} sets up the operator, the family, the Weitzenb\"ock identity and the charge blocks.
 Section~\ref{sec:twist} gives the twist's eigenvalue and its anatomy. Section~\ref{sec:edge} derives the edge, its
 polynomial, the Berger crossings and the Lean check. Section~\ref{sec:interval} proves that the region is bounded on
-both sides and that $x>0$ loses for $H+GG^*$. Section~\ref{sec:domain} proves the floor on a domain.
+both sides and that $x>0$ loses in both spectra. Section~\ref{sec:domain} proves the floor on a domain.
 Section~\ref{sec:decide} reports what decides the edge and what does not. Section~\ref{sec:prereg} reports the
 pre-registered tests, Section~\ref{sec:scope} the scope and open problems, and Section~\ref{sec:data} the data and
 receipts. Appendix~\ref{app:rows} holds the charge-block rows and competitor polynomials, Appendix~\ref{app:certs} the
@@ -885,9 +888,8 @@ receipt \path{exact_edge.json}).
 \begin{table}[t]
 \centering
 \caption{The edge in the sectors $j\le12$, $x^*_A$ / $x^*_S$ (double precision; not certified). For $y\ge1.5$ and
-$y=\sqrt t$ the competitor is $B_{4,0}$ throughout. Every positive entry is an artefact of the cut-off $j\le12$: for
-$x^*_A$ this is proved (Theorem~\ref{thm:xpos}); for $x^*_S$ it is supported by computation
-(Section~\ref{sec:interval}). The row $t=2$ is not the all-sector edge at $y=0.5$ either
+$y=\sqrt t$ the competitor is $B_{4,0}$ throughout. In both spectra every positive entry is an artefact of the cut-off
+$j\le12$ (Theorems~\ref{thm:xpos} and~\ref{thm:xpos-slice}). The row $t=2$ is not the all-sector edge at $y=0.5$ either
 (Section~\ref{subsec:allsector}). Receipt \texttt{research/su2-floor-family-20261119/}\allowbreak\texttt{exact\_edge.json}.}
 \label{tab:edge}
 \begin{tabular}{@{}cccc@{}}
@@ -906,8 +908,7 @@ $8$ & $-0.033799$ / $-0.031530$ & $+0.031482$ / $+0.040169$ & $+0.082513$ / $+0.
 Table~\ref{tab:edge} gives the edge at five stretches. At $t=2$ and $y=0.5$ the competitor is $B_{3,1/2}$; at $t=3$,
 $y=0.5$ it is $B_{2,-1}$, the mirror of $B_{2,1}$. Within $j\le12$ the edge rises with the stretch and turns positive for
 strongly stretched spheres with a strong cross field. That is an artefact of the cut-off: Section~\ref{sec:interval}
-proves that for $x>0$ high sectors undercut the twist in $H+GG^*$, and the computations there support the same for the
-gauge-orthogonal spectrum.
+proves that for $x>0$ high sectors undercut the twist in both spectra.
 
 \subsection{The competitor}\label{subsec:competitor}
 
@@ -1066,7 +1067,7 @@ Sections~\ref{sec:interval} and~\ref{sec:domain}.
 \section{The region is bounded, and \texorpdfstring{$x>0$}{x>0} loses}\label{sec:interval}
 
 Section~\ref{sec:edge} locates the edge in the sectors $j\le12$. Two facts change the picture once all sectors and
-all $x$ are allowed. On the side of positive $x$ the twist always loses in $H+GG^*$, to high sectors. On the side of
+all $x$ are allowed. On the side of positive $x$ the twist always loses in both readings, to high sectors. On the side of
 very negative $x$ it loses too, to states of the sector $j=0$. Its region in $x$ is therefore bounded on both sides.
 
 Throughout, $l=j/2$, and a row of a charge block is labelled by its weight $m=l-\xi$ and its type $a=(c_f,c_l)$, as in
@@ -1118,20 +1119,110 @@ check, the unmodified double-precision general builder reproduces both formulas 
 $-2.87748268961$ at $(x,y,t,j)=(0.37,1.3,2.7,6)$, to $5.7\times10^{-14}$.
 \end{proof}
 
-The theorem is stated for $H+GG^*$. The states $e_-$ and $e_0$ are not gauge-orthogonal ($\norm{G^*e_-}^2=y^2$, exact),
-and projecting them onto $\ker G^*$ can raise the Rayleigh quotient, so for the gauge-orthogonal spectrum the conclusion
-is supported by the computations below but not proved.
+\subsection{Removing the gauge directions}\label{subsec:xpos-slice}
+
+The first witness in Theorem~\ref{thm:xpos} generally has a gauge component. The question is not whether it already
+lies on the slice, but what it costs to put it there. The gauge component shrinks with the sector, and the cost of
+removing it cannot keep up with the advantage of the witness.
+
+\begin{theorem}[Positive $x$ loses on the gauge-orthogonal slice; \PROVED]\label{thm:xpos-slice}
+Fix $t>0$, $y\in\mathbb R$ and $x>0$ in the family of Proposition~\ref{prop:general}. For every sufficiently large
+half-integer $l$, the lowest eigenvalue of $PHP$ on $\ker G^*$ in sector $j=2l$ is strictly below $\lambda_{2l}$.
+The same projected trial direction undercuts $\lambda_{2l}$ for $H+\alpha GG^*$ for every $\alpha\ge0$ in those
+sectors. Equation~\eqref{eq:xpos-slice-cutoff} gives a sufficient cutoff without a sector scan.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal A=H+GG^*$, $e=e_-$, and $\lambda_e=\langle e,\mathcal A e\rangle$. Theorem~\ref{thm:xpos} gives
+$\lambda_e-\lambda_{2l}=\Phi(l)$, where
+\[
+  \Phi(l)=-\kappa l+b,\qquad \kappa=8x/\sqrt t>0,\qquad b=4y^2-4\sqrt t\,x-8x/\sqrt t.
+\]
+In the conventions of Section~\ref{subsec:conventions}, the derivative in $G^*e$ is the raising operator on the
+top weight, so it vanishes. The colour part is, up to sign, the bracket of $y(\tau_1+i\tau_2)/\sqrt2$ with
+$(\tau_1-i\tau_2)/\sqrt2$. Its norm is $|y|$. All projections below preserve the charge because $G$ intertwines
+the compensated rotations (as in Proposition~\ref{prop:closed}).
+
+\emph{The size of the gauge component.} In this paragraph restrict the domain of $G$ to gauge parameters of charge
+$l$. Write $G=D+\mathrm{ad}(M)$, with $D\xi=(\rho_i\xi/\sqrt{g_i})_i$. For $l\ge1$, the two possible weights of a
+gauge parameter in this block are $m=l$ and $m=l-1$. Indeed its colour charge is $0$ or $1$; colour charge $-1$
+would require $m=l+1$. The Casimir identity gives
+\[
+  D^*D=4\bigl(l(l+1)I-(1-1/t)J_z^2\bigr),\qquad
+  \sigma_{\min}(D)=2\sqrt{\min\{l+l^2/t,\;3l-1+(l-1)^2/t\}}.
+\]
+The cross-product normalization gives $\norm{\mathrm{ad}(M)}\le B:=\sqrt{x^2+2y^2}$. Thus by the triangle
+inequality on unit vectors,
+\[
+  \sigma_{\min}(G)\ge \sigma_{\min}(D)-B\ge\frac{2(l-1)}{\sqrt t}-B\ge \frac{l}{\sqrt t}
+  \quad\text{for }l\ge 2+\sqrt t\,B.
+\]
+Let $p=Pe$ and $w=(I-P)e$. On the gauge range of this charge block, $G^*$ has the same nonzero singular
+values as $G$. Since $G^*p=0$, this bounds $\norm{w}\le\norm{G^*e}/\sigma_{\min}(G)\le |y|\sqrt t/l$.
+
+\emph{The cost of removing it.} Set $r=\mathcal A e-\lambda_e e$. As $\langle e,r\rangle=0$, expanding $p=e-w$
+gives the exact identity
+\[
+  \langle p,Hp\rangle-\lambda_e\norm{p}^2
+  =-2\operatorname{Re}\langle w,r\rangle+\langle w,(\mathcal A-\lambda_e I)w\rangle.
+\]
+Here $\mathcal A$ and $H$ agree as quadratic forms on $p$. If $\varepsilon=|y|\sqrt t/l<1$, then $p\ne0$ and the
+increase in the normalized Rayleigh quotient is bounded above by
+\begin{equation}\label{eq:xpos-slice-cost}
+  \frac{2\varepsilon\norm{r}+\varepsilon^2\norm{\mathcal A-\lambda_e I}_{q=l}}{1-\varepsilon^2}.
+\end{equation}
+
+\emph{Constants and a tail bound.} In the rows of Lemma~\ref{lem:blocks}, the weight in the charge-$l$ block is
+$m=l-\xi$ for $\xi=c_f+c_l\in\{0,1,2\}$. The diagonal of $\mathcal A-\lambda_e I$ is $lD_1+D_0$ for constant
+diagonal matrices $D_1,D_0$: the $l^2$ term is common to all rows and cancels against $\lambda_e$. Let $C_0$ be the
+constant off-diagonal matrix at equal weights, and $L_0,L_1$ the fixed lowering matrices (including the $i\Omega_+$
+entries), from $\xi$ to $\xi+1$. The positive prefactors are $b_\xi(l)=2\sqrt{(2l-\xi)(\xi+1)}$, bounded by
+$4\sqrt l$ for $\xi=0,1$. These blocks are fixed in dimension for $l\ge1$. In particular, the constants
+\begin{align*}
+  R&=\norm{C_0 e}+2\sqrt2\,\norm{L_0e},\\
+  M&=\norm{D_1}_1+\norm{D_0}_1+\norm{C_0}_1+4\sum_{\xi=0}^1\norm{L_\xi+L_\xi^*}_1
+\end{align*}
+are read from those rows, where $\norm{\cdot}_1$ is the maximum absolute column sum. They give $\norm{r}\le R\sqrt l$
+and $\norm{\mathcal A-\lambda_e I}_{q=l}\le Ml$; the spectral norm of each Hermitian matrix is at most its maximum
+absolute column sum. Only $C_0$ and the first lowering step act off the diagonal on $e$.
+
+Take $l_0=\max\{1,\,2+\sqrt t\,B,\,2|y|\sqrt t\}$. Then for $l\ge l_0$, $\varepsilon\le1/2$ and
+\eqref{eq:xpos-slice-cost} is bounded above by the decreasing majorant
+\[
+  \theta(l)=\frac{8|y|\sqrt t\,R}{3\sqrt l}+\frac{4y^2t\,M}{3l}.
+\]
+Thus the Rayleigh quotient of $p$ minus $\lambda_{2l}$ is at most $-\kappa l+b+\theta(l)$, which is negative for
+every half-integer $l$ at or above the sufficient cutoff
+\begin{equation}\label{eq:xpos-slice-cutoff}
+  l_{\mathrm{cut}}=\frac{1+\left\lfloor 2\max\{l_0,(b+\theta(l_0))/\kappa\}\right\rfloor}{2}.
+\end{equation}
+The variational bound now follows because $p$ has charge $l$, not the twist's $\pm(l+2)$. Its Rayleigh quotient
+does not change when a gauge penalty is added; neither does $\lambda_{2l}$, by Proposition~\ref{prop:closed}.
+For a smaller sufficient cutoff at a given field, it is enough to verify $-\kappa l+b+\theta(l)<0$ at one
+half-integer $l\ge l_0$: the left side is strictly decreasing thereafter.
+\end{proof}
+
+\begin{remark}[What the observer can delay]\label{rem:xpos-slice-replay}
+At $(t,y,x)=(8,\sqrt8,0.1)$, a numerical scan first sees the loss at $j=4$ in $H+GG^*$ and at $j=70$ on the slice.
+The loss is not a gauge artefact, but its first sector can depend on the comparison. The registered
+\href{https://github.com/nurdymuny/gigi/blob/f370157f/research/gauge-observer-20261202/sigma.json}{\texttt{sigma.json}}
+records $1811$ eligible comparisons against the projection bound. Those checks and the scanned first sector numbers
+do not certify a sharp cutoff. Theorem~\ref{thm:xpos-slice} uses no scan, does not settle $x=0$, and says nothing about
+whether the slice band for $x<0$ is one interval. For the corresponding lattice question, including the hand-off
+between a gauge-blind mode and a rival, see~\cite{davisgauge2026}; no lattice result enters this proof.
+\end{remark}
 
 \begin{corollary}\label{cor:edgebound}
 Let $x^*_{12}(t,y)$ be the upper end of the set of $x$ at which the twist is the lowest eigenvalue of $H+GG^*$ in every
 sector $j\le12$ (Section~\ref{sec:edge}; it is located numerically on grids). The set of $x$ at which the twist is the
 lowest eigenvalue of $H+GG^*$ in every sector lies in $x\le\min(x^*_{12},0)$. In short, the all-sector edge of $H+GG^*$
-is at most $\min(x^*_{12},0)$.
+is at most $\min(x^*_{12},0)$. The same statement holds for the gauge-orthogonal spectrum when $x^*_{12}$ is replaced
+by the corresponding gauge-orthogonal upper end in $j\le12$.
 \end{corollary}
 
 \begin{proof}
-The bound $\le0$ is Theorem~\ref{thm:xpos}. The bound $\le x^*_{12}$ holds because the all-sector condition contains
-the condition in $j\le12$.
+The bound $\le0$ is Theorem~\ref{thm:xpos} for $H+GG^*$ and Theorem~\ref{thm:xpos-slice} for the slice. The bound by
+the corresponding $j\le12$ upper end holds because the all-sector condition contains the condition in $j\le12$.
 \end{proof}
 
 \paragraph{The positive edges of the cut-off (double precision; not certified).} At all $58$ grid points of the
@@ -1705,7 +1796,7 @@ fields~\cite{bl1981,ohnitapan1990,kot1986,stern2010} and the recent floor-type e
 fields on the round sphere~\cite{jin2026} concern critical points. The class of fields is the one of
 Proposition~\ref{prop:general}: left-invariant, symmetric under the right circle about the long axis lifted by a constant
 gauge circle. Outside $D$ and the two slices of Theorem~\ref{thm:slice}, every statement about the region is computed in
-$j\le12$ or bounded by Theorems~\ref{thm:xpos} and~\ref{thm:slabs} and Propositions~\ref{prop:lower}
+$j\le12$ or bounded by Theorems~\ref{thm:xpos}, \ref{thm:xpos-slice} and~\ref{thm:slabs} and Propositions~\ref{prop:lower}
 and~\ref{prop:lowblock}.
 
 \paragraph{Open problems.}
@@ -1713,7 +1804,8 @@ and~\ref{prop:lowblock}.
   \item \emph{The all-sector edge as a theorem.} Conjecture~\ref{conj:edge} for $t\ge3$. The ``if and only if'' on
   $(-1.5,x^*]$ in every sector: $j>12$ is open on the slices of Theorem~\ref{thm:slice}, $x\in(-0.02,0)$ is not covered by
   Theorem~\ref{thm:slabs}, and the small sectors $j<40$ on its boxes are not certified. The gauge-orthogonal edge in exact
-  form, and a gauge-orthogonal version of Theorem~\ref{thm:xpos}.
+  form remains open: Theorem~\ref{thm:xpos-slice} excludes $x>0$, but gives neither equality at $x=0$ nor the full
+  boundary for $x<0$.
   \item \emph{The transcription (T).} A symbolic check of the near-end matrices of the slab proof and of the slice
   construction would turn the two remaining \PROVEDT{} results (Theorems~\ref{thm:slabs} and~\ref{thm:slice}) into \PROVED.
   \item \emph{Near $t=2$.} The near-top families take over there ($c_+$ and $c_0$ vanish at $s=\sqrt2$). The all-sector edge
@@ -1785,6 +1877,7 @@ Prop.~\ref{prop:bergerrestriction} (Berger restriction) & Lean \path{Edge.lean} 
 $P_1$, $P_2$ on the grid edges & \path{edge_wp1_block_polynomials.py} & \texttt{E}/\path{wp1_poly_check_final.json} & \COMPUTED\\
 Competitor map, Table~\ref{tab:competitors} & \path{edge_wp1_competitor_map.py}, \path{edge_wp1_block_polynomials.py} & \texttt{E}/\path{wp1_competitor_map.json}, \path{.md}, \path{wp1_block_polynomials.txt} & map \COMPUTED; polynomials \PROVED\\
 Thm.~\ref{thm:xpos} ($x>0$ loses, $H+GG^*$) & \path{ricci_su2_direct_rayleigh.py}, \path{edge_wp2_symbolic.py} & \texttt{P}/\path{direct_rayleigh.json}, \texttt{E}/\path{wp2_symbolic.txt} & \PROVED\\
+Thm.~\ref{thm:xpos-slice} ($x>0$ loses on the slice) & Projection proof; \path{sigma.py} (checks) & \href{https://github.com/nurdymuny/gigi/blob/f370157f/research/gauge-observer-20261202/sigma.json}{\texttt{sigma.json}} & \PROVED; checks \COMPUTED\\
 Positive edges are artefacts & \path{edge_wp1_competitor_map.py} & \texttt{E}/\path{wp1_tail_check.json}, \path{wp1_tail_negx.json}, \path{wp1_fullsector_check.json}, \path{workflow_reports.json} & \COMPUTED\\
 Prop.~\ref{prop:lower} ($r_{\mathrm{lo}}$, $r_{\mathrm{hi}}$) & \path{ricci_su2_direct_rayleigh.py}, \path{edge_wp4_design_checks.py} & \texttt{P}/\path{direct_rayleigh.json}, \texttt{E}/\path{wp4_design_checks.json} & \PROVED\\
 Prop.~\ref{prop:lowblock} (cubic $P_{\mathrm{lo}}$, bound $r_1$) & \path{ricci_su2_lower_edge_closed_form.py} & \texttt{P}/\path{lower_edge_closed_form.json} & \PROVED{} ($H+GG^*$)\\
@@ -2293,6 +2386,7 @@ Section~\ref{sec:prereg}: D-P1 (weak and strict), D-P2 and D-P3 held; D-P4 faile
 \bibitem{bl1981} J.-P.~Bourguignon, H.~B.~Lawson, Stability and isolation phenomena for Yang--Mills fields, \emph{Comm.\ Math.\ Phys.} 79 (1981) 189--230, \href{https://doi.org/10.1007/BF01942061}{doi:10.1007/BF01942061}.
 \bibitem{capoferrivassiliev2026} M.~Capoferri, D.~Vassiliev, Beyond the Hodge theorem: curl and asymmetric pseudodifferential projections, \emph{J.\ London Math.\ Soc.} 113 (2026), no.~1, e70431, \href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/jlms.70431}, \href{https://arxiv.org/abs/2309.02015}{arXiv:2309.02015}.
 \bibitem{davisfloor2026} B.~R.~Davis, The Floor Theorem for the Yang--Mills Hessian at the Berger field: a floor law across the Berger spheres, 2026, \url{https://doi.org/10.5281/zenodo.24412603} (concept DOI \href{https://doi.org/10.5281/zenodo.24386613}{10.5281/zenodo.24386613}).
+\bibitem{davisgauge2026} B.~R.~Davis, What the Gauge Cannot Reach: a selection rule and an edge law for gauge-fixed spectra, draft, 2026, \href{https://github.com/nurdymuny/gigi/blob/de2cbe95/docs/papers/what-the-gauge-cannot-reach/paper.tex}{version 0.1 source}.
 \bibitem{davisrtc} B.~R.~Davis, Reading the curve, not counting the points: a two-ring Petrov--Galerkin curvature force for discrete Yang--Mills dynamics on the Poincar\'e homology sphere, 2026, \url{https://doi.org/10.5281/zenodo.24328085}.
 \bibitem{folland1972} G.~B.~Folland, The tangential Cauchy--Riemann complex on spheres, \emph{Trans.\ Amer.\ Math.\ Soc.} 171 (1972) 83--133, \href{https://doi.org/10.1090/S0002-9947-1972-0309156-X}{doi:10.1090/S0002-9947-1972-0309156-X}.
 \bibitem{gibbons1980} G.~W.~Gibbons, Spectral asymmetry and quantum field theory in curved spacetime, \emph{Ann.\ Physics} 125 (1980) 98--116, \href{https://doi.org/10.1016/0003-4916(80)90120-7}{doi:10.1016/0003-4916(80)90120-7}.

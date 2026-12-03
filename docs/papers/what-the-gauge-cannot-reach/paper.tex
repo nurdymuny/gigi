@@ -29,37 +29,35 @@
 \title{What the Gauge Cannot Reach\\[4pt] \large A Selection Rule and an Edge Law for Gauge-Fixed Spectra}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (living draft, version 0.1)}
+\date{December 2026 (living draft, version 0.2)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A gauge-fixed second variation $A(\alpha)=H+\alpha GG^*$ is a family of readings of one gauge-invariant object: the
-Hessian on the orbit space, which is the compression $S$ of $H$ to $\ker G^*$. I give a short structure theory for
-this family.
+A gauge-fixed classical second variation $A(\alpha)=H+\alpha GG^*$ can change the apparent order of disturbances
+at a field even when those disturbances are compared at the same background. The reference is the compression $S$
+of $H$ to $\ker G^*$, the orbit-space Hessian on a regular quotient. I give a short structure theory for this family.
 \begin{itemize}
 \item \emph{The selection rule.} A mode in a representation of the symmetry group that the gauge parameters do not
 carry lies in $\ker G^*$, and its eigenvalue is the same in every reading.
-\item \emph{Nesting.} Every other ordered eigenvalue rises with $\alpha$ and stays below the slice's.
-\item \emph{The rate.} Near the slice, a reachable mode is read low by $c/\alpha$, with $c$ an explicit Schur
-complement, and $c=0$ at critical points.
-\item \emph{The edge law.} Where the floor of the spectrum passes from an unreachable mode to a reachable one, the
-gauge-fixed reading moves the hand-off inward by $-c/(\alpha\Delta')$, and it never changes the floor's value.
+\item \emph{Nesting.} Ordered eigenvalues are nondecreasing in $\alpha$ and bounded above by the slice's at the
+corresponding indices whenever those slice indices exist.
+\item \emph{The rate.} A slice eigenvalue acquires a correction $c/\alpha$ to first order, with $c\le0$ from a
+Schur complement. At critical points this correction vanishes, though the gauge block itself still moves.
+\item \emph{The edge law.} At a transversal hand-off with a common rival slope, the gauge-fixed edge shifts inward
+by $-c/(\alpha\Delta')$ to leading order. At the shifted edge the floor equals the blind eigenvalue at that background.
 \end{itemize}
-None of the inequalities is new; the selection rule, the edge law and their instances are the point. I test the
-theory in three settings, with every prediction registered before its computation.
+The matrix inequalities are classical. The point is how the symmetry and the rate together diagnose a change of
+floor, with registered tests in two settings.
 \begin{itemize}
 \item \emph{Berger spheres.} The twist of \emph{By Enough, But Not Too Much} carries charge one step beyond the gauge
-range, so it is exact in every reading. The gauge-invariant band of fields where it is the floor is wider than the
-published gauge-fixed band: its lower edge is $-5.089$, against $-4.612$, at $t=3$, $y=1.5$. The published theorem
-that positive $x$ loses is proved for the gauge-invariant Hessian.
+range, so its eigenvalue is independent of the penalty. At $t=3$, $y=1.5$, the lower crossing among $j\le12$
+is $-5.089$ on the slice, against $-4.612$ at $\alpha=1$. For every fixed positive $x$ the twist loses in sufficiently
+high sectors of the gauge-orthogonal Hessian too.
 \item \emph{The 600-cell, with Wilson's action.} Character theory shows that 298 of 2{,}160 link directions are
-gauge-blind. Their spectrum is independent of $\alpha$ to $10^{-15}$. A gauge-blind mode is the floor on most of the
-symmetric circle of backgrounds. At the four hand-offs on that circle, the gauge-fixed edges move as the edge law
-says, to $2\times10^{-5}$.
-\item \emph{A plasma eigenproblem with no gauge at all.} A spring at the inner end of a resonance is the same
-structure, with a trace in place of the gauge range.
+gauge-blind. At the four hand-offs found in the scan, the predicted leading shifts agree with the extrapolated shifts
+to $2\times10^{-5}$ relative. An exact lattice symmetry pairs the hand-offs.
 \end{itemize}
 \end{abstract}
 
@@ -78,37 +76,44 @@ This paper asks which numbers the penalty can move, and by how much. The answer 
 \begin{itemize}
 \item Some ways of disturbing a field cannot be imitated by any change of description. Counting symmetries tells you
 which ones, before you build any matrix. Their costs never move.
-\item Every other cost is read a little low, by an amount that shrinks like $1/\alpha$ and can be computed.
-\item The observer shows exactly where the cheapest disturbance changes from one kind to the other. There the penalty
-moves the boundary, but not the value.
+\item Other costs can be read low. When a disturbance couples to gauge directions, the leading error is proportional
+to $1/\alpha$ at large penalty, with a coefficient we can calculate.
+\item When two disturbances trade places at the bottom, that error can move the boundary. It does not move the
+protected mode's value at a fixed field.
 \end{itemize}
+
+I am comparing prescribed fields, not assuming each one solves the field equations. On the way between stationary
+fields, I want to know which direction the action bends most in after I take changes of description out of the
+comparison. A negative bend there is a local curvature statement, not evidence of an unstable equilibrium or of
+what the time evolution will do.
 
 \section{The structure}\label{sec:structure}
 
-Let $V$ (field directions) and $W$ (gauge parameters) be finite-dimensional real inner-product spaces. Let $H$ be a
-symmetric operator on $V$ and $G:W\to V$ a linear map. Fix an orthonormal basis $Q$ of $\operatorname{range}G$ and an
+Let $V$ (field directions) and $W$ (gauge parameters) be finite-dimensional inner-product spaces. Let $H$ be a
+self-adjoint operator on $V$ and $G:W\to V$ a linear map. Fix an orthonormal basis $Q$ of $\operatorname{range}G$ and an
 orthonormal basis $P$ of $\ker G^*$, and write
 $$
 A(\alpha)=H+\alpha GG^*,\qquad S=P^*HP,\qquad C=P^*HQ,\qquad K=Q^*GG^*Q\succ0 .
 $$
 
 \begin{theorem}[the slice is the orbit-space Hessian; \PROVED]\label{thm:slice}
-Let a Lie group act isometrically on a Riemannian manifold, freely near a point $p$, and let $f$ be an invariant
-function. Let $G$ be the derivative of the action at $p$, and $H=\operatorname{Hess}f(p)$. Then $S$ is the Hessian at
-$[p]$ of the function that $f$ induces on the orbit space.
+Let a Lie group act properly and isometrically on a Riemannian manifold and locally freely near $p$, and let $f$ be
+invariant. Let $G$ be the derivative of the action at $p$, and $H=\operatorname{Hess}f(p)$. Then $S$ is the Hessian
+of the induced function at $[p]$ for the quotient metric, taken in a local orbifold chart if finite isotropy remains.
 \end{theorem}
 
 \begin{proof}
-Near $p$ the projection is a Riemannian submersion, and horizontal geodesics project to geodesics
-(O'Neill~\cite{oneill}). Let $\gamma$ be a horizontal geodesic with $\gamma'(0)=X\in\ker G^*$. Then
+Locally, on a chart of the quotient, the projection is a Riemannian submersion. Horizontal geodesics project to
+geodesics (O'Neill~\cite{oneill}). Let $\gamma$ be a horizontal geodesic with $\gamma'(0)=X\in\ker G^*$. Then
 $(f\circ\gamma)''(0)=\operatorname{Hess}f(X,X)$, and this equals the base Hessian in the projected direction. Polarize.
 \end{proof}
 
-So $S$ is not one convention among several. It is the gauge-invariant object, and each $A(\alpha)$ is a reading of
-it.
+The compression $S$ remains defined at each field with a continuous stabilizer, but the quotient-Hessian statement
+does not apply there as written. The linear-algebra results below do not require a smooth quotient.
 
 \begin{theorem}[selection rule; \PROVED]\label{thm:selection}
-Let a group $\Gamma$ act orthogonally on $V$ and on $W$, commuting with $H$ and $G$. Call an irreducible type $\rho$
+Let a group $\Gamma$ act by isometries on $V$ and on $W$, with $H$ commuting with its action and $G$ intertwining
+the two actions. Call an irreducible type $\rho$
 \emph{gauge-blind} if it occurs in $V$ but not in $W$. Then each gauge-blind isotypic component $V_\rho$ lies in
 $\ker G^*$ and is invariant under $A(\alpha)$ and $S$, and
 $$
@@ -122,9 +127,9 @@ is equivariant, so $HV_\rho\subseteq V_\rho$.
 \end{proof}
 
 \begin{remark}
-When $\Gamma$ is a circle, the types are charges, and the rule reads: a mode whose charge exceeds every charge in the
-gauge range is exact. When $\Gamma$ is finite, the gauge-blind types can be listed from a character table. The
-components are then the eigenspaces of a generic combination of class sums, with no fitting.
+After complexification for a circle action, the types are charges. A mode whose charge exceeds every gauge-parameter
+charge in absolute value has a penalty-independent eigenvalue. For a finite group one can identify the types by
+character projectors; the calculation below uses class sums to separate the components numerically.
 \end{remark}
 
 \begin{theorem}[nesting; \PROVED]\label{thm:nesting}
@@ -136,7 +141,9 @@ and $B_S$ the same set for $S$. Then $B(\alpha_1)\subseteq B(\alpha_2)\subseteq 
 \begin{proof}
 Monotonicity holds because $GG^*\succeq0$ (Weyl). The bound by the slice holds because $S$ is the compression of
 $A(\alpha)$ to $\ker G^*$, where $GG^*=0$ (Cauchy interlacing~\cite{hornjohnson}). By Theorem~\ref{thm:selection}
-the gauge-blind floor is the same in every reading, and everything else rises toward its slice value.
+the lowest gauge-blind eigenvalue at a given background does not move as the penalty changes. If it is the floor
+at $\alpha_1$, monotonicity and the same blind eigenvalue make it the floor at $\alpha_2$; interlacing and the blind
+trial space then give the same conclusion on the slice.
 \end{proof}
 
 \begin{proposition}[the rate; \PROVED]\label{prop:rate}
@@ -157,8 +164,9 @@ gives the claim.
 \end{proof}
 
 \begin{proposition}[critical decoupling; \PROVED]\label{prop:critical}
-In the setting of Theorem~\ref{thm:slice}, if $p$ is a critical point of $f$, then $HG=0$. Hence $C=0$, every $c_i$
-vanishes, and $\operatorname{spec}A(\alpha)=\operatorname{spec}S\cup\operatorname{spec}(Q^*HQ+\alpha K)$ exactly.
+For an invariant function $f$ under an isometric action, if $p$ is critical then $HG=0$, even if the action has a
+continuous stabilizer at $p$. Hence $C=0$ and $Q^*HQ=0$. Every slice rate $c_i$ vanishes, and the spectrum of
+$A(\alpha)$ is exactly the multiset union of $\operatorname{spec}S$ and $\operatorname{spec}(\alpha K)$.
 \end{proposition}
 
 \begin{proof}
@@ -167,27 +175,45 @@ $\operatorname{Hess}f(X,G\theta)+df_p(\nabla_XG\,\theta)=0$, and the second term
 \end{proof}
 
 \begin{corollary}[the edge law; \PROVED]\label{cor:edge}
-Let a parameter $s$ move the operators smoothly. Let $\Delta_S(s)=\lambda_R^S(s)-\lambda_B(s)$ be the gap between the
-lowest reachable slice mode and the gauge-blind floor. At a transversal zero $s_h$ of $\Delta_S$, let $c<0$ be the
-smallest rate of the rival multiplet. Then
+Let $s$ move the operators smoothly near $s_h$ with constant gauge rank and a smooth gauge-blind subspace $V_B(s)$.
+On its orthogonal complement, let $S_R$ be the slice compression and $\lambda_R^S$ its floor. At $s_h$ suppose
+$\lambda_R^S=\lambda_B$, where $\lambda_B(s)$ is the smooth lowest blind eigenvalue. Assume the rival eigenspace is
+isolated from the other eigenvalues of $S_R$ and all its first-order slopes are equal. For the common gap slope
+$\Delta_S'(s_h)\ne0$, and the smallest Schur coefficient $c<0$ of the rival multiplet, a nearby gauge-fixed crossing
+satisfies
 $$
 s(\alpha)-s_h=-\frac{c}{\alpha\,\Delta_S'(s_h)}+O(\alpha^{-2}).
 $$
-So every gauge-fixed edge moves into the gauge-blind band, and at the edge the floor of $A(\alpha)$ equals
+Thus at large $\alpha$ the edge moves into the gauge-blind band, and at the edge the floor of $A(\alpha)$ equals
 $\lambda_B(s(\alpha))$.
 \end{corollary}
 
 \begin{proof}
-The gauge-fixed edge solves $\Delta_S(s)+c(s)/\alpha+O(\alpha^{-2})=0$ (Proposition~\ref{prop:rate}). Apply the
-implicit function theorem. The statement about the value is Theorem~\ref{thm:selection}.
+By Theorem~\ref{thm:selection}, $V_B$ and $V_B^\perp$ reduce $A(\alpha)$ and the slice. Work on $V_B^\perp$, where
+the blind eigenvalue at the tie is no longer part of the comparison. Use smooth orthonormal frames for its
+horizontal and gauge directions. On the isolated rival cluster, subtracting $\lambda_B(s)$ gives, to first order,
+\[
+  \Delta_S'(s_h)(s-s_h)I-\alpha^{-1}V_m^*CK^{-1}C^*V_m
+    +O\big((|s-s_h|+\alpha^{-1})^2\big),
+\]
+with the Schur coefficient evaluated at $s_h$ (Proposition~\ref{prop:rate}). The bottom eigenvalue is the common
+linear detuning plus $c/\alpha$ and the same remainder in norm. Transversality gives opposite signs on either side
+of a root within $O(\alpha^{-1})$ of $s_h$; at any such root the expansion gives the stated shift. The sign is toward
+the side with positive slice gap. The value at the crossing is $\lambda_B(s(\alpha))$ by Theorem~\ref{thm:selection}.
 \end{proof}
+
+If the first-order rival slopes differ, the two terms must instead be diagonalized together on the rival cluster;
+the smallest Schur coefficient alone need not determine the shift. Nor does the expansion certify an edge at a
+rank change of $G$.
 
 \begin{remark}[what is not new]
 Weyl monotonicity, Cauchy interlacing, Schur complements and the $1/\alpha$ convergence of penalty methods are
-classical~\cite{hornjohnson,courant}. That physical quantities do not depend on the gauge parameter, while unphysical
-ones do, is the content of the Nielsen identities~\cite{nielsen}. This paper adds two things. The selection rule is a
-finite, representation-theoretic statement that says \emph{which} modes are protected, before any computation. The
-edge law says where the observer shows, and by how much.
+classical~\cite{hornjohnson,courant}. Nielsen's identities concern gauge-parameter dependence in the quantum effective
+action~\cite{nielsen}. The use of orbit-space geometry to address off-shell gauge and parametrization dependence has
+a direct precedent in the Vilkovisky--DeWitt programme~\cite{vilkovisky,dewitt}. Here $S$ is a classical second
+variation with the given metric, not a quantum effective action. The point of the selection rule is to identify
+protected types in these models before computing; the edge law quantifies how the penalty changes their comparison
+with a rival.
 \end{remark}
 
 \section{Helike on Berger spheres}\label{sec:helike}
@@ -206,7 +232,7 @@ Apply Theorem~\ref{thm:selection} with $\Gamma$ the co-rotation circle. A gauge 
 at most $l+1$, where $l=j/2$, and the twist carries $l+2$.
 \end{proof}
 
-\COMPUTED{} (registered; $t=3$, $y=1.5$, $\alpha\in[0.5,128]$, sectors $0$--$12$).
+\COMPUTED{} (registered; $t=3$, $y=1.5$, seven penalty weights between $0.5$ and $128$, sectors $j=0,\ldots,12$).
 \begin{itemize}
 \item The twist's eigenvalue agrees across readings to $9\times10^{-13}$.
 \item The lower-edge rival (sector $0$, charge $1$) has $c=-4.14068$ predicted and $-4.14031$ measured.
@@ -226,52 +252,83 @@ the observer's share & $0.477$ & $0.020$ \\
 \end{tabular}
 \end{center}
 
-At $27$ field points ($t$ from $2$ to $12$, at three heights $y$), the gauge-invariant band is one interval and
-contains the published one. On the Berger path, the onset moves from $t_A=2.7311$ (at $\alpha=1$) to $t_*=2.6980$ (in
-the slice). It moves at the predicted rate: $0.0263256$, against $0.0263255$ by Richardson extrapolation.
+At $27$ pairs $(t,y)$, the slice scan for $j\le12$ found one interval at step $0.05$ in $x$, containing the
+corresponding finite-sector interval at $\alpha=1$. This is not a no-holes theorem or an all-sector boundary. Sector
+$j=0$ set the lower edge at all $27$ pairs; at $(t,y)=(2,1.5)$ the rival was neutral rather than charge $\pm1$, so the
+charge prediction failed there. On the Berger path, the measured onset moves from $t_A=2.7311$ at $\alpha=1$ toward
+the slice value $t_*=2.6980$. The predicted coefficient $0.0263256$ compares with $0.0263255$ by Richardson extrapolation.
 
-\subsection{Positive $x$ loses, gauge-invariantly}
+\subsection{Positive \texorpdfstring{$x$}{x} loses, gauge-invariantly}
 
-The published proof that the twist is not the floor of every sector for $x>0$ uses $H+GG^*$. Its trial state $e$ has
-$\norm{G^*e}^2=y^2$, so it must first be projected onto the slice.
+The published proof for $x>0$ uses $\mathcal A=H+GG^*$. Let $e$ be its unit trial state $e_-$: in sector $j=2l$
+it has top weight $m=l$, frame/colour type $(1,-1)$, and total charge $l$. The twist has charge $l+2$. The
+raising derivative in $G^*e$ vanishes at the top weight; the colour bracket of the two opposite normalized charge
+vectors gives $\norm{G^*e}=|y|$ in the conventions of~\cite{byenough}. Unless $y=0$, $e$ must first be projected.
 
-\begin{lemma}[\PROVED]
-On charge $l$, the smallest nonzero singular value of $G$ satisfies
-$\sigma_l\ge2\sqrt{\min(l+l^2/t,\,3l-1+(l-1)^2/t)}-\sqrt{x^2+2y^2}$.
+\begin{lemma}[\PROVED]\label{lem:sigmal}
+For $l\ge1$, on the gauge-parameter space of charge $l$ the least singular value of $G$, including zero if it has
+a kernel there, satisfies
+\[
+  \sigma_l\ge 2\sqrt{\min\{l+l^2/t,\,3l-1+(l-1)^2/t\}}-\sqrt{x^2+2y^2}.
+\]
 \end{lemma}
 
 \begin{proof}
-Split $G=D+\mathrm{Ad}$. The derivative part satisfies $D^*D=4\big(l(l+1)-(1-1/t)m^2\big)$, and a charge-$l$ gauge
-parameter has weight $m\in\{l,l-1\}$. The background part satisfies $\norm{\mathrm{Ad}}\le\sqrt{x^2+2y^2}$. Apply
-Weyl's inequality for singular values.
+Split $G=D+\operatorname{ad}(M)$ into derivative and colour parts. The eigenvalue of $D^*D$ at weight $m$ is
+$4(l(l+1)-(1-1/t)m^2)$ by the Casimir identity. A charge-$l$ gauge parameter has weight $m=l$ or $m=l-1$, since
+colour charge $-1$ would require $m=l+1$. The cross-product convention gives
+$\norm{\operatorname{ad}(M)}\le\sqrt{x^2+2y^2}$. The lower bound follows by the triangle inequality on each unit
+gauge parameter. In particular $\sigma_l$ is positive and bounded below by a positive multiple of $l$ for large $l$.
 \end{proof}
 
-\begin{theorem}[\PROVED]
-For every $x>0$, $y$ and $t$, the twist is undercut in the slice $S$ in all sufficiently high sectors.
+\begin{theorem}[\PROVED]\label{thm:xpos-slice}
+For every fixed $x>0$, $y\in\RR$ and $t>0$ in this family, the twist is undercut on the slice $S$ in all
+sufficiently high sectors $j=2l$.
 \end{theorem}
 
-\begin{proof}[Sketch]
-Set $\varepsilon=y/\sigma_l=O(1/l)$ and write $Ae=\lambda_ee+r$. Projecting $e$ onto $\ker G^*$ raises its Rayleigh
-quotient by at most $\Theta(l)=(2\varepsilon\norm r+\varepsilon^2\norm{A-\lambda_e}_{(l)})/(1-\varepsilon^2)$. The
-verified block rows of~\cite{byenough} give $\norm r=O(\sqrt l)$ and $\norm{A-\lambda_e}_{(l)}=O(l)$, so
-$\Theta=O(l^{-1/2})$. Meanwhile $\lambda_e-\lambda_{\rm tw}=-8lx/\sqrt t-4\sqrt t\,x+4y^2-8x/\sqrt t$, which falls
-linearly in $l$.
+\begin{proof}
+Let $\Pi=PP^*$ be the orthogonal projection onto $\ker G^*$, $p=\Pi e$, and $w=e-p$. This projection preserves
+charge because $G$ intertwines the rotations. On the gauge range of charge $l$, $G^*$ has the same nonzero singular
+values as the corresponding gauge map. Lemma~\ref{lem:sigmal} gives $\norm{w}\le\norm{G^*e}/\sigma_l
+=|y|/\sigma_l=: \varepsilon=O(l^{-1})$ for large $l$. Put $\lambda_e=\langle e,\mathcal A e\rangle$ and
+$r=(\mathcal A-\lambda_e I)e$. Then $\langle e,r\rangle=0$ and, since the gauge term vanishes on $p$,
+\[
+  \langle p,Hp\rangle-\lambda_e\norm p^2
+   =-2\operatorname{Re}\langle w,r\rangle+\langle w,(\mathcal A-\lambda_e I)w\rangle.
+\]
+Dividing by $\norm p^2\ge1-\varepsilon^2>0$ bounds the increase of the Rayleigh quotient by
+\[
+  \Theta(l)=\frac{2\varepsilon\norm r+\varepsilon^2\norm{\mathcal A-\lambda_e I}_{q=l}}{1-\varepsilon^2},
+\]
+where $\norm{\cdot}_{q=l}$ is the operator norm on the charge-$l$ block. In the exact rows of~\cite{byenough},
+the column of $e$ has constant same-weight couplings and a single lowering step with prefactor $2\sqrt{2l}$;
+therefore $\norm r=O(\sqrt l)$. The fixed-size block has weights $l,l-1,l-2$; after subtracting $\lambda_e$ its
+common quadratic term cancels. Its diagonal is at most linear in $l$, and its off-diagonal entries are constant
+or $O(\sqrt l)$. A row-sum bound gives $\norm{\mathcal A-\lambda_e I}_{q=l}=O(l)$, hence $\Theta(l)=O(l^{-1/2})$.
+But the exact trial identity in~\cite{byenough} gives
+\[
+  \lambda_e-\lambda_{\rm tw}=-8lx/\sqrt t-4\sqrt t\,x+4y^2-8x/\sqrt t.
+\]
+Adding $\Theta(l)$ still gives a strictly negative upper bound at all sufficiently large $l$. The normalized $p$
+is an admissible trial direction on the slice, distinct in charge from the twist. Rayleigh's principle finishes the proof.
 \end{proof}
 
-\COMPUTED{} (registered). The bound chain holds at all $1{,}792$ computed point--sector pairs, with smallest margin
-$1.31$. At $(t,y,x)=(8,\sqrt8,0.1)$ the theorem guarantees an undercut by sector $285$, and the computation finds one
-at sector $70$. \emph{The observer delays the loss; it does not prevent it.} This result will also enter a revised
-version of~\cite{byenough}.
+\COMPUTED{} (registered). The saved receipt contains $1{,}811$ eligible point--sector checks of the bound, with
+smallest margin $1.31$. At $(t,y,x)=(8,\sqrt8,0.1)$ the first undercut in the scan is $j=4$ for $\mathcal A$ and
+$j=70$ on the slice. The previously reported $j=285$ is an estimate from a sampled sufficient bound, not a certified
+tail cutoff. The existence proof does not use it. The decreasing tail bound is given in the
+\href{https://github.com/nurdymuny/gigi/blob/6c68edc5/docs/papers/by-enough/paper.pdf}{v2 review draft of \emph{By Enough}}.
+\emph{The observer delays the loss; it does not prevent it.}
 
 \section{The 600-cell}\label{sec:lattice}
 
-The 120 vertices of the 600-cell form the binary icosahedral group $2I\subset SU(2)$. Join $g$ to $g'$ when $g^{-1}g'$
+The 120 vertices of the 600-cell form the binary icosahedral group $2I\subset SU(2)$~\cite{coxeter}. Join $g$ to $g'$ when $g^{-1}g'$
 lies in the shell $N$ of the 12 nearest elements. This gives 720 links and 1{,}200 triangles. I use Wilson's
-action~\cite{wilson} on the triangles, $S=\sum_\triangle(1-\tfrac12\operatorname{Re}\operatorname{tr}U_\triangle)$.
+action~\cite{wilson} on the triangles, $\mathcal W=\sum_\triangle(1-\tfrac12\operatorname{Re}\operatorname{tr}U_\triangle)$.
 The symmetry is $\Gamma=2I\times2I$: left translation, and right translation with the colour rotated by
 $\mathrm{Ad}$.
 
-\begin{proposition}[the symmetric backgrounds; \PROVED]
+\begin{proposition}[the symmetric backgrounds; \PROVED]\label{prop:circle}
 A link field is $\Gamma$-invariant if and only if $U_{g\to gh}=h^s$ for some $s\in[0,10)$. Here
 $h^s=\cos\theta\,I+\sin\theta\,\hat h$, with $\theta=s\pi/5$ and $\hat h$ the unit imaginary part of $h$.
 \end{proposition}
@@ -280,36 +337,73 @@ $h^s=\cos\theta\,I+\sin\theta\,\hat h$, with $\theta=s\pi/5$ and $\hat h$ the un
 Left invariance makes $U_{g\to gh}=f(h)$ depend on $h\in N$ alone. Right invariance forces $f(khk^{-1})=kf(h)k^{-1}$.
 Taking $k$ in the centralizer of $h$ (the cyclic subgroup it generates) shows that $f(h)$ commutes with $h$. So $f(h)$
 lies on the torus $\{\cos\theta\,I+\sin\theta\,\hat h\}$. Since $N$ is a single conjugacy class, one angle $\theta$
-serves for every $h$.
+serves for every $h$. This assignment respects reversal, $f(h^{-1})=f(h)^{-1}$, so every angle gives a valid link
+field on the unoriented edges.
 \end{proof}
 
-By Peter--Weyl, the gauge parameters carry $\rho\otimes(\rho^*\otimes\mathbf 3)$. The link fields carry one extra
-factor: the permutation of $N$ by conjugation, which splits as $\mathbf1\oplus\mathbf3\oplus\mathbf3'\oplus\mathbf5$.
-That factor is the lattice's extra notch.
+By Peter--Weyl, the complexified gauge parameters are the sum over $\rho$ of $\rho\otimes(\rho^*\otimes\mathbf3)$.
+The ambient space of directed-link perturbations has one extra right-action factor, the permutation of $N$ by
+conjugation, which splits as $\mathbf1\oplus\mathbf3\oplus\mathbf3'\oplus\mathbf5$. But the link fields are not
+that full product. For left-trivialized variations the opposite orientation is fixed by
+$\eta_{yx}=-\operatorname{Ad}(U_{xy}^{-1})\eta_{xy}$. The class-sum split uses this reversal-constrained half of
+the directed space: $2160$ dimensions rather than $4320$.
+
+\begin{proposition}[the exact reflection; \PROVED]\label{prop:mirror}
+Vertex inversion followed by a site gauge transformation takes $U^{(s)}$ to $U^{(1-s)}$, with $s$ taken modulo
+$10$. It preserves the slice spectrum and the spectrum of $A(\alpha)$ at every fixed $\alpha$, including off
+critical points. The blind and non-blind spectra are carried to their respective mirrors. At $s=1/2$ and $s=11/2$
+the background is critical for $\mathcal W$.
+\end{proposition}
+
+\begin{proof}
+For a directed edge $x\to y$, set $h=x^{-1}y$. Inverting the vertices changes the step to $xh^{-1}x^{-1}$, in the
+same shell, so inversion is a simplicial automorphism. Use the combined map
+\[
+  (F U)_{xy}=x^{-1}U_{x^{-1},y^{-1}}y.
+\]
+For $U=U^{(s)}$ this is $h^{-s}x^{-1}y=h^{1-s}$. Both operations preserve the Wilson action and are isometries for
+the product of the bi-invariant link metrics, even on stored links whose orientation reverses. They therefore
+conjugate the Hessians at the two backgrounds. On gauge parameters $F$ induces the isometry
+$\Omega_x\mapsto x^{-1}\Omega_{x^{-1}}x$ (and its differential at the identity), so it also intertwines the gauge
+maps and carries $GG^*$ and the horizontal spaces to their counterparts. The left and compensated right factors
+are exchanged by $F$ on both links and sites. Thus absence of a type in the site space is preserved under the exchange.
+
+The restriction of $\mathcal W$ to the fixed circle in Proposition~\ref{prop:circle} is even about each reflection
+fixed point, so its derivative along the circle vanishes there. At such a point the group average of any tangent
+vector is tangent to the fixed circle: the invariant tangent space of the finite group is the tangent to its fixed
+set, as seen in an equivariant exponential chart. The invariant differential takes the same value on a vector as
+on its average. It is therefore zero on all link directions.
+\end{proof}
+
+At $s=0,1,5,6$ the links are either a pure gauge or its product with $-I$ on every link. These backgrounds have a
+continuous stabilizer and a gauge-map kernel. The spectral reflection and the compression statements still apply;
+the locally free quotient interpretation of Theorem~\ref{thm:slice} does not apply there as written.
 
 \COMPUTED{} (registered).
 \begin{itemize}
 \item The class sums split the 2{,}160 link directions into 39 components: \textbf{17 gauge-blind} (298 dimensions)
-and 22 that meet the gauge.
-\item At $s\in\{0.2,0.35,0.65,0.8\}$, the gauge-blind spectrum is the same for every $\alpha\in[\tfrac14,128]$, to
+and 22 non-blind components.
+\item At $s\in\{0.2,0.35,0.65,0.8\}$, the gauge-blind spectrum is the same at the six tested weights from $\tfrac14$ to $128$, to
 $1.4\times10^{-15}$ relative.
 \item Nesting holds to $10^{-12}$.
-\item The lowest reachable rival moves as $c/\alpha$, with $c$ matched to about $10^{-6}$ relative
+\item The lowest non-blind rival moves as $c/\alpha$, with $c$ matched to about $10^{-6}$ relative
 ($-5.72294\times10^{-4}$ at $s=0.35$).
-\item At the critical point $s_*=\tfrac12$, $\norm{HG}=8\times10^{-14}$ and every rate vanishes
-(Proposition~\ref{prop:critical}).
+\item At $s_*=\tfrac12$ the critical control gives $\norm{HG}=8\times10^{-14}$, consistent with the exact slice
+decoupling of Proposition~\ref{prop:critical}.
 \item One registered tolerance failed: $\norm{G^*B}\le10^{-12}$ at $s=0.8$, where the value was $7\times10^{-12}$.
-Fresh random splittings give $10^{-13}$ to $3\times10^{-12}$, so this is eigenvector round-off. It is kept as
-failed.
+Fresh random splittings give $10^{-13}$ to $3\times10^{-12}$, consistent with round-off in extracting the
+eigenspaces. The gate remains failed.
 \end{itemize}
 
-\paragraph{A lattice Helike.} On most of the circle, the floor of the whole slice is gauge-blind, so the gauge-fixed
-reading gets it exactly. At $s=0.35$ the floor is negative ($-0.04985$): an instability that no gauge choice can hide
-or create.
+\paragraph{A lattice counterpart.} At the sampled backgrounds where the blind eigenvalue is the slice floor, that
+eigenvalue remains fixed under the penalty. A different mode can still come below it at finite penalty. At
+$s=0.35$ the slice floor is negative ($-0.04985$) in a blind component. This is a negative curvature direction
+at a non-critical field, not the instability of a stationary solution.
 
-\paragraph{The hand-off.} \COMPUTED{} (registered; the full circle at step $0.05$, refined by root-finding). The floor
-is gauge-blind everywhere except two windows, $3.764859<s<4.070731$ and its mirror $6.929269<s<7.235141$. In each
-window a reachable multiplet takes the floor.
+\paragraph{The hand-off.} \COMPUTED{} (registered; full-circle scan at step $0.05$, followed by root refinement).
+The scan found two windows where a non-blind multiplet takes the slice floor, with refined endpoints
+$3.764859,4.070731$ and $6.929269,7.235141$. Proposition~\ref{prop:mirror} pairs them by $s\mapsto11-s$ on these
+intervals; the two windows are not independent. The scan does not exclude undetected narrow windows.
 
 \begin{center}
 \begin{tabular}{lcccc}
@@ -322,63 +416,46 @@ $4.070731$ & 8-fold & $+2.736876\times10^{-3}$ & $+2.736823\times10^{-3}$ & $+0.
 \end{tabular}
 \end{center}
 
-Every edge moved into the gauge-blind band. At every gauge-fixed edge, the floor equals the gauge-blind value to
-$3\times10^{-13}$. The mirror edges agree to the same digits.
-
-\section{A spring at the end of a resonance}\label{sec:plasma}
-
-The structure needs no gauge, only a nonnegative penalty on a subspace and the constraint the penalty relaxes. Take a
-log-envelope eigenproblem from my plasma work~\cite{endlength}. There, the inner end of a resonance can be pinned,
-left free, or joined to its mirror arm by a shared cap. Adding a spring of strength $\gamma$ on the inner trace makes
-these one family.
-\begin{itemize}
-\item The free end is $\gamma=\tfrac12$, the endpoint term of the log form.
-\item The pinned end is the limit $\gamma\to\infty$.
-\item The cap is a two-trace spring.
-\end{itemize}
-The threshold is nondecreasing in $\gamma$ (Weyl) and lies below the pinned threshold (Cauchy). On an arm of length
-$L$ it solves $kL+\arctan(k/\gamma)=\pi$, with $e=4k^2$, so $e_{\rm pin}-e(\gamma)\simeq8\pi^2/(L^3\gamma)$.
-
-\COMPUTED{} (registered; $m=101$, $Y=100$).
-\begin{itemize}
-\item The rate is $7.98215\times10^{-5}$, against the predicted $7.98224\times10^{-5}$.
-\item With the exact phase, every spring from $3/16$ to $128$ matches to $2.7\times10^{-6}$.
-\item The cap lies between its eigen-springs evaluated at threshold: $3.58314\le3.58572\le3.87232$ ($\times10^{-3}$).
-\item Two registered forecasts failed: one used the linear phase, and the other took the eigen-springs at the wrong
-$D$. Both are kept as failed.
-\end{itemize}
+Each refined edge moved into the gauge-blind band. The extrapolated shifts match the scalar edge law at these
+crossings to $2\times10^{-5}$ relative; the slope condition is needed for a general multiplet. At each refined
+gauge-fixed edge the floor matches the blind eigenvalue \emph{at that background} to $3.1\times10^{-13}$ relative.
+The grid-level nesting gate did not resolve the edge shifts, which are smaller than its step, and the critical-edge
+gate was vacuous: none of the four refined crossings is critical.
 
 \section{Discussion}\label{sec:discussion}
 
-\paragraph{One shape, three settings.} In each setting there is a floor the observer cannot reach, rivals it reads
-low by a Schur complement, and edges that move inward by that amount divided by the slope. On the sphere the
-unreachable floor is a charge; on the lattice it is a representation; in the plasma it is the complement of a trace.
+\paragraph{What carries from sphere to lattice.} The protected mode is identified by what the gauge parameters
+cannot carry: a charge on the sphere, a representation on the 600-cell. The Schur correction measures a different
+thing, the cost of admitting a little gauge component into a rival. The floor can change hands even when the
+protected mode does not change. I would track the symmetry type as well as the rank: the rank alone does not say
+whether a change came from the field or from the penalty.
 
-\paragraph{A working rule for lattice computations.} Before the run, list the gauge-blind representations. During the
-run, watch where the floor changes component. Only there can the gauge-fixing weight matter, and then by an amount
-the slice predicts.
+\paragraph{A boundary analogue, not another selection-rule test.} A nonnegative endpoint penalty in a scalar
+eigenproblem raises the lowest eigenvalue toward the pinned-end comparison. In the idealized one-arm model with
+length $L$ and a Robin spring $\gamma$, the first root obeys $kL+\arctan(k/\gamma)=\pi$. With $e=4k^2$, the
+leading difference from the pinned value is $8\pi^2/(L^3\gamma)$ at large $\gamma$. The analogy with~\cite{endlength}
+is the sign and scale of the penalty correction, not a gauge representation or an observed spectral hand-off.
 
 \paragraph{Open problems.}
 \begin{itemize}
-\item \OPEN{} On the 600-cell circle the spectrum is symmetric under $s\mapsto1-s$ (mod $10$) to many digits. I
-believe this is the gauge equivalence $h^{1-s}=h\cdot h^{-s}$, but the proof is not written.
 \item \OPEN{} The rates are small on the 600-cell ($|c|\sim3\times10^{-4}$ at the hand-offs) and large on the sphere
 ($|c|\approx4$ at Helike's lower edge). I do not know which features of the coupling $C$ set the scale.
-\item \OPEN{} Lattices without symmetry. Proposition~\ref{prop:rate} needs no group: a slice mode $v$ is protected to
-first order exactly when $Q^*Hv=0$.
+\item \OPEN{} Beyond symmetry-invariant backgrounds. The geometry of a lattice can have symmetries that a
+chosen background does not respect. The mode-by-mode test on engine lattices is
+\href{https://github.com/nurdymuny/gigi/blob/b9b555b7/docs/research/the-gauge-observer-without-symmetry-prereg-2026-12-02.md}{registered},
+not scored here. The lattice result also does not identify one of these modes with Helike by a continuum limit.
 \end{itemize}
 
-\begin{conjecture}\label{conj:modewise}
-On a gauge lattice without symmetry, the $\alpha$-dependence of an isolated slice eigenvalue is controlled by the
-coupling $\norm{Q^*Hv}^2/\sigma_{\min}(G)^2$. Along a background family, it switches on only where the floor's
-coupling $Q^*Hv$ to the gauge range does.
-\end{conjecture}
+For a simple slice eigenvector $v$, the identity $-c=\norm{K^{-1/2}C^*v}^2$ already gives the bound
+$-c\le\norm{C^*v}^2/\sigma_{\min,+}(G)^2$ when the gauge range is nonempty. Here $\sigma_{\min,+}$ is the least
+positive singular value. If $C^*v=0$ at a fixed field, the corresponding horizontal vector is an exact eigenvector
+of $A(\alpha)$ for every $\alpha$ even without a symmetry argument. Whether it is lowest remains a separate question.
 
-\paragraph{Record.} Every \COMPUTED{} statement was registered before its computation. The registrations, results and
-receipts are in \url{docs/research/} and \url{research/gauge-observer-20261202/} of the GIGI repository. Failed gates
-are reported as failed.
+\paragraph{Record.} The tests were registered before their scored computations. The article reports the original
+\href{https://github.com/nurdymuny/gigi/tree/b9b555b7/research/gauge-observer-20261202}{saved receipts}, including failed
+and vacuous gates. The reflection proof and the clarified edge-law hypotheses use no new spectral computations.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{byenough} B. R. Davis, \emph{By Enough, But Not Too Much: Where the Twist Is the Floor of the Yang--Mills
 Hessian on Berger Spheres}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24472820}{doi:10.5281/zenodo.24472820}.
 \bibitem{endlength} B. R. Davis, \emph{By the Length of Its Ends}, in preparation.
@@ -389,6 +466,10 @@ Hessian on Berger Spheres}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.
 \emph{Bull. Amer. Math. Soc.} \textbf{49} (1943) 1--23.
 \bibitem{nielsen} N. K. Nielsen, On the gauge dependence of spontaneous symmetry breaking in gauge theories,
 \emph{Nucl. Phys. B} \textbf{101} (1975) 173--188, \href{https://doi.org/10.1016/0550-3213(75)90301-6}{doi:10.1016/0550-3213(75)90301-6}.
+\bibitem{vilkovisky} G. A. Vilkovisky, The unique effective action in quantum field theory, \emph{Nucl. Phys. B}
+\textbf{234} (1984) 125--137, \href{https://doi.org/10.1016/0550-3213(84)90228-1}{doi:10.1016/0550-3213(84)90228-1}.
+\bibitem{dewitt} B. DeWitt and C. Molina-Par\'is, Gauge theory without ghosts, 1995,
+\href{https://arxiv.org/abs/hep-th/9511109}{arXiv:hep-th/9511109}.
 \bibitem{wilson} K. G. Wilson, Confinement of quarks, \emph{Phys. Rev. D} \textbf{10} (1974) 2445--2459,
 \href{https://doi.org/10.1103/PhysRevD.10.2445}{doi:10.1103/PhysRevD.10.2445}.
 \bibitem{coxeter} H. S. M. Coxeter, \emph{Regular Polytopes}, 3rd ed., Dover, 1973.

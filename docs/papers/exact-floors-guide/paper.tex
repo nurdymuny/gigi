@@ -4,6 +4,7 @@
 \newcommand{\dgshorttitle}{Exact Floors on Berger Spheres: A Guide}
 \newcommand{\dgauthorshort}{B. R. Davis}
 \input{../dgstyle}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tabularx}
@@ -32,7 +33,7 @@
 \large A Guide to a Programme}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (draft, version 0.1)}
+\date{December 2026 (draft, version 0.2)}
 
 \begin{document}
 \maketitle
@@ -77,7 +78,7 @@ Simons~\cite{bls1979,bl1981}, and in Morse-theoretic language the index computat
 Bott~\cite{atiyahbott}. Exact spectra away from critical points are rare. The papers collected here compute them on the
 Berger spheres, where the symmetry is large enough to make them exact and small enough to make them interesting.
 
-The short answer has four parts.
+The short answer has four parts; Figure~\ref{fig:map} shows how the papers fit together.
 
 \begin{enumerate}
 \item \textbf{An exact mode.} On $S^3_t$ every homogeneous $SU(2)$ field that is invariant under the rotation of the
@@ -97,6 +98,16 @@ $H+\alpha GG^*$ and on the gauge-orthogonal slice, because its charge is one ste
 other eigenvalues move with $\alpha$ at a computable rate, and that rate moves the boundaries of the window in a
 computable way (Section~\ref{sec:gauge}).
 \end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_map.pdf}
+\caption{The papers of the programme. The top row is classical and exact: the floor at one field (left), its
+extension to the whole fibre-symmetric family (centre), and the structure theory that explains why the twist's
+eigenvalue does not depend on the gauge fixing while its competitors' do (right). The bottom row holds the companions:
+a lattice scheme, and two quantum models that keep only finitely many modes. Section~\ref{sec:guide} lists what to
+read in each.}\label{fig:map}
+\end{figure}
 
 \paragraph{What is not claimed.} The fields studied are, apart from stated exceptions, not solutions of the
 Yang--Mills equations, so the floors describe the landscape and not the evolution: numerically, the Yang--Mills flow takes the
@@ -194,6 +205,17 @@ $j=4$. For $H+GG^*$ the threshold is $t_A=s^2=2.7311222782\ldots$, with $s$ a ro
 polynomial identity behind it is checked in Lean~\cite{byenough}. Only the range of
 Theorem~\ref{thm:A} is certified.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_floor_law.pdf}
+\caption{The floor law~\eqref{eq:floorlaw}, from its closed form. \emph{(a)} The twist's eigenvalue
+$\lambda_t(j)$ for $j=0,\ldots,12$ (grey) and their minimum (orange). By Theorem~\ref{thm:A}, in the shaded range each
+curve is the lowest eigenvalue of its sector. Since $\lambda_t(j)$ is smallest near $j=t-4$, the orange curve is there
+the lowest eigenvalue of $H+GG^*$ over all sectors. \emph{(b)} At $t=3$, the sectors with invariants of the binary
+icosahedral group (orange; from its Molien series) are the ones that survive on the Poincar\'e homology sphere, which
+leaves a floor gap of $56$ between $j=0$ and $j=12$.}\label{fig:floorlaw}
+\end{figure}
+
 \paragraph{A quotient with an exact low spectrum.} The binary icosahedral group acts on $S^3_t$ by left
 translations, which are isometries, and
 only the sectors $j=0,12,20,24,\ldots$ survive on the quotient, the Poincar\'e homology sphere. At $t=3$ the
@@ -225,6 +247,18 @@ $x^*=-0.3821684822419167$ and $-0.37158172515020627$.
 \item \CONJ. For $t\ge3$ and $y>0$ the all-sector edge of $H+GG^*$ is $\min(x^*_{12},0)$. Near $t=2$ this fails,
 with competitors as high as sector $200$.
 \end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_window.pdf}
+\caption{The window, read from the saved receipt of the registered scan in~\cite{gauge}. The blue band is the
+set of fields $x$ where the twist is the floor of the sectors $j\le12$ on the slice, at nine values of $t$ (step $0.05$
+in $x$); purple dashes are the same band for $H+GG^*$. Grey regions are excluded for all sectors by the proved bounds:
+below $r_{\rm lo}$ a sector-0 state undercuts the twist, and for $x>0$ she loses in high sectors, which is why the
+finite-sector band can poke slightly above zero. \emph{(a)} At $y=1.5$, the box $D$ of the certified all-sector result.
+\emph{(b)} At $y=\sqrt t$, the Berger field (orange) enters the window at the slice onset $t_*\approx2.6980$; for
+$H+GG^*$ the onset is $t_A$.}\label{fig:window}
+\end{figure}
 
 \section{What gauge fixing can move}\label{sec:gauge}
 
@@ -278,6 +312,17 @@ scored low mode was protected. Along one gradient flow the rate fell roughly lik
 gradient, but the registered slope test failed, as did two other registered checks; they are reported as failed.
 \end{itemize}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_gauge.pdf}
+\caption{What the gauge fixing moves. \emph{(a)} Low eigenvalues of $H+\alpha GG^*$ on the 600-cell at one
+symmetric background, coloured by where the eigenvector lives. The gauge-blind level (orange) is the same at every
+$\alpha$, as the selection rule says; the others rise towards their slice values (right) like $c/\alpha$, and gauge
+directions enter from below at small $\alpha$. This panel is an illustration from the operators of~\cite{gauge}, not
+a registered test. \emph{(b)} On the Berger path, the registered onset of the window against $1/\alpha$ (purple), from
+$t_A$ at $\alpha=1$ to the slice value $t_*$ (blue). The dashed slope is predicted from the slice alone.}\label{fig:gauge}
+\end{figure}
+
 \section{A reduced quantum model}\label{sec:quantum}
 
 \emph{The Six Shapes of the Small Room}~\cite{sixshapes} quantizes only the spatially constant modes on $S^3_t$, a
@@ -298,6 +343,15 @@ So in the reduced quantum model it is the breathing mode, not the twist, that is
 nothing in it orders the physical excitations of the full theory and that nothing in it is a claim about the mass
 gap. A separate working paper uses the twist as a probe in a published sphere matrix model~\cite{bvq} and leaves the
 ordering of its scalar and tensor states unresolved~\cite{probe}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_six_modes.pdf}
+\caption{The six normal-mode frequencies at the winding-one vacuum of the reduced model, from their closed
+forms in~\cite{sixshapes}. The twist (orange) is degenerate with the charge-$\pm1$ pair on the round sphere and falls
+like $2/\sqrt t$; the breathing mode (blue) is the lowest at every $t$. These are frequencies of a model with only the
+constant modes.}\label{fig:six}
+\end{figure}
 
 \section{How the results were obtained}\label{sec:method}
 

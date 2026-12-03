@@ -10,6 +10,8 @@
 \usepackage{array}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={By Enough, But Not Too Much},pdfauthor={Bee Rosa Davis},
+  pdfsubject={The floor of the Yang--Mills Hessian on Berger spheres}}
 \setlength{\emergencystretch}{3em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -32,7 +34,7 @@
 \title{By Enough, But Not Too Much\\[4pt] \large Where the Twist Is the Floor of the Yang--Mills Hessian on Berger Spheres}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (version 2, draft)}
+\date{December 2026 (version 2)}
 
 \begin{document}
 \maketitle
@@ -62,7 +64,8 @@ at and near $t=2$. Three simpler readings, each written down before its data, fa
 pre-registered. At $48$ new points the region in the sectors $j\le12$ is one interval on a $0.01$ grid, no sector
 $13\le j\le79$ undercuts the twist at the three tested values of $x<0$, and the edge is the $P_2$ root at $34$ of $38$
 points. At $193$ random circle-symmetric fields the region in $j\le12$ is again one interval, but the reading that the
-competitor is nearly blind to $x$ fails at $129$. In an $SU(3)$ family stretched along the hypercharge circle with a
+competitor is nearly blind to $x$ fails at $129$ in the frozen score and $130$ after correcting one mode label.
+In an $SU(3)$ family stretched along the hypercharge circle with a
 free fibre field, the twist is the floor of all nine tested sectors at no $x$ of the $0.25$ scan, at any of $20$ shapes.
 Stretched instead along the twist's own charge circle, the same group gives her back: she is the floor at $19$ of $20$
 shapes, in one interval, on the side where the field along her circle turns against her charge. For $x>0$ the floor of
@@ -188,7 +191,7 @@ that is checked in double precision (Section~\ref{subsec:standing}).
   \item \emph{The floor on a domain} $D=\{x\in[-3,-1.5],\,y\in[0.5,3],\,t\in[3,10]\}$, every sector, by interval
     certificates (Theorem~\ref{thm:domain}; \PROVED).
 \end{itemize}
-The theorem on $D$ also appears, as Theorem~7.3, in the version~3 draft of~\cite{davisfloor2026}.
+The theorem on $D$ also appears, as Theorem~7.3, in the published version~3.3 of~\cite{davisfloor2026}.
 
 \paragraph{What is computed.} In double precision: tables of the edge in the sectors $j\le12$, a map of the eight
 charge blocks that set it (Section~\ref{subsec:competitors}), and the region on grids (Figure~\ref{fig:region}). Along
@@ -205,7 +208,8 @@ $\min(x^*_{12},0)$ fails at and near $t=2$ and is kept only for $t\ge3$. The sta
 real root of $P_2$ is false: $P_2$ has further real roots where a higher eigenvalue of the competitor meets the twist.
 Six further tests were pre-registered (Section~\ref{sec:prereg}). At held-out points the edge clause failed at $4$ of
 $38$ points, where other blocks reach the twist first. At random circle-symmetric fields the reading that the competitor
-is nearly blind to $x$ failed at $129$ of $193$ points. In an $SU(3)$ family with a free fibre field the twist is the
+is nearly blind to $x$ failed at $129$ of $193$ points as scored, or $130$ with the edge-mode correction in
+Section~\ref{sec:prereg}. In an $SU(3)$ family with a free fibre field the twist is the
 floor of all nine tested sectors at no $x$ of the $0.25$ scan, at any of the $20$ shapes, so the behaviour found here
 does not carry over to that family. In a fourth test, the same group stretched along the twist's own charge circle,
 she is the floor at $19$ of $20$ shapes, in one interval, on the predicted side; the competitor is again not blind. In
@@ -219,8 +223,9 @@ the sector $0$ undercuts her. In every grid of the family computed here ($t\le8$
 Test~A, the state that undercuts her from below is the lowest state of the sector-$0$ block of charge $\pm1$, which gives the
 lower end $x_{\mathrm{lo}}$ (computed; Proposition~\ref{prop:lowblock} turns this block into a proved bound for
 $H+GG^*$). The gauge-orthogonal state $\hat\theta^0\otimes\tau_0$ gives a cruder bound, $x\ge r_{\mathrm{lo}}$, proved
-for both spectra. At random circle-symmetric fields (Test~B) the sector-$0$ block sets the lower end at $110$ of $193$
-points, blocks of the sectors $1$ to $3$ at $82$, and the sector-$0$ block of charge $0$ at one.
+for both spectra. At random circle-symmetric fields (Test~B), after checking which mode vanishes at the edge itself,
+the sector-$0$ block of charge $\pm1$ sets the lower end at $111$ of $193$ points and blocks of sectors $1$ to $3$ at
+the other $82$. Section~\ref{sec:prereg} gives the original tally and the one changed label.
 
 The thresholds $t^*$ and $t_A$ of~\cite{davisfloor2026} are therefore not special to the Berger field. They are where
 the Berger path meets the edge. The literature I checked (the chromomagnetic
@@ -286,7 +291,7 @@ The family is
 a strength $x$ along the long circle and a strength $y$ across it. Three members recur. The Berger field is
 $x=(2-t)/\sqrt t$, $y=\sqrt t$ (proved to be the Levi-Civita field in Lemma~\ref{lem:weitz}); I call the curve it traces
 \emph{the Berger path}. The multiples $A=s\theta$ of the Maurer--Cartan form are $x=2s/\sqrt t$, $y=2s$. The squashed
-meron lies in the family too, at $x>0$ (its coordinates are computed numerically). The field strength of a member is
+meron lies in the family too. The field strength of a member is
 \begin{equation}\label{eq:B}
   F_{12}=B\,\tau_0,\quad B=y^2-2\sqrt t\,x,\qquad F_{01}=(xy-2y/\sqrt t)\,\tau_2,\quad F_{02}=-(xy-2y/\sqrt t)\,\tau_1 ,
 \end{equation}
@@ -294,6 +299,25 @@ so $B$ is the field along the fibre and $F_{01},F_{02}$, of size $|y(x-2/\sqrt t
 $B=3t-4$; on $A=s\theta$, $B=4s(s-1)$, which vanishes at $s=1$ as it must
 (\path{scripts/ricci_su2_twist_anatomy.py}, receipt \path{twist_anatomy.json}; \eqref{eq:B} is also checked in
 \path{weitzenbock_family.json}).
+
+\begin{proposition}[The squashed meron in closed form; \PROVED]\label{prop:meron}
+For $t>0$, take $s=\sqrt t$ and choose the representative with $y>0$. The stationary points of the family with
+$y\ne0$ are the flat field $(2/s,2)$ and the squashed meron
+\[
+  v_m=y_m^2=\frac{\sqrt{9t^2+16t}-3t}{2},\qquad x_m=\frac{2-v_m}{s}.
+\]
+At the meron, $0<v_m<4/3$, $x_m>0$, and $B=-(x_m-2/s)^2$.
+\end{proposition}
+\begin{proof}
+Up to the fixed volume factor the energy is $E=\tfrac12 B^2+y^2 w^2$, where $w=x-2/s$.
+The two stationary equations, with $y\ne0$, are $-sB+y^2w=0$ and $B+w^2=0$.
+If $w=0$, then $B=0$ and $y=2$. Otherwise $y^2=-sw$, hence $x=(2-y^2)/s$ and $B=3y^2-4$.
+Writing $v=y^2$ gives $v^2+3tv-4t=0$. Its unique positive root satisfies $3v=4-v^2/t<4$, proving the claims.
+These are also stationary for all homogeneous variations: at a diagonal field each $F_{ij}$ lies along the third
+Lie axis, so its first variation in the energy pairs only with diagonal variations. The transverse diagonal
+derivatives agree by symmetry, so their sum vanishes only when each vanishes. The Yang--Mills gradient of a
+left-invariant field is itself left invariant; vanishing on homogeneous variations therefore suffices.
+\end{proof}
 
 \begin{proposition}[Generality up to constant gauge]\label{prop:general}
 Let $A=\sum_iM_i\hat\theta^i$ be a left-invariant $SU(2)$ field on $(t,1,1)$ that is invariant under the right circle
@@ -533,8 +557,9 @@ The split $R_0=\mathrm{Ric}\otimes I-2[F,\cdot\,]$ is now part of Lemma~\ref{lem
 (Earlier it was checked numerically to $4\times10^{-15}$ on the Berger field and the squashed meron at
 $t=1,2,3,4,6,8$.) On the twist's internal frame the Ricci share is $4-2t$. The field-strength share is $-2B$, which is
 $8-6t$ on the Berger field ($-4$ at $t=2$, $-40$ at $t=8$), but positive on the squashed meron: $+1.2614$ at $t=2$,
-$+0.9265$ at $t=3$, $+0.7334$ at $t=4$, $+0.5183$ at $t=6$, $+0.4010$ at $t=8$ (computed, because the meron's coordinates
-are; \path{research/su2-floor-family-20261119/gyromagnetic_split.txt}). Read through item (3) of
+$+0.9265$ at $t=3$, $+0.7334$ at $t=4$, $+0.5183$ at $t=6$, $+0.4010$ at $t=8$. These are the rounded values
+of $2(x_m-2/\sqrt t)^2$ from Proposition~\ref{prop:meron}; the earlier numerical receipt is
+\path{research/su2-floor-family-20261119/gyromagnetic_split.txt}. Read through item (3) of
 Proposition~\ref{prop:anatomy}, on the squashed meron the field strength is opposed to the twist's spin.
 Section~\ref{sec:decide} shows that this alone does not decide the floor.
 \end{remark}
@@ -816,7 +841,8 @@ reading of their data, not a proof.
     identically. Aligned field strength gives her the full discount but no margin over the states outside $E$, and in
     no sector $j\ge1$ is she the floor.
   \item \emph{Test~2 (squashed meron).} The positive field-strength share of Remark~\ref{rem:split} is $-2B>0$, so
-    $B<0$. She is not the flux minimiser at all, and she is the floor of no sector.
+    $B<0$. She is not the flux minimiser, and was the floor of none of the tested sectors.
+    Corollary~\ref{cor:meron-loss} proves the eventual loss, not a claim about every low sector.
   \item \emph{Test~5.} On $A=s\theta$ over $(t,1,1)$ the gap is $\Delta=4s(s-1)(1-1/\sqrt t)$. It is positive for $t>1$
     but small against her helicity in the sectors $j\ge1$ tested. The theorem does not decide those points, and the
     data (floor of $j=0$ only) does not contradict it.
@@ -932,7 +958,8 @@ $(0.14,\,\sqrt8,\,8)$ & $0.73$ & $+1.684$ & $10.179$\\
 \end{tabular}
 \end{center}
 This is a property of $B_{4,0}$, not of the edge in general. The pre-registered Test~B (Section~\ref{sec:prereg})
-measured the competitor's slope at $193$ random fields, and at $129$ of them it is at least half the twist's; the
+measured the competitor's slope at $193$ random fields, and at $130$ of them it is at least half the twist's after
+correcting the mode label at one edge ($129$ as scored); the
 charged competitors, mostly $B_{1,\pm3/2}$, are steep. The function $\lambda_{\min}(B_{4,0})-\lambda(x,y,t,4)$ has negative
 first differences on a $241$-point grid of $x\in[-3,3]$ at all $47$ distinct pairs $(t,y)$ tested, $t$ from $2$ to $10$
 and $y$ from $0.5$ to $3$ (computed; receipt \path{twist_anatomy.json}). An operator-norm bound on $\partial_xB_{4,0}$
@@ -1025,6 +1052,13 @@ where the margins are positive.}
 \label{fig:berger}
 \end{figure}
 
+There is also a closed form for a level of that adjacent charge. The adjacent-charge proposition of
+\cite{davisfloorvfour} gives $\mu_t(j)=(j+2)^2/t-2t$ in the blocks of $H+GG^*$ of charge
+$\pm(j/2+1)$ for $j\ge1$, with $\mu_t(j)-\lambda_t(j)=2(j+2)-4(j+3)/t$. The $j=1$ difference is
+$6-16/t$. Its crossing with the twist \emph{in sector 1} is at $t=8/3$; the later kink in the
+$H+GG^*$ curve is a change of which \emph{sector} sets the margin. The adjacent-charge eigenvector is
+not gauge-orthogonal. This formula does not identify the corresponding slice competitor.
+
 The thresholds of~\cite{davisfloor2026} are therefore where the Berger path meets the edge, not properties of the Berger
 field alone. The edge is a crossing, not an avoided one: the twist is alone in its charge block, every competitor found
 has a different charge, and eigenvalues of different symmetry type may cross where those of one type generically do
@@ -1050,7 +1084,8 @@ Section~\ref{sec:interval} uses them.
 
 The algebraic identities above, and the closed form's anatomy as an algebraic identity, are proved in
 Lean~4~\cite{lean4} (v4.36.0) with Mathlib~\cite{mathlib2020}: sixteen theorems, with no \texttt{sorry} and no axioms
-beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (on the branch \texttt{feat/helike-lean}: \path{docs/papers/berger-spectrum/lean/Helike/Edge.lean}
+beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (pinned at tag
+\texttt{edge-paper-v1-lean}: \path{docs/papers/berger-spectrum/lean/Helike/Edge.lean}
 and \path{Price.lean}). The four theorems of \texttt{Edge.lean} are the factorization $\mathtt{edgeDet}=-16384\,P_1P_2$,
 the Berger restriction, a root of $Q_{16}$ in $[1.65261,1.65262]$, and a crossing of $P_2=0$ by the Berger path with
 $s^2\in[2.73111,2.73116]$. The twelve of \texttt{Price.lean} are listed in Appendix~\ref{app:lean}.
@@ -1202,6 +1237,15 @@ For a smaller sufficient cutoff at a given field, it is enough to verify $-\kapp
 half-integer $l\ge l_0$: the left side is strictly decreasing thereafter.
 \end{proof}
 
+\begin{corollary}[Eventual loss at every squashed meron; \PROVED]\label{cor:meron-loss}
+For each fixed $t>0$, the twist at the squashed meron is undercut in every sufficiently high sector, both on
+the gauge-orthogonal slice and for every $H+\alpha GG^*$ with $\alpha\ge0$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:meron} gives $x_m>0$, so Theorem~\ref{thm:xpos-slice} applies at $(x_m,y_m,t)$.
+The conclusion is eventual in $j$, not a claim about the first undercut or about every lower sector.
+\end{proof}
+
 \begin{remark}[What the observer can delay]\label{rem:xpos-slice-replay}
 At $(t,y,x)=(8,\sqrt8,0.1)$, a numerical scan first sees the loss at $j=4$ in $H+GG^*$ and at $j=70$ on the slice.
 The loss is not a gauge artefact, but its first sector can depend on the comparison. The registered
@@ -1269,8 +1313,8 @@ $r_{\mathrm{lo}}\le r_{\mathrm{lo}}(3,0.5)<-7.33$ on the whole domain $D$ of Sec
 The state $v$ is not what actually ends the region from below. In every grid computed ($t\le8$, $y\le3$) and at the
 $48$ points of Test~A, that is the lowest state of
 the sector-$0$ block of charge $-1$ (with its mirror $+1$), a $2\times2$ block whose rows are in
-Appendix~\ref{app:lowblock}. At the wider random fields of Test~B it is so at $110$ of $193$ points
-(Section~\ref{sec:prereg}).
+Appendix~\ref{app:lowblock}. At the wider random fields of Test~B it is so at $111$ of $193$ points when read at
+the edge itself ($110$ in the frozen score; Section~\ref{sec:prereg}).
 
 \begin{proposition}[The sector-$0$ block of charge $\pm1$; \PROVED{} for $H+GG^*$]\label{prop:lowblock}
 Let $s=\sqrt t$, and let $B$ be the block of charge $-1$ of $H+GG^*$ in the sector $j=0$, on the states
@@ -1469,7 +1513,7 @@ On $D=\{x\in[-3,-1.5],\ y\in[0.5,3],\ t\in[3,10]\}$ the twist is the lowest eige
 with multiplicity exactly two, and the lowest gauge-orthogonal eigenvalue there.
 \end{theorem}
 
-It is also Theorem~7.3 of the version~3 draft of~\cite{davisfloor2026}; it is not in the published version~2.
+It is also Theorem~7.3 of the published version~3.3 of~\cite{davisfloor2026}.
 
 \begin{proof}
 \emph{(a) Reduction to charge blocks.} By Lemma~\ref{lem:blocks} each sector is the orthogonal sum of its charge
@@ -1519,7 +1563,7 @@ pre-registered predictions.
 
 \paragraph{Symmetry (Test~2; failed).} The reading was that the rotation symmetry itself makes the maximal-charge state
 the floor. On the squashed meron, which has the same symmetry, the twist is an exact gauge-orthogonal eigenvector, yet it
-is the floor of no sector at any of the $2{,}600$ pairs $(t,j)$ checked (eigenvector residual at most
+is never the floor at any of the $2{,}600$ pairs $(t,j)$ checked (eigenvector residual at most
 $4.7\times10^{-12}$, $\lVert G^*b\rVert\le8.5\times10^{-15}$). The Berger field, run through the same code, became the
 floor of every sector $j\le12$ from $t=2.70$. In two $SU(3)$ families with the Maurer--Cartan field $A=\tfrac12\theta$,
 one stretching the $U(2)$ fibre and one the hypercharge circle, the extremal state is the floor of none of nine sectors
@@ -1528,7 +1572,8 @@ difference, observed after the test and not pre-registered, is in the curvature 
 twist's internal frame the field-strength share is $8-6t$ on the Berger field, but positive on the squashed meron.
 Tests~4 and~5 then showed that this term does not decide the floor (\path{scripts/ricci_su2_test2_family.py},
 \path{scripts/ricci_su2_gyromagnetic_split.py}, receipts \path{test2_meron.json}, \path{su3_test2_family2a.json},
-\path{su3_test2_family2b.json}, \path{gyromagnetic_split.txt}).
+\path{su3_test2_family2b.json}, \path{gyromagnetic_split.txt}). The eventual loss at each fixed stretch is now
+proved by Corollary~\ref{cor:meron-loss}, independently of those samples.
 
 \paragraph{Alignment (Test~4; failed).} The reading was that a field strength aligned with the twist's spin makes it the
 floor. For $A=s\theta$ on the round sphere, $s=1.05,\dots,3.00$ ($40$ points), the field strength is aligned throughout
@@ -1653,6 +1698,16 @@ charge $0$ at one. $117$ of the $193$ upper edges in $j\le12$ are positive, cut-
 Theorem~\ref{thm:xpos}. The ``nearly blind'' reading of Section~\ref{subsec:competitor} therefore holds for $B_{4,0}$,
 not for the edge in general.
 
+\paragraph{Reading the mode at the edge (post-registration audit).}
+Both stored roots for draw $159$ ($t\simeq1.0022$, $\rho\simeq3.2354$) reproduce. The original labels were read
+$10^{-4}$ past each root, after another mode had taken over. At $x^*_{12}$ the vanishing block is $(5,\pm7/2)$,
+not $(5,\pm1/2)$; the latter crosses about $1.38\times10^{-5}$ later. At $x_{\mathrm{lo}}$ the block is $(0,\pm1)$,
+not $(0,0)$, whose root lies about $9.18\times10^{-7}$ lower. The upper-edge slope ratio is $0.706$ rather than $0.266$.
+With these labels, B-S fails at $130$ of $193$, at $71$ of $76$ nonpositive upper edges, and at $125$ of $132$
+charged competitors. The median becomes $0.68$; the lower-end tally changes to $111$ for $(0,\pm1)$ and zero
+for $(0,0)$. The frozen receipt and figure are not changed, and neither verdict changes
+(\path{by_enough_check_receipt.json}, \path{audit_revision.json}).
+
 Figure~\ref{fig:prereg} shows Tests~A and~B together. In panel~(a), see the $34$ points on the diagonal and the four
 diamonds below or beside it, where another block arrives first. In panel~(b), see that every one of the $193$ fields has
 a single bar, the interval, and that the open dots, the positive upper edges, are the large-stretch ones. In panel~(c),
@@ -1670,8 +1725,9 @@ scored general circle-symmetric fields, against the stretch $t$. Bar: the interv
 $x_{\mathrm{lo}}$. Open dots: the $117$ fields with $x^*_{12}>0$, which for $H+GG^*$ are cut-off artefacts by
 Theorem~\ref{thm:xpos}. The lower edge is set by the sector-$0$ block of charge $-1$ at $110$ of the $193$. (c) Test
 B-S: the competitor's slope ratio $\rho_s$ at each scored edge, for neutral ($q=0$, all $B_{4,0}$) and charged
-competitors, with the registered threshold $0.5$. B-S fails: $129$ of $193$ have $\rho_s\ge0.5$ ($5$ of $61$ neutral,
-$124$ of $132$ charged; $70$ of the $76$ with $x^*_{12}\le0$). The ``nearly blind'' reading holds for $B_{4,0}$, not in
+competitors, with the registered threshold $0.5$. Frozen scores: $129$ of $193$ have $\rho_s\ge0.5$ ($5$ of $61$ neutral,
+$124$ of $132$ charged; $70$ of the $76$ with $x^*_{12}\le0$). The correction for draw $159$ is given in the text.
+The ``nearly blind'' reading holds for $B_{4,0}$, not in
 general. Receipts \texttt{wp4\_heldout.json} and \texttt{wp4\_general\_fields.json}.}
 \label{fig:prereg}
 \end{figure}
@@ -1841,7 +1897,7 @@ and~\ref{prop:lowblock}.
 % ===================================================================================================
 \section{Data, receipts and reproducibility}\label{sec:data}
 
-Every claim of this paper has a script that produces it and a receipt that records its output. Scripts are in
+The computational claims are tied to scripts and saved receipts. Scripts are in
 \path{scripts/}. Receipt directories are abbreviated: \texttt{F} is \path{research/su2-floor-family-20261119/},
 \texttt{E} is \path{research/edge-theorem-20261121/}, \texttt{P} is \path{research/edge-theorem-20261122-proofs/},
 \texttt{G} is \path{research/edge-paper-figures-20261122/} \texttt{D} is \path{research/edge-theorem-20261122-d/}, \texttt{H} is \path{research/edge-theorem-20261122-e/}, \texttt{W} is \path{research/edge-theorem-20261122-f/} and \texttt{L} is \path{research/helike-ladder-20261124/}. The
@@ -1869,7 +1925,7 @@ Lemma~\ref{lem:curlform}, Thm.~\ref{thm:flux} (curl form, flux spectrum) & proof
 Thm.~\ref{thm:ladder}, Cor.~\ref{cor:toprung} (ladder, top rung) & proof; \path{helike_ladder_receipt.py}, \path{test_helike_curl_spectrum.py} & \texttt{L}/\path{ladder.json} & \PROVED; checks \COMPUTED\\
 Thm.~\ref{thm:ladderfloor}, Cor.~\ref{cor:sector0} (ladder floor) & proof; \path{helike_ladder_receipt.py} & \texttt{L}/\path{ladder.json} & \PROVED; bands and counterexample \COMPUTED\\
 Conj.~\ref{conj:noupper}, $x_{\mathrm{flux}}$ against Table~\ref{tab:edge}; curl spectrum vs.~\cite{capoferrivassiliev2026}; dictionary to~\cite{klc2021} & \path{helike_ladder_receipt.py} & \texttt{L}/\path{ladder.json} & \COMPUTED\\
-Rem.~\ref{rem:split} (shares on the meron) & \path{ricci_su2_gyromagnetic_split.py} & \texttt{F}/\path{gyromagnetic_split.txt} & \COMPUTED\\
+Prop.~\ref{prop:meron} and Rem.~\ref{rem:split} & Explicit energy; \path{audit_revision.py} (symbolic check) & \path{audit_revision.json}; \texttt{F}/\path{gyromagnetic_split.txt} (earlier) & \PROVED\\
 Edge table, Berger crossings & \path{ricci_su2_exact_edge.py} & \texttt{F}/\path{exact_edge.json} & \COMPUTED\\
 Competitor slopes, monotone grid & \path{ricci_su2_twist_anatomy.py} & \texttt{F}/\path{twist_anatomy.json} & \COMPUTED\\
 Prop.~\ref{prop:edgepoly} (edge polynomial) & \path{ricci_su2_edge_polynomial.py}, \path{edge_wp1_block_polynomials.py}; Lean \path{Edge.lean} & \texttt{F}/\path{edge_polynomial.txt}, \path{.srepr}; \texttt{E}/\path{wp1_block_polynomials.json} & \PROVED\\
@@ -1895,7 +1951,7 @@ Rem.~\ref{rem:Dinside} (margins on $D$) & \path{ricci_su2_family_large_j.py}, \p
 Tests 2, 4, 5, 6 & \path{ricci_su2_test2_family.py}, \path{ricci_su3_test2_family.py}, \path{ricci_alignment_test.py}, \path{ricci_stretch_test.py}, \path{ricci_su2_edge_test.py} & \texttt{F}/\path{test2_*.json}, \path{su3_test2_*.json}, \path{alignment_test_*.json}, \path{stretch_test.json}, \path{edge_test_*.json} & \COMPUTED\\
 Exploratory map & \path{ricci_su2_twist_family_map.py} & \texttt{F}/\path{twist_family_map.json} & \COMPUTED\\
 Test A & \path{edge_wp4_points.py}, \path{edge_wp4_heldout.py} & \texttt{E}/\path{wp4_heldout.json}, \path{wp4_heldout_log.txt}; prereg \path{wp4_prereg_A_heldout.md}, \path{wp4_prereg_A_points.json} & \COMPUTED\\
-Test B & \path{edge_wp4_general_fields.py} & \texttt{E}/\path{wp4_general_fields.json}, \path{wp4_general_fields_log.txt}; prereg \path{wp4_prereg_B_general_fields.md} & \COMPUTED\\
+Test B & \path{edge_wp4_general_fields.py}; \path{audit_revision.py} (draw 159) & \texttt{E}/\path{wp4_general_fields.json}, \path{wp4_general_fields_log.txt}; \path{audit_revision.json} & \COMPUTED\\
 Test C & \path{edge_wp4_su3_free_fibre.py} & \texttt{E}/\path{wp4_su3_free_fibre.json}, \path{wp4_su3_free_fibre_log.txt}; prereg \path{wp4_prereg_C_su3.md} & \COMPUTED\\
 Test C diagnostic (post hoc) & \path{edge_wp4_su3_diagnostic.py} & \texttt{E}/\path{wp4_su3_diagnostic_posthoc.json}, \path{wp4_su3_diagnostic_posthoc_log.txt} & \COMPUTED\\
 Test D & \path{edge_wp5_design_checks.py}, \path{edge_wp5_su3_own_circle.py} & \texttt{D}/\path{wp5_prereg_D_su3_own_circle.md}, \path{wp5_design_checks.json}, \path{wp5_su3_own_circle.json} & \COMPUTED\\
@@ -1916,13 +1972,22 @@ the notes of the earlier tests are in \path{docs/research/}.
 This work received no funding. The author declares no competing interests.
 
 \section*{Code and data availability}\label{sec:availability}
-All programs, certificates and receipts are in the \textsc{GIGI} repository, \url{https://github.com/nurdymuny/gigi}
-(tag \texttt{edge-paper-v1.1}); Section~\ref{sec:data} lists them claim by claim. The sixteen Lean theorems are in
+The programs, certificates and receipts are in the \textsc{GIGI} repository at
+\href{https://github.com/nurdymuny/gigi/tree/edge-paper-v2}{tag \texttt{edge-paper-v2}};
+Section~\ref{sec:data} lists them claim by claim. The sixteen Lean theorems are in
 \path{docs/papers/berger-spectrum/lean/Helike/Price.lean} and \path{Edge.lean}, with \path{README.md} and \path{RESULTS.md}.
-They depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, build with
-\texttt{lake exe cache get} and \texttt{lake build}, and \texttt{lake env lean Axioms.lean} lists the axioms. They are on the branch \texttt{feat/helike-lean},
-tagged \texttt{edge-paper-v1-lean}. This paper,
-its source, and the code and data above are archived on Zenodo.
+They depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Running
+\texttt{lake exe cache get} followed by \texttt{lake build} builds the archived Lean targets.
+The original project is pinned to \href{https://github.com/nurdymuny/gigi/tree/b4933969de5b01e6f51ce65a289313a1f3fa2eb8/docs/papers/berger-spectrum/lean}{the source at tag \texttt{edge-paper-v1-lean}}.
+The version~2 deposit includes these two files and a Mathlib lockfile in a standalone Lean project.
+
+The code archive also contains an independent $SU(2)$ recomputation of the deposited version~1.1, with its log and
+receipt ($131$ checks passed). It independently assembled the operators, compared sample spectra and selected
+receipts, and replayed eight original scripts. It did not rerun the full interval certificates, build the Lean
+project, or check the other gauge groups in Tests~C, D and~F. This is evidence for the named checks, not a second
+proof of this revision. The separate revision audit checks the meron algebra, draw $159$, and the sampled slab
+margin without changing the original evidence. This paper, its source, and the code and data are archived under
+the concept DOI \href{https://doi.org/10.5281/zenodo.24472820}{10.5281/zenodo.24472820}.
 
 % ===================================================================================================
 \appendix
@@ -2062,11 +2127,15 @@ $[-3,-0.183]\times[0.5,3]\times[6,7]$ & 20 & $0.1002$ & $590$ & $24.4$\\
 $[-3,-0.103]\times[0.5,3]\times[6,7]$ & 20 & $0.0202$ & $1{,}579$ & $31.6$\\
 $[-3,-0.154]\times[0.5,3]\times[7,10]$ & 20 & $0.1005$ & $2{,}892$ & $55.7$\\
 $[-3,-0.074]\times[0.5,3]\times[7,10]$ & 20 & $0.0205$ & $12{,}445$ & $212.0$\\
-$[-3,-0.02]\times[1,3]\times[7,10]$ & 20 & $0.0196$ & $126{,}082$ & $4{,}445.8$\\
+$[-3,-0.02]\times[1,3]\times[7,10]$ & 20 & $0.0196/0.0189$ & $126{,}082$ & $4{,}445.8$\\
 $[-3,-0.6]\times[0.5,3]\times[3,10]$ & 10 & $0.1256$ & $4{,}005$ & $109.5$\\
 $[-3,-0.6]\times[0.5,3]\times[3,10]$ & 20 & $0.1256$ & $1{,}653$ & $40.5$\\
 \bottomrule\end{tabular}
 \end{table}
+
+For the box with top $x=-0.02$, the original $y$ spacing $0.5$ gives $0.0196$; the competitor map at spacing
+$0.25$ gives $0.0189$, from the edge near $-0.001084$ at $(t,y)=(7,1.75)$.
+These are sampled distances to the edge, not uniform lower bounds. The interval-certified box is unchanged.
 
 All arithmetic is \textsc{mpmath} interval arithmetic at $80$ bits~\cite{mpmath}; $N_1=8$ and $X_A=20$ for $L_0=20$, and
 $N_1=X_A=10$ for $L_0=10$. The bulk rows are those with $\min(\xi,2l-\xi)\ge N_1-1$. Every receipt reports
@@ -2385,9 +2454,10 @@ Section~\ref{sec:prereg}: D-P1 (weak and strict), D-P2 and D-P3 held; D-P4 faile
 \bibitem{bcgk2014} S.~Bolognesi, C.~Chatterjee, S.~B.~Gudnason, K.~Konishi, Vortex zero modes, large flux limit and Ambj{\o}rn--Nielsen--Olesen magnetic instabilities, \emph{JHEP} 10 (2014) 101, \href{https://doi.org/10.1007/JHEP10(2014)101}{doi:10.1007/JHEP10(2014)101}, \href{https://arxiv.org/abs/1408.1572}{arXiv:1408.1572}.
 \bibitem{bl1981} J.-P.~Bourguignon, H.~B.~Lawson, Stability and isolation phenomena for Yang--Mills fields, \emph{Comm.\ Math.\ Phys.} 79 (1981) 189--230, \href{https://doi.org/10.1007/BF01942061}{doi:10.1007/BF01942061}.
 \bibitem{capoferrivassiliev2026} M.~Capoferri, D.~Vassiliev, Beyond the Hodge theorem: curl and asymmetric pseudodifferential projections, \emph{J.\ London Math.\ Soc.} 113 (2026), no.~1, e70431, \href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/jlms.70431}, \href{https://arxiv.org/abs/2309.02015}{arXiv:2309.02015}.
-\bibitem{davisfloor2026} B.~R.~Davis, The Floor Theorem for the Yang--Mills Hessian at the Berger field: a floor law across the Berger spheres, 2026, \url{https://doi.org/10.5281/zenodo.24412603} (concept DOI \href{https://doi.org/10.5281/zenodo.24386613}{10.5281/zenodo.24386613}).
-\bibitem{davisgauge2026} B.~R.~Davis, What the Gauge Cannot Reach: a selection rule and an edge law for gauge-fixed spectra, draft, 2026, \href{https://github.com/nurdymuny/gigi/blob/de2cbe95/docs/papers/what-the-gauge-cannot-reach/paper.tex}{version 0.1 source}.
-\bibitem{davisrtc} B.~R.~Davis, Reading the curve, not counting the points: a two-ring Petrov--Galerkin curvature force for discrete Yang--Mills dynamics on the Poincar\'e homology sphere, 2026, \url{https://doi.org/10.5281/zenodo.24328085}.
+\bibitem{davisfloor2026} B.~R.~Davis, The Floor Theorem for the Yang--Mills Hessian at the Berger Field: A Floor Law Across the Berger Spheres, version 3.3, 2026, \url{https://doi.org/10.5281/zenodo.24471504}.
+\bibitem{davisfloorvfour} B.~R.~Davis, The Floor Theorem for the Yang--Mills Hessian at the Berger Field, version 4 manuscript, 2026, \href{https://github.com/nurdymuny/gigi/blob/f4ba081097ad4c62e54a94025786d2bd87876454/docs/papers/berger-spectrum/paper.tex}{pinned source}.
+\bibitem{davisgauge2026} B.~R.~Davis, What the Gauge Cannot Reach: A Selection Rule and an Edge Law for Gauge-Fixed Spectra, 2026, \url{https://doi.org/10.5281/zenodo.24785729}.
+\bibitem{davisrtc} B.~R.~Davis, Reading the Curve, Not Counting the Points: A Two-Ring Petrov--Galerkin Curvature Force. An Abelian Control for Discrete Yang--Mills Dynamics on the Poincar\'e Homology Sphere, 2026, \url{https://doi.org/10.5281/zenodo.24386756}.
 \bibitem{folland1972} G.~B.~Folland, The tangential Cauchy--Riemann complex on spheres, \emph{Trans.\ Amer.\ Math.\ Soc.} 171 (1972) 83--133, \href{https://doi.org/10.1090/S0002-9947-1972-0309156-X}{doi:10.1090/S0002-9947-1972-0309156-X}.
 \bibitem{gibbons1980} G.~W.~Gibbons, Spectral asymmetry and quantum field theory in curved spacetime, \emph{Ann.\ Physics} 125 (1980) 98--116, \href{https://doi.org/10.1016/0003-4916(80)90120-7}{doi:10.1016/0003-4916(80)90120-7}.
 \bibitem{haldane1983} F.~D.~M.~Haldane, Fractional quantization of the Hall effect: a hierarchy of incompressible quantum fluid states, \emph{Phys.\ Rev.\ Lett.} 51 (1983) 605--608, \href{https://doi.org/10.1103/PhysRevLett.51.605}{doi:10.1103/PhysRevLett.51.605}.
@@ -2395,7 +2465,7 @@ Section~\ref{sec:prereg}: D-P1 (weak and strict), D-P2 and D-P3 held; D-P4 faile
 \bibitem{henkellauret2026} J.~Henkel, E.~A.~Lauret, Hodge Laplacian on $1$-forms of homogeneous $3$-spheres, 2026, \href{https://arxiv.org/abs/2605.05406}{arXiv:2605.05406}.
 \bibitem{jin2026} X.~Jin, Stable abelian Yang--Mills--Higgs fields on the round three-sphere, 2026, \href{https://arxiv.org/abs/2609.24045}{arXiv:2609.24045}.
 \bibitem{klc2021} K.~Kumar, O.~Lechtenfeld, G.~Pican\c{c}o Costa, Instability of cosmic Yang--Mills fields, \emph{Nucl.\ Phys.\ B} 973 (2021) 115583, \href{https://doi.org/10.1016/j.nuclphysb.2021.115583}{doi:10.1016/j.nuclphysb.2021.115583}, \href{https://arxiv.org/abs/2102.08401}{arXiv:2102.08401}.
-\bibitem{klingschueth2022} J.~Kling, D.~Schueth, On the Dirac spectrum of homogeneous $3$-spheres, \emph{J.\ Geom.\ Anal.} 32 (2022), no.~11, Paper No.~175, \href{https://doi.org/10.1007/s12220-022-00997-x}{doi:10.1007/s12220-022-00997-x}, \href{https://arxiv.org/abs/2204.12990}{arXiv:2204.12990}.
+\bibitem{klingschueth2022} J.~Kling, D.~Schueth, On the Dirac spectrum of homogeneous $3$-spheres, \emph{J.\ Geom.\ Anal.} 32 (2022), no.~11, article 275, \href{https://doi.org/10.1007/s12220-022-00997-x}{doi:10.1007/s12220-022-00997-x}, \href{https://arxiv.org/abs/2204.12990}{arXiv:2204.12990}.
 \bibitem{kot1986} S.~Kobayashi, Y.~Ohnita, M.~Takeuchi, On instability of Yang--Mills connections, \emph{Math.\ Z.} 193 (1986) 165--189, \href{https://doi.org/10.1007/BF01174329}{doi:10.1007/BF01174329}.
 \bibitem{laquer1984} H.~T.~Laquer, Stability properties of the Yang--Mills functional near the canonical connection, \emph{Michigan Math.\ J.} 31 (1984) 139--159, \href{https://doi.org/10.1307/mmj/1029003019}{doi:10.1307/mmj/1029003019}.
 \bibitem{lauret2019} E.~A.~Lauret, The smallest Laplace eigenvalue of homogeneous $3$-spheres, \emph{Bull.\ Lond.\ Math.\ Soc.} 51 (2019) 49--69, \href{https://doi.org/10.1112/blms.12213}{doi:10.1112/blms.12213}, \href{https://arxiv.org/abs/1801.04259}{arXiv:1801.04259}.

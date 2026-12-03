@@ -1,0 +1,93 @@
+{
+  "schema": "by-enough-v2-audit-1",
+  "input_sha256": {
+    "wp4_general_fields.json": "6b3926339ab43a3c27bfe78c34f6227cfcf5a7dc94c49ace2da5a8c778ef7963",
+    "wp1_competitor_map.json": "324d11931bca2a08940bae495e75d42c298233baf50da6cdb8a3eee76a624c75"
+  },
+  "meron": {
+    "homogeneous_gradient": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "share_minus_2B": {
+      "2": 1.2613662462940367,
+      "3": 0.9265499251983583,
+      "4": 0.7333846944321285,
+      "6": 0.5182954042424097,
+      "8": 0.4010050314704036
+    }
+  },
+  "test_b": {
+    "draw": 159,
+    "roots": {
+      "upper": {
+        "x": -3.2238415397724376,
+        "crossing_mode": [
+          5,
+          3.5
+        ],
+        "mode_at_original_offset": [
+          5,
+          0.5
+        ],
+        "root_residual": -1.0658141036401503e-14,
+        "later_mode_root_minus_x": 1.3773842491904276e-05
+      },
+      "lower": {
+        "x": -3.237786417925696,
+        "crossing_mode": [
+          0,
+          1
+        ],
+        "mode_at_original_offset": [
+          0,
+          0.0
+        ],
+        "root_residual": 2.842170943040401e-14,
+        "later_mode_root_minus_x": -9.175756603418961e-07
+      }
+    },
+    "frozen_ratio": 0.26636745601300427,
+    "corrected_ratio": 0.7061119191613854,
+    "frozen_tallies": {
+      "scored": 193,
+      "failures": 129,
+      "nonpositive_failures": 70,
+      "charged_failures": 124,
+      "median": 0.6714675236433452,
+      "lower_charge_one": 110,
+      "lower_neutral": 1
+    },
+    "corrected_tallies": {
+      "scored": 193,
+      "failures": 130,
+      "nonpositive_failures": 71,
+      "charged_failures": 125,
+      "median": 0.6769510157074232,
+      "lower_charge_one": 111,
+      "lower_neutral": 0
+    }
+  },
+  "slab_sampled_margin": {
+    "0.5": {
+      "t": 7.0,
+      "y": 1.5,
+      "edge": -0.00039028414880138627,
+      "margin": 0.019609715851198615
+    },
+    "0.25": {
+      "t": 7.0,
+      "y": 1.75,
+      "edge": -0.0010842678042844943,
+      "margin": 0.018915732195715507
+    }
+  },
+  "status": "pass"
+}

@@ -1,35 +1,27 @@
-<h3>The question</h3>
-<p>The companion paper, <em>The Floor Theorem for the Yang&ndash;Mills Hessian at the Berger Field</em>, finds one field, the twist, that is an exact eigenvector of the Yang&ndash;Mills Hessian on every stretched three-sphere, and proves it is the lowest of every sector at the Berger field. This paper asks where else that is true. On a Berger sphere (t, 1, 1), every left-invariant SU(2) field with the sphere's circle symmetry is described by two numbers: a strength x along the long circle and a strength y across it. At every such field the twist is still an exact eigenvector, with eigenvalue (x + (j+2)/&radic;t)<sup>2</sup> + 2&radic;t&middot;x &minus; y<sup>2</sup>. Where is it the floor, and why there?</p>
+<h3>Where does the twist become the floor?</h3>
+<p>The Floor Theorem identifies Helike, a paired pattern of spatial and internal turning, as an exact mode of the classical Yang&ndash;Mills Hessian. On the Berger field in the theorem's certified range it is lowest in every Peter&ndash;Weyl sector. In <em>By Enough, But Not Too Much</em> I let the field move off that one path. The circle-symmetric SU(2) family is described by the stretch <em>t</em>, the field <em>x</em> along the long circle, and the field <em>y</em> across it. The twist is still an exact gauge-orthogonal eigenvector there. What changes is whether another shape can get under it.</p>
+<p>In sector <em>j</em> the twist's eigenvalue is (x + (j+2)/&radic;t)<sup>2</sup> + 2&radic;t&middot;x &minus; y<sup>2</sup>. An exact Weitzenb&ouml;ck identity produces the charge blocks of <em>H</em> + <em>GG</em>*; each block has at most nine states. This turns the question of what is lowest into comparisons with identifiable competitors. The title is the edge in words: the field must turn against the twist <em>by enough</em>, <em>but not too much</em>, or the sector-zero competitor undercuts her on the other side.</p>
 
-<h3>What is proved</h3>
+<h3>What is new in version 2</h3>
 <ul>
-<li><strong>The closed forms.</strong> An exact symbolic Weitzenb&ouml;ck identity, proved for the whole family, gives every charge block of H + GG* in closed form, with blocks of at most nine states.</li>
-<li><strong>The floor on a domain.</strong> On x &isin; [&minus;3, &minus;1.5], y &isin; [0.5, 3], t &isin; [3, 10] the twist is the lowest eigenvalue of every sector, with multiplicity two, by interval certificates whose rows are proved equal to the operator's.</li>
-<li><strong>No floor at x &gt; 0</strong> for H + GG*: an explicit state that turns against the field undercuts the twist in high enough sectors.</li>
-<li><strong>A bounded region.</strong> The set of x where the twist is the floor is bounded on both sides by states of the sector j = 0.</li>
-<li><strong>The edge polynomial.</strong> Where the charge-0 block of the sector j = 4 is the competitor, the edge is a root of an explicit factor P<sub>2</sub>; on the Berger path it contains the threshold t<sub>A</sub> of the Floor paper. These identities are also checked in Lean 4.</li>
+<li><strong>Helicity minus flux.</strong> In three dimensions the Hessian can be read as the square of covariant curl plus a curvature term. The ladder identifies how the twist takes the full aligned flux reduction without coupling to the transverse curl remainder or to gauge directions. The flux gap gives a sufficient floor criterion and proves the sector-zero floor on the Berger path for every t &ge; 2&radic;5 &minus; 2. This is a sector-zero result, not a removal of the upper limit from the all-sector certificate.</li>
+<li><strong>Positive x loses even on the gauge-orthogonal slice.</strong> After projecting a high-sector trial direction onto ker G*, the Rayleigh-quotient cost of projection tends to zero while the advantage over the twist grows linearly with the sector index. At each fixed x &gt; 0 this proves eventual loss on the slice and for every nonnegative gauge penalty. A sufficient cutoff is given; it need not be the first undercut.</li>
+<li><strong>The squashed meron in closed form.</strong> With v = y<sup>2</sup>, the meron has v = (&radic;(9t<sup>2</sup> + 16t) &minus; 3t)/2 and x = (2 &minus; v)/&radic;t. The field along the fibre is B = &minus;(x &minus; 2/&radic;t)<sup>2</sup>. Since x &gt; 0 at every fixed t &gt; 0, the eventual-loss theorem applies to the meron too. That conclusion is analytic; the earlier low-sector comparisons remain numerical.</li>
+<li><strong>An exact neighboring charge.</strong> The revised paper points to the separate Floor Theorem v4 derivation of (j+2)<sup>2</sup>/t &minus; 2t in the adjacent-charge blocks of H + GG*. The formula is not a second slice eigenvalue.</li>
 </ul>
-<p>Two further results (on two slices, and on large sectors in slabs) are proved under a stated transcription condition and labelled so.</p>
 
-<h3>What is computed, and what failed</h3>
-<p>Beyond what is proved, the edge was mapped and its readings were put to tests written down before their data. Three simple readings of why the twist is the floor failed. Six pre-registered tests followed, and the paper reports each as scored, failures included: at held-out points the edge clause failed at 4 of 38; at random circle-symmetric fields the "competitor is blind" reading failed at 129 of 193; in SU(3) along hypercharge the twist is the floor nowhere, but along its own charge circle at 19 of 20 shapes; for x &gt; 0 the floor is held by a state that turns against the field at 60 of 60 points; and across the Weyl chambers of SU(4) and Sp(2) the twist lives on the circle of its own SU(2), not on the principal circle. Every amendment and what had been seen when it was made is disclosed.</p>
-<p>The title is the edge in words: the field along the long circle must turn against the twist <em>by enough</em> that it carries her below her competitors, <em>but not too much</em>, or a state of the sector j = 0 undercuts her.</p>
+<h3>What the edge certificates establish</h3>
+<p>The all-sector floor for H + GG* is certified on x in [&minus;3, &minus;1.5], y in [0.5, 3], t in [3, 10]. On the two specified t = 3 slices the finite-sector result identifies which side of the edge contains the twist; the large-sector slab results have a different domain and retain their stated transcription condition. The edge polynomial identifies a crossing where the charge-zero block in sector four is the competitor. On the Berger path its algebraic threshold is distinct from the numerically located gauge-orthogonal threshold.</p>
 
-<h3>What is claimed, and what is not</h3>
-<p>This is a statement about the classical linearised operator, not about the quantum theory, and not a mass gap. Labels throughout separate exact identities, interval-certified inequalities and numerical observations. The boxes certified by the slab theorem are stated with their exact binary endpoints.</p>
+<h3>Corrections and evidence</h3>
+<p>The original preregistered Test B receipt and figure are retained. In draw 159, the stored edge positions were right, but the mode named a small distance beyond each edge was not the mode that vanishes at the edge. Reading the crossing itself changes the slope ratio from 0.266 to 0.706 and the corrected failure tally from 129 to 130 of 193, without changing the verdict. For the near-edge slab with top x = &minus;0.02, the coarse and fine sampled clearances are 0.0196 and 0.0189. Neither is a uniform distance bound; the certified box is unchanged.</p>
+<p>The independent version 1.1 check assembled the SU(2) blocks separately and reports 131 recorded passes with explicit exclusions. The archive distinguishes that historical run from the version 2 audit, and includes the locked Lean project for the polynomial and anatomy identities. The Lean identities do not prove spectral minimality or replace the interval certificates. This is a classical spectral result, not a quantum mass-gap claim.</p>
 
-<h3>The files in this record</h3>
+<h3>Files and related work</h3>
 <ul>
-<li><code>paper.pdf</code>: the paper, 45 pages.</li>
-<li><code>by-enough-v1.1-latex.zip</code>: the LaTeX source, the style file and the figures. It compiles as is with <code>pdflatex</code>.</li>
-<li><code>by-enough-v1.1-code-and-data.zip</code>: every script the paper cites and every script they import, at their repository paths, with every receipt directory the paper cites and the claim-by-claim derivation guide. Proof scripts exit with an error if their receipt records a failure.</li>
-<li><code>MANIFEST.txt</code>: the SHA-256 of every file and the commit the record was built from.</li>
+<li><code>paper.pdf</code>: the version 2 manuscript.</li>
+<li><code>by-enough-v2-latex.zip</code>: standalone LaTeX, style and all seven figures.</li>
+<li><code>by-enough-v2-code-and-data.zip</code>: the frozen prior code and receipts, version 2 scripts and evidence, the independent check, and the pinned Lean sources.</li>
+<li><code>MANIFEST.txt</code>: payload and archive-member hashes, with the exact source revisions.</li>
 </ul>
-<p>The scripts live in GIGI, my open-source geometric engine: <a href="https://github.com/nurdymuny/gigi">github.com/nurdymuny/gigi</a>, tag <code>edge-paper-v1.1</code>; the Lean files are at tag <code>edge-paper-v1-lean</code>.</p>
-
-<h3>Companion papers</h3>
-<ul>
-<li><em>The Floor Theorem for the Yang&ndash;Mills Hessian at the Berger Field</em>: <a href="https://doi.org/10.5281/zenodo.24386613">doi:10.5281/zenodo.24386613</a>.</li>
-<li><em>Reading the Curve, Not Counting the Points</em>: <a href="https://doi.org/10.5281/zenodo.24328085">doi:10.5281/zenodo.24328085</a>.</li>
-<li><em>Three Ways Across a Turn: Chord, Arc and Tangent</em>: <a href="https://doi.org/10.5281/zenodo.24375337">doi:10.5281/zenodo.24375337</a>.</li>
-</ul>
+<p>Source: <a href="https://github.com/nurdymuny/gigi/tree/edge-paper-v2">GIGI, tag edge-paper-v2</a>. Companion papers: <a href="https://doi.org/10.5281/zenodo.24471504">The Floor Theorem</a>, <a href="https://doi.org/10.5281/zenodo.24785729">What the Gauge Cannot Reach</a>, <a href="https://doi.org/10.5281/zenodo.24386756">Reading the Curve</a>, and <a href="https://doi.org/10.5281/zenodo.24375337">Three Ways Across a Turn</a>.</p>

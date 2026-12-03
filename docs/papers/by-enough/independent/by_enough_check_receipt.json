@@ -1,0 +1,1398 @@
+{
+ "script": "by_enough_check.py",
+ "version": "1.0 (2026-12-03)",
+ "paper": "By Enough, But Not Too Much, v1.1",
+ "not_covered": [
+  "Tests C, D and F (SU(3), SU(4), Sp(2)) and Test E: the builder here is SU(2) only",
+  "the Lean theorems (their files are not in the archive); the two Edge identities are checked with sympy in Part G",
+  "the interval certificates themselves (the 13 slab boxes, the domain certificate): sampled in double precision in Parts D and E, not rerun",
+  "Proposition 2.1 (generality up to a constant gauge), the slope and first-difference tables of Section 4.2, Tests 4-6",
+  "the proofs in the text: a gate says that a stated number or identity is reproduced, not that an argument is complete"
+ ],
+ "reference_numbers": {
+  "t_A printed": 2.7311222782381144,
+  "t_star printed": 2.6980269405211303,
+  "worked value (0.37, 1.3, 2.7, j=6)": -2.87748268961,
+  "thresholds at (0.1, sqrt 10, 10)": [
+   152.113883008,
+   231.091767571
+  ],
+  "slice edges at t=3": {
+   "sqrt3": [
+    -0.3821684822419167,
+    -0.0650646510788456
+   ],
+   "3/2": [
+    -0.37158172515020627,
+    -0.008268340671784679
+   ]
+  },
+  "meron share -2B at t=2,3,4,6,8": [
+   1.2614,
+   0.9265,
+   0.7334,
+   0.5183,
+   0.401
+  ],
+  "family q=l+1 edges at (12, 2)": {
+   "12": 0.2075,
+   "24": 0.1458,
+   "48": 0.0905,
+   "96": 0.0513,
+   "200": 0.0264,
+   "400": 0.0137,
+   "1000": 0.0056,
+   "2000": 0.0028
+  },
+  "cut-off edges at (12, 2.75)": {
+   "12": 0.1825,
+   "24": 0.1825,
+   "48": 0.1706,
+   "96": 0.0969,
+   "192": 0.0519
+  }
+ },
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "scipy": "1.15.3",
+ "mpmath": "1.3.0",
+ "options": {
+  "quick": false,
+  "repo": "extracted-v1.1-code-and-data",
+  "no_rerun": false,
+  "only": null,
+  "out": "by_enough_check_receipt.json"
+ },
+ "script_sha256": "a8823fec14c87393cb5d30df2b662280f6974e3fdc62e9f4889a3b8587a20e1d",
+ "runtime_seconds": 486.4,
+ "gates": 131,
+ "passed": 131,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "A1 twist: H b = lambda b with lambda = (x + (j+2)/sqrt t)^2 + 2 sqrt t x - y^2 (Prop. 3.2), 40 random points",
+   "ok": true,
+   "got": 3.463971135313474e-16,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "A2 twist is gauge-orthogonal: G^* b = 0 (Prop. 3.1)",
+   "ok": true,
+   "got": 3.94918076149864e-18,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "A3 the charge q = m + c_f + c_l is conserved by H + GG^* (Lemma 2.3)",
+   "ok": true,
+   "got": 0.0,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "A4 the charge blocks carry the whole spectrum of H + GG^*",
+   "ok": true,
+   "got": 3.9316724600715195e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "A5 every block has at most 9 states",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "A6 the blocks of charge +-(l+2) are 1 x 1 with entry lambda",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "A7 Omega_0 is diagonal in the charge basis",
+   "ok": true,
+   "got": 3.784100910487222e-17,
+   "reference": null,
+   "tolerance": 1e-13,
+   "note": ""
+  },
+  {
+   "name": "A8 its entries are i w_a with w_a = c_f (t-2)/sqrt t - c_l x (Lemma 2.3)",
+   "ok": true,
+   "got": 8.881784197001252e-16,
+   "reference": null,
+   "tolerance": 1e-13,
+   "note": ""
+  },
+  {
+   "name": "A9 H + GG^* - sum X_i^* X_i is one constant 9 x 9 matrix R_0 in every sector (Lemma 2.2)",
+   "ok": true,
+   "got": 5.329070518200751e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "A10 the trace of R_0 over the Lie index is Ric = diag(2t, 4-2t, 4-2t)",
+   "ok": true,
+   "got": 3.552713678800501e-15,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "A11 X_0 b = i kappa b with kappa = (t-2)/sqrt t - x - j/sqrt t (Prop. 3.4)",
+   "ok": true,
+   "got": 2.7755575615628914e-17,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "A12 R_0 b = (Ric_perp - 2B) b with Ric_perp = 4 - 2t and B = y^2 - 2 sqrt t x",
+   "ok": true,
+   "got": 1.7763568394002505e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "A13 lambda = kappa^2 + (2j + t + y^2) + (Ric_perp - 2B)",
+   "ok": true,
+   "got": -1.1848480562866701,
+   "reference": -1.1848480562866721,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "B1 Table 1, edge of H + GG^* in j <= 12 at 15 points: largest |difference|",
+   "ok": true,
+   "got": 4.822434667151043e-07,
+   "reference": null,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "B2 Table 1, gauge-orthogonal edge at the same points: largest |difference|",
+   "ok": true,
+   "got": 3.917055513419365e-07,
+   "reference": null,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "B3 competitors: (3, 1/2) at (2, 0.5), (2, 1) at y = 0.5 for t >= 3, (4, 0) elsewhere",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "B4 phi_A > 0 at sampled x in [-3, edge) and < 0 just beyond",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "B5 the gauge-orthogonal edge lies above the edge of H + GG^* at every point",
+   "ok": true,
+   "got": 0.002268656409038332,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "B6 Q16 changes sign between s = 1.65261 and 1.65262",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "B7 Berger crossing of the edge of H + GG^* in j <= 12 (double) against the root of Q16",
+   "ok": true,
+   "got": 2.7311222782381144,
+   "reference": 2.7311222782381135,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "B8 the printed t_A = 2.7311222782381144 against the root of Q16",
+   "ok": true,
+   "got": 2.7311222782381144,
+   "reference": 2.7311222782381135,
+   "tolerance": 2e-15,
+   "note": ""
+  },
+  {
+   "name": "B9 Berger crossing of the gauge-orthogonal edge, t* = 2.69802694052",
+   "ok": true,
+   "got": 2.698026940521136,
+   "reference": 2.6980269405211303,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "B10 at s = root of Q16 the block (4, 0) built here has det(B - lambda_4) = 0 at 50 digits (Prop. 4.2): |det| relative to |det| at s + 1e-10",
+   "ok": true,
+   "got": 5.990377309308939e-42,
+   "reference": null,
+   "tolerance": 1e-30,
+   "note": ""
+  },
+  {
+   "name": "B11 on the Berger path the block q = l+1 has the exact eigenvalue (j+2)^2/t - 2t (not stated in the paper), j = 1..8",
+   "ok": true,
+   "got": 6.49269667565598e-15,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "B12 for j = 1 that level is 6 - 16/t above the twist: the block (1, 3/2) meets the twist at t = 8/3",
+   "ok": true,
+   "got": 1.3322676295501878e-15,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "C1 Thm 5.1 item 1: Rayleigh quotient of e_- (m = l, type (1,-1)) minus lambda, 60 random points",
+   "ok": true,
+   "got": 7.695160799796684e-15,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "C2 Thm 5.1 item 2: Rayleigh quotient of e_0 (m = l, type (1,0)) minus lambda",
+   "ok": true,
+   "got": 5.6407664333075764e-15,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "C3 |G^* e_-|^2 = y^2",
+   "ok": true,
+   "got": 6.324627869904415e-16,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "C4 worked value at (x, y, t, j) = (0.37, 1.3, 2.7, 6)",
+   "ok": true,
+   "got": -2.877482689613135,
+   "reference": -2.87748268961,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "C5 worked example (0.1, sqrt 10, 10): K and constant of type (1,-1)",
+   "ok": true,
+   "got": [
+    -0.252982212813,
+    38.4821067231
+   ],
+   "reference": [
+    -0.252982212813,
+    38.4821067231
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "C6 threshold l > 152.113883008",
+   "ok": true,
+   "got": 152.11388300841898,
+   "reference": 152.113883008,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "C7 K and constant of type (1,0)",
+   "ok": true,
+   "got": [
+    -0.126491106407,
+    29.2310533616
+   ],
+   "reference": [
+    -0.126491106407,
+    29.2310533616
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "C8 threshold l > 231.091767571",
+   "ok": true,
+   "got": 231.09176757112425,
+   "reference": 231.091767571,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "C9 margin of the sector j = 120 at (0.1, sqrt 10, 10)",
+   "ok": true,
+   "got": -0.5834576663701228,
+   "reference": -0.58346,
+   "tolerance": 6e-06,
+   "note": "minimising charge -61"
+  },
+  {
+   "name": "C10 the minimising charge at j = 120 is +-61",
+   "ok": true,
+   "got": 61.0,
+   "reference": 61.0,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "C9 margin of the sector j = 200 at (0.1, sqrt 10, 10)",
+   "ok": true,
+   "got": -8.949805071891205,
+   "reference": -8.9498,
+   "tolerance": 6e-05,
+   "note": "minimising charge +100"
+  },
+  {
+   "name": "C9 margin of the sector j = 400 at (0.1, sqrt 10, 10)",
+   "ok": true,
+   "got": -34.100323626942554,
+   "reference": -34.1,
+   "tolerance": 0.0006,
+   "note": "minimising charge -200"
+  },
+  {
+   "name": "C11 the same margin in the gauge-orthogonal spectrum at j = 120",
+   "ok": true,
+   "got": -0.5810618756752319,
+   "reference": -0.581,
+   "tolerance": 0.0006,
+   "note": ""
+  },
+  {
+   "name": "C12 margin at (t, y) = (10, sqrt 10), x = 0, j = 2000",
+   "ok": true,
+   "got": 7.751638813468162,
+   "reference": 7.7516,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "C12 margin at (t, y) = (10, sqrt 10), x = 0.01, j = 2000",
+   "ok": true,
+   "got": -7.665969664463773,
+   "reference": -7.67,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "C12 margin at (t, y) = (10, sqrt 10), x = 0.01, j = 4000",
+   "ok": true,
+   "got": -32.94783684168942,
+   "reference": -32.9,
+   "tolerance": 0.06,
+   "note": ""
+  },
+  {
+   "name": "C12 margin at (t, y) = (10, sqrt 10), x = 0, j = 20000",
+   "ok": true,
+   "got": 7.7751559019088745,
+   "reference": 7.7752,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "C13 r_lo(t = 3, y = 0.5)",
+   "ok": true,
+   "got": -7.330848554605923,
+   "reference": -7.3308,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "C13 r_lo(t = 3, y = 3)",
+   "ok": true,
+   "got": -9.669081329073396,
+   "reference": -9.6691,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "C13 r_lo(t = 10, y = 0.5)",
+   "ok": true,
+   "got": -11.194057485676426,
+   "reference": -11.1941,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "C13 r_lo(t = 10, y = 3)",
+   "ok": true,
+   "got": -12.794733192202056,
+   "reference": -12.7947,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "C14 v = theta^0 (x) tau_0: G^* v = 0, Rayleigh quotient 4t + 2y^2, equal to lambda_0 at x = r_lo (Prop. 5.3)",
+   "ok": true,
+   "got": 2.1316282072803006e-14,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "C15 just below r_lo the twist is not the floor of sector 0, in either spectrum",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "C16 s^3 det(B_{0,-1} - lambda_0) equals the printed cubic P_lo (Prop. 5.4), 30 random points",
+   "ok": true,
+   "got": 5.911039672070101e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "C17 the block of charge +1 has the same determinant",
+   "ok": true,
+   "got": 0.0,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "C18 r_1(y = 3, t = 3)",
+   "ok": true,
+   "got": -4.1340334439051265,
+   "reference": -4.134033,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "C18 r_1(y = 0.5, t = 3)",
+   "ok": true,
+   "got": -5.611732501366625,
+   "reference": -5.611733,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "C18 r_1(y = 3, t = 10)",
+   "ok": true,
+   "got": -6.334165061374128,
+   "reference": -6.334165,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "C18 r_1(y = 0.5, t = 10)",
+   "ok": true,
+   "got": -7.514046832657696,
+   "reference": -7.514047,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "C18 r_1(y = 1.5, t = 6)",
+   "ok": true,
+   "got": -5.759237716251085,
+   "reference": -5.759238,
+   "tolerance": 6e-07,
+   "note": ""
+  },
+  {
+   "name": "C19 at those points r_1 is the lower end of the region in j <= 12, set by the sector-0 block of charge +-1",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "D1 slice t = 3, y = sqrt 3: the block (4, 0) meets the twist at the stated x*",
+   "ok": true,
+   "got": 4.440892098500626e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "D2 y = sqrt 3: m(x* + 1e-3) = -0.0110",
+   "ok": true,
+   "got": -0.010969938139955282,
+   "reference": -0.011,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D3 y = sqrt 3: det(B_{4,0} - lambda_4) changes sign once on [-3, r_next), across x*",
+   "ok": true,
+   "got": 1,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "D4 y = sqrt 3: the stated r_next is a zero of that determinant",
+   "ok": true,
+   "got": 7.105427357601002e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "D5 y = sqrt 3: smallest gap of every other block of j <= 12 on [-3, x* + 0.02]",
+   "ok": true,
+   "got": 0.05081140833987341,
+   "reference": 0.051,
+   "tolerance": 0.0015,
+   "note": "at (j, q, x) = (1, -1.5, -0.3622)"
+  },
+  {
+   "name": "D6 y = sqrt 3: the sectors 13..40 keep a gap of at least 5.50 there",
+   "ok": true,
+   "got": 5.5009369551786165,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "D1 slice t = 3, y = 3/2: the block (4, 0) meets the twist at the stated x*",
+   "ok": true,
+   "got": 8.881784197001252e-15,
+   "reference": null,
+   "tolerance": 1e-11,
+   "note": ""
+  },
+  {
+   "name": "D2 y = 3/2: m(x* + 1e-3) = -0.0110",
+   "ok": true,
+   "got": -0.01102642299369716,
+   "reference": -0.011,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D3 y = 3/2: det(B_{4,0} - lambda_4) changes sign once on [-3, r_next), across x*",
+   "ok": true,
+   "got": 1,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "D4 y = 3/2: the stated r_next is a zero of that determinant",
+   "ok": true,
+   "got": 3.552713678800501e-15,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "D5 y = 3/2: smallest gap of every other block of j <= 12 on [-3, x* + 0.02]",
+   "ok": true,
+   "got": 0.12057219766621441,
+   "reference": 0.121,
+   "tolerance": 0.0015,
+   "note": "at (j, q, x) = (1, +1.5, -0.3516)"
+  },
+  {
+   "name": "D6 y = 3/2: the sectors 13..40 keep a gap of at least 5.50 there",
+   "ok": true,
+   "got": 5.701946402619171,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "D7 slabs of Table 5 (Thm 5.7), sampled: every block of the sectors j >= 2 L_0 lies above the twist, 1040 sector spectra",
+   "ok": true,
+   "got": 1.3691775281799892,
+   "reference": null,
+   "tolerance": null,
+   "note": "smallest gap at (x, y, t, j) = (-0.020, 1.000, 7.000, 40)"
+  },
+  {
+   "name": "D8 t = 2, y = 0.25: margin of the sector j = 200 at the edge of j <= 12 (paper: -0.423)",
+   "ok": true,
+   "got": -0.42284124282741686,
+   "reference": -0.423,
+   "tolerance": 0.0006,
+   "note": "edge of j <= 12 at -0.6441456347"
+  },
+  {
+   "name": "D9 t = 2, y = 0.5: the same margin (paper: -0.0299)",
+   "ok": true,
+   "got": -0.029851746770873433,
+   "reference": -0.0299,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D10 (t, y) = (2.01, 0.25): edge of j <= 12",
+   "ok": true,
+   "got": -0.624098210656288,
+   "reference": -0.6241,
+   "tolerance": 6e-06,
+   "note": ""
+  },
+  {
+   "name": "D11 there, at x = edge - 5e-4, phi_A over j <= 12 is still +0.0052",
+   "ok": true,
+   "got": 0.005227684130957755,
+   "reference": 0.0052,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D12 but the block q = 8 of the sector j = 16 lies 0.00492 below the twist",
+   "ok": true,
+   "got": -0.004917783469323922,
+   "reference": -0.00492,
+   "tolerance": 6e-06,
+   "note": ""
+  },
+  {
+   "name": "D13 two eigenvalues of that sector lie below the twist",
+   "ok": true,
+   "got": 2,
+   "reference": 2,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "D14 gauge-orthogonal spectrum of j = 16 there: 0.00353 below",
+   "ok": true,
+   "got": -0.003529245043011997,
+   "reference": -0.00353,
+   "tolerance": 6e-06,
+   "note": ""
+  },
+  {
+   "name": "D15 (t, y) = (2.001, 0.25): edge of j <= 12",
+   "ok": true,
+   "got": -0.6421315456052237,
+   "reference": -0.64213,
+   "tolerance": 6e-06,
+   "note": ""
+  },
+  {
+   "name": "D16 sector j = 58 at x = -0.64263",
+   "ok": true,
+   "got": -0.238735487257145,
+   "reference": -0.2387,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D17 sector j = 58 at x = -0.64513",
+   "ok": true,
+   "got": -0.21093113329538937,
+   "reference": -0.2109,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D18 Table 8: edge of the family q = l+1 at (t, y) = (12, 2), j = 12..2000",
+   "ok": true,
+   "got": 2.8163077308684947e-05,
+   "reference": null,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "D19 family q = l at t = 2, j = 2000, y = 0.25",
+   "ok": true,
+   "got": -0.6846732593142013,
+   "reference": -0.68467,
+   "tolerance": 6e-06,
+   "note": ""
+  },
+  {
+   "name": "D19 family q = l at t = 2, j = 2000, y = 0.5",
+   "ok": true,
+   "got": -0.6184291641000172,
+   "reference": -0.61843,
+   "tolerance": 6e-06,
+   "note": ""
+  },
+  {
+   "name": "D20 Table 7: at (t, y) = (12, 2.75) the edge of the sectors j <= J lies within 1e-4 of the printed value, J = 12..192",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "E1 smallest phi_A (j <= 12) on a 3 x 11 x 15 grid of D (paper: 2.35)",
+   "ok": true,
+   "got": 2.3500611615934197,
+   "reference": 2.35,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "E2 it is attained at the corner (x, y, t) = (-1.5, 3, 3)",
+   "ok": true,
+   "got": [
+    -1.5,
+    3.0,
+    3.0
+   ],
+   "reference": [
+    -1.5,
+    3.0,
+    3.0
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "E3 smallest phi_S on a 3 x 3 x 3 grid of D (paper: 2.69)",
+   "ok": true,
+   "got": 2.6885766337887134,
+   "reference": 2.69,
+   "tolerance": 0.006,
+   "note": ""
+  },
+  {
+   "name": "E4 Thm 6.1, sampled: every block of the sectors 13..2500 lies above the twist in D, 608 sector spectra",
+   "ok": true,
+   "got": 14.193935364536657,
+   "reference": null,
+   "tolerance": null,
+   "note": "smallest gap at (x, y, t, j) = (-1.500, 3.000, 3.000, 13)"
+  },
+  {
+   "name": "F1 x_m = (3 sqrt t + 4/sqrt t - sqrt(9t + 16))/2, y_m^2 = 2 - sqrt t x_m is a critical point of the energy: all nine components of the gradient, t = 0.5..12",
+   "ok": true,
+   "got": 7.37433316850935e-14,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "F2 the flat field (2/sqrt t, 2) is the other critical point with y != 0",
+   "ok": true,
+   "got": 0.0,
+   "reference": null,
+   "tolerance": 1e-12,
+   "note": ""
+  },
+  {
+   "name": "F3 x_m > 0 at every t tried",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "F4 field-strength share -2B on the meron at t = 2, 3, 4, 6, 8 (Rem. 3.6): largest |difference|",
+   "ok": true,
+   "got": 4.9925198359779266e-05,
+   "reference": null,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "F5 on the meron B = -(x_m - 2/sqrt t)^2, so the share 2 (x_m - 2/sqrt t)^2 is positive at every t",
+   "ok": true,
+   "got": 6.494804694057166e-15,
+   "reference": null,
+   "tolerance": 1e-13,
+   "note": ""
+  },
+  {
+   "name": "F6 on the meron the twist is the lowest gauge-orthogonal eigenvalue of its sector at none of 117 pairs (t, j <= 12)",
+   "ok": true,
+   "got": 0,
+   "reference": 0,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G1 edge polynomial P: terms and degrees in (x, y, s)",
+   "ok": true,
+   "got": [
+    473,
+    12,
+    14,
+    28
+   ],
+   "reference": [
+    473,
+    12,
+    14,
+    28
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G2 factors P1 and P2: terms and degrees",
+   "ok": true,
+   "got": [
+    [
+     61,
+     5,
+     6,
+     12
+    ],
+    [
+     113,
+     7,
+     8,
+     16
+    ]
+   ],
+   "reference": [
+    [
+     61,
+     5,
+     6,
+     12
+    ],
+    [
+     113,
+     7,
+     8,
+     16
+    ]
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G3 P = -16384 P1 P2 exactly (Prop. 4.1)",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G4 P1 and P2 are even in y",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G5 P2 on the Berger path equals -32 (s-1)(s+1) Q16(s) exactly (Prop. 4.2)",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G6 det(s^2 (B_{4,0} - lambda_4)) of the block built here equals P at three rational points, 50 digits",
+   "ok": true,
+   "got": 9.889229427341124e-50,
+   "reference": null,
+   "tolerance": 1e-40,
+   "note": ""
+  },
+  {
+   "name": "G7 D_+ and D_0: degrees in (x, y, s, l)",
+   "ok": true,
+   "got": [
+    [
+     4,
+     4,
+     9,
+     3
+    ],
+    [
+     8,
+     10,
+     19,
+     6
+    ]
+   ],
+   "reference": [
+    [
+     4,
+     4,
+     9,
+     3
+    ],
+    [
+     8,
+     10,
+     19,
+     6
+    ]
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G8 leading coefficients in l: c_+ and c_0 as printed, both zero at t = 2",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G9 s^6 det(B_{j,l+1} - lambda_j) of the blocks built here equals D_+ at l = j/2, j = 1, 2, 3, 7, 50 digits",
+   "ok": true,
+   "got": 5.746444126698221e-50,
+   "reference": null,
+   "tolerance": 1e-40,
+   "note": ""
+  },
+  {
+   "name": "G10 on the Berger path D_+ has the factor (l+1) s^2 - (2l+3) for symbolic l: the exact level of B11, crossing at t = 2(j+3)/(j+2)",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G11 the printed factor of B_{1,3/2} vanishes on the Berger path at t = 8/3",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G12 Test A, 48 points: every stored upper edge is a sign change of phi_A built here",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G13 Test A: stored competitors (up to the mirror)",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G14 Test A: every stored gauge-orthogonal edge is a sign change of phi_S",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G15 Test A: every stored lower end is a sign change set by the sector-0 block of charge +-1",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G16 Test A: lower end = r_1 (paper: to 8.2e-12)",
+   "ok": true,
+   "got": 8.206768598029157e-12,
+   "reference": null,
+   "tolerance": 1e-10,
+   "note": ""
+  },
+  {
+   "name": "G17 Test A, arm A3: smallest margin of the sectors 13..79 at the stored x, against the receipt (paper: +0.52 over the 48 points)",
+   "ok": true,
+   "got": 0.5191488861790283,
+   "reference": 0.5191488861790141,
+   "tolerance": 1e-07,
+   "note": ""
+  },
+  {
+   "name": "G18 Test A tallies: 48 points, 20 positive upper edges, 4 A1 failures",
+   "ok": true,
+   "got": [
+    48,
+    20,
+    4
+   ],
+   "reference": [
+    48,
+    20,
+    4
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G19 Test B, 193 scored points: every stored upper edge is a sign change of phi_A built here",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G20 Test B: every stored lower end is a sign change",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G21 Test B tallies from the receipt: 193 scored; B-S fails at 129, at 70 of 76 with x* <= 0, at 5 of 61 neutral and 124 of 132 charged",
+   "ok": true,
+   "got": [
+    193,
+    129,
+    70,
+    76,
+    5,
+    61,
+    124,
+    132
+   ],
+   "reference": [
+    193,
+    129,
+    70,
+    76,
+    5,
+    61,
+    124,
+    132
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G22 Test B: the block that vanishes at the stored edge is the stored competitor at every draw but 159",
+   "ok": true,
+   "got": [
+    159
+   ],
+   "reference": [
+    159
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G23 Test B: the block that vanishes at the stored lower end is the stored one at every draw but 159",
+   "ok": true,
+   "got": [
+    159
+   ],
+   "reference": [
+    159
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G24 competitor map, 132 of 132 points: stored edge is a sign change with the stored competitor",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G25 competitor map: B_{4,0} sets the edge at 77 points; 58 edges are positive",
+   "ok": true,
+   "got": [
+    77,
+    58
+   ],
+   "reference": [
+    77,
+    58
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G26 region receipt, 100 of 300 pairs: two sign changes, both reproduced",
+   "ok": true,
+   "got": null,
+   "reference": null,
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G27 region receipt: the lower end equals r_1",
+   "ok": true,
+   "got": 2.3447910280083306e-13,
+   "reference": null,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "name": "G28 Table 5: delta recomputed from the competitor map for the 11 boxes other than [-3, -0.02] x [1, 3] x [7, 10]",
+   "ok": true,
+   "got": 4.207413570817345e-05,
+   "reference": null,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "G29 for that box the competitor map (y step 0.25) gives delta = 0.0189, from the edge -0.001084 at (t, y) = (7, 1.75); the printed 0.0196 is from the y step 0.5 grid",
+   "ok": true,
+   "got": 0.018915732195715507,
+   "reference": 0.0189,
+   "tolerance": 6e-05,
+   "note": ""
+  },
+  {
+   "name": "G30 the 13 slab receipts report all_proved",
+   "ok": true,
+   "got": [
+    13,
+    true
+   ],
+   "reference": [
+    13,
+    true
+   ],
+   "tolerance": null,
+   "note": ""
+  },
+  {
+   "name": "G31 rerun of ricci_su2_weitzenbock_family_symbolic.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "8 s"
+  },
+  {
+   "name": "G31 rerun of ricci_su2_lower_edge_closed_form.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "4 s"
+  },
+  {
+   "name": "G31 rerun of ricci_su2_direct_rayleigh.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "4 s"
+  },
+  {
+   "name": "G31 rerun of ricci_su2_gershgorin_lemma_symbolic.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "11 s"
+  },
+  {
+   "name": "G31 rerun of ricci_su2_rows_transcription_check.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "8 s"
+  },
+  {
+   "name": "G31 rerun of ricci_su2_family_large_j.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "6 s"
+  },
+  {
+   "name": "G31 rerun of ricci_su2_family_cert_rounding_bound.py: exit 0 and the receipt equals the committed one (its random demonstration sample left out)",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "14 s"
+  },
+  {
+   "name": "G31 rerun of edge_wp3_slice_iff.py: exit 0 and the receipt equals the committed one",
+   "ok": true,
+   "got": 0,
+   "reference": null,
+   "tolerance": null,
+   "note": "17 s"
+  }
+ ],
+ "values": {
+  "edges (H + GG^*, gauge-orthogonal, competitor)": {
+   "t=2, y=0.5": [
+    -0.6132398206300426,
+    -0.6052918121432258,
+    [
+     3,
+     0.5
+    ]
+   ],
+   "t=2, y=1.5": [
+    -0.6827925723386963,
+    -0.6575669960862363,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=2, y=sqrt": [
+    -0.6778140317030587,
+    -0.655099995927677,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=3, y=0.5": [
+    -0.3354878240461823,
+    -0.3180610190337606,
+    [
+     2,
+     1.0
+    ]
+   ],
+   "t=3, y=1.5": [
+    -0.37158172515020726,
+    -0.3515803052502582,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=3, y=sqrt": [
+    -0.3821684822434667,
+    -0.355187208681276,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=4, y=0.5": [
+    -0.20297157270899713,
+    -0.19170224414369286,
+    [
+     2,
+     1.0
+    ]
+   ],
+   "t=4, y=1.5": [
+    -0.20804765796761085,
+    -0.19165198299453198,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=4, y=sqrt": [
+    -0.2211633933986971,
+    -0.18915034442862946,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=6, y=0.5": [
+    -0.08284207413570888,
+    -0.07803187844481767,
+    [
+     2,
+     1.0
+    ]
+   ],
+   "t=6, y=1.5": [
+    -0.04487437061532012,
+    -0.03324860829444866,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=6, y=sqrt": [
+    -0.035385770696365386,
+    0.008031056173172405,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=8, y=0.5": [
+    -0.03379868805113936,
+    -0.031530031642101025,
+    [
+     2,
+     1.0
+    ]
+   ],
+   "t=8, y=1.5": [
+    0.03148186822778654,
+    0.040168933613520974,
+    [
+     4,
+     0.0
+    ]
+   ],
+   "t=8, y=sqrt": [
+    0.0825129815473151,
+    0.13826908820939643,
+    [
+     4,
+     0.0
+    ]
+   ]
+  },
+  "t_A = (root of Q16)^2 to 30 digits": "2.73112227823811362312515091287",
+  "smallest r_1 - r_lo at the five points": 1.7191160532392988,
+  "family edges": {
+   "12": 0.20748203061302134,
+   "24": 0.14582518418312412,
+   "48": 0.09048255201699888,
+   "96": 0.05128019693865882,
+   "200": 0.026428163077308685,
+   "400": 0.013676717132095418,
+   "1000": 0.005587771184970241,
+   "2000": 0.0028139362774364323
+  },
+  "draw 159 (t = 1.0022, y = 3.2354, near the round sphere)": {
+   "stored competitor": [
+    5,
+    0.5
+   ],
+   "stored slope ratio": 0.26636745601300427,
+   "slope ratio of the block that vanishes at the edge": 0.7061119196222804,
+   "stored lower-end block": [
+    0,
+    0.0
+   ],
+   "B-S failures with that ratio": 130
+  }
+ }
+}

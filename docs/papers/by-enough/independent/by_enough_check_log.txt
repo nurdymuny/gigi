@@ -1,0 +1,162 @@
+by_enough_check.py 1.0 (2026-12-03)  --  'By Enough, But Not Too Much', version 1.1
+python 3.10.12, numpy 2.2.6, scipy 1.15.3, mpmath 1.3.0
+options: {'quick': False, 'repo': '/sessions/mcp-8614c7edeee1c14119699fa7/.claude-science/hosted/state/cc/ded13cf59ae1f537/compute/workdirs/wd_khbjaphkketwss6kkf2w93xa3c/.cache/be_code', 'no_rerun': False, 'only': None, 'out': 'by_enough_check_receipt.json'}
+
+== Part A. Setting, rows and the twist (Sections 2 and 3)   [t = 0 s]
+[PASS] A1 twist: H b = lambda b with lambda = (x + (j+2)/sqrt t)^2 + 2 sqrt t x - y^2 (Prop. 3.2), 40 random points: got 3.46397113531e-16, gate 1.0e-12
+[PASS] A2 twist is gauge-orthogonal: G^* b = 0 (Prop. 3.1): got 3.9491807615e-18, gate 1.0e-12
+[PASS] A3 the charge q = m + c_f + c_l is conserved by H + GG^* (Lemma 2.3): got 0, gate 1.0e-11
+[PASS] A4 the charge blocks carry the whole spectrum of H + GG^*: got 3.93167246007e-15, gate 1.0e-10
+[PASS] A5 every block has at most 9 states
+[PASS] A6 the blocks of charge +-(l+2) are 1 x 1 with entry lambda
+[PASS] A7 Omega_0 is diagonal in the charge basis: got 3.78410091049e-17, gate 1.0e-13
+[PASS] A8 its entries are i w_a with w_a = c_f (t-2)/sqrt t - c_l x (Lemma 2.3): got 8.881784197e-16, gate 1.0e-13
+[PASS] A9 H + GG^* - sum X_i^* X_i is one constant 9 x 9 matrix R_0 in every sector (Lemma 2.2): got 5.3290705182e-15, gate 1.0e-11
+[PASS] A10 the trace of R_0 over the Lie index is Ric = diag(2t, 4-2t, 4-2t): got 3.5527136788e-15, gate 1.0e-12
+[PASS] A11 X_0 b = i kappa b with kappa = (t-2)/sqrt t - x - j/sqrt t (Prop. 3.4): got 2.77555756156e-17, gate 1.0e-12
+[PASS] A12 R_0 b = (Ric_perp - 2B) b with Ric_perp = 4 - 2t and B = y^2 - 2 sqrt t x: got 1.7763568394e-15, gate 1.0e-11
+[PASS] A13 lambda = kappa^2 + (2j + t + y^2) + (Ric_perp - 2B): got -1.18484805629, reference -1.18484805629, |diff| 2.00e-15, gate 1.0e-12
+
+== Part B. The edge in the sectors j <= 12 (Section 4)   [t = 0 s]
+[PASS] B1 Table 1, edge of H + GG^* in j <= 12 at 15 points: largest |difference|: got 4.82243466715e-07, gate 6.0e-07
+[PASS] B2 Table 1, gauge-orthogonal edge at the same points: largest |difference|: got 3.91705551342e-07, gate 6.0e-07
+[PASS] B3 competitors: (3, 1/2) at (2, 0.5), (2, 1) at y = 0.5 for t >= 3, (4, 0) elsewhere
+[PASS] B4 phi_A > 0 at sampled x in [-3, edge) and < 0 just beyond
+[PASS] B5 the gauge-orthogonal edge lies above the edge of H + GG^* at every point: got 0.00226865640904
+       edges (H + GG^*, gauge-orthogonal, competitor): 15 rows in the receipt
+[PASS] B6 Q16 changes sign between s = 1.65261 and 1.65262
+       t_A = (root of Q16)^2 to 30 digits: 2.73112227823811362312515091287
+[PASS] B7 Berger crossing of the edge of H + GG^* in j <= 12 (double) against the root of Q16: got 2.73112227824, reference 2.73112227824, |diff| 8.88e-16, gate 1.0e-11
+[PASS] B8 the printed t_A = 2.7311222782381144 against the root of Q16: got 2.73112227824, reference 2.73112227824, |diff| 8.88e-16, gate 2.0e-15
+[PASS] B9 Berger crossing of the gauge-orthogonal edge, t* = 2.69802694052: got 2.69802694052, reference 2.69802694052, |diff| 5.77e-15, gate 1.0e-10
+[PASS] B10 at s = root of Q16 the block (4, 0) built here has det(B - lambda_4) = 0 at 50 digits (Prop. 4.2): |det| relative to |det| at s + 1e-10: got 5.99037730931e-42, gate 1.0e-30
+[PASS] B11 on the Berger path the block q = l+1 has the exact eigenvalue (j+2)^2/t - 2t (not stated in the paper), j = 1..8: got 6.49269667566e-15, gate 1.0e-12
+[PASS] B12 for j = 1 that level is 6 - 16/t above the twist: the block (1, 3/2) meets the twist at t = 8/3: got 1.33226762955e-15, gate 1.0e-12
+
+== Part C. Bounds on the region (Section 5)   [t = 18 s]
+[PASS] C1 Thm 5.1 item 1: Rayleigh quotient of e_- (m = l, type (1,-1)) minus lambda, 60 random points: got 7.6951607998e-15, gate 1.0e-12
+[PASS] C2 Thm 5.1 item 2: Rayleigh quotient of e_0 (m = l, type (1,0)) minus lambda: got 5.64076643331e-15, gate 1.0e-12
+[PASS] C3 |G^* e_-|^2 = y^2: got 6.3246278699e-16, gate 1.0e-12
+[PASS] C4 worked value at (x, y, t, j) = (0.37, 1.3, 2.7, 6): got -2.87748268961, reference -2.87748268961, |diff| 3.14e-12, gate 1.0e-10
+[PASS] C5 worked example (0.1, sqrt 10, 10): K and constant of type (1,-1): got [-0.252982212813, 38.4821067231], expected [-0.252982212813, 38.4821067231]
+[PASS] C6 threshold l > 152.113883008: got 152.113883008, reference 152.113883008, |diff| 4.19e-10, gate 1.0e-09
+[PASS] C7 K and constant of type (1,0): got [-0.126491106407, 29.2310533616], expected [-0.126491106407, 29.2310533616]
+[PASS] C8 threshold l > 231.091767571: got 231.091767571, reference 231.091767571, |diff| 1.24e-10, gate 1.0e-09
+[PASS] C9 margin of the sector j = 120 at (0.1, sqrt 10, 10): got -0.58345766637, reference -0.58346, |diff| 2.33e-06, gate 6.0e-06   -- minimising charge -61
+[PASS] C10 the minimising charge at j = 120 is +-61: got 61, reference 61, |diff| 0.00e+00, gate 1.0e-09
+[PASS] C9 margin of the sector j = 200 at (0.1, sqrt 10, 10): got -8.94980507189, reference -8.9498, |diff| 5.07e-06, gate 6.0e-05   -- minimising charge +100
+[PASS] C9 margin of the sector j = 400 at (0.1, sqrt 10, 10): got -34.1003236269, reference -34.1, |diff| 3.24e-04, gate 6.0e-04   -- minimising charge -200
+[PASS] C11 the same margin in the gauge-orthogonal spectrum at j = 120: got -0.581061875675, reference -0.581, |diff| 6.19e-05, gate 6.0e-04
+[PASS] C12 margin at (t, y) = (10, sqrt 10), x = 0, j = 2000: got 7.75163881347, reference 7.7516, |diff| 3.88e-05, gate 6.0e-05
+[PASS] C12 margin at (t, y) = (10, sqrt 10), x = 0.01, j = 2000: got -7.66596966446, reference -7.67, |diff| 4.03e-03, gate 6.0e-03
+[PASS] C12 margin at (t, y) = (10, sqrt 10), x = 0.01, j = 4000: got -32.9478368417, reference -32.9, |diff| 4.78e-02, gate 6.0e-02
+[PASS] C12 margin at (t, y) = (10, sqrt 10), x = 0, j = 20000: got 7.77515590191, reference 7.7752, |diff| 4.41e-05, gate 6.0e-05
+[PASS] C13 r_lo(t = 3, y = 0.5): got -7.33084855461, reference -7.3308, |diff| 4.86e-05, gate 6.0e-05
+[PASS] C13 r_lo(t = 3, y = 3): got -9.66908132907, reference -9.6691, |diff| 1.87e-05, gate 6.0e-05
+[PASS] C13 r_lo(t = 10, y = 0.5): got -11.1940574857, reference -11.1941, |diff| 4.25e-05, gate 6.0e-05
+[PASS] C13 r_lo(t = 10, y = 3): got -12.7947331922, reference -12.7947, |diff| 3.32e-05, gate 6.0e-05
+[PASS] C14 v = theta^0 (x) tau_0: G^* v = 0, Rayleigh quotient 4t + 2y^2, equal to lambda_0 at x = r_lo (Prop. 5.3): got 2.13162820728e-14, gate 1.0e-11
+[PASS] C15 just below r_lo the twist is not the floor of sector 0, in either spectrum
+[PASS] C16 s^3 det(B_{0,-1} - lambda_0) equals the printed cubic P_lo (Prop. 5.4), 30 random points: got 5.91103967207e-15, gate 1.0e-10
+[PASS] C17 the block of charge +1 has the same determinant: got 0, gate 1.0e-10
+[PASS] C18 r_1(y = 3, t = 3): got -4.13403344391, reference -4.134033, |diff| 4.44e-07, gate 6.0e-07
+[PASS] C18 r_1(y = 0.5, t = 3): got -5.61173250137, reference -5.611733, |diff| 4.99e-07, gate 6.0e-07
+[PASS] C18 r_1(y = 3, t = 10): got -6.33416506137, reference -6.334165, |diff| 6.14e-08, gate 6.0e-07
+[PASS] C18 r_1(y = 0.5, t = 10): got -7.51404683266, reference -7.514047, |diff| 1.67e-07, gate 6.0e-07
+[PASS] C18 r_1(y = 1.5, t = 6): got -5.75923771625, reference -5.759238, |diff| 2.84e-07, gate 6.0e-07
+[PASS] C19 at those points r_1 is the lower end of the region in j <= 12, set by the sector-0 block of charge +-1
+       smallest r_1 - r_lo at the five points: 1.71911605324
+
+== Part D. Two slices, the slabs, the failure near t = 2, the near-top families (Section 5)   [t = 21 s]
+[PASS] D1 slice t = 3, y = sqrt 3: the block (4, 0) meets the twist at the stated x*: got 4.4408920985e-15, gate 1.0e-11
+[PASS] D2 y = sqrt 3: m(x* + 1e-3) = -0.0110: got -0.01096993814, reference -0.011, |diff| 3.01e-05, gate 6.0e-05
+[PASS] D3 y = sqrt 3: det(B_{4,0} - lambda_4) changes sign once on [-3, r_next), across x*: got 1
+[PASS] D4 y = sqrt 3: the stated r_next is a zero of that determinant: got 7.1054273576e-15, gate 1.0e-10
+[PASS] D5 y = sqrt 3: smallest gap of every other block of j <= 12 on [-3, x* + 0.02]: got 0.0508114083399, reference 0.051, |diff| 1.89e-04, gate 1.5e-03   -- at (j, q, x) = (1, -1.5, -0.3622)
+[PASS] D6 y = sqrt 3: the sectors 13..40 keep a gap of at least 5.50 there: got 5.50093695518
+[PASS] D1 slice t = 3, y = 3/2: the block (4, 0) meets the twist at the stated x*: got 8.881784197e-15, gate 1.0e-11
+[PASS] D2 y = 3/2: m(x* + 1e-3) = -0.0110: got -0.0110264229937, reference -0.011, |diff| 2.64e-05, gate 6.0e-05
+[PASS] D3 y = 3/2: det(B_{4,0} - lambda_4) changes sign once on [-3, r_next), across x*: got 1
+[PASS] D4 y = 3/2: the stated r_next is a zero of that determinant: got 3.5527136788e-15, gate 1.0e-10
+[PASS] D5 y = 3/2: smallest gap of every other block of j <= 12 on [-3, x* + 0.02]: got 0.120572197666, reference 0.121, |diff| 4.28e-04, gate 1.5e-03   -- at (j, q, x) = (1, +1.5, -0.3516)
+[PASS] D6 y = 3/2: the sectors 13..40 keep a gap of at least 5.50 there: got 5.70194640262
+[PASS] D7 slabs of Table 5 (Thm 5.7), sampled: every block of the sectors j >= 2 L_0 lies above the twist, 1040 sector spectra: got 1.36917752818   -- smallest gap at (x, y, t, j) = (-0.020, 1.000, 7.000, 40)
+[PASS] D8 t = 2, y = 0.25: margin of the sector j = 200 at the edge of j <= 12 (paper: -0.423): got -0.422841242827, reference -0.423, |diff| 1.59e-04, gate 6.0e-04   -- edge of j <= 12 at -0.6441456347
+[PASS] D9 t = 2, y = 0.5: the same margin (paper: -0.0299): got -0.0298517467709, reference -0.0299, |diff| 4.83e-05, gate 6.0e-05
+[PASS] D10 (t, y) = (2.01, 0.25): edge of j <= 12: got -0.624098210656, reference -0.6241, |diff| 1.79e-06, gate 6.0e-06
+[PASS] D11 there, at x = edge - 5e-4, phi_A over j <= 12 is still +0.0052: got 0.00522768413096, reference 0.0052, |diff| 2.77e-05, gate 6.0e-05
+[PASS] D12 but the block q = 8 of the sector j = 16 lies 0.00492 below the twist: got -0.00491778346932, reference -0.00492, |diff| 2.22e-06, gate 6.0e-06
+[PASS] D13 two eigenvalues of that sector lie below the twist: got 2, expected 2
+[PASS] D14 gauge-orthogonal spectrum of j = 16 there: 0.00353 below: got -0.00352924504301, reference -0.00353, |diff| 7.55e-07, gate 6.0e-06
+[PASS] D15 (t, y) = (2.001, 0.25): edge of j <= 12: got -0.642131545605, reference -0.64213, |diff| 1.55e-06, gate 6.0e-06
+[PASS] D16 sector j = 58 at x = -0.64263: got -0.238735487257, reference -0.2387, |diff| 3.55e-05, gate 6.0e-05
+[PASS] D17 sector j = 58 at x = -0.64513: got -0.210931133295, reference -0.2109, |diff| 3.11e-05, gate 6.0e-05
+[PASS] D18 Table 8: edge of the family q = l+1 at (t, y) = (12, 2), j = 12..2000: got 2.81630773087e-05, gate 6.0e-05
+       family edges: {'12': 0.20748203061302134, '24': 0.14582518418312412, '48': 0.09048255201699888, '96': 0.05128019693865882, '200': 0.026428163077308685, '400': 0.013676717132095418, '1000': 0.005587771184970241, '2000': 0.0028139362774364323}
+[PASS] D19 family q = l at t = 2, j = 2000, y = 0.25: got -0.684673259314, reference -0.68467, |diff| 3.26e-06, gate 6.0e-06
+[PASS] D19 family q = l at t = 2, j = 2000, y = 0.5: got -0.6184291641, reference -0.61843, |diff| 8.36e-07, gate 6.0e-06
+[PASS] D20 Table 7: at (t, y) = (12, 2.75) the edge of the sectors j <= J lies within 1e-4 of the printed value, J = 12..192
+
+== Part E. The domain D = [-3, -1.5] x [0.5, 3] x [3, 10] (Section 6)   [t = 77 s]
+[PASS] E1 smallest phi_A (j <= 12) on a 3 x 11 x 15 grid of D (paper: 2.35): got 2.35006116159, reference 2.35, |diff| 6.12e-05, gate 6.0e-03
+[PASS] E2 it is attained at the corner (x, y, t) = (-1.5, 3, 3): got [-1.5, 3, 3], expected [-1.5, 3, 3]
+[PASS] E3 smallest phi_S on a 3 x 3 x 3 grid of D (paper: 2.69): got 2.68857663379, reference 2.69, |diff| 1.42e-03, gate 6.0e-03
+[PASS] E4 Thm 6.1, sampled: every block of the sectors 13..2500 lies above the twist in D, 608 sector spectra: got 14.1939353645   -- smallest gap at (x, y, t, j) = (-1.500, 3.000, 3.000, 13)
+
+== Part F. The squashed meron in closed form (the paper computes its coordinates numerically)   [t = 150 s]
+[PASS] F1 x_m = (3 sqrt t + 4/sqrt t - sqrt(9t + 16))/2, y_m^2 = 2 - sqrt t x_m is a critical point of the energy: all nine components of the gradient, t = 0.5..12: got 7.37433316851e-14, gate 1.0e-12
+[PASS] F2 the flat field (2/sqrt t, 2) is the other critical point with y != 0: got 0, gate 1.0e-12
+[PASS] F3 x_m > 0 at every t tried
+[PASS] F4 field-strength share -2B on the meron at t = 2, 3, 4, 6, 8 (Rem. 3.6): largest |difference|: got 4.99251983598e-05, gate 6.0e-05
+[PASS] F5 on the meron B = -(x_m - 2/sqrt t)^2, so the share 2 (x_m - 2/sqrt t)^2 is positive at every t: got 6.49480469406e-15, gate 1.0e-13
+[PASS] F6 on the meron the twist is the lowest gauge-orthogonal eigenvalue of its sector at none of 117 pairs (t, j <= 12): got 0, expected 0
+
+== Part G. The paper's receipts, polynomials and proof scripts (--repo)   [t = 152 s]
+[PASS] G1 edge polynomial P: terms and degrees in (x, y, s): got [473, 12, 14, 28], expected [473, 12, 14, 28]
+[PASS] G2 factors P1 and P2: terms and degrees: got [[61, 5, 6, 12], [113, 7, 8, 16]], expected [[61, 5, 6, 12], [113, 7, 8, 16]]
+[PASS] G3 P = -16384 P1 P2 exactly (Prop. 4.1)
+[PASS] G4 P1 and P2 are even in y
+[PASS] G5 P2 on the Berger path equals -32 (s-1)(s+1) Q16(s) exactly (Prop. 4.2)
+[PASS] G6 det(s^2 (B_{4,0} - lambda_4)) of the block built here equals P at three rational points, 50 digits: got 9.88922942734e-50, gate 1.0e-40
+[PASS] G7 D_+ and D_0: degrees in (x, y, s, l): got [[4, 4, 9, 3], [8, 10, 19, 6]], expected [[4, 4, 9, 3], [8, 10, 19, 6]]
+[PASS] G8 leading coefficients in l: c_+ and c_0 as printed, both zero at t = 2
+[PASS] G9 s^6 det(B_{j,l+1} - lambda_j) of the blocks built here equals D_+ at l = j/2, j = 1, 2, 3, 7, 50 digits: got 5.7464441267e-50, gate 1.0e-40
+[PASS] G10 on the Berger path D_+ has the factor (l+1) s^2 - (2l+3) for symbolic l: the exact level of B11, crossing at t = 2(j+3)/(j+2)
+[PASS] G11 the printed factor of B_{1,3/2} vanishes on the Berger path at t = 8/3
+[PASS] G12 Test A, 48 points: every stored upper edge is a sign change of phi_A built here
+[PASS] G13 Test A: stored competitors (up to the mirror)
+[PASS] G14 Test A: every stored gauge-orthogonal edge is a sign change of phi_S
+[PASS] G15 Test A: every stored lower end is a sign change set by the sector-0 block of charge +-1
+[PASS] G16 Test A: lower end = r_1 (paper: to 8.2e-12): got 8.20676859803e-12, gate 1.0e-10
+[PASS] G17 Test A, arm A3: smallest margin of the sectors 13..79 at the stored x, against the receipt (paper: +0.52 over the 48 points): got 0.519148886179, reference 0.519148886179, |diff| 1.42e-14, gate 1.0e-07
+[PASS] G18 Test A tallies: 48 points, 20 positive upper edges, 4 A1 failures: got [48, 20, 4], expected [48, 20, 4]
+[PASS] G19 Test B, 193 scored points: every stored upper edge is a sign change of phi_A built here
+[PASS] G20 Test B: every stored lower end is a sign change
+[PASS] G21 Test B tallies from the receipt: 193 scored; B-S fails at 129, at 70 of 76 with x* <= 0, at 5 of 61 neutral and 124 of 132 charged: got [193, 129, 70, 76, 5, 61, 124, 132], expected [193, 129, 70, 76, 5, 61, 124, 132]
+[PASS] G22 Test B: the block that vanishes at the stored edge is the stored competitor at every draw but 159: got [159], expected [159]
+[PASS] G23 Test B: the block that vanishes at the stored lower end is the stored one at every draw but 159: got [159], expected [159]
+       draw 159 (t = 1.0022, y = 3.2354, near the round sphere): {'stored competitor': [5, 0.5], 'stored slope ratio': 0.26636745601300427, 'slope ratio of the block that vanishes at the edge': 0.7061119196222804, 'stored lower-end block': [0, 0.0], 'B-S failures with that ratio': 130}
+[PASS] G24 competitor map, 132 of 132 points: stored edge is a sign change with the stored competitor
+[PASS] G25 competitor map: B_{4,0} sets the edge at 77 points; 58 edges are positive: got [77, 58], expected [77, 58]
+[PASS] G26 region receipt, 100 of 300 pairs: two sign changes, both reproduced
+[PASS] G27 region receipt: the lower end equals r_1: got 2.34479102801e-13, gate 1.0e-09
+[PASS] G28 Table 5: delta recomputed from the competitor map for the 11 boxes other than [-3, -0.02] x [1, 3] x [7, 10]: got 4.20741357082e-05, gate 6.0e-05
+[PASS] G29 for that box the competitor map (y step 0.25) gives delta = 0.0189, from the edge -0.001084 at (t, y) = (7, 1.75); the printed 0.0196 is from the y step 0.5 grid: got 0.0189157321957, reference 0.0189, |diff| 1.57e-05, gate 6.0e-05
+[PASS] G30 the 13 slab receipts report all_proved: got [13, True], expected [13, True]
+[PASS] G31 rerun of ricci_su2_weitzenbock_family_symbolic.py: exit 0 and the receipt equals the committed one: got 0   -- 8 s
+[PASS] G31 rerun of ricci_su2_lower_edge_closed_form.py: exit 0 and the receipt equals the committed one: got 0   -- 4 s
+[PASS] G31 rerun of ricci_su2_direct_rayleigh.py: exit 0 and the receipt equals the committed one: got 0   -- 4 s
+[PASS] G31 rerun of ricci_su2_gershgorin_lemma_symbolic.py: exit 0 and the receipt equals the committed one: got 0   -- 11 s
+[PASS] G31 rerun of ricci_su2_rows_transcription_check.py: exit 0 and the receipt equals the committed one: got 0   -- 8 s
+[PASS] G31 rerun of ricci_su2_family_large_j.py: exit 0 and the receipt equals the committed one: got 0   -- 6 s
+[PASS] G31 rerun of ricci_su2_family_cert_rounding_bound.py: exit 0 and the receipt equals the committed one (its random demonstration sample left out): got 0   -- 14 s
+[PASS] G31 rerun of edge_wp3_slice_iff.py: exit 0 and the receipt equals the committed one: got 0   -- 17 s
+
+== Summary   [t = 486 s]
+131 gates: 131 passed, 0 failed
+   not covered: Tests C, D and F (SU(3), SU(4), Sp(2)) and Test E: the builder here is SU(2) only
+   not covered: the Lean theorems (their files are not in the archive); the two Edge identities are checked with sympy in Part G
+   not covered: the interval certificates themselves (the 13 slab boxes, the domain certificate): sampled in double precision in Parts D and E, not rerun
+   not covered: Proposition 2.1 (generality up to a constant gauge), the slope and first-difference tables of Section 4.2, Tests 4-6
+   not covered: the proofs in the text: a gate says that a stated number or identity is reproduced, not that an argument is complete
+receipt written to by_enough_check_receipt.json

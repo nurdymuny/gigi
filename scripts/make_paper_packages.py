@@ -163,7 +163,11 @@ def assemble_tex(d, tex):
 
 
 def package(key, OUT, commit):
-    cfg = PAPERS[key]; d = cfg["dir"]; out = OUT / key; out.mkdir(parents=True, exist_ok=True)
+    cfg = PAPERS[key]; d = cfg["dir"]
+    if key == "floor" and (REPO / d / "zenodo" / "build_package.py").is_file():
+        raise SystemExit("For Floor Theorem v4 use docs/papers/berger-spectrum/zenodo/UPLOAD.md. "
+                         "This older Floor packager is for the floor-theorem-v3.3 tag.")
+    out = OUT / key; out.mkdir(parents=True, exist_ok=True)
     up = out / "zenodo-upload"
     if up.exists():
         shutil.rmtree(up)

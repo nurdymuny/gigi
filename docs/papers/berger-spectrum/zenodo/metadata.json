@@ -1,74 +1,94 @@
 {
-  "metadata": {
-    "upload_type": "publication",
-    "publication_type": "preprint",
-    "title": "The Floor Theorem for the Yang–Mills Hessian at the Berger Field: A Floor Law Across the Berger Spheres",
-    "creators": [
-      {
-        "name": "Davis, Bee Rosa",
-        "affiliation": "Davis Geometric",
-        "orcid": "0009-0009-8034-4308"
-      }
-    ],
-    "description": "@description.html",
-    "access_right": "open",
-    "license": "cc-by-4.0",
-    "version": "3",
-    "language": "eng",
-    "keywords": [
-      "Berger family",
-      "interval arithmetic in a parameter",
-      "Yang–Mills Hessian",
-      "Berger sphere",
-      "Poincaré homology sphere",
-      "spectral gap",
-      "Peter–Weyl decomposition",
-      "Weitzenböck identity",
-      "computer-assisted proof",
-      "interval arithmetic",
-      "binary icosahedral group",
-      "lattice gauge theory",
-      "general circle-symmetric fields",
-      "domain certificate"
-    ],
-    "subjects": [],
-    "notes": "MSC 2020: 58J50, 81T13, 58E15, 53C30, 65G30. This work received no funding. The author declares no competing interests.",
-    "related_identifiers": [
-      {
-        "identifier": "10.5281/zenodo.24412603",
-        "relation": "isNewVersionOf",
-        "resource_type": "publication-preprint",
-        "scheme": "doi"
-      },
-      {
-        "identifier": "10.5281/zenodo.24328085",
-        "relation": "references",
-        "resource_type": "publication-preprint",
-        "scheme": "doi"
-      },
-      {
-        "identifier": "10.5281/zenodo.24375338",
-        "relation": "references",
-        "resource_type": "publication-preprint",
-        "scheme": "doi"
-      },
-      {
-        "identifier": "https://github.com/nurdymuny/gigi/tree/floor-theorem-v3.3",
-        "relation": "isSupplementedBy",
-        "resource_type": "software",
-        "scheme": "url"
-      }
-    ],
-    "custom": {
-      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/floor-theorem-v3.3",
-      "code:programmingLanguage": [
-        {
-          "id": "python",
-          "title": {
-            "en": "Python"
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "title": "The Floor Theorem for the Yang–Mills Hessian at the Berger Field: A Floor Law Across the Berger Spheres",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Bee Rosa",
+        "family_name": "Davis",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-8034-4308"
           }
+        ]
+      },
+      "affiliations": [
+        {
+          "name": "Davis Geometric"
         }
       ]
     }
-  }
+  ],
+  "version": "4",
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "subjects": [
+    {
+      "subject": "classical Yang–Mills Hessian"
+    },
+    {
+      "subject": "Berger spheres"
+    },
+    {
+      "subject": "Poincaré homology sphere"
+    },
+    {
+      "subject": "gauge fixing"
+    },
+    {
+      "subject": "spectral gaps"
+    },
+    {
+      "subject": "Peter–Weyl decomposition"
+    },
+    {
+      "subject": "Weitzenböck identity"
+    },
+    {
+      "subject": "interval arithmetic"
+    },
+    {
+      "subject": "charge blocks"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24472820",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.24785729",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.24328085",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    }
+  ],
+  "description": "<h3>An exact floor is not the whole spectrum</h3>\n<p>The first result of this paper was an exact answer to a question about a stretched three-sphere: which way of disturbing its gauge field gives the lowest second variation of the Yang&ndash;Mills energy in a given sector? I call that lowest eigenvalue the <em>floor</em>. The mode that attains it on the certified stretch interval is a twist I call Helike. Version 4 adds a second exact level. It also answers a more particular question: in sector <em>j</em> = 1, how far above Helike is the next distinct level of the unit-penalty operator?</p>\n\n<h3>The field and the two readings</h3>\n<p>Start with the round three-sphere. Stretch one direction so that the metric becomes (<em>t</em>, 1, 1), and read its Levi-Civita connection as an SU(2) gauge field. The geometry determines the connection; at the stretches in the theorem it is not a stationary Yang&ndash;Mills field. The Hessian <em>H</em> measures the local bend of the energy. A negative eigenvalue here is a direction of negative second variation, not a verdict about the stability of an equilibrium.</p>\n<p>Some infinitesimal disturbances only change the description of the same field. The gauge map <em>G</em> generates those directions. One reading throws them out before comparing the disturbances, giving the gauge-orthogonal <em>slice</em>. The other keeps them in the matrix and penalizes them, giving <em>H</em> + <em>GG</em>*. The two readings agree on Helike's floor in the certified interval. The new level shows why that agreement does not give the rest of the slice spectrum.</p>\n\n<h3>What was proved about Helike</h3>\n<p>The Peter&ndash;Weyl decomposition labels sectors by spin <em>j</em>/2. In each sector, Helike turns in the two short directions of the stretched sphere and in two internal directions in step. This puts the two conjugate twist modes in the charges &plusmn;(<em>j</em>/2 + 2), one step beyond anything the gauge parameters carry. Each lies alone in its charge block, and the gauge penalty does not move it. On the Berger path the exact level is</p>\n<p><strong>&lambda;<sub>t</sub>(<em>j</em>) = [<em>j</em>(<em>j</em> + 2) &minus; 2(<em>t</em> &minus; 3)<em>j</em> &minus; 2(<em>t</em> &minus; 2)(<em>t</em> + 4)]/<em>t</em>.</strong></p>\n<p>Having an exact mode is one thing; proving nothing lies below it is another. The floor theorem covers every sector at every <em>t</em> in [2.75, 10]. The finite part uses 48,762 certified block-slices for <em>j</em> &lt; 100; a proved Gershgorin bound covers the infinite tail. The broader circle-symmetric family has its own certified box: the axial field strength <em>x</em> in [&minus;3, &minus;1.5], the transverse strength <em>y</em> in [0.5, 3], and the stretch <em>t</em> in [3, 10]. Neither domain is enlarged in version 4. At <em>t</em> = 3 on the Poincar&eacute; homology sphere, the first surviving sector above the left-invariant one is <em>j</em> = 12. Its floor sits 168/3 above the left-invariant floor. That is a different comparison from the new sector-1 gap on the full sphere.</p>\n\n<h3>The level one charge inward</h3>\n<p>The independent check drew attention to the blocks next to Helike, at charges &plusmn;(<em>j</em>/2 + 1). Each has three states for <em>j</em> &ge; 1. In these blocks the unit-penalty operator has the exact level</p>\n<p><strong>&mu;<sub>t</sub>(<em>j</em>) = (<em>j</em> + 2)<sup>2</sup>/<em>t</em> &minus; 2<em>t</em>.</strong></p>\n<p>Subtract this number from the block and the remaining matrix splits into two rank-one terms. One particular combination of the three states makes both terms vanish, which gives the eigenvector. For <em>t</em> &gt; 1 both terms are nonnegative; the combination is then the unique lowest direction in its charge block. The statement is exact for <em>H</em> + <em>GG</em>*. This adjacent charge is within the range the gauge can carry. At (<em>j</em>, <em>t</em>) = (3, 3.7), the independent numerical check finds a nonzero gauge projection and no matching eigenvalue on the slice.</p>\n\n<h3>One gap I can now write down exactly</h3>\n<p>For <em>j</em> = 1, checking the remaining charge blocks reduces to five principal minors. All five are positive on the certified interval after shifting by the new level. So the next distinct eigenvalue of <em>H</em> + <em>GG</em>* in that sector really is &mu;<sub>t</sub>(1), and its distance above Helike is <strong>6 &minus; 16/<em>t</em></strong>. At <em>t</em> = 2.75 the gap is exactly 2/11. At <em>t</em> = 3 the two values are &minus;11/3 and &minus;3, a distance of 2/3. A positive distance between them does not require either eigenvalue to be positive.</p>\n<p>This is a classical gap within one specified sector of one specified operator. It is not a formula for the gauge-orthogonal gap, a proof that sector 1 is closest above its floor among all sectors, or a quantum mass gap.</p>\n\n<h3>What the independent check covered</h3>\n<p>The supplied review run records 109 passing checks. Its independently assembled blocks check the floor along a grid of 152 stretches through sector <em>j</em> = 160 and sample the separate family box. It also reruns the original Gershgorin certificate and six selected finite-sector certificates: <em>j</em> = 0, 1, 2, 4, 37 and 52. These are different kinds of evidence. The sampled checks do not replace the interval certificates, and the full finite-sector and family-box suites were not rerun. The archive keeps the original log and receipt alongside the short exact verification for the new result.</p>\n<p>The revision also corrects the digits of the algebraic charge-block crossing to <em>t</em><sub>A</sub> = 2.731122278238113623&hellip;. The separate slice crossing near <em>t</em>* = 2.69802694052 is still numerical. The exact block crossing does not extend the all-sector certificate below 2.75.</p>\n\n<h3>Files in this version</h3>\n<ul>\n  <li><code>paper.pdf</code>: the 21-page version 4 manuscript.</li>\n  <li><code>floor-theorem-v4-source-and-code.zip</code>: standalone LaTeX, style and four figures; the previous deposit's calculation programs and certificate data; and the v4 independent-check files and symbolic verification. The archive README gives build and replay instructions.</li>\n  <li><code>MANIFEST.txt</code>: the source revision, SHA-256 and byte counts, and a hash for each archived file.</li>\n</ul>\n\n<h3>Companion papers</h3>\n<p><a href=\"https://doi.org/10.5281/zenodo.24472820\"><em>By Enough, But Not Too Much</em></a> follows the floor away from the Berger background. <a href=\"https://doi.org/10.5281/zenodo.24785729\"><em>What the Gauge Cannot Reach</em></a> asks which modes a gauge penalty can move, and proves the positive-field undercut on the slice. <a href=\"https://doi.org/10.5281/zenodo.24328085\"><em>Reading the Curve, Not Counting the Points</em></a> uses the spectrum as a target for discrete curvature calculations.</p>\n"
 }

@@ -1,0 +1,6 @@
+# Keep package inputs and the checked manifest consistent across platforms.
+*.md text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+MANIFEST.txt text eol=lf

@@ -1,6 +1,6 @@
 # What the Gauge Cannot Reach
 
-A living draft (version 0.4, 2 December 2026). It covers a selection rule and an edge law for classical gauge-fixed
+A living draft (version 0.6, 3 December 2026). It covers a selection rule and an edge law for classical gauge-fixed
 spectra $H+\alpha GG^*$, with registered tests on Berger spheres, the 600-cell and the engine's lattice graphs. The
 plasma end spring appears
 only as a boundary-penalty analogue.
@@ -22,4 +22,8 @@ only as a boundary-penalty analogue.
   numerical records, or solver code.
 - **Status:** a draft. Version 0.2 separates the non-blind cluster before applying the edge law, proves the exact
   lattice reflection, and includes the projected continuum witness. Version 0.3 adds the scored mode-by-mode test on
-  the engine's lattice graphs (Section 3.3).
+  the engine's lattice graphs. Version 0.4 adds five figures. Version 0.5 proves the covariant gauge-coupling identity,
+  the one-gauge-direction tie formula and the exact symmetric-circle action derivative; it also corrects the
+  distinction between overlap-matched modes and spectral floors. Figures 4 and 5 were redrawn from saved data only.
+  Version 0.6 adds [independent evidence](independent-check.md) for the 600-cell tie and the distribution of the
+  correction across gauge directions in two separate flows. It leaves the original gate outcomes unchanged.

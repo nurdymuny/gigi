@@ -30,7 +30,7 @@
 \title{What the Gauge Cannot Reach\\[4pt] \large A Selection Rule and an Edge Law for Gauge-Fixed Spectra}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (living draft, version 0.4)}
+\date{December 2026 (living draft, version 0.6)}
 
 \begin{document}
 \maketitle
@@ -59,9 +59,10 @@ high sectors of the gauge-orthogonal Hessian too.
 \item \emph{The 600-cell, with Wilson's action.} Character theory shows that 298 of 2{,}160 link directions are
 gauge-blind. At the four hand-offs found in the scan, the predicted leading shifts agree with the extrapolated shifts
 to $2\times10^{-5}$ relative. An exact lattice symmetry pairs the hand-offs.
-\item \emph{Generic backgrounds on the engine's lattice graphs.} At non-stationary heatbath fields no scored low
-mode is protected, and the gauge-fixed floor sits below the slice's by up to $1.08$. Under gradient flow the
-correction falls like the square of the residual gradient. Three registered gates failed and are reported.
+\item \emph{Generic backgrounds on the engine's lattice graphs.} No scored low mode was protected in the heatbath
+samples. At $\alpha=1$, the shift of the overlap-matched mode reached $1.08$ in magnitude. Along one flow the
+tracked rate had a slope near two in the final sampled decade, but the registered slope test failed. An exact
+coupling identity separates this approach to criticality from protection by symmetry.
 \end{itemize}
 \end{abstract}
 
@@ -221,6 +222,27 @@ If the first-order rival slopes differ, the two terms must instead be diagonaliz
 the smallest Schur coefficient alone need not determine the shift. Nor does the expansion certify an edge at a
 rank change of $G$.
 
+\begin{samepage}
+\begin{proposition}[one gauge direction after symmetry reduction]\label{prop:exact-edge}
+Fix a background and a non-blind reduced block with one gauge direction, so its gauge block is $h_Q+\alpha k$ with
+$k>0$. Write $D_R=S_R-\lambda_B I$ and suppose $D_R$ is invertible. The unique candidate for a tie of this block with
+$\lambda_B$ is
+\[
+ \alpha=\frac{\lambda_B-h_Q+C^*D_R^{-1}C}{k}.
+\]
+If a simple rival has slice gap $\Delta_S=\lambda_R^S-\lambda_B$ and unit vector $v$, this reads exactly
+$\alpha=\alpha_0-c/\Delta_S$, where $c=-|v^*C|^2/k$ and $\alpha_0$ contains the other slice levels and the term
+$(\lambda_B-h_Q)/k$. The formula alone does not certify a floor tie.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+Take the Schur complement of $D_R$ in the block shifted by $\lambda_B$. The remaining scalar vanishes exactly at the
+displayed value. Expanding $D_R^{-1}$ in its eigenbasis gives the second form. For a floor tie, the weight must be in
+the allowed range, $D_R$ must be positive definite, and no other block can lie below $\lambda_B$. The definiteness
+condition follows by completing the square; a negative direction in $D_R$ already undercuts the blind level.
+\end{proof}
+
 \begin{remark}[what is not new]
 Weyl monotonicity, Cauchy interlacing, Schur complements and the $1/\alpha$ convergence of penalty methods are
 classical~\cite{hornjohnson,courant}. Nielsen's identities concern gauge-parameter dependence in the quantum effective
@@ -239,12 +261,13 @@ $H+GG^*$ with eigenvalue $\lambda_{\rm tw}=(x+(j+2)/\sqrt t)^2+2\sqrt t\,x-y^2$.
 where she is the floor of every sector.
 
 \begin{proposition}[\PROVED]
-The twist is an eigenvector of $A(\alpha)$ for every $\alpha$, and of $S$, with eigenvalue $\lambda_{\rm tw}$.
+The twist pair, of charges $\pm(l+2)$ for $l=j/2$, has eigenvalue $\lambda_{\rm tw}$ in $A(\alpha)$ for every
+$\alpha$ and in $S$.
 \end{proposition}
 
 \begin{proof}
 Apply Theorem~\ref{thm:selection} with $\Gamma$ the co-rotation circle. A gauge parameter in sector $j$ carries charge
-at most $l+1$, where $l=j/2$, and the twist carries $l+2$.
+of absolute value at most $l+1$, while the twist and its conjugate have charges $\pm(l+2)$.
 \end{proof}
 
 \COMPUTED{} (registered; $t=3$, $y=1.5$, seven penalty weights between $0.5$ and $128$, sectors $j=0,\ldots,12$).
@@ -270,7 +293,7 @@ the observer's share & $0.477$ & $0.020$ \\
 At $27$ pairs $(t,y)$, the slice scan for $j\le12$ found one interval at step $0.05$ in $x$, containing the
 corresponding finite-sector interval at $\alpha=1$. This is not a no-holes theorem or an all-sector boundary. Sector
 $j=0$ set the lower edge at all $27$ pairs; at $(t,y)=(2,1.5)$ the rival was neutral rather than charge $\pm1$, so the
-charge prediction failed there. On the Berger path, the measured onset moves from $t_A=2.7311$ at $\alpha=1$ toward
+charge prediction failed there. On the Berger path $x=2/\sqrt t-\sqrt t$, $y=\sqrt t$, the measured onset moves from $t_A=2.7311$ at $\alpha=1$ toward
 the slice value $t_*=2.6980$. The predicted coefficient $0.0263256$ compares with $0.0263255$ by Richardson extrapolation
 (Figure~\ref{fig:band}).
 
@@ -349,7 +372,8 @@ tail cutoff. The existence proof does not use it. The decreasing tail bound is g
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_positive_x.pdf}
-\caption{The observer delays the loss. For each registered point with $x>0$, the first sector in which a state
+\caption{The observer delays the loss. The $25$ saved positive-$x$ points comprise $17$ scored and $8$ report-only
+points. Each shows the first sector in which a state
 undercuts the twist, in the reading $H+GG^*$ (rings) and on the slice (dots), computed to $j=80$; a grey bar joins
 them where they differ. At most points both readings lose in sector $0$ or $1$. At $t=8$ and $t=12$ the slice can hold
 the twist for dozens of sectors longer, and at three points past $j=80$. Theorem~\ref{thm:xpos-slice} says the slice
@@ -380,7 +404,7 @@ field on the unoriented edges.
 By Peter--Weyl, the complexified gauge parameters are the sum over $\rho$ of $\rho\otimes(\rho^*\otimes\mathbf3)$.
 The ambient space of directed-link perturbations has one extra right-action factor, the permutation of $N$ by
 conjugation, which splits as $\mathbf1\oplus\mathbf3\oplus\mathbf3'\oplus\mathbf5$. But the link fields are not
-that full product. For left-trivialized variations the opposite orientation is fixed by
+that full product. For variations $U_{xy}\mapsto e^{\eta_{xy}}U_{xy}$ the opposite orientation is fixed by
 $\eta_{yx}=-\operatorname{Ad}(U_{xy}^{-1})\eta_{xy}$. The class-sum split uses this reversal-constrained half of
 the directed space: $2160$ dimensions rather than $4320$.
 
@@ -414,6 +438,43 @@ on its average. It is therefore zero on all link directions.
 At $s=0,1,5,6$ the links are either a pure gauge or its product with $-I$ on every link. These backgrounds have a
 continuous stabilizer and a gauge-map kernel. The spectral reflection and the compression statements still apply;
 the locally free quotient interpretation of Theorem~\ref{thm:slice} does not apply there as written.
+
+\begin{proposition}[the action along the circle]\label{prop:circle-action}
+Put $\theta=\pi s/5$ and $R=(1-1/\sqrt5)/\cos(\pi/10)$. For the stated normalization of the Wilson action,
+\[
+ \frac{d\mathcal W}{d\theta}=3600R\sin\theta\,\sin(\theta-\pi/10)\,\sin(\theta-\pi/5).
+\]
+The backgrounds on the circle that are critical for the full link action are exactly $s=0,\tfrac12,1,5,\tfrac{11}2,6$
+modulo ten. The circle's tangent is a blind eigenmode with eigenvalue $\mathcal W''(\theta)/2880$, where primes
+denote derivatives with respect to $\theta$.
+\end{proposition}
+
+\begin{proof}
+Let $\vartheta=\pi/5$, $a=\cos\vartheta$, and $p=a/(1+a)=1/\sqrt5$. The three steps of an oriented triangle have
+product $I$ at $s=1$. For two successive steps the real part of their product is $a$, since the product is the inverse
+of the third step. Their unit imaginary parts therefore have dot product $-p$. The same holds for each cyclic pair.
+Writing the steps at parameter $\theta$ as $\cos\theta+\sin\theta\,n_i$ gives the real part of their product as
+$\cos^3\theta+3p\cos\theta\sin^2\theta+d\sin^3\theta$. The coefficient $d$ is the same on every triangle, since the
+real part is one at $\theta=\vartheta$ and the other coefficients are already fixed.
+
+Consequently $\mathcal W'/3600$ is $\sin\theta$ times a homogeneous quadratic in $\sin\theta,\cos\theta$, whose
+$\sin^2\theta$ coefficient is $p$. The quadratic vanishes at $\vartheta/2$ by Proposition~\ref{prop:mirror}, and at
+$\vartheta$ because the pure-gauge field minimizes the action. It is thus $R\sin(\theta-\vartheta/2)\sin(\theta-\vartheta)$,
+with $R=p/(\cos(\vartheta/2)\cos\vartheta)$. The averaging argument of Proposition~\ref{prop:mirror} applies to every
+critical point of the restriction, so the listed roots give precisely the critical backgrounds on this circle.
+
+The circle is a product geodesic in the bi-invariant link metric. Each of its $720$ link tangents has norm $2$ in
+the basis $-i\sigma_a/2$, so its squared speed is $2880$. Its tangent is the unique invariant link direction,
+by Proposition~\ref{prop:circle}. There is no invariant site direction: left invariance requires a constant
+colour, and this colour would have to be fixed by all of $\operatorname{Ad}(2I)$. The tangent is therefore blind
+by Theorem~\ref{thm:selection}; evaluating the Hessian along the geodesic gives the eigenvalue.
+\end{proof}
+
+The tangent eigenvalue does not by itself order the rest of the slice spectrum or determine the index of a critical
+background. An independent numerical check found the tangent at the bottom on the grid $s=0,0.01,\ldots,1$.
+At $s=1/2$ the slice had one eigenvalue below $-10^{-9}$, about $-0.06938$, with
+$\mathcal W(1/2)\simeq4.84882$. The grid check is not a bound between samples, and the eigenvalue count is
+at the stated numerical threshold.
 
 \COMPUTED{} (registered).
 \begin{itemize}
@@ -459,65 +520,107 @@ The grid-level nesting gate did not resolve the edge shifts, which are smaller t
 gate was vacuous: none of the four refined crossings is critical. Figure~\ref{fig:handoff} shows the
 circle and the edge shifts.
 
+\begin{samepage}
+\paragraph{Checking the exact tie.} An independent reconstruction of the character multiplicities and the
+reduced operators reproduced the four detected hand-offs. At the two edges in the first window the rivals
+are of types $(\mathbf3,\mathbf3)$ and $(\mathbf2,\mathbf4_s)$, where $\mathbf4_s$ denotes the third symmetric
+power of the defining representation of $2I$. Each has one gauge copy in its multiplicity space. At the two
+numerically refined $\alpha=1$ floor crossings, Proposition~\ref{prop:exact-edge} returns $1$ to within
+$8\times10^{-12}$. This uses the exact tie formula at the shifted backgrounds, not the leading large-$\alpha$
+approximation at the slice crossings.
+\end{samepage}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_handoff.pdf}
-\caption{\emph{(a)} The lowest gauge-blind slice eigenvalue (orange) and the lowest reachable one (blue) around the
-circle of symmetric backgrounds $h^s$. The reachable mode holds the floor only in the two shaded windows, which the
+\caption{\emph{(a)} The lowest gauge-blind slice eigenvalue (orange) and the lowest non-blind one (blue) around the
+circle of symmetric backgrounds $h^s$. The non-blind mode holds the floor in the two detected windows, which the
 exact reflection $s\mapsto11-s$ pairs (Proposition~\ref{prop:mirror}). \emph{(b)} The shift of the gauge-fixed edges at
 $\alpha=1,4,16,32,64,128$ against $1/\alpha$ (points), with the first-order prediction $-c/(\alpha\Delta_S')$ computed
-from the slice alone (dashes). Both edges move into the gauge-blind band; the departure at $\alpha=1$ is the
-second-order term.}\label{fig:handoff}
+from the slice alone (dashes). Both edges move into the gauge-blind band; at $\alpha=1$ the leading-order
+prediction does not give the full shift.}\label{fig:handoff}
 \end{figure}
 
 \subsection{Away from symmetric backgrounds}\label{sec:modewise}
 
 The engine's lattice graphs are themselves symmetric: the periodic cubic lattice, the cubed sphere and the
-truncated icosahedron. A generic background is not. At such a field Theorem~\ref{thm:selection} has nothing to act
-through, and each simple slice eigenvector $v$ has its own rate $c=-w^*K^{-1}w$ with $w=Q^*Hv$. Then
-$\norm w^2/\sigma_{\max}(G)^2\le-c\le\norm w^2/\sigma_{\min,+}(G)^2$. Differentiating $G^*\nabla\mathcal W=0$ gives
-$G^*HX=-(\partial_XG)^*\nabla\mathcal W$, so $-c\le\norm{\partial G}^2\norm{\nabla\mathcal W}^2/\sigma_{\min,+}(G)^4$:
-the correction is controlled by how far the field is from being stationary.
+truncated icosahedron. A background need not respect those symmetries. Even without the selection rule, a simple
+slice mode $v$ has rate $c=-w^*K^{-1}w$, where $w=Q^*Hv$, so
+$\norm w^2/\sigma_{\max}(G)^2\le-c\le\norm w^2/\sigma_{\min,+}(G)^2$.
+
+\begin{samepage}
+\begin{proposition}[exact coupling to the residual gradient]\label{prop:exact-coupling}
+In right-trivialized tangent coordinates (the perturbation is $U_e\mapsto e^{v_e}U_e$), put
+$(T\theta)_{xy}=\theta_x+\operatorname{Ad}(U_{xy})\theta_y$ and $g=\nabla\mathcal W$. Then
+\[
+  G^*Hv=\tfrac12 T^*[g,v],\qquad
+  -c(v)=\norm{(G^*G)^+\,\tfrac12 T^*[g,v]}^2
+\]
+for a unit simple slice eigenvector in the rate formula. The brackets in the first identity are taken link by
+link, and $(\cdot)^+$ denotes the Moore--Penrose inverse. In affine continuum connection coordinates the
+corresponding identity is $G^*Hv=\sum_i[v_i,g_i]$, with $g$ the $L^2$ gradient of the classical energy.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+Differentiate $G^*g=0$ covariantly: $G^*Hv=-(\nabla_vG)^*g$. The ordinary derivative of
+$(G\theta)_{xy}=\theta_x-\operatorname{Ad}(U_{xy})\theta_y$ in the moving frame is
+$-[v_{xy},\operatorname{Ad}(U_{xy})\theta_y]$. The bi-invariant Levi--Civita connection in that frame adds
+$-\tfrac12[v_{xy},(G\theta)_{xy}]$. Their sum is $-\tfrac12[v_{xy},(T\theta)_{xy}]$; invariance of the inner product
+gives the first formula. In the affine continuum metric there is no connection term and the derivative is
+$[v_i,\theta]$, which gives the stated bracket sum. Finally, if $G=U\Sigma V^*$ on its positive singular
+subspaces, then $K$ is represented by $\Sigma^2$ and $(G^*G)^+G^*Hv=V\Sigma^{-1}U^*Hv$. Its squared norm is $-c$.
+\end{proof}
+
+The bound $-c\le\norm{\nabla G}^2\norm g^2/\sigma_{\min,+}(G)^4$ need not be uniform near a rank change. In the
+right singular basis $\theta_i$ of $G$, the contribution of each positive singular value to $-c$ is
+$|\langle\theta_i,G^*Hv\rangle|^2/\sigma_i^4$. That is the quantity to inspect when one direction is becoming a
+stabilizer; the singular value alone does not tell whether that direction matters for the mode.
 
 \COMPUTED{} (registered\footnote{\href{https://github.com/nurdymuny/gigi/blob/f31b935/docs/research/the-observer-without-symmetry-prereg-2026-12-02.md}{Registration}
-and \href{https://github.com/nurdymuny/gigi/blob/main/docs/research/the-observer-without-symmetry-results-2026-12-02.md}{results}.};
+and \href{https://github.com/nurdymuny/gigi/blob/37883bbd/docs/research/the-observer-without-symmetry-results-2026-12-02.md}{results}.};
 SU(2) Wilson action on the engine's $D=4$, $L=4$ cubic graph and on the truncated icosahedron; heatbath
 backgrounds, which are not stationary, and a gradient flow from one of them).
 \begin{itemize}
 \item At every heatbath background, every scored low slice mode has $-c\ge0.007$ of the slice scale on the cubic
-graph and $\ge0.26$ on the truncated icosahedron. No scored mode was protected.
-\item At $\alpha=1$ the gauge-fixed floor lies below the slice floor by $0.03$--$0.27$ (cubic) and $0.35$--$1.08$
-(truncated icosahedron). The slice floors are $-1.7$ to $-3.8$; at these non-stationary fields they are negative
-curvature directions, not instabilities of solutions.
-\item Under the flow, the floor's $-c$ falls with decade-by-decade slopes $0.81$, $2.03$, $2.86$ and $2.00$ against
-$\norm{\nabla\mathcal W}$, and the observer's share at $\alpha=1$ falls from $0.035$ to $2.2\times10^{-9}$. The
-registered slope gate on the last four samples ($2.35$, against $[1.7,2.3]$) failed.
-\item Near the end of the flow, $\sigma_{\min,+}(G)$ fell in proportion to $\norm{\nabla\mathcal W}$, approaching a
-flat connection with a continuous stabilizer. The bound above is then vacuous, yet the floor's correction still
-fell like $\norm{\nabla\mathcal W}^2$. I did not predict this.
-\item Three registered gates failed and remain failed.
-  \begin{itemize}
-  \item A finite-difference step: the error grew as the step shrank, so it was round-off in action differences.
-  \item The $1\%$ rate gate at $\alpha=64,128$: there $\alpha\sigma_{\min,+}^2$ was not large compared with
-  $\norm{Q^*HQ}$. A second-order Schur expansion shows the scaled shifts approaching the predicted $c$ only from
-  $\alpha\sim10^3$--$10^5$.
-  \item The isolation threshold: a fixed relative gap of $10^{-6}$ is too weak; the gap must be large compared with
-  $|c|/\alpha$.
-  \end{itemize}
+graph and $\ge0.257$ on the truncated icosahedron. No scored mode was protected.
+\item At $\alpha=1$, the eigenvalue matched by largest overlap to the lowest scored slice mode is lower by
+$0.03$--$0.27$ (cubic) and $0.34$--$1.08$ (truncated icosahedron). These are matched-mode shifts, not differences
+of spectral minima. The negative slice values describe curvature at non-stationary fields.
+\item Along one flow the tracked low-mode rate has successive slopes $0.81$, $2.03$, $2.86$ and $2.00$ against
+$\norm{\nabla\mathcal W}$. Its overlap-matched shift at $\alpha=1$ falls in magnitude from $0.035$ to
+$2.2\times10^{-9}$. Near the end the smallest positive singular value also decreases approximately in proportion
+to the gradient; the norm bound therefore does not explain the late-time slope.
+\item \textbf{M0 failed:} the registered finite-difference Hessian check missed its tolerance on the cubic graph.
+The post-hoc step-size dependence is consistent with cancellation in the action differences.
+\item \textbf{M1 failed:} the Richardson coefficient from $\alpha=64,128$ missed its $1\%$ gate. The post-hoc
+analysis of the worst-scoring mode on each failing background is consistent with pre-asymptotic gauge-block effects
+and nearby slice levels mixing. The isolation threshold was not a separate gate.
+\item \textbf{M4 failed:} the norm bound held but the registered four-sample fit gave $2.35$, outside $[1.7,2.3]$.
+The slope of $2.00$ is a two-point comparison on the final sampled decade, not a replacement for that gate.
 \end{itemize}
-Read with Theorem~\ref{thm:selection}, the protected modes of a symmetric background are the exact case of a
-correction that, in these runs, vanished like the square of the residual gradient
-(Figure~\ref{fig:modewise}).
+These are different ways for the coupling to vanish. A blind mode has $c=0$ at any residual gradient, because the
+gauge-parameter representation is absent. The flow in Figure~\ref{fig:modewise} instead approaches criticality;
+it gives a late-time observation, not a general quadratic law at a rank change.
+
+\paragraph{Resolving the nearly singular direction.} Two independent periodic-lattice flows, one on $4^3$ and
+one on $4^4$, recomputed the lowest slice mode at each saved field. For the samples with
+$\norm{\nabla\mathcal W}<0.1$, the largest fraction of $-c$ supplied by the least positive singular direction
+was $2.52\times10^{-5}$ on $4^3$ (seven samples) and $3.38\times10^{-7}$ on $4^4$ (five samples).
+The smallest positive singular value was falling in both cases, yet almost all of the coefficient came from
+the other gauge directions. The last three successive slopes of $-c$ against $\norm{\nabla\mathcal W}$
+were $2.002,2.000,2.000$ on $4^3$ and $2.438,2.432,2.412$ on $4^4$. These are separate runs, not replays of
+Figure~\ref{fig:modewise} or a change to the failed M4 gate. They test which direction supplies the correction;
+they do not establish its asymptotic exponent.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_modewise.pdf}
 \caption{\emph{(a)} At eight heatbath backgrounds, the rate of every scored low slice mode relative to the slice
-scale. None comes near the registered protection threshold (dashed): without symmetry, nothing was protected.
-\emph{(b)} Along the gradient flow, the floor's rate $|c|$ (blue) and the error of the gauge-fixed floor at
-$\alpha=1$ (purple) against the residual gradient, which decreases to the right; the last decade has slope $2.00$.
-\emph{(c)} The smallest nonzero singular value of $G$ along the same flow falls in proportion to the gradient as the
-flow approaches a flat connection with a continuous stabilizer.}\label{fig:modewise}
+scale. None of the scored samples meets the protection threshold (dashed). \emph{(b)} Along one gradient flow,
+the rate $|c|$ of the lowest isolated slice mode (blue) and the overlap-matched shift at $\alpha=1$ in magnitude
+(purple). The final pair gives a slope of $2.00$ for $|c|$; the four-sample gate failed. \emph{(c)} The smallest
+positive singular value also decreases; the unit-slope guide is comparative, not a proof of a limiting law.}\label{fig:modewise}
 \end{figure}
 
 \section{Discussion}\label{sec:discussion}
@@ -527,6 +630,14 @@ cannot carry: a charge on the sphere, a representation on the 600-cell. The Schu
 thing, the cost of admitting a little gauge component into a rival. The floor can change hands even when the
 protected mode does not change. I would track the symmetry type as well as the rank: the rank alone does not say
 whether a change came from the field or from the penalty.
+
+\begin{samepage}
+On the round line $t=1$, $x=y=2s$, the sector-zero twist eigenvalue is $4+12s$; reflecting the parameter gives
+$16-12s$. The lowest levels of the two blind lattice types $(\mathbf1,\mathbf5)$ and $(\mathbf5,\mathbf1)$,
+respectively divided by those two curves at twelve interior samples in $0<s<1$, gave ratios between about
+$0.0305$ and $0.0327$. The factor swap under reflection makes these specific types worth comparing. The comparison
+does not fix an exact scale, identify eigenvectors across the models, or establish a continuum limit.
+\end{samepage}
 
 \paragraph{A boundary analogue, not another selection-rule test.} A nonnegative endpoint penalty in a scalar
 eigenproblem raises the lowest eigenvalue toward the pinned-end comparison. In the idealized one-arm model with
@@ -538,10 +649,10 @@ is the sign and scale of the penalty correction, not a gauge representation or a
 \begin{itemize}
 \item \OPEN{} The rates are small on the 600-cell ($|c|\sim3\times10^{-4}$ at the hand-offs) and large on the sphere
 ($|c|\approx4$ at Helike's lower edge). I do not know which features of the coupling $C$ set the scale.
-\item \OPEN{} Beyond symmetry-invariant backgrounds. Section~\ref{sec:modewise} finds the floor's correction
-falling like $\norm{\nabla\mathcal W}^2$ even as $\sigma_{\min,+}(G)\to0$ near a field with a continuous
-stabilizer. Why the floor stays decoupled from the emerging stabilizer direction is open. The lattice results also
-do not identify any of these modes with Helike by a continuum limit.
+\item \OPEN{} Beyond symmetry-invariant backgrounds. The independent flows resolve the split in
+Proposition~\ref{prop:exact-coupling} at the sampled fields, but the original scalar receipts cannot resolve it.
+What makes the emerging stabilizer direction contribute so little, and under what conditions does that persist as
+its singular value tends to zero? The small contribution in two runs does not give a uniform bound.
 \end{itemize}
 
 For a simple slice eigenvector $v$, the identity $-c=\norm{K^{-1/2}C^*v}^2$ already gives the bound
@@ -552,8 +663,13 @@ of $A(\alpha)$ for every $\alpha$ even without a symmetry argument. Whether it i
 \paragraph{Record.} The tests were registered before their scored computations. The article reports the original
 \href{https://github.com/nurdymuny/gigi/tree/b9b555b7/research/gauge-observer-20261202}{saved receipts}, including failed
 and vacuous gates. The reflection proof and the clarified edge-law hypotheses use no new spectral computations.
-Section~\ref{sec:modewise} is the one later scored test; its receipts are \texttt{modewise.py} and
-\texttt{modewise\_posthoc.py} in the same directory.
+Section~\ref{sec:modewise} uses the pinned
+\href{https://github.com/nurdymuny/gigi/blob/37883bbd/research/gauge-observer-20261202/modewise.json}{registered receipt}
+and \href{https://github.com/nurdymuny/gigi/blob/37883bbd/research/gauge-observer-20261202/modewise_posthoc.json}{post-hoc receipt}.
+The exact identities do not use new spectral solves.
+The independent checks of the v0.4 calculations and the additional exploratory tests are described in the
+accompanying evidence ledger. They do not cover the registered modewise runs and their gates, the 27-pair Berger
+scan or the positive-$x$ scan, or the original lattice tolerance gates.
 
 \begin{thebibliography}{99}
 \bibitem{byenough} B. R. Davis, \emph{By Enough, But Not Too Much: Where the Twist Is the Floor of the Yang--Mills

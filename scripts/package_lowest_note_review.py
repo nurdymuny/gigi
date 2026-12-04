@@ -10,6 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from check_lowest_note_pole_handoff import verify_manifest
+
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "docs/papers/ym-theory-statement"
@@ -28,7 +30,9 @@ EVIDENCE = [
     "docs/research/h8-registered-closure-2026-11-29.md",
     "docs/research/h6-wick-triangle-proof-2026-11-27.md",
     "docs/research/h6-wick-triangle-contract-2026-11-27.md",
+    "docs/research/lowest-note-pole-review-2026-12-03.md",
     "scripts/check_h8_origin_fock.py",
+    "scripts/check_lowest_note_pole_handoff.py",
 ]
 RECEIPT_DIRS = (
     "research/sc-r1-20261125",
@@ -166,6 +170,12 @@ def main():
             for path in sorted((ROOT / directory).rglob("*")):
                 if path.suffix in (".json", ".txt"):
                     put(path, code / path.relative_to(ROOT))
+        for directory in ("lowest-note-pole-work-20261203", "lowest-note-pole-audit-20261203"):
+            source = ROOT / "research" / directory
+            for path in sorted(source.rglob("*")):
+                if path.is_file() and path.suffix in (".md", ".txt", ".py", ".json", ".npz"):
+                    put(path, code / path.relative_to(ROOT))
+        verify_manifest(code / "research/lowest-note-pole-work-20261203")
         closure = json.loads((code / H8).read_text(encoding="utf-8"))
         for n, name in enumerate(("one", "two", "three", "four", "five", "six"), 1):
             rel = f"research/h8-charge-{name}-geometric-20261129/receipt.json"

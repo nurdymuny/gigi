@@ -33,6 +33,23 @@ records the later correction to Statement~\ref{b:nontrivial}: exact cancellation
 and connected-pairing controls. Lean checks the finite-matrix trace argument, not a construction of QFT.
 This branch link likewise tracks work after the numerical baseline.
 
-Reproduction instructions are in \texttt{HANDOFF.md}. Preservation gates permit only the named additions,
-the H7 evidence update and the frozen Wick-triangle correction. H6 remains conjectural; its consequence remains
-conditional. These gates do not verify the central conjecture.
+The code archive includes the saved H1 route and conditional ordering margins, the original switch estimates,
+and the finite-coupling reduced H8 comparisons. Its README and \texttt{HANDOFF.md} give the reproduction
+instructions and distinguish checks that require a full Git checkout from checks runnable in the archive.
+The independent review reanalyses saved spectra; it does not regenerate them. The original fit and threshold
+receipts have been retained so the finite-step comparison and the new extrapolation can be checked separately.
+
+The new vacuum-log records are the original driver and sampled sums, plus a refit that does not run the sector
+solver (\texttt{check\_lowest\_note\_kinetic\_log.py}). The low-block specification and separate Gaussian-response
+receipt retain the charge selection and the sign of the sourced and unsourced detunings. A separate
+\texttt{check\_lowest\_note\_paper\_coupling.py} receipt preserves the original parity control and checks the
+finite model at the corrected reduced coupling. Neither check computes the finite matched kinetic coefficient.
+
+The later finite pole and Gauss-charge results use the separately pinned
+\href{https://github.com/nurdymuny/gigi/tree/9b7f2fe53a1eee3e07eb71137cef21d8293cacfe/research/lowest-note-pole-work-20261203}{pole-work archive}
+and \href{https://github.com/nurdymuny/gigi/blob/9b7f2fe53a1eee3e07eb71137cef21d8293cacfe/docs/research/lowest-note-pole-review-2026-12-03.md}{review note}.
+The archive contains both cutoffs, the original gate ledger, and eight cached
+static spectra and derivative samples. The accompanying check refits the
+finite kinetic difference and static logarithms and tests the retained-pair
+matrix at the two fixed fields. It does not match the absolute finite
+kinetic and static terms or certify the dressed ordering.

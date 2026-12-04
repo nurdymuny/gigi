@@ -1,4 +1,4 @@
-<p><strong>This version replaces my earlier posting on this record, which claimed a proof of the Yang&ndash;Mills mass gap. That claim is withdrawn.</strong> The earlier version remains in the record's history, superseded. What this version offers is different in kind: a theory, not a proof. It is my complete account, as of 27 November 2026, of what I believe the mass gap is, with every statement labelled by its standing.</p>
+<p><strong>My earlier claim of a proof of the Yang&ndash;Mills mass gap remains withdrawn.</strong> The earlier posting remains in the record's history, superseded. This 3 December 2026 revision updates <em>The Lowest Note</em>, my account of what I believe the mass gap is, with every statement labelled by its standing.</p>
 
 <h3>The theory in one sentence</h3>
 <p>The mass gap is the lowest excitation energy produced by topology, geometry and quantum dynamics together. Topology organizes the routes through the space of field shapes; the metric, the potential and the kinetic energy give those routes their costs; quantum dynamics sets the lowest note above the vacuum. In my picture that note is carried by an identified shape in every room of a family of stretched three-spheres, the carrier changes only at exact switches, the fine grain dresses the note without erasing it, and the gap stays positive in the field's own energy scale out to infinite space.</p>
@@ -16,10 +16,14 @@
 <p>Every statement in the document carries one of six labels: <em>proved</em> (derived there), <em>proved (cited)</em>, <em>computed</em> (numerical, not proved), <em>conditional</em> (proved from a named hypothesis), <em>conjecture</em>, and <em>open</em>. An appendix maps every line of my register of statements, and every clause of the official Clay problem description, to the statements that address it. In brief:</p>
 <ul>
 <li><strong>Proved or cited:</strong> gauge invariance and the lattice measure on connections modulo gauge; reflection positivity (Osterwalder&ndash;Seiler); the electric strong-coupling gap 3g<sup>2</sup>/(2a), the Casimir of one turn; the exact two-dimensional area law with Casimir scaling; the slow space &#8477;<sup>9</sup>/SO(3); the Chern&ndash;Simons line, its vacua and the background; the superpotential identity; discreteness of the reduced spectrum (Theorem A), and its extension to every compact simple group through a cubic&ndash;quartic bound; a strict vacuum floor; the exact inter-well action d = 1/(2&radic;t), so the Chern&ndash;Simons (Bogomolny) bound is attained; a sharp horizontal charge barrier; Helike as an exact eigenvector and floor (<em>By Enough</em>, <em>Floor</em>); the harmonic switch and the second-order splitting at the origin; the source bridge s &rarr; 1<sup>+</sup>; the vanishing of the free Wick triangle, which refuted an earlier prediction of mine; and the spectral lemma by which a uniform gap survives the limit.</li>
-<li><strong>Computed:</strong> the b<sub>0</sub> coefficient of the fast dressing; the free four-point coefficient 676 dim(g)/(27&pi;<sup>8</sup>); the finite potential dressing at the background; the kinetic threshold of the linear estimate; the GIGI bundle constructions that reproduce the exact answers.</li>
-<li><strong>Conditional or conjectural:</strong> S<sub>C</sub> and the ordering at the controls; H8 and the switch at small coupling (conditional on a cited semiclassical limit), and at the registered couplings (open); uniform dressing at small radius (M3); the gap uniform in the room's size (M2, the infrared wall); the continuum limit on the sphere family with full Euclidean symmetry; local fields and short-distance agreement with perturbation theory; non-triviality; every compact simple gauge group.</li>
+<li><strong>Computed:</strong> the b<sub>0</sub> fit from the saved fast spectra, the finite potential dressing at the background, the kinetic threshold of the linear estimate, and the GIGI bundle constructions that reproduce the exact answers. The exact free four-point coefficient is 676 dim(g)/(27&pi;<sup>8</sup>), with a separate numerical check.</li>
+<li><strong>Proved in the companion reduced model:</strong> at t = 3 and s = 1, <em>Six Shapes</em> places the neutral excitation below every charged sector at g<sup>2</sup> = 0.002, 0.004, 0.03, 0.05, and 0.07. This does not identify the well, interpolate between those couplings, or order the dressed physical levels.</li>
+<li><strong>Conditional, conjectural or open:</strong> S<sub>C</sub> and the ordering at the sourced controls; the sourced switch at the registered couplings; the small-coupling deduction with its stated inputs; physical H8; uniform dressing at small radius (M3); the gap uniform in the room's size (M2, the infrared wall); the continuum limit on the sphere family with full Euclidean symmetry; local fields and short-distance agreement with perturbation theory; non-triviality; every compact simple gauge group.</li>
 </ul>
 <p>The construction is complete in the sense that every step the Clay problem requires is named and placed. It is not validated as a whole, and the mass gap is not proved.</p>
+
+<h3>What changed in this revision</h3>
+<p>The exact round-vacuum shift &minus;2 is accounted for by eight extra fast levels at &mu; = 4 and five fewer at &mu; = 16, after removing the common spectral regulator. A separate fit of the saved spectra checks the ultraviolet logarithm and shows how the inferred potential coefficient changes with the differencing step. Its two-step extrapolation gives about 1.18&ndash;1.19 in two replays rather than the registered 1.258. The sign is positive in all sixteen fit variants in both runs; the fit does not determine the kinetic correction or give a finite-coupling error bound. The archive includes the saved evidence for the conditional controls, the historical switch estimates, and the five reduced-model orderings.</p>
 
 <h3>What would be new, if it is true</h3>
 <p>Simulations already show a gap with the scalar glueball lightest, and perturbation theory establishes asymptotic freedom. What this theory adds is a proposed reason connecting the three: the lowest note of the folded space of field shapes, named in the small room and followed to infinite space.</p>
@@ -28,8 +32,8 @@
 <ul>
 <li><code>the-lowest-note.pdf</code>: the document.</li>
 <li><code>the-lowest-note-latex.zip</code>: its LaTeX source.</li>
-<li><code>the-lowest-note-code-and-data.zip</code>: the code and receipts behind every computed statement (the Rust command <code>helike zero-point</code>, the regularization and analysis scripts, the GIGI demonstrations, the threshold recomputation, the review checks), with a README that maps each statement to the script and receipt that reproduce it.</li>
-<li><code>MANIFEST.txt</code>: SHA-256 of every file.</li>
+<li><code>the-lowest-note-code-and-data.zip</code>: the solver source, analysis and review scripts, saved spectra, and the numerical evidence ledger. The README distinguishes runnable standalone analyses from repository-dependent checks and from readings of existing receipts.</li>
+<li><code>MANIFEST.txt</code>: SHA-256 of the three uploaded artifacts.</li>
 </ul>
 
 <h3>Related works</h3>
@@ -37,6 +41,8 @@
 <li><em>By Enough, But Not Too Much: Where the Twist Is the Floor of the Yang&ndash;Mills Hessian on Berger Spheres</em>: <a href="https://doi.org/10.5281/zenodo.24472820">doi:10.5281/zenodo.24472820</a>.</li>
 <li><em>The Floor Theorem for the Yang&ndash;Mills Hessian at the Berger Field</em>: <a href="https://doi.org/10.5281/zenodo.24386613">doi:10.5281/zenodo.24386613</a>.</li>
 <li><em>Three Ways Across a Turn: Chord, Arc and Tangent</em>: <a href="https://doi.org/10.5281/zenodo.24375338">doi:10.5281/zenodo.24375338</a>.</li>
-<li>Source repository: <a href="https://github.com/nurdymuny/gigi/tree/lowest-note-v1">github.com/nurdymuny/gigi, tag lowest-note-v1</a>.</li>
+<li><em>The Six Shapes of the Small Room: The Chern&ndash;Simons Superpotential, Helike, and the Breathing Competitor</em>, v2: <a href="https://doi.org/10.5281/zenodo.24799417">doi:10.5281/zenodo.24799417</a>.</li>
+<li><em>Reading the Curve, Not Counting the Points</em>: <a href="https://doi.org/10.5281/zenodo.24386756">doi:10.5281/zenodo.24386756</a>.</li>
+<li>Source repository: <a href="https://github.com/nurdymuny/gigi/tree/lowest-note-v1">original Lowest Note source tag</a>. The revised LaTeX source and code are in the files above.</li>
 </ul>
 <p>Affiliation: Davis Geometric. This work received no funding. The author declares no competing interests.</p>

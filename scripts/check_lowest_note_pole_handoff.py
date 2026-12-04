@@ -6,9 +6,6 @@ import json
 from pathlib import Path
 import sys
 
-import numpy as np
-
-
 BUNDLE = Path(__file__).resolve().parents[1] / "research/lowest-note-pole-work-20261203"
 
 
@@ -36,6 +33,8 @@ def read(path, name):
 
 
 def check_saved(path):
+    import numpy as np
+
     finite = read(path, "finite_dk")
     x = np.sqrt(finite["eps"])
     y = np.array(finite["by_cutoff"]["165"]["dk_eps"])
@@ -66,6 +65,8 @@ def check_saved(path):
 
 
 def retained_matrix(path):
+    import numpy as np
+
     sys.path.insert(0, str(path))
     import pair_terms_pole as pairs
 

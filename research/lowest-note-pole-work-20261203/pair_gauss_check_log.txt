@@ -1,0 +1,19 @@
+gate 1: commutation relations 1.6e-15; orthonormality of basis functions under the rule (sectors 0 to 6) 3.5e-14; a triple product against a finer rule 1.1e-14  (PASS, bound 1e-12)
+gate 2: Leibniz rule across sectors, relative residual 4.4e-15  (PASS, bound 1e-12)
+gate 3: conjugation closure, slow-gauge overlap, pair symmetry and support: largest defect 2.3e-11  (PASS, bound 1e-10)
+gate 4: Helike squared charge against fast_blocks' homogeneous operators, largest relative difference over the scan 1.6e-15  (PASS, bound 1e-10)
+gate 5: limit s -> 1 from above, at s = 1.0002: D Helike 1.99999999, D cluster quantum 1.99999997, D pair 2.5e-08  (PASS, bound 1e-6 on each).  Rank of Gamma in j = 2: 9 at s = 1.0002, 8 at s = 1, so the slice gains a direction at s = 1 and this routine is not run there.
+        reported, not gated: largest |t (w_M - w_N)| on the slice is 0.34 at s = 1.0002, so t_g does not commute with the frequencies there
+
+   s        nu        | D Helike   D breathing  D cluster quantum   D pair    (one-body,  two-body) | D pair / nu | |t (w_M - w_N)|
+  1.1500  1.400e-01 | 1.997667   0.041864     1.984440       1.309e-02  (3.968880, -3.955786) |   0.09355 | 3.14e-01
+  1.0800  3.982e-02 | 1.998909   0.045580     1.995126       3.785e-03  (3.990251, -3.986467) |   0.09504 | 3.17e-01
+  1.0400  9.955e-03 | 1.999673   0.048541     1.998722       9.707e-04  (3.997444, -3.996474) |   0.09751 | 3.30e-01
+  1.0200  2.489e-03 | 1.999912   0.050351     1.999673       2.469e-04  (3.999347, -3.999100) |   0.09919 | 3.37e-01
+  1.0100  6.222e-04 | 1.999977   0.051360     1.999918       6.232e-05  (3.999835, -3.999773) |   0.10015 | 3.40e-01
+  1.0050  1.556e-04 | 1.999994   0.051894     1.999979       1.566e-05  (3.999959, -3.999943) |   0.10066 | 3.42e-01
+  1.0010  6.222e-06 | 2.000000   0.052335     1.999999       6.290e-07  (3.999998, -3.999998) |   0.10108 | 3.43e-01
+  1.0002  2.489e-07 | 2.000000   0.052425     2.000000       2.518e-08  (4.000000, -4.000000) |   0.10117 | 3.44e-01
+
+at the centre s = 1.15, shift of the squared frequency in units of gamma, (D/nu) x frequency: Helike quantum 31.1160; breathing quantum 0.6620; lone cluster quantum (2 w_2 scale) 32.2350; charge-two pair threshold 0.2127; ratio pair/Helike 0.0068
+written to pair_gauss_check.json

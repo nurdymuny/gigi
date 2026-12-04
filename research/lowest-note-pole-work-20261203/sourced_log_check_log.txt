@@ -1,0 +1,17 @@
+expected limits: PhiP 0.144338, PhiC 1.732051; directions Helike = (M22 - M33)/sqrt 2 component -0.7071, breathing (M11, sqrt2 M22) = (-0.488757, -0.872420)
+gate A, cluster strengths and contacts against the receipt: largest difference 7.4e-11  (PASS, bound 1e-9)
+gate B, slopes integrate back to the uncut sector sums (j = 1, 4, 9): largest relative difference 8.8e-09  (PASS, bound 1e-6)
+  j = 0  (5 s)
+  j = 25  (6 s)
+  j = 50  (10 s)
+  j = 75  (24 s)
+  j = 100  (54 s)
+  j = 125  (115 s)
+  j = 150  (210 s)
+gate C, truncation: sectors above j = 155 change the slopes at s = 0.002 by at most 1.5e-07  (PASS, bound 1e-6)
+Helike    PhiP: at s = 0.002, 0.00437, 0.00955: 0.145316 0.146469 0.148969 | limit 0.144349 = 1.00008 x expected  (PASS) | nine sqrt(s) fits: 0.99808 to 1.00035; same with j = 0 added: 0.99679 to 1.00066; six fits in integer powers only: 0.99972 to 1.00011
+Helike    PhiC: at s = 0.002, 0.00437, 0.00955: 2.213084 2.421835 2.698208 | limit 1.732183 = 1.00008 x expected  (PASS) | nine sqrt(s) fits: 0.99993 to 1.00122; same with j = 0 added: 0.99994 to 1.00119; six fits in integer powers only: 1.16190 to 1.29505
+breathing PhiP: at s = 0.002, 0.00437, 0.00955: 0.145239 0.146291 0.148525 | limit 0.144328 = 0.99993 x expected  (PASS) | nine sqrt(s) fits: 0.99988 to 1.00058; same with j = 0 added: 0.99989 to 1.00024; six fits in integer powers only: 0.99995 to 1.00004
+breathing PhiC: at s = 0.002, 0.00437, 0.00955: 1.686576 1.651350 1.585062 | limit 1.732252 = 1.00012 x expected  (PASS) | nine sqrt(s) fits: 0.99916 to 1.00022; same with j = 0 added: 0.99916 to 1.00023; six fits in integer powers only: 0.98471 to 0.99183
+gate D, four limits within 0.2 percent: PASS
+written to sourced_log_check.json  (301 s)

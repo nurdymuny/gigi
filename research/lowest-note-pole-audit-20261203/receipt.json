@@ -1,0 +1,33 @@
+{
+  "scope": "Review of the fixed-field one-loop pole and near-null Gauss archive, not an equilibrium or full-spectrum calculation",
+  "source_zip_sha256": "4c5eabcc26c8d907f37d72bb025d15cfcb603817b2a8b3dd5157557eea8ff46f",
+  "original_members_verified": 46,
+  "static_cache_files": 8,
+  "finite_difference_refit": 9.311449169805895,
+  "finite_gate_residuals": [-0.00018211808693280318, 0.0002464213095662998],
+  "replays": {
+    "pair_gauss_check_max_absolute_error_in_56_invariants": 1.41e-13,
+    "pair_terms_pole_max_absolute_error_in_81_selected_values": 8.71e-14,
+    "kinetic_nu_split_max_reduced_gap_error": 1.78e-15,
+    "kinetic_nu_split_max_scaled_ray_error": 5.15e-9,
+    "static_log_max_absolute_error_in_8_fit_values": 7.64e-11
+  },
+  "retained_pair_matrix": {
+    "order": ["H2", "C2", "C4"],
+    "0.002": {
+      "nu": 0.13783593159017915,
+      "diagonal": [0.012632487770508042, 0.012632487770508044, 0.0275508025270285],
+      "max_off_diagonal": 2.245105774759577e-16,
+      "max_pair_to_vacuum": 3.630123831841556e-19
+    },
+    "0.004": {
+      "nu": 0.13571957029042192,
+      "diagonal": [0.012179495481716013, 0.01217949548171602, 0.026118681536775233],
+      "max_off_diagonal": 5.565930468823233e-15,
+      "max_pair_to_vacuum": 2.908613027669984e-19
+    }
+  },
+  "failures_retained": ["pair_terms_pole gate 7 (two of three predictions)", "earlier centre-force hold", "static breathing sensitivity and truncation diagnostics"],
+  "focused_unit_tests": 18,
+  "stage_2": "HELD_FINITE_NORMALIZATION"
+}

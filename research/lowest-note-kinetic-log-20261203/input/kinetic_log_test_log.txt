@@ -1,0 +1,10 @@
+predicted: pair -0.004221716  Coulomb -0.050660592  Coulomb - pair -0.046438876
+t = 1  Helike  jmax 50   order 3, wide window: pair -0.004221785  Coulomb -0.050662429  total/predicted 1.000038   | orders 3-4, both windows: 0.999999 to 1.000038
+t = 1  Helike  jmax 60   order 3, wide window: pair -0.004221785  Coulomb -0.050662430  total/predicted 1.000038   | orders 3-4, both windows: 0.999999 to 1.000038
+t = 1  random  jmax 50   order 3, wide window: pair -0.004221785  Coulomb -0.050662429  total/predicted 1.000038   | orders 3-4, both windows: 0.999999 to 1.000038
+t = 1  random  jmax 60   order 3, wide window: pair -0.004221785  Coulomb -0.050662430  total/predicted 1.000038   | orders 3-4, both windows: 0.999999 to 1.000038
+t = 3  Helike  jmax 50   order 3, wide window: pair -0.004228296  Coulomb -0.050636683  total/predicted 0.999343   | orders 3-4, both windows: 0.999322 to 0.999914
+t = 3  Helike  jmax 60   order 3, wide window: pair -0.004228296  Coulomb -0.050636683  total/predicted 0.999343   | orders 3-4, both windows: 0.999322 to 0.999914
+t = 3  random  jmax 50   order 3, wide window: pair -0.004226674  Coulomb -0.050660536  total/predicted 0.999892   | orders 3-4, both windows: 0.999892 to 1.000421
+t = 3  random  jmax 60   order 3, wide window: pair -0.004226674  Coulomb -0.050660536  total/predicted 0.999892   | orders 3-4, both windows: 0.999892 to 1.000421
+written to kinetic_log_test.json

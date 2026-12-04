@@ -1,0 +1,21 @@
+1. clusters at the centre: strength and contact from the formula against the receipt
+   j = 2 H: strength 0.100290900448 (receipt 0.100290900448)   contact 0.469228491342 (receipt 0.469228491342)
+   j = 2 C: strength 0.001191143817 (receipt 0.001191143823)   contact 0.273557663265 (receipt 0.273557663291)
+   j = 4 H: strength 0.000000000000 (receipt 0.000000000000)   contact 0.163626359795 (receipt 0.163626359795)
+   j = 4 C: strength 3.475824480626 (receipt 3.475824480700)   contact 0.003228932267 (receipt 0.003228932269)
+   largest difference 7.4e-11  (PASS, bound 1e-9)
+2. pair kernel identity: largest relative difference 1.2e-13  (PASS, bound 1e-9)
+3. proper-time cutoff on the known case: psi(-1/2) = 0.036490; largest |A + psi(-1/2) B - exact| = 4.8e-08  (PASS, bound 1e-6)
+4. frozen-vertex block: shift x of the inputs that brings the gap to zero
+   g^2 = 0.002: gap at M* -0.029191; tree splitting Omega_C^2 - Omega_H^2 at the centre = 0.1454 = 9.1 gamma
+      Omega_H^2 lowered by x                 x = 0.2573 = 16.1 gamma
+      Omega_C^2 raised by x                  x = 0.5171 = 32.3 gamma
+      4 mu_4 raised by x                     x = 1.6582 = 103.6 gamma
+      splitting raised by x, half on each    x = 0.3254 = 20.3 gamma
+   g^2 = 0.004: gap at M* -0.053245; tree splitting Omega_C^2 - Omega_H^2 at the centre = 0.1454 = 4.5 gamma
+      Omega_H^2 lowered by x                 x = 0.4711 = 14.7 gamma
+      Omega_C^2 raised by x                  x = 1.1885 = 37.1 gamma
+      4 mu_4 raised by x                     none below 3
+      splitting raised by x, half on each    x = 0.6152 = 19.2 gamma
+   at the centre (tree inputs) the gap vanishes at g^2 = 0.000461
+written to kinetic_formula_checks.json

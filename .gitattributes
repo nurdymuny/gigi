@@ -41,3 +41,7 @@
 # Retain exporter whitespace and the historical Markdown hard line breaks.
 /docs/papers/helike-quantum-probe/figures/*.svg whitespace=cr-at-eol,-blank-at-eol
 /research/helike-quantum-probe-20261123/**/source/docs/research/*.md whitespace=cr-at-eol,-blank-at-eol
+
+# Retain the byte hashes of the finite kinetic and pole-work receipts.
+/research/lowest-note-*-20261203/** -text whitespace=cr-at-eol
+/research/lowest-note-pole-work-20261203/MANIFEST.txt whitespace=cr-at-eol,-blank-at-eol

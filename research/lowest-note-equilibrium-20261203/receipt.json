@@ -1,0 +1,141 @@
+{
+  "status": "PASS_RESTRICTED_CONTROL_FULL_EQUILIBRIUM_HELD",
+  "method_tests": 4,
+  "inputs_sha256": {
+    "fast_blocks.py": "3168725d548f797c8ad2b44db01d347236f4fe77fcdc1d0a65f8dd9799547f39",
+    "zp_t3.0_j200_61233664.json.gz": "1588b7247f649d4717bc3fcffa42d99bacb5ed20f716b63d5fb13e124e29267d",
+    "deep_meta.json": "7eda9214ba53bbbe6da9d51ff79f3216483b16ec0b02e836c0de537ae12bfb7b"
+  },
+  "removed_nonneutral_component": 4.262708703889879e-08,
+  "force_oracle": {
+    "jmax": 12,
+    "finite_differences": [
+      -456.8881074989258,
+      -456.83968399047444
+    ],
+    "richardson": -456.9042486684096,
+    "parallel": -456.90456723057036,
+    "fixed_slice_mutation": -460.99114577146946,
+    "fixed_slice_mutation_fails": true,
+    "j4_fd": [
+      2.6726226128359043,
+      2.6726593019209686
+    ],
+    "j4_exact_derivative": 2.672610382000339
+  },
+  "j4_only": {
+    "center": {
+      "pair_squared": 5.137519381220731,
+      "bare_slow_squared": 4.8987553216662745,
+      "bare_detuning": 0.23876405955445623
+    },
+    "force_M_coordinates": [
+      -1.1035982631282537,
+      -2.76061408363198
+    ],
+    "force_along_breathing": 2.947806167570417,
+    "pair_squared_slope": 10.690441528001358,
+    "slow_squared_slope": -7.067431917133467,
+    "total_detuning_slope": 17.757873445134827,
+    "cases": [
+      {
+        "g2": 0.002,
+        "gamma": 0.016,
+        "delta_m": [
+          0.004530802775294607,
+          0.00853443608103488
+        ],
+        "along_breathing": -0.009660073968836846,
+        "hand_breathing_shift": -0.009627935176212044,
+        "linear_displacement": [
+          0.004517633472326023,
+          0.008504975265205501
+        ],
+        "restricted_residual": 2.951308659484444e-15,
+        "min_j4_branch_overlap": 0.9999999254403972,
+        "detuning": {
+          "pair_squared": 5.0339352488805496,
+          "bare_slow_squared": 4.967278561894362,
+          "bare_detuning": 0.06665668698618799
+        }
+      },
+      {
+        "g2": 0.004,
+        "gamma": 0.032,
+        "delta_m": [
+          0.009090349366441819,
+          0.017132596869500194
+        ],
+        "along_breathing": -0.019389791385100014,
+        "hand_breathing_shift": -0.019255870352424088,
+        "linear_displacement": [
+          0.009035266944652046,
+          0.017009950530411003
+        ],
+        "restricted_residual": 2.6752923218931527e-15,
+        "min_j4_branch_overlap": 0.9999996989318973,
+        "detuning": {
+          "pair_squared": 4.929582824869984,
+          "bare_slow_squared": 5.036663865269572,
+          "bare_detuning": -0.10708104039958855
+        }
+      }
+    ]
+  },
+  "flat_endpoint": {
+    "2": {
+      "floor": 1.3333333333333326,
+      "matched_4_over_t": 2
+    },
+    "4": {
+      "floor": 2.510874706923952,
+      "matched_4_over_t": 0
+    }
+  },
+  "finite_projection": {
+    "scheme": "zeta muR=1; archived windows and first basis; one projection only",
+    "recorded_neutral_directions": 1,
+    "required_independent_directions": 2,
+    "windows": [
+      {
+        "window": [
+          0.003,
+          0.02
+        ],
+        "rows": [
+          {
+            "h": 0.05,
+            "slope": -1.0038272472468295,
+            "log_slope": -5.62563098535914
+          },
+          {
+            "h": 0.1,
+            "slope": -1.032901547189537,
+            "log_slope": -5.653316099950292
+          }
+        ],
+        "richardson": -0.9941358139325936
+      },
+      {
+        "window": [
+          0.004,
+          0.03
+        ],
+        "rows": [
+          {
+            "h": 0.05,
+            "slope": -0.9749733926118151,
+            "log_slope": -5.617684065151942
+          },
+          {
+            "h": 0.1,
+            "slope": -1.0023198218201252,
+            "log_slope": -5.644893287426071
+          }
+        ],
+        "richardson": -0.9658579162090452
+      }
+    ],
+    "status": "HOLD_FULL_EQUILIBRIUM"
+  }
+}

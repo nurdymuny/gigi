@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SAVED_FITS_ONLY",
+  "input_sha256": {
+    "fast_blocks.py": "3168725d548f797c8ad2b44db01d347236f4fe77fcdc1d0a65f8dd9799547f39",
+    "kinetic_log_test.py": "bdab8909f3bcc95a1f0ac97438872c0e00140ec477082651575befef949c43a3",
+    "kinetic_log_test.json": "91a0ae94e5ff36c0059c056d0e24e45752c3b627717d052483545b75c7073515",
+    "kinetic_log_test_log.txt": "b8ff45e59ef7a3b176d2e5554771a9fe991c1595c286bd68bd2521144d87deb5"
+  },
+  "source_log_sha256": "369cd6ff3a32c6ca306b5813a13519557e902e4b72ab26eb8a6c30d5e68b13cb",
+  "vacuum_slope_per_g2": -0.04643887583607148,
+  "max_refit_ratio_difference": 3.8385996603551575e-09,
+  "max_raw_cutoff_difference": [
+    1.476978261916173e-13,
+    1.8224866060734257e-12
+  ],
+  "max_cutoff_ratio_difference_all_fits": 3.460198731985997e-07,
+  "rows": [
+    {
+      "t": 1,
+      "mode": "Helike",
+      "wide_order3": 1.0000381037889046,
+      "range_order3_4": [
+        0.9999989344562876,
+        1.0000381037889046
+      ]
+    },
+    {
+      "t": 1,
+      "mode": "random",
+      "wide_order3": 1.0000381037898,
+      "range_order3_4": [
+        0.9999989344679628,
+        1.0000381037898
+      ]
+    },
+    {
+      "t": 3,
+      "mode": "Helike",
+      "wide_order3": 0.9993434781328562,
+      "range_order3_4": [
+        0.9993220539175435,
+        0.9999143084418953
+      ]
+    },
+    {
+      "t": 3,
+      "mode": "random",
+      "wide_order3": 0.9998920324351793,
+      "range_order3_4": [
+        0.9998920324351793,
+        1.0004205414286655
+      ]
+    }
+  ]
+}

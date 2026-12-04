@@ -1,0 +1,51 @@
+input centre_force.json sha256 0ab1eec8e5f1df53a1bc3d8c1f6c789c6ea571ac9f053d3a131b335fefc4bf8e
+input pole_evaluation.json sha256 6d3120dff848c06351bdf722f18f1134d8d78cfdc8e91a4b560bd9434554b0db
+input pair_terms_pole.json sha256 efc7519a3319987c100f0c7b6d11b1a2f0f70efde7a2a212a6d10eeace93c52e
+gate 1: closed nu-parts + substituted R-parts against the registered routine, C and P, both directions, centre and two M*: largest relative residual 4.9e-14  (PASS, bound 1e-12)
+gate 2: at the centre C_H(j=2) = 9.88387 (9.884), C^nu_H = 9.17845 (9.178), C_C(j=2) = 0.53038 (0.530)  (PASS, tolerance 5e-4)
+gate 3: (s - 1)^2 (k^nu_C - k^nu_H) -> 0.207050 against +0.20705 (linear extrapolation from s = 1.0010, 1.0002)  (PASS, tolerance 1e-4)
+
+sector j = 2, whole sector (and with the retained cluster removed):
+  centre  Helike    nu 0.139971 | C 9.883874 = C^nu 9.178445 + C_R 0.705429 | P 0.168150 = P^nu +0.029915 (square +0.013202, cross +0.016713) + P_R 0.138235 | k^nu -9.148531 (remainder sets: C^nu 9.178445, P^nu +0.029915, k^nu -9.148531)
+  centre  breathing nu 0.139971 | C 0.530375 = C^nu 0.062958 + C_R 0.467418 | P 0.034717 = P^nu +0.000317 (square +0.000069, cross +0.000248) + P_R 0.034399 | k^nu -0.062640 (remainder sets: C^nu 0.062958, P^nu +0.000317, k^nu -0.062640)
+  0.002   Helike    nu 0.137836 | C 10.021573 = C^nu 9.316024 + C_R 0.705549 | P 0.166972 = P^nu +0.029216 (square +0.012776, cross +0.016441) + P_R 0.137756 | k^nu -9.286808 (remainder sets: C^nu 9.316024, P^nu +0.029216, k^nu -9.286808)
+  0.002   breathing nu 0.137836 | C 0.529000 = C^nu 0.060495 + C_R 0.468505 | P 0.034747 = P^nu +0.000301 (square +0.000063, cross +0.000238) + P_R 0.034446 | k^nu -0.060194 (remainder sets: C^nu 0.060495, P^nu +0.000301, k^nu -0.060194)
+  0.004   Helike    nu 0.135720 | C 10.162321 = C^nu 9.456645 + C_R 0.705676 | P 0.165783 = P^nu +0.028500 (square +0.012341, cross +0.016158) + P_R 0.137283 | k^nu -9.428146 (remainder sets: C^nu 9.456645, P^nu +0.028500, k^nu -9.428146)
+  0.004   breathing nu 0.135720 | C 0.527596 = C^nu 0.057998 + C_R 0.469599 | P 0.034781 = P^nu +0.000285 (square +0.000058, cross +0.000227) + P_R 0.034496 | k^nu -0.057713 (remainder sets: C^nu 0.057998, P^nu +0.000285, k^nu -0.057713)
+  centre, C^nu by slice mode, Helike:    [0.0, 0.0, 4.592, 4.5833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0032, 0.0, 0.0, 0.0, 0.0]
+  centre, C^nu by slice mode, breathing: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.063, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+   s        nu       |  k^nu Helike    k^nu breathing | (s-1)^2 (k^nu_C - k^nu_H) | nu C^nu_H | residual against the registered routine (not gated)
+  1.1500  1.400e-01 |        -9.1485     -0.062640   | +0.204433                 | 1.284717  | 5.6e-14
+  1.0800  3.982e-02 |       -32.3636     -0.222723   | +0.205701                 | 1.291776  | 4.5e-14
+  1.0400  9.955e-03 |      -129.8966     -0.897419   | +0.206399                 | 1.295575  | 1.2e-13
+  1.0200  2.489e-03 |      -520.4322     -3.603797   | +0.206731                 | 1.297357  | 3.8e-13
+  1.0100  6.222e-04 |     -2083.3693    -14.444615   | +0.206892                 | 1.298212  | 2.2e-11
+  1.0050  1.556e-04 |     -8336.7009    -57.838569   | +0.206972                 | 1.298628  | 1.1e-11
+  1.0010  6.222e-06 |   -208481.2670  -1447.181908   | +0.207034                 | 1.298957  | 2.1e-09
+  1.0002  2.489e-07 |  -5212348.2179  -36185.676983   | +0.207047                 | 1.299022  | 5.4e-08
+
+allocation at the centre: k^nu_H = -9.148531, k^nu_C = -0.062640, Delta k_R = +9.311449 - (+9.085890) = +0.225559; kbar_R = 0 is the old kbar = -4.605586 (old points: 0, -4.655724, +4.655724)
+
+g^2 = 0.002  (registered: kbar = 0 -0.088186, all on Helike -0.069597, all on breathing -0.080329)
+  row: k_rem Helike, breathing | gap (with pair terms) | lowest Helike root, slow share, slow level | lowest neutral root, slow share
+  kbar_R = 0                             -9.2613,  +0.0501 | -0.069839 (-0.069883) | 2.271827, 0.036, 2.3763 | 2.132148, 0.610
+  kbar_R = 0, linearized                 -9.2613,  +0.0501 | -0.069543 (-0.069579) | 2.271196, 0.056, 2.3484 | 2.132111, 0.610
+  kbar_R = -Delta k_R/2                  -9.3741,  -0.0626 | -0.069295 (-0.069336) | 2.271913, 0.034, 2.3789 | 2.133323, 0.606
+  kbar_R = -Delta k_R/2, linearized      -9.3741,  -0.0626 | -0.068965 (-0.068999) | 2.271300, 0.053, 2.3502 | 2.133370, 0.606
+  kbar_R = +Delta k_R/2                  -9.1485,  +0.1629 | -0.070385 (-0.070431) | 2.271738, 0.038, 2.3738 | 2.130968, 0.614
+  kbar_R = +Delta k_R/2, linearized      -9.1485,  +0.1629 | -0.070122 (-0.070161) | 2.271087, 0.058, 2.3465 | 2.130842, 0.614
+  kbar_R = 0, k^nu and Delta k at M*     -9.3987,  +0.0516 | -0.069899 (-0.069944) | 2.271931, 0.034, 2.3794 | 2.132133, 0.610
+
+g^2 = 0.004  (registered: kbar = 0 -0.136507, all on Helike -0.090009, all on breathing -0.146249)
+  row: k_rem Helike, breathing | gap (with pair terms) | lowest Helike root, slow share, slow level | lowest neutral root, slow share
+  kbar_R = 0                             -9.2613,  +0.0501 | -0.090486 (-0.090550) | 2.275203, 0.007, 2.6371 | 2.094232, 0.574
+  kbar_R = 0, linearized                 -9.2613,  +0.0501 | -0.090397 (-0.090457) | 2.274923, 0.012, 2.5091 | 2.094129, 0.574
+  kbar_R = -Delta k_R/2                  -9.3741,  -0.0626 | -0.089416 (-0.089471) | 2.275243, 0.006, 2.6441 | 2.096410, 0.568
+  kbar_R = -Delta k_R/2, linearized      -9.3741,  -0.0626 | -0.089216 (-0.089267) | 2.274967, 0.011, 2.5126 | 2.096535, 0.568
+  kbar_R = +Delta k_R/2                  -9.1485,  +0.1629 | -0.091562 (-0.091635) | 2.275163, 0.007, 2.6302 | 2.092039, 0.580
+  kbar_R = +Delta k_R/2, linearized      -9.1485,  +0.1629 | -0.091591 (-0.091660) | 2.274877, 0.012, 2.5056 | 2.091694, 0.580
+  kbar_R = 0, k^nu and Delta k at M*     -9.5391,  +0.0533 | -0.090564 (-0.090628) | 2.275298, 0.006, 2.6544 | 2.094171, 0.574
+
+gate 4: roots against the old parametrization at kbar = kbar_R + (k^nu_H + k^nu_C)/2, all rows: largest difference 4.4e-16  (PASS, bound 1e-12)
+written to kinetic_nu_split.json

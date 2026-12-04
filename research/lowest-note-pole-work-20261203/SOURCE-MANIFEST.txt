@@ -1,0 +1,47 @@
+sha256                                                                bytes  group               file
+e36e4e460e06efa4994a24abd0ced9cc42f83c0b4f07424d7bd4f4d56855297a      15430  report              REPORT.md
+7fbb9e45c69a4d176ac06f4fdfc56bf2f603b626746f76a51a848f1a5d684c2b       6701  this block          static_log_check.py
+17669c8ff83f9e97ad62c482e69d28d0b8677d0f0992903a8a03ddbb50ade408       1795  this block          static_log_check_log.txt
+c94fb0a4636af2760fdf1f305827aaa1c096730eabb9c66d234126157fc15275      11054  this block          static_log_check.json
+eb3ac8303a9e57dec14cc2e355d23cbcf6ecaa9c68018562cb526c03d09d5a51      12071  this block          kinetic_nu_split.py
+7a0253298e2d6e202cd602339dd300af99b538de38835749e35f72baddcbfeae       6234  this block          kinetic_nu_split_log.txt
+676f8926fb8549a86858ec23a8e5f4fcc605fccf16b65403b183f778f1bd6723      45857  this block          kinetic_nu_split.json
+7f1ff2c3604805b29a9e47a31676d87d1a1c1255539e0117a9688e6d80fa9aa9      21691  this block          pair_terms_pole.py
+f1f4ffa4e0eec9a7ee7c49b85919a3dc22124daceea2a5ce9b3d5cfb9355e22b       7246  this block          pair_terms_pole_log.txt
+efc7519a3319987c100f0c7b6d11b1a2f0f70efde7a2a212a6d10eeace93c52e      34453  this block          pair_terms_pole.json
+e417f0f16be76bad9d9a8eee735193f5a109ef12fa3c59458c39ee21f42960bb      14517  this block          pair_gauss_check.py
+f896a9ffcfcdda20c63e17d97e076f0d3d3bfa7d443becab55449901d8ab071b       2427  this block          pair_gauss_check_log.txt
+f02609c279a15bf6edcc2d6df51fc89647657d3ce5d939455f70d5a1c719b9f1       4848  this block          pair_gauss_check.json
+4d26ec9a6d011b52ffe3f7e93190bfc931174e0fe9236fac9cba63d67462e112      12044  this block          pole_evaluation.py
+2f167a2ff577eec792d1a894ee562f7df7537ab01066395fdd1086e408801966       5752  this block          pole_evaluation_log.txt
+6d3120dff848c06351bdf722f18f1134d8d78cfdc8e91a4b560bd9434554b0db      25152  this block          pole_evaluation.json
+f8a3e1b1e1c4cb205577de60d5e56d32c4acd26beb363e5346103e9cb5a414db       9192  imported or read    sourced_log_check.py
+6045cb42b735a4dc5bb76beb47835d121286b1b4b5ccc9154ea4482c39505f60       1874  imported or read    sourced_log_check_log.txt
+ecef212abeefb2ea9ec4b46ae16a6174bbb348ee97b53a7c0b7500c61d864274      12558  imported or read    sourced_log_check.json
+5297a6da78f6cd14fef4ad06d519a9f644c1fa2bbba741266116eac1285505b9       6065  imported or read    centre_force.py
+3e30eb06e9ab44d207e45c8c0b70943f0c4483ea74873755244befece42c8a7d       1074  imported or read    centre_force_log.txt
+0ab1eec8e5f1df53a1bc3d8c1f6c789c6ea571ac9f053d3a131b335fefc4bf8e       7339  imported or read    centre_force.json
+582155f64862c18dec8b1dccca157ac0eb769e30c4e8477e5ea72898cbd188a8      10800  earlier, quoted     finite_dk.py
+746b1d88aabd07cb3c43e19aa470c86c4c1d75c892176c7bf4ed7847cd55150c       2180  earlier, quoted     finite_dk_log.txt
+ed2c643b3f4192ef09fb6560f1cbebfaa8743272817e73828eb6774706ffc460       4162  earlier, quoted     finite_dk.json
+2ba45f310adef7e95b05c9fe9b19959500c05b8587580daed29c490edd61607f       2467  earlier, quoted     coulomb_j2_split.py
+6bcec9a16c9878a2d34406d49a6753e49f9776ba0258bc193b91343bcb4ed493       1749  earlier, quoted     coulomb_j2_split_log.txt
+a60276e3c5e2427548358b752dad5e2be8ae7e6fe7dc98ba6b333b659a2882b2       7271  earlier, quoted     kinetic_formula_checks.py
+f9c49bd2a6c299b137bdcd6bb55440d587f0d4caddc219ae85a2ae3392e6bf48       1861  earlier, quoted     kinetic_formula_checks_log.txt
+ae1374bf9d2990f51caf01a453673ae39c17b92183b6120e9914e1eabe8c38a6       1066  earlier, quoted     kinetic_formula_checks.json
+4555a8e8427f5752a234f1017d87cff543f5b6bcfeb8f7b6ccd839a92adbf4ab       8728  earlier, quoted     extractor_calibration.py
+78b0f55c189402e69c32afbe91c844098b49ad7ee7365d544376e9ace6aae698      13682  earlier, quoted     extractor_calibration_log.txt
+fe67b8efd58d7546c2710afda559e6cd2ed0422aab0476fc632fede2b2d54633      16368  earlier, quoted     extractor_calibration.json
+02c20eda389c0d22e4e4d4405773253073bd62b2a02f8fcbc07428dfe67c0244      10576  earlier, quoted     centre_shift.py
+288a9ddfb19df5c77b7f7418f2a31169d46419cab4b50c40e82e727fcfabf512       3678  earlier, quoted     centre_shift_log.txt
+925893519b4821ae1407356a67e67b8e908054e39568475c8697f79d02c233e6      18669  earlier, quoted     centre_shift.json
+3168725d548f797c8ad2b44db01d347236f4fe77fcdc1d0a65f8dd9799547f39       3901  imported or read    fast_blocks.py
+b1ae269379cf3592d5dfe306b675323fab02a860e12c0d28dc800f091731e579      92753  imported or read    six_shapes_check.py
+0eeb8e64700aadcaa1e304431f58b137168d2f4ff383e690a5013410f231ad4f    1409680  stage 2 cache       stage2_cache/static_Helike_+1.npz
+b7e1d0e7d5b3620ba0f5264e22551c9c21887cff09120bedecb9fc64b54122ee    1409680  stage 2 cache       stage2_cache/static_Helike_+2.npz
+137267a546b596a6d0c1ad57cb84d179cb3972f10afad1746c3a0b8dcb4cecc6    1409680  stage 2 cache       stage2_cache/static_Helike_-1.npz
+64d68eed25ef07ac4f1fcd4a39b0ccdfeee2d8f9f5b64095d1fa80e15332995f    1409680  stage 2 cache       stage2_cache/static_Helike_-2.npz
+efc64ea4bf931004f136bafeef61034f20a8b341e9cb93448f152e5545ccac96    1409680  stage 2 cache       stage2_cache/static_breathing_+1.npz
+17401c012a50462cdef89f5f3906026372499c3bf0b3fe3214249ef560a3109c    1409680  stage 2 cache       stage2_cache/static_breathing_+2.npz
+38c068c1b3ac07523a05726bd9f03406ec3aa68dac52bb01f6f7d09595e9730f    1409680  stage 2 cache       stage2_cache/static_breathing_-1.npz
+24d5f1792ca00a7b74d587925984469b6380f097379bf7cd4455996b2408e328    1409680  stage 2 cache       stage2_cache/static_breathing_-2.npz

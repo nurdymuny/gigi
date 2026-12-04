@@ -1,0 +1,14 @@
+breathing direction (M11, sqrt2 M22): [-0.488757, -0.87242]; orthogonal neutral direction: [0.87242, -0.488757]; non-neutral part removed 4.26e-08
+checks: {"trace_j3_dir0": [-105.2489610056538, -105.24896097024339], "trace_j3_dir1": [-13.066732493561119, -13.066732432776007], "j4_lowest_mu_and_slopes": [1.2843798453052038, 2.6726103820003413, 0.3503894618357198], "j2_lowest_mu_and_mean_slopes": [1.29239474122933, 0.045305305141244846, 1.2801582893228471]}
+  j = 25  (1 s)
+  j = 50  (6 s)
+  j = 75  (19 s)
+  j = 100  (48 s)
+  j = 125  (98 s)
+  j = 150  (188 s)
+  j = 175  (320 s)
+  j = 200  (503 s)
+raw unsubtracted slope, j = 1..12: breathing -456.904567, orthogonal 1.477682
+breathing: zeta force -1.02074 to -1.01575 (median -1.01719) | log coefficient / predicted 0.99993 to 1.00016
+orthogonal: zeta force -3.20240 to -3.12225 (median -3.13248) | log coefficient / predicted 0.99955 to 1.00353
+written to centre_force.json  (503 s)

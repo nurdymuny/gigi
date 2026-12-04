@@ -1,0 +1,238 @@
+{
+  "status": "PASS_PAPER_COUPLING_GAUSSIAN_ONLY",
+  "tests_passed": 10,
+  "inputs_sha256": {
+    "prior_block_receipt": "6a29bab3b9d0547ef4d68eae8de6adf628db55673ebefcb3ab722a643badd207",
+    "static_potential_receipt": "82d95222b466569ceb5e2e399f0aae7b8ba6b43b59263264f3baf1eb17970495"
+  },
+  "setting": {
+    "t": 3,
+    "s": 1.15,
+    "M": [
+      [
+        1.3279056191361391,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.3,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.3
+      ]
+    ],
+    "volume": 34.18931254658433
+  },
+  "static_anchor": {
+    "omega": 1.090107022967172,
+    "curvature": 8.890906102851844,
+    "archived_shift": 0.016311987567333725,
+    "calculated_shift_from_gamma": 0.01631198756733372,
+    "calculated_shift_from_paper": 0.01631198756733372
+  },
+  "gamma_ratio_to_legacy": 273.51450037267466,
+  "runs": [
+    {
+      "paper_g2": 0.002,
+      "gamma": 0.016,
+      "legacy_gamma": 5.849781265051523e-05,
+      "reduced_kinetic_coefficient": 0.5,
+      "reduced_breathing_minus_helike": -0.02787785338651827,
+      "modes": {
+        "H": {
+          "ordered_pairs": [
+            2
+          ],
+          "direct": [
+            2.1872932284258972,
+            2.2778739197725675
+          ],
+          "schur": [
+            2.1872932284258977,
+            2.277873919772568
+          ],
+          "max_error": 4.440892098500626e-16,
+          "lowest_mass_normalized_weights": [
+            0.9527005698905652,
+            0.04729943010943488
+          ],
+          "constant_mass_slow": 2.191034497152296
+        },
+        "H_perp": {
+          "ordered_pairs": [
+            2
+          ],
+          "direct": [
+            2.187293228426498,
+            2.2778739197719418
+          ],
+          "schur": [
+            2.187293228426498,
+            2.2778739197719426
+          ],
+          "max_error": 8.881784197001252e-16,
+          "lowest_mass_normalized_weights": [
+            0.95270056989697,
+            0.047299430103029935
+          ],
+          "constant_mass_slow": 2.191034497152343
+        },
+        "C": {
+          "ordered_pairs": [
+            2,
+            4
+          ],
+          "direct": [
+            2.1315375216528607,
+            2.2736683272348848,
+            2.3587987777409167
+          ],
+          "schur": [
+            2.1315375216528603,
+            2.2736683272348843,
+            2.3587987777409167
+          ],
+          "max_error": 4.440892098500626e-16,
+          "lowest_mass_normalized_weights": [
+            0.5821556610837425,
+            0.00012926589108044282,
+            0.4177150730251772
+          ],
+          "constant_mass_slow": 2.2076618744538257
+        }
+      },
+      "j4_raw_coupling": 0.502102375769659,
+      "j4_bare_squared_detuning": 0.23876406655248417,
+      "rejected_mutations": [
+        "wrong_scale",
+        "omit_static",
+        "forward_only",
+        "shift_pole",
+        "drop_j2",
+        "identical_pair_factor"
+      ]
+    },
+    {
+      "paper_g2": 0.004,
+      "gamma": 0.032,
+      "legacy_gamma": 0.00011699562530103046,
+      "reduced_kinetic_coefficient": 0.5,
+      "reduced_breathing_minus_helike": -0.05112147501789854,
+      "modes": {
+        "H": {
+          "ordered_pairs": [
+            2
+          ],
+          "direct": [
+            2.19379232081514,
+            2.282831582848902
+          ],
+          "schur": [
+            2.19379232081514,
+            2.282831582848902
+          ],
+          "max_error": 0.0,
+          "lowest_mass_normalized_weights": [
+            0.8952795682498605,
+            0.10472043175013947
+          ],
+          "constant_mass_slow": 2.202017670660072
+        },
+        "H_perp": {
+          "ordered_pairs": [
+            2
+          ],
+          "direct": [
+            2.193792320816375,
+            2.2828315828476167
+          ],
+          "schur": [
+            2.1937923208163754,
+            2.2828315828476167
+          ],
+          "max_error": 4.440892098500626e-16,
+          "lowest_mass_normalized_weights": [
+            0.8952795682616178,
+            0.10472043173838205
+          ],
+          "constant_mass_slow": 2.2020176706601675
+        },
+        "C": {
+          "ordered_pairs": [
+            2,
+            4
+          ],
+          "direct": [
+            2.091549370779343,
+            2.273668370351572,
+            2.4092609133709444
+          ],
+          "schur": [
+            2.091549370779343,
+            2.2736683703515705,
+            2.409260913370944
+          ],
+          "max_error": 1.3322676295501878e-15,
+          "lowest_mass_normalized_weights": [
+            0.5335475127729093,
+            0.00014762984002867084,
+            0.46630485738706223
+          ],
+          "constant_mass_slow": 2.2020536196354117
+        }
+      },
+      "j4_raw_coupling": 0.710079989513204,
+      "j4_bare_squared_detuning": 0.23876406655248417,
+      "rejected_mutations": [
+        "wrong_scale",
+        "omit_static",
+        "forward_only",
+        "shift_pole",
+        "drop_j2",
+        "identical_pair_factor"
+      ]
+    }
+  ],
+  "harmonic": {
+    "H": 2.1802140459343438,
+    "H_perp": 2.1802140459343438,
+    "C": 2.21331319850315
+  },
+  "harmonic_reduced_gap": 0.01654957628440301,
+  "unsourced": {
+    "H": {
+      "omega": 2.3395156193822113,
+      "squared_cluster_overlap": 0.9999999999999998,
+      "pair_minus_slow": {
+        "2": -0.06584480659569625
+      }
+    },
+    "H_perp": {
+      "omega": 2.339515619382211,
+      "squared_cluster_overlap": 0.9999999999999996,
+      "pair_minus_slow": {
+        "2": -0.0658448065956958
+      }
+    },
+    "C": {
+      "omega": 2.3100307331387215,
+      "squared_cluster_overlap": 0.999561085071918,
+      "pair_minus_slow": {
+        "2": -0.036359920352206476,
+        "4": -0.043421066429270905
+      }
+    }
+  },
+  "finite_kappa": {
+    "status": "HELD",
+    "missing": [
+      "complete Gauss-completed and sourced finite vertices",
+      "finite electric matching condition in the same scheme as the static potential",
+      "remaining fast channels and a cutoff-stable remainder"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+beta = 1.587713; h = 0.002; sectors j = 1..165; grid s = 0.002 .. 0.04 (24 points)
+    Helike, x = -2 h done  (114 s)
+    Helike, x = -1 h done  (244 s)
+    Helike, x = +1 h done  (343 s)
+    Helike, x = +2 h done  (458 s)
+Helike: Omega^2 = 4.753333, Sigma = -0.720000, K = 5.473333 (unsourced model Hessian 5.473333; from the magnetic field 5.473333); beta K = 8.690084
+  PhiH at s = 0.002, 0.00437, 0.00955: 8.962732 9.048492 9.121937 | limit 8.689953 = 0.99998 x beta K  (gate 1 PASS) | nine sqrt(s) fits: 0.99990 to 1.00124; six fits in integer powers only: 1.02130 to 1.03802
+  step check: largest |D_h - D_2h| / |D_h| on the grid 1.4e-05  (gate 2 PASS, bound 1e-4) | truncation at s = 0.002: sectors above 155 change PhiH by 4.1e-07 relative | oddness, largest |g(+h) + g(-h)| / |g(+h)|: 3.4e-12
+    breathing, x = -2 h done  (552 s)
+    breathing, x = -1 h done  (665 s)
+    breathing, x = +1 h done  (758 s)
+    breathing, x = +2 h done  (874 s)
+breathing: Omega^2 = 4.898755, Sigma = -0.447673, K = 5.346428 (unsourced model Hessian 5.346428; from the magnetic field 5.346428); beta K = 8.488595
+  PhiH at s = 0.002, 0.00437, 0.00955: 8.770065 8.820907 8.788626 | limit 8.493811 = 1.00061 x beta K  (gate 1 PASS) | nine sqrt(s) fits: 0.99747 to 1.00122; six fits in integer powers only: 1.02578 to 1.04905
+  step check: largest |D_h - D_2h| / |D_h| on the grid 9.0e-06  (gate 2 PASS, bound 1e-4) | truncation at s = 0.002: sectors above 155 change PhiH by 6.5e-06 relative | oddness, largest |g(+h) + g(-h)| / |g(+h)|: 2.0e+00
+gate 1, both limits within 0.2 percent of beta K: PASS;  gate 2, step check: PASS
+written to static_log_check.json  (874 s)

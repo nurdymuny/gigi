@@ -1,0 +1,27 @@
+gate 1, cut pair kernel: against direct quadrature (j = 3, eps = 0.002 and 0.04) 1.6e-13; against the uncut sum at eps = 1e-8 1.0e-10; row sums against pair-by-pair evaluation (j = 40) 1.6e-12  (PASS, bound 1e-9)
+lowest eigenvalues of Gamma^T Gamma in the sector j = 2: [0.13997, 6.27329, 6.27329, 9.32, 15.45333, 15.45333]
+  j = 25  (2 s)
+  j = 50  (5 s)
+  j = 75  (18 s)
+  j = 100  (49 s)
+  j = 125  (106 s)
+  j = 150  (181 s)
+uncut sector sums, retained clusters included:  j | P Helike, P breathing | C Helike, C breathing | k breathing - k Helike
+   1 |   0.05464   0.03568 |   0.61878   0.13290 |  +0.46691
+   2 |   0.16815   0.03472 |   9.88387   0.53038 |  +9.22007
+   3 |   0.09095   0.04090 |   1.68287   1.86651 |  -0.23369
+   4 |   0.09502   0.63161 |   1.02412   1.08110 |  +0.47962
+   5 |   0.05702   0.16278 |   0.76169   0.77505 |  +0.09240
+   6 |   0.04527   0.08866 |   0.60601   0.61079 |  +0.03860
+   7 |   0.03861   0.06128 |   0.50533   0.50730 |  +0.02070
+   8 |   0.03388   0.04736 |   0.43471   0.43556 |  +0.01264
+gate 2, retained clusters: Delta P +0.580115 (registered +0.580115), Delta C -0.356068 (-0.356068), sqrt(eps) coefficient -0.45612 (-0.45612)  (PASS)
+sectors to j = 155: primary +9.311449 (sqrt coefficient -23.2569) | control +9.311631 | free degree 4: +9.310681, degree 6: +9.311413 | raw sector remainder +9.200189
+sectors to j = 165: primary +9.311449 (sqrt coefficient -23.2569) | control +9.311631 | free degree 4: +9.310681, degree 6: +9.311413 | raw sector remainder +9.200203
+raw sector terms: (j+1)^3 Delta k_j at j = 125, 145, 164, 165: 5.816 5.813 5.812 5.812
+gate 3, primary - control = -0.00018  (PASS, bound 0.02)
+gate 4, primary - (raw + 0.111) = +0.00025  (PASS, bound 0.02)
+cutoff: primary at j = 165 minus primary at j = 155: +1.46e-08; raw sector remainder changes by +1.38e-05
+remainder Delta k: primary +9.311449, control +9.311631, raw + offset +9.311203
+with the retained clusters (+0.936183): Delta k = +10.247632 (primary), +10.247814 (control)
+written to finite_dk.json  (251 s)

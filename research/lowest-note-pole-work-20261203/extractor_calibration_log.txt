@@ -1,0 +1,148 @@
+closed form against direct summation of its convergent part, lam = 1 and 2: 3.1e-32, 3.9e-18  (PASS, bound 1e-15)
+
+known case lam0 = 1, h = 0.05, shells k >= 2: exact difference quotient 0.454606465, exact log coefficient B = 0.375000 (dC = 0.750000)
+ heat fit, log coefficient free:
+  0.003-0.02/order3          free +0.454602  B +0.374999   error -0.00000 (-0.00%)
+  0.003-0.02/order4          free +0.454306  B +0.374964   error -0.00030 (-0.07%)
+  0.004-0.03/order3          free +0.454604  B +0.375000   error -0.00000 (-0.00%)
+  0.004-0.03/order4          free +0.454600  B +0.374999   error -0.00001 (-0.00%)
+  0.003-0.03/order3          free +0.454604  B +0.375000   error -0.00000 (-0.00%)
+  0.003-0.03/order4          free +0.454587  B +0.374998   error -0.00002 (-0.00%)
+ heat fit, log coefficient fixed:
+  0.003-0.02/order3          fixed +0.454607   error +0.00000 (+0.00%)
+  0.003-0.02/order4          fixed +0.454607   error +0.00000 (+0.00%)
+  0.004-0.03/order3          fixed +0.454606   error +0.00000 (+0.00%)
+  0.004-0.03/order4          fixed +0.454607   error +0.00000 (+0.00%)
+  0.003-0.03/order3          fixed +0.454607   error +0.00000 (+0.00%)
+  0.003-0.03/order4          fixed +0.454607   error +0.00000 (+0.00%)
+ heat integral (archived zeta_diff):
+  fit 0.003-0.03/tau0 0.01   force +0.454357  dC +0.749912  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000014   error -0.00025 (-0.05%)
+  fit 0.003-0.03/tau0 0.02   force +0.454357  dC +0.749912  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000014   error -0.00025 (-0.05%)
+  fit 0.003-0.03/tau0 0.03   force +0.454357  dC +0.749912  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000014   error -0.00025 (-0.05%)
+  fit 0.004-0.03/tau0 0.01   force +0.454273  dC +0.749880  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000020   error -0.00033 (-0.07%)
+  fit 0.004-0.03/tau0 0.02   force +0.454273  dC +0.749880  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000020   error -0.00033 (-0.07%)
+  fit 0.004-0.03/tau0 0.03   force +0.454273  dC +0.749880  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000020   error -0.00033 (-0.07%)
+  fit 0.003-0.02/tau0 0.01   force +0.454481  dC +0.749957  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000006   error -0.00013 (-0.03%)
+  fit 0.003-0.02/tau0 0.02   force +0.454481  dC +0.749957  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000006   error -0.00013 (-0.03%)
+  fit 0.002-0.03/tau0 0.01   force +0.454433  dC +0.749941  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000008   error -0.00017 (-0.04%)
+  fit 0.002-0.03/tau0 0.02   force +0.454433  dC +0.749941  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000008   error -0.00017 (-0.04%)
+  fit 0.002-0.03/tau0 0.03   force +0.454433  dC +0.749941  c_m32 +0.000000  c_m12 -0.000000  c_0 +0.000008   error -0.00017 (-0.04%)
+ largest |error|: heat fit free 3.00e-04 (0.066%), fixed 1.02e-06 (0.0002%); heat integral 3.33e-04 (0.07%), at its default settings 2.50e-04 (0.05%)
+ largest log-coefficient error: heat fit 0.0095%, heat integral 0.02%
+
+known case lam0 = 2, h = 0.05, shells k >= 2: exact difference quotient 0.807314732, exact log coefficient B = 0.750000 (dC = 1.500000)
+ heat fit, log coefficient free:
+  0.003-0.02/order3          free +0.807311  B +0.749999   error -0.00000 (-0.00%)
+  0.003-0.02/order4          free +0.807241  B +0.749991   error -0.00007 (-0.01%)
+  0.004-0.03/order3          free +0.807314  B +0.750000   error -0.00000 (-0.00%)
+  0.004-0.03/order4          free +0.807221  B +0.749988   error -0.00009 (-0.01%)
+  0.003-0.03/order3          free +0.807314  B +0.750000   error -0.00000 (-0.00%)
+  0.003-0.03/order4          free +0.807304  B +0.749999   error -0.00001 (-0.00%)
+ heat fit, log coefficient fixed:
+  0.003-0.02/order3          fixed +0.807315   error +0.00000 (+0.00%)
+  0.003-0.02/order4          fixed +0.807315   error +0.00000 (+0.00%)
+  0.004-0.03/order3          fixed +0.807315   error +0.00000 (+0.00%)
+  0.004-0.03/order4          fixed +0.807315   error +0.00000 (+0.00%)
+  0.003-0.03/order3          fixed +0.807315   error +0.00000 (+0.00%)
+  0.003-0.03/order4          fixed +0.807315   error +0.00000 (+0.00%)
+ heat integral (archived zeta_diff):
+  fit 0.003-0.03/tau0 0.01   force +0.805349  dC +1.499309  c_m32 +0.000000  c_m12 -0.000002  c_0 +0.000108   error -0.00197 (-0.24%)
+  fit 0.003-0.03/tau0 0.02   force +0.805349  dC +1.499309  c_m32 +0.000000  c_m12 -0.000002  c_0 +0.000108   error -0.00197 (-0.24%)
+  fit 0.003-0.03/tau0 0.03   force +0.805349  dC +1.499309  c_m32 +0.000000  c_m12 -0.000002  c_0 +0.000108   error -0.00197 (-0.24%)
+  fit 0.004-0.03/tau0 0.01   force +0.804714  dC +1.499063  c_m32 +0.000000  c_m12 -0.000004  c_0 +0.000158   error -0.00260 (-0.32%)
+  fit 0.004-0.03/tau0 0.02   force +0.804714  dC +1.499063  c_m32 +0.000000  c_m12 -0.000004  c_0 +0.000158   error -0.00260 (-0.32%)
+  fit 0.004-0.03/tau0 0.03   force +0.804714  dC +1.499063  c_m32 +0.000000  c_m12 -0.000004  c_0 +0.000158   error -0.00260 (-0.32%)
+  fit 0.003-0.02/tau0 0.01   force +0.806310  dC +1.499659  c_m32 +0.000000  c_m12 -0.000001  c_0 +0.000048   error -0.00100 (-0.12%)
+  fit 0.003-0.02/tau0 0.02   force +0.806310  dC +1.499659  c_m32 +0.000000  c_m12 -0.000001  c_0 +0.000048   error -0.00100 (-0.12%)
+  fit 0.002-0.03/tau0 0.01   force +0.805966  dC +1.499541  c_m32 +0.000000  c_m12 -0.000001  c_0 +0.000065   error -0.00135 (-0.17%)
+  fit 0.002-0.03/tau0 0.02   force +0.805966  dC +1.499541  c_m32 +0.000000  c_m12 -0.000001  c_0 +0.000065   error -0.00135 (-0.17%)
+  fit 0.002-0.03/tau0 0.03   force +0.805966  dC +1.499541  c_m32 +0.000000  c_m12 -0.000001  c_0 +0.000065   error -0.00135 (-0.17%)
+ largest |error|: heat fit free 9.38e-05 (0.012%), fixed 4.73e-07 (0.0001%); heat integral 2.60e-03 (0.32%), at its default settings 1.97e-03 (0.24%)
+ largest log-coefficient error: heat fit 0.0016%, heat integral 0.06%
+
+known case lam0 = 1, h = 0.05, shells k >= 6: exact difference quotient 1.291762044, exact log coefficient B = 0.375000 (dC = 0.750000)
+ heat fit, log coefficient free:
+  0.003-0.02/order3          free +1.288981  B +0.374676   error -0.00278 (-0.22%)
+  0.003-0.02/order4          free +1.291202  B +0.374933   error -0.00056 (-0.04%)
+  0.004-0.03/order3          free +1.306709  B +0.376967   error +0.01495 (+1.16%)
+  0.004-0.03/order4          free +1.288544  B +0.374608   error -0.00322 (-0.25%)
+  0.003-0.03/order3          free +1.297812  B +0.375794   error +0.00605 (+0.47%)
+  0.003-0.03/order4          free +1.290209  B +0.374814   error -0.00155 (-0.12%)
+ heat fit, log coefficient fixed:
+  0.003-0.02/order3          fixed +1.291562   error -0.00020 (-0.02%)
+  0.003-0.02/order4          fixed +1.291769   error +0.00001 (+0.00%)
+  0.004-0.03/order3          fixed +1.291776   error +0.00001 (+0.00%)
+  0.004-0.03/order4          fixed +1.291713   error -0.00005 (-0.00%)
+  0.003-0.03/order3          fixed +1.291660   error -0.00010 (-0.01%)
+  0.003-0.03/order4          fixed +1.291743   error -0.00002 (-0.00%)
+ heat integral (archived zeta_diff):
+  fit 0.003-0.03/tau0 0.01   force -0.661906  dC +0.054608  c_m32 +0.000001  c_m12 -0.002352  c_0 +0.111862   error -1.95367 (-151.24%)
+  fit 0.003-0.03/tau0 0.02   force -0.661906  dC +0.054608  c_m32 +0.000001  c_m12 -0.002352  c_0 +0.111862   error -1.95367 (-151.24%)
+  fit 0.003-0.03/tau0 0.03   force -0.661906  dC +0.054608  c_m32 +0.000001  c_m12 -0.002352  c_0 +0.111862   error -1.95367 (-151.24%)
+  fit 0.004-0.03/tau0 0.01   force -1.323314  dC -0.201379  c_m32 +0.000001  c_m12 -0.003687  c_0 +0.163245   error -2.61508 (-202.44%)
+  fit 0.004-0.03/tau0 0.02   force -1.323314  dC -0.201379  c_m32 +0.000001  c_m12 -0.003687  c_0 +0.163245   error -2.61508 (-202.44%)
+  fit 0.004-0.03/tau0 0.03   force -1.323314  dC -0.201379  c_m32 +0.000001  c_m12 -0.003687  c_0 +0.163245   error -2.61508 (-202.44%)
+  fit 0.003-0.02/tau0 0.01   force +0.363635  dC +0.428483  c_m32 +0.000000  c_m12 -0.000931  c_0 +0.047840   error -0.92813 (-71.85%)
+  fit 0.003-0.02/tau0 0.02   force +0.363635  dC +0.428483  c_m32 +0.000000  c_m12 -0.000931  c_0 +0.047840   error -0.92813 (-71.85%)
+  fit 0.002-0.03/tau0 0.01   force -0.001516  dC +0.303356  c_m32 +0.000000  c_m12 -0.001242  c_0 +0.065522   error -1.29328 (-100.12%)
+  fit 0.002-0.03/tau0 0.02   force -0.001516  dC +0.303356  c_m32 +0.000000  c_m12 -0.001242  c_0 +0.065522   error -1.29328 (-100.12%)
+  fit 0.002-0.03/tau0 0.03   force -0.001516  dC +0.303356  c_m32 +0.000000  c_m12 -0.001242  c_0 +0.065522   error -1.29328 (-100.12%)
+ largest |error|: heat fit free 1.49e-02 (1.157%), fixed 2.00e-04 (0.0155%); heat integral 2.62e+00 (202.44%), at its default settings 1.95e+00 (151.24%)
+ largest log-coefficient error: heat fit 0.5245%, heat integral 126.85%
+
+known case lam0 = 2, h = 0.05, shells k >= 6: exact difference quotient 2.582790603, exact log coefficient B = 0.750000 (dC = 1.500000)
+ heat fit, log coefficient free:
+  0.003-0.02/order3          free +2.577348  B +0.749367   error -0.00544 (-0.21%)
+  0.003-0.02/order4          free +2.582666  B +0.749984   error -0.00012 (-0.00%)
+  0.004-0.03/order3          free +2.613181  B +0.753997   error +0.03039 (+1.18%)
+  0.004-0.03/order4          free +2.576152  B +0.749192   error -0.00664 (-0.26%)
+  0.003-0.03/order3          free +2.595208  B +0.751628   error +0.01242 (+0.48%)
+  0.003-0.03/order4          free +2.579720  B +0.749633   error -0.00307 (-0.12%)
+ heat fit, log coefficient fixed:
+  0.003-0.02/order3          fixed +2.582392   error -0.00040 (-0.02%)
+  0.003-0.02/order4          fixed +2.582801   error +0.00001 (+0.00%)
+  0.004-0.03/order3          fixed +2.582834   error +0.00004 (+0.00%)
+  0.004-0.03/order4          fixed +2.582690   error -0.00010 (-0.00%)
+  0.003-0.03/order3          fixed +2.582595   error -0.00020 (-0.01%)
+  0.003-0.03/order4          fixed +2.582750   error -0.00004 (-0.00%)
+ heat integral (archived zeta_diff):
+  fit 0.003-0.03/tau0 0.01   force -1.324726  dC +0.109270  c_m32 +0.000001  c_m12 -0.004702  c_0 +0.223669   error -3.90752 (-151.29%)
+  fit 0.003-0.03/tau0 0.02   force -1.324726  dC +0.109270  c_m32 +0.000001  c_m12 -0.004702  c_0 +0.223669   error -3.90752 (-151.29%)
+  fit 0.003-0.03/tau0 0.03   force -1.324726  dC +0.109270  c_m32 +0.000001  c_m12 -0.004702  c_0 +0.223669   error -3.90752 (-151.29%)
+  fit 0.004-0.03/tau0 0.01   force -2.645326  dC -0.401846  c_m32 +0.000002  c_m12 -0.007368  c_0 +0.326262   error -5.22812 (-202.42%)
+  fit 0.004-0.03/tau0 0.02   force -2.645326  dC -0.401846  c_m32 +0.000002  c_m12 -0.007368  c_0 +0.326262   error -5.22812 (-202.42%)
+  fit 0.004-0.03/tau0 0.03   force -2.645326  dC -0.401846  c_m32 +0.000002  c_m12 -0.007368  c_0 +0.326262   error -5.22812 (-202.42%)
+  fit 0.003-0.02/tau0 0.01   force +0.723575  dC +0.856002  c_m32 +0.000000  c_m12 -0.001865  c_0 +0.095802   error -1.85922 (-71.98%)
+  fit 0.003-0.02/tau0 0.02   force +0.723575  dC +0.856002  c_m32 +0.000000  c_m12 -0.001865  c_0 +0.095802   error -1.85922 (-71.98%)
+  fit 0.002-0.03/tau0 0.01   force -0.005282  dC +0.606263  c_m32 +0.000000  c_m12 -0.002485  c_0 +0.131084   error -2.58807 (-100.20%)
+  fit 0.002-0.03/tau0 0.02   force -0.005282  dC +0.606263  c_m32 +0.000000  c_m12 -0.002485  c_0 +0.131084   error -2.58807 (-100.20%)
+  fit 0.002-0.03/tau0 0.03   force -0.005282  dC +0.606263  c_m32 +0.000000  c_m12 -0.002485  c_0 +0.131084   error -2.58807 (-100.20%)
+ largest |error|: heat fit free 3.04e-02 (1.177%), fixed 3.98e-04 (0.0154%); heat integral 5.23e+00 (202.42%), at its default settings 3.91e+00 (151.29%)
+ largest log-coefficient error: heat fit 0.5329%, heat integral 126.79%
+
+saved spectra, breathing, step 0.05 (no step extrapolation):
+ heat fit, log coefficient free:
+  0.003-0.02/order3          free -1.025575  B -2.815624
+  0.003-0.02/order4          free -1.026202  B -2.815698
+  0.004-0.03/order3          free -1.030572  B -2.816271
+  0.004-0.03/order4          free -1.025871  B -2.815654
+  0.003-0.03/order3          free -1.028008  B -2.815933
+  0.003-0.03/order4          free -1.026654  B -2.815751
+ heat integral (archived zeta_diff):
+  fit 0.003-0.03/tau0 0.01   force -0.112423  dC -5.304535  c_m32 -0.000000  c_m12 +0.001128  c_0 -0.053195
+  fit 0.003-0.03/tau0 0.02   force -0.112423  dC -5.304535  c_m32 -0.000000  c_m12 +0.001128  c_0 -0.053195
+  fit 0.003-0.03/tau0 0.03   force -0.112423  dC -5.304535  c_m32 -0.000000  c_m12 +0.001128  c_0 -0.053195
+  fit 0.004-0.03/tau0 0.01   force +0.226427  dC -5.173378  c_m32 -0.000001  c_m12 +0.001812  c_0 -0.079527
+  fit 0.004-0.03/tau0 0.02   force +0.226427  dC -5.173378  c_m32 -0.000001  c_m12 +0.001812  c_0 -0.079527
+  fit 0.004-0.03/tau0 0.03   force +0.226427  dC -5.173378  c_m32 -0.000001  c_m12 +0.001812  c_0 -0.079527
+  fit 0.003-0.02/tau0 0.01   force -0.628352  dC -5.492685  c_m32 -0.000000  c_m12 +0.000412  c_0 -0.020949
+  fit 0.003-0.02/tau0 0.02   force -0.628352  dC -5.492685  c_m32 -0.000000  c_m12 +0.000412  c_0 -0.020949
+  fit 0.002-0.03/tau0 0.01   force -0.438968  dC -5.427548  c_m32 -0.000000  c_m12 +0.000578  c_0 -0.030272
+  fit 0.002-0.03/tau0 0.02   force -0.438968  dC -5.427548  c_m32 -0.000000  c_m12 +0.000578  c_0 -0.030272
+  fit 0.002-0.03/tau0 0.03   force -0.438968  dC -5.427548  c_m32 -0.000000  c_m12 +0.000578  c_0 -0.030272
+ heat integral (archived zeta_fast, total fit minus the slow set):
+  tau0 0.01                  force -1.436175  dC -5.779683
+  tau0 0.02                  force -1.436175  dC -5.779683
+  tau0 0.03                  force -1.436175  dC -5.779683
+
+written to extractor_calibration.json

@@ -1,0 +1,45 @@
+check 1, breathing: fit | saved spectra, step 0.05 | step 0.1 | zero step | centre derivative
+  0.003-0.02/order3    -1.02558  -1.05622  -1.01536  -1.01575
+  0.003-0.02/order4    -1.02620  -1.05799  -1.01561  -1.01741
+  0.004-0.03/order3    -1.03057  -1.06108  -1.02040  -1.02074
+  0.004-0.03/order4    -1.02587  -1.05677  -1.01557  -1.01644
+  0.003-0.03/order3    -1.02801  -1.05857  -1.01782  -1.01815
+  0.003-0.03/order4    -1.02665  -1.05737  -1.01642  -1.01697
+  largest |zero step - centre derivative| = 1.8e-03  (PASS, bound 3e-3)
+check 2, breathing  j <= 30, eps = 0.01, 0.03: derivative [69.795219655, 5.022639932] | centred differences [69.795219658, 5.022639932] | relative 4.4e-11
+check 2, orthogonal j <= 30, eps = 0.01, 0.03: derivative [-52.473661041, 0.161248056] | centred differences [-52.473661036, 0.161248056] | relative 1.4e-09
+  largest relative difference 1.4e-09  (PASS, bound 1e-7)
+slow sourced Hessian: gradient 2.7e-16; eigenvalues [4.753333, 4.753333, 4.898755, 23.613333, 23.613333, 28.681245]
+neutral eigenvalues: breathing 4.898755, orthogonal 28.681245 (eigenvector residuals 1.9e-09, 1.9e-09)
+  Omega_H^2  centre 4.753333   slope along breathing -1.282175   along orthogonal +8.943677
+  Omega_C^2  centre 4.898755   slope along breathing -7.067432   along orthogonal -0.320230
+  4 mu_4     centre 5.137519   slope along breathing +10.690442   along orthogonal +1.401558
+  4 mu_2     centre 5.169579   slope along breathing +0.181221   along orthogonal +5.120633
+force along breathing  log coefficient free -1.02074 to -1.01575 | fixed -1.01739 to -1.01730 | log coefficient B = -2.811147
+force along orthogonal log coefficient free -3.20240 to -3.12225 | fixed -3.13305 to -3.13158 | log coefficient B = -2.589886
+centre: neutral detuning 4 mu_4 - Omega_C^2 = 0.238764; Helike detuning 4 mu_2 - Omega_H^2 = 0.416246; bare order (reduced) +0.016550
+g^2 = 0.002  (gamma = 0.016)
+  low block at the centre: Helike pole 2.187293, lower neutral pole 2.131538, order (reduced) -0.027878, j = 4 weight 0.418
+  delta_breathing        +0.003318 to +0.003334  (median +0.003323)
+  delta_orthogonal       +0.001742 to +0.001786  (median +0.001747)
+  neutral_detuning       +0.300687 to +0.301043  (median +0.300778)
+  helike_detuning        +0.414295 to +0.414445  (median +0.414429)
+  bare_order_reduced     +0.012479 to +0.012536  (median +0.012528)
+  preview_helike_pole    +2.189881 to +2.189967  (median +2.189891)
+  preview_neutral_pole   +2.131509 to +2.131511  (median +2.131509)
+  preview_order_reduced  -0.029228 to -0.029186  (median -0.029191)
+  preview_j4_weight      +0.388581 to +0.388744  (median +0.388702)
+  M* (median) = diag(1.327806, 2.297346, 2.297346)
+g^2 = 0.004  (gamma = 0.032)
+  low block at the centre: Helike pole 2.193792, lower neutral pole 2.091549, order (reduced) -0.051121, j = 4 weight 0.466
+  delta_breathing        +0.006635 to +0.006668  (median +0.006646)
+  delta_orthogonal       +0.003484 to +0.003573  (median +0.003494)
+  neutral_detuning       +0.362610 to +0.363321  (median +0.362793)
+  helike_detuning        +0.412344 to +0.412644  (median +0.412613)
+  bare_order_reduced     +0.008403 to +0.008517  (median +0.008501)
+  preview_helike_pole    +2.198939 to +2.199108  (median +2.198958)
+  preview_neutral_pole   +2.092468 to +2.092475  (median +2.092469)
+  preview_order_reduced  -0.053316 to -0.053235  (median -0.053245)
+  preview_j4_weight      +0.423369 to +0.423609  (median +0.423547)
+  M* (median) = diag(1.327706, 2.294693, 2.294693)
+written to centre_shift.json

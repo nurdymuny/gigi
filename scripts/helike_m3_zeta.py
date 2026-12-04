@@ -12,6 +12,7 @@ The pole c_{1/2}/(s+1/2) is dropped (it is the log divergence, absorbed in 1/g^2
 import math
 
 import numpy as np
+from scipy.integrate import trapezoid
 from scipy.special import digamma, erfc
 
 POWERS = [-1.5, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
@@ -57,7 +58,7 @@ def zeta_diff(ref, pt, jmin=1, tau0=0.02, n_quad=400):
     tq = np.geomspace(TAU_FIT[0], tau0, n_quad)
     rem = heat(mb, wb, tq) - heat(ma, wa, tq) - sum(ck * tq ** k for k, ck in c.items())
     integrand = tq ** (s - 1) * rem
-    reg += float(np.trapz(integrand, tq))
+    reg += float(trapezoid(integrand, tq))
     reg += float((wb * mb ** 0.5 * gamma_m_half(tau0 * mb)).sum() - (wa * ma ** 0.5 * gamma_m_half(tau0 * ma)).sum())
     g = math.gamma(s)
     fp = reg / g - c[0.5] * digamma(s) / g
@@ -90,7 +91,7 @@ def zeta_fast(ref, pt, tau0=0.02, n_quad=400):
     reg -= float(lower_cont(sb, tau0).sum() - lower_cont(sa, tau0).sum())
     tq = np.geomspace(TAU_FIT[0], tau0, n_quad)
     rem = heat(mb, wb, tq) - heat(ma, wa, tq) - sum(ck * tq ** k for k, ck in c.items())
-    reg += float(np.trapz(tq ** (s - 1) * rem, tq))
+    reg += float(trapezoid(tq ** (s - 1) * rem, tq))
     reg += float((vb * fb ** 0.5 * gamma_m_half(tau0 * fb)).sum() - (va * fa ** 0.5 * gamma_m_half(tau0 * fa)).sum())
     g = math.gamma(s)
     fp = reg / g - c[0.5] * digamma(s) / g

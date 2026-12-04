@@ -1,0 +1,64 @@
+input pair_gauss_check.json sha256 f02609c279a15bf6edcc2d6df51fc89647657d3ce5d939455f70d5a1c719b9f1
+input pole_evaluation.json sha256 6d3120dff848c06351bdf722f18f1134d8d78cfdc8e91a4b560bd9434554b0db
+gate 1: orthonormality under the rule (sectors 0 to 6) 3.5e-14; all (6, 2, 4) triple products against a finer rule 6.4e-14 (largest product 1.464)  (PASS, bound 1e-12)
+gate 2: Leibniz rule across sectors 2 x 4 -> 2, 4, 6, relative residual 5.7e-15  (PASS, bound 1e-12)
+    field 1.1500  done (6 s)
+    field 1.0800  done (11 s)
+    field 1.0400  done (16 s)
+    field 1.0200  done (21 s)
+    field 1.0100  done (26 s)
+    field 1.0050  done (31 s)
+    field 1.0010  done (35 s)
+    field 1.0002  done (40 s)
+    field 0.002   done (45 s)
+    field 0.004   done (51 s)
+gate 3: closure, slow modes, pair symmetry and support, cluster degeneracy: largest defect 4.7e-11  (PASS, bound 1e-10)
+gate 4: regression against pair_gauss_check.json, 8 rows x 7 numbers: largest difference 2.2e-15  (PASS, bound 1e-9)
+gate 5: Parseval on the cluster columns: sectors 0 to 6 against the pointwise norm 9.2e-15; slice part against sum |t|^2 8.5e-15  (PASS, bound 1e-10)
+gate 6: C4 one-body part against 2 D(lone j = 4 quantum): 4.4e-15  (PASS, bound 1e-10)
+gate 7: limit s -> 1 from above (linear extrapolation from s = 1.0010, 1.0002): D(lone j = 4 quantum) = 1.513112 (target 2), D(C2) = -1.26e-07 (target 0), D(C4) = 0.026224 (target 1)  (FAIL, tolerance 1e-4)
+        reported with it: C4 one-body 3.026224, two-body -3.000000
+        image of a j = 2 cluster quantum under the three generators, same limit: norm 2.000000 = inside the cluster 2.000000 + rest of the slice -0.000000 (sectors 0, 2, 4, 6: -0.000000, 2.000000, -0.000000, 0.000000, cluster included) + gauge directions -0.000000
+        image of a j = 4 cluster quantum under the three generators, same limit: norm 2.000000 = inside the cluster 1.500000 + rest of the slice 0.007535 (sectors 0, 2, 4, 6: 0.000000, 0.007535, 1.500000, -0.000000, cluster included) + gauge directions 0.492465
+gate 8: at the two M*, slow frequencies, pair levels and strengths against the rebuilt receipt: largest difference 5.2e-14  (PASS, bound 1e-8)
+
+   field      nu       | D quantum j=4 |  D C4     (one-body,  two-body) | D C4 / nu |  D C2      |  D H2      | gauge share of the image, j=4
+  1.1500   1.400e-01 | 1.513800      | 0.029002  (3.027599, -2.998597) |     0.207 | 1.309e-02  | 1.309e-02  | 2.47e-01
+  1.0800   3.982e-02 | 1.513371      | 0.027127  (3.026743, -2.999615) |     0.681 | 3.785e-03  | 3.785e-03  | 2.47e-01
+  1.0400   9.955e-03 | 1.513244      | 0.026582  (3.026488, -2.999906) |     2.670 | 9.707e-04  | 9.707e-04  | 2.46e-01
+  1.0200   2.489e-03 | 1.513181      | 0.026385  (3.026362, -2.999977) |    10.601 | 2.469e-04  | 2.469e-04  | 2.46e-01
+  1.0100   6.222e-04 | 1.513147      | 0.026301  (3.026295, -2.999994) |    42.269 | 6.232e-05  | 6.232e-05  | 2.46e-01
+  1.0050   1.556e-04 | 1.513130      | 0.026261  (3.026260, -2.999999) |   168.823 | 1.566e-05  | 1.566e-05  | 2.46e-01
+  1.0010   6.222e-06 | 1.513116      | 0.026231  (3.026231, -3.000000) |  4215.755 | 6.290e-07  | 6.290e-07  | 2.46e-01
+  1.0002   2.489e-07 | 1.513113      | 0.026225  (3.026225, -3.000000) | 105370.287 | 2.518e-08  | 2.518e-08  | 2.46e-01
+  0.002    1.378e-01 | 1.513096      | 0.027551  (3.026192, -2.998641) |     0.200 | 1.263e-02  | 1.263e-02  | 2.47e-01
+  0.004    1.357e-01 | 1.512401      | 0.026119  (3.024803, -2.998684) |     0.192 | 1.218e-02  | 1.218e-02  | 2.48e-01
+
+pair terms at the two M*: shift of the pair level, gamma D / (2 nu)
+  g^2 = 0.002: nu 0.137836; D H2 0.012632, C2 0.012632, C4 0.027551; shifts H2 +0.000733, C2 +0.000733, C4 +0.001599; levels Delta_2 2.275753, Delta_4 2.274968 (next j = 4 pair level 4.6025); |K'_H| on the j = 4 mode 3.1e-15
+  g^2 = 0.004: nu 0.135720; D H2 0.012179, C2 0.012179, C4 0.026119; shifts H2 +0.001436, C2 +0.001436, C4 +0.003079; levels Delta_2 2.277800, Delta_4 2.283292 (next j = 4 pair level 4.6005); |K'_H| on the j = 4 mode 2.9e-15
+
+g^2 = 0.002:  gap with pair terms off -> on (control: static curvature held) | lowest Helike root, slow share | lowest neutral root, shares: slow, j = 2 pair, j = 4 pair, rest
+  rebuilt block                              -0.029009 -> -0.028717 (-0.028719) | 2.189958, 0.953 | 2.132525: 0.615, 0.000, 0.385, 0.000
+  + remaining pair response                  -0.028862 -> -0.028572 (-0.028574) | 2.188760, 0.952 | 2.131616: 0.617, 0.000, 0.381, 0.002
+  + Delta H                                  -0.026751 -> -0.026456 (-0.026458) | 2.186206, 0.955 | 2.133294: 0.611, 0.000, 0.387, 0.002
+  + Delta k, kbar = 0                        -0.088186 -> -0.088179 (-0.088182) | 2.257418, 0.486 | 2.081061: 0.754, 0.000, 0.244, 0.002
+  + Delta k, kbar = 0, linearized            -0.090381 -> -0.090340 (-0.090343) | 2.254425, 0.577 | 2.073744: 0.753, 0.000, 0.244, 0.002
+  + Delta k, all on Helike                   -0.069597 -> -0.069640 (-0.069642) | 2.272573, 0.036 | 2.133294: 0.611, 0.000, 0.387, 0.002
+  + Delta k, all on Helike, linearized       -0.069286 -> -0.069321 (-0.069323) | 2.271935, 0.056 | 2.133294: 0.611, 0.000, 0.387, 0.002
+  + Delta k, all on breathing                -0.080329 -> -0.080217 (-0.080220) | 2.186206, 0.955 | 2.025771: 0.840, 0.000, 0.158, 0.002
+  + Delta k, all on breathing, linearized    -0.092244 -> -0.092135 (-0.092138) | 2.186206, 0.955 | 2.001936: 0.844, 0.000, 0.154, 0.002
+
+g^2 = 0.004:  gap with pair terms off -> on (control: static curvature held) | lowest Helike root, slow share | lowest neutral root, shares: slow, j = 2 pair, j = 4 pair, rest
+  rebuilt block                              -0.052757 -> -0.052182 (-0.052191) | 2.199244, 0.898 | 2.094880: 0.582, 0.000, 0.418, 0.000
+  + remaining pair response                  -0.052407 -> -0.051836 (-0.051845) | 2.196940, 0.899 | 2.093269: 0.584, 0.000, 0.413, 0.003
+  + Delta H                                  -0.048368 -> -0.047778 (-0.047787) | 2.192065, 0.908 | 2.096509: 0.576, 0.000, 0.420, 0.003
+  + Delta k, kbar = 0                        -0.136507 -> -0.136837 (-0.136848) | 2.272321, 0.055 | 1.998648: 0.773, 0.000, 0.223, 0.004
+  + Delta k, kbar = 0, linearized            -0.148392 -> -0.148706 (-0.148719) | 2.271392, 0.080 | 1.973979: 0.775, 0.000, 0.221, 0.004
+  + Delta k, all on Helike                   -0.090009 -> -0.090069 (-0.090078) | 2.276647, 0.007 | 2.096509: 0.576, 0.000, 0.420, 0.003
+  + Delta k, all on Helike, linearized       -0.089870 -> -0.089926 (-0.089935) | 2.276362, 0.012 | 2.096509: 0.576, 0.000, 0.420, 0.003
+  + Delta k, all on breathing                -0.146249 -> -0.146109 (-0.146121) | 2.192065, 0.908 | 1.899846: 0.868, 0.000, 0.129, 0.003
+  + Delta k, all on breathing, linearized    -0.189347 -> -0.189222 (-0.189238) | 2.192065, 0.908 | 1.813620: 0.878, 0.000, 0.118, 0.004
+
+gate 9: pair terms off against the registered gaps of pole_evaluation.json: largest difference 0.0e+00 (PASS, bound 1e-9); Schur root against the direct pencil, all solves: 8.9e-16 (PASS, bound 1e-10)
+written to pair_terms_pole.json  (51 s)

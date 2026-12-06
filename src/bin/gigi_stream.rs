@@ -6360,12 +6360,15 @@ struct SudokuExpansionResultWire {
 #[cfg(feature = "kahler")]
 #[derive(Debug, Clone, serde::Serialize)]
 struct BrainSudokuResponse {
+    /// Per-record and per-field measured/failed/unmeasured evidence, independent
+    /// of search coverage. Includes incomplete candidates excluded from ranking.
+    evidence: Vec<serde_json::Value>,
     solutions: Vec<SudokuSolutionWire>,
     near_misses: Vec<SudokuNearMissWire>,
     /// "sat" | "unsat" | "unknown" — the honest-coverage tristate.
-    /// Per spec §3: unknown means "I didn't look enough to claim
-    /// either" (rather than "shrug, no solution"). Consumers MUST
-    /// handle unknown distinctly from unsat.
+    /// Unknown means insufficient search coverage OR an otherwise viable
+    /// candidate with unmeasured constraints. Inspect evidence independently
+    /// of coverage; full coverage does not imply complete measurements.
     verdict: String,
     /// Fraction of stated-prior mass explored. v1 exhaustive walk
     /// → always 1.0.
@@ -6683,6 +6686,9 @@ async fn brain_sudoku_endpoint(
         counter_at_fit,
         ResponseWithLambda {
             inner: BrainSudokuResponse {
+                evidence: resp.evidence.into_iter().map(|c| serde_json::json!({
+                    "record": record_to_json(&c.record), "status": c.status, "fields": c.fields
+                })).collect(),
                 solutions: solutions_wire,
                 near_misses: near_misses_wire,
                 verdict,
@@ -6768,6 +6774,7 @@ struct IntentGateQueryGroundingWire {
 #[cfg(feature = "kahler")]
 #[derive(Debug, Clone, serde::Serialize)]
 struct BrainIntentGateResponse {
+    evidence: Vec<serde_json::Value>,
     // ── SUDOKU half (always present) ────────────────────────────────
     verdict: String,
     coverage: f64,
@@ -6873,6 +6880,7 @@ async fn brain_intent_gate_endpoint(
     // output is moot.
     let resp = if sudoku_req.constraints.is_empty() {
         gigi::geometry::SudokuResponse {
+            evidence: Vec::new(),
             solutions: Vec::new(),
             near_misses: Vec::new(),
             verdict: gigi::geometry::SudokuVerdict::Sat,
@@ -7047,6 +7055,9 @@ async fn brain_intent_gate_endpoint(
         counter_at_fit,
         ResponseWithLambda {
             inner: BrainIntentGateResponse {
+                evidence: resp.evidence.into_iter().map(|c| serde_json::json!({
+                    "record": record_to_json(&c.record), "status": c.status, "fields": c.fields
+                })).collect(),
                 verdict,
                 coverage: resp.coverage,
                 n_records_considered: resp.n_records_considered,

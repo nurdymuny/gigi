@@ -1,0 +1,40 @@
+name: SUDOKU evidence
+on: [push, pull_request]
+jobs:
+  evidence:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native evidence gates
+        run: cargo test --locked --features kahler --all-targets
+      - name: Real source-removal controls
+        shell: bash
+        run: python scripts/check_sudoku_evidence_mutations.py --target-dir target --output evidence/mutations
+      - name: Build restored live engine
+        run: cargo build --locked --features kahler --bin gigi-stream
+      - name: Live evidence across restart
+        shell: bash
+        run: |
+          binary=target/debug/gigi-stream
+          if [ "$RUNNER_OS" = "Windows" ]; then binary=target/debug/gigi-stream.exe; fi
+          python scripts/verify_sudoku_evidence.py --binary "$binary" --output evidence/live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sudoku-evidence-${{ runner.os }}
+          path: |
+            evidence/mutations/*.json
+            evidence/mutations/*.log
+            evidence/live/*.json
+            evidence/live/*.jsonl
+            evidence/live/*.log

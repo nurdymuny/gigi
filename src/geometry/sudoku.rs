@@ -157,6 +157,9 @@ impl Default for SudokuRequest {
 /// SUDOKU response — the honest-coverage contract.
 #[derive(Debug, Clone)]
 pub struct SudokuResponse {
+    /// Exhaustive per-candidate, per-constraint evidence. Missing or null values
+    /// are unmeasured, never a measured violation or a threshold relaxation.
+    pub evidence: Vec<CandidateEvidence>,
     /// Solutions that satisfy ALL hard constraints, ranked by
     /// stated-prior mass (descending — most-common options first).
     pub solutions: Vec<Solution>,
@@ -230,6 +233,48 @@ pub struct SudokuResponse {
     /// (which is structurally identical to sudoky-energy's `K_loc` for
     /// the per-constraint case).
     pub gamma_trichotomy: Option<GammaTrichotomy>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EvidenceState { Satisfied, Failed, Unmeasured }
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct FieldEvidence {
+    pub constraint_idx: usize,
+    pub field: String,
+    pub status: EvidenceState,
+    pub reason: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct CandidateEvidence {
+    pub record: Record,
+    pub status: EvidenceState,
+    pub fields: Vec<FieldEvidence>,
+}
+
+fn evidence_for(record: &Record, constraints: &[Constraint]) -> CandidateEvidence {
+    let fields: Vec<FieldEvidence> = constraints.iter().enumerate().filter_map(|(idx, c)| {
+        let Constraint::Field { field, op, .. } = c else { return None; };
+        let (status, reason) = match record.get(field) {
+            None | Some(Value::Null) => (EvidenceState::Unmeasured, "no measurement supplied"),
+            Some(Value::Float(x)) if !x.is_finite() =>
+                (EvidenceState::Unmeasured, "non-finite value is not usable evidence"),
+            Some(v) if matches!(op, FieldOp::Lt(_) | FieldOp::Le(_) | FieldOp::Gt(_) |
+                    FieldOp::Ge(_) | FieldOp::Between { .. }) && v.as_f64().is_none() =>
+                (EvidenceState::Unmeasured, "numeric predicate requires a numeric measurement"),
+            Some(v) if check_op_passes(v, op) => (EvidenceState::Satisfied, "measured predicate passes"),
+            Some(_) => (EvidenceState::Failed, "measured predicate fails"),
+        };
+        Some(FieldEvidence { constraint_idx: idx, field: field.clone(), status, reason: reason.into() })
+    }).collect();
+    let status = if fields.iter().any(|f| f.status == EvidenceState::Failed) {
+        EvidenceState::Failed
+    } else if fields.iter().any(|f| f.status == EvidenceState::Unmeasured) {
+        EvidenceState::Unmeasured
+    } else { EvidenceState::Satisfied };
+    CandidateEvidence { record: record.clone(), status, fields }
 }
 
 /// Wave 6.3 — the Γ trichotomy classification.
@@ -492,14 +537,13 @@ pub struct ParetoNearMiss {
 /// Honest tristate verdict. The whole point of SUDOKU.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SudokuVerdict {
-    /// Feasible region non-empty; ≥1 solution returned.
+    /// A complete satisfying candidate exists (display caps may hide it).
     Sat,
     /// Feasible region empty AND coverage ≥ 0.80 — we genuinely
     /// looked. Consumer can trust this as "no solution exists."
     Unsat,
-    /// Coverage too low to make a claim either way. Consumer
-    /// should retry with a larger budget OR accept the partial
-    /// view. **Most solvers shrug here; SUDOKU refuses.**
+    /// Coverage is insufficient OR a potentially satisfying candidate has
+    /// unmeasured predicates. More search cannot replace missing measurements.
     Unknown,
 }
 
@@ -686,6 +730,7 @@ where
             None
         };
         return Ok(SudokuResponse {
+            evidence: Vec::new(),
             solutions: Vec::new(),
             near_misses: Vec::new(),
             verdict: SudokuVerdict::Unsat,
@@ -715,6 +760,7 @@ where
 
     if n_considered == 0 {
         return Ok(SudokuResponse {
+            evidence: Vec::new(),
             solutions: Vec::new(),
             near_misses: Vec::new(),
             verdict: SudokuVerdict::Unknown,
@@ -733,7 +779,13 @@ where
     // Wave 3: derive per-field statistics from the data. This is
     // what makes the relaxation cost domain-agnostic — every field
     // gets its own length scale from its observed variance.
-    let stats = compute_stats(materialized.iter());
+    let evidence: Vec<_> = materialized.iter().map(|r| evidence_for(r, &req.constraints)).collect();
+    // Conservative counterfactuals: incomplete candidates never generate
+    // near-misses, relaxation gains, or statistics of measured margins.
+    let complete: Vec<_> = evidence.iter().filter(|c|
+        c.fields.iter().all(|f| f.status != EvidenceState::Unmeasured)
+    ).map(|c| &c.record).collect();
+    let stats = compute_stats(complete.iter().copied());
 
     // Pass 2: classify per record. We now track ALL violations per
     // record (not just bucketing by count) so the Pareto frontier
@@ -741,7 +793,7 @@ where
     // the same single pass.
     let mut classifications: Vec<(Record, Vec<ViolationDetail>)> =
         Vec::with_capacity(n_considered);
-    for record in &materialized {
+    for record in complete {
         let violations = classify_record(record, &req.constraints, &stats);
         classifications.push((record.clone(), violations));
     }
@@ -830,7 +882,13 @@ where
     // Coverage: exhaustive walk → 1.0. (S4 will introduce stratified
     // sampling and a real estimator.)
     let coverage = 1.0_f64;
-    let verdict = decide_verdict(coverage, &solutions, config);
+    let verdict = if !satisfying.is_empty() {
+        SudokuVerdict::Sat // Output truncation must not change feasibility.
+    } else if evidence.iter().any(|c| c.status == EvidenceState::Unmeasured) {
+        SudokuVerdict::Unknown
+    } else {
+        decide_verdict(coverage, &solutions, config)
+    };
 
     // Wave 3 — Upgrade 2: per-constraint selectivity report.
     let selectivity = compute_selectivity(&classifications, &req.constraints);
@@ -863,9 +921,10 @@ where
     // Wave 6.3 — Γ trichotomy diagnostic. Compute from already-derived
     // selectivity (which carries raw_curvature per W6.1) + counts.
     let gamma_trichotomy =
-        compute_gamma_trichotomy(&selectivity, req.constraints.len(), n_considered);
+        compute_gamma_trichotomy(&selectivity, req.constraints.len(), classifications.len());
 
     Ok(SudokuResponse {
+        evidence,
         solutions,
         near_misses,
         verdict,
@@ -1210,21 +1269,9 @@ fn classify_record(
         };
         let val = match record.get(field) {
             Some(v) => v,
-            None => {
-                // Missing field → counts as a violation (cannot
-                // verify); spec §3 treats this as exclusion.
-                // Missing-field cost: 1.0 (one discrete violation),
-                // since we can't measure a distance.
-                violations.push(ViolationDetail {
-                    constraint_idx: idx,
-                    field: field.clone(),
-                    violation: format!("field '{}' missing from record", field),
-                    relax_to: Value::Null,
-                    relaxation_cost: 1.0,
-                    raw_delta: None,
-                });
-                continue;
-            }
+            // Only fully measured records reach this helper. Missing values
+            // have no numerical relaxation distance; evidence_for owns them.
+            None => continue,
         };
         if let Some(detail) = check_field_op(val, op, idx, field, stats) {
             violations.push(detail);

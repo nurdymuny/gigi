@@ -109,6 +109,7 @@ pub use sudoku::{
     solve_constraints, Constraint, ExpandedSolution, ExpansionConfig, ExpansionResult,
     FieldOp, GammaTrichotomy, NearMiss, SudokuConfig, SudokuError, SudokuRequest,
     SudokuResponse, SudokuVerdict, TrichotomyRegime, ViolationDetail,
+    CandidateEvidence, EvidenceState, FieldEvidence,
 };
 
 #[cfg(feature = "post_kahler_phase1")]

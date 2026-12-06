@@ -8,6 +8,18 @@ For a compact summary of the most recent ships, see
 
 ---
 
+## 2026-12-06 — SUDOKU distinguishes missing evidence from measured failure
+
+With the `kahler` feature, SUDOKU now reports per-candidate and per-field
+`satisfied`, `failed`, and `unmeasured` evidence. Absent/null measurements cannot
+become near-misses or threshold-relaxation proposals. A potentially feasible
+candidate with missing measurements makes the overall verdict unknown even at
+full search coverage. Real zeros remain measured values, and known failures
+remain failures when other fields are missing. The standalone and intent-gate
+REST responses expose the evidence; display caps no longer change feasibility.
+See [contract and reproduction](docs/SUDOKU_EVIDENCE.md), including native
+source-removal gates and live checks across an abrupt restart.
+
 ## 2026-12-06 — Durable single-bundle REST transactions
 
 The single-bundle transaction endpoint now stages validation, commits one

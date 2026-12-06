@@ -237,6 +237,48 @@ hosted Linux CI has not been run for this branch.
 
 ## Research boundary
 
+The ODE model, its parameters and its initial/boundary conditions determine
+the scientific prediction. The augmented exponential and trace quadrature
+are established numerical methods. GIGI supplies an implementation and checked
+records; the existing synthetic Python probe verifies numerics and is not a
+calibrated chemical instrument. Model discrimination/profile likelihood/design
+ranking remain unimplemented. Further Rust work need not block a separately
+qualified Python/SciPy or PHREEQC scientific workflow.
+
+### Applying the kernel to a column
+
+The 32-state limit is a numerical work budget, not a validated column
+resolution. With one mobile P inventory and one retained pool per spatial
+cell it permits at most 16 cells; with two retained pools it permits at most
+10. General compartment matrices do not automatically represent a uniform
+tanks-in-series model. If that model is chosen, its mixing parameters must
+come from qualified tracer records, not from the state cap. A numerical
+mesh-refinement check holds physical dispersion fixed. If adequate resolution
+exceeds the limit, use a qualified external solver or validate a reduced model;
+do not coarsen the physics to make the request fit.
+
+Linear loading/release behavior needs a measured validity envelope in the
+intended conditions. A low inlet concentration alone does not establish one.
+Obtain separate single-condition calibration columns for A, B and the common
+final challenge R; parameterize their generators with physically constrained
+rates and uncertainty in a common state basis. Verify the intended transitions
+on independent units before the scored crossover. A-only/B-only fits do not
+by themselves establish switching validity or the release law under R.
+
+The API checks numerical admissibility, units and conserved P. It does **not**
+verify calibration evidence, tracer adequacy, grid convergence, linear-range
+validity or separation of calibration/scoring units. A 200 response is not
+authorization for a chemical prediction claim. These application requirements
+must be evaluated separately; hypothetical models remain legitimate numerical
+inputs with their hypothetical status retained.
+
+Any claim that GIGI adds value over SQLite/Python/SciPy needs a declared
+workflow benchmark with identical scientific models and validators. The
+research protocol selects planted errors caught, paired with false refusals
+on valid controls, and an ablation of the claimed backend safeguard. The
+current numerical tests do not establish that comparative benefit. Do not
+attribute an external chemical solver's predictive accuracy to the database.
+
 This upgrade makes a proposed loading/flush experiment computable and
 auditable. Predicting an actual biochar requires independently defensible
 rates, initial inventory, input/flow records and readout calibration. Model

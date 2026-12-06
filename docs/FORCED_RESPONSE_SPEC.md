@@ -9,6 +9,15 @@ statistical confidence intervals, or model discrimination is introduced here.
 Inputs are explicit request snapshots; hashes bind results to the supplied
 model, sources and observations, not to verified scientific truth.
 
+**Application clarification, 6 December 2026 (no numerical-contract change):**
+these established numerical methods calculate the supplied model's prediction.
+The 32-state bound is not a physical column-resolution rule. A chemical
+application additionally needs tracer-based transport, resolution and
+linearity evidence, disjoint A/B/final-challenge calibration and validation,
+and independently frozen scoring. Those checks are not enforced by this API.
+Qualified reference-software chemistry may proceed without further native
+integration. See [research boundary](FORCED_RESPONSE.md#research-boundary).
+
 ## Forced response
 
 State variables are amounts of elemental phosphorus, individually declared in

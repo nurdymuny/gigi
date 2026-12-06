@@ -40,7 +40,9 @@ model while carrying phosphorus inventory between phases, checking mass
 balance, and retaining the actual clock. It can also compare concentration
 and flow records without time warping. See the [request examples and reproduction
 guide](docs/FORCED_RESPONSE.md). These are validated calculations for supplied
-models, not a claim that a particular biochar's chemistry has been established.
+models. The mechanistic model supplies the scientific prediction; calibration,
+tracer-based transport and independent validation are still required for a
+particular biochar. See the guide's application boundaries and benchmark scope.
 
 ### What's a fiber bundle, really?
 

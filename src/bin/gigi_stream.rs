@@ -39,6 +39,7 @@ use gigi::bundle::{AnomalyRecord, QueryCondition, VectorMetric};
 use gigi::curvature;
 use gigi::dhoom;
 use gigi::engine::Engine;
+mod response_handlers;
 use gigi::join;
 use gigi::observability::{GeometricFields, LogCategory, LogConfig, LogEvent, LogLevel, Logger, Metrics, new_request_id};
 use tokio::sync::mpsc::UnboundedReceiver;
@@ -17123,6 +17124,9 @@ async fn main() {
         .route("/v1/bundles/{name}/precedence", post(bundle_precedence))
         .route("/v1/bundles/{name}/cadence", post(bundle_cadence))
         .route("/v1/bundles/{name}/solve", post(bundle_solve))
+        .route("/v1/physics", get(response_handlers::catalog))
+        .route("/v1/physics/forced-response", post(response_handlers::forced))
+        .route("/v1/physics/response-trace", post(response_handlers::trace))
         .route("/v1/ml", get(ml_catalog))
         ;
 

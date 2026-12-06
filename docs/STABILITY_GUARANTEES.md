@@ -48,6 +48,15 @@ underneath is not in question; the surface is.
 | `sharded`         | Research-grade          | Atlas-cover sharding (ChartId, ShardId, Atlas, Transition, SpectralRegime, Clean Finger Move). Types defined; execution bodies are `todo!()` until Phase B. 13 test gates passing on the API skeleton (Penguins T13 cross-chart loop included). | Experimentation only. Pin a commit hash before depending on it.                    |
 | `patterns`        | Research-grade          | DEFINE PATTERN / HUNT / DROP PATTERN / SHOW PATTERNS / EXCLUDING IN. Phase 1 ships parser-only — grammar stable, executor incomplete. | Experimentation only. Pin a commit hash before depending on it.                    |
 
+## Stateless phosphorus response API
+
+`/v1/physics`, `/v1/physics/forced-response`, `/v1/physics/response-trace`, and
+`gigi::response` are **research-grade**, although compiled in the default build.
+Pin a commit and retain request/response snapshots. The v1 contract is documented
+in [FORCED_RESPONSE.md](FORCED_RESPONSE.md). It covers conditional linear
+phosphorus models and physical-time traces; chemical parameter validity and
+predictive uncertainty are outside the verified numerical contract.
+
 ## Trait-surface stability
 
 Feature-flag stability covers the HTTP surface and the bundle-of-code

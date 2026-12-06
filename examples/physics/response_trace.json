@@ -1,0 +1,7 @@
+{
+  "left": {"name": "fast", "source": "synthetic-triangle", "clock_origin": "event-start", "time_unit": "s", "mass_unit": "mg_P", "times": [0.0, 1.0, 2.0, 6.0], "concentration": [0.0, 1.0, 0.0, 0.0], "flow": [1.0, 1.0, 1.0, 1.0]},
+  "right": {"name": "slow", "source": "synthetic-triangle", "clock_origin": "event-start", "time_unit": "s", "mass_unit": "mg_P", "times": [0.0, 3.0, 6.0], "concentration": [0.0, 1.0, 0.0], "flow": [1.0, 1.0, 1.0]},
+  "window_seconds": [0.0, 6.0],
+  "max_gap_seconds": 4.0,
+  "interpolation": "linear"
+}

@@ -8,6 +8,20 @@ For a compact summary of the most recent ships, see
 
 ---
 
+## 2026-12-06 — Forced phosphorus response and physical-time comparison
+
+Adds native Rust and authenticated REST calculations for piecewise-constant
+forced phosphorus compartment models and concentration/flow trace comparison.
+The response carries inventory between phases, supports singular generators,
+uses the actual clock, and checks independently integrated input/export against
+remaining inventory. Trace export integrates the product of concentration and
+flow without time warping. Discovery is at `/v1/physics`; both request schemas
+are in OpenAPI. Unknown fields and invalid physical models are refused.
+
+Includes analytic fixtures, independent live RK4 checks, and compiled
+mechanism-removal tests. See [FORCED_RESPONSE.md](docs/FORCED_RESPONSE.md).
+This is a conditional linear model calculation, not chemical model fitting.
+
 ## 2026-08-09 — The shape verbs get a GQL surface, alongside REST
 
 TEXTURE, PRECEDENCE and CADENCE are now callable two ways. The REST routes are

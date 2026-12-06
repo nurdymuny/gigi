@@ -19,6 +19,448 @@
       }
     },
     "schemas": {
+  "ResponseState": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "mass_unit"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "mass_unit": {
+        "type": "string",
+        "enum": [
+          "ug_P",
+          "mg_P",
+          "g_P"
+        ]
+      }
+    }
+  },
+  "ResponseInput": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "mass_unit",
+      "time_unit"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "mass_unit": {
+        "type": "string",
+        "enum": [
+          "ug_P",
+          "mg_P",
+          "g_P"
+        ]
+      },
+      "time_unit": {
+        "type": "string",
+        "enum": [
+          "s",
+          "min",
+          "h"
+        ]
+      }
+    }
+  },
+  "ResponseOutput": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "mass_unit",
+      "denominator"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "mass_unit": {
+        "type": "string",
+        "enum": [
+          "ug_P",
+          "mg_P",
+          "g_P"
+        ]
+      },
+      "denominator": {
+        "type": "string",
+        "enum": [
+          "amount",
+          "s",
+          "min",
+          "h",
+          "L"
+        ]
+      }
+    }
+  },
+  "ResponsePhase": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "duration",
+      "a",
+      "b",
+      "c",
+      "d",
+      "source",
+      "offset",
+      "inputs",
+      "export_rates"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "duration": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000000.0
+      },
+      "a": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "b": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "c": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "d": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "source": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "offset": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "export_rates": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 1,
+        "maxItems": 32
+      }
+    },
+    "description": "x prime = A x + B u + source per model clock unit; y=C x+D u+offset. Export rates are fractions per model clock. Exact dimensions, positive duration, conservation and unit conversion validated at runtime."
+  },
+  "ForcedResponseRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model_id",
+      "model_revision",
+      "clock_origin",
+      "initial_state_source",
+      "input_source",
+      "time_unit",
+      "states",
+      "inputs",
+      "outputs",
+      "initial_state",
+      "phases",
+      "observation_times"
+    ],
+    "properties": {
+      "model_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "model_revision": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "clock_origin": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "initial_state_source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "input_source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "time_unit": {
+        "type": "string",
+        "enum": [
+          "s",
+          "min",
+          "h"
+        ]
+      },
+      "states": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ResponseState"
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ResponseInput"
+        },
+        "minItems": 1,
+        "maxItems": 8
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ResponseOutput"
+        },
+        "minItems": 1,
+        "maxItems": 8
+      },
+      "initial_state": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 1,
+        "maxItems": 32
+      },
+      "phases": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ResponsePhase"
+        },
+        "minItems": 1,
+        "maxItems": 64
+      },
+      "observation_times": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 2,
+        "maxItems": 4096
+      }
+    },
+    "description": "Explicit conserved linear phosphorus compartments. Strict time starts at zero and ends at accumulated phase duration. Source identifiers are declarations, not verified provenance. See docs/FORCED_RESPONSE.md."
+  },
+  "ResponseTrace": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "source",
+      "clock_origin",
+      "time_unit",
+      "mass_unit",
+      "times",
+      "concentration",
+      "flow"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "clock_origin": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "time_unit": {
+        "type": "string",
+        "enum": [
+          "s",
+          "min",
+          "h"
+        ]
+      },
+      "mass_unit": {
+        "type": "string",
+        "enum": [
+          "ug_P",
+          "mg_P",
+          "g_P"
+        ]
+      },
+      "times": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 2,
+        "maxItems": 4096
+      },
+      "concentration": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 2,
+        "maxItems": 4096
+      },
+      "flow": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 2,
+        "maxItems": 4096
+      }
+    },
+    "description": "Concentration is declared P mass/L; flow is L per declared time unit. Strict real clock; no missing flow or negative values."
+  },
+  "ResponseTraceRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "left",
+      "right",
+      "window_seconds",
+      "max_gap_seconds",
+      "interpolation"
+    ],
+    "properties": {
+      "left": {
+        "$ref": "#/components/schemas/ResponseTrace"
+      },
+      "right": {
+        "$ref": "#/components/schemas/ResponseTrace"
+      },
+      "window_seconds": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "max_gap_seconds": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000000.0
+      },
+      "interpolation": {
+        "type": "string",
+        "enum": [
+          "linear"
+        ]
+      }
+    }
+  },
       "Error": {
         "type": "object",
         "properties": { "error": { "type": "string" } },
@@ -98,6 +540,111 @@
     }
   },
   "paths": {
+  "/v1/physics/forced-response": {
+    "post": {
+      "tags": [
+        "Physics"
+      ],
+      "summary": "Predict forced phosphorus response and audit mass balance",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ForcedResponseRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Calculation with explicit scope, diagnostics and request hash",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Named input or numerical refusal",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Error"
+              }
+            }
+          }
+        },
+        "429": {
+          "description": "Both calculation workers busy"
+        },
+        "401": {
+          "description": "Authentication required when enabled"
+        }
+      }
+    }
+  },
+  "/v1/physics/response-trace": {
+    "post": {
+      "tags": [
+        "Physics"
+      ],
+      "summary": "Compare traces on the real clock and integrate phosphorus export",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResponseTraceRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Calculation with explicit scope, diagnostics and request hash",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Named input or numerical refusal",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Error"
+              }
+            }
+          }
+        },
+        "429": {
+          "description": "Both calculation workers busy"
+        },
+        "401": {
+          "description": "Authentication required when enabled"
+        }
+      }
+    }
+  },
+  "/v1/physics": {
+    "get": {
+      "tags": [
+        "Physics"
+      ],
+      "summary": "Discover stateless physics routes and schema names",
+      "responses": {
+        "200": {
+          "description": "Physics catalog"
+        }
+      }
+    }
+  },
     "/v1/health": {
       "get": {
         "summary": "Health check",

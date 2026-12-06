@@ -1,0 +1,143 @@
+{
+  "verification_date": "2026-12-06",
+  "base_commit": "b856f98b3f6dc9dabca3d07f176367b02e89b43a",
+  "branch": "feat/forced-response",
+  "platform": "Windows x86_64; local verification, not a hosted CI run",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "all_targets": {
+    "command": "cargo test --locked --all-targets",
+    "features": "default",
+    "exit_code": 0,
+    "passed": 1627,
+    "failed": 0,
+    "ignored": 19,
+    "completed_test_targets": 221,
+    "profile_overrides": {
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    "log_sha256": "c57b741746e325dc73e568502c5a63c8ed11b824ffb6b91e65ae9a85e8ab5df3",
+    "scope": "Feature-gated tests disabled by default and explicitly ignored tests were not executed. This command does not run doctests."
+  },
+  "initial_red": {
+    "status": "compiled but behavioral implementation absent",
+    "passed": 1,
+    "failed": 15,
+    "log_sha256": "1d1f35808084cf75e47d579a45e344a5d26d0b7414ec82f7a232973ee4bdd0d5"
+  },
+  "mutation_verification": {
+    "source_sha256": "99d35029f3865ab9b9a9f74fd926d68021074e4be43900884c6fde10db894b26",
+    "test_sha256": "bb7b9cfe384e4d501ec6ad24160efb56504b9b6c607e181f4ae37278b8869f01",
+    "method": "compiled production-module mutations; independent temporary crate; no compile-error kills",
+    "mutants": [
+      {
+        "name": "forcing",
+        "test": "singular_generator_integrates_forcing_and_source",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "78243e462483422f34933c2e10dfb00d4fd34c405d9bbaedb263c1b8a03a986d"
+      },
+      {
+        "name": "phase_carry",
+        "test": "loading_carries_state_on_real_nonuniform_clock",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "9e26bc81eb618ce42353301186ba9e1eea1f967e137dd4cd455433b9ffa2625d"
+      },
+      {
+        "name": "real_clock",
+        "test": "loading_carries_state_on_real_nonuniform_clock",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "57a7a466001fc2e66fcdb39d0d9383859f24a3eac8b181230c551a3c3f74e532"
+      },
+      {
+        "name": "readout",
+        "test": "readout_and_right_continuous_feedthrough",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "a5e4e1c4011b4b21ae861b71a998d4066095e9f4a34dfa23bb753c0295f9831e"
+      },
+      {
+        "name": "mass_units",
+        "test": "mixed_mass_units_preserve_physical_response",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "05efe1634823701e7754d89284325228bbb24930f66395b70c5d7a01bc78c49f"
+      },
+      {
+        "name": "structural_balance",
+        "test": "tiny_undeclared_loss_is_not_tolerated",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "246733f538f5c7a90971221ccb76100d7bcb15f28e70c0a822c7e287e9c4376c"
+      },
+      {
+        "name": "export_integration",
+        "test": "coupled_release_peak_and_exact_export",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "dc7d07d22a82bf27d6418239c1e84378b434e3b1b60f69ca67360e8f47ae9bbe"
+      },
+      {
+        "name": "product_integration",
+        "test": "integrates_product_of_linear_concentration_and_flow",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "0b25e3e56d7cba5f8962340062cf72f0c3c4284ff180e0b7dc1fb3a91b2c80fd"
+      },
+      {
+        "name": "right_continuous_boundary",
+        "test": "readout_and_right_continuous_feedthrough",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "521d98a05a5cbccfc58dfc55a10d6a74ae5a43aa3a4416f8a225f3e2389b3fbe"
+      },
+      {
+        "name": "unknown_field_refusal",
+        "test": "unknown_fields_are_not_defaults",
+        "killed_by_behavioral_assertion": true,
+        "exit_code": 101,
+        "mutated_source_sha256": "640d852b03d29a42cfa8093a06f0e5f299f551e2e916bbf97917483e5523c5bc"
+      }
+    ],
+    "baseline_passed": 24,
+    "restored_passed": 24
+  },
+  "live_verification": {
+    "binary_sha256": "dbddcec6e1ade164b8df1f2763cddbc03c18f62f2d46c3344505abf1572b5395",
+    "binary_mtime_ns": 1796587020648466900,
+    "build": "cargo build --locked --bin gigi-stream; fresh owned process; default features",
+    "source_hashes": {
+      "src/response.rs": "99d35029f3865ab9b9a9f74fd926d68021074e4be43900884c6fde10db894b26",
+      "src/bin/response_handlers/mod.rs": "dfc818bdac5be485054191b09526c6bac5160cf2aa9a299b73b2249fa2deec4a",
+      "src/bin/gigi_stream.rs": "252d9bfd2ad9233961fa7e82d02d9f363e7f0a7711b0d01dc523933f8d0df0b6",
+      "openapi.json": "3ae24dadc2951b9c8ddd2f87dcf9167f85f43767f7a9e8863fd5bdc5af0b3bfe",
+      "Cargo.lock": "93cf9fcc0eb2e01a1cbc2ce892a6c46b4c2c7459a0a828852cc4025eb62e73fa",
+      "scripts/verify_response_live.py": "c6e0b04347a1733c80dc891970b513dfcdc8cd53a6acf0f186ae1da320574368",
+      "examples/physics/forced_response.json": "34862cdb86ae5685aa2a3dbd2bf9606d12ad518e721d4291e0a34b04c62725bd",
+      "examples/physics/response_trace.json": "4f02c6a2765858eb5f8e85a8053d0d1c14619b06c220a2344ea10e06e6d4f524"
+    },
+    "checks": [
+      "new endpoints retain normal authentication",
+      "native routes appear in live discovery and OpenAPI",
+      "coupled forced phases match independent RK4 at every real observation time",
+      "closed-form outlet pulse and cumulative export",
+      "singular generator integrates forcing without an inverse",
+      "actionable refusal: missing export",
+      "actionable refusal: wrong allocation",
+      "actionable refusal: duplicate clock",
+      "actionable refusal: unknown key",
+      "same shape with different timing preserves unequal physical export",
+      "quadratic concentration-times-flow integral, not endpoint trapezoids",
+      "trace refuses gap",
+      "trace refuses extrapolation",
+      "trace refuses missing flow",
+      "trace refuses clock origin"
+    ],
+    "passed": 15
+  },
+  "reproduce": "docs/FORCED_RESPONSE.md",
+  "interpretation": "Verifies conditional linear phosphorus model calculations and declared trace interpolation; does not validate biochar parameters or claim experimental predictive accuracy."
+}

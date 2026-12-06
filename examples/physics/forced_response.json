@@ -1,0 +1,17 @@
+{
+  "model_id": "planted-two-pool-loading-flush",
+  "model_revision": "analytic-fixture-v1",
+  "clock_origin": "loading-start",
+  "initial_state_source": "synthetic-known-inventory",
+  "input_source": "synthetic-known-pump-schedule",
+  "time_unit": "h",
+  "states": [{"name": "mobile", "mass_unit": "mg_P"}, {"name": "retained", "mass_unit": "mg_P"}],
+  "inputs": [{"name": "feed", "mass_unit": "mg_P", "time_unit": "h"}],
+  "outputs": [{"name": "outlet_flux", "mass_unit": "mg_P", "denominator": "h"}],
+  "initial_state": [0.0, 1.0],
+  "phases": [
+    {"name": "load", "duration": 1.0, "a": [[-2.0, 1.0], [0.0, -1.0]], "b": [[1.0], [0.0]], "c": [[2.0, 0.0]], "d": [[0.0]], "source": [0.0, 0.0], "offset": [0.0], "inputs": [2.0], "export_rates": [2.0, 0.0]},
+    {"name": "flush", "duration": 1.0, "a": [[-2.0, 0.5], [0.0, -0.5]], "b": [[1.0], [0.0]], "c": [[2.0, 0.0]], "d": [[0.0]], "source": [0.0, 0.0], "offset": [0.0], "inputs": [0.0], "export_rates": [2.0, 0.0]}
+  ],
+  "observation_times": [0.0, 0.13, 0.4, 1.0, 1.07, 1.6, 2.0]
+}

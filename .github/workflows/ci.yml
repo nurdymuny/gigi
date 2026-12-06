@@ -16,6 +16,44 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  phosphorus-response:
+    name: Phosphorus response (live engine + mechanism removal)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: response-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - name: Native response and route coverage gates
+        env:
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_PROFILE_TEST_DEBUG: "0"
+        run: cargo test --locked --test forced_response --test openapi_route_coverage
+      - name: Fresh live engine and independent numerical oracle
+        run: python scripts/verify_response_live.py --output "$RUNNER_TEMP/response-live"
+      - name: Compile removed-mechanism controls and restore baseline
+        run: python scripts/verify_response_mutations.py --output "$RUNNER_TEMP/response-mutations"
+      - name: Preserve numerical and HTTP receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phosphorus-response-verification
+          path: |
+            ${{ runner.temp }}/response-live/*.json
+            ${{ runner.temp }}/response-live/*.log
+            ${{ runner.temp }}/response-mutations/*.json
+            ${{ runner.temp }}/response-mutations/*.log
+            ${{ runner.temp }}/response-mutations/harness.Cargo.lock
+          if-no-files-found: ignore
+
   test:
     name: Engine tests (Rust)
     runs-on: ubuntu-latest

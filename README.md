@@ -35,6 +35,13 @@ Davis Geometric · 2026 · Bee Rosa Davis
 
 ## Plain-English primer
 
+**Phosphorus response research:** GIGI can propagate a declared loading/flush
+model while carrying phosphorus inventory between phases, checking mass
+balance, and retaining the actual clock. It can also compare concentration
+and flow records without time warping. See the [request examples and reproduction
+guide](docs/FORCED_RESPONSE.md). These are validated calculations for supplied
+models, not a claim that a particular biochar's chemistry has been established.
+
 ### What's a fiber bundle, really?
 
 Imagine a phone book. Names are how you find an entry; the stuff about

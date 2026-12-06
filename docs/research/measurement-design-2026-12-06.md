@@ -1,6 +1,13 @@
 # Voracity measurement-selection component — 2026-12-06
 Status: COMPUTED / engineering validation, not a new geometry theorem.
 
+The [structural-consumption contract](../specs/VORACITY_STRUCTURAL_CONSUMPTION.md)
+records the subsequent clarification: preserve greedy's existing capabilities,
+add recognition/decomposition of input parts and their relationships, route them
+to component-specific transformations, and compare under the same task utility.
+It is a proposed architecture, not a claim that the current endpoint implements
+the whole process.
+
 The native /v1/design/next-measurement endpoint now supports exact finite-menu
 Bayesian model-information design and the Voracity geometric lookahead
 prototype. It preserves shared nuisance states, updates from observations,

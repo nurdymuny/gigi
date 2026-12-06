@@ -4,6 +4,8 @@ Status: bounded native REST measurement-selection component; finite-model engine
 This is a prototype component of Voracity. Raw-data transformation, geometric
 decomposition into assimilated/context/residual components, and audited waste
 classification are not implemented by this endpoint.
+The [structural-consumption contract](VORACITY_STRUCTURAL_CONSUMPTION.md)
+specifies the broader agreed architecture and baseline-compatibility requirement.
 GET /v1/design describes the API. POST /v1/design/next-measurement computes a
 recommendation. Authentication is the same X-API-Key policy as other routes.
 See [example request](NEXT_MEASUREMENT.request.json) and the machine-readable

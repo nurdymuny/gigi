@@ -16,6 +16,9 @@ use crate::mmap_bundle::{BundleMut, BundleRef, MmapBundle, OverlayBundle};
 use crate::types::{BundleSchema, FieldDef, Record, Value};
 use crate::wal::{WalEntry, WalReader, WalWriter};
 
+#[path = "engine_transaction.rs"]
+mod transaction_persistence;
+
 // ── WAL generation retention (TDD-DUR W0) ────────────────────────────────
 /// How many compacted WAL generations to keep beside the live one.
 const WAL_RETAIN_GENERATIONS: usize = 3;
@@ -896,6 +899,16 @@ impl Engine {
         // only store created above. Either target catches the insert.
         for entry in &wal_entries {
             match entry {
+                WalEntry::Transaction { bundle_name, changes } => {
+                    let schema = schemas.get(bundle_name).ok_or_else(|| io::Error::new(
+                        io::ErrorKind::InvalidData, "transaction targets missing bundle schema"))?;
+                    let mut target = if let Some(store) = heap_bundles.get_mut(bundle_name) {
+                        BundleMut::Heap(store)
+                    } else if let Some(store) = mmap_bundles.get(bundle_name) {
+                        BundleMut::Overlay(store)
+                    } else { return Err(io::Error::new(io::ErrorKind::InvalidData, "transaction targets missing bundle")); };
+                    transaction_persistence::apply_transaction(&mut target, schema, changes);
+                }
                 WalEntry::InsertSealed { bundle_name, record } => {
                     let plain = match schemas.get(bundle_name) {
                         Some(s) => Self::unseal_from_log(s, record),
@@ -1038,6 +1051,13 @@ impl Engine {
                 );
             }
             match entry {
+                WalEntry::Transaction { bundle_name, changes } => {
+                    let schema = schemas.get(&bundle_name).ok_or_else(|| io::Error::new(
+                        io::ErrorKind::InvalidData, "transaction targets missing bundle schema"))?;
+                    let store = bundles.get_mut(&bundle_name).ok_or_else(|| io::Error::new(
+                        io::ErrorKind::InvalidData, "transaction targets missing bundle"))?;
+                    transaction_persistence::apply_transaction(&mut BundleMut::Heap(store), schema, &changes);
+                }
                 WalEntry::CreateBundle(schema) => {
                     // TDD-IDX F-2b. or_insert_with keeps an existing store and
                     // its records, which is what makes re-emitting CreateBundle

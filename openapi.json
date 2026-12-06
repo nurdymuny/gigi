@@ -1120,7 +1120,8 @@
     },
     "/v1/bundles/{name}/transaction": {
       "post": {
-        "summary": "Execute multiple operations atomically (all-or-nothing)",
+        "summary": "Commit multiple operations atomically and durably in one bundle",
+        "description": "Validates privately, fsyncs one transaction WAL frame, then publishes changes. Committed records survive process restart. Maximum 10000 operations and 64 MiB encoded WAL payload. Base-key changes require delete plus insert. Persistence errors can have an indeterminate outcome if rollback fails; inspect records before retrying. No idempotency-key guarantee.",
         "tags": ["Transactions"],
         "parameters": [{ "name": "name", "in": "path", "required": true, "schema": { "type": "string" } }],
         "requestBody": {
@@ -1131,16 +1132,18 @@
                 "type": "object",
                 "required": ["ops"],
                 "properties": {
-                  "ops": { "type": "array", "items": { "$ref": "#/components/schemas/TransactionOp" } }
+                  "ops": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/components/schemas/TransactionOp" } }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Transaction succeeded", "content": { "application/json": { "schema": { "type": "object", "properties": { "status": { "type": "string" }, "results": { "type": "array", "items": { "type": "string" } }, "total": { "type": "integer" }, "curvature": { "type": "number" } } } } } },
-          "400": { "description": "Transaction failed — rolled back", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
-          "404": { "description": "Bundle not found" }
+          "200": { "description": "Transaction durably committed", "content": { "application/json": { "schema": { "type": "object", "properties": { "status": { "type": "string", "enum": ["committed"] }, "ops": { "type": "integer" }, "total": { "type": "integer" }, "curvature": { "type": "number" }, "confidence": { "type": "number" } } } } } },
+          "400": { "description": "Malformed operation; no transaction writes applied", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "404": { "description": "Bundle not found" },
+          "409": { "description": "Validation refused; no transaction writes applied", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "503": { "description": "Persistence failure; error states whether rollback failed and outcome is indeterminate", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
         }
       }
     },

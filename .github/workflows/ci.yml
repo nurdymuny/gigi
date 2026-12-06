@@ -16,6 +16,56 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  transaction-persistence:
+    name: Transaction durability (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_BUILD_JOBS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: transactions-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - name: Recovery gates
+        run: cargo test --locked --test transaction_durability
+      - name: Failed-write gates
+        run: cargo test --locked --lib transaction_persistence
+      - name: Build restored engine
+        run: cargo build --locked --bin gigi-stream
+      - name: Abrupt process restart and rollback controls
+        shell: bash
+        run: |
+          binary=target/debug/gigi-stream
+          if [ "$RUNNER_OS" = "Windows" ]; then binary="$binary.exe"; fi
+          python scripts/verify_transaction_restart.py --binary "$binary" --output "$RUNNER_TEMP/transaction-live"
+      - name: Actual mechanism-removal controls
+        shell: bash
+        run: python scripts/check_transaction_mutations.py --output "$RUNNER_TEMP/transaction-mutants"
+      - name: Preserve receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transaction-persistence-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/transaction-live/*.json
+            ${{ runner.temp }}/transaction-live/*.jsonl
+            ${{ runner.temp }}/transaction-live/*.log
+            ${{ runner.temp }}/transaction-mutants/*.json
+            ${{ runner.temp }}/transaction-mutants/*.log
+          if-no-files-found: ignore
+
   phosphorus-response:
     name: Phosphorus response (live engine + mechanism removal)
     runs-on: ubuntu-latest

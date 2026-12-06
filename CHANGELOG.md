@@ -8,6 +8,20 @@ For a compact summary of the most recent ships, see
 
 ---
 
+## 2026-12-06 — Durable single-bundle REST transactions
+
+The single-bundle transaction endpoint now stages validation, commits one
+fsynced WAL frame, then publishes changes. Previously it acknowledged changes
+held only in memory. Both heap and mmap recovery replay complete transactions;
+failed validation and recoverable write errors leave no partial writes. Torn
+WAL suffixes are preserved separately and removed before further appends.
+
+Includes restart, encrypted-record, injected-write-failure, every-byte truncation
+and actual mechanism-removal gates. See
+[TRANSACTION_PERSISTENCE.md](docs/TRANSACTION_PERSISTENCE.md) for reproduction,
+limits and the **new WAL opcode / older-binary incompatibility**. This does not
+retroactively recover transactions that were never logged.
+
 ## 2026-12-06 — Forced phosphorus response and physical-time comparison
 
 Adds native Rust and authenticated REST calculations for piecewise-constant

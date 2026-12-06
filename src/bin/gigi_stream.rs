@@ -12020,7 +12020,7 @@ async fn execute_transaction(
     Json(req): Json<TransactionRequest>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, Json<ErrorResponse>)> {
     let mut engine = state.engine_write();
-    let mut store = engine.bundle_mut(&name).ok_or_else(|| {
+    engine.bundle(&name).ok_or_else(|| {
         (
             StatusCode::NOT_FOUND,
             Json(ErrorResponse {
@@ -12139,8 +12139,9 @@ async fn execute_transaction(
         ops.push(op);
     }
 
-    match store.execute_transaction(&ops) {
+    match engine.execute_transaction(&name, &ops) {
         Ok(results) => {
+            let store = engine.bundle(&name).expect("committed bundle exists");
             let k = store.scalar_curvature();
             Ok(Json(serde_json::json!({
                 "status": "committed",
@@ -12150,6 +12151,10 @@ async fn execute_transaction(
                 "confidence": curvature::confidence(k)
             })))
         }
+        Err(msg) if msg.starts_with("transaction persistence failed:") => Err((
+            StatusCode::SERVICE_UNAVAILABLE,
+            Json(ErrorResponse { error: msg }),
+        )),
         Err(msg) => Err((
             StatusCode::CONFLICT,
             Json(ErrorResponse {

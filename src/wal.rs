@@ -418,23 +418,40 @@ fn crc32(data: &[u8]) -> u32 {
 /// WAL writer — appends entries to the log file.
 pub struct WalWriter {
     writer: BufWriter<File>,
+    path: std::path::PathBuf,
     entry_count: u64,
     /// Reusable payload encode buffer for the hot ops (insert/update/
     /// delete). Cleared (capacity retained) per record — kills the
     /// per-record Vec allocation churn on the batch-ingest path without
     /// changing a single on-disk byte.
     scratch: Vec<u8>,
+    poisoned: bool,
+    #[cfg(test)]
+    transaction_fail_after: Option<usize>,
 }
+
+#[path = "wal_transaction.rs"]
+mod transaction_persistence;
+pub use transaction_persistence::TransactionChange;
 
 impl WalWriter {
     /// Open (or create) a WAL file at the given path.
     pub fn open(path: &Path) -> io::Result<Self> {
+        transaction_persistence::recover_tail(path)?;
+        // Keep append semantics: startup can replace the Engine while the old
+        // writer still has buffered observability records. A saved EOF cursor
+        // would overwrite those records. Rollback uses a separate write handle
+        // because Windows append-only handles cannot truncate.
         let file = OpenOptions::new().create(true).append(true).open(path)?;
         let entry_count = 0;
         Ok(Self {
             writer: BufWriter::new(file),
+            path: path.to_path_buf(),
             entry_count,
             scratch: Vec::new(),
+            poisoned: false,
+            #[cfg(test)]
+            transaction_fail_after: None,
         })
     }
 
@@ -754,6 +771,7 @@ impl WalWriter {
 
     /// Sync the WAL to disk (fsync).
     pub fn sync(&mut self) -> io::Result<()> {
+        if self.poisoned { return Err(io::Error::other("WAL is poisoned; restart required")); }
         self.writer.flush()?;
         self.writer.get_ref().sync_all()
     }
@@ -763,6 +781,7 @@ impl WalWriter {
     }
 
     fn write_entry(&mut self, op: u8, payload: &[u8]) -> io::Result<()> {
+        if self.poisoned { return Err(io::Error::other("WAL is poisoned; restart required")); }
         let total_len = 1 + payload.len(); // op + payload
         let len_bytes = (total_len as u32).to_le_bytes();
 
@@ -801,6 +820,8 @@ pub struct WalReader {
 /// A single WAL entry.
 #[derive(Debug, Clone)]
 pub enum WalEntry {
+    /// Atomic after-images, published only after the whole frame passes CRC.
+    Transaction { bundle_name: String, changes: Vec<TransactionChange> },
     CreateBundle(BundleSchema),
     Insert {
         bundle_name: String,
@@ -1061,6 +1082,10 @@ impl WalReader {
         }
         let total_len = u32::from_le_bytes(len_buf) as usize;
 
+        if total_len == 0 || total_len > MAX_WAL_ENTRY_LEN {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "invalid WAL frame length"));
+        }
+
         // Read entry (op + payload)
         let mut entry = vec![0u8; total_len];
         self.file.read_exact(&mut entry)?;
@@ -1082,6 +1107,7 @@ impl WalReader {
         let payload = &entry[1..];
 
         match op {
+            transaction_persistence::OP_TRANSACTION => transaction_persistence::decode(payload).map(Some),
             OP_CREATE_BUNDLE => {
                 let schema = decode_schema(payload)?;
                 Ok(Some(WalEntry::CreateBundle(schema)))

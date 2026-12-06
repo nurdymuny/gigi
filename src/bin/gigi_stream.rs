@@ -17141,6 +17141,8 @@ async fn main() {
         .route("/v1/bundles/{name}/cadence", post(bundle_cadence))
         .route("/v1/bundles/{name}/solve", post(bundle_solve))
         .route("/v1/physics", get(response_handlers::catalog))
+        .route("/v1/design", get(response_handlers::design_catalog))
+        .route("/v1/design/next-measurement", post(response_handlers::design))
         .route("/v1/physics/forced-response", post(response_handlers::forced))
         .route("/v1/physics/response-trace", post(response_handlers::trace))
         .route("/v1/ml", get(ml_catalog))

@@ -92,6 +92,7 @@ pub mod dials;
 pub mod edge;
 pub mod engine;
 pub mod response;
+pub mod experiment_design;
 // EXPLAIN SECTION … AT — shared executor (embedded + server read
 // path) for the per-record κ decomposition, the vector-κ rows, the
 // batch form, and the typed NOT_FOUND miss contract. Marcella

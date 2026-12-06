@@ -17,6 +17,12 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 6 December 2026: measurement design and Voracity
+
+| note | what it is |
+| --- | --- |
+| [Voracity measurement-selection component](measurement-design-2026-12-06.md) | Native geometric lookahead and exact information design; 14 planted comparisons, compiled source-removal audit, and the distinction between selection and raw-data digestion |
+
 ## 2 December 2026: sameness, motion, and the observer
 
 | note | what it is |

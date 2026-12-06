@@ -8,6 +8,18 @@ For a compact summary of the most recent ships, see
 
 ---
 
+## 2026-12-06 — Next-measurement design and Voracity prototype
+
+The native design endpoint recommends a budgeted measurement batch from declared
+model predictions, updates shared parameter/nuisance beliefs after observations,
+and refuses unsupported evidence or oversized searches. It offers exhaustive
+model-information design and Voracity's posterior predictive Hellinger geometry
+with singleton/pair lookahead. The paired synthetic benchmark reports ties and
+losses against strong standard design; compiled source removals test the actual
+decisions. Raw-data digestion remains a separate proposed layer. See the
+[API contract](docs/specs/NEXT_MEASUREMENT.md) and
+[research record](docs/research/measurement-design-2026-12-06.md).
+
 ## 2026-12-06 — SUDOKU distinguishes missing evidence from measured failure
 
 With the `kahler` feature, SUDOKU now reports per-candidate and per-field

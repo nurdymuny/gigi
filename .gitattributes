@@ -38,3 +38,7 @@
 # Retain exporter whitespace and the historical Markdown hard line breaks.
 /docs/papers/helike-quantum-probe/figures/*.svg whitespace=cr-at-eol,-blank-at-eol
 /research/helike-quantum-probe-20261123/**/source/docs/research/*.md whitespace=cr-at-eol,-blank-at-eol
+
+# Preserve the compiled planner bytes pinned by the mutation audit.
+/src/experiment_design.rs -text whitespace=cr-at-eol
+/scripts/verify_measurement_design_mutations.py -text whitespace=cr-at-eol

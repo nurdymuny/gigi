@@ -29,11 +29,13 @@ async fn compute<T: Send + 'static>(
         .try_acquire_owned()
     {
         Ok(p) => p,
-        Err(_) => return error(
-            StatusCode::TOO_MANY_REQUESTS,
-            "physics calculation slots are busy; retry after an outstanding calculation completes"
-                .into(),
-        ),
+        Err(_) => {
+            return error(
+                StatusCode::TOO_MANY_REQUESTS,
+                "calculation slots are busy; retry after an outstanding calculation completes"
+                    .into(),
+            )
+        }
     };
     match tokio::task::spawn_blocking(move || {
         let _permit = permit;
@@ -45,7 +47,7 @@ async fn compute<T: Send + 'static>(
         Ok(Err(e)) => error(StatusCode::UNPROCESSABLE_ENTITY, e),
         Err(_) => error(
             StatusCode::INTERNAL_SERVER_ERROR,
-            "physics worker failed; no result was produced".into(),
+            "calculation worker failed; no result was produced".into(),
         ),
     }
 }
@@ -55,6 +57,19 @@ pub async fn forced(body: Result<Json<ForcedRequest>, JsonRejection>) -> Respons
 }
 pub async fn trace(body: Result<Json<TraceRequest>, JsonRejection>) -> Response {
     compute(body, response_trace).await
+}
+pub async fn design(
+    body: Result<Json<gigi::experiment_design::DesignRequest>, JsonRejection>,
+) -> Response {
+    compute(body, gigi::experiment_design::recommend).await
+}
+pub async fn design_catalog() -> Json<Value> {
+    Json(
+        json!({"schema_version":"1","scope":"finite-ensemble Bayesian model discrimination; caller-supplied likelihoods and shared parameter states",
+        "endpoints":[{"method":"POST","path":"/v1/design/next-measurement","request_schema":"NextMeasurementRequest"}],
+        "strategies":["exhaustive_information","voracity"],"voracity":"posterior predictive Hellinger geometry with singleton/pair lookahead",
+        "documentation":"docs/specs/NEXT_MEASUREMENT.md","openapi":"/v1/openapi.json","concurrent_calculations":2}),
+    )
 }
 pub async fn catalog() -> Json<Value> {
     Json(

@@ -237,6 +237,202 @@
     },
     "description": "x prime = A x + B u + source per model clock unit; y=C x+D u+offset. Export rates are fractions per model clock. Exact dimensions, positive duration, conservation and unit conversion validated at runtime."
   },
+  "NextMeasurementRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "strategy": {
+        "type": "string",
+        "enum": ["exhaustive_information", "voracity", "geometry_greedy"],
+        "default": "exhaustive_information",
+        "description": "Voracity uses posterior predictive Hellinger geometry with singleton/pair lookahead, without a global optimality guarantee. geometry_greedy is its draft-name alias."
+      },
+      "evidence_revision": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "state_definition": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "cost_unit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "budget": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      "max_batch_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "min_information_bits": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 16
+      },
+      "resolution_probability": {
+        "type": "number",
+        "minimum": 0.5,
+        "exclusiveMinimum": true,
+        "maximum": 1
+      },
+      "min_predictive_probability": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 1,
+        "exclusiveMaximum": true
+      },
+      "particles": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 128,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "model_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "model_id",
+            "weight"
+          ]
+        }
+      },
+      "experiments": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "measurement_unit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "cost": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "unavailable_reason": {
+              "type": "string",
+              "nullable": true,
+              "description": "Required nonempty when available is false."
+            },
+            "outcomes": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "likelihoods": {
+              "type": "array",
+              "nullable": true,
+              "minItems": 2,
+              "maxItems": 128,
+              "description": "Null means predictive evidence unmeasured; otherwise one normalized row per declared particle.",
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "required": [
+            "id",
+            "description",
+            "measurement_unit",
+            "cost",
+            "available",
+            "outcomes"
+          ]
+        }
+      },
+      "observations": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "experiment_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "outcome": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "experiment_id",
+            "outcome"
+          ]
+        }
+      }
+    },
+    "required": [
+      "evidence_revision",
+      "state_definition",
+      "cost_unit",
+      "budget",
+      "max_batch_size",
+      "min_information_bits",
+      "resolution_probability",
+      "min_predictive_probability",
+      "particles",
+      "experiments",
+      "observations"
+    ]
+  },
   "ForcedResponseRequest": {
     "type": "object",
     "additionalProperties": false,
@@ -628,6 +824,52 @@
         },
         "401": {
           "description": "Authentication required when enabled"
+        }
+      }
+    }
+  },
+  "/v1/design": {
+    "get": {
+      "summary": "Discover bounded finite-ensemble experiment design",
+      "tags": [
+        "Experiment design"
+      ],
+      "responses": {
+        "200": {
+          "description": "Design route and scientific scope"
+        }
+      }
+    }
+  },
+  "/v1/design/next-measurement": {
+    "post": {
+      "summary": "Recommend an informative measurement batch within a declared budget",
+      "tags": [
+        "Experiment design"
+      ],
+      "description": "Exact finite Bayesian model information; shared nuisance particles, missing predictions, feasibility and observation surprise. No chemical model fitting. 4096 batch / 4000000 work-unit caps refuse rather than return partial optima.",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NextMeasurementRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "recommended, resolved_within_family, unresolved, or unsupported_observation; request fingerprint, conditional posterior, budget and explanation"
+        },
+        "422": {
+          "description": "Malformed or unsupported request, invalid probabilities, duplicate observations, or excessive search"
+        },
+        "429": {
+          "description": "Shared calculation slots busy"
+        },
+        "500": {
+          "description": "Calculation worker failed; no result"
         }
       }
     }

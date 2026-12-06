@@ -1,0 +1,126 @@
+{
+  "budget": 2,
+  "cost_unit": "assay",
+  "evidence_revision": "xor_0.05",
+  "experiments": [
+    {
+      "available": true,
+      "cost": 1,
+      "description": "x_calibration",
+      "id": "x_calibration",
+      "likelihoods": [
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.05,
+          0.95
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.05,
+          0.95
+        ]
+      ],
+      "measurement_unit": "category",
+      "outcomes": [
+        "low",
+        "high"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "available": true,
+      "cost": 1,
+      "description": "y_response",
+      "id": "y_response",
+      "likelihoods": [
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.05,
+          0.95
+        ],
+        [
+          0.05,
+          0.95
+        ],
+        [
+          0.95,
+          0.05
+        ]
+      ],
+      "measurement_unit": "category",
+      "outcomes": [
+        "low",
+        "high"
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "available": true,
+      "cost": 1,
+      "description": "z_decoy",
+      "id": "z_decoy",
+      "likelihoods": [
+        [
+          0.7,
+          0.3
+        ],
+        [
+          0.7,
+          0.3
+        ],
+        [
+          0.3,
+          0.7
+        ],
+        [
+          0.3,
+          0.7
+        ]
+      ],
+      "measurement_unit": "category",
+      "outcomes": [
+        "low",
+        "high"
+      ],
+      "unavailable_reason": null
+    }
+  ],
+  "max_batch_size": 2,
+  "min_information_bits": 1e-06,
+  "min_predictive_probability": 1e-08,
+  "observations": [],
+  "particles": [
+    {
+      "id": "A0",
+      "model_id": "A",
+      "weight": 0.25
+    },
+    {
+      "id": "A1",
+      "model_id": "A",
+      "weight": 0.25
+    },
+    {
+      "id": "B0",
+      "model_id": "B",
+      "weight": 0.25
+    },
+    {
+      "id": "B1",
+      "model_id": "B",
+      "weight": 0.25
+    }
+  ],
+  "resolution_probability": 0.95,
+  "state_definition": "shared finite model/parameter state across experiments",
+  "strategy": "voracity"
+}

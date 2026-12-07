@@ -1,0 +1,14 @@
+{
+  "scope": "Abstract score algebra only; not an implemented molecular algorithm or mutation campaign",
+  "feasible_assignments": 9,
+  "greedy_score": 0.85,
+  "optimum": [
+    "p",
+    "c"
+  ],
+  "optimum_score": 0.9,
+  "edge_removed_optimum": 0.85,
+  "zero_penalty_optimum": 1.0,
+  "alternative_initializer_can_reach_optimum_by_single_reassignment": true,
+  "molecular_data_loaded": false
+}

@@ -18,6 +18,8 @@
 
 **Design review:** [Fragment relations as ranking evidence](docs/research/voracity-fragment-relations-design-review-2026-12-07.md). The next CASMI question, whether relationships among fragment explanations add ranking information beyond the baseline's fragment coverage, with corrected premises, a common scoring rule, two gated stages and items to verify against the code before anything runs.
 
+**Implementation specification:** [Fragment explanation: shared graphs, preserved coverage, and falsifiable search](docs/research/voracity-fragment-explanation-spec-2026-12-07.md). Incorporates the fragment-relations review, verifies baseline source behavior, and specifies the objective, equal search budgets, exact-oracle audit, sealed-holdout evaluation and required relationship-removal tests. No molecular experiment has run under this spec.
+
 > Records are sections of a fiber bundle. Keys live on the base space; values
 > live on the fiber. Curvature, spectral connectivity, holonomy, and confidence
 > are **properties of the bundle** — they update incrementally with every

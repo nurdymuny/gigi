@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-07",
+  "user_push_reviewed": "10e43c986cb3628110860e15f0a8829e5cde6579",
+  "review_unchanged": true,
+  "casmi_head": "61c4a8f789eff845ffb14cad3b2c189e00023c9c",
+  "spec_sha256": "447824f4742add8ae3bf6836d5bd14a4023aa84093529bf08da62879bc07c8a9",
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "molecular_inputs_loaded": false,
+  "cache_regeneration_verified": false,
+  "references": [
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/gigi/docs/research/voracity-fragment-relations-design-review-2026-12-07.md",
+      "line": 20,
+      "anchor": "## 1. The question",
+      "sha256": "1acc72d7c263439a938a012adf11b9b90551d42d6e894ccab54f9c1aad8ba8c9"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/scripts/candidate_features.py",
+      "line": 74,
+      "anchor": "                base[j, 7] = float(frag.frag_features(fragments[frag_off[pid]:frag_off[pid + 1]], peaks)[1])",
+      "sha256": "747cdcbf8477354ad5b34ab022ce614acb46762786f22e03fbf828fbe5e5e62c"
+    },
+    {
+      "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/fpnet.py",
+      "line": 24,
+      "anchor": "def prep_peaks(mz, it, prec_mz, max_peaks=MAX_PEAKS, floor=1e-3):",
+      "sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608"
+    },
+    {
+      "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/frag.py",
+      "line": 74,
+      "anchor": "def fragment_masses(w, bonds, max_depth, max_out):",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    {
+      "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/frag.py",
+      "line": 133,
+      "anchor": "def explain_peaks(frag, peak_mz, peak_w, ion_delta, hshift_max, tol_da, tol_ppm):",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    {
+      "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/frag.py",
+      "line": 156,
+      "anchor": "def ion_deltas(adduct: str) -> List[float]:",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    {
+      "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/frag.py",
+      "line": 178,
+      "anchor": "def frag_features(frag: np.ndarray, peaks: List[Tuple[np.ndarray, np.ndarray, str]],",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    {
+      "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/chem.py",
+      "line": 46,
+      "anchor": "ADDUCTS: Dict[str, Tuple[int, int, float, int]] = {",
+      "sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/scripts/run_molecular_geometry.py",
+      "line": 59,
+      "anchor": "def baseline_predictions(data,base,info,training,external):",
+      "sha256": "7ea212099a1267e7160f78ad04bf944ce85f010661bcf7859cbe2665c8ca053c"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/casmi/rank_study.py",
+      "line": 6,
+      "anchor": "def assert_partition(training,external,inner,fresh):",
+      "sha256": "d288ed81a933bd42b6486fb9559ccab00670ee52eb00118871dc67bbef04a931"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/casmi/evaluation.py",
+      "line": 42,
+      "anchor": "def paired_interval(first, second, seed=628431, draws=2000):",
+      "sha256": "99f1a81ac1a63e22d24dd1340eef187646aa8d4d8366f2288d317894497698cb"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/casmi/rank_certified.py",
+      "line": 51,
+      "anchor": "def solve_support(problem,support,newton_steps=64,gap_tolerance=1e-10):",
+      "sha256": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/docs/RANKING_DEVELOPMENT_PROTOCOL.md",
+      "line": 7,
+      "anchor": "## Cohort and nesting",
+      "sha256": "0a01840bdf0d1f238b1d5bec5f2e1d6ae3da10756ede27364d1d7f5c0ee5b432"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/THIRD_PARTY_NOTICES.md",
+      "line": 1,
+      "anchor": "# Public research inputs",
+      "sha256": "3e1c2c701d10aa61b848472a9ea901a8bb45d38d588c77153678254d35523d57"
+    }
+  ]
+}

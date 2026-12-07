@@ -1,6 +1,18 @@
 use serde_json::{json,Value};
 use gigi::voracity::execute;
 #[test]
+fn noisy_forward_candidate_is_retained_when_backward_is_worse() {
+    let fixtures: Value=serde_json::from_str(include_str!("fixtures/voracity/reference.json")).unwrap();
+    let case=fixtures["cases"].as_array().unwrap().iter().find(|c|c["name"]=="coherent_1").unwrap();
+    let dir=tempfile::tempdir().unwrap();
+    let call=|action:&str,v:Value|execute(dir.path(),"reference",action,&v).unwrap();
+    let f=call("prepare",json!({"dictionary":case["dictionary"]}));
+    let b=call("project",json!({"frame":f["frame"],"observations":[case["observation"]]}));
+    let result=call("query",json!({"frame":f["frame"],"batch":b["batch"],"budget":case["budget"],"method":"hybrid"}));
+    assert_eq!(result["results"][0]["support"],case["expected"]["forward"]["support"]);
+    assert!(result["results"][0]["loss"].as_f64().unwrap()<case["expected"]["backward"]["loss"].as_f64().unwrap()-0.001);
+}
+#[test]
 fn unchanged_archived_cohort_and_noisy_controls_match_python() {
     let fixtures: Value=serde_json::from_str(include_str!("fixtures/voracity/reference.json")).unwrap();
     let dir=tempfile::tempdir().unwrap();

@@ -2,7 +2,7 @@
 import argparse,hashlib,json,os,shutil,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--only');a=p.parse_args()
 a.output.mkdir(parents=True,exist_ok=False)
 mutations=[
  ('remove_backward','src/voracity/solver.rs','if matches!(method,"v2"|"hybrid"|"backward") {','if method=="backward" {','voracity_runtime','recovery_compact_batch_and_restart'),
@@ -16,7 +16,8 @@ mutations=[
  ('remove_owner_scope','src/voracity.rs','digest(owner.as_bytes())','digest(b"owner")','voracity_runtime','failed_batch_has_no_partial_commit_and_frame_binding'),
  ('remove_persistence','src/voracity.rs','Ok(id)\n}', 'let _ = fs::remove_file(&path); Ok(id)\n}', 'voracity_runtime','recovery_compact_batch_and_restart'),
  ('remove_float_roundtrip','Cargo.toml','"preserve_order","float_roundtrip"','"preserve_order"','voracity_reference','unchanged_archived_cohort_and_noisy_controls_match_python'),
- ('remove_forward_comparison','src/voracity/solver.rs','method=="backward" || self.better(&back,&best)','true','voracity_reference','unchanged_archived_cohort_and_noisy_controls_match_python'),
+ ('remove_forward_comparison','src/voracity/solver.rs','method=="backward" || self.better(&back,&best)','true','voracity_reference','noisy_forward_candidate_is_retained_when_backward_is_worse'),
+ ('remove_cache_recency','src/voracity.rs','self.recency.retain(|p|p.as_path()!=path);\n        self.recency.push_back(path.to_path_buf());','', 'lib','voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive'),
 ]
 records=[]
 with tempfile.TemporaryDirectory(prefix='voracity-removals-') as td:
@@ -39,9 +40,14 @@ with tempfile.TemporaryDirectory(prefix='voracity-removals-') as td:
         else:assert proc.returncode==0,name
     run('baseline')
     for name,file,old,new,test,gate in mutations:
+        if a.only and name!=a.only:continue
         for n,data in originals_to_restore.items():(root/n).write_bytes(data)
         source=(root/file).read_text();assert source.count(old)==1,(name,source.count(old))
-        (root/file).write_text(source.replace(old,new),encoding='utf-8');run(name,test,gate)
+        source=source.replace(old,new)
+        if name=='remove_forward_comparison':
+            old_guard='if method!="backward" && self.better(&forward,&best)'
+            assert source.count(old_guard)==1;source=source.replace(old_guard,'if false')
+        (root/file).write_text(source,encoding='utf-8');run(name,test,gate)
     for n,data in originals_to_restore.items():(root/n).write_bytes(data)
     run('restored');assert all((ROOT/n).read_bytes()==data for n,data in originals.items())
     (a.output/'summary.json').write_text(json.dumps({'records':records,'sources':{n:hashlib.sha256(data).hexdigest() for n,data in originals.items()},'originals_untouched':True},indent=2)+'\n')

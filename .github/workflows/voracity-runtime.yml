@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --locked --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1"
+      - run: cargo test --locked --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" -- --test-threads=1
       - run: cargo build --locked --release --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" --bin gigi-stream --bin voracity_probe
       - run: python scripts/voracity_mutations.py --output build/mutations
       - run: python scripts/voracity_live.py --binary target/release/gigi-stream --output build/live

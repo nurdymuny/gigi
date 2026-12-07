@@ -5,7 +5,7 @@ use nalgebra::DMatrix as Matrix;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeMap, fs, io::Write, path::{Path, PathBuf}, sync::{Arc, Mutex, OnceLock}};
+use std::{collections::{BTreeMap,VecDeque}, fs, io::Write, path::{Path, PathBuf}, sync::{Arc, Mutex, OnceLock}};
 const RCOND: f64 = 1e-12;
 const CONDITION_LIMIT: f64 = 1e6;
 const MAX_BYTES: u64 = 24 * 1024 * 1024;
@@ -18,11 +18,28 @@ struct Observation { w: Vec<f64>, perpendicular: f64, norm2: f64, noise: f64 }
 struct Batch { version: u32, frame: String, observations: Vec<Observation> }
 #[derive(Clone)]
 enum Cached { Frame(Arc<Frame>), Batch(Arc<Batch>) }
-static CACHE: OnceLock<Mutex<BTreeMap<PathBuf, Cached>>> = OnceLock::new();
-fn cache() -> &'static Mutex<BTreeMap<PathBuf, Cached>> { CACHE.get_or_init(Default::default) }
+#[derive(Default)]
+struct ObjectCache { entries: BTreeMap<PathBuf,Cached>, recency: VecDeque<PathBuf> }
+impl ObjectCache {
+    fn get(&mut self,path: &Path) -> Option<Cached> {
+        let item=self.entries.get(path).cloned()?;
+        self.recency.retain(|p|p.as_path()!=path);
+        self.recency.push_back(path.to_path_buf());
+        Some(item)
+    }
+    fn insert(&mut self,path: PathBuf,item: Cached) {
+        self.entries.remove(&path);
+        self.recency.retain(|p|p!=&path);
+        while self.entries.len()>=32 {if let Some(oldest)=self.recency.pop_front() {self.entries.remove(&oldest);} else {break;}}
+        self.recency.push_back(path.clone());
+        self.entries.insert(path,item);
+    }
+    fn clear(&mut self) {self.entries.clear();self.recency.clear();}
+}
+static CACHE: OnceLock<Mutex<ObjectCache>> = OnceLock::new();
+fn cache() -> &'static Mutex<ObjectCache> { CACHE.get_or_init(Default::default) }
 fn remember(path: PathBuf, item: Cached) {
     let mut c=cache().lock().unwrap_or_else(|e| e.into_inner());
-    if c.len()>=32 { if let Some(first)=c.keys().next().cloned() { c.remove(&first); } }
     c.insert(path,item);
 }
 pub fn clear_cache() { cache().lock().unwrap_or_else(|e| e.into_inner()).clear(); }
@@ -134,4 +151,21 @@ fn query(root: &Path,owner: &str,v: &Value) -> Result<Value,String> {
 }
 pub fn execute(root: &Path,owner: &str,action: &str,request: &Value) -> Result<Value,String> {
     match action {"prepare"=>prepare(root,owner,request),"project"=>project(root,owner,request),"query"=>query(root,owner,request),_=>Err("unknown Voracity operation".into())}
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn cache_keeps_hot_geometry_when_new_batches_arrive() {
+        let item=Cached::Batch(Arc::new(Batch{version:1,frame:String::new(),observations:vec![]}));
+        let mut cache=ObjectCache::default();
+        for i in 0..32 {cache.insert(PathBuf::from(format!("{i:03}")),item.clone());}
+        assert!(cache.get(Path::new("000")).is_some());
+        cache.insert(PathBuf::from("032"),item.clone());
+        assert!(cache.get(Path::new("000")).is_some());
+        assert!(cache.get(Path::new("001")).is_none());
+        assert_eq!(cache.entries.len(),32);
+        cache.insert(PathBuf::from("000"),item);
+        assert_eq!(cache.entries.len(),32);
+    }
 }

@@ -83,9 +83,12 @@ tested; this does not establish Windows hardware power-loss durability.
 
 JSON float-roundtrip parsing is enabled to preserve persisted f64 values exactly.
 On cache misses, files are bounded and checksum-verified. A process-wide cache
-holds at most 32 immutable objects and is partitioned by root and workspace.
+holds at most 32 immutable objects with least-recently-used eviction and is
+partitioned by root and workspace.
 Cache entries can be discarded without changing results. Projection is paid at
-ingest, and rebuilding a full prediction still costs work proportional to its
+ingest. A cold cache miss reads the saved Q as well as R, so reload time still
+depends on observation length; only the warm compact search avoids that cost.
+Rebuilding a full prediction still costs work proportional to its
 length. This is not constant-time ingestion or a table-wide search index.
 
 ## Reproduction and acceptance
@@ -99,14 +102,16 @@ The exported fixture contains 140 archived cases and six separately labelled
 development controls with five Python-policy answers each.
 
 ```powershell
-cargo test --locked --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1"
+cargo test --locked --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" -- --test-threads=1
 cargo build --locked --release --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" --bin gigi-stream --bin voracity_probe
 python scripts/voracity_mutations.py --output build/voracity-mutations
 python scripts/voracity_live.py --binary target/release/gigi-stream.exe --output build/voracity-live
 python scripts/voracity_benchmark.py --binary target/release/voracity_probe.exe --bio-repo PATH_TO_BIOCHAR --output build/voracity-benchmark
 ```
 
-On Linux, omit `.exe`. Use new output directories on reruns. Export reference
+On Linux, omit `.exe`. Use new output directories on reruns.
+The full engine suite runs sequentially because existing gauge tests share a
+process-wide registry; tests are not skipped. Export reference
 fixtures only deliberately: `python scripts/voracity_export.py PATH_TO_BIOCHAR`.
 Tests compare support, coefficients, loss, branches and refusal status, and
 require exact before/after-reopen results. The live test kills and restarts a

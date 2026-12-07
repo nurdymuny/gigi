@@ -1,0 +1,22 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-npf9p49f)
+    Finished `test` profile [unoptimized] target(s) in 1.18s
+     Running unittests src\lib.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\gigi-10b6103345e46059.exe)
+
+running 1 test
+test voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive ... FAILED
+
+failures:
+
+---- voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive stdout ----
+
+thread 'voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive' (22496) panicked at src\voracity.rs:164:9:
+assertion failed: cache.get(Path::new("000")).is_some()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

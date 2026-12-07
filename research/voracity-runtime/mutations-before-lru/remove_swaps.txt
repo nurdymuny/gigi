@@ -1,0 +1,24 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-_loaf5n8)
+    Finished `test` profile [unoptimized] target(s) in 2.98s
+     Running tests\voracity_reference.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_reference-a09942f7177ef9aa.exe)
+
+running 1 test
+test unchanged_archived_cohort_and_noisy_controls_match_python ... FAILED
+
+failures:
+
+---- unchanged_archived_cohort_and_noisy_controls_match_python stdout ----
+
+thread 'unchanged_archived_cohort_and_noisy_controls_match_python' (45176) panicked at tests\voracity_reference.rs:21:13:
+assertion `left == right` failed
+  left: String("not_requested")
+ right: String("local_optimum")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    unchanged_archived_cohort_and_noisy_controls_match_python
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+error: test failed, to rerun pass `--test voracity_reference`

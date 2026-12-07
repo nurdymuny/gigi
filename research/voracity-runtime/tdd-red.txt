@@ -1,0 +1,258 @@
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Value`
+  --> src\geometry\sample_transport.rs:35:28
+   |
+35 | use crate::types::{Record, Value};
+   |                            ^^^^^
+
+warning: unused import: `FieldDef`
+ --> src\join.rs:8:34
+  |
+8 | use crate::types::{BundleSchema, FieldDef, Record, Value};
+  |                                  ^^^^^^^^
+
+warning: unreachable statement
+    --> src\parser.rs:5819:17
+     |
+5815 | /                     return Err(
+5816 | |                         "CHERN_CLASS GROUP clause requires the `gauge` feature".into(),
+5817 | |                     );
+     | |_____________________- any code following this expression is unreachable
+5818 |                   }
+5819 |                   continue;
+     |                   ^^^^^^^^^ unreachable statement
+     |
+     = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Group`
+   --> src\pairing_delegation.rs:159:20
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                    ^^^^^
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> src\parser.rs:5779:13
+     |
+5779 |         let mut group: Option<()> = None;
+     |             ----^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: method `b_inv` is never used
+   --> src\geometry\generative_flow.rs:187:19
+    |
+152 | / impl<F> GenerativeFlow<F>
+153 | | where
+154 | |     F: Fn(&[f64]) -> Vec<f64>,
+    | |______________________________- method in this implementation
+...
+187 |       pub(crate) fn b_inv(&self) -> &[f64] {
+    |                     ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `xor_into` is never used
+   --> src\discrete\f2_rank.rs:396:4
+    |
+396 | fn xor_into(dst: &mut [u64], src: &[u64], len: usize) {
+    |    ^^^^^^^^
+
+warning: function `count_zeros` is never used
+   --> src\discrete\hodge_laplacian.rs:147:4
+    |
+147 | fn count_zeros(m: &nalgebra::DMatrix<f64>, tol: f64) -> usize {
+    |    ^^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> src\parser.rs:3126:8
+     |
+2307 | impl Parser {
+     | ----------- methods in this implementation
+...
+3126 |     fn parse_encryption_mode_after_keyword(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4778 |     fn parse_seed_bracket(&mut self) -> Result<SeedRange, String> {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+4788 |     fn parse_loop_transport_output_id(&mut self) -> Result<LoopTransportOutputId, String> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4801 |     fn parse_loop_transport_return_id(&mut self) -> Result<LoopTransportReturnId, String> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4817 |     fn parse_loop_transport_return_list(&mut self) -> Result<Vec<LoopTransportReturnId>, String> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4834 |     fn parse_sham_block(&mut self) -> Result<ShamBlock, String> {
+     |        ^^^^^^^^^^^^^^^^
+...
+4876 |     fn expect_bool_word(&mut self) -> Result<bool, String> {
+     |        ^^^^^^^^^^^^^^^^
+
+warning: `gigi` (lib) generated 11 warnings (run `cargo fix --lib -p gigi` to apply 5 suggestions)
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\source)
+warning: unused import: `GeometricFields`
+  --> src\bin\gigi_stream.rs:44:27
+   |
+44 | use gigi::observability::{GeometricFields, LogCategory, LogConfig, LogEvent, LogLevel, Logger, Metrics, new_request_id};
+   |                           ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:11813:9
+      |
+11813 |     let mut store = engine.bundle_mut(&name).ok_or_else(|| {
+      |         ----^^^^^
+      |         |
+      |         help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:12338:9
+      |
+12338 |     let mut anomalies_sent: u64 = 0;
+      |         ----^^^^^^^^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: unused variable: `row`
+     --> src\bin\gigi_stream.rs:14279:79
+      |
+14279 |             let filtered: Vec<gigi::types::Record> = rows.into_iter().filter(|row| {
+      |                                                                               ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `email` is never read
+  --> src\bin\gigi_stream.rs:83:5
+   |
+81 | struct GigiClaims {
+   |        ---------- field in this struct
+82 |     #[serde(default)]
+83 |     email: String,
+   |     ^^^^^
+   |
+   = note: `GigiClaims` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `lambda_budget_for_bundle` is never used
+   --> src\bin\gigi_stream.rs:865:4
+    |
+865 | fn lambda_budget_for_bundle(state: &Arc<StreamState>, bundle_name: &str) -> f64 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PullbackCurvatureReport` is never constructed
+   --> src\bin\gigi_stream.rs:970:8
+    |
+970 | struct PullbackCurvatureReport {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `covariance` is never read
+    --> src\bin\gigi_stream.rs:4813:5
+     |
+4797 | struct CachedFit {
+     |        --------- field in this struct
+...
+4813 |     covariance: Option<Arc<Vec<f64>>>,
+     |     ^^^^^^^^^^
+     |
+     = note: `CachedFit` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `insert` is never used
+    --> src\bin\gigi_stream.rs:4871:8
+     |
+4844 | impl BundleFlowCache {
+     | -------------------- method in this implementation
+...
+4871 |     fn insert(&self, key: CacheKey, fit: CachedFit) {
+     |        ^^^^^^
+
+warning: function `bundle_counter_header` is never used
+    --> src\bin\gigi_stream.rs:4900:4
+     |
+4900 | fn bundle_counter_header(counter: u64) -> [(axum::http::HeaderName, String); 1] {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `flow_from_bundle` is never used
+    --> src\bin\gigi_stream.rs:8280:4
+     |
+8280 | fn flow_from_bundle(
+     |    ^^^^^^^^^^^^^^^^
+
+warning: function `bench_point_queries` is never used
+   --> benches\ingest_bench.rs:128:4
+    |
+128 | fn bench_point_queries(n: usize, queries: usize, runs: usize) -> (f64, f64) {
+    |    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "bench_ingest") generated 1 warning
+warning: variable does not need to be mutable
+   --> examples\attention_memory_demo.rs:114:9
+    |
+114 |     let mut next_u = |s: &mut u64| -> f64 {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "attention_memory_demo") generated 1 warning (run `cargo fix --bin "attention_memory_demo" -p gigi` to apply 1 suggestion)
+warning: `gigi` (bin "gigi-stream") generated 11 warnings (run `cargo fix --bin "gigi-stream" -p gigi` to apply 4 suggestions)
+    Finished `test` profile [unoptimized] target(s) in 23.70s
+     Running tests\voracity_runtime.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_runtime-eb3cf4488eef0c85.exe)
+
+running 4 tests
+test invalid_inputs_refuse_before_writes ... ok
+test failed_batch_has_no_partial_commit_and_frame_binding ... FAILED
+test recovery_compact_batch_and_restart ... FAILED
+test rank_condition_and_wide_refusals_preserve_fallback ... FAILED
+
+failures:
+
+---- failed_batch_has_no_partial_commit_and_frame_binding stdout ----
+
+thread 'failed_batch_has_no_partial_commit_and_frame_binding' (45420) panicked at tests\voracity_runtime.rs:6:43:
+called `Result::unwrap()` on an `Err` value: "prepared runtime not implemented"
+
+---- recovery_compact_batch_and_restart stdout ----
+
+thread 'recovery_compact_batch_and_restart' (42736) panicked at tests\voracity_runtime.rs:6:43:
+called `Result::unwrap()` on an `Err` value: "prepared runtime not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- rank_condition_and_wide_refusals_preserve_fallback stdout ----
+
+thread 'rank_condition_and_wide_refusals_preserve_fallback' (29440) panicked at tests\voracity_runtime.rs:6:43:
+called `Result::unwrap()` on an `Err` value: "prepared runtime not implemented"
+
+
+failures:
+    failed_batch_has_no_partial_commit_and_frame_binding
+    rank_condition_and_wide_refusals_preserve_fallback
+    recovery_compact_batch_and_restart
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test voracity_runtime`

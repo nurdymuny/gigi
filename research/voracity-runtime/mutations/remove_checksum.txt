@@ -1,0 +1,31 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-npf9p49f)
+warning: unused variable: `id`
+  --> src\voracity.rs:51:57
+   |
+51 | fn read_object<T: for<'a> Deserialize<'a>>(path: &Path, id: &str) -> Result<T,String> {
+   |                                                         ^^ help: if this is intentional, prefix it with an underscore: `_id`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (lib) generated 1 warning (run `cargo fix --lib -p gigi` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 2.43s
+     Running tests\voracity_runtime.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_runtime-1d62d2d801eeb15b.exe)
+
+running 1 test
+test disk_corruption_and_failed_write_are_not_acknowledged ... FAILED
+
+failures:
+
+---- disk_corruption_and_failed_write_are_not_acknowledged stdout ----
+
+thread 'disk_corruption_and_failed_write_are_not_acknowledged' (38620) panicked at tests\voracity_runtime.rs:56:5:
+assertion failed: rejected.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    disk_corruption_and_failed_write_are_not_acknowledged
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test voracity_runtime`

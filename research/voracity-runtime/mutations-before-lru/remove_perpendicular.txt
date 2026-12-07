@@ -1,0 +1,23 @@
+    Blocking waiting for file lock on build directory
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-_loaf5n8)
+    Finished `test` profile [unoptimized] target(s) in 5m 30s
+     Running tests\voracity_runtime.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_runtime-1d62d2d801eeb15b.exe)
+
+running 1 test
+test recovery_compact_batch_and_restart ... FAILED
+
+failures:
+
+---- recovery_compact_batch_and_restart stdout ----
+
+thread 'recovery_compact_batch_and_restart' (28020) panicked at tests\voracity_runtime.rs:27:5:
+assertion failed: (a["results"][0]["loss"].as_f64().unwrap() - 0.0625).abs() < 1e-10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    recovery_compact_batch_and_restart
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test voracity_runtime`

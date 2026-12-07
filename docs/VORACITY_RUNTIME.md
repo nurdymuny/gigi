@@ -105,7 +105,7 @@ The exported fixture contains 140 archived cases and six separately labelled
 development controls with five Python-policy answers each.
 
 ```powershell
-cargo test --locked --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" -- --test-threads=1
+cargo test --locked --release --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" -- --test-threads=1
 cargo build --locked --release --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" --bin gigi-stream --bin voracity_probe
 python scripts/voracity_mutations.py --output build/voracity-mutations
 python scripts/voracity_live.py --binary target/release/gigi-stream.exe --output build/voracity-live
@@ -118,6 +118,9 @@ The full engine suite runs sequentially because existing gauge tests share a
 process-wide registry. No additional test filters are applied; existing
 `#[ignore]` declarations remain in effect and their count is reported. Export reference
 fixtures only deliberately: `python scripts/voracity_export.py PATH_TO_BIOCHAR`.
+Release mode also exercises the larger fixture sizes selected by the existing
+spectral tests; it avoids spending most verification time in unoptimized dense
+reference calculations.
 Tests compare support, coefficients, loss, branches and refusal status, and
 require exact before/after-reopen results. The live test kills and restarts a
 fresh server, checks authentication and namespace separation, and verifies that

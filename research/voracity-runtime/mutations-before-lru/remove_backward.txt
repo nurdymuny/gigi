@@ -1,0 +1,24 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-_loaf5n8)
+    Finished `test` profile [unoptimized] target(s) in 2.18s
+     Running tests\voracity_runtime.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_runtime-1d62d2d801eeb15b.exe)
+
+running 1 test
+test recovery_compact_batch_and_restart ... FAILED
+
+failures:
+
+---- recovery_compact_batch_and_restart stdout ----
+
+thread 'recovery_compact_batch_and_restart' (43152) panicked at tests\voracity_runtime.rs:26:5:
+assertion `left == right` failed
+  left: Array [Number(2), Number(3)]
+ right: Array [Number(0), Number(1)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    recovery_compact_batch_and_restart
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--test voracity_runtime`

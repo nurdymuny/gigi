@@ -1,0 +1,228 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\source)
+warning: unused import: `FieldType`
+    --> src\bundle.rs:8705:38
+     |
+8705 |         use crate::types::{FieldDef, FieldType};
+     |                                      ^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Value`
+  --> src\geometry\sample_transport.rs:35:28
+   |
+35 | use crate::types::{Record, Value};
+   |                            ^^^^^
+
+warning: unused import: `FieldDef`
+ --> src\join.rs:8:34
+  |
+8 | use crate::types::{BundleSchema, FieldDef, Record, Value};
+  |                                  ^^^^^^^^
+
+warning: unused import: `Group`
+   --> src\pairing_delegation.rs:159:20
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                    ^^^^^
+
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+
+warning: unused variable: `v`
+   --> src\aggregate_helpers.rs:835:13
+    |
+835 |         let v = [10.0_f64, 20.0, 30.0, 40.0, 50.0];
+    |             ^ help: if this is intentional, prefix it with an underscore: `_v`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `v`
+   --> src\aggregate_helpers.rs:854:13
+    |
+854 |         let v = [10.0_f64, 20.0, 30.0, 40.0, 50.0];
+    |             ^ help: if this is intentional, prefix it with an underscore: `_v`
+
+warning: variable does not need to be mutable
+    --> src\bundle.rs:8730:13
+     |
+8730 |         let mut test_vals = vec![Value::Float(1.0), Value::Float(0.0)];
+     |             ----^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `alice_pk`
+   --> src\pairing_delegation.rs:428:24
+    |
+428 |         let (alice_sk, alice_pk) = keygen();
+    |                        ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_alice_pk`
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\ml\circulation.rs:303:13
+    |
+303 |         let mut push = |rows: &mut Vec<crate::types::Record>, k: &mut usize, s: &str, d: &str| {
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `p99`
+    --> src\observability.rs:1548:24
+     |
+1548 |         let (p50, p95, p99) = m.percentiles();
+     |                        ^^^ help: if this is intentional, prefix it with an underscore: `_p99`
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:222:9
+    |
+222 |     let mut add_edge = |a: usize, b: usize, edge_set: &mut std::collections::HashSet<(usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:242:9
+    |
+242 |     let mut add_face = |a: usize, b: usize, c: usize, fs: &mut std::collections::HashSet<(usize, usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `new_e` is never read
+   --> src\imagine\wish.rs:814:25
+    |
+814 |         let mut new_e = e;
+    |                         ^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `k`
+   --> src\topology.rs:353:10
+    |
+353 |     for (k, &ck) in c.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_k`
+
+warning: fields `pin_lambda_q` and `pin_lambda_beta_w` are never read
+   --> src\gauge\loop_transport.rs:474:5
+    |
+460 | struct LtConfig<'a> {
+    |        -------- fields in this struct
+...
+474 |     pin_lambda_q: f64,
+    |     ^^^^^^^^^^^^
+475 |     pin_lambda_beta_w: f64,
+    |     ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `b_inv` is never used
+   --> src\geometry\generative_flow.rs:187:19
+    |
+152 | / impl<F> GenerativeFlow<F>
+153 | | where
+154 | |     F: Fn(&[f64]) -> Vec<f64>,
+    | |______________________________- method in this implementation
+...
+187 |       pub(crate) fn b_inv(&self) -> &[f64] {
+    |                     ^^^^^
+
+warning: function `canonical_b4` is never used
+   --> src\geometry\generative_flow.rs:676:8
+    |
+676 |     fn canonical_b4() -> ClosedTwoForm {
+    |        ^^^^^^^^^^^^
+
+warning: function `rows_from` is never used
+   --> src\ml\texture.rs:332:8
+    |
+332 |     fn rows_from(vals: &[f64]) -> Vec<Record> {
+    |        ^^^^^^^^^
+
+warning: method `parse_encryption_mode_after_keyword` is never used
+    --> src\parser.rs:3126:8
+     |
+2307 | impl Parser {
+     | ----------- method in this implementation
+...
+3126 |     fn parse_encryption_mode_after_keyword(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segment_energy` is never used
+   --> src\imagine\wish.rs:622:4
+    |
+622 | fn segment_energy<M: WishMetric2D + ?Sized>(metric: &M, p: [f64; 2], q: [f64; 2]) -> f64 {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `closed_form_constructor_accepts_dB_zero` should have a snake case name
+   --> src\geometry\forms.rs:351:8
+    |
+351 |     fn closed_form_constructor_accepts_dB_zero() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `closed_form_constructor_accepts_d_b_zero`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: function `closed_form_constructor_rejects_dB_nonzero` should have a snake case name
+   --> src\geometry\forms.rs:366:8
+    |
+366 |     fn closed_form_constructor_rejects_dB_nonzero() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `closed_form_constructor_rejects_d_b_nonzero`
+
+warning: function `opposite_signed_B_reverses_curvature_direction` should have a snake case name
+   --> src\geometry\transport.rs:596:8
+    |
+596 |     fn opposite_signed_B_reverses_curvature_direction() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `opposite_signed_b_reverses_curvature_direction`
+
+warning: unused `IndexCoverage` that must be used
+     --> src\parser.rs:15084:9
+      |
+15084 |         engine.add_index("cog", "y").unwrap();
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+      = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+      |
+15084 |         let _ = engine.add_index("cog", "y").unwrap();
+      |         +++++++
+
+warning: function `refused_when_K_exceeds_max_imagined_curvature` should have a snake case name
+   --> src\imagine\coherence.rs:530:8
+    |
+530 |     fn refused_when_K_exceeds_max_imagined_curvature() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case (notice the capitalization): `refused_when_k_exceeds_max_imagined_curvature`
+
+warning: `gigi` (lib test) generated 27 warnings (run `cargo fix --lib -p gigi --tests` to apply 13 suggestions)
+    Finished `test` profile [unoptimized] target(s) in 20.02s
+     Running unittests src\lib.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\gigi-08499107942ba517.exe)
+
+running 1 test
+test voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive ... FAILED
+
+failures:
+
+---- voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive stdout ----
+
+thread 'voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive' (14496) panicked at src\voracity.rs:157:9:
+assertion failed: cache.get(Path::new("000")).is_some()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1821 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

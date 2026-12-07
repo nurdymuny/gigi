@@ -1,0 +1,437 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\source)
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Value`
+  --> src\geometry\sample_transport.rs:35:28
+   |
+35 | use crate::types::{Record, Value};
+   |                            ^^^^^
+
+warning: unused import: `FieldDef`
+ --> src\join.rs:8:34
+  |
+8 | use crate::types::{BundleSchema, FieldDef, Record, Value};
+  |                                  ^^^^^^^^
+
+warning: unused import: `PendingWrite`
+  --> src\transactions\coherence.rs:32:34
+   |
+32 | use crate::transactions::types::{PendingWrite, SnapshotId, WriteOp};
+   |                                  ^^^^^^^^^^^^
+
+warning: unused import: `FieldType`
+    --> src\bundle.rs:8705:38
+     |
+8705 |         use crate::types::{FieldDef, FieldType};
+     |                                      ^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Group`
+   --> src\pairing_delegation.rs:159:20
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                    ^^^^^
+
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+
+warning: unused variable: `v`
+   --> src\aggregate_helpers.rs:835:13
+    |
+835 |         let v = [10.0_f64, 20.0, 30.0, 40.0, 50.0];
+    |             ^ help: if this is intentional, prefix it with an underscore: `_v`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `v`
+   --> src\aggregate_helpers.rs:854:13
+    |
+854 |         let v = [10.0_f64, 20.0, 30.0, 40.0, 50.0];
+    |             ^ help: if this is intentional, prefix it with an underscore: `_v`
+
+warning: variable does not need to be mutable
+    --> src\bundle.rs:8730:13
+     |
+8730 |         let mut test_vals = vec![Value::Float(1.0), Value::Float(0.0)];
+     |             ----^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `alice_pk`
+   --> src\pairing_delegation.rs:428:24
+    |
+428 |         let (alice_sk, alice_pk) = keygen();
+    |                        ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_alice_pk`
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\ml\circulation.rs:303:13
+    |
+303 |         let mut push = |rows: &mut Vec<crate::types::Record>, k: &mut usize, s: &str, d: &str| {
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `p99`
+    --> src\observability.rs:1548:24
+     |
+1548 |         let (p50, p95, p99) = m.percentiles();
+     |                        ^^^ help: if this is intentional, prefix it with an underscore: `_p99`
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:222:9
+    |
+222 |     let mut add_edge = |a: usize, b: usize, edge_set: &mut std::collections::HashSet<(usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:242:9
+    |
+242 |     let mut add_face = |a: usize, b: usize, c: usize, fs: &mut std::collections::HashSet<(usize, usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `new_e` is never read
+   --> src\imagine\wish.rs:814:25
+    |
+814 |         let mut new_e = e;
+    |                         ^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `k`
+   --> src\topology.rs:353:10
+    |
+353 |     for (k, &ck) in c.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_k`
+
+warning: fields `pin_lambda_q` and `pin_lambda_beta_w` are never read
+   --> src\gauge\loop_transport.rs:474:5
+    |
+460 | struct LtConfig<'a> {
+    |        -------- fields in this struct
+...
+474 |     pin_lambda_q: f64,
+    |     ^^^^^^^^^^^^
+475 |     pin_lambda_beta_w: f64,
+    |     ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `b_inv` is never used
+   --> src\geometry\generative_flow.rs:187:19
+    |
+152 | / impl<F> GenerativeFlow<F>
+153 | | where
+154 | |     F: Fn(&[f64]) -> Vec<f64>,
+    | |______________________________- method in this implementation
+...
+187 |       pub(crate) fn b_inv(&self) -> &[f64] {
+    |                     ^^^^^
+
+warning: function `canonical_b4` is never used
+   --> src\geometry\generative_flow.rs:676:8
+    |
+676 |     fn canonical_b4() -> ClosedTwoForm {
+    |        ^^^^^^^^^^^^
+
+warning: function `rows_from` is never used
+   --> src\ml\texture.rs:332:8
+    |
+332 |     fn rows_from(vals: &[f64]) -> Vec<Record> {
+    |        ^^^^^^^^^
+
+warning: method `parse_encryption_mode_after_keyword` is never used
+    --> src\parser.rs:3126:8
+     |
+2307 | impl Parser {
+     | ----------- method in this implementation
+...
+3126 |     fn parse_encryption_mode_after_keyword(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segment_energy` is never used
+   --> src\imagine\wish.rs:622:4
+    |
+622 | fn segment_energy<M: WishMetric2D + ?Sized>(metric: &M, p: [f64; 2], q: [f64; 2]) -> f64 {
+    |    ^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `closed_form_constructor_accepts_dB_zero` should have a snake case name
+   --> src\geometry\forms.rs:351:8
+    |
+351 |     fn closed_form_constructor_accepts_dB_zero() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `closed_form_constructor_accepts_d_b_zero`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: function `closed_form_constructor_rejects_dB_nonzero` should have a snake case name
+   --> src\geometry\forms.rs:366:8
+    |
+366 |     fn closed_form_constructor_rejects_dB_nonzero() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `closed_form_constructor_rejects_d_b_nonzero`
+
+warning: function `opposite_signed_B_reverses_curvature_direction` should have a snake case name
+   --> src\geometry\transport.rs:596:8
+    |
+596 |     fn opposite_signed_B_reverses_curvature_direction() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `opposite_signed_b_reverses_curvature_direction`
+
+warning: unused `IndexCoverage` that must be used
+     --> src\parser.rs:15084:9
+      |
+15084 |         engine.add_index("cog", "y").unwrap();
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+      = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+      |
+15084 |         let _ = engine.add_index("cog", "y").unwrap();
+      |         +++++++
+
+warning: function `refused_when_K_exceeds_max_imagined_curvature` should have a snake case name
+   --> src\imagine\coherence.rs:530:8
+    |
+530 |     fn refused_when_K_exceeds_max_imagined_curvature() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case (notice the capitalization): `refused_when_k_exceeds_max_imagined_curvature`
+
+warning: unused variable: `k`
+   --> src\topology.rs:353:10
+    |
+353 |     for (k, &ck) in c.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_k`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `xor_into` is never used
+   --> src\discrete\f2_rank.rs:396:4
+    |
+396 | fn xor_into(dst: &mut [u64], src: &[u64], len: usize) {
+    |    ^^^^^^^^
+
+warning: function `count_zeros` is never used
+   --> src\discrete\hodge_laplacian.rs:147:4
+    |
+147 | fn count_zeros(m: &nalgebra::DMatrix<f64>, tol: f64) -> usize {
+    |    ^^^^^^^^^^^
+
+warning: `gigi` (lib) generated 16 warnings (8 duplicates) (run `cargo fix --lib -p gigi` to apply 6 suggestions)
+warning: `gigi` (lib test) generated 27 warnings (2 duplicates) (run `cargo fix --lib -p gigi --tests` to apply 11 suggestions)
+warning: unused import: `DepthConfig`
+  --> tests\cognitive_geometry_real_data_smoke.rs:26:40
+   |
+26 |     perception_bias, scalar_curvature, DepthConfig, EncodingDepth, HorizonConfig,
+   |                                        ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "cognitive_geometry_real_data_smoke") generated 1 warning (run `cargo fix --test "cognitive_geometry_real_data_smoke" -p gigi` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> examples\attention_memory_demo.rs:114:9
+    |
+114 |     let mut next_u = |s: &mut u64| -> f64 {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "attention_memory_demo") generated 1 warning (run `cargo fix --bin "attention_memory_demo" -p gigi` to apply 1 suggestion)
+warning: method `gen_range` is never used
+  --> tests\k_preserving_v0_4.rs:47:8
+   |
+33 | impl DetRng {
+   | ----------- method in this implementation
+...
+47 |     fn gen_range(&mut self, lo: f64, hi: f64) -> f64 {
+   |        ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "k_preserving_v0_4") generated 1 warning
+warning: unused `IndexCoverage` that must be used
+  --> tests\schema_durability.rs:75:9
+   |
+75 |         e.add_index("b", "tag").unwrap();
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+75 |         let _ = e.add_index("b", "tag").unwrap();
+   |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:113:9
+    |
+113 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+113 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:147:9
+    |
+147 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+147 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:242:9
+    |
+242 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+242 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:246:13
+    |
+246 |             e.add_index("b", "tag").unwrap();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+246 |             let _ = e.add_index("b", "tag").unwrap();
+    |             +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:274:9
+    |
+274 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+274 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:275:9
+    |
+275 |         e.add_index("b", "topic").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+275 |         let _ = e.add_index("b", "topic").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:363:9
+    |
+363 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+363 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: `gigi` (test "schema_durability") generated 8 warnings
+warning: function `bench_point_queries` is never used
+   --> benches\ingest_bench.rs:128:4
+    |
+128 | fn bench_point_queries(n: usize, queries: usize, runs: usize) -> (f64, f64) {
+    |    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "bench_ingest") generated 1 warning
+warning: unused import: `gigi::gauge::registry::GaugeFieldHandle`
+  --> tests\gauge_su3_persistence.rs:29:5
+   |
+29 | use gigi::gauge::registry::GaugeFieldHandle;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `MembershipResult`
+  --> tests\membership_index_v0_4.rs:28:49
+   |
+28 | use gigi::membership_index::{GeodesicBallIndex, MembershipResult};
+   |                                                 ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "gauge_su3_persistence") generated 1 warning
+warning: `gigi` (test "membership_index_v0_4") generated 1 warning (run `cargo fix --test "membership_index_v0_4" -p gigi` to apply 1 suggestion)
+warning: `gigi` (bin "attention_memory_demo" test) generated 1 warning (1 duplicate)
+warning: unused import: `WishMetric2D`
+  --> tests\wish_extensions_halcyon_asks.rs:27:29
+   |
+27 |     WishConfig, WishMetric, WishMetric2D, WishMetric2DAdapter, WishMetricRegistry, WishOutcome,
+   |                             ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "wish_extensions_halcyon_asks") generated 1 warning (run `cargo fix --test "wish_extensions_halcyon_asks" -p gigi` to apply 1 suggestion)
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_hunt_registry.rs:36:20
+   |
+36 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `gigi` (test "pattern_hunt_registry") generated 1 warning
+error: linking with `link.exe` failed: exit code: 1104
+  |
+  = note: "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "C:\\Users\\nurdm\\AppData\\Local\\Temp\\rustcoh4OTh\\symbols.o" "<70 object files omitted>" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libtest-*,libgetopts-*,librustc_std_workspace_std-*}.rlib" "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\gigi-transaction-persistence\\target\\debug\\deps/{libgigi-1d5e158b1bc19e89,libnpyz-d57c74d1ecec8cd0,libzip-303c8f379768d0ff,libpbkdf2-c85b805ce167ed19,libpassword_hash-bc9fa977516a4934,libbase64ct-35f7e95b24df87d1,libtime-cdcbd2e4aeb8c210,libpowerfmt-11d91c2b2e4bbe9e,libnum_conv-65f9bb3e219b862e,libderanged-da44c742859ce00b,libtime_core-8d4f6efc8a5a0cf9,libzstd-4473de7ff192138f,libzstd_safe-d0ec96d6955751e3,libzstd_sys-62962d6912ecee72,libbzip2-02d2352c634be51e,liblibc-0907a0a0f5517874,libbzip2_sys-254c6af6e826024c,libflate2-1d0be2b509b38a2c,libminiz_oxide-93bf868dea78ad0c,libsimd_adler32-8779ef3340549af8,libcrc32fast-0b8ba8538eec89bd,libconstant_time_eq-8a1aef0cf79f0d76,libpy_literal-fcf83e1ab1f6e76a,libpest-227c3d256b2c3548,libucd_trie-4b62a862b86fcf5d,libtempfile-3d86dc8fa42ea300,libfastrand-3504a3d9d33ede76,libreqwest-11306757bef99925,librustls_pki_types-1114258190ecd132,libhyper_tls-bd8200e4c5787e5e,libtokio_native_tls-1430413095124dfa,libencoding_rs-616450c9b95536c9,libtower_http-0d76bb7ae06f96c6,libbitflags-224a1aec007bd8ed,libiri_string-68c8d3e7c929ca03,libnative_tls-2eb2f707b8b499c9,libschannel-72b7dc99b79a2d5c,liburl-20be563b6514ca74,libidna-ba553e188972eac7,libutf8_iter-db7ac7fe34311a48,libidna_adapter-e26489390b2a9667,libicu_properties-baace2b2aefb1f1d,libicu_properties_data-a852651c59bc1d5b,libicu_normalizer-6ad7ebad035b5f53,libicu_normalizer_data-a5e77d4667ddf733,libicu_collections-ec24e8e5ae3e8931,libpotential_utf-8349cec1839b894d,libicu_provider-9f44ba4b2bc97704,libicu_locale_core-53838732815caa86,libtinystr-6e28875dea0d017c,liblitemap-0de8adf612021b8e,libwriteable-ae0204ac86cfc282,libzerovec-a6f032bc5e15bd91,libzerotrie-d3948fe8f880c6d6,libyoke-c3ea20a3aaa87210,libstable_deref_trait-31685c66caf1b015,libzerofrom-da9eb86e5736ea08,libinstant_distance-642f1fca9107a576,librayon-ec558f1ff8bbf767,librayon_core-3a62dbeac25b6c61,libcrossbeam_deque-055458cc2e09f072,libcrossbeam_epoch-18cb56531ce67cee,libcrossbeam_utils-6e04e681e8abf2a3,libeither-8916d2fe04e50ce2,librand-ad7d0570909eb307,librand_chacha-9ae5368c8870f84a,libordered_float-fa958a9b10489b4e,libnum_bigint-ab65977f201fc34a,libuuid-3617b6e5d5fc0753,libgetrandom-f122bfbec283152b,libmemmap2-729ef2fa634653fe,libaxum-3f94b8e71976acf1,libserde_path_to_error-b325171e60c32953,libserde_urlencoded-cd9e128b2cb6ceb2,libryu-bf667abb19a99989,libform_urlencoded-d03262d5268edc33,libmatchit-471ca7c06cc68010,libtokio_tungstenite-c584ee63d60e9cdb,libtungstenite-fe63f6ea21dbd23d,libdata_encoding-5cd790f86acae751,librand-e68b5258047c00ac,librand_chacha-28edcd17a58c2784,libppv_lite86-8a87bd827ddbaef0,libzerocopy-8da2d3035893139a,librand_core-4e08c75d4400aeea,libgetrandom-bd198a62ebcfb6bf,libutf8-d0dbfb103632a6b6,libsha1-07a043e7dc3c883c,libhyper_util-2e9fff9ec791766d,libwindows_registry-ffc3a2e42c2beda9,libwindows_strings-22dbb653ea7b55f7,libwindows_result-556bc89a6449d2e6,libpercent_encoding-14a62b761d675c69,libipnet-3ebc40ecaaa5bc6d,libhyper-dc960280392115b0,libwant-482886df9e24e275,libtry_lock-127f5b3b75bf5378,libhttparse-088546770eef7b7c,libh2-19301732dda3e9d4,libfnv-ba9cac1be1d9fdd5,libtokio_util-4495ccd760db3cbe,libpin_utils-3e2e0230902c06d0,libatomic_waker-5f0d250ed2408f20,libhttpdate-2afd125fefcce606,libfutures_channel-15fb2d4ea44aa22f,libaxum_core-ea1a8a5728922e26,libmime-211826b65cf01017,libhttp_body_util-1adf87204b21ef4a,libhttp_body-53ce06eb821f48ba,libhttp-687d835484991360,libtracing-3585faa1355b3416,liblog-5fc140dff1a8385b,libtracing_core-4ec2e32b1aee45fc,libonce_cell-0c2c7597f6ad1ad9,libtower-c1da43a11a5c4250,libsync_wrapper-2d45760ff001efca,libfutures_util-5038d545d7a69de3,libfutures_io-2507b2e0bd6eb0c5,libslab-64a89713b8d04711,libfutures_sink-0af31848b17d462a,libfutures_task-bbda11de3801299f,libfutures_core-94be7bcd059a8492,libtower_layer-88623f75eee3974b,libtower_service-7a43df92471328b2,libtokio-9ac3836dff1a3e1c,libsocket2-e11c5aa37fc5ac70,libbytes-b7bcdadee0b60c18,libmio-3eb057c81ec8af15,libwindows_sys-113f694ed9db3b9d,libparking_lot-9e74155247bd3b2e,libparking_lot_core-1a8194d3b8ab119d,libwindows_link-fef74ebb3efd09f1,libsmallvec-8772746c22fa6943,liblock_api-d4fc31536930229a,libscopeguard-00e5e0d96fb1ad6f,libpin_project_lite-1bbde9f0a50706c1,libnalgebra-c8656682cbe70fda,libmatrixmultiply-62fbf90ebaae1479,librawpointer-640ad9bdaddb23ec,libnum_rational-78dbba7e768c86a2,libnum_integer-16b48b2d200babd5,libsimba-61de92944bd9950d,libwide-dd3935ab27b8b43b,libsafe_arch-6756c7b683e9aa2e,libnum_complex-75f81758833846ce,libapprox-2be447274c1fbf5f,libnum_traits-b05c55afbc8de445,libserde-9017ccffcfcf1985,libbase64-a1f8a383b5b5fbde,libthiserror-ec5ceeb2df4fc6da,libserde_json-15a7b22bda6d9aa3,libzmij-a3c9fd5d430e27a2,libitoa-dcfebda259989d09,libindexmap-e6cde4d1a0c595e8,libequivalent-3d50194500ddf0c6,libhashbrown-b8361a9a2632583c,libserde_core-f89c5c42570b2acb,libml_kem-5db199083aed9fca,libsha3-1d4b693593642e53,libkeccak-8e77ce028f781b2a,libhybrid_array-17135148d61fc2b0,libkem-7d0637e14acfee16,libhkdf-5ba14b7c50285f8f,libhmac-aef11c80a480b0fd,libbls12_381-f6737d5da3250a53,libpairing-10e091921dee7ce0,libgroup-3b5305c54efb8481,libff-9e134dae70e1b66b,libbitvec-bd9a473773243a37,libwyz-2112c9d8c82bae63,libtap-744302393fee9f55,libradium-3afd57bbb0c9e16e,libfunty-e094c3d484f47b9f,libcmac-4cad6143130dced8,libdbl-2ed8fff7ab94b2a8,libaes_gcm_siv-6faafc224932cd38,libctr-bf45c3531cbd6886,libaes-9bc122fd60ec941e,libzeroize-7b6cd34060243f6b,libpolyval-3fe6227ca7729923,libopaque_debug-b908b4bfe3666ab6,libuniversal_hash-c8147a0f9ddbd2ef,libcipher-0c78f601da9656c6,libinout-e1caa85f956c8ddf,libaead-b50a6d87e70122a3,libsha2-66728b705fe547f6,libcpufeatures-9a2b91f49bd2af48,libdigest-04a34275f68d8fb5,libsubtle-d3dc2625ff43d115,libblock_buffer-80a18d8435e9bd35,libcrypto_common-36ee507d5d6e1e95,libgeneric_array-fb521f81a0d67e9d,libtypenum-d0f09d9a1391eb9a,librand_core-f03e44fc311f540d,libgetrandom-d2713dc90706d4e5,libcfg_if-d7b700c4a554c73f,libroaring-ec7d0ceb031dd103,libbytemuck-fa2571c24d5de758,libbyteorder-565c36facabddbee,libregex-5b6fa9c0602a487e,libregex_automata-1e236290c6818212,libaho_corasick-a3d7fe401e69d623,libmemchr-6c2266da6471469d,libregex_syntax-c8ee3e8b5c75ab8f}.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libstd-*,libpanic_unwind-*,libcfg_if-*,libwindows_targets-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "kernel32.lib" "legacy_stdio_definitions.lib" "bcrypt.lib" "advapi32.lib" "kernel32.lib" "kernel32.lib" "kernel32.lib" "ntdll.lib" "userenv.lib" "ws2_32.lib" "dbghelp.lib" "/defaultlib:msvcrt" "/NXCOMPAT" "/LIBPATH:C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\\debug\\build\\bzip2-sys-7f7ec884282abc0a\\out\\lib" "/LIBPATH:C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\\debug\\build\\zstd-sys-6699b58e80c8632a\\out" "/LIBPATH:C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\atlmfc\\lib\\x64" "/LIBPATH:C:\\Users\\nurdm\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\windows_x86_64_msvc-0.52.6\\lib" "/OUT:C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\\debug\\deps\\spectral_interior_basic-840f99d3f3fce1be.exe" "/OPT:REF,NOICF" "/DEBUG" "/PDBALTPATH:%_PDB%" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\intrinsic.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\liballoc.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libcore.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libstd.natvis" "/NATVIS:C:\\Users\\nurdm\\AppData\\Local\\Temp\\rustcoh4OTh\\spectral_interior_basic-0.natvis" "/NATVIS:C:\\Users\\nurdm\\AppData\\Local\\Temp\\rustcoh4OTh\\spectral_interior_basic-1.natvis"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: LINK : fatal error LNK1104: cannot open file 'C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-transaction-persistence\target\debug\deps\spectral_interior_basic-840f99d3f3fce1be.exe'␍
+          
+
+error: could not compile `gigi` (test "spectral_interior_basic") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

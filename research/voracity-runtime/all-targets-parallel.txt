@@ -1,0 +1,2716 @@
+   Compiling serde_json v1.0.149
+   Compiling axum v0.8.8
+   Compiling reqwest v0.12.28
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\source)
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Value`
+  --> src\geometry\sample_transport.rs:35:28
+   |
+35 | use crate::types::{Record, Value};
+   |                            ^^^^^
+
+warning: unused import: `FieldDef`
+ --> src\join.rs:8:34
+  |
+8 | use crate::types::{BundleSchema, FieldDef, Record, Value};
+  |                                  ^^^^^^^^
+
+warning: unused import: `PendingWrite`
+  --> src\transactions\coherence.rs:32:34
+   |
+32 | use crate::transactions::types::{PendingWrite, SnapshotId, WriteOp};
+   |                                  ^^^^^^^^^^^^
+
+warning: unused import: `FieldType`
+    --> src\bundle.rs:8705:38
+     |
+8705 |         use crate::types::{FieldDef, FieldType};
+     |                                      ^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Group`
+   --> src\pairing_delegation.rs:159:20
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                    ^^^^^
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:222:9
+    |
+222 |     let mut add_edge = |a: usize, b: usize, edge_set: &mut std::collections::HashSet<(usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:242:9
+    |
+242 |     let mut add_face = |a: usize, b: usize, c: usize, fs: &mut std::collections::HashSet<(usize, usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `new_e` is never read
+   --> src\imagine\wish.rs:814:25
+    |
+814 |         let mut new_e = e;
+    |                         ^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+
+warning: unused variable: `v`
+   --> src\aggregate_helpers.rs:835:13
+    |
+835 |         let v = [10.0_f64, 20.0, 30.0, 40.0, 50.0];
+    |             ^ help: if this is intentional, prefix it with an underscore: `_v`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `v`
+   --> src\aggregate_helpers.rs:854:13
+    |
+854 |         let v = [10.0_f64, 20.0, 30.0, 40.0, 50.0];
+    |             ^ help: if this is intentional, prefix it with an underscore: `_v`
+
+warning: unused variable: `k`
+   --> src\topology.rs:353:10
+    |
+353 |     for (k, &ck) in c.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_k`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> src\bundle.rs:8730:13
+     |
+8730 |         let mut test_vals = vec![Value::Float(1.0), Value::Float(0.0)];
+     |             ----^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `pin_lambda_q` and `pin_lambda_beta_w` are never read
+   --> src\gauge\loop_transport.rs:474:5
+    |
+460 | struct LtConfig<'a> {
+    |        -------- fields in this struct
+...
+474 |     pin_lambda_q: f64,
+    |     ^^^^^^^^^^^^
+475 |     pin_lambda_beta_w: f64,
+    |     ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `b_inv` is never used
+   --> src\geometry\generative_flow.rs:187:19
+    |
+152 | / impl<F> GenerativeFlow<F>
+153 | | where
+154 | |     F: Fn(&[f64]) -> Vec<f64>,
+    | |______________________________- method in this implementation
+...
+187 |       pub(crate) fn b_inv(&self) -> &[f64] {
+    |                     ^^^^^
+
+warning: function `xor_into` is never used
+   --> src\discrete\f2_rank.rs:396:4
+    |
+396 | fn xor_into(dst: &mut [u64], src: &[u64], len: usize) {
+    |    ^^^^^^^^
+
+warning: function `count_zeros` is never used
+   --> src\discrete\hodge_laplacian.rs:147:4
+    |
+147 | fn count_zeros(m: &nalgebra::DMatrix<f64>, tol: f64) -> usize {
+    |    ^^^^^^^^^^^
+
+warning: method `parse_encryption_mode_after_keyword` is never used
+    --> src\parser.rs:3126:8
+     |
+2307 | impl Parser {
+     | ----------- method in this implementation
+...
+3126 |     fn parse_encryption_mode_after_keyword(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segment_energy` is never used
+   --> src\imagine\wish.rs:622:4
+    |
+622 | fn segment_energy<M: WishMetric2D + ?Sized>(metric: &M, p: [f64; 2], q: [f64; 2]) -> f64 {
+    |    ^^^^^^^^^^^^^^
+
+warning: unused variable: `alice_pk`
+   --> src\pairing_delegation.rs:428:24
+    |
+428 |         let (alice_sk, alice_pk) = keygen();
+    |                        ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_alice_pk`
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\ml\circulation.rs:303:13
+    |
+303 |         let mut push = |rows: &mut Vec<crate::types::Record>, k: &mut usize, s: &str, d: &str| {
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `p99`
+    --> src\observability.rs:1548:24
+     |
+1548 |         let (p50, p95, p99) = m.percentiles();
+     |                        ^^^ help: if this is intentional, prefix it with an underscore: `_p99`
+
+warning: unused variable: `k`
+   --> src\topology.rs:353:10
+    |
+353 |     for (k, &ck) in c.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_k`
+
+warning: function `canonical_b4` is never used
+   --> src\geometry\generative_flow.rs:676:8
+    |
+676 |     fn canonical_b4() -> ClosedTwoForm {
+    |        ^^^^^^^^^^^^
+
+warning: function `rows_from` is never used
+   --> src\ml\texture.rs:332:8
+    |
+332 |     fn rows_from(vals: &[f64]) -> Vec<Record> {
+    |        ^^^^^^^^^
+
+warning: function `closed_form_constructor_accepts_dB_zero` should have a snake case name
+   --> src\geometry\forms.rs:351:8
+    |
+351 |     fn closed_form_constructor_accepts_dB_zero() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `closed_form_constructor_accepts_d_b_zero`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: function `closed_form_constructor_rejects_dB_nonzero` should have a snake case name
+   --> src\geometry\forms.rs:366:8
+    |
+366 |     fn closed_form_constructor_rejects_dB_nonzero() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `closed_form_constructor_rejects_d_b_nonzero`
+
+warning: function `opposite_signed_B_reverses_curvature_direction` should have a snake case name
+   --> src\geometry\transport.rs:596:8
+    |
+596 |     fn opposite_signed_B_reverses_curvature_direction() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `opposite_signed_b_reverses_curvature_direction`
+
+warning: unused `IndexCoverage` that must be used
+     --> src\parser.rs:15084:9
+      |
+15084 |         engine.add_index("cog", "y").unwrap();
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+      = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+      |
+15084 |         let _ = engine.add_index("cog", "y").unwrap();
+      |         +++++++
+
+warning: function `refused_when_K_exceeds_max_imagined_curvature` should have a snake case name
+   --> src\imagine\coherence.rs:530:8
+    |
+530 |     fn refused_when_K_exceeds_max_imagined_curvature() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case (notice the capitalization): `refused_when_k_exceeds_max_imagined_curvature`
+
+warning: `gigi` (lib) generated 16 warnings (run `cargo fix --lib -p gigi` to apply 8 suggestions)
+warning: function `bench_point_queries` is never used
+   --> benches\ingest_bench.rs:128:4
+    |
+128 | fn bench_point_queries(n: usize, queries: usize, runs: usize) -> (f64, f64) {
+    |    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "bench_ingest") generated 1 warning
+warning: `gigi` (lib test) generated 27 warnings (10 duplicates) (run `cargo fix --lib -p gigi --tests` to apply 9 suggestions)
+warning: unused import: `Vector4`
+  --> tests\recover_curvature.rs:13:34
+   |
+13 | use nalgebra::{Matrix3, Vector3, Vector4};
+   |                                  ^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "recover_curvature") generated 1 warning (run `cargo fix --test "recover_curvature" -p gigi` to apply 1 suggestion)
+warning: unused import: `HuntV2Envelope`
+  --> tests\pattern_v02_wire.rs:12:66
+   |
+12 |     execute, hunt_v2_orchestrate, parse, ExecResult, HuntV2Args, HuntV2Envelope,
+   |                                                                  ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_v02_wire.rs:20:20
+   |
+20 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `gigi` (test "pattern_v02_wire") generated 2 warnings (run `cargo fix --test "pattern_v02_wire" -p gigi` to apply 1 suggestion)
+warning: unused imports: `CapacityReport` and `HorizonReport`
+  --> tests\locus_dials.rs:51:25
+   |
+51 | use gigi::dials::{self, CapacityReport, HorizonReport};
+   |                         ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "locus_dials") generated 1 warning (run `cargo fix --test "locus_dials" -p gigi` to apply 1 suggestion)
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_hunt_executor.rs:44:20
+   |
+44 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `gigi` (test "pattern_hunt_executor") generated 1 warning
+warning: unused variable: `n`
+  --> tests\spectral_refusal.rs:34:24
+   |
+34 | fn single_value_bundle(n: i64) -> BundleSchema {
+   |                        ^ help: if this is intentional, prefix it with an underscore: `_n`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused `IndexCoverage` that must be used
+  --> tests\spectral_refusal.rs:94:5
+   |
+94 |     e.add_index("b", "cohort").unwrap();
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+94 |     let _ = e.add_index("b", "cohort").unwrap();
+   |     +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\spectral_refusal.rs:130:5
+    |
+130 |     e.add_index("b", "cohort").unwrap();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+130 |     let _ = e.add_index("b", "cohort").unwrap();
+    |     +++++++
+
+warning: `gigi` (test "spectral_refusal") generated 3 warnings (run `cargo fix --test "spectral_refusal" -p gigi` to apply 1 suggestion)
+warning: unused `IndexCoverage` that must be used
+  --> tests\schema_durability.rs:75:9
+   |
+75 |         e.add_index("b", "tag").unwrap();
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+75 |         let _ = e.add_index("b", "tag").unwrap();
+   |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:113:9
+    |
+113 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+113 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:147:9
+    |
+147 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+147 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:242:9
+    |
+242 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+242 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:246:13
+    |
+246 |             e.add_index("b", "tag").unwrap();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+246 |             let _ = e.add_index("b", "tag").unwrap();
+    |             +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:274:9
+    |
+274 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+274 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:275:9
+    |
+275 |         e.add_index("b", "topic").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+275 |         let _ = e.add_index("b", "topic").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\schema_durability.rs:363:9
+    |
+363 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+363 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: `gigi` (test "schema_durability") generated 8 warnings
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_hunt_cover_excluding.rs:37:20
+   |
+37 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `gigi` (test "pattern_hunt_cover_excluding") generated 1 warning
+warning: unused import: `GeometricFields`
+  --> src\bin\gigi_stream.rs:45:27
+   |
+45 | use gigi::observability::{GeometricFields, LogCategory, LogConfig, LogEvent, LogLevel, Logger, Metrics, new_request_id};
+   |                           ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:11814:9
+      |
+11814 |     let mut store = engine.bundle_mut(&name).ok_or_else(|| {
+      |         ----^^^^^
+      |         |
+      |         help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:12339:9
+      |
+12339 |     let mut anomalies_sent: u64 = 0;
+      |         ----^^^^^^^^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> tests\halcyon_part_vi_sham_dispatch.rs:236:9
+    |
+236 |     let mut env = helpers::setup_canonical();
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> tests\halcyon_part_vi_sham_dispatch.rs:249:9
+    |
+249 |     let mut env2 = helpers::setup_canonical();
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: `gigi` (test "halcyon_part_vi_sham_dispatch") generated 2 warnings (run `cargo fix --test "halcyon_part_vi_sham_dispatch" -p gigi` to apply 2 suggestions)
+warning: unused variable: `row`
+     --> src\bin\gigi_stream.rs:14280:79
+      |
+14280 |             let filtered: Vec<gigi::types::Record> = rows.into_iter().filter(|row| {
+      |                                                                               ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:21377:13
+      |
+21377 |         let mut make = |a: f64, b: f64| {
+      |             ----^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: field `email` is never read
+  --> src\bin\gigi_stream.rs:84:5
+   |
+82 | struct GigiClaims {
+   |        ---------- field in this struct
+83 |     #[serde(default)]
+84 |     email: String,
+   |     ^^^^^
+   |
+   = note: `GigiClaims` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `lambda_budget_for_bundle` is never used
+   --> src\bin\gigi_stream.rs:866:4
+    |
+866 | fn lambda_budget_for_bundle(state: &Arc<StreamState>, bundle_name: &str) -> f64 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PullbackCurvatureReport` is never constructed
+   --> src\bin\gigi_stream.rs:971:8
+    |
+971 | struct PullbackCurvatureReport {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `covariance` is never read
+    --> src\bin\gigi_stream.rs:4814:5
+     |
+4798 | struct CachedFit {
+     |        --------- field in this struct
+...
+4814 |     covariance: Option<Arc<Vec<f64>>>,
+     |     ^^^^^^^^^^
+     |
+     = note: `CachedFit` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: function `bundle_counter_header` is never used
+    --> src\bin\gigi_stream.rs:4901:4
+     |
+4901 | fn bundle_counter_header(counter: u64) -> [(axum::http::HeaderName, String); 1] {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `flow_from_bundle` is never used
+    --> src\bin\gigi_stream.rs:8281:4
+     |
+8281 | fn flow_from_bundle(
+     |    ^^^^^^^^^^^^^^^^
+
+warning: `gigi` (bin "gigi-stream" test) generated 11 warnings (run `cargo fix --bin "gigi-stream" -p gigi --tests` to apply 5 suggestions)
+warning: unused import: `ShamirShare`
+ --> tests\threshold_v0_3.rs:7:51
+  |
+7 | use gigi::threshold::{reconstruct, split, Holder, ShamirShare, ThresholdError, ThresholdScheme};
+  |                                                   ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "threshold_v0_3") generated 1 warning (run `cargo fix --test "threshold_v0_3" -p gigi` to apply 1 suggestion)
+warning: unused import: `gigi::gauge::edge_connection::EdgeConnection`
+  --> tests\u1_linking_basic.rs:48:5
+   |
+48 | use gigi::gauge::edge_connection::EdgeConnection;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "u1_linking_basic") generated 1 warning
+warning: `gigi` (bin "bench_ingest" test) generated 1 warning (1 duplicate)
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_hunt_excluding.rs:36:20
+   |
+36 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `gigi` (test "pattern_hunt_excluding") generated 1 warning
+warning: unused `IndexCoverage` that must be used
+  --> tests\bundle_version.rs:58:5
+   |
+58 |     e.add_index("b", "tag").unwrap();
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+58 |     let _ = e.add_index("b", "tag").unwrap();
+   |     +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\bundle_version.rs:116:9
+    |
+116 |         e.add_index("b", "tag").unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+116 |         let _ = e.add_index("b", "tag").unwrap();
+    |         +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\bundle_version.rs:145:5
+    |
+145 |     e1.add_index("b", "tag").unwrap();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+145 |     let _ = e1.add_index("b", "tag").unwrap();
+    |     +++++++
+
+warning: unused `IndexCoverage` that must be used
+   --> tests\bundle_version.rs:160:5
+    |
+160 |     e2.add_index("b", "tag").unwrap();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+help: use `let _ = ...` to ignore the resulting value
+    |
+160 |     let _ = e2.add_index("b", "tag").unwrap();
+    |     +++++++
+
+warning: `gigi` (test "bundle_version") generated 4 warnings
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_hunt_weight_minmax.rs:25:20
+   |
+25 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: unused import: `RepairOption`
+  --> tests\pattern_v02_repair.rs:11:56
+   |
+11 |     repair_menu, FilterCondition, Literal, RepairMenu, RepairOption,
+   |                                                        ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "pattern_hunt_weight_minmax") generated 1 warning
+warning: `gigi` (test "pattern_v02_repair") generated 1 warning (run `cargo fix --test "pattern_v02_repair" -p gigi` to apply 1 suggestion)
+warning: unused import: `DepthConfig`
+  --> tests\cognitive_geometry_real_data_smoke.rs:26:40
+   |
+26 |     perception_bias, scalar_curvature, DepthConfig, EncodingDepth, HorizonConfig,
+   |                                        ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "cognitive_geometry_real_data_smoke") generated 1 warning (run `cargo fix --test "cognitive_geometry_real_data_smoke" -p gigi` to apply 1 suggestion)
+warning: unused imports: `IntegrityTag` and `sign`
+  --> tests\integrity_v0_3.rs:20:23
+   |
+20 | use gigi::integrity::{sign, sign_bundle, verify, verify_bundle, IntegrityKey, IntegrityTag, InvariantTuple};
+   |                       ^^^^                                                    ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "integrity_v0_3") generated 1 warning (run `cargo fix --test "integrity_v0_3" -p gigi` to apply 1 suggestion)
+warning: function `diag_angle` is never used
+   --> tests\halcyon_part_vi_gc_acceptance.rs:323:12
+    |
+323 |     pub fn diag_angle(q0: f64, q3: f64) -> f64 {
+    |            ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `gen_range` is never used
+  --> tests\k_preserving_v0_4.rs:47:8
+   |
+33 | impl DetRng {
+   | ----------- method in this implementation
+...
+47 |     fn gen_range(&mut self, lo: f64, hi: f64) -> f64 {
+   |        ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "halcyon_part_vi_gc_acceptance") generated 1 warning
+warning: `gigi` (test "k_preserving_v0_4") generated 1 warning
+warning: variable does not need to be mutable
+   --> examples\attention_memory_demo.rs:114:9
+    |
+114 |     let mut next_u = |s: &mut u64| -> f64 {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "attention_memory_demo" test) generated 1 warning (run `cargo fix --bin "attention_memory_demo" -p gigi --tests` to apply 1 suggestion)
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+  --> tests\pattern_hunt_registry.rs:36:20
+   |
+36 |     let path = dir.into_path();
+   |                    ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `gigi` (test "pattern_hunt_registry") generated 1 warning
+warning: unused import: `std::fs::File`
+  --> examples\causal_states_classifier_audit.rs:17:5
+   |
+17 | use std::fs::File;
+   |     ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "attention_memory_demo") generated 1 warning (1 duplicate)
+warning: unused variable: `fields`
+   --> tests\kahler_brain_endpoints_contract.rs:109:9
+    |
+109 |     let fields = vec!["x".to_string(), "y".to_string()];
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_fields`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "causal_states_classifier_audit") generated 1 warning (run `cargo fix --bin "causal_states_classifier_audit" -p gigi` to apply 1 suggestion)
+warning: `gigi` (test "kahler_brain_endpoints_contract") generated 1 warning (run `cargo fix --test "kahler_brain_endpoints_contract" -p gigi` to apply 1 suggestion)
+warning: unused import: `gigi::gauge::GaugeFieldHandle`
+  --> tests\gauge_inject_basic.rs:42:5
+   |
+42 | use gigi::gauge::GaugeFieldHandle;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `gigi::gauge::edge_connection::EdgeConnection`
+  --> tests\gauge_inject_basic.rs:39:5
+   |
+39 | use gigi::gauge::edge_connection::EdgeConnection;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `gigi` (test "gauge_inject_basic") generated 2 warnings
+warning: unused import: `LedgerError`
+ --> tests\ledger_v0_3.rs:9:55
+  |
+9 | use gigi::ledger::{hash_record_bytes, HolonomyLedger, LedgerError, LedgerLeaf, OpKind};
+  |                                                       ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "ledger_v0_3") generated 1 warning (run `cargo fix --test "ledger_v0_3" -p gigi` to apply 1 suggestion)
+warning: unused import: `WishMetric2D`
+  --> tests\wish_extensions_halcyon_asks.rs:27:29
+   |
+27 |     WishConfig, WishMetric, WishMetric2D, WishMetric2DAdapter, WishMetricRegistry, WishOutcome,
+   |                             ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `gigi::gauge::registry::GaugeFieldHandle`
+  --> tests\gauge_su3_persistence.rs:29:5
+   |
+29 | use gigi::gauge::registry::GaugeFieldHandle;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "gauge_su3_persistence") generated 1 warning
+warning: `gigi` (test "wish_extensions_halcyon_asks") generated 1 warning (run `cargo fix --test "wish_extensions_halcyon_asks" -p gigi` to apply 1 suggestion)
+warning: unused `IndexCoverage` that must be used
+   --> tests\sssp_graph_as_bundle.rs:124:9
+    |
+124 |         e.add_index("road", "vertex_a").expect("index vertex_a");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: an index on an mmap-backed bundle covers the overlay only; the               mmap base contributes no entries. Handle OverlayOnly explicitly               before treating this index as complete — see TDD-IDX F-4.
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+124 |         let _ = e.add_index("road", "vertex_a").expect("index vertex_a");
+    |         +++++++
+
+warning: `gigi` (test "sssp_graph_as_bundle") generated 1 warning
+warning: method `insert` is never used
+    --> src\bin\gigi_stream.rs:4872:8
+     |
+4845 | impl BundleFlowCache {
+     | -------------------- method in this implementation
+...
+4872 |     fn insert(&self, key: CacheKey, fit: CachedFit) {
+     |        ^^^^^^
+
+warning: unused attribute
+   --> tests\halcyon_part_vi_bit_identity_gold.rs:497:30
+    |
+497 | #[cfg_attr(debug_assertions, ignore)]
+    |                              ^^^^^^ help: remove this attribute
+    |
+note: attribute also specified here
+   --> tests\halcyon_part_vi_bit_identity_gold.rs:494:1
+    |
+494 | / #[ignore = "VI-F (b) regression arm — release-only byte-identity; \
+495 | |             cargo test --features halcyon --release -- --ignored \
+496 | |             vi_f_b_regression_arm_release_byte_identity"]
+    | |_________________________________________________________^
+    = note: `#[warn(unused_attributes)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused attribute
+   --> tests\halcyon_part_vi_bit_identity_gold.rs:600:30
+    |
+600 | #[cfg_attr(debug_assertions, ignore)]
+    |                              ^^^^^^ help: remove this attribute
+    |
+note: attribute also specified here
+   --> tests\halcyon_part_vi_bit_identity_gold.rs:596:1
+    |
+596 | / #[ignore = "regenerates loop_transport_canonical.json; deliberate \
+597 | |             verb-change workflow only; cargo test --features halcyon \
+598 | |             --release --test halcyon_part_vi_bit_identity_gold \
+599 | |             -- --ignored vi_5_capture_fixture --nocapture"]
+    | |___________________________________________________________^
+
+warning: `gigi` (test "halcyon_part_vi_bit_identity_gold") generated 2 warnings (run `cargo fix --test "halcyon_part_vi_bit_identity_gold" -p gigi` to apply 2 suggestions)
+warning: `gigi` (bin "gigi-stream") generated 11 warnings (10 duplicates)
+warning: unused import: `gigi::gauge::registry::GaugeFieldHandle`
+  --> tests\gauge_su3_basic.rs:27:5
+   |
+27 | use gigi::gauge::registry::GaugeFieldHandle;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "gauge_su3_basic") generated 1 warning
+warning: `gigi` (bin "causal_states_classifier_audit" test) generated 1 warning (1 duplicate)
+warning: unused import: `hmm_closed_form_tv`
+  --> tests\causal_states_p4_3_orthogonality.rs:21:17
+   |
+21 |     commutator, hmm_closed_form_tv, EvenU0, EvenU1, HmmUpdate, UpdateOperator,
+   |                 ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "causal_states_p4_3_orthogonality") generated 1 warning (run `cargo fix --test "causal_states_p4_3_orthogonality" -p gigi` to apply 1 suggestion)
+warning: unused variable: `qf`
+  --> tests\dhoom_wire_savings.rs:34:9
+   |
+34 |     let qf = encode_chern(&b, 4.0 * std::f64::consts::PI, 1e-10).expect("integral");
+   |         ^^ help: if this is intentional, prefix it with an underscore: `_qf`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "dhoom_wire_savings") generated 1 warning (run `cargo fix --test "dhoom_wire_savings" -p gigi` to apply 1 suggestion)
+warning: unused import: `MembershipResult`
+  --> tests\membership_index_v0_4.rs:28:49
+   |
+28 | use gigi::membership_index::{GeodesicBallIndex, MembershipResult};
+   |                                                 ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (test "membership_index_v0_4") generated 1 warning (run `cargo fix --test "membership_index_v0_4" -p gigi` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 5m 29s
+     Running unittests src\lib.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\gigi-08499107942ba517.exe)
+
+running 1821 tests
+test aggregate_helpers::tests::indexed_field_returns_unsupported_mode ... ok
+test aggregate_helpers::tests::argmin_argmax_auto_swap_under_negative_affine ... ok
+test aggregate_helpers::tests::identity_passes_aggregates_through ... ok
+test aggregate_helpers::tests::median_quantile_roundtrip_under_positive_affine ... ok
+test aggregate_helpers::tests::median_quantile_unchecked_bypass_refusal ... ok
+test aggregate_helpers::tests::min_max_range_refuse_probabilistic_with_positive_sigma ... ok
+test aggregate_helpers::tests::avg_roundtrip_under_affine ... ok
+test aggregate_helpers::tests::aggregates_under_negative_scale ... ok
+test aggregate_helpers::tests::min_max_roundtrip_under_positive_affine ... ok
+test aggregate_helpers::tests::median_quantile_refuse_probabilistic_with_positive_sigma ... ok
+test aggregate_helpers::tests::min_max_range_accept_probabilistic_with_zero_sigma ... ok
+test aggregate_helpers::tests::median_is_sign_symmetric_under_negative_affine ... ok
+test aggregate_helpers::tests::argmin_argmax_roundtrip_under_positive_affine ... ok
+test aggregate_helpers::tests::count_is_gauge_invariant ... ok
+test aggregate_helpers::tests::argmin_argmax_refuses_probabilistic_with_positive_sigma ... ok
+test aggregate_helpers::tests::argmin_argmax_unchecked_bypass_refusal_and_applies_swap ... ok
+test aggregate_helpers::tests::opaque_field_returns_unsupported_mode ... ok
+test aggregate_helpers::tests::probabilistic_sum_within_noise_bound ... ok
+test aggregate_helpers::tests::range_roundtrip_under_affine ... ok
+test aggregate_helpers::tests::stddev_roundtrip_under_affine ... ok
+test aggregate_helpers::tests::sum_roundtrip_under_affine ... ok
+test aggregate_helpers::tests::unchecked_min_max_range_bypass_refusal ... ok
+test aggregate_helpers::tests::variance_and_stddev_still_supported_under_probabilistic ... ok
+test aggregate_helpers::tests::variance_roundtrip_under_affine ... ok
+test aggregation::tests::test_jackknife_too_few_samples ... ok
+test aggregation::tests::test_jackknife_skip_first_all_is_error ... ok
+test aggregation::tests::tdd_5_1_fiber_integral ... ok
+test aggregation::tests::tdd_5_2_group_by_partition ... ok
+test aggregation::tests::gap_f3_group_min_max ... ok
+test aggregation::tests::test_group_by_measures_count_star_and_text ... ok
+test aggregation::tests::test_integrate_measures_global ... ok
+test aggregation::tests::gap_f_min_max ... ok
+test aggregation::tests::test_having_avg_gt ... ok
+test aggregation::tests::test_having_count_gt ... ok
+test aggregation::tests::test_stddev_population_ground_truth ... ok
+test aggregation::tests::test_filtered_group_by_with_condition ... ok
+test aggregation::tests::test_group_by_measures_distinct_fields ... ok
+test aggregation::tests::test_jackknife_iid ... ok
+test aggregation::tests::test_jackknife_skip_first_cuts_burn_in ... ok
+test aggregation::tests::test_jackknife_ar1_known_tau ... ok
+test bundle::tests::ad_1_1_curvature_stats_populated_after_bulk_insert ... ok
+test bundle::tests::ad_2_4_threshold_formula ... ok
+test bundle::tests::ad_2_1_threshold_shifts_with_sigma ... ok
+test bundle::tests::ad_2_3_extreme_sigma_returns_zero ... ok
+test bundle::tests::ad_5_1_mean_in_unit_interval ... ok
+test bundle::tests::ad_4_1_prefilter_by_city ... ok
+test bundle::tests::add_field_extends_records ... ok
+test bundle::tests::add_index_builds_from_existing ... ok
+test bundle::tests::ad_1_3_confidence_formula ... ok
+test bundle::tests::add_index_changes_the_gap_when_the_graph_becomes_connected ... ok
+test bundle::tests::add_index_idempotent ... ok
+test bundle::tests::add_index_invalidates_the_spectral_cache ... ok
+test bundle::tests::auto_id_counter ... ok
+test bundle::tests::ad_4_2_prefilter_dubai_finds_humidity_anomaly ... ok
+test bundle::tests::batch_insert_matches_single_insert ... ok
+test bundle::tests::batch_insert_empty ... ok
+test bundle::tests::batch_insert_basic ... ok
+test bundle::tests::ad_1_2_injected_anomalies_exceed_2sigma ... ok
+test bundle::tests::bulk_delete_no_match ... ok
+test bundle::tests::bulk_delete_by_filter ... ok
+test bundle::tests::ad_1_4_normal_records_below_threshold ... ok
+test bundle::tests::batch_insert_triggers_auto_detect ... ok
+test bundle::tests::bulk_update_matching_records ... ok
+test bundle::tests::bulk_update_no_matches ... ok
+test bundle::tests::count_where_no_match ... ok
+test bundle::tests::count_where_basic ... ok
+test bundle::tests::curved_base_stays_hashed ... ok
+test bundle::tests::delete_existing_record ... ok
+test bundle::tests::delete_nonexistent_returns_false ... ok
+test bundle::tests::delete_returning_gives_removed_record ... ok
+test bundle::tests::ad_1_5_deviation_distance_non_negative ... ok
+test bundle::tests::combined_in_and_gt_operators ... ok
+test bundle::tests::bundle_stats_correct ... ok
+test bundle::tests::count_where_all ... ok
+test bundle::tests::detect_geometry_curved ... ok
+test bundle::tests::detect_geometry_arithmetic ... ok
+test bundle::tests::exists_false ... ok
+test bundle::tests::exists_true ... ok
+test bundle::tests::distinct_no_field ... ok
+test bundle::tests::distinct_values ... ok
+test bundle::tests::explain_full_scan ... ok
+test bundle::tests::explain_index_scan ... ok
+test bundle::tests::every_schema_and_bulk_mutator_invalidates_the_spectral_cache ... ok
+test bundle::tests::filtered_query_contains ... ok
+test bundle::tests::filtered_query_eq ... ok
+test bundle::tests::filtered_query_offset ... ok
+test bundle::tests::filtered_query_gt_sorted_limited ... ok
+test bundle::tests::filtered_query_projected_fields ... ok
+test bundle::tests::filtered_query_projected_offset ... ok
+test bundle::tests::filtered_query_projected_total_count_with_pagination ... ok
+test bundle::tests::flat_base_auto_detect_sequential ... ok
+test bundle::tests::flat_base_overwrite ... ok
+test bundle::tests::flat_base_records_iter ... ok
+test bundle::tests::ad_2_2_higher_sigma_fewer_anomalies ... ok
+test bundle::tests::flat_base_sections_iter ... ok
+test bundle::tests::flat_base_point_query ... ok
+test bundle::tests::flat_base_explicit_geometry ... ok
+test bundle::tests::geo_enc_12_different_seeds ... ok
+test bundle::tests::gap_b1_overwrite ... ok
+test bundle::tests::gap_b2_single_section ... ok
+test bundle::tests::float_base_keys_are_not_silently_dropped ... ok
+test bundle::tests::geo_enc_13_known_plaintext_resistance ... ok
+test bundle::tests::geo_enc_11_batch_curvature_invariant ... ok
+test bundle::tests::geo_enc_10_batch_insert ... ok
+test bundle::tests::geo_enc_14_gql_encrypted_syntax ... ok
+test bundle::tests::geo_enc_15_no_encryption_default ... ok
+test bundle::tests::geo_enc_1_insert_stored_differs ... ok
+test bundle::tests::geo_enc_3_confidence_invariant ... ok
+test bundle::tests::geo_enc_2_curvature_invariant ... ok
+test bundle::tests::geo_enc_4_spectral_gap_invariant ... ok
+test bundle::tests::geo_enc_6_raw_storage_encrypted ... ok
+test bundle::tests::geo_enc_5_point_query_decrypts ... ok
+test bundle::tests::geo_enc_9_metric_invariant ... ok
+test bundle::tests::geo_enc_7_records_decrypted ... ok
+test bundle::tests::increment_by_negative ... ok
+test bundle::tests::increment_missing_record ... ok
+test bundle::tests::math_add_field_preserves_count ... ok
+test bundle::tests::math_bulk_delete_count_consistency ... ok
+test bundle::tests::math_count_equals_len_for_empty_filter ... ok
+test bundle::tests::increment_integer_field ... ok
+test bundle::tests::math_transaction_preserves_count ... ok
+test bundle::tests::increment_integer_preserves_type ... ok
+test bundle::tests::math_or_conditions_partition ... ok
+test bundle::tests::math_truncate_returns_len ... ok
+test bundle::tests::math_versioned_update_monotone ... ok
+test bundle::tests::mutation_counter_bumps_on_batch_insert ... ok
+test bundle::tests::multi_field_sort ... ok
+test bundle::tests::mutation_counter_contract ... ok
+test bundle::tests::or_conditions_basic ... ok
+test bundle::tests::or_conditions_with_and ... ok
+test bundle::tests::or_conditions_count_where ... ok
+test bundle::tests::query_ends_with ... ok
+test bundle::tests::or_conditions_projected ... ok
+test bundle::tests::or_conditions_exists ... ok
+test bundle::tests::query_in_operator ... ok
+test bundle::tests::math_increment_accumulates ... ok
+test bundle::tests::query_is_not_null ... ok
+test bundle::tests::query_is_null ... ok
+test bundle::tests::query_not_in_operator ... ok
+test bundle::tests::spectral_gap_cached_cheeger_bounds_consistent_with_lambda ... ok
+test bundle::tests::query_regex_invalid_pattern_matches_nothing ... ok
+test bundle::tests::spectral_gap_cached_returns_none_when_too_small ... ok
+test bundle::tests::tdd_1_11_miss_query ... ok
+test bundle::tests::spectral_gap_cached_returns_stable_snapshot_on_repeat ... ok
+test bundle::tests::tdd_1_10_insert_then_query ... ok
+test bundle::tests::tdd_1_1_insert_retrieve ... ok
+test bundle::tests::ad_5_2_results_sorted_by_z_score ... ok
+test bundle::tests::tdd_1_3_deviation_norm ... ok
+test bundle::tests::spectral_gap_cached_invalidates_on_insert ... ok
+test bundle::tests::query_regex ... ok
+test bundle::tests::tdd_1_2_zero_deviation ... ok
+test bundle::tests::tdd_2_4_gluing ... ok
+test bundle::tests::tdd_2_1_restriction ... ok
+test bundle::tests::tdd_4_5_index_maintenance_insert ... ok
+test bundle::tests::tdd_4_10_or_bitmap_fallback ... ok
+test bundle::tests::tdd_4_7_index_maintenance_update ... ok
+test bundle::tests::tdd_4_6_index_maintenance_delete ... ok
+test bundle::tests::ad_3_1_moscow_cold_anomaly_contributing_field ... ok
+test bundle::tests::tdd_r1_declared_range_used_for_normalisation ... ok
+test bundle::tests::tdd_r2_observed_range_used_when_no_declaration ... ok
+test bundle::tests::tdd_r3_declared_range_stable_across_density ... ok
+test bundle::tests::test_between_boundary_values_included ... ok
+test bundle::tests::test_between_no_matches ... ok
+test bundle::tests::test_between_numeric_inclusive_bounds ... ok
+test bundle::tests::test_cosine_identical_unit_vectors ... ok
+test bundle::tests::test_cosine_opposite_vectors ... ok
+test bundle::tests::test_cosine_orthogonal_vectors ... ok
+test bundle::tests::ad_3_2_reykjavik_storm_contributing_field ... ok
+test bundle::tests::tdd_4_3_selectivity_ordering ... ok
+test bundle::tests::test_dot_product ... ok
+test bundle::tests::test_drop_field_does_not_affect_other_fields ... ok
+test bundle::tests::test_drop_field_records_no_longer_have_field ... ok
+test bundle::tests::test_drop_indexed_field_removes_index ... ok
+test bundle::tests::test_drop_field_removes_from_schema ... ok
+test bundle::tests::test_drop_field_returns_false_for_unknown ... ok
+test bundle::tests::test_drop_field_store_still_queryable ... ok
+test bundle::tests::test_rotate_key_affine_closure_rejects_non_affine ... ok
+test bundle::tests::tdd_4_11_or_bitmap_with_and_conditions ... ok
+test bundle::tests::test_rotate_key_atomicity_via_wal_in_process ... ok
+test bundle::tests::test_rotate_key_affine_closure_zero_decrypt_calls ... ok
+test bundle::tests::test_rotate_key_changes_gauge_key ... ok
+test bundle::tests::tdd_4_2_conjunction_intersection ... ok
+test bundle::tests::test_rotate_key_bundle_remains_queryable ... ok
+test bundle::tests::test_euclidean_known_distance ... ok
+test bundle::tests::test_euclidean_same_point ... ok
+test bundle::tests::test_rotate_key_gql_parses ... ok
+test bundle::tests::test_rotate_key_gql_rejects_missing_forward_secret ... ok
+test bundle::tests::tdd_4_9_or_bitmap_acceleration ... ok
+test bundle::tests::test_rotate_key_rejects_unencrypted_bundle ... ok
+test bundle::tests::tdd_4_4_mixed_indexed_residual ... ok
+test bundle::tests::test_vector_search_dimension_mismatch_skips ... ok
+test bundle::tests::test_vector_search_euclidean_ranking ... ok
+test bundle::tests::test_vector_search_top1_cosine ... ok
+test bundle::tests::test_vector_search_top3_cosine ... ok
+test bundle::tests::test_rotate_key_old_gauge_cannot_decrypt_post_rotation ... ok
+test bundle::tests::timestamp_value_ordering ... ok
+test bundle::tests::test_rotate_key_two_consecutive_rotations ... ok
+test bundle::tests::test_vector_search_top_k_clamped_to_n ... ok
+test bundle::tests::test_vector_search_with_prefilter ... ok
+test bundle::tests::truncate_clears_all ... ok
+test bundle::tests::truncate_then_insert ... ok
+test bundle::tests::ttl_expire_removes_records ... ok
+test bundle::tests::update_existing_record ... ok
+test bundle::tests::update_nonexistent_returns_false ... ok
+test bundle::tests::tdd_4_8_in_predicate_index ... ok
+test bundle::tests::transaction_rollback_on_failure ... ok
+test bundle::tests::test_rotate_key_concurrent_writes_block_during_rotation ... ok
+test bundle::tests::transaction_all_succeed ... ok
+test bundle::tests::test_rotate_key_record_count_invariant ... ok
+test bundle::tests::update_returning_gives_patched_record ... ok
+test bundle::tests::test_rotate_key_curvature_after_rg_step_increases_or_equal ... ok
+test bundle::tests::upsert_insert_new ... ok
+test bundle::tests::upsert_update_existing ... ok
+test bundle::tests::tdd_4_1_equality_index_acceleration ... ok
+test bundle::tests::versioned_update_succeeds ... ok
+test bundle::tests::versioned_update_conflict ... ok
+test caches::single_flight::tests::capacity_zero_is_clamped_to_one ... ok
+test caches::single_flight::tests::compute_lock_distinct_keys_distinct_arcs ... ok
+test caches::single_flight::tests::clear_drops_all ... ok
+test caches::single_flight::tests::compute_lock_same_key_shares_arc ... ok
+test caches::single_flight::tests::get_misses_on_unknown_key ... ok
+test caches::single_flight::tests::get_misses_when_counter_advances ... ok
+test caches::single_flight::tests::get_or_compute_error_does_not_poison ... ok
+test caches::single_flight::tests::get_or_compute_hit_skips_compute ... ok
+test caches::single_flight::tests::get_or_compute_miss_runs_and_inserts ... ok
+test caches::single_flight::tests::insert_at_capacity_evicts_one ... ok
+test caches::single_flight::tests::insert_overwrite_same_key_does_not_evict ... ok
+test caches::single_flight::tests::insert_then_get_hits_when_counter_matches ... ok
+test caches::single_flight::tests::get_or_compute_panic_in_compute_releases_lock ... ok
+test caches::single_flight::tests::invalidate_drops_one_entry ... ok
+test chern_weil::tests::infer_group_from_arity_canonical_widths ... ok
+test caches::single_flight::tests::new_cache_is_empty ... ok
+test caches::single_flight::tests::release_compute_lock_removes_entry ... ok
+test chern_weil::tests::lattice_dimension_default_2_for_surfaces ... ok
+test chern_weil::tests::levi_civita_4_basic ... ok
+test coherence::tests::tdd_ricci_4_positive_cluster_interior ... ok
+test coherence::tests::tdd_ricci_5_identical_neighborhoods_kappa_one ... ok
+test coherence::tests::tdd_ricci_1_upper_bound ... ok
+test coherence::tests::tdd_ricci_3_negative_bridge ... ok
+test coherence::tests::tdd_ricci_2_symmetry ... ok
+test coherence::tests::tdd_ricci_6_distance_is_l2_of_centroids ... ok
+test coherence::tests::tdd_ricci_7_invalid_id_returns_none ... ok
+test coherence::tests::tdd_ricci_8_empty_atlas ... ok
+test convert::tests::test_full_roundtrip_json ... ok
+test convert::tests::test_csv_encode ... ok
+test caches::single_flight::tests::get_or_compute_single_flight_under_contention ... ok
+test chern_weil::tests::lattice_dimension_from_cubic_hint ... ok
+test cost::jacobi_estimator::tests::cardinality_bound_clamps_to_record_count ... ok
+test cost::jacobi_estimator::tests::bishop_gunther_ordering_matches_curvature_direction ... ok
+test cost::jacobi_estimator::tests::cardinality_bound_scales_with_density ... ok
+test cost::jacobi_estimator::tests::cardinality_bound_degenerate_when_ball_crosses_conjugate ... ok
+test cost::jacobi_estimator::tests::jacobi_field_euclidean_matches_t_identity ... ok
+test cost::jacobi_estimator::tests::jacobi_field_hyperbolic_matches_sinh ... ok
+test credentials::tests::deterministic_issuance ... ok
+test cost::jacobi_estimator::tests::jacobi_field_spherical_detects_conjugate_at_pi ... ok
+test credentials::tests::issued_credential_verifies_under_correct_inputs ... ok
+test credentials::tests::polynomial_class_distinguished_by_content_hash ... ok
+test credentials::tests::wrong_bundle_id_rejected ... ok
+test credentials::tests::wrong_issuing_key_rejected ... ok
+test credentials::tests::wrong_query_class_rejected ... ok
+test crypto::tests::test_affine_encrypt_decrypt_roundtrip ... ok
+test crypto::tests::test_indexed_ciphertext_is_16_bytes ... ok
+test crypto::tests::test_affine_encrypted_values_differ_from_plain ... ok
+test crypto::tests::test_derive_deterministic ... ok
+test concurrent::tests::concurrent_readers_dont_block ... ok
+test crypto::tests::test_indexed_encrypt_literal_for_equality_search ... ok
+test crypto::tests::test_indexed_different_keys_different_ciphertexts ... ok
+test crypto::tests::test_indexed_decrypt_is_identity ... ok
+test convert::tests::test_profile_sensor_data ... ok
+test cost::jacobi_estimator::tests::trajectory_ball_volume_constant_curvature_matches_closed_form ... ok
+test crypto::tests::test_isometric_matrix_is_orthogonal_k3 ... ok
+test crypto::tests::test_indexed_equal_plaintexts_equal_ciphertexts ... ok
+test crypto::tests::test_isometric_group_members_share_matrix_k2 ... ok
+test crypto::tests::test_isometric_determinism_same_seed_same_matrix ... ok
+test crypto::tests::test_isometric_different_seeds_different_matrix ... ok
+test crypto::tests::test_isometric_preserves_pairwise_distance_k3 ... ok
+test crypto::tests::test_isometric_mixed_with_affine_round_trip ... ok
+test crypto::tests::test_isometric_round_trip_k2 ... ok
+test crypto::tests::test_isometric_round_trip_k3 ... ok
+test crypto::tests::test_isometric_two_groups_have_independent_matrices ... ok
+test crypto::tests::test_mixed_mode_bundle_roundtrip ... ok
+test crypto::tests::test_opaque_aad_binds_to_bundle_name ... ok
+test crypto::tests::test_opaque_aad_binds_to_field_position ... ok
+test crypto::tests::test_opaque_ciphertext_is_binary_value ... ok
+test crypto::tests::test_opaque_encrypt_decrypt_roundtrip_text ... ok
+test crypto::tests::test_opaque_ciphertext_size_includes_nonce_and_tag ... ok
+test crypto::tests::test_opaque_encrypt_decrypt_roundtrip_binary ... ok
+test crypto::tests::test_opaque_same_plaintext_different_ciphertext ... ok
+test crypto::tests::test_probabilistic_bucket_hash_distinguishes_distant_plaintexts ... ok
+test crypto::tests::test_opaque_tamper_detection ... ok
+test crypto::tests::test_probabilistic_distinct_ciphertexts_for_same_plaintext ... ok
+test crypto::tests::test_probabilistic_curvature_invariance_holds_within_noise ... ok
+test crypto::tests::test_probabilistic_bucket_hash_is_deterministic ... ok
+test concurrent::tests::concurrent_reads_and_writes ... ok
+test crypto::tests::test_probabilistic_does_not_match_unrelated_plaintexts ... ok
+test crypto::tests::test_probabilistic_encrypt_literal_for_equality_search ... ok
+test crypto::tests::test_indexed_deterministic ... ok
+test crypto::tests::test_seed_from_hex ... ok
+test crypto::tests::test_seed_from_hex_bad_length ... ok
+test curvature::tests::depth_config_roundtrips_serde_json ... ok
+test crypto::tests::test_probabilistic_recall_at_sigma_window ... ok
+test curvature::tests::depth_continuous_substrate_classifies_sensor_case_on_k_alone ... ok
+test curvature::tests::depth_default_matches_explicit_default_config ... ok
+test curvature::tests::depth_default_thresholds_classify_canonical_cases ... ok
+test curvature::tests::depth_for_continuous_substrate_zeroes_lambda1_cuts ... ok
+test curvature::tests::depth_for_graph_substrate_equals_default ... ok
+test curvature::tests::depth_override_fixes_sensor_lambda1_zero_topological_collapse ... ok
+test curvature::tests::depth_override_raises_metric_threshold ... ok
+test crypto::tests::test_indexed_distinct_plaintexts_distinct_ciphertexts ... ok
+test curvature::tests::depth_auto_for_branches_on_epsilon ... ok
+test curvature::tests::gap_c5_davis_law ... ok
+test curvature::tests::horizon_config_roundtrips_serde_json ... ok
+test curvature::tests::horizon_with_falls_back_to_welford_when_lambda1_zero ... ok
+test crypto::tests::test_probabilistic_round_trip_within_sigma_tolerance ... ok
+test curvature::tests::horizon_with_fixed_estimator_uses_provided_value ... ok
+test curvature::tests::horizon_with_returns_infinity_when_k_is_zero ... ok
+test curvature::tests::horizon_with_uses_spectral_gap_when_lambda1_healthy ... ok
+test curvature::tests::kahler_curvature_tests::davis_non_decoupling_floor_persists_under_gauge ... ok
+test curvature::tests::horizon_with_scalar_shim_agrees_when_lambda1_healthy ... ok
+test curvature::tests::kahler_curvature_tests::empty_bundle_returns_none ... ok
+test curvature::tests::kahler_curvature_tests::flat_c1_all_curvature_components_zero ... ok
+test curvature::tests::kahler_curvature_tests::holonomy_debt_no_kahler_returns_none ... ok
+test bundle::tests::test_rotate_key_old_seed_cannot_lookup_post_rotation ... ok
+test curvature::tests::kahler_curvature_tests::integrally_quantized_loop_returns_integer_winding ... ok
+test curvature::tests::local_holonomy_identical_rotations_yields_perfect_coherence ... ok
+test curvature::tests::kahler_curvature_tests::non_quantized_loop_returns_continuous ... ok
+test curvature::tests::local_holonomy_is_gauge_invariant_under_orthogonal_conjugation ... ok
+test curvature::tests::local_holonomy_maximum_defect_yields_zero_coherence ... ok
+test curvature::tests::local_holonomy_compose_rotations_matches_hand_calculation ... ok
+test curvature::tests::local_holonomy_rejects_bad_inputs ... ok
+test curvature::tests::local_holonomy_result_roundtrips_through_json ... ok
+test curvature::tests::kahler_curvature_tests::odd_parity_numeric_fiber_returns_none ... ok
+test curvature::tests::perceive_2d_90deg_rotation_matches_hand_computation ... ok
+test curvature::tests::perceive_identity_is_passthrough_with_zero_bias ... ok
+test curvature::tests::perceive_negative_identity_hits_upper_bias_bound ... ok
+test curvature::tests::perceive_rejects_non_square_rotation ... ok
+test curvature::tests::perceive_rejects_vector_dim_mismatch ... ok
+test curvature::tests::perception_bias_matches_perceive_bias_field ... ok
+test curvature::tests::perceive_rejects_zero_dim ... ok
+test curvature::tests::perception_result_roundtrips_through_json ... ok
+test curvature::tests::tdd_3_10_confidence_ordering ... ok
+test curvature::tests::tdd_3_14_z_zero_tau ... ok
+test curvature::tests::tdd_3_15_z_large_tau ... ok
+test curvature::tests::tdd_3_18b_free_energy_empty ... ok
+test bundle::tests::ad_6_1_record_k_for_anomaly_gt_normal ... ok
+test curvature::tests::tdd_3_1_flat_transport ... ok
+test curvature::tests::tdd_3_2_zero_holonomy ... ok
+test curvature::tests::tdd_3_4_uniform_low_curvature ... ok
+test curvature::tests::tdd_3_5_variable_curvature ... ok
+test curvature::tests::tdd_3_9_confidence_bounds ... ok
+test delegation::tests::affine_capability_round_trip_on_scalar ... ok
+test curvature::tests::welford_radius_zero_on_uniform_data ... ok
+test delegation::tests::capability_alone_does_not_reveal_alice_key ... ok
+test bundle::tests::ad_5_4_truncate_resets_curvature_stats ... ok
+test delegation::tests::closure_summary_counts_correctly ... ok
+test delegation::tests::collusion_attack_recovers_alice_key_explicitly_documented ... ok
+test delegation::tests::opaque_field_returns_typed_refusal_on_apply ... ok
+test delegation::tests::schema_mismatch_on_unequal_field_counts ... ok
+test delegation::tests::isometric_capability_built_but_apply_defers ... ok
+test dhoom::chern_compression_tests::integral_b_compresses_at_least_10x ... ok
+test curvature::tests::tdd_3_16_free_energy_monotone ... ok
+test dhoom::chern_compression_tests::non_integral_b_falls_back_to_dense_encoding ... ok
+test dhoom::chern_compression_tests::round_trip_reconstructs_b_to_machine_epsilon ... ok
+test dhoom::tests::coerce_falls_back_on_malformed_sentinel_payload ... ok
+test dhoom::chern_compression_tests::trivial_chern_round_trips ... ok
+test dhoom::tests::coerce_handles_sentinel_prefix_directly ... ok
+test dhoom::tests::nested_object_arrays_still_use_nested_bundles ... ok
+test dhoom::tests::parse_string_pattern_handles_multibyte_prefix ... ok
+test dhoom::tests::primitive_array_mixed_types_round_trip ... ok
+test dhoom::tests::primitive_array_numeric_round_trip ... ok
+test dhoom::tests::primitive_array_string_round_trip ... ok
+test dhoom::tests::streaming_empty_bundle ... ok
+test curvature::tests::kahler_curvature_tests::fubini_study_cp1_holo_bisectional_in_1_to_4 ... ok
+test curvature::tests::kahler_curvature_tests::fubini_study_cp1_holo_sectional_is_4 ... ok
+test dhoom::tests::streaming_chunk_boundary_correctness ... ok
+test curvature::tests::kahler_curvature_tests::fubini_study_cp1_weyl_is_zero ... ok
+test dhoom::tests::issue_112_push_record_matches_push_via_helper ... ok
+test dhoom::tests::streaming_single_record ... ok
+test dhoom::tests::test_arithmetic_numeric ... ok
+test dhoom::tests::test_boolean_shorthand ... ok
+test dhoom::tests::test_arithmetic_numeric_step ... ok
+test dhoom::tests::test_arithmetic_string_pattern ... ok
+test dhoom::tests::test_coerce_types ... ok
+test dhoom::tests::test_decode_computed_fields ... ok
+test dhoom::tests::test_decode_constraint_as_variable ... ok
+test dhoom::tests::test_decode_morphism_as_regular_values ... ok
+test dhoom::tests::test_decode_interned_fields ... ok
+test dhoom::tests::test_decode_delta_values ... ok
+test curvature::tests::kahler_curvature_tests::fubini_study_cp1_ricci_is_einstein_constant_2g ... ok
+test dhoom::tests::test_decode_reviews_example ... ok
+test dhoom::tests::streaming_equivalence_with_batch_encoder ... ok
+test dhoom::tests::test_detect_arithmetic_sequence ... ok
+test dhoom::tests::test_decode_sparse_records ... ok
+test dhoom::tests::test_decode_sensors_example ... ok
+test dhoom::tests::test_detect_arithmetic_step ... ok
+test dhoom::tests::test_empty_collection ... ok
+test dhoom::tests::test_encode_delta_when_beneficial ... ok
+test dhoom::tests::test_deviation_marking ... ok
+test dhoom::tests::test_fiber_parse_anonymous ... ok
+test dhoom::tests::test_fiber_parse_simple ... ok
+test dhoom::tests::test_find_modal_default_majority ... ok
+test dhoom::tests::test_encode_sparse_when_mostly_null ... ok
+test dhoom::tests::test_parse_constraint_modifier ... ok
+test dhoom::tests::test_ingest_decode_deviation_override ... ok
+test dhoom::tests::test_parse_computed_modifier ... ok
+test dhoom::tests::test_ingest_decode_sensors ... ok
+test dhoom::tests::test_ingest_decode_numeric_precision ... ok
+test dhoom::tests::test_parse_delta_modifier ... ok
+test dhoom::tests::test_parse_interned_modifier ... ok
+test dhoom::tests::test_parse_morphism_modifier ... ok
+test dhoom::tests::test_parse_sparse_prefix ... ok
+test dhoom::tests::test_profile_arithmetic_field ... ok
+test dhoom::tests::test_profile_curvature_high_variance ... ok
+test dhoom::tests::test_profile_basic ... ok
+test dhoom::tests::test_profile_curvature_low_variance ... ok
+test dhoom::tests::test_profile_default_field ... ok
+test dhoom::tests::test_profile_empty_dataset ... ok
+test dhoom::tests::test_quoted_strings ... ok
+test dhoom::tests::test_profile_display ... ok
+test dhoom::tests::test_profile_elided_pct ... ok
+test dhoom::tests::test_roundtrip_computed ... ok
+test dhoom::tests::streaming_roundtrip_fidelity ... ok
+test dhoom::tests::test_trailing_elision ... ok
+test dials::tests::chord_d_sq_matches_sample_transport_fiber_d_sq ... ok
+test dials::sphere_transport::tests::sphere_output_guard_rejects_bad_kernel_results ... ok
+test dhoom::tests::test_roundtrip_delta ... ok
+test discrete::f2_rank::tests::columns_across_word_boundary_pack_correctly ... ok
+test dhoom::tests::test_roundtrip_sensors ... ok
+test dials::tests::scoped_store_reproduces_main_path_welford ... ok
+test discrete::f2_rank::tests::nnz_counts_all_set_bits ... ok
+test dhoom::tests::test_roundtrip_reviews ... ok
+test dhoom::tests::test_roundtrip_interned ... ok
+test discrete::f2_rank::tests::rank_of_disjoint_edges_d0_equals_v_minus_components ... ok
+test discrete::f2_rank::tests::rank_is_permutation_invariant ... ok
+test discrete::f2_rank::tests::rank_of_duplicate_rows_is_one ... ok
+test discrete::f2_rank::tests::rank_of_empty_matrix_is_zero ... ok
+test discrete::f2_rank::tests::rank_of_tetrahedron_d1_is_three ... ok
+test dhoom::tests::streaming_memory_bound ... ok
+test discrete::f2_rank::tests::rank_of_path_graph_d0_equals_v_minus_one ... ok
+test discrete::f2_rank::tests::rank_of_single_face_d1_is_one ... ok
+test discrete::f2_rank::tests::rank_of_triangle_boundary_is_two_over_f2 ... ok
+test discrete::f2_rank::tests::rank_of_zero_matrix_is_zero ... ok
+test discrete::hodge_complex::tests::edge_not_canonical_rejected ... ok
+test discrete::f2_rank::tests::rank_matches_brute_force_on_small_random_matrices ... ok
+test discrete::hodge_complex::tests::d_squared_zero_on_tetrahedron ... ok
+test discrete::hodge_complex::tests::edge_out_of_range_rejected ... ok
+test discrete::f2_rank::tests::rank_of_identity_is_n ... ok
+test discrete::hodge_complex::tests::euler_characteristic_matches_v_minus_e_plus_f ... ok
+test discrete::hodge_complex::tests::face_missing_edge_rejected ... ok
+test discrete::hodge_laplacian::tests::betti_of_tetrahedron_is_1_0_1 ... ok
+test discrete::f2_rank::tests::rank_indexed_matches_naive_on_random_matrices ... ok
+test discrete::hodge_laplacian::tests::cross_check_empty ... ok
+test discrete::hodge_complex::tests::d_squared_zero_on_torus_grid ... ok
+test discrete::hodge_laplacian::tests::cross_check_disconnected ... ok
+test discrete::hodge_laplacian::tests::cross_check_figure_eight ... ok
+test discrete::hodge_laplacian::tests::betti_of_t2_grid_is_1_2_1 ... ok
+test discrete::hodge_laplacian::tests::cross_check_tetrahedron ... ok
+test discrete::hodge_laplacian::tests::disconnected_complex_b0_equals_n_components ... ok
+test discrete::hodge_laplacian::tests::empty_complex_all_betti_zero ... ok
+test discrete::hodge_laplacian::tests::cross_check_two_disjoint_tetrahedra ... ok
+test discrete::morse::tests::empty_complex_has_infinite_compression ... ok
+test discrete::f2_rank::tests::rank_indexed_matches_naive_across_word_boundary ... ok
+test discrete::morse::tests::morse_cohomology_preserved_on_disconnected ... ok
+test discrete::morse::tests::morse_compresses_tetrahedron_to_betti_count ... ok
+test discrete::persistent_homology::tests::h0_diagram_has_one_infinite_bar ... ok
+test discrete::morse::tests::morse_compresses_t2_to_betti_count ... ok
+test discrete::persistent_homology::tests::single_blob_has_no_gap ... ok
+test bundle::tests::ad_7_2_stats_access_is_o1 ... ok
+test discrete::hodge_laplacian::tests::euler_characteristic_matches_v_minus_e_plus_f ... ok
+test discrete::persistent_homology::tests::too_few_points_errors ... ok
+test discrete::persistent_homology::tests::three_separated_blobs_show_persistence_gap ... ok
+test edge::tests::edge_local_insert_query ... ok
+test edge::tests::edge_curvature ... ok
+test curvature::tests::tdd_3_17_thermo_profile_shape ... ok
+test edge::tests::edge_sync_queue_tracks_ops ... ok
+test edge::tests::edge_offline_persistence ... ok
+test crypto::tests::test_opaque_round_trip_many_records ... ok
+test caches::single_flight::tests::concurrent_distinct_keys_do_not_serialize ... ok
+test bundle::tests::ad_6_2_all_four_anomalies_detected ... ok
+test bundle::tests::ad_7_1_anomaly_scan_timing ... ok
+test engine::tests::autocompact_absolute_limit_overrides_cooldown ... ok
+test engine::tests::batch_insert_is_wal_logged ... ok
+test engine::tests::batch_insert_crash_replay_value_fidelity ... ok
+test engine::tests::clone_bundle_data_includes_mmap ... ok
+test engine::tests::autocompact_disabled_never_fires ... ok
+test discrete::hodge_laplacian::tests::cross_check_t2_grid ... ok
+test engine::tests::autocompact_amplification_trigger ... ok
+test engine::tests::autocompact_cooldown_prevents_refire ... ok
+test engine::tests::engine_basic_ops ... ok
+test engine::tests::durable_upsert_and_bulk_helpers_replay ... ok
+test engine::tests::autocompact_wal_file_size_trigger ... ok
+test engine::tests::engine_delete ... ok
+test engine::tests::engine_missing_bundle ... ok
+test engine::tests::cow_snapshot_reads_unblocked ... ok
+test engine::tests::autocompact_data_survives_cycle ... ok
+test engine::tests::engine_update ... ok
+test engine::tests::engine_compaction ... ok
+test engine::tests::engine_wal_replay ... ok
+test engine::tests::cow_snapshot_point_in_time ... ok
+test engine::tests::engine_wal_replay_preserves_valid_prefix_on_crc_tail ... ok
+test engine::tests::autocompact_amplification_monotone_inserts ... ok
+test engine::tests::mmap_arithmetic_lookup_tombstoned ... ok
+test engine::tests::mmap_arithmetic_out_of_bounds ... ok
+test engine::tests::autocompact_amplification_increases_under_updates ... ok
+test engine::tests::mmap_filtered_overlay_precedence ... ok
+test engine::tests::cow_snapshot_roundtrip ... ok
+test engine::tests::mmap_range_query_base_data ... ok
+test engine::tests::mmap_filtered_query_base_plus_overlay ... ok
+test engine::tests::mmap_batch_insert ... ok
+test engine::tests::issue_105_none_timeout_matches_legacy_path ... ok
+test engine::tests::cow_disjoint_write_commutativity ... ok
+test engine::tests::mmap_range_query_dedup ... ok
+test engine::tests::small_bundle_arithmetic_snapshot ... ok
+test engine::tests::mmap_rebase_snapshot_roundtrip ... ok
+test engine::tests::mmap_rebase_preserves_arithmetic_lookup ... ok
+test engine::tests::mmap_rebase_arithmetic_o1_proven ... ok
+test engine::tests::open_mmap_basic ... ok
+test engine::tests::open_mmap_overlay_ops ... ok
+test engine::tests::mmap_rebase_also_snapshots_heap_only_bundles ... ok
+test engine::tests::streaming_snapshot_chunk_size_one ... ok
+test engine::tests::issue_105_zero_timeout_records_all_bundles_as_timed_out ... ok
+test engine::tests::tdd_hal_v_3_replay_checksum_mismatch ... ok
+test engine::tests::streaming_snapshot_multiple_bundles ... ok
+test engine::tests::tdd_hal_v_3_replay_group_mismatch ... ok
+test engine::tests::test_6_1_cache_hit_returns_correct_result ... ok
+test engine::tests::tdd_hal_v_3_replay_orphan_gauge_field_declare_graceful_skip ... ok
+test engine::tests::test_6_2_cache_miss_on_ttl_expiry ... ok
+test engine::tests::autocompact_post_compaction_wal_invariant ... ok
+test engine::tests::test_6_4_explicit_invalidation_per_bundle ... ok
+test engine::tests::test_6_5_invalidate_all_clears_everything ... ok
+test engine::tests::test_6_6_fingerprint_equivalence ... ok
+test engine::tests::test_6_7_lru_eviction ... ok
+test engine::tests::streaming_snapshot_roundtrip ... ok
+test engine::tests::test_9_6_mutation_trigger_with_filter ... ok
+test engine::tests::test_9_7_multiple_triggers_same_bundle ... ok
+test engine::tests::test_6_8_staleness_bound ... ok
+test engine::tests::test_cache_gql_invalidate_parse ... ok
+test engine::tests::test_6_3_write_invalidation_via_generation ... ok
+test engine::tests::streaming_snapshot_then_new_inserts ... ok
+test engine::tests::snapshot_then_new_inserts_survive_reopen ... ok
+test engine::tests::tdd_hal_v_3_replay_orphan_snapshot ... ok
+test engine::tests::test_trigger_drop ... ok
+test engine::tests::test_trigger_gql_create_and_drop ... ok
+test engine::tests::test_cache_gql_invalidate_execute ... ok
+test engine::tests::snapshot_survives_wal_compact ... ok
+test engine::tests::test_trigger_mutation_op_types ... ok
+test engine::tests::wal_orphan_ops_heap_delete_without_create_bundle_warns_and_skips ... ok
+test engine::tests::tdd_hal_v_3_replay_snapshot_byte_identity ... FAILED
+test gauge::dense_link_buffer::tests::identity_zero_edges_is_empty ... ok
+test gauge::dense_link_buffer::tests::su3_identity_buffer_constructs ... ok
+test gauge::dense_link_buffer::tests::tdd_hal_ii_1_identity_rejects_unimplemented_groups ... ok
+test gauge::dense_link_buffer::tests::su3_haar_buffer_constructs_reproducibly ... ok
+test gauge::dense_link_buffer::tests::tdd_hal_ii_1_identity_round_trip_byte_equal ... ok
+test engine::tests::wal_orphan_ops_heap_insert_without_create_bundle_warns_and_skips ... ok
+test gauge::dense_link_buffer::tests::tdd_hal_ii_2_dense_buffer_haar_different_seeds ... ok
+test gauge::dense_link_buffer::tests::tdd_hal_ii_2_dense_buffer_haar_reproducible ... ok
+test gauge::dense_link_buffer::tests::tdd_hal_ii_2_dense_buffer_haar_unsupported_group ... ok
+test gauge::dense_link_buffer::tests::u1_haar_still_unsupported ... ok
+test gauge::dense_link_buffer::tests::u1_identity_buffer_constructs ... ok
+test engine::tests::wal_orphan_ops_heap_measurement_override_without_create_bundle_warns_and_skips ... ok
+test gauge::dense_link_buffer::tests::tdd_hal_ii_2_dense_buffer_haar_rows_unit_norm ... ok
+test engine::tests::wal_orphan_ops_heap_update_without_create_bundle_warns_and_skips ... ok
+test gauge::e_field::tests::zero_init_buffer_is_all_zeros ... ok
+test gauge::edge_connection::tests::edge_connection_is_object_safe ... ok
+test gauge::dense_link_buffer::tests::u1_write_read_row_round_trip ... ok
+test gauge::dense_link_buffer::tests::unsupported_group_display_contains_label ... ok
+test gauge::e_field::tests::mb_init_without_seed_errors ... ok
+test gauge::e_field::tests::write_element_q_enforces_q0_zero ... ok
+test gauge::edge_connection::tests::tdd_hal_i_3_identity_compose_identity ... ok
+test gauge::edge_connection::tests::tdd_hal_i_3_identity_connection_is_identity ... ok
+test gauge::edge_connection::tests::tdd_hal_i_3_identity_inverse_is_identity ... ok
+test gauge::engine_handle::tests::tdd_hal_ii_6b_durable_lattice_tracker ... ok
+test engine::tests::test_9_8_trigger_survives_restart ... ok
+test gauge::engine_handle::tests::tdd_hal_ii_6b_install_round_trips ... ok
+test gauge::gauss::tests::max_inf_norm_smoke ... ok
+test gauge::error::tests::seed_required_display_contains_seed ... ok
+test gauge::error::tests::unsupported_group_display_contains_su2 ... ok
+test gauge::gauss::tests::ad_identity_is_identity ... ok
+test gauge::gauss::tests::ad_preserves_norm ... ok
+test gauge::error::tests::every_variant_displays ... ok
+test engine::tests::wal_orphan_ops_heap_orphan_insert_does_not_block_valid_create_bundle ... ok
+test gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_in_process_reproducible ... ok
+test gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_rejects_pre_part_iv_observables ... ok
+test gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_requires_seed ... ok
+test gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_sequential_edge_order ... ok
+test gauge::gibbs_sample::tests::tdd_hal_perf_face_edges_hoist_byte_identical ... ok
+test gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_measure_every_semantics ... ok
+test gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_off_identity_after_one_sweep ... FAILED
+test gauge::group::tests::group_labels_are_stable ... ok
+test gauge::group::tests::tdd_hal_ii_1_group_repr_dim ... ok
+test gauge::group::tests::zn_eq_discriminates_on_modulus ... ok
+test gauge::group_element::tests::su2_compose_with_inverse_is_identity ... ok
+test gauge::group_element::tests::su2_identity_compose_is_identity ... ok
+test gauge::group_element::tests::su2_inverse_of_identity_is_identity ... ok
+test gauge::group_element::tests::su3_compose_mixed_variants_panics - should panic ... ok
+test gauge::group_element::tests::su3_compose_with_inverse_is_identity ... ok
+test engine::transaction_persistence::tests::failed_commit_is_not_published_and_does_not_reappear_on_restart ... ok
+test gauge::group_element::tests::zn_inverse_panics - should panic ... ok
+test gauge::group_element::tests::su3_identity_compose_is_identity ... ok
+test gauge::holonomy::tests::tdd_hal_i_4_walker_identity_on_every_face ... ok
+test gauge::holonomy::tests::tdd_hal_i_5_orientation_sensitivity ... ok
+test gauge::heatbath_haar::tests::tdd_hal_iii_4_haar_sqrt_rejection_distribution ... ok
+test gauge::inject::tests::empty_bundle_is_typed ... ok
+test gauge::group_element::tests::su3_inverse_of_identity_is_identity ... ok
+test gauge::group_element::tests::su3_re_trace_third_on_identity_is_one ... ok
+test gauge::group_element::tests::u1_group_math_compose_inverse_re_trace ... ok
+test gauge::inject::tests::forward_record_stores_as_is ... ok
+test gauge::inject::tests::non_lattice_edge_is_typed ... ok
+test gauge::inject::tests::non_normalized_is_rejected ... ok
+test gauge::inject::tests::reverse_record_returns_omega_not_dagger ... ok
+test gauge::inject::tests::theta_schema_is_arity_mismatch ... ok
+test gauge::inject::tests::u1_forward_record_stores_as_is ... ok
+test gauge::inject::tests::u1_q_schema_is_arity_mismatch ... ok
+test gauge::lie_exp::tests::tdd_hal_iv_5_unit_exp_zero_is_identity ... ok
+test gauge::inject::tests::u1_reverse_record_stores_minus_theta ... ok
+test gauge::marsaglia_haar::tests::haar_su3_same_seed_byte_equal ... ok
+test gauge::lie_exp::tests::tdd_hal_iv_5_unit_drift_shape_mismatch ... ok
+test gauge::lie_exp::tests::tdd_hal_iv_5_unit_exp_small_angle_taylor_unit_norm ... ok
+test gauge::kennedy_pendleton::tests::tdd_hal_iii_4_kp_constants_match_halcyon ... ok
+test gauge::kennedy_pendleton::tests::tdd_hal_iii_4_kp_consumes_4_rngs_per_attempt ... ok
+test gauge::kennedy_pendleton::tests::tdd_hal_iii_4_kp_xi_large_concentrates_near_v_hat ... ok
+test gauge::loop_transport::tests::adiabaticity_threshold_at_0_1 ... ok
+test gauge::kennedy_pendleton::tests::tdd_hal_iii_4_kp_xi_zero_falls_to_haar ... ok
+test gauge::marsaglia_haar::tests::haar_su3_special_unitary ... ok
+test gauge::marsaglia_haar::tests::haar_su3_unitary ... ok
+test gauge::marsaglia_haar::tests::tdd_hal_ii_2_haar_marginal_stats ... ok
+test gauge::marsaglia_haar::tests::tdd_hal_ii_2_haar_same_seed_byte_equal ... ok
+test gauge::marsaglia_haar::tests::tdd_hal_ii_2_haar_unit_norm ... ok
+test gauge::persistence::tests::tdd_hal_ii_4b_materialize_from_field_errors ... ok
+test gauge::persistence::tests::tdd_hal_ii_4b_materialize_identity ... ok
+test gauge::persistence::tests::tdd_hal_ii_4b_materialize_non_su2_errors ... ok
+test gauge::persistence::tests::tdd_hal_ii_4b_materialize_haar_byte_identical ... ok
+test gauge::plaquette::tests::tdd_hal_iii_1_plaquette_haar_within_unit_ball ... ok
+test gauge::plaquette::tests::tdd_hal_iii_1_plaquette_identity_is_unity ... ok
+test gauge::project_gauss::tests::flatten_unflatten_round_trip ... ok
+test gauge::project_gauss::tests::default_config_is_halcyon_production ... ok
+test gauge::plaquette::tests::tdd_hal_iii_1_plaquette_mean_equals_per_face_mean ... ok
+test gauge::q_surrogate::tests::tdd_hal_iii_2_q_surrogate_at_identity_is_zero ... ok
+test gauge::q_surrogate::tests::tdd_hal_iii_2_q_surrogate_clamp_idempotent ... ok
+test gauge::q_surrogate::tests::tdd_hal_iii_2_q_surrogate_within_range ... ok
+test gauge::registry::tests::tdd_hal_ii_4_clear_empties_registry ... ok
+test gauge::registry::tests::tdd_hal_ii_4_double_register_overwrites ... ok
+test gauge::registry::tests::tdd_hal_ii_4_get_unknown_returns_none ... ok
+test gauge::registry::tests::tdd_hal_ii_4_introspect_returns_buffer_view ... ok
+test gauge::registry::tests::tdd_hal_ii_4_register_and_get_round_trip ... ok
+test gauge::staple::tests::tdd_hal_iii_3_incidence_buckyball_shape ... ok
+test gauge::staple::tests::tdd_hal_iii_3_staple_at_identity_is_face_count ... ok
+test gauge::staple::tests::tdd_hal_iii_3_staple_matches_halcyon_at_seed ... ok
+test gauge::staple::tests::tdd_hal_iii_3_staple_skips_self_edge ... ok
+test gauge::su2_gauge_field::tests::edge_connection_forward_vs_reverse ... ok
+test gauge::su2_gauge_field::tests::from_field_returns_field_not_declared ... ok
+test gauge::su2_gauge_field::tests::identity_init_metadata ... ok
+test gauge::su2_gauge_field::tests::su2_field_is_object_safe_edge_connection ... ok
+test gauge::su2_gauge_field::tests::tdd_hal_ii_3_field_walks_face_holonomy_identity ... ok
+test gauge::su2_gauge_field::tests::tdd_hal_ii_3_haar_init_round_trip ... ok
+test gauge::su2_gauge_field::tests::tdd_hal_ii_3_seed_required_typed_error ... ok
+test gauge::su2_gauge_field::tests::tdd_hal_ii_3_unsupported_group_typed_error ... ok
+test gauge::su3_gauge_field::tests::su3_edge_connection_forward_vs_reverse ... ok
+test gauge::su3_gauge_field::tests::su3_haar_init_round_trip ... ok
+test gauge::su3_gauge_field::tests::su3_haar_seed_required ... ok
+test gauge::su3_gauge_field::tests::su3_identity_init_on_buckyball ... ok
+test gauge::su3_gauge_field::tests::su3_replace_buffer_shape_check ... ok
+test gauge::symplectic_flow::tests::p99_constant_is_constant ... ok
+test gauge::symplectic_flow::tests::p99_empty_is_zero ... ok
+test gauge::tests::tdd_5a1_add_column_k_unchanged ... ok
+test gauge::wilson_force::tests::tdd_hal_iv_4_unit_kick_shape_mismatch ... ok
+test gauge::tests::gauge_rename_preserves_deviation ... ok
+test geometry::attention::tests::attend_empty_or_zero_bandwidth_returns_empty ... ok
+test geometry::attention::tests::attend_far_query_stays_well_defined ... ok
+test geometry::attention::tests::attend_matches_gaussian_kernel_exactly ... ok
+test gauge::tests::tdd_5a3_rename_column ... ok
+test geometry::attention::tests::attend_monotone_in_distance ... ok
+test geometry::attention::tests::attend_peaks_at_nearest_sample ... ok
+test gauge::tests::tdd_5a4_rescale_k_unchanged ... ok
+test geometry::attention::tests::attend_weights_sum_to_one ... ok
+test gauge::u1_gauge_field::tests::u1_edge_connection_forward_vs_reverse ... ok
+test geometry::attention::tests::focus_k_larger_than_corpus_returns_all ... ok
+test geometry::attention::tests::focus_k_zero_returns_empty ... ok
+test geometry::attention::tests::focus_off_center_query_picks_nearest ... ok
+test gauge::u1_gauge_field::tests::u1_identity_init_on_buckyball ... ok
+test geometry::attention::tests::focus_returns_top_k_in_order ... ok
+test geometry::bundle_stats::tests::by_frequency_desc_orders_correctly ... ok
+test gauge::u1_gauge_field::tests::u1_new_non_identity_inits_are_typed_errors ... ok
+test geometry::bundle_stats::tests::categorical_counts_correctly ... ok
+test geometry::bundle_stats::tests::numeric_stats_match_textbook_formulas ... ok
+test geometry::bundle_stats::tests::single_record_is_degenerate_but_safe ... ok
+test geometry::bundle_stats::tests::stats_are_scale_invariant_across_domains ... ok
+test geometry::bundle_stats::tests::degenerate_field_returns_finite_length_scale ... ok
+test geometry::bundle_stats::tests::integer_and_timestamp_coerce_to_numeric ... ok
+test geometry::bundle_stats::tests::mixed_type_field_routes_each_value_to_its_lane ... ok
+test gauge::wilson_force::tests::tdd_hal_iv_4_unit_identity_force_is_zero ... ok
+test geometry::bundle_stats::tests::vector_field_stats_compute_mean_and_scale ... ok
+test geometry::complex_structure::tests::rejects_non_square_data ... ok
+test geometry::complex_structure::tests::j_squared_is_neg_identity ... ok
+test geometry::complex_structure::tests::rejects_empty_dimension ... ok
+test geometry::complex_structure::tests::rejects_non_almost_complex ... ok
+test geometry::bundle_stats::tests::vector_mixed_dimension_records_use_modal_dim ... ok
+test geometry::complex_structure::tests::apply_applied_twice_negates_input ... ok
+test geometry::complex_structure::tests::rejects_odd_dimension ... ok
+test geometry::bundle_stats::tests::vector_normalized_distance_matches_l2_over_scale ... ok
+test geometry::complex_structure::tests::standard_j_on_r2_is_rotation_by_90 ... ok
+test geometry::contact::tests::reeb_preserves_alpha_flow_invariant ... ok
+test geometry::contact::tests::reeb_condition_ii_iota_r_dalpha_is_zero ... ok
+test geometry::contact::tests::contact_condition_volume_is_unit ... ok
+test geometry::contact::tests::negative_control_dx_is_not_reeb ... ok
+test geometry::contact::tests::reeb_condition_i_alpha_of_r_is_one ... ok
+test gauge::tests::tdd_5a2_drop_column_k_unchanged ... ok
+test geometry::fisher::tests::closed_form_diag_metric ... ok
+test geometry::fisher::tests::degenerate_scale_rejected ... ok
+test geometry::fisher::tests::from_variance_matches_from_sigma ... ok
+test gauge::wilson_force::tests::tdd_hal_iv_4_unit_kick_writes_dt_times_force ... ok
+test geometry::forms::tests::closed_form_constructor_accepts_constant_form ... ok
+test geometry::forms::tests::closed_form_constructor_accepts_dB_zero ... ok
+test geometry::forms::tests::closed_form_constructor_honors_caller_tolerance ... ok
+test geometry::forms::tests::closed_form_constructor_rejects_dB_nonzero ... ok
+test geometry::forms::tests::flat_two_form_on_r2_constructs_and_evaluates ... ok
+test geometry::forms::tests::rejects_data_dim_mismatch ... ok
+test geometry::forms::tests::rejects_empty_dim ... ok
+test geometry::forms::tests::rejects_symmetric_matrix ... ok
+test geometry::generative_flow::tests::diagonal_gaussian_reconstruct_converges_to_mu ... ok
+test geometry::forms::tests::small_asymmetry_is_symmetrized_silently ... ok
+test geometry::forms::tests::zero_two_form_has_zero_norm ... ok
+test geometry::generative_flow::tests::diagonal_gaussian_rejects_dim_mismatch ... ok
+test geometry::generative_flow::tests::diagonal_gaussian_rejects_non_positive_variance ... ok
+test geometry::generative_flow::tests::dimension_mismatch_rejected ... ok
+test geometry::generative_flow::tests::full_gaussian_rejects_dim_mismatch_in_precision ... ok
+test geometry::generative_flow::tests::full_gaussian_rejects_dim_mismatch_in_mu ... ok
+test geometry::generative_flow::tests::full_gaussian_rejects_non_positive_diagonal ... ok
+test geometry::generative_flow::tests::full_gaussian_rejects_non_square_precision ... ok
+test geometry::fisher::tests::monte_carlo_scores_match_closed_form ... ok
+test geometry::generative_flow::tests::forecast_harmonic_oscillator_conserves_energy ... ok
+test geometry::generative_flow::tests::reconstruct_isotropic_gaussian_converges_to_mu ... ok
+test geometry::generative_flow::tests::reconstruct_rejects_nonzero_temperature ... ok
+test geometry::generative_flow::tests::dream_variance_scales_with_temperature ... ok
+test geometry::generative_flow::tests::singular_b_rejected ... ok
+test geometry::hadamard::tests::adachi_rate_is_non_negative_and_finite ... ok
+test geometry::generative_flow::tests::sample_recovers_isotropic_gaussian ... ok
+test geometry::hadamard::tests::conjugate_free_only_when_curvature_nonpos_or_below_radius ... ok
+test geometry::generative_flow::tests::diagonal_gaussian_recovers_per_axis_variance_ratio ... ok
+test geometry::generative_flow::tests::small_rng_normal_has_correct_moments ... ok
+test geometry::hadamard::tests::detects_hyperbolic_synthetic_bundle ... ok
+test geometry::hadamard::tests::mixed_bundle_subregion_inherits_when_full_kb_clears ... ok
+test geometry::line_bundle::tests::from_constant_two_form_constructs_integer_chern ... ok
+test geometry::line_bundle::tests::from_constant_two_form_rejects_non_2d ... ok
+test geometry::line_bundle::tests::wu_yang_integer_charge_constructs_globally ... ok
+test geometry::hadamard::tests::no_kahler_returns_empty ... ok
+test geometry::line_bundle::tests::chern_class_api ... ok
+test geometry::line_bundle::tests::wu_yang_non_integer_charge_returns_dirac_string ... ok
+test geometry::line_bundle::tests::zero_integral_gives_trivial_chern ... ok
+test geometry::memory::tests::episodic_clustered_input_does_not_overflow ... ok
+test geometry::memory::tests::episodic_detects_single_change_point ... ok
+test geometry::memory::tests::episodic_empty_or_tiny_input_returns_empty ... ok
+test geometry::memory::tests::episodic_events_sorted_by_persistence_descending ... ok
+test geometry::memory::tests::explain_finds_nearest_sample ... ok
+test geometry::memory::tests::episodic_quiet_series_has_no_events ... ok
+test geometry::memory::tests::episodic_two_change_points_both_detected ... ok
+test geometry::memory::tests::episodic_zero_floor_still_works_for_well_spaced_data ... ok
+test geometry::memory::tests::explain_empty_samples_returns_no_nearest ... ok
+test geometry::memory::tests::explain_path_endpoints_are_query_and_nearest ... ok
+test geometry::memory::tests::explain_path_is_linear_interpolation ... ok
+test geometry::memory::tests::explain_picks_correct_record_among_many ... ok
+test geometry::memory::tests::explain_zero_steps_returns_endpoints_only ... ok
+test geometry::moment_map::tests::canonical_b4_is_invertible_and_self_inverse_negated ... ok
+test geometry::moment_map::tests::dimension_mismatch_is_rejected ... ok
+test geometry::moment_map::tests::invert_singular_matrix_returns_none ... ok
+test geometry::moment_map::tests::lie_derivative_is_nonzero_at_asymmetric_h ... ok
+test geometry::memory::tests::explain_path_has_n_steps_plus_one_points ... ok
+test geometry::memory::tests::semantic_gist_returns_morse_complex_for_non_trivial_bundle ... ok
+test geometry::memory::tests::semantic_gist_returns_none_for_too_small_bundle ... ok
+test geometry::hadamard::tests::rejects_spherical_synthetic_bundle ... ok
+test geometry::moment_map::tests::rotation_is_b_symplectic_for_canonical_form ... ok
+test geometry::generative_flow::tests::full_gaussian_recovers_anisotropic_correlated ... ok
+test geometry::moment_map::tests::lie_derivative_is_zero_at_invariant_h ... ok
+test geometry::moment_map::tests::moment_value_rotation_gives_angular_momentum ... ok
+test geometry::moment_map::tests::non_b_symplectic_generator_is_rejected ... ok
+test geometry::predictive_coding::tests::confidence_normalized_is_in_zero_one ... ok
+test geometry::predictive_coding::tests::confidence_peaks_at_data_center ... ok
+test geometry::predictive_coding::tests::confidence_with_empty_samples_or_zero_bandwidth_returns_zero ... ok
+test geometry::predictive_coding::tests::confidence_decays_monotonically_with_distance ... ok
+test geometry::predictive_coding::tests::predict_natural_equals_euclidean_for_isotropic ... ok
+test geometry::predictive_coding::tests::predict_one_step_isotropic_closed_form ... ok
+test geometry::generative_flow::tests::full_gaussian_with_identity_precision_matches_isotropic ... ok
+test geometry::moment_map::tests::asymmetric_hamiltonian_breaks_conservation ... ok
+test geometry::predictive_coding::tests::predict_one_step_iterated_converges_to_map ... ok
+test geometry::predictive_coding::tests::inpaint_rejects_out_of_range_locked_index ... ok
+test geometry::quantum_cohomology::tests::cp1_capacity_matches_test_9_theta_function_basis ... ok
+test geometry::quantum_cohomology::tests::cp2_associator_zero_on_27_triples ... ok
+test geometry::generative_flow::tests::full_gaussian_recovers_off_diagonal_correlation ... ok
+test geometry::predictive_coding::tests::inpaint_no_locked_indices_is_plain_sample ... ok
+test geometry::quantum_cohomology::tests::cpn_capacity_uses_binomial ... ok
+test geometry::quantum_cohomology::tests::cpn_q_truncation_drops_high_q_terms ... ok
+test geometry::quantum_cohomology::tests::h_cubed_equals_q_on_cp2 ... ok
+test geometry::quantum_cohomology::tests::hilbert_polynomial_cp1 ... ok
+test geometry::quantum_cohomology::tests::hilbert_polynomial_cp2 ... ok
+test geometry::quantum_cohomology::tests::torus_wedge_self_is_zero ... ok
+test geometry::quantum_cohomology::tests::nontoy_refuses_capacity_and_hilbert ... ok
+test geometry::quantum_cohomology::tests::unknown_manifold_returns_unimplemented ... ok
+test geometry::quantum_cohomology::tests::sphere2_h_squared_equals_q ... ok
+test geometry::quantum_cohomology::tests::torus_wedge_is_anticommutative ... ok
+test geometry::sample_transport::tests::extract_fiber_missing_field_defaults_to_zero_scalar ... ok
+test geometry::sample_transport::tests::extract_fiber_concatenates_scalar_and_vector_fields ... ok
+test geometry::sample_transport::tests::extract_fiber_unpacks_vector_components ... ok
+test geometry::sample_transport::tests::sample_transport_budget_monotonic ... ok
+test geometry::sample_transport::tests::sample_transport_d_sq_bounded ... ok
+test geometry::sample_transport::tests::sample_transport_empty_budget ... ok
+test geometry::sample_transport::tests::sample_transport_error_degenerate_src ... ok
+test geometry::sample_transport::tests::sample_transport_error_budget_out_of_range ... ok
+test geometry::sample_transport::tests::sample_transport_error_empty_fiber ... ok
+test geometry::sample_transport::tests::sample_transport_full_budget ... ok
+test geometry::sample_transport::tests::sample_transport_kappa_passthrough ... ok
+test geometry::sample_transport::tests::sample_transport_n_admissible_vs_returned ... ok
+test geometry::sample_transport::tests::sample_transport_sameness_and_curvature_k_invariants ... ok
+test geometry::sample_transport::tests::sample_transport_weight_custom_beta ... ok
+test geometry::sample_transport::tests::sample_transport_seed_reproducibility ... ok
+test geometry::sample_transport::tests::sample_transport_weight_default ... ok
+test geometry::sudoku::tests::empty_bundle_returns_unknown_not_unsat ... ok
+test geometry::sudoku::tests::between_filter_inclusive ... ok
+test geometry::sudoku::tests::eq_constraint_filters_correctly ... ok
+test geometry::sudoku::tests::expansion_absent_by_default ... ok
+test geometry::sudoku::tests::expansion_advisory_set_when_relaxation_also_fails ... ok
+test geometry::sudoku::tests::expansion_type_is_constraint_relaxation_in_v1 ... ok
+test geometry::sudoku::tests::expansion_solutions_are_distinct_from_original_solutions ... ok
+test geometry::sudoku::tests::expansion_not_triggered_when_not_allowed ... ok
+test geometry::sudoku::tests::expansion_not_triggered_when_original_is_sat ... ok
+test geometry::sudoku::tests::expansion_runs_after_preflight_unsat ... ok
+test geometry::predictive_coding::tests::inpaint_isotropic_gaussian_recovers_marginal ... ok
+test geometry::sudoku::tests::expansion_relaxes_cheapest_constraint_on_unsat ... ok
+test geometry::sudoku::tests::identical_records_collapse_to_single_solution_with_full_mass ... ok
+test geometry::sudoku::tests::full_coverage_no_solutions_returns_unsat ... ok
+test geometry::sudoku::tests::is_in_categorical_membership ... ok
+test geometry::sudoku::tests::manifold_constraint_errors_with_s4_note ... ok
+test geometry::sudoku::tests::near_miss_enumeration_single_constraint_violation ... ok
+test geometry::sudoku::tests::no_constraints_returns_all_records ... ok
+test geometry::sudoku::tests::w3_relaxation_cost_categorical_is_unit ... ok
+test geometry::sudoku::tests::w3_pareto_frontier_filters_dominated_correctly ... ok
+test geometry::sudoku::tests::w4_quality_score_breaks_mass_ties_with_best_first ... ok
+test geometry::sudoku::tests::w3_relaxation_menu_uses_data_driven_thresholds ... ok
+test geometry::moment_map::tests::symmetric_hamiltonian_conserves_moment ... ok
+test geometry::sudoku::tests::w3_domain_swap_proof_no_hacks ... ok
+test geometry::sudoku::tests::w3_relaxation_cost_numeric_is_z_score_normalized ... ok
+test geometry::sudoku::tests::w4_vector_degenerate_bundle_returns_finite_cost ... ok
+test geometry::sudoku::tests::w4_quality_score_ranks_deeper_solutions_higher ... ok
+test geometry::sudoku::tests::w4_quality_score_is_domain_agnostic ... ok
+test geometry::sudoku::tests::w3_selectivity_identifies_binding_constraint ... ok
+test geometry::sudoku::tests::w4_vector_eq_returns_geometric_distance_not_unit ... ok
+test geometry::sudoku::tests::w6_3_gamma_none_when_zero_records ... ok
+test geometry::sudoku::tests::w6_3_gamma_none_when_no_constraints ... ok
+test geometry::sudoku::tests::w5_pareto_frontier_scales_with_constraint_count ... ok
+test geometry::sudoku::tests::w6_3_gamma_geometric_regime_many_loose_constraints ... ok
+test geometry::sudoku::tests::w6_3_regime_thresholds ... ok
+test geometry::sudoku::tests::w6_4_energy_descent_matches_closed_form ... ok
+test geometry::sudoku::tests::w6_3_gamma_structural_regime_moderate_constraints ... ok
+test geometry::sudoku::tests::w6_4_energy_descent_vs_raw_gain_per_cost ... ok
+test geometry::sudoku::tests::w6_preflight_le_ge_contradiction ... ok
+test geometry::sudoku::tests::w6_preflight_no_false_positives_on_compatible_constraints ... ok
+test geometry::sudoku::tests::w6_preflight_is_in_eq_contradiction ... ok
+test geometry::toeplitz::tests::hbar_below_safe_bound_refuses_without_opt_in ... ok
+test geometry::toeplitz::tests::non_positive_hbar_rejected ... ok
+test geometry::toeplitz::tests::toeplitz_on_general_manifold_returns_unimplemented ... ok
+test geometry::transport::tests::bias_dim_mismatch_errors_cleanly ... ok
+test geometry::sudoku::tests::w6_preflight_between_between_contradiction ... ok
+test geometry::sudoku::tests::w6_4_relaxation_menu_sorted_by_energy_descent ... ok
+test geometry::sudoku::tests::w6_raw_curvature_exposes_redundant_constraint ... ok
+test geometry::sudoku::tests::w6_raw_curvature_distinguishes_tight_from_loose ... ok
+test geometry::toeplitz::tests::hbar_below_safe_bound_with_opt_in_flags_truncation ... ok
+test geometry::transport::tests::classical_transport_returns_identity_rotation ... ok
+test geometry::transport::tests::empty_dimension_segment_rejected ... ok
+test geometry::transport::tests::flat_classical_transport_is_straight_line ... ok
+test geometry::sudoku::tests::w6_preflight_eq_eq_contradiction ... ok
+test geometry::transport::tests::segment_dim_disagreement_rejected ... ok
+test geometry::wasserstein::tests::empty_and_nan_rejected ... ok
+test geometry::sudoku::tests::w6_3_gamma_numeric_regime_one_tight_constraint ... ok
+test geometry::wasserstein::tests::equal_length_shift_is_exact ... ok
+test geometry::wasserstein::tests::identical_distributions_zero ... ok
+test geometry::wasserstein::tests::unequal_length_quantile_integral_partitions_unit ... ok
+test bundle::tests::ad_5_3_limit_respected ... ok
+test graph::adjacency::tests::dense_is_symmetric_and_zero_one ... ok
+test graph::adjacency::tests::empty_adjacency_densifies_cleanly ... ok
+test graph::adjacency::tests::from_pairs_symmetric_and_deduped ... ok
+test graph::adjacency::tests::principal_and_auxiliary_preserve_adjacency ... ok
+test graph::commutativity::tests::empty_adjacencies_commute_vacuously ... ok
+test graph::commutativity::tests::identical_adjacencies_commute_trivially ... ok
+test graph::commutativity::tests::s3_full_3cycle_class_commutes_via_centrality_trap ... ok
+test engine::tests::mmap_point_query_10k_arithmetic ... ok
+test graph::commutativity::tests::z4_x_z4_axial_adjacencies_commute ... ok
+test graph::commutativity::tests::s3_single_transpositions_do_not_commute ... ok
+test geometry::wasserstein::tests::gaussian_closed_form_and_hoeffding ... ok
+test hash::tests::hash_value_matches_encode_value_oracle ... ok
+test geometry::transport::tests::rotation_maps_initial_velocity_to_final_velocity ... ok
+test hash::tests::tdd_1_6_composite_key ... ok
+test helicity::tests::ut_chirality_sign_exact_mirror ... ok
+test hash::tests::tdd_1_7_determinism ... ok
+test hash::tests::tdd_1_5_uniformity ... ok
+test hash::tests::tdd_1_4_collision_freedom ... ok
+test holonomy_cycle::tests::edges_form_rejects_out_of_range_and_empty ... ok
+test helicity::tests::ut_non_cubic_errors ... ok
+test helicity::tests::ut_abc_l8_closed_form ... ok
+test helicity::tests::ut_density_sums_to_scalar ... ok
+test helicity::tests::ut_zero_field ... ok
+test holonomy_cycle::tests::order_estimate_identity_is_one ... ok
+test holonomy_cycle::tests::order_estimate_nails_lens_fixtures ... ok
+test holonomy_cycle::tests::order_estimate_u1_rational_vs_continuous ... ok
+test holonomy_cycle::tests::parse_cubic_hint_reads_l_and_d ... ok
+test imagine::coherence::tests::explicit_opt_out_lets_high_curvature_through ... ok
+test imagine::coherence::tests::provenance_string_contains_imagined_marker ... ok
+test imagine::coherence::tests::refused_when_K_exceeds_max_imagined_curvature ... ok
+test imagine::config::tests::audit_threshold_drift_fires_when_raised_above_default ... ok
+test imagine::coherence::tests::empty_trajectory_returns_safe_defaults ... ok
+test imagine::coherence::tests::coherence_point_is_imagined_returns_true ... ok
+test imagine::coherence::tests::trajectory_on_curved_metric_shows_coherence_drop ... ok
+test imagine::coherence::tests::trajectory_on_flat_metric_has_high_coherence ... ok
+test imagine::config::tests::audit_threshold_drift_default_constant_matches_kahler_ceiling ... ok
+test imagine::config::tests::audit_threshold_drift_is_none_at_default ... ok
+test imagine::config::tests::audit_threshold_drift_is_none_when_lowered ... ok
+test imagine::config::tests::curvature_gate_raised_above_default_serde_round_trips ... ok
+test imagine::config::tests::imagine_config_defaults_match_t11_gate ... ok
+test imagine::config::tests::walk_config_default_max_curvature_is_cp1_fs_value ... ok
+test imagine::config::tests::walk_config_defaults_to_safe_values ... ok
+test imagine::config::tests::walk_config_serde_round_trips ... ok
+test imagine::geodesic::tests::all_records_have_geodesic_provenance ... ok
+test imagine::geodesic::tests::t2_geodesic_is_straight_line ... ok
+test imagine::geodesic::tests::three_d_seed_returns_dim_not_supported_in_phase_1 ... ok
+test imagine::geodesic::tests::s2_geodesic_matches_closed_form_at_machine_precision ... ok
+test imagine::halo::tests::halo_respects_max_halo_records_cap ... ok
+test imagine::provenance::tests::bridge_render_carries_provenance_prefix ... ok
+test imagine::geodesic::tests::dim_mismatch_returns_error ... ok
+test imagine::halo::tests::halo_is_empty_when_no_other_records ... ok
+test imagine::halo::tests::halo_records_have_correct_provenance_kind ... ok
+test imagine::provenance::tests::halo_render_carries_provenance_prefix ... ok
+test imagine::provenance::tests::geodesic_render_carries_provenance_prefix ... ok
+test imagine::halo::tests::halo_contains_records_from_other_chart ... ok
+test imagine::provenance::tests::imagined_record_serde_round_trips ... ok
+test imagine::provenance::tests::wished_provenance_kind_distinguishes_granted_from_waypoint ... ok
+test imagine::provenance::tests::is_imagined_returns_true_for_every_provenance_variant ... ok
+test imagine::provenance::tests::provenance_kind_tags_correctly_for_audit_log ... ok
+test imagine::halo::tests::halos_make_synthetic_k_sum_partition_invariant ... ok
+test imagine::provenance::tests::wished_coords_target_renders_with_coord_summary ... ok
+test imagine::provenance::tests::wished_granted_render_carries_wished_prefix ... ok
+test imagine::provenance::tests::wished_waypoint_render_carries_distinct_waypoint_prefix ... ok
+test imagine::provenance::tests::wished_waypoint_renders_for_each_block_reason ... ok
+test imagine::routing::tests::high_density_routes_to_forecast ... ok
+test imagine::routing::tests::low_density_routes_to_imagine ... ok
+test imagine::routing::tests::nan_density_routes_to_imagine ... ok
+test imagine::routing::tests::advisory_for_correct_imagine_invocation_has_no_mismatch ... ok
+test imagine::routing::tests::advisory_for_misrouted_imagine_flags_mismatch ... ok
+test imagine::routing::tests::boundary_at_theta_routes_to_imagine ... ok
+test imagine::routing::tests::routing_advisory_serde_round_trips ... ok
+test imagine::routing::tests::routing_decision_as_str_is_stable ... ok
+test imagine::routing::tests::theta_density_is_anchored_to_gate_j ... ok
+test imagine::walk::tests::safe_path_with_default_config_walks_successfully ... ok
+test imagine::walk::tests::empty_path_returns_empty_path_error ... ok
+test imagine::wish::tests::w1_solver_converges_on_flat_t2 ... ok
+test imagine::walk::tests::holonomy_budget_refused_when_exceeded ... ok
+test imagine::walk::tests::over_curvature_can_be_opted_out_of_explicitly ... ok
+test imagine::walk::tests::over_curvature_refused_at_default_4_0_threshold ... ok
+test imagine::wish::tests::w2_flat_t2_has_no_conjugate_point ... ok
+test imagine::wish::tests::w2_ill_conditioned_relaxation_returns_indeterminate ... ok
+test imagine::wish::tests::w2_jacobi_field_zero_at_pi_on_s2_constant_k ... ok
+test imagine::wish::tests::w1_solver_converges_on_s2_stereographic ... ok
+test imagine::wish::tests::w2_jacobi_field_zero_at_pi_over_two_on_cp1 ... ok
+test imagine::wish::tests::w4_single_chart_composition_is_additive_on_flat_t2 ... ok
+test imagine::wish::tests::w3_capacity_monotone_decreasing_in_crossed_curvature ... ok
+test imagine::wish::tests::w5_iteration_cap_returns_indeterminate_not_partial_grant ... ok
+test imagine::wish::tests::w4_curvature_pinch_returns_unreachable_with_frontier_waypoint ... ok
+test imagine::wish::tests::w5_max_solve_ms_floor_is_enforced ... ok
+test ingest::tests::format_from_name_known_set ... ok
+test ingest::tests::types_compatible_vector_dims_must_match ... ok
+test integrity::tests::derive_with_different_seeds_produces_different_keys ... ok
+test integrity::tests::canonical_bytes_is_52_bytes_with_magic_at_front ... ok
+test integrity::tests::canonical_bytes_normalizes_negative_zero_and_nan ... ok
+test integrity::tests::derive_then_sign_then_verify_roundtrip ... ok
+test invariant::tests::test_project_invariant_capacity_davis_law ... ok
+test invariant::tests::test_project_invariant_capacity_invariant_under_encryption ... ok
+test invariant::tests::test_project_invariant_capacity_parses ... ok
+test integrity::tests::hex_roundtrip ... ok
+test invariant::tests::test_project_invariant_arithmetic_on_invariants ... ok
+test invariant::tests::test_project_invariant_holonomy_avg_invariant ... ok
+test invariant::tests::test_project_invariant_holonomy_avg_parses ... ok
+test invariant::tests::test_project_invariant_parses_full_syntax ... ok
+test invariant::tests::test_project_invariant_rejects_non_invariant_ops ... ok
+test invariant::tests::test_project_invariant_works_on_encrypted_bundle ... ok
+test geometry::transport::tests::magnetic_transport_rotation_matches_matrix_exponential ... ok
+test invariant::tests::test_project_invariant_returns_curvature_value ... ok
+test invariant::tests::test_project_invariant_returns_multiple_invariants ... ok
+test invariant::tests::test_project_invariant_with_where_clause ... ok
+test imagine::wish::tests::w4_barrier_chain_rewish_advances_below_min_progress_threshold ... ok
+test invariant::tests::test_project_invariant_zero_decrypt_calls_in_execution_path ... ok
+test invariant_ring::tests::compute_k_is_positive_for_varying_bundle ... ok
+test invariant_ring::tests::compute_k_is_zero_for_constant_bundle ... ok
+test invariant_ring::tests::mean_fails_harness ... ok
+test invariant_ring::tests::k_passes_harness_under_random_gauges ... ok
+test invariant_ring::tests::compute_tau_returns_record_count ... ok
+test invariant_verify::tests::bundle_mismatch_caught_before_tuple_check ... ok
+test invariant_verify::tests::honest_claim_verifies ... ok
+test invariant_verify::tests::tampered_k_is_rejected ... ok
+test invariant_verify::tests::tampered_record_count_is_rejected ... ok
+test join::tests::tdd_4_3_null_fiber ... ok
+test join::tests::tdd_4_5_no_match_curvature ... ok
+test lattice::dec::codifferential::tests::delta_1_length_mismatch ... ok
+test join::tests::tdd_4_2_cardinality ... ok
+test join::tests::tdd_4_1_correctness ... ok
+test join::tests::tdd_4_6_report_consistency ... ok
+test lattice::dec::codifferential::tests::delta_1_missing_dual ... ok
+test join::tests::tdd_4_4_faithful_join_curvature ... ok
+test lattice::dec::codifferential::tests::delta_1_missing_edge_lengths ... ok
+test lattice::dec::d::tests::d_0_length_mismatch_carries_surface_label ... ok
+test lattice::dec::d::tests::d_0_sign_is_head_minus_tail ... ok
+test lattice::dec::d::tests::d_0_zero_input_yields_zero_output ... ok
+test lattice::dec::hodge::tests::star_0_length_mismatch ... ok
+test lattice::dec::hodge::tests::star_1_length_mismatch ... ok
+test lattice::dec::hodge::tests::star_2_happy_path_divides_by_area ... ok
+test lattice::registry::tests::cc2_cubed_sphere_rejects_out_of_range_panel_size ... ok
+test lattice::dec::hodge::tests::star_2_length_mismatch ... ok
+test lattice::metric::tests::wrapper_round_trip_accessors ... ok
+test lattice::metric::tests::zero_metric_placeholder_is_expressible ... ok
+test lattice::metric::tests::phase1_surface_documented ... ok
+test imagine::wish::tests::w1_oh_squared_discretization_decay_on_s2 ... ok
+test lattice::registry::tests::cc2_cubed_sphere_via_registry_panel_size_three ... ok
+test lattice::registry::tests::cc2_get_constructor_is_case_insensitive ... ok
+test lattice::registry::tests::cc2_get_constructor_unknown_returns_none ... ok
+test lattice::registry::tests::cc2_cubed_sphere_via_registry_default_panel_size ... ok
+test lattice::registry::tests::cc2_init_builtin_constructors_lists_phase1_keys ... ok
+test lattice::registry::tests::cc2_truncated_icosahedron_via_registry_matches_direct ... ok
+test discrete::hodge_laplacian::tests::cross_check_t2_grid_8x8 ... ok
+test lattice::registry::tests::tdd_hal_i_8_explicit_form_round_trip ... ok
+test lattice::registry::tests::tdd_hal_i_8_lattice_register_and_show ... ok
+test lattice::topology::cubed_sphere::tests::combinatorics_c3 ... ok
+test lattice::tests::tdd_hal_i_1_lattice_round_trip ... ok
+test lattice::tests::tdd_hal_i_7_lattice_parse ... ok
+test lattice::registry::tests::register_and_get_round_trip ... ok
+test lattice::topology::cubed_sphere::tests::all_faces_are_quads ... ok
+test lattice::topology::cubed_sphere::tests::combinatorics_c1 ... ok
+test lattice::topology::cubed_sphere::tests::combinatorics_c2 ... ok
+test lattice::tests::euler_chi_on_tetrahedron_face_count_check ... ok
+test lattice::topology::cubed_sphere::tests::metric_present_and_sized ... ok
+test lattice::topology::cubed_sphere::tests::signed_face_orientations_consume_clean ... ok
+test lattice::topology::cubed_sphere::tests::first_eight_vertices_are_cube_corners_in_frozen_order ... ok
+test lattice::topology::cubed_sphere::tests::topology_hint_is_s2 ... ok
+test lattice::topology::cubed_sphere::tests::total_cell_area_equals_four_pi ... ok
+test lattice::topology::cubic::tests::test_d2_l4_matches_flat_torus_combinatorics ... ok
+test lattice::topology::cubic::tests::test_d3_l4_combinatorics ... ok
+test dhoom::tests::issue_104_detect_interned_no_quadratic_blowup_on_high_cardinality ... ok
+test engine::tests::streaming_wal_replay_correct_count ... ok
+test geometry::transport::tests::magnetic_holonomy_small_after_full_period ... ok
+test geometry::transport::tests::flat_magnetic_transport_cyclotron_radius_and_energy ... ok
+test lattice::topology::cubic::tests::test_d4_l12_combinatorics ... ok
+test lattice::topology::cubic::tests::test_open_boundary_not_yet_supported - should panic ... ok
+test lattice::topology::cubic::tests::test_vertex_degree_uniform_for_periodic ... ok
+test lattice::topology::hints::tests::lookup_is_case_insensitive ... ok
+test lattice::topology::hints::tests::topology_hint_for_alias_matches_lookup ... ok
+test lattice::topology::hints::tests::truncated_icosahedron_resolves_to_s2 ... ok
+test lattice::topology::hints::tests::cubed_sphere_resolves_to_s2 ... ok
+test lattice::topology::hints::tests::unknown_returns_none ... ok
+test lattice::topology::truncated_icosahedron::tests::signed_face_table_consistency ... ok
+test lattice::topology::truncated_icosahedron::tests::tdd_hal_i_2_buckyball_topology ... ok
+test ledger::tests::canonical_bytes_is_57_bytes_with_op_kind_last ... ok
+test ledger::tests::empty_ledger_has_no_root ... ok
+test ledger::tests::inclusion_proof_rejects_tampered_leaf ... ok
+test ledger::tests::inclusion_proof_verifies_for_each_leaf ... ok
+test ledger::tests::leaf_hash_is_sha256_with_leaf_prefix ... ok
+test lattice_delegation::tests::holder_count_mismatch_at_delegate_time ... ok
+test ledger::tests::root_changes_on_appended_leaf ... ok
+test ledger::tests::root_is_deterministic_across_runs ... ok
+test membership_index::tests::chi2_quantile_matches_table_within_3_percent ... ok
+test membership_index::tests::chi2_quantile_table_exact_for_common_cases ... ok
+test membership_index::tests::geodesic_ball_uses_exact_threshold_for_alpha_0_05 ... ok
+test metric::tests::gap_a2_symmetry ... ok
+test metric::tests::gap_a4_ordered_cat ... ok
+test metric::tests::gap_a5_timestamp ... ok
+test metric::tests::gap_a6_weighted ... ok
+test metric::tests::tdd_1_12_numeric_metric ... ok
+test metric::tests::tdd_1_13_categorical_metric ... ok
+test lattice_delegation::tests::delegation_roundtrip_3_of_5 ... ok
+test ledger::tests::telescope_sum_matches_for_unchanged_bundle ... ok
+test membership_index::tests::chi2_quantile_falls_back_to_wilson_hilferty_for_uncommon_inputs ... ok
+test membership_index::tests::index_construction_smoke ... ok
+test membership_index::tests::normal_quantile_known_values ... ok
+test metric::tests::gap_a1_identity ... ok
+test lattice_delegation::tests::wrong_recipient_key_fails_envelope_decap ... ok
+test metric::tests::tdd_b10_diagonal_ones ... ok
+test metric::tests::tdd_b11_matrix_symmetry ... ok
+test metric::tests::tdd_b12_empty_store ... ok
+test lattice_delegation::tests::tampered_envelope_aead_fails_authentication ... ok
+test metric::tests::tdd_b13_eigenvalues_2x2 ... ok
+test metric::tests::tdd_b9_eigenvalues_non_negative ... ok
+test metric::tests::tdd_b6_metric_tensor_shape ... ok
+test metric::tests::tdd_b7_condition_number_bound ... ok
+test metric::tests::tdd_b8_effective_dimension_bounds ... ok
+test lattice_delegation::tests::insufficient_envelopes_below_threshold_rejected ... ok
+test ml::cadence::tests::cad_13_refuses_thin_data ... ok
+test lattice_delegation::tests::delegation_roundtrip_from_arbitrary_k_subset ... ok
+test ml::cadence::tests::cad_11_12_refusals_name_the_problem ... ok
+test ml::cadence::tests::cad_10_refuses_a_counter_masquerading_as_a_clock ... ok
+test lattice_delegation::tests::k_minus_1_envelopes_information_theoretically_safe ... ok
+test ml::cadence::tests::cad_14_deterministic ... ok
+test ml::cadence::tests::cad_18_nanosecond_epoch_stamps_survive_the_f64_cast ... ok
+test ml::cadence::tests::cad_2_rate_invariant ... ok
+test ml::cadence::tests::cad_3_affine_invariant ... ok
+test ml::cadence::tests::cad_1_null_is_calibrated ... ok
+test ml::cadence::tests::cad_19_gql_surface_matches_rest ... ok
+test ml::changepoints::tests::changepoints_guards_are_actionable ... ok
+test ml::cadence::tests::cad_7_detects_a_metered_stream ... ok
+test ml::circulation::tests::circulation_detects_directed_cycle ... ok
+test ml::changepoints::tests::changepoints_recover_regime_shifts ... ok
+test ml::circulation::tests::circulation_localizes_fraud_ring ... ok
+test ml::circulation::tests::circulation_guards_are_actionable ... ok
+test ml::circulation::tests::circulation_pure_gradient_is_rankable ... ok
+test ml::cluster::tests::cluster_dbscan_finds_noise ... ok
+test ml::cadence::tests::cad_9_refuses_a_coarse_clock ... ok
+test ml::cadence::tests::cad_reads_are_populated_and_explain_orthogonality ... ok
+test ml::cadence::tests::cad_15_blocking_attenuates_long_structure ... ok
+test ml::cluster::tests::cluster_guards_are_actionable ... ok
+test ml::cluster::tests::cluster_gmm_recovers_and_normalizes ... ok
+test ml::cluster::tests::cluster_spectral_recovers_blobs ... ok
+test ml::factorize::tests::factorize_guards_are_actionable ... ok
+test geometry::toeplitz::tests::toeplitz_bohr_correspondence_holds_at_small_hbar ... ok
+test ml::cadence::tests::cad_4_detects_burstiness ... ok
+test ml::infer::tests::predict_guards_are_actionable ... ok
+test ml::cadence::tests::cad_17_a_metered_stream_on_a_fine_clock_reads_throttled ... ok
+test ml::infer::tests::predict_knn_classifies_and_fills ... ok
+test ml::precedence::tests::txp_11_12_thin_and_static_refuse ... ok
+test ml::cadence::tests::cad_6_index_is_blind_to_order_memory_is_not ... ok
+test ml::cadence::tests::cad_8_coalesces_duplicate_stamps ... ok
+test ml::precedence::tests::txp_13_skips_and_discloses ... ok
+test ml::infer::tests::predict_gp_intervals_are_calibrated ... ok
+test ml::precedence::tests::txp_18_null_tracks_roughness_not_a_constant ... ok
+test ml::precedence::tests::txp_3_identical_series_give_zero_area ... ok
+test ml::precedence::tests::txp_14_deterministic ... ok
+test ml::precedence::tests::txp_8_9_refusals_name_the_problem ... ok
+test ml::factorize::tests::factorize_beats_mean_baseline ... ok
+test ml::cadence::tests::cad_16_one_fine_record_cannot_open_a_coarse_feed ... ok
+test ml::cadence::tests::cad_5_memory_separates_what_index_cannot ... ok
+test ml::precedence::tests::txp_reads_are_populated ... ok
+test ml::infer::tests::predict_svm_is_deterministic_across_calls_and_stores ... ok
+test ml::prescribe::tests::prescribe_guards_are_actionable ... ok
+test ml::reduce::tests::reduce_guards_are_actionable ... ok
+test ml::precedence::tests::txp_4_sign_correct_and_antisymmetric ... ok
+test ml::scan::tests::scan_all_numeric_only_global ... ok
+test ml::reduce::tests::reduce_pca_recovers_low_rank ... ok
+test ml::infer::tests::predict_diffusion_beats_flat_on_manifold ... ok
+test ml::scan::tests::scan_completion_catches_off_manifold ... ok
+test ml::scan::tests::scan_empty_bundle_ok_zero ... ok
+test ml::scan::tests::scan_exclude_keeps_field_out_of_geometry ... ok
+test ml::scan::tests::scan_density_catches_sparse_pocket ... ok
+test ml::scan::tests::scan_degenerate_inputs_no_panic ... ok
+test ml::cluster::tests::cluster_reproducible_across_store_orders ... ok
+test ml::precedence::tests::txp_6_invariant_to_order_field_spacing ... ok
+test ml::precedence::tests::txp_19_p_value_is_reported_and_deterministic ... ok
+test ml::scan::tests::scan_missing_bundle_not_found ... ok
+test ml::scan::tests::scan_no_usable_fibers_errors ... ok
+test ml::scan::tests::scan_normalize_unit ... ok
+test ml::scan::tests::scan_mixed_bundle_builds_lenses ... ok
+test ml::scan::tests::scan_non_interaction_fixture_pins_global_density ... ok
+test ml::solve::tests::solve_exact_loo_matches_bruteforce ... ok
+test ml::solve::tests::solve_guards_are_actionable ... ok
+test ml::solve::tests::solve_recovers_ols_at_alpha_zero ... ok
+test ml::scan::tests::scan_context_z_preserves_magnitude ... ok
+test ml::precedence::tests::txp_5_invariant_to_rescaling_either_channel ... ok
+test ml::infer::tests::predict_local_linear_beats_baselines ... ok
+test ml::solve::tests::solve_ridge_path_prefers_positive_alpha ... ok
+test ml::texture::tests::txp_13_skips_and_discloses_bad_values ... ok
+test geometry::transport::tests::opposite_signed_B_reverses_curvature_direction ... ok
+test ml::texture::tests::txp_11_12_insufficient_and_flat_refuse ... ok
+test ml::texture::tests::txp_17_refuses_order_less_call_on_unordered_storage ... ok
+test ml::texture::tests::txp_14_deterministic ... ok
+test mlkem_delegation::tests::encap_decap_roundtrip_short_payload ... ok
+test mlkem_delegation::tests::delegation_is_distinct_under_repeated_encapsulation ... ok
+test ml::texture::tests::txp_reads_are_populated ... ok
+test mlkem_delegation::tests::keygen_produces_keypair_with_expected_sizes ... ok
+test mlkem_delegation::tests::encap_decap_roundtrip_long_payload ... ok
+test mlkem_delegation::tests::tampered_aead_ciphertext_fails_authentication ... ok
+test mlkem_delegation::tests::tampered_kem_ciphertext_fails_decapsulation ... ok
+test ml::texture::tests::txp_8_9_10_refusals_name_the_problem ... ok
+test mmap_bundle::tests::issue_107_bundle_ref_polymorphic_mutation_counter ... ok
+test mmap_bundle::tests::issue_106_len_does_not_double_count_overlay_shadowing_base ... ok
+test mlkem_delegation::tests::wrong_recipient_key_fails_decap ... ok
+test mmap_bundle::tests::issue_106_len_matches_records_count_under_arbitrary_ops ... ok
+test mmap_bundle::tests::issue_107_overlay_mutation_counter_bumps_on_insert ... ok
+test mmap_bundle::tests::tdd_11_10_mmap_survives_reopen ... ok
+test mmap_bundle::tests::issue_165_insert_lifts_tombstone_by_pk_not_first_value ... ok
+test mmap_bundle::tests::tdd_11_2_point_query ... ok
+test mmap_bundle::tests::tdd_11_1_mmap_reads_correct_data ... ok
+test mmap_bundle::tests::tdd_11_4_overlay_masks_updates ... ok
+test mmap_bundle::tests::tdd_11_5_tombstones_hide_records ... ok
+test mmap_bundle::tests::tdd_11_3_sequential_scan ... ok
+test monodromy::tests::mg06_matcher_rejects_annulus_and_multiple_matches ... ok
+test monodromy::tests::mg06_table_certifier_rejects_bad_evidence ... ok
+test mmap_bundle::tests::tdd_11_6_scan_base_still_works ... ok
+test mmap_bundle::tests::tdd_11_7_compact_clears_overlay ... ok
+test ml::scan::tests::scan_interaction_lens_guards ... ok
+test morse_cache::tests::capacity_zero_is_clamped_to_one ... ok
+test mmap_bundle::tests::tdd_11_8_default_fields ... ok
+test morse_cache::tests::get_misses_when_counter_advances ... ok
+test morse_cache::tests::clear_drops_all_entries ... ok
+test morse_cache::tests::compute_lock_returns_different_arc_for_different_keys ... ok
+test morse_cache::tests::compute_lock_returns_same_arc_for_same_key ... ok
+test morse_cache::tests::insert_at_capacity_evicts ... ok
+test morse_cache::tests::insert_then_get_hits_when_counter_matches ... ok
+test morse_cache::tests::insert_under_capacity_does_not_evict ... ok
+test morse_cache::tests::insert_with_same_key_overwrites ... ok
+test morse_cache::tests::new_cache_is_empty ... ok
+test morse_cache::tests::lookup_on_unknown_key_returns_none ... ok
+test mmap_bundle::tests::tdd_11_9_concurrent_reads ... ok
+test observability::tests::test_all_log_levels_serialize_uppercase ... ok
+test observability::tests::test_anomaly_sigma_level_2 ... ok
+test observability::tests::test_anomaly_sigma_level_3 ... ok
+test morse_cache::tests::release_compute_lock_removes_entry ... ok
+test observability::tests::test_all_categories_serialize_snake_case ... ok
+test observability::tests::test_base_fields_present ... ok
+test observability::tests::test_bundle_stats_cache_warm_shape ... ok
+test observability::tests::test_connection_category_disabled_by_default ... ok
+test observability::tests::test_disabled_category_silently_dropped ... ok
+test observability::tests::test_duration_us_absent_when_not_set ... ok
+test observability::tests::test_duration_us_present_when_set ... ok
+test observability::tests::test_duration_window_empty ... ok
+test observability::tests::test_audit_always_enabled_even_when_off ... ok
+test observability::tests::test_duration_window_known_distribution ... ok
+test observability::tests::test_audit_bundle_drop_shape ... ok
+test observability::tests::test_duration_window_single ... ok
+test observability::tests::test_duration_window_wraps ... ok
+test observability::tests::test_audit_log_level_change_shape ... ok
+test observability::tests::test_geometric_null_fields_serialize_as_null_not_absent ... ok
+test observability::tests::test_geometric_values_round_trip ... ok
+test observability::tests::test_get_config_returns_defaults ... ok
+test observability::tests::test_log_config_defaults ... ok
+test observability::tests::test_logger_emit_does_not_panic ... ok
+test observability::tests::test_metrics_anomaly ... ok
+test observability::tests::test_metrics_by_type ... ok
+test observability::tests::test_metrics_counters_start_at_zero ... ok
+test observability::tests::test_metrics_percentiles_from_queries ... ok
+test observability::tests::test_metrics_record_ingest ... ok
+test observability::tests::test_ingest_k_delta_null_when_no_k ... ok
+test observability::tests::test_ingest_k_delta_computed ... ok
+test observability::tests::test_is_leap_year ... ok
+test observability::tests::test_metrics_record_query ... ok
+test observability::tests::test_now_iso8601_format ... ok
+test observability::tests::test_now_iso8601_monotonic ... ok
+test observability::tests::test_payload_fields_flatten_no_nesting ... ok
+test observability::tests::test_query_error_shape ... ok
+test observability::tests::test_query_slow_shape ... ok
+test observability::tests::test_query_start_different_request_ids ... ok
+test observability::tests::test_query_complete_no_geo_has_null_geometric_block ... ok
+test observability::tests::test_query_complete_shape ... ok
+test observability::tests::test_query_start_shape ... ok
+test observability::tests::test_request_id_absent_when_not_set ... ok
+test observability::tests::test_request_id_hex_only ... ok
+test observability::tests::test_request_id_length ... ok
+test observability::tests::test_request_id_present_when_set ... ok
+test observability::tests::test_request_id_unique ... ok
+test observability::tests::test_retention_custom_override ... ok
+test observability::tests::test_slow_flag_below_threshold ... ok
+test observability::tests::test_slow_threshold_us_reflects_update ... ok
+test observability::tests::test_stream_anomaly_push_shape ... ok
+test observability::tests::test_retention_defaults ... ok
+test observability::tests::test_slow_flag_above_threshold ... ok
+test observability::tests::test_slow_flag_at_exact_threshold ... ok
+test observability::tests::test_system_startup_shape ... ok
+test observability::tests::test_update_config_applies_new_values ... ok
+test observability::tests::test_update_config_cannot_disable_audit ... ok
+test obstruction::unit_tests::infer_base_dim_buckyball_prefix ... ok
+test observability::tests::test_wal_checkpoint_shape ... ok
+test obstruction::unit_tests::infer_base_dim_cubic_prefix ... ok
+test obstruction::unit_tests::infer_base_dim_default_is_4d ... ok
+test observability::tests::test_stream_disconnect_shape ... ok
+test observability::tests::test_stream_push_shape ... ok
+test observability::tests::test_stream_subscribe_shape ... ok
+test obstruction::unit_tests::round_with_tolerance_basic ... ok
+test obstruction::unit_tests::infer_base_dim_torus_prefix ... ok
+test pairing_delegation::tests::capability_alone_does_not_yield_alice_sk ... ok
+test parser::tests::edit_distance_basics ... ok
+test parser::tests::execute_cognitive_geometry_verbs ... ok
+test pairing_delegation::tests::collusion_attack_yields_group_element_not_scalar ... ok
+test parser::tests::execute_full_workflow ... ok
+test parser::tests::filter_condition_field_name_accessor ... ok
+test parser::tests::gql_analyze ... ok
+test parser::tests::gql_analyze_field ... ok
+test parser::tests::gql_atlas_begin_commit ... ok
+test parser::tests::gql_audit_off ... ok
+test pairing_delegation::tests::keygen_produces_distinct_keypairs ... ok
+test pairing_delegation::tests::alice_decap_matches_self_encap ... ok
+test pairing_delegation::tests::delegation_alice_to_bob_shares_same_session_key ... ok
+test ml::texture::tests::txp_7_invariant_to_affine_rescale ... ok
+test parser::tests::gql_audit_on ... ok
+test parser::tests::gql_audit_show ... ok
+test parser::tests::gql_backup ... ok
+test parser::tests::gql_backup_incremental ... ok
+test parser::tests::gql_backup_all ... ok
+test parser::tests::gql_bare_transaction_verbs ... ok
+test parser::tests::gql_bundle_keyword_style ... ok
+test parser::tests::gql_check_integrity ... ok
+test parser::tests::gql_collapse ... ok
+test parser::tests::gql_comment_on_bundle ... ok
+test parser::tests::gql_comment_on_field ... ok
+test parser::tests::gql_compact ... ok
+test parser::tests::gql_cover_all ... ok
+test parser::tests::gql_cover_between ... ok
+test parser::tests::gql_cover_distinct ... ok
+test parser::tests::gql_consistency_repair ... ok
+test parser::tests::gql_cover_in ... ok
+test parser::tests::gql_cover_matches ... ok
+test parser::tests::gql_cover_on ... ok
+test parser::tests::gql_cover_on_where_combined ... ok
+test parser::tests::gql_cover_project ... ok
+test pairing_delegation::tests::encapsulate_then_decapsulate_roundtrip ... ok
+test parser::tests::gql_cover_not_in ... ok
+test parser::tests::gql_cover_rank_first_skip ... ok
+test parser::tests::gql_cover_void_defined ... ok
+test parser::tests::gql_cover_where_lt ... ok
+test parser::tests::gql_curvature_fields_by ... ok
+test parser::tests::gql_deallocate ... ok
+test parser::tests::gql_describe ... ok
+test parser::tests::gql_drop_policy ... ok
+test parser::tests::gql_drop_trigger ... ok
+test parser::tests::gql_execute_params ... ok
+test parser::tests::gql_exists_section ... ok
+test parser::tests::gql_explain ... ok
+test parser::tests::gql_explain_section_vector_clause ... ok
+test parser::tests::gql_explain_section_batch_in_list ... ok
+test parser::tests::gql_explain_vector_range_rejects_mismatched_prefixes ... ok
+test parser::tests::gql_fill ... ok
+test parser::tests::gql_health ... ok
+test parser::tests::gql_grant ... ok
+test parser::tests::gql_ingest ... ok
+test parser::tests::gql_ingest_stdin ... ok
+test parser::tests::gql_integrate_global ... ok
+test parser::tests::gql_execute_full_workflow ... ok
+test parser::tests::gql_gauge_constrain ... ok
+test parser::tests::gql_generate_base ... ok
+test parser::tests::gql_integrate_over_measure ... ok
+test parser::tests::gql_gauge_unconstrain ... ok
+test parser::tests::gql_integrate_stddev_variance_parse ... ok
+test parser::tests::gql_integrate_with_jackknife ... ok
+test parser::tests::gql_iterate ... ok
+test parser::tests::gql_iterate_depth_only ... ok
+test parser::tests::gql_integrate_over_count_star_returns_records_per_group ... ok
+test parser::tests::gql_iterate_no_depth ... ok
+test parser::tests::gql_integrate_count_star_returns_record_count ... ok
+test parser::tests::gql_perceive_missing_rotation_is_an_error ... ok
+test parser::tests::gql_line_comment_ignored ... ok
+test parser::tests::gql_on_trigger ... ok
+test parser::tests::gql_on_trigger_with_condition ... ok
+test parser::tests::gql_perceive_clause_order_flexible ... ok
+test parser::tests::gql_perceive_identity_2d ... ok
+test parser::tests::gql_perceive_missing_vector_is_an_error ... ok
+test parser::tests::gql_integrate_stddev_ground_truth ... ok
+test parser::tests::gql_perceive_with_explicit_dim ... ok
+test parser::tests::gql_perceive_non_integer_dim_rejected ... ok
+test parser::tests::gql_rebuild_index ... ok
+test parser::tests::gql_prepare ... ok
+test parser::tests::gql_pullback ... ok
+test parser::tests::gql_pullback_preserve_left ... ok
+test parser::tests::gql_redefine_point ... ok
+test parser::tests::gql_retract ... ok
+test parser::tests::gql_revoke ... ok
+test parser::tests::gql_repair ... ok
+test parser::tests::gql_reset ... ok
+test parser::tests::gql_restore ... ok
+test parser::tests::gql_restore_snapshot ... ok
+test parser::tests::gql_section_insert ... ok
+test ml::texture::tests::txp_16_numeric_text_order_sorts_numerically_and_text_is_disclosed ... ok
+test parser::tests::gql_section_point_query ... ok
+test parser::tests::gql_show_bundles ... ok
+test parser::tests::gql_section_projected ... ok
+test parser::tests::gql_section_upsert ... ok
+test parser::tests::gql_sections_column_list_single_tuple ... ok
+test parser::tests::gql_show_comments ... ok
+test parser::tests::gql_show_constraints ... ok
+test parser::tests::gql_set ... ok
+test parser::tests::gql_sections_column_list_tuples ... ok
+test parser::tests::gql_show_backups ... ok
+test parser::tests::gql_show_current_role ... ok
+test parser::tests::gql_show_indexes ... ok
+test parser::tests::gql_show_fields ... ok
+test parser::tests::gql_show_morphisms ... ok
+test parser::tests::gql_show_policies ... ok
+test parser::tests::gql_show_prepared ... ok
+test parser::tests::gql_show_roles ... ok
+test parser::tests::gql_show_settings ... ok
+test parser::tests::gql_show_session ... ok
+test parser::tests::gql_spectral_full_limit ... ok
+test parser::tests::gql_storage ... ok
+test parser::tests::gql_suggest_adjacency_basic ... ok
+test parser::tests::gql_unweave_role ... ok
+test parser::tests::gql_show_geometry ... ok
+test parser::tests::gql_show_triggers ... ok
+test parser::tests::gql_show_statistics ... ok
+test parser::tests::gql_spectral_full ... ok
+test parser::tests::gql_suggest_adjacency_full ... ok
+test parser::tests::gql_trailing_tokens_rejected ... ok
+test parser::tests::gql_transplant ... ok
+test parser::tests::gql_vacuum ... ok
+test parser::tests::gql_weave_role_superweave ... ok
+test parser::tests::gql_verify_backup ... ok
+test parser::tests::gql_weave_role ... ok
+test parser::tests::h2_depth_guard_does_not_break_real_queries ... ok
+test parser::tests::h2_nested_explain_is_refused ... ok
+test parser::tests::hopeless_verb_points_at_reference ... ok
+test parser::tests::h2_nested_invariant_parens_are_refused ... ok
+test parser::tests::h2_nested_weight_parens_are_refused ... ok
+test parser::tests::misspelled_verb_suggests ... ok
+test parser::tests::parse_cognitive_geometry_verbs ... ok
+test parser::tests::parse_create_bundle ... ok
+test parser::tests::parse_curvature_spectral ... ok
+test parser::tests::parse_insert ... ok
+test parser::tests::no_debug_internals_in_parse_errors ... ok
+test parser::tests::parse_errors_carry_near_context ... ok
+test parser::tests::parse_invariant_clause ... ok
+test parser::tests::parse_join ... ok
+test parser::tests::parse_select_group_by ... ok
+test parser::tests::parse_post_kahler_verbs ... ok
+test parser::tests::h2_nested_exists_is_refused_not_overflowed ... ok
+test parser::tests::parse_select_range ... ok
+test parser::tests::parse_select_point_query ... ok
+test parser::tests::suggestable_verbs_all_dispatch ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_parse_from_field ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_parse_haar_with_seed ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_executor_lattice_not_declared ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_parse_identity ... ok
+test parser::tests::tdd_hal_iii_6_parse_gibbs_sample_full_form ... ok
+test parser::tests::tdd_hal_iii_6_parse_gibbs_sample_minimal ... ok
+test parser::tests::tdd_hal_iii_6_parse_plaquette_reductions ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_executor_registers ... ok
+test parser::tests::tdd_hal_iv_7_parse_e_field_from ... ok
+test parser::tests::tdd_hal_iv_7_parse_e_field_mb_seed ... ok
+test parser::tests::tdd_hal_iv_7_parse_e_field_zero ... ok
+test parser::tests::tdd_hal_iv_7_parse_sympflow_full ... ok
+test parser::tests::tdd_hal_iv_7_parse_sympflow_project_false ... ok
+test parser::tests::tdd_hal_iv_7_parse_sympflow_struct_override ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_executor_unsupported_group ... ok
+test parser::tests::tdd_hal_v_2_executor_snapshot_sha256_deterministic ... ok
+test parser::tests::tdd_hal_ii_5_show_gauge_field ... ok
+test parser::tests::tdd_hal_v_2_parse_snapshot_bare_rejected ... ok
+test parser::tests::tdd_hal_v_2_parse_snapshot_with_persist ... ok
+test parser::tests::test_parse_create_bundle_default_mode_for_numeric_is_affine ... ok
+test parser::tests::test_parse_create_bundle_default_mode_for_text_is_opaque ... ok
+test parser::tests::test_parse_create_bundle_field_level_affine ... ok
+test parser::tests::test_parse_create_bundle_field_level_indexed ... ok
+test parser::tests::tdd_hal_iii_6_execute_gibbs_sample_no_seed_errors ... ok
+test parser::tests::test_parse_create_bundle_field_level_isometric_numeric ... ok
+test parser::tests::test_parse_create_bundle_field_level_opaque ... ok
+test parser::tests::test_parse_create_bundle_v01_compat_no_mode ... ok
+test parser::tests::tdd_hal_iii_6_execute_gibbs_sample_smoke ... ok
+test parser::tests::test_parse_create_bundle_field_level_probabilistic_with_sigma ... ok
+test parser::tests::test_parse_no_seed_clause_defaults_to_random ... ok
+test parser::tests::test_parse_rejects_affine_on_text ... ok
+test parser::tests::test_parse_rejects_indexed_on_numeric ... ok
+test parser::tests::test_parse_seed_clause_with_per_field_modes ... ok
+test parser::tests::test_parse_seed_from_env ... ok
+test parser::tests::test_parse_rejects_probabilistic_on_text ... ok
+test parser::tests::test_parse_seed_hex_must_be_64_chars ... ok
+test parser::tests::test_parse_seed_hex_rejects_non_hex_chars ... ok
+test parser::tests::test_parse_sigma_must_be_positive ... ok
+test parser::tests::test_parse_sigma_value_required_with_probabilistic ... ok
+test parser::tests::test_parse_transport_rotation ... ok
+test parser::tests::test_parse_unencrypted_field_is_none ... ok
+test parser::tests::test_parse_with_encryption_seed_hex ... ok
+test path_compare::math::tests::coarse_sampling_does_not_claim_a_difference_on_the_same_line ... ok
+test path_compare::math::tests::exact_clock_cap_passes_but_rounded_down_gap_at_cap_does_not ... ok
+test path_compare::math::tests::floating_point_near_a_budget_never_guesses ... ok
+test path_compare::math::tests::interior_detour_and_reversal_are_detectable ... ok
+test path_compare::math::tests::time_and_storage_order_are_not_shape ... ok
+test patterns::http::tests::hunt_row_to_json_does_not_inject_score_when_absent ... ok
+test patterns::http::tests::hunt_row_to_json_pins_score_last_when_present ... ok
+test query::tests::tdd_10_1_full_scan_cost ... ok
+test query::tests::tdd_10_2_index_beats_scan ... ok
+test query::tests::tdd_10_3_index_intersection ... ok
+test query::tests::tdd_10_4_scan_when_non_selective ... ok
+test query::tests::tdd_10_5_selectivity_equality ... ok
+test query::tests::tdd_10_6_selectivity_range ... ok
+test query::tests::tdd_10_7_conjunction_selectivity ... ok
+test query::tests::tdd_10_8_explain_output ... ok
+test query::tests::tdd_10_9_planner_determinism ... ok
+test query::tests::tdd_6_1_exact_recall ... ok
+test query::tests::tdd_6_3_double_cover ... ok
+test query::tests::tdd_6_5_deviation_identity ... ok
+test ratchet::tests::advance_changes_key_each_step ... ok
+test ratchet::tests::beyond_retention_horizon_rejected ... ok
+test parser::tests::tdd_hal_iv_7_executor_e_field_then_sympflow ... ok
+test ratchet::tests::checkpoints_persist_at_period_boundary ... ok
+test ratchet::tests::forget_history_drops_checkpoints_explicitly ... ok
+test ratchet::tests::future_index_rejected ... ok
+test parser::tests::tdd_hal_iv_7_executor_select_h_total_now_works ... ok
+test parser::tests::tdd_hal_ii_5_gauge_field_executor_seed_required ... ok
+test ratchet::tests::key_at_index_replays_from_checkpoint ... ok
+test ricci_flow::tests::native_nonfinite_arguments_refuse ... ok
+test ricci_flow::tests::stage_positivity_guard_is_load_bearing ... ok
+test ratchet::tests::retention_horizon_drops_old_checkpoints ... ok
+test path_compare::math::tests::all_small_paths_match_independent_exhaustive_traversals ... ok
+test parser::tests::tdd_hal_v_2_executor_snapshot_succeeds ... ok
+test ratchet::tests::chain_is_deterministic_given_seed_and_records ... ok
+test ricci_wilson::tests::cw00_nonfinite_refuses ... ok
+test parser::tests::tdd_hal_v_2_executor_snapshot_undeclared_field ... ok
+test ricci_wilson::tests::cw02_arbitrary_connection_gradient ... ok
+test ricci_wilson::tests::cw07_residual_cannot_be_invented_zero ... ok
+test parser::tests::test_parse_mixed_modes_in_one_bundle ... ok
+test sharded::atlas::tests::atlas_with_many_transitions_serde_round_trips ... ok
+test sharded::atlas::tests::atlas_with_transitions_serde_round_trips ... ok
+test sharded::atlas::tests::transition_key_is_canonical ... ok
+test sharded::atlas::tests::trivial_atlas_has_one_chart_and_no_transitions ... ok
+test sharded::atlas::tests::trivial_atlas_routes_all_pks_to_chart_zero ... ok
+test sharded::atlas::tests::round_trip_serde ... ok
+test sharded::cross_atlas::tests::_spectral_regime_in_scope ... ok
+test sharded::cross_atlas::tests::add_and_lookup_bridge_works ... ok
+test sharded::cross_atlas::tests::bridge_key_canonical_is_direction_agnostic ... ok
+test sharded::cross_atlas::tests::resolver_handles_bridge_overlap_conflicts ... ok
+test sharded::cross_atlas::tests::resolver_mixed_distribution_intra_and_bridge ... ok
+test sharded::cross_atlas::tests::resolver_balanced_50_50_atlas_distribution ... ok
+test sharded::cross_atlas::tests::missing_bridge_returns_none ... ok
+test sharded::cross_atlas::tests::full_join_serde_round_trips_with_bridges ... ok
+test sharded::cross_atlas::tests::bridge_key_canonical_orders_consistently ... ok
+test sharded::cross_atlas::tests::cocycle_check_fails_when_bridge_delta_exceeds_budget ... ok
+test sharded::cross_atlas::tests::cocycle_check_fails_when_asymmetry_exceeds_budget ... ok
+test sharded::cross_atlas::tests::cocycle_check_passes_when_observed_within_budget ... ok
+test sharded::cross_atlas::tests::resolver_refuses_no_canceling_partner ... ok
+test sharded::cross_atlas_betti::tests::out_of_range_bridge_vertex_atlas_b_returns_error ... ok
+test sharded::cross_atlas_betti::tests::identity_bridge_against_self_yields_original_betti ... ok
+test sharded::cross_atlas_betti::tests::s2_bipyramid_assembly_yields_b_1_0_1 ... ok
+test sharded::cross_atlas_betti::tests::out_of_range_bridge_vertex_returns_error ... ok
+test sharded::cross_atlas_betti::tests::s2_double_triangle_with_single_vertex_bridge ... ok
+test sharded::cross_atlas::tests::resolver_refuses_same_sign_partners ... ok
+test sharded::cross_atlas_betti::tests::empty_atlases_yield_zero_betti ... ok
+test sharded::cross_atlas_betti::tests::s2_double_triangle_without_bridge_disjoint_union ... ok
+test sharded::cross_atlas_betti::tests::two_triangles_sharing_an_edge_form_a_disk ... ok
+test sharded::execution::tests::closed_loop_triangle_in_one_chart_is_identity ... ok
+test sharded::execution::tests::closed_loop_with_cocycle_transitions_is_identity ... ok
+test sharded::execution::tests::closed_loop_with_mobius_reflection_has_det_minus_one ... ok
+test sharded::cross_atlas::tests::resolver_terminates_in_exactly_n_over_2_steps ... ok
+test sharded::execution::tests::closed_loop_three_d_path_refused ... ok
+test sharded::execution::tests::closed_loop_square_across_two_charts_identity_transitions_is_identity ... ok
+test sharded::execution::tests::closed_loop_orientation_preserved_without_mobius ... ok
+test sharded::execution::tests::curvature_at_returns_not_implemented_in_phase_d ... ok
+test sharded::execution::tests::holonomy_recovers_injected_gauge ... ok
+test sharded::execution::tests::holonomy_four_chart_path_is_transition_product ... ok
+test sharded::execution::tests::holonomy_three_d_path_refused ... ok
+test sharded::execution::tests::holonomy_single_chart_straight_path_is_identity ... ok
+test sharded::execution::tests::holonomy_too_short_path_returns_identity ... ok
+test sharded::execution::tests::holonomy_two_chart_path_with_identity_transition_is_identity ... ok
+test sharded::execution::tests::lambda_1_blocks_works_on_expander ... ok
+test sharded::execution::tests::lambda_1_legacy_signature_routes_to_blocks ... ok
+test sharded::execution::tests::shard_betti_disjoint_returns_none_for_tiny_bundle ... ok
+test sharded::execution::tests::shard_betti_disjoint_reports_per_chart_and_sum ... ok
+test sharded::execution::tests::shard_curvature_aggregates_across_charts ... ok
+test sharded::fiedler::tests::extract_coords_returns_none_when_no_numeric ... ok
+test sharded::execution::tests::shard_curvature_on_trivial_atlas_matches_inner_store ... ok
+test sharded::execution::tests::shard_curvature_record_count_invariant_under_n_charts ... ok
+test sharded::fiedler::tests::extract_coords_pulls_numeric_fiber_fields ... ok
+test sharded::execution::tests::mv_betti_disjoint_sum_overcounts_b0_at_four_charts ... ok
+test sharded::fiedler::tests::fiedler_partition_into_one_chart_returns_all_zeros ... ok
+test sharded::fiedler::tests::fiedler_partition_refuses_no_numeric_fiber ... ok
+test sharded::fiedler::tests::fiedler_partition_rejects_non_power_of_two ... ok
+test ml::texture::tests::txp_1_2_orders_known_roughness ... ok
+test sharded::execution::tests::mv_betti_returns_none_for_empty_input ... ok
+test sharded::execution::tests::mv_betti_correction_recovers_truth_at_four_charts ... ok
+test sharded::fiedler::tests::fiedler_partition_rejects_too_few_records ... ok
+test sharded::execution::tests::mv_betti_correction_recovers_truth_at_eight_charts ... ok
+test sharded::fiedler::tests::fiedler_partition_bisects_balanced_at_two_charts ... ok
+test sharded::gates::tests::cocycle_budget_fails_when_observed_over ... ok
+test sharded::gates::tests::transition_key_compiles ... ok
+test sharded::gates::tests::cocycle_budget_passes_when_observed_under ... ok
+test sharded::gates::tests::non_vacuity_fails_when_margin_eaten ... ok
+test sharded::gates::tests::non_vacuity_passes_when_margin_clear ... ok
+test sharded::laplacian::tests::build_bundle_laplacian_refuses_no_numeric_fiber ... ok
+test sharded::laplacian::tests::build_bundle_laplacian_refuses_too_few_records ... ok
+test sharded::laplacian::tests::build_bundle_laplacian_produces_symmetric_psd_matrix ... ok
+test sharded::laplacian::tests::split_blocks_reconstruct_full_matvec ... ok
+test sharded::regime::tests::certified_clustered_allows_naive ... ok
+test sharded::laplacian::tests::two_way_partition_separates_two_clusters ... ok
+test sharded::fiedler::tests::fiedler_partition_into_four_charts_balanced ... ok
+test sharded::fiedler::tests::fiedler_partition_separates_well_separated_clusters ... ok
+test sharded::regime::tests::expander_requires_lanczos ... ok
+test sharded::regime::tests::naturally_cluster_allows_naive ... ok
+test sharded::regime::tests::round_trip_serde ... ok
+test sharded::resolver::tests::same_sign_partner_rejected ... ok
+test sharded::resolver::tests::empty_input_resolves_trivially ... ok
+test sharded::resolver::tests::many_pairs_resolve_in_n_over_2_steps ... ok
+test sharded::resolver::tests::missing_partner_rejected ... ok
+test sharded::sharded_bundle::tests::hash_sharded_insert_routes_to_correct_chart ... ok
+test sharded::sharded_bundle::tests::hash_sharded_mutation_counter_is_max_across_charts ... ok
+test sharded::sharded_bundle::tests::hash_sharded_records_iterator_yields_all ... ok
+test sharded::sharded_bundle::tests::hash_sharded_point_query_finds_records_across_charts ... ok
+test sharded::resolver::tests::single_pair_resolves_in_one_step ... ok
+test sharded::sharded_bundle::tests::atlas_serde_round_trips_for_trivial ... ok
+test sharded::sharded_bundle::tests::hash_sharded_routing_is_deterministic ... ok
+test sharded::sharded_bundle::tests::fiedler_route_pk_for_unknown_pk_returns_none ... ok
+test sharded::sharded_bundle::tests::hash_sharded_serde_round_trips_atlas ... ok
+test sharded::laplacian::tests::shard_lambda_1_from_bundle_works_on_trivial_bundle ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_rejects_non_power_of_two ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_creates_n_charts ... ok
+test sharded::laplacian::tests::shard_lambda_1_from_bundle_end_to_end_on_two_clusters ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_atlas_declares_fiedler_region ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_routes_every_record_back ... ok
+test sharded::sharded_bundle::tests::wrap_trivial_len_and_records ... ok
+test sharded::sharded_bundle::tests::wrap_trivial_point_query_finds_records ... ok
+test sharded::sharded_bundle::tests::wrap_trivial_produces_single_chart_atlas ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_atlas_has_all_pairwise_transitions ... ok
+test sharded::spectral::tests::block_matvec_reconstructs_full_matvec ... ok
+test sharded::sharded_bundle::tests::wrap_trivial_routes_all_pks_to_chart_zero ... ok
+test sharded::laplacian::tests::shard_lambda_1_from_bundle_works_on_fiedler_bundle ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_atlas_serde_round_trips_with_transitions ... ok
+test sharded::spectral::tests::lanczos_recovers_lambda_1_on_cycle_c20 ... ok
+test sheaf::laplacian::tests::sheaf_10_laplacian_diagonal ... ok
+test sheaf::laplacian::tests::sheaf_1_laplacian_symmetric_psd ... ok
+test sheaf::laplacian::tests::sheaf_2_single_completion_path ... ok
+test sharded::sharded_bundle::tests::wrap_hash_sharded_creates_n_charts ... ok
+test sharded::sharded_bundle::tests::wrap_hash_sharded_distributes_records ... ok
+test sharded::spectral::tests::lanczos_recovers_lambda_1_on_expander_k_5_5 ... ok
+test sheaf::laplacian::tests::sheaf_3_weighted_completion ... ok
+test sharded::spectral::tests::lanczos_is_deterministic_for_fixed_seed ... ok
+test sharded::spectral::tests::lanczos_terminates_within_k_max ... ok
+test sharded::sharded_bundle::tests::wrap_fiedler_sharded_separates_clusters_into_distinct_charts ... ok
+test sheaf::laplacian::tests::sheaf_6_disconnected_missing ... ok
+test sheaf::laplacian::tests::sheaf_7_transform_restriction_map ... ok
+test sheaf::laplacian::tests::sheaf_4_confidence_increases_with_neighbors ... ok
+test sheaf::laplacian::tests::sheaf_5_zero_valued_completion ... ok
+test sheaf::laplacian::tests::sheaf_9_multiple_missing ... ok
+test sheaf::laplacian::tests::sheaf_8_coherence_interval ... ok
+test sheaf::tests::complete_fills_null_cells ... ok
+test sheaf::tests::complete_skips_orphan ... ok
+test sheaf::tests::complete_uses_laplacian_method ... ok
+test sheaf::tests::consistency_finds_contradiction ... ok
+test sheaf::tests::consistency_full_no_sampling_summary ... ok
+test sheaf::tests::consistency_sampled_produces_summary ... ok
+test sheaf::tests::federated_complete_provenance_shows_sources ... ok
+test sheaf::tests::confidence_formula_bounds ... ok
+test sheaf::tests::confidence_sheaf_zero_value ... ok
+test sheaf::tests::federated_complete_missing_bundle_returns_empty ... ok
+test sheaf::tests::federated_complete_counts_cross_bundle_neighbors ... ok
+test sheaf::tests::complete_with_constraint_graph ... ok
+test sheaf::tests::federated_complete_no_morphisms_falls_back ... ok
+test sheaf::tests::federated_complete_uses_cross_bundle ... ok
+test sheaf::tests::laplacian_completion_value_matches_schur ... ok
+test sheaf::tests::laplacian_confidence_from_inv_diag ... ok
+test sharded::spectral::tests::lanczos_recovers_lambda_1_on_path_p20 ... ok
+test spectral::budget_partition_tests::delta_indep_partition_sums_to_target ... ok
+test sheaf::tests::propagate_finds_cascade ... ok
+test spectral::budget_partition_tests::r_backend_slack_dominates_e_backend_bound ... ok
+test sheaf::tests::suggest_adjacency_field_filter ... ok
+test sheaf::tests::suggest_adjacency_returns_candidates ... ok
+test spectral::tests::spectral_matrix_raw_nonnumeric_vertex_id_errors ... ok
+test spectral::tests::spectral_matrix_raw_no_double_count ... ok
+test spectral::tests::spectral_matrix_raw_float_typed_vertex_ids ... ok
+test spectral::tests::spectral_matrix_raw_m1_positive_definite ... ok
+test spectral::tests::spectral_matrix_raw_m2_negatives_survive ... ok
+test sheaf::tests::suggest_adjacency_ranks_by_delta ... ok
+test spectral::tests::tdd_3_19_clustered_small_gap ... ok
+test spectral::tests::tdd_3_18_connected_large_gap ... ok
+test spectral::tests::spectral_matrix_raw_typed_errors ... ok
+test spectral::tests::tdd_3_26_betti_disconnected ... ok
+test spectral::tests::tdd_3_20_spectral_capacity_bound ... ok
+test spectral::tests::tdd_3_27_betti_cycle_rank ... ok
+test spectral::tests::tdd_3_25_betti_connected ... ok
+test spectral::tests::tdd_3_23_c_theorem ... ok
+test spectral::tests::tdd_3_30_entropy_uniform_groups ... ok
+test spectral::tests::tdd_3_24_group_by_equals_coarsening ... ok
+test spectral::tests::tdd_3_29_entropy_single_group ... ok
+test spectral::tests::tdd_b1_geodesic_same_point ... ok
+test spectral::tests::tdd_3_31_entropy_non_negative ... ok
+test spectral::tests::tdd_3_22_rg_flow_monotone ... ok
+test spectral::tests::tdd_b3_geodesic_disconnected ... ok
+test spectral::tests::tdd_b2_geodesic_connected_pair ... ok
+test spectral::tests::tdd_b4_geodesic_triangle_inequality ... ok
+test spectral::tests::tdd_3_28_betti_empty ... ok
+test spectral::tests::tdd_b5_geodesic_symmetry ... ok
+test stream_shared::tests::expected_sample_width_counts_vector_components ... ok
+test stream_shared::tests::extract_field_samples_refuses_when_all_records_skipped ... ok
+test stream_shared::tests::extract_field_samples_expands_vector_fibers ... ok
+test threshold::tests::invalid_scheme_rejected ... ok
+test threshold::tests::insufficient_shares_below_threshold_rejected ... ok
+test threshold::tests::cross_bundle_share_rejected ... ok
+test threshold::tests::forged_share_fails_authentication ... ok
+test stream_shared::tests::extract_field_samples_skips_poisoned_record ... ok
+test stream_shared::tests::extract_field_samples_skips_wrong_length_vector ... ok
+test threshold::tests::share_substitution_with_different_pubkey_fails ... ok
+test threshold::tests::modular_inverse_correct_for_known_values ... ok
+test timefmt::tests::known_anchors ... ok
+test timefmt::tests::multibyte_time_parts_are_refused_not_panics ... ok
+test timefmt::tests::refused_forms ... ok
+test topology::tests::betti_t2_4x4_b0_b1_b2 ... ok
+test topology::tests::components_count_buckyball_is_one ... ok
+test topology::tests::betti_buckyball_b0_b1_b2 ... ok
+test threshold::tests::split_then_reconstruct_3_of_5 ... ok
+test timefmt::tests::round_trip ... ok
+test timefmt::tests::accepted_forms ... ok
+test topology::tests::integer_rank_identity_3x3 ... ok
+test topology::tests::integer_rank_simple_2x2 ... ok
+test topology::tests::unsupported_order_error_message ... ok
+test track_mode::math::tests::exact_merge_does_not_assign_a_rank_and_partial_reference_is_refused ... ok
+test track_mode::math::tests::gap_boundary_and_invalid_metrics_refuse_confident_results ... ok
+test track_mode::math::tests::basis_rotation_sign_and_permutation_leave_a_plane_unchanged ... ok
+test track_mode::math::tests::congruence_with_a_dense_metric_preserves_rank_distance_and_physical_normalization ... ok
+test track_mode::math::tests::equally_acceptable_candidates_are_ambiguous_and_score_boundary_is_unresolved ... ok
+test transactions::coherence::tests::tx15_out_of_tx_after_commit_sees_post_state ... ok
+test track_mode::math::tests::principal_sines_match_two_analytic_tilts_including_a_tiny_one ... ok
+test track_mode::math::tests::unchanged_doublet_can_be_overtaken_without_losing_identity ... ok
+test transactions::coherence::tests::tx14_out_of_tx_during_open_tx_sees_pre_state ... ok
+test transactions::coherence::tests::tx16_1_small_change_commits ... ok
+test transactions::coherence::tests::tx16_2_large_change_refused_and_state_unchanged ... ok
+test transactions::coherence::tests::tx17_walker_pinned_pre_sees_pre_only ... ok
+test transactions::coordinator::tests::coordinator_crash_partial_notify_log_replay ... ok
+test transactions::coordinator::tests::n_bundles_atomic_commit ... ok
+test transactions::coordinator::tests::no_vote_aborts_all ... ok
+test threshold::tests::split_then_reconstruct_with_different_share_subsets ... ok
+test track_mode::math::tests::isospectral_but_tilted_planes_are_not_called_the_same ... ok
+test transactions::deadlock::tests::tx12_three_tx_cycle_detected_and_youngest_aborted ... ok
+test transactions::coordinator::tests::coordinator_crash_after_decision_log_replay ... ok
+test transactions::coordinator::tests::coordinator_crash_after_prepare_presumed_abort ... ok
+test ml::prescribe::tests::prescribe_reads_clear_clusters ... ok
+test transactions::coordinator::tests::participant_crash_after_yes_vote ... ok
+test transactions::coherence::tests::tx18_overlay_size_independent_of_committed_bundle_size ... ok
+test transactions::deadlock::tests::tx11_two_tx_deadlock_detected_and_younger_aborted ... ok
+test transactions::deadlock::tests::tx12_disjoint_cycles_both_broken_in_one_pass ... ok
+test transactions::global_log::tests::duplicate_decision_is_refused ... ok
+test transactions::deadlock::tests::tx13_after_holder_commit_waiter_acquires ... ok
+test transactions::deadlock::tests::tx13_linear_wait_no_cycle_no_abort ... ok
+test transactions::global_log::tests::entries_are_append_order ... ok
+test transactions::global_log::tests::missing_tx_returns_none ... ok
+test transactions::global_log::tests::new_log_is_empty ... ok
+test transactions::global_log::tests::global_decision_serde_round_trips ... ok
+test transactions::global_log::tests::global_log_entry_serde_round_trips ... ok
+test transactions::global_log::tests::record_decision_then_lookup ... ok
+test transactions::mvcc::tests::tx10_2_tx_no_writes_equals_snapshot_k ... ok
+test transactions::mvcc::tests::tx10_3_overlay_reflected_in_in_tx_k ... ok
+test transactions::mvcc::tests::tx10_4_old_tx_pinned_past_commit ... ok
+test transactions::mvcc::tests::tx9_1_no_open_tx_collapses_chain ... ok
+test transactions::mvcc::tests::tx6_own_insert_visible_under_tx ... ok
+test transactions::mvcc::tests::tx6_own_update_visible_under_tx ... ok
+test transactions::mvcc::tests::tx7_concurrent_overlay_invisible ... ok
+test transactions::mvcc::tests::tx9_3_two_open_txs_frontier_is_min ... ok
+test transactions::mvcc::tests::tx8_snapshot_pin_survives_concurrent_commit ... ok
+test transactions::mvcc::tests::tx10_5_k_is_a_pure_function ... ok
+test transactions::mvcc::tests::tx6_own_delete_tombstones_under_tx ... ok
+test transactions::mvcc::tests::tx9_2_one_open_tx_pins_chain ... ok
+test transactions::mvcc::tests::tx9_4_close_all_collapses_chain ... ok
+test transactions::participant::tests::commit_without_prepare_is_rejected ... ok
+test transactions::participant::tests::commit_applies_pending_writes_to_committed ... ok
+test transactions::participant::tests::crash_during_commit_returns_error ... ok
+test transactions::mvcc::tests::tx9_5_tombstones_survive_gc_as_latest ... ok
+test transactions::mvcc::tests::version_chain_read_at_picks_latest_le_snap ... ok
+test transactions::participant::tests::abort_discards_pending ... ok
+test transactions::participant::tests::in_doubt_transactions_lists_prepared ... ok
+test transactions::participant::tests::delete_op_removes_from_committed ... ok
+test transactions::participant::tests::crash_during_prepare_returns_error ... ok
+test transactions::participant::tests::new_participant_has_empty_state ... ok
+test transactions::participant::tests::prepare_after_writes_votes_yes ... ok
+test transactions::participant::tests::prepare_for_unknown_tx_votes_no ... ok
+test transactions::participant::tests::stage_after_prepare_is_rejected ... ok
+test transactions::participant::tests::stage_write_appends_pending_wal ... ok
+test transactions::types::tests::commit_outcome_serde_round_trips ... ok
+test transactions::types::tests::isolation_level_default_is_snapshot_isolation ... ok
+test transactions::types::tests::new_transaction_is_open_with_no_writes ... ok
+test transactions::types::tests::refusal_kind_as_str_is_stable ... ok
+test transactions::types::tests::snapshot_id_next_does_not_overflow ... ok
+test transactions::types::tests::snapshot_id_genesis_is_zero ... ok
+test transactions::types::tests::snapshot_id_next_is_monotone ... ok
+test transactions::types::tests::stage_write_rejected_after_commit ... ok
+test transactions::wal_records::tests::aborted_is_terminal ... ok
+test transactions::wal_records::tests::committed_is_terminal ... ok
+test transactions::types::tests::stage_write_updates_pending_and_touched ... ok
+test transactions::types::tests::transaction_id_display_has_tx_prefix ... ok
+test transactions::types::tests::transaction_id_is_unique ... ok
+test transactions::wal_records::tests::pending_record_carries_write ... ok
+test transactions::wal_records::tests::prepared_is_not_terminal ... ok
+test transactions::wal_records::tests::wal_record_serde_round_trips ... ok
+test vector_cache::tests::cache_miss_then_hit_then_invalidate ... ok
+test vector_cache::tests::kde_normalized_at_corpus_point_is_one ... ok
+test vector_cache::tests::kde_normalized_far_from_corpus_is_small ... ok
+test vector_cache::tests::cache_evicts_at_capacity ... ok
+test vector_cache::tests::cache_key_disambiguates_field_order ... ok
+test vector_cache::tests::cache_clear_drops_all_entries ... ok
+test vector_cache::tests::cache_key_disambiguates_bundle_name ... ok
+test vector_cache::tests::cache_compute_lock_is_per_key ... ok
+test vector_cache::tests::kde_raw_empty_matrix_returns_zero ... ok
+test vector_cache::tests::kde_raw_matches_naive ... ok
+test vector_cache::tests::kde_raw_zero_bandwidth_returns_zero ... ok
+test vector_cache::tests::matrix_bytes_reports_data_plus_norms ... ok
+test vector_cache::tests::matrix_clamps_tiny_negative_d_sq_to_zero ... ok
+test vector_cache::tests::matrix_d_sq_matches_naive_on_random_64d ... ok
+test vector_cache::tests::matrix_d_sq_matches_naive_on_small_grid ... ok
+test vector_cache::tests::max_density_cached_returns_same_on_second_call ... ok
+test vector_cache::tests::max_density_cached_separates_bandwidths ... ok
+test vector_cache::tests::max_density_matches_naive_over_corpus ... ok
+test vector_cache::tests::matrix_handles_zero_vec_query_without_nan ... ok
+test vector_cache::tests::matrix_nearest_matches_argmin_of_d_sq ... ok
+test vector_cache::tests::matrix_nearest_returns_zero_zero_on_empty_matrix ... ok
+test virtual_bundles::tests::test_reject_virtual_write_rejects_virtual_names ... ok
+test virtual_bundles::tests::test_bundles_schema_has_expected_shape ... ok
+test virtual_bundles::tests::test_is_virtual_recognizes_bundles_name ... ok
+test virtual_bundles::tests::test_reject_virtual_write_passes_real_names ... ok
+test virtual_bundles::tests::test_reserved_names_includes_bundles ... ok
+test wal::tests::a_schema_is_written_in_the_oldest_version_that_represents_it ... ok
+test voracity::solver::tests::qr_deletions_preserve_the_actual_dictionary ... ok
+test wal::tests::crc32c_known_answer_vectors ... ok
+test wal::tests::crc_integrity ... ok
+test wal::tests::tdd_hal_v_1_snapshot_payload_le_roundtrip ... ok
+test wal::tests::encode_record_field_order_is_canonical_both_branches ... ok
+test wal::tests::schema_roundtrip_with_gauge_key ... ok
+test wal::tests::schema_roundtrip ... ok
+test wal::tests::schema_roundtrip_with_invariants ... ok
+test wal::tests::insert_roundtrip ... ok
+test wal::tests::tdd_hal_v_1_snapshot_payload_size_buckyball ... ok
+test wal::tests::tdd_hal_v_1_snapshot_payload_sha256_recomputed ... ok
+test wal::tests::update_roundtrip ... ok
+test wal::tests::value_all_types ... ok
+test wal::tests::v1_schema_records_still_decode_including_their_key ... ok
+test wal::transaction_persistence::tests::transaction_decoder_refuses_malformed_payload_without_panicking ... ok
+test sharded::fiedler::tests::fiedler_partition_is_deterministic ... ok
+test wal::tests::crc32_matches_bitwise_oracle_on_random_payloads ... ok
+test ml::scan::tests::scan_interaction_excludes_partner_numeric ... ok
+test wal::tests::measurement_override_roundtrip ... ok
+test wal::tests::wal_entry_on_disk_layout_pinned ... ok
+test wal::tests::wal_write_read_cycle ... ok
+test wal::tests::wal_update_delete_cycle ... ok
+test wal::transaction_persistence::tests::transaction_append_does_not_overwrite_records_from_an_older_handle ... ok
+test wal::tests::wal_crash_replay_reproduces_all_records ... ok
+test ml::prescribe::tests::prescribe_reads_linear_lowrank ... ok
+test ml::scan::tests::scan_interaction_lens_catches_cohort_amount_plant ... ok
+test wal::transaction_persistence::tests::transaction_codec_preserves_value_variants_and_refuses_oversized_count ... ok
+test wal::transaction_persistence::tests::transaction_write_failure_rolls_back_bytes_and_allows_later_commit ... ok
+test ml::prescribe::tests::prescribe_reads_highdim_fullrank ... ok
+test discrete::hodge_laplacian::tests::perf_timing_betti_rank_vs_eigen_on_t2_grid ... ok
+test discrete::hodge_laplacian::tests::cross_check_production_shape_complex has been running for over 60 seconds
+test discrete::hodge_laplacian::tests::cross_check_production_shape_complex ... ok
+
+failures:
+
+---- engine::tests::tdd_hal_v_3_replay_snapshot_byte_identity stdout ----
+  WAL replay starting...
+  WAL replay complete: 3 entries, 0 records in 0.0s
+WARNING: gauge field WAL has snapshot for 'U_v_3_bi' with no preceding OP_GAUGE_FIELD_DECLARE — skipping orphan snapshot (field unavailable). Boot continues on mmap fast path.
+
+thread 'engine::tests::tdd_hal_v_3_replay_snapshot_byte_identity' (42340) panicked at src\engine.rs:7526:18:
+SU(2)-mut handle must be restored by replay
+
+---- gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_off_identity_after_one_sweep stdout ----
+
+thread 'gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_off_identity_after_one_sweep' (45852) panicked at src\gauge\gibbs_sample.rs:457:18:
+dyn handle pre-sweep
+
+
+failures:
+    engine::tests::tdd_hal_v_3_replay_snapshot_byte_identity
+    gauge::gibbs_sample::tests::tdd_hal_iii_5_gibbs_sample_off_identity_after_one_sweep
+
+test result: FAILED. 1819 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 75.08s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,46 @@
+{
+  "production_code_commit": "56acda19474a5776a843637e54e0969ce3c6ea3e",
+  "test_and_diagnostic_commit": "bd4d33737e33a29db92518f4d85993830e816755",
+  "full_release_command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--all-targets",
+    "--features",
+    "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1",
+    "--",
+    "--test-threads=1"
+  ],
+  "full_release_exit": 0,
+  "test_binaries": 244,
+  "passed": 3336,
+  "failed": 0,
+  "preexisting_ignored": 32,
+  "debug_run": "Stopped after complete release suite passed; partial log retained.",
+  "mutation_controls": 14,
+  "all_designated_mutations_assertion_failed": true,
+  "baseline_and_restored_suites_passed": true,
+  "speed": {
+    "cohort_count": 140,
+    "development_count": 6,
+    "all_decisions_match": true,
+    "median_updated_over_refactor": 0.741807609409988,
+    "p95_updated_over_refactor": 0.8228753852528892,
+    "paired_bootstrap_median_interval": [
+      0.7326759791837851,
+      0.7616022099447515
+    ],
+    "median_updated_ms": 0.139125,
+    "median_refactor_ms": 0.18780000000000002,
+    "median_python_ms": 3.18915001116693,
+    "speed_gate": true
+  },
+  "live": {
+    "fresh_binary_sha256": "75ca89dc48e9c999719d9c79b3738f9389cf9ac9e9cb9a764e1fd7f00aae3d76",
+    "restart_after_kill_exact": true,
+    "failed_batch_left_no_partial_object": true,
+    "auth_and_namespace_gates": true,
+    "requests": 16
+  }
+}

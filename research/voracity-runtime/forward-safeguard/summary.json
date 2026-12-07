@@ -1,0 +1,27 @@
+{
+  "records": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "assertion_failure": false,
+      "compiled": true
+    },
+    {
+      "name": "remove_forward_comparison",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "restored",
+      "exit": 0,
+      "assertion_failure": false,
+      "compiled": true
+    }
+  ],
+  "sources": {
+    "src/voracity.rs": "7166cfda8958c164b822041a7e7663b499c569d718dbdb711992ea7e7a0a5678",
+    "src/voracity/solver.rs": "be560c84fd18f5e7d0ca9ada19baf00fcce9c2156331cd42f7976469f2bf00f5"
+  },
+  "originals_untouched": true
+}

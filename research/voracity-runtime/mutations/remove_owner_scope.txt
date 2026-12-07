@@ -1,0 +1,32 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-npf9p49f)
+warning: unused variable: `owner`
+  --> src\voracity.rs:47:29
+   |
+47 | fn object_path(root: &Path, owner: &str, id: &str) -> Result<PathBuf,String> {
+   |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_owner`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (lib) generated 1 warning (run `cargo fix --lib -p gigi` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 2.00s
+     Running tests\voracity_runtime.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_runtime-1d62d2d801eeb15b.exe)
+
+running 1 test
+test failed_batch_has_no_partial_commit_and_frame_binding ... FAILED
+
+failures:
+
+---- failed_batch_has_no_partial_commit_and_frame_binding stdout ----
+
+thread 'failed_batch_has_no_partial_commit_and_frame_binding' (45320) panicked at tests\voracity_runtime.rs:76:5:
+assertion failed: execute(dir.path(), "other-tenant", "query",
+        &json!({"frame":f["frame"],"batch":b["batch"],"budget":2})).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    failed_batch_has_no_partial_commit_and_frame_binding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--test voracity_runtime`

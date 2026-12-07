@@ -1,0 +1,272 @@
+   Compiling futures-executor v0.3.32
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Value`
+  --> src\geometry\sample_transport.rs:35:28
+   |
+35 | use crate::types::{Record, Value};
+   |                            ^^^^^
+
+warning: unused import: `FieldDef`
+ --> src\join.rs:8:34
+  |
+8 | use crate::types::{BundleSchema, FieldDef, Record, Value};
+  |                                  ^^^^^^^^
+
+warning: unused import: `PendingWrite`
+  --> src\transactions\coherence.rs:32:34
+   |
+32 | use crate::transactions::types::{PendingWrite, SnapshotId, WriteOp};
+   |                                  ^^^^^^^^^^^^
+
+warning: unused import: `Group`
+   --> src\pairing_delegation.rs:159:20
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                    ^^^^^
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:222:9
+    |
+222 |     let mut add_edge = |a: usize, b: usize, edge_set: &mut std::collections::HashSet<(usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\sharded\cross_atlas_betti.rs:242:9
+    |
+242 |     let mut add_face = |a: usize, b: usize, c: usize, fs: &mut std::collections::HashSet<(usize, usize, usize)>| {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `new_e` is never read
+   --> src\imagine\wish.rs:814:25
+    |
+814 |         let mut new_e = e;
+    |                         ^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `k`
+   --> src\topology.rs:353:10
+    |
+353 |     for (k, &ck) in c.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_k`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `pin_lambda_q` and `pin_lambda_beta_w` are never read
+   --> src\gauge\loop_transport.rs:474:5
+    |
+460 | struct LtConfig<'a> {
+    |        -------- fields in this struct
+...
+474 |     pin_lambda_q: f64,
+    |     ^^^^^^^^^^^^
+475 |     pin_lambda_beta_w: f64,
+    |     ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `b_inv` is never used
+   --> src\geometry\generative_flow.rs:187:19
+    |
+152 | / impl<F> GenerativeFlow<F>
+153 | | where
+154 | |     F: Fn(&[f64]) -> Vec<f64>,
+    | |______________________________- method in this implementation
+...
+187 |       pub(crate) fn b_inv(&self) -> &[f64] {
+    |                     ^^^^^
+
+warning: function `xor_into` is never used
+   --> src\discrete\f2_rank.rs:396:4
+    |
+396 | fn xor_into(dst: &mut [u64], src: &[u64], len: usize) {
+    |    ^^^^^^^^
+
+warning: function `count_zeros` is never used
+   --> src\discrete\hodge_laplacian.rs:147:4
+    |
+147 | fn count_zeros(m: &nalgebra::DMatrix<f64>, tol: f64) -> usize {
+    |    ^^^^^^^^^^^
+
+warning: method `parse_encryption_mode_after_keyword` is never used
+    --> src\parser.rs:3126:8
+     |
+2307 | impl Parser {
+     | ----------- method in this implementation
+...
+3126 |     fn parse_encryption_mode_after_keyword(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `segment_energy` is never used
+   --> src\imagine\wish.rs:622:4
+    |
+622 | fn segment_energy<M: WishMetric2D + ?Sized>(metric: &M, p: [f64; 2], q: [f64; 2]) -> f64 {
+    |    ^^^^^^^^^^^^^^
+
+warning: `gigi` (lib) generated 16 warnings (run `cargo fix --lib -p gigi` to apply 8 suggestions)
+   Compiling serial_test_derive v3.5.0
+   Compiling serial_test v3.5.0
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\source)
+warning: function `bench_point_queries` is never used
+   --> benches\ingest_bench.rs:128:4
+    |
+128 | fn bench_point_queries(n: usize, queries: usize, runs: usize) -> (f64, f64) {
+    |    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "bench_ingest") generated 1 warning
+warning: unused import: `GeometricFields`
+  --> src\bin\gigi_stream.rs:45:27
+   |
+45 | use gigi::observability::{GeometricFields, LogCategory, LogConfig, LogEvent, LogLevel, Logger, Metrics, new_request_id};
+   |                           ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:11814:9
+      |
+11814 |     let mut store = engine.bundle_mut(&name).ok_or_else(|| {
+      |         ----^^^^^
+      |         |
+      |         help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:12339:9
+      |
+12339 |     let mut anomalies_sent: u64 = 0;
+      |         ----^^^^^^^^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: unused variable: `row`
+     --> src\bin\gigi_stream.rs:14280:79
+      |
+14280 |             let filtered: Vec<gigi::types::Record> = rows.into_iter().filter(|row| {
+      |                                                                               ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `email` is never read
+  --> src\bin\gigi_stream.rs:84:5
+   |
+82 | struct GigiClaims {
+   |        ---------- field in this struct
+83 |     #[serde(default)]
+84 |     email: String,
+   |     ^^^^^
+   |
+   = note: `GigiClaims` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `lambda_budget_for_bundle` is never used
+   --> src\bin\gigi_stream.rs:866:4
+    |
+866 | fn lambda_budget_for_bundle(state: &Arc<StreamState>, bundle_name: &str) -> f64 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PullbackCurvatureReport` is never constructed
+   --> src\bin\gigi_stream.rs:971:8
+    |
+971 | struct PullbackCurvatureReport {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `covariance` is never read
+    --> src\bin\gigi_stream.rs:4814:5
+     |
+4798 | struct CachedFit {
+     |        --------- field in this struct
+...
+4814 |     covariance: Option<Arc<Vec<f64>>>,
+     |     ^^^^^^^^^^
+     |
+     = note: `CachedFit` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `insert` is never used
+    --> src\bin\gigi_stream.rs:4872:8
+     |
+4845 | impl BundleFlowCache {
+     | -------------------- method in this implementation
+...
+4872 |     fn insert(&self, key: CacheKey, fit: CachedFit) {
+     |        ^^^^^^
+
+warning: function `bundle_counter_header` is never used
+    --> src\bin\gigi_stream.rs:4901:4
+     |
+4901 | fn bundle_counter_header(counter: u64) -> [(axum::http::HeaderName, String); 1] {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `flow_from_bundle` is never used
+    --> src\bin\gigi_stream.rs:8281:4
+     |
+8281 | fn flow_from_bundle(
+     |    ^^^^^^^^^^^^^^^^
+
+warning: `gigi` (bin "gigi-stream") generated 11 warnings (run `cargo fix --bin "gigi-stream" -p gigi` to apply 4 suggestions)
+warning: unused import: `std::fs::File`
+  --> examples\causal_states_classifier_audit.rs:17:5
+   |
+17 | use std::fs::File;
+   |     ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "causal_states_classifier_audit") generated 1 warning (run `cargo fix --bin "causal_states_classifier_audit" -p gigi` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> examples\attention_memory_demo.rs:114:9
+    |
+114 |     let mut next_u = |s: &mut u64| -> f64 {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "attention_memory_demo") generated 1 warning (run `cargo fix --bin "attention_memory_demo" -p gigi` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 14s
+     Running tests\voracity_reference.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-voracity-runtime/target\release\deps\voracity_reference-a3e83e4cae7e69c0.exe)
+
+running 2 tests
+test noisy_forward_candidate_is_retained_when_backward_is_worse ... ok
+test unchanged_archived_cohort_and_noisy_controls_match_python ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.46s
+
+     Running tests\voracity_runtime.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-voracity-runtime/target\release\deps\voracity_runtime-620f8dc7d517789e.exe)
+
+running 6 tests
+test disk_corruption_and_failed_write_are_not_acknowledged ... ok
+test failed_batch_has_no_partial_commit_and_frame_binding ... ok
+test invalid_inputs_refuse_before_writes ... ok
+test rank_condition_and_wide_refusals_preserve_fallback ... ok
+test recovery_compact_batch_and_restart ... ok
+test zero_budget_preserves_energy_and_batches_match_individual_projection ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+

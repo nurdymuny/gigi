@@ -1,0 +1,22 @@
+{
+  "cpu": {
+    "Name": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "NumberOfCores": 10,
+    "NumberOfLogicalProcessors": 16
+  },
+  "python": {
+    "python": "3.12.10",
+    "numpy": "2.4.0",
+    "scipy": "1.16.3"
+  },
+  "benchmark_commit": "56acda19474a5776a843637e54e0969ce3c6ea3e",
+  "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+  "os": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26200",
+    "OSArchitecture": "64-bit"
+  },
+  "rust": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "blas_threads": 1,
+  "feature_set": "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1"
+}

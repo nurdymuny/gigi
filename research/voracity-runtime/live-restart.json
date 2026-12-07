@@ -1,0 +1,933 @@
+{
+  "summary": {
+    "fresh_binary_sha256": "75ca89dc48e9c999719d9c79b3738f9389cf9ac9e9cb9a764e1fd7f00aae3d76",
+    "restart_after_kill_exact": true,
+    "failed_batch_left_no_partial_object": true,
+    "auth_and_namespace_gates": true,
+    "requests": 16
+  },
+  "receipts": [
+    {
+      "path": "/v1/health",
+      "status": 200,
+      "result": {
+        "status": "ok",
+        "engine": "gigi-stream",
+        "version": "0.4.1",
+        "bundles": 10,
+        "total_records": 0,
+        "uptime_secs": 0
+      },
+      "seconds": 0.04193079995457083
+    },
+    {
+      "path": "/v1/voracity",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "implementation": "native-qr-delete-v1",
+        "endpoints": [
+          "/v1/voracity/prepare",
+          "/v1/voracity/project",
+          "/v1/voracity/query"
+        ],
+        "bounds": {
+          "rows": 4096,
+          "atoms": 64,
+          "budget": 4,
+          "batch": 128,
+          "workers": 2
+        },
+        "persistence": "immutable content-addressed frames and atomic observation batches",
+        "documentation": "docs/VORACITY_RUNTIME.md"
+      },
+      "seconds": 0.0013816000428050756
+    },
+    {
+      "path": "/v1/voracity",
+      "status": 401,
+      "result": {
+        "error": "Invalid or missing API key"
+      },
+      "seconds": 0.011544599896296859
+    },
+    {
+      "path": "/v1/voracity/prepare",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "rank": 18,
+        "condition": 14.01577157045073
+      },
+      "seconds": 0.008543499978259206
+    },
+    {
+      "path": "/v1/voracity/project",
+      "status": 200,
+      "result": {
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "batch": "8b86a551f05aa1286e8e745ea0920b6cab25b46b2561b929b056e198084ad8a0",
+        "count": 3,
+        "projection_products": 1
+      },
+      "seconds": 0.006419199984520674
+    },
+    {
+      "path": "/v1/voracity/query",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "batch": "8b86a551f05aa1286e8e745ea0920b6cab25b46b2561b929b056e198084ad8a0",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          },
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          },
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.0024591999826952815
+    },
+    {
+      "path": "/v1/voracity/project",
+      "status": 422,
+      "result": {
+        "error": "each observation must match the prepared row count"
+      },
+      "seconds": 0.011907399981282651
+    },
+    {
+      "path": "/v1/voracity/query",
+      "status": 422,
+      "result": {
+        "error": "unknown request field 'typo'"
+      },
+      "seconds": 0.0014700000174343586
+    },
+    {
+      "path": "/v1/voracity/query",
+      "status": 422,
+      "result": {
+        "error": "prepared object not found in your workspace"
+      },
+      "seconds": 0.012102899956516922
+    },
+    {
+      "path": "/v1/voracity/prepare",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "rank": 18,
+        "condition": 14.01577157045073
+      },
+      "seconds": 0.01617189997341484
+    },
+    {
+      "path": "/v1/voracity/project",
+      "status": 200,
+      "result": {
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "batch": "6e06d138016f7f1d3aec86980d9ed985478855e4803d3008a77c83249b62d3fe",
+        "count": 1,
+        "projection_products": 1
+      },
+      "seconds": 0.009229299961589277
+    },
+    {
+      "path": "/v1/voracity/query",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "batch": "6e06d138016f7f1d3aec86980d9ed985478855e4803d3008a77c83249b62d3fe",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.012428599991835654
+    },
+    {
+      "path": "/v1/health",
+      "status": 200,
+      "result": {
+        "status": "ok",
+        "engine": "gigi-stream",
+        "version": "0.4.1",
+        "bundles": 10,
+        "total_records": 0,
+        "uptime_secs": 0
+      },
+      "seconds": 0.5128733000019565
+    },
+    {
+      "path": "/v1/voracity",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "implementation": "native-qr-delete-v1",
+        "endpoints": [
+          "/v1/voracity/prepare",
+          "/v1/voracity/project",
+          "/v1/voracity/query"
+        ],
+        "bounds": {
+          "rows": 4096,
+          "atoms": 64,
+          "budget": 4,
+          "batch": 128,
+          "workers": 2
+        },
+        "persistence": "immutable content-addressed frames and atomic observation batches",
+        "documentation": "docs/VORACITY_RUNTIME.md"
+      },
+      "seconds": 0.011804999900050461
+    },
+    {
+      "path": "/v1/voracity/query",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "batch": "8b86a551f05aa1286e8e745ea0920b6cab25b46b2561b929b056e198084ad8a0",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          },
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          },
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.013819199986755848
+    },
+    {
+      "path": "/v1/voracity/query",
+      "status": 200,
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "aff820504bcee91380c2f805144e12850475a4d71fc8f1614cb667d667f924fa",
+        "batch": "8b86a551f05aa1286e8e745ea0920b6cab25b46b2561b929b056e198084ad8a0",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            },
+            "prediction": [
+              -0.0640761551891855,
+              -0.05122219519791397,
+              -0.09830205829111294,
+              -0.061508291565693596,
+              -0.061318340635816426,
+              -0.21738009915803214,
+              0.06954193199264769,
+              0.1425205768368628,
+              0.1345568277429366,
+              0.29045775824261355,
+              0.022833078127963036,
+              -0.0899574809334842,
+              -0.0237062608465856,
+              -0.002625783528259651,
+              -0.058239550803415696,
+              0.25281183146466035,
+              0.04482983339657212,
+              -0.2314926594987627,
+              -0.1858490488671552,
+              0.13247381538809366,
+              -0.04630947586968645,
+              -0.0027368369199508025,
+              -0.047668855210584116,
+              -0.24177527758399683,
+              -0.1701663663819221,
+              0.14365420408378737,
+              -0.18057048423403077,
+              -0.17070801680077757,
+              0.007913754953193908,
+              0.17319765929309086,
+              0.05278624856723446,
+              0.07045127827756315,
+              0.14326366046350555,
+              -0.06360961421336142,
+              -0.08312584819728745,
+              0.0743920054947043,
+              0.0010658898017773533,
+              -0.11702800279408315,
+              -0.08815426435159712,
+              0.06307965084512063,
+              -0.2152519683392753,
+              0.05685608267915376,
+              0.011580104738297736,
+              -0.20546189030450912,
+              -0.07594647950792144,
+              -0.10209700474882122,
+              -0.10734367377263498,
+              -0.026826861074894848,
+              0.051451069136063426,
+              0.060415657245996957,
+              0.13798749944859912,
+              -0.013956817077698469,
+              0.08626849022344285,
+              -0.11203666382367705,
+              -0.020505832344339336,
+              0.09701386455816463,
+              -0.09521604004949302,
+              -0.12648562065212193,
+              0.07804016609805153,
+              -0.08022334532662001,
+              -0.039374501262239736,
+              -0.2310001582206025,
+              0.18347868504553125,
+              -0.2016152694250083
+            ],
+            "trace": [
+              {
+                "operation": "delete",
+                "removed": 0,
+                "predicted_cost": 2.1816160066867106e-32,
+                "measured_cost": 2.1816160066867122e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 1,
+                "predicted_cost": 2.1224681531435424e-32,
+                "measured_cost": 2.1224681531435418e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 2,
+                "predicted_cost": 2.839886470707777e-32,
+                "measured_cost": 2.8398864707077796e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 3,
+                "predicted_cost": 1.6608105023068392e-32,
+                "measured_cost": 1.6608105023068304e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 5,
+                "predicted_cost": 6.85195556708821e-33,
+                "measured_cost": 6.851955567088277e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 7,
+                "predicted_cost": 2.1233377636869253e-32,
+                "measured_cost": 2.1233377636869275e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 8,
+                "predicted_cost": 1.1678658626831914e-31,
+                "measured_cost": 1.1678658626831912e-31
+              },
+              {
+                "operation": "delete",
+                "removed": 9,
+                "predicted_cost": 2.5307923175463507e-33,
+                "measured_cost": 2.530792317546352e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 10,
+                "predicted_cost": 4.8148248609680896e-33,
+                "measured_cost": 4.8148248609680896e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 11,
+                "predicted_cost": 3.00926553810506e-32,
+                "measured_cost": 3.009265538105056e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 12,
+                "predicted_cost": 2.1741943512809027e-32,
+                "measured_cost": 2.174194351280903e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 13,
+                "predicted_cost": 4.701977403289149e-32,
+                "measured_cost": 4.70197740328915e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 14,
+                "predicted_cost": 1.9259299443872324e-34,
+                "measured_cost": 1.925929944387236e-34
+              },
+              {
+                "operation": "delete",
+                "removed": 15,
+                "predicted_cost": 1.4745401136714736e-32,
+                "measured_cost": 2.3797271875334783e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 16,
+                "predicted_cost": 6.591495234665313e-32,
+                "measured_cost": 6.591495234665315e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 17,
+                "predicted_cost": 3.130839865844499e-32,
+                "measured_cost": 3.1308398658445003e-32
+              }
+            ]
+          },
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            },
+            "prediction": [
+              -0.0640761551891855,
+              -0.05122219519791397,
+              -0.09830205829111294,
+              -0.061508291565693596,
+              -0.061318340635816426,
+              -0.21738009915803214,
+              0.06954193199264769,
+              0.1425205768368628,
+              0.1345568277429366,
+              0.29045775824261355,
+              0.022833078127963036,
+              -0.0899574809334842,
+              -0.0237062608465856,
+              -0.002625783528259651,
+              -0.058239550803415696,
+              0.25281183146466035,
+              0.04482983339657212,
+              -0.2314926594987627,
+              -0.1858490488671552,
+              0.13247381538809366,
+              -0.04630947586968645,
+              -0.0027368369199508025,
+              -0.047668855210584116,
+              -0.24177527758399683,
+              -0.1701663663819221,
+              0.14365420408378737,
+              -0.18057048423403077,
+              -0.17070801680077757,
+              0.007913754953193908,
+              0.17319765929309086,
+              0.05278624856723446,
+              0.07045127827756315,
+              0.14326366046350555,
+              -0.06360961421336142,
+              -0.08312584819728745,
+              0.0743920054947043,
+              0.0010658898017773533,
+              -0.11702800279408315,
+              -0.08815426435159712,
+              0.06307965084512063,
+              -0.2152519683392753,
+              0.05685608267915376,
+              0.011580104738297736,
+              -0.20546189030450912,
+              -0.07594647950792144,
+              -0.10209700474882122,
+              -0.10734367377263498,
+              -0.026826861074894848,
+              0.051451069136063426,
+              0.060415657245996957,
+              0.13798749944859912,
+              -0.013956817077698469,
+              0.08626849022344285,
+              -0.11203666382367705,
+              -0.020505832344339336,
+              0.09701386455816463,
+              -0.09521604004949302,
+              -0.12648562065212193,
+              0.07804016609805153,
+              -0.08022334532662001,
+              -0.039374501262239736,
+              -0.2310001582206025,
+              0.18347868504553125,
+              -0.2016152694250083
+            ],
+            "trace": [
+              {
+                "operation": "delete",
+                "removed": 0,
+                "predicted_cost": 2.1816160066867106e-32,
+                "measured_cost": 2.1816160066867122e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 1,
+                "predicted_cost": 2.1224681531435424e-32,
+                "measured_cost": 2.1224681531435418e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 2,
+                "predicted_cost": 2.839886470707777e-32,
+                "measured_cost": 2.8398864707077796e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 3,
+                "predicted_cost": 1.6608105023068392e-32,
+                "measured_cost": 1.6608105023068304e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 5,
+                "predicted_cost": 6.85195556708821e-33,
+                "measured_cost": 6.851955567088277e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 7,
+                "predicted_cost": 2.1233377636869253e-32,
+                "measured_cost": 2.1233377636869275e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 8,
+                "predicted_cost": 1.1678658626831914e-31,
+                "measured_cost": 1.1678658626831912e-31
+              },
+              {
+                "operation": "delete",
+                "removed": 9,
+                "predicted_cost": 2.5307923175463507e-33,
+                "measured_cost": 2.530792317546352e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 10,
+                "predicted_cost": 4.8148248609680896e-33,
+                "measured_cost": 4.8148248609680896e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 11,
+                "predicted_cost": 3.00926553810506e-32,
+                "measured_cost": 3.009265538105056e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 12,
+                "predicted_cost": 2.1741943512809027e-32,
+                "measured_cost": 2.174194351280903e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 13,
+                "predicted_cost": 4.701977403289149e-32,
+                "measured_cost": 4.70197740328915e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 14,
+                "predicted_cost": 1.9259299443872324e-34,
+                "measured_cost": 1.925929944387236e-34
+              },
+              {
+                "operation": "delete",
+                "removed": 15,
+                "predicted_cost": 1.4745401136714736e-32,
+                "measured_cost": 2.3797271875334783e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 16,
+                "predicted_cost": 6.591495234665313e-32,
+                "measured_cost": 6.591495234665315e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 17,
+                "predicted_cost": 3.130839865844499e-32,
+                "measured_cost": 3.1308398658445003e-32
+              }
+            ]
+          },
+          {
+            "support": [
+              4,
+              6
+            ],
+            "coefficients": [
+              -4.196559437338059,
+              4.196559437338059
+            ],
+            "loss": 1.9607260268483928e-30,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 0.3581433846937474,
+            "backward_loss": 1.9607260268483928e-30,
+            "residual_route": "within_declared_noise_bound",
+            "work": {
+              "fits": 83,
+              "backward_factorizations": 0,
+              "qr_deletions": 16,
+              "accepted_swaps": 0
+            },
+            "prediction": [
+              -0.0640761551891855,
+              -0.05122219519791397,
+              -0.09830205829111294,
+              -0.061508291565693596,
+              -0.061318340635816426,
+              -0.21738009915803214,
+              0.06954193199264769,
+              0.1425205768368628,
+              0.1345568277429366,
+              0.29045775824261355,
+              0.022833078127963036,
+              -0.0899574809334842,
+              -0.0237062608465856,
+              -0.002625783528259651,
+              -0.058239550803415696,
+              0.25281183146466035,
+              0.04482983339657212,
+              -0.2314926594987627,
+              -0.1858490488671552,
+              0.13247381538809366,
+              -0.04630947586968645,
+              -0.0027368369199508025,
+              -0.047668855210584116,
+              -0.24177527758399683,
+              -0.1701663663819221,
+              0.14365420408378737,
+              -0.18057048423403077,
+              -0.17070801680077757,
+              0.007913754953193908,
+              0.17319765929309086,
+              0.05278624856723446,
+              0.07045127827756315,
+              0.14326366046350555,
+              -0.06360961421336142,
+              -0.08312584819728745,
+              0.0743920054947043,
+              0.0010658898017773533,
+              -0.11702800279408315,
+              -0.08815426435159712,
+              0.06307965084512063,
+              -0.2152519683392753,
+              0.05685608267915376,
+              0.011580104738297736,
+              -0.20546189030450912,
+              -0.07594647950792144,
+              -0.10209700474882122,
+              -0.10734367377263498,
+              -0.026826861074894848,
+              0.051451069136063426,
+              0.060415657245996957,
+              0.13798749944859912,
+              -0.013956817077698469,
+              0.08626849022344285,
+              -0.11203666382367705,
+              -0.020505832344339336,
+              0.09701386455816463,
+              -0.09521604004949302,
+              -0.12648562065212193,
+              0.07804016609805153,
+              -0.08022334532662001,
+              -0.039374501262239736,
+              -0.2310001582206025,
+              0.18347868504553125,
+              -0.2016152694250083
+            ],
+            "trace": [
+              {
+                "operation": "delete",
+                "removed": 0,
+                "predicted_cost": 2.1816160066867106e-32,
+                "measured_cost": 2.1816160066867122e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 1,
+                "predicted_cost": 2.1224681531435424e-32,
+                "measured_cost": 2.1224681531435418e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 2,
+                "predicted_cost": 2.839886470707777e-32,
+                "measured_cost": 2.8398864707077796e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 3,
+                "predicted_cost": 1.6608105023068392e-32,
+                "measured_cost": 1.6608105023068304e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 5,
+                "predicted_cost": 6.85195556708821e-33,
+                "measured_cost": 6.851955567088277e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 7,
+                "predicted_cost": 2.1233377636869253e-32,
+                "measured_cost": 2.1233377636869275e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 8,
+                "predicted_cost": 1.1678658626831914e-31,
+                "measured_cost": 1.1678658626831912e-31
+              },
+              {
+                "operation": "delete",
+                "removed": 9,
+                "predicted_cost": 2.5307923175463507e-33,
+                "measured_cost": 2.530792317546352e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 10,
+                "predicted_cost": 4.8148248609680896e-33,
+                "measured_cost": 4.8148248609680896e-33
+              },
+              {
+                "operation": "delete",
+                "removed": 11,
+                "predicted_cost": 3.00926553810506e-32,
+                "measured_cost": 3.009265538105056e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 12,
+                "predicted_cost": 2.1741943512809027e-32,
+                "measured_cost": 2.174194351280903e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 13,
+                "predicted_cost": 4.701977403289149e-32,
+                "measured_cost": 4.70197740328915e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 14,
+                "predicted_cost": 1.9259299443872324e-34,
+                "measured_cost": 1.925929944387236e-34
+              },
+              {
+                "operation": "delete",
+                "removed": 15,
+                "predicted_cost": 1.4745401136714736e-32,
+                "measured_cost": 2.3797271875334783e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 16,
+                "predicted_cost": 6.591495234665313e-32,
+                "measured_cost": 6.591495234665315e-32
+              },
+              {
+                "operation": "delete",
+                "removed": 17,
+                "predicted_cost": 3.130839865844499e-32,
+                "measured_cost": 3.1308398658445003e-32
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 0.013123299926519394
+    }
+  ]
+}

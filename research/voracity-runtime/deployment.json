@@ -1,0 +1,28 @@
+{
+  "verified_at_utc": "2026-12-07T01:38:10.854868+00:00",
+  "app": "gigi-stream",
+  "code_commit": "56acda19474a5776a843637e54e0969ce3c6ea3e",
+  "image": "registry.fly.io/gigi-stream@sha256:543d6ffc7ecc04ec7ab87ec5036edea5494d986d6861a0804635974d8475d505",
+  "before": {
+    "bundles": 5110,
+    "total_records": 12766451
+  },
+  "after": {
+    "bundles": 5110,
+    "total_records": 12766451
+  },
+  "missing_bundles": 0,
+  "decreased_bundle_counts": 0,
+  "changed_field_counts": 0,
+  "existing_catalog_routes_retained": true,
+  "engine_checkpoint_records": 12766451,
+  "volume_snapshot_id": "vs_1GK3jYol8Q11HZ2LKZ2wDQoz",
+  "volume_snapshot_status": "created",
+  "planted_support": [
+    0,
+    1
+  ],
+  "planted_loss": 0.0625,
+  "production_healthy": true,
+  "scope": "Counts and field counts checked for every bundle; not a bytewise audit of all production records. Forced restart persistence was tested on an isolated local release engine."
+}

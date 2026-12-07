@@ -3,7 +3,8 @@
 /src/voracity/** -text
 /scripts/voracity*.py -text
 /tests/fixtures/voracity/** -text
-/research/voracity-runtime/** -text
+# Raw Windows compiler logs retain their original whitespace and pinned hashes.
+/research/voracity-runtime/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 /research/ricci-checkpoint-20261117/** -text
 /research/ricci-pg-evidence-20261117/** -text
 /scripts/*ricci*.py -text

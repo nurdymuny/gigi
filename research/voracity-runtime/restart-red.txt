@@ -1,0 +1,245 @@
+warning: unused import: `GroupEncoding`
+   --> src\pairing_delegation.rs:159:27
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                           ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Value`
+  --> src\geometry\sample_transport.rs:35:28
+   |
+35 | use crate::types::{Record, Value};
+   |                            ^^^^^
+
+warning: unused import: `FieldDef`
+ --> src\join.rs:8:34
+  |
+8 | use crate::types::{BundleSchema, FieldDef, Record, Value};
+  |                                  ^^^^^^^^
+
+warning: unreachable statement
+    --> src\parser.rs:5819:17
+     |
+5815 | /                     return Err(
+5816 | |                         "CHERN_CLASS GROUP clause requires the `gauge` feature".into(),
+5817 | |                     );
+     | |_____________________- any code following this expression is unreachable
+5818 |                   }
+5819 |                   continue;
+     |                   ^^^^^^^^^ unreachable statement
+     |
+     = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Group`
+   --> src\pairing_delegation.rs:159:20
+    |
+159 | use group::{Curve, Group, GroupEncoding};
+    |                    ^^^^^
+
+warning: variable does not need to be mutable
+  --> src\ml\circulation.rs:90:9
+   |
+90 |     let mut node_of = |labels: &mut Vec<String>, idx: &mut std::collections::HashMap<String, usize>, s: String| -> usize {
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> src\parser.rs:5779:13
+     |
+5779 |         let mut group: Option<()> = None;
+     |             ----^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: method `b_inv` is never used
+   --> src\geometry\generative_flow.rs:187:19
+    |
+152 | / impl<F> GenerativeFlow<F>
+153 | | where
+154 | |     F: Fn(&[f64]) -> Vec<f64>,
+    | |______________________________- method in this implementation
+...
+187 |       pub(crate) fn b_inv(&self) -> &[f64] {
+    |                     ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `xor_into` is never used
+   --> src\discrete\f2_rank.rs:396:4
+    |
+396 | fn xor_into(dst: &mut [u64], src: &[u64], len: usize) {
+    |    ^^^^^^^^
+
+warning: function `count_zeros` is never used
+   --> src\discrete\hodge_laplacian.rs:147:4
+    |
+147 | fn count_zeros(m: &nalgebra::DMatrix<f64>, tol: f64) -> usize {
+    |    ^^^^^^^^^^^
+
+warning: multiple methods are never used
+    --> src\parser.rs:3126:8
+     |
+2307 | impl Parser {
+     | ----------- methods in this implementation
+...
+3126 |     fn parse_encryption_mode_after_keyword(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4778 |     fn parse_seed_bracket(&mut self) -> Result<SeedRange, String> {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+4788 |     fn parse_loop_transport_output_id(&mut self) -> Result<LoopTransportOutputId, String> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4801 |     fn parse_loop_transport_return_id(&mut self) -> Result<LoopTransportReturnId, String> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4817 |     fn parse_loop_transport_return_list(&mut self) -> Result<Vec<LoopTransportReturnId>, String> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+4834 |     fn parse_sham_block(&mut self) -> Result<ShamBlock, String> {
+     |        ^^^^^^^^^^^^^^^^
+...
+4876 |     fn expect_bool_word(&mut self) -> Result<bool, String> {
+     |        ^^^^^^^^^^^^^^^^
+
+warning: `gigi` (lib) generated 11 warnings (run `cargo fix --lib -p gigi` to apply 5 suggestions)
+warning: function `bench_point_queries` is never used
+   --> benches\ingest_bench.rs:128:4
+    |
+128 | fn bench_point_queries(n: usize, queries: usize, runs: usize) -> (f64, f64) {
+    |    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "bench_ingest") generated 1 warning
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\source)
+warning: variable does not need to be mutable
+   --> examples\attention_memory_demo.rs:114:9
+    |
+114 |     let mut next_u = |s: &mut u64| -> f64 {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `gigi` (bin "attention_memory_demo") generated 1 warning (run `cargo fix --bin "attention_memory_demo" -p gigi` to apply 1 suggestion)
+warning: unused import: `GeometricFields`
+  --> src\bin\gigi_stream.rs:45:27
+   |
+45 | use gigi::observability::{GeometricFields, LogCategory, LogConfig, LogEvent, LogLevel, Logger, Metrics, new_request_id};
+   |                           ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:11814:9
+      |
+11814 |     let mut store = engine.bundle_mut(&name).ok_or_else(|| {
+      |         ----^^^^^
+      |         |
+      |         help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> src\bin\gigi_stream.rs:12339:9
+      |
+12339 |     let mut anomalies_sent: u64 = 0;
+      |         ----^^^^^^^^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: unused variable: `row`
+     --> src\bin\gigi_stream.rs:14280:79
+      |
+14280 |             let filtered: Vec<gigi::types::Record> = rows.into_iter().filter(|row| {
+      |                                                                               ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `email` is never read
+  --> src\bin\gigi_stream.rs:84:5
+   |
+82 | struct GigiClaims {
+   |        ---------- field in this struct
+83 |     #[serde(default)]
+84 |     email: String,
+   |     ^^^^^
+   |
+   = note: `GigiClaims` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `lambda_budget_for_bundle` is never used
+   --> src\bin\gigi_stream.rs:866:4
+    |
+866 | fn lambda_budget_for_bundle(state: &Arc<StreamState>, bundle_name: &str) -> f64 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PullbackCurvatureReport` is never constructed
+   --> src\bin\gigi_stream.rs:971:8
+    |
+971 | struct PullbackCurvatureReport {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `covariance` is never read
+    --> src\bin\gigi_stream.rs:4814:5
+     |
+4798 | struct CachedFit {
+     |        --------- field in this struct
+...
+4814 |     covariance: Option<Arc<Vec<f64>>>,
+     |     ^^^^^^^^^^
+     |
+     = note: `CachedFit` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `insert` is never used
+    --> src\bin\gigi_stream.rs:4872:8
+     |
+4845 | impl BundleFlowCache {
+     | -------------------- method in this implementation
+...
+4872 |     fn insert(&self, key: CacheKey, fit: CachedFit) {
+     |        ^^^^^^
+
+warning: function `bundle_counter_header` is never used
+    --> src\bin\gigi_stream.rs:4901:4
+     |
+4901 | fn bundle_counter_header(counter: u64) -> [(axum::http::HeaderName, String); 1] {
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `flow_from_bundle` is never used
+    --> src\bin\gigi_stream.rs:8281:4
+     |
+8281 | fn flow_from_bundle(
+     |    ^^^^^^^^^^^^^^^^
+
+warning: `gigi` (bin "gigi-stream") generated 11 warnings (run `cargo fix --bin "gigi-stream" -p gigi` to apply 4 suggestions)
+    Finished `test` profile [unoptimized] target(s) in 8.70s
+     Running tests\voracity_reference.rs (C:/Users/nurdm/AppData/Local/DavisGeometric/gigi-transaction-persistence/target\debug\deps\voracity_reference-0459abaaace7b97c.exe)
+
+running 1 test
+test unchanged_archived_cohort_and_noisy_controls_match_python ... FAILED
+
+failures:
+
+---- unchanged_archived_cohort_and_noisy_controls_match_python stdout ----
+
+thread 'unchanged_archived_cohort_and_noisy_controls_match_python' (31984) panicked at tests\voracity_reference.rs:15:9:
+assertion `left == right` failed: restart must preserve exact coordinates: "hidden_pair_1000"
+  left: Object {"schema_version": String("voracity-prepared-v1"), "frame": String("ae448b3e535df3ec2d4fbb3d913a892b961aff0c53a1762d3a6308d4d1030a3f"), "batch": String("d215126ede5b9ebf2f0516b4d7787205f838326f67d3ee670ec9edc72c107111"), "kernel": String("updated"), "results": Array [Object {"support": Array [Number(4), Number(6)], "coefficients": Array [Number(-4.19655943733806), Number(4.196559437338059)], "loss": Number(3.787179317288338e-30), "backward_status": String("eligible_completed"), "selected_branch": String("backward"), "swap_status": String("local_optimum"), "forward_loss": Number(0.3581433846937475), "backward_loss": Number(3.787179317288338e-30), "residual_route": String("within_declared_noise_bound"), "work": Object {"fits": Number(83), "backward_factorizations": Number(0), "qr_deletions": Number(16), "accepted_swaps": Number(0)}, "prediction": Array [Number(-0.0640761551891855), Number(-0.05122219519791413), Number(-0.09830205829111294), Number(-0.06150829156569393), Number(-0.06131834063581587), Number(-0.21738009915803203), Number(0.06954193199264763), Number(0.1425205768368628), Number(0.1345568277429365), Number(0.29045775824261355), Number(0.022833078127963036), Number(-0.08995748093348423), Number(-0.0237062608465856), Number(-0.00262578352825954), Number(-0.05823955080341575), Number(0.2528118314646604), Number(0.04482983339657212), Number(-0.23149265949876263), Number(-0.18584904886715511), Number(0.13247381538809364), Number(-0.04630947586968642), Number(-0.002736836919950858), Number(-0.04766885521058414), Number(-0.24177527758399692), Number(-0.17016636638192204), Number(0.1436542040837872), Number(-0.180570484234031), Number(-0.1707080168007774), Number(0.007913754953193908), Number(0.17319765929309083), Number(0.05278624856723452), Number(0.07045127827756312), Number(0.14326366046350564), Number(-0.06360961421336164), Number(-0.08312584819728747), Number(0.07439200549470422), Number(0.0010658898017773533), Number(-0.11702800279408315), Number(-0.08815426435159712), Number(0.06307965084512063), Number(-0.2152519683392753), Number(0.056856082679153985), Number(0.011580104738297625), Number(-0.205461890304509), Number(-0.07594647950792144), Number(-0.10209700474882089), Number(-0.10734367377263487), Number(-0.026826861074894848), Number(0.05145106913606354), Number(0.0604156572459969), Number(0.13798749944859912), Number(-0.013956817077698358), Number(0.08626849022344263), Number(-0.11203666382367705), Number(-0.02050583234433928), Number(0.09701386455816474), Number(-0.09521604004949324), Number(-0.12648562065212215), Number(0.07804016609805153), Number(-0.08022334532662023), Number(-0.039374501262239736), Number(-0.2310001582206026), Number(0.18347868504553116), Number(-0.20161526942500835)], "trace": Array [Object {"operation": String("delete"), "removed": Number(0), "predicted_cost": Number(7.631497404634418e-33), "measured_cost": Number(7.631497404634422e-33)}, Object {"operation": String("delete"), "removed": Number(1), "predicted_cost": Number(2.082052255994415e-32), "measured_cost": Number(2.0820522559944029e-32)}, Object {"operation": String("delete"), "removed": Number(2), "predicted_cost": Number(1.9814518181235648e-32), "measured_cost": Number(1.9814518181235738e-32)}, Object {"operation": String("delete"), "removed": Number(3), "predicted_cost": Number(7.965682591603296e-35), "measured_cost": Number(7.965682591607615e-35)}, Object {"operation": String("delete"), "removed": Number(5), "predicted_cost": Number(1.7241918502914881e-31), "measured_cost": Number(1.7241918502914873e-31)}, Object {"operation": String("delete"), "removed": Number(7), "predicted_cost": Number(2.3592641818743547e-33), "measured_cost": Number(2.359264181874364e-33)}, Object {"operation": String("delete"), "removed": Number(8), "predicted_cost": Number(1.3781232458305923e-31), "measured_cost": Number(1.3781232458305915e-31)}, Object {"operation": String("delete"), "removed": Number(9), "predicted_cost": Number(1.591901469657571e-33), "measured_cost": Number(1.5919014696575746e-33)}, Object {"operation": String("delete"), "removed": Number(10), "predicted_cost": Number(4.930380657631324e-32), "measured_cost": Number(4.930380657631324e-32)}, Object {"operation": String("delete"), "removed": Number(11), "predicted_cost": Number(5.243344273594252e-32), "measured_cost": Number(5.24334427359425e-32)}, Object {"operation": String("delete"), "removed": Number(12), "predicted_cost": Number(5.443836590070503e-32), "measured_cost": Number(5.443836590070569e-32)}, Object {"operation": String("delete"), "removed": Number(13), "predicted_cost": Number(6.770847460736377e-32), "measured_cost": Number(6.770847460736306e-32)}, Object {"operation": String("delete"), "removed": Number(14), "predicted_cost": Number(7.703719777548878e-34), "measured_cost": Number(7.703719777548943e-34)}, Object {"operation": String("delete"), "removed": Number(15), "predicted_cost": Number(1.3524843034459335e-31), "measured_cost": Number(1.260039666115349e-31)}, Object {"operation": String("delete"), "removed": Number(16), "predicted_cost": Number(1.850818676556132e-31), "measured_cost": Number(1.8508186765561337e-31)}, Object {"operation": String("delete"), "removed": Number(17), "predicted_cost": Number(1.2325951644078326e-32), "measured_cost": Number(1.232595164407831e-32)}]}]}
+ right: Object {"schema_version": String("voracity-prepared-v1"), "frame": String("ae448b3e535df3ec2d4fbb3d913a892b961aff0c53a1762d3a6308d4d1030a3f"), "batch": String("d215126ede5b9ebf2f0516b4d7787205f838326f67d3ee670ec9edc72c107111"), "kernel": String("updated"), "results": Array [Object {"support": Array [Number(4), Number(6)], "coefficients": Array [Number(-4.196559437338058), Number(4.196559437338057)], "loss": Number(3.788912654238286e-30), "backward_status": String("eligible_completed"), "selected_branch": String("backward"), "swap_status": String("local_optimum"), "forward_loss": Number(0.35814338469374746), "backward_loss": Number(3.788912654238286e-30), "residual_route": String("within_declared_noise_bound"), "work": Object {"fits": Number(83), "backward_factorizations": Number(0), "qr_deletions": Number(16), "accepted_swaps": Number(0)}, "prediction": Array [Number(-0.06407615518918552), Number(-0.05122219519791413), Number(-0.09830205829111283), Number(-0.06150829156569393), Number(-0.06131834063581593), Number(-0.21738009915803208), Number(0.06954193199264752), Number(0.1425205768368628), Number(0.13455682774293648), Number(0.29045775824261344), Number(0.022833078127963036), Number(-0.08995748093348421), Number(-0.023706260846585628), Number(-0.002625783528259651), Number(-0.058239550803415696), Number(0.2528118314646603), Number(0.044829833396572066), Number(-0.2314926594987626), Number(-0.1858490488671551), Number(0.13247381538809358), Number(-0.04630947586968642), Number(-0.002736836919950969), Number(-0.04766885521058409), Number(-0.24177527758399678), Number(-0.170166366381922), Number(0.1436542040837872), Number(-0.180570484234031), Number(-0.17070801680077735), Number(0.00791375495319413), Number(0.17319765929309078), Number(0.05278624856723446), Number(0.07045127827756306), Number(0.14326366046350558), Number(-0.06360961421336142), Number(-0.08312584819728747), Number(0.07439200549470422), Number(0.0010658898017774643), Number(-0.11702800279408315), Number(-0.08815426435159701), Number(0.06307965084512063), Number(-0.2152519683392753), Number(0.056856082679153985), Number(0.011580104738297514), Number(-0.2054618903045089), Number(-0.07594647950792144), Number(-0.10209700474882077), Number(-0.10734367377263487), Number(-0.026826861074894848), Number(0.051451069136063454), Number(0.060415657245996846), Number(0.13798749944859912), Number(-0.013956817077698247), Number(0.08626849022344252), Number(-0.112036663823677), Number(-0.02050583234433928), Number(0.09701386455816452), Number(-0.0952160400494928), Number(-0.12648562065212215), Number(0.07804016609805159), Number(-0.08022334532662012), Number(-0.039374501262239736), Number(-0.2310001582206026), Number(0.1834786850455311), Number(-0.20161526942500832)], "trace": Array [Object {"operation": String("delete"), "removed": Number(0), "predicted_cost": Number(7.631497404634414e-33), "measured_cost": Number(7.631497404634422e-33)}, Object {"operation": String("delete"), "removed": Number(1), "predicted_cost": Number(2.082052255994415e-32), "measured_cost": Number(2.0820522559944029e-32)}, Object {"operation": String("delete"), "removed": Number(2), "predicted_cost": Number(1.9814518181235648e-32), "measured_cost": Number(1.9814518181235738e-32)}, Object {"operation": String("delete"), "removed": Number(3), "predicted_cost": Number(7.965682591603164e-35), "measured_cost": Number(7.965682591607615e-35)}, Object {"operation": String("delete"), "removed": Number(5), "predicted_cost": Number(1.7241918502914875e-31), "measured_cost": Number(1.7241918502914873e-31)}, Object {"operation": String("delete"), "removed": Number(7), "predicted_cost": Number(2.3592641818743557e-33), "measured_cost": Number(2.359264181874364e-33)}, Object {"operation": String("delete"), "removed": Number(8), "predicted_cost": Number(1.3781232458305925e-31), "measured_cost": Number(1.3781232458305915e-31)}, Object {"operation": String("delete"), "removed": Number(9), "predicted_cost": Number(1.591901469657571e-33), "measured_cost": Number(1.5919014696575746e-33)}, Object {"operation": String("delete"), "removed": Number(10), "predicted_cost": Number(4.930380657631324e-32), "measured_cost": Number(4.930380657631324e-32)}, Object {"operation": String("delete"), "removed": Number(11), "predicted_cost": Number(5.243344273594252e-32), "measured_cost": Number(5.24334427359425e-32)}, Object {"operation": String("delete"), "removed": Number(12), "predicted_cost": Number(5.443836590070503e-32), "measured_cost": Number(5.443836590070499e-32)}, Object {"operation": String("delete"), "removed": Number(13), "predicted_cost": Number(6.770847460736374e-32), "measured_cost": Number(6.770847460736376e-32)}, Object {"operation": String("delete"), "removed": Number(14), "predicted_cost": Number(7.70371977754888e-34), "measured_cost": Number(7.703719777548943e-34)}, Object {"operation": String("delete"), "removed": Number(15), "predicted_cost": Number(1.3524843034459335e-31), "measured_cost": Number(1.2446322265602512e-31)}, Object {"operation": String("delete"), "removed": Number(16), "predicted_cost": Number(1.850818676556132e-31), "measured_cost": Number(1.8508186765561266e-31)}, Object {"operation": String("delete"), "removed": Number(17), "predicted_cost": Number(1.232595164407832e-32), "measured_cost": Number(1.232595164407831e-32)}]}]}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    unchanged_archived_cohort_and_noisy_controls_match_python
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `--test voracity_reference`

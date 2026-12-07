@@ -1,0 +1,16 @@
+builder control: 5.684341886080802e-14
+t=0.40: 83 boxes certified, 2 outside region; rho >= 1.5539 (rho^2 >= 2.4144); 109.6 s
+t=0.4822: 86 boxes certified, 2 outside region; rho >= 1.7022 (rho^2 >= 2.8975); 117.2 s
+t=0.60: 94 boxes certified, 9 outside region; rho >= 1.8822 (rho^2 >= 3.5428); 123.5 s
+t=1.0: 229 boxes certified, 114 outside region; rho >= 2.2401 (rho^2 >= 5.0183); 322.0 s
+t=1.5: 145 boxes certified, 93 outside region; rho >= 1.9373 (rho^2 >= 3.7530); 211.7 s
+t=2.0: 117 boxes certified, 46 outside region; rho >= 1.6772 (rho^2 >= 2.8129); 160.3 s
+t=2.1117: 112 boxes certified, 42 outside region; rho >= 1.6318 (rho^2 >= 2.6628); 154.3 s
+t=2.5: 107 boxes certified, 38 outside region; rho >= 1.4976 (rho^2 >= 2.2428); 142.4 s
+t=3.0: 104 boxes certified, 14 outside region; rho >= 1.3101 (rho^2 >= 1.7163); 129.5 s
+
+real	24m31.374s
+user	23m32.222s
+sys	1m13.029s
+
+[exited with code 0]

@@ -15,8 +15,8 @@ can still shape it. Scripts and receipts: `research/poincare-small-volume-202612
 | P0.4(b) $t=1$ | **proved** | The descended symmetric instanton is $M=\lambda(\tau)\mathbb 1$ with $\lambda=1/(1+e^{2(\tau-\tau_0)})$. |
 | P0.4(c) $t\ne1$ | **proved, positively** | For every $t>0$ an ASD instanton from $\alpha$ to $\theta$ lies in the family, in the plane $\operatorname{diag}(a,b,b)$. It is not the round path. |
 | P0.4(d) reduced action | **passed** | The flow-line action from the energy density equals $8\pi^2/120$ to $\le6\times10^{-14}$ at ten values of $t$. |
-| P0.5 separation | **computed, not certified** | The minimum is at the $\alpha$ end, ratio 1.37–2.50 on the grid. Never below 1. |
-| P0.6 simple zeros | **computed; certified secants** | $\partial_t\mathcal E_\alpha=+0.50119$ and $-0.08474$. The derivative certificate is pending. |
+| P0.5 separation | **certified** | $\rho\ge1.31$–$2.24$ on a region containing the path, at every grid $t$ (95% of the computed minimum). |
+| P0.6 simple zeros | **certified** | $\partial_t\mathcal E_\alpha\in0.5012\pm4.3\times10^{-5}$ and $-0.0847429\pm5.5\times10^{-8}$ over the whole brackets. Each zero is unique and simple. |
 | P0.7 matching | **stated** | No bound on the reduction error. Layer C stays closed. |
 
 ## Conventions used here
@@ -125,42 +125,79 @@ therefore needs **no boundary conditions** beyond colour invariance.
     inequality in (a), so I evaluated the action on the flow line instead of running a separate discrete
     minimisation.
 
-## P0.5 Separation along the path (computed)
+## P0.5 Separation along the path (certified)
 
-- **Quantity.** The ratio $\rho$ is the square root of the lowest eigenvalue of $H+GG^*$ over the Poincaré sectors
-  $j\in\{12,20,24,\dots,60\}$, divided by the largest $\sqrt{|{\rm eig}|}$ of the nine-mode Hessian.
-- **Sampling.** Each $t$ uses 60 points, uniform in arclength along the P0.4(c) path (`p05_sep.json`).
-- **Result.** At every $t$ the minimum sits at the $\alpha$ end. There it is the holonomy paper's ratio of the first
-  exterior frequency to the band top, which equals 1 exactly at $t=1/7$ and $9/2$.
+**What is certified.** I certify the bound over a region that contains the path, so the path itself never needs
+enclosing. By P0.4(c) the instanton stays in the square, and $c$ decreases from 1 along it. So it lies in
+$\mathcal R_t=\{(a,b)\in[0,1]^2:\ a^2+2b^2-2ab^2\le1\}$. On every box covering $\mathcal R_t$ I certify
+$$\min_{j\ \text{Poincaré}}\lambda_{\min}(H+GG^*)_j\ \ge\ \rho_*^2\,\max|{\rm eig}\,H_0|,$$
+where $\rho_*$ is 95% of the computed minimum of $\rho$ over $\mathcal R_t$ (`p05_cert.json`).
+
+**Method.**
+- **Rebuilt operators.** The operators are rebuilt in ball arithmetic (python-flint, 128 bits), with exact spin
+  matrices and the builder's conventions. They agree with the hash-checked float builder to $5.7\times10^{-14}$.
+- **Exact quadratic model.** Each operator is exactly quadratic in $(a,b)$. I extract its six coefficient matrices,
+  and a seventh point checks the model.
+- **Box bound.** The eigenvalue bound at each box centre uses Ostrowski's congruence theorem with rigorous residuals.
+  Coefficient norms bound the change across the box.
+- **Sectors 12 and 20** are handled numerically, by the box bound above.
+- **Every $j\ge24$** is covered analytically. Splitting each first-order operator into its free part and its
+  $\operatorname{ad}$ part gives $A_j(M)\succeq\tfrac12A_j(0)-K-K_F$, with $K$ and $K_F$ independent of $j$. The free
+  floor is $\lambda_{\min}(A_j(0))\ge j^2/\max(1,t)$, from the explicit curl and scalar spectra.
 
 | $t$ | 0.40 | 0.4822 | 0.60 | 1.0 | 1.5 | 2.0 | 2.1117 | 2.5 | 3.0 |
 |---|---|---|---|---|---|---|---|---|---|
-| min $\rho$ | 1.635 | 1.785 | 1.977 | 2.500 | 2.039 | 1.764 | 1.716 | 1.574 | 1.372 |
+| computed min $\rho$ on the path | 1.635 | 1.785 | 1.977 | 2.500 | 2.039 | 1.764 | 1.716 | 1.574 | 1.372 |
+| **certified $\rho\ge$** on $\mathcal R_t$ | 1.554 | 1.702 | 1.882 | 2.240 | 1.937 | 1.677 | 1.632 | 1.498 | 1.310 |
 
-The tower floor is in sector 12 everywhere.
+- At $t=1$ the region's minimum, 2.358, is off the path at $(1,0)$. That is why the certified value is below the path
+  value there.
+- Elsewhere the minimum is at the $\alpha$ end, where it equals the holonomy paper's ratio of the first exterior
+  frequency to the band top.
+- The computed path values come from 60 samples per $t$ (`p05_sep.json`).
 
-**Still needed for a certificate.**
-- Interval eigenvalue bounds.
-- A Lipschitz bound in the path parameter between samples.
-- A bound for sectors $j>60$.
+**For Stage 2.** The separation holds with a certified margin on the whole grid. The thinnest margin is at $t=3$,
+with $\rho\ge1.31$.
 
-The $\alpha$-end value is already exact, by the holonomy paper's theorem.
+## P0.6 Simple zeros (certified)
 
-**This matters for Stage 2.** Draft 1's cut "$\rho\ge2$" would pass only $0.6\lesssim t\lesssim1.5$. Draft 2's
-$\rho>1$ with a margin passes the whole grid, but the margin is thin near $t=3$.
+**Result.** On each bracket I enclose $\partial_t\mathcal E_\alpha$ over the **whole** bracket, not at a point, and it
+has one sign. So $\mathcal E_\alpha$ is strictly monotone there, and each zero is unique and simple (`p06_cert.json`):
 
-## P0.6 Simple zeros (computed)
+| bracket | $\partial_t\mathcal E_\alpha$ over the bracket |
+|---|---|
+| $(0.48220,\,0.48222)$ | $0.5012\pm4.3\times10^{-5}$ |
+| $(2.11166,\,2.11168)$ | $-0.0847429\pm5.5\times10^{-8}$ |
 
-- **Certified secant slopes**, from the receipt's endpoint enclosures: $+0.5012$ on $(0.48220,0.48222)$ and
-  $-0.0847$ on $(2.11166,2.11168)$.
-- **Computed derivatives** (finite sum in double precision, which matches the certified endpoints to
-  $3\times10^{-12}$; `p06_deriv.json`): $\partial_t\mathcal E_\alpha=+0.501186$ and $-0.084743$, with
-  $\partial_t^2\mathcal E_\alpha\approx-2.82$ and $+0.005$.
-- **What a certificate needs.** Any certified bound $|\partial_t^2\mathcal E_\alpha|<2.5\times10^4$ on the first
-  bracket and $<4.2\times10^3$ on the second makes the zeros simple and unique in their brackets. That is a margin of
-  at least $10^3$.
-- **Missing step.** A bound for the $t$-derivatives of the small-$\tau$ deck remainder. The $\tau\ge T$ sum
-  differentiates term by term.
+As in the holonomy paper, with $T=1/20000$ and $J=1800$, write
+$2\Gamma(-\tfrac12)\,\mathcal E_\alpha=S+R_{\rm high}+R_{\rm small}$. The pieces are bounded as follows.
+
+1. **The finite sum $S$.** A Taylor model at the bracket midpoint, to order 4, computed with `arb_series` so the
+   cancellation between sectors is kept. The fifth coefficient is enclosed over the whole bracket. The remainder term
+   is $5c_5\delta^4$ with $|\delta|\le10^{-5}$.
+2. **The sectors $j>J$.** Here $f(x)=x\Gamma(-\tfrac12,Tx^2)$ has $f'(x)=-2\sqrt\pi\,\operatorname{erfc}(\sqrt T x)$.
+   On the brackets $|\lambda'|\le5j+6$, and the frequencies are at least $j/\sqrt3$. So
+   $|R_{\rm high}'|\le\sum_{j>J}12(j+1)^2\,2\sqrt\pi\,(5j+6)\,e^{-Tj^2/3}\le7.3\times10^{-11}$.
+3. **The small-$\tau$ deck remainder.** This was the missing step. I write
+   $\partial_t\operatorname{Tr}(U_\gamma e^{-\tau K})=-\int_0^\tau\operatorname{Tr}(U_\gamma e^{-(\tau-\sigma)K}\,P\,
+   e^{-\sigma K})\,d\sigma$ (Duhamel), with $P=\partial_tK$, and split each heat operator into near and far parts.
+   - **The cutoff.** It is $C^6$: equal to 1 on $|s|\le a=1/5$, 0 on $|s|\ge b=43/200$, with the smoothstep
+     $12012\int_0^uv^6(1-v)^6dv$ between.
+   - **Near–near term.** Its kernel has support at most $2b=0.43$. The deck displacement on the brackets is at least
+     $\sqrt t\,\pi/5\ge0.4363$. So its trace against every $U_\gamma$ vanishes, by finite propagation speed.
+   - **Far parts.** Each far part is bounded by $\Phi(\tau)=\|(1-\partial_s^2)^3[(1-\eta)f_\tau]\|_1$, using
+     $\int_{|s|\ge a}|f_\tau^{(k)}|\le(2\tau)^{-k/2}\sqrt{k!}\,e^{-a^2/(8\tau)}$. This gives
+     $\Phi(T)\le2.4\times10^{-22}$.
+   - **Form bound on $P$.** $|\langle u,Pu\rangle|\le C_P\langle u,(1+K)u\rangle$.
+     - On functions, $C_P=1/t$.
+     - On 1-forms I use the Weitzenböck formula $\Delta_1=-\sum_i(E_i+\Gamma_i)^2+{\rm Ric}$, which is valid because
+       $\sum_i\nabla_{E_i}E_i=0$. Here ${\rm Ric}=\operatorname{diag}(2t,4-2t,4-2t)$ (`berger_geom.py`).
+     - Since $\partial_tE_1=-E_1/(2t)$, $P=-(1/t)(-D_1^2)-\sum_i(B_iD_i+D_iB_i)+\dot{\rm Ric}$ with constant matrices
+       $B_i$. That gives $C_P\le4.9$ and $3.7$ on the two brackets.
+   - **Traces.** $\sum_p\operatorname{Tr}(1+\Delta_p)^{-2}\le4+36(\zeta(2)+2\zeta(3)+\zeta(4))$.
+   - **Total.** $|R_{\rm small}'|\le1.5\times10^{-18}$.
+
+**Control.** The midpoint coefficient reproduces the computed derivatives, $0.501186$ and $-0.084743$.
 
 ## P0.7
 
@@ -172,7 +209,7 @@ reduction error.
 1. **P0.4(c)** is no longer an open question. The tunnelling path at every $t$ is a genuine instanton of the full
    theory, and it lies in the family. That is stronger than I registered, and it makes layer A carry the action for
    every $t$.
-2. **The validity cut** should use the computed $\rho(t)$. I suggest certifying P0.5 first and then fixing the
-   margin, before Stage 1.
-3. **Stage 1's grid** can stay as it is. Every grid value passed P0.5 (computed).
-4. **P0.6** needs the derivative certificate before Stage 1½ freezes the slopes.
+2. **The validity cut** can now use the certified $\rho(t)$ in the P0.5 table. I would fix it as $\rho>1.3$ before
+   Stage 1.
+3. **Stage 1's grid** can stay as it is. Every grid value passed P0.5 (certified).
+4. **P0.6** is certified, so Stage 1½ can use both zeros.

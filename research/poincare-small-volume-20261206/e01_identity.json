@@ -1,0 +1,94 @@
+{
+ "float_vs_hash_checked_builder": [
+  {
+   "j": 4,
+   "max_abs_entry_difference": 1.4210854715202004e-14
+  },
+  {
+   "j": 6,
+   "max_abs_entry_difference": 2.842170943040401e-14
+  },
+  {
+   "j": 8,
+   "max_abs_entry_difference": 2.842170943040401e-14
+  },
+  {
+   "j": 12,
+   "max_abs_entry_difference": 2.842170943040401e-14
+  },
+  {
+   "j": 20,
+   "max_abs_entry_difference": 1.1368683772161603e-13
+  },
+  {
+   "j": 24,
+   "max_abs_entry_difference": 1.1368683772161603e-13
+  }
+ ],
+ "exact": [
+  {
+   "j": 4,
+   "lam": 0,
+   "size": 45,
+   "nonzero_entries": 0,
+   "seconds": 0.1
+  },
+  {
+   "j": 4,
+   "lam": 1,
+   "size": 45,
+   "nonzero_entries": 0,
+   "seconds": 0.1
+  },
+  {
+   "j": 4,
+   "lam": 2,
+   "size": 45,
+   "nonzero_entries": 0,
+   "seconds": 0.1
+  },
+  {
+   "j": 6,
+   "lam": 0,
+   "size": 63,
+   "nonzero_entries": 0,
+   "seconds": 0.1
+  },
+  {
+   "j": 6,
+   "lam": 1,
+   "size": 63,
+   "nonzero_entries": 0,
+   "seconds": 0.1
+  },
+  {
+   "j": 6,
+   "lam": 2,
+   "size": 63,
+   "nonzero_entries": 0,
+   "seconds": 0.2
+  },
+  {
+   "j": 12,
+   "lam": 0,
+   "size": 117,
+   "nonzero_entries": 0,
+   "seconds": 0.3
+  },
+  {
+   "j": 12,
+   "lam": 1,
+   "size": 117,
+   "nonzero_entries": 0,
+   "seconds": 0.4
+  },
+  {
+   "j": 12,
+   "lam": 2,
+   "size": 117,
+   "nonzero_entries": 0,
+   "seconds": 0.4
+  }
+ ],
+ "exact_identity_holds": true
+}

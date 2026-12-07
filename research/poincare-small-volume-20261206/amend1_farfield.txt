@@ -1,0 +1,21 @@
+t=0.4822 2*1                rho=0.918 tower=56.31 nine=66.86
+t=0.4822 4*1                rho=0.000 tower=-51.10 nine=379.96
+t=0.4822 -1                 rho=1.344 tower=128.21 nine=71.01
+t=0.4822 -2*1               rho=0.566 tower=63.61 nine=198.45
+t=0.4822 diag(3,0,0)        rho=0.783 tower=88.68 nine=144.73
+t=0.4822 random |M|_F=2.0   rho=1.223 tower=112.56 nine=75.27
+t=0.4822 random |M|_F=4.0   rho=0.549 tower=60.22 nine=199.48
+t=1.0 2*1                rho=1.038 tower=56.00 nine=52.00
+t=1.0 4*1                rho=0.000 tower=-32.00 nine=292.00
+t=1.0 -1                 rho=1.515 tower=119.41 nine=52.00
+t=1.0 -2*1               rho=0.717 tower=76.00 nine=148.00
+t=1.0 diag(3,0,0)        rho=0.827 tower=52.00 nine=76.00
+t=1.0 random |M|_F=2.0   rho=1.393 tower=89.76 nine=46.25
+t=1.0 random |M|_F=4.0   rho=0.574 tower=35.05 nine=106.24
+t=3.0 2*1                rho=0.727 tower=26.08 nine=49.33
+t=3.0 4*1                rho=0.000 tower=-33.74 nine=209.96
+t=3.0 -1                 rho=0.959 tower=40.00 nine=43.54
+t=3.0 -2*1               rho=0.284 tower=9.33 nine=116.00
+t=3.0 diag(3,0,0)        rho=0.529 tower=9.33 nine=33.33
+t=3.0 random |M|_F=2.0   rho=0.985 tower=31.91 nine=32.86
+t=3.0 random |M|_F=4.0   rho=0.343 tower=6.04 nine=51.23

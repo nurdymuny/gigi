@@ -219,3 +219,92 @@ $$H=-\frac{G}{2}\Delta_M+\frac{V(M)}{G}+V_1(M),\qquad G=120\,g^2,$$
 - **Not claimed:** the full theory's vacuum sector, $\beta$, $\theta$-angle dependence, and large volume.
 
 Results will go in a separate note.
+
+---
+
+## Amendment 1: the coupling grid (DRAFT, 7 December 2026; not adopted)
+
+**Status.** Proposed, not binding. It takes effect only when I adopt it by a commit that changes this line, before
+any Stage 1½ slope is frozen or any Stage 2 spectrum is computed.
+
+### Why
+
+Stage 1 showed that no point of the registered grid $g^2\in\{0.01,\dots,0.5\}$ can pass the frozen validity cut. The
+cut requires less than $10^{-3}$ of the ground state's weight outside the region where separation is certified. The
+two inputs below, both computed and not certified, turn that into numbers.
+
+**Widths** (`research/poincare-small-volume-20261206/amend1_widths.py`, `amend1_widths.json`).
+- **The model.** The nine-mode Hamiltonian is $H=-\tfrac G2\Delta_K+V/G$ (BVQ units), with
+  $V=\tfrac18\nabla c^TK^{-1}\nabla c$ and $G=120g^2$.
+- **Frequency checks.** It reproduces the frequencies $\sqrt t$ ($\times3$) and $1/\sqrt t$ ($\times6$) at $\theta$,
+  and the six band frequencies halved at $\alpha$.
+- **At $\theta$.** The harmonic ground state is isotropic in Frobenius coordinates, with variance $G/2$, at every
+  $t$. So 99.9% of it lies within $3.72\sqrt G$.
+- **At $\alpha$.** It is narrower: $2.70\sqrt G$ to $2.94\sqrt G$.
+- **The binding constraint** is therefore $\theta$, independent of $t$:
+
+| certified radius $r$ around each well | 0.10 | 0.25 | 0.50 | 1.00 |
+|---|---|---|---|---|
+| largest $g^2$ with $<10^{-3}$ of the weight outside | $6.0\times10^{-6}$ | $3.8\times10^{-5}$ | $1.5\times10^{-4}$ | $6.0\times10^{-4}$ |
+| tunnelling action $8\pi^2/(120g^2)$ at that $g^2$ | $1.1\times10^{5}$ | $1.7\times10^{4}$ | $4.4\times10^{3}$ | $1.1\times10^{3}$ |
+
+**Far from the valley** (`amend1_farfield.py`, `amend1_farfield.json`; sectors 12, 20 and 24, floating point).
+- Separation fails well outside the instanton region. At $t\in\{0.4822,1,3\}$, $\rho<1$ at $|M|_F\approx2$–$4$ in
+  several directions, for example $-2\cdot\mathbb 1$, $\operatorname{diag}(3,0,0)$, and a random direction of norm 4.
+- At $M=4\cdot\mathbb 1$ a tower mode is unstable: $H+GG^*$ has a negative eigenvalue in sector 12.
+- So the nine-mode reduction cannot hold beyond $|M|_F\approx2$, whatever certificate is used.
+
+### What follows, before any choice
+
+Inside any region where the reduction can hold, the cut forces $G\lesssim(r/3.72)^2$ with $r\lesssim1.5$. That means
+$G\lesssim0.16$ and a tunnelling action of at least about 500. **Under the validity cut, Stage 2 is two independent
+perturbative wells.** Tunnelling between $\theta$ and $\alpha$ is suppressed by at least about $e^{-500}$ everywhere
+except an exponentially narrow neighbourhood of the crossings. It cannot be observed in a controlled nine-mode
+calculation on this quotient. Observing it needs the wavefunction to reach $|M|\sim5$ or more, where this reduction
+fails and the tower itself destabilises.
+
+This is the same factor 120 seen from the other side. It makes the tunnelling action small in units of the
+four-dimensional coupling. It also makes the nine modes so floppy that keeping them inside the region of validity
+requires a coupling at which that small action is still huge.
+
+### Proposed changes
+
+- **A1.1 Coupling grid.** Replace $\{0.01,0.02,0.05,0.1,0.2,0.5\}$ by $g^2\in\{1,2,5,10\}\times10^{-5}$ at every grid
+  $t$. All four are below the $r=0.5$ limit $1.5\times10^{-4}$.
+- **A1.2 Certified region.** Certify $\rho>1.3$ on the Frobenius balls of radius $0.5$ around $\theta$ and around the
+  $\alpha$ orbit, closed under colour rotations and the Berger circle, in all nine directions. Use bounds that are
+  second order in the transverse displacement. The first-order tube bounds certify only 0.01–0.25.
+  - The instanton tube is **not** required for validity at these couplings, since the weight there is
+    $O(e^{-S})$.
+  - **Fallback:** if only $r_c<0.5$ certifies at some $t$, that $t$ keeps only the grid points with
+    $g^2\le r_c^2/1660$. The rest are reported as outside validity, not run.
+- **A1.3 Validity test.** Use the actual Stage 2 ground state, not the harmonic estimate. Report its weight outside
+  each certified ball, and apply the frozen $10^{-3}$ cut to that.
+- **A1.4 Predictions under the new grid.**
+  - **R1** is unchanged and becomes the central test: the weak-coupling limit of each well.
+  - **R2.** The unmixed crossing and its frozen slope $s$ are unchanged. The gate is moved from "$g^2\le0.02$" to the
+    new grid. The avoided-crossing gap is reported as below numerical resolution, not measured.
+  - **R3**, the crossover, is replaced by the structural statement above: no controlled crossover exists in this
+    reduction. This is reported as R3's result, not left blank.
+  - **R4** is reported. At these couplings it is essentially implied by R1 plus the $O(g^2)$ shift, so it is no
+    longer an independent test, and I say so.
+  - **R5** is unchanged.
+- **A1.5 Stage 2 method.** Because the wells decouple, compute each well's low levels separately:
+  - Rayleigh–Schrödinger perturbation theory to $O(g^4)$, checked by Rayleigh–Ritz with Temple bounds in a harmonic
+    basis;
+  - the colour-singlet condition imposed at each well.
+
+### What this gives up, and the alternative
+
+Adopting A1 turns the registered question, "is the vacuum in the non-trivial sector?", into a sharper but narrower
+one. At small volume, does the one-loop ordering survive the first quantum correction in each well, and where exactly
+do the crossings move? The tunnelling physics I set out to test is ruled out inside this reduction, by the reduction's
+own validity limit, not by a choice.
+
+The alternative is a different study: enlarge the slow subspace to include the sector-12 modes that soften and go
+unstable at large $|M|$, and register it separately. That is where both the tunnelling and the tower instability live.
+
+### Decisions needed
+
+1. Adopt A1.1–A1.5 as written, or with a different radius or grid.
+2. Whether to register the enlarged-subspace study (the nine modes plus sector 12) as a separate programme.

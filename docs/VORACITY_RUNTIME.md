@@ -80,6 +80,9 @@ prefix. Retrying the same content is idempotent. The storage layer is dedicated
 to immutable prepared objects; it does not modify the bundle WAL or add a
 cross-bundle transaction guarantee. Windows process-restart persistence is
 tested; this does not establish Windows hardware power-loss durability.
+Bundle snapshots and bundle exports do not contain these objects. Back up the
+`voracity-v1` directory as well, or use a full-volume snapshot; recovery from a
+bundle-only backup requires preparing frames and projecting observations again.
 
 JSON float-roundtrip parsing is enabled to preserve persisted f64 values exactly.
 On cache misses, files are bounded and checksum-verified. A process-wide cache
@@ -107,11 +110,13 @@ cargo build --locked --release --features "kahler imagine sharded transactions p
 python scripts/voracity_mutations.py --output build/voracity-mutations
 python scripts/voracity_live.py --binary target/release/gigi-stream.exe --output build/voracity-live
 python scripts/voracity_benchmark.py --binary target/release/voracity_probe.exe --bio-repo PATH_TO_BIOCHAR --output build/voracity-benchmark
+python scripts/voracity_transport.py --engine target/release/gigi-stream.exe --probe target/release/voracity_probe.exe --output build/voracity-transport
 ```
 
 On Linux, omit `.exe`. Use new output directories on reruns.
 The full engine suite runs sequentially because existing gauge tests share a
-process-wide registry; tests are not skipped. Export reference
+process-wide registry. No additional test filters are applied; existing
+`#[ignore]` declarations remain in effect and their count is reported. Export reference
 fixtures only deliberately: `python scripts/voracity_export.py PATH_TO_BIOCHAR`.
 Tests compare support, coefficients, loss, branches and refusal status, and
 require exact before/after-reopen results. The live test kills and restarts a

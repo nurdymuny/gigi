@@ -18,6 +18,7 @@ mutations=[
  ('remove_float_roundtrip','Cargo.toml','"preserve_order","float_roundtrip"','"preserve_order"','voracity_reference','unchanged_archived_cohort_and_noisy_controls_match_python'),
  ('remove_forward_comparison','src/voracity/solver.rs','method=="backward" || self.better(&back,&best)','true','voracity_reference','noisy_forward_candidate_is_retained_when_backward_is_worse'),
  ('remove_cache_recency','src/voracity.rs','self.recency.retain(|p|p.as_path()!=path);\n        self.recency.push_back(path.to_path_buf());','', 'lib','voracity::tests::cache_keeps_hot_geometry_when_new_batches_arrive'),
+ ('remove_returned_coefficients','src/voracity/solver.rs','"coefficients":best.coefficients.as_slice()','"coefficients":Vec::<f64>::new()','voracity_reference','unchanged_archived_cohort_and_noisy_controls_match_python'),
 ]
 records=[]
 with tempfile.TemporaryDirectory(prefix='voracity-removals-') as td:

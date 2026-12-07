@@ -29,6 +29,7 @@ jobs:
           git -C build/biochar checkout --detach FETCH_HEAD
           python -m pip install -r build/biochar/experiments/voracity_dual/requirements.txt
       - run: python scripts/voracity_benchmark.py --binary target/release/voracity_probe --bio-repo build/biochar --output build/benchmark
+      - run: python scripts/voracity_transport.py --engine target/release/gigi-stream --probe target/release/voracity_probe --output build/transport
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,3 +38,4 @@ jobs:
             build/mutations
             build/live
             build/benchmark
+            build/transport

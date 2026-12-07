@@ -15,8 +15,14 @@ fn noisy_forward_candidate_is_retained_when_backward_is_worse() {
 #[test]
 fn unchanged_archived_cohort_and_noisy_controls_match_python() {
     let fixtures: Value=serde_json::from_str(include_str!("fixtures/voracity/reference.json")).unwrap();
+    let cases=fixtures["cases"].as_array().unwrap();
+    assert_eq!(cases.len(),146);
+    assert_eq!(cases.iter().filter(|c|c["kind"]=="archived").count(),140);
     let dir=tempfile::tempdir().unwrap();
-    for case in fixtures["cases"].as_array().unwrap() {
+    for case in cases {
+        let expected=case["expected"].as_object().unwrap();
+        assert_eq!(expected.len(),5);
+        for method in ["forward","forward_swap","backward","hybrid","v2"] {assert!(expected.contains_key(method));}
         let call=|action:&str,v:Value|execute(dir.path(),"reference",action,&v).unwrap();
         let f=call("prepare",json!({"dictionary":case["dictionary"]}));
         let b=call("project",json!({"frame":f["frame"],"observations":[case["observation"]],"noise_bounds":[case["noise"]]}));
@@ -33,6 +39,7 @@ fn unchanged_archived_cohort_and_noisy_controls_match_python() {
             assert_eq!(result["swap_status"],expected["swap_status"]);
             assert_eq!(result["selected_branch"],expected["selected_branch"]);
             assert!((result["loss"].as_f64().unwrap()-expected["loss"].as_f64().unwrap()).abs()<1e-9,"{} {method} {kernel}",case["name"]);
+            assert_eq!(result["coefficients"].as_array().unwrap().len(),expected["coefficients"].as_array().unwrap().len());
             for (a,b) in result["coefficients"].as_array().unwrap().iter().zip(expected["coefficients"].as_array().unwrap()) {assert!((a.as_f64().unwrap()-b.as_f64().unwrap()).abs()<1e-7);}
         }}
     }

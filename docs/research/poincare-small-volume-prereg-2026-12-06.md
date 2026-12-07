@@ -1,8 +1,9 @@
 # Small-volume Yang–Mills on the Berger–Poincaré sphere: registration
 
-Bee Rosa Davis · 6 December 2026 · **Draft 2, not frozen.** It becomes
-binding only when I freeze it unchanged before Stage 1 runs. Follows *Flat Holonomy and the Six-Mode Band on the
-Berger–Poincaré Sphere* (the *holonomy paper*).
+Bee Rosa Davis · 6 December 2026 · **Frozen 6 December 2026, before any Stage 1 computation.** This is binding
+from the commit that adds this line. Changes after it go in dated amendments below. Follows *Flat Holonomy and the
+Six-Mode Band on the Berger–Poincaré Sphere* (the *holonomy paper*). Stage 0 results:
+[`poincare-small-volume-stage0-2026-12-06.md`](poincare-small-volume-stage0-2026-12-06.md).
 
 ## The question
 
@@ -77,6 +78,8 @@ Nothing in Stages 1 and 2 runs until Stage 0 is complete. Each item is proved, c
   - **(b) $t=1$.** The symmetric round instanton lies in the family and attains (a). Quoted from the round-cylinder
     results; the descent of the symmetric solution is to be proved.
   - **(c) $t\ne1$.** It is **not assumed** that the round one-parameter path, or any path in the family, is ASD.
+    *Resolved in Stage 0: for every $t>0$ an ASD instanton from $\alpha$ to $\theta$ lies in the plane
+    $\operatorname{diag}(a,b,b)$ of the family. It is not the round path.*
     - The Berger Hodge star weights the curvature components differently.
     - Whether the bound is attained inside the family is an open question, reported either way.
   - **(d) Reduced model, every $t$.** With $V=\tfrac12|\nabla W|^2$ (*Six Shapes*), every reduced Euclidean path
@@ -120,6 +123,32 @@ sectors $j\in\{0,12,20,24,30,32,36,\dots\}$ with multiplicities $m_0(j)$, and ex
   $\mathcal E_\alpha(t)-(\sqrt{t+8}-\sqrt t)$ at the thirteen replay values of $t$.
 - **C2.** The $\log\mu$ coefficient of $V_1$ equals $b_0=22/3$ times the classical potential, to $10^{-6}$ relative.
 - **C3 (reported).** The same code on $S^3$, compared with van den Heuvel's valley potential after scheme conversion.
+
+**Stage 1 specification, fixed at freeze.**
+
+- **Definition.** In background Feynman gauge,
+  $V_1(M)=\tfrac12\sum_{j\ge12}m_0(j)\big[\operatorname{tr}\sqrt{(H+GG^*)_j}-\operatorname{tr}\sqrt{(G^*G)_j}\big]$,
+  $\zeta$-regularised at $\mu=1/R$. It is reported relative to $V_1(\theta)$.
+  - $(H+GG^*)_j$ is the vector operator in sector $j$. $(G^*G)_j$ is the ghost operator. The temporal component
+    cancels one ghost.
+  - The $j=0$ sector is excluded on both sides. Its one-forms are the nine modes. Its scalars are the constant gauge
+    transformations, which Gauss's law handles in Stage 2.
+- **Regularisation.**
+  - Split the Mellin integral at $T$. Above $T$, use the computed spectra.
+  - Below $T$, use the identity term of the heat trace, $\tfrac{1}{120}$ of the cover's. Its relative coefficients
+    are $\Delta A_1=0$, $\Delta A_2\propto\int|F|^2$ from Gilkey's $a_2$, and $c_3$ fitted from the spectra on a
+    window above $T$.
+  - Subtract the $j=0$ modes' Taylor series exactly.
+  - Nonidentity deck terms below $T$ are dropped. Their size is reported.
+- **$T$, the spectral cutoff in $j$, and the fit window** are chosen by convergence checks, which are reported. The
+  quoted uncertainty is the larger of the convergence spread and $|c_3|$'s fit error times $T$.
+- **First evaluation set.** The instanton plane $\operatorname{diag}(a,b,b)\cap\mathcal R_t$ at every grid $t$. The
+  off-plane directions needed for Stage 2 come next, by the same code.
+- **C2** is checked two ways:
+  - Gilkey's $\Delta A_2$ against $-b_0/(8\pi^2)$ times the classical energy, the registered test;
+  - $\Delta A_2$ against a fit of the spectral heat trace, reported.
+- **C3** is a gate only if van den Heuvel's valley coefficients can be read off unambiguously. Otherwise it is
+  reported as not done.
 
 ## Stage 1½: the frozen slope (layer B, computed before Stage 2)
 
@@ -171,8 +200,14 @@ $$H=-\frac{G}{2}\Delta_M+\frac{V(M)}{G}+V_1(M),\qquad G=120\,g^2,$$
     registration.
   - Until then, every result here is a **two-well** result.
 
-**Validity cut, fixed now.** A point counts only if $t$ passed P0.5 and the ground state puts less than $10^{-3}$ of
-its weight outside the region where P0.5 certified separation.
+**Validity cut, fixed at freeze.**
+- A point counts only if two things hold:
+  - its $t$ has certified separation $\rho>1.3$ (P0.5);
+  - its ground state puts less than $10^{-3}$ of its weight outside the region where that bound is certified.
+- At freeze, every grid value of $t$ is certified on the instanton region $\mathcal R_t$ of the plane
+  $\operatorname{diag}(a,b,b)$. The thinnest is $t=3$, with $\rho\ge1.310$.
+- Certifying the same bound off that plane, wherever Stage 2 wavefunctions have weight, is a prerequisite for Stage 2.
+  It will be registered as an amendment before Stage 2 runs.
 
 **What would count against me.**
 

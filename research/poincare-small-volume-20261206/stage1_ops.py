@@ -54,8 +54,8 @@ def background_M(Mth, t):
     return [2 * np.asarray(Mth[i], float) / s[i] for i in range(3)]
 
 
-def operators_M(j, t, Mth):
-    """(A, Gh) at a general background M (theta coefficients)."""
+def operators_M(j, t, Mth, with_G=False):
+    """(A, Gh) at a general background M (theta coefficients); with_G=True also returns the gauge map G."""
     rho, _ = spin(j) if j > 0 else ([sps.csr_matrix((1, 1), dtype=complex)] * 3, None)
     d = j + 1
     r = 3
@@ -96,6 +96,8 @@ def operators_M(j, t, Mth):
     G = sps.vstack(L, format="csr")
     A = H + G @ G.conj().T
     Gh = G.conj().T @ G
+    if with_G:
+        return A.tocsr(), Gh.tocsr(), G.tocsr()
     return A.tocsr(), Gh.tocsr()
 
 

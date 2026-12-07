@@ -65,7 +65,7 @@ are $j=2$ modes, which do not survive the Poincaré quotient.
   - Then find its continuation off the round metric and off the symmetric ray. A closed form in $(a,b,t)$ on the
     plane is the target.
   - Failing a proof, certify it with interval arithmetic on a grid with a Lipschitz bound.
-- **E0.2 The instability locus.**
+- **E0.2 The instability locus.** *Done 7 December 2026, computed with certified lower bounds: [E0.2](poincare-e02-instability-locus-2026-12-07.md).*
   - Map $\Sigma_t=\{M:\lambda_{\min}(\text{sector }12)=0\}$ in the nine-dimensional family, modulo symmetry, at the
     grid $t$.
   - Report its distance from both wells and from the instanton.

@@ -179,6 +179,87 @@ Every partial sum from $N=2$ to $16$ lies inside the bound, and the script fails
 three orders of magnitude, as a Cauchy estimate on the full radius should be. This checks the
 algebra and the bound against the exact phase equation. It does not test the finite-wall tail.
 
+## The finite wall, closed: a certified disk eigenvalue from the series
+
+The bounds above control the phase series. For the disk, the gap between the series and the actual
+eigenvalue can also be written exactly and bounded explicitly. That closes the finite-wall gate in $n=2$.
+
+**Exact root condition.** The radial eigenfunction is the conical function $P_{-1/2+ik}(\cosh r)$.
+Its two-term large-argument connection formula gives, for the first Dirichlet root $k_1$,
+$$
+k_1R+\delta(k_1)+\varepsilon(k_1,R)=\pi,\qquad
+\varepsilon(k,R)=k\log\bigl(1+e^{-2R}\bigr)+\arg{}_2F_1\!\Bigl(\tfrac14-\tfrac{ik}{2},\tfrac34-\tfrac{ik}{2};1-ik;\operatorname{sech}^2R\Bigr).
+$$
+The phase starts at $0$ when $k=0$, so the first crossing of $\pi$ is the first zero. I check this
+condition against zeros of the conical function found directly by sign change. At $R=2,4,8,15$ the
+two agree to $10^{-46}$. Without $\varepsilon$ they differ by $10^{-3}$ at $R=2$.
+
+**The wall term is $O(e^{-2R})$, not $O(e^{-R})$.** Both parts of $\varepsilon$ carry $e^{-2R}$, since
+$\operatorname{sech}^2R\le4e^{-2R}$. With $x=\operatorname{sech}^2R$, $|a|=\sqrt{1/16+k^2/4}$ and
+$|b|=\sqrt{9/16+k^2/4}$, every hypergeometric coefficient is at most $|ab|$ in modulus. Hence
+$$
+|\varepsilon|\le E:=k_{\rm up}e^{-2R}+\frac{\pi}{2}\,|ab|\,\frac{x}{1-x}.
+$$
+At $R=8$ the measured $\varepsilon(k_1)$ is $-0.077\,e^{-2R}$.
+
+**From the wall to the eigenvalue.** Let $q$ be the phase root and $P\ge\sup|g'|$ on $[0,k_{\rm up}]$.
+Here $k_{\rm up}=(\pi+0.5960+E)/W$, and $P=2\zeta(3)(2k_{\rm up})^2/(1-(2k_{\rm up})^2)$. Then
+$|k_1-q|\le\eta:=E/(W-P)$, and
+$$
+\Bigl|\lambda_1(R)-\tfrac14-\sum_{j=2}^{N}C_jW^{-j}\Bigr|
+\le 0.1936\,\frac{(8.5/W)^{N+1}}{1-8.5/W}+\eta\,(2q_{\rm up}+\eta),
+\qquad q_{\rm up}=\frac{\pi+0.5960}{W}.
+$$
+This holds for every $R$ with $W>8.5$, i.e. $R>7.11$. Every step is an inequality, and
+[certify-disk-eigenvalue.py](certify-disk-eigenvalue.py) evaluates it in interval arithmetic.
+
+**Certified values.** The table uses 80 terms of the series and no eigenvalue solver.
+
+| $R$ | $\lambda_1$ from the series | Certified half-width | Wall part | Truncation part | Check |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 8 | 0.36741667341342 | $6.6\times10^{-4}$ | $2.2\times10^{-7}$ | $6.6\times10^{-4}$ | conical zero, off by $6.7\times10^{-10}$ |
+| 10 | 0.32827076167634594 | $2.9\times10^{-10}$ | $3.7\times10^{-9}$ (in $E$) | $4.0\times10^{-11}$ | conical zero, off by $6.8\times10^{-12}$ |
+| 15 | 0.287125274228165810 | $4.2\times10^{-15}$ | $1.4\times10^{-13}$ (in $E$) | $3.3\times10^{-24}$ | conical zero, off by $1.0\times10^{-16}$ |
+| 20 | 0.271678838709000107 | $1.0\times10^{-19}$ | $6.1\times10^{-18}$ (in $E$) | $1.1\times10^{-33}$ | conical zero, off by $2.1\times10^{-21}$ |
+| 40 | 0.255765983124598095922912 | $1.0\times10^{-37}$ | $2.3\times10^{-35}$ (in $E$) | $5.1\times10^{-57}$ | saved root, inside its 21-place rounding |
+| 80 | 0.251490168174759798211805 | $<10^{-55}$ | $4.0\times10^{-70}$ | $7.3\times10^{-81}$ | saved root, inside its 21-place rounding |
+| 160 | 0.250378940779592473657695 | $<10^{-55}$ | $1.3\times10^{-139}$ | $5.7\times10^{-105}$ | saved root, inside its 21-place rounding |
+
+The "wall part" column is $E$, the bound on the phase error. The eigenvalue error it causes is
+$\eta(2q_{\rm up}+\eta)$, smaller by about a factor $W^2/7$. The script stops if any check falls
+outside its enclosure.
+
+What this gives: in the disk, for $R>7.11$, the first Dirichlet eigenvalue now has a formula with a
+rigorous error bar and no root-finding. Below $R\approx10$ the truncation term dominates, and above it
+the wall term does. Two limits remain.
+- The connection formula is standard, and I verified it numerically to 46 digits. I have not yet
+  written out its derivation in the draft.
+- This covers $n=2$ only. Even $n\ge4$ needs the same exact wall term for its own conical function.
+  Odd $n$ is already exact (Kristály's transcendental equations).
+
+## Prior art
+
+I searched for higher-order terms before claiming anything.
+- **Leading term.** The lower bound $\lambda_1\ge\alpha^2$ is McKean (1970). The term
+  $\alpha^2+\pi^2/R^2+O(R^{-3})$ is due to Savo (*Ann. Global Anal. Geom.* 35, 2009, Thm 5.6) and
+  Artamoshin (*Math. Proc. Camb. Phil. Soc.* 160, 2016).
+- **The shift.** The $R^{-3}$ term, which is exactly the shift $W=R+\psi(1)-\psi(\alpha)$, including
+  $2\log2$ in the disk, is Kristály, *New features of the first eigenvalue on negatively curved
+  spaces*, Adv. Calc. Var. (2020), arXiv:1810.06487, Thm 1.1. Park (arXiv:2606.10416) reads the same
+  constant as a zero-energy scattering length.
+- **Exact $\mathbb H^3$.** The formula $\lambda_1=1+\pi^2/R^2$ is classical (Savo Thm 5.6(ii);
+  Borisov–Freitas, *Comm. Anal. Geom.* 25, 2017). The odd-dimensional transcendental equations are in
+  Kristály §3.
+- **Zeros of conical functions.** I found no published large-$R$ expansion of the first zero of
+  $P_{-1/2+i\tau}(\cosh R)$ in $\tau$. That includes DLMF §14.20, Dunster (1991, 2024) and
+  Gil–Segura–Temme. Hobson §237 remains unread.
+
+I found nothing beyond $R^{-3}$. The new parts here are:
+- the all-order series and its coefficient rule;
+- the zeta-value coefficients from $4\zeta(3)\pi^4/W^5$ on, and the parity structure;
+- the explicit radius and truncation bounds;
+- the certified finite-radius eigenvalue.
+
 ## The first useful Helike test
 
 The $1/4$ comparison is not a spectral identity. The substitution

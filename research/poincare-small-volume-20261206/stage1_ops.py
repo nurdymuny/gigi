@@ -45,13 +45,24 @@ def background(a, b, t):
 
 def operators(j, t, a, b):
     """(A, Gh): sparse vector operator H + G G^* (3rd x 3rd) and ghost operator G^* G (rd x rd)."""
+    return operators_M(j, t, np.diag([a, b, b]).astype(float))
+
+
+def background_M(Mth, t):
+    """Builder rows 2 M_i / sqrt(g_i) for a general 3 x 3 theta-coefficient matrix (rows: frame, columns: colour)."""
+    s = np.sqrt(np.array([t, 1.0, 1.0]))
+    return [2 * np.asarray(Mth[i], float) / s[i] for i in range(3)]
+
+
+def operators_M(j, t, Mth):
+    """(A, Gh) at a general background M (theta coefficients)."""
     rho, _ = spin(j) if j > 0 else ([sps.csr_matrix((1, 1), dtype=complex)] * 3, None)
     d = j + 1
     r = 3
     g = np.array([t, 1.0, 1.0])
     s = np.sqrt(g)
     c = C * s[None, None, :] / (s[:, None, None] * s[None, :, None])
-    M = background(a, b, t)
+    M = background_M(Mth, t)
     Ir, Id = sps.identity(r, format="csr"), sps.identity(d, format="csr")
     n = r * d
     In = sps.identity(n, format="csr")

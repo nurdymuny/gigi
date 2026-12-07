@@ -8,7 +8,8 @@ before any of this ran). Scripts and receipts: `research/poincare-small-volume-2
 - C1 and C2 pass.
 - $V_1$ is computed on the instanton plane at every grid $t$, with uncertainties.
 - C3 is not done.
-- The off-plane directions Stage 2 needs are not yet evaluated.
+- The off-plane directions are now evaluated too (second derivatives, checked at finite distance).
+- $\rho>1.3$ is certified on a tube around the plane.
 
 Every $V_1$ value here is **computed, not certified**, as registered.
 
@@ -112,15 +113,110 @@ What this shows:
   **positive** for $t\ge2.5$, reaching $+0.097$ at $(1,0)$ at $t=3$. So the valley's one-loop landscape is not
   simply a deepened copy of the classical one.
 
+## Off the plane (second derivatives)
+
+**Method.** At each plane point I compute the full quadratic part of $V_1$ on the gauge slice (`stage1_offplane.py`,
+`stage1_offplane.json`; 207 points, all nine $t$).
+- **Five directions.**
+  - In the plane: $V_{aa}$, $V_{bb}$ and $V_{ab}$, along $E_{00}$ and $E_{11}+E_{22}$, raw coordinates.
+  - Two transverse curvatures, each along a unit vector in the kinetic metric $|X|_G^2=\sum\sqrt t\,g^{ii}X_{ia}^2$:
+    - $\kappa_1$ along the charge-1 normal $n_1\propto t\,b\,E_{01}+a\,E_{10}$, which is orthogonal to the colour
+      orbit;
+    - $\kappa_2$ along the charge-2 normal $n_2\propto E_{11}-E_{22}$.
+- **Why that is complete.** Colour rotations and the Berger circle are symmetries, and charge conservation removes
+  every other cross term. So these coefficients are the whole quadratic part.
+- **How.** The second derivative of each trace comes from the Daleckii–Krein formula in the charge-block eigenbasis,
+  for the energy function and for the 25 window heat kernels. The $j=0$ part and $c_2$ are handled by exact central
+  differences.
+
+**Checks** (`stage1_offplane_validate.json`, `stage1_offplane_check.json`).
+- **Per sector.** The Daleckii–Krein formula matches dense finite differences of the traces to $3\times10^{-5}$
+  relative. That is the roundoff level of those finite differences.
+- **Full $V_1''$ in the plane.** It matches the plane code's finite difference to $4\times10^{-6}$.
+- **Built-in symmetry checks.**
+  - At $t=1$, $\kappa_1=\kappa_2$ at every point of the diagonal, as the extra symmetry there requires.
+  - At $\theta$ the Hessian factors as a frame matrix times the identity on colour. The computed values obey this
+    exactly; for example $\kappa_1(\theta)=\sqrt t\,V_{aa}(\theta)$.
+- **How far the quadratic part holds.** Dense evaluation at finite distance, at $T=2\times10^{-3}$, at three points
+  and along both normals. The relative error of $\tfrac12\kappa\delta^2$ is at most $1.0\%$ at $\delta=0.1$, $4.0\%$
+  at $0.2$ and $9.4\%$ at $0.3$.
+
+**At the wells** (paper units; raw coordinates in the plane, $G$-unit normals off it):
+
+| $t$ | 0.4 | 0.4822 | 0.6 | 1 | 1.5 | 2 | 2.1117 | 2.5 | 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| $\theta$: $V_{aa}$ | -1.880 | -1.590 | -1.283 | -0.681 | -0.299 | -0.070 | -0.030 | +0.086 | +0.201 |
+| $\theta$: $V_{bb}$ | -0.402 | -0.634 | -0.880 | -1.361 | -1.658 | -1.827 | -1.855 | -1.935 | -2.010 |
+| $\theta$: $\kappa_1$ | -1.189 | -1.104 | -0.994 | -0.681 | -0.366 | -0.099 | -0.044 | +0.136 | +0.349 |
+| $\theta$: $\kappa_2$ | -0.318 | -0.456 | -0.568 | -0.681 | -0.677 | -0.646 | -0.638 | -0.612 | -0.580 |
+| $\alpha$: $V_{aa}$ | +0.032 | +0.131 | +0.236 | +0.450 | +0.592 | +0.682 | +0.698 | +0.747 | +0.797 |
+| $\alpha$: $V_{bb}$ | -0.878 | -0.803 | -0.697 | -0.368 | -0.021 | +0.275 | +0.336 | +0.533 | +0.760 |
+| $\alpha$: $V_{ab}$ | -0.919 | -0.984 | -1.063 | -1.268 | -1.448 | -1.584 | -1.611 | -1.694 | -1.786 |
+| $\alpha$: $\kappa_1$ | +1.300 | +1.185 | +1.103 | +1.084 | +1.203 | +1.353 | +1.387 | +1.506 | +1.658 |
+| $\alpha$: $\kappa_2$ | +4.211 | +3.280 | +2.416 | +1.084 | +0.482 | +0.212 | +0.172 | +0.066 | -0.022 |
+
+**What this shows.**
+- **$\theta$ is a local maximum of $V_1$ in most directions.** The tower softens the trivial well.
+- **$\alpha$ is curved upward transversally.** $\kappa_1$ is between $+1.08$ and $+1.66$. $\kappa_2$ falls from
+  $+4.2$ at $t=0.4$ to about $0$ at $t=3$.
+- **Along the path** (three sampled points per $t$):
+  - $\kappa_1$ changes sign at $t\le1.5$ and is positive at all three points for $t\ge2$.
+  - $\kappa_2$ is positive at all three points for $t\le0.6$, changes sign at $t=1$ and $1.5$, and is negative at all
+    three for $t\ge2$.
+  - So the fast modes reshape the valley's cross-section differently on the two sides of the crossings, as well as
+    along it.
+
+## Separation off the plane (certified)
+
+`p05_tube_cert.py` and `p05_tube_cert.json` certify $\rho>1.3$ on a tube
+$\{P+D\}$. Here $P\in\mathcal R_t$, $D=d_1E_{01}+d_2E_{10}+d_3(E_{11}-E_{22})+d_4(E_{12}+E_{21})$ with
+$|D|_F\le r$, and the tube includes all its colour and Berger-circle images.
+- The operators are exactly quadratic in $(a,b,d)$. So the change from the plane is bounded by exact coefficient
+  norms: $r\sqrt{\sum_k(\cdots)^2}+r^2\lambda_{\max}(N)$.
+- The quadratic model is checked at a mixed point to $10^{-20}$.
+- Sectors 12 and 20 are numeric. Every $j\ge24$ uses the analytic floor, with row norms enlarged by $r$ and $|F|$
+  enclosed over the tube.
+
+The largest radius in the ladder $\{0.5,0.4,\dots,0.01\}$ that certifies:
+
+| $t$ | 0.40 | 0.4822 | 0.60 | 1.0 | 1.5 | 2.0 | 2.1117 | 2.5 | 3.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| certified $r$ | 0.075 | 0.1 | 0.15 | 0.25 | 0.15 | 0.1 | 0.1 | 0.075 | 0.01 |
+
+- These radii are what a norm bound can prove, not where separation fails. The bound treats the change as first
+  order, but charge conservation makes the first-order shift of every eigenvalue vanish. A second-order bound with a
+  gap would give much larger radii.
+- $t=3$ is the tightest, because its plane margin is the thinnest: certified $\rho\ge1.31$ against the cut $1.3$.
+
+## The coupling scale: a problem for Stage 2 as registered
+
+Two independent estimates say the registered couplings $g^2\in\{0.01,\dots,0.5\}$ are outside the regime this
+reduction can serve.
+
+1. **Wavefunction width.** With $G=120g^2$, the harmonic ground state around $\theta$ has variance $G/2=60g^2$ per
+   coordinate, so $\sigma\approx0.77$ at $g^2=0.01$. That is as wide as the valley itself.
+   - Keeping less than $10^{-3}$ of the weight outside a transverse tube of radius $r$ needs $r\gtrsim4.3\sigma$
+     (four transverse dimensions).
+   - With the radii certified here that means $g^2\lesssim5\times10^{-5}$ at best ($t=1$). Even an ideal certificate
+     to $r=1$ would need $g^2\lesssim9\times10^{-4}$.
+   - The wavefunction around $\theta$ also extends to $a,b<0$, which $\mathcal R_t$ does not include.
+2. **One-loop against tree curvature at $\theta$.**
+   - The tree curvature is $1/G$ per coordinate (BVQ units).
+   - $V_1$'s curvature there is about $-\tfrac12\times(0.3$ to $2.0)$ in BVQ units.
+   - They are equal at $g^2\approx0.008$–$0.05$, depending on $t$ and the direction.
+   - Above that, the one-loop term is not a correction around $\theta$. It overturns the tree curvature in some
+     directions.
+
+So under the frozen validity cut, no point of the registered grid can count. The natural amendment is a coupling grid
+near $g^2\sim10^{-5}$–$10^{-4}$, where the two wells are deep, tunnelling is tiny and the reduction is under
+control. With it, a larger certified region is needed: second-order tube bounds, and negative $a,b$. That choice
+belongs to me, as an amendment before Stage 2. The physics is clear either way: the factor 120 that makes the
+tunnelling action small also makes the nine-mode wavefunctions wide. The same factor cuts both ways.
+
 ## Not yet done, before Stage 1½ and Stage 2
 
-1. **Off-plane evaluation.** The nine-mode wavefunctions in Stage 2 have weight off $\operatorname{diag}(a,b,b)$.
-   Once colour is removed, the evaluation set has five dimensions at $t\ne1$. Off the plane the circle symmetry is
-   lost, so the charge-block speed-up goes and the cost per point rises. I would evaluate a quadratic, and then
-   quartic, expansion of $V_1$ in the four transverse directions along the valley, as van den Heuvel does, and check
-   it at sampled off-plane points.
-2. **Separation off the plane.** Stage 2 needs $\rho>1.3$ certified wherever its wavefunctions have weight. This is
-   the amendment the frozen registration requires before Stage 2.
+1. **The coupling grid** (above). This needs an amendment before Stage 2.
+2. **A larger certified region** for the amended grid: second-order tube bounds, and negative $a,b$.
 3. **C3.** Read van den Heuvel's coefficients and convert schemes, or leave it reported as not done.
-4. **Stage 1½.** The order-$g^2$ well energies need $V_1$'s curvature at both wells. The curvature along the plane is
-   available from these data. The transverse curvature needs item 1.
+4. **Stage 1½** now has what it needs at the wells: the full Hessian of $V_1$ at $\theta$ and $\alpha$ (table above),
+   with the nine-mode cubic and quartic terms.

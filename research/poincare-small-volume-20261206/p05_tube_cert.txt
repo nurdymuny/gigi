@@ -1,0 +1,74 @@
+t=0.40 r=0.5: not certified 
+t=0.40 r=0.4: not certified 
+t=0.40 r=0.3: not certified 
+t=0.40 r=0.25: not certified 
+t=0.40 r=0.2: not certified 
+t=0.40 r=0.15: not certified 
+t=0.40 r=0.1: not certified 
+t=0.40 r=0.075: certified 1.3018453394281926
+{"t": "0.40", "r": 0.075, "seconds": 149.3}
+t=0.4822 r=0.5: not certified 
+t=0.4822 r=0.4: not certified 
+t=0.4822 r=0.3: not certified 
+t=0.4822 r=0.25: not certified 
+t=0.4822 r=0.2: not certified 
+t=0.4822 r=0.15: not certified 
+t=0.4822 r=0.1: certified 1.3076016801411914
+{"t": "0.4822", "r": 0.1, "seconds": 116.6}
+t=0.60 r=0.5: not certified 
+t=0.60 r=0.4: not certified 
+t=0.60 r=0.3: not certified 
+t=0.60 r=0.25: not certified 
+t=0.60 r=0.2: not certified 
+t=0.60 r=0.15: certified 1.3047130826829296
+{"t": "0.60", "r": 0.15, "seconds": 119.9}
+t=1.0 r=0.5: not certified 
+t=1.0 r=0.4: not certified 
+t=1.0 r=0.3: not certified 
+t=1.0 r=0.25: certified 1.3000060902081598
+{"t": "1.0", "r": 0.25, "seconds": 311.8}
+t=1.5 r=0.5: not certified 
+t=1.5 r=0.4: not certified 
+t=1.5 r=0.3: not certified 
+t=1.5 r=0.25: not certified 
+t=1.5 r=0.2: not certified 
+t=1.5 r=0.15: certified 1.3042764504331352
+{"t": "1.5", "r": 0.15, "seconds": 128.7}
+t=2.0 r=0.5: not certified 
+t=2.0 r=0.4: not certified 
+t=2.0 r=0.3: not certified 
+t=2.0 r=0.25: not certified 
+t=2.0 r=0.2: not certified 
+t=2.0 r=0.15: not certified 
+t=2.0 r=0.1: certified 1.306335802663172
+{"t": "2.0", "r": 0.1, "seconds": 178.1}
+t=2.1117 r=0.5: not certified 
+t=2.1117 r=0.4: not certified 
+t=2.1117 r=0.3: not certified 
+t=2.1117 r=0.25: not certified 
+t=2.1117 r=0.2: not certified 
+t=2.1117 r=0.15: not certified 
+t=2.1117 r=0.1: certified 1.300317357718965
+{"t": "2.1117", "r": 0.1, "seconds": 215.2}
+t=2.5 r=0.5: not certified 
+t=2.5 r=0.4: not certified 
+t=2.5 r=0.3: not certified 
+t=2.5 r=0.25: not certified 
+t=2.5 r=0.2: not certified 
+t=2.5 r=0.15: not certified 
+t=2.5 r=0.1: not certified 
+t=2.5 r=0.075: certified 1.3010014313058178
+{"t": "2.5", "r": 0.075, "seconds": 574.2}
+t=3.0 r=0.5: not certified 
+t=3.0 r=0.4: not certified 
+t=3.0 r=0.3: not certified 
+t=3.0 r=0.25: not certified 
+t=3.0 r=0.2: not certified 
+t=3.0 r=0.15: not certified 
+t=3.0 r=0.1: not certified 
+t=3.0 r=0.075: not certified 
+t=3.0 r=0.05: not certified 
+t=3.0 r=0.03: not certified 
+t=3.0 r=0.02: not certified 
+t=3.0 r=0.01: certified 1.30016484702263
+{"t": "3.0", "r": 0.01, "seconds": 438.0}

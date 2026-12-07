@@ -1,0 +1,288 @@
+{
+ "rays": [
+  {
+   "t": 0.4822,
+   "ray": "1",
+   "first_lam_rho_below_1": 1.9,
+   "first_lam_sector12_negative": 3.1
+  },
+  {
+   "t": 0.4822,
+   "ray": "-1",
+   "first_lam_rho_below_1": 1.4,
+   "first_lam_sector12_negative": 3.0
+  },
+  {
+   "t": 0.4822,
+   "ray": "diag(1,0,0)",
+   "first_lam_rho_below_1": 2.5,
+   "first_lam_sector12_negative": 5.4
+  },
+  {
+   "t": 0.4822,
+   "ray": "diag(0,1,1)",
+   "first_lam_rho_below_1": 2.0,
+   "first_lam_sector12_negative": 4.2
+  },
+  {
+   "t": 0.4822,
+   "ray": "diag(1,-1,-1)",
+   "first_lam_rho_below_1": 1.9,
+   "first_lam_sector12_negative": 3.1
+  },
+  {
+   "t": 1.0,
+   "ray": "1",
+   "first_lam_rho_below_1": 2.1,
+   "first_lam_sector12_negative": 3.3
+  },
+  {
+   "t": 1.0,
+   "ray": "-1",
+   "first_lam_rho_below_1": 1.6,
+   "first_lam_sector12_negative": 3.3
+  },
+  {
+   "t": 1.0,
+   "ray": "diag(1,0,0)",
+   "first_lam_rho_below_1": 2.7,
+   "first_lam_sector12_negative": 4.9
+  },
+  {
+   "t": 1.0,
+   "ray": "diag(0,1,1)",
+   "first_lam_rho_below_1": 2.1,
+   "first_lam_sector12_negative": 4.3
+  },
+  {
+   "t": 1.0,
+   "ray": "diag(1,-1,-1)",
+   "first_lam_rho_below_1": 2.1,
+   "first_lam_sector12_negative": 3.3
+  },
+  {
+   "t": 2.1117,
+   "ray": "1",
+   "first_lam_rho_below_1": 1.9,
+   "first_lam_sector12_negative": 3.1
+  },
+  {
+   "t": 2.1117,
+   "ray": "-1",
+   "first_lam_rho_below_1": 1.2,
+   "first_lam_sector12_negative": 2.6
+  },
+  {
+   "t": 2.1117,
+   "ray": "diag(1,0,0)",
+   "first_lam_rho_below_1": 2.4,
+   "first_lam_sector12_negative": 4.1
+  },
+  {
+   "t": 2.1117,
+   "ray": "diag(0,1,1)",
+   "first_lam_rho_below_1": 1.8,
+   "first_lam_sector12_negative": 4.1
+  },
+  {
+   "t": 2.1117,
+   "ray": "diag(1,-1,-1)",
+   "first_lam_rho_below_1": 1.9,
+   "first_lam_sector12_negative": 3.1
+  },
+  {
+   "t": 3.0,
+   "ray": "1",
+   "first_lam_rho_below_1": 1.6,
+   "first_lam_sector12_negative": 3.0
+  },
+  {
+   "t": 3.0,
+   "ray": "-1",
+   "first_lam_rho_below_1": 1.0,
+   "first_lam_sector12_negative": 2.3
+  },
+  {
+   "t": 3.0,
+   "ray": "diag(1,0,0)",
+   "first_lam_rho_below_1": 2.2,
+   "first_lam_sector12_negative": 3.7
+  },
+  {
+   "t": 3.0,
+   "ray": "diag(0,1,1)",
+   "first_lam_rho_below_1": 1.5,
+   "first_lam_sector12_negative": 3.7
+  },
+  {
+   "t": 3.0,
+   "ray": "diag(1,-1,-1)",
+   "first_lam_rho_below_1": 1.6,
+   "first_lam_sector12_negative": 3.0
+  }
+ ],
+ "charges": [
+  {
+   "t": 1.0,
+   "lam": 0.0,
+   "sector12_min": 143.99999999999986,
+   "sector12_min_charge2": 4,
+   "sector20_min": 399.9999999999996,
+   "sector20_min_charge2": 16,
+   "sector12_modes_below_sector20_floor": 117
+  },
+  {
+   "t": 1.0,
+   "lam": 1.0,
+   "sector12_min": 99.99999999999993,
+   "sector12_min_charge2": 2,
+   "sector20_min": 323.9999999999998,
+   "sector20_min_charge2": -4,
+   "sector12_modes_below_sector20_floor": 117
+  },
+  {
+   "t": 1.0,
+   "lam": 2.0,
+   "sector12_min": 55.99999999999985,
+   "sector12_min_charge2": -6,
+   "sector20_min": 247.99999999999977,
+   "sector20_min_charge2": -16,
+   "sector12_modes_below_sector20_floor": 72
+  },
+  {
+   "t": 1.0,
+   "lam": 3.0,
+   "sector12_min": 11.999999999999881,
+   "sector12_min_charge2": -6,
+   "sector20_min": 171.99999999999966,
+   "sector20_min_charge2": -12,
+   "sector12_modes_below_sector20_floor": 33
+  },
+  {
+   "t": 1.0,
+   "lam": 3.5,
+   "sector12_min": -10.000000000000044,
+   "sector12_min_charge2": 4,
+   "sector20_min": 133.99999999999972,
+   "sector20_min_charge2": -10,
+   "sector12_modes_below_sector20_floor": 33
+  },
+  {
+   "t": 3.0,
+   "lam": 0.0,
+   "sector12_min": 65.33333333333334,
+   "sector12_min_charge2": -16,
+   "sector20_min": 161.33333333333331,
+   "sector20_min_charge2": -24,
+   "sector12_modes_below_sector20_floor": 81
+  },
+  {
+   "t": 3.0,
+   "lam": 1.0,
+   "sector12_min": 48.000000000000014,
+   "sector12_min_charge2": 12,
+   "sector20_min": 133.33333333333331,
+   "sector20_min_charge2": 20,
+   "sector12_modes_below_sector20_floor": 59
+  },
+  {
+   "t": 3.0,
+   "lam": 2.0,
+   "sector12_min": 26.078256608814858,
+   "sector12_min_charge2": -8,
+   "sector20_min": 108.00555223529003,
+   "sector20_min_charge2": 16,
+   "sector12_modes_below_sector20_floor": 36
+  },
+  {
+   "t": 3.0,
+   "lam": 3.0,
+   "sector12_min": -2.3233446368706,
+   "sector12_min_charge2": 8,
+   "sector20_min": 65.4582942846416,
+   "sector20_min_charge2": 16,
+   "sector12_modes_below_sector20_floor": 22
+  },
+  {
+   "t": 3.0,
+   "lam": 3.5,
+   "sector12_min": -17.581244571633,
+   "sector12_min_charge2": -8,
+   "sector20_min": 43.119884295310094,
+   "sector20_min_charge2": 16,
+   "sector12_modes_below_sector20_floor": 20
+  }
+ ],
+ "linear_law": [
+  {
+   "lam": 0.0,
+   "predicted": 144.0,
+   "nearest": 144.0,
+   "multiplicity": 33,
+   "global_min": 143.99999999999983
+  },
+  {
+   "lam": 0.25,
+   "predicted": 133.0,
+   "nearest": 133.0,
+   "multiplicity": 9,
+   "global_min": 132.9999999999999
+  },
+  {
+   "lam": 0.5,
+   "predicted": 122.0,
+   "nearest": 121.99999999999999,
+   "multiplicity": 9,
+   "global_min": 121.9999999999999
+  },
+  {
+   "lam": 1.0,
+   "predicted": 100.0,
+   "nearest": 99.99999999999999,
+   "multiplicity": 9,
+   "global_min": 99.99999999999977
+  },
+  {
+   "lam": 1.5,
+   "predicted": 78.0,
+   "nearest": 78.0,
+   "multiplicity": 9,
+   "global_min": 77.99999999999973
+  },
+  {
+   "lam": 2.5,
+   "predicted": 34.0,
+   "nearest": 34.00000000000001,
+   "multiplicity": 9,
+   "global_min": 33.99999999999975
+  },
+  {
+   "lam": 3.272727272727273,
+   "predicted": 0.0,
+   "nearest": 1.0644885439177662e-14,
+   "multiplicity": 9,
+   "global_min": -2.6403354749823254e-13
+  },
+  {
+   "lam": 4.0,
+   "predicted": -32.0,
+   "nearest": -31.999999999999968,
+   "multiplicity": 9,
+   "global_min": -32.000000000000625
+  },
+  {
+   "lam": -1.0,
+   "predicted": 188.0,
+   "nearest": 188.0,
+   "multiplicity": 9,
+   "global_min": 119.41350643660267
+  },
+  {
+   "lam": -2.0,
+   "predicted": 232.0,
+   "nearest": 231.99999999999997,
+   "multiplicity": 9,
+   "global_min": 75.99999999999984
+  }
+ ]
+}

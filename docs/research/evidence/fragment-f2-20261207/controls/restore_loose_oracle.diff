@@ -1,0 +1,22 @@
+--- f2_fragment_oracle.py
++++ f2_fragment_oracle.py
+@@ -4,7 +4,7 @@
+ from scipy.optimize import milp,Bounds,LinearConstraint
+ from scipy.sparse import coo_matrix
+ from .fragment_score import Problem
+-OBJECTIVE_SCALE=1e6
++OBJECTIVE_SCALE=1.
+ 
+ 
+ def certify_strict(graph,kappa=.5,lambda_m=.5,time_limit=60.,node_limit=100000):
+@@ -29,8 +29,8 @@
+         result=milp(objective,integrality=np.ones(2*n),bounds=Bounds(0,1),
+             constraints=LinearConstraint(a,-np.inf,np.array(upper)),
+             options=dict(time_limit=time_limit,node_limit=node_limit,mip_rel_gap=0.,mip_abs_gap=0.,
+-                         mip_feasibility_tolerance=1e-9,primal_feasibility_tolerance=1e-9,
+-                         dual_feasibility_tolerance=1e-9,threads=1))
++                         mip_feasibility_tolerance=1e-6,primal_feasibility_tolerance=1e-7,
++                         dual_feasibility_tolerance=1e-7,threads=1))
+     if result.x is None:return dict(certified=False,status=int(result.status),message=result.message,score=None,bound=None,gap=None)
+     if np.max(np.abs(result.x-np.round(result.x)))>1e-8:raise ValueError('strict oracle fractional incumbent')
+     chosen=tuple(v.id for i,v in enumerate(nodes) if result.x[i]>.5);score=p.score(chosen)

@@ -1,0 +1,25 @@
+test_compiled_parent_relationship (test_fragment_f2.F2.test_compiled_parent_relationship) ... FAIL
+
+======================================================================
+FAIL: test_compiled_parent_relationship (test_fragment_f2.F2.test_compiled_parent_relationship)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 38, in test_compiled_parent_relationship
+    self.assertEqual(actual['assignment'],expected['assignment'])
+AssertionError: Tuples differ: ('a', 'd') != ('c', 'p')
+
+First differing element 0:
+'a'
+'c'
+
+- ('a', 'd')
+?   ^    ^
+
++ ('c', 'p')
+?   ^    ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 10.063s
+
+FAILED (failures=1)

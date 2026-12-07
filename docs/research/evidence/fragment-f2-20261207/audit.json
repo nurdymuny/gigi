@@ -1,0 +1,12 @@
+{
+  "candidate_score_vectors_replayed": 270,
+  "folds": 5,
+  "molecules": 1280,
+  "all_saved_baselines_exact": true,
+  "all_coefficients_scales_predictions_replayed": true,
+  "all_fallback_scores_exact": true,
+  "all_bootstrap_intervals_reproduced": true,
+  "all_frozen_inputs_rehashed": true,
+  "baseline_input_manifest_unchanged": true,
+  "holdout_sealed": true
+}

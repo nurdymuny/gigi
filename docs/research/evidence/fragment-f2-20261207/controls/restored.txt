@@ -1,0 +1,15 @@
+test_candidate_wide_common_spectrum (test_fragment_f2.F2.test_candidate_wide_common_spectrum) ... ok
+test_compiled_parent_relationship (test_fragment_f2.F2.test_compiled_parent_relationship) ... ok
+test_compiled_wide_key (test_fragment_f2.F2.test_compiled_wide_key) ... ok
+test_feature_ledger_relationship (test_fragment_f2.F2.test_feature_ledger_relationship) ... ok
+test_no_training_overlap (test_fragment_f2.F2.test_no_training_overlap) ... ok
+test_oracle_resolves_small_objective_difference (test_fragment_f2.F2.test_oracle_resolves_small_objective_difference) ... ok
+test_relationship_reaches_fitted_ranker (test_fragment_f2.F2.test_relationship_reaches_fitted_ranker) ... ok
+test_scale_training_only (test_fragment_f2.F2.test_scale_training_only) ... ok
+test_selection_ties_prefer_zero (test_fragment_f2.F2.test_selection_ties_prefer_zero) ... ok
+test_unavailable_baseline_and_denominator (test_fragment_f2.F2.test_unavailable_baseline_and_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 14.543s
+
+OK

@@ -1,0 +1,20 @@
+--- f2_fragment_rank.py
++++ f2_fragment_rank.py
+@@ -26,7 +26,7 @@
+     for i in range(len(data.groups)):
+         start,end=data.starts[i:i+2]
+         if end>start:x[start:end]-=x[start:end].mean(axis=0)
+-        if not available[i]:x[start:end]=0.
++        if False:x[start:end]=0.
+     ids=[i for i in training if available[i] and data.lengths[i]>0]
+     scale=np.ones(x.shape[1])
+     if ids:
+@@ -47,7 +47,7 @@
+     targets=data.rows(external);scores[targets]+=x[targets]@fitted.coefficients
+     # Unavailable queries must be byte-identical to the original baseline.
+     for i in external:
+-        if not available[i]:scores[data.starts[i]:data.starts[i+1]]=offset[data.starts[i]:data.starts[i+1]]
++        if False:scores[data.starts[i]:data.starts[i+1]]=offset[data.starts[i]:data.starts[i+1]]
+     return dict(coefficients=fitted.coefficients,scale=scale,scores=scores,
+                 certificate=problem.certificates[fitted.support],training_ids=ids)
+ 

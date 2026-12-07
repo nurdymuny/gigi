@@ -1,0 +1,8 @@
+--- f2_fragment_rank.py
++++ f2_fragment_rank.py
+@@ -54,4 +54,4 @@
+ 
+ def choose(options):
+     # Explicit zero correction wins ties; then stronger regularization, smaller kappa.
+-    return max(options,key=lambda o:(o['mrr'],o['zero'],o.get('penalty',0),-o.get('kappa',0)))
++    return max(options,key=lambda o:(o['mrr'],not o['zero'],o.get('penalty',0),-o.get('kappa',0)))

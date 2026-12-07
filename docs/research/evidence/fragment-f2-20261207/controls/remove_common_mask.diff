@@ -1,0 +1,11 @@
+--- f2_fragment_graph.py
++++ f2_fragment_graph.py
+@@ -19,7 +19,7 @@
+ 
+ 
+ def invalidate_spectrum(graphs,common,si,ci):
+-    common[si]=False
++    common[si]=True
+     for prior in range(ci+1):graphs[prior][si]=None
+ 
+ 

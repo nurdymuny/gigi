@@ -1,0 +1,7 @@
+{
+  "cases": 600,
+  "all_certified": true,
+  "all_above_heuristics": true,
+  "old_scores_changed_above_1e8": 0,
+  "max_score_change": 0.0
+}

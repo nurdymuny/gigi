@@ -1,0 +1,11 @@
+--- f2_fragment_fast.py
++++ f2_fragment_fast.py
+@@ -34,7 +34,7 @@
+     if key in cache:
+         work[1]+=1
+         return cache[key]
+-    if len(cache)>=limit:
++    if False:
+         work[2]=1
+         return 0.
+     value=0.

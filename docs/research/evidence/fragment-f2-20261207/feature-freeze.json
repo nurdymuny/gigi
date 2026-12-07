@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "casmi\\f2_fragment_fast.py": "794bfec8fafae000dc4bd9a749a2ce7582da78dcfb7152b59a61dc58803706af",
+    "casmi\\f2_fragment_graph.py": "32f131d5f37ddf86b8143cbaf93a55864cf9a0930a8d44772f337e01db142911",
+    "casmi\\f2_fragment_rank.py": "506dc36523eb89a99e527a039bda818d1d4e583aaccfcb87299c46f24a86c595",
+    "casmi\\f2_fragment_oracle.py": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024",
+    "casmi\\fragment_graph.py": "76cdf63f44fe357013e09a658b56a485d9f7b05c09737212c0bb2e3d2cce388b",
+    "casmi\\fragment_score.py": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+    "casmi\\fragment_search.py": "a08f04f80fe32d1935faed6d4ab0026418ac27df91834985b2724d4025a6c062",
+    "casmi\\fragment_oracle.py": "d4be0b826888b4b835677ba89f60e76915623b5d6ee1f50b7002e6fe1d15ad16",
+    "casmi\\rank_certified.py": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d",
+    "casmi\\rank_voracity.py": "efbd12d86e15fde03f5c6cb47ed3775477df148cc6289fe337509c3c5e182f3e",
+    "casmi\\strong_baseline.py": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+    "casmi\\bit_fit.py": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+    "casmi\\evaluation.py": "99f1a81ac1a63e22d24dd1340eef187646aa8d4d8366f2288d317894497698cb",
+    "scripts\\build_fragment_f2.py": "7d85670d4330f244dbfb6685b6ee562cebd7d8074ec7a4626a33587279f5972b",
+    "scripts\\run_fragment_f2.py": "71901d36162372a99365a6028612730dadbecd56710c1e92d64b0ee2e1237935",
+    "scripts\\check_fragment_f2_controls.py": "dc35d68f0bb2bfad9c1c9c5c3719c6d7cd5b815930e2e169e65d051ea31f7b64",
+    "tests\\test_fragment_f2.py": "cb437d7eb861ffc8c529e26075f5499d783f1bd57a0b7bdfbc97ea5daea4faeb",
+    "docs\\FRAGMENT_F2_PROTOCOL.md": "060ae7106f76ec27cee11c23b8cfa074338282040e85728a4ef2b423d2846e81"
+  },
+  "inputs": {
+    "evidence\\bit-holdout\\reservation.csv": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\spectra.parquet": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\features.npz": "e47c8fff18fe1218d4d76f7dcc6eaa1b787a2014aaa79ae6d2a8512d5d5558a7",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_frag_mass.npy": "9afbdc02856b287e06e6c9f61a9f0032b2dd53b20557942c1d00542d9c490ffc",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_frag_off.npy": "354015a6eab8b6762f9124384e959d606e961c35b999d1b088153d69538765e7"
+  },
+  "prior_folds": {
+    "0": "8290b01d1d8663eaa00a1613c60b5d13141a339e652ffea04a2a9c8521546532",
+    "1": "5fa94b18ff92040a7e3f7d4b47a94344496b0d4e369cd08110933a5d154c3821",
+    "2": "eed7a8ddfd1e67fd60bcdd59c58391b28b0e16690d4e418e10e2963f4da39d43",
+    "3": "6763a5552bac2d7666c35f25aca4666d631dc839ac735de6629bbd0360768ed0",
+    "4": "33459a2a068d35747ca72a1f1a82fa2a1041f1596e250448252d2208457d2604"
+  },
+  "config": {
+    "methods": [
+      "greedy",
+      "greedy_swap",
+      "voracity",
+      "milp",
+      "no_edges"
+    ],
+    "kappas": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "work_limit": 100000,
+    "milp_seconds": 60,
+    "milp_nodes": 100000,
+    "milp_objective_scale": 1000000.0,
+    "milp_feasibility_tolerance": 1e-09,
+    "workers": 8,
+    "permutations": "deferred; primary includes no-edges equal-capacity control"
+  },
+  "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d"
+}

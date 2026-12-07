@@ -1,0 +1,22 @@
+test_candidate_wide_common_spectrum (test_fragment_f2.F2.test_candidate_wide_common_spectrum) ... FAIL
+
+======================================================================
+FAIL: test_candidate_wide_common_spectrum (test_fragment_f2.F2.test_candidate_wide_common_spectrum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 27, in test_candidate_wide_common_spectrum
+    self.assertEqual(common.tolist(),[False,True]);self.assertIsNone(graphs[0][0]);self.assertIsNone(graphs[1][0])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [True, True] != [False, True]
+
+First differing element 0:
+True
+False
+
+- [True, True]
++ [False, True]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

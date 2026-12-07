@@ -1,0 +1,7 @@
+{
+  "cases": 1800,
+  "assignments_scores_budgets_match": true,
+  "seconds_including_jit": 33.846204799367115,
+  "source_sha256": "794bfec8fafae000dc4bd9a749a2ce7582da78dcfb7152b59a61dc58803706af",
+  "cache_hit_counts": "implementation-specific, not a budget unit"
+}

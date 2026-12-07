@@ -1,0 +1,14 @@
+test_candidate_wide_common_spectrum (test_fragment_f2.F2.test_candidate_wide_common_spectrum) ... FAIL
+
+======================================================================
+FAIL: test_candidate_wide_common_spectrum (test_fragment_f2.F2.test_candidate_wide_common_spectrum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 28, in test_candidate_wide_common_spectrum
+    self.assertFalse(precursor_consistent([100.,100.01],100.))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

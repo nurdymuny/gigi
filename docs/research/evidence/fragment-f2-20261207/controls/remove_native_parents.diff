@@ -1,0 +1,11 @@
+--- f2_fragment_fast.py
++++ f2_fragment_fast.py
+@@ -43,7 +43,7 @@
+         supported=root[i]
+         if not supported:
+             for q in range(offset[i],offset[i+1]):
+-                if x[parents[q]]:supported=True;break
++                if False:supported=True;break
+         value+=unary[i]-(0. if supported else penalty[i])
+     cache[key]=value;work[0]+=1
+     if better(x,value,incumbent,incvalue[0]):incumbent[:]=x;incvalue[0]=value

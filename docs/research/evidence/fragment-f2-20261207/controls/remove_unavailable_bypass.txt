@@ -1,0 +1,30 @@
+test_unavailable_baseline_and_denominator (test_fragment_f2.F2.test_unavailable_baseline_and_denominator) ... FAIL
+
+======================================================================
+FAIL: test_unavailable_baseline_and_denominator (test_fragment_f2.F2.test_unavailable_baseline_and_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 84, in test_unavailable_baseline_and_denominator
+    np.testing.assert_array_equal(result['scores'][6:],data.baseline[6:])
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 4 / 4 (100%)
+Mismatch at indices:
+ [0]: 1.4880262918847083 (ACTUAL), 0.2 (DESIRED)
+ [1]: -1.1880262918847082 (ACTUAL), 0.1 (DESIRED)
+ [2]: 1.4880262918847083 (ACTUAL), 0.2 (DESIRED)
+ [3]: -1.1880262918847082 (ACTUAL), 0.1 (DESIRED)
+Max absolute difference among violations: 1.28802629
+Max relative difference among violations: 12.88026292
+ ACTUAL: array([ 1.488026, -1.188026,  1.488026, -1.188026])
+ DESIRED: array([0.2, 0.1, 0.2, 0.1])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

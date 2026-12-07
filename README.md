@@ -22,6 +22,8 @@
 
 **First-gate results:** [Fragment explanation: the search gap and the stronger exact baseline](docs/research/voracity-fragment-explanation-first-gates-2026-12-07.md). Coverage matches exactly across 1,085,229 candidate–spectrum checks. On 200 real graphs, Voracity improves on greedy on 29 distinct graphs and on greedy-plus-swaps on 20; the MILP certifies every case and is faster. Includes code, receipts, 113 passing tests and 27 effective removal controls. No new identification accuracy or native deployment is claimed.
 
+**F2 ranking results:** [A feature gain, without a demonstrated Voracity advantage](docs/research/voracity-fragment-ranking-f2-2026-12-07.md). On 1,280 opened molecules, Voracity reaches 0.862639 MRR@25 versus 0.855371 for the saved baseline. Non-relational features already reach 0.860754; the extra Voracity and relationship gains do not clear the declared uncertainty gates. Includes the MILP baseline, common-spectrum feasibility, 1,355,616 certificates, 270 replayed fitted score vectors and twelve new effective removal controls. The fresh holdout stays sealed; no native engine deployment is claimed.
+
 > Records are sections of a fiber bundle. Keys live on the base space; values
 > live on the fiber. Curvature, spectral connectivity, holonomy, and confidence
 > are **properties of the bundle** — they update incrementally with every

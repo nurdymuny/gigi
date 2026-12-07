@@ -1,0 +1,8 @@
+{
+  "cases": 600,
+  "all_certified": true,
+  "all_above_heuristics": true,
+  "score_changes_above_1e_minus_8": 0,
+  "max_score_change": 0.0,
+  "oracle_source_sha256": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024"
+}

@@ -14,6 +14,8 @@
 
 **Shared research references:** [Coordinate translations, Jacobians, and the Geometry of Sameness](docs/research/coordinate-translations-and-sameness.md). Includes source evidence, scope, and a [proposal for typed research relationships](docs/RESEARCH_RELATIONSHIP_REGISTRY_PROPOSAL.md).
 
+**Research reflection:** [What Voracity has to preserve: from phosphorus filters to molecular ranking](docs/research/voracity-what-the-representation-must-preserve-2026-12-07.md). Bee's account of the biochar origin, geometric search, prepared runtime, CASMI experiments and current representation bottleneck, with mathematics and line-level code/evidence references.
+
 > Records are sections of a fiber bundle. Keys live on the base space; values
 > live on the fiber. Curvature, spectral connectivity, holonomy, and confidence
 > are **properties of the bundle** — they update incrementally with every

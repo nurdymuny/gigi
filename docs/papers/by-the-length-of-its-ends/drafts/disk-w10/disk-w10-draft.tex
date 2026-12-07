@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\hypersetup{pdftitle={The tenth-order disk term in By the Length of Its Ends (draft)}}
+
+\begin{document}
+
+{\small\scshape Research draft \hfill 7 December 2026}
+
+{\LARGE\bfseries The tenth-order disk term\par}
+
+Bee Rosa Davis \quad\textit{Unpublished follow-up to By the Length of Its Ends}
+
+\textbf{Result.} On a curvature-\(-1\) hyperbolic disk with Dirichlet
+outer boundary at geodesic radius \(R\), set \(W=R+2\log 2\).
+The next term in the first eigenvalue is
+\(-216\zeta(3)\zeta(5)\pi^8/W^{10}\), with remainder \(O(W^{-11})\)
+as \(R\to\infty\). It comes from interaction of two terms already
+in the phase, not from a new phase coefficient.
+
+\section*{Derive the term before reading the residuals}
+
+Write \(k^2=\lambda_1-1/4\) and \(t=1/W\). The published first-root
+condition and the seventh-order expansion of Park's Gamma phase give
+\[
+  Wk-a k^3-b k^5-c k^7=\pi+O(k^9)+O(e^{-R}),\qquad
+  (a,b,c)=\bigl(2\zeta(3),-6\zeta(5),18\zeta(7)\bigr),
+  \qquad k\sim\pi t .
+\]
+The linear phase is already in \(W\). The equation for \(k\) is
+\[
+  k=\pi t+a t k^3+b t k^5+c t k^7+O(t^{10}),
+\]
+because \(k=O(t)\) and the exponential tail contributes no algebraic
+power. Thus the omitted \(k^9\) phase can first affect \(k\) at order
+\(t^{10}\), and \(k^2\) at order \(t^{11}\).
+
+The cubic phase feeds the already-known fifth-order shift
+\(b\pi^5t^6\) back into \(k\), adding \(3ab\pi^7t^9\).
+The fifth-order phase feeds the cubic shift \(a\pi^3t^4\) back in,
+adding \(5ab\pi^7t^9\). These are the only degree-nine contributions:
+\[
+  k=\pi t+a\pi^3t^4+b\pi^5t^6+3a^2\pi^5t^7+c\pi^7t^8
+       +8ab\pi^7t^9+O(t^{10}).
+\]
+Substituting this polynomial in the truncated phase equation leaves
+residual \(O(t^9)\); its \(k\)-derivative is \(W+O(W^{-2})\)
+between that polynomial and the first root. Consequently the
+wave-number error is \(O(t^{10})\), not just a formal remainder.
+
+Squaring gives \(16ab\pi^8t^{10}\) from the new term paired with
+\(\pi t\), plus \(2ab\pi^8t^{10}\) from the degree-four and degree-six
+terms paired with each other. In total,
+\[
+\begin{aligned}
+ \lambda_1(R)-\tfrac14={}&
+  \frac{\pi^2}{W^2}+\frac{4\zeta(3)\pi^4}{W^5}
+  -\frac{12\zeta(5)\pi^6}{W^7}+\frac{28\zeta(3)^2\pi^6}{W^8}\\
+ &+\frac{36\zeta(7)\pi^8}{W^9}
+  -\frac{216\zeta(3)\zeta(5)\pi^8}{W^{10}}
+  +O(W^{-11}).
+\end{aligned}
+\]
+This predicts a downward correction to the ninth-order prediction.
+Whether that helps at an individual radius is a separate question.
+
+\newpage
+
+\section*{Check on the same three saved roots}
+
+Use the published scale \(S=W^5(\lambda_1-\tfrac14-\pi^2/W^2)\).
+The tenth-order change in that scale is
+\(S_{10}-S_9=-216\zeta(3)\zeta(5)\pi^8/W^5\).
+For each radius compare \(E_j=S_{\rm saved}-S_j\), using the same
+saved first root before and after. The sign indicates which side
+of the saved value a prediction lands on.
+
+\begin{center}
+\small
+\input{disk-w10-table.tex}
+\end{center}
+
+The correction accounts for about \(96.6\%\), \(97.6\%\), and
+\(98.6\%\) of the ninth-order absolute residual at \(R=40,80,160\),
+respectively. All three tenth-order predictions are still slightly
+above the saved values. In particular, at \(R=160\) the signed
+residual changes from \(-2.37\times10^{-5}\) to
+\(-3.33\times10^{-7}\) on the \(S\) scale. The rightmost column
+reports the decrease in absolute residual relative to the
+ninth-order prediction, not relative to the original eighth-order
+publication.
+
+The truncation estimate in \(S\) is now \(O(W^{-6})\), rather than
+\(O(W^{-5})\) through the ninth-order eigenvalue term. The table
+compares the analytic predictions with saved numerical values; it
+does not establish a finite-radius error bound or certify a root.
+No eigenvalue solver was run, no root was recomputed, and no
+coefficient was fitted.
+
+\section*{Source and status}
+
+The first-root phase and saved disk checks are from
+\href{https://doi.org/10.5281/zenodo.24950842}{\emph{By the Length of Its Ends}, v1.0},
+Section 3 and Appendix A. The starting phase is also in
+\href{https://arxiv.org/html/2606.10416v1}{Park's Appendix A},
+equation (A.5), after Gamma duplication. The ninth-order comparison
+uses the existing draft's \texttt{disk-w9-rows.csv}, pinned by hash.
+That table was reproduced from the published source archive
+without running a solver. To regenerate the table here, run
+\texttt{python -B check-disk-w10.py} with \texttt{mpmath} installed
+and the sibling ninth-order draft present. This follow-up is a
+draft, not a revision of the Zenodo record.
+
+\end{document}

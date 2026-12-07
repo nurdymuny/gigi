@@ -15,7 +15,7 @@
 \newcommand{\EA}{\mathcal E}
 \title{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere}
 \author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
-\date{6 December 2026 \\ \small Working manuscript for review}
+\date{7 December 2026 \\ \small Working manuscript for review}
 
 \begin{document}
 \maketitle
@@ -29,11 +29,18 @@ above the trivial connection are respectively \(7/(90R)\) and
 frequencies at the inclusion become the spin-one band in the lifted free
 operator. They are strictly below every other frequency exactly when
 \(1/7<t<9/2\). Inside this interval, the inclusion's relative energy has
-at least two zeros. We enclose the endpoint signs with the explicit
-spectrum, ball arithmetic and analytic heat-trace remainder bounds. Thus
-the ordering can reverse without loss of isolation of the six-mode band.
-This is a relative Gaussian result, not a comparison of interacting
-vacua.
+at least two zeros. We enclose it, and its derivative, over two narrow
+brackets with the explicit spectrum, ball arithmetic and analytic
+heat-trace remainder bounds; each bracket contains exactly one zero, and
+it is simple. Thus the ordering can reverse without loss of isolation of
+the six-mode band. The two sectors are also joined classically: for every
+\(t>0\) an anti-self-dual instanton runs from the inclusion to the trivial
+connection inside the nine-dimensional family of homogeneous connections,
+with action \(8\pi^2/(120g^2)\). It is the round path only at \(t=1\).
+Along it, the one-loop contribution of the remaining modes favours the
+inclusion at every sampled point, while elsewhere in the family it
+changes sign. These are relative Gaussian and classical results, not a
+comparison of interacting vacua.
 \end{abstract}
 
 \section{The same local field, different allowed vibrations}
@@ -46,8 +53,12 @@ Here \(R>0\), \(t>0\), and \(t=1\) is the round metric. Let
 holonomy representations in \(SU(2)\), respectively. For the last one
 use the Galois-conjugate defining character under
 \(\sqrt5\mapsto-\sqrt5\), equivalently the other faithful two-dimensional
-representation (of quaternionic type). We compare these three
-connections without asserting a classification of all flat sectors.
+representation (of quaternionic type). Since \(2I\) is perfect, these
+are all the flat \(SU(2)\) connections on \(M_t\)
+\cite{fintushelstern,bhkk}. For the orientation of the Poincar\'e sphere
+as the boundary of the negative-definite \(E_8\) plumbing, their
+Chern--Simons invariants are \(0\), \(1/120\) and \(49/120\) modulo one
+\cite{dlme}.
 
 This is the standard Poincar\'e homology sphere with the Berger
 metric on its cover \cite[Appendix D]{cv}, not a fitted geometry.
@@ -133,7 +144,7 @@ the zero root is exact. Orientation reversal does not affect the
 absolute values in this paper. Thus \eqref{eq:weights} uses the
 free spectrum without solving separately for the three backgrounds.
 
-\begin{theorem}[Sharp six-mode interval]
+\begin{theorem}[Sharp six-mode interval]\label{thm:interval}
 At \(\alpha\), the six \(j=2\) frequencies in
 \eqref{eq:interior}--\eqref{eq:edges} are the homogeneous transverse
 modes before passage to the free gauge. They are separated strictly
@@ -264,19 +275,24 @@ exact rational evaluation are also implemented in
 \end{proof}
 
 \section{Two crossings without a change of the band}
-\begin{proposition}[Certified sign brackets]
-The function \(\EA_\alpha(t)\) has a zero in each of
-\((0.48220,0.48222)\) and \((2.11166,2.11168)\).
-Both intervals are contained in the strict six-mode window.
-This does not claim uniqueness of a zero in either interval or
-exclusion of further zeros.
-\end{proposition}
+\begin{theorem}[Two simple zeros]
+The function \(\EA_\alpha(t)\) has exactly one zero in each of
+\((0.48220,0.48222)\) and \((2.11166,2.11168)\), and both zeros are
+simple: on the whole of the first bracket
+\(\partial_t\EA_\alpha\in0.5012\pm4.3\times10^{-5}\), and on the whole of
+the second \(\partial_t\EA_\alpha\in-0.0847429\pm5.5\times10^{-8}\).
+Both intervals are contained in the strict six-mode window. This does
+not exclude further zeros outside the two brackets.
+\end{theorem}
 \begin{proof}
 The endpoint signs follow from the computation and bounds below.
 These also give continuity: the spectral tails for \(\tau\ge T\)
 are uniform on the parameter region used, as is the integrable
 small-time bound for \(\Da_\alpha+3\). Each retained level is
-continuous. Apply the intermediate value theorem.
+continuous, so each bracket contains a zero by the intermediate value
+theorem. Uniqueness and simplicity follow because \(\partial_t\EA_\alpha\)
+keeps one sign over the whole bracket; its enclosure is described at the
+end of this section.
 \end{proof}
 
 \begin{figure}[tbp]
@@ -372,6 +388,160 @@ value at \(T\).
 
 \input{bracket-table}
 
+\subsection*{The derivative over the whole bracket}
+Write \(2\Gamma(-\tfrac12)\,\EA_\alpha=S+R_{\rm high}+R_{\rm small}\), with
+\(S\) the finite sum \eqref{eq:sum}, \(R_{\rm high}\) the sectors \(j>J\)
+and \(R_{\rm small}\) the integral below \(T\). For \(S'\) we use a Taylor
+model at the bracket midpoint to fourth order, computed with power-series
+ball arithmetic so that the cancellation between sectors is kept, and
+enclose the fifth coefficient over the whole bracket. Since
+\(f(x)=x\Gamma(-\tfrac12,Tx^2)\) has \(f'(x)=-2\sqrt\pi\operatorname{erfc}
+(\sqrt Tx)\), the same frequency floor as above gives
+\(|R_{\rm high}'|<7.3\times10^{-11}\).
+
+For \(R_{\rm small}\) we differentiate the deck traces in \eqref{eq:deck}
+by Duhamel's formula,
+\(\partial_t\Tr(U_\gamma e^{-\tau K})=-\int_0^\tau
+\Tr(U_\gamma e^{-(\tau-\sigma)K}(\partial_tK)e^{-\sigma K})\,d\sigma\),
+and split each heat operator with a \(C^6\) cutoff equal to one on
+\(|s|\le1/5\) and zero on \(|s|\ge43/200\). The deck displacement is at
+least \(\min(1,\sqrt t)\,\pi/5\), which exceeds \(0.43\) on both brackets,
+so by finite propagation \cite{cgt} the product of the two near parts has
+zero trace against every \(U_\gamma\). The far parts are controlled as
+before, now with six integrations by parts. The derivative of the metric
+enters through a quadratic-form bound
+\(|\langle u,(\partial_tK)u\rangle|\le C_P\langle u,(1+K)u\rangle\): on
+functions \(C_P=1/t\); on one-forms we use the Weitzenb\"ock formula
+\(\Delta_1=-\sum_i(E_i+\Gamma_i)^2+\mathrm{Ric}\) in the orthonormal
+left-invariant frame, valid because \(\sum_i\nabla_{E_i}E_i=0\), with
+\(\mathrm{Ric}=\operatorname{diag}(2t,4-2t,4-2t)\). This gives
+\(|R_{\rm small}'|<1.5\times10^{-18}\) on both brackets. The certificate
+\texttt{p06\_cert.py} is in the repository directory
+\texttt{research/}\allowbreak\texttt{poincare-small-volume-20261206}.
+
+\section{The valley between the two sectors}
+The constant left-invariant connections \(A=M_{ia}\,\vartheta^ie_a\), where
+\(\vartheta\) is the left-invariant coframe and \(M\) a real
+\(3\times3\) matrix, are invariant under left translation, so they descend
+to the trivial bundle over \(M_t\). They are the nine homogeneous modes of
+\cite{sixshapes}. On this family the Chern--Simons functional is, up to a
+positive constant, \(c(M)=|M|^2-2\det M\), independent of \(t\).
+
+\begin{proposition}[The flat members]
+A member of the family is flat exactly when \(M=0\), the trivial
+connection \(\theta\), or \(M\in SO(3)\), a constant colour rotation of
+\(x^{-1}dx\), which is \(\alpha\). In particular \(\beta\) is not in the
+family. Two members are gauge equivalent on \(M_t\) only if they differ by
+a constant colour rotation \(M\mapsto MQ^T\).
+\end{proposition}
+\begin{proof}
+The magnetic energy density is a positive multiple of
+\(\langle\nabla c,G^{-1}\nabla c\rangle\), where
+\[G^{-1}=\operatorname{diag}(\sqrt t,\,1/\sqrt t,\,1/\sqrt t)\]
+acts on the rows of \(M\). So \(F=0\) exactly when \(\nabla c=0\), that is
+\(M=\operatorname{cof}M\). Then \(MM^T=(\det M)\mathbb 1\), which forces
+\(M=0\) or \(M\in SO(3)\). For the second statement: if \(\operatorname{rank}M\ge2\)
+and \(F\ne0\), the holonomy algebra contains a value \(v\) of \(F\) and
+\([u,v]\) for some \(u\) in the image of \(A\) not parallel to \(v\), so it is
+all of \(\mathfrak{su}(2)\). The stabiliser is then central, and invariance
+under left translations forces a relating gauge transformation to be
+constant. The rank-one and flat cases are checked directly.
+\end{proof}
+
+\begin{theorem}[An instanton for every squashing]
+For every \(t>0\) there is an anti-self-dual solution on
+\(\mathbb R\times M_t\) that tends to \(\alpha\) as \(\tau\to-\infty\) and to
+\(\theta\) as \(\tau\to\infty\), and lies in the family at every time, in the
+plane \(M=\operatorname{diag}(a,b,b)\). Its action is \(8\pi^2/(120g^2)\). For
+\(t\ne1\) it is not the round path \(M=\lambda\mathbb 1\).
+\end{theorem}
+\begin{proof}
+The Berger metric is left-invariant, so \(*F_A\) is left-invariant
+whenever \(A\) is, and the anti-self-dual equation in temporal gauge,
+\(\partial_\tau A=-*F_A\), never leaves the family. On it the equation is
+the gradient flow \(\dot M=-G^{-1}\nabla c\), and on the plane
+\(\operatorname{diag}(a,b,b)\) it reads
+\[
+ \dot a=-2\sqrt t\,(a-b^2),\qquad \dot b=-\tfrac{2}{\sqrt t}\,b\,(1-a).
+\]
+On the boundary of the square \([0,1]^2\) this field points inward or along
+the boundary, and its only zeros in the square are \((0,0)\) and \((1,1)\).
+At \((1,1)\) the rates are \(-\sqrt t\pm\sqrt{t+8}\). The unstable one,
+\(\sqrt{t+8}-\sqrt t\), equals the lowest of the six band frequencies at
+the inclusion. Its eigenvector has components of one sign, so the inner
+branch enters the square. Along it \(c=a^2+2b^2-2ab^2\) decreases strictly
+from \(c(1,1)=1\), so its limit is the critical point \((0,0)\). The action
+of an anti-self-dual solution is \(8\pi^2|\Delta CS|/g^2\), and
+\(\Delta CS=1/120\). For \(t\ne1\), \(a\ne b\) along the orbit.
+\end{proof}
+
+Integrating the equation and evaluating the action from the energy density,
+rather than from \(c\), reproduces \(8\pi^2/120\) to \(6\times10^{-14}\) at ten
+values of \(t\) between \(0.4\) and \(10\). The paths are shown in
+Figure~\ref{fig:valley}.
+
+\paragraph{Separation along the valley.} Let \(\rho\) be the ratio of the
+lowest frequency of the remaining modes, in background Feynman gauge
+over all sectors \(j\ge12\) that survive the quotient, to the largest
+frequency of the nine-mode Hessian. On the region
+\(\{(a,b)\in[0,1]^2: c\le1\}\), which contains every one of these
+instantons, ball arithmetic certifies \(\rho>1.3\) at each of nine sampled
+values of \(t\) between \(0.4\) and \(3\): the certified lower bounds run from
+\(1.31\) at \(t=3\) to \(2.24\) at \(t=1\), with \(1.70\) and \(1.63\) at the two
+crossings. The bound holds as well on a
+thin neighbourhood of that region in the four transverse directions, of
+radius \(0.01\) to \(0.25\) depending on \(t\). The lowest ratio sits at
+\(\alpha\), where it is the ratio in Theorem~\ref{thm:interval}.
+
+\paragraph{One-loop potential along the valley.} Away from the flat points
+the relative Gaussian energy of the remaining modes,
+\[
+ V_1(M)=\tfrac12\sum_{j\ge12}m_0(j)\big[\Tr\sqrt{(H+GG^*)_j}
+ -\Tr\sqrt{(G^*G)_j}\big]\Big|_\theta^M,
+\]
+where \(m_0(j)\) is the number of copies of sector \(j\) that survive the
+quotient, needs renormalisation. We use \(\zeta\)-function regularisation at
+scale \(1/R\). The coefficient of \(\log\mu\) equals
+\(-b_0/(8\pi^2)\) times the classical energy, with \(b_0=22/3\), to
+\(10^{-16}\), and a fit to the computed heat trace confirms the heat
+coefficient to \(6\times10^{-8}\). At \(\alpha\) the same code reproduces
+\(\EA_\alpha(t)-(\sqrt{t+8}-\sqrt t)\) at all thirteen solver values of
+\(t\) to \(2.4\times10^{-12}\), including \(-173/90\) at \(t=1\).
+Figure~\ref{fig:valley} shows \(V_1\) along the instantons; these values are
+computed, not certified; their uncertainty is at most \(1.4\times10^{-4}\)
+(at \(t=0.4\)) and below \(2\times10^{-8}\) for \(t\ge1\). The remaining modes favour \(\alpha\) at
+every sampled point of every path. The pull is not confined to the well:
+a quarter of the way from \(\alpha\) it is still about half its value there.
+Elsewhere in the plane \(V_1\) changes sign, reaching \(+0.097/R\) near
+\((a,b)=(1,0)\) at \(t=3\), so the fast modes deepen the valley along the
+path but not everywhere. Off the plane, \(V_1\) curves downward at \(\theta\) in most directions, and
+upward at \(\alpha\) in the charge-one transverse directions for every
+sampled \(t\).
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/valley.pdf}
+ \caption{Left: the anti-self-dual instantons from \(\alpha\) to \(\theta\) in
+ the plane \(\operatorname{diag}(a,b,b)\) for four values of \(t\); only the
+ round one is the diagonal. The shaded region, where \(c\le1\), contains
+ them all and is where the separation is certified. Right: the computed
+ one-loop potential of the remaining modes along each instanton,
+ relative to \(\theta\), at seven sampled points and the two ends.}
+ \label{fig:valley}
+\end{figure}
+
+\paragraph{What this does not yet give.} A quantum statement needs the
+nine-mode Hamiltonian with this potential, in the manner of the
+small-volume programme on the three-sphere \cite{vandenheuvel}. On the
+quotient the reduced kinetic and potential terms carry the volume
+\(2\pi^2R^3\sqrt t/120\), so the effective coupling of the homogeneous
+modes is \(120g^2\). The small tunnelling action and the wide nine-mode
+wavefunctions have the same origin. At \(g^2=10^{-2}\) the ground state
+around \(\theta\) is already as wide as the valley, and the one-loop
+curvature there is comparable to the tree curvature. A controlled
+two-well spectrum therefore requires \(g^2\) of order \(10^{-4}\) or
+smaller.
+
 \section{What the reversal requires}
 In homogeneous coordinates the six frequencies at the inclusion
 and the trivial homogeneous frequencies contribute a relative
@@ -391,20 +561,33 @@ for the inclusion and its Galois conjugate. These are the lowest
 squared frequencies, \(4/R^2\) and \(36/R^2\), not the relative
 energies of the full tower. The results here are the explicit relative
 three-sector energies at the round metric, the sharp band interval,
-and the sign brackets as the metric varies. A separate replay with the
+the two certified simple zeros as the metric varies, and the instanton
+joining the inclusion to the trivial connection inside the homogeneous
+family for every squashing. A separate replay with the
 repository's quadratic operator checked the two \(\alpha\) routes on
 thirteen parameter values; the database round trip retrieved saved
 rows and did not calculate spectra. The supplied replay and the
 standalone sign certificate serve different purposes.
 Determining the total number of crossings is left open.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{baer} C.~B\"ar, \emph{The curl operator on odd-dimensional
 manifolds}, \href{https://arxiv.org/abs/1702.02044}{arXiv:1702.02044}.
 \bibitem{cv} M.~Capoferri and D.~Vassiliev, \emph{Beyond the Hodge
 theorem: Curl and asymmetric pseudodifferential projections},
 Appendix D,
 \href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/jlms.70431}.
+\bibitem{bhkk} H.~U.~Boden, C.~M.~Herald, P.~A.~Kirk and E.~P.~Klassen,
+\emph{Gauge theoretic invariants of Dehn surgeries on knots},
+Geom.\ Topol.\ 5 (2001), 143--226,
+\href{https://arxiv.org/abs/math/9908020}{arXiv:math/9908020}.
+\bibitem{dlme} A.~Daemi, T.~Lidman and M.~Miller Eismeier,
+\emph{Filtered instanton homology and cosmetic surgery},
+\href{https://arxiv.org/abs/2410.21248}{arXiv:2410.21248}.
+\bibitem{fintushelstern} R.~Fintushel and R.~J.~Stern, \emph{Instanton
+homology of Seifert fibred homology three spheres}, Proc.\ London Math.\
+Soc.\ (3) 61 (1990), 109--137,
+\href{https://doi.org/10.1112/plms/s3-61.1.109}{doi:10.1112/plms/s3-61.1.109}.
 \bibitem{cgt} J.~Cheeger, M.~Gromov and M.~Taylor, \emph{Finite
 propagation speed, kernel estimates for functions of the Laplace
 operator, and the geometry of complete Riemannian manifolds},
@@ -418,6 +601,9 @@ Room}, \href{https://doi.org/10.5281/zenodo.24658553}{Zenodo:24658553}.
 \bibitem{shatto} B.~Shatto, \emph{Coexact Spectral Gaps from McKay
 Distance for Flat Bundles on Homogeneous Spherical Space Forms},
 \href{https://doi.org/10.2139/ssrn.6968698}{SSRN:6968698}.
+\bibitem{vandenheuvel} B.~van den Heuvel, \emph{Glueballs on the
+three-sphere}, Nucl.\ Phys.\ B 488 (1997), 282--334,
+\href{https://arxiv.org/abs/hep-lat/9608101}{arXiv:hep-lat/9608101}.
 \bibitem{jadczyk} A.~Jadczyk, \emph{Quantum Fractals on
 \(n\)-Spheres: Clifford Algebra Approach}, Table 1,
 \href{https://arxiv.org/abs/quant-ph/0608117}{arXiv:quant-ph/0608117}.

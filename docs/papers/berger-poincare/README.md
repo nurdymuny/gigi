@@ -15,6 +15,7 @@ python -m pip install python-flint==0.9.0 matplotlib==3.10.8 numpy==2.4.0 scipy=
 python verify_replay.py
 python certify_brackets.py --receipt bracket-receipt.json
 python make_figures.py
+python make_valley_figure.py   # reads ../../../research/poincare-small-volume-20261206/stage1_plane.json
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
 ```

@@ -1,0 +1,10 @@
+Poincare sectors j<=60: [12, 20, 24, 30, 32, 36, 40, 42, 44, 48, 50, 52, 54, 56, 60]
+t=0.4     min rho along path = 1.6349  at (a,b)=(1.0, 1.0)  tower floor sqrt=10.3402 (j=12)  nine-mode max=6.3246
+t=0.4822  min rho along path = 1.7850  at (a,b)=(1.0, 1.0)  tower floor sqrt=10.2820 (j=12)  nine-mode max=5.7603
+t=0.6     min rho along path = 1.9766  at (a,b)=(1.0, 1.0)  tower floor sqrt=10.2072 (j=12)  nine-mode max=5.1640
+t=1.0     min rho along path = 2.5000  at (a,b)=(1.0, 1.0)  tower floor sqrt=10.0000 (j=12)  nine-mode max=4.0000
+t=1.5     min rho along path = 2.0394  at (a,b)=(1.0, 1.0)  tower floor sqrt=8.7836 (j=12)  nine-mode max=4.3070
+t=2.0     min rho along path = 1.7639  at (a,b)=(1.0, 1.0)  tower floor sqrt=8.0726 (j=12)  nine-mode max=4.5765
+t=2.1117  min rho along path = 1.7159  at (a,b)=(1.0, 1.0)  tower floor sqrt=7.9500 (j=12)  nine-mode max=4.6331
+t=2.5     min rho along path = 1.5741  at (a,b)=(1.0, 1.0)  tower floor sqrt=7.5895 (j=12)  nine-mode max=4.8215
+t=3.0     min rho along path = 1.3723  at (a,b)=(1.0, 1.0)  tower floor sqrt=6.9282 (j=12)  nine-mode max=5.0487

@@ -38,9 +38,12 @@ the six-mode band. The two sectors are also joined classically: for every
 connection inside the nine-dimensional family of homogeneous connections,
 with action \(8\pi^2/(120g^2)\). It is the round path only at \(t=1\).
 Along it, the one-loop contribution of the remaining modes favours the
-inclusion at every sampled point, while elsewhere in the family it
-changes sign. These are relative Gaussian and classical results, not a
-comparison of interacting vacua.
+inclusion at every sampled point, while elsewhere on the plane it
+changes sign. Its local transverse curvatures distinguish the two wells,
+and separation bounds extend from the plane into a small neighbourhood.
+Neither result establishes a controlled two-well quantum spectrum.
+These are relative Gaussian and classical results, not a comparison of
+interacting vacua.
 \end{abstract}
 
 \section{The same local field, different allowed vibrations}
@@ -53,9 +56,9 @@ Here \(R>0\), \(t>0\), and \(t=1\) is the round metric. Let
 holonomy representations in \(SU(2)\), respectively. For the last one
 use the Galois-conjugate defining character under
 \(\sqrt5\mapsto-\sqrt5\), equivalently the other faithful two-dimensional
-representation (of quaternionic type). Since \(2I\) is perfect, these
-are all the flat \(SU(2)\) connections on \(M_t\)
-\cite{fintushelstern,bhkk}. For the orientation of the Poincar\'e sphere
+representation (of quaternionic type). The classification gives two
+irreducible classes, and the perfectness of \(2I\) leaves only the trivial
+reducible class \cite{fintushelstern,bhkk}. For the orientation of the Poincar\'e sphere
 as the boundary of the negative-definite \(E_8\) plumbing, their
 Chern--Simons invariants are \(0\), \(1/120\) and \(49/120\) modulo one
 \cite{dlme}.
@@ -397,7 +400,7 @@ ball arithmetic so that the cancellation between sectors is kept, and
 enclose the fifth coefficient over the whole bracket. Since
 \(f(x)=x\Gamma(-\tfrac12,Tx^2)\) has \(f'(x)=-2\sqrt\pi\operatorname{erfc}
 (\sqrt Tx)\), the same frequency floor as above gives
-\(|R_{\rm high}'|<7.3\times10^{-11}\).
+\(|R_{\rm high}'|<7.31\times10^{-11}\).
 
 For \(R_{\rm small}\) we differentiate the deck traces in \eqref{eq:deck}
 by Duhamel's formula,
@@ -415,7 +418,7 @@ functions \(C_P=1/t\); on one-forms we use the Weitzenb\"ock formula
 \(\Delta_1=-\sum_i(E_i+\Gamma_i)^2+\mathrm{Ric}\) in the orthonormal
 left-invariant frame, valid because \(\sum_i\nabla_{E_i}E_i=0\), with
 \(\mathrm{Ric}=\operatorname{diag}(2t,4-2t,4-2t)\). This gives
-\(|R_{\rm small}'|<1.5\times10^{-18}\) on both brackets. The certificate
+\(|R_{\rm small}'|<1.51\times10^{-18}\) on both brackets. The certificate
 \texttt{p06\_cert.py} is in the repository directory
 \texttt{research/}\allowbreak\texttt{poincare-small-volume-20261206}.
 
@@ -436,9 +439,10 @@ a constant colour rotation \(M\mapsto MQ^T\).
 \end{proposition}
 \begin{proof}
 The magnetic energy density is a positive multiple of
-\(\langle\nabla c,G^{-1}\nabla c\rangle\), where
-\[G^{-1}=\operatorname{diag}(\sqrt t,\,1/\sqrt t,\,1/\sqrt t)\]
-acts on the rows of \(M\). So \(F=0\) exactly when \(\nabla c=0\), that is
+\(\langle\nabla c,\mathsf K_t^{-1}\nabla c\rangle\).
+The inverse of the reduced kinetic metric is
+\[\mathsf K_t^{-1}=\operatorname{diag}(\sqrt t,1/\sqrt t,1/\sqrt t),\]
+acting on the rows of \(M\). Thus \(F=0\) exactly when \(\nabla c=0\), that is
 \(M=\operatorname{cof}M\). Then \(MM^T=(\det M)\mathbb 1\), which forces
 \(M=0\) or \(M\in SO(3)\). For the second statement: if \(\operatorname{rank}M\ge2\)
 and \(F\ne0\), the holonomy algebra contains a value \(v\) of \(F\) and
@@ -459,7 +463,7 @@ plane \(M=\operatorname{diag}(a,b,b)\). Its action is \(8\pi^2/(120g^2)\). For
 The Berger metric is left-invariant, so \(*F_A\) is left-invariant
 whenever \(A\) is, and the anti-self-dual equation in temporal gauge,
 \(\partial_\tau A=-*F_A\), never leaves the family. On it the equation is
-the gradient flow \(\dot M=-G^{-1}\nabla c\), and on the plane
+the gradient flow \(\dot M=-\mathsf K_t^{-1}\nabla c\), and on the plane
 \(\operatorname{diag}(a,b,b)\) it reads
 \[
  \dot a=-2\sqrt t\,(a-b^2),\qquad \dot b=-\tfrac{2}{\sqrt t}\,b\,(1-a).
@@ -467,12 +471,17 @@ the gradient flow \(\dot M=-G^{-1}\nabla c\), and on the plane
 On the boundary of the square \([0,1]^2\) this field points inward or along
 the boundary, and its only zeros in the square are \((0,0)\) and \((1,1)\).
 At \((1,1)\) the rates are \(-\sqrt t\pm\sqrt{t+8}\). The unstable one,
-\(\sqrt{t+8}-\sqrt t\), equals the lowest of the six band frequencies at
-the inclusion. Its eigenvector has components of one sign, so the inner
+\(\sqrt{t+8}-\sqrt t\), is the lower interior branch of the six-mode
+band and lies below both end branches: it is less than
+\(4/\sqrt t\) by rationalisation and less than
+\(2\sqrt t+2/\sqrt t\) since the latter is at least \(4\).
+Its eigenvector has components of one sign, so the inner
 branch enters the square. Along it \(c=a^2+2b^2-2ab^2\) decreases strictly
 from \(c(1,1)=1\), so its limit is the critical point \((0,0)\). The action
 of an anti-self-dual solution is \(8\pi^2|\Delta CS|/g^2\), and
-\(\Delta CS=1/120\). For \(t\ne1\), \(a\ne b\) along the orbit.
+\(\Delta CS=1/120\). For \(0<a=b<1\),
+\(\dot a-\dot b=-2(\sqrt t-1/\sqrt t)a(1-a)\), so the orbit
+cannot be the round diagonal when \(t\ne1\).
 \end{proof}
 
 Integrating the equation and evaluating the action from the energy density,
@@ -480,27 +489,39 @@ rather than from \(c\), reproduces \(8\pi^2/120\) to \(6\times10^{-14}\) at ten
 values of \(t\) between \(0.4\) and \(10\). The paths are shown in
 Figure~\ref{fig:valley}.
 
-\paragraph{Separation along the valley.} Let \(\rho\) be the ratio of the
-lowest frequency of the remaining modes, in background Feynman gauge
-over all sectors \(j\ge12\) that survive the quotient, to the largest
-frequency of the nine-mode Hessian. On the region
-\(\{(a,b)\in[0,1]^2: c\le1\}\), which contains every one of these
-instantons, ball arithmetic certifies \(\rho>1.3\) at each of nine sampled
-values of \(t\) between \(0.4\) and \(3\): the certified lower bounds run from
-\(1.31\) at \(t=3\) to \(2.24\) at \(t=1\), with \(1.70\) and \(1.63\) at the two
-crossings. The bound holds as well on a
-thin neighbourhood of that region in the four transverse directions, of
-radius \(0.01\) to \(0.25\) depending on \(t\). The lowest ratio sits at
-\(\alpha\), where it is the ratio in Theorem~\ref{thm:interval}.
+\paragraph{Separation along and off the valley.}
+Let \(\rho^2\) be the lowest eigenvalue of the background Feynman-gauge
+operator in the surviving \(j\ge12\) sectors divided by the spectral norm
+of the homogeneous Hessian \(H_0\). Using the spectral norm matters away
+from a minimum, where \(H_0\) can have negative eigenvalues. On the plane
+region \(0\le a,b\le1,\ c(a,b)\le1\), which contains the instanton,
+the reported lower bounds for \(\rho\) range from \(1.310\) at \(t=3\)
+to \(2.240\) at \(t=1\) on the nine-point grid. At \(t=1\) the sampled
+ratio at \((1,0)\) is already below the value at \(\alpha\).
+
+The tube test adds \(D\) to each matrix in that region, with
+\[
+ D\in\operatorname{span}\{E_{01},E_{10},E_{11}-E_{22},E_{12}+E_{21}\},
+ \qquad \|D\|_{\mathrm F}\le r,
+\]
+where \(E_{ij}\) has a single unit entry, with indices starting at zero.
+Colour and Berger-circle images of the tube are included by symmetry.
+The calculation bounds changes of the quadratic operator blocks away
+from the plane, using ball-arithmetic residuals in sectors \(12,20\)
+with padded floating-point norm estimates and an analytic bound for
+all \(j\ge24\). Table~\ref{tab:transverse} gives the largest tested radius
+with a reported lower bound \(\rho>1.3\). These are sufficient radii
+on the sampled \(t\)-grid, not thresholds where separation fails.
 
 \paragraph{One-loop potential along the valley.} Away from the flat points
 the relative Gaussian energy of the remaining modes,
 \[
- V_1(M)=\tfrac12\sum_{j\ge12}m_0(j)\big[\Tr\sqrt{(H+GG^*)_j}
- -\Tr\sqrt{(G^*G)_j}\big]\Big|_\theta^M,
+ V_1(M)=\tfrac12\sum_{j\ge12}m_0(j)\big[\Tr\sqrt{(H+B B^*)_j}
+ -\Tr\sqrt{(B^* B)_j}\big]\Big|_\theta^M,
 \]
-where \(m_0(j)\) is the number of copies of sector \(j\) that survive the
-quotient, needs renormalisation. We use \(\zeta\)-function regularisation at
+where \(B\) is the infinitesimal gauge map and \(m_0(j)\) counts the copies
+of sector \(j\) that survive the quotient, needs renormalisation.
+We use \(\zeta\)-function regularisation at
 scale \(1/R\). The coefficient of \(\log\mu\) equals
 \(-b_0/(8\pi^2)\) times the classical energy, with \(b_0=22/3\), to
 \(10^{-16}\), and a fit to the computed heat trace confirms the heat
@@ -508,15 +529,16 @@ coefficient to \(6\times10^{-8}\). At \(\alpha\) the same code reproduces
 \(\EA_\alpha(t)-(\sqrt{t+8}-\sqrt t)\) at all thirteen solver values of
 \(t\) to \(2.4\times10^{-12}\), including \(-173/90\) at \(t=1\).
 Figure~\ref{fig:valley} shows \(V_1\) along the instantons; these values are
-computed, not certified; their uncertainty is at most \(1.4\times10^{-4}\)
-(at \(t=0.4\)) and below \(2\times10^{-8}\) for \(t\ge1\). The remaining modes favour \(\alpha\) at
+computed, not certified. The largest observed split-point spread in
+the convergence checks is \(1.4\times10^{-4}\) at \(t=0.4\), and it
+is below \(2\times10^{-8}\) for \(t\ge1\); the fitted-coefficient
+standard errors are smaller. These checks are not uniform error
+bounds over the plane. The remaining modes favour \(\alpha\) at
 every sampled point of every path. The pull is not confined to the well:
 a quarter of the way from \(\alpha\) it is still about half its value there.
 Elsewhere in the plane \(V_1\) changes sign, reaching \(+0.097/R\) near
 \((a,b)=(1,0)\) at \(t=3\), so the fast modes deepen the valley along the
-path but not everywhere. Off the plane, \(V_1\) curves downward at \(\theta\) in most directions, and
-upward at \(\alpha\) in the charge-one transverse directions for every
-sampled \(t\).
+sampled path but not everywhere on the plane.
 
 \begin{figure}[tbp]
  \centering
@@ -524,23 +546,70 @@ sampled \(t\).
  \caption{Left: the anti-self-dual instantons from \(\alpha\) to \(\theta\) in
  the plane \(\operatorname{diag}(a,b,b)\) for four values of \(t\); only the
  round one is the diagonal. The shaded region, where \(c\le1\), contains
- them all and is where the separation is certified. Right: the computed
+ them all and is the region of the planar separation test. Right: the computed
  one-loop potential of the remaining modes along each instanton,
  relative to \(\theta\), at seven sampled points and the two ends.}
  \label{fig:valley}
 \end{figure}
 
-\paragraph{What this does not yet give.} A quantum statement needs the
-nine-mode Hamiltonian with this potential, in the manner of the
-small-volume programme on the three-sphere \cite{vandenheuvel}. On the
-quotient the reduced kinetic and potential terms carry the volume
-\(2\pi^2R^3\sqrt t/120\), so the effective coupling of the homogeneous
-modes is \(120g^2\). The small tunnelling action and the wide nine-mode
-wavefunctions have the same origin. At \(g^2=10^{-2}\) the ground state
-around \(\theta\) is already as wide as the valley, and the one-loop
-curvature there is comparable to the tree curvature. A controlled
-two-well spectrum therefore requires \(g^2\) of order \(10^{-4}\) or
-smaller.
+\paragraph{Local transverse curvatures.}
+At 207 plane points we compute second derivatives of \(V_1\).
+The two transverse entries are \(\kappa_q=\partial_{n_q}^2 V_1\)
+for kinetic-unit normals of circle charges \(q=1,2\):
+\[
+ n_1\ \propto\ tb E_{01}+a E_{10},\qquad
+ n_2\ \propto\ E_{11}-E_{22}.
+\]
+At \(\theta\), where the first expression vanishes, we take
+\(n_1\) along \(E_{01}\) and use the colour-invariant Hessian.
+Each transverse charge has two real directions at a generic plane
+point. Circle symmetry makes the quadratic form scalar on each
+transverse charge block and forbids coupling to the in-plane block.
+We differentiate the tower traces by the Daleckii--Krein formula
+and check the result against dense finite differences. Three
+finite-displacement tests, each along both normals with
+\(T=2\times10^{-3}\), give at most \(1.0\%\) relative discrepancy
+from the quadratic model at kinetic distance \(0.1\) and \(9.5\%\)
+at distance \(0.3\). These are pointwise checks, not uniform errors.
+
+\begin{table}[tbp]
+ \centering
+ \small
+ \input{transverse-table}
+ \caption{Computed one-loop curvatures at the two wells in paper units
+ (\(R=1\)), and the tube-test radius in the Frobenius norm. The
+ curvatures and the radius answer different questions: the radius
+ tests fast--slow separation, not the accuracy of the local
+ quadratic potential or occupancy of the tube.}
+ \label{tab:transverse}
+\end{table}
+
+At \(\alpha\) the charge-one correction stiffens the well throughout
+the grid. The charge-two correction weakens as \(t\) grows and is
+slightly negative at \(t=3\). At \(\theta\) the charge-two correction
+is negative on the whole grid, while charge one becomes positive at
+the last two samples. These are curvatures of the one-loop term,
+not of the sum of the tree and one-loop terms.
+
+\paragraph{The coupling scale and the next check.}
+A quantum statement needs the nine-mode Hamiltonian with this
+potential, in the manner of the small-volume programme on the
+three-sphere \cite{vandenheuvel}. The quotient volume
+\(2\pi^2R^3\sqrt t/120\) gives an effective homogeneous coupling
+\(g_{\mathrm{eff}}^2=120g^2\) in the reduced convention. This lowers
+the classical tunnelling action but increases the harmonic
+wavefunction width. At the round metric and the lowest registered
+coupling \(g^2=0.01\), the harmonic estimate at \(\theta\) has
+standard deviation \(\sqrt{g_{\mathrm{eff}}^2/2}\simeq0.77\) per
+Cartesian coordinate, compared with the tube-test radius \(0.25\).
+At that point the tree curvature at \(\theta\) is
+\(1/g_{\mathrm{eff}}^2\simeq0.833\) and the transverse one-loop
+correction is \(-0.341\), both in reduced-model units.
+This is a scale diagnostic, not a bound on the interacting state's
+mass outside the tube. A revised coupling grid and a separation
+region covering the actual wavefunction are needed before testing
+the registered leakage criterion. We report no Stage 2 energies
+and make no ground-state claim.
 
 \section{What the reversal requires}
 In homogeneous coordinates the six frequencies at the inclusion
@@ -563,7 +632,10 @@ energies of the full tower. The results here are the explicit relative
 three-sector energies at the round metric, the sharp band interval,
 the two certified simple zeros as the metric varies, and the instanton
 joining the inclusion to the trivial connection inside the homogeneous
-family for every squashing. A separate replay with the
+family for every squashing. The computed one-loop potential shows a
+distinct response along the instanton and across its transverse
+directions; the finite-width separation check does not by itself
+justify quantising only these modes. A separate replay with the
 repository's quadratic operator checked the two \(\alpha\) routes on
 thirteen parameter values; the database round trip retrieved saved
 rows and did not calculate spectra. The supplied replay and the

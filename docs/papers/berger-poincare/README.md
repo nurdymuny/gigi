@@ -1,10 +1,12 @@
 # Flat Holonomy and the Six-Mode Band on the Berger-Poincare Sphere
 
-Private review draft, 6 December 2026. The new work is the explicit
-relative one-loop comparison, the sharp six-mode interval, and
-certified sign brackets for the inclusion relative to the trivial
-connection. It does not classify all flat connections, count all
-crossings, or make a claim about the interacting vacuum.
+Private review draft, 7 December 2026. The paper gives the explicit
+round relative one-loop energies, the sharp six-mode interval, two
+simple crossing brackets, and the classical instanton in the
+homogeneous family. The Stage 1 supplement adds computed local
+curvatures of the fast-mode potential and separation checks in a
+tube. The flat-connection classification is prior work. The paper
+does not count all crossings or give a Stage 2 quantum spectrum.
 
 ## Reproduce
 
@@ -15,7 +17,8 @@ python -m pip install python-flint==0.9.0 matplotlib==3.10.8 numpy==2.4.0 scipy=
 python verify_replay.py
 python certify_brackets.py --receipt bracket-receipt.json
 python make_figures.py
-python make_valley_figure.py   # reads ../../../research/poincare-small-volume-20261206/stage1_plane.json
+python make_valley_figure.py
+python make_transverse_table.py
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
 ```
@@ -25,6 +28,23 @@ integer character weights and round energies, finite-sum ball
 arithmetic, and two analytic tail bounds. The elapsed seconds in a
 new receipt can change. `BRACKET_SPEC.md` fixes the four checks.
 `bracket-table.tex` rounds the four recorded enclosures outward.
+
+## Stage 1 evidence
+
+The [Stage 1 note](../../research/poincare-small-volume-stage1-2026-12-06.md)
+records controls, numerical limitations and the coupling-scale issue.
+The inputs below are under `../../../research/poincare-small-volume-20261206/`:
+
+| Display or claim | Saved inputs |
+| --- | --- |
+| Valley plot and sample values | `stage1_plane.json` (657 rows), `stage1_conv.json`, `stage1_fiterr.json`. The left panel integrates only the reduced classical ODE; the right panel reads the saved one-loop values. |
+| Transverse curvatures in the table | `stage1_offplane.json` (207 rows); control files `stage1_offplane_validate.json` and `stage1_offplane_check.json`. The table reads only the two wells at each of the nine sampled squashing values. |
+| Reported separation radii | `p05_tube_cert.json`. The generator checks that each row passes the reported `rho > 1.3` cut. The source uses ball-arithmetic matrix residuals and padded floating-point norm reductions, not end-to-end directed rounding. The radius is in the Frobenius norm; the curvature controls use the kinetic norm. |
+| Simplicity of the two bracketed crossings | `p06_cert.json`, including the corrected metric comparison `min(1,sqrt(t))*pi/5`. |
+
+The table and figure commands reuse saved receipts and do not rerun the
+tower sweep or the separation calculation. The paper keeps those
+checks separate from Stage 2's untested wavefunction leakage criterion.
 
 ## Replay provenance
 
@@ -69,5 +89,5 @@ Dirichlet domain and records its 119 half-space checks in
 triangulation of the same topology can use
 [Regina's Poincare example](https://regina-normal.github.io/7.0/engine-docs/classregina_1_1Example_3_013_01_4.html);
 the triangulation does not provide a metric and is not a solver input.
-None of the three figures uses physical measurements or invented
+None of the figures uses physical measurements or invented
 experimental data.

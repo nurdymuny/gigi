@@ -68,7 +68,6 @@ def main():
     ax2.set_xticklabels([r"$\alpha$", "", r"$\theta$"])
     ax2.legend(loc="lower right", fontsize=8, framealpha=0.93)
     fig.savefig(OUT / "valley.pdf", metadata={"CreationDate": None})
-    fig.savefig("/tmp/valley_preview.png", dpi=110)
 
 
 if __name__ == "__main__":

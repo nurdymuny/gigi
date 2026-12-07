@@ -112,6 +112,8 @@ Q1 is registered now. The others are to be fixed before E2.
   **Proved 7 December 2026** ([E0.1](poincare-e01-linear-law-2026-12-07.md)): $E_j(\lambda)=j^2-4(j-1)\lambda$ for
   every $j\ge4$, with multiplicity $j-3$ per copy, gauge-orthogonal; for $j=12$ this is $144-44\lambda$,
   $\lambda^\ast=36/11$.
+  Off the round sphere (same note): an exact operator formula on the whole plane $\operatorname{diag}(a,b,b)$ for every
+  $t$, and the first-order charge splitting. Extreme charges soften first for $t>1$, the neutral charge for $t<1$.
 - **Q2** (consistency). For $G\to0$ the enlarged model reproduces the nine-mode results, R1 and the Stage 1½ slopes,
   within the stated numerical tolerance.
 - **Q3** (tunnelling scale). The coupling $G_c(t)$ at which $\Delta$ equals the well-energy difference is reported

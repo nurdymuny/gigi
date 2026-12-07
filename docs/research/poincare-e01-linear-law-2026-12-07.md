@@ -126,3 +126,113 @@ This is a precise sense in which the quotient stiffens the valley. Two cautions:
 - **Q1 is settled.** It is proved for the round metric, including the multiplicity. Its continuation to $t\ne1$ and
   off the symmetric ray is the rest of E0.1: the circle symmetry replaces $SO(3)$, and $K$ is replaced by its circle
   component.
+
+---
+
+## Off the round sphere (7 December 2026)
+
+Scripts and receipts: `e01b_berger.py`, `e01b_berger.json`, `e01c_softpoints.py`, `e01c_softpoints.json`.
+
+### Theorem 2 (the Berger operator on the plane)
+
+On the Berger sphere $g_t=\operatorname{diag}(t,1,1)$, at $M=\operatorname{diag}(a,b,b)$, in every sector $j$,
+$$
+H+GG^*=\sum_i\big(2J_i/s_i+\gamma_iL_i+2\mu_iS_i\big)^2+2t+(4-4t)L_0^2-2\sum_k\phi_kL_kS_k, \tag{2}
+$$
+where
+- $s=(\sqrt t,1,1)$ are the frame scale factors;
+- $\gamma=\big((2-t)/\sqrt t,\sqrt t,\sqrt t\big)$ is the Levi-Civita connection on one-forms;
+- $\mu=(a/\sqrt t,\,b,\,b)$ is the background;
+- $\phi=\big(4(b^2-a),\ 4b(a-1)/\sqrt t,\ 4b(a-1)/\sqrt t\big)$ are the field strength's components,
+  $F_{ij}=\phi_k\epsilon_{ijk}e_k$;
+- $2t+(4-4t)L_0^2$ is the Berger Ricci tensor $\operatorname{diag}(2t,4-2t,4-2t)$ written in $L$.
+
+At $t=1$, $a=b=\lambda$ this reduces to (1).
+
+**Proof.**
+- **Exact, symbolic.** In exact symbolic arithmetic in $a$, $b$ and $u=\sqrt t$, the difference between the
+  transcribed builder and (2) is identically zero for $j=4$ and $6$.
+- **Extension to every spin.** For fixed $(a,b,u)$ both sides are polynomials of degree at most two in $J$, with
+  coefficients independent of $s$. The argument of Step 2 then extends the identity to every spin.
+- **Independent exact check at $j=12$.** Both sides have degree at most 2 in $a$ and in $b$, and $u^2\times$(each side)
+  is a polynomial of degree at most 4 in $u$. Exact agreement on a $4\times4\times5$ rational grid therefore covers
+  $j=12$ directly.
+- **The transcription is the builder.** Against the hash-checked builder, (2) agrees entry by entry to
+  $2.3\times10^{-13}$ at random $(t,a,b)$ for $j=4,\dots,24$.
+
+$\blacksquare$
+
+### Corollary (symmetries)
+
+- **Circle charge.** (2) commutes with $K_0=J_0+L_0+S_0$, so it is block-diagonal in the circle charge $k$.
+- **Reflection $k\to-k$.** The rotation by $\pi$ about axis 1, applied to all three spins at once, reverses the signs
+  of the axis-0 and axis-2 components of $J$, $L$ and $S$. Every term of (2) is invariant under that: the axis-0 and
+  axis-2 brackets are squared, and each $L_kS_k$ is a product of two flipped components. So the spectrum is
+  symmetric under $k\to-k$.
+
+### Theorem 3 (first-order splitting of the soft multiplet)
+
+Near the round sphere, on the ray $a=b=\lambda$, with $\delta=t-1$ and $K=j/2-2$, the $2K+1$ states of the soft
+multiplet split by charge $k$ as
+$$
+E_k(\lambda,t)=E_j(\lambda)\big(1-\tfrac\delta3\big)+\delta\,\beta_j(\lambda)\,\big(3k^2-K(K+1)\big)+O(\delta^2),
+\qquad
+\beta_j(\lambda)=-\frac{4j^2-8(2j+1)\lambda+24\lambda^2}{3(j-1)(j-2)}.
+$$
+The formula holds wherever the multiplet is isolated from other levels of the same charge at $t=1$, which is the
+generic case.
+
+**Proof.**
+- **Why the first-order shift has this form.** By the Corollary, first-order degenerate perturbation theory on the
+  multiplet is already diagonal in $k$. The perturbation $\partial_tA|_{t=1}$ is quadratic in the vector operators
+  $J$, $L$ and $S$, so it contains tensors of rank at most 2. By Wigner–Eckart its diagonal elements are
+  $\alpha+\beta(3k^2-K(K+1))$. A rank-1 term, odd in $k$, is excluded by the reflection.
+- **The two coefficients exactly.** They are traces against the exact projector onto total spin $K$, a polynomial in
+  $K^2$:
+  $\alpha=\operatorname{Tr}(P_K\,\partial_tA)/(2K+1)$ and
+  $\beta=\operatorname{Tr}\big(P_K(3K_0^2-K(K+1))\,\partial_tA\big)\big/\sum_k(3k^2-K(K+1))^2$.
+  - Computed exactly in a rational basis of $V_s$ (traces are similarity-invariant), they equal $-E_j/3$ and
+    $\beta_j$ for $j=6,8,12$ at $\lambda=0,1,2$.
+  - Both are polynomials in $\lambda$ of degree at most 2, so three values fix them.
+  - For $j=10,14,16,20$ the same closed forms reproduce floating-point values.
+- **Status.** The general-$j$ formula is therefore proved for $j=6,8,12$, including the case needed, and checked for
+  four more sectors. A proof for every $j$ needs the reduced matrix elements in closed form.
+
+$\blacksquare$
+
+### Consequences
+
+- **$\beta_j<0$ for every $\lambda$.** The numerator's discriminant is $64(-2j^2+4j+1)<0$ for $j\ge3$.
+  - For $t>1$ the extreme charges $k=\pm K$ soften first.
+  - For $t<1$ the neutral charge $k=0$ softens first.
+
+  This is what the first look saw.
+- **For $j=12$.** With $K=4$,
+  $E_k=(144-44\lambda)(1-\tfrac\delta3)+\delta\,\frac{-288+100\lambda-12\lambda^2}{165}(3k^2-20)$. The soft points
+  move as
+  $$
+  \lambda^\ast_k(t)=\frac{36}{11}-(t-1)\,\frac{180}{14641}\,(3k^2-20)+O\big((t-1)^2\big).
+  $$
+- **Non-perturbative check** (`e01c_softpoints.json`; floating point; lowest eigenvalue of each 9×9 charge block on
+  $a=b=\lambda$):
+
+| $t$ | $\lambda^\ast_0$ | $\lambda^\ast_{\pm2}$ | $\lambda^\ast_{\pm4}$ | softest |
+|---|---|---|---|---|
+| 0.4822 | 3.0789 | 3.1978 | 3.5293 | $k=0$ |
+| 0.95 | 3.2600 | 3.2676 | 3.2904 | $k=0$ |
+| 1 | 36/11 | 36/11 | 36/11 | all |
+| 1.05 | 3.2846 | 3.2775 | 3.2560 | $k=\pm4$ |
+| 2.1117 | 3.4253 | 3.3304 | 3.0276 | $k=\pm4$ |
+| 3 | 3.4679 | 3.3398 | 2.9215 | $k=\pm4$ |
+
+  At $t=0.95$ and $1.05$ the first-order formula agrees to about $5\times10^{-4}$, as $O(\delta^2)$ requires. Further
+  out it gives the right ordering and direction, but not the values.
+
+### What remains open in E0.1
+
+- That the multiplet is the **softest** sector-12 mode (computed, not proved).
+- The general-$j$ proof of $\beta_j$.
+- The soft locus **off the ray** $a=b$. Theorem 2 gives the exact operator on the whole plane, so the remaining work
+  is 9×9 charge blocks, not a new derivation.
+- The quotient-specific direction $-\mathbb 1$, which softens earlier, at about $\lambda\approx2.3$–$3.3$, and lies
+  outside this multiplet's description.

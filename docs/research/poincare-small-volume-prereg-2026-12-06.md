@@ -1,165 +1,186 @@
 # Small-volume Yang–Mills on the Berger–Poincaré sphere: registration
 
-Bee Rosa Davis · 6 December 2026 · **Draft registration.** It becomes binding when I commit it unchanged
-before Stage 1 runs. Follows [*Flat Holonomy and the Six-Mode Band on the Berger–Poincaré
-Sphere*](../papers/berger-poincare/paper.tex) (the *holonomy paper*).
+Bee Rosa Davis · 6 December 2026 · **Draft 2, not frozen; private, not for the public repository.** It becomes
+binding only when I freeze it unchanged before Stage 1 runs. Follows *Flat Holonomy and the Six-Mode Band on the
+Berger–Poincaré Sphere* (the *holonomy paper*).
 
 ## The question
 
 The holonomy paper shows that the one-loop energy of the inclusion sector $\alpha$ crosses the trivial sector
-$\theta$ twice on the Berger family. The crossings are near $t=0.4822$ and $t=2.1117$. Throughout, its six
-homogeneous modes stay strictly isolated. It also shows that the six modes alone cannot decide the order: their
-relative half-sum $\sqrt{t+8}-\sqrt t$ is positive for every $t$. That is a Gaussian statement about two separate
-wells.
+$\theta$ twice on the Berger family. The certified brackets are $(0.48220,0.48222)$ and $(2.11166,2.11168)$.
+Throughout, its six homogeneous modes stay strictly isolated. It also shows that the six modes alone cannot decide
+the order. That is a Gaussian statement about two separate wells.
 
-I want the quantum statement. At small volume, what is the low-lying spectrum of SU(2) Yang–Mills on
-$2I\backslash S^3_t$, with both wells, the barrier between them and the tunnelling through it in one Hamiltonian?
-And in which sector does the ground state live?
+I want to know what a nine-mode effective Hamiltonian says when both wells, the barrier and tunnelling are in one
+quantum problem. I keep three layers apart:
 
-The template is the small-volume programme: Lüscher on $T^3$, and van Baal and van den Heuvel on $S^3$. They reduce
-to the lowest modes, integrate out the rest at one loop, and solve the quantum mechanics with certified bounds. On
-the Poincaré sphere that programme becomes cleaner, and the reason is structural (Stage 0).
+- **(A) What follows from the classical action.** These are statements about flat classes, Chern–Simons values,
+  action bounds and the tree-level reduced model. They are proved, or quoted from proofs.
+- **(B) What the effective Hamiltonian can test.** This is the two-well spectrum of a stated nine-mode Hamiltonian,
+  with one-loop tower corrections, at small coupling. These are computed results about that Hamiltonian.
+- **(C) What would need a claim about the full theory.** This means the ground-state sector of Yang–Mills itself,
+  the $\beta$ well, and an error bound for the reduction. Nothing here is claimed. Each item says what it would need.
+
+The template is the small-volume programme: Lüscher on $T^3$, and van Baal and van den Heuvel on $S^3$.
 
 ## What is known (checked 6 December 2026)
 
-- **$S^3$, the template.**
+- **$S^3$.**
   - B. van den Heuvel, *Glueballs on the three-sphere*, Nucl. Phys. B488 (1997) 282–334,
-    [hep-lat/9608101](https://arxiv.org/abs/hep-lat/9608101).
-    - Uses the 18 lowest modes ("c" and "d"), with the tunnelling plane through the sphaleron.
-    - The one-loop effective action comes from the non-zero tower in dimensional regularisation, with the
-      potential expanded around the valley.
-    - The spectrum is solved by Rayleigh–Ritz with Temple lower bounds.
-    - $\theta$ is imposed by boundary conditions at the sphalerons.
-    - The model is stated to fail for $R>0.2$ fm.
-  - Earlier: van Baal and van den Heuvel, Nucl. Phys. B417 (1994) 215,
-    [hep-lat/9310005](https://arxiv.org/abs/hep-lat/9310005); van Baal and Hari Dass, Nucl. Phys. B385 (1992) 185.
+    [hep-lat/9608101](https://arxiv.org/abs/hep-lat/9608101). It uses 18 low modes, a one-loop effective action
+    from the tower, Rayleigh–Ritz with Temple bounds, and $\theta$ through boundary conditions at the sphalerons.
+    The model is stated to fail for $R>0.2$ fm.
+  - Van Baal and van den Heuvel, Nucl. Phys. B417 (1994) 215.
+  - Van Baal and Hari Dass, Nucl. Phys. B385 (1992) 185.
 - **$T^3$.** Lüscher, Nucl. Phys. B219 (1983) 233; Lüscher and Münster, Nucl. Phys. B232 (1984) 445; Koller and
   van Baal, Nucl. Phys. B302 (1988) 1.
-- **The flat sectors.**
-  - $\pi_1=2I$ is perfect. So the flat SU(2) connections are exactly $\theta$, $\alpha$ and $\beta$ (Fintushel and
-    Stern, Proc. LMS 61 (1990) 109; Boden, Herald, Kirk and Klassen, Geom. Topol. 5 (2001), Ex. 5.11).
-  - With the orientation $\partial(-E_8)$: $CS(\alpha)=1/120$ and $CS(\beta)=49/120$ (Daemi, Lidman and Miller
-    Eismeier, [arXiv:2410.21248](https://arxiv.org/abs/2410.21248), Ex. 3.7).
-  - There is an ASD flow line from $\alpha$ to $\theta$ of energy $1/120$ (Daemi,
-    [arXiv:1810.08176](https://arxiv.org/abs/1810.08176), Ex. 3.21).
-- **Casimir energies on $S^3/\Gamma$.**
-  - Dowker, Class. Quantum Grav. 21 (2004) 4247: free scalar and Maxwell fields, round metric.
-  - Ju, [arXiv:2311.18223](https://arxiv.org/abs/2311.18223): per-flat-sector energies in $\mathcal N=4$ SYM,
-    which supersymmetry makes degenerate.
-- **Priority.** No small-volume effective Hamiltonian on any $S^3/\Gamma$ was found. Neither were non-supersymmetric
-  per-sector one-loop energies on a squashed quotient. The searches are listed in the session record.
-- **Unverified:** Shatto, SSRN 6968698, which the holonomy paper cites. It must be checked before either document is
-  public.
+- **Flat classes and the round instanton.**
+  - The three flat classes are $\theta$, $\alpha$ and $\beta$, with $CS=(0,1/120,49/120)$ for the orientation
+    $\partial(-E_8)$.
+  - On the round cylinder there is an instanton from $\alpha$ to $\theta$ of energy $1/120$.
+  - Sources: Fintushel and Stern, Proc. LMS 61 (1990) 109; Daemi, Lidman and Miller Eismeier,
+    [arXiv:2410.21248](https://arxiv.org/abs/2410.21248); Daemi, [arXiv:1810.08176](https://arxiv.org/abs/1810.08176).
+- **Casimir energies.** Dowker, Class. Quantum Grav. 21 (2004) 4247; Ju,
+  [arXiv:2311.18223](https://arxiv.org/abs/2311.18223) ($\mathcal N=4$, sector-degenerate). Shatto, SSRN 6968698,
+  was checked against the full PDF (gap theorem and round multiplicities).
+- **Priority.** No small-volume effective Hamiltonian on any $S^3/\Gamma$ was found.
 
 ## Conventions (fixed now)
 
-- **Units.** $R=1$; energies in units of $1/R$. *Paper units* follow the holonomy paper: curl frequencies $|\lambda|$,
-  each real mode contributing $|\lambda|/2$. *BVQ units* halve them.
-- **Orientation.** $\partial(-E_8)$, so $CS(\theta,\alpha,\beta)=(0,1/120,49/120)$.
-- **Gauge.** Background Feynman gauge ($\alpha=1$ in *What the Gauge Cannot Reach*), with the ghost determinant.
-- **Scheme.** $\zeta$-function, at scale $\mu=1/R$. The coupling is $g^2(\mu)$. Conversion to
-  $\Lambda_{\overline{\rm MS}}$ is deferred to the report.
+- **Units.** $R=1$; energies in units of $1/R$. *Paper units* follow the holonomy paper. *BVQ units* halve them.
+- **Orientation.** $\partial(-E_8)$.
+- **Gauge.** Background Feynman gauge, with ghosts.
+- **Scheme.** $\zeta$-function at $\mu=1/R$. The coupling is $g^2(\mu)$.
+- **Invariant coordinates.** Colour rotations act by $M\mapsto MQ^{T}$. Write $s_1\ge s_2\ge|s_3|$ for the signed
+  singular values of $M$, with $\operatorname{sign}s_3=\operatorname{sign}\det M$. They are invariant under colour
+  rotations. Define
+  $$d_\theta(M)=|s|,\qquad d_\alpha(M)=\min_{Q\in SO(3)}\|M-Q\|=|s-(1,1,1)|.$$
+  These are gauge-invariant distances to the two wells. Their separation is $d_\theta+d_\alpha\ge\sqrt3$.
 
-## Stage 0: statements to prove before any numerics
+## Stage 0: the gate (layer A, and the reduction's own justification)
 
-- **P0.1 (descent).** Constant left-invariant connections $A=M_{ia}\,\theta^i\otimes\tau_a$ (nine real coordinates)
-  descend to $2I\backslash S^3_t$ on the trivial bundle.
-  - $M=0$ is $\theta$. $M\in SO(3)$ (the image of $x^{-1}dx$, up to colour rotation) is $\alpha$.
-  - $\beta$ is not in the family.
-  - *Checked numerically 6 Dec at $t=1$.* The BVQ potential vanishes at $M=0$ and $M=\mathbb 1$, with the
-    sphaleron value $3/32$ at $M=\tfrac12\mathbb 1$.
-  - Its Hessian frequencies (BVQ units) are $1^{\times9}$ at $M=0$, and $0^{\times3},1,2^{\times5}$ at
-    $M=\mathbb 1$. These are the holonomy paper's homogeneous frequencies halved.
-- **P0.2 (factor 120).** At tree level, the reduced Hamiltonian on the quotient is the BVQ / *Six Shapes*
-  Hamiltonian with $g^2\to120\,g^2$. Kinetic and potential terms both carry the volume.
-- **P0.3 (no hidden identifications).** Two members of the family are gauge-equivalent on the quotient only by a
-  constant colour rotation. The colour rotation acts by $M\mapsto MQ^{T}$.
-  - **Gate.** If this fails, the extra identifications and their boundary conditions go into an amendment before
-    Stage 2.
-- **P0.4 (the valley is the flow line).** The CS change along $\lambda\mapsto\lambda\,x^{-1}dx$, $\lambda\in[0,1]$,
-  is $1/120$. That matches Daemi's flow line. The symmetric instanton on $\mathbb R\times S^3$ descends inside the
-  family.
-- **P0.5 (adiabatic gap).** The gap ratio is the lowest tower frequency divided by the largest $|$homogeneous Hessian
-  frequency$|$.
-  - At $t=1$ it is $6$ at $\theta$ (12 against 2), versus none on $S^3$, where the "d" modes are degenerate with
-    the "c" modes.
-  - It is $2.5$ at $\alpha$ (10 against 4).
-  - It is to be computed along the valley.
+Nothing in Stages 1 and 2 runs until Stage 0 is complete. Each item is proved, certified or marked failed.
 
-## Stage 1: the tower's effective potential
+- **P0.1 (descent).** The nine constant left-invariant modes descend to the trivial bundle on
+  $2I\backslash S^3_t$. $M=0$ is $\theta$, $M\in SO(3)$ is $\alpha$, and $\beta$ is not in the family.
+  - *Numerical consistency at $t=1$, 6 Dec:* the potential vanishes at both wells, and the Hessian frequencies equal
+    the holonomy paper's, halved.
+  - This consistency check is not a proof.
+- **P0.2 (factor 120).** At tree level, the reduced Hamiltonian on the quotient equals the BVQ / *Six Shapes*
+  Hamiltonian with $g^2\to120\,g^2$.
+- **P0.3 (no hidden identifications).** On the quotient, two members of the family are gauge-equivalent only by a
+  constant colour rotation. If this fails, an amendment adds the boundary conditions before Stage 2.
+- **P0.4 (action, by layer).**
+  - **(a) Full theory, every $t$.** For any finite-action path from $\theta$ to $\alpha$ on $\mathbb R\times M_t$,
+    $S\ge 8\pi^2/(120\,g^2)$. Equality holds only for an ASD solution in that metric. This is the topological bound,
+    valid for any metric.
+  - **(b) $t=1$.** The symmetric round instanton lies in the family and attains (a). Quoted from the round-cylinder
+    results; the descent of the symmetric solution is to be proved.
+  - **(c) $t\ne1$.** It is **not assumed** that the round one-parameter path, or any path in the family, is ASD.
+    - The Berger Hodge star weights the curvature components differently.
+    - Whether the bound is attained inside the family is an open question, reported either way.
+  - **(d) Reduced model, every $t$.** With $V=\tfrac12|\nabla W|^2$ (*Six Shapes*), every reduced Euclidean path
+    between the wells has action at least $|W(\alpha)-W(\theta)|$. Equality holds on a gradient line of $W$.
+    - **Quantitative test (registered):** the minimal reduced action, computed by path minimisation, equals
+      $|\Delta W|$ to $10^{-8}$ relative for every $t$ on the grid.
+    - At $t=1$ it equals $8\pi^2/(120\,g^2)$ in the same normalisation.
+    - A mismatch at $t=1$ means the reduced model's normalisation is wrong.
+- **P0.5 (separation along the path, not at the endpoints).**
+  - Along the minimal reduced path of P0.4(d), at every $t$ on the grid, certify three quantities:
+    - a lower bound on the lowest tower frequency, over all Poincaré sectors with the nine modes excluded;
+    - an upper bound on the largest $|$frequency$|$ of the nine-mode Hessian;
+    - the minimum, along the path, of their ratio $\rho(t)$.
+  - The endpoint ratios are not evidence for the path: 6 at $\theta$ and 2.5 at $\alpha$, at $t=1$.
+  - **Gate:** $\rho(t)>1$ with a certified margin. Values of $t$ where it fails are dropped from Stage 2.
+- **P0.6 (simple zeros).** Certify that $\partial_t\mathcal E_\alpha\ne0$ on each of the two brackets, by interval
+  enclosure of the derivative. A failed bracket is reported, and R2 is not run there.
+- **P0.7 (matching, layer C, stated now).**
+  - The $-173/90$ and $b_0=22/3$ controls (Stage 1) check the code. They are **not** finite matching, and they are
+    not an error bound for the reduction.
+  - The reduction's error is the difference between the nine-mode Hamiltonian's levels and the full theory's.
+  - It is unbounded in this registration. Any claim beyond layer B needs either a finite matching computation, the
+    order-$g^2$ well energies of the full theory at two loops compared with the effective Hamiltonian's, or a proved
+    bound.
+  - That is a separate registration.
 
-$V_1(M)$ is half the $\zeta$-regularised sum of tower frequencies in background Feynman gauge, minus the ghosts. It
-runs over the Poincaré sectors $j\in\{0,12,20,24,30,32,36,\dots\}$ with multiplicities $m_0(j)$, and excludes the nine
-homogeneous modes.
+## Stage 1: the tower's effective potential (layer B input)
 
-- **Built with** the hash-checked sector builder from the floor papers.
-- **Evaluated on** the invariant family of $M$, up to the residual symmetry: singular values with the sign of
-  $\det M$ at $t=1$, and the corresponding reduced set on the Berger family.
-- **Grid:** $t\in\{0.40,0.4822,0.60,1,1.5,2,2.1117,2.5,3\}$.
-- **Tails.**
-  - At flat points the tail is certified, as in the holonomy paper.
-  - Elsewhere the tail uses the local heat coefficients with a stated truncation error. That part is
-    **computed, not certified**.
+$V_1(M)$ is half the $\zeta$-regularised sum of tower frequencies, minus the ghosts. It runs over the Poincaré
+sectors $j\in\{0,12,20,24,30,32,36,\dots\}$ with multiplicities $m_0(j)$, and excludes the nine modes.
 
-**Controls (must pass).**
+- **Built with** the hash-checked builder.
+- **Evaluated on** the invariant coordinates.
+- **Grid:** $t\in\{0.40,0.4822,0.60,1,1.5,2,2.1117,2.5,3\}$, minus any $t$ excluded by P0.5.
+- **Tails.** Certified at the flat points. Elsewhere they use the local heat coefficients with a stated truncation
+  error, and are labelled **computed, not certified**.
 
-- **C1 (wells).** $V_1(\alpha)-V_1(\theta)=7/90-2=-173/90$ in paper units at $t=1$, to $10^{-9}$. At the thirteen
-  replay values of $t$, it equals $\mathcal E_\alpha(t)-(\sqrt{t+8}-\sqrt t)$.
-- **C2 (running).** The $\log\mu$ coefficient of $V_1$ equals $b_0=22/3$ times the classical potential, in the
-  standard normalisation, to $10^{-6}$ relative. That is the one-loop $\beta$ function.
-- **C3 (upstairs).** The same code on $S^3$ (all sectors, left multiplicity $j+1$) gives the valley potential.
-  Compared with van den Heuvel §3.3 after scheme conversion, this is *reported*. It is a gate only if his
-  coefficients can be read off unambiguously.
+**Code controls (must pass; not matching).**
 
-## Stage 2: the quantum spectrum
+- **C1.** $V_1(\alpha)-V_1(\theta)=-173/90$ in paper units at $t=1$, to $10^{-9}$. It equals
+  $\mathcal E_\alpha(t)-(\sqrt{t+8}-\sqrt t)$ at the thirteen replay values of $t$.
+- **C2.** The $\log\mu$ coefficient of $V_1$ equals $b_0=22/3$ times the classical potential, to $10^{-6}$ relative.
+- **C3 (reported).** The same code on $S^3$, compared with van den Heuvel's valley potential after scheme conversion.
 
-The Hamiltonian is
+## Stage 1½: the frozen slope (layer B, computed before Stage 2)
 
-$$H=-\frac{G}{2}\Delta_M+\frac{V(M)}{G}+V_1(M),\qquad G=120\,g^2.$$
+1. Define the **unmixed well energies** $E_\theta(t,g)$ and $E_\alpha(t,g)$. Each is the Rayleigh–Schrödinger series
+   of $H$ (below) around its own well, to order $g^2$. Tunnelling is excluded by construction.
+2. Compute the order-$g^2$ coefficient of $\Delta E=E_\alpha-E_\theta$ analytically. It comes from the cubic and
+   quartic terms of the nine-mode potential and from the curvature of $V_1$ at the wells. This is independent of
+   the Stage 2 solver.
+3. At each simple zero $t_0$ from P0.6, the unmixed crossing moves as
+   $t_c(g)=t_0+s\,g^2+O(g^4)$, with $s=-\Delta E^{(2)}(t_0)/\partial_t\mathcal E_\alpha(t_0)$ in matching units.
+4. **Freeze $s$ for both zeros, by commit, before any Stage 2 spectrum is computed.** No direction is predicted
+   before that.
 
-- $H$ acts on $SO(3)$-singlet wavefunctions on the family. Its spectrum is computed by Rayleigh–Ritz with Temple
-  lower bounds, so every reported level is an enclosure.
-- **Couplings:** $g^2\in\{0.01,0.02,0.05,0.1,0.2,0.5\}$ on the Stage 1 $t$-grid.
+## Stage 2: the spectrum of the effective Hamiltonian (layer B)
+
+$$H=-\frac{G}{2}\Delta_M+\frac{V(M)}{G}+V_1(M),\qquad G=120\,g^2,$$
+
+- $H$ acts on colour-singlet wavefunctions on the family.
+- It is solved by Rayleigh–Ritz with Temple lower bounds, so every level is an enclosure.
+- **Couplings:** $g^2\in\{0.01,0.02,0.05,0.1,0.2,0.5\}$ on the surviving $t$-grid.
 - **Recorded at each point:**
   - the lowest five levels;
-  - the ground state's weight on each side of the sphaleron surface;
-  - the $\theta$–$\alpha$ splitting.
-- **$\beta$** is not in $H$. It enters as the perturbative level $187/(90R)+O(g^2)$ above $\theta$, in paper units.
+  - the minimum gap between the lowest two;
+  - the ground-state probabilities $P_\theta=P(d_\theta<0.4\sqrt3)$ and $P_\alpha=P(d_\alpha<0.4\sqrt3)$;
+  - the remainder $1-P_\theta-P_\alpha$.
 
 ## Predictions
 
-- **R1 (weak-coupling limit, retrodiction).** As $g\to0$, the lowest state localised in each well differs by
-  $\mathcal E_\alpha(t)/2$ in BVQ units, to $O(g^2)$. Failure means the model or the code is wrong, not the physics.
-- **R2 (the crossings move).**
-  - The level crossing $t_c(g)$ between the two wells tends to $0.4822$ and $2.1117$ as $g\to0$.
-  - Its shift is linear in $g^2$, with the coefficient from second-order anharmonic perturbation theory in the
-    nine-mode potential.
-  - That coefficient is to be derived in Stage 0 and frozen before Stage 2.
-  - **Gate:** Rayleigh–Ritz agrees with the perturbative slope to 5% at $g^2\le0.02$.
-  - I do not predict the direction.
-- **R3 (tunnelling at weak coupling).**
-  - The tunnelling action is $8\pi^2/(120\,g^2)$, against $8\pi^2/g^2$ on $S^3$.
-  - The coupling at which the ground state carries 10% weight in the minority well is within a factor of 3 of
-    $1/120$ of the corresponding $S^3$ coupling.
-  - Equivalently, the non-perturbative valley physics sits at weak coupling, inside the one-loop regime.
-- **R4 (the headline).**
-  - There is an open region of $(t,g^2)$ with $t<0.48$ or $t>2.11$ where the ground state lives mainly (more than
-    50%) in the $\alpha$ well.
-  - That would mean the quantum vacuum of small-volume Yang–Mills on the squashed Poincaré sphere sits in the
-    non-trivial flat sector.
-- **R5 ($\beta$ stays above).** At every valid point, $\beta$'s perturbative level lies above the ground state.
+- **R1 (weak-coupling limit, retrodiction).** As $g\to0$, $E_\alpha-E_\theta\to\mathcal E_\alpha(t)/2$ in BVQ units.
+- **R2 (the unmixed crossing).**
+  - Near each $t_0$ the actual spectrum has a crossing, or an avoided crossing where tunnelling mixes the wells.
+  - Its location, taken as the minimum of the lowest gap, agrees with the frozen $t_c(g)$ to $O(g^4)$.
+  - **Gate:** agreement to 5% of $|s|g^2$ at $g^2\le0.02$.
+  - The size of the avoided-crossing gap is reported, not predicted.
+- **R3 (action, quantitative; crossover, exploratory).**
+  - The quantitative test is P0.4(d).
+  - The coupling where tunnelling becomes important is **exploratory**: reported, with no registered window. It
+    depends on the tunnelling prefactor and on the well-energy difference, not only on the action.
+  - A smaller action does not by itself make one loop reliable. That question belongs to P0.7.
+- **R4 (localisation in the two-well model).**
+  - The ground state is **$\alpha$-localised** at a point if $P_\alpha\ge0.9$. It is **$\theta$-localised** if
+    $P_\theta\ge0.9$. Otherwise it is **delocalised**.
+  - Prediction: there is an open set of $(t,g^2)$, with $t$ outside the two zeros, where the ground state of $H$ is
+    $\alpha$-localised.
+  - This is a statement about $H$. It is not about the sector of the full theory's vacuum.
+- **R5 ($\beta$): not tested.**
+  - The nine-mode model does not contain the $\beta$ well.
+  - Excluding $\beta$ needs a separately matched lower bound on the energy near $\beta$. That is layer C and a separate
+    registration.
+  - Until then, every result here is a **two-well** result.
 
-**Validity cut, fixed now.** A point counts only if its ground-state wavefunction stays where P0.5's gap ratio is at
-least 2. That means its weight beyond that region is under $10^{-3}$. Otherwise the point is reported and excluded.
+**Validity cut, fixed now.** A point counts only if $t$ passed P0.5 and the ground state puts less than $10^{-3}$ of
+its weight outside the region where P0.5 certified separation.
 
 **What would count against me.**
 
-- **Code:** a C1 or C2 failure.
-- **Model:** a P0.3 failure, before amendment.
-- **Perturbation theory or the solver:** an R2 failure.
-- **The idea:** an R4 failure, where the ground state never leaves the $\theta$ well inside the validity cut. That
-  would mean the anharmonicity of the nine low modes, or tunnelling, always overrides the tower's preference.
-- **Not my scope.** It is not $\theta$-angle dependence, which needs paths leaving the family. It is not large volume.
-  It is not a lattice comparison.
+- **Code:** C1 or C2 fails.
+- **Reduction model:** P0.3 fails before amendment, or P0.4(d) fails at $t=1$.
+- **Separation:** P0.5 fails on most of the grid. The reduction then does not stand.
+- **Perturbation theory or the solver:** R2 fails.
+- **The idea:** R4 fails, meaning no $\alpha$-localised ground state inside the validity cut.
+- **Not claimed:** the full theory's vacuum sector, $\beta$, $\theta$-angle dependence, and large volume.
 
 Results will go in a separate note.

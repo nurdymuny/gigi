@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\hypersetup{pdftitle={The eleventh-order disk term in By the Length of Its Ends (draft)}}
+
+\begin{document}
+
+{\small\scshape Research draft \hfill 7 December 2026}
+
+{\LARGE\bfseries The eleventh-order disk term\par}
+
+Bee Rosa Davis \quad\textit{Unpublished follow-up to By the Length of Its Ends}
+
+\textbf{Result.} On a curvature-\(-1\) hyperbolic disk of radius \(R\)
+with Dirichlet outer boundary, put \(W=R+2\log 2\). The coefficient
+of \(W^{-11}\) in the first eigenvalue is
+\[
+ C_{11}=240\zeta(3)^3\pi^8-\frac{340}{3}\zeta(9)\pi^{10}.
+\]
+After retaining \(C_{11}/W^{11}\), the remainder is \(O(W^{-12})\).
+The new phase coefficient and the repeated cubic phase contribute
+at the same order, with opposite signs.
+
+\section*{Derive before comparing}
+
+Write \(k^2=\lambda_1-\tfrac14\) and \(t=W^{-1}\).
+The first-root condition is \(kR+\delta(k)=\pi+O(e^{-R})\), with
+\(k\sim\pi/R\). From the logarithm of the regular solution's Gamma
+ratio, Eq.\ (A.5) of Park after duplication, the phase is
+\[
+ \delta(k)=\operatorname{Im}\!\left(
+ 2\log\Gamma(1+ik)-\log\Gamma(1+2ik)+2ik\log2
+ \right).
+\]
+Use the analytic branches near zero. The real constant in the
+log ratio does not affect the phase. The degree-nine term is
+\((2^9-2)\zeta(9)k^9/9\). In the notation
+\(a=2\zeta(3),\ b=-6\zeta(5),\ c=18\zeta(7),\
+d=-\tfrac{170}{3}\zeta(9)\), set
+\[
+ \Phi(z)=\pi+a z^3+b z^5+c z^7+d z^9 .
+\]
+Absorbing the linear phase into \(W\) and dividing by \(W\) gives
+\(k-t\Phi(k)=O(t^{12})\): the omitted phase is \(O(k^{11})\)
+and \(t e^{-R}\) is smaller than every power of \(t\).
+Let \(q(t)\) be the analytic solution to \(q=t\Phi(q)\) with \(q(0)=0\).
+The derivative of \(z-t\Phi(z)\) is \(1+O(t^3)\) between \(q\)
+and the first root, since both are \(O(t)\). Thus \(k-q=O(t^{12})\)
+and \(k^2-q^2=O(t^{13})\). The polynomial implicit equation therefore
+supplies the true eigenvalue coefficients through the order at issue;
+the phase-only equation is not claimed exact at finite \(R\).
+
+Lagrange inversion gives
+\[
+ [t^{11}]q(t)^2=\frac{2}{11}[z^9]\Phi(z)^{11}.
+\]
+The only ways to make degree nine are a single \(d z^9\) or three
+copies of \(a z^3\). The resulting coefficient is
+\[
+ \frac{2}{11}\left(11d\pi^{10}+\binom{11}{3}a^3\pi^8\right)
+   =2d\pi^{10}+30a^3\pi^8=C_{11}.
+\]
+So this order is not just the first appearance of \(\zeta(9)\);
+the cubic phase also feeds back into it. Since \(\zeta(3)<5/4\),
+\(\zeta(9)>1\), and \(\pi>3\), the coefficient is negative.
+The prediction through \(W^{-11}\) is therefore lower than the
+one through \(W^{-10}\). Its accuracy at the three radii is
+a separate check.
+
+\newpage
+
+\section*{Comparison on the three saved roots}
+
+Use the published scale \(S=W^5(\lambda_1-\tfrac14-\pi^2/W^2)\).
+The sole change is \(S_{11}-S_{10}=C_{11}/W^6\).
+Write \(E_j=S_{\rm saved}-S_j\); a negative residual means the
+prediction lies above the saved value. All three rows use the
+same saved first roots as the earlier drafts, including the
+published bracketed check at \(R=160\).
+
+\begin{center}
+\small
+\input{disk-w11-table.tex}
+\end{center}
+
+The new term takes all three predictions from slightly high to
+slightly low. The absolute residual shrinks by factors of
+\(1.22\), \(3.26\), and \(7.36\), respectively. The improvement is
+modest at \(R=40\): the downward correction passes through the
+saved value and gives back much of the gain on the other side.
+At \(R=160\), the residual changes from \(-3.33\times10^{-7}\)
+to \(+4.52\times10^{-8}\) on the \(S\) scale.
+
+The estimate on the \(S\) scale changes from \(O(W^{-6})\) to
+\(O(W^{-7})\). The estimate follows from the derivation, not
+from the three rows. The finite-radius comparison is not an
+interval certificate. No roots were recomputed, and no
+coefficients were fitted.
+
+\section*{Sources and replay}
+
+The first-root selection and saved checks are from
+\href{https://doi.org/10.5281/zenodo.24950842}{\emph{By the Length of Its Ends}, v1.0},
+Section 3 and Appendix A. The phase uses
+\href{https://arxiv.org/html/2606.10416v1}{Park's Appendix A}, Eq.\ (A.5),
+Gamma duplication and the
+\href{https://dlmf.nist.gov/5.7.E3}{log-Gamma series}.
+Run \texttt{python -B check-disk-w11.py} with \texttt{mpmath}
+and the sibling tenth-order draft present to rebuild the comparison.
+This is a follow-up draft, not a revision of the Zenodo deposit.
+
+\end{document}

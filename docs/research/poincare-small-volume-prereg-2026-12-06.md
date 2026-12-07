@@ -1,6 +1,6 @@
 # Small-volume Yang–Mills on the Berger–Poincaré sphere: registration
 
-Bee Rosa Davis · 6 December 2026 · **Draft 2, not frozen; private, not for the public repository.** It becomes
+Bee Rosa Davis · 6 December 2026 · **Draft 2, not frozen.** It becomes
 binding only when I freeze it unchanged before Stage 1 runs. Follows *Flat Holonomy and the Six-Mode Band on the
 Berger–Poincaré Sphere* (the *holonomy paper*).
 

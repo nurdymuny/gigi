@@ -1,6 +1,6 @@
 # Small-volume Yang–Mills on the Berger–Poincaré sphere: Stage 0
 
-Bee Rosa Davis · 6 December 2026 · Private working note. It follows draft 2 of the registration
+Bee Rosa Davis · 6 December 2026 · Working note. It follows draft 2 of the registration
 (`poincare-small-volume-prereg-2026-12-06.md`). The registration is **not frozen**, so the observations below
 can still shape it. Scripts and receipts: `research/poincare-small-volume-20261206/`.
 

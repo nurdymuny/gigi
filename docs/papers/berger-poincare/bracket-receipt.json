@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "scope": "endpoint signs only; at least one zero in each bracket",
+  "python_flint": "0.9.0",
+  "precision_bits": 96,
+  "T": "1/20000",
+  "max_j": 1800,
+  "round_offsets_exact": [
+    "7/90",
+    "187/90"
+  ],
+  "below_T_integral_bound": "[1.7088925620717921562993556e-18 +/- 3.43e-44]",
+  "above_J_integral_bound": "[6.4060669531814188051589902e-13 +/- 3.57e-39]",
+  "endpoints": [
+    {
+      "t": "0.48220",
+      "expected_sign": -1,
+      "energy_ball": "[-3.532991e-6 +/- 2.11e-13]",
+      "pass": true,
+      "seconds": 24.31
+    },
+    {
+      "t": "0.48222",
+      "expected_sign": 1,
+      "energy_ball": "[6.490724e-6 +/- 4.98e-13]",
+      "pass": true,
+      "seconds": 21.72
+    },
+    {
+      "t": "2.11166",
+      "expected_sign": 1,
+      "energy_ball": "[6.78253e-7 +/- 5.55e-13]",
+      "pass": true,
+      "seconds": 30.13
+    },
+    {
+      "t": "2.11168",
+      "expected_sign": -1,
+      "energy_ball": "[-1.016604e-6 +/- 5.65e-13]",
+      "pass": true,
+      "seconds": 34.45
+    }
+  ]
+}

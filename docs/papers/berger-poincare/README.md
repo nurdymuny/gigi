@@ -1,0 +1,72 @@
+# Flat Holonomy and the Six-Mode Band on the Berger-Poincare Sphere
+
+Private review draft, 6 December 2026. The new work is the explicit
+relative one-loop comparison, the sharp six-mode interval, and
+certified sign brackets for the inclusion relative to the trivial
+connection. It does not classify all flat connections, count all
+crossings, or make a claim about the interacting vacuum.
+
+## Reproduce
+
+From this directory:
+
+```text
+python -m pip install python-flint==0.9.0 matplotlib==3.10.8 numpy==2.4.0 scipy==1.16.3
+python verify_replay.py
+python certify_brackets.py --receipt bracket-receipt.json
+python make_figures.py
+pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
+pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
+```
+
+The TeX source uses `../dgstyle.tex`. The certificate includes exact
+integer character weights and round energies, finite-sum ball
+arithmetic, and two analytic tail bounds. The elapsed seconds in a
+new receipt can change. `BRACKET_SPEC.md` fixes the four checks.
+`bracket-table.tex` rounds the four recorded enclosures outward.
+
+## Replay provenance
+
+The original solver replay and the database import/readback are separate
+from the new endpoint certificate. The files below were supplied by the
+author; names and SHA-256 values identify the reviewed originals. The
+replay ZIP does not contain the thirteen raw solver exports; its README
+contains the rerun instructions. The GIGI receipt tests retrieval only.
+The original solver summary is included byte-for-byte as
+`replay-source.json`. The plotted rows and the analytic and certified
+series are exported as CSV in `figures/`. The `upstream-replay.zip`
+file is the unchanged supplied code bundle. `verify_replay.py` tests
+all 26 stored offsets against its explicit-spectrum calculation,
+without requiring the private Rust engine or contact with GIGI.
+This test does not replace the endpoint certificate.
+The archived field `six_shape_top` is not used in the band figure:
+it stores the upper `m=0` branch, which is not the band top for
+`t<1`. The figure computes all four branches.
+
+| Original input | SHA-256 |
+| --- | --- |
+| `poincare-offsets-replay-2026-12-06.zip` | `4517c651388cdde37da731cd24b327e40ee69dcb5ec6fa56deb7a5018bc00952` |
+| `poincare_offsets_receipt.json` | `f59b3ac065400b3f82006c6f069fec785633ed284bc912920249f74993f2196d` |
+| `poincare_gigi_demo.json` | `95e46343e61bc180716d74868cb7cb35165fd425b55ef066b7b7c6f1c9289504` |
+
+Before public release: finish the priority check for the exact offsets
+and sharp interval, and keep the raw replay outputs or provide a
+rerunnable bundle. A census of all crossings is a separate question.
+The 600-cell quotient is not part of this draft.
+
+## Public model, not a private mesh
+
+The input is the continuum model `2I\SU(2)` with the standard
+left-invariant Berger metric as in [Capoferri and Vassiliev, Appendix D](https://doi.org/10.1112/jlms.70431).
+The deck group is the known quaternionic realization from
+[Jadczyk, Table 1](https://arxiv.org/pdf/quant-ph/0608117#page=35)
+and [Choi and Lee](https://doi.org/10.3390/sym10080326).
+`public_model.py` rebuilds `model-2i.json` from those coordinates and
+checks all 14,400 products exactly. The projection uses the round
+Dirichlet domain and records its 119 half-space checks in
+`figures/round-domain-projected.json`. Readers who want a public
+triangulation of the same topology can use
+[Regina's Poincare example](https://regina-normal.github.io/7.0/engine-docs/classregina_1_1Example_3_013_01_4.html);
+the triangulation does not provide a metric and is not a solver input.
+None of the three figures uses physical measurements or invented
+experimental data.

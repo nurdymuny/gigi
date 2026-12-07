@@ -1,0 +1,3 @@
+# The replay scripts hash the original inputs byte for byte.
+replay-source.json -text
+upstream-replay.zip -text

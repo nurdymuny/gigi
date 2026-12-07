@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\newcommand{\dgshorttitle}{Flat Holonomy and the Six-Mode Band}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\G}{\mathcal I}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\EA}{\mathcal E}
+\title{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere}
+\author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
+\date{6 December 2026 \\ \small Working manuscript for review}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Three flat \(SU(2)\) connections on the Poincar\'e homology sphere have
+zero field strength but impose different equivariance conditions on their
+transverse fluctuations. For the round metric of radius \(R\), the
+relative one-loop energies of the inclusion and its Galois conjugate
+above the trivial connection are respectively \(7/(90R)\) and
+\(187/(90R)\). On the Berger family the six homogeneous transverse
+frequencies at the inclusion become the spin-one band in the lifted free
+operator. They are strictly below every other frequency exactly when
+\(1/7<t<9/2\). Inside this interval, the inclusion's relative energy has
+at least two zeros. We enclose the endpoint signs with the explicit
+spectrum, ball arithmetic and analytic heat-trace remainder bounds. Thus
+the ordering can reverse without loss of isolation of the six-mode band.
+This is a relative Gaussian result, not a comparison of interacting
+vacua.
+\end{abstract}
+
+\section{The same local field, different allowed vibrations}
+Let \(\G=2I\subset SU(2)\) be the binary icosahedral group acting freely by
+left translation. Put \(M_t=\G\backslash SU(2)\), where the metric on the
+cover is \(g_t=R^2\operatorname{diag}(t,1,1)\) in a left-invariant frame
+normalized by \([e_i,e_j]=2\epsilon_{ijk}e_k\) before rescaling.
+Here \(R>0\), \(t>0\), and \(t=1\) is the round metric. Let
+\(\theta,\alpha,\beta\) denote the trivial, inclusion and Galois-conjugate
+holonomy representations in \(SU(2)\), respectively. For the last one
+use the Galois-conjugate defining character under
+\(\sqrt5\mapsto-\sqrt5\), equivalently the other faithful two-dimensional
+representation (of quaternionic type). We compare these three
+connections without asserting a classification of all flat sectors.
+
+This is the standard Poincar\'e homology sphere with the Berger
+metric on its cover \cite[Appendix D]{cv}, not a fitted geometry.
+The construction of \(2I\) as unit quaternions is public
+\cite[Table 1]{jadczyk}\cite{choilee}. The supplement provides the
+120 exact coordinates, the metric and the left action needed to
+reconstruct the model. For a public triangulation of the underlying
+topology, see Regina's \texttt{Example3.poincare()} \cite{regina}.
+Neither that triangulation nor a sampled mesh enters the calculation.
+Figure~\ref{fig:quotient} visualizes the round quotient, where a
+single fundamental domain suffices when its boundary points are
+identified.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/round-quotient.pdf}
+ \caption{Two views of the same round fundamental domain of
+ \(2I\backslash S^3\). The identity-centred gnomonic chart
+ \(q=(1,u)/\sqrt{1+|u|^2}\) sends the inequalities
+ \(q\cdot1\ge q\cdot\gamma\) to Euclidean half-spaces. Of the 119
+ nonidentity constraints, twelve give pentagonal faces. The
+ highlighted pair is identified by \(q\mapsto\gamma^{-1}q\)
+ from the left panel's face to the right panel's face.
+ The projected shape is a model check at \(t=1\), not a rendering
+ of a deformed Berger cell or a mesh used in the solver.}
+ \label{fig:quotient}
+\end{figure}
+
+Upstairs, \(x^{-1}dx\) is the Maurer--Cartan connection and is gauge
+equivalent to the trivial connection. It descends by left invariance,
+but the gauge given by \(x\) does not descend: \(x\mapsto\gamma x\)
+changes it by \(\gamma\). In the free gauge the adjoint fluctuation
+therefore transforms by \(\Ad(\gamma)\) between these two lifts of a
+point. The same construction with \(\Ad\rho\) defines the free twisted
+description of any of the three sectors. This fixes our convention for
+holonomy; the opposite loop convention gives the same character
+weights. In particular, the lift to \(S^3\) has no absolute or relative
+energy distinction between these sectors at fixed metric and regulator.
+
+At a flat background the quadratic magnetic operator on the Coulomb
+slice is \((*d_\rho)^2\), the Hodge Laplacian on coexact one-forms.
+Indeed \(d_\rho^2=0\), the quadratic magnetic form is
+\(\|d_\rho a\|^2\), and \(*d_\rho\) annihilates the exact space.
+There are no harmonic one-forms in any of the three twists: pull back
+to \(S^3\) and take equivariants for a finite group. We use oscillator
+frequencies \(|\lambda|\) for curl eigenvalues \(\lambda\) and
+contribution \(|\lambda|/2\) per real mode, counting multiplicities
+in the complexification. Reduced-model energies in the convention of
+\emph{The Six Shapes of the Small Room} \cite{sixshapes} divide
+these numbers by two.
+
+\section{Character weights and the six modes}
+Write \(V_j\) for the spin-\(j/2\) representation of \(SU(2)\).
+Peter--Weyl decomposition in the left-invariant form frame separates
+the left multiplicity space from the right curl block. Taking
+\(\G\)-equivariants with the adjoint twist replaces the left multiplicity
+\(j+1\) of the cover by
+\begin{equation}
+ m_\rho(j)=\langle \chi_j,\chi_{\Ad\rho}\rangle_\G,\qquad
+ w_\rho(j)=m_\rho(j)-3m_0(j),\quad
+ m_0(j)=\langle\chi_j,1\rangle_\G .
+ \label{eq:weights}
+\end{equation}
+We use \(m_\theta=3m_0\). All odd \(j\) vanish because the central
+element \(-1\) acts trivially on the twists. In the rest of the paper
+frequencies and energies are stated at \(R=1\) unless explicitly
+rescaled.
+
+The free Berger curl spectrum is known \cite[Appendix D]{cv}; in our
+orientation and units its nonzero absolute values in a right block are
+\begin{align}
+ &\sqrt{t+j(j+2)+4m^2(1/t-1)}\ \pm\sqrt t,
+      &&m=-j/2+1,\ldots,j/2-1, \label{eq:interior}\\
+ &2\sqrt t+j/\sqrt t,\qquad (j+2)/\sqrt t. &&\label{eq:edges}
+\end{align}
+Each end frequency in \eqref{eq:edges} occurs twice for \(j\ge1\);
+at \(j=0\) the first occurs once and the second twice.
+The interior list is empty for \(j<2\).
+In the interior charge block the signed eigenvalues are the two
+nonzero roots of
+\(\lambda[\lambda^2+2\sqrt t\,\lambda-j(j+2)-4m^2(1/t-1)]\);
+the zero root is exact. Orientation reversal does not affect the
+absolute values in this paper. Thus \eqref{eq:weights} uses the
+free spectrum without solving separately for the three backgrounds.
+
+\begin{theorem}[Sharp six-mode interval]
+At \(\alpha\), the six \(j=2\) frequencies in
+\eqref{eq:interior}--\eqref{eq:edges} are the homogeneous transverse
+modes before passage to the free gauge. They are separated strictly
+below all other frequencies at \(\alpha\) if and only if
+\(1/7<t<9/2\).
+\end{theorem}
+\begin{proof}
+The adjoint inclusion is \(V_2\) restricted to \(\G\). In the
+equivariant description a homogeneous coloured one-form transforms
+by the adjoint matrix of \(x\), with constant coefficients in the
+left-invariant form frame before the gauge change. Its entries are
+matrix coefficients of \(V_2\). The nine homogeneous coefficients
+fill that block, because \(m_\alpha(2)=1\); three are exact gauge
+directions and the other six yield \eqref{eq:interior}--\eqref{eq:edges}.
+Using \eqref{eq:weights} (the integer recurrence is given below),
+\(m_\alpha(0)=m_\alpha(4)=m_\alpha(6)=m_\alpha(8)=0\) and
+\(m_\alpha(10)=1\).
+
+For \(t\le1\) the top of the band is \(4/\sqrt t\). Among higher
+interior branches the smallest is \(\sqrt{t+120}-\sqrt t\) at
+\(j=10,m=0\); the end branches at \(j\ge10\) lie above the band top.
+The interior branch is above the top precisely for \(t>1/7\).
+For \(t\ge1\) the top is \(\sqrt{t+8}+\sqrt t\).
+The smallest higher interior radicand is
+\(t+56+64/t\) (take \(j=10\) and \(|m|=4\)).
+The corresponding frequency decreases on \([1,9/2]\) and is still
+above the band top at \(9/2\).
+The end branch \(2\sqrt t+10/\sqrt t\) is above \(12/\sqrt t\)
+on \(t>1\); the latter branch meets the band top at \(t=9/2\)
+and is below it for larger \(t\). These comparisons include the
+two endpoint ties and rule out strict isolation there.
+\end{proof}
+
+Figure~\ref{fig:band} compares the analytic branches with saved values
+from the solver replay. In the solver's homogeneous coordinates the
+first exterior frequency agrees with the \(j=12\) floor at each of the
+thirteen recorded parameters; in the free coordinates used for the
+proof it comes from \(j=10\).
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/six-mode-window.pdf}
+ \caption{The six \(\alpha\) frequencies form four distinct
+ branches, with two branches having multiplicity two. Blue curves
+ are the six-mode formulas and the rust curve is the exact first
+ frequency outside them. Open points show the saved native
+ \(j=12\) floors from the replay in homogeneous coordinates.
+ Diamonds mark ties at the two ends of the shaded isolation window.
+ Figure~\ref{fig:energy} uses the same horizontal scale and shading.}
+ \label{fig:band}
+\end{figure}
+
+\section{Relative one-loop energy at the round metric}
+Let \(K_\rho\) be the coexact heat trace of \((*d_\rho)^2\) and set
+\(\Da_\rho(\tau)=K_\rho(\tau)-K_\theta(\tau)\). The twisted and trivial
+local bulk heat coefficients agree. After separating the scalar
+heat trace (for the exact one-forms), the difference also has the
+constant \(\dim H^0_{\rho}-\dim H^0_{\theta}=-3\): neither nontrivial
+adjoint representation has a fixed vector. More explicitly, write
+\(\Delta_p\) for the untwisted Hodge Laplacian on \(p\)-forms on
+the cover and \(U_\gamma\) for the unitary action of the deck group.
+Then
+\begin{equation}
+ \Da_\rho(\tau)+3=\frac{1}{120}\sum_{\gamma\ne1}
+  \big(\chi_{\Ad\rho}(\gamma)-3\big)
+  \left[\Tr(U_\gamma e^{-\tau\Delta_1})
+          -\Tr(U_\gamma e^{-\tau\Delta_0})\right].
+ \label{eq:deck}
+\end{equation}
+The characters are real. The nonidentity terms decay exponentially
+at small \(\tau\) (for a quantitative estimate see below).
+The relative zeta value at \(-1/2\) is regular and the Gaussian
+energy difference has the expression
+\begin{equation}
+ \EA_\rho(t):=E_\rho(t)-E_\theta(t)
+ =\frac{1}{2\Gamma(-1/2)}
+   \int_0^\infty \tau^{-3/2}\big(\Da_\rho(\tau)+3\big)\,d\tau .
+ \label{eq:energy}
+\end{equation}
+To see the normalization, split the Mellin integral at \(T>0\)
+and integrate the small-time constant \(-3\) by analytic
+continuation. Its term at \(s=-1/2\) is \(6/\sqrt T\),
+equal to the integral of \(+3\) on \([T,\infty)\) in
+\eqref{eq:energy}. No extrapolation of the individual vacuum energies
+is required.
+
+\begin{theorem}[Round offsets]
+On the round metric,
+\(R\,\EA_\alpha(1)=7/90\), \(R\,\EA_\beta(1)=187/90\), and
+\(R(E_\beta(1)-E_\alpha(1))=2\).
+\end{theorem}
+\begin{proof}
+For \(R=1\), the relative multiplicity of the positive even
+frequency \(n\ge2\) is
+\((n+1)w_\rho(n-2)+(n-1)w_\rho(n)\) by
+\eqref{eq:interior}--\eqref{eq:edges}. This is the round coexact
+character decomposition, consistent with the spherical-space-form
+description of curl \cite{baer}. Write \(x=2\cos\vartheta\) for a
+class parameter and \(\varphi=(1+\sqrt5)/2\).
+For the nine classes, the pairs of class size and \(x\) are
+\[
+ (1,2),(1,-2),(30,0),(20,1),(20,-1),
+ (12,\varphi),(12,1-\varphi),(12,\varphi-1),(12,-\varphi).
+\]
+Use \(\chi_0=1,\chi_1=x,\chi_{j+1}=x\chi_j-\chi_{j-1}\).
+The relative adjoint character is \(x^2-4\) at \(\alpha\)
+and its Galois conjugate at \(\beta\).
+The two central terms cancel and the periods of all other
+\(\chi_j\)'s divide 60. Thus \(w=w_\rho\) is 60-periodic.
+Using the Hurwitz zeta function on each residue class gives
+\[
+ \frac12\sum_{\substack{2\le r\le60\\r\ {\rm even}}}
+ \left[
+ 60^2(w(r-2)+w(r))\,\zeta(-2,r/60)
+ +60(w(r-2)-w(r))\,\zeta(-1,r/60)
+ \right].
+\]
+Here \(\zeta(-k,a)=-B_{k+1}(a)/(k+1)\). Substituting the nine
+class entries and using \(\varphi^2=\varphi+1\) gives
+\(7/90\) and \(187/90\), respectively. The normalization and the
+exact rational evaluation are also implemented in
+\texttt{certify\_brackets.py}. Rescale frequencies by \(R^{-1}\).
+\end{proof}
+
+\section{Two crossings without a change of the band}
+\begin{proposition}[Certified sign brackets]
+The function \(\EA_\alpha(t)\) has a zero in each of
+\((0.48220,0.48222)\) and \((2.11166,2.11168)\).
+Both intervals are contained in the strict six-mode window.
+This does not claim uniqueness of a zero in either interval or
+exclusion of further zeros.
+\end{proposition}
+\begin{proof}
+The endpoint signs follow from the computation and bounds below.
+These also give continuity: the spectral tails for \(\tau\ge T\)
+are uniform on the parameter region used, as is the integrable
+small-time bound for \(\Da_\alpha+3\). Each retained level is
+continuous. Apply the intermediate value theorem.
+\end{proof}
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/energy-crossings.pdf}
+ \caption{The one-loop energy changes sign while the six modes
+ are still isolated. The upper points are all thirteen saved
+ solver offsets, with dotted segments only to guide the eye; the
+ round value \(7/90\) is marked separately. The lower panels show
+ the certified signs at the bracket endpoints, not sampled zeros.
+ The certified error bars are smaller than the markers.
+ All data are computed on the published geometric model, not
+ measured physical observations.}
+ \label{fig:energy}
+\end{figure}
+
+\subsection*{A sign enclosure that does not fit heat coefficients}
+For \(9/20\le t\le3\) choose \(T=1/20000\) and \(J=1800\).
+For the interval \([T,\infty)\) use the finite sum
+\begin{equation}
+ \frac{6}{\sqrt T}
+ +\sum_{j\le J}w_\alpha(j)
+       \sum_{\lambda\ {\rm in}\ j} |\lambda|\,
+       \Gamma(-1/2,T|\lambda|^2),
+ \label{eq:sum}
+\end{equation}
+before division by \(2\Gamma(-1/2)\). For \(j\ge1\) every cover
+frequency in the one-form sector, including gradients of scalar
+eigenfunctions, is at least \(j/\sqrt3\). For scalar frequencies this
+follows from the quadratic-form bound \(\Delta_0\ge
+\Delta_{0,\mathrm{round}}/3\) with the volume normalized by its constant
+ratio. For curl it follows from \eqref{eq:interior}--\eqref{eq:edges}:
+for \(t\le1\) the smaller interior frequency is at least \(j\);
+for \(t\ge1\) its radicand is at least \(t+6j-4+(j-2)^2/t
+\ge(\sqrt t+j/\sqrt t)^2\).
+With \(|w_\alpha(j)|\le 6(j+1)\) and \(2(j+1)\) frequencies for
+\(j\ge1\), the unseen sectors in \eqref{eq:sum} contribute in
+absolute value at most
+\begin{equation}
+ \frac{24}{\sqrt T}\,
+ \frac{(J+2)^2e^{-T(J+1)^2/3}}{1-q},
+ \qquad q=\left(\frac{J+3}{J+2}\right)^2e^{-T(2J+3)/3}.
+ \label{eq:high}
+\end{equation}
+This uses the integral bound
+\(\int_T^\infty \tau^{-3/2}e^{-\tau\lambda^2}d\tau
+\le 2e^{-T\lambda^2}/\sqrt T\) and a decreasing geometric ratio.
+
+For the integral below \(T\), the round deck displacement is at least
+\(\pi/5\), and the Berger metric gives a lower bound
+\(\min(1,\sqrt t)\pi/5>2/5\) throughout the region.
+Let \(f_\tau(s)=(4\pi\tau)^{-1/2}e^{-s^2/(4\tau)}\) and take an even
+cutoff \(\eta\) equal to one for \(|s|\le1/5\) and zero for
+\(|s|\ge2/5\). On the transition use
+\(1-630\int_0^{5|s|-1}u^4(1-u)^4\,du\).
+The wave representation of the heat operator uses the time multiplier
+\(f_\tau\) with \(\cos(s\sqrt{\Delta_p})\).
+Finite propagation \cite{cgt} gives zero trace against every
+nonidentity \(U_\gamma\) for the part \(\eta f_\tau\).
+In fact its kernel is supported at distances at most \(2/5\).
+Four integrable time derivatives give an \(O((1+\lambda^2)^{-2})\)
+spectral multiplier, sufficient for a continuous kernel: factor through
+\((1+\Delta_p)^{-1}\) on each side and use \(H^2\) embedding in
+dimension three.
+
+For \(0<\tau\le T\), the Gaussian derivative estimate for \(0\le k\le4\)
+is
+\[
+ \int_{|s|\ge1/5}|f_\tau^{(k)}(s)|\,ds
+ \le (2\tau)^{-k/2}\sqrt{2k!}\,e^{-1/(200\tau)}.
+\]
+This is Cauchy--Schwarz with the Gaussian Hermite norm and a
+two-sided Gaussian tail bound. The cutoff derivatives through order
+four have supremum less than \(10^{10}\) by the displayed polynomial.
+Consequently
+\(\|(1-\partial_s^2)^2[(1-\eta)f_\tau]\|_1
+\le 2\cdot10^{13}\tau^{-2}e^{-1/(200\tau)}\).
+Integrating by parts four times bounds the wave multiplier after
+multiplication by \((1+\Delta_p)^2\). The sum over \(p=0,1\) of
+\(\Tr(1+\Delta_p)^{-2}\) is below 1000: the \(j=0\) contribution
+is at most 4, and the rest is bounded by
+\(36\sum_{j\ge1}(j+1)^2/j^4\), using the frequency floor above.
+Since \(|\chi_{\Ad\rho}-3|\le4\), \eqref{eq:deck} is bounded by
+\(8\cdot10^{16}\tau^{-2}e^{-1/(200\tau)}\) in absolute value.
+Its contribution to the integral in \eqref{eq:energy} on \((0,T)\) is
+therefore at most
+\begin{equation}
+ 8\cdot10^{16}\,c^{-5/2}\Gamma(5/2,c/T),\qquad c=1/200.
+ \label{eq:small}
+\end{equation}
+This bound uses the full omitted interval, not just the heat-trace
+value at \(T\).
+
+\input{bracket-table}
+
+\section{What the reversal requires}
+In homogeneous coordinates the six frequencies at the inclusion
+and the trivial homogeneous frequencies contribute a relative
+half-sum \(\sqrt{t+8}-\sqrt t>0\) at all \(t>0\).
+Even inside the interval of strict isolation the energy comparison
+therefore cannot be inferred from those modes alone. The sign
+reversal is a property of the full transverse tower at Gaussian
+order. It does not prove a change in the ground state of
+interacting Yang--Mills theory, and the isolated band is a statement
+about the \(\alpha\) operator, not a common six-mode truncation of
+the three sectors.
+
+The known free spectra and prior spin-one Casimir calculations on
+spherical quotients \cite{dowker} are the starting point.
+Shatto \cite{shatto} gives the round adjoint coexact spectral gaps
+for the inclusion and its Galois conjugate. These are the lowest
+squared frequencies, \(4/R^2\) and \(36/R^2\), not the relative
+energies of the full tower. The results here are the explicit relative
+three-sector energies at the round metric, the sharp band interval,
+and the sign brackets as the metric varies. A separate replay with the
+repository's quadratic operator checked the two \(\alpha\) routes on
+thirteen parameter values; the database round trip retrieved saved
+rows and did not calculate spectra. The supplied replay and the
+standalone sign certificate serve different purposes.
+Determining the total number of crossings is left open.
+
+\begin{thebibliography}{9}
+\bibitem{baer} C.~B\"ar, \emph{The curl operator on odd-dimensional
+manifolds}, \href{https://arxiv.org/abs/1702.02044}{arXiv:1702.02044}.
+\bibitem{cv} M.~Capoferri and D.~Vassiliev, \emph{Beyond the Hodge
+theorem: Curl and asymmetric pseudodifferential projections},
+Appendix D,
+\href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/jlms.70431}.
+\bibitem{cgt} J.~Cheeger, M.~Gromov and M.~Taylor, \emph{Finite
+propagation speed, kernel estimates for functions of the Laplace
+operator, and the geometry of complete Riemannian manifolds},
+J.~Differential Geom.\ 17 (1982), 15--53,
+\href{https://doi.org/10.4310/jdg/1214436699}{doi:10.4310/jdg/1214436699}.
+\bibitem{dowker} J.~S.~Dowker, \emph{Spherical Universe topology and
+the Casimir effect},
+\href{https://arxiv.org/abs/hep-th/0404093}{arXiv:hep-th/0404093}.
+\bibitem{sixshapes} B.~R.~Davis, \emph{The Six Shapes of the Small
+Room}, \href{https://doi.org/10.5281/zenodo.24658553}{Zenodo:24658553}.
+\bibitem{shatto} B.~Shatto, \emph{Coexact Spectral Gaps from McKay
+Distance for Flat Bundles on Homogeneous Spherical Space Forms},
+\href{https://doi.org/10.2139/ssrn.6968698}{SSRN:6968698}.
+\bibitem{jadczyk} A.~Jadczyk, \emph{Quantum Fractals on
+\(n\)-Spheres: Clifford Algebra Approach}, Table 1,
+\href{https://arxiv.org/abs/quant-ph/0608117}{arXiv:quant-ph/0608117}.
+\bibitem{choilee} J.~Choi and J.-H.~Lee, \emph{Binary Icosahedral
+Group and 600-Cell}, Symmetry 10 (2018), 326,
+\href{https://doi.org/10.3390/sym10080326}{doi:10.3390/sym10080326}.
+\bibitem{regina} Regina, \emph{Calculation Engine Reference},
+\href{https://regina-normal.github.io/7.0/engine-docs/classregina_1_1Example_3_013_01_4.html}{\texttt{Example<3>::poincare()}}.
+\end{thebibliography}
+\end{document}

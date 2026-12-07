@@ -19,6 +19,7 @@ python certify_brackets.py --receipt bracket-receipt.json
 python make_figures.py
 python make_valley_figure.py
 python make_transverse_table.py
+python make_balance_figure.py
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
 pdflatex -interaction=nonstopmode -halt-on-error -jobname=flat-holonomy-berger-poincare paper.tex
 ```

@@ -37,9 +37,13 @@ the six-mode band. The two sectors are also joined classically: for every
 \(t>0\) an anti-self-dual instanton runs from the inclusion to the trivial
 connection inside the nine-dimensional family of homogeneous connections,
 with action \(8\pi^2/(120g^2)\). It is the round path only at \(t=1\).
-Along it, the one-loop contribution of the remaining modes favours the
+It leaves the inclusion along the softest mode of the band and arrives
+at the trivial connection along its softest homogeneous mode. Along it,
+the one-loop contribution of the remaining modes favours the
 inclusion at every sampled point, while elsewhere on the plane it
-changes sign. Its local transverse curvatures distinguish the two wells,
+changes sign. The reversal itself is a balance: the band's zero-point
+cost and the remaining modes' reward are each about \(2/R\), and between
+the crossings they differ by at most \(7/180\) of the cost. Its local transverse curvatures distinguish the two wells,
 and separation bounds extend from the plane into a small neighbourhood.
 Neither result establishes a controlled two-well quantum spectrum.
 These are relative Gaussian and classical results, not a comparison of
@@ -278,7 +282,7 @@ exact rational evaluation are also implemented in
 \end{proof}
 
 \section{Two crossings without a change of the band}
-\begin{theorem}[Two simple zeros]
+\begin{theorem}[Two simple zeros]\label{thm:zeros}
 The function \(\EA_\alpha(t)\) has exactly one zero in each of
 \((0.48220,0.48222)\) and \((2.11166,2.11168)\), and both zeros are
 simple: on the whole of the first bracket
@@ -489,6 +493,23 @@ rather than from \(c\), reproduces \(8\pi^2/120\) to \(6\times10^{-14}\) at ten
 values of \(t\) between \(0.4\) and \(10\). The paths are shown in
 Figure~\ref{fig:valley}.
 
+\paragraph{How the instanton leaves and arrives.} At a flat connection the
+Hessian of the Chern--Simons functional is the curl operator, so the
+linearised flow at either end is minus the curl restricted to the
+homogeneous family, and the instanton's exponential rates are signed
+curl eigenvalues of Section~2. In the plane at \(\alpha\) they are the
+two roots of \(\lambda^2+2\sqrt t\,\lambda-8\), the \(j=2\), \(m=0\)
+interior block of \eqref{eq:interior}. The instanton leaves along the
+positive root \(\sqrt{t+8}-\sqrt t\), the lowest frequency of the six-mode
+band: it escapes \(\alpha\) through the band's softest mode. At \(\theta\)
+the rates are the edge branches \(2\sqrt t\), in the direction \(E_{00}\), and
+\(2/\sqrt t\), in \(E_{11}+E_{22}\). A generic orbit arrives along the slower
+of the two. So for \(t<1\) the instanton arrives tangent to the \(a\)-axis,
+for \(t>1\) tangent to the \(b\)-axis with \(a\) of order \(b^2\), and only at
+\(t=1\), where the rates coincide, along the diagonal. This is the shape
+in Figure~\ref{fig:valley}. The integrated paths reproduce all of these
+rates to \(10^{-5}\).
+
 \paragraph{Separation along and off the valley.}
 Let \(\rho^2\) be the lowest eigenvalue of the background Feynman-gauge
 operator in the surviving \(j\ge12\) sectors divided by the spectral norm
@@ -618,7 +639,44 @@ half-sum \(\sqrt{t+8}-\sqrt t>0\) at all \(t>0\).
 Even inside the interval of strict isolation the energy comparison
 therefore cannot be inferred from those modes alone. The sign
 reversal is a property of the full transverse tower at Gaussian
-order. It does not prove a change in the ground state of
+order.
+
+The comparison is a balance between two terms, both of size about \(2/R\),
+as Figure~\ref{fig:balance} shows:
+\[
+ \EA_\alpha(t)=\big(\sqrt{t+8}-\sqrt t\big)+V_1(\alpha;t).
+\]
+The first term is the band's zero-point cost, which always favours
+\(\theta\). The second is the reward from every other mode, which always
+favours \(\alpha\). Both decrease with \(t\). The cost falls faster at large
+\(t\), the reward falls faster at small \(t\), and the curves cross twice;
+those crossings are the two zeros of Theorem~\ref{thm:zeros}. Between them the
+difference never exceeds a few percent of either term. On a grid of step
+\(0.05\) its largest relative value is at \(t=1\), where it is exactly
+\[
+ \frac{7/90}{2}=\frac{7}{180}\approx3.9\%.
+\]
+Outside the window the reward wins by up to about \(12\%\) of the cost over
+\(0.3\le t\le4.5\). So the window in which \(\theta\) lies lower is a
+cancellation to a few percent between quantities of order one. Any
+correction that shifts either term by more than that can move the
+crossings or close the window. This is the relevant scale for two-loop
+and non-perturbative corrections, and part of why we make no claim about
+the interacting vacuum.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figures/balance.pdf}
+ \caption{Left: the six-mode band's zero-point cost
+ \(\sqrt{t+8}-\sqrt t\) and the reward \(-V_1(\alpha)\) from all other modes,
+ relative to \(\theta\). Their crossings, the diamonds, are the two zeros
+ of \(\EA_\alpha\). Right: their difference as a fraction of the cost. The
+ shaded window is where \(\theta\) lies lower. The curves are the paper's
+ finite sum evaluated in double precision, computed rather than
+ certified; the certified values are the bracket endpoints in
+ Section~4. Data: \texttt{figures/balance.csv}.}
+ \label{fig:balance}
+\end{figure} It does not prove a change in the ground state of
 interacting Yang--Mills theory, and the isolated band is a statement
 about the \(\alpha\) operator, not a common six-mode truncation of
 the three sectors.

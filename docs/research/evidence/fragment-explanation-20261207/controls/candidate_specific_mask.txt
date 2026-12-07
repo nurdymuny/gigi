@@ -1,0 +1,21 @@
+test_common_spectrum_mask (test_fragments.Fragments.test_common_spectrum_mask) ... FAIL
+
+======================================================================
+FAIL: test_common_spectrum_mask (test_fragments.Fragments.test_common_spectrum_mask)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 126, in test_common_spectrum_mask
+    self.assertEqual(common_usable([['ok','ok'],['bad','ok']]),[False,True])
+AssertionError: Lists differ: [True, True] != [False, True]
+
+First differing element 0:
+True
+False
+
+- [True, True]
++ [False, True]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

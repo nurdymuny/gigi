@@ -1,0 +1,8 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -142,4 +142,4 @@
+ 
+ def baseline_rows(frame):
+     """Frozen encoder/coverage view rule: source order, eight per ion mode."""
+-    return frame.sort_values('row_id').groupby('ionization_mode',sort=True).head(8).to_dict('records')
++    return frame.sort_values('row_id').head(1000000).to_dict('records')

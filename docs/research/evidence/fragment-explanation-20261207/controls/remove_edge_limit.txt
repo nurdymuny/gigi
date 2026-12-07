@@ -1,0 +1,15 @@
+test_graph_observation_and_edges (test_fragments.Chemistry.test_graph_observation_and_edges) ... FAIL
+
+======================================================================
+FAIL: test_graph_observation_and_edges (test_fragments.Chemistry.test_graph_observation_and_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 162, in test_graph_observation_and_edges
+    with self.assertRaisesRegex(Refusal,'relation_edge_limit'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 4.271s
+
+FAILED (failures=1)

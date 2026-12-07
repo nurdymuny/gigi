@@ -12,6 +12,7 @@ UPSTREAM = Path(os.environ['LOCALAPPDATA']) / 'DavisGeometric/voracity-casmi26/b
 SOURCES = [
     (GIGI/'docs/research/voracity-fragment-relations-design-review-2026-12-07.md', '## 1. The question'),
     (CASMI/'scripts/candidate_features.py', '                base[j, 7] ='),
+    (CASMI/'scripts/build_rank_features.py', "        rows = rows.groupby('ionization_mode', sort=True).head(8).to_dict('records')"),
     (UPSTREAM/'fpnet.py', 'def prep_peaks('),
     (UPSTREAM/'frag.py', 'def fragment_masses('),
     (UPSTREAM/'frag.py', 'def explain_peaks('),
@@ -52,7 +53,7 @@ def main():
     payload = dict(date='2026-12-07', user_push_reviewed='10e43c986cb3628110860e15f0a8829e5cde6579',
                    review_unchanged=True, casmi_head=subprocess.check_output(['git','-C',str(CASMI),'rev-parse','HEAD'],text=True).strip(),
                    spec_sha256=sha(spec), reservation_sha256=expected,
-                   molecular_inputs_loaded=False, cache_regeneration_verified=False,
+                   molecular_inputs_loaded=False, cache_regeneration_verified_by_this_script=False,
                    references=records)
     (HERE/'sources.json').write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(f'{len(records)} source anchors checked; pushed review unchanged; reservation unchanged; {len(text.split())} spec words')

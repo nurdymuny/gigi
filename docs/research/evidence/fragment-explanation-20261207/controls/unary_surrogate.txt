@@ -1,0 +1,25 @@
+test_full_objective_parent_recomputation (test_fragments.Fragments.test_full_objective_parent_recomputation) ... FAIL
+
+======================================================================
+FAIL: test_full_objective_parent_recomputation (test_fragments.Fragments.test_full_objective_parent_recomputation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 83, in test_full_objective_parent_recomputation
+    self.assertEqual(r['assignment'],('c','p'))
+AssertionError: Tuples differ: ('c', 'd') != ('c', 'p')
+
+First differing element 1:
+'d'
+'p'
+
+- ('c', 'd')
+?        ^
+
++ ('c', 'p')
+?        ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

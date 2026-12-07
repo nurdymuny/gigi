@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "casmi\\fragment_graph.py": "76cdf63f44fe357013e09a658b56a485d9f7b05c09737212c0bb2e3d2cce388b",
+    "casmi\\fragment_oracle.py": "d4be0b826888b4b835677ba89f60e76915623b5d6ee1f50b7002e6fe1d15ad16",
+    "casmi\\fragment_score.py": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+    "casmi\\fragment_search.py": "a08f04f80fe32d1935faed6d4ab0026418ac27df91834985b2724d4025a6c062",
+    "tests\\test_fragments.py": "b839590e5144c64ea8ef596926c976b1ddb3c2db7c9e8013aa803ae4f74bca99",
+    "scripts\\run_fragment_study.py": "f99caae5b62c8373c9cc19173e244225e64e20d8e708dab0a7a15bbeacc851b5",
+    "scripts\\build_fragment_inputs.py": "b11ff110dc98ae03a379854c794de58cef7d7f5a391ef44db77932ca4a13effd",
+    "scripts\\check_fragment_controls.py": "892b9d1fe9eb5eea73a11441df9b00b971c58125acb6a5f02a3f62fa428f39ca",
+    "scripts\\audit_fragment_study.py": "a744b554156283dc5e476d4940226ca65c6da94d0eba7507f915283f651404b2"
+  },
+  "inputs": "aff00bfe05c7e6464146b0ea1875343bdf65bf262e6b21dd775be08300003b42",
+  "census": "0b66679b5abcb5d75c22b684cef24a99b9270f8b4b6e7eaa86eb0ffa90ca5b56",
+  "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.4.0",
+    "scipy": "1.16.3",
+    "rdkit": "2026.03.3",
+    "highs": "1.8.0",
+    "oracle_threads": 1
+  },
+  "config": {
+    "kappas": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "lambda_m": 0.5,
+    "graph_sample": 200,
+    "work_limit": 100000,
+    "oracle_seconds": 60,
+    "oracle_nodes": 100000,
+    "seed": 2026120701
+  }
+}

@@ -1,0 +1,14 @@
+test_budget (test_fragments.Fragments.test_budget) ... FAIL
+
+======================================================================
+FAIL: test_budget (test_fragments.Fragments.test_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 60, in test_budget
+    self.assertLessEqual(result['evaluations'],4)
+AssertionError: 7 not less than or equal to 4
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

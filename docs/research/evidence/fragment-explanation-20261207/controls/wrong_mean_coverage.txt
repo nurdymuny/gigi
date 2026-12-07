@@ -1,0 +1,14 @@
+test_legacy_coverage_aggregation (test_fragments.Chemistry.test_legacy_coverage_aggregation) ... FAIL
+
+======================================================================
+FAIL: test_legacy_coverage_aggregation (test_fragments.Chemistry.test_legacy_coverage_aggregation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 170, in test_legacy_coverage_aggregation
+    self.assertAlmostEqual(value,.5)
+AssertionError: 1.0 != 0.5 within 7 places (0.5 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 5.117s
+
+FAILED (failures=1)

@@ -2,11 +2,11 @@
   "date": "2026-12-07",
   "user_push_reviewed": "10e43c986cb3628110860e15f0a8829e5cde6579",
   "review_unchanged": true,
-  "casmi_head": "61c4a8f789eff845ffb14cad3b2c189e00023c9c",
-  "spec_sha256": "447824f4742add8ae3bf6836d5bd14a4023aa84093529bf08da62879bc07c8a9",
+  "casmi_head": "dba93f6189025bba32aee38929300a9b219c87f3",
+  "spec_sha256": "0394e3f092985c84ef33e0121819905eb1a17f9c4e8ef4e8f7730781ac0e5e6c",
   "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
   "molecular_inputs_loaded": false,
-  "cache_regeneration_verified": false,
+  "cache_regeneration_verified_by_this_script": false,
   "references": [
     {
       "path": "C:/Users/nurdm/OneDrive/Documents/gigi/docs/research/voracity-fragment-relations-design-review-2026-12-07.md",
@@ -19,6 +19,12 @@
       "line": 74,
       "anchor": "                base[j, 7] = float(frag.frag_features(fragments[frag_off[pid]:frag_off[pid + 1]], peaks)[1])",
       "sha256": "747cdcbf8477354ad5b34ab022ce614acb46762786f22e03fbf828fbe5e5e62c"
+    },
+    {
+      "path": "C:/Users/nurdm/OneDrive/Documents/voracity-casmi26/scripts/build_rank_features.py",
+      "line": 172,
+      "anchor": "        rows = rows.groupby('ionization_mode', sort=True).head(8).to_dict('records')",
+      "sha256": "82c9079244aee4ebf9d253ff19990731b98f2efbf779f7fc49d044e5163d965a"
     },
     {
       "path": "C:/Users/nurdm/AppData/Local/DavisGeometric/voracity-casmi26/baseline/assets/casmi26-v3-models/code/casmi/fpnet.py",

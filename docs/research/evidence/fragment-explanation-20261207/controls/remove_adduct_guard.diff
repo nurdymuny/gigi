@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -89,7 +89,7 @@
+ 
+ 
+ def build_graph(fragments,bonds,mz,intensity,adduct,chem,frag,*,max_nodes=2048,max_edges=16384,source_id=''):
+-    if adduct not in ('[M+H]+','[M-H]-'):raise Refusal('unsupported_relation_adduct')
++    if False:raise Refusal("disabled")
+     mz=np.asarray(mz,dtype=float);intensity=np.asarray(intensity,dtype=float)
+     if len(mz)!=len(intensity) or len(mz)>160 or not np.isfinite(mz).all() or not np.isfinite(intensity).all() or np.any(mz<=0) or np.any(intensity<0):
+         raise Refusal('invalid_peak_data')

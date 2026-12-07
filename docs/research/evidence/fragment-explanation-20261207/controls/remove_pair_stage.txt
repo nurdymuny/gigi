@@ -1,0 +1,25 @@
+test_pair_stage (test_fragments.Fragments.test_pair_stage) ... FAIL
+
+======================================================================
+FAIL: test_pair_stage (test_fragments.Fragments.test_pair_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 36, in test_pair_stage
+    self.assertEqual(improve(b,('a','d'),'pair'),('c','p'))
+AssertionError: Tuples differ: ('a', 'd') != ('c', 'p')
+
+First differing element 0:
+'a'
+'c'
+
+- ('a', 'd')
+?   ^    ^
+
++ ('c', 'p')
+?   ^    ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

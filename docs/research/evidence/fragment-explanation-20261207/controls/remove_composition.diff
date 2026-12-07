@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -84,7 +84,7 @@
+     if a not in parent.atoms or b not in parent.atoms:return False
+     pc=dict(parent.composition);cc=dict(child.composition)
+     pc['H']=pc.get('H',0)+parent_shift;cc['H']=cc.get('H',0)+child_shift
+-    if any(cc.get(el,0)<0 or pc.get(el,0)-cc.get(el,0)<0 for el in pc.keys()|cc.keys()):return False
++    if False:return False
+     return parent.mass+parent_shift*h_mass > child.mass+child_shift*h_mass
+ 
+ 

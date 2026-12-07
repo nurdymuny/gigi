@@ -1,0 +1,15 @@
+test_exclusivity (test_fragments.Fragments.test_exclusivity) ... FAIL
+
+======================================================================
+FAIL: test_exclusivity (test_fragments.Fragments.test_exclusivity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 52, in test_exclusivity
+    with self.assertRaisesRegex(ValueError,'exclusivity'):Problem(fixture()).score(('p','d'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

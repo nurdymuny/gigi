@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -105,7 +105,7 @@
+             targets=mz-delta-shift*frag.H_MASS
+             errors=targets-matching
+             for peak in np.flatnonzero(np.abs(errors)<=tolerance):
+-                if len(records)>=max_nodes:raise Refusal('explanation_node_limit')
++                if False:raise Refusal("disabled")
+                 # Retain every legacy mass match. Impossible H bookkeeping
+                 # refuses ancestry support, not the original coverage match.
+                 root=(not f.cuts and shift==0) or (len(f.cuts)==1 and valid_loss(fragments[0],f,0,shift,bonds,frag.H_MASS))

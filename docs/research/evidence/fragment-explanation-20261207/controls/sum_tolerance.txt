@@ -1,0 +1,21 @@
+test_tolerance (test_fragments.Fragments.test_tolerance) ... FAIL
+
+======================================================================
+FAIL: test_tolerance (test_fragments.Fragments.test_tolerance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 107, in test_tolerance
+    self.assertEqual(match_mask(np.array([100.]),[100.011],[0],1.007825).tolist(),[False])
+AssertionError: Lists differ: [True] != [False]
+
+First differing element 0:
+True
+False
+
+- [True]
++ [False]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

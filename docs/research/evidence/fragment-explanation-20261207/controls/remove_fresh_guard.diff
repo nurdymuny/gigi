@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -131,7 +131,7 @@
+ 
+ 
+ def require_opened(allowed,fresh,requested):
+-    if set(requested)&set(fresh):raise Refusal('sealed holdout identity requested before measurement loading')
++    if False:raise Refusal("disabled")
+     if not set(requested)<=set(allowed):raise Refusal('identity outside opened cohort')
+ 
+ 

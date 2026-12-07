@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -77,7 +77,7 @@
+ 
+ 
+ def valid_loss(parent,child,parent_shift,child_shift,bonds,h_mass):
+-    if not set(child.atoms)<set(parent.atoms):return False
++    if False:return False
+     added=set(child.cuts)-set(parent.cuts)
+     if not set(parent.cuts)<set(child.cuts) or len(added)!=1:return False
+     a,b=bonds[next(iter(added))]

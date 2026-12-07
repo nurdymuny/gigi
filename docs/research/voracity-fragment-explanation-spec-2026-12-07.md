@@ -2,7 +2,13 @@
 
 Bee Rosa Davis | Davis Geometric
 
-7 December 2026 · v0.1 · Prospective specification; no new molecular experiment run
+7 December 2026 · v0.2 · First-gate implementation protocol
+
+Amended before F0/F1 scoring: the missing-parent cost is now peak-relative,
+`kappa * w_i`, with `kappa ∈ {0.25, 0.5, 1.0}`. The MILP census admits full-size
+graphs within the existing resource limits; only direct enumeration retains
+the small-instance cap. The original v0.1 algebra receipt is historical; its
+absolute penalty `0.30` equals the new `0.5 * 0.6` on the planted child.
 
 ## 1. Starting point and decision
 
@@ -25,8 +31,9 @@ fragment of one uncontaminated precursor. A loss label is not another observed
 peak. Missing intermediates are possible. RDKit bond cuts provide hypotheses;
 they do not establish a fragmentation mechanism or its probability.
 
-The implementation target is the local `voracity-casmi26` Python workbench at
-`61c4a8f`. No native GIGI deployment is part of this specification. The fresh
+The implementation target is the local `voracity-casmi26` Python workbench,
+starting from `61c4a8f`, with first gates implemented at `dba93f6`.
+No native GIGI deployment is part of this specification. The fresh
 4,096 test and 2,048 validation identities stay sealed throughout all stages.
 Implementation, controls and source-only feasibility checks may proceed under
 this document. A result must carry its actual implementation freeze; this prose
@@ -55,6 +62,7 @@ Exact paths, line anchors and SHA-256 values are recorded in the companion
 | Item | Verified source behavior | Consequence |
 | --- | --- | --- |
 | Coverage | `scripts/candidate_features.py:74` uses index 1 of `frag_features`: **mean** covered square-root intensity over usable individual spectra | Do not substitute maximum coverage, total pooled intensity, or a merged spectrum. |
+| Spectrum selection | `scripts/build_rank_features.py`: sort each molecule's spectra by `row_id`, then retain the first eight per `ionization_mode` | Replay this exact view selection before averaging. Using every archived spectrum failed parity during F0 implementation; no ranker was fitted with that loader. |
 | Peak preprocessing | `fpnet.py:25`: retain positive m/z ≤ precursor m/z + 2; normalize by maximum intensity; floor at 0.001; keep the strongest 160; sort by m/z; return float32 m/z and square-root intensity | Reuse this exact function/version. It does not perform deisotoping or generally remove the precursor. Do not add either silently. |
 | Weighting | The caller squares the returned square-root intensity; the fragment scorer takes its square root again and normalizes within each spectrum | Reproduce the actual casts and operations for legacy parity, not only a mathematically simplified formula. |
 | Fragment candidates | `frag.py:74`: parent plus components after one or two bond removals, with implicit hydrogens from the original graph | Preserve disconnected-component and ring behavior. Three cuts are outside v0.1. |
@@ -66,8 +74,10 @@ Exact paths, line anchors and SHA-256 values are recorded in the companion
 | Development inputs | Prior audit recorded 10,678 spectra, with peak arrays, precursor and adduct fields; 1,449 collision-energy entries missing | Field presence is not validation of values. Preserve missingness and individual spectra. |
 | Splits | Five saved folds: 1,024 outer training / 256 outer evaluation, with 205 inner validation and 819 inner-fit identities | Reuse IDs and saved baseline models exactly. Do not redraw folds. |
 
-No new regeneration, precursor-consistency audit, graph census or ranking run
-has been performed for this spec. Those checks are Stage F0 obligations below.
+These checks were outstanding when v0.1 was written. The
+[first-gate results](voracity-fragment-explanation-first-gates-2026-12-07.md)
+now record full baseline replay and a sampled graph/oracle audit. Full-query
+graph feasibility and the ranking stage remain outstanding.
 
 ## 4. Data boundary and immutable inputs
 
@@ -195,12 +205,13 @@ compatible observed parents. Require `sum_{e at i} x_e ≤ 1`. Define
 \[
 o_e=x_e\,\mathbf 1\{r_e=0\ \text{and}\ \sum_{p\in P(e)}x_p=0\},
 \qquad
-S(A)=\sum_e u_e x_e-\kappa\sum_e o_e.
+S(A)=\sum_e u_e x_e-\kappa\sum_e w_{i(e)}o_e.
 \]
 
 The empty assignment is allowed. No negative intensities or signed cancellation
-coefficients are used. The penalty is per unsupported selected explanation;
-because weights sum to one, its scale is explicit. It is a heuristic for
+coefficients are used. The penalty is relative to each unsupported selected peak;
+splitting intensity across many peaks does not silently turn it into a hard
+constraint. Its scale is explicit. It is a heuristic for
 observed ancestry, not a charge-conservation law or a learned event probability.
 
 At `lambda_m=kappa=0`, maximizing `S` gives exactly the legacy explained-weight
@@ -210,7 +221,7 @@ identity would fail merely because a search was permitted fewer peaks.
 
 Fix `lambda_m=0.5` for the primary mass-aware score; report the exact `lambda_m=0`
 coverage limit as an invariant, not another selected model. The tested relation
-penalty grid is `kappa ∈ {0.03, 0.10, 0.30}`, plus the relationship-free control
+penalty grid is `kappa ∈ {0.25, 0.5, 1.0}`, plus the relationship-free control
 `kappa=0`. Tuning occurs only inside the declared development training boundary.
 Do not expand the grid after seeing outer outcomes. Boundary selections are reported.
 
@@ -274,8 +285,8 @@ explanation at each peak. It is a strong standard baseline requiring no search.
   additions/reassignments and all two-peak reassignments when affordable. For
   every proposal, remove conflicting assignments before evaluation. Accept only
   a strict improvement on the full objective. Retain the best feasible incumbent.
-- **Independent exact oracle:** enumeration or the MILP above on the prespecified
-  small-instance census. It gets a separate, explicitly larger certification
+- **Independent exact oracle:** the MILP above on the prespecified full-size-eligible
+  census, with tiny enumeration cross-checks. It gets a separate certification
   budget and is not a purported equal-cost speed competitor.
 
 Voracity's descending path stops when no removal improves the score; there is
@@ -302,7 +313,7 @@ uses the returned budget-limited algorithms, with completeness rates reported.
 This is a solver fixture, not a claim that these four nodes describe a real
 molecule. Two observed peaks have weights `0.4, 0.6`. At peak 1 there are root-
 supported alternatives `p` and `d`; at peak 2 there are alternatives `c` and `a`.
-Use `lambda_m=0.5`, `kappa=0.30`, and normalized mass errors:
+Use `lambda_m=0.5`, relative `kappa=0.5`, and normalized mass errors:
 
 | Explanation | Peak | rho | Root support / observed parent | Unary score |
 | --- | ---: | ---: | --- | ---: |
@@ -357,7 +368,8 @@ Each mutant runs in a disposable source copy. A compilation/import failure does
 not count; require the intended executed assertion to fail. Intact and restored
 suites pass. Archive the source diff, named test, stdout/stderr, exit status and
 input hash. Real-data scores are never required to deteriorate on command.
-No implementation or passing removal campaign is claimed by this document.
+The linked first-gate report records the implemented 27-mutant campaign;
+future ranking-specific requirements are not claimed complete.
 The tiny score table itself has been checked by independent enumeration of its
 nine feasible assignments; the [design-check receipt](evidence/fragment-explanation-spec-20261207/design-check.json)
 records that algebra-only verification and the alternative initialization route.
@@ -430,8 +442,8 @@ quietly loosen chemical/matching rules.
 
 ### F1 — relationship and search opportunity, without label-based selection
 
-Pass the full planted/control campaign. Then audit all eligible graphs with
-at most ten observed peaks and 24 explanations, selecting at most 200 by
+Pass the planted/control campaign for the implemented first gates. Then audit
+eligible graphs within the stated 160-peak/2,048-node/16,384-edge limits, selecting at most 200 by
 SHA-256 order of `(query, spectrum, candidate)` with seed `2026120701`. Do not
 choose true candidates or known baseline errors preferentially. Run all three
 heuristics and the exact oracle at each positive `kappa` on identical graphs.
@@ -439,12 +451,13 @@ heuristics and the exact oracle at each positive `kappa` on identical graphs.
 The oracle allowance is 60 seconds and 100,000 branch-and-bound nodes per graph,
 one thread, fixed solver version/options; store incumbent, bound, gap and status.
 Certify optimal only when feasibility holds and absolute objective gap ≤1e-8.
-Check the MILP against direct enumeration where the product of `(alternatives
-per peak + 1)` is ≤1,000,000. No certificate means unresolved, not optimal.
+Check the MILP against direct enumeration for graphs with at most ten peaks,
+24 explanations, and product of `(alternatives per peak + 1)` ≤1,000,000.
+No certificate means unresolved, not optimal.
 
 Report graph counts, eligible-population coverage, solver objective gaps,
-retention, runtime and failures. The small-instance census is not representative
-of all large graphs. A practical search-opportunity gate is at least ten distinct
+retention, runtime and failures. The eligibility-filtered sample is not a census
+of all molecules. A practical search-opportunity gate is at least ten distinct
 certified candidate-spectrum graphs with greedy gap >1e-6, with Voracity strictly
 closing some gap on at least five. These are engineering continuation thresholds,
 not significance tests or a chemical result; distinct graphs can share a molecule.
@@ -453,7 +466,12 @@ If this gate fails, do not run a large Voracity superiority study. A greedy
 representation study may still proceed, explicitly separated from search. If
 greedy-derived features later fail, this does not establish absence of relational
 signal. If the oracle census itself is too small, report insufficient evidence
-rather than changing its cap after examining scores.
+rather than changing its cap after examining scores. For bounded selection,
+inspect at most the first 10,000 hash-ordered population proposals and choose
+the first 200 eligible graphs. This proposal ceiling is fixed before scores.
+The F1 sample audits individual graphs. It does not establish the full-query
+common-spectrum availability required before F2. That population graph census
+must be reported separately; full-cohort mass/coverage parity alone is insufficient.
 
 ### F2 — development ranking, all original candidates
 
@@ -516,8 +534,9 @@ Proposed modules in the CASMI workbench:
 | `scripts/check_fragment_controls.py` | Source-removal campaign with named failed assertions |
 | `scripts/audit_fragment_study.py` | Replay scores, graph identity, ownership, splits and reporting |
 
-These names reserve interfaces; the files do not exist yet. Use immutable
-JSON/NPZ reference artifacts first. DHOOM or native engine execution can be
+The first-gate modules now implement F0 and F1. The ranking responsibilities
+in this table remain prospective. Use immutable JSON/NPZ reference artifacts
+first. DHOOM or native engine execution can be
 evaluated separately once a scientific advantage or useful capability exists.
 
 Evidence must include raw input hashes without redistributing raw arrays,
@@ -538,6 +557,8 @@ scoring model; it makes no claim to invent fragmentation trees, MILP assignment
 or mass matching. A later paper should verify and cite the primary methods it
 actually compares.
 
-**Current status:** design ready for implementation and pre-score review. Coverage
-regeneration, chemistry eligibility, graph counts, runtime feasibility, mutation
-tests, oracle gaps and molecular ranking increments are all unmeasured here.
+**Current status:** F0 baseline parity and F1 search opportunity passed; see the
+linked receipts and source snapshot. All 600 sampled graph/penalty problems
+were certified. The MILP was faster and more complete than the Python Voracity
+adapter. Full-query common-spectrum feasibility, F2 ranking increments, and
+fresh-holdout evaluation remain unmeasured. No native deployment is claimed.

@@ -1,0 +1,11 @@
+--- fragment_search.py
++++ fragment_search.py
+@@ -16,7 +16,7 @@
+         a=tuple(sorted(a))
+         if a in self.cache: self.hits+=1; return self.cache[a]
+         if len(self.cache)>=self.limit: raise Exhausted()
+-        v=self.problem.score(a); self.cache[a]=v; return v
++        v=sum(self.problem.unary(self.problem.nodes[i]) for i in a); self.cache[a]=v; return v
+ 
+ 
+ def better(a,va,b,vb):

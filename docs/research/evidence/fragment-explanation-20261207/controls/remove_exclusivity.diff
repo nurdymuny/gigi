@@ -1,0 +1,11 @@
+--- fragment_score.py
++++ fragment_score.py
+@@ -63,7 +63,7 @@
+         if len(selected)!=len(assignment) or not selected<=self.nodes.keys():
+             raise ValueError('invalid selected IDs')
+         peaks=[self.nodes[i].peak for i in selected]
+-        if len(peaks)!=len(set(peaks)):
++        if False:
+             raise ValueError('per-peak exclusivity violated')
+         value=0.
+         for i in sorted(selected):

@@ -1,0 +1,10 @@
+--- fragment_search.py
++++ fragment_search.py
+@@ -56,6 +56,7 @@
+     while True:
+         best=current; before=budget.score(current)
+         if kind=='backward':
++            return current
+             proposals=(tuple(i for i in current if i!=drop) for drop in current)
+         elif kind=='single':
+             proposals=list(tuple(i for i in current if i!=drop) for drop in current)

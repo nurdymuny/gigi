@@ -1,0 +1,10 @@
+--- fragment_search.py
++++ fragment_search.py
+@@ -62,6 +62,7 @@
+             for n in budget.problem.graph.nodes:
+                 proposals.append(tuple(sorted(tuple(i for i in current if nodes[i].peak!=n.peak)+(n.id,))))
+         elif kind=='pair':
++            return current
+             # Relations first; every same-graph pair remains eligible afterward.
+             links=sorted({tuple(sorted((n.id,p))) for n in nodes.values() for p in n.parents})
+             def pairs():

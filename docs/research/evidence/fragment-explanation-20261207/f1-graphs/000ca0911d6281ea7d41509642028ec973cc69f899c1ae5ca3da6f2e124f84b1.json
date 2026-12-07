@@ -1,0 +1,535 @@
+{
+  "key": "000ca0911d6281ea7d41509642028ec973cc69f899c1ae5ca3da6f2e124f84b1",
+  "query": 275,
+  "spectrum": 234852,
+  "pid": 155644,
+  "peaks": 50,
+  "nodes": 22,
+  "edges": 0,
+  "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+  "provenance_mass_parity": true,
+  "match_mask_parity": true,
+  "zero_penalty_coverage_error": 0.0,
+  "runs": [
+    {
+      "kappa": 0.25,
+      "methods": {
+        "greedy": {
+          "method": "greedy",
+          "assignment": [
+            "002:000304:0",
+            "010:000089:4",
+            "012:000137:2",
+            "013:000137:3",
+            "049:000002:0"
+          ],
+          "score": 0.05951055158830475,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 0.25,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 50,
+          "cache_hits": 62,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.05951055158830475,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            }
+          ],
+          "ledger": {
+            "score": 0.05951055158830475,
+            "selected_weight": 0.0765983391992021,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0
+          },
+          "seconds": 0.0008447000291198492
+        },
+        "greedy_swap": {
+          "method": "greedy_swap",
+          "assignment": [
+            "002:000304:0",
+            "010:000089:4",
+            "012:000137:2",
+            "013:000137:3",
+            "049:000002:0"
+          ],
+          "score": 0.05951055158830475,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 0.25,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 70,
+          "cache_hits": 75,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.05951055158830475,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            },
+            {
+              "stage": "single",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            }
+          ],
+          "ledger": {
+            "score": 0.05951055158830475,
+            "selected_weight": 0.0765983391992021,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0
+          },
+          "seconds": 0.0010576000204309821
+        },
+        "voracity": {
+          "method": "voracity",
+          "assignment": [
+            "002:000304:0",
+            "010:000089:4",
+            "012:000137:2",
+            "013:000137:3",
+            "049:000002:0"
+          ],
+          "score": 0.05951055158830475,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 0.25,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 70,
+          "cache_hits": 200,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.05951055158830475,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            },
+            {
+              "stage": "single",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            },
+            {
+              "stage": "backward",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            },
+            {
+              "stage": "pair",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.05951055158830475
+            }
+          ],
+          "ledger": {
+            "score": 0.05951055158830475,
+            "selected_weight": 0.0765983391992021,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0
+          },
+          "seconds": 0.0008044999558478594
+        }
+      },
+      "oracle": {
+        "assignment": [
+          "002:000304:0",
+          "010:000089:4",
+          "012:000137:2",
+          "013:000137:3",
+          "049:000002:0"
+        ],
+        "score": 0.05951055158830475,
+        "bound": 0.05951055158830475,
+        "gap": 0.0,
+        "certified": true,
+        "status": 0,
+        "nodes": 0,
+        "seconds": 0.0019366999622434378
+      }
+    },
+    {
+      "kappa": 0.5,
+      "methods": {
+        "greedy": {
+          "method": "greedy",
+          "assignment": [
+            "002:000304:0",
+            "010:000089:4",
+            "012:000137:2",
+            "013:000137:3",
+            "049:000002:0"
+          ],
+          "score": 0.04324559820860788,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 0.5,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 50,
+          "cache_hits": 62,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.04324559820860788,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            }
+          ],
+          "ledger": {
+            "score": 0.04324559820860788,
+            "selected_weight": 0.0765983391992021,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0
+          },
+          "seconds": 0.0005204000044614077
+        },
+        "greedy_swap": {
+          "method": "greedy_swap",
+          "assignment": [
+            "002:000304:0",
+            "010:000089:4",
+            "012:000137:2",
+            "013:000137:3",
+            "049:000002:0"
+          ],
+          "score": 0.04324559820860788,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 0.5,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 70,
+          "cache_hits": 75,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.04324559820860788,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            },
+            {
+              "stage": "single",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            }
+          ],
+          "ledger": {
+            "score": 0.04324559820860788,
+            "selected_weight": 0.0765983391992021,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0
+          },
+          "seconds": 0.0005779999773949385
+        },
+        "voracity": {
+          "method": "voracity",
+          "assignment": [
+            "002:000304:0",
+            "010:000089:4",
+            "012:000137:2",
+            "013:000137:3",
+            "049:000002:0"
+          ],
+          "score": 0.04324559820860788,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 0.5,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 70,
+          "cache_hits": 200,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.04324559820860788,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            },
+            {
+              "stage": "single",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            },
+            {
+              "stage": "backward",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            },
+            {
+              "stage": "pair",
+              "assignment": [
+                "002:000304:0",
+                "010:000089:4",
+                "012:000137:2",
+                "013:000137:3",
+                "049:000002:0"
+              ],
+              "score": 0.04324559820860788
+            }
+          ],
+          "ledger": {
+            "score": 0.04324559820860788,
+            "selected_weight": 0.0765983391992021,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0
+          },
+          "seconds": 0.0007713999366387725
+        }
+      },
+      "oracle": {
+        "assignment": [
+          "002:000304:0",
+          "010:000089:4",
+          "012:000137:2",
+          "013:000137:3",
+          "049:000002:0"
+        ],
+        "score": 0.04324559820860788,
+        "bound": 0.04324559820860788,
+        "gap": 0.0,
+        "certified": true,
+        "status": 0,
+        "nodes": 0,
+        "seconds": 0.00200159999076277
+      }
+    },
+    {
+      "kappa": 1.0,
+      "methods": {
+        "greedy": {
+          "method": "greedy",
+          "assignment": [
+            "049:000002:0"
+          ],
+          "score": 0.011336052995796474,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 1.0,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 27,
+          "cache_hits": 31,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.011336052995796474,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            }
+          ],
+          "ledger": {
+            "score": 0.011336052995796474,
+            "selected_weight": 0.011538525680414625,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0.06505981351878748
+          },
+          "seconds": 0.00040820008143782616
+        },
+        "greedy_swap": {
+          "method": "greedy_swap",
+          "assignment": [
+            "049:000002:0"
+          ],
+          "score": 0.011336052995796474,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 1.0,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 27,
+          "cache_hits": 60,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.011336052995796474,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            },
+            {
+              "stage": "single",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            }
+          ],
+          "ledger": {
+            "score": 0.011336052995796474,
+            "selected_weight": 0.011538525680414625,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0.06505981351878748
+          },
+          "seconds": 0.0003646999830380082
+        },
+        "voracity": {
+          "method": "voracity",
+          "assignment": [
+            "049:000002:0"
+          ],
+          "score": 0.011336052995796474,
+          "graph_sha256": "96044975e56e68af867adb524c639180e6f9568ff03e2d4eba19c27f492fd08a",
+          "kappa": 1.0,
+          "lambda_m": 0.5,
+          "work_limit": 100000,
+          "evaluations": 109,
+          "cache_hits": 127,
+          "budget_exhausted": false,
+          "greedy_complete": true,
+          "greedy_score": 0.011336052995796474,
+          "trace": [
+            {
+              "stage": "greedy",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            },
+            {
+              "stage": "single",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            },
+            {
+              "stage": "backward",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            },
+            {
+              "stage": "pair",
+              "assignment": [
+                "049:000002:0"
+              ],
+              "score": 0.011336052995796474
+            }
+          ],
+          "ledger": {
+            "score": 0.011336052995796474,
+            "selected_weight": 0.011538525680414625,
+            "supported_weight": 0.011538525680414625,
+            "unmatched_weight": 0.923401660800798,
+            "coverage_forgone": 0.06505981351878748
+          },
+          "seconds": 0.0008669999660924077
+        }
+      },
+      "oracle": {
+        "assignment": [
+          "049:000002:0"
+        ],
+        "score": 0.011336052995796474,
+        "bound": 0.011336052995796474,
+        "gap": 0.0,
+        "certified": true,
+        "status": 0,
+        "nodes": 0,
+        "seconds": 0.0022004999918863177
+      }
+    }
+  ]
+}

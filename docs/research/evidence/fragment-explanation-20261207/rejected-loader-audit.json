@@ -1,0 +1,8 @@
+{
+  "status": "rejected loader: replay included more than eight spectra per ionization mode",
+  "queries_checked": 640,
+  "match_masks_checked": 716659,
+  "mask_mismatches": 0,
+  "coverage_mismatches": 12011,
+  "max_coverage_error": 0.21672332286834717
+}

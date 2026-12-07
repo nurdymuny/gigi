@@ -14,3 +14,6 @@
 /docs/RICCI*.md -text
 /docs/MONODROMY*.md -text
 /docs/RICCI_HANDOFF_2026_11_17.md -text
+# Preserve exact first-gate source hashes and verbatim mutation receipts.
+/docs/research/evidence/fragment-explanation-20261207/** -text -whitespace
+/docs/research/voracity-fragment-explanation-spec-2026-12-07.md text eol=lf

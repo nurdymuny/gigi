@@ -1,0 +1,20 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -56,7 +56,7 @@
+     """Independent binary-search implementation of the frozen match rule."""
+     masses=np.asarray(masses);mz=np.asarray(mz,dtype=float)
+     mask=np.zeros(len(mz),bool)
+-    tolerance=np.maximum(.01,15e-6*mz)
++    tolerance=.01+15e-6*mz
+     for delta in deltas:
+         for shift in range(-2,3):
+             targets=mz-delta-shift*h_mass
+@@ -96,7 +96,7 @@
+     w=np.sqrt(intensity)
+     if not len(w) or w.sum()<=0:raise Refusal('no_usable_peaks')
+     w/=w.sum();delta=chem.PROTON if adduct=='[M+H]+' else -chem.PROTON
+-    tolerance=np.maximum(.01,15e-6*mz);records=[]
++    tolerance=.01+15e-6*mz;records=[]
+     # Matching masses retain the cached float32 representation. Provenance and
+     # loss accounting retain unrounded float64 mass and elemental composition.
+     for fi,f in enumerate(fragments):

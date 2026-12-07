@@ -18,7 +18,9 @@
 
 **Design review:** [Fragment relations as ranking evidence](docs/research/voracity-fragment-relations-design-review-2026-12-07.md). The next CASMI question, whether relationships among fragment explanations add ranking information beyond the baseline's fragment coverage, with corrected premises, a common scoring rule, two gated stages and items to verify against the code before anything runs.
 
-**Implementation specification:** [Fragment explanation: shared graphs, preserved coverage, and falsifiable search](docs/research/voracity-fragment-explanation-spec-2026-12-07.md). Incorporates the fragment-relations review, verifies baseline source behavior, and specifies the objective, equal search budgets, exact-oracle audit, sealed-holdout evaluation and required relationship-removal tests. No molecular experiment has run under this spec.
+**Implementation specification:** [Fragment explanation: shared graphs, preserved coverage, and falsifiable search](docs/research/voracity-fragment-explanation-spec-2026-12-07.md). Version 0.2 uses peak-relative penalties and full-size MILP eligibility, with shared graphs, search budgets and a sealed holdout.
+
+**First-gate results:** [Fragment explanation: the search gap and the stronger exact baseline](docs/research/voracity-fragment-explanation-first-gates-2026-12-07.md). Coverage matches exactly across 1,085,229 candidate–spectrum checks. On 200 real graphs, Voracity improves on greedy on 29 distinct graphs and on greedy-plus-swaps on 20; the MILP certifies every case and is faster. Includes code, receipts, 113 passing tests and 27 effective removal controls. No new identification accuracy or native deployment is claimed.
 
 > Records are sections of a fiber bundle. Keys live on the base space; values
 > live on the fiber. Curvature, spectral connectivity, holonomy, and confidence

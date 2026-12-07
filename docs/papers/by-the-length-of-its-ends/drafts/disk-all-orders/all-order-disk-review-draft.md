@@ -231,11 +231,111 @@ outside its enclosure.
 
 What this gives: in the disk, for $R>7.11$, the first Dirichlet eigenvalue now has a formula with a
 rigorous error bar and no root-finding. Below $R\approx10$ the truncation term dominates, and above it
-the wall term does. Two limits remain.
-- The connection formula is standard, and I verified it numerically to 46 digits. I have not yet
-  written out its derivation in the draft.
-- This covers $n=2$ only. Even $n\ge4$ needs the same exact wall term for its own conical function.
-  Odd $n$ is already exact (Kristály's transcendental equations).
+the wall term does. The next section extends this to every dimension and proves the first-branch step,
+which the disk-only script assumed.
+
+## Every dimension: the exact wall term and certified eigenvalues for $n=2,\dots,10$
+
+**Exact root condition in $\mathbb H^n$.** The radial eigenfunction is
+$\phi_k(r)={}_2F_1\bigl(\tfrac{\alpha+ik}2,\tfrac{\alpha-ik}2;\alpha+\tfrac12;-\sinh^2r\bigr)$, with
+$\lambda=\alpha^2+k^2$. The two-term connection formula for ${}_2F_1$ at large negative argument
+(DLMF 15.8.2), together with Legendre duplication, gives
+$\phi_k(R)=2|A(k)|(\sinh R)^{-\alpha}|F|\cos(\Theta(k)-\pi/2)$, where
+$$
+\Theta(k)=kR+\delta_\alpha(k)+\varepsilon_\alpha(k,R),\qquad
+\varepsilon_\alpha=k\log\bigl(1-e^{-2R}\bigr)+\arg{}_2F_1\!\Bigl(\tfrac{\alpha-ik}2,\tfrac{1-\alpha-ik}2;1-ik;-\operatorname{csch}^2R\Bigr).
+$$
+So the Dirichlet roots are $\Theta(k)\in\pi\mathbb Z$. The phase $\delta_\alpha$ is the same one as above. This
+is one formula for all $n$, and for $n=2$ it is an equivalent form of the disk condition.
+
+In $\mathbb H^3$ the hypergeometric factor is $((1+\coth R)/2)^{ik}$ by a quadratic transformation. Its
+phase cancels the logarithm exactly, so $\varepsilon_1\equiv0$ and $\lambda_1=1+\pi^2/R^2$ follows again.
+
+**Checks.** For $n=2,\dots,10$ and $R=3,6,10$, the root of $\Theta=\pi$ agrees with the first zero of
+$\phi_k(R)$ to $10^{-45}$. I find that zero by sign change, at 110 digits, because the argument $-\sinh^2R$
+costs about $R/2.3$ digits to cancellation. At $n=5$ both also agree with Kristály's equation
+$\tan kR=k\tanh R$.
+
+**Proof chain, in every dimension.**
+- *Phase.* For $n\ge3$ the coefficients obey $|\zeta(m,\alpha)-\zeta(m,1)|\le\zeta(3)$. The phase series
+  converges to radius $1$, not $1/2$, and on $|u|=0.88$, $|g|\le\zeta(3)(\operatorname{artanh}0.88-0.88)$.
+  Rouché and Cauchy then hold for $W>4.25$, with truncation $\le0.7744\,(4.25/W)^{N+1}/(1-4.25/W)$.
+- *Wall.* For $|\kappa|\le0.9$ the hypergeometric series is bounded termwise, which bounds $|\log F|\le L$.
+  For real $k$, $\arg F(k)$ equals $h(k)=(\log F(k)-\log F(-k))/(2i)$, which is analytic, odd and
+  vanishes at $0$. Schwarz's lemma gives $|\arg F(k)|\le Lk/0.9$, so $|\varepsilon(k)|\le kE_1$ with
+  $E_1=O(e^{-2R})$.
+- *First branch.* A sine test function on $[r_0,R]$ for $-u''+\alpha(\alpha-1)u/\sinh^2r$ bounds $k_1$ above.
+  On $(0,k_1]$, $\Theta>0$ and $\Theta(k_1)<2\pi$. So the first eigenvalue is the root of $\Theta=\pi$, proven
+  rather than assumed.
+- *Eigenvalue.* $|k_1-q|\le\eta=k_{\rm up}E_1/(W-\sup|g'|)$, as in the disk.
+
+**Results.** [certify-all-dimensions.py](certify-all-dimensions.py) uses 80 terms, interval arithmetic and
+no solver. Every enclosure contains the directly computed first zero
+([certified-all-dimensions.csv](certified-all-dimensions.csv)).
+
+| $n$ | Certified from $R=$ | Half-width at $R=10$ | at $R=20$ | at $R=40$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 7.5 | $1.1\times10^{-9}$ | $2.4\times10^{-19}$ | $1.4\times10^{-37}$ |
+| 3 | 4.5 | $9.9\times10^{-10}$ | $2.5\times10^{-19}$ | $1.3\times10^{-37}$ |
+| 4 | 6.0 | $2.3\times10^{-9}$ | $5.3\times10^{-19}$ | $2.7\times10^{-37}$ |
+| 5 | 6.5 | $4.3\times10^{-9}$ | $9.1\times10^{-19}$ | $4.5\times10^{-37}$ |
+| 6 | 6.75 | $7.0\times10^{-9}$ | $1.4\times10^{-18}$ | $6.7\times10^{-37}$ |
+| 8 | 7.25 | $1.5\times10^{-8}$ | $2.7\times10^{-18}$ | $1.3\times10^{-36}$ |
+| 10 | 7.5 | $2.6\times10^{-8}$ | $4.5\times10^{-18}$ | $2.0\times10^{-36}$ |
+
+Above $R\approx7$ the wall part dominates. It grows slowly with $n$ through the hypergeometric parameters.
+The disk bound is a little looser here than in the disk-only table ($1.1\times10^{-9}$ against
+$2.9\times10^{-10}$ at $R=10$). That is the price of the Schwarz step, which is what proves the first branch.
+
+**What the coefficients are made of.** The coefficient of $u^m$ in $g_\alpha$ is
+$(-1)^{(m+1)/2}(\zeta(m,\alpha)-\zeta(m,1))/m$. Three regimes follow.
+- **Disk.** Pure zeta values: $(2^m-2)\zeta(m)$.
+- **Odd $n$ ($\alpha$ integer).** The difference is a finite harmonic-type sum, so every $C_N$ is a rational
+  multiple of a power of $\pi$. This is the arctangent telescoping in series form.
+- **Even $n\ge4$** ($\alpha=p+\tfrac12$). The difference is
+  $(2^m-2)\zeta(m)-2^m\sum_{j<p}(2j+1)^{-m}$, so each coefficient mixes zeta values with rationals.
+
+A consequence I didn't expect: in $\mathbb H^4$ the first correction is $4\pi^4(\zeta(3)-4/3)/W^5$. Since
+$\zeta(3)<4/3$, it has the opposite sign to the disk's $4\zeta(3)\pi^4/W^5$.
+
+Closed forms through $W^{-11}$:
+
+**n = 4.**
+
+| $N$ | $C_N$ |
+| ---: | --- |
+| 2 | π^2 |
+| 3 | 0 |
+| 4 | 0 |
+| 5 | 4·π^4·(ζ(3) - 4/3) |
+| 6 | 0 |
+| 7 | 4·π^6·(16/5 - 3·ζ(5)) |
+| 8 | 28·π^6·(ζ(3)^2 - 8·ζ(3)/3 + 16/9) |
+| 9 | 4·π^8·(9·ζ(7) - 64/7) |
+| 10 | 24·π^8·(-9·ζ(3)·ζ(5) + 48·ζ(3)/5 + 12·ζ(5) - 64/5) |
+| 11 | 4·π^8·(60·ζ(3)^3 - 240·ζ(3)^2 + 320·ζ(3) - 85·π^2·ζ(9)/3 - 1280/9 + 256·π^2/9) |
+
+**n = 6.**
+
+| $N$ | $C_N$ |
+| ---: | --- |
+| 2 | π^2 |
+| 3 | 0 |
+| 4 | 0 |
+| 5 | 4·π^4·(ζ(3) - 112/81) |
+| 6 | 0 |
+| 7 | 4·π^6·(3904/1215 - 3·ζ(5)) |
+| 8 | 28·π^6·(ζ(3)^2 - 224·ζ(3)/81 + 12544/6561) |
+| 9 | 4·π^8·(9·ζ(7) - 140032/15309) |
+| 10 | 8·π^8·(-27·ζ(3)·ζ(5) + 3904·ζ(3)/135 + 112·ζ(5)/3 - 437248/10935) |
+| 11 | 4·π^8·(60·ζ(3)^3 - 2240·ζ(3)^2/9 + 250880·ζ(3)/729 - 85·π^2·ζ(9)/3 - 28098560/177147 + 5039104·π^2/177147) |
+
+These come from the same coefficient rule with exact Hurwitz values. $C_{11}$ again shows the odd-order
+pattern: one new constant ($\zeta(9)$) plus feedback.
+
+**Limits.** I quote the connection formula from DLMF rather than deriving it here, and I verified it to 45
+digits in every dimension tested. The certificates cover $n\le10$ and the listed radii. The script runs for
+any $n$; the threshold radius creeps up slowly with $n$.
 
 ## Prior art
 

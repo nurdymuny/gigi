@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\hypersetup{pdftitle={The next disk term in By the Length of Its Ends (draft)}}
+\pagestyle{plain}
+
+\begin{document}
+
+{\small\scshape Research draft \hfill 7 December 2026}
+
+{\LARGE\bfseries The next disk term in\\[2pt] By the Length of Its Ends\par}
+
+An unpublished follow-up to Bee Rosa Davis's v1.0 preprint.
+
+\textbf{Result.} On the curvature-\(-1\) hyperbolic disk of geodesic radius
+\(R\), let \(\lambda_1(R)\) be the first Dirichlet eigenvalue and set
+\(W=R+2\log 2\). The next term after the published \(W^{-8}\) contribution
+is \(+36\zeta(7)\pi^8/W^9\), with remainder \(O(W^{-10})\) as \(R\to\infty\).
+The published expansion is unchanged through \(W^{-8}\).
+
+\section*{From the centre phase to the eigenvalue}
+
+Write \(k_R^2=\lambda_1(R)-1/4\). The centre-regular radial envelope
+satisfies \(-v''-v/(4\sinh^2\rho)=k^2v\). Section 3 of the published
+preprint gives the first-root condition
+\[
+  k_R R+\delta(k_R)=\pi+O(e^{-R}),\qquad k_R\sim\pi/R,
+  \qquad
+  \delta(k)=\operatorname{Im}
+    \bigl[\log\Gamma(1+ik)-\log\Gamma(\tfrac12+ik)\bigr].
+\]
+The logarithms are chosen analytic near \(k=0\) and real at zero, so
+\(\delta(0)=0\). This is Park's radial phase after Gamma duplication.
+The condition near \(\pi\) selects the first root; the exponentially
+small radial tail does not enter any of the inverse powers below.
+
+By duplication, the log difference inside \(\operatorname{Im}\) is
+\(2\log\Gamma(1+ik)-\log\Gamma(1+2ik)+2ik\log 2-\frac12\log\pi\).
+In the Taylor series of \(\log\Gamma(1+z)\), the coefficient of \(z^m\)
+for \(m\ge2\) is \((-1)^m\zeta(m)/m\). The linear Gamma terms cancel,
+and only odd powers contribute to the imaginary part. Thus
+\[
+  \delta(k)=(2\log 2)k-2\zeta(3)k^3+6\zeta(5)k^5
+                   -18\zeta(7)k^7+O(k^9).
+\]
+Set \(a=2\zeta(3)\), \(b=-6\zeta(5)\), \(c=18\zeta(7)\).
+Absorb the linear phase into \(W\); the equation is then
+\(Wk_R-a k_R^3-b k_R^5-c k_R^7
+  =\pi+O(k_R^9)+O(e^{-R})\).
+With \(t=1/W\), substitution gives
+\[
+ k_R=\pi t+a\pi^3t^4+b\pi^5t^6+3a^2\pi^5t^7+c\pi^7t^8+O(t^9).
+\]
+In fact, the displayed polynomial leaves residual \(O(t^8)\) in the
+truncated phase equation: the cubic feedback produces the \(3a^2\)
+term, and no lower term feeds into the new \(c\) term at this order.
+The derivative of the truncated equation in \(k\) is \(W+O(W^{-2})\)
+between the polynomial and the first root, giving the \(O(t^9)\) error.
+Squaring yields
+\[
+\begin{aligned}
+ \lambda_1(R)-\tfrac14
+  ={}&\frac{\pi^2}{W^2}+\frac{4\zeta(3)\pi^4}{W^5}
+       -\frac{12\zeta(5)\pi^6}{W^7}
+       +\frac{28\zeta(3)^2\pi^6}{W^8}\\[-1pt]
+     &\quad+\frac{36\zeta(7)\pi^8}{W^9}+O(W^{-10}).
+\end{aligned}
+\]
+The new coefficient is the product of the leading \(\pi/W\) and the
+new \(18\zeta(7)\pi^7/W^8\) in \(k_R\), counted twice when squaring.
+
+\newpage
+
+{\small\scshape Research draft \hfill Hyperbolic disk}
+
+\section*{What the term adds on the same three roots}
+
+The comparison uses the same quantity as the published disk table:
+\[
+  S=W^5\left(\lambda_1-\tfrac14-\frac{\pi^2}{W^2}\right).
+\]
+Thus \(S\) is a scaled correction, not an eigenvalue. Let \(S_8\) be
+the prediction through \(W^{-8}\) in the \emph{eigenvalue}, and \(S_9\)
+the prediction including the new term. The one change in this scale is
+\(S_9-S_8=36\zeta(7)\pi^8/W^4\). Neither prediction fits a coefficient
+to the data.
+
+\begin{center}
+\small
+\input{disk-w9-table.tex}
+\end{center}
+
+Here \(E_j=S_{\mathrm{saved}}-S_j\), and the last column is the factor
+by which the absolute error shrinks. All three \(W^{-8}\) predictions
+are low; the ninth-order prediction is slightly high at all three
+radii. Its residual is smaller in magnitude by about \(4.4\), \(9.7\),
+and \(20.5\) times. At \(R=160\) that is a change from \(4.84\times10^{-4}\)
+to \(-2.37\times10^{-5}\) on the \(S\) scale.
+
+In that same scale the analytic truncation error improves from
+\(O(W^{-4})\) to \(O(W^{-5})\). The three rows illustrate that
+improvement; they do not prove the exponent or give a certified
+error bound at any individual radius. This uses the published
+bracketed first-root check at \(R=160\), not the earlier higher zero.
+No new root was computed, and the checks are not interval-certified.
+
+\section*{Source and replay}
+
+The starting point and all three numerical inputs are from
+\href{https://doi.org/10.5281/zenodo.24950842}{\emph{By the Length of Its Ends}, v1.0},
+Section 3 and Appendix A. The source archive member is
+\texttt{papers/end-length/figures/}\allowbreak
+\texttt{disk-refinement-values.csv}. The companion script
+\texttt{verify-disk-w9.py} checks the archive and member hashes,
+reproduces the published \(S_8\) values, and generates the table without
+invoking a spectral solver.
+
+The Gamma ratio is from SangHyun Park,
+\href{https://arxiv.org/html/2606.10416v1}{\emph{Effective Angular Asymptotics and the Sharp
+\(D^{-3}\) Horoconvex Gap Scale}}, Appendix A, equation (A.5).
+The duplication identity and log-Gamma series are standard
+(\href{https://dlmf.nist.gov/5.5.E5}{DLMF 5.5.5} and
+\href{https://dlmf.nist.gov/5.7.E3}{DLMF 5.7.3}).
+The added coefficient is a consequence of that known phase, not a
+claim of priority for the phase or the shifted radius.
+
+\end{document}

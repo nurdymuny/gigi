@@ -184,7 +184,7 @@ $2\Gamma(-\tfrac12)\,\mathcal E_\alpha=S+R_{\rm high}+R_{\rm small}$. The pieces
    - **The cutoff.** It is $C^6$: equal to 1 on $|s|\le a=1/5$, 0 on $|s|\ge b=43/200$, with the smoothstep
      $12012\int_0^uv^6(1-v)^6dv$ between.
    - **Near–near term.** Its kernel has support at most $2b=0.43$. The deck displacement on the brackets is at least
-     $\sqrt t\,\pi/5\ge0.4363$. So its trace against every $U_\gamma$ vanishes, by finite propagation speed.
+     $\min(1,\sqrt t)\,\pi/5\ge0.4363$, since $g_t\ge\min(t,1)\,g_{\rm round}$. So its trace against every $U_\gamma$ vanishes, by finite propagation speed. (The first version of the certificate wrote $\sqrt t\,\pi/5$, which overstates the bound for $t>1$. On the upper bracket the corrected value is $\pi/5\approx0.628$, still above $0.43$, so the result is unchanged.)
    - **Far parts.** Each far part is bounded by $\Phi(\tau)=\|(1-\partial_s^2)^3[(1-\eta)f_\tau]\|_1$, using
      $\int_{|s|\ge a}|f_\tau^{(k)}|\le(2\tau)^{-k/2}\sqrt{k!}\,e^{-a^2/(8\tau)}$. This gives
      $\Phi(T)\le2.4\times10^{-22}$.

@@ -12,7 +12,7 @@ Three parts:
   (2) |R_high'| <= sum_{j>J} 6(j+1) * 2(j+1) * 2 sqrt(pi) e^{-T j^2/3} (5j+6), since f'(x) = -2 sqrt(pi) erfc(sqrt(T) x).
   (3) |R_small'|: Duhamel plus finite propagation speed. With a C^6 cutoff equal to 1 on |s| <= a = 1/5 and 0 on
       |s| >= b = 43/200, the near parts' kernels have support at most 2b = 0.43, below the deck displacement
-      sqrt(t) pi/5 >= 0.4363 on the brackets. The far parts are bounded by Phi(tau) = ||(1-d^2)^3[(1-eta) f_tau]||_1.
+      min(1, sqrt t) pi/5 >= 0.4363 on the brackets. The far parts are bounded by Phi(tau) = ||(1-d^2)^3[(1-eta) f_tau]||_1.
       The t-derivative of each Laplacian has the form bound |<u, P u>| <= C_P <u, (1+K) u>.
 Writes p06_cert.json beside this script.
 """
@@ -174,7 +174,9 @@ def R_small_bound(lo, hi, cp0, cp1):
     |d/dt (D+3)| <= (119/120) * 4 * sum_p (...),  Tr_0 + Tr_1 <= 4 + 36 (zeta(2) + 2 zeta(3) + zeta(4)).
     Phi(tau)/tau is increasing on (0, T], so int_0^T Phi tau^{-1} <= Phi(T), int_0^T Phi tau^{-1/2} <= 2 sqrt(T) Phi(T)."""
     # displacement condition
-    dmin = q(lo).sqrt() * arb.pi() / 5
+    # Berger g_t >= min(t,1) g_round and the round deck displacement is >= pi/5, so d >= min(1, sqrt t) pi/5.
+    # The bracket's lower end gives the smallest sqrt(t) when t < 1.
+    dmin = min(arb(1), q(lo).sqrt()) * arb.pi() / 5
     assert dmin > 2 * q(B_CUT), "near parts would see the deck"
     # monotonicity of Phi(x)/x on (0,T]: each term x^{-k/2-1} e^{-a^2/(8x)} increases for x < a^2/(8(k/2+1)), k <= 6
     assert q(A_CUT) ** 2 / 32 > T

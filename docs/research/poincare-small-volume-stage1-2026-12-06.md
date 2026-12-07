@@ -59,11 +59,24 @@ fit window following $T$. I did this at 27 points: a path point, $(0.5,0.25)$ an
 | largest spread | $1.4\times10^{-4}$ | $2.5\times10^{-5}$ | $2\times10^{-6}$ | $\le1.5\times10^{-8}$ |
 
 - The spread grows as $t$ falls. That is the expected signature of the dropped nonidentity deck terms, which go like
-  $e^{-d^2/4s}$ with displacement $d\ge\sqrt t\,\pi/5$.
+  $e^{-d^2/4s}$ with displacement $d\ge\min(1,\sqrt t)\,\pi/5$.
 - The $c_2$ fit shows the same pattern: $3.5\times10^{-5}$ at $t=0.4$, below $10^{-6}$ from $t=0.48$ up.
-- The fitted $|c_3|T\le9\times10^{-4}$ changes by a factor of 4 across the three $T$ values. The small spread
-  therefore bounds its fit error as well.
-- I quote the spread as the uncertainty.
+- **The fit error, reported separately.** The spread measures sensitivity to the tested split points. It does not
+  bound the fit error by itself, so I report both, as the registration asks (`stage1_fiterr.py`,
+  `stage1_fiterr.json`).
+  - The standard error of $c_3$ comes from each point's window residuals:
+    $\sigma^2=\mathrm{rms}^2\,n/(n-2)$ and $\mathrm{SE}(c_3)=\sigma\sqrt{(X^TX)^{-1}_{00}}$.
+  - Times $T$, its largest value per $t$ is $3.4\times10^{-8}$ ($t=0.4$), $9.5\times10^{-10}$ ($t=0.4822$), and at
+    most $1.3\times10^{-9}$ for $t\ge0.6$.
+  - The fit error this puts on $V_1$, through $c_3T+c_4T^2/2$, is at most $4\times10^{-9}$.
+  - The standard error assumes the window model is adequate, so it is an estimate, not a bound. It is below the
+    spread at every $t$.
+
+| $t$ | 0.40 | 0.4822 | 0.60 | 1.0 | 1.5 | 2.0 | 2.1117 | 2.5 | 3.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| spread | $1.4\times10^{-4}$ | $2.5\times10^{-5}$ | $2.0\times10^{-6}$ | $1.8\times10^{-9}$ | $9.6\times10^{-10}$ | $5.1\times10^{-10}$ | $1.2\times10^{-9}$ | $5.1\times10^{-9}$ | $1.5\times10^{-8}$ |
+| $\mathrm{SE}(c_3)\,T$ | $3.4\times10^{-8}$ | $9.5\times10^{-10}$ | $6.9\times10^{-10}$ | $4.2\times10^{-10}$ | $3.4\times10^{-10}$ | $2.9\times10^{-10}$ | $2.7\times10^{-10}$ | $4.6\times10^{-10}$ | $1.3\times10^{-9}$ |
+| **quoted (larger)** | $1.4\times10^{-4}$ | $2.5\times10^{-5}$ | $2.0\times10^{-6}$ | $1.8\times10^{-9}$ | $9.6\times10^{-10}$ | $5.1\times10^{-10}$ | $1.2\times10^{-9}$ | $5.1\times10^{-9}$ | $1.5\times10^{-8}$ |
 
 ## Results on the instanton plane
 
@@ -87,11 +100,12 @@ Along the instanton, from near $\alpha$ to near $\theta$, $V_1(M)-V_1(\theta)$ i
 
 What this shows:
 
-- **The tower pulls toward $\alpha$ along the whole path, monotonically.** The holonomy paper's $-173/90$ at $t=1$ is
-  not confined to the well.
+- **The tower pulls toward $\alpha$ at every sampled point of the path.** At all nine $t$, the seven sampled values
+  are negative and decrease toward $\alpha$. This claim covers those samples only; it is not a statement about the
+  continuous path. The holonomy paper's $-173/90$ at $t=1$ is not confined to the well.
   - A quarter of the path's length from $\alpha$, $V_1$ is still about half the well value: $-1.04$ against $-1.92$
     at $t=1$.
-  - From there it decays smoothly to $\theta$.
+  - The sampled values then fall off toward $\theta$.
   - In Stage 2 this term competes with the nine modes' zero-point preference for $\theta$,
     $+(\sqrt{t+8}-\sqrt t)$ in paper units.
 - **Off the path, the tower is not always attractive.** Near the reducible line $b=0$, $V_1$ turns slightly

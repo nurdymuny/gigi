@@ -1,0 +1,215 @@
+{
+ "rows": [
+  {
+   "lam": 2.4,
+   "condensed_minus_valley": null,
+   "psi_norm": null
+  },
+  {
+   "lam": 2.44,
+   "condensed_minus_valley": null,
+   "psi_norm": null
+  },
+  {
+   "lam": 2.48,
+   "condensed_minus_valley": null,
+   "psi_norm": null
+  },
+  {
+   "lam": 2.52,
+   "condensed_minus_valley": null,
+   "psi_norm": null
+  },
+  {
+   "lam": 2.56,
+   "condensed_minus_valley": null,
+   "psi_norm": null
+  },
+  {
+   "lam": 2.6,
+   "condensed_minus_valley": null,
+   "psi_norm": null
+  },
+  {
+   "lam": 2.64,
+   "condensed_minus_valley": 105.35160445582437,
+   "psi_norm": 6.892267148638088
+  },
+  {
+   "lam": 2.68,
+   "condensed_minus_valley": 68.77975356919228,
+   "psi_norm": 8.015634724882487
+  },
+  {
+   "lam": 2.72,
+   "condensed_minus_valley": 27.12965818265627,
+   "psi_norm": 8.491978960028915
+  },
+  {
+   "lam": 2.76,
+   "condensed_minus_valley": -17.697264538422246,
+   "psi_norm": 8.841855841833535
+  },
+  {
+   "lam": 2.8,
+   "condensed_minus_valley": -64.99999512000727,
+   "psi_norm": 9.126389078543172
+  },
+  {
+   "lam": 2.84,
+   "condensed_minus_valley": -114.36902688599957,
+   "psi_norm": 9.369322761305698
+  },
+  {
+   "lam": 2.88,
+   "condensed_minus_valley": -165.52623873465382,
+   "psi_norm": 9.582837893499239
+  },
+  {
+   "lam": 2.92,
+   "condensed_minus_valley": -218.26661282013833,
+   "psi_norm": 9.77416617137479
+  },
+  {
+   "lam": 2.96,
+   "condensed_minus_valley": -272.4309209334108,
+   "psi_norm": 9.948014491765473
+  },
+  {
+   "lam": 3.0,
+   "condensed_minus_valley": -327.8909221556846,
+   "psi_norm": 10.107647995114986
+  },
+  {
+   "lam": 3.04,
+   "condensed_minus_valley": -384.54052760149943,
+   "psi_norm": 10.255440510120316
+  },
+  {
+   "lam": 3.08,
+   "condensed_minus_valley": -442.2901475562726,
+   "psi_norm": 10.393181228126194
+  },
+  {
+   "lam": 3.12,
+   "condensed_minus_valley": -501.062879492104,
+   "psi_norm": 10.522257833449567
+  },
+  {
+   "lam": 3.16,
+   "condensed_minus_valley": -560.7918291264084,
+   "psi_norm": 10.643771993202952
+  },
+  {
+   "lam": 3.2,
+   "condensed_minus_valley": -621.4181639546164,
+   "psi_norm": 10.7586152737387
+  },
+  {
+   "lam": 3.24,
+   "condensed_minus_valley": -682.8896595758426,
+   "psi_norm": 10.867521136534362
+  },
+  {
+   "lam": 3.28,
+   "condensed_minus_valley": -745.1595887152087,
+   "psi_norm": 10.97110139456858
+  },
+  {
+   "lam": 3.32,
+   "condensed_minus_valley": -808.1858553108846,
+   "psi_norm": 11.069872577389487
+  },
+  {
+   "lam": 3.36,
+   "condensed_minus_valley": -871.9303080842169,
+   "psi_norm": 11.164275378552041
+  },
+  {
+   "lam": 3.4,
+   "condensed_minus_valley": -936.3581883070017,
+   "psi_norm": 11.254689291634843
+  },
+  {
+   "lam": 3.44,
+   "condensed_minus_valley": -1001.437679735609,
+   "psi_norm": 11.341443803633341
+  },
+  {
+   "lam": 3.48,
+   "condensed_minus_valley": -1067.1395375759798,
+   "psi_norm": 11.424827098524108
+  },
+  {
+   "lam": 3.52,
+   "condensed_minus_valley": -1133.4367794541345,
+   "psi_norm": 11.505092913685873
+  },
+  {
+   "lam": 3.56,
+   "condensed_minus_valley": -1200.3044256546032,
+   "psi_norm": 11.58246597276252
+  },
+  {
+   "lam": 3.6,
+   "condensed_minus_valley": -1267.7192789542414,
+   "psi_norm": 11.657146418255648
+  },
+  {
+   "lam": 3.64,
+   "condensed_minus_valley": -1335.659736607564,
+   "psi_norm": 11.729313357497558
+  },
+  {
+   "lam": 3.68,
+   "condensed_minus_valley": -1404.1056286848598,
+   "psi_norm": 11.799127819553979
+  },
+  {
+   "lam": 3.72,
+   "condensed_minus_valley": -1473.0380781956837,
+   "psi_norm": 11.866735180121307
+  },
+  {
+   "lam": 3.76,
+   "condensed_minus_valley": -1542.43937936366,
+   "psi_norm": 11.932267189911784
+  },
+  {
+   "lam": 3.8,
+   "condensed_minus_valley": -1612.2928911341728,
+   "psi_norm": 11.995843674248437
+  },
+  {
+   "lam": 3.84,
+   "condensed_minus_valley": -1682.5829435510882,
+   "psi_norm": 12.057573979423285
+  },
+  {
+   "lam": 3.88,
+   "condensed_minus_valley": -1753.2947550726662,
+   "psi_norm": 12.11755819250774
+  },
+  {
+   "lam": 3.92,
+   "condensed_minus_valley": -1824.4143592395621,
+   "psi_norm": 12.175888191571744
+  },
+  {
+   "lam": 3.96,
+   "condensed_minus_valley": -1895.928539380805,
+   "psi_norm": 12.232648542944888
+  },
+  {
+   "lam": 4.0,
+   "condensed_minus_valley": -1967.8247702625322,
+   "psi_norm": 12.287917284382516
+  }
+ ],
+ "spinodal_between": [
+  2.6,
+  2.64
+ ],
+ "crossing_linear_interpolation": 2.744208360990079,
+ "psi_zero_instability": 3.272727272727273
+}

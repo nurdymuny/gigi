@@ -70,7 +70,7 @@ are $j=2$ modes, which do not survive the Poincaré quotient.
     grid $t$.
   - Report its distance from both wells and from the instanton.
   - Certify the part of $\Sigma_t$ nearest the valley.
-- **E0.3 The enlarged classical potential.**
+- **E0.3 The enlarged classical potential.** *First pass done 7 December 2026 (round sphere, sectors 0+12): [E0.3](poincare-e03-enlarged-potential-2026-12-07.md). Sectors 20 and 24 still to come.*
   - Write the Yang–Mills energy on $S=(\text{nine modes})\oplus(\text{soft sector-12 modes})$, with the omitted
     sectors eliminated at tree level to a declared order.
   - The truncation is not dynamically closed, because products of sector-12 modes source sectors 0, 12, 20, 24, and

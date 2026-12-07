@@ -1,0 +1,34 @@
+[
+ {
+  "start_energy": 535.374326355853,
+  "grad_slow": 2.1229221296335803e-12,
+  "grad_fast": 252.23146480190843,
+  "relaxed_energy": 377.6216246852525,
+  "relaxed_grad": 3.959596938120136e-06,
+  "relaxed_M_singular": [
+   3.0897,
+   3.0897,
+   3.0897
+  ],
+  "relaxed_psi_norm": 11.45467561381538,
+  "relaxed_soft_fraction": 0.9845988801324193,
+  "iterations": 128,
+  "status": "Desired error not necessarily achieved due to precision loss."
+ },
+ {
+  "start_energy": 555.9267429730684,
+  "grad_slow": 1.4662663627988393e-12,
+  "grad_fast": 158.9570907520047,
+  "relaxed_energy": 377.62162468525236,
+  "relaxed_grad": 2.001336952292305e-09,
+  "relaxed_M_singular": [
+   3.0897,
+   3.0897,
+   3.0897
+  ],
+  "relaxed_psi_norm": 11.454675613899811,
+  "relaxed_soft_fraction": 0.9845969460844942,
+  "iterations": 146,
+  "status": "Optimization terminated successfully."
+ }
+]

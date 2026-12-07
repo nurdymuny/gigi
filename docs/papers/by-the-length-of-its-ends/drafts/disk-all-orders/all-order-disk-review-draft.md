@@ -245,11 +245,50 @@ $$
 \Theta(k)=kR+\delta_\alpha(k)+\varepsilon_\alpha(k,R),\qquad
 \varepsilon_\alpha=k\log\bigl(1-e^{-2R}\bigr)+\arg{}_2F_1\!\Bigl(\tfrac{\alpha-ik}2,\tfrac{1-\alpha-ik}2;1-ik;-\operatorname{csch}^2R\Bigr).
 $$
-So the Dirichlet roots are $\Theta(k)\in\pi\mathbb Z$. The phase $\delta_\alpha$ is the same one as above. This
+So the Dirichlet roots are $\Theta(k)\in\pi\mathbb Z$. The derivation follows below. The phase $\delta_\alpha$ is the same one as above. This
 is one formula for all $n$, and for $n=2$ it is an equivalent form of the disk condition.
 
 In $\mathbb H^3$ the hypergeometric factor is $((1+\coth R)/2)^{ik}$ by a quadratic transformation. Its
 phase cancels the logarithm exactly, so $\varepsilon_1\equiv0$ and $\lambda_1=1+\pi^2/R^2$ follows again.
+
+**Derivation of the connection formula.** I use four steps, each checked numerically to $10^{-80}$ by
+[check-connection-formula.py](check-connection-formula.py).
+
+1. *Radial equation to hypergeometric form.* A radial eigenfunction satisfies
+   $\phi''+2\alpha\coth r\,\phi'+(\alpha^2+k^2)\phi=0$. In $z=-\sinh^2r$ this becomes the hypergeometric
+   equation $z(1-z)\phi_{zz}+(c-(a+b+1)z)\phi_z-ab\,\phi=0$, with
+   $a=\tfrac{\alpha+ik}2$, $b=\tfrac{\alpha-ik}2$ and $c=\alpha+\tfrac12$. The derivation uses
+   $(dz/dr)^2=-4z(1-z)$, $d^2z/dr^2=-2(1-2z)$ and $c-(a+b+1)z=\alpha+\tfrac12-(\alpha+1)z$. The solution
+   regular at the centre, with $\phi(0)=1$, is $\phi_k(r)={}_2F_1(a,b;c;-\sinh^2r)$.
+2. *Connection at large argument.* The argument $-\sinh^2R$ is large and negative, and $a-b=ik\notin\mathbb Z$
+   for $k>0$. So DLMF 15.8.2 writes $\phi_k(R)$ as two terms in powers of $(-z)^{-a}$ and $(-z)^{-b}$, each
+   times a hypergeometric function of $1/z=-\operatorname{csch}^2R$. For real $k$, $a$ and $b$ are complex
+   conjugates and $c$ is real, so the two terms are conjugate:
+   $$
+   \phi_k(R)=T+\overline T,\qquad
+   T=\frac{\Gamma(c)\Gamma(ik)}{\Gamma(a)\Gamma(c-b)}\,(\sinh R)^{-\alpha+ik}\,
+   {}_2F_1\!\Bigl(\tfrac{\alpha-ik}2,\tfrac{1-\alpha-ik}2;1-ik;-\operatorname{csch}^2R\Bigr),
+   $$
+   using $a-b=ik$, $b-c+1=\tfrac{1-\alpha-ik}2$ and $b-a+1=1-ik$.
+3. *The phase.* The two Gamma factors below the line are $\Gamma(\tfrac{\alpha+ik}2)$ and
+   $\Gamma(\tfrac{\alpha+ik}2+\tfrac12)$. Legendre duplication gives
+   $\Gamma(a)\Gamma(c-b)=2^{1-\alpha-ik}\sqrt\pi\,\Gamma(\alpha+ik)$. With $\Gamma(ik)=\Gamma(1+ik)/(ik)$,
+   $$
+   \arg T=k\log2-\tfrac\pi2+\delta_\alpha(k)+k\log\sinh R+\arg F,
+   $$
+   and $k\log(2\sinh R)=kR+k\log(1-e^{-2R})$. So $\arg T=\Theta(k)-\pi/2$ and
+   $$
+   \phi_k(R)=2|T|\sin\Theta(k).
+   $$
+   For $R\ge3$, $|F-1|<1$, so $|T|>0$ and $\arg F$ takes its principal value. Then the zeros of
+   $\phi_k(R)$ for $k>0$ are exactly $\Theta(k)\in\pi\mathbb Z$. The branch of $\Theta$ is the continuous one
+   with $\Theta(0)=0$: $\delta_\alpha(0)=0$, and $F$ is real at $k=0$.
+4. *$\mathbb H^3$.* For $\alpha=1$ the hypergeometric factor is ${}_2F_1(s,s+\tfrac12;2s+1;w)$ with $s=-ik/2$.
+   The quadratic identity ${}_2F_1(s,s+\tfrac12;2s+1;w)=\bigl(2/(1+\sqrt{1-w})\bigr)^{2s}$ gives
+   $((1+\coth R)/2)^{ik}=(1-e^{-2R})^{-ik}$. Its phase cancels $k\log(1-e^{-2R})$ exactly.
+
+Nothing here is specific to even or odd $n$. The disk ($\alpha=\tfrac12$) is the same calculation. Its
+earlier Legendre-function form is equivalent, by a Pfaff transformation of the small hypergeometric factor.
 
 **Checks.** For $n=2,\dots,10$ and $R=3,6,10$, the root of $\Theta=\pi$ agrees with the first zero of
 $\phi_k(R)$ to $10^{-45}$. I find that zero by sign change, at 110 digits, because the argument $-\sinh^2R$
@@ -333,9 +372,9 @@ Closed forms through $W^{-11}$:
 These come from the same coefficient rule with exact Hurwitz values. $C_{11}$ again shows the odd-order
 pattern: one new constant ($\zeta(9)$) plus feedback.
 
-**Limits.** I quote the connection formula from DLMF rather than deriving it here, and I verified it to 45
-digits in every dimension tested. The certificates cover $n\le10$ and the listed radii. The script runs for
-any $n$; the threshold radius creeps up slowly with $n$.
+**Limits.** The certificates cover $n\le10$ and the listed radii. The script runs for any $n$, and the
+threshold radius rises slowly with $n$. The derivation above uses only DLMF 15.8.2, Legendre duplication and
+one quadratic transformation. I have not formalized it in Lean.
 
 ## Prior art
 

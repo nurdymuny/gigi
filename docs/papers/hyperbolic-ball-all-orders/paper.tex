@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath, amsthm}
+\newcommand{\dgshorttitle}{Hyperbolic Balls at All Orders}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The First Dirichlet Eigenvalue of Hyperbolic Balls at All Orders},pdfauthor={Bee Rosa Davis}}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\artanh}{\operatorname{artanh}}
+
+\title{The First Dirichlet Eigenvalue of Hyperbolic Balls at All Orders\\[4pt]
+\large An exact phase condition, a closed coefficient rule, and certified values in every dimension}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\lambda_1(R)$ be the first Dirichlet eigenvalue of a geodesic ball of radius $R$ in real hyperbolic
+space $\HH^n$, and put $\alpha=(n-1)/2$. The terms $\alpha^2+\pi^2/R^2$ and the $R^{-3}$ correction are known.
+I give the whole expansion.
+
+With $W=R+\psi(1)-\psi(\alpha)$, the eigenvalue is
+$\lambda_1=\alpha^2+\sum_{N\ge2}C_NW^{-N}+O(e^{-2R}/W^2)$, and the series converges.
+Every coefficient follows from one rule, $C_N=\tfrac{2}{N}[u^{N-2}](\pi+g_\alpha(u))^N$. Here $g_\alpha$ is
+an explicit odd series whose coefficients are differences of Hurwitz zeta values.
+
+The rule comes from an exact phase condition that I derive in every dimension. It has three
+consequences:
+\begin{itemize}
+\item In odd orders, a new constant enters exactly once. Even orders are pure feedback.
+\item The disk's coefficients are pure zeta values. Odd dimensions give rational multiples of powers of
+  $\pi$, and even dimensions $n\ge4$ mix the two.
+\item The first correction in $\HH^4$ has the opposite sign to the disk's.
+\end{itemize}
+
+With explicit constants, the same argument encloses $\lambda_1(R)$ rigorously for every $R\ge R_n$, with
+no eigenvalue solver. I verify this in interval arithmetic for $2\le n\le10$ on all of $[R_n,1000]$, with
+$R_n\le7.5$, and analytically beyond. For example, $\lambda_1(20)$ of the disk is
+$0.271678838709000107\pm2.4\times10^{-19}$.
+\end{abstract}
+
+\section{Introduction}
+
+A geodesic ball $B_R$ in $\HH^n$ (curvature $-1$) is the simplest curved room. Its lowest Dirichlet note
+$\lambda_1(R)$ tends to McKean's floor $\alpha^2=(n-1)^2/4$ as $R\to\infty$~\cite{McKean}. Two terms of the
+approach are known:
+\begin{itemize}
+\item The leading correction $\pi^2/R^2$ is due to Savo~\cite{Savo} and Artamoshin~\cite{Artamoshin}.
+\item Kristály~\cite{Kristaly} found the $R^{-3}$ term. In the variable $W=R+\psi(1)-\psi(\alpha)$ it is
+  exactly $\lambda_1\approx\alpha^2+\pi^2/W^2$. For the disk the shift is $2\log 2$.
+\item Park~\cite{Park} reads the same constant as a zero-energy scattering length.
+\item In $\HH^3$ the formula $\lambda_1=1+\pi^2/R^2$ is exact (Savo~\cite{Savo}, Borisov--Freitas~\cite{BF}).
+\end{itemize}
+I found no result beyond $R^{-3}$. That includes the zeros of the conical function
+$P_{-1/2+i\tau}(\cosh R)$ in $\tau$, which give the $n=2$ case directly~\cite{DLMF}.
+
+This paper gives the rest, in three theorems.
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:phase}}: an exact phase condition. It is not asymptotic, and it holds in
+  every dimension.
+\item \textbf{Theorem~\ref{thm:allorders}}: the convergent all-order expansion, its coefficient rule and
+  their structure.
+\item \textbf{Theorem~\ref{thm:certified}}: an explicit enclosure of $\lambda_1(R)$ for every
+  $R\ge R_n$.
+\end{itemize}
+
+I came to this problem through end lengths~\cite{Lengths}. There the shift $W-R$ is the length a wall's
+phase adds to the room. The all-order result shows what that length is made of: one odd phase series,
+inverted once.
+
+\section{The exact phase condition}
+
+Write $\lambda=\alpha^2+k^2$ with $k>0$, and let
+\[
+\delta_\alpha(k)=\operatorname{Im}\bigl(\log\Gamma(1+ik)-\log\Gamma(\alpha+ik)\bigr),\qquad \delta_\alpha(0)=0,
+\]
+continued continuously in $k$. Put
+\[
+\varepsilon_\alpha(k,R)=k\log(1-e^{-2R})
++\arg{}_2F_1\!\Bigl(\tfrac{\alpha-ik}{2},\tfrac{1-\alpha-ik}{2};1-ik;-\csch^2R\Bigr),
+\]
+with the principal argument, and $\Theta_\alpha(k,R)=kR+\delta_\alpha(k)+\varepsilon_\alpha(k,R)$.
+
+\begin{theorem}[Exact phase condition]\label{thm:phase}
+Let $\phi_k$ be the radial eigenfunction with $\phi_k(0)=1$. Whenever the hypergeometric factor
+$F$ in $\varepsilon_\alpha$ satisfies $|F-1|<1$,
+\[
+\phi_k(R)=2\,|T_k(R)|\,\sin\Theta_\alpha(k,R),\qquad |T_k(R)|>0 .
+\]
+So $\alpha^2+k^2$ is a Dirichlet eigenvalue of $B_R$ exactly when $\Theta_\alpha(k,R)\in\pi\mathbb Z$.
+In $\HH^3$, $\varepsilon_1\equiv0$.
+\end{theorem}
+
+\begin{proof}
+There are four steps.
+
+\emph{Radial equation.} A radial eigenfunction satisfies
+$\phi''+2\alpha\coth r\,\phi'+(\alpha^2+k^2)\phi=0$. Put $z=-\sinh^2r$. Then
+$(dz/dr)^2=-4z(1-z)$ and $d^2z/dr^2=-2(1-2z)$, so this is the hypergeometric equation with
+\[
+a=\tfrac{\alpha+ik}2,\qquad b=\tfrac{\alpha-ik}2,\qquad c=\alpha+\tfrac12.
+\]
+The solution regular at $r=0$ is $\phi_k(r)={}_2F_1(a,b;c;-\sinh^2r)$.
+
+\emph{Connection.} Since $a-b=ik\notin\mathbb Z$, the large-argument connection formula
+(DLMF~15.8.2~\cite{DLMF}) writes $\phi_k(R)$ as two terms in $(-z)^{-a}$ and $(-z)^{-b}$.
+For real $k$ these two terms are complex conjugates, so $\phi_k(R)=T+\overline T$ with
+\[
+T=\frac{\Gamma(c)\Gamma(ik)}{\Gamma(a)\Gamma(c-b)}\,(\sinh R)^{-\alpha+ik}\,
+{}_2F_1\!\Bigl(\tfrac{\alpha-ik}2,\tfrac{1-\alpha-ik}2;1-ik;-\csch^2R\Bigr).
+\]
+
+\emph{Phase.} Legendre duplication gives
+$\Gamma(a)\Gamma(c-b)=\Gamma(\tfrac{\alpha+ik}2)\Gamma(\tfrac{\alpha+ik}2+\tfrac12)=2^{1-\alpha-ik}\sqrt\pi\,\Gamma(\alpha+ik)$.
+With $\Gamma(ik)=\Gamma(1+ik)/(ik)$ and $\log(2\sinh R)=R+\log(1-e^{-2R})$, this yields
+$\arg T=\Theta_\alpha-\pi/2$. Hence $T+\overline T=2|T|\sin\Theta_\alpha$. When $|F-1|<1$, $F\neq0$ and its
+argument is principal. The branch of $\Theta_\alpha$ starts from $\Theta_\alpha(0)=0$, since $F$ is real at
+$k=0$.
+
+\emph{$\HH^3$.} For $\alpha=1$ the factor is ${}_2F_1(s,s+\frac12;2s+1;w)$ with $s=-ik/2$. The quadratic
+identity ${}_2F_1(s,s+\tfrac12;2s+1;w)=(2/(1+\sqrt{1-w}))^{2s}$ (DLMF~\S15.4) turns it into
+$(1-e^{-2R})^{-ik}$, whose phase cancels the logarithm.
+\end{proof}
+
+The script \texttt{checks/check-connection-formula.py} checks each step numerically to $10^{-80}$. For
+$2\le n\le10$ and $R\in\{3,6,10\}$, the root of $\Theta=\pi$ agrees with the first sign change of
+$\phi_k(R)$ to $10^{-45}$ (\texttt{checks/certify-all-dimensions.py}). Figure~\ref{fig:phase} shows the
+phase.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\textwidth]{figures/phase.pdf}
+\caption{The exact phase $\Theta_\alpha(k,R)/\pi$ at $R=8$ for $n=2,4,6$. Dirichlet eigenvalues sit where the
+phase crosses a multiple of $\pi$, and the first eigenvalue (markers) at the first crossing.
+The slope is close to $W$, and the curvature is the odd phase series $g_\alpha$.}
+\label{fig:phase}
+\end{figure}
+
+\section{All orders}
+
+Write $\ell_\alpha=\psi(1)-\psi(\alpha)$ and $W=R+\ell_\alpha$. Expanding $\delta_\alpha$ in $k$ gives
+$\delta_\alpha(k)=\ell_\alpha k-g_\alpha(k)$, with
+\begin{equation}\label{eq:g}
+g_\alpha(u)=\sum_{m\ \mathrm{odd}\ \ge3}c_m u^m,\qquad
+c_m=\frac{(-1)^{(m+1)/2}}{m}\bigl(\zeta(m,\alpha)-\zeta(m,1)\bigr).
+\end{equation}
+This follows from the Taylor series of $\log\Gamma$ (DLMF~5.7.3) with Hurwitz values. The paired
+arctangent product makes it visible: $\delta_\alpha(k)=\sum_{j\ge0}[\arctan\frac{k}{j+\alpha}-\arctan\frac{k}{j+1}]$.
+The series~\eqref{eq:g} converges for $|u|<\min(\alpha,1)$, which is $1/2$ for the disk and $1$ for
+$n\ge3$. Without the wall term, the first root solves $Wk-g_\alpha(k)=\pi$.
+
+\begin{theorem}[All orders]\label{thm:allorders}
+Set $r=0.44$, $W_0=8.4944$ for $n=2$, and $r=0.88$, $W_0=4.2472$ for $n\ge3$.
+\begin{enumerate}
+\item For $|t|<1/W_0$ the equation $q=t(\pi+g_\alpha(q))$ has a unique root with $|q|<r$, analytic in $t$,
+  and
+\[
+q(t)^2=\sum_{N\ge2}C_Nt^N,\qquad
+C_N=\frac2N[u^{N-2}](\pi+g_\alpha(u))^N
+=\frac2N\sum_{\substack{j\equiv N\ (2)}}\binom Nj\pi^{N-j}[u^{N-2}]g_\alpha(u)^j .
+\]
+Moreover $\bigl|q(t)^2-\sum_{N\le M}C_Nt^N\bigr|\le r^2(W_0|t|)^{M+1}/(1-W_0|t|)$.
+\item For $R\ge R_n$ (Theorem~\ref{thm:certified}),
+\[
+\lambda_1(R)=\alpha^2+q(1/W)^2+\rho,\qquad|\rho|\le\eta(2q_{\rm up}+\eta)=O_n\bigl(e^{-2R}/W^2\bigr),
+\]
+with $\eta$ and $q_{\rm up}$ as in~\eqref{eq:eta}. Hence $\lambda_1=\alpha^2+\sum_NC_NW^{-N}+O(e^{-2R}/W^2)$,
+and the series converges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $|u|=r$, the bound $|c_m|\le2^m\zeta(3)/m$ (disk) or $|c_m|\le\zeta(3)/m$ ($n\ge3$) gives
+$|g_\alpha|\le\zeta(3)(\artanh 0.88-0.88)<0.5960$. In both cases $|\zeta(m,\alpha)-\zeta(m,1)|$ is at most
+$(2^m-2)\zeta(m)$ or $\zeta(m)$. So $|t(\pi+g)|<r$ when $|t|<r/(\pi+0.5960)=1/W_0$.
+
+Rouché's theorem gives one root in $|u|<r$. It is simple, so it is analytic in $t$, and the
+Lagrange--Bürmann formula applied to $q^2$ gives the coefficient rule. Expanding
+$(\pi+g)^N$ binomially, $g^j$ has the parity of $j$, so only $j\equiv N$ contributes. Cauchy's estimate with
+$|q|\le r$ on the circle gives the tail bound.
+
+Part 2 is the last step of the chain in Section~\ref{sec:cert}.
+\end{proof}
+
+\begin{corollary}[Parity]\label{cor:parity}
+For odd $N\ge5$,
+\[
+C_N=2\pi^{N-1}c_{N-2}+P_N(c_3,\dots,c_{N-8}),
+\]
+where $P_N$ is a polynomial whose terms are products of three or more coefficients. So the constant
+$\zeta(N-2,\alpha)-\zeta(N-2,1)$ first appears at $W^{-N}$, and appears there exactly once.
+
+For even $N\ge4$, $C_N$ is a sum of products of two or more earlier coefficients. Even orders bring in no
+new constant.
+\end{corollary}
+
+\begin{corollary}[What the coefficients are made of]\label{cor:ingredients}
+There are three regimes.
+\begin{itemize}
+\item \emph{Disk.} $\zeta(m,\tfrac12)-\zeta(m,1)=(2^m-2)\zeta(m)$, so every $C_N$ is a polynomial in odd zeta
+  values times a power of $\pi$ (Table~\ref{tab:disk}).
+\item \emph{Odd $n$} ($\alpha$ an integer). The difference is a finite sum $-\sum_{j=1}^{\alpha-1}j^{-m}$,
+  so every $C_N$ is rational times a power of $\pi$. This is the arctangent telescoping in series form.
+\item \emph{Even $n\ge4$} ($\alpha=p+\tfrac12$). The difference is
+  $(2^m-2)\zeta(m)-2^m\sum_{j<p}(2j+1)^{-m}$, which mixes the two (Table~\ref{tab:n4}).
+\end{itemize}
+In particular the first correction in $\HH^4$ is $4\pi^4(\zeta(3)-\tfrac43)/W^5<0$, while the disk's is
+$4\pi^4\zeta(3)/W^5>0$.
+\end{corollary}
+
+The disk's coefficients grow like $2^N\pi^N$, because its phase series has radius $\tfrac12$. For $n\ge3$
+the ratio $|C_N|/\pi^N$ stays of order one (Figure~\ref{fig:coeff}).
+
+\begin{table}[t]\centering\small
+\input{tables/disk-coefficients.tex}
+\caption{Disk ($n=2$): every nonzero coefficient of $W^{-N}$ in $\lambda_1-\tfrac14$ through $N=14$. Here
+$C_3=C_4=C_6=0$. Generated exactly by \texttt{make\_tables.py}, which checks $C_5,C_{11},C_{12}$ against
+earlier hand derivations.}
+\label{tab:disk}
+\end{table}
+
+\begin{table}[t]\centering\small
+\input{tables/n4-coefficients.tex}
+\caption{$\HH^4$: the coefficients of $W^{-N}$ in $\lambda_1-\tfrac94$, with $W=R+2\log2-2$, through $N=11$.
+They mix zeta values and rationals.}
+\label{tab:n4}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.66\textwidth]{figures/coefficients.pdf}
+\caption{Size and sign of $C_N$ (filled: positive, hollow: negative) for the disk, $\HH^4$ and $\HH^5$.
+The disk's grow geometrically because its phase series has radius $\tfrac12$. In $\HH^4$ the first
+correction, $N=5$, has the opposite sign to the disk's.}
+\label{fig:coeff}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\textwidth]{figures/convergence.pdf}
+\caption{Disk: the exact root of the phase equation (full $\log\Gamma$ phase, 60 digits) minus the partial sum
+through $W^{-N}$, against the explicit bound of Theorem~\ref{thm:allorders} with $W_0=8.5$. The bound is
+conservative by two to three orders of magnitude, as a Cauchy estimate on the full radius should be.}
+\label{fig:conv}
+\end{figure}
+
+\section{Certified values at finite radius}\label{sec:cert}
+
+The wall term is exponentially small, and it can be bounded with explicit constants.
+
+\begin{lemma}[Wall bound]\label{lem:wall}
+Let $K=0.9$, $x=\csch^2R$, $A=\max(1,\tfrac{\alpha+K}2)$ and $B=\max(1,\tfrac{|1-\alpha|+K}2)$, and suppose
+$ABx<1-K$. Put
+\[
+s=\frac{\tfrac{\alpha+K}2\cdot\tfrac{|1-\alpha|+K}2\cdot x}{(1-K)\,\bigl(1-ABx/(1-K)\bigr)}<\tfrac12,\qquad
+L=\frac{s}{1-s}.
+\]
+Then for $0\le k\le K$,
+\[
+|\varepsilon_\alpha(k,R)|\le kE_1,\qquad E_1=\frac{e^{-2R}}{1-e^{-2R}}+\frac LK .
+\]
+\end{lemma}
+
+\begin{proof}
+For $|\kappa|\le K$, each term ratio of the series for $F$ is at most $AB/(1-K)$, because
+$|c+m|=|1-i\kappa+m|\ge(m+1)(1-K)$. The first term is at most $|ab|x/(1-K)$. So $|F-1|\le s$ and
+$|\log F|\le L$.
+
+For real $k$, $F(-k)=\overline{F(k)}$. So $\arg F(k)=h(k)$, where
+$h(\kappa)=(\log F(\kappa)-\log F(-\kappa))/(2i)$ is analytic, odd, and $|h|\le L$ on $|\kappa|=K$.
+Schwarz's lemma gives $|h(k)|\le Lk/K$. Finally, $|k\log(1-e^{-2R})|\le ke^{-2R}/(1-e^{-2R})$.
+\end{proof}
+
+\begin{theorem}[Certified enclosure]\label{thm:certified}
+Let $2\le n\le10$ and $R\ge R_n$ (Table~\ref{tab:cert}). Let $P(u)$ bound $\sup_{[0,u]}|g_\alpha'|$: take
+$P(u)=2\zeta(3)(2u)^2/(1-4u^2)$ for $n=2$ and $P(u)=\zeta(3)u^2/(1-u^2)$ for $n\ge3$. Let $k_{\rm ray}$ be the
+Rayleigh bound below, and define
+\begin{equation}\label{eq:eta}
+k_{\rm up}=\frac{\pi+0.5960+k_{\rm ray}E_1}{W},\qquad
+\eta=\frac{k_{\rm up}E_1}{W-P(k_{\rm up})},\qquad
+q_{\rm up}=\frac{\pi+0.5960}{W}.
+\end{equation}
+Then
+\[
+\Bigl|\lambda_1(R)-\alpha^2-\sum_{N=2}^{M}C_NW^{-N}\Bigr|
+\le r^2\frac{(W_0/W)^{M+1}}{1-W_0/W}+\eta\,(2q_{\rm up}+\eta).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{First branch.} In $u=(\sinh r)^\alpha\phi$ the radial operator is
+$-u''+\alpha(\alpha-1)\sinh^{-2}r\,u$. A sine test function on $[fR,R]$ gives
+\[
+k_1^2\le k_{\rm ray}^2=\frac{\pi^2}{(1-f)^2R^2}+\frac{\max(0,\alpha(\alpha-1))}{\sinh^2(fR)},
+\]
+minimized over a grid in $f$.
+
+On $(0,k_{\rm ray}]$ Lemma~\ref{lem:wall} gives $\Theta(k)\ge k(W-P(k_{\rm ray})-E_1)>0$. Also
+$\Theta(k_1)\le Wk_{\rm ray}+k_{\rm ray}(P(k_{\rm ray})+E_1)<2\pi$. By Theorem~\ref{thm:phase},
+$\Theta(k_1)\in\pi\mathbb Z$, so $\Theta(k_1)=\pi$.
+
+\emph{Root comparison.} Then $Wk_1-g(k_1)=\pi-\varepsilon(k_1)$. So $k_1\le k_{\rm up}$, and
+$|k_1-q|(W-P(k_{\rm up}))\le k_{\rm up}E_1$, which bounds $|k_1-q|$ by $\eta$. Finally,
+$|k_1^2-q^2|\le\eta(2q_{\rm up}+\eta)$, and Theorem~\ref{thm:allorders} bounds the truncation.
+
+\emph{Every radius.} \texttt{checks/certify-all-radii.py} checks every hypothesis
+($W>W_0$, $ABx<1-K$, $s<\tfrac12$, $k_{\rm ray}<\min(r,K)$, positivity, $\Theta(k_1)<2\pi$,
+$k_{\rm up}<r$, $W>P(k_{\rm up})$) in interval arithmetic. Because $R$ itself is an interval there, each
+check covers all radii in a cell at once. The cells tile $[R_n,1000]$; a cell is bisected if its own width
+costs the margin.
+
+For $R\ge1000$, take $f=0.1$. Then $k_{\rm ray}<4/R$, $E_1<e^{-1990}$, and $W k_{\rm ray}<1.12\pi(1+|\ell_\alpha|/R)$.
+Every hypothesis holds with a margin that only grows with $R$.
+\end{proof}
+
+\begin{table}[t]\centering\small
+\input{tables/certified.tex}
+\caption{Theorem~\ref{thm:certified} with $M=80$: the certified radius $R_n$, the number of interval cells
+covering $[R_n,1000]$, and the certified half-width at three radii. Every enclosure contains the first zero
+of $\phi_k(R)$, computed directly at 110 digits (\texttt{checks/certified-all-dimensions.csv}).}
+\label{tab:cert}
+\end{table}
+
+\begin{table}[t]\centering\small
+\input{tables/values.tex}
+\caption{Certified first eigenvalues, rounded to the digits the enclosure supports. The error is at most
+the half-width plus the rounding. No eigenvalue solver is used.}
+\label{tab:values}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\textwidth]{figures/certified.pdf}
+\caption{Certified half-width against $R$. Near $R_n$ the series truncation dominates; this is the disk's
+steep start, where $W$ is just above $W_0=8.5$. Beyond that the wall term dominates, falling like $e^{-2R}$.
+It grows slowly with $n$ through the hypergeometric parameters.}
+\label{fig:cert}
+\end{figure}
+
+\section{Discussion}
+
+\paragraph{What is new.}
+The leading term and the shift $W$ are Savo's, Artamoshin's and Kristály's. What this paper adds:
+\begin{itemize}
+\item the exact phase condition in every dimension, with a wall term of size $O(e^{-2R})$;
+\item the convergent all-order series and its coefficient rule;
+\item the parity and ingredient structure of the coefficients, including the sign change between
+  $\HH^2$ and $\HH^4$;
+\item explicit constants, and enclosures valid for every radius past $R_n$.
+\end{itemize}
+In the variable $\tau=k$, Theorem~\ref{thm:allorders} is also a convergent large-$R$ expansion of the first
+zero of the conical function $P_{-1/2+i\tau}(\cosh R)$.
+
+\paragraph{Reading the coefficients.}
+The phase $\delta_\alpha$ is the room's wall response, and $W$ is the length the wall adds~\cite{Lengths}.
+Corollary~\ref{cor:parity} says each new piece of the wall response, the coefficient $c_m$, is heard first
+at order $W^{-(m+2)}$ and alone. Everything after that is echo.
+
+\paragraph{Limits.}
+\begin{itemize}
+\item The certificates cover $n\le10$; the script runs for any $n$.
+\item The constants are deliberately simple and conservative. The exact root sits two to three orders of
+  magnitude inside the truncation bound (Figure~\ref{fig:conv}).
+\item None of this is formalized in Lean yet.
+\end{itemize}
+
+\paragraph{Reproduction.}
+In \texttt{checks/}:
+\begin{itemize}
+\item \texttt{check-connection-formula.py} checks Theorem~\ref{thm:phase} step by step.
+\item \texttt{coefficients-and-convergence.py} gives the disk coefficients and the exact-root comparison.
+\item \texttt{certify-all-dimensions.py} checks the exact condition and the pointwise certificates against
+  direct zeros.
+\item \texttt{certify-all-radii.py} covers $[R_n,1000]$.
+\end{itemize}
+\texttt{make\_tables.py} and \texttt{make\_figures.py} regenerate every table and figure from these.
+
+\begin{thebibliography}{9}
+\bibitem{McKean} H.~P.~McKean, An upper bound to the spectrum of $\Delta$ on a manifold of negative curvature,
+\emph{J. Differential Geom.} 4 (1970) 359--366.
+\bibitem{Savo} A.~Savo, On the lowest eigenvalue of the Hodge Laplacian on compact, negatively curved domains,
+\emph{Ann. Global Anal. Geom.} 35 (2009) 39--62.
+\bibitem{Artamoshin} S.~Artamoshin, Lower bounds for the first Dirichlet eigenvalue of the Laplacian for domains in
+hyperbolic space, \emph{Math. Proc. Cambridge Philos. Soc.} 160 (2016) 191--208.
+\bibitem{BF} D.~Borisov, P.~Freitas, The spectrum of geodesic balls on spherically symmetric manifolds,
+\emph{Comm. Anal. Geom.} 25 (2017) 507--544.
+\bibitem{Kristaly} A.~Kristály, New features of the first eigenvalue on negatively curved spaces,
+\emph{Adv. Calc. Var.} (2020), doi:10.1515/acv-2019-0103; arXiv:1810.06487.
+\bibitem{Park} S.~Park, Effective angular asymptotics and the sharp $D^{-3}$ horoconvex gap scale,
+arXiv:2606.10416 (2026).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \S\S5.5, 5.7, 14.20, 15.4, 15.8,
+\url{https://dlmf.nist.gov}.
+\bibitem{Lengths} B.~R.~Davis, \emph{By the Length of Its Ends}, v1.0, doi:10.5281/zenodo.24950842.
+\end{thebibliography}
+
+\end{document}

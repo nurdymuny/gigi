@@ -1,4 +1,9 @@
 # Preserve exact bytes of hash-pinned research sources and checkpoint artifacts.
+/src/voracity.rs -text
+/src/voracity/** -text
+/scripts/voracity*.py -text
+/tests/fixtures/voracity/** -text
+/research/voracity-runtime/** -text
 /research/ricci-checkpoint-20261117/** -text
 /research/ricci-pg-evidence-20261117/** -text
 /scripts/*ricci*.py -text

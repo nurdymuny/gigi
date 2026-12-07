@@ -40,6 +40,7 @@ use gigi::curvature;
 use gigi::dhoom;
 use gigi::engine::Engine;
 mod response_handlers;
+mod voracity_handlers;
 use gigi::join;
 use gigi::observability::{GeometricFields, LogCategory, LogConfig, LogEvent, LogLevel, Logger, Metrics, new_request_id};
 use tokio::sync::mpsc::UnboundedReceiver;
@@ -17142,6 +17143,8 @@ async fn main() {
         .route("/v1/bundles/{name}/solve", post(bundle_solve))
         .route("/v1/physics", get(response_handlers::catalog))
         .route("/v1/design", get(response_handlers::design_catalog))
+        .route("/v1/voracity", get(voracity_handlers::catalog))
+        .route("/v1/voracity/{action}", post(voracity_handlers::execute).layer(axum::extract::DefaultBodyLimit::max(16 * 1024 * 1024)))
         .route("/v1/design/next-measurement", post(response_handlers::design))
         .route("/v1/physics/forced-response", post(response_handlers::forced))
         .route("/v1/physics/response-trace", post(response_handlers::trace))

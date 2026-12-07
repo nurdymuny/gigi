@@ -1,0 +1,39 @@
+name: Voracity prepared runtime
+on:
+  push:
+    branches: [feat/voracity-prepared-runtime]
+  pull_request:
+    paths: ["src/voracity/**", "src/voracity.rs", "src/bin/voracity*/**", "src/bin/voracity*", "tests/voracity*", "scripts/voracity*", "Cargo.toml"]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --all-targets --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1"
+      - run: cargo build --locked --release --features "kahler imagine sharded transactions patterns causal_states wish halcyon post_kahler_phase1" --bin gigi-stream --bin voracity_probe
+      - run: python scripts/voracity_mutations.py --output build/mutations
+      - run: python scripts/voracity_live.py --binary target/release/gigi-stream --output build/live
+      - name: Fetch pinned scientific comparator
+        run: |
+          git init build/biochar
+          git -C build/biochar remote add origin https://github.com/nurdymuny/gigi-biochar.git
+          git -C build/biochar fetch --depth=1 origin 4b74505d77870809b20cbfe7bdc77ce9ed2b77b4
+          git -C build/biochar checkout --detach FETCH_HEAD
+          python -m pip install -r build/biochar/experiments/voracity_dual/requirements.txt
+      - run: python scripts/voracity_benchmark.py --binary target/release/voracity_probe --bio-repo build/biochar --output build/benchmark
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voracity-runtime-evidence
+          path: |
+            build/mutations
+            build/live
+            build/benchmark

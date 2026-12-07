@@ -345,3 +345,4 @@ pub use query::QueryResult;
 pub use types::{
     AdjacencyDef, AdjacencyKind, BundleSchema, FieldDef, FieldType, TransformFn, Value,
 };
+pub mod voracity;

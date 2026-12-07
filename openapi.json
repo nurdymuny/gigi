@@ -19,6 +19,110 @@
       }
     },
     "schemas": {
+"VoracityPrepare": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dictionary": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4096,
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "required": [
+      "dictionary"
+    ]
+  },
+  "VoracityProject": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "frame": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "observations": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 128,
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4096
+        }
+      },
+      "noise_bounds": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxItems": 128
+      }
+    },
+    "required": [
+      "frame",
+      "observations"
+    ]
+  },
+  "VoracityQuery": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "frame": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "batch": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "budget": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+      },
+      "method": {
+        "type": "string",
+        "enum": [
+          "v2",
+          "forward",
+          "forward_swap",
+          "backward",
+          "hybrid"
+        ],
+        "default": "v2"
+      },
+      "kernel": {
+        "type": "string",
+        "enum": [
+          "updated",
+          "refactor"
+        ],
+        "default": "updated"
+      },
+      "detail": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "frame",
+      "batch",
+      "budget"
+    ]
+  },
+
   "ResponseState": {
     "type": "object",
     "additionalProperties": false,
@@ -736,6 +840,74 @@
     }
   },
   "paths": {
+"/v1/voracity": {
+    "get": {
+      "summary": "Prepared sparse recovery catalog",
+      "responses": {
+        "200": {
+          "description": "Version, bounds and endpoints"
+        }
+      }
+    }
+  },
+  "/v1/voracity/{action}": {
+    "post": {
+      "summary": "Prepare geometry, atomically project a batch, or query prepared observations",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "action",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "prepare",
+              "project",
+              "query"
+            ]
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/VoracityPrepare"
+                },
+                {
+                  "$ref": "#/components/schemas/VoracityProject"
+                },
+                {
+                  "$ref": "#/components/schemas/VoracityQuery"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Committed object identity or compact query results; detailed prediction and trace only on request"
+        },
+        "401": {
+          "description": "Authentication required"
+        },
+        "403": {
+          "description": "Workspace namespace required"
+        },
+        "422": {
+          "description": "Named refusal: invalid input, incompatible frame, missing object or storage error"
+        },
+        "429": {
+          "description": "Two calculation workers already occupied"
+        }
+      }
+    }
+  },
+
   "/v1/physics/forced-response": {
     "post": {
       "tags": [

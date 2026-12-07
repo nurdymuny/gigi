@@ -12,6 +12,11 @@
 
 **Geometric Intrinsic Global Index** — a fiber-bundle database engine.
 
+**Voracity prepared sparse recovery:** [API, persistence, numerical contract and
+reproduction instructions](docs/VORACITY_RUNTIME.md). The native runtime reuses
+saved QR geometry and observation projections, updates backward factorizations,
+and keeps unexplained residual energy in the result.
+
 **Shared research references:** [Coordinate translations, Jacobians, and the Geometry of Sameness](docs/research/coordinate-translations-and-sameness.md). Includes source evidence, scope, and a [proposal for typed research relationships](docs/RESEARCH_RELATIONSHIP_REGISTRY_PROPOSAL.md).
 
 > Records are sections of a fiber bundle. Keys live on the base space; values

@@ -18,6 +18,8 @@
 
 **Complete CASMI/Voracity audit handoff:** [Methods, source, results and the stopped layered-ranker experiment](research/casmi_review_20261208/README.md). Includes the previously local CASMI source, subsequent fingerprint and pipeline audits, saved run artifacts, and the matched interim result: no demonstrated Voracity ranking advantage. Start here to review the work from another computer.
 
+**Architectural postmortem:** [I started with the search when I needed to start with the geometry](docs/research/voracity-geometry-first-postmortem-2026-12-08.md). Why optimizing greedy became the wrong organizing question, what the residual ranker actually tested, and why the intended geometry-first ranker was never directly tested.
+
 **Design review:** [Fragment relations as ranking evidence](docs/research/voracity-fragment-relations-design-review-2026-12-07.md). The next CASMI question, whether relationships among fragment explanations add ranking information beyond the baseline's fragment coverage, with corrected premises, a common scoring rule, two gated stages and items to verify against the code before anything runs.
 
 **Implementation specification:** [Fragment explanation: shared graphs, preserved coverage, and falsifiable search](docs/research/voracity-fragment-explanation-spec-2026-12-07.md). Version 0.2 uses peak-relative penalties and full-size MILP eligibility, with shared graphs, search budgets and a sealed holdout.

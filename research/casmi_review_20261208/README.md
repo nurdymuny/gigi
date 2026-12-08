@@ -7,6 +7,11 @@ demonstrated a Voracity ranking advantage.** Training was stopped at my request
 after the interim results. The code, failed attempts, audit records and saved
 artifacts are here so the next decision can be made from the actual work.
 
+**Architectural correction:** [I started with the search when I needed to start with the geometry](../../docs/research/voracity-geometry-first-postmortem-2026-12-08.md).
+The geometry-first ranker I intended was never directly tested. The stopped
+experiment tested a graph correction to an existing ranker; its negative result
+does not establish that the intended geometry-first design fails.
+
 ## The current result
 
 The [independent stopped-run audit](../layered_geometry_ranker_20261208/evaluation-interim-review-v2.md)

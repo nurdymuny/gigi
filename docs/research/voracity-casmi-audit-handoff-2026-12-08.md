@@ -5,6 +5,12 @@ Bee Rosa Davis — 8 December 2026
 I stopped the current training run after the interim results. I want the code,
 the audits and the limits in one place before deciding what to do next.
 
+The subsequent [architectural postmortem](voracity-geometry-first-postmortem-2026-12-08.md)
+makes the central limitation explicit: the geometry-first ranker I intended was
+never directly tested. The implemented residual ranker answered a different
+question. I take responsibility for letting search improvement organize the
+project before establishing the geometry of the comparison.
+
 The [complete review handoff](../../research/casmi_review_20261208/README.md)
 collects the biochar origin, original CASMI workbench, subsequent fragment and
 fingerprint methods, pipeline audit, repaired graph ranker and saved evidence.

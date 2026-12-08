@@ -15,7 +15,7 @@
 \newcommand{\EA}{\mathcal E}
 \title{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere}
 \author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
-\date{7 December 2026 \\ \small Working manuscript for review}
+\date{8 December 2026 \\ \small Working manuscript for review}
 
 \begin{document}
 \maketitle
@@ -45,6 +45,9 @@ changes sign. The reversal itself is a balance: the band's zero-point
 cost and the remaining modes' reward are each about \(2/R\), and between
 the crossings they differ by at most \(7/180\) of the cost. Its local transverse curvatures distinguish the two wells,
 and separation bounds extend from the plane into a small neighbourhood.
+Leaving the homogeneous family, a computed relaxation from the condensed soft
+multiplet drains to zero energy towards \(\beta\): its Chern--Simons value
+approaches \(49/120\) to \(2\times10^{-8}\) at the round metric, in truncation.
 Neither result establishes a controlled two-well quantum spectrum.
 These are relative Gaussian and classical results, not a comparison of
 interacting vacua.
@@ -434,7 +437,7 @@ to the trivial bundle over \(M_t\). They are the nine homogeneous modes of
 \cite{sixshapes}. On this family the Chern--Simons functional is, up to a
 positive constant, \(c(M)=|M|^2-2\det M\), independent of \(t\).
 
-\begin{proposition}[The flat members]
+\begin{proposition}[The flat members]\label{prop:flat}
 A member of the family is flat exactly when \(M=0\), the trivial
 connection \(\theta\), or \(M\in SO(3)\), a constant colour rotation of
 \(x^{-1}dx\), which is \(\alpha\). In particular \(\beta\) is not in the
@@ -632,7 +635,108 @@ region covering the actual wavefunction are needed before testing
 the registered leakage criterion. We report no Stage 2 energies
 and make no ground-state claim.
 
-\section{What the reversal requires}
+\section{Beyond the homogeneous family: a classical road towards \(\beta\)}
+\label{sec:beta}
+Proposition~\ref{prop:flat} places \(\theta\) and \(\alpha\) in the homogeneous family and
+\(\beta\) outside it. This section records what happens when the field is allowed
+to leave the family. All of it is at the round metric \(t=1\). The first statement
+is proved; the rest is computed in truncation and is not certified.
+
+\paragraph{The soft multiplet.}
+At the homogeneous background \(M=\lambda\mathbb 1\), the background Feynman
+operator in sector \(j\ge4\) has the exact eigenvalue \(j^2-4(j-1)\lambda\), with
+multiplicity \(j-3\) in each copy of \(V_j\). Its eigenvectors are orthogonal to
+the gauge directions. On the quotient the first sector with a 2I invariant is
+\(j=12\), where Klein's invariants have degrees \(12,20,30\). There the eigenvalue
+is \(144-44\lambda\) on a nine-fold multiplet, and it changes sign at
+\(\lambda^\ast=36/11\). The same identity gives \(j^2\) at \(\theta\) and \((j-2)^2\)
+at \(\alpha\), the free and twisted frequencies. Off the valley, the first
+sector-12 instability lies a Frobenius distance of about \(3.1\)--\(4.8\) from
+the two wells for \(0.4\le t\le3\) (sampled upper bounds). It is closer to
+\(\alpha\) than to \(\theta\), and sector 12 always goes first.
+
+\paragraph{Relaxation in an enlarged space.}
+We write a field on \(2I\backslash S^3\) as a homogeneous part plus the
+2I-invariant fields of sectors \(12,20,24,30\), each of which carries exactly one
+invariant. That is \(9+117+189+225+279\) real coordinates. Every integral is
+evaluated exactly, by a Hopf product rule of sufficient degree. We start from the
+condensed soft multiplet and minimise, adding one family of sectors at a time:
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+sectors & coordinates & energy at the end & Hessian there\\
+\midrule
+\(0,12\) & 126 & \(377.62\) & minimum\\
+\(0,12,20,24\) & 540 & \(0.1556\) & minimum\\
+\(0,12,20,24,30\) & 819 & \(0.0101\) & six shallow negative directions\\
+\bottomrule
+\end{tabular}
+\end{center}
+Energies are in the builder normalisation, in which the homogeneous sphaleron
+has energy \(1.5\). Each local minimum of a truncation is drained by the next
+sectors. The last point is not yet a minimum: the descent along its negative
+directions continues. The energy is falling to zero, so the field is approaching
+a flat connection (Figure~\ref{fig:enlarged}).
+
+\paragraph{Which flat connection.}
+In the left-invariant frame we evaluate the Chern--Simons form
+\[
+\omega=\epsilon^{ijk}A_i\!\cdot\!E_jA_k-\tfrac12\epsilon^{ijk}c_{jk}{}^{l}\,
+A_i\!\cdot\!A_l+2A_1\!\cdot\!(A_2\times A_3)
+\]
+and normalise it on the homogeneous family, where the flat point \(M=\mathbb 1\)
+is \(\alpha\) with \(\mathrm{CS}=1/120\). The sphaleron then has
+\(\mathrm{CS}=1/240\), half of \(\alpha\)'s, as it must. The relaxed fields give
+\[
+120\,\mathrm{CS}=-71.00040\ (540\text{ coordinates}),\qquad
+120\,\mathrm{CS}=-70.9999975\ (819\text{ coordinates}),
+\]
+and \(-71\equiv49\pmod{120}\). This is \(\beta\), with \(\mathrm{CS}=49/120\).
+The distance to it falls from \(3.3\times10^{-6}\) to \(2.1\times10^{-8}\) as the
+energy falls by a factor of \(15\). So, in the enlarged space, the soft multiplet
+is the start of a downhill road from the region of the valley into \(\beta\),
+the flat class that no homogeneous field reaches.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=0.66\linewidth]{figures/enlarged.pdf}
+ \caption{Relaxing the condensed soft multiplet with more sectors free. The
+ energy (circles) falls from \(377.6\) to \(0.0101\), and the Chern--Simons value
+ approaches \(49/120\) (squares, distance mod 1). The dotted line is the homogeneous
+ sphaleron. Computed at \(t=1\) in truncation; data in
+ \texttt{figures/enlarged.csv}, read from the receipts by
+ \texttt{make\_enlarged\_figure.py}.}
+ \label{fig:enlarged}
+\end{figure}
+
+\paragraph{Checks.}
+An independent audit tested the evaluator against facts it was not tuned to:
+\begin{itemize}
+\item At \(A=0\) the sector-\(j\) Hessian is exactly \(0\), \(j^2\) and
+  \((j+2)^2\), with multiplicities \(3(j+1)\), \(3(j-1)\) and \(3(j+3)\): the
+  coexact spectrum \((k+1)^2\) of the unit sphere.
+\item On the homogeneous family the energy is \(\tfrac32(\lambda^2-2\lambda)^2\).
+\item The variation of the Chern--Simons functional matches the curvature used
+  in the energy to \(10^{-10}\).
+\item The fields are invariant under the deck group to \(10^{-14}\).
+\end{itemize}
+It found no error in any reported value.
+
+\paragraph{What is not shown.}
+\begin{itemize}
+\item The minima and energies are those of a truncation. More sectors can only
+  lower them, and the approach to \(\beta\) is computed, not proved.
+\item We have not measured the height of the pass between \(\alpha\) and
+  \(\beta\). The first registered attempt, a climbing-image elastic band, did not
+  meet its convergence criterion, and no barrier is claimed from it. An amended
+  run is in progress.
+\item Nothing here is claimed for \(t\neq1\), and nothing is claimed about the
+  quantum spectrum. What follows for Section~\ref{sec:reversal} is only that a classical route to
+  the third flat class begins in the enlarged slow space, so a two-sector
+  picture of the low-lying states may be incomplete.
+\end{itemize}
+
+\section{What the reversal requires}\label{sec:reversal}
 In homogeneous coordinates the six frequencies at the inclusion
 and the trivial homogeneous frequencies contribute a relative
 half-sum \(\sqrt{t+8}-\sqrt t>0\) at all \(t>0\).

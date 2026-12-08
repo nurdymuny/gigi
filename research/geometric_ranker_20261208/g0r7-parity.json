@@ -1,0 +1,20 @@
+{
+ "ion_mask_pairs": 3097,
+ "ion_mask_mismatch": 0,
+ "mass_pids": 200,
+ "mass_mismatch": 0,
+ "edge_graphs": 199,
+ "edge_mismatch": 0,
+ "peak_queries": 76,
+ "peak_mismatch": 0,
+ "numba": "stand-in (uncompiled)",
+ "pass": true,
+ "inputs": {
+  "cache/bits-v1/development/groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+  "casmi/evidence/bit-holdout/reservation.csv": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "casmi/evidence/fold-holdout/cohort.csv": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9",
+  "cache/baseline/assets/casmi26-v2-pool/pool_frag_off.npy": "354015a6eab8b6762f9124384e959d606e961c35b999d1b088153d69538765e7",
+  "cache/baseline/assets/casmi26-v3-models/code/casmi/frag.py": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de",
+  "casmi/casmi/fragment_graph.py": "76cdf63f44fe357013e09a658b56a485d9f7b05c09737212c0bb2e3d2cce388b"
+ }
+}

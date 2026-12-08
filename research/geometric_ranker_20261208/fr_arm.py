@@ -70,6 +70,34 @@ def bhattacharyya(a: Mixture, b: Mixture, step_div=STEP_DIV):
     return min(1.0, max(0.0, total))
 
 
+def _lattice_density(m: Mixture, h: float):
+    """Exact values of m on the lattice points k*h inside each component's +-HALF_WIDTH*sigma window.
+    Returns (sorted unique lattice indices, density values there). No binning: each Gaussian is evaluated at
+    its true centre; outside the windows the density is below 1e-10 of its peak and is taken as 0."""
+    w = int(np.ceil(HALF_WIDTH * m.sigma / h))
+    k0 = np.rint(m.centers / h).astype(np.int64)
+    offs = np.arange(-w, w + 1, dtype=np.int64)
+    idx = (k0[:, None] + offs[None, :]).ravel()
+    x = idx * h
+    c = np.repeat(m.centers, len(offs)); wt = np.repeat(m.weights, len(offs))
+    val = wt * np.exp(-0.5 * ((x - c) / m.sigma) ** 2) / (np.sqrt(2 * np.pi) * m.sigma)
+    u, inv = np.unique(idx, return_inverse=True)
+    dens = np.zeros(len(u)); np.add.at(dens, inv, val)
+    return u, dens
+
+
+def hellinger_sq_fast(a: Mixture, b: Mixture, step_div=STEP_DIV):
+    """Vectorised H^2 = (1/2) sum_k h (sqrt p_k - sqrt q_k)^2 on the shared lattice of step sigma/step_div."""
+    if abs(a.sigma - b.sigma) > 1e-15:
+        raise ValueError("mixtures must share sigma")
+    h = a.sigma / step_div
+    ua, da = _lattice_density(a, h); ub, db = _lattice_density(b, h)
+    u = np.union1d(ua, ub)
+    pa = np.zeros(len(u)); pb = np.zeros(len(u))
+    pa[np.searchsorted(u, ua)] = da; pb[np.searchsorted(u, ub)] = db
+    return min(1.0, max(0.0, 0.5 * h * float(np.sum((np.sqrt(pa) - np.sqrt(pb)) ** 2))))
+
+
 def hellinger_sq(a: Mixture, b: Mixture, step_div=STEP_DIV):
     """H^2 = 1 - BC = (1/2) int (sqrt p - sqrt q)^2, integrated directly (no cancellation near p = q)."""
     if abs(a.sigma - b.sigma) > 1e-15:
@@ -84,7 +112,7 @@ def hellinger_sq(a: Mixture, b: Mixture, step_div=STEP_DIV):
 
 def d_fr(a: Mixture, b: Mixture, step_div=STEP_DIV):
     """2 arccos BC, evaluated stably as 4 arcsin(sqrt(H^2 / 2)), since 1 - cos(theta) = 2 sin^2(theta / 2)."""
-    return 4.0 * float(np.arcsin(np.sqrt(hellinger_sq(a, b, step_div) / 2.0)))
+    return 4.0 * float(np.arcsin(np.sqrt(hellinger_sq_fast(a, b, step_div) / 2.0)))
 
 
 @dataclass(frozen=True)
@@ -128,3 +156,46 @@ def d_beta(q: FRObject, c: FRObject, beta, step_div=STEP_DIV):
     a = d_fr(q.P, c.P, step_div)
     b = d_fr(q.D, c.D, step_div) if beta > 0 else 0.0
     return float(np.sqrt((1 - beta) * a * a + beta * b * b))
+
+
+class Lattice:
+    """A mixture's exact lattice density, computed once and reused for every comparison (step sigma/STEP_DIV)."""
+    __slots__ = ("idx", "sqrt_dens", "h")
+
+    def __init__(self, m: Mixture, step_div=STEP_DIV):
+        self.h = m.sigma / step_div
+        u, d = _lattice_density(m, self.h)
+        self.idx, self.sqrt_dens = u, np.sqrt(d)
+
+
+def hellinger_sq_lat(a: Lattice, b: Lattice):
+    """Same value as hellinger_sq_fast, from cached lattices: H^2 = 1 - h * sum sqrt(p q) on the overlap,
+    written as (1/2) h [sum p + sum q - 2 sum sqrt(pq)] with each sum over its own support."""
+    if abs(a.h - b.h) > 1e-18:
+        raise ValueError("lattices must share step")
+    common, ia, ib = np.intersect1d(a.idx, b.idx, assume_unique=True, return_indices=True)
+    cross = float(np.dot(a.sqrt_dens[ia], b.sqrt_dens[ib]))
+    sp, sq = float(np.dot(a.sqrt_dens, a.sqrt_dens)), float(np.dot(b.sqrt_dens, b.sqrt_dens))
+    return min(1.0, max(0.0, 0.5 * a.h * (sp + sq - 2.0 * cross)))
+
+
+def d_fr_lat(a: Lattice, b: Lattice):
+    return 4.0 * float(np.arcsin(np.sqrt(hellinger_sq_lat(a, b) / 2.0)))
+
+
+class CachedObject:
+    __slots__ = ("P", "D")
+
+    def __init__(self, obj: FRObject):
+        self.P, self.D = Lattice(obj.P), Lattice(obj.D)
+
+
+def d_beta_cached(q: CachedObject, c: CachedObject, beta):
+    a = d_fr_lat(q.P, c.P)
+    b = d_fr_lat(q.D, c.D) if beta > 0 else 0.0
+    return float(np.sqrt((1 - beta) * a * a + beta * b * b))
+
+
+def d_fr_pair_cached(q: CachedObject, c: CachedObject):
+    """Both factor distances, so every beta on the grid is a cheap recombination."""
+    return d_fr_lat(q.P, c.P), d_fr_lat(q.D, c.D)

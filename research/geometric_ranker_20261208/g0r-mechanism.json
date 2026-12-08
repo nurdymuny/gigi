@@ -7,7 +7,7 @@
   "pass_": true
  },
  "G0R2_stability": {
-  "max_shift_over_bound": 0.020327380984763714,
+  "max_shift_over_bound": 0.020327381182858442,
   "pass_": true
  },
  "G0R3_planted_structure": {
@@ -23,7 +23,7 @@
   "pass_": true
  },
  "G0R5_quadrature": {
-  "max_change_step8_vs16": 1.2540857241560843e-11,
+  "max_change_step8_vs16": 1.966860008195681e-08,
   "pass_": true
  },
  "G0R6_invariance": {

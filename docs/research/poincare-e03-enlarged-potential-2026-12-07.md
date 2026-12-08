@@ -7,7 +7,8 @@ Scripts and receipts are in `research/poincare-small-volume-20261206/`.
 **Status.**
 - This is the first pass, at $t=1$.
 - It covers the truncation to sectors 0 and 12.
-- The registered tree-level elimination of sectors 20 and 24 is **not yet done**.
+- The second pass (Result 3) adds sectors 20 and 24 by a **full relaxation**. That is stronger than the registered
+  tree-level elimination about the valley, which I have still not run as written.
 - Every energy below is computed, not certified.
 
 ## The evaluator
@@ -87,6 +88,57 @@ The 18-dimensional Hessian at the truncated points (`fullhess_t1.json`) showed 6
 126 coordinates. Those points were not critical in the larger space, so the relaxation above, not that index, is the
 meaningful test.
 
+## Result 3: with sectors 20 and 24 free, the minimum collapses to energy 0.156, still a strict local minimum
+
+**Setup** (`e03b_sectors.py`, `e03b_relax.py`).
+- **Coordinates.** All 2I-invariant fields of sectors 0, 12, 20 and 24, each with multiplicity one: 540 real
+  coordinates ($9+117+189+225$).
+- **Quadrature.** The Hopf product rule with $98\times98\times25=240{,}100$ points. It is exact to degree 96, which
+  covers $|F|^2$ for fields up to spin 12.
+- **Gradient.** Exact, in adjoint form.
+- **Start.** The sector-0+12 minimum of Result 2, mapped into the new basis by an orthogonal change of basis
+  computed on the old exact rule. It reproduces $E=377.6216246852524$ to the last digit.
+
+**At the start**, the gradient in sectors 0 and 12 is $1.3\times10^{-6}$, as it should be. Into sectors 20 and 24 it
+is $447$ and $118$. The sector-12 field sources both new sectors, as expected.
+
+**Relaxation** (L-BFGS-B, 119 iterations, `e03b_relax.txt`, end point `y540_end.npy`):
+
+| | start | end |
+| --- | ---: | ---: |
+| energy (builder units) | 377.62 | **0.1555613530** |
+| gradient | 447 | $5.1\times10^{-7}$ |
+| background $M$ | $3.090\times$ rotation | $3.073\times$ rotation |
+| $\|\psi_{12}\|$, $\|\psi_{20}\|$, $\|\psi_{24}\|$ | 11.45, 0, 0 | 12.60, 2.01, 0.45 |
+| sector-12 field in the soft multiplet | 98.5% | 97.9% |
+
+The energy falls by a factor of 2,400 and settles. The norms decrease with sector: 12.6, then 2.0, then 0.45.
+
+**Its full Hessian** (`e03c_fullhess.py`, `e03c_fullhess.json`; all $540$ columns by central differences of the exact
+gradient, $h=10^{-5}$, then diagonalised in full; the Lanczos route did not converge in 1.5 h and was stopped):
+- symmetrisation error $1.4\times10^{-9}$, against a largest eigenvalue of $1296$;
+- **exactly six** eigenvalues with $|\lambda|<1.2\times10^{-8}$: the same six symmetry modes as in Result 2;
+- **no negative eigenvalue**;
+- after the six, a clean gap. The lowest stiffness is $0.013843$ (three-fold), then $0.018539$ (two-fold),
+  $0.021649$, and $0.061290$ (three-fold).
+
+So within the 540-dimensional truncation the end point is again a **strict local minimum**, up to symmetry, at energy
+$0.1556$. In BVQ units that is $0.0097$, about a tenth of the sphaleron's $0.094$. It is not zero, so it is not a gauge
+copy of a flat connection.
+
+**How to read it.**
+- The sector-0+12 minimum at 377.6 was a shadow of the truncation. With the next two sectors free it falls almost to
+  the floor, as I flagged was possible.
+- What remains is small, and still a minimum. Two readings fit what I have:
+  - (a) a genuine non-flat local minimum of the full theory, at low energy;
+  - (b) the next shadow. The sector norms fall slowly (12.6, then 2.0, then 0.45), so sector 30 and beyond could
+    drain the last $0.156$.
+- I lean to (b), because the drop in each step is not yet geometric enough to call converged. The test is to add the
+  next invariant sectors and watch the energy. If it heads to zero, this was a flat connection seen through a
+  truncation, and its Chern–Simons value says which one. If it holds steady, (a) becomes a real claim.
+- **For E2.** At $V\approx0.0097$ BVQ, $V/G$ is negligible on the whole grid. In this truncation the condensate costs
+  almost nothing.
+
 ## What this does and does not show
 
 - **The soft multiplet is the right first slow direction.** The relaxed structure lives 98.5% inside it. The
@@ -106,9 +158,10 @@ meaningful test.
 
 ## Next
 
-1. **E0.3, second order.** Add sectors 20 ($m_0=1$, 189 real coordinates) and 24 ($m_0=1$, 225). The quadrature must
-   be exact to degree about 96, with about 470,000 points, so the gradient has to be chunked. Do the tree-level
-   elimination about the valley, then a full relaxation from the sector-0+12 minimum. Report whether it survives,
-   moves, or flows to zero energy.
+1. **E0.3, third order.** Done for sectors 20 and 24 (Result 3). Next, add the next 2I-invariant sector, 30, and then
+   32, from `y540_end.npy`. The quadrature must be exact to degree about 128.
+   - The question is now sharp: does the energy $0.1556$ go to zero, and if so towards which flat sector by its
+     Chern–Simons value?
+   - The registered tree-level elimination about the valley is still owed as written.
 2. **E0.4.** The slow-set rule, now informed by the 98.5% figure: the soft multiplet, plus a Born–Oppenheimer
    correction from the rest of sector 12 near large amplitude.

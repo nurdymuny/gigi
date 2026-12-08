@@ -1,0 +1,6418 @@
+{
+ "rule": "even queries from the Mac shard (their only source); odd queries from the complete Windows shard (the planned 2-way split)",
+ "windows_zip_sha256": "d72856781621b62d98a3b6f8db8325d5cd0d4dcca694764c4ed3389c827608b5",
+ "method_commit": "c46b60d9e595e59794188a5e3bf3274865e2b510",
+ "overlap_check": {
+  "queries_scored_on_both": 275,
+  "max_abs_dP_diff": 1.7763568394002505e-15,
+  "max_abs_dD_diff": 1.7763568394002505e-15,
+  "nan_pattern_mismatches": 0,
+  "info_mismatches": 0,
+  "candidate_order_changes_query_beta": 58,
+  "true_molecule_reciprocal_rank_differences": 0,
+  "true_rank_cases_checked": 1128,
+  "note": "Byte-exact equality (merge_windows_shard.py) fails on last-bit floating differences between platforms; no true-molecule rank differs, with exact ties or a 1e-12 tie tolerance."
+ },
+ "files": [
+  {
+   "file": "0000.npz",
+   "source": "mac",
+   "sha256": "3d022f0262436989fbaa5b149b04fae109a5d227fb8734900ec95245e44f136d"
+  },
+  {
+   "file": "0001.npz",
+   "source": "windows",
+   "sha256": "f5916a48bfd2d32a20ae8031d73e07374a6f5ac74d6d8afb9c8a859d34173d1f"
+  },
+  {
+   "file": "0002.npz",
+   "source": "mac",
+   "sha256": "ab66a15351a4622594e533dd4e3ce694490038b35eabab2b1eba9e6091703853"
+  },
+  {
+   "file": "0003.npz",
+   "source": "windows",
+   "sha256": "1011721cedf23fa6b4ce28c20db9f8f72bc0b0005a45299ac38a1e4631b817f2"
+  },
+  {
+   "file": "0004.npz",
+   "source": "mac",
+   "sha256": "8a1ca0019903bf28e68402e142e9d8d8f6efcc3dfb149c355ee879d597b7010e"
+  },
+  {
+   "file": "0005.npz",
+   "source": "windows",
+   "sha256": "11c6bac0d87c31e0e5b5c1d9533ae37caad578de65ef98608233adc1666e7f0e"
+  },
+  {
+   "file": "0006.npz",
+   "source": "mac",
+   "sha256": "f8f74fd20b1e136a6f00e5a225a7e6f72b5af76c38dad44a3e1d94082d2d6d53"
+  },
+  {
+   "file": "0007.npz",
+   "source": "windows",
+   "sha256": "b5e758ba5b4ca2e243c5894fc9243ab007e97a5769a9b571adcc86e090326418"
+  },
+  {
+   "file": "0008.npz",
+   "source": "mac",
+   "sha256": "b28b02765c81b29b46c238bba33bdf9fb6e186283bf0b9a5dcdc6fe6a7ee1c21"
+  },
+  {
+   "file": "0009.npz",
+   "source": "windows",
+   "sha256": "35c6c13627d6c0b68bc71cf35d98aaaf9eace4cff9530d733c355131c3db2bce"
+  },
+  {
+   "file": "0010.npz",
+   "source": "mac",
+   "sha256": "f75c889415ca9f5fe504188ea2028a99ee22017c591a85da699e3487158b0a44"
+  },
+  {
+   "file": "0011.npz",
+   "source": "windows",
+   "sha256": "330c34ea12c92b5d9dbf2c62071ff6ea74c4ba81ff86ba8f6e7b33b622a5ec51"
+  },
+  {
+   "file": "0012.npz",
+   "source": "mac",
+   "sha256": "fa51a7402a50c570fd9e52fd153a1a926d3420c4b2d5b236b1373b0d3dcc7994"
+  },
+  {
+   "file": "0013.npz",
+   "source": "windows",
+   "sha256": "032b880349c9ade330ebd6255ccc50845df6b87676fa353c0c8cc5ec980ea43f"
+  },
+  {
+   "file": "0014.npz",
+   "source": "mac",
+   "sha256": "43edbac8405189f56e1caf03f29136564d50f78e981cd25d21511834b6550d13"
+  },
+  {
+   "file": "0015.npz",
+   "source": "windows",
+   "sha256": "562618945d0859f8edd2914d71c51f05aee3251cab551d0362584e09764381e9"
+  },
+  {
+   "file": "0016.npz",
+   "source": "mac",
+   "sha256": "57a805ffffc7a9a2ae3bb1d7125f3af87c8556a22b67db9336f9a26f7ae3fd48"
+  },
+  {
+   "file": "0017.npz",
+   "source": "windows",
+   "sha256": "cbcc714c4980b111fa47b1803f03ad5d43a6de73e473e90d8c9df04c050eb212"
+  },
+  {
+   "file": "0018.npz",
+   "source": "mac",
+   "sha256": "29849985e4a9f49ede66a4cada344a26157779116163a17ccebc209301120584"
+  },
+  {
+   "file": "0019.npz",
+   "source": "windows",
+   "sha256": "81f9f47a830f82c03280baf9639fab5edf9a4aa70fb2c7826c79b445209cb149"
+  },
+  {
+   "file": "0020.npz",
+   "source": "mac",
+   "sha256": "ca6afada5fde56cb7781e70780111e6bf8e68073c8b6cd661cdd11f3dee62aea"
+  },
+  {
+   "file": "0021.npz",
+   "source": "windows",
+   "sha256": "61e479dc002c5cffeaa1f000269a33ee3c9fed193a76005fa226689d30d197c8"
+  },
+  {
+   "file": "0022.npz",
+   "source": "mac",
+   "sha256": "35d812873012adf8ab6b823ef91d35302be78183bae1339f34e50095a0c5d708"
+  },
+  {
+   "file": "0023.npz",
+   "source": "windows",
+   "sha256": "8dba0070405aaab9b1e86d4ee4292b5448024be0ec7d621c010476bac644a108"
+  },
+  {
+   "file": "0024.npz",
+   "source": "mac",
+   "sha256": "5e4386ba79eb5fa7576eb20478e4e3bb82156b99319d9c82bb931efd9e63baa6"
+  },
+  {
+   "file": "0025.npz",
+   "source": "windows",
+   "sha256": "6a6deefd71d0a3b815f078216fbb7d681f680201ad2b06cec0857f34714234c3"
+  },
+  {
+   "file": "0026.npz",
+   "source": "mac",
+   "sha256": "00395271ea36f4beb9093216939525b5a11a64aa1794288475149c287f82d8f6"
+  },
+  {
+   "file": "0027.npz",
+   "source": "windows",
+   "sha256": "012e71481f54fd1fe5b308f1715306836ee4ca1ff16ed6712e6351c47944142d"
+  },
+  {
+   "file": "0028.npz",
+   "source": "mac",
+   "sha256": "3c8a8d248e1c767ad9e215bad8ce8348a1c2f69632cc9285392805365116f4c2"
+  },
+  {
+   "file": "0029.npz",
+   "source": "windows",
+   "sha256": "f5c926db05e04dd21b21c3e39672dee5a8f6e8a2dff0ac9fc384f88791374bbe"
+  },
+  {
+   "file": "0030.npz",
+   "source": "mac",
+   "sha256": "7d984d232a021c9bb3fbfc484f30a95a2ef889366d819d798e9bc91d639f24e6"
+  },
+  {
+   "file": "0031.npz",
+   "source": "windows",
+   "sha256": "edfb890eb06df2313c0e6ce122cca793e9aac84232e1e4e45b8d895b6b05541e"
+  },
+  {
+   "file": "0032.npz",
+   "source": "mac",
+   "sha256": "5b5404a270ab3de1b6ad1840ee7121086bf9995fef078302662e32d574b1874a"
+  },
+  {
+   "file": "0033.npz",
+   "source": "windows",
+   "sha256": "9e71fdeeb02d0da35281335395da294fa6fced269faaf08455d3c0984323bcec"
+  },
+  {
+   "file": "0034.npz",
+   "source": "mac",
+   "sha256": "19be8a042a9a9a2ce817136dbe850c88e765b41d07e2d5888e4536b80319aba9"
+  },
+  {
+   "file": "0035.npz",
+   "source": "windows",
+   "sha256": "bd6a464a6e96552817acf2fb785991d63ad951a3e223c69fc47d40a2c2f098b0"
+  },
+  {
+   "file": "0036.npz",
+   "source": "mac",
+   "sha256": "703408cfb220f8cfecbe3932c1aabeaff91189efbdfe25c2bc6e0a3cae35b2d9"
+  },
+  {
+   "file": "0037.npz",
+   "source": "windows",
+   "sha256": "e17d06dfcb205cb6282fa32b3330df88236fc15f1f3529df34b26cdad158e2cb"
+  },
+  {
+   "file": "0038.npz",
+   "source": "mac",
+   "sha256": "f391e974079317049e2c59f610427eb29064d675ba079d0c241b6e6d4fd7bad7"
+  },
+  {
+   "file": "0039.npz",
+   "source": "windows",
+   "sha256": "30150c047be5fed5ae36b347c85600d6db1b2b752dcdb63e4b0150a2cb89f650"
+  },
+  {
+   "file": "0040.npz",
+   "source": "mac",
+   "sha256": "412b6d4bb557b87ba288c3474982c68b01dd01f5c1311c455013ec05993c4cd2"
+  },
+  {
+   "file": "0041.npz",
+   "source": "windows",
+   "sha256": "e74218d1d344ee578f144904a62f710cb51e62f79278664f694268113ef077f7"
+  },
+  {
+   "file": "0042.npz",
+   "source": "mac",
+   "sha256": "feb80e8f27c5df036dadb650c41455ab2af6319f7fe5c4db643fb83904932deb"
+  },
+  {
+   "file": "0043.npz",
+   "source": "windows",
+   "sha256": "149d876ce1306029c549eaa486fbabba7ac8ecdd83b465f1be85177658ea46ff"
+  },
+  {
+   "file": "0044.npz",
+   "source": "mac",
+   "sha256": "aef62ead1c9e3c0d09e480ab428fea31b41ff557d9359fe8878ac7100ea6885a"
+  },
+  {
+   "file": "0045.npz",
+   "source": "windows",
+   "sha256": "84b0eacc5dda918d280f8758e71d481d02639361b334e27d51988e024507a386"
+  },
+  {
+   "file": "0046.npz",
+   "source": "mac",
+   "sha256": "f2c3c67b70c3cc83b3619d912dfda46cedcf60c892d8ea1593f7b3808ec0838b"
+  },
+  {
+   "file": "0047.npz",
+   "source": "windows",
+   "sha256": "da6bf9fd3950257cf6e927e29cb6534407a51ce61c2accab60edcfe54582d2a1"
+  },
+  {
+   "file": "0048.npz",
+   "source": "mac",
+   "sha256": "b63fedbe7c39b38c57c4005919c152f98be59714ffc2eda966283e373a1c21e0"
+  },
+  {
+   "file": "0049.npz",
+   "source": "windows",
+   "sha256": "658e5a1977671e17c93668098e2a02717504509c4cbeaf7d3af5d64fc3b377b3"
+  },
+  {
+   "file": "0050.npz",
+   "source": "mac",
+   "sha256": "35d0e23e4acb7996f6d1f885e188f605aea7b4584a7ca18358a8ee95924bb621"
+  },
+  {
+   "file": "0051.npz",
+   "source": "windows",
+   "sha256": "e5e42cbadea3be77c2e521cc42986505f70515d15ed9e5d6de86251050efd4d4"
+  },
+  {
+   "file": "0052.npz",
+   "source": "mac",
+   "sha256": "a1f28f4f38f29486a08f682c7652fbe888bd74413b87d385c0c672d085a9448b"
+  },
+  {
+   "file": "0053.npz",
+   "source": "windows",
+   "sha256": "8c14b0bf2c273e83f354030cdae177f932e7fa899cddd6e8416c948f5a1bdd60"
+  },
+  {
+   "file": "0054.npz",
+   "source": "mac",
+   "sha256": "ccbbdf49ce94fc05fea066e01187c29e2a1fefc544207441ab1925d9baf91985"
+  },
+  {
+   "file": "0055.npz",
+   "source": "windows",
+   "sha256": "c8dfefd1bbf080c640019ba8494d82af87fe4fa33ea844a5216affe9deb41edb"
+  },
+  {
+   "file": "0056.npz",
+   "source": "mac",
+   "sha256": "4c8d7dc8d4fae4cb8ee322b1e5f4cf60dce46d4f77a023773f761862005413cf"
+  },
+  {
+   "file": "0057.npz",
+   "source": "windows",
+   "sha256": "ab851891f20cf6275d30283d8e464627b90968e066339125d726f7ea77119afe"
+  },
+  {
+   "file": "0058.npz",
+   "source": "mac",
+   "sha256": "83edfb341855aa552e4349bbb817660f9a38d493a441db0570febed3c33946ba"
+  },
+  {
+   "file": "0059.npz",
+   "source": "windows",
+   "sha256": "c4c71d33ba995502a69956498ded62a0452ae874b3db8445c66140e9a49b8a6d"
+  },
+  {
+   "file": "0060.npz",
+   "source": "mac",
+   "sha256": "854a853d854d697323dbd77477d12b1e6b4f1d86cc6e76f9a0e129aa87d6c760"
+  },
+  {
+   "file": "0061.npz",
+   "source": "windows",
+   "sha256": "d6627a137ab19063bb3063e478aaf386f332d673e56a3a468879f323126cdb7d"
+  },
+  {
+   "file": "0062.npz",
+   "source": "mac",
+   "sha256": "5b12e88bcd513a59932347f074ece23eef4104b2ab831b82c883aacb83392101"
+  },
+  {
+   "file": "0063.npz",
+   "source": "windows",
+   "sha256": "fa0e4c036938dd29be1fc8fc9284566f2de608b6df2a91ad41abec38492ff324"
+  },
+  {
+   "file": "0064.npz",
+   "source": "mac",
+   "sha256": "120cba27e8ac84197a1342286871fbf2dc328d49caf17a9d08776677c1c3997c"
+  },
+  {
+   "file": "0065.npz",
+   "source": "windows",
+   "sha256": "b41c854adf4ef4a35f9de789cdec2d99ac6ef77b3bf504fd13c56c26d4f5c208"
+  },
+  {
+   "file": "0066.npz",
+   "source": "mac",
+   "sha256": "1348d2c3caa942c2822dca83b8fcd7fa708547f4b24d0be3c38a03b4c04a4eb5"
+  },
+  {
+   "file": "0067.npz",
+   "source": "windows",
+   "sha256": "10309c4506e2f5e5c57929e19efd87d667788108885feb96d714286bbbe4da46"
+  },
+  {
+   "file": "0068.npz",
+   "source": "mac",
+   "sha256": "942ac047729643ff88cd917152cc72b0bf76dea724ef6c5ef8b7c1c6cbbd4176"
+  },
+  {
+   "file": "0069.npz",
+   "source": "windows",
+   "sha256": "8edb307cf04087d152b24a601734aaa0903b949194490c35e375839d1c78e078"
+  },
+  {
+   "file": "0070.npz",
+   "source": "mac",
+   "sha256": "f0e730fe09919adfa7a265bde1a21769df99b55a305bc57562473e45514ce3b6"
+  },
+  {
+   "file": "0071.npz",
+   "source": "windows",
+   "sha256": "f52151f2a8f751df8fea9e81e482a503e5d11354b15ab1d14630a4ba645d303b"
+  },
+  {
+   "file": "0072.npz",
+   "source": "mac",
+   "sha256": "9c25a29124901418e1c818418ae03460b7ef01663a2edbfe3902be784b8d824a"
+  },
+  {
+   "file": "0073.npz",
+   "source": "windows",
+   "sha256": "45bac834502b01017c29890584abf3e76e069f91d2bbbd2f3594fa8712558cf6"
+  },
+  {
+   "file": "0074.npz",
+   "source": "mac",
+   "sha256": "e90b0dd7ba6d4433af0f3b058990161504e060e17f32024677a9d770b0c75d96"
+  },
+  {
+   "file": "0075.npz",
+   "source": "windows",
+   "sha256": "cf8ef1face4662dca79595b8e4707e7c2268472f4ab0c952ac27bfd678034aa7"
+  },
+  {
+   "file": "0076.npz",
+   "source": "mac",
+   "sha256": "b3cf260d29152602fdca43367288dd77c56eecc8b716f4c32cfe4b25012c0e12"
+  },
+  {
+   "file": "0077.npz",
+   "source": "windows",
+   "sha256": "4033dbd31351851e16088bc0686f8ab82ba9794e24714322dbb446fa9078523c"
+  },
+  {
+   "file": "0078.npz",
+   "source": "mac",
+   "sha256": "d17336140d2aa12a412b29a8f551d0f71df741698b9a70535ce1c244c791d333"
+  },
+  {
+   "file": "0079.npz",
+   "source": "windows",
+   "sha256": "2254421dc2699c9a503b3d16cb90ebf4b2365ca7f83c0cf256a9a00c879504b1"
+  },
+  {
+   "file": "0080.npz",
+   "source": "mac",
+   "sha256": "277b576910c85110c375b548fc806cdf7f329625e2ea1de046ab151b71928969"
+  },
+  {
+   "file": "0081.npz",
+   "source": "windows",
+   "sha256": "b0e5bd6905c04ed0a72bc1f0520227993d864f6ccf54fe943c14c95ba63552fe"
+  },
+  {
+   "file": "0082.npz",
+   "source": "mac",
+   "sha256": "0d9345d521113723e2e58bc40ef7fb1b71524d1ffdebaa69ee8797b0db378ad8"
+  },
+  {
+   "file": "0083.npz",
+   "source": "windows",
+   "sha256": "47a41036f9156283b0800e4cd6fa9219ed8282dc784fdf8f8fc0d787d5b655fc"
+  },
+  {
+   "file": "0084.npz",
+   "source": "mac",
+   "sha256": "1d19fb8602b3f5d1f11e883d00a4ac76ac9c9bc29c46d563e1be8cac095aa1b4"
+  },
+  {
+   "file": "0085.npz",
+   "source": "windows",
+   "sha256": "55db39561ccbc3c3a87a7e5e3d0afded5f707b7becda638b50e17bb1434d6ecf"
+  },
+  {
+   "file": "0086.npz",
+   "source": "mac",
+   "sha256": "229e053bf66a82466fc8d26ed510b1ebcf4f81b9336fcab51f43fcc69d166e91"
+  },
+  {
+   "file": "0087.npz",
+   "source": "windows",
+   "sha256": "33442040fda5c74ce2be2f96773af3b2d565cbbfd50ee07abf77e304a79d869c"
+  },
+  {
+   "file": "0088.npz",
+   "source": "mac",
+   "sha256": "1dd027a6b4b6dbf85aa398a31cd5d157962e783272ee02cdf75eb9fdbdc43a92"
+  },
+  {
+   "file": "0089.npz",
+   "source": "windows",
+   "sha256": "e2464e82ea9eae4ae6da0de4ff1ffeb5f7d82bbd6d8cf183bf3c079655679f32"
+  },
+  {
+   "file": "0090.npz",
+   "source": "mac",
+   "sha256": "680b7814dcae2033ada113d5a181b2a56a5ea98b8444b38584992a47beec4900"
+  },
+  {
+   "file": "0091.npz",
+   "source": "windows",
+   "sha256": "7aa5a55282081889f3e6268f9b5439e7be6bae7a1a61833e321dd18b53589e99"
+  },
+  {
+   "file": "0092.npz",
+   "source": "mac",
+   "sha256": "6fbf374970948d044766dc350d46e6995458dac24da8a2b6ed4cc7ca8353c186"
+  },
+  {
+   "file": "0093.npz",
+   "source": "windows",
+   "sha256": "1510c8b8c837e97d44951b0b0e13cf8ec459806982e7495b4c733787196ce30b"
+  },
+  {
+   "file": "0094.npz",
+   "source": "mac",
+   "sha256": "de6c97c3ae4c2ec27c8150c59385d0d3f75df59442f94759b46e20d75ea71034"
+  },
+  {
+   "file": "0095.npz",
+   "source": "windows",
+   "sha256": "a06624deaeb4538b5689f937c9be327f0dbc034c37c5af552b1dedc89ec63de6"
+  },
+  {
+   "file": "0096.npz",
+   "source": "mac",
+   "sha256": "2d568e18e2419943c5fde2df496ee76f38dab9a9ae88b30046f2aad023afeff1"
+  },
+  {
+   "file": "0097.npz",
+   "source": "windows",
+   "sha256": "ff40fa749c03799252fdc30437d91c5b94df05a649ad54a34380d9a7f299760a"
+  },
+  {
+   "file": "0098.npz",
+   "source": "mac",
+   "sha256": "4e89dbf7bc32dc1669c9359da99f32e88ea4f03b322b0ab161348d20ee626bbf"
+  },
+  {
+   "file": "0099.npz",
+   "source": "windows",
+   "sha256": "d0ae164a86db1606619a5c62861f614533cd73b3303a9763b4179161ade2aeba"
+  },
+  {
+   "file": "0100.npz",
+   "source": "mac",
+   "sha256": "e301c2e007dbc1c880109c7e5c25eb18ff435724ded35fbe31a4dd6d43369e5d"
+  },
+  {
+   "file": "0101.npz",
+   "source": "windows",
+   "sha256": "000257bf35a20970dbc160a35291bbe1cbe1eaeeedd2afb74156c5ecefe90bbe"
+  },
+  {
+   "file": "0102.npz",
+   "source": "mac",
+   "sha256": "547d332b743c101afc4fa883176eacbc631cceae5533e2964d55e5793baaee52"
+  },
+  {
+   "file": "0103.npz",
+   "source": "windows",
+   "sha256": "d1aa44f690c631609d4156a5b428903586b6f961c4a8f59c680bbe0639c18449"
+  },
+  {
+   "file": "0104.npz",
+   "source": "mac",
+   "sha256": "c0d1cd2c559526870359fb44ea72b7d8851c15be6f64ef4b07aceddcca0863bb"
+  },
+  {
+   "file": "0105.npz",
+   "source": "windows",
+   "sha256": "99774894f4b452f75de1264454ea3d49377b80eb8a237de5aaa0905527087aea"
+  },
+  {
+   "file": "0106.npz",
+   "source": "mac",
+   "sha256": "8ed5b1d98b45f7dd1662aaf64f910ae52f0e2befef6961a2d4676d7ef0e08376"
+  },
+  {
+   "file": "0107.npz",
+   "source": "windows",
+   "sha256": "d53257ee2be91d149faee3f366381f7c99fde79089029bbde976c4d1bf66441d"
+  },
+  {
+   "file": "0108.npz",
+   "source": "mac",
+   "sha256": "a5947ad25e6200379f252b5698a82ad7eff5823558b009296ef4bbb5577f84c0"
+  },
+  {
+   "file": "0109.npz",
+   "source": "windows",
+   "sha256": "ffe2c135f3e386461079c6055be36aba10e6989033cd57c2f33aea4254c21899"
+  },
+  {
+   "file": "0110.npz",
+   "source": "mac",
+   "sha256": "041b9340002b17b4365b52dd62e63a6a2545ed9a2041715fde6553c2448ad84f"
+  },
+  {
+   "file": "0111.npz",
+   "source": "windows",
+   "sha256": "85fc189063b35f63f7df8a1ef9726e9f631bb26dec207d74eb5bb1e8f8d968ea"
+  },
+  {
+   "file": "0112.npz",
+   "source": "mac",
+   "sha256": "3229d59d2c24a8cb26ca3ee7e4b5b423a3216b8f47d2c5335bca9f3314d2b60a"
+  },
+  {
+   "file": "0113.npz",
+   "source": "windows",
+   "sha256": "de74b590201ff445d20182aed17d93aadc260076771465a3b0721cfeb5123eae"
+  },
+  {
+   "file": "0114.npz",
+   "source": "mac",
+   "sha256": "b389e91e2be63ec4d348de603402b127912c67ea09cb77cd471781d7bbdf9032"
+  },
+  {
+   "file": "0115.npz",
+   "source": "windows",
+   "sha256": "bcabd9a58a3349ea78f9017f232ee5cd4b89c484c977861a0fa79caf3d6d634c"
+  },
+  {
+   "file": "0116.npz",
+   "source": "mac",
+   "sha256": "78f3999161726363a60fbc97b88d8c20b6ac143327c52e77af34cdb278ee8647"
+  },
+  {
+   "file": "0117.npz",
+   "source": "windows",
+   "sha256": "1a9d8bb9486ff9fb9e1773107a4899fef77a5e46345b7c4bd449e1b2a7c9d347"
+  },
+  {
+   "file": "0118.npz",
+   "source": "mac",
+   "sha256": "69be0da6549762f398d583c0eb7a25eeec0799eeb53853a2a3d8dec82f3eec07"
+  },
+  {
+   "file": "0119.npz",
+   "source": "windows",
+   "sha256": "3751d9c33df2517b2d382d9025161ce41903e1d84b4c41e34f4997430ffe1c8b"
+  },
+  {
+   "file": "0120.npz",
+   "source": "mac",
+   "sha256": "3ceaae4b3bb1118f60c53bf4ba10ba18982dd7d4e7a0b936b975eed2469777c5"
+  },
+  {
+   "file": "0121.npz",
+   "source": "windows",
+   "sha256": "b68f0cc99c38974f54382f62af24221f3506fe9b775b3be38f252132448f641b"
+  },
+  {
+   "file": "0122.npz",
+   "source": "mac",
+   "sha256": "b7dd3a3e34380c336a6594dda527f2c5adb6a0ca5a76dd5f09ffe6395539a560"
+  },
+  {
+   "file": "0123.npz",
+   "source": "windows",
+   "sha256": "7f6fad54982babe69d5b40f0f166925d7bc4cd24db2e9576a8045a16598defd6"
+  },
+  {
+   "file": "0124.npz",
+   "source": "mac",
+   "sha256": "52f83ea7d0c25b65de4b5cb451ba6a5a3ceed2013e1475d0b9a0ee3220d60b51"
+  },
+  {
+   "file": "0125.npz",
+   "source": "windows",
+   "sha256": "af6a56d172356586acfa04affadc133e374f8b96701f730ab7056e1e0c83b40b"
+  },
+  {
+   "file": "0126.npz",
+   "source": "mac",
+   "sha256": "80529b3623ca50763639bf3a586bf56bd7bc25d799bc3b6ba36ff681510742d1"
+  },
+  {
+   "file": "0127.npz",
+   "source": "windows",
+   "sha256": "636a7f2ff2318b2fa26fcb3b84e787e4d13e8f8c0e31029dd5761b51e667ae9e"
+  },
+  {
+   "file": "0128.npz",
+   "source": "mac",
+   "sha256": "ee0c75700b837dc89acfcf7d2648c55f36e0e0ce085948000cd4a29c6ba67d20"
+  },
+  {
+   "file": "0129.npz",
+   "source": "windows",
+   "sha256": "c8d0d99fcaef54e61c05f5d93347290243b073e80250b33a47a1e618a4199b7a"
+  },
+  {
+   "file": "0130.npz",
+   "source": "mac",
+   "sha256": "1217d866ea599484a16ffc93b8af1eea4d6308986de0d36aa6f6300868e3abba"
+  },
+  {
+   "file": "0131.npz",
+   "source": "windows",
+   "sha256": "161be14d3dc8a1af0433036cb244de95d1933557c7b3fe68e56565e7ed1fd2ba"
+  },
+  {
+   "file": "0132.npz",
+   "source": "mac",
+   "sha256": "3050acd9a98eeb48aac2943922b5e09d5bddf7e612613aee9d02ed74f3e96826"
+  },
+  {
+   "file": "0133.npz",
+   "source": "windows",
+   "sha256": "5a46c6ea21dbdafc089a7c57a5010c3660701017c2630c745614f8c88a80bc3e"
+  },
+  {
+   "file": "0134.npz",
+   "source": "mac",
+   "sha256": "4ed365169fde48770351e5a96dee70969cce789d9009aaa61a08bf9841185310"
+  },
+  {
+   "file": "0135.npz",
+   "source": "windows",
+   "sha256": "4b76e4503580e86828b64e9b68bc8396a75a7b3c9cc5170ad3ae92c5bfb766d6"
+  },
+  {
+   "file": "0136.npz",
+   "source": "mac",
+   "sha256": "05bd040b9b6f32994463fe982a1a8baf3ce6c8140b4e68e4e921e542cc2c72ff"
+  },
+  {
+   "file": "0137.npz",
+   "source": "windows",
+   "sha256": "61054b3f0e50c92e02115ff2d432be1760a825331a19165340ebb53746900626"
+  },
+  {
+   "file": "0138.npz",
+   "source": "mac",
+   "sha256": "ed6ad7025cad681151b4364b5aee426211748d15197b7253a57e5783eac7fa78"
+  },
+  {
+   "file": "0139.npz",
+   "source": "windows",
+   "sha256": "a8cb1bf007b3d001a20bdb8397207f0b038aa3e0e3677f657f98b10612b681f7"
+  },
+  {
+   "file": "0140.npz",
+   "source": "mac",
+   "sha256": "53e4e71bb901ae82ebd4873a9c53d3cb626460d4cd4bc16de09522b69da775cf"
+  },
+  {
+   "file": "0141.npz",
+   "source": "windows",
+   "sha256": "000257bf35a20970dbc160a35291bbe1cbe1eaeeedd2afb74156c5ecefe90bbe"
+  },
+  {
+   "file": "0142.npz",
+   "source": "mac",
+   "sha256": "e4dda2c9401a6742e9a34048a969d7f8dfab50a0f0ab0a1be9d31afe020e9d2a"
+  },
+  {
+   "file": "0143.npz",
+   "source": "windows",
+   "sha256": "2e86febc1857bc258f5d84526b626ddd40df8ab25929a155d5030b510b4f27ba"
+  },
+  {
+   "file": "0144.npz",
+   "source": "mac",
+   "sha256": "f0ed6347163278a196ee73f07237183aeb7aa456433a0d8ea07d7ac0c24d914e"
+  },
+  {
+   "file": "0145.npz",
+   "source": "windows",
+   "sha256": "ab1b99926040be8ff39e8bb3f2a0ffe1869577a16eea7b4e0ae7d9a9a0301ddc"
+  },
+  {
+   "file": "0146.npz",
+   "source": "mac",
+   "sha256": "af3a31e65a4e62916134dad679ff05cba3ce4639be7bff4b39b5c9562b26e488"
+  },
+  {
+   "file": "0147.npz",
+   "source": "windows",
+   "sha256": "44ef0f309dd38ff35d08dd0e0039d812a085fbc5d40a864c162ecc738a7f6b16"
+  },
+  {
+   "file": "0148.npz",
+   "source": "mac",
+   "sha256": "037b156d22d3def0e68d48b4b436184d5b4571162598e292c11756b370614421"
+  },
+  {
+   "file": "0149.npz",
+   "source": "windows",
+   "sha256": "3a2ee95e23944a3a119a3b9f59a78937dea4b8d42b324e0e4d7676b660d1ad27"
+  },
+  {
+   "file": "0150.npz",
+   "source": "mac",
+   "sha256": "b3de39f78a627335ee6e980969d274e87bb60784cbad28184e3a4cf413c326d9"
+  },
+  {
+   "file": "0151.npz",
+   "source": "windows",
+   "sha256": "dbc3fefc34b134d949c0c3fcdcec65ad497eb04c937355bc00d7a2211774269b"
+  },
+  {
+   "file": "0152.npz",
+   "source": "mac",
+   "sha256": "571bce6ad4bdc5569cb6f88b5bd253cfba73d9203a083e6f75e3bf90ac7ed3ea"
+  },
+  {
+   "file": "0153.npz",
+   "source": "windows",
+   "sha256": "f38e6cdf6f8929f4ba3d5d1698788c676e234526d0d48ca18c9173862c76e8b3"
+  },
+  {
+   "file": "0154.npz",
+   "source": "mac",
+   "sha256": "beeb57c276e2c40607046b75c402a0e01dcc36e56f1c2eab790abcd465af2154"
+  },
+  {
+   "file": "0155.npz",
+   "source": "windows",
+   "sha256": "84fa6ee3e402ce9c43a6e63766aa3210b61a4add2a9f8fae00caf91141feeb18"
+  },
+  {
+   "file": "0156.npz",
+   "source": "mac",
+   "sha256": "d34391d85f0ec60bdd0447560920fbc9efd6d9d1a497edf3750c112ec2e8b093"
+  },
+  {
+   "file": "0157.npz",
+   "source": "windows",
+   "sha256": "2291639f95983c06160d71b73b712d3c919eed5bfdd09d9ca0d910d5be4a1f3c"
+  },
+  {
+   "file": "0158.npz",
+   "source": "mac",
+   "sha256": "51008874bd32f799701712aff0b6577a796e46d91835b32c00cfccbbfd22fcb7"
+  },
+  {
+   "file": "0159.npz",
+   "source": "windows",
+   "sha256": "3d8e2f8288ad7a7d9fcb7828ac9669f68114fdbe4313137d1993585d607c1fcd"
+  },
+  {
+   "file": "0160.npz",
+   "source": "mac",
+   "sha256": "163dd58597df1484b4b433c1b578f437fcf80eee321f9a0be52abf3c36a577dd"
+  },
+  {
+   "file": "0161.npz",
+   "source": "windows",
+   "sha256": "489c3a29e1055edc0230bc6fc4b11eb396c1dee28167257621fb5e861582db7c"
+  },
+  {
+   "file": "0162.npz",
+   "source": "mac",
+   "sha256": "787cb1be9cfa247bde1062b8cd72cdfe80b3e898fb74bd12b162d60c35e8eff4"
+  },
+  {
+   "file": "0163.npz",
+   "source": "windows",
+   "sha256": "42e1bdba7efa96636716ec0a3d563c13091f14a8b89b1967fd03e6d8447a9e0c"
+  },
+  {
+   "file": "0164.npz",
+   "source": "mac",
+   "sha256": "dcf95f9a909b6731fcedbe54195d963d7bf2099c1ec45da0d8bfd37348ebd0a1"
+  },
+  {
+   "file": "0165.npz",
+   "source": "windows",
+   "sha256": "84b0eacc5dda918d280f8758e71d481d02639361b334e27d51988e024507a386"
+  },
+  {
+   "file": "0166.npz",
+   "source": "mac",
+   "sha256": "e5dde72dc14beee5663c1f6f544ba26c4805b2d6f97914db66b3cfa37614a56c"
+  },
+  {
+   "file": "0167.npz",
+   "source": "windows",
+   "sha256": "c65f05c3f5822510181f8b3a399894b6cf8501a8c83046e3f71f4ded85df667f"
+  },
+  {
+   "file": "0168.npz",
+   "source": "mac",
+   "sha256": "61f9cf4940da5ba3428e9a6d5f357867bdbaaf974ffd36002d93bef4f056352d"
+  },
+  {
+   "file": "0169.npz",
+   "source": "windows",
+   "sha256": "b10026091e5b25f3e1c98369c294733283cefd0e710c2523524bff4ed193197f"
+  },
+  {
+   "file": "0170.npz",
+   "source": "mac",
+   "sha256": "3c35bbe7fddab941a157244a50e9a9297be7b3d5d391f8efa7aadf58063420d4"
+  },
+  {
+   "file": "0171.npz",
+   "source": "windows",
+   "sha256": "f52151f2a8f751df8fea9e81e482a503e5d11354b15ab1d14630a4ba645d303b"
+  },
+  {
+   "file": "0172.npz",
+   "source": "mac",
+   "sha256": "7bdc41551389673e3a5d5e0e38a07c49ccf132fa82218f29dc4bed34d59362a5"
+  },
+  {
+   "file": "0173.npz",
+   "source": "windows",
+   "sha256": "a46e4a6c3b43ca74de1483b5fb5d15e8991623b949852a3a0b5acd452ab13731"
+  },
+  {
+   "file": "0174.npz",
+   "source": "mac",
+   "sha256": "61802b521982134b8f9d89a6e96210600d2a513a245d9ddae41f6ce635bad766"
+  },
+  {
+   "file": "0175.npz",
+   "source": "windows",
+   "sha256": "8c019d90a072e05c0a340cfecd8dd7621685ae8f645d5ce9d5b2b3c25f6e5f6a"
+  },
+  {
+   "file": "0176.npz",
+   "source": "mac",
+   "sha256": "a2ca0d448bdded5ece8b36f05702b744fb67808581b842bebe506378b06e566c"
+  },
+  {
+   "file": "0177.npz",
+   "source": "windows",
+   "sha256": "f9ba41ff93a0b45155d43c23d1d08e377e6a9c41c05064aed30c48455e7535d9"
+  },
+  {
+   "file": "0178.npz",
+   "source": "mac",
+   "sha256": "39dbf6be882a49ba47056387fe4dc74592d8867bb7a1fdab7ceaf025a435b0a3"
+  },
+  {
+   "file": "0179.npz",
+   "source": "windows",
+   "sha256": "b852acd3b8164ccbbd21b73c2057b4444adce7ddfdf37a9e95505f119a2a4d15"
+  },
+  {
+   "file": "0180.npz",
+   "source": "mac",
+   "sha256": "d34391d85f0ec60bdd0447560920fbc9efd6d9d1a497edf3750c112ec2e8b093"
+  },
+  {
+   "file": "0181.npz",
+   "source": "windows",
+   "sha256": "8a35f6d79fa0cda7dea40c48701ecc3f6097ea45c2a4ecaf8b38bd1fe32ee6b4"
+  },
+  {
+   "file": "0182.npz",
+   "source": "mac",
+   "sha256": "02c86fc7795bd7e9261d673e49bf5769a2ed299d2f26dee361b8e634602a5d07"
+  },
+  {
+   "file": "0183.npz",
+   "source": "windows",
+   "sha256": "fb51f9b768706175f95431d13cd0c2a8f85f097fe59901b4ce40debf14ea3786"
+  },
+  {
+   "file": "0184.npz",
+   "source": "mac",
+   "sha256": "158b386a0ee1c8ec0b1425b50870fc799ba058742eec7920e355c0f33bb9c64c"
+  },
+  {
+   "file": "0185.npz",
+   "source": "windows",
+   "sha256": "3751d9c33df2517b2d382d9025161ce41903e1d84b4c41e34f4997430ffe1c8b"
+  },
+  {
+   "file": "0186.npz",
+   "source": "mac",
+   "sha256": "6e8fde4bc0af6ecee61ce7247155f64b329f99bb8cfd994ddf4e05ea6ee1fe1c"
+  },
+  {
+   "file": "0187.npz",
+   "source": "windows",
+   "sha256": "bedb4f012e7a326f00f9e393df38b38c53998871a1473527a3b19981a4b3c573"
+  },
+  {
+   "file": "0188.npz",
+   "source": "mac",
+   "sha256": "8f77b10e6f5d00773e20b1d1d90aa9ed578f543c8be72af0d4b00eb1c1303bed"
+  },
+  {
+   "file": "0189.npz",
+   "source": "windows",
+   "sha256": "2c6ac1cec55e51cd6458726dd3138fc94d70d222ca2d184459ee6a164642e2b1"
+  },
+  {
+   "file": "0190.npz",
+   "source": "mac",
+   "sha256": "d7733d93ccd53ada5501e74328a903dda4c6a6aab2ec8dfdace70602d393b857"
+  },
+  {
+   "file": "0191.npz",
+   "source": "windows",
+   "sha256": "1ddcc9c6237e1071d1c2528b78631c7538f2f4fdc75429253a522a98b022e41b"
+  },
+  {
+   "file": "0192.npz",
+   "source": "mac",
+   "sha256": "5279c585a1445eeb1ca04d1a45d3de042182866c160dc46546079048cb0c2666"
+  },
+  {
+   "file": "0193.npz",
+   "source": "windows",
+   "sha256": "587005ab9be4fc54ae7b29f87fac34d52d0c438bde5a1fc430b73a4e16f34c0a"
+  },
+  {
+   "file": "0194.npz",
+   "source": "mac",
+   "sha256": "58b45c368f1342effed92c162261d763d21cf6dae6b3d5fcb099e4a8a3878cd7"
+  },
+  {
+   "file": "0195.npz",
+   "source": "windows",
+   "sha256": "1051938ec9025059194c6f5cf1b5ed050e92eb8ba8cb0928fc49e1ef891e8873"
+  },
+  {
+   "file": "0196.npz",
+   "source": "mac",
+   "sha256": "0eb4c3d966b5035f2fe16acc53bf3a874415f0f90c81684d3e173070ddd7ffac"
+  },
+  {
+   "file": "0197.npz",
+   "source": "windows",
+   "sha256": "9c8c6fedae00b1276af3779a9d640f83d76a56de78e3b9e5a5b5b1fb0a021be4"
+  },
+  {
+   "file": "0198.npz",
+   "source": "mac",
+   "sha256": "9f9570e6ea45106d4122e8a390024aee6b5110e4327294ac27d27558090b231c"
+  },
+  {
+   "file": "0199.npz",
+   "source": "windows",
+   "sha256": "d4cae5d937ffc53c6479454c8dfecc19f53b54a0a95b6a98120754326feceef5"
+  },
+  {
+   "file": "0200.npz",
+   "source": "mac",
+   "sha256": "19d34d62e1d4487baeb490e78e30e981d2a3a91ffc04d844bdc2be414e9d9669"
+  },
+  {
+   "file": "0201.npz",
+   "source": "windows",
+   "sha256": "9ad2c8258ac3a44ddb1486f548047e79a477ffaae119788e16bb7e1ae1eeb3e7"
+  },
+  {
+   "file": "0202.npz",
+   "source": "mac",
+   "sha256": "286f6ba7ba678d2f34df72b24047ccaa9990be6ddf2299d493b6a02688396c68"
+  },
+  {
+   "file": "0203.npz",
+   "source": "windows",
+   "sha256": "ba9b2386114a5d027179f752900b2cacf40ee3b88abdb5883570e537f0786644"
+  },
+  {
+   "file": "0204.npz",
+   "source": "mac",
+   "sha256": "f159d331fb6d6ad54e15f7da616e83a8b367abc83e88993dd0c5069e5165ab75"
+  },
+  {
+   "file": "0205.npz",
+   "source": "windows",
+   "sha256": "bbd1e8b65899f11bffb886e5908b28aabcfbf15669792e13d5e8bc1cf761596f"
+  },
+  {
+   "file": "0206.npz",
+   "source": "mac",
+   "sha256": "2272c88ab198344801f853d93148cddffaef318b92cbff80fb6ad132c216f1f8"
+  },
+  {
+   "file": "0207.npz",
+   "source": "windows",
+   "sha256": "807d054c2c99abffc48624316de84aff618306a647e799867d0b11c367cbd813"
+  },
+  {
+   "file": "0208.npz",
+   "source": "mac",
+   "sha256": "3ab1e21797efa06333c72991a36de7d79e938923ca7fe4279183fa7f7a62a137"
+  },
+  {
+   "file": "0209.npz",
+   "source": "windows",
+   "sha256": "13901da5bd52ef1d28d454a360ef1ecd90d5d785e4c6bfa9b1063e48df2645c4"
+  },
+  {
+   "file": "0210.npz",
+   "source": "mac",
+   "sha256": "dbe990aae4e571b8039424180d71fb662b6b27464118bf2d39a630c1edc608b2"
+  },
+  {
+   "file": "0211.npz",
+   "source": "windows",
+   "sha256": "7fc5baf20c37c2bf11891377fe252b98c088932d62eaf07d0d2a582d92e3c37e"
+  },
+  {
+   "file": "0212.npz",
+   "source": "mac",
+   "sha256": "b1c7dc03f48432227711d1cfed5c710685974f8181290c545a700289afd793a6"
+  },
+  {
+   "file": "0213.npz",
+   "source": "windows",
+   "sha256": "a0907befff286da504b2314eaff9e6540b0386ef68be5c646e3cbd35e9168454"
+  },
+  {
+   "file": "0214.npz",
+   "source": "mac",
+   "sha256": "aefa035acde2213462568d62b5193eea4dfb6d984a47c187a33e5d53e0e58744"
+  },
+  {
+   "file": "0215.npz",
+   "source": "windows",
+   "sha256": "ead64e754538c0aa9cd18215a12c54e2786952223269205cd5779ea448fd11cf"
+  },
+  {
+   "file": "0216.npz",
+   "source": "mac",
+   "sha256": "4bd137d17c99f07d036692199a07c0d635a26fee3435294e5abb5923d48ac93b"
+  },
+  {
+   "file": "0217.npz",
+   "source": "windows",
+   "sha256": "a48e63f0796fb5edee27dbeb5020c35aa2d06450fed0fb6f2483c1191334d13c"
+  },
+  {
+   "file": "0218.npz",
+   "source": "mac",
+   "sha256": "b687c2140162a071d209f04b75e471da3f43a9f32615f73843c7964919bd767d"
+  },
+  {
+   "file": "0219.npz",
+   "source": "windows",
+   "sha256": "bd7f75749a2f406701083c86e0511b098519bf4c14f72eb6258fb1e4a48955ed"
+  },
+  {
+   "file": "0220.npz",
+   "source": "mac",
+   "sha256": "1ac0b67bf6031226d9c5ff192b08a525e30e1237a1075bfefbf56be8cb186523"
+  },
+  {
+   "file": "0221.npz",
+   "source": "windows",
+   "sha256": "d1967d7053464346f899e550ba9815d81cee0a727c7ca6180ddf0bd990de61c6"
+  },
+  {
+   "file": "0222.npz",
+   "source": "mac",
+   "sha256": "f26fc1e29f22018acfb48620014dc0950404413fbb8afe59b6ecbf77c86b88ca"
+  },
+  {
+   "file": "0223.npz",
+   "source": "windows",
+   "sha256": "01f0977d4960512aebe8b08be27cfdbabc49c87e3dd47c7fb5253e171735bbaf"
+  },
+  {
+   "file": "0224.npz",
+   "source": "mac",
+   "sha256": "854610d7b4cda44aad60edc18e1119418f49a9c08fdb29bb8302c2290fcff935"
+  },
+  {
+   "file": "0225.npz",
+   "source": "windows",
+   "sha256": "67bf2de0ba4e72ce2f7ff418e38f18f4a816daffeca4f0b2adbc0d81d404c12a"
+  },
+  {
+   "file": "0226.npz",
+   "source": "mac",
+   "sha256": "640bc27ac012abe11c82f5478955215ebef04a25e0daf3253a31d8e3da8903f6"
+  },
+  {
+   "file": "0227.npz",
+   "source": "windows",
+   "sha256": "8ed7b459aa8d957f9c851d91c8f16f4f28369b0898e916407a9679f556048d57"
+  },
+  {
+   "file": "0228.npz",
+   "source": "mac",
+   "sha256": "13f467119a65cf940fd2483122e929bcbdc8615d0e7f43d44503347324eeb927"
+  },
+  {
+   "file": "0229.npz",
+   "source": "windows",
+   "sha256": "17575124bc5f2bfc8949c4348966768cfd8c8b04440218ee78a6969a25b9775c"
+  },
+  {
+   "file": "0230.npz",
+   "source": "mac",
+   "sha256": "6e8889d64904e81ffc8f26412b9381d5140f13fc37d3f33da6b26b28ce896465"
+  },
+  {
+   "file": "0231.npz",
+   "source": "windows",
+   "sha256": "2fae822d4b3f2a081c0aa9121d79fd1d7275178e158256dc94d330ca26377c84"
+  },
+  {
+   "file": "0232.npz",
+   "source": "mac",
+   "sha256": "1ba980cc71039165c48a91c3bf486262f4a037fa5286c1ccc7ebf1112a8ae552"
+  },
+  {
+   "file": "0233.npz",
+   "source": "windows",
+   "sha256": "a8df83264810d46d6bded99ce126fba0a3ea1b431b177d3cc7d47101ea146767"
+  },
+  {
+   "file": "0234.npz",
+   "source": "mac",
+   "sha256": "a6397daacc277d56de31b73dfd6f30f50d77411cdf308a91301a403abbadb826"
+  },
+  {
+   "file": "0235.npz",
+   "source": "windows",
+   "sha256": "24fd082d989662e42ba406c38605946b670600610d7c9826f1f40eabd386fdae"
+  },
+  {
+   "file": "0236.npz",
+   "source": "mac",
+   "sha256": "5f2e81e996e6d6ad5f181583cd9432c08aaf9e3a8535922ab12949a1cab72582"
+  },
+  {
+   "file": "0237.npz",
+   "source": "windows",
+   "sha256": "3d8e2f8288ad7a7d9fcb7828ac9669f68114fdbe4313137d1993585d607c1fcd"
+  },
+  {
+   "file": "0238.npz",
+   "source": "mac",
+   "sha256": "65861247b022d3825ae3127d55da229a566ed04b3dab7de71526e7eefd779bae"
+  },
+  {
+   "file": "0239.npz",
+   "source": "windows",
+   "sha256": "712cf5aabf8fe1d302641e67a72764645326955cb7e0fc1fa58d57ebdaa9bba9"
+  },
+  {
+   "file": "0240.npz",
+   "source": "mac",
+   "sha256": "dcc31f3d540dd235f394fdd96683caf29d67800d1e7461dbb2bcf8e33baa8de6"
+  },
+  {
+   "file": "0241.npz",
+   "source": "windows",
+   "sha256": "93abeea346499a705deb52af37e7aa79bffb24dfb36dce1497cf373783edbdf8"
+  },
+  {
+   "file": "0242.npz",
+   "source": "mac",
+   "sha256": "9a8bc2d63a9b53fb43f0a16523e1d8bb48a520ad53a6ba1c48737730fc8e2dc9"
+  },
+  {
+   "file": "0243.npz",
+   "source": "windows",
+   "sha256": "f25efda630674ae05faff3dbf9939c672b77f85587151fea99ee36a5ca9200ca"
+  },
+  {
+   "file": "0244.npz",
+   "source": "mac",
+   "sha256": "4fa75a44138fc440c4a058214174c70e0415605ffb34b5372b358e53699cc53d"
+  },
+  {
+   "file": "0245.npz",
+   "source": "windows",
+   "sha256": "cd268d6fa1b9b5ffe68aeef14c32c579de2fab8b4f9c47b0d219a7aa7e560633"
+  },
+  {
+   "file": "0246.npz",
+   "source": "mac",
+   "sha256": "78aba2aa01a5569b42bdcceb686ce862392485dd8a76ae5f69bc0a7ff43d2494"
+  },
+  {
+   "file": "0247.npz",
+   "source": "windows",
+   "sha256": "68b6c2a86eb3b2ebfeac864b2c4c55c37ab521727f5e9c93771859442ef15389"
+  },
+  {
+   "file": "0248.npz",
+   "source": "mac",
+   "sha256": "4bd21fbcc5efe60641fed8a4970a71cd45420fc8ab00a6a9efbdbfd69c2ba039"
+  },
+  {
+   "file": "0249.npz",
+   "source": "windows",
+   "sha256": "9b1e3c1ecb0fef8d0e37438c5cc6ed3e91da0bdb8a83fb65ee4c0bcfa666718b"
+  },
+  {
+   "file": "0250.npz",
+   "source": "mac",
+   "sha256": "22b2ac27bd1c40ac5af030692a0c3596f9d886bf6a96b6f4411eda03fb7b7648"
+  },
+  {
+   "file": "0251.npz",
+   "source": "windows",
+   "sha256": "0fbaa89b61c767369f37719182402909488712168e053825d229564e8471a6b9"
+  },
+  {
+   "file": "0252.npz",
+   "source": "mac",
+   "sha256": "422250141f3df9d8066100ec88b4d11002ae4f3ada88a7741437f928c4c579ef"
+  },
+  {
+   "file": "0253.npz",
+   "source": "windows",
+   "sha256": "b70948ec73b09d44a070d62d2adfbe074e48c5f8c8a51867b316fbb5d17615cf"
+  },
+  {
+   "file": "0254.npz",
+   "source": "mac",
+   "sha256": "5b0b819b967b23c8975c7327efd28cbca3cd9bcf2c290b6c479ba943ff9d62a3"
+  },
+  {
+   "file": "0255.npz",
+   "source": "windows",
+   "sha256": "c5e589d80e24d2ff334221d593fe600481a7a8fac68fc5e09fdc9dddd3c8ab56"
+  },
+  {
+   "file": "0256.npz",
+   "source": "mac",
+   "sha256": "36f57d07715e235d4207293d8e3c8cd46fc177fb3c69aa4d923a9995a4abd9e9"
+  },
+  {
+   "file": "0257.npz",
+   "source": "windows",
+   "sha256": "2254421dc2699c9a503b3d16cb90ebf4b2365ca7f83c0cf256a9a00c879504b1"
+  },
+  {
+   "file": "0258.npz",
+   "source": "mac",
+   "sha256": "75c261f3f7e2279bdc7c622a297f71ce79d53ea343ac7cc217c77aee9767c303"
+  },
+  {
+   "file": "0259.npz",
+   "source": "windows",
+   "sha256": "d588a1eacd730cf72cc57b56f74dab4f9cc678cd834e41fb1ba08f1a448e5bc4"
+  },
+  {
+   "file": "0260.npz",
+   "source": "mac",
+   "sha256": "eb9b54d38480b17211ddd54e6ce1e71c539edc39f7322e04bb445a9451526fdc"
+  },
+  {
+   "file": "0261.npz",
+   "source": "windows",
+   "sha256": "a34d99c61031a5bf87ce7d1812e76de30c8a97823dbf82428bfa9324225272b5"
+  },
+  {
+   "file": "0262.npz",
+   "source": "mac",
+   "sha256": "01e44625968673a83d4aa51f9a4ac15bdd44a8126be6209b2e3c059f54b91ba6"
+  },
+  {
+   "file": "0263.npz",
+   "source": "windows",
+   "sha256": "e818ef091f0ce108b1e059bd32e0727473bd1e20c0c28a6d57bbaef8cd758c45"
+  },
+  {
+   "file": "0264.npz",
+   "source": "mac",
+   "sha256": "030c01f1cfe6e745125404bec51ff0b1610ef14c2030cbf2710f1aa8da18a59f"
+  },
+  {
+   "file": "0265.npz",
+   "source": "windows",
+   "sha256": "0ca53b0486ea9a1e7fb4ed7bd0bb7c2eb23a041db3c451ca89da985e2b0b2d4f"
+  },
+  {
+   "file": "0266.npz",
+   "source": "mac",
+   "sha256": "053ec77cb01ab5e05193c177bbfcb02a3c762f1255f960b59c9818b37dc10ecf"
+  },
+  {
+   "file": "0267.npz",
+   "source": "windows",
+   "sha256": "1f99bff272c6dc31483d462307f0e3649306bb6c8b19636e325a9146e2b53b0a"
+  },
+  {
+   "file": "0268.npz",
+   "source": "mac",
+   "sha256": "4132e2eac512bd67144c1124b9aa5adbe703e35f65d155759f8b8513ebe5b968"
+  },
+  {
+   "file": "0269.npz",
+   "source": "windows",
+   "sha256": "c3ff968908d507356e5fa77421bd95845fca4bd2f0947471e6c5f9675a1eb9b1"
+  },
+  {
+   "file": "0270.npz",
+   "source": "mac",
+   "sha256": "7c69badec300d63b9909ea475806ff59ab35a2f9c6e77ca3a55595504b138525"
+  },
+  {
+   "file": "0271.npz",
+   "source": "windows",
+   "sha256": "4c3bdbb0cbcad5e8c2f8065e16081b4ec07c963433900379f65258d9117b8e47"
+  },
+  {
+   "file": "0272.npz",
+   "source": "mac",
+   "sha256": "7c2670170e9819347757beeb0432f3c55d0e104aa54033976a3b11ade8dfc80c"
+  },
+  {
+   "file": "0273.npz",
+   "source": "windows",
+   "sha256": "774982ed8c72c3da7827680e286f3c92873937949ef7539e21a6a181ed25443c"
+  },
+  {
+   "file": "0274.npz",
+   "source": "mac",
+   "sha256": "5386298334bd11ec82da349a6b183c93155e78af70659ae356437a16fb4fbed5"
+  },
+  {
+   "file": "0275.npz",
+   "source": "windows",
+   "sha256": "ff7e125f64518374f88b6eadd822cb669510425c428ffa2ee83dec75e6174ae8"
+  },
+  {
+   "file": "0276.npz",
+   "source": "mac",
+   "sha256": "0235e80df133663b78ad2862bafa14f4ca1ba94f2b456cab58ab47146d46eca9"
+  },
+  {
+   "file": "0277.npz",
+   "source": "windows",
+   "sha256": "3d221be51019aad2996de5884d0797e2dcc79d0c213705d6973bfa7b00742bd9"
+  },
+  {
+   "file": "0278.npz",
+   "source": "mac",
+   "sha256": "30414ee804d473055aaca7fd14dd5383e3338af53f58fef3a234e29909273d0e"
+  },
+  {
+   "file": "0279.npz",
+   "source": "windows",
+   "sha256": "20a33e03c4ada17e18038f8b934633bcd83080f63ff5caff9a2f79e8ad60f37a"
+  },
+  {
+   "file": "0280.npz",
+   "source": "mac",
+   "sha256": "aae0ca4ae694d31df9820374cec477fd769705c4487e32f296bacc0143438cf7"
+  },
+  {
+   "file": "0281.npz",
+   "source": "windows",
+   "sha256": "838f60f3001e3b33504d4f35cd0ca2503bc12c03652c7baaee0e8ee75de81f81"
+  },
+  {
+   "file": "0282.npz",
+   "source": "mac",
+   "sha256": "c279c48c454800a4f8f7ed8d9e39a4aae8f2c0f3beefa4c660f73254f230d4af"
+  },
+  {
+   "file": "0283.npz",
+   "source": "windows",
+   "sha256": "f39a42a2ecadbcb1847c33a9958875bd31d44fad708b3e8b641dd8391aea3893"
+  },
+  {
+   "file": "0284.npz",
+   "source": "mac",
+   "sha256": "151ec126bbdb00a167c79bc28246be26c7156ebb640e3d4269e9ec9e1e3e67ec"
+  },
+  {
+   "file": "0285.npz",
+   "source": "windows",
+   "sha256": "fb3fb5eca54aa2274e634c856dfeba33aeeeff5ca56ea4078b59e429d798686d"
+  },
+  {
+   "file": "0286.npz",
+   "source": "mac",
+   "sha256": "ae1375a326681bb12d0f4c2e4fb55b81e279dbaa4dc6ac212082b819522d4171"
+  },
+  {
+   "file": "0287.npz",
+   "source": "windows",
+   "sha256": "181aea3526f93c1c03f76643868ce21bd6eecf8af89ae6980f3eff606f9f235e"
+  },
+  {
+   "file": "0288.npz",
+   "source": "mac",
+   "sha256": "78816a6007c91fa94908649ce1a3632086459e413218425b2c8849a4fd66d487"
+  },
+  {
+   "file": "0289.npz",
+   "source": "windows",
+   "sha256": "2207d8e5c689b566856dbd7bbce348f76a93299e6a921bb7cc0495b03edf426f"
+  },
+  {
+   "file": "0290.npz",
+   "source": "mac",
+   "sha256": "bb696c0c3cb6511429f26434ee098c6cec2a78662d45bdff0962ff5e6ac00de1"
+  },
+  {
+   "file": "0291.npz",
+   "source": "windows",
+   "sha256": "0c70560cc284887614c6566a10e4656e448c485420a6bec28b6bbe262a3d8476"
+  },
+  {
+   "file": "0292.npz",
+   "source": "mac",
+   "sha256": "6ac84544a03c236d90fc567b3aef12bff9844827a3f3a7c7124efa37364e2c36"
+  },
+  {
+   "file": "0293.npz",
+   "source": "windows",
+   "sha256": "592cd5a11a760a7feb8fe14259b81213eeae388148762da88c5b6c67becd0866"
+  },
+  {
+   "file": "0294.npz",
+   "source": "mac",
+   "sha256": "6563f80908f560b284b53603a88c3c4f47ef9e1444c2fecbae149a47a4f96c6d"
+  },
+  {
+   "file": "0295.npz",
+   "source": "windows",
+   "sha256": "f87ebc50db38283c0c000e4918f33f6a1295371329e0d7cd1ab7bd25d112c806"
+  },
+  {
+   "file": "0296.npz",
+   "source": "mac",
+   "sha256": "c6f21ce758b06743320c74d643aa1025ee92e7cf4934a74fe15476aa50f9996b"
+  },
+  {
+   "file": "0297.npz",
+   "source": "windows",
+   "sha256": "83d2f6fbca8a7238eafdbd3b8ca339f9c569f9e73678099337cc805e72909e79"
+  },
+  {
+   "file": "0298.npz",
+   "source": "mac",
+   "sha256": "af4b1938a3b563d14d848396db76923f5b6a36ffedb97398631ff8bbaa80ff70"
+  },
+  {
+   "file": "0299.npz",
+   "source": "windows",
+   "sha256": "fb3e42488946dde53f819a9f4b151237529c17c30877e4aad0d57577d47b8fde"
+  },
+  {
+   "file": "0300.npz",
+   "source": "mac",
+   "sha256": "21123537c7ded83eef7c1ff4d16246c34bdc5c725931a73a3fc4459f4e990bd2"
+  },
+  {
+   "file": "0301.npz",
+   "source": "windows",
+   "sha256": "d3ba850851affd1f147af1b75c93c51a2bba91722db89df7a4d043b1b2ad20bc"
+  },
+  {
+   "file": "0302.npz",
+   "source": "mac",
+   "sha256": "4b54becbcb66bbd5c7e58bb83ccacbab71f7c87b722c337e75e9d8ef6e0d6293"
+  },
+  {
+   "file": "0303.npz",
+   "source": "windows",
+   "sha256": "b38d0534119db3e770c087c1243a0e0876f63a12854746f4b7bba2a127544867"
+  },
+  {
+   "file": "0304.npz",
+   "source": "mac",
+   "sha256": "b1d4a7e27cbf207bd77aa71b35ad2f59d96d0ddd9deb1f0b9aba94186e6c7d8b"
+  },
+  {
+   "file": "0305.npz",
+   "source": "windows",
+   "sha256": "6cce11e76ea65157d0b5f702a1495394f4f5feab76d5c50b452e9f75b08cd2ac"
+  },
+  {
+   "file": "0306.npz",
+   "source": "mac",
+   "sha256": "ab9abb03abc7e294a4b32101d9a0e1601dfb7df30d54ea1c55e9447e1b2499a9"
+  },
+  {
+   "file": "0307.npz",
+   "source": "windows",
+   "sha256": "b86826a367b7474dc25925dda07620ae36f017e52d551276dd04ee356a63e0e5"
+  },
+  {
+   "file": "0308.npz",
+   "source": "mac",
+   "sha256": "33e9730fcf0256fdaa8f8c5307de0ac0a1575a4e7c904d06060500a6c72a18de"
+  },
+  {
+   "file": "0309.npz",
+   "source": "windows",
+   "sha256": "5d4321a125ceaefad3b194ad05cbfe6b3ae1737fabbb982a676c84ff607df84a"
+  },
+  {
+   "file": "0310.npz",
+   "source": "mac",
+   "sha256": "84b65a73ca920fd294d1abc26601ebf6cf651c69a9ba3ad864588e1443d7fc2d"
+  },
+  {
+   "file": "0311.npz",
+   "source": "windows",
+   "sha256": "838f60f3001e3b33504d4f35cd0ca2503bc12c03652c7baaee0e8ee75de81f81"
+  },
+  {
+   "file": "0312.npz",
+   "source": "mac",
+   "sha256": "0144b5b8d37aca9efb5f5e34c410de2beb97f68934c37afdac6367eb7b0aad3d"
+  },
+  {
+   "file": "0313.npz",
+   "source": "windows",
+   "sha256": "34f5842e3305f16a7d3b7041cdcb227ece69b7e7384585724c0ced7aaee23e83"
+  },
+  {
+   "file": "0314.npz",
+   "source": "mac",
+   "sha256": "229e053bf66a82466fc8d26ed510b1ebcf4f81b9336fcab51f43fcc69d166e91"
+  },
+  {
+   "file": "0315.npz",
+   "source": "windows",
+   "sha256": "97318dd51ac3833ec93e2a172f31a7d98fee94837f6ecaaac2996092b6e77559"
+  },
+  {
+   "file": "0316.npz",
+   "source": "mac",
+   "sha256": "a87d70c1b30d34c33b6c8e95388a3933ded39123a0804daac12ec45459c1eb03"
+  },
+  {
+   "file": "0317.npz",
+   "source": "windows",
+   "sha256": "c270f2c4c6e08873ddf1c5e6634b9d5631d9715a84fbeb6d9d593e2a5b4e46ed"
+  },
+  {
+   "file": "0318.npz",
+   "source": "mac",
+   "sha256": "728f4a943c6c168585703c1d37c5e3ebf82047fe335fc97d12a942d352193d5d"
+  },
+  {
+   "file": "0319.npz",
+   "source": "windows",
+   "sha256": "530254aac3d874f4146d11586780adc5e7381d2f3ab4091989c182f58ba8fdfb"
+  },
+  {
+   "file": "0320.npz",
+   "source": "mac",
+   "sha256": "72beed85af56957ed7b08618407893fe2878bef5d63c007d6a421eb4ae8301de"
+  },
+  {
+   "file": "0321.npz",
+   "source": "windows",
+   "sha256": "56b702e73e09d6d93be1ac7bbe581645f0ef0ca375a1daef7ce0df5f5c6f4941"
+  },
+  {
+   "file": "0322.npz",
+   "source": "mac",
+   "sha256": "b2d8c242fb9b2bc5c7b5f0d818826d7c7a76280a324b08040ecee9140398ed71"
+  },
+  {
+   "file": "0323.npz",
+   "source": "windows",
+   "sha256": "d3ba850851affd1f147af1b75c93c51a2bba91722db89df7a4d043b1b2ad20bc"
+  },
+  {
+   "file": "0324.npz",
+   "source": "mac",
+   "sha256": "5e082df1d8fe6eef6992492c7a84eb279fb1f874cefca20da23a9d71cf359a13"
+  },
+  {
+   "file": "0325.npz",
+   "source": "windows",
+   "sha256": "f03ef54bd4942efab752dbcb8874624121b99316f3fd322932b195b4eea6c7dc"
+  },
+  {
+   "file": "0326.npz",
+   "source": "mac",
+   "sha256": "ae2b11e64f22e6a9a04eb74e830377697ccf2697ab10ed296ff44ff33a0476c6"
+  },
+  {
+   "file": "0327.npz",
+   "source": "windows",
+   "sha256": "46413078839b2011bc8dee5bd144b8d179287eee833a3a8d3c5f063884fa94cd"
+  },
+  {
+   "file": "0328.npz",
+   "source": "mac",
+   "sha256": "343bec7e56367ea68740df2888590f57250d4c29dee67973eec65bb7687fa903"
+  },
+  {
+   "file": "0329.npz",
+   "source": "windows",
+   "sha256": "aac3cf25a1f785aa84c151b8399cf6ff9df24b9ede05c374df62739d8d90e003"
+  },
+  {
+   "file": "0330.npz",
+   "source": "mac",
+   "sha256": "e0cb29f56e189d7dc13b5d403dc71461e4b99f93c25a9ba5e4f749cc3a33bbf4"
+  },
+  {
+   "file": "0331.npz",
+   "source": "windows",
+   "sha256": "88eab64f4d5dce5fa305117442a57bac99e649ff02208805ce2d1831aecb966c"
+  },
+  {
+   "file": "0332.npz",
+   "source": "mac",
+   "sha256": "c33fb888571135186717c9c22221ddfab95c493b0adfe91dbaa593d85c25dd9f"
+  },
+  {
+   "file": "0333.npz",
+   "source": "windows",
+   "sha256": "8a0ddb805179dfb19291dfcc5e0c1b9386fcea54d812dd770767e89007d283ee"
+  },
+  {
+   "file": "0334.npz",
+   "source": "mac",
+   "sha256": "0f1c1964f0c95f3cc5432085dedbb3a997648deedd8e56c590b079ad7822964d"
+  },
+  {
+   "file": "0335.npz",
+   "source": "windows",
+   "sha256": "05918f810df99e021abc28ac1634e682fc371ec8850136e5870456899432fd6a"
+  },
+  {
+   "file": "0336.npz",
+   "source": "mac",
+   "sha256": "6ad3d8c015a5105ef3563d75df5432d3abcb143c2c5ea3a54e8f861ea92fcac7"
+  },
+  {
+   "file": "0337.npz",
+   "source": "windows",
+   "sha256": "2bad176055006ad1b3d928c8879e02c8bf4223b1e10a87388fca75bb0c8ee459"
+  },
+  {
+   "file": "0338.npz",
+   "source": "mac",
+   "sha256": "871c6a4c284e5b376bdb99f45bc74f3a4d44f2b8035159092a414a86159f4ae4"
+  },
+  {
+   "file": "0339.npz",
+   "source": "windows",
+   "sha256": "a773ea18b13eb7c0c9038292f7a52ca9679f9bb19b7177515ff0ac58f9c60b9a"
+  },
+  {
+   "file": "0340.npz",
+   "source": "mac",
+   "sha256": "d951238c3f7b4574301fc5812ded3916af0712c9bde905d767417b360e6583e7"
+  },
+  {
+   "file": "0341.npz",
+   "source": "windows",
+   "sha256": "06b4a7a85c3689cbae38a103e908f19c2090cb5b376eef2c6a9c9bcf1b7a4f5b"
+  },
+  {
+   "file": "0342.npz",
+   "source": "mac",
+   "sha256": "cb10838d7d611c8f3f936d3370d646a4be9e25b06aab367921af0e6c89aea0b9"
+  },
+  {
+   "file": "0343.npz",
+   "source": "windows",
+   "sha256": "34f5842e3305f16a7d3b7041cdcb227ece69b7e7384585724c0ced7aaee23e83"
+  },
+  {
+   "file": "0344.npz",
+   "source": "mac",
+   "sha256": "245da5560ff447d1b4927fa856b86cc5ebad47907a70b471a7c1bf2bbbaff9bc"
+  },
+  {
+   "file": "0345.npz",
+   "source": "windows",
+   "sha256": "66bebf6398642522311f035edc91acd593eda9c70033f712a97740c6c3de4aa0"
+  },
+  {
+   "file": "0346.npz",
+   "source": "mac",
+   "sha256": "9cc9315c65393693dea653d953c49838557cc831dc802bf40660c1efc8f3af58"
+  },
+  {
+   "file": "0347.npz",
+   "source": "windows",
+   "sha256": "6ef78af43bc8d7b5daf1ea994be9070bfc21db7dd1e60fbc015e41818eed4234"
+  },
+  {
+   "file": "0348.npz",
+   "source": "mac",
+   "sha256": "690f6d5dd6f441cd4e644d0e0511b5e9d54b21c1174fa3023c0eb066084f2eeb"
+  },
+  {
+   "file": "0349.npz",
+   "source": "windows",
+   "sha256": "b8e54bd171307bfc3c4a5a316f981f502fd281452dd6bccac76ffe5e2f3f8c3a"
+  },
+  {
+   "file": "0350.npz",
+   "source": "mac",
+   "sha256": "8100e1e27740fc72ecfe7f0d68736adee067abf97f438b30d979362570a4e009"
+  },
+  {
+   "file": "0351.npz",
+   "source": "windows",
+   "sha256": "c3593af0b5e46201a68b502728520bd45691b190f360a1138983664e64e42179"
+  },
+  {
+   "file": "0352.npz",
+   "source": "mac",
+   "sha256": "7c9dbc7f0ad5d2ee0febd9592abd43454572c96fb5841d129905085edd28c55d"
+  },
+  {
+   "file": "0353.npz",
+   "source": "windows",
+   "sha256": "f1c53a8f24f7ffe5baec75d80244186e997818825e340d57cd73d35e43906580"
+  },
+  {
+   "file": "0354.npz",
+   "source": "mac",
+   "sha256": "9b535f78baf074cabf61966fac8fa3b9f64d87c3fa8ccd8cd62e3922a1424b04"
+  },
+  {
+   "file": "0355.npz",
+   "source": "windows",
+   "sha256": "f3ab1f66172485a83c6afc495bb08eca5f82188964f12fe440336c4c01a4bf12"
+  },
+  {
+   "file": "0356.npz",
+   "source": "mac",
+   "sha256": "9bcbc63fe9f5c8587b6b3f27e11d1e7e4336b3c00afc899226ebe963fae34eff"
+  },
+  {
+   "file": "0357.npz",
+   "source": "windows",
+   "sha256": "4d85d5c00a1fa1fedfdbff9a199e358d4f19483aec856d5ee409bb98882d520d"
+  },
+  {
+   "file": "0358.npz",
+   "source": "mac",
+   "sha256": "027f16472a95741a08cf3b90ad750663594512da0ca428338268ac3f8825f045"
+  },
+  {
+   "file": "0359.npz",
+   "source": "windows",
+   "sha256": "f5c00d40e25c21336365d6b0c8973a35ee8020a2f692a96a4161baa844eb393c"
+  },
+  {
+   "file": "0360.npz",
+   "source": "mac",
+   "sha256": "e3135784cb9cbc8c451798cbba6e143b7a3255f8bde8bdb773a757332efedc76"
+  },
+  {
+   "file": "0361.npz",
+   "source": "windows",
+   "sha256": "abd65333deee7f338aaf232b57f13493188dfb9770326ab319d1718994e60ae4"
+  },
+  {
+   "file": "0362.npz",
+   "source": "mac",
+   "sha256": "b00d629a22a9c8f4d1aa3415b65945c4b199be54cb0013f52de4178645b28134"
+  },
+  {
+   "file": "0363.npz",
+   "source": "windows",
+   "sha256": "3355d2511851a126e6b8af523d9c9f9820f85e2ecb9d7987f313d66c72c21678"
+  },
+  {
+   "file": "0364.npz",
+   "source": "mac",
+   "sha256": "a4cef78012455b98e68e4c45f68d00abc8fef6617b445ae06ba854647573e093"
+  },
+  {
+   "file": "0365.npz",
+   "source": "windows",
+   "sha256": "fd0bf4a1d25f2d9493179823d9650bf486485ce82ccecc4b5954e29ef1ea199a"
+  },
+  {
+   "file": "0366.npz",
+   "source": "mac",
+   "sha256": "3a277f13f40566a1efb7c9b3d54d472138185f37dd4d0ae1a875d49adfb2c004"
+  },
+  {
+   "file": "0367.npz",
+   "source": "windows",
+   "sha256": "b7a92f52a6bd323cfba3930653b109effe38db4b1a293dcf14451b79a7bea98c"
+  },
+  {
+   "file": "0368.npz",
+   "source": "mac",
+   "sha256": "e5841db200c5a21ed09a67943c5a455d4aa1ce28f0170aee313f4bb46c485eba"
+  },
+  {
+   "file": "0369.npz",
+   "source": "windows",
+   "sha256": "5fc7d31bade45c2e4dec6e41e24b1db80551109423a0aff31ee297e550e19744"
+  },
+  {
+   "file": "0370.npz",
+   "source": "mac",
+   "sha256": "e96607a0e3db20b02636ac3cf72d00cd25b9a8aadf183d6cbf585e887698e5c0"
+  },
+  {
+   "file": "0371.npz",
+   "source": "windows",
+   "sha256": "802290f71ef30bb4df713b8a567d511a2bdc9453db854770f8b235b9ae6cf425"
+  },
+  {
+   "file": "0372.npz",
+   "source": "mac",
+   "sha256": "0a034f798be1905f115fb344456f6566750a546de07fe6a24236145054bd39bf"
+  },
+  {
+   "file": "0373.npz",
+   "source": "windows",
+   "sha256": "e306e50b7eac9c8d8475489354e19829aa11a25b5b931acc6ae875faa7bd6ddc"
+  },
+  {
+   "file": "0374.npz",
+   "source": "mac",
+   "sha256": "1745a13344d3e1cb874352249f63fb2cf7d4196a50772b4b12d08ef6230076d9"
+  },
+  {
+   "file": "0375.npz",
+   "source": "windows",
+   "sha256": "cfdb07c847f1f5eafb918e7940eb7d4f3ffc2e63809a7459da914cdde7d13ca4"
+  },
+  {
+   "file": "0376.npz",
+   "source": "mac",
+   "sha256": "9e7c634194bc28dd1772b0d54694256f4e92e8839da55adf0e7cb86b6a27d591"
+  },
+  {
+   "file": "0377.npz",
+   "source": "windows",
+   "sha256": "f3f95d53fc6363a16c27e260d01f40a6203a820c7dbb63456b89652422916df1"
+  },
+  {
+   "file": "0378.npz",
+   "source": "mac",
+   "sha256": "fefbb75becc51b38bd46d0e737fda5f52d72aed3d71aaa825e288765fda01306"
+  },
+  {
+   "file": "0379.npz",
+   "source": "windows",
+   "sha256": "fa689b42c62dffadb8adcf4faf704a25b5c70567ced1768f785ba31bf293cb3f"
+  },
+  {
+   "file": "0380.npz",
+   "source": "mac",
+   "sha256": "dddb714c2ff745b8a9eab52caf65e9121e23b0608d96172df271aca9626ad3e4"
+  },
+  {
+   "file": "0381.npz",
+   "source": "windows",
+   "sha256": "1fb7251c6ef573e9a8a0a67685e1025bfa68f05607576d8e4edb2adc7538bc64"
+  },
+  {
+   "file": "0382.npz",
+   "source": "mac",
+   "sha256": "a7ca900d0b5ead460ef758a530227f412d580bd328ea1d68f9a685e57fcf03aa"
+  },
+  {
+   "file": "0383.npz",
+   "source": "windows",
+   "sha256": "a7ad4ab4f7b5ae836ccce2582db8615622325bb7cc5f753890e9c194ebabcf9a"
+  },
+  {
+   "file": "0384.npz",
+   "source": "mac",
+   "sha256": "173e708101e5099077cd33d689e5933c2fc113185efcdb255ffe6ed0fd5f461d"
+  },
+  {
+   "file": "0385.npz",
+   "source": "windows",
+   "sha256": "8a5fe20bca5d1160e5b0e032bc75187baa75224d595f7a5aaae35ee9ea42e149"
+  },
+  {
+   "file": "0386.npz",
+   "source": "mac",
+   "sha256": "c4a675114e159f21d9664eb60648de872b722b558f3c5a2452eeef3316b0ace7"
+  },
+  {
+   "file": "0387.npz",
+   "source": "windows",
+   "sha256": "1d000681f18e432feabb2bf596b2bd9a64b8089ad7feeb9088e54f0b41ab8db6"
+  },
+  {
+   "file": "0388.npz",
+   "source": "mac",
+   "sha256": "74f8f7cf7034ff4111cfee17332a99d9424fe21baceb925f0ea49225fc0bc5dc"
+  },
+  {
+   "file": "0389.npz",
+   "source": "windows",
+   "sha256": "3488d0390bc795911831def1f5d7cf75ef70cad91acc0856c8d194c5c895664d"
+  },
+  {
+   "file": "0390.npz",
+   "source": "mac",
+   "sha256": "8eae0da2253e5b97c563705af9fbf0cc3e314de2801b3476edfb4d17223979bb"
+  },
+  {
+   "file": "0391.npz",
+   "source": "windows",
+   "sha256": "f52151f2a8f751df8fea9e81e482a503e5d11354b15ab1d14630a4ba645d303b"
+  },
+  {
+   "file": "0392.npz",
+   "source": "mac",
+   "sha256": "138923230e8d0d91375c39bab91bf8de00b8ff75743d0f8eadab930a86351802"
+  },
+  {
+   "file": "0393.npz",
+   "source": "windows",
+   "sha256": "b5c25e499fa2fb73ed65635240d0ece2a92fc07b16b1c2fffabecd8ddac184e7"
+  },
+  {
+   "file": "0394.npz",
+   "source": "mac",
+   "sha256": "c64731c9880ac41aff4c79adea26cf9340ce86917995ba209482e3feca64278f"
+  },
+  {
+   "file": "0395.npz",
+   "source": "windows",
+   "sha256": "68b6c2a86eb3b2ebfeac864b2c4c55c37ab521727f5e9c93771859442ef15389"
+  },
+  {
+   "file": "0396.npz",
+   "source": "mac",
+   "sha256": "77026135874d5065b5f9ab0ddd66569ffbf43e3f3c46d5f7395d08363f865e0b"
+  },
+  {
+   "file": "0397.npz",
+   "source": "windows",
+   "sha256": "aa4c4bc91e1903703673813a9e22e63806ad593eb825e093532c3577c04755b5"
+  },
+  {
+   "file": "0398.npz",
+   "source": "mac",
+   "sha256": "a6144507e94315bf9afb972668f31ea9e69b16782e1a859a2d1aed1969c80dfd"
+  },
+  {
+   "file": "0399.npz",
+   "source": "windows",
+   "sha256": "7f7f444a10bc13071e482b24ab599ae6bba47161beb9bf6d2749a180b7b9a7a3"
+  },
+  {
+   "file": "0400.npz",
+   "source": "mac",
+   "sha256": "393b52e38cd491dc013611aea148d9e8bbe05ed7563bf7018027e14a3ba2acc0"
+  },
+  {
+   "file": "0401.npz",
+   "source": "windows",
+   "sha256": "8352b97b91e6e5f1824ef8a6ac071895d7f97a0a2a882854adb1a083946e1ad4"
+  },
+  {
+   "file": "0402.npz",
+   "source": "mac",
+   "sha256": "2d29464253ef6a616b2ce0cfef6a3c3e2c22ae2374aee48f78c5eb1d96622fb1"
+  },
+  {
+   "file": "0403.npz",
+   "source": "windows",
+   "sha256": "bfdb14268a18341b87265d75e075478f873dae79f9c29a51edbc33c620d00d64"
+  },
+  {
+   "file": "0404.npz",
+   "source": "mac",
+   "sha256": "ab8e540d92595cd1bdab155fd2f1f1b1ddf8abd8fbf8055d4fafa316eabad505"
+  },
+  {
+   "file": "0405.npz",
+   "source": "windows",
+   "sha256": "4ed92db6a7b7a6407de570c39c8b1e9c65cd330b5dadd9824c6c94988568aaac"
+  },
+  {
+   "file": "0406.npz",
+   "source": "mac",
+   "sha256": "4ba6029671e1bf6c3fd42c872848565a1b5820c88e1950ec8694500adbd6bb4a"
+  },
+  {
+   "file": "0407.npz",
+   "source": "windows",
+   "sha256": "b6ab0af3191082d14e5e43e5c8d6e80b5ad8b3874ed79d71fc88f171d6b1f3d5"
+  },
+  {
+   "file": "0408.npz",
+   "source": "mac",
+   "sha256": "2b52655fc0a4fca32c68f356ee14810b52a77b00afac01da903ed2873cd3df1d"
+  },
+  {
+   "file": "0409.npz",
+   "source": "windows",
+   "sha256": "1f0b2fce7bc8c39f90994c6bf6b7bdd3abf103a83ecec185b1d6a29493bbe047"
+  },
+  {
+   "file": "0410.npz",
+   "source": "mac",
+   "sha256": "564dc13e0ebe8e18d2ff46f9a258a85a3bc99dfeccbddbd5f0d646d1d076f8e2"
+  },
+  {
+   "file": "0411.npz",
+   "source": "windows",
+   "sha256": "ddbeb9e1b53b161836145e091ffbdfc5e80b9bf368e93902088d558e980157a2"
+  },
+  {
+   "file": "0412.npz",
+   "source": "mac",
+   "sha256": "03f7119e1afef528926806141a15575b4fd86a1a690fe4d18fec7f8a6ec07767"
+  },
+  {
+   "file": "0413.npz",
+   "source": "windows",
+   "sha256": "fd9866d248dc3d131ea7adff03c22fe9ef403dee2ca6204fc600e7881c7b5501"
+  },
+  {
+   "file": "0414.npz",
+   "source": "mac",
+   "sha256": "e6693a7b8c968d0ba552bc1a1bf6c0f36f0b36c238f18c6d7a3770a64e753bc4"
+  },
+  {
+   "file": "0415.npz",
+   "source": "windows",
+   "sha256": "b20f3a2f4ab6ce9af0dac934d135f534d5d770782e260ddbbd4941a52289284f"
+  },
+  {
+   "file": "0416.npz",
+   "source": "mac",
+   "sha256": "f572e73a532c255d0aa7c8b8dfe235bd728b227ae16644b7bfc4d5716a2576cb"
+  },
+  {
+   "file": "0417.npz",
+   "source": "windows",
+   "sha256": "83d2f6fbca8a7238eafdbd3b8ca339f9c569f9e73678099337cc805e72909e79"
+  },
+  {
+   "file": "0418.npz",
+   "source": "mac",
+   "sha256": "e2df712d3fbcfe3f2e658352117e829cd1ece0b9cf1300127f89cc6b49bebcb0"
+  },
+  {
+   "file": "0419.npz",
+   "source": "windows",
+   "sha256": "c8c0dc1888d13a1d62ceefb8d18d7c3c8860bd33a086b737b9db3556d923a5ab"
+  },
+  {
+   "file": "0420.npz",
+   "source": "mac",
+   "sha256": "4ea3f62964908b4b7c22407b79c0524eba75a712c63ca90eff830b21862bb433"
+  },
+  {
+   "file": "0421.npz",
+   "source": "windows",
+   "sha256": "b94491018349ee16e8e983e5457998f3f521cd3ae1240a4d25f8b3b30677601a"
+  },
+  {
+   "file": "0422.npz",
+   "source": "mac",
+   "sha256": "8f2c6e5989c76107d9adbc6522198a48fd52aa0058eae39783bae1f10e907179"
+  },
+  {
+   "file": "0423.npz",
+   "source": "windows",
+   "sha256": "a14156534bebfe95ce25316f1d0caccc481906544dc092928878f2c578e94962"
+  },
+  {
+   "file": "0424.npz",
+   "source": "mac",
+   "sha256": "0d9ba89fdd877a29095c5ddff5f62d96587384e9c5b6fb15b4773cd2e215301d"
+  },
+  {
+   "file": "0425.npz",
+   "source": "windows",
+   "sha256": "061c717ed13916cf70f5ee0d347f135721562d98f8d41f8e8d17114057774528"
+  },
+  {
+   "file": "0426.npz",
+   "source": "mac",
+   "sha256": "8100e1e27740fc72ecfe7f0d68736adee067abf97f438b30d979362570a4e009"
+  },
+  {
+   "file": "0427.npz",
+   "source": "windows",
+   "sha256": "ecec851d1670d4b2b84d251993953baef7ed08a16fc1d534c09ecf4bcc8d71f6"
+  },
+  {
+   "file": "0428.npz",
+   "source": "mac",
+   "sha256": "c81619b10b50bf45706069a2e237f9df6ca2665c6c5a873cbc1054e6c89de1cf"
+  },
+  {
+   "file": "0429.npz",
+   "source": "windows",
+   "sha256": "9b403f7f10816167507ebdbf57c5a10bd676db89852386e177b64446783fb14c"
+  },
+  {
+   "file": "0430.npz",
+   "source": "mac",
+   "sha256": "6ac84544a03c236d90fc567b3aef12bff9844827a3f3a7c7124efa37364e2c36"
+  },
+  {
+   "file": "0431.npz",
+   "source": "windows",
+   "sha256": "d2c9154b3bc5b687ab90691b2d6dccc1e4dd1338fe8e7e4165f7c544c9d74383"
+  },
+  {
+   "file": "0432.npz",
+   "source": "mac",
+   "sha256": "71c9ec93887ec560986da6ca0d4ed9f6fee2488390176511e443c4b394d92098"
+  },
+  {
+   "file": "0433.npz",
+   "source": "windows",
+   "sha256": "a14156534bebfe95ce25316f1d0caccc481906544dc092928878f2c578e94962"
+  },
+  {
+   "file": "0434.npz",
+   "source": "mac",
+   "sha256": "b3d3996395ece5e4bfbba4ac17bdcd885f511b542213f7c883d6af84764a4ab4"
+  },
+  {
+   "file": "0435.npz",
+   "source": "windows",
+   "sha256": "9634fb6afc6cdc21e3ab39863f67581bde4ad7dbedba8a4510d9f7b5162460f9"
+  },
+  {
+   "file": "0436.npz",
+   "source": "mac",
+   "sha256": "34a32c011c39e8bcf544f783390ea18c108bb713209df38011b5f3ff758722d9"
+  },
+  {
+   "file": "0437.npz",
+   "source": "windows",
+   "sha256": "7bc3694aaf54d2527761bbd86e2e06ebc81fa304639f40c06722b6b8849c18d1"
+  },
+  {
+   "file": "0438.npz",
+   "source": "mac",
+   "sha256": "b9ac63178d3e91d0f8295d1b84cb6ac7c57631bd40d4bc495d8c03b1da020b6d"
+  },
+  {
+   "file": "0439.npz",
+   "source": "windows",
+   "sha256": "55c6d3ce2c23ccfde452923620f2770844405567f4e6c736d5560fc3cea575a1"
+  },
+  {
+   "file": "0440.npz",
+   "source": "mac",
+   "sha256": "d364b59073d2371c006912aeb5ee78afafaa522614949e2b5305c8f359d599a4"
+  },
+  {
+   "file": "0441.npz",
+   "source": "windows",
+   "sha256": "dd913c437f8fee1e9f2f2b40f3b33f6359dfaa0cbe88b60d4d2fe9f6d860d1d4"
+  },
+  {
+   "file": "0442.npz",
+   "source": "mac",
+   "sha256": "e3f961ea07ee88ff53f0bcb7f9209bdf439b44eef7f785dbe0115b86d774ece1"
+  },
+  {
+   "file": "0443.npz",
+   "source": "windows",
+   "sha256": "b29e9e21ecc36b33bce576a2900df3b1ee6c62b41e9ba7b28467d960be2c747c"
+  },
+  {
+   "file": "0444.npz",
+   "source": "mac",
+   "sha256": "2a7fa59897625d8ecb8c2759d6262bdc1684a1c86e824d75fdf5c43e487e264b"
+  },
+  {
+   "file": "0445.npz",
+   "source": "windows",
+   "sha256": "b09206b3a6c605c8d7aa8b11cf5aefb7af52c253cdc767753f3e22c41ffae9d6"
+  },
+  {
+   "file": "0446.npz",
+   "source": "mac",
+   "sha256": "421de781875fad534cf93979a62537dda2a1fc674c5ea0811e3b3346c2791758"
+  },
+  {
+   "file": "0447.npz",
+   "source": "windows",
+   "sha256": "44e0cc700f0699e52174d75162d5be9cd04315aa5bd21fa15f7405891e66dcb9"
+  },
+  {
+   "file": "0448.npz",
+   "source": "mac",
+   "sha256": "07bac851103bc027ac15a5232cd443a61f3a24aafb78df4822930c94564d0ee3"
+  },
+  {
+   "file": "0449.npz",
+   "source": "windows",
+   "sha256": "7d8467b2b3c32067dbd966c7d655f5cd1199f78bf92c430dde2e683cdb6c5c89"
+  },
+  {
+   "file": "0450.npz",
+   "source": "mac",
+   "sha256": "2267d2f9dead35f1190fef48ff25844f11e0178e15f0ab9c03a55710fae36920"
+  },
+  {
+   "file": "0451.npz",
+   "source": "windows",
+   "sha256": "0ab983ea64f3909b992fe9adec18dde92204029b3288932948ee117323290197"
+  },
+  {
+   "file": "0452.npz",
+   "source": "mac",
+   "sha256": "8876f89f353ddc92ea7b4c702b092e0e906098ff1fcb4c7e88c93e61abedd23a"
+  },
+  {
+   "file": "0453.npz",
+   "source": "windows",
+   "sha256": "ed77f04d431d9e35ae2b37b7653b7c5ffa1ae0f6125618260ee08c4940403dcd"
+  },
+  {
+   "file": "0454.npz",
+   "source": "mac",
+   "sha256": "1f46e1b047bc62e4f3ad5789537bd0ad4962ab5fd6e8fa7bad98b8dc3543e76d"
+  },
+  {
+   "file": "0455.npz",
+   "source": "windows",
+   "sha256": "f0da9f0949c3f536a01b665ffed7f51e224049e496a3a95b9db9887cb1889d46"
+  },
+  {
+   "file": "0456.npz",
+   "source": "mac",
+   "sha256": "948a76bb950fcd99f41e3e97beb68dc3b198c6a2695c7cc419898cf374f55481"
+  },
+  {
+   "file": "0457.npz",
+   "source": "windows",
+   "sha256": "5e01600697c606ed9d4023a49d8ea48a2309be52d715d9bb51da2cf19d1e6915"
+  },
+  {
+   "file": "0458.npz",
+   "source": "mac",
+   "sha256": "fdfdfdcc6866bb3180abcc8a7fbb326ed57100091e5538ff5e505f47a16590de"
+  },
+  {
+   "file": "0459.npz",
+   "source": "windows",
+   "sha256": "fa0a8e704b3455fb30d81a100b4200b0a0b7e93d030b0453de6de152bd5185e2"
+  },
+  {
+   "file": "0460.npz",
+   "source": "mac",
+   "sha256": "2b4059056f82b87c92d1023ecde3bb089a3f854605f4c00f4f5d4ecaf4c4f15a"
+  },
+  {
+   "file": "0461.npz",
+   "source": "windows",
+   "sha256": "26484a4454950202282f54aa98c1605967dbf68f44c5fd124c6e62bd0fed36d5"
+  },
+  {
+   "file": "0462.npz",
+   "source": "mac",
+   "sha256": "7bd1a4c2b97f9a1c73f544c7e404f8564a0529c57941b5e032c151a8524079fb"
+  },
+  {
+   "file": "0463.npz",
+   "source": "windows",
+   "sha256": "68b6c2a86eb3b2ebfeac864b2c4c55c37ab521727f5e9c93771859442ef15389"
+  },
+  {
+   "file": "0464.npz",
+   "source": "mac",
+   "sha256": "5a9bbf068523370c5f4491dfd3cbfc3ff1079fb29f9787f2e9624a721a4aac9b"
+  },
+  {
+   "file": "0465.npz",
+   "source": "windows",
+   "sha256": "9b1c0426ceb030cb56c8690c719e2b205d014eae852a70139f6611e1b753667e"
+  },
+  {
+   "file": "0466.npz",
+   "source": "mac",
+   "sha256": "afb445511ad938ef526a94d9a05b30ae03d17c5863bf0a4386f3501cdd98ba60"
+  },
+  {
+   "file": "0467.npz",
+   "source": "windows",
+   "sha256": "6cf4209504976251e584aca4063473fd499e4989fddc145e5d4471adca1438ee"
+  },
+  {
+   "file": "0468.npz",
+   "source": "mac",
+   "sha256": "4abdae807cf632e23301e50d3ec747c7b23fa41f9069c36fbadbd9ec341b54c3"
+  },
+  {
+   "file": "0469.npz",
+   "source": "windows",
+   "sha256": "ad745e004787bbc92925d17924f9e9e61e54f91b5215029b512d2efcae96a5ac"
+  },
+  {
+   "file": "0470.npz",
+   "source": "mac",
+   "sha256": "252948ecbf44f874738981ea6507ca25a5ad45601c5de5da31a3b12007cf58cd"
+  },
+  {
+   "file": "0471.npz",
+   "source": "windows",
+   "sha256": "7f12a89a81b89cbcc2095c98f9f520aff9e7b5f1debb6b701ad494d0341eb800"
+  },
+  {
+   "file": "0472.npz",
+   "source": "mac",
+   "sha256": "f4f071fafb769ef6f05c59c92d8200df90cd534b0c966347749f8ea936fd4fa5"
+  },
+  {
+   "file": "0473.npz",
+   "source": "windows",
+   "sha256": "edf1c54db1952eb31aaff0d88b07121a117955548505a497ce530636f8c386d8"
+  },
+  {
+   "file": "0474.npz",
+   "source": "mac",
+   "sha256": "5a90f395ce7624263f21157a9577c5dfba1af7df76dbdfda1d2d41a0bbadc70d"
+  },
+  {
+   "file": "0475.npz",
+   "source": "windows",
+   "sha256": "57462bdb10f886c9d816cd7aac0cd514b2f56d19636177c10c4a5bdd9041832f"
+  },
+  {
+   "file": "0476.npz",
+   "source": "mac",
+   "sha256": "422c17626b73072469beedf37471015460fef6582efd2dc203d4380023940d79"
+  },
+  {
+   "file": "0477.npz",
+   "source": "windows",
+   "sha256": "a386bb603c50390855224f8be51ae9202bcf4cbd63c3bba2c159907d7005912d"
+  },
+  {
+   "file": "0478.npz",
+   "source": "mac",
+   "sha256": "99069f5b8dfd34186f0ad724af3a8c03e5776622c9afe4502a17c72a45ffea8d"
+  },
+  {
+   "file": "0479.npz",
+   "source": "windows",
+   "sha256": "c3de11cce7125199fa0372234ebb6c8b17e727f4538f1aec593f520525f32c2d"
+  },
+  {
+   "file": "0480.npz",
+   "source": "mac",
+   "sha256": "0235e80df133663b78ad2862bafa14f4ca1ba94f2b456cab58ab47146d46eca9"
+  },
+  {
+   "file": "0481.npz",
+   "source": "windows",
+   "sha256": "3a79f3c75ed8d85a1c678d4300f710666c438ea0759e44c0595dda7f3c8c6eac"
+  },
+  {
+   "file": "0482.npz",
+   "source": "mac",
+   "sha256": "590b9c11ef70b706177513e4d90480434490f5a5cd0447d372422cf65dde9bfa"
+  },
+  {
+   "file": "0483.npz",
+   "source": "windows",
+   "sha256": "aa26d0fc9cf7e64d6d723e00d54a04f9637cf015bef59707d4205894ccbe3090"
+  },
+  {
+   "file": "0484.npz",
+   "source": "mac",
+   "sha256": "b708dd0ef473da862c2b0dda9a2cdb81c782692827ac077ad4e1a8db21b2927f"
+  },
+  {
+   "file": "0485.npz",
+   "source": "windows",
+   "sha256": "be42484434a1b0bdf7aa58be42a1224a0bc37ba6ab889f77a56c7d02468165b9"
+  },
+  {
+   "file": "0486.npz",
+   "source": "mac",
+   "sha256": "563302ad8762c82fea18ef83f6495df5ac969194967c23c6a73d488e1294d142"
+  },
+  {
+   "file": "0487.npz",
+   "source": "windows",
+   "sha256": "a4ef509270354d1e038ac53336491df6e0015925bdf6ae99fd05cfe97af67851"
+  },
+  {
+   "file": "0488.npz",
+   "source": "mac",
+   "sha256": "85238e7c8e902668b249e351aaea94dc691f9a89935deab20dc47d5aa4580992"
+  },
+  {
+   "file": "0489.npz",
+   "source": "windows",
+   "sha256": "d19411602ebab8dfece2e9aa893ed2b17ad22f5c149dfec0c8c640e6b0793165"
+  },
+  {
+   "file": "0490.npz",
+   "source": "mac",
+   "sha256": "f9dd65267df624144ede077fe2e4dbb2882e567a1fa4821bebbb01de963d5f90"
+  },
+  {
+   "file": "0491.npz",
+   "source": "windows",
+   "sha256": "33442040fda5c74ce2be2f96773af3b2d565cbbfd50ee07abf77e304a79d869c"
+  },
+  {
+   "file": "0492.npz",
+   "source": "mac",
+   "sha256": "befcddf1857c4b26f55b7f75b6d9d0516985834262a34b7e609741f290fc3f68"
+  },
+  {
+   "file": "0493.npz",
+   "source": "windows",
+   "sha256": "56dc09bf47b49ee4c5aecd1621c9aad8e46f964cea792e0c57f85f127cd1b2a9"
+  },
+  {
+   "file": "0494.npz",
+   "source": "mac",
+   "sha256": "220bc15585c5ec11e51411ddd43e9648003f897023affe8beddeb19e76038d48"
+  },
+  {
+   "file": "0495.npz",
+   "source": "windows",
+   "sha256": "f4395b02d62a0d90f6b54f9abd74525a51fd326693a4caeb25f8aca6be475e0c"
+  },
+  {
+   "file": "0496.npz",
+   "source": "mac",
+   "sha256": "78c0d3c7810bd099b9048e39876d879a064d908ffb6922409ceb09e0f2b963e9"
+  },
+  {
+   "file": "0497.npz",
+   "source": "windows",
+   "sha256": "99c47a17a570b913340ded1cb06f7528e8188033cbf218db49c204b07999ec21"
+  },
+  {
+   "file": "0498.npz",
+   "source": "mac",
+   "sha256": "f74a9fd66ef2374d7d22ffd68b3f819240f9747f116e12b7ddcd50251f7bfc1e"
+  },
+  {
+   "file": "0499.npz",
+   "source": "windows",
+   "sha256": "533b0319ce1ec13a59af284667b6c1eabb9629ded21cad4f622e6ce28df8fa24"
+  },
+  {
+   "file": "0500.npz",
+   "source": "mac",
+   "sha256": "b3d361a6a3678d750cb771276a87859599719c5239da992c74897fcf560a64ad"
+  },
+  {
+   "file": "0501.npz",
+   "source": "windows",
+   "sha256": "eb4ecf2636297b33ef5bddf7c9d261a4a121d4d720100fb68fea457c35167459"
+  },
+  {
+   "file": "0502.npz",
+   "source": "mac",
+   "sha256": "d025ff6c8e7ec69fa21790d082a3f979d296dae487debf46d7cb61a90ac480da"
+  },
+  {
+   "file": "0503.npz",
+   "source": "windows",
+   "sha256": "3f754bc429291a4f22672c769efb71cb988c368bbff1f66aa415f14ae88ea81c"
+  },
+  {
+   "file": "0504.npz",
+   "source": "mac",
+   "sha256": "bd4b22ebd8630488e186deafc2e5d5b25d352ad1fa4e90e6a556f44503a0759a"
+  },
+  {
+   "file": "0505.npz",
+   "source": "windows",
+   "sha256": "50a25c6a92f404901ec82e514ffda1c422049c43e71a69be912af5b6943aaf0c"
+  },
+  {
+   "file": "0506.npz",
+   "source": "mac",
+   "sha256": "ad5b626a9e9438964d05b0e34b09deba8bb89b73c1ef3ca207346090c327686d"
+  },
+  {
+   "file": "0507.npz",
+   "source": "windows",
+   "sha256": "5b466892183988f9b8c411b77ce6b62f0818fc920b0a60cd951ce6225d5e2d67"
+  },
+  {
+   "file": "0508.npz",
+   "source": "mac",
+   "sha256": "4e5d2552cc60b418d816f087077c072e15244710706f75936837a9f93d6603fc"
+  },
+  {
+   "file": "0509.npz",
+   "source": "windows",
+   "sha256": "0fa7263aa84847d214b73c6ff2dfaf751d9ae5041084cf13e134018626af4626"
+  },
+  {
+   "file": "0510.npz",
+   "source": "mac",
+   "sha256": "937d1e328a79594f943d6b28fb17ff7f2fbf134122e8aded5dab0d30112fea16"
+  },
+  {
+   "file": "0511.npz",
+   "source": "windows",
+   "sha256": "b3ff7c8e22f3ede806a0ad1245ffb5f2cec304b6d46c504e83ad1296d1d2aafc"
+  },
+  {
+   "file": "0512.npz",
+   "source": "mac",
+   "sha256": "7b6f41f0e9ef1718c10e08e1edb96e13e3636a0eeafcacbb991d62f9af70778a"
+  },
+  {
+   "file": "0513.npz",
+   "source": "windows",
+   "sha256": "000257bf35a20970dbc160a35291bbe1cbe1eaeeedd2afb74156c5ecefe90bbe"
+  },
+  {
+   "file": "0514.npz",
+   "source": "mac",
+   "sha256": "55bda0938d674941a1acf69c4b44e2cbfe763c92444af17ebfc17e72d9d2674f"
+  },
+  {
+   "file": "0515.npz",
+   "source": "windows",
+   "sha256": "81bfade9237d1c18fc6dcd82291697f65b9c024f20f7bea131a709a29e3b5932"
+  },
+  {
+   "file": "0516.npz",
+   "source": "mac",
+   "sha256": "dc0cc82f981d8c37b2db01dec29e85ef14f0f062a1935cc75fa7aa1b851f8306"
+  },
+  {
+   "file": "0517.npz",
+   "source": "windows",
+   "sha256": "32e78f6d6f712cce883779d339ef7f7e8554435b1a3441c34c2596cc9697a498"
+  },
+  {
+   "file": "0518.npz",
+   "source": "mac",
+   "sha256": "ee359525f8f5756dadee17c65593207f2d8b8063787a92defda56b273c9908c3"
+  },
+  {
+   "file": "0519.npz",
+   "source": "windows",
+   "sha256": "a68950ed1e661a2e0b0fe1b3e033de6feff3bc394a74824b826e6bb2853de19d"
+  },
+  {
+   "file": "0520.npz",
+   "source": "mac",
+   "sha256": "430235dd5c1373d4553e4113e718270534f0452027daa89913a3e4fd7dc9f4e9"
+  },
+  {
+   "file": "0521.npz",
+   "source": "windows",
+   "sha256": "e66a60ee51ed4ec2cc4b51832e513c71f126718c17d734b2385fb0e763367644"
+  },
+  {
+   "file": "0522.npz",
+   "source": "mac",
+   "sha256": "51dfbdd9777a2304d02a524a8bb38e2ff0f495f5f4adff7e924614f8f0b69a66"
+  },
+  {
+   "file": "0523.npz",
+   "source": "windows",
+   "sha256": "1ee84e8690e3744c4b4a9ad6ce2c3b0feedac14b93d7821ef1b280ee2119f199"
+  },
+  {
+   "file": "0524.npz",
+   "source": "mac",
+   "sha256": "28bead47eab46f70e887742bf35ca9324326e4536a417eb10166d16285afcd21"
+  },
+  {
+   "file": "0525.npz",
+   "source": "windows",
+   "sha256": "eed355a1cd05ad86b2e3dfeb0e21ab3958f4794e1c798d6859cdf098c3fd34f1"
+  },
+  {
+   "file": "0526.npz",
+   "source": "mac",
+   "sha256": "06864a021d599dd40e67dd2d1712859c83fe823596ba6ed7a6c1c32814bc8a38"
+  },
+  {
+   "file": "0527.npz",
+   "source": "windows",
+   "sha256": "a06b95b24cd402b88a0bdb17100cad28bb76eac2545bcde0c7b54c66b692b7f9"
+  },
+  {
+   "file": "0528.npz",
+   "source": "mac",
+   "sha256": "bdd0c50dc8cb99af2415679989aad0973a3eaff6a5b629e46a0eeda9dfab20f1"
+  },
+  {
+   "file": "0529.npz",
+   "source": "windows",
+   "sha256": "8ec522f5ae5c8c5ac79317ca98211e0e077cffb94aaf25f9ae0839ff2483d867"
+  },
+  {
+   "file": "0530.npz",
+   "source": "mac",
+   "sha256": "b3cf260d29152602fdca43367288dd77c56eecc8b716f4c32cfe4b25012c0e12"
+  },
+  {
+   "file": "0531.npz",
+   "source": "windows",
+   "sha256": "9c9a201ceccb548dcd56bbefb5cf9743da5ed505b293e831e5f9a25038e36996"
+  },
+  {
+   "file": "0532.npz",
+   "source": "mac",
+   "sha256": "13072c901572ba80c97d15140bf2c70887ce0a097950e9f4a78a8584ec47f9a9"
+  },
+  {
+   "file": "0533.npz",
+   "source": "windows",
+   "sha256": "8d4f96f7b8fec3ac28fe21d30e9ca442005510fecb5cd20a11e86db60008ec24"
+  },
+  {
+   "file": "0534.npz",
+   "source": "mac",
+   "sha256": "e242fd9d0178982b8f0d778180ea2fd7ee9bd72fb73806210af1258123e783b9"
+  },
+  {
+   "file": "0535.npz",
+   "source": "windows",
+   "sha256": "784cf3e7290755c4800176070d04580bfa3d615d0887499a014a3bf4e10eaafb"
+  },
+  {
+   "file": "0536.npz",
+   "source": "mac",
+   "sha256": "5a47957c4be4edafb9f2b0af3fe03a211a00f44186589071b8e2532e64da1c0c"
+  },
+  {
+   "file": "0537.npz",
+   "source": "windows",
+   "sha256": "eb750553126be7a7315be8726a17b2ff7e9daebc9c8494c984e0fcc70bd4f852"
+  },
+  {
+   "file": "0538.npz",
+   "source": "mac",
+   "sha256": "2946da900557ce8e0729fb197e36551e17eee5757db73002a8ad4043862f29b2"
+  },
+  {
+   "file": "0539.npz",
+   "source": "windows",
+   "sha256": "16665adaccfc06bd08d8d518e2f3e5c79e47908bd121a4bb169fa03d60dbe18f"
+  },
+  {
+   "file": "0540.npz",
+   "source": "mac",
+   "sha256": "773757553c7557f944a1bc1be91900408d9bc136aa560a9257e863b6c92158d0"
+  },
+  {
+   "file": "0541.npz",
+   "source": "windows",
+   "sha256": "56ce63c214d7e6da088c1924b58f70e568ddced26c8df9e8e01e8d826a58396c"
+  },
+  {
+   "file": "0542.npz",
+   "source": "mac",
+   "sha256": "657377427fe4eddc0c139c8d70ca5b3218dd3b4aa75e2747dc6039003ac9aec6"
+  },
+  {
+   "file": "0543.npz",
+   "source": "windows",
+   "sha256": "c713bb774a49f220602fffda96742de701495d9bd0b07d3e3d837396960a78bf"
+  },
+  {
+   "file": "0544.npz",
+   "source": "mac",
+   "sha256": "514b38701d1fa604b74dc46de3eb202945ee9a832a641b3fbe68637256a26ee8"
+  },
+  {
+   "file": "0545.npz",
+   "source": "windows",
+   "sha256": "3555ce37f46a48c65154592a0b5e96ddc5127a7d5a610da81add27e3370d01f9"
+  },
+  {
+   "file": "0546.npz",
+   "source": "mac",
+   "sha256": "9fdc2e4e98c847d74e8d6e40d1d77a4a9e9bab1e12d1c74322b51f8fc606c4eb"
+  },
+  {
+   "file": "0547.npz",
+   "source": "windows",
+   "sha256": "7b9038a38f2c82db7294d2f136fa554d991fc3560712aae5320f6eb4e58c82e6"
+  },
+  {
+   "file": "0548.npz",
+   "source": "mac",
+   "sha256": "6bb5acf1ac7205d1b9bc14876391b4d56b93a8c567d13cb3ceb7a203c5d170d7"
+  },
+  {
+   "file": "0549.npz",
+   "source": "windows",
+   "sha256": "4a7e809ed75ebc78228b8ddcaf350d59d3e696077a9b4e17ad0e68e276a018a3"
+  },
+  {
+   "file": "0550.npz",
+   "source": "mac",
+   "sha256": "e4bc0bb978cac4bd95b54dd8a9880d8b59469f1e56ccd71a60d990c5f380f84c"
+  },
+  {
+   "file": "0551.npz",
+   "source": "windows",
+   "sha256": "ac6424110820fb1c698154feca638b082f6b834ced99f6a9ba34a109b327a119"
+  },
+  {
+   "file": "0552.npz",
+   "source": "mac",
+   "sha256": "adbfdf0ab99a499bdbe5637f58e6dddbe610816b0d0b8ce1eab75d101b40b713"
+  },
+  {
+   "file": "0553.npz",
+   "source": "windows",
+   "sha256": "4ebddba2be9d1f510ff11b82d8dc3efa7720154c55e9ff6dd134585c2aea1da6"
+  },
+  {
+   "file": "0554.npz",
+   "source": "mac",
+   "sha256": "0017673b8e61df119ed2b90d44a18050b4b7589f83ed7cca34047f8360ee0b79"
+  },
+  {
+   "file": "0555.npz",
+   "source": "windows",
+   "sha256": "817b9650c43c0ef587cb804c29cc7a7a3857dc2cf4fba771af79260296119e1e"
+  },
+  {
+   "file": "0556.npz",
+   "source": "mac",
+   "sha256": "8b77e0b59c3bc3a35882269bbb00550124dbec48a7266941b35cb8f07157de1b"
+  },
+  {
+   "file": "0557.npz",
+   "source": "windows",
+   "sha256": "9158498aa06369d5c60c2f94dbdbb6bb70bc8962b106eb259a2352bd168144c1"
+  },
+  {
+   "file": "0558.npz",
+   "source": "mac",
+   "sha256": "84b5d82cc47c017ae85a49d08c157cbccf99f0206126b828f98cff1214f57d1a"
+  },
+  {
+   "file": "0559.npz",
+   "source": "windows",
+   "sha256": "f80ffdb8bc7e7631279e0a21c2d9324e6eea64f88d8ea798af29eb042664f5a5"
+  },
+  {
+   "file": "0560.npz",
+   "source": "mac",
+   "sha256": "6bc8a09f63b22844e1149f59e8410e09c5fa83570f8854d741ae8a322ba76dab"
+  },
+  {
+   "file": "0561.npz",
+   "source": "windows",
+   "sha256": "04d11b8204ddca487f08b4c5eabac74568b09e9a6f0c4beef9a24d593e1f7d31"
+  },
+  {
+   "file": "0562.npz",
+   "source": "mac",
+   "sha256": "878de125442d46899926b9c0b5f759fc5b32a1357272e9ff79da8d4825f0613e"
+  },
+  {
+   "file": "0563.npz",
+   "source": "windows",
+   "sha256": "01cda8e97da653b819890678791e4da4e7afdba675bb81a24e0c3f8cf0d8b009"
+  },
+  {
+   "file": "0564.npz",
+   "source": "mac",
+   "sha256": "89cf80f85e61d447289da3c93bf64fb1503781d0b44a328e2f8ae72d83f442b5"
+  },
+  {
+   "file": "0565.npz",
+   "source": "windows",
+   "sha256": "01ba69025c1bfb24280bd9a4c4946645dc305ec9f845647d2cfdaa081f0a70aa"
+  },
+  {
+   "file": "0566.npz",
+   "source": "mac",
+   "sha256": "86271d88fca1e1869ca20a679b4101bbea799575a94f7ca0e63066ecd25ae7b7"
+  },
+  {
+   "file": "0567.npz",
+   "source": "windows",
+   "sha256": "0db2d7e30b29ff8f1837d613eb774696619cf2932e236d646e986dfdc8a72da4"
+  },
+  {
+   "file": "0568.npz",
+   "source": "mac",
+   "sha256": "1e793a103ebb4e5bf4e3891cdb0202f71f934110b32feda08b6237c728f933a2"
+  },
+  {
+   "file": "0569.npz",
+   "source": "windows",
+   "sha256": "0be035509829e562ca8cd9fe644667633e66d8d209e8915ee681ef6cb414a130"
+  },
+  {
+   "file": "0570.npz",
+   "source": "mac",
+   "sha256": "b81d21f0490eed9871e8179c1b51026103cd242dc6c55c6c1e889c18e5393a2d"
+  },
+  {
+   "file": "0571.npz",
+   "source": "windows",
+   "sha256": "37384f953b9b3f90b0977729907ea148f0e8a22d14e4dccf1e5c4698d12b6533"
+  },
+  {
+   "file": "0572.npz",
+   "source": "mac",
+   "sha256": "444e712ede359fbc23957a199343a244634b7406efbb64aa2f69f05ee6ec22cc"
+  },
+  {
+   "file": "0573.npz",
+   "source": "windows",
+   "sha256": "ff3e4565f969507e90174d0619f456d9c23fd38fc7fb66ecd145a384bc478432"
+  },
+  {
+   "file": "0574.npz",
+   "source": "mac",
+   "sha256": "2bd2c82841c8971fb21da933fb099c1d2071f00985279fdb4b3571ad386bd905"
+  },
+  {
+   "file": "0575.npz",
+   "source": "windows",
+   "sha256": "bc34b62fe26072a5eb0fefb4636384dfe93a8a30c795ce36e8df3bed764f1ceb"
+  },
+  {
+   "file": "0576.npz",
+   "source": "mac",
+   "sha256": "1cc629056dc957a0a79bfc7fae472a03f154e6a61781c299e217f0c8fd42546c"
+  },
+  {
+   "file": "0577.npz",
+   "source": "windows",
+   "sha256": "2aff5482239aa37aaa168eb0bfbacb53b2a57587a7f177a9beab5283d44e0d4a"
+  },
+  {
+   "file": "0578.npz",
+   "source": "mac",
+   "sha256": "24cc48240e568c9d74a76666a8ff55866b38daaae17f1df36c5ad109d6469be5"
+  },
+  {
+   "file": "0579.npz",
+   "source": "windows",
+   "sha256": "380f550792e562df0b390f529d89fdb4f6625431923d3c0460ef4cd6292f7ab2"
+  },
+  {
+   "file": "0580.npz",
+   "source": "mac",
+   "sha256": "682a8c0108534228f94b97898b68128b33f7b88537c4fc0244b8b048d225f314"
+  },
+  {
+   "file": "0581.npz",
+   "source": "windows",
+   "sha256": "a68eb8abb37f47d755f85229378c83b194f18a308b9a4a46f63bc8d0ca72560a"
+  },
+  {
+   "file": "0582.npz",
+   "source": "mac",
+   "sha256": "b03e3fab80a9ad447a229546acc7e8be1a7ff7950b4a81ac3fb3f3b047b215fc"
+  },
+  {
+   "file": "0583.npz",
+   "source": "windows",
+   "sha256": "067d22d42a1dc4e802986e34b54ffbc309289c86699fb7a49b08852c7d8f63c0"
+  },
+  {
+   "file": "0584.npz",
+   "source": "mac",
+   "sha256": "1d8f3cf8771fcab2da4536b83d0c9f77f88f0bf2d9af03b658ed2b0dfab0c337"
+  },
+  {
+   "file": "0585.npz",
+   "source": "windows",
+   "sha256": "7d6ec20ea8cca6d6bc79c0a6b3dacaf9aa4d3799046b81296997106159858203"
+  },
+  {
+   "file": "0586.npz",
+   "source": "mac",
+   "sha256": "c3178a56f9ba2268624a795d1682809534adf70f4a4b9068c34638189a6039b3"
+  },
+  {
+   "file": "0587.npz",
+   "source": "windows",
+   "sha256": "c36e596eb32101daa2a2deb912f6135f704c85915abd96bb266c591e1adbbb37"
+  },
+  {
+   "file": "0588.npz",
+   "source": "mac",
+   "sha256": "7dc6d6616d8c29fa9bea06e4e8c4e80f259f6b2aafe2bbc61b6b9e13006b3a9c"
+  },
+  {
+   "file": "0589.npz",
+   "source": "windows",
+   "sha256": "6402a52465b2a8fb2266e52b1c4d49bf1114f0dae2f914cd1a60a83ad19541e1"
+  },
+  {
+   "file": "0590.npz",
+   "source": "mac",
+   "sha256": "609fc573cb08b6515ad04705b7bcb53ef0df11053dd9735e790b12643521b1ad"
+  },
+  {
+   "file": "0591.npz",
+   "source": "windows",
+   "sha256": "c499f5e854603ac632fbf9e29d247803d6ac7f4e7e4a45bf7fcf9966da6bd1cd"
+  },
+  {
+   "file": "0592.npz",
+   "source": "mac",
+   "sha256": "682abd757d4461ae22cb39801f40322282981506f323cb764bb8992576565572"
+  },
+  {
+   "file": "0593.npz",
+   "source": "windows",
+   "sha256": "996a79696e8a83a24e81798a91528d697d6225f8c4ed63fe6c5bf0c49718a5eb"
+  },
+  {
+   "file": "0594.npz",
+   "source": "mac",
+   "sha256": "b7bde38e6aa5276749d295fb28d239158cf64f45778f7381c89dd6d65757ba63"
+  },
+  {
+   "file": "0595.npz",
+   "source": "windows",
+   "sha256": "8605150d9a52e65e0461d006dbdd45831d65155f7197e220b41f3d538c9421d4"
+  },
+  {
+   "file": "0596.npz",
+   "source": "mac",
+   "sha256": "35f4e91822af939313dedd61be1979b6170cf24fb39c4c90bec85da7175ee055"
+  },
+  {
+   "file": "0597.npz",
+   "source": "windows",
+   "sha256": "b76162b05d659667e130c95011e447c1310a506c0f382382694e7eadcbade551"
+  },
+  {
+   "file": "0598.npz",
+   "source": "mac",
+   "sha256": "854a853d854d697323dbd77477d12b1e6b4f1d86cc6e76f9a0e129aa87d6c760"
+  },
+  {
+   "file": "0599.npz",
+   "source": "windows",
+   "sha256": "59af181ab6970decccc271c4e4fd70194b02e4e5f9c147c45060748ab464ef79"
+  },
+  {
+   "file": "0600.npz",
+   "source": "mac",
+   "sha256": "db35eded739d68352686be4178a25e2d325dd50cdc8c4f25aa8ff80e4ca4a817"
+  },
+  {
+   "file": "0601.npz",
+   "source": "windows",
+   "sha256": "958ea4de098c18df9bb88c1897fbdb530a99d84d263d094e9c8d079fa6fb8146"
+  },
+  {
+   "file": "0602.npz",
+   "source": "mac",
+   "sha256": "a4acebdd118257e8559957ec4008b382029d77fdcf127de89dd2a78e13bf16f9"
+  },
+  {
+   "file": "0603.npz",
+   "source": "windows",
+   "sha256": "29b9f519797ba47fa476a2a3abcc2731a71729902470f3be7c69d82e177780f7"
+  },
+  {
+   "file": "0604.npz",
+   "source": "mac",
+   "sha256": "12422df73f611347a9c743279ced0157a99daee9f33aa154143e7457044610e9"
+  },
+  {
+   "file": "0605.npz",
+   "source": "windows",
+   "sha256": "4037991ad1deb9cccc653e96064dfa1b554d255ef5cf9f2111d5b9fc2f1463ee"
+  },
+  {
+   "file": "0606.npz",
+   "source": "mac",
+   "sha256": "bfb5e4ae875cad88713a257bc7f00eb7c0cc7e5ec509a5cc3e83ccbbd54b316a"
+  },
+  {
+   "file": "0607.npz",
+   "source": "windows",
+   "sha256": "c350f7d2db589d8df5c709dd2fd6282187391092c4b8071a7738ca3f0297c1f0"
+  },
+  {
+   "file": "0608.npz",
+   "source": "mac",
+   "sha256": "a3534fb88be3d93252c4ce81a851da3490ed72b3445565f887f7d385917abef9"
+  },
+  {
+   "file": "0609.npz",
+   "source": "windows",
+   "sha256": "df407e6260cf260bae4a1577c6da6dc3ad3830b98127eef9650804e99593d6aa"
+  },
+  {
+   "file": "0610.npz",
+   "source": "mac",
+   "sha256": "32b5daafbd0678867d18a20b145ac0dd4200ba083b3588633fc0803d2e9a5363"
+  },
+  {
+   "file": "0611.npz",
+   "source": "windows",
+   "sha256": "9408ac85c4391ff83db4e821a1a1a7516c50628cbb718f6eb11ac59394046d32"
+  },
+  {
+   "file": "0612.npz",
+   "source": "mac",
+   "sha256": "871f2604eea63cabacafec8a9497c962f8441144409ebb8ef53377e8b0e2b416"
+  },
+  {
+   "file": "0613.npz",
+   "source": "windows",
+   "sha256": "f1bda04923d482cd6810573d00f2e74c652f135eedce02ba4dd31443c43bce36"
+  },
+  {
+   "file": "0614.npz",
+   "source": "mac",
+   "sha256": "400a86d3bb3835127da934dca4d939cea5b2e6527f1099855f03fa4aed96b4b1"
+  },
+  {
+   "file": "0615.npz",
+   "source": "windows",
+   "sha256": "953d1ebda8356b5a6b40a5c7f3e77228fd7c44b94fe70493e067b2f6a434ddbf"
+  },
+  {
+   "file": "0616.npz",
+   "source": "mac",
+   "sha256": "51ffc5e25e754c5edf0c28fb9fe2e2e38fbb060b7fad793a7bef0a50eb399ed2"
+  },
+  {
+   "file": "0617.npz",
+   "source": "windows",
+   "sha256": "73e70be95f77e15bfa39c58aab33d8e343b5e89a58af11648aa931a1815f1018"
+  },
+  {
+   "file": "0618.npz",
+   "source": "mac",
+   "sha256": "6fbff2decff77b0e15351142b7b8da8a65d53940b088425ac41ab275c55bb0c4"
+  },
+  {
+   "file": "0619.npz",
+   "source": "windows",
+   "sha256": "65a6fa3ba37ce5465e988486d6cabfe2bc75ea9170c18fa27d15a0626c4f3b87"
+  },
+  {
+   "file": "0620.npz",
+   "source": "mac",
+   "sha256": "286f6ba7ba678d2f34df72b24047ccaa9990be6ddf2299d493b6a02688396c68"
+  },
+  {
+   "file": "0621.npz",
+   "source": "windows",
+   "sha256": "51c28a8477e865ff65adae8590d536b537dc2978812fde2af60676af5da206f3"
+  },
+  {
+   "file": "0622.npz",
+   "source": "mac",
+   "sha256": "3352f178b97be8cc3b99429d154a369d4ceac99288e38c81e84f6117eae3b186"
+  },
+  {
+   "file": "0623.npz",
+   "source": "windows",
+   "sha256": "60348fb06cf244024930fbca88ec62c2409f698055fdfd6cb9f5e47d5e149978"
+  },
+  {
+   "file": "0624.npz",
+   "source": "mac",
+   "sha256": "434dbc41cb0c73c170aa4dca1423a7ce354520d8ba7476365bc98288d5e29b3e"
+  },
+  {
+   "file": "0625.npz",
+   "source": "windows",
+   "sha256": "0300c331b1bfdddd394ff6a85339460a4acc037a853abbbacab888ef35847ea3"
+  },
+  {
+   "file": "0626.npz",
+   "source": "mac",
+   "sha256": "d22ae555f9f81802a7c170117d06ff60800e35ab581824e495dfa558305ca978"
+  },
+  {
+   "file": "0627.npz",
+   "source": "windows",
+   "sha256": "86763bf796b90ea87b1e8f3487ceb3494bfc712a9eea4e4d6274af45b8123ecd"
+  },
+  {
+   "file": "0628.npz",
+   "source": "mac",
+   "sha256": "ae199e428c244c3f4ca4bf9af2d35f7d0565d5dad04263bd756594c3000e9f9a"
+  },
+  {
+   "file": "0629.npz",
+   "source": "windows",
+   "sha256": "aae10323a63cfb96915a340332807365b1dbdf739b8bf6769a2e1bbbec4ac254"
+  },
+  {
+   "file": "0630.npz",
+   "source": "mac",
+   "sha256": "0f6c8e0b389aec72e9ad4974b155ea5737ccaa1742feafc5020aafd3ac9f7cf9"
+  },
+  {
+   "file": "0631.npz",
+   "source": "windows",
+   "sha256": "e194bf9da10e15e1ed4c023b67873ca7818359e61a38a88991c313eb9adf9d0d"
+  },
+  {
+   "file": "0632.npz",
+   "source": "mac",
+   "sha256": "5780152572ed627ce9e40e2c16a9f020372fc11e41a8f3925b042786c12556fc"
+  },
+  {
+   "file": "0633.npz",
+   "source": "windows",
+   "sha256": "332f043e22919fb1c90252527b3756e271de348104c32dc7996033b10606f681"
+  },
+  {
+   "file": "0634.npz",
+   "source": "mac",
+   "sha256": "b6b563dc5cb558af629d70f5f33db48312548ed1e622c5ef6a74dfeb377c4000"
+  },
+  {
+   "file": "0635.npz",
+   "source": "windows",
+   "sha256": "336ce6f798b00831c29cd69c4cf30e141ac6e98129a8298d1ca43bc39c3bbb6c"
+  },
+  {
+   "file": "0636.npz",
+   "source": "mac",
+   "sha256": "38577f16e0e462466f4f3a7f1fe12692cfa9b603b364aa408b2b17893b954d99"
+  },
+  {
+   "file": "0637.npz",
+   "source": "windows",
+   "sha256": "99c47a17a570b913340ded1cb06f7528e8188033cbf218db49c204b07999ec21"
+  },
+  {
+   "file": "0638.npz",
+   "source": "mac",
+   "sha256": "d0316a828fed8b1f3c324aa2ffbd4c1159de523f0707716178165f85d9e5b291"
+  },
+  {
+   "file": "0639.npz",
+   "source": "windows",
+   "sha256": "f3b68636fcb5fc0b4613e1e6acc72acb493650602e6e679425d98b4d68eb9bf1"
+  },
+  {
+   "file": "0640.npz",
+   "source": "mac",
+   "sha256": "853aec74cbbd3721f71b23f36b930275da39e7c4fd27f0ac6c3f53f8237eb2ad"
+  },
+  {
+   "file": "0641.npz",
+   "source": "windows",
+   "sha256": "ef245b71095631945850bd77e870de90a743fffd9b3b8f784d55bdfed575a862"
+  },
+  {
+   "file": "0642.npz",
+   "source": "mac",
+   "sha256": "109700f7b135db50069d247e3c127e973813ef532a652a635ab79b7242ce80fa"
+  },
+  {
+   "file": "0643.npz",
+   "source": "windows",
+   "sha256": "39c533b1b76ce198c8f0c4da8df372be181faa235c2ba5930db5e9db72036a5b"
+  },
+  {
+   "file": "0644.npz",
+   "source": "mac",
+   "sha256": "bd75843b79cfce1d6feea0d36b797ad2c100f308ac4fa08a36d07dab6e7218cc"
+  },
+  {
+   "file": "0645.npz",
+   "source": "windows",
+   "sha256": "6036fc71eae439dc3f269ec6e00d9fbf62a631fb2119f2ed201584b809fe1210"
+  },
+  {
+   "file": "0646.npz",
+   "source": "mac",
+   "sha256": "178cef3be00ff593647379f0df948437fb266da06f3bd2164c4e612da14fd340"
+  },
+  {
+   "file": "0647.npz",
+   "source": "windows",
+   "sha256": "bbd04608a286543b27e5c0697d5d036465062ca21850f9cf731db32b7967b83d"
+  },
+  {
+   "file": "0648.npz",
+   "source": "mac",
+   "sha256": "8c162646ab17013d0189aafee430701177120de430832d774c9497342db58e07"
+  },
+  {
+   "file": "0649.npz",
+   "source": "windows",
+   "sha256": "3e6a94eb009cacfc4339eb483e7b599437cc0a7399f8fd0daabacbd609a62528"
+  },
+  {
+   "file": "0650.npz",
+   "source": "mac",
+   "sha256": "b079d7467cff505f84a8b744dee30c090a5867046b09337e93a8a510158ccffb"
+  },
+  {
+   "file": "0651.npz",
+   "source": "windows",
+   "sha256": "54cbd060d35bde08a5e6c0b3fd8c64bccaef12c1648b3185cc9cc3e005c4fea1"
+  },
+  {
+   "file": "0652.npz",
+   "source": "mac",
+   "sha256": "5b731d975e3bf2ba8ee47a34008d58058f36062b30e2d67c4e245fb44dcccca0"
+  },
+  {
+   "file": "0653.npz",
+   "source": "windows",
+   "sha256": "bbc8e559f53e42a770dbb75d3784d54ba2f0e1eb0f8c44781853523c50252f6a"
+  },
+  {
+   "file": "0654.npz",
+   "source": "mac",
+   "sha256": "f572e73a532c255d0aa7c8b8dfe235bd728b227ae16644b7bfc4d5716a2576cb"
+  },
+  {
+   "file": "0655.npz",
+   "source": "windows",
+   "sha256": "fb566cd5d37879f49434a767de5633eac4cc9a278b00e6cf5a0f1006db3bf0e4"
+  },
+  {
+   "file": "0656.npz",
+   "source": "mac",
+   "sha256": "1d8a90f18c827b0e696a06927362f30b179347b4e7fc2eb3017a3fece648c35e"
+  },
+  {
+   "file": "0657.npz",
+   "source": "windows",
+   "sha256": "04b2b9c5066966f3dc0c4293a7cde38a27c742d9bf83bdc725562adeb20fade4"
+  },
+  {
+   "file": "0658.npz",
+   "source": "mac",
+   "sha256": "555935b080b1f7892b8b5460bb405f53b54220bc8774773d2c73182b9d8d6a2a"
+  },
+  {
+   "file": "0659.npz",
+   "source": "windows",
+   "sha256": "95abd1dd56404518c1ea7bc56d8035179a2fc771921b93fb6c86b7089199dc7d"
+  },
+  {
+   "file": "0660.npz",
+   "source": "mac",
+   "sha256": "9e83ba34b49a8b64f98f7d9bee65d5b75750f806c74999c5c7c6432a311d1955"
+  },
+  {
+   "file": "0661.npz",
+   "source": "windows",
+   "sha256": "60483df572845f277e389b97b3d1b0b693c234602b7e88b6f705e5031146c6da"
+  },
+  {
+   "file": "0662.npz",
+   "source": "mac",
+   "sha256": "21a7605b92f0380aee2f1f72cbd880982de2bf32b9756624b608d82c1ada2a2a"
+  },
+  {
+   "file": "0663.npz",
+   "source": "windows",
+   "sha256": "c3235a62269978de0ca0b8b058ec004ac15cbd5ffd809f530c3f9d3bf5a06c20"
+  },
+  {
+   "file": "0664.npz",
+   "source": "mac",
+   "sha256": "4b89789a89da40050b3189e644e7ef35df0a216c3906ad55ae2e554452f91336"
+  },
+  {
+   "file": "0665.npz",
+   "source": "windows",
+   "sha256": "32942437df25ffeb531ec86bc87fa394b35bf80ce218e0d7a8e3ec4f2ceb28ff"
+  },
+  {
+   "file": "0666.npz",
+   "source": "mac",
+   "sha256": "735317accc2139ac1fbbecd89cab995c83165dea05ac7399913d74f1c8bde956"
+  },
+  {
+   "file": "0667.npz",
+   "source": "windows",
+   "sha256": "ef69f85bb5900d0db8e547983c79f64ea8358058b9c45fc597ed3ec1844803ae"
+  },
+  {
+   "file": "0668.npz",
+   "source": "mac",
+   "sha256": "50e3cdfbf984baed27788236918181af1875ab71b964b8e5206ed4c94ebf03ba"
+  },
+  {
+   "file": "0669.npz",
+   "source": "windows",
+   "sha256": "cf2cfd9a0da232afab83c323ce7b70aa075953f6c068a62870d17646d0a61f5f"
+  },
+  {
+   "file": "0670.npz",
+   "source": "mac",
+   "sha256": "eac5334a77360ee4bd3bfe0a6d029700d9b3b541a6e609b6bce8b4244237f08a"
+  },
+  {
+   "file": "0671.npz",
+   "source": "windows",
+   "sha256": "abb580a610485b7aaa2727e5060b9f91bc2ddb3e5fc6870a9dd58f89f96c3813"
+  },
+  {
+   "file": "0672.npz",
+   "source": "mac",
+   "sha256": "65665794ddefcf6ff347532d998436ccffdb213d7185882c4de6a7fc3f921a5b"
+  },
+  {
+   "file": "0673.npz",
+   "source": "windows",
+   "sha256": "0bec291ff5a2c112356fae15880bcd32dbc8d79e25493d41a630c2b819618d4f"
+  },
+  {
+   "file": "0674.npz",
+   "source": "mac",
+   "sha256": "5bb86480684359d54f32fd8a67299d6715856fa28bb8c82b2beede470cb94f36"
+  },
+  {
+   "file": "0675.npz",
+   "source": "windows",
+   "sha256": "3222a04936b013cb928f31a5aff4cc85b2745200ad1ac2566ddcca64cd6834f1"
+  },
+  {
+   "file": "0676.npz",
+   "source": "mac",
+   "sha256": "172471a0fe352c5196614b094f369ce7ba4130fdea146e432ddaa7c1d1504062"
+  },
+  {
+   "file": "0677.npz",
+   "source": "windows",
+   "sha256": "342620c371379a99e11d223e2fdee19bf253643fede42b6a320f6ad9e2489efc"
+  },
+  {
+   "file": "0678.npz",
+   "source": "mac",
+   "sha256": "e838ad7b5d63ba05769b02780140ce3e8e0634600792b7f92be13a5e464cfc56"
+  },
+  {
+   "file": "0679.npz",
+   "source": "windows",
+   "sha256": "37414defdcf86fbb3635964e8a12fb9c9ba7bf1fea372261e67b70df65c36a92"
+  },
+  {
+   "file": "0680.npz",
+   "source": "mac",
+   "sha256": "216a0a5d904dffd4a5a8a70556e1c8fb05c7769d55208dd351577587f02245f6"
+  },
+  {
+   "file": "0681.npz",
+   "source": "windows",
+   "sha256": "b1e21c1c1410f6886889cf41615caa9705d500e7651c34919f46839547a0fe3f"
+  },
+  {
+   "file": "0682.npz",
+   "source": "mac",
+   "sha256": "cc17cec906890fbde0a87d66e91718d107ce14b8707f1bcd03ad98cc9745671f"
+  },
+  {
+   "file": "0683.npz",
+   "source": "windows",
+   "sha256": "1efe9dc43996c0195b6c2ebfe138519a3a5b77bdc078dec9565d1aa5a11e62a7"
+  },
+  {
+   "file": "0684.npz",
+   "source": "mac",
+   "sha256": "c94a8103f56726bc22c3776f2d507b56651e65b585689a10ac5238bd1f8639a9"
+  },
+  {
+   "file": "0685.npz",
+   "source": "windows",
+   "sha256": "0a061ae6d8eb45987bfbe4c7ce431f2c1d15c9e2fbe9c87a8cdad38a1526c051"
+  },
+  {
+   "file": "0686.npz",
+   "source": "mac",
+   "sha256": "979ea1790e7ec4d376a472ee277124ff4c2a50e8388a374001aea6f10d45e443"
+  },
+  {
+   "file": "0687.npz",
+   "source": "windows",
+   "sha256": "f738121c045afddf8f6c30b3811ba312cd528bb130ece994ad2f6b02cdeef91b"
+  },
+  {
+   "file": "0688.npz",
+   "source": "mac",
+   "sha256": "cf682531e33734c01805d5974d5f7c652602e60750e3c6349081685834c7460e"
+  },
+  {
+   "file": "0689.npz",
+   "source": "windows",
+   "sha256": "b79aebf4a3035e42a871db88dc884f40429e60bf5a9fc27af639ea423216671c"
+  },
+  {
+   "file": "0690.npz",
+   "source": "mac",
+   "sha256": "85ddd5c8e84f21ab5713413fab3782aecab860504bf2b24fb23e15182c02f88c"
+  },
+  {
+   "file": "0691.npz",
+   "source": "windows",
+   "sha256": "0052c1de73728596f7bf18ddbe185fc81b3d922376dbdc9a1992cc8e23adfd9c"
+  },
+  {
+   "file": "0692.npz",
+   "source": "mac",
+   "sha256": "e0cb29f56e189d7dc13b5d403dc71461e4b99f93c25a9ba5e4f749cc3a33bbf4"
+  },
+  {
+   "file": "0693.npz",
+   "source": "windows",
+   "sha256": "e4bca5d21b89cbae6bc1bcfb9f65d17be5db8253a404e7d26d0b57df0737e03e"
+  },
+  {
+   "file": "0694.npz",
+   "source": "mac",
+   "sha256": "f543a422159c7efe4e2e290a7d20fc52b9cec4d44b23de5b195ab36e0ba52570"
+  },
+  {
+   "file": "0695.npz",
+   "source": "windows",
+   "sha256": "c064e318e83b028fbd7d29a79430123dba6a481f4a17ef379e374a052b540e9e"
+  },
+  {
+   "file": "0696.npz",
+   "source": "mac",
+   "sha256": "ce090c53fb422ba4413a99f83b7ded8623a93b2ab83757e9bcdd055ed481713c"
+  },
+  {
+   "file": "0697.npz",
+   "source": "windows",
+   "sha256": "90ade3f227a23792153a272e6eebecefa704abdd24b535e08cedb944c5a621a2"
+  },
+  {
+   "file": "0698.npz",
+   "source": "mac",
+   "sha256": "404ac249173cdbc7596b7d950133e544da00e2a6c2d1a280d659192bcdf6021d"
+  },
+  {
+   "file": "0699.npz",
+   "source": "windows",
+   "sha256": "393b31cdfb52d6ac997e9e1dee5de1b975adb30c3c0952bd2ca35623178c6e6a"
+  },
+  {
+   "file": "0700.npz",
+   "source": "mac",
+   "sha256": "bde2022cc0571a3c9a0b245414280ab548f5f3a8dabff94ce0171c6b0305ab64"
+  },
+  {
+   "file": "0701.npz",
+   "source": "windows",
+   "sha256": "d6cbaf9d0e4e29ecb915125b89cc4aa97342f6a8f7ccc2e9511354fee283b309"
+  },
+  {
+   "file": "0702.npz",
+   "source": "mac",
+   "sha256": "9778f129d46b05adf086d8e8f9916dcc49c7ff5f53dc145b9bddde35db1cc88a"
+  },
+  {
+   "file": "0703.npz",
+   "source": "windows",
+   "sha256": "79b0f6a0e86cfdda0fd0213026bf8738a8a2834b85c790d442b6c90bc9f6e9d3"
+  },
+  {
+   "file": "0704.npz",
+   "source": "mac",
+   "sha256": "8ad78cd5116f876dfa22d903d316ef67ee709e7f863ff7d6571de69b5c9ef256"
+  },
+  {
+   "file": "0705.npz",
+   "source": "windows",
+   "sha256": "79b847908576fbbb1e08e5130f0d7b5879819bc47a535a43ceb02658954783e4"
+  },
+  {
+   "file": "0706.npz",
+   "source": "mac",
+   "sha256": "8459b8b4095fa697e927ec7d0160ba5110037f4d2d245cf8681c58da4f842e2d"
+  },
+  {
+   "file": "0707.npz",
+   "source": "windows",
+   "sha256": "c093a3d2583d414c6a7eac5f7e18ee23fc05c0c77da4989b05afcbe2d29d9ab4"
+  },
+  {
+   "file": "0708.npz",
+   "source": "mac",
+   "sha256": "9915ce5798a4c350448ff2fb366057a381a3c3dbe7851660e88e22ed30f50491"
+  },
+  {
+   "file": "0709.npz",
+   "source": "windows",
+   "sha256": "97a9859df2d106617c6934f8a82f463132fc279459c49d4ddc2772866c080d71"
+  },
+  {
+   "file": "0710.npz",
+   "source": "mac",
+   "sha256": "65dcd5080027ae299d90b37c151ea2f829b6a77874d2c4f86be7b76611f21880"
+  },
+  {
+   "file": "0711.npz",
+   "source": "windows",
+   "sha256": "8fdcaedbe252ba12695221746377456a0340c3bbef1347f5ed304e3acfa9e80d"
+  },
+  {
+   "file": "0712.npz",
+   "source": "mac",
+   "sha256": "596a177560f776e8f30282c2028037ce026d32309cf89d09ea4ee1b389a77bcd"
+  },
+  {
+   "file": "0713.npz",
+   "source": "windows",
+   "sha256": "6e1d4458d8187773638ee913ee167bce09bc8b30af180120a35774a114a9e56b"
+  },
+  {
+   "file": "0714.npz",
+   "source": "mac",
+   "sha256": "0035299abdc5a9d49ac123adb18948d18b6aa9d5b84ef64a954add262c72d201"
+  },
+  {
+   "file": "0715.npz",
+   "source": "windows",
+   "sha256": "51ecd4d00ce6292ca35da8e729dc3b702ea501d3a45ba78d336d2dda6bdb2f0b"
+  },
+  {
+   "file": "0716.npz",
+   "source": "mac",
+   "sha256": "7f6181c885f22a49666c8bb21ecfaaf67e4058d708ff77ed9c6667fe17ea0f27"
+  },
+  {
+   "file": "0717.npz",
+   "source": "windows",
+   "sha256": "334b5544cd10c1407f7788d3a955995923491b05237d1b2be01d07ee9bad7734"
+  },
+  {
+   "file": "0718.npz",
+   "source": "mac",
+   "sha256": "4f184bf0a37eaa6933081f7ee760951cca62a35f5fe8d1433bdcbc8575049694"
+  },
+  {
+   "file": "0719.npz",
+   "source": "windows",
+   "sha256": "ccd4a2ac35af98a471be235bfc9a11cfe2dbe531cae09641bdc3c43e9607d8a3"
+  },
+  {
+   "file": "0720.npz",
+   "source": "mac",
+   "sha256": "7a34f3ee89348c8ab794c88a9e2387258e5d0e0bf3be23399c948536dff2dc9d"
+  },
+  {
+   "file": "0721.npz",
+   "source": "windows",
+   "sha256": "d14554386539234642f89cac4b313aee436a9cabbee773f8db2faedfddbb7661"
+  },
+  {
+   "file": "0722.npz",
+   "source": "mac",
+   "sha256": "218ac90c6343613f0c971b8fbdde012c4605a80a13c36c43b008cdb6a5b13934"
+  },
+  {
+   "file": "0723.npz",
+   "source": "windows",
+   "sha256": "04b2b9c5066966f3dc0c4293a7cde38a27c742d9bf83bdc725562adeb20fade4"
+  },
+  {
+   "file": "0724.npz",
+   "source": "mac",
+   "sha256": "b3ef6bfa22da234acadb60df574e317f2c930935999e2c0462a213d6b0076c85"
+  },
+  {
+   "file": "0725.npz",
+   "source": "windows",
+   "sha256": "ce7346307f751adad9bb34d6bf98e647d346fc120f20f291f0febbcb84630af4"
+  },
+  {
+   "file": "0726.npz",
+   "source": "mac",
+   "sha256": "e24f3fbeac562e30670176185ddc29c4da56aa6ea6999c47ef8b1b76adb6f9db"
+  },
+  {
+   "file": "0727.npz",
+   "source": "windows",
+   "sha256": "b00a4aed8f893b858d752235550aa6a3303fb56cfb4638cda5b7597a1ac82a22"
+  },
+  {
+   "file": "0728.npz",
+   "source": "mac",
+   "sha256": "6b39f21a59c11cf786cb9fa138ab646a605ed5fe550c413bf3b93ce3f585113b"
+  },
+  {
+   "file": "0729.npz",
+   "source": "windows",
+   "sha256": "284f4ff05f13633c1a72cc6f4ad2ba494a3f6ff176f457d524eaccb2cedbe72d"
+  },
+  {
+   "file": "0730.npz",
+   "source": "mac",
+   "sha256": "d756ef96c7bd88ecf07dc3422305f532075a3ea720417ec2a4fc6f8f8db3ffee"
+  },
+  {
+   "file": "0731.npz",
+   "source": "windows",
+   "sha256": "fc9c8c5e28ce26d41e2e4f5fc74b7338931eb396a72c837e22198ae62f43091d"
+  },
+  {
+   "file": "0732.npz",
+   "source": "mac",
+   "sha256": "4b0fed3b557f585f9262dab87ff307de4e0217ccb35690c8398a91da052a85c8"
+  },
+  {
+   "file": "0733.npz",
+   "source": "windows",
+   "sha256": "8e3027385c832a45cdeea075bd22c07e742c69cffcc846661f6487d68228f411"
+  },
+  {
+   "file": "0734.npz",
+   "source": "mac",
+   "sha256": "6340a5fc57f860d90ed67a8fff4f0788742f808c4dad9e0f07b3b0ac82a60830"
+  },
+  {
+   "file": "0735.npz",
+   "source": "windows",
+   "sha256": "7c4997847fdc2fce41b556436b029da55c7c8e7feea5de27226eebe48878d9da"
+  },
+  {
+   "file": "0736.npz",
+   "source": "mac",
+   "sha256": "4ede8a51fc37c4fa8cde95305bb168998e44702d397308db0b8789fb1eda70b0"
+  },
+  {
+   "file": "0737.npz",
+   "source": "windows",
+   "sha256": "b092908ef8c1364d30c1e19ae45e4545b36cf5202d5d469ef04524145b679598"
+  },
+  {
+   "file": "0738.npz",
+   "source": "mac",
+   "sha256": "c1e8780fcfd1a7539bdb8f24c5f4090c2ab7219f9216fb7b990b6f9bc2bdb30a"
+  },
+  {
+   "file": "0739.npz",
+   "source": "windows",
+   "sha256": "49bdb746373fdab77cc668e0735d0001eb6c88dc2ce9ace8e20d7ab9f5cabf5c"
+  },
+  {
+   "file": "0740.npz",
+   "source": "mac",
+   "sha256": "46e79b831f53a4a32c1462895a3b8d8553016d9cd1dee14fc16d60cc73deedcf"
+  },
+  {
+   "file": "0741.npz",
+   "source": "windows",
+   "sha256": "c817ff89fbd593faec03873673903fe54fc259e0cbb378dcbbedd8e329eb3c21"
+  },
+  {
+   "file": "0742.npz",
+   "source": "mac",
+   "sha256": "d7925f3acadff07f8f4972716e641b84f57a886ba1387773280fdab8e574153d"
+  },
+  {
+   "file": "0743.npz",
+   "source": "windows",
+   "sha256": "b7723116c7d2e3b5b8959a36d803e0d32a6919f320326ecf6565bf174c76e469"
+  },
+  {
+   "file": "0744.npz",
+   "source": "mac",
+   "sha256": "3c668be9e8c79e3e128a97247cab15fc8414adad79cbf95e152fa050f33e96ae"
+  },
+  {
+   "file": "0745.npz",
+   "source": "windows",
+   "sha256": "66b61b2c3a058f13f8671067379b4d9b3f3230f7b42d7cdb5622fe0bdaf4e52b"
+  },
+  {
+   "file": "0746.npz",
+   "source": "mac",
+   "sha256": "31370e18525323d31d74516665c2d2070bba78eb9daa6f7dc6a172bc94bb179f"
+  },
+  {
+   "file": "0747.npz",
+   "source": "windows",
+   "sha256": "44518e717b686cbd42510482cb23a87612f5c420a108538ab611acd0019ad682"
+  },
+  {
+   "file": "0748.npz",
+   "source": "mac",
+   "sha256": "fe9db52cd244ac98f87cc2792766d4cf6a45e24f38d495b7c751c52c77c4d30a"
+  },
+  {
+   "file": "0749.npz",
+   "source": "windows",
+   "sha256": "66a991029e30388ab15af55783e783a0e07585377a28d4e9db077e6cbc0911a4"
+  },
+  {
+   "file": "0750.npz",
+   "source": "mac",
+   "sha256": "466c0aa67282cdf15b17ab722d8433da342bd6c722a07704c29423a64b5da868"
+  },
+  {
+   "file": "0751.npz",
+   "source": "windows",
+   "sha256": "ecec851d1670d4b2b84d251993953baef7ed08a16fc1d534c09ecf4bcc8d71f6"
+  },
+  {
+   "file": "0752.npz",
+   "source": "mac",
+   "sha256": "387beac6acb8adc91d10be971f4319b9de47075471577785a23ee8853474c728"
+  },
+  {
+   "file": "0753.npz",
+   "source": "windows",
+   "sha256": "1d5707babf1afcb72b76d2693875bd35ff0b0e0f295b1cddccf25fb9ae83b3b4"
+  },
+  {
+   "file": "0754.npz",
+   "source": "mac",
+   "sha256": "1d823742ca01f383c56f2169816385eb5b2d0ae11137c275eb3fb40a0d7e785e"
+  },
+  {
+   "file": "0755.npz",
+   "source": "windows",
+   "sha256": "ad9c8ee55956b089e6c00f5f93d5da6bb392619dcb0d23d73a82ef5b6b278e9b"
+  },
+  {
+   "file": "0756.npz",
+   "source": "mac",
+   "sha256": "6563f80908f560b284b53603a88c3c4f47ef9e1444c2fecbae149a47a4f96c6d"
+  },
+  {
+   "file": "0757.npz",
+   "source": "windows",
+   "sha256": "49bdb746373fdab77cc668e0735d0001eb6c88dc2ce9ace8e20d7ab9f5cabf5c"
+  },
+  {
+   "file": "0758.npz",
+   "source": "mac",
+   "sha256": "63c05aaf6b38ef3e30d2467c7868ac16d9fea8ca46b80994d9605d19b0533c46"
+  },
+  {
+   "file": "0759.npz",
+   "source": "windows",
+   "sha256": "5652e9faaf1b78bb805c412c30ad25c00b1ee16dbe0aa7eb1279aa47a8ea30fd"
+  },
+  {
+   "file": "0760.npz",
+   "source": "mac",
+   "sha256": "df0d46efed0f068566169f395b426eb7fcb71316e9d6350747f81e82a42f19ef"
+  },
+  {
+   "file": "0761.npz",
+   "source": "windows",
+   "sha256": "85cb9a9657c381209ed1f0d65639182b862e0864d2f673cdcef306835729b262"
+  },
+  {
+   "file": "0762.npz",
+   "source": "mac",
+   "sha256": "9fb7c7e5c10a030766d4d22f6d1fc28a574da6473d6ec28cf904f32adda6ccdc"
+  },
+  {
+   "file": "0763.npz",
+   "source": "windows",
+   "sha256": "b437205160daeafa952de66ed4975f2c3be1271eccec8225f3d6b49fcb0e9b48"
+  },
+  {
+   "file": "0764.npz",
+   "source": "mac",
+   "sha256": "76d2483817732e537bd09ff3411f5673ebba8b67d8471e1820cae9f096647e49"
+  },
+  {
+   "file": "0765.npz",
+   "source": "windows",
+   "sha256": "b3fd85ee3c699572098babf11429e47263ab62331e16e45932366b6dad5364d9"
+  },
+  {
+   "file": "0766.npz",
+   "source": "mac",
+   "sha256": "302a62580e3303a134786d9a8f9c8ec161129296d5299e3123a981016baa18be"
+  },
+  {
+   "file": "0767.npz",
+   "source": "windows",
+   "sha256": "4fc7273a76dff457d6875774b4d2f552777dc368f5fd0f052788335487ee922b"
+  },
+  {
+   "file": "0768.npz",
+   "source": "mac",
+   "sha256": "f6eedd5a31d75fa99a9e2e4accece1a61c89da6cc916ae97d3506a75c9983135"
+  },
+  {
+   "file": "0769.npz",
+   "source": "windows",
+   "sha256": "e1fba1386f6b2cfe9ef2c07b2dd8e225829842379c77f0788f8034936f26ff15"
+  },
+  {
+   "file": "0770.npz",
+   "source": "mac",
+   "sha256": "9f704ad973220383a241ce264297be046d22ff8fd2c9cd1be4cc24c0c3b2f596"
+  },
+  {
+   "file": "0771.npz",
+   "source": "windows",
+   "sha256": "133bc8b7d51fcfaab2a6c757a1698c1f4c7049a42ce8e84acf83eb98816cdb9a"
+  },
+  {
+   "file": "0772.npz",
+   "source": "mac",
+   "sha256": "6877fc49e6d6abeeb7eaa509d42f6c3e20ee0202137593e2c47931098f5ac139"
+  },
+  {
+   "file": "0773.npz",
+   "source": "windows",
+   "sha256": "3e71bdcf336da32a328627eb9ecc05fed9cf4940b8a7c47151db738ff6fe5e8d"
+  },
+  {
+   "file": "0774.npz",
+   "source": "mac",
+   "sha256": "627deaf8e1eb7cca5898d15fc07311f0e48709314909d06901608c5c1210b966"
+  },
+  {
+   "file": "0775.npz",
+   "source": "windows",
+   "sha256": "3e1a6345d92b1d6eeddef43587ff6aba2703ab1d3c57952a44d69c8c39e0b3ff"
+  },
+  {
+   "file": "0776.npz",
+   "source": "mac",
+   "sha256": "6e8fde4bc0af6ecee61ce7247155f64b329f99bb8cfd994ddf4e05ea6ee1fe1c"
+  },
+  {
+   "file": "0777.npz",
+   "source": "windows",
+   "sha256": "cdc9767e6c9600ec40de1f179f5e48f7463ed578fca125b911899b422ee3ce04"
+  },
+  {
+   "file": "0778.npz",
+   "source": "mac",
+   "sha256": "365c9fd6cd90d54c39c3805714136ea2ea6ee79bc642919a08b8fd5c895b6e98"
+  },
+  {
+   "file": "0779.npz",
+   "source": "windows",
+   "sha256": "0e440ba0d4aecc3cd9b4fb8959f9f50133c9700d1e602a18b009f1bffb0f77af"
+  },
+  {
+   "file": "0780.npz",
+   "source": "mac",
+   "sha256": "19295ba362659fd863a988312a45cbd8377a3a79404260d9c6467bcaebe1e5ca"
+  },
+  {
+   "file": "0781.npz",
+   "source": "windows",
+   "sha256": "29eb8970e18a2193ce28ee383b57225bc1e17de411b4d4a59e6d7a22633b6ff0"
+  },
+  {
+   "file": "0782.npz",
+   "source": "mac",
+   "sha256": "d8790ab7c24174eae0fd858c09ee101e37df9606b9af61b43409ec80f2f62536"
+  },
+  {
+   "file": "0783.npz",
+   "source": "windows",
+   "sha256": "5c9b9d9ff621869e18abe0e8151d78d88fca7e919b6bcac02a969aaf797bd062"
+  },
+  {
+   "file": "0784.npz",
+   "source": "mac",
+   "sha256": "4bc6f22c97f2ba16c7d145720a4e2adfb2792906ea8ac335b37cb5ceeb7a269e"
+  },
+  {
+   "file": "0785.npz",
+   "source": "windows",
+   "sha256": "aac3cf25a1f785aa84c151b8399cf6ff9df24b9ede05c374df62739d8d90e003"
+  },
+  {
+   "file": "0786.npz",
+   "source": "mac",
+   "sha256": "f2b05b1734383372c3e15adce1337ad01143dad3a656366ad1b0710309d5cdd5"
+  },
+  {
+   "file": "0787.npz",
+   "source": "windows",
+   "sha256": "2f9fe0d392f09c89c6c469bcee07a30d22d1d6c8838d40b2f8fdf182c982a34d"
+  },
+  {
+   "file": "0788.npz",
+   "source": "mac",
+   "sha256": "0218f19dcf0fed4bafbe8525217fdc9c6883178c29a6381001337c464683cfe6"
+  },
+  {
+   "file": "0789.npz",
+   "source": "windows",
+   "sha256": "b7ce9b2d75615a998647d394d94a0c24d1a3c95d42641887626c7316e8430813"
+  },
+  {
+   "file": "0790.npz",
+   "source": "mac",
+   "sha256": "09730ad6ef592d8969597f9fd34aeff205c1ce9cc6bc9b5eab57293ed7ed0cf1"
+  },
+  {
+   "file": "0791.npz",
+   "source": "windows",
+   "sha256": "bdb14edf8bcab41df091e5e625d21350e7f1d23a634b30a331c109c621062290"
+  },
+  {
+   "file": "0792.npz",
+   "source": "mac",
+   "sha256": "892e8429516d3d722a583e4c2b12a07246afd7145593459a4c93f62802c3f036"
+  },
+  {
+   "file": "0793.npz",
+   "source": "windows",
+   "sha256": "503b51dc39f7298e7c7cf8b7a09e49e00d3a4d97d7fdb0b7c86d25388399188f"
+  },
+  {
+   "file": "0794.npz",
+   "source": "mac",
+   "sha256": "8c049e85c34e905319eb2edef5c42183839443fd64ecf5d7294d457d3a89d083"
+  },
+  {
+   "file": "0795.npz",
+   "source": "windows",
+   "sha256": "5a085e33c5115ef54706b4ac732442d48cb1b799aed92793ca476df16ebecec6"
+  },
+  {
+   "file": "0796.npz",
+   "source": "mac",
+   "sha256": "aebe1fea2e6e360e31e908231c162a9fc94c1bb8284a545452c1c8f0ad3390c0"
+  },
+  {
+   "file": "0797.npz",
+   "source": "windows",
+   "sha256": "33442040fda5c74ce2be2f96773af3b2d565cbbfd50ee07abf77e304a79d869c"
+  },
+  {
+   "file": "0798.npz",
+   "source": "mac",
+   "sha256": "1302c04ea63d844e40d28e45f6c0e8883787c052d39aa6e764f24fe8ff829da3"
+  },
+  {
+   "file": "0799.npz",
+   "source": "windows",
+   "sha256": "5af9f4f75a9d4927bd81a88bdaac1975927ff144db9543aba7ad2c057ea942bb"
+  },
+  {
+   "file": "0800.npz",
+   "source": "mac",
+   "sha256": "cfb424fcb361e4f98bf192b78dddd80ae5db9fe0db14c9aecfb733af30f42029"
+  },
+  {
+   "file": "0801.npz",
+   "source": "windows",
+   "sha256": "ed595ab53535836c81b048c7e355da07573f82b78099dfe0c9bbd4d9ab710be5"
+  },
+  {
+   "file": "0802.npz",
+   "source": "mac",
+   "sha256": "694333ffe8cdc5662d3232dd222970bf9e2259dceda553511271195c8ba0c651"
+  },
+  {
+   "file": "0803.npz",
+   "source": "windows",
+   "sha256": "32dfaae36e5f35a75cf45cac5e62f9615335c218bc7882870470f0b3cdfb6c60"
+  },
+  {
+   "file": "0804.npz",
+   "source": "mac",
+   "sha256": "f965297c7e5465e8aa7693238b5a29f64ce233feea5b9d9a544e67d467fc9815"
+  },
+  {
+   "file": "0805.npz",
+   "source": "windows",
+   "sha256": "5b2592b0db224ff68bce86b2bb46903dbf5431ad03b18abd7a211c861a60f0ee"
+  },
+  {
+   "file": "0806.npz",
+   "source": "mac",
+   "sha256": "68f85d9271c054b0c67d9fd2de0af8d26d34680971b1d191b186974fc376b50a"
+  },
+  {
+   "file": "0807.npz",
+   "source": "windows",
+   "sha256": "2ef2f5e6676bbcdf51473491748661a95d5b3e1c8fb0e23b991b25af033ca49d"
+  },
+  {
+   "file": "0808.npz",
+   "source": "mac",
+   "sha256": "032638a3ea3b229cda76d31e73b9d0b02e5bf610ef62ef9b3a60e07ebbf1fd80"
+  },
+  {
+   "file": "0809.npz",
+   "source": "windows",
+   "sha256": "c28259478c10cd42d5dd71d79e862123362982dcad63ad280e717d3d5f211da1"
+  },
+  {
+   "file": "0810.npz",
+   "source": "mac",
+   "sha256": "840ca07e8d2753b6eeb41569a78b606b66c65c0c8f03aa49012302312f231db5"
+  },
+  {
+   "file": "0811.npz",
+   "source": "windows",
+   "sha256": "067fcc9252279ea22187dba81944cdbb97d276a2cc90ba971f4b9aa2c0055da9"
+  },
+  {
+   "file": "0812.npz",
+   "source": "mac",
+   "sha256": "a454e4f2875ca279fa0dbe798511aedccf03892d84329684cbf8e877fab58fa9"
+  },
+  {
+   "file": "0813.npz",
+   "source": "windows",
+   "sha256": "678d7ff8d79d5a1a8cc1750eea479a8a89ba01fc3c00255e5a95307db3d9d0ff"
+  },
+  {
+   "file": "0814.npz",
+   "source": "mac",
+   "sha256": "50963ca9645ea472bfedab52fc293f869ec19d2febdcaada90cfdedacd8557dd"
+  },
+  {
+   "file": "0815.npz",
+   "source": "windows",
+   "sha256": "0fa7263aa84847d214b73c6ff2dfaf751d9ae5041084cf13e134018626af4626"
+  },
+  {
+   "file": "0816.npz",
+   "source": "mac",
+   "sha256": "3362c16df0d415d69a2c490b86fbb502dce7ccf64d9753a4876b63b20002361c"
+  },
+  {
+   "file": "0817.npz",
+   "source": "windows",
+   "sha256": "8ced8d03ce9a8aad208ace4df5a7ce29c9a2cda6b2fb3d84d2a75322e93c5179"
+  },
+  {
+   "file": "0818.npz",
+   "source": "mac",
+   "sha256": "fc17108079c3545313b3ab1f7330c4af321db6bbff90b959001d85bd2a0d0e0e"
+  },
+  {
+   "file": "0819.npz",
+   "source": "windows",
+   "sha256": "c147d031350c8a98646c03cdc01d60be217bf77f808274e8822683fabd03effa"
+  },
+  {
+   "file": "0820.npz",
+   "source": "mac",
+   "sha256": "645358dc1f48554d4d1f6a1cd61766f99a42f92f104a184ddf31995b465fcbf1"
+  },
+  {
+   "file": "0821.npz",
+   "source": "windows",
+   "sha256": "baa55859cd0f28c18b8994aa5ef2e6cf929297003cf76c743c7e8e2af14304e0"
+  },
+  {
+   "file": "0822.npz",
+   "source": "mac",
+   "sha256": "7c69badec300d63b9909ea475806ff59ab35a2f9c6e77ca3a55595504b138525"
+  },
+  {
+   "file": "0823.npz",
+   "source": "windows",
+   "sha256": "34f5842e3305f16a7d3b7041cdcb227ece69b7e7384585724c0ced7aaee23e83"
+  },
+  {
+   "file": "0824.npz",
+   "source": "mac",
+   "sha256": "43edbac8405189f56e1caf03f29136564d50f78e981cd25d21511834b6550d13"
+  },
+  {
+   "file": "0825.npz",
+   "source": "windows",
+   "sha256": "f23fbaee1854ae582daad4895a141bba9bb55d00e16e92a67e5ac2e41b32c7cd"
+  },
+  {
+   "file": "0826.npz",
+   "source": "mac",
+   "sha256": "a848bbe4b51e54d5e1ff1e7e023d9da9b599f534e7ec99405e527a0a87a8036f"
+  },
+  {
+   "file": "0827.npz",
+   "source": "windows",
+   "sha256": "4452fcf8b96632255ec0dd16f4bb8b300a0f5cb9180d3518d9e8b661d1300594"
+  },
+  {
+   "file": "0828.npz",
+   "source": "mac",
+   "sha256": "c76568936fd2f2d9c4948916230a00a73e75b4e6b70a30625d63b4e94d58c040"
+  },
+  {
+   "file": "0829.npz",
+   "source": "windows",
+   "sha256": "8e127daaf287b217a248d42f595f3be93c5e372aaa0e3f24de6ff9a9b67bb99b"
+  },
+  {
+   "file": "0830.npz",
+   "source": "mac",
+   "sha256": "fa9ce81a8566988a6391c371d3c3823c51c5e3bb69886c740cbf75245bf46251"
+  },
+  {
+   "file": "0831.npz",
+   "source": "windows",
+   "sha256": "baa52ca0e86b2b8d8eccd76cc6f4e3ba845689ef0892ea099d19d5cea89b4556"
+  },
+  {
+   "file": "0832.npz",
+   "source": "mac",
+   "sha256": "ed65f321c7a31dc366b83f0d9d601b055d43ee8c1df27d14c5cc63cd4b6c068f"
+  },
+  {
+   "file": "0833.npz",
+   "source": "windows",
+   "sha256": "2fa487572f5f50bd8d18a1192a82051afe4346e049ba382dbff75076497f24a5"
+  },
+  {
+   "file": "0834.npz",
+   "source": "mac",
+   "sha256": "84b8d87a583d0a58fbb8746a95d0cbe423f532cc679757a0bed273bb0e94b293"
+  },
+  {
+   "file": "0835.npz",
+   "source": "windows",
+   "sha256": "c9e65e8689e79389737307da7389253fbba73d9c56d3b5d0f0ab8593e188dff5"
+  },
+  {
+   "file": "0836.npz",
+   "source": "mac",
+   "sha256": "dccb9ad9a6c35c28576a16a6ecb95c7befdd4b11b2432b476b3e2e81e8a75934"
+  },
+  {
+   "file": "0837.npz",
+   "source": "windows",
+   "sha256": "9aa4f59efc6e80e9a6b5084c5beab0ec46719c0dbdf3f7ad456e1f2ac0da5a3b"
+  },
+  {
+   "file": "0838.npz",
+   "source": "mac",
+   "sha256": "4e57a8405501eb9f6a4b36e7d82cb938bc42e79670c7efc6b86a4ea856c9bf31"
+  },
+  {
+   "file": "0839.npz",
+   "source": "windows",
+   "sha256": "8fff63e734799fd51a5d324a23415f774fba5374c0c98b4fe91260966cf12d1d"
+  },
+  {
+   "file": "0840.npz",
+   "source": "mac",
+   "sha256": "430fc5cd401f06fc5174250d65204fe3ef0459e6a1df80d0f26d37fe51298983"
+  },
+  {
+   "file": "0841.npz",
+   "source": "windows",
+   "sha256": "4b8f8f2fdc239f792723a448945c4a442aa2a485497ce23f46375a2e84060b67"
+  },
+  {
+   "file": "0842.npz",
+   "source": "mac",
+   "sha256": "245da5560ff447d1b4927fa856b86cc5ebad47907a70b471a7c1bf2bbbaff9bc"
+  },
+  {
+   "file": "0843.npz",
+   "source": "windows",
+   "sha256": "bbc8e559f53e42a770dbb75d3784d54ba2f0e1eb0f8c44781853523c50252f6a"
+  },
+  {
+   "file": "0844.npz",
+   "source": "mac",
+   "sha256": "d1c169b9737e61d96778ddea7f56a48948666f322596398f8e29adc1995f0140"
+  },
+  {
+   "file": "0845.npz",
+   "source": "windows",
+   "sha256": "ecec851d1670d4b2b84d251993953baef7ed08a16fc1d534c09ecf4bcc8d71f6"
+  },
+  {
+   "file": "0846.npz",
+   "source": "mac",
+   "sha256": "2549c76faac9fced08508cf4b828ef578598fd4ae80a90df3c1c8c68c731abf0"
+  },
+  {
+   "file": "0847.npz",
+   "source": "windows",
+   "sha256": "2b12aef965c8b47d1cf595d6198355a0ffb13928f9a57e509285fb9b15827f0b"
+  },
+  {
+   "file": "0848.npz",
+   "source": "mac",
+   "sha256": "9adbbfbc99bb7c5b6bcb13a737414b5ad1bec36498d839216c164dd0579deef2"
+  },
+  {
+   "file": "0849.npz",
+   "source": "windows",
+   "sha256": "648c41e271c2f2724e02d67f2b80eea33cc16de740bda5aa859e9a134a815717"
+  },
+  {
+   "file": "0850.npz",
+   "source": "mac",
+   "sha256": "1a7f9fe05ec7f7f6621a5fd58b82e777023b6affdb039192e50dc886a084b75e"
+  },
+  {
+   "file": "0851.npz",
+   "source": "windows",
+   "sha256": "019b152b16089309dbddb129c38900611a5732e94e7a711aa6e6d23ca0fc2ada"
+  },
+  {
+   "file": "0852.npz",
+   "source": "mac",
+   "sha256": "c869bc881f894d432da94bafb1e65318b699545340880f8bdd2eff29ca61c867"
+  },
+  {
+   "file": "0853.npz",
+   "source": "windows",
+   "sha256": "7ba39331ac72bece3f9c2d49d7a8e9d76dfe8498897ae15a1d2099e20ba47ed8"
+  },
+  {
+   "file": "0854.npz",
+   "source": "mac",
+   "sha256": "ad6659d4107c9f11fbff65f3ba2686e4d82c8b6c8f9ee1d7776bfd76dccb76f0"
+  },
+  {
+   "file": "0855.npz",
+   "source": "windows",
+   "sha256": "47195d7789617759f4d3c2282439f964b9e6ed680bd7d69526f340368fe54072"
+  },
+  {
+   "file": "0856.npz",
+   "source": "mac",
+   "sha256": "a4a86f889da9ae078e6e2f26ac747a34690f2a1b63e59651af43268559a3568a"
+  },
+  {
+   "file": "0857.npz",
+   "source": "windows",
+   "sha256": "e98e598096ceeea79830b9643116ab77b2f906d01a75d99d4514431a5390e8fd"
+  },
+  {
+   "file": "0858.npz",
+   "source": "mac",
+   "sha256": "2c2b52fb62721f3d444e119dc8c0cf2f847a4efd7043faa38106d36d8ef7470f"
+  },
+  {
+   "file": "0859.npz",
+   "source": "windows",
+   "sha256": "d5d52f0bceaa196e13c658bb6b2c34122f86baff3e50f1787021fa171bf25fed"
+  },
+  {
+   "file": "0860.npz",
+   "source": "mac",
+   "sha256": "c61d644671608b3c6c44d3bbf33ab634819a57fa5d62a00285825df19579e4d6"
+  },
+  {
+   "file": "0861.npz",
+   "source": "windows",
+   "sha256": "f16bdd5f0d851e6160512887924a3ac9b9c5835613d5a7beeb832cf624eb0461"
+  },
+  {
+   "file": "0862.npz",
+   "source": "mac",
+   "sha256": "17c4b96b9daba5e0794545a8d0861a739b1a3931f9554eab3dac382a696c9a53"
+  },
+  {
+   "file": "0863.npz",
+   "source": "windows",
+   "sha256": "9e62f5782b8db8029c8157be77e9100bd564688fc8aaf81b35ed7a95c02063cd"
+  },
+  {
+   "file": "0864.npz",
+   "source": "mac",
+   "sha256": "1f80b8641e878f27dff07020e53eb1dba307bead632fa349eb84cea9de069375"
+  },
+  {
+   "file": "0865.npz",
+   "source": "windows",
+   "sha256": "390c85367fb17df9b28f144803a55c425d0bc0f6c2c01d778b960812b67c70df"
+  },
+  {
+   "file": "0866.npz",
+   "source": "mac",
+   "sha256": "694e1798cf8f4ff3864ab5db25eddece5f607368650aa43d731ecb93548e306f"
+  },
+  {
+   "file": "0867.npz",
+   "source": "windows",
+   "sha256": "6b53060f4f6d514c39ee9af0a87c8f9e19beb7c74cafe7ad9c97998f47564958"
+  },
+  {
+   "file": "0868.npz",
+   "source": "mac",
+   "sha256": "dd8d63d14378f3d970b01d46f98596a091126aed7935fab49ad4a328040f454a"
+  },
+  {
+   "file": "0869.npz",
+   "source": "windows",
+   "sha256": "2cb84be32445bd4f98f58f5b521873730069b01af3acb0252adc542184f8c97b"
+  },
+  {
+   "file": "0870.npz",
+   "source": "mac",
+   "sha256": "4e5d2552cc60b418d816f087077c072e15244710706f75936837a9f93d6603fc"
+  },
+  {
+   "file": "0871.npz",
+   "source": "windows",
+   "sha256": "a07fb0ffb8fc551ecff30cdca428de1668b99984c2f832f9fc14567b6e1f4e8b"
+  },
+  {
+   "file": "0872.npz",
+   "source": "mac",
+   "sha256": "24b2a434528b7614213dc17649aeeaf073f6d5db6324c01ff80593ee4500ca0b"
+  },
+  {
+   "file": "0873.npz",
+   "source": "windows",
+   "sha256": "f6aee127cdd9442911c150e57d041bbfb3ea96f3a3a7bd6f0067625532e6cd4f"
+  },
+  {
+   "file": "0874.npz",
+   "source": "mac",
+   "sha256": "61f4199a468625a75349503d532c85b1323a000086b598286e70c42a90bf8488"
+  },
+  {
+   "file": "0875.npz",
+   "source": "windows",
+   "sha256": "3265dcbcc462e845c854170d714cc2cb4442cbf015298bc903053dec25992da2"
+  },
+  {
+   "file": "0876.npz",
+   "source": "mac",
+   "sha256": "ffddecd431c05275eeebb4dd13c5bca990f2c7fd2fabb81fcedc42bd2fbf2d3f"
+  },
+  {
+   "file": "0877.npz",
+   "source": "windows",
+   "sha256": "49234fe8fcf0cec9a193d690a33258070b8e22bd7b570cc7d9217466cdbee4df"
+  },
+  {
+   "file": "0878.npz",
+   "source": "mac",
+   "sha256": "3ab1e21797efa06333c72991a36de7d79e938923ca7fe4279183fa7f7a62a137"
+  },
+  {
+   "file": "0879.npz",
+   "source": "windows",
+   "sha256": "b751cc4967d18515394ea12f17fce73ee9db21e15a7bc10e1cd74ea9e6fa8574"
+  },
+  {
+   "file": "0880.npz",
+   "source": "mac",
+   "sha256": "c70683bdcd6724769c1aa5189b70835a987fbca0e897e82c7b1f5b0603dd00b1"
+  },
+  {
+   "file": "0881.npz",
+   "source": "windows",
+   "sha256": "96501f416390d14b2e085c3b03134553be070fd2c9723d87e2a5ee4ae4ab3314"
+  },
+  {
+   "file": "0882.npz",
+   "source": "mac",
+   "sha256": "504a4cd046df18f92667cf0f87e5b36dee44cf739e144600ba4ce17410d921bc"
+  },
+  {
+   "file": "0883.npz",
+   "source": "windows",
+   "sha256": "46e4bc0213a770b6edd46f53fa76c698415be672b5d64306c90832e81cd08b16"
+  },
+  {
+   "file": "0884.npz",
+   "source": "mac",
+   "sha256": "1b88afdffd007e59d5b3261b0c2818f2a0a5e508a5db95adf64c7c4ac1cb6b20"
+  },
+  {
+   "file": "0885.npz",
+   "source": "windows",
+   "sha256": "23533607e0f8db3b68fcd9ecf95faecd8a13411148d2b842238fea16695feee1"
+  },
+  {
+   "file": "0886.npz",
+   "source": "mac",
+   "sha256": "c9d1a0c4384cfbd66f4d93115ec0ec4c93f1a475b279734a4fe67edc350f6f1f"
+  },
+  {
+   "file": "0887.npz",
+   "source": "windows",
+   "sha256": "390c85367fb17df9b28f144803a55c425d0bc0f6c2c01d778b960812b67c70df"
+  },
+  {
+   "file": "0888.npz",
+   "source": "mac",
+   "sha256": "74d90abb7b9985e3f1259924254dac3b07a5e3b30a226c2fc8e49ce1e67319cd"
+  },
+  {
+   "file": "0889.npz",
+   "source": "windows",
+   "sha256": "285385784d33f9f4afc317e45580e992c9a2f18db85d93c290dda03a2692fa97"
+  },
+  {
+   "file": "0890.npz",
+   "source": "mac",
+   "sha256": "b35da79099b20766540c8785bdc8c8e2c22dd77f21849005f1e8e1c686b30057"
+  },
+  {
+   "file": "0891.npz",
+   "source": "windows",
+   "sha256": "69940ce1b5b7e0788c2216b77c40d977915f5d55fbb23a5546c5c07b2f314695"
+  },
+  {
+   "file": "0892.npz",
+   "source": "mac",
+   "sha256": "9ce8c1120699363f791402610e3c13ac29342bba6f7ece24839064211a5cb953"
+  },
+  {
+   "file": "0893.npz",
+   "source": "windows",
+   "sha256": "5900f540d2976ec2ab2a627504214c03993933a14909ab3fe83f1396ad19eb0f"
+  },
+  {
+   "file": "0894.npz",
+   "source": "mac",
+   "sha256": "234cfbce51aa60470de4953e5c476b6457c504eea8669ef8d90d4bd7e1664111"
+  },
+  {
+   "file": "0895.npz",
+   "source": "windows",
+   "sha256": "322f34cc58c9e0c9acbbeb9193b7a79de81c36473bffec51c5336ce21a53c648"
+  },
+  {
+   "file": "0896.npz",
+   "source": "mac",
+   "sha256": "b60ca996a2f2c8e54ac44081cb0a5c8120061270abb2c475b06b76900d4f1eba"
+  },
+  {
+   "file": "0897.npz",
+   "source": "windows",
+   "sha256": "56b871c38143f536c4d91ffdea2d307ef9f884e2f2d588cc6279a7cf7c4a258e"
+  },
+  {
+   "file": "0898.npz",
+   "source": "mac",
+   "sha256": "4065401c9df8de07f8f2ae2604510e86c58a1c2284f038d0542e4776138b3aa0"
+  },
+  {
+   "file": "0899.npz",
+   "source": "windows",
+   "sha256": "3742b0e8c7af827a235315fee10db1b89c6db4bbde5974c254bd2fb10c0fa21a"
+  },
+  {
+   "file": "0900.npz",
+   "source": "mac",
+   "sha256": "9330ba1531a6b2763d807ccab92b8ab76cd14de9679cf9837f8b655529698a87"
+  },
+  {
+   "file": "0901.npz",
+   "source": "windows",
+   "sha256": "e95bc18ce5024b3aa8c1ae490390deb3ad7c59621e512d50cbed7c18c6443ec4"
+  },
+  {
+   "file": "0902.npz",
+   "source": "mac",
+   "sha256": "dc6230206b5f1d183e19cb6cf78ad0ea1013f223457a311a05dd1c71516f923e"
+  },
+  {
+   "file": "0903.npz",
+   "source": "windows",
+   "sha256": "f690e6f25908c1d3eb0be99d02b91507f2ecc4fbd44cb20369a951b3bfbea6b8"
+  },
+  {
+   "file": "0904.npz",
+   "source": "mac",
+   "sha256": "f9afb0d4308e50512c184af6e1e27c2aa7f7c2a9a2c078f3030a165802173bcb"
+  },
+  {
+   "file": "0905.npz",
+   "source": "windows",
+   "sha256": "dfa40afe5ed4e087eba73e2cc1247d25af3a99e6c328198c19c6d1bcd3ad3a8a"
+  },
+  {
+   "file": "0906.npz",
+   "source": "mac",
+   "sha256": "26c172b00f468a899afb0313086db69b354cf080f436fac41b724453f1410b30"
+  },
+  {
+   "file": "0907.npz",
+   "source": "windows",
+   "sha256": "2833d8b2d028cbfc1098baa65004cca546e43ce334d97192abec543580987b8c"
+  },
+  {
+   "file": "0908.npz",
+   "source": "mac",
+   "sha256": "d935590c0c3bdb9cee05ac3f19e3fed9ef347376b5b269e4bb78c4f8a0de0a17"
+  },
+  {
+   "file": "0909.npz",
+   "source": "windows",
+   "sha256": "08db2a80387b77b343bf8b87765d551e6179bbe8887532a2dd25336d8cc8af2a"
+  },
+  {
+   "file": "0910.npz",
+   "source": "mac",
+   "sha256": "19698534db5121b4323dd5bf63d85e3cc54a56e9fa57bc8d88c4d816033c920e"
+  },
+  {
+   "file": "0911.npz",
+   "source": "windows",
+   "sha256": "f27dc7196ef528a26b62d4dd328a5462ddca3f8aef0edc8d3a280a13e56cc5f7"
+  },
+  {
+   "file": "0912.npz",
+   "source": "mac",
+   "sha256": "c36a577cced8b959da833ade3469643fc48a1933a56f8a5d93aedf04a0c4ebf5"
+  },
+  {
+   "file": "0913.npz",
+   "source": "windows",
+   "sha256": "f24e49fae6e16ca5163837c2426be5357dcf3a52b62a26f7560d0b9a960a2611"
+  },
+  {
+   "file": "0914.npz",
+   "source": "mac",
+   "sha256": "07ec8b2e1daa8051faa287e37955ea592b6bdb4af49736effc354fc3332947eb"
+  },
+  {
+   "file": "0915.npz",
+   "source": "windows",
+   "sha256": "ea8c7ac034773bb20ec9d590694114471e65b6116e27cf197830dce845bad8be"
+  },
+  {
+   "file": "0916.npz",
+   "source": "mac",
+   "sha256": "65927ee2da195d4ef1a636edc10fc1042b6bdd94f41e9170986669993d098274"
+  },
+  {
+   "file": "0917.npz",
+   "source": "windows",
+   "sha256": "bba3d8c1cb0fd17329b0d1155ed168d674ed1e5ff4b32d4da994a80b5c0fe2fa"
+  },
+  {
+   "file": "0918.npz",
+   "source": "mac",
+   "sha256": "2a6358b3991f8d6db795e5859a90e447437f1df4d0f3a8cc52963ec68993617f"
+  },
+  {
+   "file": "0919.npz",
+   "source": "windows",
+   "sha256": "adfc0bf8da4e8ab79a04943e7312ae8164823a571cf7d206e7aa11cc4e238fbb"
+  },
+  {
+   "file": "0920.npz",
+   "source": "mac",
+   "sha256": "39bb305afc0bc770358a6b51b0a12fb15526ca96f239ed78db88c3d720bb02a4"
+  },
+  {
+   "file": "0921.npz",
+   "source": "windows",
+   "sha256": "5911eb0f4a8851672cbb2fe9318e80b687fb9d9f5878b15ae27853602268e422"
+  },
+  {
+   "file": "0922.npz",
+   "source": "mac",
+   "sha256": "b804b31a002c36fae05f5b95fdcc297f0c6a4060099ba2f38c5d5d916b453f48"
+  },
+  {
+   "file": "0923.npz",
+   "source": "windows",
+   "sha256": "484531515397d0730d9777d691267ed8cc5f64c5bae1cbb3a8c58a321347a78d"
+  },
+  {
+   "file": "0924.npz",
+   "source": "mac",
+   "sha256": "edd711108c7ef7ef8f88cefc598c72fff05c2e507e0d86ec212db6d1c2113288"
+  },
+  {
+   "file": "0925.npz",
+   "source": "windows",
+   "sha256": "eb9be6bbdfb49ac83fc228ce36344b27d35196d5a1f02a96e354f8b980e4237d"
+  },
+  {
+   "file": "0926.npz",
+   "source": "mac",
+   "sha256": "7289da6126248d602dc2e10d092b6773ce3d8ea1eda490b8c183ecaf987d6431"
+  },
+  {
+   "file": "0927.npz",
+   "source": "windows",
+   "sha256": "77a8e70fcfc6e2b7a47cb68db7a509ad9bad6a3bb47e63bdf0ff44a2994313c5"
+  },
+  {
+   "file": "0928.npz",
+   "source": "mac",
+   "sha256": "a2d653cdd0faf28d0cc1335e0705165ba045492fb94f717e7519bb4e3a07ec4d"
+  },
+  {
+   "file": "0929.npz",
+   "source": "windows",
+   "sha256": "82173028ab35b28a2a77141caece1d5181ef7635a124a33eb6d6eab6c363ef49"
+  },
+  {
+   "file": "0930.npz",
+   "source": "mac",
+   "sha256": "adbb5041a83801545df1c2cfb4eef3249cd7b6d7bd2effedc762f8a465976766"
+  },
+  {
+   "file": "0931.npz",
+   "source": "windows",
+   "sha256": "764524854b1379bbe8a7b135238607a9c531a9e745c476f4250ea6181ff63f97"
+  },
+  {
+   "file": "0932.npz",
+   "source": "mac",
+   "sha256": "f0caa30d911d511a97c4bb8758af92ee893597f3ca81f2f8352c773d309ddec5"
+  },
+  {
+   "file": "0933.npz",
+   "source": "windows",
+   "sha256": "86899c2f82abe43c73fb3892d615ace5c4a453e584379e9ef664f1046362fe1b"
+  },
+  {
+   "file": "0934.npz",
+   "source": "mac",
+   "sha256": "9e41d2075635d32b2d55bb5de53d2cd5fb3508dc52f005375eb617bbde48ab0f"
+  },
+  {
+   "file": "0935.npz",
+   "source": "windows",
+   "sha256": "fb1cb37dfca30467cdb0ba7bf495f9623fc9952a3434c977bae74118e48e9bf2"
+  },
+  {
+   "file": "0936.npz",
+   "source": "mac",
+   "sha256": "d4fd6dfb81f4430a6e531e23ee0c8c236586ec8d2a88ca98d0814c54055ab9b4"
+  },
+  {
+   "file": "0937.npz",
+   "source": "windows",
+   "sha256": "8d031acef8268a4d9677875cbd4ac5209747a695f80b84f316b14be395a61326"
+  },
+  {
+   "file": "0938.npz",
+   "source": "mac",
+   "sha256": "8d2d36f0942b23ec78e5a4003c56b6ceda8da653f1a7401e4885c40b7670162b"
+  },
+  {
+   "file": "0939.npz",
+   "source": "windows",
+   "sha256": "f9d6282de82367eb875e36cb71c12ed9108f758ab2bed83ca96b55088feaed02"
+  },
+  {
+   "file": "0940.npz",
+   "source": "mac",
+   "sha256": "0cb15f6fd8c7aa1a2bddb8bc74b458482970ef391dfafb5d4dc38a2b05fac942"
+  },
+  {
+   "file": "0941.npz",
+   "source": "windows",
+   "sha256": "6e71b837176f3b10c608d56b384922e97773fae03d94474871c37ffb31aa8a1c"
+  },
+  {
+   "file": "0942.npz",
+   "source": "mac",
+   "sha256": "905bb74f884eb7deefaf09aa43f03ac97f3e938c45b3c79eda061cd947b67149"
+  },
+  {
+   "file": "0943.npz",
+   "source": "windows",
+   "sha256": "8ff55a3096d9e44c5867929f867352f9933837278122b6048f9486a8cdf50d4e"
+  },
+  {
+   "file": "0944.npz",
+   "source": "mac",
+   "sha256": "6776860fe8c924825eec7bb0a07ef7d88bc134504e0c589b02d9f7d9ac969378"
+  },
+  {
+   "file": "0945.npz",
+   "source": "windows",
+   "sha256": "04b2b9c5066966f3dc0c4293a7cde38a27c742d9bf83bdc725562adeb20fade4"
+  },
+  {
+   "file": "0946.npz",
+   "source": "mac",
+   "sha256": "b1d2ddf8b6465dfe9f761e9002bd36b1c1e0dd43572940e35f2f12e573e83d1a"
+  },
+  {
+   "file": "0947.npz",
+   "source": "windows",
+   "sha256": "e18b4569c77e126013555b3a8942682f92da4fd358707c678c565d4a7bc550ca"
+  },
+  {
+   "file": "0948.npz",
+   "source": "mac",
+   "sha256": "6b65b933d3ba6ad4323d174565b4044a36655b9e7f3569ffb71c890b2ee51f9f"
+  },
+  {
+   "file": "0949.npz",
+   "source": "windows",
+   "sha256": "cfb4515ea19405a334db5173b22226ada49947220dcec50e8450b31be44b0ddc"
+  },
+  {
+   "file": "0950.npz",
+   "source": "mac",
+   "sha256": "b1d2ddf8b6465dfe9f761e9002bd36b1c1e0dd43572940e35f2f12e573e83d1a"
+  },
+  {
+   "file": "0951.npz",
+   "source": "windows",
+   "sha256": "bd09330fc13e40c611dd317c268cd6ccddf705f7dde754cc9de885fce5c5ca0f"
+  },
+  {
+   "file": "0952.npz",
+   "source": "mac",
+   "sha256": "505da4420efbdf6b77ad170e13e273c13485242b82a68e49d367db9eb6d5cc49"
+  },
+  {
+   "file": "0953.npz",
+   "source": "windows",
+   "sha256": "84b0eacc5dda918d280f8758e71d481d02639361b334e27d51988e024507a386"
+  },
+  {
+   "file": "0954.npz",
+   "source": "mac",
+   "sha256": "1879cf47b7c41eb621400859589dfc065b75d2f0a75a0042c83fcfdadc3bb614"
+  },
+  {
+   "file": "0955.npz",
+   "source": "windows",
+   "sha256": "955bf75ade464e592e7678a59f4ad08b7c3608ac6853b62b7ac6f475cf0ba160"
+  },
+  {
+   "file": "0956.npz",
+   "source": "mac",
+   "sha256": "35b6677c43e4433ef1a0060a5fff6a0cee1ff654d05b9175de7a30de971fd5e7"
+  },
+  {
+   "file": "0957.npz",
+   "source": "windows",
+   "sha256": "c3ca25103d1f3370e521d75e1089975757bcde41ce759c061dba84cad3cfc4c6"
+  },
+  {
+   "file": "0958.npz",
+   "source": "mac",
+   "sha256": "b1388c23b7a2428b622bc6c6cb1c9011a90142a743b3069406b5e9328cc24e2f"
+  },
+  {
+   "file": "0959.npz",
+   "source": "windows",
+   "sha256": "791a1ca9a1c6c86ba405c6652662b3f66a6e442b55f79c540fa2b19995382b92"
+  },
+  {
+   "file": "0960.npz",
+   "source": "mac",
+   "sha256": "0634bfd6fa90222e2e509376a5e5468d3a7793336bd9daf4cf9200d163dc86d4"
+  },
+  {
+   "file": "0961.npz",
+   "source": "windows",
+   "sha256": "f18b0cf2ef41ffeeb5cfec3892d0676fc38db380be8e138996cde519c7a48bf0"
+  },
+  {
+   "file": "0962.npz",
+   "source": "mac",
+   "sha256": "3362c16df0d415d69a2c490b86fbb502dce7ccf64d9753a4876b63b20002361c"
+  },
+  {
+   "file": "0963.npz",
+   "source": "windows",
+   "sha256": "c266680788b8eb72a20857a822130537d43eaed7730da4970630d67f6da776a5"
+  },
+  {
+   "file": "0964.npz",
+   "source": "mac",
+   "sha256": "c422a6c59f10a4ef13259f33409a2e8d4aa670fd372c7512e0afd5318109fa5e"
+  },
+  {
+   "file": "0965.npz",
+   "source": "windows",
+   "sha256": "041c6e82c9accf4b821dc149b6d3af634a83b2ebeefe41bd68fd77c879bb1ee6"
+  },
+  {
+   "file": "0966.npz",
+   "source": "mac",
+   "sha256": "7f38b8978e3fc2593a3a756bca90cb451df0fdb020d7910e576bc6cec86c5400"
+  },
+  {
+   "file": "0967.npz",
+   "source": "windows",
+   "sha256": "c7c83ad45997f6d28518f3e1b1e869aa635a208362be8c133448be9d2eaffd55"
+  },
+  {
+   "file": "0968.npz",
+   "source": "mac",
+   "sha256": "249a4802d4da7b82debb544fa7c902a860a8bf58f28123376760265a95cb009d"
+  },
+  {
+   "file": "0969.npz",
+   "source": "windows",
+   "sha256": "96ef8c3d37d9ef9a452fe54feb3b6bb44cff1a2613efa7db35c108c0c40aa3d0"
+  },
+  {
+   "file": "0970.npz",
+   "source": "mac",
+   "sha256": "d558ec9eaba1654a75659094850422f2d2be563d942a9b0a33342fea1506ea0b"
+  },
+  {
+   "file": "0971.npz",
+   "source": "windows",
+   "sha256": "4c8fd13e06dc4a0f32beb4bde2d661d24f04f487ac5886ab40af91a2f050dc11"
+  },
+  {
+   "file": "0972.npz",
+   "source": "mac",
+   "sha256": "24b2a434528b7614213dc17649aeeaf073f6d5db6324c01ff80593ee4500ca0b"
+  },
+  {
+   "file": "0973.npz",
+   "source": "windows",
+   "sha256": "b54d67d5bd18f346a4cf5c510edc07f892c9ea290c5cb2553b4d4a6f9c7097a2"
+  },
+  {
+   "file": "0974.npz",
+   "source": "mac",
+   "sha256": "715722238d1071bc13db0d57f374baab19679540a2e3ea9b937b1153a4af2cb7"
+  },
+  {
+   "file": "0975.npz",
+   "source": "windows",
+   "sha256": "411401c1f31ae4bf27d8ac58cca78c3a7825b95ac77a8b90b65660c9b351abb2"
+  },
+  {
+   "file": "0976.npz",
+   "source": "mac",
+   "sha256": "d4cf779418544da5dd3fca5e4ab80888840aaf6c59f4aa11898c45c400469401"
+  },
+  {
+   "file": "0977.npz",
+   "source": "windows",
+   "sha256": "11841c57b63aeb0053a08a1c80807e7a5ef4371b5767d55b1bb9b5d573865090"
+  },
+  {
+   "file": "0978.npz",
+   "source": "mac",
+   "sha256": "2dc370d5c52e578a226d7a894147b9529203c9e7c98ffe79f37b1ad5fdda0b61"
+  },
+  {
+   "file": "0979.npz",
+   "source": "windows",
+   "sha256": "930ecbfae883bf648a28f253b7c6e3d6931754e80bdd5bd6c6968a8f793ca834"
+  },
+  {
+   "file": "0980.npz",
+   "source": "mac",
+   "sha256": "586c997275021b2cbfae6d59fd4a6c251eaa843a991a82bc8ae58f1f15859f7d"
+  },
+  {
+   "file": "0981.npz",
+   "source": "windows",
+   "sha256": "6f1c62c96382fc7c701d304a0110766e7bcd37d37f3e6c6d44bad1d581459b1b"
+  },
+  {
+   "file": "0982.npz",
+   "source": "mac",
+   "sha256": "592814c97b64884bda02d8710861ed47f5a134a27a0fe055388fadf8e59ed3b9"
+  },
+  {
+   "file": "0983.npz",
+   "source": "windows",
+   "sha256": "edfb890eb06df2313c0e6ce122cca793e9aac84232e1e4e45b8d895b6b05541e"
+  },
+  {
+   "file": "0984.npz",
+   "source": "mac",
+   "sha256": "9e162c41c13620c9d7ed25551101fe737fe62049c86fb61be628169f385b11ff"
+  },
+  {
+   "file": "0985.npz",
+   "source": "windows",
+   "sha256": "a11fc0b86e8f82f874cb014ef6f2b806ef9c83e428b88aedac398b8893f2cc80"
+  },
+  {
+   "file": "0986.npz",
+   "source": "mac",
+   "sha256": "95803da37967478ed1643464abd2c4f8ce6c2b24404d327ba3fbc97e217bbb54"
+  },
+  {
+   "file": "0987.npz",
+   "source": "windows",
+   "sha256": "4b31121aca24ee7441faa72bcd94322d5113ffcb607a3e075f72dcd5b138cc0e"
+  },
+  {
+   "file": "0988.npz",
+   "source": "mac",
+   "sha256": "eecbfad715008c7e89d1c31b7ee8b28e63326e2d7ec860c8cc259255f89edf44"
+  },
+  {
+   "file": "0989.npz",
+   "source": "windows",
+   "sha256": "d3f95d3e661d13e863ea8981f18a96d4f761fc5c2502bb17b1df52726fd292f0"
+  },
+  {
+   "file": "0990.npz",
+   "source": "mac",
+   "sha256": "24b2a434528b7614213dc17649aeeaf073f6d5db6324c01ff80593ee4500ca0b"
+  },
+  {
+   "file": "0991.npz",
+   "source": "windows",
+   "sha256": "9ef7759ad1331c3c86123382e264413d323218a8566095d2a58f2160cbe83460"
+  },
+  {
+   "file": "0992.npz",
+   "source": "mac",
+   "sha256": "02414687c5970e2251e7503219f794935a6f111dea69596aef27f8d865ae3e28"
+  },
+  {
+   "file": "0993.npz",
+   "source": "windows",
+   "sha256": "1ae9446bb6b11c57a2ece807ed9f0d4aabbf04b84bb375b448d4c1aa677836df"
+  },
+  {
+   "file": "0994.npz",
+   "source": "mac",
+   "sha256": "5a22c661b5bfc7914bfe63f0e5e6fef7dcef73e5d127f0bf1d191b4cd310c3a7"
+  },
+  {
+   "file": "0995.npz",
+   "source": "windows",
+   "sha256": "321accb2f611ad76da59fc6df7351934af2b9909372b6c374459e9085a0901fc"
+  },
+  {
+   "file": "0996.npz",
+   "source": "mac",
+   "sha256": "824d4e15e78fd6626da3f160816d367bbac9035dbd77e47489196c064cbc3427"
+  },
+  {
+   "file": "0997.npz",
+   "source": "windows",
+   "sha256": "689103b4d56fcd11767706d2028073d815e20680501c6988a2c6019348226f2c"
+  },
+  {
+   "file": "0998.npz",
+   "source": "mac",
+   "sha256": "3f9f603a579f08dd92f61e01170c78be76e5a739510e3785d14c46158a0c9413"
+  },
+  {
+   "file": "0999.npz",
+   "source": "windows",
+   "sha256": "68b6c2a86eb3b2ebfeac864b2c4c55c37ab521727f5e9c93771859442ef15389"
+  },
+  {
+   "file": "1000.npz",
+   "source": "mac",
+   "sha256": "df70d6557f90745526c95de9d9916c49e1a694378bc2fc819454035eef6130b6"
+  },
+  {
+   "file": "1001.npz",
+   "source": "windows",
+   "sha256": "a2bbc2e6d546a00c59306d3e63f284822b5b6b6a89b12e19d30982f482f12442"
+  },
+  {
+   "file": "1002.npz",
+   "source": "mac",
+   "sha256": "6bf3a9c04d984d7009bebd4575516a596dfc722211adaf005c72fb9e696ca583"
+  },
+  {
+   "file": "1003.npz",
+   "source": "windows",
+   "sha256": "1a42cbe536b43a062bf0560b0380710345e12ef8d04f85f8250b9a08cc29c735"
+  },
+  {
+   "file": "1004.npz",
+   "source": "mac",
+   "sha256": "13eb9574fdbb5d5a68a743bc9e2aad07e484e18e724206977704753c4b45138a"
+  },
+  {
+   "file": "1005.npz",
+   "source": "windows",
+   "sha256": "784cf3e7290755c4800176070d04580bfa3d615d0887499a014a3bf4e10eaafb"
+  },
+  {
+   "file": "1006.npz",
+   "source": "mac",
+   "sha256": "c8237b27eafb9c7ed3b869fefeecb1c7d6d6399387fa8e4e484a5552afafc1df"
+  },
+  {
+   "file": "1007.npz",
+   "source": "windows",
+   "sha256": "68f6d48333b4fe6f12a0f68efd16ef5fac944f885c6974191d7098f6855627ac"
+  },
+  {
+   "file": "1008.npz",
+   "source": "mac",
+   "sha256": "62590babe0eeffcf4348be6e1093696c98305467003b191daeb9fc7f92145a94"
+  },
+  {
+   "file": "1009.npz",
+   "source": "windows",
+   "sha256": "233e15ccb821c193883730c50c3ccf1949ca48f42a13f1687af9b57742169b94"
+  },
+  {
+   "file": "1010.npz",
+   "source": "mac",
+   "sha256": "23b458644b1ddd01b79a247bad1cd27f15d68cb823b7b25d14324c8f878e4944"
+  },
+  {
+   "file": "1011.npz",
+   "source": "windows",
+   "sha256": "605ec23e2c776d3cfbe2d078c8b96062432fcb443be98334ee7c0c36ca6ff714"
+  },
+  {
+   "file": "1012.npz",
+   "source": "mac",
+   "sha256": "f4ca44cc8bdab8439216be06e72939241e97ac4e5ab9537a87ddbcfb4aef9f3c"
+  },
+  {
+   "file": "1013.npz",
+   "source": "windows",
+   "sha256": "d3ba850851affd1f147af1b75c93c51a2bba91722db89df7a4d043b1b2ad20bc"
+  },
+  {
+   "file": "1014.npz",
+   "source": "mac",
+   "sha256": "5af2337bf741b6a98f5b06ac7e303fdd283036f427e7d86dc294163b074a9346"
+  },
+  {
+   "file": "1015.npz",
+   "source": "windows",
+   "sha256": "6e894eb64107daed675fa69f5644dd12c7658c5d1e0277b2781155452586e213"
+  },
+  {
+   "file": "1016.npz",
+   "source": "mac",
+   "sha256": "701525a3ef249cbbd18e778ef5e83166f94217f9c3046723112dca1e3cf1f626"
+  },
+  {
+   "file": "1017.npz",
+   "source": "windows",
+   "sha256": "76732b87646fc87da12a913e72c015ef8ae559905cedd09d4322c2ddd4d5a51e"
+  },
+  {
+   "file": "1018.npz",
+   "source": "mac",
+   "sha256": "07ed1acb6ba279583f17bd8d0d7819d8cd686f9d7fdf051a87640a04d04922dd"
+  },
+  {
+   "file": "1019.npz",
+   "source": "windows",
+   "sha256": "54be8d24dcce60ef656cc173caaa6922fe686d6800a597ff44a00176033960c3"
+  },
+  {
+   "file": "1020.npz",
+   "source": "mac",
+   "sha256": "3a57d44b4efdcfd54da14e7329615ceeb0031d8d559be936259432327ca3d7ed"
+  },
+  {
+   "file": "1021.npz",
+   "source": "windows",
+   "sha256": "b07c9a8f05d7e8ec75eee99445d8d75b6f33b4050fb657e699a5d79bb0f21734"
+  },
+  {
+   "file": "1022.npz",
+   "source": "mac",
+   "sha256": "bd4ce1dcb28aef3362f03f12cb472e69dafb0a429e7d0ea71e463e51ae205923"
+  },
+  {
+   "file": "1023.npz",
+   "source": "windows",
+   "sha256": "6f2b7ceeecbc3d929aabc1a4532879626c19252e67a0b26f73ea6ef1122e0fa7"
+  },
+  {
+   "file": "1024.npz",
+   "source": "mac",
+   "sha256": "d4dab7a5d98a271f56c16b9daac820c803962f0d34863661056e155103774da1"
+  },
+  {
+   "file": "1025.npz",
+   "source": "windows",
+   "sha256": "81f7b2e2271188819c3aab4b71d24761abdd0a6ccf59da732b9e37347605f5a2"
+  },
+  {
+   "file": "1026.npz",
+   "source": "mac",
+   "sha256": "e8d7b74d0879b760fa185fb4a539af3ceca19e3390343aaeed3421e566c85112"
+  },
+  {
+   "file": "1027.npz",
+   "source": "windows",
+   "sha256": "2f545c8ffd1c3548c76e7073da83e998b202c0c539a47a1f636f06a6d46514f2"
+  },
+  {
+   "file": "1028.npz",
+   "source": "mac",
+   "sha256": "f7d554bd284e8f28da58ee4741da78bdc0a4cf656d75e319ca787bc99dc0220f"
+  },
+  {
+   "file": "1029.npz",
+   "source": "windows",
+   "sha256": "82cccdf43d2099fc5685c2b77f528790784d6da3397a38fc330838d638dfc272"
+  },
+  {
+   "file": "1030.npz",
+   "source": "mac",
+   "sha256": "c69b7365a0155fe870eccd9df22e481cab7165a390f40413eca87ffd55c06b07"
+  },
+  {
+   "file": "1031.npz",
+   "source": "windows",
+   "sha256": "dd139d6bf0b6dfdada9da8317b8ba9a6e4f468de0083479a52fcb22c06d83f93"
+  },
+  {
+   "file": "1032.npz",
+   "source": "mac",
+   "sha256": "b2338aef82b173b88bfb7607be59d79bf113384d94b27a760a9af4cd78e3dd69"
+  },
+  {
+   "file": "1033.npz",
+   "source": "windows",
+   "sha256": "dd6e6752040d6794bcfef26bdc750a269f96178cdbc986ae1404411791c5d742"
+  },
+  {
+   "file": "1034.npz",
+   "source": "mac",
+   "sha256": "d14af724dbb1929f3f0540d8df8cb59838385285c305abc6ff14e74ad42feb4d"
+  },
+  {
+   "file": "1035.npz",
+   "source": "windows",
+   "sha256": "f5edf2d3f6919c213d204856bba0765d57392e1e9e9ddd698e579a6d484a4cbd"
+  },
+  {
+   "file": "1036.npz",
+   "source": "mac",
+   "sha256": "e16bb8a39b5e232706fd62b17704bc42267077aa06a954e14c92695168e5ab9d"
+  },
+  {
+   "file": "1037.npz",
+   "source": "windows",
+   "sha256": "b728244831ad81771b8f85438a3862c65f8020c0172edc4110dab6cee51befa8"
+  },
+  {
+   "file": "1038.npz",
+   "source": "mac",
+   "sha256": "8748361bded9c3e901184673792f4d517686d389125aa34e3058522804efcb92"
+  },
+  {
+   "file": "1039.npz",
+   "source": "windows",
+   "sha256": "bff9ee49539ef9faafe6191a43a38617af8bae2db1b6869bb8e80030aefa35b4"
+  },
+  {
+   "file": "1040.npz",
+   "source": "mac",
+   "sha256": "d779066afcb9bf8c880a622cac33db5728a477997a1d5ce5aab6d29ca1945b36"
+  },
+  {
+   "file": "1041.npz",
+   "source": "windows",
+   "sha256": "a9a880eae3ae49cf5cace1b42f60422824553b5f238b5ea2d7b2efa5bb105e2b"
+  },
+  {
+   "file": "1042.npz",
+   "source": "mac",
+   "sha256": "83b8ab3822ea31724fcf78cd29ab12cff8a12a9df6eca839e9f36f8c49c6df59"
+  },
+  {
+   "file": "1043.npz",
+   "source": "windows",
+   "sha256": "191c6bcbe6ece4c33476de69fa3a580b979d512f5b0a1155ba21b15153002d7e"
+  },
+  {
+   "file": "1044.npz",
+   "source": "mac",
+   "sha256": "79c7c085df0e6f6bc77cc14c058fe9e6f5bebb8aec4fcd809f775e2fdb6b8dee"
+  },
+  {
+   "file": "1045.npz",
+   "source": "windows",
+   "sha256": "cfd8b03d0de06e4245c4060663e1feb457b0b053c6daf151cf7f40e5922fa216"
+  },
+  {
+   "file": "1046.npz",
+   "source": "mac",
+   "sha256": "c4f2b980c9c343b92f793c88beee7bd8f0177ebc7226a4e1f78a6efc3c56c69e"
+  },
+  {
+   "file": "1047.npz",
+   "source": "windows",
+   "sha256": "000257bf35a20970dbc160a35291bbe1cbe1eaeeedd2afb74156c5ecefe90bbe"
+  },
+  {
+   "file": "1048.npz",
+   "source": "mac",
+   "sha256": "472dc3b05db59f52a12dcf84a0884c6ff0c27606c055f74857aa2122d042540a"
+  },
+  {
+   "file": "1049.npz",
+   "source": "windows",
+   "sha256": "1d67daf5750fc98df444324598b27bf2fcd8a5f9d5c19f457701d0fe6cf418f6"
+  },
+  {
+   "file": "1050.npz",
+   "source": "mac",
+   "sha256": "cff74e84e5e0b61c0b0e414dd7d70c4c2bbeadfa75dd8e375a1e905392bb4695"
+  },
+  {
+   "file": "1051.npz",
+   "source": "windows",
+   "sha256": "aa112200f3c573b5d1ae39f2b71d2fe871a8c40fa261206621a6510eacefed08"
+  },
+  {
+   "file": "1052.npz",
+   "source": "mac",
+   "sha256": "cfdc3ba521f8a91d3b7d38b704709c3e8af8a62fa5010aaf2eaab8681de0f55a"
+  },
+  {
+   "file": "1053.npz",
+   "source": "windows",
+   "sha256": "cd0cf3cfb39c77f677c1c5438fcf72b5bdb928b47d1cfc43968eb9faf0e5e77f"
+  },
+  {
+   "file": "1054.npz",
+   "source": "mac",
+   "sha256": "545d89354c3982c3975b3add3242d88b22afff88cedf3df117e7daee835f0c7a"
+  },
+  {
+   "file": "1055.npz",
+   "source": "windows",
+   "sha256": "b41c854adf4ef4a35f9de789cdec2d99ac6ef77b3bf504fd13c56c26d4f5c208"
+  },
+  {
+   "file": "1056.npz",
+   "source": "mac",
+   "sha256": "9bac575b1a754d50b00d701798ca1944e31a6e75557116d201b8a54d1a6d6af8"
+  },
+  {
+   "file": "1057.npz",
+   "source": "windows",
+   "sha256": "78c5b61b30fb1f79a97687d4d11cb9f9579d27e4f311f46d48ebe228d8176ec3"
+  },
+  {
+   "file": "1058.npz",
+   "source": "mac",
+   "sha256": "0aa18700f67f973b2191fad86adb7b9745020c3fb457b7b1c08096ea223d0e9f"
+  },
+  {
+   "file": "1059.npz",
+   "source": "windows",
+   "sha256": "2ad0ecaec4e5ddd39962249479c41dfb1b5207429c9f687a83412f7fc5713d0d"
+  },
+  {
+   "file": "1060.npz",
+   "source": "mac",
+   "sha256": "079819aefedf2faae1c7b8f61cde9d12830868ad540bd1882c78d80eb1926293"
+  },
+  {
+   "file": "1061.npz",
+   "source": "windows",
+   "sha256": "a8cb1bf007b3d001a20bdb8397207f0b038aa3e0e3677f657f98b10612b681f7"
+  },
+  {
+   "file": "1062.npz",
+   "source": "mac",
+   "sha256": "d77eb25dac76e5b0397c7d565bf7afeefe02d081a7e42b13eb06b2f5672d17c1"
+  },
+  {
+   "file": "1063.npz",
+   "source": "windows",
+   "sha256": "456a610fc324a19522fa10063fea2a06db69bb07d558b03050acf11ec60f5a86"
+  },
+  {
+   "file": "1064.npz",
+   "source": "mac",
+   "sha256": "48eea43a81a4d0e143a49a7786e9a8dfc50d39b919fe93d3c619088c06f8bb5a"
+  },
+  {
+   "file": "1065.npz",
+   "source": "windows",
+   "sha256": "0a6fa5f7354c43c11c7a824461d9ef9c9bec38ed3484972a84b3dc90fb340ad2"
+  },
+  {
+   "file": "1066.npz",
+   "source": "mac",
+   "sha256": "45e250d9dd16f785e4c091139ab7b5be06ecc62f6aa9566225bfb43e03f80d86"
+  },
+  {
+   "file": "1067.npz",
+   "source": "windows",
+   "sha256": "7637e3e19bef4f52cffcc4ba3f388a631b79fc93f19384cfcb310082f8e048c6"
+  },
+  {
+   "file": "1068.npz",
+   "source": "mac",
+   "sha256": "93aeeb0f9dabe64d58ca0cc3ba57b7b32437c19e94660ec2f62911cc2b9b2720"
+  },
+  {
+   "file": "1069.npz",
+   "source": "windows",
+   "sha256": "f2e507cf0912af04c2b238a1a9174901008412d3980dfa949a39e712528e1ebf"
+  },
+  {
+   "file": "1070.npz",
+   "source": "mac",
+   "sha256": "0f69b050b15e00927c9288942ce3a8f39fd00dc9831d403f5f70f46d62634784"
+  },
+  {
+   "file": "1071.npz",
+   "source": "windows",
+   "sha256": "15aec42f06f540dbf2cbe7bece1b4dfe0e1d4763b24f9ec99754215f338d8aa2"
+  },
+  {
+   "file": "1072.npz",
+   "source": "mac",
+   "sha256": "1dde3b581766bf80d9a86b7cd25b04ccc3a1ddbbd096e34fb7a2d2ec1fc29076"
+  },
+  {
+   "file": "1073.npz",
+   "source": "windows",
+   "sha256": "c4aaea32f38b776e7147ea34d27661f8be45ca8fcdcb87f830009d8b6dcd1668"
+  },
+  {
+   "file": "1074.npz",
+   "source": "mac",
+   "sha256": "ed6ad7025cad681151b4364b5aee426211748d15197b7253a57e5783eac7fa78"
+  },
+  {
+   "file": "1075.npz",
+   "source": "windows",
+   "sha256": "72631b30eaf22a6add328ae245fe9d18ae62b8d4ab4cdb9ba9bfd19909b7bef6"
+  },
+  {
+   "file": "1076.npz",
+   "source": "mac",
+   "sha256": "286cb5aeb9c51a8666c171604f9ff82e8a4a5ba463db5e556a82b1a467553387"
+  },
+  {
+   "file": "1077.npz",
+   "source": "windows",
+   "sha256": "20c40251585d09446fb5ba1d84d1d7e28eb2ffaf6d47168cf827c79736208269"
+  },
+  {
+   "file": "1078.npz",
+   "source": "mac",
+   "sha256": "ed78ec7e61ab5cfb7bfe495ea8e0e24b78f27cb062155b31095bba1f29d24066"
+  },
+  {
+   "file": "1079.npz",
+   "source": "windows",
+   "sha256": "24fd082d989662e42ba406c38605946b670600610d7c9826f1f40eabd386fdae"
+  },
+  {
+   "file": "1080.npz",
+   "source": "mac",
+   "sha256": "bfd0b060417afcb81c41a38037fe763c7e5584d6056284c687cf4d2c862252ef"
+  },
+  {
+   "file": "1081.npz",
+   "source": "windows",
+   "sha256": "393b31cdfb52d6ac997e9e1dee5de1b975adb30c3c0952bd2ca35623178c6e6a"
+  },
+  {
+   "file": "1082.npz",
+   "source": "mac",
+   "sha256": "c484261b2fd0d1022e61a7beecf5e5d36a01ad1b99b86653341d021fcdec4a9e"
+  },
+  {
+   "file": "1083.npz",
+   "source": "windows",
+   "sha256": "3a1b644c8fac0fb5e946e19093e93ddc3bf590d72bd9d18c0e086e7b490bfee7"
+  },
+  {
+   "file": "1084.npz",
+   "source": "mac",
+   "sha256": "2983e00187ea95e6fd291c2ca495cf7609c6e447e2baad347bce9580d0baf5d5"
+  },
+  {
+   "file": "1085.npz",
+   "source": "windows",
+   "sha256": "bb2c1c728f8010c6ec639c9afc0f897f7bfc4cdaaae1c96228c65be3838608d0"
+  },
+  {
+   "file": "1086.npz",
+   "source": "mac",
+   "sha256": "aa3d23e14cda4d93c871087960e4780078745b05ee549171b456b368b6464e83"
+  },
+  {
+   "file": "1087.npz",
+   "source": "windows",
+   "sha256": "f0d2ebe7064e5aff3a7c6370405698ac6a90d28b6eaa191518d8b21a1ff99c7f"
+  },
+  {
+   "file": "1088.npz",
+   "source": "mac",
+   "sha256": "9f4fba738d3fdb6bd731de235cdb9a9395b3e6e956b7005df4c122c795933b56"
+  },
+  {
+   "file": "1089.npz",
+   "source": "windows",
+   "sha256": "f8893f35c06c21b70c5b81c3cabe883c903e99152387d311f12163406f07e00c"
+  },
+  {
+   "file": "1090.npz",
+   "source": "mac",
+   "sha256": "ac3046c0e6c0bc21aba169283995594c36b9686e20a1d3a70952e723d1463fcd"
+  },
+  {
+   "file": "1091.npz",
+   "source": "windows",
+   "sha256": "6421bf62f0777f2d628443ec981a09f9bc8a289f8b189c7f1088cc8a38a90945"
+  },
+  {
+   "file": "1092.npz",
+   "source": "mac",
+   "sha256": "2a174dc0f611488aa7a514a17d07d2ac3580a13eb03d2b851ce3bb6420188423"
+  },
+  {
+   "file": "1093.npz",
+   "source": "windows",
+   "sha256": "68f6d48333b4fe6f12a0f68efd16ef5fac944f885c6974191d7098f6855627ac"
+  },
+  {
+   "file": "1094.npz",
+   "source": "mac",
+   "sha256": "24b2a434528b7614213dc17649aeeaf073f6d5db6324c01ff80593ee4500ca0b"
+  },
+  {
+   "file": "1095.npz",
+   "source": "windows",
+   "sha256": "eb175040324ece13134cfcf6379013e8d75948d29e3144b7182bbd39722a716e"
+  },
+  {
+   "file": "1096.npz",
+   "source": "mac",
+   "sha256": "d9bb2f9379a71d18fd7b3a2177914690d285aa7fa7a8d7761b377f1a296e6932"
+  },
+  {
+   "file": "1097.npz",
+   "source": "windows",
+   "sha256": "30eb2c93bf19c1ffd2747e84b71393d524a6987754e8710eb973ade52db8a749"
+  },
+  {
+   "file": "1098.npz",
+   "source": "mac",
+   "sha256": "77699df79de43fd40650eb41e6f8e6d5179f977569256f5fa7a4c21a6adaee7c"
+  },
+  {
+   "file": "1099.npz",
+   "source": "windows",
+   "sha256": "411d3542183fcef6189351acf7299d8e382d1308f755d2f7584898c780903765"
+  },
+  {
+   "file": "1100.npz",
+   "source": "mac",
+   "sha256": "a8df57487f487c9b72c4359f1907c0805d63657b050deb1e6137b7f47882a1c7"
+  },
+  {
+   "file": "1101.npz",
+   "source": "windows",
+   "sha256": "ebc756121d3d10d6c7ba2832fb32bbe2032944296ccd7f62827028c3641b481a"
+  },
+  {
+   "file": "1102.npz",
+   "source": "mac",
+   "sha256": "47c01be9790cc8672bae68fcdaf3ae23733a1101ab1fe67ff802f42ebf17edff"
+  },
+  {
+   "file": "1103.npz",
+   "source": "windows",
+   "sha256": "84983ff8812f20d60d1df58cec2d5e24977af01f736f7047138d4a527725a164"
+  },
+  {
+   "file": "1104.npz",
+   "source": "mac",
+   "sha256": "785d685ffa33695413a636560bfd7054b3a9701af1b21f751cc0b146bf0157b9"
+  },
+  {
+   "file": "1105.npz",
+   "source": "windows",
+   "sha256": "8a682fe42425a165f8695fb8988669860666b3ab904ed029b574f2dc8f469aa7"
+  },
+  {
+   "file": "1106.npz",
+   "source": "mac",
+   "sha256": "82d75216746a392ce37a081b4eb674b72f9f3f9e9227bb7d59763dfabcff4f3c"
+  },
+  {
+   "file": "1107.npz",
+   "source": "windows",
+   "sha256": "b9924466a7bc4ebfeb56586b16dca10dd49d43507b52109aa069af834f6ffaaf"
+  },
+  {
+   "file": "1108.npz",
+   "source": "mac",
+   "sha256": "5e03ac721bde843764a39a4c3c0e91e11e820e06de7f7eb7faf0b59962d2d5b5"
+  },
+  {
+   "file": "1109.npz",
+   "source": "windows",
+   "sha256": "fff712a0a40a309bd0dde6ccbdf3669a8a535c462b673c1399de6768dde6bc4b"
+  },
+  {
+   "file": "1110.npz",
+   "source": "mac",
+   "sha256": "9244158907f09ae3399d1fcf817f2b6a2bd4816016ced230b807a02fb6d7f13a"
+  },
+  {
+   "file": "1111.npz",
+   "source": "windows",
+   "sha256": "f6341e5406443cc96f590b43ac080505749da33df8d92883f5c6e31568210673"
+  },
+  {
+   "file": "1112.npz",
+   "source": "mac",
+   "sha256": "ea7b25ce5e233246bb06f07216922a0e37ae33e80f24b1f22f35d3c4f4b693e3"
+  },
+  {
+   "file": "1113.npz",
+   "source": "windows",
+   "sha256": "70b86aa3aac1bdf22ecf5717a5c3bf0fec73e88f98715f262ddd71737e647319"
+  },
+  {
+   "file": "1114.npz",
+   "source": "mac",
+   "sha256": "21a7605b92f0380aee2f1f72cbd880982de2bf32b9756624b608d82c1ada2a2a"
+  },
+  {
+   "file": "1115.npz",
+   "source": "windows",
+   "sha256": "5831d55e34495c01604c3bf5c5fea20c02bb5b04836460116f40f00696607267"
+  },
+  {
+   "file": "1116.npz",
+   "source": "mac",
+   "sha256": "aae337d3bbe14ec3cf633e0f983c7b9abeffb786a46e093bcce0406fe9b2844b"
+  },
+  {
+   "file": "1117.npz",
+   "source": "windows",
+   "sha256": "2aa1fcf00decf7bae11f28321d7116eba1606859ba633d87a3ed1a5098d78c70"
+  },
+  {
+   "file": "1118.npz",
+   "source": "mac",
+   "sha256": "427a911561d3672a02f4b28142eae3e5ce90eec5c4bf0172538b252904ac824b"
+  },
+  {
+   "file": "1119.npz",
+   "source": "windows",
+   "sha256": "896dd8983a4c449bbfd21b88ec051f698cb414c0696dd07adfa63d85e7122a85"
+  },
+  {
+   "file": "1120.npz",
+   "source": "mac",
+   "sha256": "9b1480ea38bbf8c4f2547b5c7470d58952df58166f1981aa0df696c9d7e28736"
+  },
+  {
+   "file": "1121.npz",
+   "source": "windows",
+   "sha256": "28e3e94a6c477cd2501c81896b57f444b0e88f91060bf8aa94b399cf8492d28c"
+  },
+  {
+   "file": "1122.npz",
+   "source": "mac",
+   "sha256": "38ff1576073befeaed6439ba7ba146e87134f366da0c7ddbb43680e3e2af4f9e"
+  },
+  {
+   "file": "1123.npz",
+   "source": "windows",
+   "sha256": "8a682fe42425a165f8695fb8988669860666b3ab904ed029b574f2dc8f469aa7"
+  },
+  {
+   "file": "1124.npz",
+   "source": "mac",
+   "sha256": "9f79076f791022e87e87bd1f5b368d9fa220f71e41bdd0867ca82bbf38ff488f"
+  },
+  {
+   "file": "1125.npz",
+   "source": "windows",
+   "sha256": "3ed03aec51bcbc913babdc0109fa6dd38d268eaec0949bb1f605ff13b74b4346"
+  },
+  {
+   "file": "1126.npz",
+   "source": "mac",
+   "sha256": "05e49ebf4ff9fe74e74251e93f493494178601daf47e122a85e2c068aeb42b39"
+  },
+  {
+   "file": "1127.npz",
+   "source": "windows",
+   "sha256": "d840b224a60c56aafbcc3cd9383bffe06c348cb5805776daa4a4ea6d70f74031"
+  },
+  {
+   "file": "1128.npz",
+   "source": "mac",
+   "sha256": "7f01e3ce87a37ddb79cc255090397e8b5ba75cb1a46ef14d1469ef1629f1fa41"
+  },
+  {
+   "file": "1129.npz",
+   "source": "windows",
+   "sha256": "145e0aca1db93673c7dea102fd09ba5ae08a5d87801d878f3bc695261ab81f03"
+  },
+  {
+   "file": "1130.npz",
+   "source": "mac",
+   "sha256": "fadc587403974a254ed903b56118b8bdb6e8bced3925588d89fede70952bbd4a"
+  },
+  {
+   "file": "1131.npz",
+   "source": "windows",
+   "sha256": "9e0b32380d9ea272b3adf0f6335a74de42cb755f7a988979f1d9f43f994e08ed"
+  },
+  {
+   "file": "1132.npz",
+   "source": "mac",
+   "sha256": "e7e44388bcc282237fa80b317db56c4886be8f8178cd37339b7d5a87d150b91f"
+  },
+  {
+   "file": "1133.npz",
+   "source": "windows",
+   "sha256": "2dbe9c506a3ef5328cdb165fec754a4c593d9c8090aa5b1d5482d1f4d30f5591"
+  },
+  {
+   "file": "1134.npz",
+   "source": "mac",
+   "sha256": "849e3e3654800592be3be4a12eae5a150f43a79b969574b7e9d90869cd882194"
+  },
+  {
+   "file": "1135.npz",
+   "source": "windows",
+   "sha256": "b92623c5bf8e9d9377e1ab6f166a22c0d89820de7cff3885a1ef2f46f8257251"
+  },
+  {
+   "file": "1136.npz",
+   "source": "mac",
+   "sha256": "e1b43c9c6bc1d2326d582298e60cba87cd52265e324ccd1cd69857c7181c07ea"
+  },
+  {
+   "file": "1137.npz",
+   "source": "windows",
+   "sha256": "dd913c437f8fee1e9f2f2b40f3b33f6359dfaa0cbe88b60d4d2fe9f6d860d1d4"
+  },
+  {
+   "file": "1138.npz",
+   "source": "mac",
+   "sha256": "cf682531e33734c01805d5974d5f7c652602e60750e3c6349081685834c7460e"
+  },
+  {
+   "file": "1139.npz",
+   "source": "windows",
+   "sha256": "c08641051ca761535a63c1398cf2544df5b71a8f14b976b173db965e7b5d019e"
+  },
+  {
+   "file": "1140.npz",
+   "source": "mac",
+   "sha256": "4abdae807cf632e23301e50d3ec747c7b23fa41f9069c36fbadbd9ec341b54c3"
+  },
+  {
+   "file": "1141.npz",
+   "source": "windows",
+   "sha256": "fdffc74cda221e59d78eba6a89dcf3452d8c0031bb5f207eacffa18c488b1f68"
+  },
+  {
+   "file": "1142.npz",
+   "source": "mac",
+   "sha256": "160a0a033a87baeb7d9d4241be6d233b429e9ed71c9078715d39777618626888"
+  },
+  {
+   "file": "1143.npz",
+   "source": "windows",
+   "sha256": "d5fbcbddf24ead330dec8b0553440d9b8c4235ee476ea2668275add8903a2c00"
+  },
+  {
+   "file": "1144.npz",
+   "source": "mac",
+   "sha256": "88041d4f828e89736bf8ed305c311c39362d17c57711aada391efd35a38f1aab"
+  },
+  {
+   "file": "1145.npz",
+   "source": "windows",
+   "sha256": "3057cf69e548698470a41157c051ac03ef2635f61b0366913833dac8d0fe9859"
+  },
+  {
+   "file": "1146.npz",
+   "source": "mac",
+   "sha256": "e6723bd0185e926ecde08c04d1e5e97dcd1e7d43aabd5d01bc78ac3686b75245"
+  },
+  {
+   "file": "1147.npz",
+   "source": "windows",
+   "sha256": "358b9bdfe2e6064625716dde5e287b76fd59d5087c0c588c6506b3081bb1aadf"
+  },
+  {
+   "file": "1148.npz",
+   "source": "mac",
+   "sha256": "2dd6d3ee0c65ea08d1e4635013f530fb14690f0675ad6a09d5a73736584356e9"
+  },
+  {
+   "file": "1149.npz",
+   "source": "windows",
+   "sha256": "913123755f991abd0698cd5ea52349ce7a59087d4d7dd11017930ac68a2c0fb7"
+  },
+  {
+   "file": "1150.npz",
+   "source": "mac",
+   "sha256": "b9c52d8e2484492c4a391fbe591454f4c8c363ed2aa89ad90ea6c11fd54713e0"
+  },
+  {
+   "file": "1151.npz",
+   "source": "windows",
+   "sha256": "b987c3e0e1eddead8ad347a287593aaf2efc23b6caf29c1b3d045aed514d1ad2"
+  },
+  {
+   "file": "1152.npz",
+   "source": "mac",
+   "sha256": "a8ff32949122e35f373fc1d20e3bb8b13eec03e5adcf7fd6a7c33614994b0661"
+  },
+  {
+   "file": "1153.npz",
+   "source": "windows",
+   "sha256": "57791c3267f7c6c9d60820ddda4cf8ea123b0940b1c715a61d58cf5680a3bf72"
+  },
+  {
+   "file": "1154.npz",
+   "source": "mac",
+   "sha256": "ccb6e203958cd01c256ac7fc26d35b74e6019eec2f80869dc6a610d26645b923"
+  },
+  {
+   "file": "1155.npz",
+   "source": "windows",
+   "sha256": "d268b9a001d02f7e7a6e484ef0190708219af850b1a84967764fd8c4ab019bfb"
+  },
+  {
+   "file": "1156.npz",
+   "source": "mac",
+   "sha256": "61e6cac11850b131b1fa7b673ff957c235cecaa51025e37ff79304c9e93aa23a"
+  },
+  {
+   "file": "1157.npz",
+   "source": "windows",
+   "sha256": "82e64675b5567e78f2e5dcf85b3178a56525376b4352c99c5a957fe09855ecd7"
+  },
+  {
+   "file": "1158.npz",
+   "source": "mac",
+   "sha256": "9b8b040e75d7d7b2e7ef5e565552c01107e210da98d3cfe8b2026696acfe08d3"
+  },
+  {
+   "file": "1159.npz",
+   "source": "windows",
+   "sha256": "bfb1d22bae93c46f04c7a02ca08a26a39436d621682b840cf06e61d8b16c7ca8"
+  },
+  {
+   "file": "1160.npz",
+   "source": "mac",
+   "sha256": "5decb2c051093a2623d177516ecebd401c49b88bddb335e3d2a136d8b12ee07f"
+  },
+  {
+   "file": "1161.npz",
+   "source": "windows",
+   "sha256": "75d718c09556c49aefba2c6b584eb8c195f192016428a813b3e7d73994a5c533"
+  },
+  {
+   "file": "1162.npz",
+   "source": "mac",
+   "sha256": "848d03eba9461ac70c5647d68511d3061fb17e25f92f0f3498d3b14e445b1100"
+  },
+  {
+   "file": "1163.npz",
+   "source": "windows",
+   "sha256": "fbdf94c3c9525b3221502128f5e8c037158191008ad1cad71aaf40d0267a737e"
+  },
+  {
+   "file": "1164.npz",
+   "source": "mac",
+   "sha256": "fb1aa42cb9ffdbccad098bb44a1319206ec040a48c428e23884c8b8839ff1aec"
+  },
+  {
+   "file": "1165.npz",
+   "source": "windows",
+   "sha256": "a633d946ae5839c6c409579fe80136a7f87bbec6855744f73a69fdeb8e148413"
+  },
+  {
+   "file": "1166.npz",
+   "source": "mac",
+   "sha256": "169a23d91a6fc6b1fed0df6a48fd107148cbc6000cb6a1248355e41425d7ecb3"
+  },
+  {
+   "file": "1167.npz",
+   "source": "windows",
+   "sha256": "2b9540612c2dd648b2f5206eb3908276eae35ab74a0a120fc5bc55a5cac975ab"
+  },
+  {
+   "file": "1168.npz",
+   "source": "mac",
+   "sha256": "0928e4a23dfae5fe1e09efabbb13d7df0e6de594e2b852ede898bd2b202957a9"
+  },
+  {
+   "file": "1169.npz",
+   "source": "windows",
+   "sha256": "09939d7e3b65453e0b8e9e1dec0ab82ac2d2550966d66cfe17496684cd3caae2"
+  },
+  {
+   "file": "1170.npz",
+   "source": "mac",
+   "sha256": "ee7515d561f81d2db48f28698dde6d86ea4dc6b025c3a1b01ededf12edabdb6c"
+  },
+  {
+   "file": "1171.npz",
+   "source": "windows",
+   "sha256": "421e7830c997db6aeab985a711985964e4be7ba0a3b6c8d76062da23f53918d8"
+  },
+  {
+   "file": "1172.npz",
+   "source": "mac",
+   "sha256": "8d8abbc2a8293f6267a010aedec73b9131075b043d65122ccc7c2a41d298771d"
+  },
+  {
+   "file": "1173.npz",
+   "source": "windows",
+   "sha256": "4cec7c514948d6d3aa6fcbf87f831e0837ae543687665f32ec5c9de7dbea5f7c"
+  },
+  {
+   "file": "1174.npz",
+   "source": "mac",
+   "sha256": "8a2f500a04594e41a8fe2800259d5d9dc8462808f0a6b4cf2d644495f42571b8"
+  },
+  {
+   "file": "1175.npz",
+   "source": "windows",
+   "sha256": "f426150d51bb68ee5949bf3bc5dd35ed20cd5fafe1395117a8aa68a97c4bb099"
+  },
+  {
+   "file": "1176.npz",
+   "source": "mac",
+   "sha256": "f8bab3c0e0b4c75f4ecb3361ce57a2ae0c10dbefe526000f0ad55bea50c6e224"
+  },
+  {
+   "file": "1177.npz",
+   "source": "windows",
+   "sha256": "95592632aed7b1ceac39f70b8cf4f70e9db4e5c6e96afe8294ca32809a3a6f73"
+  },
+  {
+   "file": "1178.npz",
+   "source": "mac",
+   "sha256": "85c1f83a3a07210fc46dda8d620254aa6a960a8773b2d98e5bcadd13dcf5848a"
+  },
+  {
+   "file": "1179.npz",
+   "source": "windows",
+   "sha256": "d4f746b3477eb3b52765717d33f61bfb669eab9fca7a7590d4208cedf2fd19bb"
+  },
+  {
+   "file": "1180.npz",
+   "source": "mac",
+   "sha256": "c92b54ac2efe64893f0f7ad186e8c0b58242ddf711c9d994cd2e5acfc71dc475"
+  },
+  {
+   "file": "1181.npz",
+   "source": "windows",
+   "sha256": "21c70599ee54c2e339eac831dbd3e6a97f50e763c182e511adfaa20ef4c638d4"
+  },
+  {
+   "file": "1182.npz",
+   "source": "mac",
+   "sha256": "ae0331b8d5300d8e969f305f33d5bc56e58c13c78ef4f21375b31b2a002e29ff"
+  },
+  {
+   "file": "1183.npz",
+   "source": "windows",
+   "sha256": "1a28d1642abab1ec29d21f22e3d436301bf83c183455fd6d4caa8e8b19b400ff"
+  },
+  {
+   "file": "1184.npz",
+   "source": "mac",
+   "sha256": "d81c3fb3247d33870e1691c6116161684280e62d8b1e1057535663e7cde2526a"
+  },
+  {
+   "file": "1185.npz",
+   "source": "windows",
+   "sha256": "0cc5dbfe7cb775ee03110c5c671abcabef96db787b99613c72d4b43e87b3ae77"
+  },
+  {
+   "file": "1186.npz",
+   "source": "mac",
+   "sha256": "ae2dfe3577a7c5358f8c1c493a3cc2be6171f2416bf48bd781df2259968d60b8"
+  },
+  {
+   "file": "1187.npz",
+   "source": "windows",
+   "sha256": "c62a0fcc7bf44e8983be90e3b30a56906a798c5457698f7e4178ba5c5882148a"
+  },
+  {
+   "file": "1188.npz",
+   "source": "mac",
+   "sha256": "802b56f77b45b1b56016bac0ff9ee0efff590bf72024fa2085455a9c2b89ce63"
+  },
+  {
+   "file": "1189.npz",
+   "source": "windows",
+   "sha256": "d91c382040e865a5672910362dd1facc0caf9607e9af84856da5f4037a539e31"
+  },
+  {
+   "file": "1190.npz",
+   "source": "mac",
+   "sha256": "b244b52b32ada7a34862f3770560f5b571312c6d526b282ce1b90c5f83381caa"
+  },
+  {
+   "file": "1191.npz",
+   "source": "windows",
+   "sha256": "c96d90be4bc20f7ab89237655cdc9e1bfb3a6d1c2dff7e1c4be0cc4eda98328b"
+  },
+  {
+   "file": "1192.npz",
+   "source": "mac",
+   "sha256": "c95eff3ce3b771ba5cc4b8cbe37bb8fc5161c2d4ac7ca2dd3c63c9f18f60dc75"
+  },
+  {
+   "file": "1193.npz",
+   "source": "windows",
+   "sha256": "019b152b16089309dbddb129c38900611a5732e94e7a711aa6e6d23ca0fc2ada"
+  },
+  {
+   "file": "1194.npz",
+   "source": "mac",
+   "sha256": "6ebc1e19f3b54abec1bef55c2c6511d4efd268a8d9e0056ee958adc956548e28"
+  },
+  {
+   "file": "1195.npz",
+   "source": "windows",
+   "sha256": "884e96b0e1106e7623df8e988f418bdfd69fa6a116c4e77f789497daf8c80ab5"
+  },
+  {
+   "file": "1196.npz",
+   "source": "mac",
+   "sha256": "fe497831eaa422f873233fb5656f3bb696d32dfd211763167d4a3daf487b375f"
+  },
+  {
+   "file": "1197.npz",
+   "source": "windows",
+   "sha256": "2474fb5aa922e321b2204ec407a28405668951da5c00a897cacb89feda912f59"
+  },
+  {
+   "file": "1198.npz",
+   "source": "mac",
+   "sha256": "2274bbb92f5cde42b7f9d3af579467c76e3d890ff08e060df06f2d695229a893"
+  },
+  {
+   "file": "1199.npz",
+   "source": "windows",
+   "sha256": "000257bf35a20970dbc160a35291bbe1cbe1eaeeedd2afb74156c5ecefe90bbe"
+  },
+  {
+   "file": "1200.npz",
+   "source": "mac",
+   "sha256": "6d49a19c091eb5df5c91d95e623b947b04dd6cd53ff6c09e93f9dcaead82d5dd"
+  },
+  {
+   "file": "1201.npz",
+   "source": "windows",
+   "sha256": "e8148fc1555c57b4659e9b2d0c9244b26022f85fb3dd011e196f4ee23adfef86"
+  },
+  {
+   "file": "1202.npz",
+   "source": "mac",
+   "sha256": "073e0c29ced174c5136d95e29c3ad4e058fa191b0ff9b36107290654e159a62e"
+  },
+  {
+   "file": "1203.npz",
+   "source": "windows",
+   "sha256": "cdb1a109c48b68e0536bde002843a79eea4d10936cb384b82fbfea93ec567e9e"
+  },
+  {
+   "file": "1204.npz",
+   "source": "mac",
+   "sha256": "ccaf0db09c34af990ccae3be29ca8be96f5370f91c4bb55107185774b745e157"
+  },
+  {
+   "file": "1205.npz",
+   "source": "windows",
+   "sha256": "279c89eaa6938b5fe614febc1435bccb28fde189c03fd897722c54735af5dfb9"
+  },
+  {
+   "file": "1206.npz",
+   "source": "mac",
+   "sha256": "ace30dc21ba25d18861068e4fe32e1be5aef1b4c4eecc6197b1f2838135a2b2a"
+  },
+  {
+   "file": "1207.npz",
+   "source": "windows",
+   "sha256": "71cab4389239cf3d554ea93af97a0f3113c8ebe0db81d3262a2892edec4518f7"
+  },
+  {
+   "file": "1208.npz",
+   "source": "mac",
+   "sha256": "95f648ee3ecbb4b3b2f8c64938348b5d34817f9aeef0a2279d55d32c9d9a68a3"
+  },
+  {
+   "file": "1209.npz",
+   "source": "windows",
+   "sha256": "3c22611f9df62917d8083df3ba0ab7c9abd98ecfdf3daf94f8e614056e832e0b"
+  },
+  {
+   "file": "1210.npz",
+   "source": "mac",
+   "sha256": "06a7349af6f57f728c0ca8beb989cec723e568457fa8c1370391cc75ddc145c6"
+  },
+  {
+   "file": "1211.npz",
+   "source": "windows",
+   "sha256": "8c14b0bf2c273e83f354030cdae177f932e7fa899cddd6e8416c948f5a1bdd60"
+  },
+  {
+   "file": "1212.npz",
+   "source": "mac",
+   "sha256": "7c69badec300d63b9909ea475806ff59ab35a2f9c6e77ca3a55595504b138525"
+  },
+  {
+   "file": "1213.npz",
+   "source": "windows",
+   "sha256": "b26dfc7af7ebc91236f7f81aabeee128dd9b7ff7b724a206c7dd42dda730a88d"
+  },
+  {
+   "file": "1214.npz",
+   "source": "mac",
+   "sha256": "e6ff1f6436e39247281beb5432d6c78a190dd7738c0c7ad0ab34597cf619172b"
+  },
+  {
+   "file": "1215.npz",
+   "source": "windows",
+   "sha256": "5c28c206cc5d79b2553df193520f63a40476b42ce2b11ad788ca035240bdb1c2"
+  },
+  {
+   "file": "1216.npz",
+   "source": "mac",
+   "sha256": "dd150ffdc2ad55f1cf4ba104395f76abde6e1d56d5e2cdb43665aae9860a051a"
+  },
+  {
+   "file": "1217.npz",
+   "source": "windows",
+   "sha256": "ebdcf35ee1a2951f17db590ef0ee9c9a3fd06847f25dcdd7b7e34033d6a04b8a"
+  },
+  {
+   "file": "1218.npz",
+   "source": "mac",
+   "sha256": "1df8926985175180b6f6a33e662b452062973d8e393f390ae8cd6232a2069450"
+  },
+  {
+   "file": "1219.npz",
+   "source": "windows",
+   "sha256": "0a16c947a1a9396b359a9fca6881d640a636e8f87598d70bc1a02a2b23748a67"
+  },
+  {
+   "file": "1220.npz",
+   "source": "mac",
+   "sha256": "af573b9a8604b32abc9cede3e95ea99eb8f8937081c109d3cdbd176b6aa58a10"
+  },
+  {
+   "file": "1221.npz",
+   "source": "windows",
+   "sha256": "e5addb4e63b6938e299094580675e1a6afdeb56c98795f487e6c099e2c1dc128"
+  },
+  {
+   "file": "1222.npz",
+   "source": "mac",
+   "sha256": "3bb467f5792b9a5c01a8464100306676ffd6ee4a6d6056115a4e4d0b4d23e887"
+  },
+  {
+   "file": "1223.npz",
+   "source": "windows",
+   "sha256": "50e0c918dbe61dc0cc44056df4b9c26b8606633abc806a012f696f1b36d97fbe"
+  },
+  {
+   "file": "1224.npz",
+   "source": "mac",
+   "sha256": "50ee536a821163840166d9e210f689cdc211c8e07c83bd72e316d37391c72ea5"
+  },
+  {
+   "file": "1225.npz",
+   "source": "windows",
+   "sha256": "019b152b16089309dbddb129c38900611a5732e94e7a711aa6e6d23ca0fc2ada"
+  },
+  {
+   "file": "1226.npz",
+   "source": "mac",
+   "sha256": "7327c2d870fb4f2109f0b763b601b560cd48bac81bcde8ab01d7934fc94ca45d"
+  },
+  {
+   "file": "1227.npz",
+   "source": "windows",
+   "sha256": "e735b6486697d9c95d8fbf10b91dc3aaeee3bd6195b7bcc53a4558584280bd63"
+  },
+  {
+   "file": "1228.npz",
+   "source": "mac",
+   "sha256": "6018a1a7d0741075ba36f96ec8ec5f562f88b1b18cc368b3a4c0829adf462ad1"
+  },
+  {
+   "file": "1229.npz",
+   "source": "windows",
+   "sha256": "0b700a88a698a1ac9679f137a84137a2e185e0c4eccc2064b3735144489b4096"
+  },
+  {
+   "file": "1230.npz",
+   "source": "mac",
+   "sha256": "25d8779ad68904cd928942c3b860c621f26aeec21fba71f0b09734fdeb1cd098"
+  },
+  {
+   "file": "1231.npz",
+   "source": "windows",
+   "sha256": "a2af20685f8db2399ca0990d45230b4b76c4edcd98bb62a90d1b03cac2f0dfe8"
+  },
+  {
+   "file": "1232.npz",
+   "source": "mac",
+   "sha256": "89d02576941f5d83459197c2bf6a2658bfadbc5f891d40d0f5e651b03450bf5a"
+  },
+  {
+   "file": "1233.npz",
+   "source": "windows",
+   "sha256": "a4a9a09d362708a8e4d343624e322150e824c4915b187a2166048c0fa8b8bba9"
+  },
+  {
+   "file": "1234.npz",
+   "source": "mac",
+   "sha256": "e16202ec1bf97fac83ae1e28230517a6f92a4464fa9339ad86877a255eee1079"
+  },
+  {
+   "file": "1235.npz",
+   "source": "windows",
+   "sha256": "8540596b527ffa36e4b29669946e68d03bb81b0863618719c932079892e12b43"
+  },
+  {
+   "file": "1236.npz",
+   "source": "mac",
+   "sha256": "c91476449de65d265b39aa55713cd5acc57ba9885c34b26bd18b776821bedb60"
+  },
+  {
+   "file": "1237.npz",
+   "source": "windows",
+   "sha256": "807024294885364f27c78888a12208c6d4d5e29a3f7d449c756f16eafdc1b148"
+  },
+  {
+   "file": "1238.npz",
+   "source": "mac",
+   "sha256": "5858cdf27b95141ac8ae27a0e0f4ebb9944528d030b6720bbebca4907802ae13"
+  },
+  {
+   "file": "1239.npz",
+   "source": "windows",
+   "sha256": "39c533b1b76ce198c8f0c4da8df372be181faa235c2ba5930db5e9db72036a5b"
+  },
+  {
+   "file": "1240.npz",
+   "source": "mac",
+   "sha256": "897d16745f62f20ded13e9a6fb04d0f668b0bde8c5b5d52797304f1cc1acf8f9"
+  },
+  {
+   "file": "1241.npz",
+   "source": "windows",
+   "sha256": "bd6d08479e3ceb604a4bce0a21f109c5d6e7346e492fead734df25dcb3b863c5"
+  },
+  {
+   "file": "1242.npz",
+   "source": "mac",
+   "sha256": "ce524bd5b6d693117e7b154b10c43879af7b7839f4bb796fcb52f31347fb1398"
+  },
+  {
+   "file": "1243.npz",
+   "source": "windows",
+   "sha256": "c713bb774a49f220602fffda96742de701495d9bd0b07d3e3d837396960a78bf"
+  },
+  {
+   "file": "1244.npz",
+   "source": "mac",
+   "sha256": "e9c475111b8f6bc58af8b6275156a5328c8111290d588c82da0ca4a4fff10867"
+  },
+  {
+   "file": "1245.npz",
+   "source": "windows",
+   "sha256": "713cd80d51f14dd5c6d554f70cf7af19442b03fdae49c5e09abffb682206a80f"
+  },
+  {
+   "file": "1246.npz",
+   "source": "mac",
+   "sha256": "84353c34619e3684ff4d69232ceab08db3be33cbd785cb332b71c0f47a084f23"
+  },
+  {
+   "file": "1247.npz",
+   "source": "windows",
+   "sha256": "a67cd119fa6703c6c6cf16d94a398ab369827ce056f1df71e5312ac15dd8aec3"
+  },
+  {
+   "file": "1248.npz",
+   "source": "mac",
+   "sha256": "dc6230206b5f1d183e19cb6cf78ad0ea1013f223457a311a05dd1c71516f923e"
+  },
+  {
+   "file": "1249.npz",
+   "source": "windows",
+   "sha256": "9fe6052f6291369a1ab8803c597b2d2976bb51581b45fdd5630efaffb783f0b2"
+  },
+  {
+   "file": "1250.npz",
+   "source": "mac",
+   "sha256": "40d59109784c633078300056449cec0e98b78758edb97f8828be258b2a904535"
+  },
+  {
+   "file": "1251.npz",
+   "source": "windows",
+   "sha256": "73bac81ab6aea443aad696760e6b52dd40bc40829fcc2ad945f4401635f4e310"
+  },
+  {
+   "file": "1252.npz",
+   "source": "mac",
+   "sha256": "386ebe6a96fdc4fe5b315145749f43f0e4b3f8023eefce3121229698498d2491"
+  },
+  {
+   "file": "1253.npz",
+   "source": "windows",
+   "sha256": "ec13e9e9060693bd2d63a7d3ed72b262098fc588ee621fe5c3272a51c69a667d"
+  },
+  {
+   "file": "1254.npz",
+   "source": "mac",
+   "sha256": "83d03a435119f67e560fe5f777567803ffe5f0f8f852c2846afb59311289f601"
+  },
+  {
+   "file": "1255.npz",
+   "source": "windows",
+   "sha256": "8c23e319cf2a3ba6cef91dcd296cdb72c7347dfa41a669e8e10674b9019a9b09"
+  },
+  {
+   "file": "1256.npz",
+   "source": "mac",
+   "sha256": "3bb467f5792b9a5c01a8464100306676ffd6ee4a6d6056115a4e4d0b4d23e887"
+  },
+  {
+   "file": "1257.npz",
+   "source": "windows",
+   "sha256": "85cc3518ef0aa9326e24a0964a2187c3aa1308452ce81cd94ad358a76d1ac35a"
+  },
+  {
+   "file": "1258.npz",
+   "source": "mac",
+   "sha256": "6de06ead94916c94834bb5448df6a6891075ac62bb31ba1f42f65d616a2a821a"
+  },
+  {
+   "file": "1259.npz",
+   "source": "windows",
+   "sha256": "c4d8bc14efe486481d66cf026ea7a6becbf971a77686d61dcf8826b17aa59233"
+  },
+  {
+   "file": "1260.npz",
+   "source": "mac",
+   "sha256": "95666c2e3f537d91a87fab76ad8994f5aef2489d724361af81e57dfe76ef64b0"
+  },
+  {
+   "file": "1261.npz",
+   "source": "windows",
+   "sha256": "8391153e8582f281e59ddd1509e69bd23570c8a4d088ec5416493d5e77c3578e"
+  },
+  {
+   "file": "1262.npz",
+   "source": "mac",
+   "sha256": "ece074f11bf333ea0996de2a920d8a76d55f3a3a48f4ef5345e01c52e7376473"
+  },
+  {
+   "file": "1263.npz",
+   "source": "windows",
+   "sha256": "3e7f9bb28ad41d0087cede30cb12c6d2c5bbbc081e8ef8d5c3bdba5d4496e1cd"
+  },
+  {
+   "file": "1264.npz",
+   "source": "mac",
+   "sha256": "c47a7099d0fb62c874dc407f1e49feae33d776702baf17332b97ea24fb5678bb"
+  },
+  {
+   "file": "1265.npz",
+   "source": "windows",
+   "sha256": "ed77f04d431d9e35ae2b37b7653b7c5ffa1ae0f6125618260ee08c4940403dcd"
+  },
+  {
+   "file": "1266.npz",
+   "source": "mac",
+   "sha256": "26c3d70280547d6de813b5f90ec91e15e6a52f90b49b6bb8a2aaeaab57456d50"
+  },
+  {
+   "file": "1267.npz",
+   "source": "windows",
+   "sha256": "2cf3e9057b4925543cec64d2d38afdd1e45751e0becf9ad481a67671b2f116a9"
+  },
+  {
+   "file": "1268.npz",
+   "source": "mac",
+   "sha256": "29e11baa6bf50c2afecf156e68349134a1c04d6356cf50e16a577f1f19d0d2fa"
+  },
+  {
+   "file": "1269.npz",
+   "source": "windows",
+   "sha256": "3e28dc75ef0fbb21da1bd0f8f9af0af3ba18635e620a0a9399af7bb014fb5138"
+  },
+  {
+   "file": "1270.npz",
+   "source": "mac",
+   "sha256": "5d832866e506ba2ddc486cb1d928822e3a544f058e08ff18b4d3c395e3ad22a9"
+  },
+  {
+   "file": "1271.npz",
+   "source": "windows",
+   "sha256": "5e369722f6326f2d3d6c4f8e4bfdc9db2a369554f7a01227e4e66821c8618046"
+  },
+  {
+   "file": "1272.npz",
+   "source": "mac",
+   "sha256": "aebf3813d2123f2f371b8c5219db44a73c57c48e245f6632f8b8429cb37d303a"
+  },
+  {
+   "file": "1273.npz",
+   "source": "windows",
+   "sha256": "c3ca25103d1f3370e521d75e1089975757bcde41ce759c061dba84cad3cfc4c6"
+  },
+  {
+   "file": "1274.npz",
+   "source": "mac",
+   "sha256": "29e19940b6105cc14aadb1d124885fa9b38e64e737a7d059033d5148c606ff87"
+  },
+  {
+   "file": "1275.npz",
+   "source": "windows",
+   "sha256": "b0dad28b7deb8bca16afd0f5f8aedd094d35466f46b1d0ab1137996638954064"
+  },
+  {
+   "file": "1276.npz",
+   "source": "mac",
+   "sha256": "30414ee804d473055aaca7fd14dd5383e3338af53f58fef3a234e29909273d0e"
+  },
+  {
+   "file": "1277.npz",
+   "source": "windows",
+   "sha256": "166d0712a8b9a2a0086c7b49759da5d5f982187412676d3ab76eee315b11bfd1"
+  },
+  {
+   "file": "1278.npz",
+   "source": "mac",
+   "sha256": "6a915e1073584570688b6023236a3a97d1b7ac241acdf762c61e9a9276f62da0"
+  },
+  {
+   "file": "1279.npz",
+   "source": "windows",
+   "sha256": "a405f25310da2f85d916480eb10b1eeb943146ce41595472e1424270ea7aa444"
+  }
+ ]
+}

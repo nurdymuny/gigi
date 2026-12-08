@@ -139,6 +139,70 @@ copy of a flat connection.
 - **For E2.** At $V\approx0.0097$ BVQ, $V/G$ is negligible on the whole grid. In this truncation the condensate costs
   almost nothing.
 
+## Result 4: with sector 30 free, the energy falls again, by a factor of 15
+
+**Setup** (`e03d_relax30.py`).
+- Sector 30 (spin 15) has one 2I invariant, so it adds 279 real coordinates, 819 in all.
+- The rule is $122\times122\times31=461{,}404$ points, exact to degree 120.
+- `e03b_sectors.py` now builds the representation matrices in chunks.
+- The 540-coordinate end point is mapped into the new bases. Every per-sector change of basis is checked orthogonal,
+  and the mapped start reproduces $E=0.1555613530276828$ to $10^{-16}$.
+
+**Relaxation** (166 iterations, `e03d_relax30.txt`):
+
+| | 540 coordinates | 819 coordinates |
+| --- | ---: | ---: |
+| energy | 0.155561 | **0.010123** |
+| gradient | $5.1\times10^{-7}$ | $9.3\times10^{-7}$ |
+| $M$ | $3.073\times$ rotation | $3.076\times$ rotation |
+| $\|\psi_{12}\|,\|\psi_{20}\|,\|\psi_{24}\|,\|\psi_{30}\|$ | 12.60, 2.01, 0.45, — | 12.59, 1.97, 0.52, **0.044** |
+
+A sector-30 field of norm $0.044$ removes 93% of what was left. The sequence 377.6, then 0.156, then 0.0101 is
+heading to zero.
+
+**The end point is not a minimum.** Its full 819×819 Hessian (`e03e_fullhess819.json`) has:
+- symmetrisation error $1.9\times10^{-9}$;
+- the six symmetry zeros;
+- **six negative eigenvalues**: $-0.00488$ (three-fold) and $-0.00263$ (three-fold).
+
+L-BFGS-B stopped on its relative-reduction test at a shallow saddle. There is more downhill room, as the reading
+of Result 3 predicted. A descent along those directions is running (`e03h_descend819.py`).
+
+**Correction.** The `y540_start.npy` pushed with Result 3 was not the mapped start. It was left over from a first
+attempt with a wrong change of basis; its energy is 14,655, not 377.6. Nothing in Results 3–4 used it:
+`e03b_relax.py` rebuilds its start from `relaxed_point_t1.json` and asserts $E=377.62$. I have removed the file.
+
+## Result 5: it is heading into β
+
+**The Chern–Simons value** (`e03f_cs.py`). In this frame the CS form on $\theta^1\wedge\theta^2\wedge\theta^3$ is
+$$
+\omega=\epsilon^{ijk}A_i\cdot E_jA_k-\tfrac12\epsilon^{ijk}c_{jk}{}^{l}A_i\cdot A_l+2A_1\cdot(A_2\times A_3).
+$$
+That is $\langle A\wedge dA\rangle+\tfrac13\langle A\wedge[A\wedge A]\rangle$, with $F=dA+\tfrac12[A\wedge A]$ as the
+energy uses it.
+
+**Calibration.** On the homogeneous family $A_i=\lambda e_i$, $\omega=-6\lambda^2+2\lambda^3$, and the code
+reproduces this at $\lambda=0,1,2$. The flat point $\lambda=2$ is $g^{-1}dg$ for the identity map, of degree 1.
+It is left-invariant and descends to $2I\backslash S^3$ with CS $1/120$. Hence
+$\mathrm{CS}=-\langle\omega\rangle/960 \pmod 1$, up to orientation. The same run gives the sphaleron at
+$\lambda=1$, energy $1.5$, as a check.
+
+| configuration | energy | $120\cdot\mathrm{CS}$ | nearest flat sector | distance (mod 1) |
+| --- | ---: | ---: | --- | ---: |
+| 540-coordinate end | 0.1556 | $-71.00040$ | $\beta$ ($49/120$) | $3.3\times10^{-6}$ |
+| 819-coordinate end | 0.0101 | $-70.9999975$ | $\beta$ ($49/120$) | $2.1\times10^{-8}$ |
+
+Since $-71\equiv49 \pmod{120}$, this is $\beta$. As the energy falls by 15, the distance to $\beta$ falls by 160.
+
+**What it means.** The soft multiplet is the first step of a downhill road into $\beta$. That is the flat sector
+the homogeneous nine-mode picture cannot reach, because no homogeneous field has its Chern–Simons value. So the
+enlarged slow space does more than correct the old picture: it connects the region of the valley ray to the third
+vacuum. That makes the height of the pass between $\alpha$ (or $\theta$) and $\beta$ the next number. It is
+registered in [`poincare-pass-to-beta-prereg-2026-12-07.md`](poincare-pass-to-beta-prereg-2026-12-07.md)
+and is running.
+
+All of this is computed at $t=1$, in truncation, and is not certified.
+
 ## What this does and does not show
 
 - **The soft multiplet is the right first slow direction.** The relaxed structure lives 98.5% inside it. The

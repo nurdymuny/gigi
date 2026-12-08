@@ -1,0 +1,5 @@
+{'lam': 0.0, 'omega': 0.0, 'expected': 0.0, 'energy': 0.0}
+{'lam': 1.0, 'omega': -4.0, 'expected': -4.0, 'energy': 1.5}
+{'lam': 2.0, 'omega': -8.0, 'expected': -8.0, 'energy': 0.0}
+{'config': '540-dim end', 'energy': 0.1555613530276828, 'CS': -0.5916699835839967, 'CS_times_120': -71.00039803007961, 'nearest_flat': 'beta 49/120', 'distance_mod_1': 3.31691733013173e-06}
+{'config': '819-dim end (with sector 30)', 'energy': 0.010123078509377225, 'CS': -0.5916666460605767, 'CS_times_120': -70.9999975272692, 'nearest_flat': 'beta 49/120', 'distance_mod_1': 2.0606089945474082e-08}

@@ -1,7 +1,8 @@
 """E0.3 second order: the Yang-Mills energy on 2I\\S^3_t with sectors 0, 12, 20 and 24 (each surviving once on the
 quotient), and its exact gradient by the adjoint form.
 
-y = [M_theta (9) | psi_12 (3*3*13) | psi_20 (3*3*21) | psi_24 (3*3*25)] = 540 real coordinates.
+y = [M_theta (9) | psi_12 (3*3*13) | psi_20 (3*3*21) | psi_24 (3*3*25)] = 540 real coordinates by default; any list of
+sectors with one invariant each (e.g. js=(12, 20, 24, 30): 819 coordinates, with n_xi=122, n_u=31, exact to degree 120).
 a_i^c(x) = sum_j sum_r psi_j[i,c,r] h_j,r(x), h_j orthonormal real functions built from the 2I-invariant vector of V_j.
 Quadrature: Hopf product rule with 98 x 98 trapezoid points and 25 Gauss-Legendre nodes in u = sin^2(eta); exact for
 polynomials of degree <= 96, which bounds |F|^2 for fields up to spin 12 (sector 24).
@@ -18,11 +19,11 @@ PAIRS = [(0, 1), (0, 2), (1, 2)]
 
 
 class Sectors:
-    def __init__(self, root, js=(12, 20, 24), n_xi=98, n_u=25):
+    def __init__(self, root, js=(12, 20, 24), n_xi=98, n_u=25, chunk=20000):
         self.js = js
         self.q, self.W = P.quadrature(n_xi, n_u)
         G = P.group_2i(root)
-        self.h, self.dh, self.dim, self.u, self.wr = {}, {}, {}, {}, {}
+        self.h, self.dh, self.dim, self.u, self.wr, self.g = {}, {}, {}, {}, {}, {}
         for j in js:
             R = P.rho(j)
             Avg = sum(P.rep(g, R) for g in G) / len(G)
@@ -30,8 +31,10 @@ class Sectors:
             k = int(np.argmin(np.abs(w - 1)))
             assert abs(w[k] - 1) < 1e-9 and np.sum(np.abs(w - 1) < 1e-6) == 1, ("invariant count", j)
             u = V[:, k] / np.linalg.norm(V[:, k])
-            Rx = np.stack([P.rep(qq, R) for qq in self.q])
-            g = np.einsum("m,nmk->nk", u.conj(), Rx)
+            g = np.empty((len(self.W), j + 1), dtype=complex)
+            for lo in range(0, len(self.W), chunk):       # chunked: the full stack is N x (j+1)^2 complex
+                Rx = np.stack([P.rep(qq, R) for qq in self.q[lo:lo + chunk]])
+                g[lo:lo + chunk] = np.einsum("m,nmk->nk", u.conj(), Rx)
             d = j + 1
             Pm = np.concatenate([np.eye(d), 1j * np.eye(d)], 1)
             vals = np.real(g @ Pm)
@@ -40,11 +43,10 @@ class Sectors:
             keep = ev > 1e-10 * ev.max()
             assert keep.sum() == d, (j, keep.sum())
             Wr = Pm @ (EV[:, keep] / np.sqrt(ev[keep]))
-            self.u[j], self.wr[j] = u, Wr
+            self.u[j], self.wr[j], self.g[j] = u, Wr, g
             self.h[j] = np.real(g @ Wr)
             self.dh[j] = [np.real(g @ (R[k_] @ Wr)) for k_ in range(3)]
             self.dim[j] = 9 * d
-            del Rx
         self.offsets = {}
         off = 9
         for j in js:

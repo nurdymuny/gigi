@@ -15,7 +15,7 @@ Sources used, all from the workspace:
   casmi/casmi/fragment_graph.py                   enumerate_fragments, valid_loss, match_mask
 Clarification recorded before scoring (not in the registration's text): a query whose spectra carry more than one
 adduct gets candidate ion masses and a root for each adduct present, with equal shares of the weight.
-Usage:  python fr_casmi.py parity   |   python fr_casmi.py run   |   python fr_casmi.py report"""
+Usage:  python fr_casmi.py parity | python fr_casmi.py run [workers] [shard] [of] | python fr_casmi.py report"""
 import gzip
 import hashlib
 import json
@@ -295,17 +295,21 @@ def score_query(task):
     return qi
 
 
-def run(workers=12):
+def run(workers=12, shard=0, of=1):
+    """Score queries with index % of == shard (default: all). Existing per-query files are skipped, so shards can
+    run on several machines and the WORK/queries folders be merged before `report`."""
     groups, ext, inner = load_cohort()
     (WORK / "queries").mkdir(parents=True, exist_ok=True)
     rows = []
-    for qi in range(len(groups)):
+    mine = [qi for qi in range(len(groups)) if qi % of == shard and not (WORK / "queries" / f"{qi:04d}.npz").exists()]
+    print(f"shard {shard}/{of}: {len(mine)} queries to score", flush=True)
+    for qi in mine:
         _, _, sp = query_peaks(qi)
         rows += [s["row_id"] for s in sp]
     t0 = time.time()
     pre = precursor_table(rows)
     print(f"precursors for {len(pre)} source rows in {time.time() - t0:.0f} s", flush=True)
-    todo = [(qi, {r: pre[r] for r in [s["row_id"] for s in query_peaks(qi)[2]]}) for qi in range(len(groups))]
+    todo = [(qi, {r: pre[r] for r in [s["row_id"] for s in query_peaks(qi)[2]]}) for qi in mine]
     with Pool(workers, initializer=_init) as pool:
         for k, qi in enumerate(pool.imap_unordered(score_query, todo)):
             if (k + 1) % 50 == 0:
@@ -393,6 +397,7 @@ if __name__ == "__main__":
     if cmd == "parity":
         sys.exit(0 if parity() else 1)
     elif cmd == "run":
-        run(int(sys.argv[2]) if len(sys.argv) > 2 else 12)
+        a = sys.argv[2:] + [None] * 3
+        run(int(a[0] or 12), int(a[1] or 0), int(a[2] or 1))
     elif cmd == "report":
         report()

@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "features.py": "a9f8a40d8a8c231c791daac025d43fa7806571935805e2aa9bb31892bd3e0db2",
+    "features_v2.py": "37f9a06c0295563f5cea7585e974089a7033ec831cc6f64aed963acee4e82bed",
+    "run_ranking.py": "9ae6111b2c8e82c4556b09af6083f8fda7547337a3d1af88bf964e0d81ee33ac",
+    "test_pipeline_controls.py": "0f843faf9380e001245af1691af5ccb29282f68315384d3a8fae2db9c7f4c37d",
+    "check_pipeline_controls.py": "44b437a96a82ffbea18a07e7876f7aab5075cce8e8e822e410f55228fe504d70"
+  },
+  "baseline_pass": true,
+  "restored_pass": true,
+  "baseline": {
+    "returncode": 0,
+    "output": "test_deleting_relationships_destroys_frozen_head_separation (test_pipeline_controls.PipelineControls.test_deleting_relationships_destroys_frozen_head_separation) ... ok\ntest_fixed_roots_and_f2_means_do_not_explain_the_signal (test_pipeline_controls.PipelineControls.test_fixed_roots_and_f2_means_do_not_explain_the_signal) ... ok\ntest_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.022s\n\nOK\n"
+  },
+  "restored": {
+    "returncode": 0,
+    "output": "test_deleting_relationships_destroys_frozen_head_separation (test_pipeline_controls.PipelineControls.test_deleting_relationships_destroys_frozen_head_separation) ... ok\ntest_fixed_roots_and_f2_means_do_not_explain_the_signal (test_pipeline_controls.PipelineControls.test_fixed_roots_and_f2_means_do_not_explain_the_signal) ... ok\ntest_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.018s\n\nOK\n"
+  },
+  "mutants": {
+    "remove_observed_relationships": {
+      "returncode": 1,
+      "output": "test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker) ... FAIL\n\n======================================================================\nFAIL: test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\f3-pipeline-control-q2e2tw9r\\test_pipeline_controls.py\", line 84, in test_relationship_energy_path_reaches_fitted_ranker\n    self.assertGreater(fit[\"scores\"][2 * i + 1] - fit[\"scores\"][2 * i], .1)\nAssertionError: np.float64(0.0) not greater than 0.1\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "test": "test_relationship_energy_path_reaches_fitted_ranker"
+    },
+    "remove_rooted_topology_features": {
+      "returncode": 1,
+      "output": "test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker) ... FAIL\n\n======================================================================\nFAIL: test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\f3-pipeline-control-wd2r3tw7\\test_pipeline_controls.py\", line 84, in test_relationship_energy_path_reaches_fitted_ranker\n    self.assertGreater(fit[\"scores\"][2 * i + 1] - fit[\"scores\"][2 * i], .1)\nAssertionError: np.float64(0.0) not greater than 0.1\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "test": "test_relationship_energy_path_reaches_fitted_ranker"
+    },
+    "remove_energy_covariation": {
+      "returncode": 1,
+      "output": "test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker) ... FAIL\n\n======================================================================\nFAIL: test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\f3-pipeline-control-my4cca67\\test_pipeline_controls.py\", line 84, in test_relationship_energy_path_reaches_fitted_ranker\n    self.assertGreater(fit[\"scores\"][2 * i + 1] - fit[\"scores\"][2 * i], .1)\nAssertionError: np.float64(0.0) not greater than 0.1\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "test": "test_relationship_energy_path_reaches_fitted_ranker"
+    },
+    "drop_array_energy_decoding": {
+      "returncode": 1,
+      "output": "test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker) ... FAIL\n\n======================================================================\nFAIL: test_relationship_energy_path_reaches_fitted_ranker (test_pipeline_controls.PipelineControls.test_relationship_energy_path_reaches_fitted_ranker)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\f3-pipeline-control-0qtsr_62\\test_pipeline_controls.py\", line 84, in test_relationship_energy_path_reaches_fitted_ranker\n    self.assertGreater(fit[\"scores\"][2 * i + 1] - fit[\"scores\"][2 * i], .1)\nAssertionError: np.float64(0.0) not greater than 0.1\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "test": "test_relationship_energy_path_reaches_fitted_ranker"
+    }
+  },
+  "scope": "synthetic graph-to-features-to-fitted-ranker; no competition data or fresh measurements",
+  "fixture": "Identical root flags/unary/F2 scores/means/SDs; only rooted relationship-energy slopes differ"
+}

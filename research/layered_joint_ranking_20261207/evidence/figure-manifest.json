@@ -1,0 +1,10 @@
+{
+  "results_sha256": "f5b358752464c0f0e98a0661f2a858180f9def4c9d42cb07330862f825df646e",
+  "matplotlib_version": "3.10.8",
+  "source_sha256": "f913f021def24d54307afb76768a7eb0916460586e9783173612b6d49a0a3955",
+  "outputs": {
+    "ranking-comparisons.png": "94012d6ef0f57f3d37086ae3ca77d89557d988c04cda58fe8335aea8043a2b52",
+    "ranking-comparisons.svg": "56b00ae945e67d25545cab14c779d669cdb0f36d6a89916b650551c440ae1f3d",
+    "ranking-comparisons.pdf": "4b965b7ef4b4705e6ff944c01beef42261f92a4cddd3a15d33dd7c747209a02e"
+  }
+}

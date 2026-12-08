@@ -1,0 +1,14 @@
+test_selection_ties_prefer_zero (test_fragment_f2.F2.test_selection_ties_prefer_zero) ... FAIL
+
+======================================================================
+FAIL: test_selection_ties_prefer_zero (test_fragment_f2.F2.test_selection_ties_prefer_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 93, in test_selection_ties_prefer_zero
+    self.assertTrue(choose(options)['zero'])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,11 @@
+--- f2_fragment_rank.py
++++ f2_fragment_rank.py
+@@ -27,7 +27,7 @@
+         start,end=data.starts[i:i+2]
+         if end>start:x[start:end]-=x[start:end].mean(axis=0)
+         if not available[i]:x[start:end]=0.
+-    ids=[i for i in training if available[i] and data.lengths[i]>0]
++    ids=[i for i in range(len(data.groups)) if available[i] and data.lengths[i]>0]
+     scale=np.ones(x.shape[1])
+     if ids:
+         mean=np.mean([np.mean(x[data.starts[i]:data.starts[i+1]]**2,axis=0) for i in ids],axis=0)

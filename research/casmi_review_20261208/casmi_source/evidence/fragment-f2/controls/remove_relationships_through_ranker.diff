@@ -1,0 +1,20 @@
+--- fragment_score.py
++++ fragment_score.py
+@@ -68,7 +68,7 @@
+         value=0.
+         for i in sorted(selected):
+             n=self.nodes[i]
+-            supported=n.root or bool(selected.intersection(n.parents))
++            supported=n.root or False
+             value += self.unary(n) - (0 if supported else self.kappa*self.graph.weights[n.peak])
+         return value
+ 
+@@ -76,7 +76,7 @@
+         value=self.score(assignment); selected=set(assignment)
+         covered={n.peak for n in self.graph.nodes}
+         chosen={self.nodes[i].peak for i in selected}
+-        supported={self.nodes[i].peak for i in selected if self.nodes[i].root or selected.intersection(self.nodes[i].parents)}
++        supported={self.nodes[i].peak for i in selected if self.nodes[i].root or set()}
+         return dict(score=value,selected_weight=sum(self.graph.weights[i] for i in chosen),
+                     supported_weight=sum(self.graph.weights[i] for i in supported),
+                     unmatched_weight=sum(w for i,w in enumerate(self.graph.weights) if i not in covered),

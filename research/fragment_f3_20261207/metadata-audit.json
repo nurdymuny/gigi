@@ -1,0 +1,275 @@
+{
+  "scope": "metadata-only audit; opened cohort; no ranks, labels-as-targets, fitting or fresh measurements",
+  "queries": 1280,
+  "common_spectra": 3951,
+  "known_energy_rows": 0,
+  "slope_eligible_queries": 0,
+  "slope_used_rows": 0,
+  "rows_with_any_unknown_stratum_component": 22,
+  "slope_rows_with_any_unknown_component": 0,
+  "slope_queries_using_any_unknown_component": 0,
+  "known_metadata_only_slope_eligible_queries": 0,
+  "known_metadata_only_slope_used_rows": 0,
+  "fields": {
+    "adduct": {
+      "unknown_rows": 0,
+      "unknown_used_rows": 0,
+      "normalized": {
+        "[M+H]+": 3069,
+        "[M-H]-": 882
+      },
+      "raw_unknown": {},
+      "query_indices_with_unknown": [],
+      "queries_with_unknown": 0
+    },
+    "ionization_mode": {
+      "unknown_rows": 0,
+      "unknown_used_rows": 0,
+      "normalized": {
+        "negative": 882,
+        "positive": 3069
+      },
+      "raw_unknown": {},
+      "query_indices_with_unknown": [],
+      "queries_with_unknown": 0
+    },
+    "instrument_type": {
+      "unknown_rows": 22,
+      "unknown_used_rows": 0,
+      "normalized": {
+        "": 19,
+        "ESI-QFT": 53,
+        "ESI-QTOF": 17,
+        "ESI-TOF": 2,
+        "Hybrid FT": 18,
+        "LC-ESI-ITFT": 17,
+        "LC-ESI-QFT": 49,
+        "LC-ESI-QQQ": 8,
+        "LC-ESI-QTOF": 19,
+        "Linear Ion Trap": 4,
+        "Maxis II HD Q-TOF Bruker": 11,
+        "Orbitrap": 1314,
+        "QIT": 1,
+        "QQQ": 1,
+        "QTOF": 15,
+        "Quattro_QQQ:10eV": 1,
+        "Quattro_QQQ:25eV": 1,
+        "Quattro_QQQ:40eV": 1,
+        "ToF": 54,
+        "iontrap": 11,
+        "nan": 3,
+        "orbitrap": 17,
+        "qToF": 2,
+        "qTof": 31,
+        "qtof": 43,
+        "timsTOF": 2239
+      },
+      "raw_unknown": {
+        "NaN_or_NA": 18,
+        "literal:": 1,
+        "literal:nan": 3
+      },
+      "query_indices_with_unknown": [
+        1,
+        132,
+        151,
+        163,
+        482,
+        571,
+        626,
+        807,
+        877,
+        919,
+        935,
+        941,
+        984,
+        1068,
+        1161,
+        1185,
+        1186
+      ],
+      "queries_with_unknown": 17
+    },
+    "ingest_lib": {
+      "unknown_rows": 0,
+      "unknown_used_rows": 0,
+      "normalized": {
+        "drug_plus": 4,
+        "enveda-180": 2239,
+        "gnps": 331,
+        "masaryk": 1,
+        "massbank": 78,
+        "mona": 41,
+        "msdial": 15,
+        "pluskal_ms2": 1131,
+        "riken": 38,
+        "spectraverse": 73
+      },
+      "raw_unknown": {},
+      "query_indices_with_unknown": [],
+      "queries_with_unknown": 0
+    }
+  },
+  "affected_query_metadata": [
+    {
+      "index": 1,
+      "common_spectra": 3,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 132,
+      "common_spectra": 16,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 151,
+      "common_spectra": 3,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 163,
+      "common_spectra": 3,
+      "unknown_rows": 2,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 482,
+      "common_spectra": 7,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 571,
+      "common_spectra": 2,
+      "unknown_rows": 2,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 626,
+      "common_spectra": 1,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 807,
+      "common_spectra": 8,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 877,
+      "common_spectra": 12,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 919,
+      "common_spectra": 7,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 935,
+      "common_spectra": 4,
+      "unknown_rows": 2,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 941,
+      "common_spectra": 2,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 984,
+      "common_spectra": 10,
+      "unknown_rows": 2,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 1068,
+      "common_spectra": 3,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 1161,
+      "common_spectra": 3,
+      "unknown_rows": 2,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 1185,
+      "common_spectra": 1,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    },
+    {
+      "index": 1186,
+      "common_spectra": 1,
+      "unknown_rows": 1,
+      "slope_eligible": false,
+      "unknown_slope_rows": 0,
+      "known_only_slope_eligible": false
+    }
+  ],
+  "missing_recognition": [
+    "",
+    "<na>",
+    "<unknown>",
+    "n/a",
+    "na",
+    "nan",
+    "none",
+    "not available",
+    "null",
+    "unknown",
+    "unspecified"
+  ],
+  "normalization": "builder maps None/pandas-null to empty string; other values use str(value). Audit additionally flags listed case-insensitive stripped placeholder literals.",
+  "caveat": "Matching known instrument/source labels is a stratum restriction, not proof of the same physical experiment. Unknown values are not evidence of shared instrumentation.",
+  "sources": {
+    "audit_script": "467ce65a5efca2ef72a4c9e31af347e81afcd7a87f2c86574551adbace446562",
+    "builder": "8b145dd3e61583796f21e434fd0887648bd87705fcca88df0b45b5936c820870",
+    "features": "a9f8a40d8a8c231c791daac025d43fa7806571935805e2aa9bb31892bd3e0db2",
+    "original_census": "5b3f5eae5758a3937f85390bb4f5fbaa4922fe161e1de56cd62834dbf418624a",
+    "full_feature_freeze": "6e7c9b26d40d4cfe3b6fd396cfb24d90914cbce82ac240bef60fc8943240d7e5"
+  },
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "fresh_measurements_loaded": false
+}

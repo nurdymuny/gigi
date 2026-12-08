@@ -1,0 +1,32 @@
+test_near_equal_contrasts_are_not_identified (test_observable_fold.ObservableFoldContracts.test_near_equal_contrasts_are_not_identified) ... FAIL
+
+======================================================================
+FAIL: test_near_equal_contrasts_are_not_identified (test_observable_fold.ObservableFoldContracts.test_near_equal_contrasts_are_not_identified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\observable-fold-removals-pn0xo6ae\tests\test_observable_fold.py", line 24, in test_near_equal_contrasts_are_not_identified
+    q=quotient_rows(x,np.zeros(2),np.array([0]),np.array([0]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\observable-fold-removals-pn0xo6ae\casmi\observable_fold.py", line 48, in quotient_rows
+    np.testing.assert_array_equal(q.x.toarray()[q.inverse],value)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 2 (50%)
+Mismatch at index:
+ [1, 0]: 1.0 (ACTUAL), 1.0000000001 (DESIRED)
+Max absolute difference among violations: 1.00000008e-10
+Max relative difference among violations: 1.00000008e-10
+ ACTUAL: array([[1.],
+       [1.]])
+ DESIRED: array([[1.],
+       [1.]])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

@@ -1,0 +1,22 @@
+test_swaps_repair_a_planted_greedy_choice (test_rank_voracity.RankContracts.test_swaps_repair_a_planted_greedy_choice) ... FAIL
+
+======================================================================
+FAIL: test_swaps_repair_a_planted_greedy_choice (test_rank_voracity.RankContracts.test_swaps_repair_a_planted_greedy_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 82, in test_swaps_repair_a_planted_greedy_choice
+    self.assertEqual(greedy.fit.support,(0,2));self.assertEqual(polished.fit.support,(2,5))
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 2) != (2, 5)
+
+First differing element 0:
+0
+2
+
+- (0, 2)
++ (2, 5)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)

@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "fd0035e95a483dec9c2edca72d4516d4a318552f16cdedc00592af977d3fbe65",
+  "archive_bytes": 50063292,
+  "extracted_replay_passed": true,
+  "corruption_refused": true,
+  "restored_replay_passed": true,
+  "note": "Review-package integrity control; not an additional chemistry experiment."
+}

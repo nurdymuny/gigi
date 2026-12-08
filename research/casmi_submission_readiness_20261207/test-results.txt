@@ -1,0 +1,15 @@
+test_duplicate_row_is_rejected (test_submission_contract.SubmissionContractTests.test_duplicate_row_is_rejected) ... ok
+test_empty_invalid_and_duplicate_guesses_are_rejected (test_submission_contract.SubmissionContractTests.test_empty_invalid_and_duplicate_guesses_are_rejected) ... ok
+test_extra_index_column_is_rejected (test_submission_contract.SubmissionContractTests.test_extra_index_column_is_rejected) ... ok
+test_false_readiness_refuses_even_with_complete_other_fields (test_submission_contract.SubmissionContractTests.test_false_readiness_refuses_even_with_complete_other_fields) ... ok
+test_invalid_output_never_overwrites_existing_file (test_submission_contract.SubmissionContractTests.test_invalid_output_never_overwrites_existing_file) ... ok
+test_missing_or_extra_molecule_is_rejected (test_submission_contract.SubmissionContractTests.test_missing_or_extra_molecule_is_rejected) ... ok
+test_notebook_stops_before_data_reads (test_submission_contract.SubmissionContractTests.test_notebook_stops_before_data_reads) ... ok
+test_rank_limit_has_real_boundary (test_submission_contract.SubmissionContractTests.test_rank_limit_has_real_boundary) ... ok
+test_ready_requires_model_and_adapter (test_submission_contract.SubmissionContractTests.test_ready_requires_model_and_adapter) ... ok
+test_valid_csv_preserves_rank_and_ids (test_submission_contract.SubmissionContractTests.test_valid_csv_preserves_rank_and_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

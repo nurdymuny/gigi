@@ -1,0 +1,2168 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/__init__.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/__init__.py",
+      "sha256": "5373a6833081bf21123cb00023654f2e1f451aed759cb0d81a9d0c24ee5cdfa4",
+      "bytes": 69,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/bit_experiment.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/bit_experiment.py",
+      "sha256": "b830751ffffa264b75d85899b07021e3200fd6a76843a6266e9d7b2dd4f17b1e",
+      "bytes": 2382,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/bit_fit.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/bit_fit.py",
+      "sha256": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+      "bytes": 3314,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/bit_geometry.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/bit_geometry.py",
+      "sha256": "a629532a3725c200ab2176a10b605b475f910f0ee6851690ab74befa0a6f6780",
+      "bytes": 2375,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/evaluation.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/evaluation.py",
+      "sha256": "99f1a81ac1a63e22d24dd1340eef187646aa8d4d8366f2288d317894497698cb",
+      "bytes": 2370,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_fast.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_fast.py",
+      "sha256": "794bfec8fafae000dc4bd9a749a2ce7582da78dcfb7152b59a61dc58803706af",
+      "bytes": 6968,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_graph.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_graph.py",
+      "sha256": "32f131d5f37ddf86b8143cbaf93a55864cf9a0930a8d44772f337e01db142911",
+      "bytes": 4143,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_oracle.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_oracle.py",
+      "sha256": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024",
+      "bytes": 2563,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_rank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/f2_fragment_rank.py",
+      "sha256": "506dc36523eb89a99e527a039bda818d1d4e583aaccfcb87299c46f24a86c595",
+      "bytes": 3145,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/folding.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/folding.py",
+      "sha256": "c52a08eae1ab2a7e924569292a69463932f984b91fe013c05bb15446c49a6b2f",
+      "bytes": 4111,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_graph.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_graph.py",
+      "sha256": "76cdf63f44fe357013e09a658b56a485d9f7b05c09737212c0bb2e3d2cce388b",
+      "bytes": 7046,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_oracle.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_oracle.py",
+      "sha256": "d4be0b826888b4b835677ba89f60e76915623b5d6ee1f50b7002e6fe1d15ad16",
+      "bytes": 2948,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_score.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_score.py",
+      "sha256": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+      "bytes": 3437,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_search.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/fragment_search.py",
+      "sha256": "a08f04f80fe32d1935faed6d4ab0026418ac27df91834985b2724d4025a6c062",
+      "bytes": 4901,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/geometry_diagnosis.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/geometry_diagnosis.py",
+      "sha256": "b2244dff58f6d1b0f2df8b49a93fb2361fe17b13f1a9996c1563ac7ba4b7dda6",
+      "bytes": 3114,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/molecular_geometry.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/molecular_geometry.py",
+      "sha256": "8c58b1484eef2b39870535ce761e5541617d911e09d4a3cc5830c2bdfe539d4c",
+      "bytes": 7864,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/native.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/native.py",
+      "sha256": "2e21cbeede1e2aa6206af411d2a29f8a0fb5a4a0d419c0a6f1fbfd6a776753c2",
+      "bytes": 3167,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/observable_fold.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/observable_fold.py",
+      "sha256": "e5cf1963948cf29a96eca047b0f055fdfbe77cde4b61507af7a88b30fd95c927",
+      "bytes": 6326,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/peaks.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/peaks.py",
+      "sha256": "41f136cfa9feb8880861617627c4fd3d325fe1a98e9a7f7f75b907693964c3d6",
+      "bytes": 520,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_bank.py",
+      "sha256": "a9030c3e1a8bbee79a43395de9859ba4eb6f7ddbb2b99a7314e9bf6302e83e66",
+      "bytes": 6861,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_certified.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_certified.py",
+      "sha256": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d",
+      "bytes": 4458,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_development_pipeline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_development_pipeline.py",
+      "sha256": "4dae5e63a4ce27c70bf652880fac11677e77b9e95ce6f67a6db45fcf616bd003",
+      "bytes": 4795,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_pipeline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_pipeline.py",
+      "sha256": "0405393e5fff3571ad9bfded0fab14931511cdba8f8df29b8a9150220f59515d",
+      "bytes": 4794,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_study.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_study.py",
+      "sha256": "d288ed81a933bd42b6486fb9559ccab00670ee52eb00118871dc67bbef04a931",
+      "bytes": 2103,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_voracity.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/rank_voracity.py",
+      "sha256": "efbd12d86e15fde03f5c6cb47ed3775477df148cc6289fe337509c3c5e182f3e",
+      "bytes": 8111,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/ranking.py",
+      "sha256": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+      "bytes": 3615,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/strong_baseline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/casmi/strong_baseline.py",
+      "sha256": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+      "bytes": 3641,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_bit_results.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_bit_results.py",
+      "sha256": "861f157a3bf2d2181745cc163b86c06778ffda7206475ebaa392d943cdc62e9d",
+      "bytes": 3623,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_casmi_metadata.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_casmi_metadata.py",
+      "sha256": "785f05a245e2623f163080159c101812fc73db0d409c3b78db583db147a4d840",
+      "bytes": 2829,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_data.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_data.py",
+      "sha256": "e3fee8780a140ff04ad86737c521518fa14d203f5483e8b1c71db37a3b5f9099",
+      "bytes": 1041,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_fold_results.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_fold_results.py",
+      "sha256": "4640e99b8ba0e34c8ee4ec1c56c158343628c8b6ac92acc69ef78fe90f4cd075",
+      "bytes": 7946,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_fragment_f2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_fragment_f2.py",
+      "sha256": "df9b44707b931b7e28dda58f658555050ac8298d554f7ad0fbecec17698dd598",
+      "bytes": 5941,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_fragment_study.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_fragment_study.py",
+      "sha256": "a744b554156283dc5e476d4940226ca65c6da94d0eba7507f915283f651404b2",
+      "bytes": 4014,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_geometry_diagnosis.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_geometry_diagnosis.py",
+      "sha256": "f9dce2060b169d0417164518f45dfd53d81294d607c41315bad0e4f3ee452c51",
+      "bytes": 5276,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_molecular_geometry.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_molecular_geometry.py",
+      "sha256": "3c6563f90354e1e55e4bee655445a485ac8e5941842ec5c41b04c9800e41c3db",
+      "bytes": 8920,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_rank_development.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_rank_development.py",
+      "sha256": "a0eb53b651aefe6968bb1b94ff8d8b98a4ea5ef63c0e484dd7a880c60187551d",
+      "bytes": 12419,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_rank_integration.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/audit_rank_integration.py",
+      "sha256": "05daee6eaeca9a01aab8116afebe7c383f0b2c70927042b01dc05f46d33c9493",
+      "bytes": 4702,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_bit_development.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_bit_development.py",
+      "sha256": "f685e2cd8aa9fe0d954cccb2bce6d90806b450e74b5668cb40612335624f7a99",
+      "bytes": 4995,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_fragment_f2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_fragment_f2.py",
+      "sha256": "7d85670d4330f244dbfb6685b6ee562cebd7d8074ec7a4626a33587279f5972b",
+      "bytes": 10488,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_fragment_inputs.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_fragment_inputs.py",
+      "sha256": "b11ff110dc98ae03a379854c794de58cef7d7f5a391ef44db77932ca4a13effd",
+      "bytes": 7786,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_molecular_geometry_inputs.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_molecular_geometry_inputs.py",
+      "sha256": "062f74bbacb4b1c806f51186d55a22e7fe671a23d8dfbf29c47d6a3522ce2d69",
+      "bytes": 4856,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_rank_features.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_rank_features.py",
+      "sha256": "82c9079244aee4ebf9d253ff19990731b98f2efbf779f7fc49d044e5163d965a",
+      "bytes": 12534,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_review_packet.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/build_review_packet.py",
+      "sha256": "a14c0375539b8556de87efd466b2305ac7b12f798aeef15af8cd53c35c740d40",
+      "bytes": 9103,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/candidate_features.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/candidate_features.py",
+      "sha256": "747cdcbf8477354ad5b34ab022ce614acb46762786f22e03fbf828fbe5e5e62c",
+      "bytes": 5101,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_bit_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_bit_controls.py",
+      "sha256": "943a8d2d9cffbfb8b294b5c7e06c973527f0da2e01e3c399015478896e862076",
+      "bytes": 3718,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_bit_native_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_bit_native_controls.py",
+      "sha256": "ce45aaf580dc1cea3db6a0bd1dfca6d90a7ce7c8fb8bf342d979afdcc5fddc06",
+      "bytes": 2992,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_controls.py",
+      "sha256": "fac0941494c5d30532245e9a74e965264fe5905f16ccf037cc0c36230ac40683",
+      "bytes": 2384,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fold_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fold_controls.py",
+      "sha256": "0e062e28848ca87c03d96ac7e1fbab2808735ef6677d934bd83cdef55a4a1026",
+      "bytes": 3510,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fold_native.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fold_native.py",
+      "sha256": "d6ab2294338385051ae9060b2e0bc55f35feab9bbb371a4ee64d3556b75e05c9",
+      "bytes": 3721,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_controls.py",
+      "sha256": "892b9d1fe9eb5eea73a11441df9b00b971c58125acb6a5f02a3f62fa428f39ca",
+      "bytes": 6927,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_baseline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_baseline.py",
+      "sha256": "592fe0dbf26210f4e7399eae266fde5d3a41c5b1b2687d64bee816b4cb7c929f",
+      "bytes": 2129,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_controls.py",
+      "sha256": "dc35d68f0bb2bfad9c1c9c5c3719c6d7cd5b815930e2e169e65d051ea31f7b64",
+      "bytes": 4669,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_fast.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_fast.py",
+      "sha256": "c6025dc4e73a2a81b138846559dcdf756e4aa33924834646f0394f1995fcb132",
+      "bytes": 1917,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_graph.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_graph.py",
+      "sha256": "de03b31b5ca259e5c4f25a6220d86f80170d745691f036a081fe3ae770a0d002",
+      "bytes": 1578,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_oracle.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_fragment_f2_oracle.py",
+      "sha256": "3e5716e66b373c1aed1a73ca4242444858db699ef67a2e0ce2cbea4593246484",
+      "bytes": 1437,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_geometry_diagnosis_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_geometry_diagnosis_controls.py",
+      "sha256": "1a48b63a7d6c7e34cd7559085d8dd818d49a84d1f39d3be4e3058458cc36b567",
+      "bytes": 2931,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_holdout_control.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_holdout_control.py",
+      "sha256": "8b438329c271fd9804dc4cd9c2b6995696651d349517fab0fa1bda1cf87bbcaa",
+      "bytes": 2250,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_molecular_geometry_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_molecular_geometry_controls.py",
+      "sha256": "79279242cbcba1334c3e063369f297b27956e7456bf6cf669dcbd35241ead10b",
+      "bytes": 3477,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_native_ranking_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_native_ranking_controls.py",
+      "sha256": "82167ff5056aa940ffd93406dcd9eec99794b5d4bb42c91780149544957a1aa0",
+      "bytes": 2022,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_observable_fold_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_observable_fold_controls.py",
+      "sha256": "b66e9067cbd50b8068891ee8181739a4993a32cb9743891440a3986aa7dfda0c",
+      "bytes": 2758,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_official_metric.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_official_metric.py",
+      "sha256": "f5c6c588f620847d8380ad02f905836af2d07bbfb6356811d8f6c4486378cc9f",
+      "bytes": 2125,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_controls.py",
+      "sha256": "687170c33417ebf8921e2a9e46d42b82c4b62ece672934b0f84e5a0f68720ed4",
+      "bytes": 5897,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_integration.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_integration.py",
+      "sha256": "66d2a5fe54cf238b9ba3dadf3e5adb854f34ee7545f4f1dc82d93b456af01d09",
+      "bytes": 6606,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_refusals.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_refusals.py",
+      "sha256": "a3dac3a352bd82afac7eff277bcd031842550c625f4dd6afd34e58def70bd3a3",
+      "bytes": 1673,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_solver_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_solver_controls.py",
+      "sha256": "4029d628cafa656c44aeca00ca83c36358ba9662326cf54ac1305d8c1f2e9aa9",
+      "bytes": 2730,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_study_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_rank_study_controls.py",
+      "sha256": "4b59337118543ff425afc3c12bb6bfdb6b7bbee654af3bcf7a46909bd32be6d9",
+      "bytes": 2736,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_ranking_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/check_ranking_controls.py",
+      "sha256": "2fd79523e7edb6058acf30a343aeb94344ac63ddab43d9ae6c22756515a27bdd",
+      "bytes": 3091,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/diagnose_fragment_f2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/diagnose_fragment_f2.py",
+      "sha256": "23fced1a63672bcdb0a6c0fa4a370a06dca3bc72d8720b4826c15685bad865b6",
+      "bytes": 1520,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/diagnose_molecular_geometry.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/diagnose_molecular_geometry.py",
+      "sha256": "b49f11e087b0f550e1ffbb6a5bdb700745bfab50b5003c27d5912b54d730cac0",
+      "bytes": 13810,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/diagnose_voracity_limits.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/diagnose_voracity_limits.py",
+      "sha256": "4494d6a8aa26cef36e84c4fc00f352fc547a55dc17295ddcea0c47551731592c",
+      "bytes": 8475,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/download_massbank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/download_massbank.py",
+      "sha256": "54a70d41cd270dce433db598187d18f3ccbb9aac9603f5e473c305ef9eba7ffa",
+      "bytes": 2657,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/export_fragment_f2_review.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/export_fragment_f2_review.py",
+      "sha256": "25fff4115cb81db26056037bd4acacf2bef5eb122ae7a6a6ec84d98d3591e281",
+      "bytes": 3311,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/fetch_public_baseline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/fetch_public_baseline.py",
+      "sha256": "7d23f8f793697c34af362ed90308c79c13c06ac8bcbd207b1628d117bdc128d3",
+      "bytes": 2486,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/import_casmi_archive.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/import_casmi_archive.py",
+      "sha256": "c1f89c8b1e0df6650d5b167054059d931eca460da4aef739048b73859601f483",
+      "bytes": 3080,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/prepare_fold_holdout.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/prepare_fold_holdout.py",
+      "sha256": "e601cb46875de8cb7be28204ec2ebca2c082708618517ca8a67661d429c36872",
+      "bytes": 5228,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/replay_review_inputs.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/replay_review_inputs.py",
+      "sha256": "493a5aa0f9a40bc1fdc99ab82ae0f4906205edd70cb02fc6749337073cc2860f",
+      "bytes": 3862,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/reserve_bit_holdout.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/reserve_bit_holdout.py",
+      "sha256": "0418227bf68f1d3e35c5174d5aab59ef8e96ec73842ad361393ff92fbc18d071",
+      "bytes": 3040,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_bit_dense_gate.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_bit_dense_gate.py",
+      "sha256": "31585fad29c0bcd505b99b9e81672a4b585c5d7690bbd47b86a00f1e6c636bbc",
+      "bytes": 6081,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_bit_working_sets.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_bit_working_sets.py",
+      "sha256": "b07d63821749550f0044bc8bac1179af736d36eceb7ec8ae930b262d7a13f4d9",
+      "bytes": 11169,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_fold_experiment.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_fold_experiment.py",
+      "sha256": "e7553c2ea270bcf80a99a82354e542e04ed3f13c88742dd97d0ae856311ec37b",
+      "bytes": 11390,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_fragment_f2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_fragment_f2.py",
+      "sha256": "71901d36162372a99365a6028612730dadbecd56710c1e92d64b0ee2e1237935",
+      "bytes": 8498,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_fragment_study.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_fragment_study.py",
+      "sha256": "f99caae5b62c8373c9cc19173e244225e64e20d8e708dab0a7a15bbeacc851b5",
+      "bytes": 9818,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_molecular_geometry.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_molecular_geometry.py",
+      "sha256": "7ea212099a1267e7160f78ad04bf944ce85f010661bcf7859cbe2665c8ca053c",
+      "bytes": 10850,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_rank_development.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_rank_development.py",
+      "sha256": "8e4913564e19f2cd43ca05d9755b8db44dcc2a8d857a4f3e6069f7df75719266",
+      "bytes": 11423,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_ranking_pilot.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/run_ranking_pilot.py",
+      "sha256": "3ae7dcfb6cc2f00aa44c636073a6ea3b2eb7b8af321e6179b94c1f714a15d359",
+      "bytes": 12900,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/summarize_fragment_f2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/summarize_fragment_f2.py",
+      "sha256": "9a5309e65f086768afe8d7f59040bdd68e75c304821afb545db46cc16734a48b",
+      "bytes": 2666,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/verify_review_packet.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/verify_review_packet.py",
+      "sha256": "3829482e5b0c3b11f485f5b560ed6c334faa0869350fdc3cd958a77bba289ae1",
+      "bytes": 2690,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_bit_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_bit_report.py",
+      "sha256": "42bbcf0fe7a79802bb63b7f1b04f212639bb014ed96ccc72a10b0477ea54d648",
+      "bytes": 9826,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_fold_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_fold_report.py",
+      "sha256": "ed08f448d92efc0308db3eacfba57a90c974058ead99cdace6bb083cd3752dc5",
+      "bytes": 12440,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_molecular_geometry_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_molecular_geometry_report.py",
+      "sha256": "d96198442c12da140dd96f07c7e815b563d1c16853dee75448b7062268e95fab",
+      "bytes": 10356,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_pilot_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_pilot_report.py",
+      "sha256": "a20fbab10c0fc88bc3e534cd5077e4dd0ff66c976ef088ff4871826d00701b99",
+      "bytes": 8197,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_rank_development_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/casmi/scripts/write_rank_development_report.py",
+      "sha256": "dbb73df6ae1a0f53b481d0d7ed46cfdc997a55c9b29282a39d0a3c81edd89599",
+      "bytes": 11914,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/audit_fingerprints.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/audit_fingerprints.py",
+      "sha256": "7d0a6eee8eddcefb242544d079ca7230ad020b7b4faf0bb00a507b76505e616a",
+      "bytes": 12674,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/audit_results.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/audit_results.py",
+      "sha256": "f6ae855df3ffaa602b560af88eb0a1932ca2752a2eea83ca0fc99c56961f874a",
+      "bytes": 8870,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/bank.py",
+      "sha256": "3500e05805d996eb22eecd933173baf5660057e7e5bd895dcd0d84f0066def8c",
+      "bytes": 19184,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/bank_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/bank_controls.py",
+      "sha256": "fe02de361a3214cb29600815e50f5f320036be51faed90c946c33ef6c6ce4f5a",
+      "bytes": 4353,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/export_layered_demo.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/export_layered_demo.py",
+      "sha256": "bf238520df8dfe6bccc176085fdea386f7607fcb6c05de6d9b8af640dc548344",
+      "bytes": 7626,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/fingerprint.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/fingerprint.py",
+      "sha256": "83c2a55723f1583a328a8842a265d56970bdb087141116fac0234162359e41f8",
+      "bytes": 8450,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/fingerprint_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/fingerprint_controls.py",
+      "sha256": "2d46b33b0d2ce8c6e416cb9d9ac01b4208b514a00b7c179894af12aecdc996d6",
+      "bytes": 5601,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/layered.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/layered.py",
+      "sha256": "0657ade913ce4f81c33805f7833c21bb2714c4107529cedd46da565a4a48ef78",
+      "bytes": 13194,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/layered_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/layered_controls.py",
+      "sha256": "8f57a32453a232bbeb34cf625f017fa883a373620a468220e933b07726215da9",
+      "bytes": 5544,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/ranking.py",
+      "sha256": "784c529d2f088d8fac950ec53af4250c6c0286338bb3df75455fefdf9f0deaa1",
+      "bytes": 22809,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/ranking_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/ranking_controls.py",
+      "sha256": "27deec519b27d08d1b5ba0b8164c82139f70c644d68c1255d06d8fc5483a0c15",
+      "bytes": 5026,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_bank.py",
+      "sha256": "c351621dbfc48047a9c3fd41b47f4bbedd99839daabdeacf21add85fab8cea1d",
+      "bytes": 5143,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_fingerprint.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_fingerprint.py",
+      "sha256": "433a1a4cf777c3988e3891c62db754c0d39474843c50aed78bed985ba704d241",
+      "bytes": 9320,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_layered.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_layered.py",
+      "sha256": "afa3abf04c28d7e24027d79edeefb9fbf27782576d9b9a91bb9982bc09561f9a",
+      "bytes": 10854,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/test_ranking.py",
+      "sha256": "c4db0669d5fc71a22c7db36926f32cef900ccf1768830e396796b643e681ea30",
+      "bytes": 5336,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/write_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_evidence_fingerprint_20261207/write_report.py",
+      "sha256": "e2bcf9e4abd243865b8f2dcf1db8371b0ca02f4cbca4092db97b1fece1221fe5",
+      "bytes": 17477,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/audit_census.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/audit_census.py",
+      "sha256": "aea65514a42f89cda3b021135c4bd84782c0610f969a3fbc43a2b3c5a6d9da10",
+      "bytes": 13810,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/check_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/check_controls.py",
+      "sha256": "dbf21011aecb3d9a215e9094a0d036f499fef4fe6d52aa72a1f09d2080402bde",
+      "bytes": 8433,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/compatibility.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/compatibility.py",
+      "sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "bytes": 11867,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/real_graph_pilot.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/real_graph_pilot.py",
+      "sha256": "c9d52bf2e8f5d690eb62f6060edc2dfb3ce5f6bb7b3e0d15c8f720aa75523578",
+      "bytes": 21823,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/run_census.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/run_census.py",
+      "sha256": "ddab3bf25965c354089f69b1b1da6cd697f245df9e9cf870d5b23507537833d6",
+      "bytes": 12236,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/synthetic_bridge.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/synthetic_bridge.py",
+      "sha256": "c1c546ff4a4cfd16e3f7d075e19a5850ff19ba19eb4b39158dc3f47e7d0a248a",
+      "bytes": 13759,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/test_compatibility.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/test_compatibility.py",
+      "sha256": "0b94e15fbf71b0e7711cfdd1335bd021fed33c0aea80851c05fdb208cd4f0b7c",
+      "bytes": 14251,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/test_synthetic_bridge.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/candidate_spectrum_compatibility_20261207/test_synthetic_bridge.py",
+      "sha256": "50f6e0a0b4d992c1752add77b166176657a89173a746bf86a1bcfd93f6c15e88",
+      "bytes": 6439,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/baseline_head.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/baseline_head.py",
+      "sha256": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+      "bytes": 4425,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/build_asset_manifest.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/build_asset_manifest.py",
+      "sha256": "a580393268668f1046cec91dcd3555f276c43d1ca24b245be58fc56b76bf91d5",
+      "bytes": 3149,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/build_notebook.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/build_notebook.py",
+      "sha256": "8ecf4cdab54efdd7841bceae531db3c40cb738f8172330480a4c43c555a22415",
+      "bytes": 9840,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_adapter_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_adapter_controls.py",
+      "sha256": "afe929c07de079f4eec31e914770a0b6e511bb7258a272e4a31c39b85b3c276d",
+      "bytes": 2969,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_baseline_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_baseline_controls.py",
+      "sha256": "6554734bf3de3e0ee81b3f2406abb69492823f886c3f7da927fab6a61d9128ba",
+      "bytes": 3172,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_demo_input_feasibility.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_demo_input_feasibility.py",
+      "sha256": "6ba978e67eba2a4c0435f59659224fb23696c8f42e2d14d70f90cf1b86606db6",
+      "bytes": 7451,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_runtime_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/check_runtime_controls.py",
+      "sha256": "f010881cc1c2f1a95ff942fed37178d34dd5aaf46f4795abeb91710593a95cbd",
+      "bytes": 2169,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/compare_cpu_runtime.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/compare_cpu_runtime.py",
+      "sha256": "839605734023364b8a65078d2f24732c71c633e2f0cc868df271abd208d3c2da",
+      "bytes": 7311,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/coverage_metadata_followup.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/coverage_metadata_followup.py",
+      "sha256": "956f06a8519856409d15e641e9051f3b19c0df215d16dbb630f7c7d8bb08b4d2",
+      "bytes": 10152,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/chem.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/chem.py",
+      "sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+      "bytes": 12328,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/fpnet.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/fpnet.py",
+      "sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+      "bytes": 9551,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/frag.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/frag.py",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de",
+      "bytes": 11172,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/spectra.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/cpu-runtime-parity-work/casmi_public_frozen/spectra.py",
+      "sha256": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74",
+      "bytes": 10057,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/diagnose_coverage.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/diagnose_coverage.py",
+      "sha256": "c7579685413227d5136b4664ead1e036412e99179405e5604134ac6ca3d1a2d3",
+      "bytes": 12548,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/freeze_baseline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/freeze_baseline.py",
+      "sha256": "78a6f0c96243a7742a58b885d59383ae5bd54aee009d908b22540bff165cc5aa",
+      "bytes": 12843,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/inference_adapter.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/inference_adapter.py",
+      "sha256": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+      "bytes": 15843,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/inspect_coverage_metadata.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/inspect_coverage_metadata.py",
+      "sha256": "93fec46c0c7a84562a6f0f1be4fef9edccc1b3f75f89d3d9407564f2f28e83ec",
+      "bytes": 3144,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/launch_demo_cpu.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/launch_demo_cpu.py",
+      "sha256": "962c09540eab513a195bbeb912ded8d0339fd96aa93a489ca781c1487240b31b",
+      "bytes": 5325,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/measure_cpu_canary.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/measure_cpu_canary.py",
+      "sha256": "e458ea1b6f81e32c21b5031dde556e30f421127c5794ce578a0c21a9b0d148cc",
+      "bytes": 7010,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/run_baseline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/run_baseline.py",
+      "sha256": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+      "bytes": 7362,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/runtime_assets.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/runtime_assets.py",
+      "sha256": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+      "bytes": 2490,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/runtime_preflight.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/runtime_preflight.py",
+      "sha256": "8c198bfe3839147727c1178e8f0adea9d8d152018c11662fdbb5c604c3c951e8",
+      "bytes": 3329,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_baseline_head.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_baseline_head.py",
+      "sha256": "50c9169de55ca02813b87795b33ad9f944ecb7a39886446c3c6cdb2ca37bb8c3",
+      "bytes": 4090,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_inference_adapter.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_inference_adapter.py",
+      "sha256": "b840446b3304e0ffaa6930aac8228fd989be5bbbff8b7cc6d9b7238651854488",
+      "bytes": 11463,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_notebook_package.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_notebook_package.py",
+      "sha256": "08b9ee6ccc3d80877d949333e5e4a9db91f1fa3fa8529d43471be847caea895d",
+      "bytes": 4329,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_run_baseline.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_run_baseline.py",
+      "sha256": "d7568fe3b9500395ff84ed92ca125f0ee4ef2600c0adfd26300f598674ec8236",
+      "bytes": 2202,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_runtime_assets.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_runtime_assets.py",
+      "sha256": "f0f583af2ae213537c0da04aa2f604055e018585b9bb1daae449574af9fa6c4c",
+      "bytes": 2449,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_verify_development.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_verify_development.py",
+      "sha256": "60932d330635b9cde28e356c2e1c766abd8831309b0b6fca131ab92c6d5ee465",
+      "bytes": 1635,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_verify_inference_outputs.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/test_verify_inference_outputs.py",
+      "sha256": "f32a6c553936bcd92f04557bcc2df2f8c451f0898379086207f4ee383caadba6",
+      "bytes": 4822,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_development.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_development.py",
+      "sha256": "149637cd323418b9ee3c05ac4ffc6719ce66a0e5b212d047bdd9b349e07b797a",
+      "bytes": 15639,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_encoder_fp16.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_encoder_fp16.py",
+      "sha256": "2e2088a27931d7dfb8bc85018108a83717a9066bfb5981999b3352553377813d",
+      "bytes": 6158,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_inference_outputs.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_inference_outputs.py",
+      "sha256": "38324b7a501507870f706441b7f26dc3b9b306c5156899f6df347c92c44d4b22",
+      "bytes": 14705,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_remote_notebook.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/baseline-v1/verify_remote_notebook.py",
+      "sha256": "e432db40ef2da9530458955d757f8822298f62056692769e9a227d4ee6dd44bc",
+      "bytes": 2392,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/build_scaffold.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/build_scaffold.py",
+      "sha256": "4d0c90e4496663ce78edbc11bb4b65e071940f742020bc12accb484deb4bbf4f",
+      "bytes": 4408,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/check_contract_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/check_contract_controls.py",
+      "sha256": "799e4933758411e2f5e2f46f4e0f160d921130ea5d9b49479b3e87efc4a1be9a",
+      "bytes": 2262,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/submission_contract.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/submission_contract.py",
+      "sha256": "20935ca934ade193d1f8dfe9001a6ce7a074bda211874f7a41ba8c93500f5e43",
+      "bytes": 4346,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/test_submission_contract.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/test_submission_contract.py",
+      "sha256": "996502407afef86ab3c8bef071c02431cc25b4aaf9a335eda9a90c7453748f37",
+      "bytes": 4387,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/verify_notebook_readback.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/casmi_submission_readiness_20261207/verify_notebook_readback.py",
+      "sha256": "9d8ac42a7c0f0ff43554a88a727d671d88690a55165e82e8175c777d0ea715f4",
+      "bytes": 2194,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_bank.py",
+      "sha256": "97039c2d3c0b8c7b9a5af5ab4bd76e3a6bf1339de514127e8dab4eb088d2a042",
+      "bytes": 11952,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_energy_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_energy_bank.py",
+      "sha256": "7596fe848fcae041ed133786c4670c351592c4ddab52fab9edd3768869186c3f",
+      "bytes": 6291,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_energy_shape.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_energy_shape.py",
+      "sha256": "edfce8423534409b90ff22039939e9da684c250a83a94b4ee116e1436df4a76e",
+      "bytes": 5161,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_metadata.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_metadata.py",
+      "sha256": "467ce65a5efca2ef72a4c9e31af347e81afcd7a87f2c86574551adbace446562",
+      "bytes": 7429,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/audit_ranking.py",
+      "sha256": "aee596eab2286c908f7899d615011a0b042a434a31bdc3e8e6ef60c57fe3f610",
+      "bytes": 11890,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/build_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/build_bank.py",
+      "sha256": "8b145dd3e61583796f21e434fd0887648bd87705fcca88df0b45b5936c820870",
+      "bytes": 17044,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/check_pipeline_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/check_pipeline_controls.py",
+      "sha256": "44b437a96a82ffbea18a07e7876f7aab5075cce8e8e822e410f55228fe504d70",
+      "bytes": 3671,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/check_ranking_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/check_ranking_controls.py",
+      "sha256": "fef710c0036a81656e649e4a1f8e12dc88143373546f3ab8c3993cba03b19ba8",
+      "bytes": 3326,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/check_replay_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/check_replay_controls.py",
+      "sha256": "b0f4170da868d6d004cac27e0f8ed5906d44be0d51ae449ef3f84032321e6746",
+      "bytes": 2326,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/controls.py",
+      "sha256": "10af68ee7792e4fda598ce741948820c65274c9dbbe65050a221403d6b33d3a5",
+      "bytes": 4388,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/controls_v2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/controls_v2.py",
+      "sha256": "037405aa553f247688c080f08348bba3e03d8135a8d60873ac9e21c54adcba21",
+      "bytes": 3923,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/diagnose_replay_layout.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/diagnose_replay_layout.py",
+      "sha256": "35bbf63ac4c2cd07637f9e0a03a54f30a7fdb94050d4225ca272bbbea73eaccc",
+      "bytes": 2828,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/features.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/features.py",
+      "sha256": "a9f8a40d8a8c231c791daac025d43fa7806571935805e2aa9bb31892bd3e0db2",
+      "bytes": 7430,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/features_v2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/features_v2.py",
+      "sha256": "37f9a06c0295563f5cea7585e974089a7033ec831cc6f64aed963acee4e82bed",
+      "bytes": 3822,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/plot_results.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/plot_results.py",
+      "sha256": "907d5129c2a156be1627472038d4a025c03511ea5dadfb26bd02979e4b3a40fb",
+      "bytes": 6520,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/reaggregate.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/reaggregate.py",
+      "sha256": "3d764205bb7e7d17bbb122edda356764d2f685168899c9ae8c9f3c9c123daf98",
+      "bytes": 10345,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/replay_layout.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/replay_layout.py",
+      "sha256": "7a21eff836351222a6fe9cdc9c23113bb8dee59fb83937d7ee0cbcc21dfb15a3",
+      "bytes": 1004,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/run_energy_ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/run_energy_ranking.py",
+      "sha256": "c59c7e3f4942882d69987779490cec4ebd3455f1cf0b2bf074279424df6b115b",
+      "bytes": 6955,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/run_ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/run_ranking.py",
+      "sha256": "9ae6111b2c8e82c4556b09af6083f8fda7547337a3d1af88bf964e0d81ee33ac",
+      "bytes": 16667,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/run_replay_ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/run_replay_ranking.py",
+      "sha256": "9da3bb408d280a38f9ce4f1550b58e912666060d573bbc049f50d2656e514d94",
+      "bytes": 6333,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_bank.py",
+      "sha256": "35d6d56a3a3f49bd6f049d7026dd477aa9b4d989f28bd7881c08a0ed3d075660",
+      "bytes": 2161,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_energy_ranking_gate.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_energy_ranking_gate.py",
+      "sha256": "df1d9e76001f5aa484037cf625cc66a7ed6ab2c431f5db892ef655c376168d0c",
+      "bytes": 1389,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_features.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_features.py",
+      "sha256": "381769456a135952b5ec56d716eda4e3f6fe6a8e1ee957e9b5caef6106c41915",
+      "bytes": 6321,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_features_v2.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_features_v2.py",
+      "sha256": "1d90633976d43ec149b66bf38c5d2a06b3b27c9f4b76fd7e9356ce1cbaf31176",
+      "bytes": 4113,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_pipeline_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_pipeline_controls.py",
+      "sha256": "0f843faf9380e001245af1691af5ccb29282f68315384d3a8fae2db9c7f4c37d",
+      "bytes": 5119,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_ranking.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_ranking.py",
+      "sha256": "419c690b230cba08619d1af4aa75dae70de394103d37d7eec1707a2398d32a14",
+      "bytes": 4070,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_replay_layout.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/test_replay_layout.py",
+      "sha256": "74d23bd44d8c910f30c4ccfcebd0df485fada16dbd95a1f3a59fe7469fb913a6",
+      "bytes": 2961,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/write_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/fragment_f3_20261207/write_report.py",
+      "sha256": "aacbc8bf2eb03aa3b4414cbfadd948219c19d83413d3d9ca4d05bce6361b7e9a",
+      "bytes": 24471,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_analytic_bound.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_analytic_bound.py",
+      "sha256": "c430256df24835c03b6c28919f2ac900ea8a553774f553c43fc1658546e6a9d5",
+      "bytes": 3922,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_certificate_exhaustive.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_certificate_exhaustive.py",
+      "sha256": "b4ae18a948088306e80853c8eaf169fdf16c9ab9220a83acad5d318280d328a1",
+      "bytes": 3684,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_joint.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_joint.py",
+      "sha256": "412207328c27f7cfd4cba3fe7caf1b3a6a031f753ac24566149a2adb09824801",
+      "bytes": 20683,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_rank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_rank.py",
+      "sha256": "7a337e610aa0193d21709ec17bc71562bcc4543be82b344c93025abbbca0eb69",
+      "bytes": 10246,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_search_incident.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/audit_search_incident.py",
+      "sha256": "2b5d317547bc3f1e32dace16c8dabc0df86f2db8f0f56dd9d00141209b07e3d0",
+      "bytes": 4790,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/bank.py",
+      "sha256": "dd82565da24c2009b4598a62b459861ec5a846e915a4316635c4c5993d4ea88a",
+      "bytes": 18867,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/bank_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/bank_controls.py",
+      "sha256": "137ec13fe6d319ae2bc19ab15f932df50214a03e69f66a51a6a9c0a471fc197c",
+      "bytes": 3776,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/certificate_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/certificate_controls.py",
+      "sha256": "839197b2696998e2b9d0cadda9a67415c6f1c328f0fcc18b9692b0f68819659d",
+      "bytes": 3194,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/diagnose_certificate.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/diagnose_certificate.py",
+      "sha256": "e072fc0f41c95f2a7aa6fbb71e088a97cadacda7d53eebbf54c3f9305974899f",
+      "bytes": 4287,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/diagnose_milp_variants.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/diagnose_milp_variants.py",
+      "sha256": "b986cfd805e8d3d5d3cd4511cfc8cb54a47c6a1a6c9a259e7c46a357928d4ee9",
+      "bytes": 3439,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/diagnose_refusal.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/diagnose_refusal.py",
+      "sha256": "67796347ad22adac352993a1a9eab67d59abd7785b5cc5cfd1146a3a9567fb6e",
+      "bytes": 4522,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/extract_certificate_fixture.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/extract_certificate_fixture.py",
+      "sha256": "e631f56dbfaad4a5ef8aa14e3736b30dbd082ae26c024f146b226eee20d08ff1",
+      "bytes": 3628,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/finalize_report.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/finalize_report.py",
+      "sha256": "adedf3fdb201590fa77336dd7fcccc87810a104be2c31ea9e2feb822be2b563b",
+      "bytes": 14967,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/joint.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/joint.py",
+      "sha256": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4",
+      "bytes": 20493,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/joint_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/joint_controls.py",
+      "sha256": "58e1dc664cb96036161c44e0e12facb6747477adb5ffe5515a01dad29b78eb32",
+      "bytes": 6062,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/plot_results.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/plot_results.py",
+      "sha256": "f913f021def24d54307afb76768a7eb0916460586e9783173612b6d49a0a3955",
+      "bytes": 3386,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/rank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/rank.py",
+      "sha256": "c8da7fb955975f7bc4aa69f0cd7a230272b507c705ef918ffde5f31112826725",
+      "bytes": 18615,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/rank_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/rank_controls.py",
+      "sha256": "6c333312bbbdb228e14e6e3c135ef64f3e7529f2a8332cbd96f4541d6c10a9b8",
+      "bytes": 5679,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/refusal_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/refusal_controls.py",
+      "sha256": "d04154f160da7d7e898ad4e3ac2ba96a09b3be045b7ee5da1295d7e17d756f8e",
+      "bytes": 4835,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/search.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/search.py",
+      "sha256": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+      "bytes": 10207,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/search_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/search_controls.py",
+      "sha256": "7e41b71841cba8aab00fe505ee3fbdafb9523c9fe7f08332a7d29ea373a0c764",
+      "bytes": 5286,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/summarize_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/summarize_bank.py",
+      "sha256": "25a6d59a8da15324eff66fd88553c8025569a8236d82bc1e50149a5c3dcda273",
+      "bytes": 5142,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_bank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_bank.py",
+      "sha256": "57d75883fd648547517bf883ef08df17d471248528d005cd836976a226227f8e",
+      "bytes": 4207,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_certificate_regression.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_certificate_regression.py",
+      "sha256": "64f6c6f2972fb3cd0c8a8ffcba101af21ba66b5fdcde5c11e6f3204f0986a61f",
+      "bytes": 1790,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_joint.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_joint.py",
+      "sha256": "96174ec5ccc205ab0e43b15d03ebd8b25d749561d752212c4540a3fce891585f",
+      "bytes": 10906,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_numerical_refusal.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_numerical_refusal.py",
+      "sha256": "e5d8a4330b57aaa489119e710c8239be11ecd4bcfa9274ce9d99e79a698a3ce2",
+      "bytes": 6169,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_rank.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_rank.py",
+      "sha256": "a799f26cc936231bcc77ba1687498c64a7db04767a80ed16990fa68b2d1819c8",
+      "bytes": 9480,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_search.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/layered_joint_ranking_20261207/test_search.py",
+      "sha256": "aeb17da991a23b1a0795006a34099118a478f4b998e04abccd8235d7a6c1d971",
+      "bytes": 8102,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/availability_audit.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/availability_audit.py",
+      "sha256": "5ea4f6dcca58e6aa75e0caec9efe8e7b5751ce7c88a817b7a06fd97193a03d12",
+      "bytes": 15364,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/check_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/check_controls.py",
+      "sha256": "3c8f0e8e9ad344551ad551f985aa355b8c66ef2bf09b5dd56b5b90489831690f",
+      "bytes": 6084,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/check_runner_controls.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/check_runner_controls.py",
+      "sha256": "939938a3e9a1ca5694fae3087824e631cab2fa377e0e329b8569ba8b56a9587f",
+      "bytes": 2435,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/complete_candidate_comparison.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/complete_candidate_comparison.py",
+      "sha256": "730f269b074704876f9f5ea7d3282fb1d45a2581c5b7966495d026adf81dfd75",
+      "bytes": 8093,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/consistency.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/consistency.py",
+      "sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+      "bytes": 9194,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/prepare_identity_cache.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/prepare_identity_cache.py",
+      "sha256": "62c4aac7a85ce74ba4d9949aaea51688e5573f4403c54713cfc81797a442c852",
+      "bytes": 11306,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/run_census.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/run_census.py",
+      "sha256": "bda4bd077df7d1989f17a2dc31f1d6ddd64e562f6eea30c083ae857467fefcfb",
+      "bytes": 14765,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/test_candidate_comparison.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/test_candidate_comparison.py",
+      "sha256": "3b7e1c59fc1e138db81eb64ac048e7633f30c0cd6bc53445c9d4716d82af0f4a",
+      "bytes": 853,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/test_consistency.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/test_consistency.py",
+      "sha256": "14306d263b9191c580c8bf39c2e421f6eb1376aa12f3377811badfa5acb0c620",
+      "bytes": 11895,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/test_measured_runner.py",
+      "published": "historical-artifacts/research/casmi_pipeline_audit_20261208/local-work/source-snapshot/gigi/research/precursor_consistency_20261207/test_measured_runner.py",
+      "sha256": "c7e9bc99e62cf17c80a43a391b3e03a36681e833b8b9187356ae0ffb328f5535",
+      "bytes": 2410,
+      "reason": "historical audited source snapshot"
+    },
+    {
+      "source": "research/fragment_f3_20261207/plots/development-comparisons.png",
+      "published": "historical-artifacts/research/fragment_f3_20261207/plots/development-comparisons.png",
+      "sha256": "bcff1dfd8153ac8ebcf1e5b35b3539cb17c59e23cde452f5b613f5c0978df7fb",
+      "bytes": 164569,
+      "reason": "small publication figure; SVG counterpart already eligible"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/artifact_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/artifact_controls.py",
+      "sha256": "3dbebfc0e02bdb5265eaeb9db7b28549ef20bc79bc944c766416a08c9a669282",
+      "bytes": 1698,
+      "reason": "executed diagnostic/control source omitted by local-work ignore"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/PROTOCOL.md",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/PROTOCOL.md",
+      "sha256": "785f3fcd7cea3d2e3e39d99f00c4460a1183f2d52d2d2740ca01bee72a4ac43d",
+      "bytes": 8686,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/archive_reference.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/archive_reference.py",
+      "sha256": "47fb47770cdfd5b129e5fb6a2a3277c9346bc89415b5ad14802c129813fcf1bf",
+      "bytes": 8209,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/bank_audit.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/bank_audit.py",
+      "sha256": "dcbec66c4d61a6e430ae394d528dd05ec2e1399abc706f1e6bb750a878195583",
+      "bytes": 21641,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget-controls.json",
+      "sha256": "b456f774860744746a3911b963b03a52b10718ea3bd68041d5cb9fa6133c86a1",
+      "bytes": 12638,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget_controls.py",
+      "sha256": "6305207a1b95ffbad724d19f1fc88df544a702e7cfa502989747b45aeee36330",
+      "bytes": 3095,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget_replay.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget_replay.py",
+      "sha256": "7dfd6d6927e7c434ecb3b21b4a69bf715e2e69f463880de76870d8dd7d189909",
+      "bytes": 5067,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget_search.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/budget_search.py",
+      "sha256": "a31c02ba8118e0e3b809442b4333c671972a930fb8d66b10bb96b14a00520a97",
+      "bytes": 11996,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/concurrency_timing.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/concurrency_timing.py",
+      "sha256": "bbc9f1ded641a697238668d6dc3384df0942516e4a0e4a59c956dddf6dcabf08",
+      "bytes": 5250,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition-controls.json",
+      "sha256": "e140f4efc67b65b5841b3331ebd36c0474899ca49cc08c2961c96c8178aea7ba",
+      "bytes": 15991,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition_controls.py",
+      "sha256": "aae662e80be30678adf7e26a85870fec8c0652f0871ba6eea0ed43f0bf95409d",
+      "bytes": 3895,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition_diagnostics.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition_diagnostics.py",
+      "sha256": "5c34aed26012bdf4992e8b35f5d3b26be4fbebcf63a2a5f9cfcbf97e16fd0b6f",
+      "bytes": 4778,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition_views.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/condition_views.py",
+      "sha256": "f47a0001d51b88e4f30eb74d80881892ab533e9c5fbaae5218babb46c1a24b86",
+      "bytes": 17751,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/evaluation_review.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/evaluation_review.py",
+      "sha256": "21ea9f2f2dd44a5b51cea48668cb38c64a150241884a2b0260f25c3fd5d135fc",
+      "bytes": 16508,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/experiment-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/experiment-controls.json",
+      "sha256": "b2e9e7483085665a33db1aa5a436a177762da4ed85ab5e4dc51570f9fea5d641",
+      "bytes": 28757,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/experiment_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/experiment_controls.py",
+      "sha256": "f4fbe0719012c5c06d03322013254ea8cae072ea500fa20936268a53e6b38322",
+      "bytes": 8108,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/layered_model.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/layered_model.py",
+      "sha256": "26fa7d74f16d9d54c641dfa5c591422465052c63eb52304b7a4a2fb66460be1d",
+      "bytes": 13782,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/model-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/model-controls.json",
+      "sha256": "72294365c568e05172b64b8e1120266857e5794dd8379d0365176c9e4840417c",
+      "bytes": 18484,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/model_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/model_controls.py",
+      "sha256": "1ada335576df90f402a29a2ae5a479d1a759b6cb43314990db7426214313d969",
+      "bytes": 4131,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/neural-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/neural-controls.json",
+      "sha256": "3e180d125aecb9a752197c5cdf3c8f8eee9f0271f7928860dcff8d79773f6a4e",
+      "bytes": 13591,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/neural_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/neural_controls.py",
+      "sha256": "fd96f72f0d0b84046f202d472d39aae33d076d9431f2515a3e8b29cde47a6cc8",
+      "bytes": 3290,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/neural_train.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/neural_train.py",
+      "sha256": "4a08d422cd1a95cbfc313dcccc71b347a0b23bb388564f7bf9528055a4dab6c4",
+      "bytes": 17799,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/offset-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/offset-controls.json",
+      "sha256": "79d75501f0b4c03da709a6e2e97ffabcc1fa92e16074644b356976e821a977c7",
+      "bytes": 17265,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/offset_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/offset_controls.py",
+      "sha256": "bade4a357c000b086b8f4ab31325e89e3522397fc26991bfa744a2157f6da6ad",
+      "bytes": 2750,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/offset_verify.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/offset_verify.py",
+      "sha256": "e3e4a26e103fa6cffca9ed6d45488bcd82a2300ce4dec9083a21666ef36d72b9",
+      "bytes": 4521,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/rank_experiment.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/rank_experiment.py",
+      "sha256": "6ca55bc94895bdcd51b6735b81a377ba2ef47686355d8c60811cf5090374b1d5",
+      "bytes": 19025,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/review_model.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/review_model.py",
+      "sha256": "4c46cf71dd625209a7e00d2f5c45c873dbcf30b49256698a402a2af6f38a40ba",
+      "bytes": 8625,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/strong_offsets.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/strong_offsets.py",
+      "sha256": "f0884ce5e8c5db296ae5a2fa2e802e825fc6d1c7a03b42819b402e5621c73027",
+      "bytes": 14842,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/tensor-controls.json",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/tensor-controls.json",
+      "sha256": "5983413d939fd00b60a62778b804ffff3c80efb09153d30162aeb8999c444afc",
+      "bytes": 13735,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/tensor_bank.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/tensor_bank.py",
+      "sha256": "6c9b0f73e9d49fc173fb8b9b600747d3185b3a9348f6134d1d74f4f122747b27",
+      "bytes": 19093,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/tensor_controls.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/tensor_controls.py",
+      "sha256": "3b1515740fe9e44073f1138c74897c8eb993594e380f632318ccbce90d57dc44",
+      "bytes": 3311,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_budget_search.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_budget_search.py",
+      "sha256": "d74131bf0dbbee6ece087b7fce29edd0ffafd25ed08a635866ea315f04450ff1",
+      "bytes": 6033,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_condition_views.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_condition_views.py",
+      "sha256": "5e3ab15a4bb4f531f4bcc42a52dcfd5d4b4600b5a8d525237dfcf8b2fb4a218f",
+      "bytes": 4900,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_layered_model.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_layered_model.py",
+      "sha256": "7cd9997a35a2b9527b53796b2bc7c770aae69322f4c47966285931618cc84337",
+      "bytes": 6964,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_neural_train.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_neural_train.py",
+      "sha256": "9ee83b9eac0d60e30f068de3615d85ddb391775101fa30d85322f7129a799850",
+      "bytes": 7460,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_rank_experiment.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_rank_experiment.py",
+      "sha256": "acdc566b4934342a8a8d94161294ada3be1c974a96a201b020975678b841ec79",
+      "bytes": 4936,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_strong_offsets.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_strong_offsets.py",
+      "sha256": "2183fa1513ee67739bf83af5e2539e22578793152ded02773109011c965af29c",
+      "bytes": 4083,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_tensor_bank.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/test_tensor_bank.py",
+      "sha256": "a0cc3490c1b6b123e44eb3790a2973392fb7cefcb804af48db5b8b045f71f1eb",
+      "bytes": 4533,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/trained_wiring_review.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/failed-v1-sources/trained_wiring_review.py",
+      "sha256": "7acdc358be3d5c689902a61d77f9029e1a59ce22db8e9d3c30032c1f151b3644",
+      "bytes": 5624,
+      "reason": "preserved source and synthetic receipts for interrupted v1"
+    },
+    {
+      "source": "research/layered_geometry_ranker_20261208/local-work/numeric_replay.py",
+      "published": "historical-artifacts/research/layered_geometry_ranker_20261208/local-work/numeric_replay.py",
+      "sha256": "f5c9e67655ce965bf7824d0ba7c166d16b87a791b78dcbec06edd04282a3c494",
+      "bytes": 3084,
+      "reason": "executed diagnostic/control source omitted by local-work ignore"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/DESIGN_NOTES.md",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/DESIGN_NOTES.md",
+      "sha256": "a6110ab3cfe91d35d5b832a48ab91c4edc471a4c6fdbe8510507a1142cf1f4cd",
+      "bytes": 1436,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/PROTOCOL.md",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/PROTOCOL.md",
+      "sha256": "0a519ac1618deb60f8a1c7e0fffb01670bca5365401647ecdd35739d5495b841",
+      "bytes": 9620,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/bank.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/bank.py",
+      "sha256": "abc9ee350de1ae026d55f1e99f282ad8625b4b437a0b64ce273fb796a0534ed1",
+      "bytes": 16625,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/bank_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/bank_controls.py",
+      "sha256": "502968436aac544736b8b710c79d4d5ae30160600b8c2c69e1745e332a3720d0",
+      "bytes": 3222,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/joint.py",
+      "sha256": "9f40444a0cc7053e790fec2e5bd835b28bfe5aad82f341b33519a6f4194560d4",
+      "bytes": 16407,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/joint_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/joint_controls.py",
+      "sha256": "ff15d291dfb15c76705b04e62718a6b1f7f9f2536943cdc045ef6a7cf7b78a4d",
+      "bytes": 5688,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/search.py",
+      "sha256": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+      "bytes": 10207,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/search_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/search_controls.py",
+      "sha256": "7e41b71841cba8aab00fe505ee3fbdafb9523c9fe7f08332a7d29ea373a0c764",
+      "bytes": 5286,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/test_bank.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/test_bank.py",
+      "sha256": "c14f5a9eea7827b4a17655acd9c12305f8d17b9cccc4467ae8819df33560aeb8",
+      "bytes": 2312,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/test_joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/test_joint.py",
+      "sha256": "79de1e0defe2fde7e3a3f7f76f0ce4fd9da7dd87c2906901a5e5409756d7d97d",
+      "bytes": 9368,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/test_search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v1-source/test_search.py",
+      "sha256": "aeb17da991a23b1a0795006a34099118a478f4b998e04abccd8235d7a6c1d971",
+      "bytes": 8102,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/DESIGN_NOTES.md",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/DESIGN_NOTES.md",
+      "sha256": "a6110ab3cfe91d35d5b832a48ab91c4edc471a4c6fdbe8510507a1142cf1f4cd",
+      "bytes": 1436,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/PROTOCOL.md",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/PROTOCOL.md",
+      "sha256": "0a519ac1618deb60f8a1c7e0fffb01670bca5365401647ecdd35739d5495b841",
+      "bytes": 9620,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/audit_joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/audit_joint.py",
+      "sha256": "79f73824f7e5e6f0cd2389a72fa33e402e7bb28802f48471b4c5f970baa2a9ad",
+      "bytes": 17703,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/bank.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/bank.py",
+      "sha256": "51418309a1019a31b86e83eaa384675ec9bf497ea0cb94d4090af2a10194d2bf",
+      "bytes": 16729,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/bank_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/bank_controls.py",
+      "sha256": "502968436aac544736b8b710c79d4d5ae30160600b8c2c69e1745e332a3720d0",
+      "bytes": 3222,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/certificate_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/certificate_controls.py",
+      "sha256": "839197b2696998e2b9d0cadda9a67415c6f1c328f0fcc18b9692b0f68819659d",
+      "bytes": 3194,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/joint.py",
+      "sha256": "79084ec74a32289e98eea56722aff16b52a29b1a776cc865007b893268b88d36",
+      "bytes": 16670,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/joint_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/joint_controls.py",
+      "sha256": "ff15d291dfb15c76705b04e62718a6b1f7f9f2536943cdc045ef6a7cf7b78a4d",
+      "bytes": 5688,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/search.py",
+      "sha256": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+      "bytes": 10207,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/search_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/search_controls.py",
+      "sha256": "7e41b71841cba8aab00fe505ee3fbdafb9523c9fe7f08332a7d29ea373a0c764",
+      "bytes": 5286,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_bank.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_bank.py",
+      "sha256": "c14f5a9eea7827b4a17655acd9c12305f8d17b9cccc4467ae8819df33560aeb8",
+      "bytes": 2312,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_certificate_regression.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_certificate_regression.py",
+      "sha256": "64f6c6f2972fb3cd0c8a8ffcba101af21ba66b5fdcde5c11e6f3204f0986a61f",
+      "bytes": 1790,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_joint.py",
+      "sha256": "79de1e0defe2fde7e3a3f7f76f0ce4fd9da7dd87c2906901a5e5409756d7d97d",
+      "bytes": 9368,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v2-source/test_search.py",
+      "sha256": "aeb17da991a23b1a0795006a34099118a478f4b998e04abccd8235d7a6c1d971",
+      "bytes": 8102,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/DESIGN_NOTES.md",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/DESIGN_NOTES.md",
+      "sha256": "25537477b75150cfecf3fd862b25c2c4ad05f52397948927e2c826b1314da643",
+      "bytes": 1990,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/PROTOCOL.md",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/PROTOCOL.md",
+      "sha256": "0a519ac1618deb60f8a1c7e0fffb01670bca5365401647ecdd35739d5495b841",
+      "bytes": 9620,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/audit_joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/audit_joint.py",
+      "sha256": "412207328c27f7cfd4cba3fe7caf1b3a6a031f753ac24566149a2adb09824801",
+      "bytes": 20683,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/bank.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/bank.py",
+      "sha256": "dd82565da24c2009b4598a62b459861ec5a846e915a4316635c4c5993d4ea88a",
+      "bytes": 18867,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/bank_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/bank_controls.py",
+      "sha256": "137ec13fe6d319ae2bc19ab15f932df50214a03e69f66a51a6a9c0a471fc197c",
+      "bytes": 3776,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/certificate_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/certificate_controls.py",
+      "sha256": "839197b2696998e2b9d0cadda9a67415c6f1c328f0fcc18b9692b0f68819659d",
+      "bytes": 3194,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/extract_certificate_fixture.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/extract_certificate_fixture.py",
+      "sha256": "e631f56dbfaad4a5ef8aa14e3736b30dbd082ae26c024f146b226eee20d08ff1",
+      "bytes": 3628,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/joint.py",
+      "sha256": "75ef752df80f5a46d7c6bc01c8d7698c4bd8657f5ebfadc9c24a632f9a66dc0f",
+      "bytes": 20356,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/joint_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/joint_controls.py",
+      "sha256": "ff15d291dfb15c76705b04e62718a6b1f7f9f2536943cdc045ef6a7cf7b78a4d",
+      "bytes": 5688,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/refusal_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/refusal_controls.py",
+      "sha256": "d04154f160da7d7e898ad4e3ac2ba96a09b3be045b7ee5da1295d7e17d756f8e",
+      "bytes": 4835,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/search.py",
+      "sha256": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+      "bytes": 10207,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/search_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/search_controls.py",
+      "sha256": "7e41b71841cba8aab00fe505ee3fbdafb9523c9fe7f08332a7d29ea373a0c764",
+      "bytes": 5286,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_bank.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_bank.py",
+      "sha256": "57d75883fd648547517bf883ef08df17d471248528d005cd836976a226227f8e",
+      "bytes": 4207,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_certificate_regression.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_certificate_regression.py",
+      "sha256": "64f6c6f2972fb3cd0c8a8ffcba101af21ba66b5fdcde5c11e6f3204f0986a61f",
+      "bytes": 1790,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_joint.py",
+      "sha256": "79de1e0defe2fde7e3a3f7f76f0ce4fd9da7dd87c2906901a5e5409756d7d97d",
+      "bytes": 9368,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_numerical_refusal.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_numerical_refusal.py",
+      "sha256": "e5d8a4330b57aaa489119e710c8239be11ecd4bcfa9274ce9d99e79a698a3ce2",
+      "bytes": 6169,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/full-v3-source/test_search.py",
+      "sha256": "aeb17da991a23b1a0795006a34099118a478f4b998e04abccd8235d7a6c1d971",
+      "bytes": 8102,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/joint.py",
+      "sha256": "9f40444a0cc7053e790fec2e5bd835b28bfe5aad82f341b33519a6f4194560d4",
+      "bytes": 16407,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/joint_controls.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/joint_controls.py",
+      "sha256": "ff15d291dfb15c76705b04e62718a6b1f7f9f2536943cdc045ef6a7cf7b78a4d",
+      "bytes": 5688,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/search.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/search.py",
+      "sha256": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+      "bytes": 10207,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/test_joint.py",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/local-work/certification-incident/v1-source/test_joint.py",
+      "sha256": "79de1e0defe2fde7e3a3f7f76f0ce4fd9da7dd87c2906901a5e5409756d7d97d",
+      "bytes": 9368,
+      "reason": "historical numerical-certification source versions"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/ranking-comparisons.pdf",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/ranking-comparisons.pdf",
+      "sha256": "4b965b7ef4b4705e6ff944c01beef42261f92a4cddd3a15d33dd7c747209a02e",
+      "bytes": 29424,
+      "reason": "small publication figure; SVG counterpart already eligible"
+    },
+    {
+      "source": "research/layered_joint_ranking_20261207/ranking-comparisons.png",
+      "published": "historical-artifacts/research/layered_joint_ranking_20261207/ranking-comparisons.png",
+      "sha256": "94012d6ef0f57f3d37086ae3ca77d89557d988c04cda58fe8335aea8043a2b52",
+      "bytes": 108205,
+      "reason": "small publication figure; SVG counterpart already eligible"
+    }
+  ]
+}

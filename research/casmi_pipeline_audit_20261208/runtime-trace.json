@@ -1,0 +1,1354 @@
+{
+  "scope": "production admission plus fold0 saved-model replay only; not independent mathematics",
+  "files": 24,
+  "functions": 74,
+  "calls": [
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 37,
+      "function": "<genexpr>",
+      "calls": 10
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 40,
+      "function": "require",
+      "calls": 78
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 85,
+      "function": "validate_layout",
+      "calls": 12
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 87,
+      "function": "<genexpr>",
+      "calls": 15372
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 88,
+      "function": "<genexpr>",
+      "calls": 15372
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 133,
+      "function": "predict_saved",
+      "calls": 6
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 157,
+      "function": "evaluate_full_candidates",
+      "calls": 6
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 159,
+      "function": "<genexpr>",
+      "calls": 7686
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "line": 164,
+      "function": "score_digest",
+      "calls": 6
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+      "line": 12,
+      "function": "read",
+      "calls": 8
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+      "line": 16,
+      "function": "sha",
+      "calls": 30
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+      "line": 20,
+      "function": "require_equal",
+      "calls": 78
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+      "line": 25,
+      "function": "preflight",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+      "line": 42,
+      "function": "sha",
+      "calls": 2609
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+      "line": 46,
+      "function": "read",
+      "calls": 6
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+      "line": 70,
+      "function": "candidate_matrix",
+      "calls": 15
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+      "line": 131,
+      "function": "load_inputs",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 34,
+      "function": "require",
+      "calls": 40129
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 38,
+      "function": "sha",
+      "calls": 2624
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 39,
+      "function": "read",
+      "calls": 11
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 42,
+      "function": "load_module",
+      "calls": 3
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 73,
+      "function": "shared_mask",
+      "calls": 1280
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 81,
+      "function": "candidate_matrix",
+      "calls": 6
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 98,
+      "function": "verify_controls",
+      "calls": 6
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 101,
+      "function": "<genexpr>",
+      "calls": 58
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 106,
+      "function": "validate_query_arrays",
+      "calls": 1280
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "line": 135,
+      "function": "load_inputs",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\__init__.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_experiment.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "line": 10,
+      "function": "Dataset",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "line": 11,
+      "function": "__init__",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "line": 18,
+      "function": "rows",
+      "calls": 22
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "line": 21,
+      "function": "scores",
+      "calls": 7
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "line": 32,
+      "function": "Training",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\evaluation.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_fast.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+      "line": 10,
+      "function": "IndexedGraph",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+      "line": 26,
+      "function": "Prepared",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_oracle.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_rank.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+      "line": 15,
+      "function": "Refusal",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+      "line": 18,
+      "function": "Fragment",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+      "line": 8,
+      "function": "Node",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+      "line": 17,
+      "function": "Graph",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+      "line": 49,
+      "function": "Problem",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\peaks.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_certified.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_certified.py",
+      "line": 11,
+      "function": "RankProblem",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_study.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_study.py",
+      "line": 17,
+      "function": "BankView",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+      "line": 11,
+      "function": "WorkLimit",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+      "line": 14,
+      "function": "Fit",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+      "line": 21,
+      "function": "SearchResult",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+      "line": 30,
+      "function": "RankProblem",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+      "line": 93,
+      "function": "stable_rank",
+      "calls": 1792
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+      "line": 97,
+      "function": "<lambda>",
+      "calls": 237937
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+      "line": 8,
+      "function": "Baseline",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+      "line": 20,
+      "function": "validate_provenance",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_fragment_f2.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_fragment_inputs.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_rank_features.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+      "line": 1,
+      "function": "<module>",
+      "calls": 1
+    },
+    {
+      "path": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+      "line": 28,
+      "function": "offsets",
+      "calls": 1
+    }
+  ],
+  "edges": [
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        37,
+        "<genexpr>"
+      ],
+      "calls": 10
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        85,
+        "validate_layout"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        40,
+        "require"
+      ],
+      "calls": 60
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        85,
+        "validate_layout"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        87,
+        "<genexpr>"
+      ],
+      "calls": 15372
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        85,
+        "validate_layout"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        88,
+        "<genexpr>"
+      ],
+      "calls": 15372
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        133,
+        "predict_saved"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        85,
+        "validate_layout"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        133,
+        "predict_saved"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        18,
+        "rows"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        157,
+        "evaluate_full_candidates"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        40,
+        "require"
+      ],
+      "calls": 18
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        157,
+        "evaluate_full_candidates"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        159,
+        "<genexpr>"
+      ],
+      "calls": 7686
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        157,
+        "evaluate_full_candidates"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        18,
+        "rows"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        157,
+        "evaluate_full_candidates"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        21,
+        "scores"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        133,
+        "predict_saved"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        157,
+        "evaluate_full_candidates"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        164,
+        "score_digest"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        39,
+        "read"
+      ],
+      "calls": 2
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        18,
+        "rows"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\trace_active.py",
+        20,
+        "main"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+        28,
+        "offsets"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        25,
+        "preflight"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        12,
+        "read"
+      ],
+      "calls": 8
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        25,
+        "preflight"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        16,
+        "sha"
+      ],
+      "calls": 30
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        25,
+        "preflight"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        20,
+        "require_equal"
+      ],
+      "calls": 78
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        131,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        42,
+        "sha"
+      ],
+      "calls": 2609
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        131,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        46,
+        "read"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        131,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        70,
+        "candidate_matrix"
+      ],
+      "calls": 15
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        131,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        11,
+        "__init__"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        34,
+        "require"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        38,
+        "sha"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        42,
+        "load_module"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        73,
+        "shared_mask"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        34,
+        "require"
+      ],
+      "calls": 3840
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        81,
+        "candidate_matrix"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        34,
+        "require"
+      ],
+      "calls": 23
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        98,
+        "verify_controls"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        34,
+        "require"
+      ],
+      "calls": 39
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        98,
+        "verify_controls"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        38,
+        "sha"
+      ],
+      "calls": 33
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        98,
+        "verify_controls"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        39,
+        "read"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        98,
+        "verify_controls"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        101,
+        "<genexpr>"
+      ],
+      "calls": 58
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        106,
+        "validate_query_arrays"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        34,
+        "require"
+      ],
+      "calls": 25958
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        106,
+        "validate_query_arrays"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        73,
+        "shared_mask"
+      ],
+      "calls": 1280
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+        85,
+        "validate_layout"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+        25,
+        "preflight"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+        131,
+        "load_inputs"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        34,
+        "require"
+      ],
+      "calls": 10268
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        38,
+        "sha"
+      ],
+      "calls": 2590
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        39,
+        "read"
+      ],
+      "calls": 3
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        42,
+        "load_module"
+      ],
+      "calls": 2
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        81,
+        "candidate_matrix"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        98,
+        "verify_controls"
+      ],
+      "calls": 6
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        135,
+        "load_inputs"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+        106,
+        "validate_query_arrays"
+      ],
+      "calls": 1280
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        10,
+        "Dataset"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        32,
+        "Training"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        21,
+        "scores"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+        93,
+        "stable_rank"
+      ],
+      "calls": 1792
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+        10,
+        "IndexedGraph"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+        26,
+        "Prepared"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+        15,
+        "Refusal"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+        18,
+        "Fragment"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+        8,
+        "Node"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+        17,
+        "Graph"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_score.py",
+        49,
+        "Problem"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_certified.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_certified.py",
+        11,
+        "RankProblem"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_study.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_study.py",
+        17,
+        "BankView"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        11,
+        "WorkLimit"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        14,
+        "Fit"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        21,
+        "SearchResult"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\rank_voracity.py",
+        30,
+        "RankProblem"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+        93,
+        "stable_rank"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+        97,
+        "<lambda>"
+      ],
+      "calls": 237937
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+        1,
+        "<module>"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+        8,
+        "Baseline"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+        28,
+        "offsets"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        18,
+        "rows"
+      ],
+      "calls": 4
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+        28,
+        "offsets"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+        21,
+        "scores"
+      ],
+      "calls": 1
+    },
+    {
+      "caller": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+        28,
+        "offsets"
+      ],
+      "callee": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+        20,
+        "validate_provenance"
+      ],
+      "calls": 1
+    }
+  ],
+  "replay": [
+    {
+      "method": "common_rich",
+      "features": 38,
+      "candidate_score_hash": "2bc1f648edc7d7d5c9529c6b278afebbb787994f9f9451f38e4da08a7dd90ce4",
+      "exact_saved_replay": true
+    },
+    {
+      "method": "greedy_joint",
+      "features": 39,
+      "candidate_score_hash": "c598371ce8fa2957afd536957b2e577648c7815e388860c231a965a452e65e43",
+      "exact_saved_replay": true
+    },
+    {
+      "method": "voracity_joint",
+      "features": 39,
+      "candidate_score_hash": "c5e9ea5f05e1fd4b4e849c2a78c3ab93accb00a4795afe0965c3dfbf8aa3838a",
+      "exact_saved_replay": true
+    },
+    {
+      "method": "milp_joint",
+      "features": 39,
+      "candidate_score_hash": "6825b01c9b538e73967057049550455229861f3e9ddc08ac4876d122fae44fb8",
+      "exact_saved_replay": true
+    },
+    {
+      "method": "separable",
+      "features": 39,
+      "candidate_score_hash": "209b652ba96b5dcaa065209080d586f46a707d67c2cb4c2e1ba4ad23cfe9b49a",
+      "exact_saved_replay": true
+    },
+    {
+      "method": "unlinked",
+      "features": 39,
+      "candidate_score_hash": "283b17ee4c1692d43652d82621d1524de35f86d8267540a9188cd0bf8d8e7828",
+      "exact_saved_replay": true
+    }
+  ],
+  "network_connections_forbidden": true,
+  "no_fitting": true,
+  "no_graph_construction_in_ranking": true,
+  "holdout_measurements_read": false,
+  "source_sha256": "cdceae6b081b36f69273c19b7fb64a034d9d7c35cbb05b9e1e4f659fba068778"
+}

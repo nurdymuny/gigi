@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "gate": null,
+      "exit_code": 0
+    },
+    {
+      "name": "restore_loose_oracle",
+      "gate": "test_oracle_resolves_small_objective_difference",
+      "exit_code": 1
+    },
+    {
+      "name": "remove_relationships_through_ranker",
+      "gate": "test_relationship_reaches_fitted_ranker",
+      "exit_code": 1
+    },
+    {
+      "name": "discard_relational_features",
+      "gate": "test_relationship_reaches_fitted_ranker",
+      "exit_code": 1
+    },
+    {
+      "name": "remove_native_parents",
+      "gate": "test_compiled_parent_relationship",
+      "exit_code": 1
+    },
+    {
+      "name": "remove_native_budget",
+      "gate": "test_compiled_parent_relationship",
+      "exit_code": 1
+    },
+    {
+      "name": "collapse_wide_key",
+      "gate": "test_compiled_wide_key",
+      "exit_code": 1
+    },
+    {
+      "name": "use_external_scale",
+      "gate": "test_scale_training_only",
+      "exit_code": 1
+    },
+    {
+      "name": "remove_unavailable_bypass",
+      "gate": "test_unavailable_baseline_and_denominator",
+      "exit_code": 1
+    },
+    {
+      "name": "remove_train_external_guard",
+      "gate": "test_no_training_overlap",
+      "exit_code": 1
+    },
+    {
+      "name": "remove_common_mask",
+      "gate": "test_candidate_wide_common_spectrum",
+      "exit_code": 1
+    },
+    {
+      "name": "only_one_candidate_consistent",
+      "gate": "test_candidate_wide_common_spectrum",
+      "exit_code": 1
+    },
+    {
+      "name": "reject_zero_tie",
+      "gate": "test_selection_ties_prefer_zero",
+      "exit_code": 1
+    },
+    {
+      "name": "restored",
+      "gate": null,
+      "exit_code": 0
+    }
+  ],
+  "sources": {
+    "casmi/f2_fragment_oracle.py": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024",
+    "casmi/fragment_score.py": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+    "casmi/f2_fragment_rank.py": "506dc36523eb89a99e527a039bda818d1d4e583aaccfcb87299c46f24a86c595",
+    "casmi/f2_fragment_fast.py": "794bfec8fafae000dc4bd9a749a2ce7582da78dcfb7152b59a61dc58803706af",
+    "casmi/f2_fragment_graph.py": "32f131d5f37ddf86b8143cbaf93a55864cf9a0930a8d44772f337e01db142911",
+    "tests/test_fragment_f2.py": "cb437d7eb861ffc8c529e26075f5499d783f1bd57a0b7bdfbc97ea5daea4faeb"
+  }
+}

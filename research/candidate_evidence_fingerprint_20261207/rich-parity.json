@@ -1,0 +1,105 @@
+{
+  "comparators": 20,
+  "checks": [
+    {
+      "fold": 0,
+      "method": "greedy_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich",
+      "reciprocal_ranks_and_choice_exact": true
+    }
+  ]
+}

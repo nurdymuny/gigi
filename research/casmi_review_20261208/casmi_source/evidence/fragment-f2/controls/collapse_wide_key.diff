@@ -1,0 +1,11 @@
+--- f2_fragment_fast.py
++++ f2_fragment_fast.py
+@@ -12,7 +12,7 @@
+ def key_of(x):
+     w=np.zeros(32,np.uint64)
+     for i in range(len(x)):
+-        if x[i]:w[i//64]|=np.uint64(1)<<np.uint64(i%64)
++        if x[i]:w[0]|=np.uint64(1)<<np.uint64(i%64)
+     return (w[0],w[1],w[2],w[3],w[4],w[5],w[6],w[7],w[8],w[9],w[10],w[11],w[12],w[13],w[14],w[15],
+             w[16],w[17],w[18],w[19],w[20],w[21],w[22],w[23],w[24],w[25],w[26],w[27],w[28],w[29],w[30],w[31])
+ 

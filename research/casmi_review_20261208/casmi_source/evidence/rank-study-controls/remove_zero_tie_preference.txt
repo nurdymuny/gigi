@@ -1,0 +1,14 @@
+test_zero_correction_wins_ties_and_worse_validation (test_rank_study.StudyContracts.test_zero_correction_wins_ties_and_worse_validation) ... FAIL
+
+======================================================================
+FAIL: test_zero_correction_wins_ties_and_worse_validation (test_rank_study.StudyContracts.test_zero_correction_wins_ties_and_worse_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-study-controls-si40cofz\tests\test_rank_study.py", line 11, in test_zero_correction_wins_ties_and_worse_validation
+    self.assertIs(choose_option([zero,dict(penalty=.1,mrr=.8)]),zero)
+AssertionError: {'penalty': 0.1, 'mrr': 0.8} is not {'penalty': None, 'mrr': 0.8}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

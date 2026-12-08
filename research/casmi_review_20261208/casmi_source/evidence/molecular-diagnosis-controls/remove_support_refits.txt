@@ -1,0 +1,21 @@
+test_exhaustive_audit_catches_a_planted_greedy_miss (test_geometry_diagnosis.DiagnosisContracts.test_exhaustive_audit_catches_a_planted_greedy_miss) ... FAIL
+
+======================================================================
+FAIL: test_exhaustive_audit_catches_a_planted_greedy_miss (test_geometry_diagnosis.DiagnosisContracts.test_exhaustive_audit_catches_a_planted_greedy_miss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\geometry-diagnosis-3u_ef0_g\tests\test_geometry_diagnosis.py", line 16, in test_exhaustive_audit_catches_a_planted_greedy_miss
+    self.assertEqual(audit['best_support'],[0,1])
+AssertionError: Lists differ: [] != [0, 1]
+
+Second list contains 2 additional elements.
+First extra element 0:
+0
+
+- []
++ [0, 1]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)

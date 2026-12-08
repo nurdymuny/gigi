@@ -1,0 +1,174 @@
+{
+  "kind": "public_demonstration_cpu_runtime_parity",
+  "verification_completed": true,
+  "comparison_rule_declared_before_output_review": "Report exact ordered raw SMILES and first-choice differences; canonicalize changed raw rows; no accuracy or quality threshold.",
+  "comparison": {
+    "molecules_compared": 400,
+    "raw_ranked_list_matches": 400,
+    "raw_ranked_list_differences": 0,
+    "raw_first_choice_differences": 0,
+    "raw_guess_differences_by_rank_1_through_25": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "canonical_comparisons_on_raw_changed_rows": 0,
+    "canonical_ranked_list_differences": 0,
+    "canonical_first_choice_differences": 0,
+    "canonical_top25_membership_differences": 0,
+    "exact_raw_ranking_parity": true,
+    "canonical_ranking_parity": true
+  },
+  "csv_bytes_identical": true,
+  "csv_molecule_row_order_identical": true,
+  "input": {
+    "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "projected_columns": [
+      "molecule_id"
+    ],
+    "spectra": 1213,
+    "molecules": 400
+  },
+  "asset_manifest_sha256": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+  "head_sha256": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3",
+  "local": {
+    "receipt_sha256": "cc72c1849fe41b51af034763fe80c9625244db5e7360489d08455a81cd31c4c7",
+    "submission_sha256": "2796a700346b7988f16756e5b49c21560081b16e80591a843949ce9c901110b0",
+    "strict_csv_valid": true,
+    "guesses_total": 9611,
+    "guesses_per_molecule_min": 2,
+    "guesses_per_molecule_max": 25,
+    "reported_inference_runtime_within_nine_hours": true,
+    "seconds": {
+      "load_verify_prepare": 1.824468499980867,
+      "encoder": 70.65236279997043,
+      "candidate_features_ranking_csv": 495.23904849996325,
+      "total": 567.7158797999145
+    },
+    "memory": {
+      "process_peak_host_rss_bytes": null,
+      "gpu_peak_allocated_bytes": null,
+      "gpu_peak_reserved_bytes": null,
+      "host_peak_scope": "whole notebook process on Linux; not just model tensors"
+    },
+    "environment": {
+      "python": "3.12.10",
+      "system": "Windows-11-10.0.26200-SP0",
+      "numpy": "2.4.0",
+      "pandas": "3.0.1",
+      "scipy": "1.16.3",
+      "torch": "2.11.0.dev20260108+cu128",
+      "rdkit": "2026.03.3",
+      "numba": "0.68.1",
+      "gpu": null
+    },
+    "device": "cpu",
+    "encoder_autocast_dtype": "torch.float32"
+  },
+  "kaggle": {
+    "receipt_sha256": "405f15d017fcf1d383033607082fea7f232db55878ed5537051731d8219e79d3",
+    "submission_sha256": "2796a700346b7988f16756e5b49c21560081b16e80591a843949ce9c901110b0",
+    "strict_csv_valid": true,
+    "guesses_total": 9611,
+    "guesses_per_molecule_min": 2,
+    "guesses_per_molecule_max": 25,
+    "reported_inference_runtime_within_nine_hours": true,
+    "seconds": {
+      "load_verify_prepare": 24.54432727400001,
+      "encoder": 114.36885422599994,
+      "candidate_features_ranking_csv": 496.011281962,
+      "total": 634.924463462
+    },
+    "memory": {
+      "process_peak_host_rss_bytes": 2057281536,
+      "gpu_peak_allocated_bytes": null,
+      "gpu_peak_reserved_bytes": null,
+      "host_peak_scope": "whole notebook process on Linux; not just model tensors"
+    },
+    "environment": {
+      "python": "3.13.16",
+      "system": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "torch": "2.11.0+cu130",
+      "rdkit": "2026.03.3",
+      "numba": "0.61.2",
+      "gpu": null
+    },
+    "device": "cpu",
+    "encoder_autocast_dtype": "torch.float32"
+  },
+  "logged_candidate_aggregates": {
+    "local": {
+      "candidate_entries": 57962,
+      "candidate_count_min": 2,
+      "candidate_count_max": 592,
+      "candidate_count_median": 108.0
+    },
+    "kaggle": {
+      "candidate_entries": 57962,
+      "candidate_count_min": 2,
+      "candidate_count_max": 592,
+      "candidate_count_median": 108.0
+    },
+    "equal": true
+  },
+  "full_candidate_identity_parity": "not established; these inference receipts do not log complete per-query candidate identities",
+  "source_hashes": {
+    "run_baseline.py": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+    "runtime_assets.py": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+    "inference_adapter.py": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+    "baseline_head.py": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+    "verify_inference_outputs.py": "38324b7a501507870f706441b7f26dc3b9b306c5156899f6df347c92c44d4b22"
+  },
+  "emitted_package_and_notebook_source_verification": {
+    "all_seven_files_exact": true,
+    "files_sha256": {
+      "run_baseline.py": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+      "inference_adapter.py": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+      "baseline_head.py": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+      "runtime_assets.py": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+      "submission_contract.py": "20935ca934ade193d1f8dfe9001a6ce7a074bda211874f7a41ba8c93500f5e43",
+      "asset-manifest.json": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+      "baseline_heads.json": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3"
+    },
+    "notebook_version": 5,
+    "readback_verification_sha256": "75390e3fbf0d1d44084df9677d55b6fdebefb074d821599c8ff268582f3faf16",
+    "readback_notebook_sha256": "560e146ecd56ac5ff6192661f04d8829023a9f5f1f579bc0b008215ec9e58936",
+    "readback_metadata_sha256": "e88741aff5799ebde1c92cc7888aea6447edef44af26774a5a8c847e5c4946b1"
+  },
+  "answer_labels_read": false,
+  "fresh_holdout_read": false,
+  "accuracy_scored": false,
+  "predicted_structures_in_this_report": false,
+  "limitations": [
+    "This compares the downloadable public demonstration, not Kaggle's hidden scoring data.",
+    "Identical output rankings do not establish identical floating-point scores or complete candidate universes.",
+    "Runtime is from each inference receipt, excluding notebook setup before run() and receipt finalization after its timer.",
+    "Windows host peak RSS is unavailable in this runner; Kaggle Linux RSS covers its whole notebook process.",
+    "Seven emitted source/config files match current pinned files and the verified version-five notebook payload; full per-query candidate identities are not logged."
+  ]
+}

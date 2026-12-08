@@ -1,0 +1,15 @@
+test_no_training_overlap (test_fragment_f2.F2.test_no_training_overlap) ... FAIL
+
+======================================================================
+FAIL: test_no_training_overlap (test_fragment_f2.F2.test_no_training_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 89, in test_no_training_overlap
+    with self.assertRaisesRegex(ValueError,'overlap'):fit_rank(data,np.zeros((2,1)),data.baseline,[0],[0],[True],.1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

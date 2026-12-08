@@ -1,0 +1,11 @@
+--- fragment_search.py
++++ fragment_search.py
+@@ -24,7 +24,7 @@
+ 
+ 
+ def retain(budget,old,new):
+-    return new if better(new,budget.score(new),old,budget.score(old)) else old
++    return new
+ 
+ 
+ def greedy(budget):

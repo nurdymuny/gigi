@@ -1,0 +1,116 @@
+{
+  "scope": "descriptive assignment quality, not molecule ranking",
+  "counts": {
+    "certified": 92893,
+    "voracity_better_greedy": 23453,
+    "voracity_equal_greedy": 69440,
+    "milp_better_voracity": 12290,
+    "voracity_at_milp": 80603,
+    "greedy_at_milp": 64041,
+    "group_moves": 8127,
+    "single_moves": 71454,
+    "unresolved": 78,
+    "numerical_refusals": 9,
+    "not_attempted": 72473
+  },
+  "ranking_available_only": {
+    "candidate_entries": 87779,
+    "voracity_better_greedy": 21456,
+    "milp_better_voracity": 10741,
+    "voracity_at_milp": 77038,
+    "greedy_at_milp": 61640,
+    "queries_with_search_difference": 671
+  },
+  "query_counts": {
+    "total": 1280,
+    "eligible": 819,
+    "joint_available": 741,
+    "numerical_refusal": 9,
+    "other_unresolved": 69
+  },
+  "absolute_score_tolerance": 1e-08,
+  "optimizer_gaps": {
+    "greedy": {
+      "count": 92893,
+      "mean": 0.002960873160115022,
+      "median": 0.0,
+      "p95": 0.011076805510748574,
+      "maximum": 0.6223709052395807,
+      "total": 275.04439046256476
+    },
+    "voracity": {
+      "count": 92893,
+      "mean": 0.0016620181645788717,
+      "median": 0.0,
+      "p95": 0.0011432029265280293,
+      "maximum": 0.6223709052395807,
+      "total": 154.38985336222513
+    }
+  },
+  "seconds": {
+    "build": {
+      "count": 92971,
+      "mean": 0.018575223369644723,
+      "median": 0.010821399977430701,
+      "p95": 0.06294904998503625,
+      "maximum": 0.44412120000924915,
+      "total": 1726.9570918992395
+    },
+    "greedy": {
+      "count": 92893,
+      "mean": 0.004242295439797221,
+      "median": 0.0020844999235123396,
+      "p95": 0.014131100033409888,
+      "maximum": 1.1691833999939263,
+      "total": 394.0795502890833
+    },
+    "voracity": {
+      "count": 92893,
+      "mean": 0.005672002072110757,
+      "median": 0.0028325000312179327,
+      "p95": 0.019530520006082918,
+      "maximum": 1.2296064000111073,
+      "total": 526.8892884845845
+    },
+    "milp": {
+      "count": 92971,
+      "mean": 0.10897726765008967,
+      "median": 0.07017419999465346,
+      "p95": 0.3233568999567069,
+      "maximum": 5.444165100110695,
+      "total": 10131.725550696487
+    }
+  },
+  "budget_exhaustions": {
+    "greedy": 1274,
+    "voracity": 1734
+  },
+  "objective_trial_totals": {
+    "greedy": 1153349814,
+    "voracity": 1274113680
+  },
+  "factor_visit_totals": {
+    "greedy": 2087798642,
+    "voracity": 3351279962
+  },
+  "joint_nodes": {
+    "count": 92971,
+    "mean": 357.81316754686947,
+    "median": 246.0,
+    "p95": 1085.0,
+    "maximum": 7198.0,
+    "total": 33266248.0
+  },
+  "joint_factors": {
+    "count": 92971,
+    "mean": 298.72690408837167,
+    "median": 152.0,
+    "p95": 1073.0,
+    "maximum": 8546.0,
+    "total": 27772939.0
+  },
+  "timing_caveat": "Voracity includes shared greedy time; timings include machine load and are not isolated speed comparisons.",
+  "bank_census_sha256": "ba2f422df4a91bf990e972b3bf1e5636fd11ae24260a936302427326581b2b2a",
+  "source_sha256": "25a6d59a8da15324eff66fd88553c8025569a8236d82bc1e50149a5c3dcda273",
+  "no_labels_used": true
+}

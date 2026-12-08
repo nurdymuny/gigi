@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "name": "condition",
+      "mutations": 11,
+      "all_caught": true,
+      "source_bindings_checked": 3,
+      "receipt_sha256": "e140f4efc67b65b5841b3331ebd36c0474899ca49cc08c2961c96c8178aea7ba"
+    },
+    {
+      "name": "budget",
+      "mutations": 6,
+      "all_caught": true,
+      "source_bindings_checked": 3,
+      "receipt_sha256": "b456f774860744746a3911b963b03a52b10718ea3bd68041d5cb9fa6133c86a1"
+    },
+    {
+      "name": "tensor",
+      "mutations": 8,
+      "all_caught": true,
+      "source_bindings_checked": 3,
+      "receipt_sha256": "5983413d939fd00b60a62778b804ffff3c80efb09153d30162aeb8999c444afc"
+    },
+    {
+      "name": "model",
+      "mutations": 8,
+      "all_caught": true,
+      "source_bindings_checked": 3,
+      "receipt_sha256": "72294365c568e05172b64b8e1120266857e5794dd8379d0365176c9e4840417c"
+    },
+    {
+      "name": "neural",
+      "mutations": 9,
+      "all_caught": true,
+      "source_bindings_checked": 4,
+      "receipt_sha256": "19d67afdd5a9715b0a32c5b83ad91b2c93d55504f4e7cb96593f2e915c66f909"
+    },
+    {
+      "name": "offset",
+      "mutations": 6,
+      "all_caught": true,
+      "source_bindings_checked": 3,
+      "receipt_sha256": "79d75501f0b4c03da709a6e2e97ffabcc1fa92e16074644b356976e821a977c7"
+    },
+    {
+      "name": "experiment",
+      "mutations": 15,
+      "all_caught": true,
+      "source_bindings_checked": 3,
+      "receipt_sha256": "13d1e08b764c347be1c3aae6437638957ee7c818b347eac22c985b1b69f7d0a8"
+    }
+  ],
+  "total_mutations": 63,
+  "tests": 92,
+  "test_log_sha256": "656ec3d11cce9211ca03954d2792065737963caaff0af65237d88a628450f54f"
+}

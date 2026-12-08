@@ -1,0 +1,18 @@
+{
+  "command": "python -B -m unittest discover -s . -p test_*.py -v",
+  "interpreter": "CASMI Python 3.12.10",
+  "tests": 42,
+  "exit_code": 0,
+  "test_runtime_seconds": 0.263,
+  "observed_in_tool_chunk": "ce779c",
+  "scope": "synthetic fixtures only; observed successful suite after replay correction",
+  "test_sources": {
+    "test_bank.py": "35d6d56a3a3f49bd6f049d7026dd477aa9b4d989f28bd7881c08a0ed3d075660",
+    "test_energy_ranking_gate.py": "df1d9e76001f5aa484037cf625cc66a7ed6ab2c431f5db892ef655c376168d0c",
+    "test_features.py": "381769456a135952b5ec56d716eda4e3f6fe6a8e1ee957e9b5caef6106c41915",
+    "test_features_v2.py": "1d90633976d43ec149b66bf38c5d2a06b3b27c9f4b76fd7e9356ce1cbaf31176",
+    "test_pipeline_controls.py": "0f843faf9380e001245af1691af5ccb29282f68315384d3a8fae2db9c7f4c37d",
+    "test_ranking.py": "419c690b230cba08619d1af4aa75dae70de394103d37d7eec1707a2398d32a14",
+    "test_replay_layout.py": "74d23bd44d8c910f30c4ccfcebd0df485fada16dbd95a1f3a59fe7469fb913a6"
+  }
+}

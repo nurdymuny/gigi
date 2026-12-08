@@ -1,0 +1,96 @@
+{
+  "scope": "fixed comparisons from verified results; no new fits, metrics or measurement access",
+  "matplotlib": "3.10.8",
+  "source_sha256": "907d5129c2a156be1627472038d4a025c03511ea5dadfb26bd02979e4b3a40fb",
+  "verifier_source_sha256": "aacbc8bf2eb03aa3b4414cbfadd948219c19d83413d3d9ca4d05bce6361b7e9a",
+  "receipt_hashes": {
+    "energy-v2\\evidence-replay-v2\\results.json": "2fea60e97ffc7a39387f6364bf3d1c062f17e9a60bbf1c43553754a7ac585413",
+    "energy-v2\\evidence-replay-v2\\audit.json": "1a59568b772171e680383e0878316472650c0878c0784b87bdb9677b0e440119",
+    "energy-v2\\evidence-replay-v2\\ranking-freeze.json": "7e235277e3de6c008f54441429a2f4887cf5143daf070aea98a1c8e6df24d92c",
+    "energy-v2\\evidence-replay-v2\\v2-admission.json": "dd05d46e605b52deb960003fa450a9e3ea5c5bcf5a565eeb96a9fb72642743c4",
+    "energy-v2\\full-feature-freeze.json": "b2f382b3be1a455d1bc35a45ee566c07bdf01d4d630f9665bcc32b9e0d8bd7a2",
+    "energy-v2\\full-census.json": "331944dddd606be8d243838aaa5147f5a4f62a0c1c3546449804afffb6cb5cc9",
+    "energy-v2\\energy-audit.json": "2f93bf2131197bf6415b131644665a26c1177a38fec9f1a3102afdd47c3c600e",
+    "bank-audit.json": "333cc7aa843edace22aeab0b593e38e8726dbfc5359f02bed79900fd9b6aea6a",
+    "energy-v2\\evidence-replay-v2\\partial-parity.json": "0b2ab90faaf87eb00b1b7b7108dacba735a36e439f97e53493f9b52eb4b7bd93",
+    "energy-v2\\evidence-replay-v2\\run-timing.json": "dbee1a705ae2006b4e555f54e6672e4587b08bee0ac2db86e96698fd791fb7e8",
+    "replay-layout-diagnosis.json": "283b2e99e68324e918810f6d3e92f9109968b578cad92114a1c3df4b20e4867d",
+    "test-suite-replay-v2.json": "bb67ae093363c0a5e5d072ad174a7dd0cc4ebf3dffaedf1cd0f36b1b9efe323e",
+    "REPLAY_AMENDMENT.md": "9620044aa8558891ba775fb013ed2d3adfb367a187585028a969d232205de797",
+    "energy-v2\\evidence\\ranking-freeze.json": "5868b369ac2bf95a34914fd1aca6b04cc0da39ab183132deaba67070a625e900",
+    "energy-v2\\evidence-replay-v2\\base-protocol\\ranking-freeze.json": "5868b369ac2bf95a34914fd1aca6b04cc0da39ab183132deaba67070a625e900",
+    "ranking-run.log": "71490c65ce315381131dd02206d1d9ab4a14cf4e12548a50792c9a9cae96efbd",
+    "energy-v2\\evidence\\fold-0.json": "55f07edc8afe045d235ead558adef2f3145067bf3f817fa9ecfd9eed33046b09",
+    "feature-controls.json": "67446e59fb14dc5704fc0bbae3d14cdc27c30b6bbe1263bd3ceff6b915920b07",
+    "ranking-controls.json": "88af644c15da5c72b1cf79acbce4901b2a4821f42896e4c52a432b6646b66f7b",
+    "feature-controls-v2.json": "b6210c937ea90a62587e66fff3421f20d77b141c4cb2fe986964fb735077e17d",
+    "pipeline-controls.json": "72a56fdb29f1a483f3c1e6ee53c27b1bf25dfeecf1cb1a89fb44572f44ed9dfa",
+    "replay-controls.json": "d027a2a51adc6eded08e89f8e06fc1b2fa5ab734a825d2960dca58996765d6f6"
+  },
+  "comparisons": {
+    "greedy_rich_minus_greedy_mean": {
+      "difference": 0.0026099981313975878,
+      "interval": [
+        -0.0006995772946859906,
+        0.0058876131487586945
+      ]
+    },
+    "voracity_rich_minus_voracity_mean": {
+      "difference": 0.0022820083562271063,
+      "interval": [
+        -0.0010446893601190478,
+        0.0059589354872557985
+      ]
+    },
+    "milp_rich_minus_milp_mean": {
+      "difference": 0.003673377403846154,
+      "interval": [
+        0.00040717886713980463,
+        0.0072225143563034175
+      ]
+    },
+    "greedy_rich_minus_greedy_rich_noenergy": {
+      "difference": 0.0004352427652359717,
+      "interval": [
+        -0.0024732350383802493,
+        0.003429608424203362
+      ]
+    },
+    "voracity_rich_minus_voracity_rich_noenergy": {
+      "difference": 0.0012959449404761905,
+      "interval": [
+        -0.0020270616319444444,
+        0.004694560701884918
+      ]
+    },
+    "milp_rich_minus_milp_rich_noenergy": {
+      "difference": 0.0021859022054334554,
+      "interval": [
+        1.1252527854090343e-05,
+        0.004599903893849205
+      ]
+    },
+    "voracity_rich_minus_greedy_rich": {
+      "difference": -0.0011866970401277466,
+      "interval": [
+        -0.003512123274521372,
+        0.0012430976778165974
+      ]
+    },
+    "voracity_rich_minus_milp_rich": {
+      "difference": -0.0013913690476190473,
+      "interval": [
+        -0.004419991629464285,
+        0.001570126488095237
+      ]
+    }
+  },
+  "x_limits": [
+    -0.00581709234775641,
+    0.008619615074595542
+  ],
+  "outputs": {
+    "development-comparisons.svg": "2ea348c4b23d0d5875cb95f007470c311da0142972ce110174ff71704636bcca",
+    "development-comparisons.png": "bcff1dfd8153ac8ebcf1e5b35b3539cb17c59e23cde452f5b613f5c0978df7fb"
+  }
+}

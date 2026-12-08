@@ -1,0 +1,58 @@
+{
+  "verified_parameter_runs": 600,
+  "graphs_with_edges": 123,
+  "graphs_with_different_voracity_assignments_across_kappa": 187,
+  "by_kappa": {
+    "0.25": {
+      "certified": 200,
+      "greedy_gaps": 21,
+      "voracity_improvements": 21,
+      "swap_improvements": 17,
+      "voracity_over_swap": 7,
+      "max_greedy_gap": 0.00859649245358532,
+      "max_voracity_gap": 0.0013341977653650305
+    },
+    "0.5": {
+      "certified": 200,
+      "greedy_gaps": 21,
+      "voracity_improvements": 21,
+      "swap_improvements": 17,
+      "voracity_over_swap": 8,
+      "max_greedy_gap": 0.017362303937395157,
+      "max_voracity_gap": 0.0026700581881807794
+    },
+    "1.0": {
+      "certified": 200,
+      "greedy_gaps": 23,
+      "voracity_improvements": 22,
+      "swap_improvements": 6,
+      "voracity_over_swap": 19,
+      "max_greedy_gap": 0.1294726711112416,
+      "max_voracity_gap": 0.01252720462292195
+    }
+  },
+  "efficiency": {
+    "greedy": {
+      "total_seconds": 7.223252498544753,
+      "median_seconds": 0.0017388500273227692,
+      "total_evaluations": 593783,
+      "budget_exhaustions": 0
+    },
+    "greedy_swap": {
+      "total_seconds": 8.86138040048536,
+      "median_seconds": 0.002035600016824901,
+      "total_evaluations": 656294,
+      "budget_exhaustions": 0
+    },
+    "voracity": {
+      "total_seconds": 160.23309569840785,
+      "median_seconds": 0.008847000019159168,
+      "total_evaluations": 5404413,
+      "budget_exhaustions": 15
+    }
+  },
+  "mutation_controls": 27,
+  "source_freeze_verified": true,
+  "holdout_reservation_unchanged": true,
+  "conclusion_scope": "search objective only; not molecular identification or MRR"
+}

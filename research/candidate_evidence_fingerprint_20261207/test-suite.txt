@@ -1,0 +1,50 @@
+test_api_and_identical_positive_control (test_fingerprint.FingerprintTests.test_api_and_identical_positive_control) ... ok
+test_assignment_and_token_contracts (test_fingerprint.FingerprintTests.test_assignment_and_token_contracts) ... ok
+test_cross_spectrum_identity_is_not_coverage (test_fingerprint.FingerprintTests.test_cross_spectrum_identity_is_not_coverage) ... ok
+test_distinct_strata_never_pooled (test_fingerprint.FingerprintTests.test_distinct_strata_never_pooled) ... ok
+test_equal_node_overlap_different_parent_pairings (test_fingerprint.FingerprintTests.test_equal_node_overlap_different_parent_pairings) ... ok
+test_global_relabeling_invariance (test_fingerprint.FingerprintTests.test_global_relabeling_invariance) ... ok
+test_graph_node_and_peak_relabeling_invariance (test_fingerprint.FingerprintTests.test_graph_node_and_peak_relabeling_invariance) ... ok
+test_identity_removal_preserves_within_spectrum_but_erases_correspondence (test_fingerprint.FingerprintTests.test_identity_removal_preserves_within_spectrum_but_erases_correspondence) ... ok
+test_missing_descriptor_keeps_scope_and_disables_block (test_fingerprint.FingerprintTests.test_missing_descriptor_keeps_scope_and_disables_block) ... ok
+test_mixed_missing_equal_energy_not_ordered (test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered) ... ok
+test_no_observation_does_not_manufacture_pair (test_fingerprint.FingerprintTests.test_no_observation_does_not_manufacture_pair) ... ok
+test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) ... ok
+test_parent_mass_is_distributed_not_duplicated (test_fingerprint.FingerprintTests.test_parent_mass_is_distributed_not_duplicated) ... ok
+test_parent_relationship_cannot_be_replaced_by_token_overlap (test_fingerprint.FingerprintTests.test_parent_relationship_cannot_be_replaced_by_token_overlap) ... ok
+test_parse_token_ignores_peak_position (test_fingerprint.FingerprintTests.test_parse_token_ignores_peak_position) ... ok
+test_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order) ... ok
+test_three_spectrum_permutation_invariance (test_fingerprint.FingerprintTests.test_three_spectrum_permutation_invariance) ... ok
+test_unknown_metadata_does_not_match_unknown (test_fingerprint.FingerprintTests.test_unknown_metadata_does_not_match_unknown) ... ok
+test_valid_empty_assignment_is_known_zero (test_fingerprint.FingerprintTests.test_valid_empty_assignment_is_known_zero) ... ok
+test_actual_assignment_score_verified (test_bank.BankTests.test_actual_assignment_score_verified) ... ok
+test_budget_verified (test_bank.BankTests.test_budget_verified) ... ok
+test_candidate_order_is_not_a_set (test_bank.BankTests.test_candidate_order_is_not_a_set) ... ok
+test_cell_alignment (test_bank.BankTests.test_cell_alignment) ... ok
+test_condition_alignment (test_bank.BankTests.test_condition_alignment) ... ok
+test_graph_bytes_verified (test_bank.BankTests.test_graph_bytes_verified) ... ok
+test_header_positive (test_bank.BankTests.test_header_positive) ... ok
+test_method_graph_identity_verified (test_bank.BankTests.test_method_graph_identity_verified) ... ok
+test_no_edges_optimum_independently_verified (test_bank.BankTests.test_no_edges_optimum_independently_verified) ... ok
+test_opened_and_reserved_boundary (test_bank.BankTests.test_opened_and_reserved_boundary) ... ok
+test_optimality_certificate_verified (test_bank.BankTests.test_optimality_certificate_verified) ... ok
+test_spectrum_order_is_not_a_set (test_bank.BankTests.test_spectrum_order_is_not_a_set) ... ok
+test_verified_methods_and_removed_edge_control (test_bank.BankTests.test_verified_methods_and_removed_edge_control) ... ok
+test_candidate_layout_cannot_drop_a_decoy (test_ranking.RankingTests.test_candidate_layout_cannot_drop_a_decoy) ... ok
+test_fingerprint_reaches_fitted_ranking (test_ranking.RankingTests.test_fingerprint_reaches_fitted_ranking) ... ok
+test_fit_refuses_external_training_overlap (test_ranking.RankingTests.test_fit_refuses_external_training_overlap) ... ok
+test_fortran_order_replay_matches_fitter (test_ranking.RankingTests.test_fortran_order_replay_matches_fitter) ... ok
+test_nonfinite_features_are_refused (test_ranking.RankingTests.test_nonfinite_features_are_refused) ... ok
+test_nonzero_tie_uses_stronger_penalty (test_ranking.RankingTests.test_nonzero_tie_uses_stronger_penalty) ... ok
+test_partition_refuses_fresh_identity (test_ranking.RankingTests.test_partition_refuses_fresh_identity) ... ok
+test_partition_refuses_train_test_overlap (test_ranking.RankingTests.test_partition_refuses_train_test_overlap) ... ok
+test_rank_26_is_not_scored_as_recall_at_25 (test_ranking.RankingTests.test_rank_26_is_not_scored_as_recall_at_25) ... ok
+test_rich_baseline_excludes_fingerprint (test_ranking.RankingTests.test_rich_baseline_excludes_fingerprint) ... ok
+test_scale_uses_training_queries_only (test_ranking.RankingTests.test_scale_uses_training_queries_only) ... ok
+test_unavailable_query_keeps_exact_baseline (test_ranking.RankingTests.test_unavailable_query_keeps_exact_baseline) ... ok
+test_zero_correction_wins_exact_selection_tie (test_ranking.RankingTests.test_zero_correction_wins_exact_selection_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.020s
+
+OK

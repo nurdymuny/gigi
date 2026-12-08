@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -38,7 +38,7 @@
+             a=mol.GetAtomWithIdx(i);composition[a.GetSymbol()]+=1
+             composition['H']+=a.GetTotalNumHs();mass+=float(weights[i])
+         rounded=float(np.floor(mass*1000+.5)/1000) if len(bonds) else mass
+-        output.append(Fragment(tuple(atoms),tuple(cuts),tuple(sorted(composition.items())),mass,rounded))
++        if not any(f.rounded==rounded for f in output):output.append(Fragment(tuple(atoms),tuple(cuts),tuple(sorted(composition.items())),mass,rounded))
+     add(range(n),())
+     for a in range(len(bonds)):
+         for cuts in [(a,)]+[(a,b) for b in range(a+1,len(bonds))]:

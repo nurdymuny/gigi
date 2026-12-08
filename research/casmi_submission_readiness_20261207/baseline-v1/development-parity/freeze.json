@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "features": "e47c8fff18fe1218d4d76f7dcc6eaa1b787a2014aaa79ae6d2a8512d5d5558a7",
+    "spectra": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "encoder_cache": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+    "base8": "40b3d0f4dd7e23907d17ce2e2b46983ddbdf21a8ef2eb1038bdeb50d3bf960e1",
+    "layout": "b55435ea0c7737cc337d11bcd0a941d370b4c42f3bf0eec3332f5ba712e6780a"
+  },
+  "sources": {
+    "verify_development.py": "149637cd323418b9ee3c05ac4ffc6719ce66a0e5b212d047bdd9b349e07b797a",
+    "inference_adapter.py": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+    "baseline_head.py": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+    "runtime_assets.py": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a"
+  },
+  "asset_manifest_sha256": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+  "heads_sha256": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3",
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "opaque_molecule_ids": true,
+  "boundary_columns": [
+    "molecule_id",
+    "precursor_mz",
+    "adduct",
+    "ionization_mode",
+    "collision_energy_ev",
+    "ms2_mzs",
+    "ms2_normalized_intensities",
+    "row_id"
+  ],
+  "feature_parity_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-10
+  },
+  "encoder_subset": "first 64 global prepared views, before inspecting replay outputs",
+  "encoder_tolerance": {
+    "rtol": 1e-05,
+    "atol": 1e-05
+  },
+  "encoder_batch_size": 16,
+  "encoder_device": "cuda",
+  "workers": 4
+}

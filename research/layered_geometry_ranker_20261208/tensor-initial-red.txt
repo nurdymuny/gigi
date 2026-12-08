@@ -1,0 +1,19 @@
+test_tensor_bank (unittest.loader._FailedTest.test_tensor_bank) ... ERROR
+
+======================================================================
+ERROR: test_tensor_bank (unittest.loader._FailedTest.test_tensor_bank)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tensor_bank
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_tensor_bank.py", line 4, in <module>
+    import tensor_bank as bank
+ModuleNotFoundError: No module named 'tensor_bank'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

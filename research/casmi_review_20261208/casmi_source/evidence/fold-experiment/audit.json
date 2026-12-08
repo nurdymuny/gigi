@@ -1,0 +1,29 @@
+{
+  "outer_reports": 40,
+  "fresh_overlap": 0,
+  "fresh_holdout_opened": false,
+  "native_retention_checks": 240,
+  "inner_acceptance_checks": 160,
+  "aggregate_scores_and_intervals_recomputed": true,
+  "pair_range": [
+    0,
+    13
+  ],
+  "real_quotient_checks": [
+    {
+      "rule": "variance",
+      "original_rows": 131263,
+      "representatives": 131261,
+      "objective_error": 0.0,
+      "gradient_max_error": 1.734723475976807e-18
+    },
+    {
+      "rule": "hash",
+      "original_rows": 131263,
+      "representatives": 131261,
+      "objective_error": 0.0,
+      "gradient_max_error": 2.6020852139652106e-18
+    }
+  ],
+  "pinned_engine_and_rust_sources_unchanged": true
+}

@@ -18,3 +18,16 @@
 /docs/research/evidence/fragment-explanation-20261207/** -text -whitespace
 /docs/research/evidence/fragment-f2-20261207/** -text -whitespace
 /docs/research/voracity-fragment-explanation-spec-2026-12-07.md text eol=lf
+# Preserve the byte hashes of the CASMI/Voracity review handoff.
+/research/candidate_evidence_fingerprint_20261207/** -text -whitespace
+/research/candidate_spectrum_compatibility_20261207/** -text -whitespace
+/research/casmi_pipeline_audit_20261208/** -text -whitespace
+/research/casmi_submission_readiness_20261207/** -text -whitespace
+/research/fragment_f2_diagnosis_20261207/** -text -whitespace
+/research/fragment_f3_20261207/** -text -whitespace
+/research/layered_geometry_ranker_20261208/** -text -whitespace
+/research/layered_joint_ranking_20261207/** -text -whitespace
+/research/precursor_consistency_20261207/** -text -whitespace
+/research/scj_molecule_transfer_20261207/** -text -whitespace
+/research/voracity_rc_review_20261207/** -text -whitespace
+/research/casmi_review_20261208/** -text -whitespace

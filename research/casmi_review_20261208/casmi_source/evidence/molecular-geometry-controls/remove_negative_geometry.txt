@@ -1,0 +1,14 @@
+test_negative_scatter_changes_the_selected_direction (test_molecular_geometry.GeometryContracts.test_negative_scatter_changes_the_selected_direction) ... FAIL
+
+======================================================================
+FAIL: test_negative_scatter_changes_the_selected_direction (test_molecular_geometry.GeometryContracts.test_negative_scatter_changes_the_selected_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 27, in test_negative_scatter_changes_the_selected_direction
+    self.assertGreater(abs(model['head'][0,0]),.99)
+AssertionError: np.float64(0.0) not greater than 0.99
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

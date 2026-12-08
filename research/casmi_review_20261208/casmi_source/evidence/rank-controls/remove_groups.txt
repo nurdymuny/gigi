@@ -1,0 +1,21 @@
+test_complementary_group_beats_single_swap_local_minimum (test_rank_voracity.RankContracts.test_complementary_group_beats_single_swap_local_minimum) ... FAIL
+
+======================================================================
+FAIL: test_complementary_group_beats_single_swap_local_minimum (test_rank_voracity.RankContracts.test_complementary_group_beats_single_swap_local_minimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 51, in test_complementary_group_beats_single_swap_local_minimum
+    self.assertEqual(answer.fit.support,(0,1))
+AssertionError: Tuples differ: (2, 3) != (0, 1)
+
+First differing element 0:
+2
+0
+
+- (2, 3)
++ (0, 1)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

@@ -1,0 +1,23 @@
+{
+  "kind": "unused_synthetic_preflight_cleanup_check",
+  "checked_at_utc": "2026-12-08 02:29:53 UTC",
+  "notebook": "missgigi/voracity-casmi-spectrum-relationships",
+  "target_version": 3,
+  "target_purpose": "synthetic-only GPU preflight",
+  "mapping_method": "Documented Kaggle SDK DownloadKernelOutput with explicit version_number; redirect route /v1/kernels/output/download_zip/{kernel_session_id}",
+  "session_mapping": {
+    "3": 379632185,
+    "5": 379635670
+  },
+  "initial_version3_status": "QUEUED",
+  "final_version3_status": "COMPLETE",
+  "cancel_attempted": false,
+  "cancel_reason": "The exact version-3 status became COMPLETE on the immediate pre-cancel recheck, so no cleanup action was necessary.",
+  "protected_version": 5,
+  "version5_session_untouched": true,
+  "official_submission_59522055_untouched": true,
+  "editor_sessions_untouched": true,
+  "other_jobs_untouched": true,
+  "notebook_deleted": false,
+  "script_version_id_was_not_used_as_session_id": true
+}

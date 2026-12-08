@@ -1,0 +1,25 @@
+test_exact_representable_common_shifts_are_removed (test_rank_solver.SolverContracts.test_exact_representable_common_shifts_are_removed) ... FAIL
+
+======================================================================
+FAIL: test_exact_representable_common_shifts_are_removed (test_rank_solver.SolverContracts.test_exact_representable_common_shifts_are_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\tests\test_rank_solver.py", line 60, in test_exact_representable_common_shifts_are_removed
+    np.testing.assert_allclose(a,b,rtol=0,atol=1e-12)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=1e-12
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 8.02580051e-08
+Max relative difference among violations: 1.80562837e-07
+ ACTUAL: array(0.444488)
+ DESIRED: array(0.444488)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

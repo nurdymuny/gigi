@@ -1,0 +1,246 @@
+{
+  "scope": "descriptive after-fit diagnostics only; no new model selection",
+  "first_failure_reason_counts": {
+    "candidate_precursor_inconsistent": 1695,
+    "unsupported_relation_adduct": 2405,
+    "no_candidates": 18,
+    "explanation_node_limit": 2,
+    "no_usable_peaks": 3
+  },
+  "metadata_common_spectra": 3956,
+  "graph_checks_removed_spectra": 5,
+  "aggregate_worker_seconds": 79313.72767750185,
+  "aggregate_solver_seconds": {
+    "greedy": 4321.422912956332,
+    "greedy_swap": 4732.328590250923,
+    "voracity": 42842.70160661568,
+    "milp": 11367.621724231169,
+    "no_edges": 4422.45928128215
+  },
+  "work_limit_exhaustions": {
+    "greedy": 0,
+    "greedy_swap": 0,
+    "voracity": 32971,
+    "milp": 0,
+    "no_edges": 0
+  },
+  "averaged_relational_features_different_from_greedy": {
+    "greedy_swap": {
+      "0.25": {
+        "candidate_entries": 23830,
+        "molecules": 808,
+        "max_absolute_feature_difference": 14.15875157376206
+      },
+      "0.5": {
+        "candidate_entries": 24875,
+        "molecules": 811,
+        "max_absolute_feature_difference": 22.1302511418976
+      },
+      "1.0": {
+        "candidate_entries": 8572,
+        "molecules": 674,
+        "max_absolute_feature_difference": 32.52794802251558
+      }
+    },
+    "voracity": {
+      "0.25": {
+        "candidate_entries": 26117,
+        "molecules": 814,
+        "max_absolute_feature_difference": 14.15875157376206
+      },
+      "0.5": {
+        "candidate_entries": 27025,
+        "molecules": 817,
+        "max_absolute_feature_difference": 22.1302511418976
+      },
+      "1.0": {
+        "candidate_entries": 27576,
+        "molecules": 815,
+        "max_absolute_feature_difference": 50.950041785734896
+      }
+    },
+    "milp": {
+      "0.25": {
+        "candidate_entries": 26481,
+        "molecules": 814,
+        "max_absolute_feature_difference": 14.15875157376206
+      },
+      "0.5": {
+        "candidate_entries": 27348,
+        "molecules": 817,
+        "max_absolute_feature_difference": 22.1302511418976
+      },
+      "1.0": {
+        "candidate_entries": 28454,
+        "molecules": 815,
+        "max_absolute_feature_difference": 50.950041785734896
+      }
+    },
+    "no_edges": {
+      "0.25": {
+        "candidate_entries": 68502,
+        "molecules": 903,
+        "max_absolute_feature_difference": 9.52416778861416
+      },
+      "0.5": {
+        "candidate_entries": 68672,
+        "molecules": 903,
+        "max_absolute_feature_difference": 21.426866962114765
+      },
+      "1.0": {
+        "candidate_entries": 68241,
+        "molecules": 903,
+        "max_absolute_feature_difference": 141.0063028522149
+      }
+    }
+  },
+  "reciprocal_rank_changes": {
+    "b1_minus_baseline": {
+      "better": 28,
+      "worse": 15,
+      "equal": 1237,
+      "mean": 0.0053828745039682544,
+      "unavailable_changed": 0
+    },
+    "b1_minus_greedy": {
+      "better": 12,
+      "worse": 20,
+      "equal": 1248,
+      "mean": -0.0013517342032967037,
+      "unavailable_changed": 0
+    },
+    "b1_minus_milp": {
+      "better": 13,
+      "worse": 20,
+      "equal": 1247,
+      "mean": -0.0013508041437728941,
+      "unavailable_changed": 0
+    },
+    "greedy_minus_baseline": {
+      "better": 35,
+      "worse": 17,
+      "equal": 1228,
+      "mean": 0.006734608707264958,
+      "unavailable_changed": 0
+    },
+    "greedy_minus_b1": {
+      "better": 20,
+      "worse": 12,
+      "equal": 1248,
+      "mean": 0.0013517342032967037,
+      "unavailable_changed": 0
+    },
+    "greedy_minus_milp": {
+      "better": 3,
+      "worse": 2,
+      "equal": 1275,
+      "mean": 9.300595238095096e-07,
+      "unavailable_changed": 0
+    },
+    "greedy_swap_minus_baseline": {
+      "better": 35,
+      "worse": 18,
+      "equal": 1227,
+      "mean": 0.0071112828144078155,
+      "unavailable_changed": 0
+    },
+    "greedy_swap_minus_b1": {
+      "better": 20,
+      "worse": 13,
+      "equal": 1247,
+      "mean": 0.0017284083104395608,
+      "unavailable_changed": 0
+    },
+    "greedy_swap_minus_greedy": {
+      "better": 2,
+      "worse": 2,
+      "equal": 1276,
+      "mean": 0.0003766741071428571,
+      "unavailable_changed": 0
+    },
+    "greedy_swap_minus_milp": {
+      "better": 1,
+      "worse": 1,
+      "equal": 1278,
+      "mean": 0.00037760416666666666,
+      "unavailable_changed": 0
+    },
+    "voracity_minus_baseline": {
+      "better": 36,
+      "worse": 17,
+      "equal": 1227,
+      "mean": 0.007268462873931625,
+      "unavailable_changed": 0
+    },
+    "voracity_minus_b1": {
+      "better": 20,
+      "worse": 11,
+      "equal": 1249,
+      "mean": 0.0018855883699633702,
+      "unavailable_changed": 0
+    },
+    "voracity_minus_greedy": {
+      "better": 3,
+      "worse": 1,
+      "equal": 1276,
+      "mean": 0.0005338541666666666,
+      "unavailable_changed": 0
+    },
+    "voracity_minus_milp": {
+      "better": 3,
+      "worse": 0,
+      "equal": 1277,
+      "mean": 0.0005347842261904762,
+      "unavailable_changed": 0
+    },
+    "milp_minus_baseline": {
+      "better": 34,
+      "worse": 17,
+      "equal": 1229,
+      "mean": 0.006733678647741148,
+      "unavailable_changed": 0
+    },
+    "milp_minus_b1": {
+      "better": 20,
+      "worse": 13,
+      "equal": 1247,
+      "mean": 0.0013508041437728941,
+      "unavailable_changed": 0
+    },
+    "milp_minus_greedy": {
+      "better": 2,
+      "worse": 3,
+      "equal": 1275,
+      "mean": -9.300595238095096e-07,
+      "unavailable_changed": 0
+    },
+    "no_edges_minus_baseline": {
+      "better": 31,
+      "worse": 14,
+      "equal": 1235,
+      "mean": 0.00631575238997114,
+      "unavailable_changed": 0
+    },
+    "no_edges_minus_b1": {
+      "better": 19,
+      "worse": 14,
+      "equal": 1247,
+      "mean": 0.000932877886002886,
+      "unavailable_changed": 0
+    },
+    "no_edges_minus_greedy": {
+      "better": 12,
+      "worse": 11,
+      "equal": 1257,
+      "mean": -0.00041885631729381736,
+      "unavailable_changed": 0
+    },
+    "no_edges_minus_milp": {
+      "better": 12,
+      "worse": 11,
+      "equal": 1257,
+      "mean": -0.0004179262577700078,
+      "unavailable_changed": 0
+    }
+  }
+}

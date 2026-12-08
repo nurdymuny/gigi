@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "remove_support_refits",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "hide_sketch_loss",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "hide_head_loss",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "conflate_logits_and_probabilities",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "hide_squaring_loss",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ],
+  "sources_sha256": {
+    "casmi/geometry_diagnosis.py": "b2244dff58f6d1b0f2df8b49a93fb2361fe17b13f1a9996c1563ac7ba4b7dda6",
+    "tests/test_geometry_diagnosis.py": "fc752cb290766764b381a4d04a7f790018722eb3d5c67a1d1b9f85062765a410"
+  }
+}

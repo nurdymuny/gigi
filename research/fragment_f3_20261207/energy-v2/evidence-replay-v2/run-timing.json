@@ -1,0 +1,6 @@
+{
+  "wall_seconds": 153.710537499981,
+  "includes": "admission, opened-bank loading, all fits, exact replays, paired intervals, partial parity",
+  "excludes": "initial interrupted run, energy bank construction and independent final audit",
+  "original_completed_models_unchanged": 13
+}

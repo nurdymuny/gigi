@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_sha256": "d503f71b9fd03570bbbb5eac13cbff94922c24f245eb9a7acb463c95105610d7",
+  "cohort": "regenerated_140",
+  "reps": 3,
+  "threads": 1
+}

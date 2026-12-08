@@ -1,0 +1,35 @@
+test_reconstruction_and_feature_order_are_binding (test_folding.FoldContracts.test_reconstruction_and_feature_order_are_binding) ... FAIL
+
+======================================================================
+FAIL: test_reconstruction_and_feature_order_are_binding (test_folding.FoldContracts.test_reconstruction_and_feature_order_are_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fold-removals-b0cymf46\tests\test_folding.py", line 62, in test_reconstruction_and_feature_order_are_binding
+    np.testing.assert_allclose(fold.inverse(transformed), x.toarray(), rtol=1e-12, atol=1e-12)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=1e-12
+
+Mismatched elements: 320 / 320 (100%)
+First 5 mismatches are at indices:
+ [0, 0]: -0.33048861645006317 (ACTUAL), -0.26941709692383425 (DESIRED)
+ [0, 1]: -0.3304187307192861 (ACTUAL), -0.39147733594965345 (DESIRED)
+ [1, 0]: 0.33048861645006317 (ACTUAL), 0.26941709692383425 (DESIRED)
+ [1, 1]: 0.3304187307192861 (ACTUAL), 0.39147733594965345 (DESIRED)
+ [2, 0]: -0.0833181432146285 (ACTUAL), -0.1140372666828481 (DESIRED)
+Max absolute difference among violations: 0.15762604
+Max relative difference among violations: 5.36786119
+ ACTUAL: array([[-0.330489, -0.330419],
+       [ 0.330489,  0.330419],
+       [-0.083318, -0.083301],...
+ DESIRED: array([[-0.269417, -0.391477],
+       [ 0.269417,  0.391477],
+       [-0.114037, -0.052588],...
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

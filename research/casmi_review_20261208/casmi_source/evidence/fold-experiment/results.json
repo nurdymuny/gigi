@@ -1,0 +1,221 @@
+{
+  "results": {
+    "variance": {
+      "mrr": {
+        "raw_forward": 0.8294465193342428,
+        "raw_forward_swap": 0.8294465193342428,
+        "raw_v2": 0.8294515556249451,
+        "raw_dense": 0.82688963190589,
+        "folded_forward": 0.8291295612673062,
+        "folded_forward_swap": 0.8290870055299051,
+        "folded_v2": 0.8290870055299051,
+        "folded_dense": 0.8267966398685832,
+        "if_possible_forward": 0.829109062737021,
+        "if_possible_forward_swap": 0.8290715432903216,
+        "if_possible_v2": 0.8290715432903216,
+        "if_possible_dense": 0.8261278313691871,
+        "fpnet_merged": 0.8298843599394221
+      },
+      "comparisons": {
+        "folded_v2 minus folded_forward": {
+          "difference": -4.255573740118578e-05,
+          "interval": [
+            -0.00012504889245718053,
+            -3.8599308300395574e-07
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "folded_forward minus raw_forward": {
+          "difference": -0.0003169580669368373,
+          "interval": [
+            -0.001003284912185961,
+            0.0003124150700338492
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "if_possible_v2 minus if_possible_forward": {
+          "difference": -3.75194466991342e-05,
+          "interval": [
+            -0.00011107869994588745,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "folded_v2 minus raw_v2": {
+          "difference": -0.0003645500950400747,
+          "interval": [
+            -0.001035181580796072,
+            0.0002673795530028545
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "if_possible_v2 minus fpnet_merged": {
+          "difference": -0.0008128166491003303,
+          "interval": [
+            -0.0018108600001659609,
+            6.469375516074337e-05
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "folded_dense minus raw_dense": {
+          "difference": -9.299203730674501e-05,
+          "interval": [
+            -0.0014388758815346789,
+            0.001265535168534383
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        }
+      },
+      "pair_counts": [
+        6,
+        5,
+        4,
+        9,
+        4,
+        4,
+        4,
+        12,
+        6,
+        5,
+        9,
+        6,
+        4,
+        5,
+        4,
+        5,
+        4,
+        4,
+        4,
+        13
+      ],
+      "accepted_folds": {
+        "forward": 6,
+        "forward_swap": 7,
+        "v2": 7,
+        "dense": 10
+      }
+    },
+    "hash": {
+      "mrr": {
+        "raw_forward": 0.82937101018484,
+        "raw_forward_swap": 0.8293540381302492,
+        "raw_v2": 0.8293540381302492,
+        "raw_dense": 0.8289138330845967,
+        "folded_forward": 0.82937101018484,
+        "folded_forward_swap": 0.8293540381302492,
+        "folded_v2": 0.8293540381302492,
+        "folded_dense": 0.8289138330845967,
+        "if_possible_forward": 0.82937101018484,
+        "if_possible_forward_swap": 0.8293540381302492,
+        "if_possible_v2": 0.8293540381302492,
+        "if_possible_dense": 0.8289138330845967,
+        "fpnet_merged": 0.8298843599394221
+      },
+      "comparisons": {
+        "folded_v2 minus folded_forward": {
+          "difference": -1.6972054590940464e-05,
+          "interval": [
+            -0.0004168178013392857,
+            0.0003700896548584642
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "folded_forward minus raw_forward": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "if_possible_v2 minus if_possible_forward": {
+          "difference": -1.6972054590940464e-05,
+          "interval": [
+            -0.0004168178013392857,
+            0.0003700896548584642
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "folded_v2 minus raw_v2": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "if_possible_v2 minus fpnet_merged": {
+          "difference": -0.0005303218091728623,
+          "interval": [
+            -0.0017521849437148562,
+            0.000785373191898115
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "folded_dense minus raw_dense": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        }
+      },
+      "pair_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted_folds": {
+        "forward": 0,
+        "forward_swap": 0,
+        "v2": 0,
+        "dense": 0
+      }
+    }
+  },
+  "elapsed_seconds": 752.6776490999619,
+  "fresh_holdout_opened": false,
+  "scope": "Development-only. Reversible coordinates plus exact score-family quotient; no claimed dimension reduction from the rotation."
+}

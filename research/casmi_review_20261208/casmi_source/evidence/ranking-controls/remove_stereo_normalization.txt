@@ -1,0 +1,17 @@
+test_stereo_removed_before_tautomers (test_ranking.RankingContracts.test_stereo_removed_before_tautomers) ... FAIL
+
+======================================================================
+FAIL: test_stereo_removed_before_tautomers (test_ranking.RankingContracts.test_stereo_removed_before_tautomers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 17, in test_stereo_removed_before_tautomers
+    self.assertEqual(canonical_identity(a), canonical_identity(b))
+AssertionError: 'UMCVTKGFWFSNGJ' != 'PUSIBJUZNMNGHT'
+- UMCVTKGFWFSNGJ
++ PUSIBJUZNMNGHT
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.110s
+
+FAILED (failures=1)

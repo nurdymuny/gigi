@@ -1,0 +1,14 @@
+test_correction_fits_planted_bit_and_zero_retains_baseline (test_bit_fit.BitFitContracts.test_correction_fits_planted_bit_and_zero_retains_baseline) ... FAIL
+
+======================================================================
+FAIL: test_correction_fits_planted_bit_and_zero_retains_baseline (test_bit_fit.BitFitContracts.test_correction_fits_planted_bit_and_zero_retains_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_fit.py", line 29, in test_correction_fits_planted_bit_and_zero_retains_baseline
+    self.assertTrue(np.all(scores[::2] > scores[1::2] + 1))
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

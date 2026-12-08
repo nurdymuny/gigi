@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "condition_features_sha256": "a7ab2c8cb6cb27f507f52a260ddf9fde01620e502945470e499d7408feba7f47",
+  "condition_manifest_sha256": "3528a700cc1f8e4da9b714dd64d9b51aec25c61d8bfefcf65fcbe2bf034c5214",
+  "sources": {
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\strong_offsets.py": "f0884ce5e8c5db296ae5a2fa2e802e825fc6d1c7a03b42819b402e5621c73027",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_strong_offsets.py": "2183fa1513ee67739bf83af5e2539e22578793152ded02773109011c965af29c",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\offset_controls.py": "bade4a357c000b086b8f4ab31325e89e3522397fc26991bfa744a2157f6da6ad"
+  },
+  "reused_sources": {
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_experiment.py": "b830751ffffa264b75d85899b07021e3200fd6a76843a6266e9d7b2dd4f17b1e",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\ranking_reference.py": "69800df307a1471463e6b9e7fb95311081c21de092d882aa15d1d0f806b389e1",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\rebuild_inputs.py": "88cd89bc2c177ec614ff8653c72c365b7377bdb5e7a8777c2035955f5396e6b7",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\upstream_provenance_checks.py": "9b6c5d9d65c382f830d53b9b906aabf83d4682f7e413576a26a0d7393b883548",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\source-inventory.json": "487b25b2f01643dac3c04040de490a7614a94a29bd57f97693b80f35d2531a88"
+  },
+  "controls_sha256": "79d75501f0b4c03da709a6e2e97ffabcc1fa92e16074644b356976e821a977c7",
+  "original_folds_sha256": {
+    "0": "8290b01d1d8663eaa00a1613c60b5d13141a339e652ffea04a2a9c8521546532",
+    "1": "5fa94b18ff92040a7e3f7d4b47a94344496b0d4e369cd08110933a5d154c3821",
+    "2": "eed7a8ddfd1e67fd60bcdd59c58391b28b0e16690d4e418e10e2963f4da39d43",
+    "3": "6763a5552bac2d7666c35f25aca4666d631dc839ac735de6629bbd0360768ed0",
+    "4": "33459a2a068d35747ca72a1f1a82fa2a1041f1596e250448252d2208457d2604"
+  },
+  "arrays": {
+    "base8": "5edc6cdb0b3b8c26dfed27bf435f82b9ea9349efc13f5449078437074526791e",
+    "baseline": "0cdcff146ea11df746119b9ffa96d0399dbc4fc952ee4ac7094961334821de54",
+    "condition_available": "3497e97b6bce7fc7ebed53c84f585096f1ca046668532c252498765056669c3b",
+    "common38_centered": "56c5f6c431d7ce0ba38ca8191fe772554ab897dffbd9b628bf7af182751f8c0a",
+    "common38_available": "918df5b6ad93d5cb75fdc7ee85bac5fa45a7421a7b2aef1267540e3879eddf64",
+    "lengths": "78c934172699f365d28b90a57e68825d8a88d985998e298dabbfc332d78d9ce4"
+  },
+  "config": {
+    "baseline": "original crossfit_baseline with corrected condition arrays",
+    "b0_crossfit_folds": 3,
+    "b0_penalties": [
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "common38_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "common38_selection": "inner-only MRR; zero correction wins ties, then stronger penalty",
+    "common38_train_scores": "in sample, not OOF; use B0 OOF offsets for joint fitting",
+    "original_nested_roles": true,
+    "fresh_holdout_sealed": true,
+    "live_GIGI_engine": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "opened bank timing smoke test; planted index0 target, no ranking evaluation",
+  "device": "cuda",
+  "records": [
+    {
+      "query": 0,
+      "candidates": 65,
+      "chunks": 2,
+      "nodes": 34082,
+      "incidences": 68118,
+      "prepare_seconds": 0.23519369994755834,
+      "two_pass_seconds": 1.5799293000018224,
+      "gradient_loss": 4.174891486719371,
+      "max_replay_error": 1.979060471057892e-09,
+      "peak_gpu_bytes": 95857664
+    },
+    {
+      "query": 9,
+      "candidates": 116,
+      "chunks": 5,
+      "nodes": 88051,
+      "incidences": 187579,
+      "prepare_seconds": 0.31637550005689263,
+      "two_pass_seconds": 0.5381964000407606,
+      "gradient_loss": 4.753621027936789,
+      "max_replay_error": 2.6775524020195007e-09,
+      "peak_gpu_bytes": 110932480
+    },
+    {
+      "query": 34,
+      "candidates": 183,
+      "chunks": 2,
+      "nodes": 38585,
+      "incidences": 65180,
+      "prepare_seconds": 0.17958270001690835,
+      "two_pass_seconds": 0.22510310006327927,
+      "gradient_loss": 5.209182206400668,
+      "max_replay_error": 1.862645149230957e-09,
+      "peak_gpu_bytes": 103561728
+    }
+  ],
+  "cache": {
+    "entries": 3,
+    "tensor_bytes": 23737864,
+    "hits": 0,
+    "misses": 3
+  },
+  "no_holdout_read": true
+}

@@ -1,0 +1,5 @@
+compression pairs audited for fold 0
+compression pairs audited for fold 1
+compression pairs audited for fold 2
+compression pairs audited for fold 3
+compression pairs audited for fold 4

@@ -1,0 +1,19 @@
+test_actual_loss_acceptance_refuses_bad_quadratic_proposal (test_rank_voracity.RankContracts.test_actual_loss_acceptance_refuses_bad_quadratic_proposal) ... ok
+test_bank_ignores_heldout_rows_and_keeps_feature_identity (test_rank_voracity.RankContracts.test_bank_ignores_heldout_rows_and_keeps_feature_identity) ... ok
+test_catalog_retains_global_greedy_not_only_local_windows (test_rank_voracity.RankContracts.test_catalog_retains_global_greedy_not_only_local_windows) ... ok
+test_complementary_group_beats_single_swap_local_minimum (test_rank_voracity.RankContracts.test_complementary_group_beats_single_swap_local_minimum) ... ok
+test_crossfit_baseline_and_zero_correction (test_rank_voracity.RankContracts.test_crossfit_baseline_and_zero_correction) ... ok
+test_curvature_prioritizes_complementary_group (test_rank_voracity.RankContracts.test_curvature_prioritizes_complementary_group) ... ok
+test_derivatives_and_confusion_geometry (test_rank_voracity.RankContracts.test_derivatives_and_confusion_geometry) ... ok
+test_forward_retention_rejects_a_worse_valid_fit (test_rank_voracity.RankContracts.test_forward_retention_rejects_a_worse_valid_fit) ... ok
+test_full_catalog_folds_before_bounded_blocks (test_rank_voracity.RankContracts.test_full_catalog_folds_before_bounded_blocks) ... ok
+test_greedy_safeguard_and_null (test_rank_voracity.RankContracts.test_greedy_safeguard_and_null) ... ok
+test_pre_screen_contrast_repairs_ranking_across_blocks (test_rank_voracity.RankContracts.test_pre_screen_contrast_repairs_ranking_across_blocks) ... ok
+test_ranking_objective_does_not_reward_shrinking_correct_margin (test_rank_voracity.RankContracts.test_ranking_objective_does_not_reward_shrinking_correct_margin) ... ok
+test_swaps_repair_a_planted_greedy_choice (test_rank_voracity.RankContracts.test_swaps_repair_a_planted_greedy_choice) ... ok
+test_work_exhaustion_reports_partial_coverage (test_rank_voracity.RankContracts.test_work_exhaustion_reports_partial_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.178s
+
+OK

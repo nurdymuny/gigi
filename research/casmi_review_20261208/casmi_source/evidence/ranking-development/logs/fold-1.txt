@@ -1,0 +1,37 @@
+fold 1 inner: cross-fitting stronger baseline
+fold 1 inner: discovering full-catalog contrasts
+fold 1 inner gradient_raw_forward penalty=0.1 complete
+fold 1 inner gradient_raw_forward penalty=1.0 complete
+fold 1 inner gradient_raw_forward_swap penalty=0.1 complete
+fold 1 inner gradient_raw_forward_swap penalty=1.0 complete
+fold 1 inner gradient_raw_v2 penalty=0.1 complete
+fold 1 inner gradient_raw_v2 penalty=1.0 complete
+fold 1 inner gradient_raw_dense penalty=0.1 complete
+fold 1 inner gradient_raw_dense penalty=1.0 complete
+fold 1 inner gradient_folded_forward penalty=0.1 complete
+fold 1 inner gradient_folded_forward penalty=1.0 complete
+fold 1 inner gradient_folded_forward_swap penalty=0.1 complete
+fold 1 inner gradient_folded_forward_swap penalty=1.0 complete
+fold 1 inner gradient_folded_v2 penalty=0.1 complete
+fold 1 inner gradient_folded_v2 penalty=1.0 complete
+fold 1 inner gradient_folded_dense penalty=0.1 complete
+fold 1 inner gradient_folded_dense penalty=1.0 complete
+fold 1 inner hash_raw_forward penalty=0.1 complete
+fold 1 inner hash_raw_forward penalty=1.0 complete
+fold 1 inner hash_raw_forward_swap penalty=0.1 complete
+fold 1 inner hash_raw_forward_swap penalty=1.0 complete
+fold 1 inner hash_raw_v2 penalty=0.1 complete
+fold 1 inner hash_raw_v2 penalty=1.0 complete
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\scripts\run_rank_development.py", line 175, in <module>
+    elif args.fold is not None:run_fold(args.fold)
+                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\scripts\run_rank_development.py", line 109, in run_fold
+    options.append(fit_option(data,inner,representation,order,method,penalty))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\scripts\run_rank_development.py", line 69, in fit_option
+    fitted=p.fit(range(len(columns)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\rank_voracity.py", line 69, in fit
+    raise ValueError('listwise support refit failed: '+str(opt.message))
+ValueError: listwise support refit failed: STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT

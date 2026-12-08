@@ -1,0 +1,13 @@
+{
+  "rdkit": "2026.03.3",
+  "queries": 1280,
+  "unique_admitted_candidate_pids": 124426,
+  "candidate_identity_checks": 165444,
+  "candidate_identity_mismatches": [],
+  "unique_opened_query_structures": 1289,
+  "query_identity_mismatches": [],
+  "opened_peak_digest_checks": 10678,
+  "peak_digest_mismatches": [],
+  "elapsed_seconds": 754.82649700006,
+  "scope": "opened1280 and public admitted candidates only; no official-train identity table read"
+}

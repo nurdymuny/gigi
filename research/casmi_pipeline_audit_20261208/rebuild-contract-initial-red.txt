@@ -1,0 +1,19 @@
+test_rebuild_contract (unittest.loader._FailedTest.test_rebuild_contract) ... ERROR
+
+======================================================================
+ERROR: test_rebuild_contract (unittest.loader._FailedTest.test_rebuild_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rebuild_contract
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 6, in <module>
+    from rebuild_inputs import admit_identities, make_mask, checked, project_joint
+ImportError: cannot import name 'admit_identities' from 'rebuild_inputs' (C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\rebuild_inputs.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

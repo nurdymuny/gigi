@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -122,7 +122,7 @@
+                 if p['peak']==r['peak']:continue
+                 if mz[p['peak']]+tolerance[p['peak']]<mz[r['peak']]-tolerance[r['peak']]:continue
+                 if valid_loss(fragments[p['fragment']],f,p['shift'],r['shift'],bonds,frag.H_MASS):parents.append(p['id'])
+-        parents=tuple(sorted(set(parents)));edge_count+=len(parents)
++        parents=();edge_count+=len(parents)
+         if edge_count>max_edges:raise Refusal('relation_edge_limit')
+         nodes.append(Node(r['id'],r['peak'],r['rho'],r['root'],parents))
+     provenance=dict(source=source_id,adduct=adduct,mz=mz.tolist(),fragments=[asdict(f) for f in fragments],bonds=bonds)

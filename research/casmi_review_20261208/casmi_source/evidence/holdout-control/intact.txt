@@ -1,0 +1,6 @@
+test_native_ranking_and_frozen_replay (test_pipeline.PipelineTest.test_native_ranking_and_frozen_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.355s
+
+OK

@@ -1,0 +1,20 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.4.0",
+    "scipy": "1.16.3",
+    "pandas": "3.0.1",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "rdkit": "2026.3.3",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "torch": "2.11.0.dev20260108+cu128",
+    "kaggle": "2.2.5"
+  },
+  "gigi_revision": "6ba1fce45805144eddfbec6b0f40dea9351436b8",
+  "reference_revision": "4b74505d77870809b20cbfe7bdc77ce9ed2b77b4",
+  "reference_sha256": "e404bc925fc3a9574e8718834fbe951f03d45ead3c80732e11a36dc14b2b775f"
+}

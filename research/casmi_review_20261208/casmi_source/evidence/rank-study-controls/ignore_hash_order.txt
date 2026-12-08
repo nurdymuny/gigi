@@ -1,0 +1,14 @@
+test_shared_access_across_representations_and_orders (test_rank_study.StudyContracts.test_shared_access_across_representations_and_orders) ... FAIL
+
+======================================================================
+FAIL: test_shared_access_across_representations_and_orders (test_rank_study.StudyContracts.test_shared_access_across_representations_and_orders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-study-controls-si40cofz\tests\test_rank_study.py", line 27, in test_shared_access_across_representations_and_orders
+    self.assertNotEqual(*schedules)
+AssertionError: [[0, 7, 6, 5], [4, 3, 2, 1]] == [[0, 7, 6, 5], [4, 3, 2, 1]]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

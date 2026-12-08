@@ -1,0 +1,82 @@
+{
+  "scope": "source/config/hash read only; no submission measurements or notebook execution; supersedes v1 naive nested-JSON/newline comparison",
+  "manifest_sha256": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+  "head_sha256": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3",
+  "notebook_sha256": "52e5f42042649b4d88b962ce6ff4f4a78639b7f09c0d2f65a3fa2f62c4286427",
+  "local_checkpoint_matches_submission": true,
+  "head_checks": [
+    {
+      "fold": 0,
+      "exact_saved_outer_external_head": true
+    },
+    {
+      "fold": 1,
+      "exact_saved_outer_external_head": true
+    },
+    {
+      "fold": 2,
+      "exact_saved_outer_external_head": true
+    },
+    {
+      "fold": 3,
+      "exact_saved_outer_external_head": true
+    },
+    {
+      "fold": 4,
+      "exact_saved_outer_external_head": true
+    }
+  ],
+  "source_embedding": {
+    "run_baseline.py": {
+      "disk_sha256": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+      "exact_embedded_string": true,
+      "embedded_keys": [
+        "run_baseline.py"
+      ]
+    },
+    "inference_adapter.py": {
+      "disk_sha256": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+      "exact_embedded_string": true,
+      "embedded_keys": [
+        "inference_adapter.py"
+      ]
+    },
+    "baseline_head.py": {
+      "disk_sha256": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+      "exact_embedded_string": true,
+      "embedded_keys": [
+        "baseline_head.py"
+      ]
+    },
+    "runtime_assets.py": {
+      "disk_sha256": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+      "exact_embedded_string": true,
+      "embedded_keys": [
+        "runtime_assets.py"
+      ]
+    }
+  },
+  "ensemble": {
+    "rule": "arithmetic_mean_of_scores",
+    "fold_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "local_evaluation": "one heldout outer head per query; crossfit B0 used as offset for corrections",
+  "submission_evaluation": "arithmetic mean of five frozen outer heads; no fragment/joint additions",
+  "notebook_embedded_files": [
+    "UPSTREAM_CODE_LICENSE.txt",
+    "asset-manifest.json",
+    "baseline_head.py",
+    "baseline_heads.json",
+    "inference_adapter.py",
+    "run_baseline.py",
+    "runtime_assets.py",
+    "runtime_preflight.py",
+    "submission_contract.py"
+  ]
+}

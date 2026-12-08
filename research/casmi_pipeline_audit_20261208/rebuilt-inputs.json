@@ -1,0 +1,39 @@
+{
+  "queries": 1280,
+  "candidate_entries": 165444,
+  "base_shape": [
+    165444,
+    8
+  ],
+  "matrices": {
+    "common_rich": [
+      165444,
+      38
+    ],
+    "greedy_joint": [
+      165444,
+      39
+    ],
+    "voracity_joint": [
+      165444,
+      39
+    ],
+    "milp_joint": [
+      165444,
+      39
+    ],
+    "separable": [
+      165444,
+      39
+    ],
+    "unlinked": [
+      165444,
+      39
+    ]
+  },
+  "old_available": 940,
+  "joint_available": 741,
+  "no_production_loader_imported": true,
+  "holdout_sealed": true,
+  "source_sha256": "88cd89bc2c177ec614ff8653c72c365b7377bdb5e7a8777c2035955f5396e6b7"
+}

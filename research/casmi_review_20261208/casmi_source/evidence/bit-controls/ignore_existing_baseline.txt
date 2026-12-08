@@ -1,0 +1,14 @@
+test_residual_target_removes_existing_baseline_margin (test_bit_geometry.BitGeometryContracts.test_residual_target_removes_existing_baseline_margin) ... FAIL
+
+======================================================================
+FAIL: test_residual_target_removes_existing_baseline_margin (test_bit_geometry.BitGeometryContracts.test_residual_target_removes_existing_baseline_margin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_geometry.py", line 31, in test_residual_target_removes_existing_baseline_margin
+    self.assertAlmostEqual(float(result['target'] @ result['target']), 3*.6**2)
+AssertionError: 3.0000000000000013 != 1.08 within 7 places (1.9200000000000013 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

@@ -1,0 +1,27 @@
+test_remove_redundancy_but_keep_near_collinearity (test_ranking.RankingContracts.test_remove_redundancy_but_keep_near_collinearity) ... FAIL
+
+======================================================================
+FAIL: test_remove_redundancy_but_keep_near_collinearity (test_ranking.RankingContracts.test_remove_redundancy_but_keep_near_collinearity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 11, in test_remove_redundancy_but_keep_near_collinearity
+    self.assertEqual(independent_columns(x).tolist(), [0, 1, 3])
+AssertionError: Lists differ: [0, 1, 2, 3] != [0, 1, 3]
+
+First differing element 2:
+2
+3
+
+First list contains 1 additional elements.
+First extra element 3:
+3
+
+- [0, 1, 2, 3]
+?        ---
+
++ [0, 1, 3]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

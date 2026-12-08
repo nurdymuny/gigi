@@ -1,0 +1,15 @@
+test_sealed_boundary (test_fragments.Fragments.test_sealed_boundary) ... FAIL
+
+======================================================================
+FAIL: test_sealed_boundary (test_fragments.Fragments.test_sealed_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 121, in test_sealed_boundary
+    with self.assertRaisesRegex(Refusal,'sealed holdout'):require_opened({'old','fresh'},{'fresh'},['fresh'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

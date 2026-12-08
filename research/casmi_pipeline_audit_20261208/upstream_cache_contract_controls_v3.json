@@ -1,0 +1,72 @@
+{
+  "source_sha256": "9b6c5d9d65c382f830d53b9b906aabf83d4682f7e413576a26a0d7393b883548",
+  "intact_pass": true,
+  "swaps": [
+    {
+      "field": "checkpoint_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "encoder_source_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "preprocessing_builder_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "spectra_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "prediction_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "view_order_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "views",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "logit_shape",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "element_shape",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "helper_source_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "fingerprint_bits_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "helper_source_sha256.chem.py",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "helper_source_sha256.spectra.py",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "helper_source_sha256.frag.py",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "fingerprint_bits_sha256.checkpoint",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "fingerprint_bits_sha256.candidate_pool",
+      "swapped_value_refused": true
+    }
+  ],
+  "guard_removed_gate_failed": true,
+  "scope": "new reviewable audit-only contract; frozen production cache loader unchanged"
+}

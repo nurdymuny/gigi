@@ -1,0 +1,14 @@
+test_compiled_wide_key (test_fragment_f2.F2.test_compiled_wide_key) ... FAIL
+
+======================================================================
+FAIL: test_compiled_wide_key (test_fragment_f2.F2.test_compiled_wide_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 45, in test_compiled_wide_key
+    self.assertNotEqual(key_of(a),key_of(b))
+AssertionError: (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) == (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.598s
+
+FAILED (failures=1)

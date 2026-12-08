@@ -1,0 +1,63 @@
+{
+  "unchanged_models": 13,
+  "checks": [
+    {
+      "fold": 0,
+      "pipeline": "greedy_mean"
+    },
+    {
+      "fold": 0,
+      "pipeline": "greedy_rich"
+    },
+    {
+      "fold": 0,
+      "pipeline": "greedy_rich_noenergy"
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_mean"
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_rich"
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_rich_noenergy"
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_mean"
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_rich"
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_rich_noenergy"
+    },
+    {
+      "fold": 0,
+      "pipeline": "no_edges_mean"
+    },
+    {
+      "fold": 0,
+      "pipeline": "no_edges_rich"
+    },
+    {
+      "fold": 0,
+      "pipeline": "no_edges_rich_noenergy"
+    },
+    {
+      "fold": 0,
+      "pipeline": "b1_mean"
+    }
+  ],
+  "original_files_sha256": {
+    "fold-0.json": "55f07edc8afe045d235ead558adef2f3145067bf3f817fa9ecfd9eed33046b09"
+  },
+  "corrected_files_sha256": {
+    "fold-0.json": "1f88c615316f7edd1e1c2e6233874142d33ba99fa932bcfa1a12873b2cddee99"
+  }
+}

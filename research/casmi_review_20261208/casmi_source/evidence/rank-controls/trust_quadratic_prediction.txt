@@ -1,0 +1,21 @@
+test_actual_loss_acceptance_refuses_bad_quadratic_proposal (test_rank_voracity.RankContracts.test_actual_loss_acceptance_refuses_bad_quadratic_proposal) ... FAIL
+
+======================================================================
+FAIL: test_actual_loss_acceptance_refuses_bad_quadratic_proposal (test_rank_voracity.RankContracts.test_actual_loss_acceptance_refuses_bad_quadratic_proposal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 40, in test_actual_loss_acceptance_refuses_bad_quadratic_proposal
+    self.assertEqual(answer.support,())
+AssertionError: Tuples differ: (0,) != ()
+
+First tuple contains 1 additional elements.
+First extra element 0:
+0
+
+- (0,)
++ ()
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

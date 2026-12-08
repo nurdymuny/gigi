@@ -1,0 +1,3022 @@
+{
+  "pass_all": true,
+  "scope": "independent replay and training-only stationarity; no refitting",
+  "score_vectors_replayed": 300,
+  "inner_choices_verified": 75,
+  "zero_outer_choices": 1,
+  "nonzero_certificates_recomputed": 299,
+  "max_recomputed_gap": 1.5568486892339154e-11,
+  "molecules": 1280,
+  "candidate_entries": 165444,
+  "available": 940,
+  "fallback": 340,
+  "pair_intervals_recomputed": 24,
+  "holdout_sealed": true,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "source_sha256": "aee596eab2286c908f7899d615011a0b042a434a31bdc3e8e6ef60c57fe3f610",
+  "ranking_freeze_sha256": "7e235277e3de6c008f54441429a2f4887cf5143daf070aea98a1c8e6df24d92c",
+  "results_sha256": "2fea60e97ffc7a39387f6364bf3d1c062f17e9a60bbf1c43553754a7ac585413",
+  "replay_control_sha256": "d027a2a51adc6eded08e89f8e06fc1b2fa5ab734a825d2960dca58996765d6f6",
+  "partial_parity_sha256": "0b2ab90faaf87eb00b1b7b7108dacba735a36e439f97e53493f9b52eb4b7bd93",
+  "original_completed_models_unchanged": 13,
+  "fold_sha256": {
+    "0": "1f88c615316f7edd1e1c2e6233874142d33ba99fa932bcfa1a12873b2cddee99",
+    "1": "026f5eea5d6f44a161879d89030bcf12af50afd5525cad4044b63f8ccf2e6b75",
+    "2": "ec016e1b0237bfc42a6b01e71026831865fe31ddd3e5a90931b30ce404535066",
+    "3": "59550899ac1989005c1c531462554bfdaa9ad258a5ebe3b462775ff96123d7e4",
+    "4": "408f49803095d68453695c8e46eb944092d0fce94d9abda7b8891bf94eede28c"
+  },
+  "certificates": [
+    {
+      "fold": 0,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5319343022770678,
+      "recomputed_gap_bound": 2.4593078620012452e-14,
+      "stored_gap_bound": 2.4593078620012452e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5656410549681846,
+      "recomputed_gap_bound": 2.0232650740767036e-14,
+      "stored_gap_bound": 2.0232650740767036e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.582580082988061,
+      "recomputed_gap_bound": 5.65082155515372e-18,
+      "stored_gap_bound": 5.65082155515372e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5377810115159443,
+      "recomputed_gap_bound": 1.8614077008763017e-14,
+      "stored_gap_bound": 1.8614077008763017e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5091562716776643,
+      "recomputed_gap_bound": 2.975381399725127e-12,
+      "stored_gap_bound": 2.975381399725127e-12,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5478146940703166,
+      "recomputed_gap_bound": 7.955654583479214e-14,
+      "stored_gap_bound": 7.955654583479214e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5771685550418885,
+      "recomputed_gap_bound": 7.274910708319497e-18,
+      "stored_gap_bound": 7.274910708319497e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5164359209910084,
+      "recomputed_gap_bound": 4.244780418061125e-13,
+      "stored_gap_bound": 4.244780418061125e-13,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5198179649176817,
+      "recomputed_gap_bound": 1.5682591459414205e-13,
+      "stored_gap_bound": 1.5682591459414205e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5554635781922014,
+      "recomputed_gap_bound": 9.703706645876753e-18,
+      "stored_gap_bound": 9.703706645876753e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5795935525059898,
+      "recomputed_gap_bound": 1.1248860655319137e-19,
+      "stored_gap_bound": 1.1248860655319137e-19,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "greedy_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.526240532830731,
+      "recomputed_gap_bound": 8.536929063036954e-14,
+      "stored_gap_bound": 8.536929063036954e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5295020408269946,
+      "recomputed_gap_bound": 3.622437576646514e-15,
+      "stored_gap_bound": 3.622437576646514e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.56486688717413,
+      "recomputed_gap_bound": 1.8592798875049015e-14,
+      "stored_gap_bound": 1.8592798875049015e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5824667556124274,
+      "recomputed_gap_bound": 7.540821676444075e-18,
+      "stored_gap_bound": 7.540821676444075e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_mean",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.5690795643067188,
+      "recomputed_gap_bound": 1.3044289309064288e-14,
+      "stored_gap_bound": 1.3044289309064288e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5036037926012604,
+      "recomputed_gap_bound": 2.5069105314052273e-13,
+      "stored_gap_bound": 2.5069105314052273e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5452419198753328,
+      "recomputed_gap_bound": 7.531629216938912e-16,
+      "stored_gap_bound": 7.531629216938912e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5761870337526505,
+      "recomputed_gap_bound": 9.054619884636874e-18,
+      "stored_gap_bound": 9.054619884636874e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5131555033001239,
+      "recomputed_gap_bound": 3.0916487814989686e-13,
+      "stored_gap_bound": 3.0916487814989686e-13,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5144632105936938,
+      "recomputed_gap_bound": 2.631658786641452e-14,
+      "stored_gap_bound": 2.631658786641452e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5524521840744083,
+      "recomputed_gap_bound": 1.465380205220401e-16,
+      "stored_gap_bound": 1.465380205220401e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5785244265974392,
+      "recomputed_gap_bound": 7.546583029246746e-19,
+      "stored_gap_bound": 7.546583029246746e-19,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "voracity_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5234232330454978,
+      "recomputed_gap_bound": 3.4323377949628325e-13,
+      "stored_gap_bound": 3.4323377949628325e-13,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5294301637978854,
+      "recomputed_gap_bound": 3.465939444426677e-15,
+      "stored_gap_bound": 3.465939444426677e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5648438920532977,
+      "recomputed_gap_bound": 1.857693961978312e-14,
+      "stored_gap_bound": 1.857693961978312e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5824633605646653,
+      "recomputed_gap_bound": 7.5827012241327e-18,
+      "stored_gap_bound": 7.5827012241327e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_mean",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.5690743303582291,
+      "recomputed_gap_bound": 1.2983675494158417e-14,
+      "stored_gap_bound": 1.2983675494158417e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5060518275226406,
+      "recomputed_gap_bound": 1.5568486892339154e-11,
+      "stored_gap_bound": 1.5568486892339154e-11,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5460302988165469,
+      "recomputed_gap_bound": 8.779303399313704e-15,
+      "stored_gap_bound": 8.779303399313704e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5759508771210681,
+      "recomputed_gap_bound": 2.0207619085377621e-16,
+      "stored_gap_bound": 2.0207619085377621e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5130233281514048,
+      "recomputed_gap_bound": 3.06257219377018e-13,
+      "stored_gap_bound": 3.06257219377018e-13,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5193744229968705,
+      "recomputed_gap_bound": 6.324947015332066e-13,
+      "stored_gap_bound": 6.324947015332066e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.553907971468711,
+      "recomputed_gap_bound": 4.33862248556806e-15,
+      "stored_gap_bound": 4.33862248556806e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5783446152701702,
+      "recomputed_gap_bound": 6.214735423382664e-19,
+      "stored_gap_bound": 6.214735423382664e-19,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "milp_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.525853983737215,
+      "recomputed_gap_bound": 1.1716187693221078e-14,
+      "stored_gap_bound": 1.1716187693221078e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5296932384034324,
+      "recomputed_gap_bound": 1.6701584832478756e-15,
+      "stored_gap_bound": 1.6701584832478756e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5642521525862901,
+      "recomputed_gap_bound": 1.466819972885534e-14,
+      "stored_gap_bound": 1.466819972885534e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5823532812699652,
+      "recomputed_gap_bound": 1.213870595923167e-17,
+      "stored_gap_bound": 1.213870595923167e-17,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5361311610573885,
+      "recomputed_gap_bound": 2.7946525099989407e-16,
+      "stored_gap_bound": 2.7946525099989407e-16,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5115057254247009,
+      "recomputed_gap_bound": 8.163512985405255e-14,
+      "stored_gap_bound": 8.163512985405255e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5466050536746627,
+      "recomputed_gap_bound": 4.2299735488344876e-17,
+      "stored_gap_bound": 4.2299735488344876e-17,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5765296208161723,
+      "recomputed_gap_bound": 4.850950651201636e-19,
+      "stored_gap_bound": 4.850950651201636e-19,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5193683030654004,
+      "recomputed_gap_bound": 1.4109598265321955e-13,
+      "stored_gap_bound": 1.4109598265321955e-13,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5222331292311373,
+      "recomputed_gap_bound": 8.380551344343045e-14,
+      "stored_gap_bound": 8.380551344343045e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5548418315267261,
+      "recomputed_gap_bound": 1.3351378611659103e-16,
+      "stored_gap_bound": 1.3351378611659103e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5795189865701558,
+      "recomputed_gap_bound": 6.295595876958188e-19,
+      "stored_gap_bound": 6.295595876958188e-19,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "no_edges_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5288619087672832,
+      "recomputed_gap_bound": 9.852079488638013e-14,
+      "stored_gap_bound": 9.852079488638013e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5550287209150214,
+      "recomputed_gap_bound": 4.7675792076436346e-17,
+      "stored_gap_bound": 4.7675792076436346e-17,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5775210818755366,
+      "recomputed_gap_bound": 2.655174447222562e-16,
+      "stored_gap_bound": 2.655174447222562e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5847141722386474,
+      "recomputed_gap_bound": 2.1756419306360466e-18,
+      "stored_gap_bound": 2.1756419306360466e-18,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5596220673847141,
+      "recomputed_gap_bound": 7.208331579957519e-17,
+      "stored_gap_bound": 7.208331579957519e-17,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5409930750415438,
+      "recomputed_gap_bound": 5.4484360036039416e-15,
+      "stored_gap_bound": 5.4484360036039416e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5705234590118862,
+      "recomputed_gap_bound": 1.2792538242940207e-15,
+      "stored_gap_bound": 1.2792538242940207e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.583571275995946,
+      "recomputed_gap_bound": 4.8207605310749036e-20,
+      "stored_gap_bound": 4.8207605310749036e-20,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5457936850212161,
+      "recomputed_gap_bound": 3.0028448884667874e-14,
+      "stored_gap_bound": 3.0028448884667874e-14,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5526099931784261,
+      "recomputed_gap_bound": 1.2210496165394366e-14,
+      "stored_gap_bound": 1.2210496165394366e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5763039517456484,
+      "recomputed_gap_bound": 1.2736853163554433e-15,
+      "stored_gap_bound": 1.2736853163554433e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5845175579321962,
+      "recomputed_gap_bound": 8.724485672906876e-21,
+      "stored_gap_bound": 8.724485672906876e-21,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "method": "b1_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5561900058527585,
+      "recomputed_gap_bound": 1.3870244365577762e-15,
+      "stored_gap_bound": 1.3870244365577762e-15,
+      "training_molecules": 744
+    },
+    {
+      "fold": 1,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5667158328779778,
+      "recomputed_gap_bound": 1.328082939340254e-15,
+      "stored_gap_bound": 1.328082939340254e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6000854539925072,
+      "recomputed_gap_bound": 8.078221556322949e-15,
+      "stored_gap_bound": 8.078221556322949e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6166008644505486,
+      "recomputed_gap_bound": 5.225818601659955e-18,
+      "stored_gap_bound": 5.225818601659955e-18,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.542426664938333,
+      "recomputed_gap_bound": 2.7275986341255385e-16,
+      "stored_gap_bound": 2.7275986341255385e-16,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5387098145646088,
+      "recomputed_gap_bound": 1.9427126082185824e-12,
+      "stored_gap_bound": 1.9427126082185824e-12,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5810546228567824,
+      "recomputed_gap_bound": 9.281296591651315e-14,
+      "stored_gap_bound": 9.281296591651315e-14,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6110544178298108,
+      "recomputed_gap_bound": 7.100132301935828e-18,
+      "stored_gap_bound": 7.100132301935828e-18,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5193077333659808,
+      "recomputed_gap_bound": 3.308091192981243e-12,
+      "stored_gap_bound": 3.308091192981243e-12,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5549629202761558,
+      "recomputed_gap_bound": 5.375489021793215e-15,
+      "stored_gap_bound": 5.375489021793215e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5897540616728664,
+      "recomputed_gap_bound": 6.203217049515901e-17,
+      "stored_gap_bound": 6.203217049515901e-17,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6133873027467396,
+      "recomputed_gap_bound": 9.635382953314431e-20,
+      "stored_gap_bound": 9.635382953314431e-20,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "greedy_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5322145004107727,
+      "recomputed_gap_bound": 1.42939298644138e-13,
+      "stored_gap_bound": 1.42939298644138e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5649299051584296,
+      "recomputed_gap_bound": 8.588127655804236e-15,
+      "stored_gap_bound": 8.588127655804236e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5994701248570229,
+      "recomputed_gap_bound": 7.390774678656019e-15,
+      "stored_gap_bound": 7.390774678656019e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6165057999003135,
+      "recomputed_gap_bound": 7.061973795647529e-18,
+      "stored_gap_bound": 7.061973795647529e-18,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5410770848095322,
+      "recomputed_gap_bound": 1.1634077780158714e-15,
+      "stored_gap_bound": 1.1634077780158714e-15,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.534031809019011,
+      "recomputed_gap_bound": 6.309362559457036e-13,
+      "stored_gap_bound": 6.309362559457036e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5765171879593584,
+      "recomputed_gap_bound": 1.7987777099201247e-14,
+      "stored_gap_bound": 1.7987777099201247e-14,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6093246590389393,
+      "recomputed_gap_bound": 2.5053710621993417e-18,
+      "stored_gap_bound": 2.5053710621993417e-18,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5154569142825589,
+      "recomputed_gap_bound": 2.410705061852845e-12,
+      "stored_gap_bound": 2.410705061852845e-12,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.553966907965569,
+      "recomputed_gap_bound": 2.0305801653344084e-12,
+      "stored_gap_bound": 2.0305801653344084e-12,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5872324485229644,
+      "recomputed_gap_bound": 7.235024651438987e-16,
+      "stored_gap_bound": 7.235024651438987e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6122080596383659,
+      "recomputed_gap_bound": 4.638789012641332e-19,
+      "stored_gap_bound": 4.638789012641332e-19,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "voracity_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.531830028884736,
+      "recomputed_gap_bound": 3.1188959068330766e-13,
+      "stored_gap_bound": 3.1188959068330766e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5649315786040469,
+      "recomputed_gap_bound": 8.940862999142186e-15,
+      "stored_gap_bound": 8.940862999142186e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5994728599712988,
+      "recomputed_gap_bound": 7.431010347479253e-15,
+      "stored_gap_bound": 7.431010347479253e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6165063587591586,
+      "recomputed_gap_bound": 7.04637425463174e-18,
+      "stored_gap_bound": 7.04637425463174e-18,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5410736460535744,
+      "recomputed_gap_bound": 1.2880385154292381e-15,
+      "stored_gap_bound": 1.2880385154292381e-15,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5324113469277727,
+      "recomputed_gap_bound": 1.9964823525254874e-13,
+      "stored_gap_bound": 1.9964823525254874e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5760817564821963,
+      "recomputed_gap_bound": 6.40883169951097e-15,
+      "stored_gap_bound": 6.40883169951097e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6091734998812778,
+      "recomputed_gap_bound": 8.9061850985791e-17,
+      "stored_gap_bound": 8.9061850985791e-17,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5143412930016964,
+      "recomputed_gap_bound": 1.46146601745069e-12,
+      "stored_gap_bound": 1.46146601745069e-12,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5521375447059523,
+      "recomputed_gap_bound": 3.5733761882586944e-13,
+      "stored_gap_bound": 3.5733761882586944e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5869682704170581,
+      "recomputed_gap_bound": 1.1243902023384175e-15,
+      "stored_gap_bound": 1.1243902023384175e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6121126652298006,
+      "recomputed_gap_bound": 5.998190045266499e-19,
+      "stored_gap_bound": 5.998190045266499e-19,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "milp_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5309685751256201,
+      "recomputed_gap_bound": 4.662062778251008e-13,
+      "stored_gap_bound": 4.662062778251008e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5676696476446059,
+      "recomputed_gap_bound": 1.6855090226746923e-14,
+      "stored_gap_bound": 1.6855090226746923e-14,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6000401385083269,
+      "recomputed_gap_bound": 7.101429222553992e-15,
+      "stored_gap_bound": 7.101429222553992e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6165327331426133,
+      "recomputed_gap_bound": 1.1085892209173017e-17,
+      "stored_gap_bound": 1.1085892209173017e-17,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5441292566299982,
+      "recomputed_gap_bound": 8.08782043387467e-15,
+      "stored_gap_bound": 8.08782043387467e-15,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5435912365907427,
+      "recomputed_gap_bound": 1.8169712584900048e-13,
+      "stored_gap_bound": 1.8169712584900048e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5816063659186134,
+      "recomputed_gap_bound": 1.961301509831386e-15,
+      "stored_gap_bound": 1.961301509831386e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6108829718233276,
+      "recomputed_gap_bound": 9.768497833022735e-19,
+      "stored_gap_bound": 9.768497833022735e-19,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.523846231925766,
+      "recomputed_gap_bound": 3.258659202062307e-13,
+      "stored_gap_bound": 3.258659202062307e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5578769601845985,
+      "recomputed_gap_bound": 3.6846131962115733e-13,
+      "stored_gap_bound": 3.6846131962115733e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5898054936285418,
+      "recomputed_gap_bound": 3.680797213255985e-16,
+      "stored_gap_bound": 3.680797213255985e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6135190708615642,
+      "recomputed_gap_bound": 8.621646121202216e-19,
+      "stored_gap_bound": 8.621646121202216e-19,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "no_edges_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5353619666084459,
+      "recomputed_gap_bound": 1.754992565911851e-13,
+      "stored_gap_bound": 1.754992565911851e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5932371420134067,
+      "recomputed_gap_bound": 2.660986631557218e-15,
+      "stored_gap_bound": 2.660986631557218e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6125775327128952,
+      "recomputed_gap_bound": 7.292832926746264e-16,
+      "stored_gap_bound": 7.292832926746264e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6187660089703882,
+      "recomputed_gap_bound": 5.321919649772213e-22,
+      "stored_gap_bound": 5.321919649772213e-22,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5669843781053294,
+      "recomputed_gap_bound": 5.647994774247323e-17,
+      "stored_gap_bound": 5.647994774247323e-17,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.571906996664493,
+      "recomputed_gap_bound": 7.679840900646622e-16,
+      "stored_gap_bound": 7.679840900646622e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6033058886217286,
+      "recomputed_gap_bound": 1.448908626040194e-15,
+      "stored_gap_bound": 1.448908626040194e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6173143413688875,
+      "recomputed_gap_bound": 2.4537568914001975e-20,
+      "stored_gap_bound": 2.4537568914001975e-20,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5504227573678055,
+      "recomputed_gap_bound": 1.2255805590065613e-14,
+      "stored_gap_bound": 1.2255805590065613e-14,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5863589305837813,
+      "recomputed_gap_bound": 4.159274749040504e-15,
+      "stored_gap_bound": 4.159274749040504e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6101990022510974,
+      "recomputed_gap_bound": 8.645736932436099e-16,
+      "stored_gap_bound": 8.645736932436099e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6184232048592947,
+      "recomputed_gap_bound": 2.4603639117237892e-21,
+      "stored_gap_bound": 2.4603639117237892e-21,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "method": "b1_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5621989114623503,
+      "recomputed_gap_bound": 1.0593839659427338e-14,
+      "stored_gap_bound": 1.0593839659427338e-14,
+      "training_molecules": 729
+    },
+    {
+      "fold": 2,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5501758701061127,
+      "recomputed_gap_bound": 3.058598774993457e-15,
+      "stored_gap_bound": 3.058598774993457e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5774537065768511,
+      "recomputed_gap_bound": 4.68344476956569e-15,
+      "stored_gap_bound": 4.68344476956569e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5918965167673248,
+      "recomputed_gap_bound": 4.3944297524787774e-18,
+      "stored_gap_bound": 4.3944297524787774e-18,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5126807378216929,
+      "recomputed_gap_bound": 9.133186044238376e-16,
+      "stored_gap_bound": 9.133186044238376e-16,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5308754498872335,
+      "recomputed_gap_bound": 1.3850128388202605e-13,
+      "stored_gap_bound": 1.3850128388202605e-13,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.56302465609144,
+      "recomputed_gap_bound": 8.043771660623749e-16,
+      "stored_gap_bound": 8.043771660623749e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5876605207474527,
+      "recomputed_gap_bound": 5.60766618636635e-17,
+      "stored_gap_bound": 5.60766618636635e-17,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.49354634858662094,
+      "recomputed_gap_bound": 3.639907067312263e-12,
+      "stored_gap_bound": 3.639907067312263e-12,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5378380864662538,
+      "recomputed_gap_bound": 1.0036132395276294e-12,
+      "stored_gap_bound": 1.0036132395276294e-12,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5684576753646793,
+      "recomputed_gap_bound": 1.05321780301325e-16,
+      "stored_gap_bound": 1.05321780301325e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5892572612903694,
+      "recomputed_gap_bound": 1.7688251982638426e-19,
+      "stored_gap_bound": 1.7688251982638426e-19,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "greedy_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5002131646381262,
+      "recomputed_gap_bound": 3.771358095216826e-14,
+      "stored_gap_bound": 3.771358095216826e-14,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5484747259626164,
+      "recomputed_gap_bound": 6.380770042918546e-15,
+      "stored_gap_bound": 6.380770042918546e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5768297531605094,
+      "recomputed_gap_bound": 5.390284639557784e-15,
+      "stored_gap_bound": 5.390284639557784e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5917951763746981,
+      "recomputed_gap_bound": 5.869863685670231e-18,
+      "stored_gap_bound": 5.869863685670231e-18,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5123937190210923,
+      "recomputed_gap_bound": 1.1747540315391448e-14,
+      "stored_gap_bound": 1.1747540315391448e-14,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5270921562760464,
+      "recomputed_gap_bound": 9.168012029624587e-12,
+      "stored_gap_bound": 9.168012029624587e-12,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5613316116675997,
+      "recomputed_gap_bound": 1.931908434057052e-15,
+      "stored_gap_bound": 1.931908434057052e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5871578454078609,
+      "recomputed_gap_bound": 1.7483538633725274e-17,
+      "stored_gap_bound": 1.7483538633725274e-17,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.49159869768575437,
+      "recomputed_gap_bound": 3.0698184726433037e-13,
+      "stored_gap_bound": 3.0698184726433037e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5365261934207523,
+      "recomputed_gap_bound": 7.492387646946296e-14,
+      "stored_gap_bound": 7.492387646946296e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5672042687369823,
+      "recomputed_gap_bound": 2.2050357819004962e-16,
+      "stored_gap_bound": 2.2050357819004962e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5887050550391587,
+      "recomputed_gap_bound": 3.4597761385177596e-19,
+      "stored_gap_bound": 3.4597761385177596e-19,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "voracity_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5002562261113959,
+      "recomputed_gap_bound": 3.5475587009060995e-13,
+      "stored_gap_bound": 3.5475587009060995e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5484868099317838,
+      "recomputed_gap_bound": 6.078527086795334e-15,
+      "stored_gap_bound": 6.078527086795334e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5768356050948957,
+      "recomputed_gap_bound": 5.402812496823163e-15,
+      "stored_gap_bound": 5.402812496823163e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5917962242863408,
+      "recomputed_gap_bound": 5.86417519768024e-18,
+      "stored_gap_bound": 5.86417519768024e-18,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5124039198250815,
+      "recomputed_gap_bound": 1.148327767209658e-14,
+      "stored_gap_bound": 1.148327767209658e-14,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5283227994123132,
+      "recomputed_gap_bound": 2.8004163303444254e-12,
+      "stored_gap_bound": 2.8004163303444254e-12,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5608811528795817,
+      "recomputed_gap_bound": 4.8640193413228905e-14,
+      "stored_gap_bound": 4.8640193413228905e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5866938694735221,
+      "recomputed_gap_bound": 4.531264311475373e-16,
+      "stored_gap_bound": 4.531264311475373e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.49266288420324766,
+      "recomputed_gap_bound": 5.896780654967392e-13,
+      "stored_gap_bound": 5.896780654967392e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5379312020708069,
+      "recomputed_gap_bound": 1.8198016676889804e-13,
+      "stored_gap_bound": 1.8198016676889804e-13,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5665833352950279,
+      "recomputed_gap_bound": 1.0274941877219564e-15,
+      "stored_gap_bound": 1.0274941877219564e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5881870684492714,
+      "recomputed_gap_bound": 3.9032816518707316e-19,
+      "stored_gap_bound": 3.9032816518707316e-19,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "milp_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5012847217368943,
+      "recomputed_gap_bound": 7.082554644504035e-13,
+      "stored_gap_bound": 7.082554644504035e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5463311113407324,
+      "recomputed_gap_bound": 4.981345552209746e-15,
+      "stored_gap_bound": 4.981345552209746e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5760033472812226,
+      "recomputed_gap_bound": 3.886576190916984e-15,
+      "stored_gap_bound": 3.886576190916984e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5916806295208673,
+      "recomputed_gap_bound": 9.633623827660613e-18,
+      "stored_gap_bound": 9.633623827660613e-18,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5115249535577049,
+      "recomputed_gap_bound": 5.558483861586638e-15,
+      "stored_gap_bound": 5.558483861586638e-15,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5307635101880428,
+      "recomputed_gap_bound": 9.931428491322121e-14,
+      "stored_gap_bound": 9.931428491322121e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5619674184713136,
+      "recomputed_gap_bound": 1.374413633664079e-14,
+      "stored_gap_bound": 1.374413633664079e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5873305558212938,
+      "recomputed_gap_bound": 2.4439617826719297e-19,
+      "stored_gap_bound": 2.4439617826719297e-19,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.4947215068666121,
+      "recomputed_gap_bound": 2.3160164501041316e-13,
+      "stored_gap_bound": 2.3160164501041316e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5370409635084064,
+      "recomputed_gap_bound": 8.934358839888695e-14,
+      "stored_gap_bound": 8.934358839888695e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.567422110629637,
+      "recomputed_gap_bound": 3.6166479685923027e-17,
+      "stored_gap_bound": 3.6166479685923027e-17,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5892236685068567,
+      "recomputed_gap_bound": 2.9851592967964434e-18,
+      "stored_gap_bound": 2.9851592967964434e-18,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "no_edges_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.501103598542526,
+      "recomputed_gap_bound": 1.0696355724999009e-13,
+      "stored_gap_bound": 1.0696355724999009e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5724443101807071,
+      "recomputed_gap_bound": 1.3101607407546387e-14,
+      "stored_gap_bound": 1.3101607407546387e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5888483560855692,
+      "recomputed_gap_bound": 4.533795079161927e-17,
+      "stored_gap_bound": 4.533795079161927e-17,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5938537447713099,
+      "recomputed_gap_bound": 1.0301726343406954e-21,
+      "stored_gap_bound": 1.0301726343406954e-21,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5353840880757347,
+      "recomputed_gap_bound": 7.861933347577763e-17,
+      "stored_gap_bound": 7.861933347577763e-17,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5584232175146385,
+      "recomputed_gap_bound": 5.085179769817223e-15,
+      "stored_gap_bound": 5.085179769817223e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5822851540726696,
+      "recomputed_gap_bound": 4.257758438776914e-16,
+      "stored_gap_bound": 4.257758438776914e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5928596977293616,
+      "recomputed_gap_bound": 2.291785350293033e-20,
+      "stored_gap_bound": 2.291785350293033e-20,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5212505535520973,
+      "recomputed_gap_bound": 9.951393473276699e-15,
+      "stored_gap_bound": 9.951393473276699e-15,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5658183608010323,
+      "recomputed_gap_bound": 3.545083905415229e-16,
+      "stored_gap_bound": 3.545083905415229e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5868313422553935,
+      "recomputed_gap_bound": 6.0627481211464105e-18,
+      "stored_gap_bound": 6.0627481211464105e-18,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.593578689980597,
+      "recomputed_gap_bound": 2.921049567339641e-20,
+      "stored_gap_bound": 2.921049567339641e-20,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "method": "b1_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5291553502695242,
+      "recomputed_gap_bound": 2.9289656244219976e-15,
+      "stored_gap_bound": 2.9289656244219976e-15,
+      "training_molecules": 738
+    },
+    {
+      "fold": 3,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5429145837976459,
+      "recomputed_gap_bound": 4.415553642812609e-14,
+      "stored_gap_bound": 4.415553642812609e-14,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5726098950277025,
+      "recomputed_gap_bound": 1.966817518610787e-15,
+      "stored_gap_bound": 1.966817518610787e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5868279651006506,
+      "recomputed_gap_bound": 8.856832323387576e-19,
+      "stored_gap_bound": 8.856832323387576e-19,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5545887659847752,
+      "recomputed_gap_bound": 1.5665894827696466e-14,
+      "stored_gap_bound": 1.5665894827696466e-14,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5232377074223288,
+      "recomputed_gap_bound": 2.4207637522875365e-12,
+      "stored_gap_bound": 2.4207637522875365e-12,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5580086475974566,
+      "recomputed_gap_bound": 1.4213158571041616e-13,
+      "stored_gap_bound": 1.4213158571041616e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.582849838056124,
+      "recomputed_gap_bound": 2.6688572686462113e-17,
+      "stored_gap_bound": 2.6688572686462113e-17,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.532353339187231,
+      "recomputed_gap_bound": 1.4093345356165471e-12,
+      "stored_gap_bound": 1.4093345356165471e-12,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5304036782530404,
+      "recomputed_gap_bound": 2.276341836679002e-13,
+      "stored_gap_bound": 2.276341836679002e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5632287095136884,
+      "recomputed_gap_bound": 5.783802809189993e-15,
+      "stored_gap_bound": 5.783802809189993e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5842959974611089,
+      "recomputed_gap_bound": 2.3797746234896927e-17,
+      "stored_gap_bound": 2.3797746234896927e-17,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "greedy_rich_noenergy",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.576246407539537,
+      "recomputed_gap_bound": 1.543344175248404e-14,
+      "stored_gap_bound": 1.543344175248404e-14,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5420333047258965,
+      "recomputed_gap_bound": 9.750693709512034e-15,
+      "stored_gap_bound": 9.750693709512034e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5724236799772506,
+      "recomputed_gap_bound": 1.8259204393333765e-15,
+      "stored_gap_bound": 1.8259204393333765e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5868039294448989,
+      "recomputed_gap_bound": 9.642379336487862e-19,
+      "stored_gap_bound": 9.642379336487862e-19,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5530946429364183,
+      "recomputed_gap_bound": 2.527800316952686e-16,
+      "stored_gap_bound": 2.527800316952686e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5228344643908244,
+      "recomputed_gap_bound": 1.786446605793319e-12,
+      "stored_gap_bound": 1.786446605793319e-12,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5574776224194622,
+      "recomputed_gap_bound": 1.4028383725406919e-14,
+      "stored_gap_bound": 1.4028383725406919e-14,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5825015010351658,
+      "recomputed_gap_bound": 3.8589039428222676e-18,
+      "stored_gap_bound": 3.8589039428222676e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5313097375963409,
+      "recomputed_gap_bound": 1.032303990445152e-12,
+      "stored_gap_bound": 1.032303990445152e-12,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5322519425056905,
+      "recomputed_gap_bound": 7.382104278499353e-13,
+      "stored_gap_bound": 7.382104278499353e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.562544409183562,
+      "recomputed_gap_bound": 9.93358238232083e-17,
+      "stored_gap_bound": 9.93358238232083e-17,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5837128609204064,
+      "recomputed_gap_bound": 1.152557109367221e-16,
+      "stored_gap_bound": 1.152557109367221e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "voracity_rich_noenergy",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.5743859707660945,
+      "recomputed_gap_bound": 4.187339769901989e-16,
+      "stored_gap_bound": 4.187339769901989e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5419985208021825,
+      "recomputed_gap_bound": 9.670008095192019e-15,
+      "stored_gap_bound": 9.670008095192019e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5724148260007418,
+      "recomputed_gap_bound": 1.8230576409200604e-15,
+      "stored_gap_bound": 1.8230576409200604e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5868026872836128,
+      "recomputed_gap_bound": 9.64878796446957e-19,
+      "stored_gap_bound": 9.64878796446957e-19,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5531001624338031,
+      "recomputed_gap_bound": 2.487059879472984e-16,
+      "stored_gap_bound": 2.487059879472984e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.521650463865558,
+      "recomputed_gap_bound": 5.819423269259014e-13,
+      "stored_gap_bound": 5.819423269259014e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5578366149906661,
+      "recomputed_gap_bound": 5.012074368430295e-16,
+      "stored_gap_bound": 5.012074368430295e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5826385728657367,
+      "recomputed_gap_bound": 3.375627151024573e-17,
+      "stored_gap_bound": 3.375627151024573e-17,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.5677632200155439,
+      "recomputed_gap_bound": 4.920499177313835e-16,
+      "stored_gap_bound": 4.920499177313835e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5315034348001088,
+      "recomputed_gap_bound": 5.596134828870906e-13,
+      "stored_gap_bound": 5.596134828870906e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5631914388731883,
+      "recomputed_gap_bound": 2.6934305691226393e-14,
+      "stored_gap_bound": 2.6934305691226393e-14,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5838884945709572,
+      "recomputed_gap_bound": 1.1295054956178736e-16,
+      "stored_gap_bound": 1.1295054956178736e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "milp_rich_noenergy",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.57466772242635,
+      "recomputed_gap_bound": 4.3187582598640196e-14,
+      "stored_gap_bound": 4.3187582598640196e-14,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5431064455807428,
+      "recomputed_gap_bound": 8.145638603594001e-15,
+      "stored_gap_bound": 8.145638603594001e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5722359862600306,
+      "recomputed_gap_bound": 9.682536067509153e-16,
+      "stored_gap_bound": 9.682536067509153e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5867648922391295,
+      "recomputed_gap_bound": 1.6173283209805038e-18,
+      "stored_gap_bound": 1.6173283209805038e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5521631222521644,
+      "recomputed_gap_bound": 6.146634197207026e-16,
+      "stored_gap_bound": 6.146634197207026e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5240769109968261,
+      "recomputed_gap_bound": 5.2186146477441525e-14,
+      "stored_gap_bound": 5.2186146477441525e-14,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5566604999260045,
+      "recomputed_gap_bound": 1.2643036501849448e-14,
+      "stored_gap_bound": 1.2643036501849448e-14,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5824164506081609,
+      "recomputed_gap_bound": 1.2553139134610607e-16,
+      "stored_gap_bound": 1.2553139134610607e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5306660161767063,
+      "recomputed_gap_bound": 5.5316142633074027e-14,
+      "stored_gap_bound": 5.5316142633074027e-14,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5315334965762779,
+      "recomputed_gap_bound": 8.16151772424319e-15,
+      "stored_gap_bound": 8.16151772424319e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5624434496512997,
+      "recomputed_gap_bound": 1.8488344420520992e-14,
+      "stored_gap_bound": 1.8488344420520992e-14,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5842823191272312,
+      "recomputed_gap_bound": 5.968788719280623e-20,
+      "stored_gap_bound": 5.968788719280623e-20,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "no_edges_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5408495189725995,
+      "recomputed_gap_bound": 7.401982256544994e-15,
+      "stored_gap_bound": 7.401982256544994e-15,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5651637097301756,
+      "recomputed_gap_bound": 5.84159506118179e-15,
+      "stored_gap_bound": 5.84159506118179e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5832861581820122,
+      "recomputed_gap_bound": 3.2521743744569882e-18,
+      "stored_gap_bound": 3.2521743744569882e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5885940895298537,
+      "recomputed_gap_bound": 5.559915283490121e-22,
+      "stored_gap_bound": 5.559915283490121e-22,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5744770705699013,
+      "recomputed_gap_bound": 1.0092050822081392e-13,
+      "stored_gap_bound": 1.0092050822081392e-13,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5509235516970279,
+      "recomputed_gap_bound": 6.6971298905674135e-15,
+      "stored_gap_bound": 6.6971298905674135e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.577141594524722,
+      "recomputed_gap_bound": 2.5401160457937386e-16,
+      "stored_gap_bound": 2.5401160457937386e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5876753136625023,
+      "recomputed_gap_bound": 6.30655974648568e-20,
+      "stored_gap_bound": 6.30655974648568e-20,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.557111859885724,
+      "recomputed_gap_bound": 1.0684715886967344e-14,
+      "stored_gap_bound": 1.0684715886967344e-14,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5592368757232379,
+      "recomputed_gap_bound": 1.33401520439594e-16,
+      "stored_gap_bound": 1.33401520439594e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.5813993489566472,
+      "recomputed_gap_bound": 1.1391600966124406e-16,
+      "stored_gap_bound": 1.1391600966124406e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.5883333232658239,
+      "recomputed_gap_bound": 3.1238686075483784e-21,
+      "stored_gap_bound": 3.1238686075483784e-21,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "method": "b1_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5677817356320088,
+      "recomputed_gap_bound": 6.516074397246545e-15,
+      "stored_gap_bound": 6.516074397246545e-15,
+      "training_molecules": 739
+    },
+    {
+      "fold": 4,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5912857145299273,
+      "recomputed_gap_bound": 7.003150518603428e-15,
+      "stored_gap_bound": 7.003150518603428e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6238538254260695,
+      "recomputed_gap_bound": 2.0544338682102038e-14,
+      "stored_gap_bound": 2.0544338682102038e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6425882552924937,
+      "recomputed_gap_bound": 9.274906118677158e-19,
+      "stored_gap_bound": 9.274906118677158e-19,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5572813057940273,
+      "recomputed_gap_bound": 4.961516588416382e-16,
+      "stored_gap_bound": 4.961516588416382e-16,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5635806732989044,
+      "recomputed_gap_bound": 7.857370597763963e-14,
+      "stored_gap_bound": 7.857370597763963e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6027476455273529,
+      "recomputed_gap_bound": 9.165450540107473e-16,
+      "stored_gap_bound": 9.165450540107473e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6361298964047896,
+      "recomputed_gap_bound": 8.484132689206641e-18,
+      "stored_gap_bound": 8.484132689206641e-18,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5343888625043287,
+      "recomputed_gap_bound": 3.9628239483240397e-13,
+      "stored_gap_bound": 3.9628239483240397e-13,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5761127659972978,
+      "recomputed_gap_bound": 2.8077327293601594e-14,
+      "stored_gap_bound": 2.8077327293601594e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6107483101977276,
+      "recomputed_gap_bound": 1.0319719618506146e-16,
+      "stored_gap_bound": 1.0319719618506146e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6385877190435055,
+      "recomputed_gap_bound": 3.312536134439012e-19,
+      "stored_gap_bound": 3.312536134439012e-19,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "greedy_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5441339388528991,
+      "recomputed_gap_bound": 1.0400940681492273e-13,
+      "stored_gap_bound": 1.0400940681492273e-13,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5894704591183799,
+      "recomputed_gap_bound": 1.8568370409935145e-14,
+      "stored_gap_bound": 1.8568370409935145e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6231823896459456,
+      "recomputed_gap_bound": 1.8968753536494158e-14,
+      "stored_gap_bound": 1.8968753536494158e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6424831310103133,
+      "recomputed_gap_bound": 1.2673766203565956e-18,
+      "stored_gap_bound": 1.2673766203565956e-18,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5562493514535854,
+      "recomputed_gap_bound": 9.778538464254916e-16,
+      "stored_gap_bound": 9.778538464254916e-16,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.56006979319832,
+      "recomputed_gap_bound": 1.407202668660578e-12,
+      "stored_gap_bound": 1.407202668660578e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6009624098937935,
+      "recomputed_gap_bound": 4.070575815040268e-15,
+      "stored_gap_bound": 4.070575815040268e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6355024205722144,
+      "recomputed_gap_bound": 8.968718789268503e-17,
+      "stored_gap_bound": 8.968718789268503e-17,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5757494907194415,
+      "recomputed_gap_bound": 1.5918223952451723e-12,
+      "stored_gap_bound": 1.5918223952451723e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6098733232167259,
+      "recomputed_gap_bound": 4.3866464039679666e-16,
+      "stored_gap_bound": 4.3866464039679666e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6379679644888909,
+      "recomputed_gap_bound": 7.268172618777475e-19,
+      "stored_gap_bound": 7.268172618777475e-19,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "voracity_rich_noenergy",
+      "stage": "outer",
+      "penalty": 1.0,
+      "objective": 0.5761003996008355,
+      "recomputed_gap_bound": 8.470957573582069e-16,
+      "stored_gap_bound": 8.470957573582069e-16,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5894256822107252,
+      "recomputed_gap_bound": 1.5207120045279565e-14,
+      "stored_gap_bound": 1.5207120045279565e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6231707447068404,
+      "recomputed_gap_bound": 1.9005630282825157e-14,
+      "stored_gap_bound": 1.9005630282825157e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6424817874595656,
+      "recomputed_gap_bound": 1.2790381173049917e-18,
+      "stored_gap_bound": 1.2790381173049917e-18,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5562224976212172,
+      "recomputed_gap_bound": 9.075598223288834e-16,
+      "stored_gap_bound": 9.075598223288834e-16,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5612533091366778,
+      "recomputed_gap_bound": 6.79835099387618e-12,
+      "stored_gap_bound": 6.79835099387618e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6006433798211558,
+      "recomputed_gap_bound": 2.7052936860996918e-15,
+      "stored_gap_bound": 2.7052936860996918e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6348924148418814,
+      "recomputed_gap_bound": 1.6535079523111501e-16,
+      "stored_gap_bound": 1.6535079523111501e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5331585332760287,
+      "recomputed_gap_bound": 1.8965725340869733e-12,
+      "stored_gap_bound": 1.8965725340869733e-12,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5773542801221783,
+      "recomputed_gap_bound": 2.6811195266806467e-13,
+      "stored_gap_bound": 2.6811195266806467e-13,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.609436861441347,
+      "recomputed_gap_bound": 1.757051223669341e-15,
+      "stored_gap_bound": 1.757051223669341e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.63730965064015,
+      "recomputed_gap_bound": 1.1138920102663261e-18,
+      "stored_gap_bound": 1.1138920102663261e-18,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "milp_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5468072315187414,
+      "recomputed_gap_bound": 2.2488139312735933e-12,
+      "stored_gap_bound": 2.2488139312735933e-12,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5872184308630162,
+      "recomputed_gap_bound": 7.481300282794385e-15,
+      "stored_gap_bound": 7.481300282794385e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6218516698582317,
+      "recomputed_gap_bound": 1.8172983574225225e-14,
+      "stored_gap_bound": 1.8172983574225225e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6422186826574058,
+      "recomputed_gap_bound": 1.1262451058146581e-18,
+      "stored_gap_bound": 1.1262451058146581e-18,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_mean",
+      "stage": "outer",
+      "penalty": 10.0,
+      "objective": 0.6009162644164932,
+      "recomputed_gap_bound": 6.8320953420513944e-18,
+      "stored_gap_bound": 6.8320953420513944e-18,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5615198851341239,
+      "recomputed_gap_bound": 4.201171861178103e-12,
+      "stored_gap_bound": 4.201171861178103e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6000830209691654,
+      "recomputed_gap_bound": 2.2134462756229406e-15,
+      "stored_gap_bound": 2.2134462756229406e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6350702664732549,
+      "recomputed_gap_bound": 6.86253324823639e-19,
+      "stored_gap_bound": 6.86253324823639e-19,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5345446701190275,
+      "recomputed_gap_bound": 8.192240471145348e-14,
+      "stored_gap_bound": 8.192240471145348e-14,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5744735666188696,
+      "recomputed_gap_bound": 2.9804427756307005e-15,
+      "stored_gap_bound": 2.9804427756307005e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6087734575774524,
+      "recomputed_gap_bound": 1.602051422449227e-17,
+      "stored_gap_bound": 1.602051422449227e-17,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6382393029165574,
+      "recomputed_gap_bound": 1.380215115566224e-18,
+      "stored_gap_bound": 1.380215115566224e-18,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "no_edges_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5446333110118738,
+      "recomputed_gap_bound": 3.129665870046992e-14,
+      "stored_gap_bound": 3.129665870046992e-14,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.6110266475259354,
+      "recomputed_gap_bound": 2.9304518796105155e-15,
+      "stored_gap_bound": 2.9304518796105155e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6360292734710908,
+      "recomputed_gap_bound": 3.66642903386724e-16,
+      "stored_gap_bound": 3.66642903386724e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_mean",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6448773790809301,
+      "recomputed_gap_bound": 2.218372691726298e-22,
+      "stored_gap_bound": 2.218372691726298e-22,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_mean",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5777614013733097,
+      "recomputed_gap_bound": 5.576563609870606e-15,
+      "stored_gap_bound": 5.576563609870606e-15,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.5880150026536503,
+      "recomputed_gap_bound": 2.6232368019898024e-15,
+      "stored_gap_bound": 2.6232368019898024e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.626274453758479,
+      "recomputed_gap_bound": 3.9858700819675945e-16,
+      "stored_gap_bound": 3.9858700819675945e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6433251116029735,
+      "recomputed_gap_bound": 4.991350403819601e-19,
+      "stored_gap_bound": 4.991350403819601e-19,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5586028439963289,
+      "recomputed_gap_bound": 1.7368322210773354e-15,
+      "stored_gap_bound": 1.7368322210773354e-15,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 0.1,
+      "objective": 0.6043312716151249,
+      "recomputed_gap_bound": 7.788175137395387e-14,
+      "stored_gap_bound": 7.788175137395387e-14,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 1.0,
+      "objective": 0.6335402517319503,
+      "recomputed_gap_bound": 1.3956132075012946e-17,
+      "stored_gap_bound": 1.3956132075012946e-17,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich_noenergy",
+      "stage": "inner",
+      "penalty": 10.0,
+      "objective": 0.6444996844640529,
+      "recomputed_gap_bound": 2.6209962348360092e-20,
+      "stored_gap_bound": 2.6209962348360092e-20,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "method": "b1_rich_noenergy",
+      "stage": "outer",
+      "penalty": 0.1,
+      "objective": 0.5727541307224526,
+      "recomputed_gap_bound": 2.083027341001552e-14,
+      "stored_gap_bound": 2.083027341001552e-14,
+      "training_molecules": 746
+    }
+  ],
+  "seconds": 35.80710360000376
+}

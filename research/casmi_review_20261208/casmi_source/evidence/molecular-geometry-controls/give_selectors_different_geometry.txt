@@ -1,0 +1,26 @@
+test_greedy_and_voracity_receive_identical_geometry (test_molecular_geometry.GeometryContracts.test_greedy_and_voracity_receive_identical_geometry) ... FAIL
+
+======================================================================
+FAIL: test_greedy_and_voracity_receive_identical_geometry (test_molecular_geometry.GeometryContracts.test_greedy_and_voracity_receive_identical_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 100, in test_greedy_and_voracity_receive_identical_geometry
+    results=shared_search(x,np.zeros(24),np.arange(0,24,2),np.arange(0,24,2),.1,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\casmi\molecular_geometry.py", line 146, in shared_search
+    if result['v2']['fit'].loss>result['forward']['fit'].loss+1e-10:raise ValueError('greedy safeguard violated')
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: greedy safeguard violated
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 102, in test_greedy_and_voracity_receive_identical_geometry
+    except ValueError as error:self.fail('shared-geometry comparison failed: '+str(error))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: shared-geometry comparison failed: greedy safeguard violated
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+FAILED (failures=1)

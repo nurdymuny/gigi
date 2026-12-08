@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "remove_fold",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "erase_contrast",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "erase_contrast_reconstruction",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "ignore_split_stability",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "read_heldout",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "always_accept_fold",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_feature_binding",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_minimum_evidence",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ]
+}

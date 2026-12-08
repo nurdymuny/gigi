@@ -1,0 +1,231 @@
+{
+  "gradient_raw": {
+    "counts": {
+      "inner_runs": 10,
+      "lower_training_loss_than_forward": 0,
+      "higher_inner_mrr_than_forward": 0,
+      "lower_inner_mrr_than_forward": 0,
+      "retained_greedy": 10,
+      "fits": 3146,
+      "reference_fits": 912,
+      "group_trials": 14,
+      "backward_steps": 376,
+      "swaps": 30,
+      "unfinished_windows": 0
+    },
+    "outer_penalties": {
+      "None": 5
+    },
+    "outer_coefficient_and_bit_counts": [],
+    "inner_visited_range": [
+      39,
+      40
+    ],
+    "inner_contrast_access_range": [
+      1,
+      2
+    ],
+    "inner_training_loss_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "inner_mrr_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "gradient_folded": {
+    "counts": {
+      "inner_runs": 10,
+      "lower_training_loss_than_forward": 0,
+      "higher_inner_mrr_than_forward": 0,
+      "lower_inner_mrr_than_forward": 0,
+      "inner_selected_contrasts": 0,
+      "retained_greedy": 10,
+      "fits": 3154,
+      "reference_fits": 912,
+      "group_trials": 14,
+      "backward_steps": 376,
+      "swaps": 32,
+      "unfinished_windows": 0
+    },
+    "outer_penalties": {
+      "None": 5
+    },
+    "outer_coefficient_and_bit_counts": [],
+    "inner_visited_range": [
+      39,
+      40
+    ],
+    "inner_contrast_access_range": [
+      1,
+      2
+    ],
+    "inner_training_loss_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "inner_mrr_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "hash_raw": {
+    "counts": {
+      "inner_runs": 10,
+      "lower_training_loss_than_forward": 1,
+      "higher_inner_mrr_than_forward": 1,
+      "lower_inner_mrr_than_forward": 0,
+      "retained_greedy": 9,
+      "fits": 3095,
+      "reference_fits": 920,
+      "group_trials": 8,
+      "backward_steps": 380,
+      "swaps": 19,
+      "unfinished_windows": 0,
+      "outer_nonzero": 2
+    },
+    "outer_penalties": {
+      "None": 3,
+      "1.0": 2
+    },
+    "outer_coefficient_and_bit_counts": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "inner_visited_range": [
+      40,
+      40
+    ],
+    "inner_contrast_access_range": [
+      0,
+      2
+    ],
+    "inner_training_loss_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0007130790486165051,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "inner_mrr_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002506775067750655,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "hash_folded": {
+    "counts": {
+      "inner_runs": 10,
+      "lower_training_loss_than_forward": 1,
+      "higher_inner_mrr_than_forward": 1,
+      "lower_inner_mrr_than_forward": 0,
+      "inner_selected_contrasts": 0,
+      "retained_greedy": 9,
+      "fits": 3095,
+      "reference_fits": 920,
+      "group_trials": 8,
+      "backward_steps": 380,
+      "swaps": 19,
+      "unfinished_windows": 0,
+      "outer_nonzero": 2,
+      "outer_selected_contrasts": 0
+    },
+    "outer_penalties": {
+      "None": 3,
+      "1.0": 2
+    },
+    "outer_coefficient_and_bit_counts": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "inner_visited_range": [
+      40,
+      40
+    ],
+    "inner_contrast_access_range": [
+      0,
+      2
+    ],
+    "inner_training_loss_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0007130790486165051,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "inner_mrr_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002506775067750655,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

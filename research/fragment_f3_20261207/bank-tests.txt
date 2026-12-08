@@ -1,0 +1,16 @@
+Command: CASMI .venv/Scripts/python.exe -B -m unittest test_bank -v
+Scope: planted synthetic graphs only; no measured data loaded.
+
+test_mean_parity_refuses_lost_score ... ok
+test_noedge_control_is_separable_optimum ... ok
+test_strict_oracle_matches_joint_plant ... ok
+test_strict_oracle_resolves_small_difference ... ok
+
+Ran 4 tests in 8.881s
+OK
+
+The first-eight-query opened-data smoke then verified 931 graph hashes,
+931 exact coverage masks, 931 strict MILP certificates, and original F2
+mean-feature parity for greedy, Voracity, MILP and no_edges.
+See smoke-census.json and smoke-feature-freeze.json for hash-bound receipts.
+The seven frozen F2 input hashes exactly match the smoke input hashes.

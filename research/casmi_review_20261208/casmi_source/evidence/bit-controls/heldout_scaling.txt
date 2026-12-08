@@ -1,0 +1,28 @@
+test_training_independent_of_heldout_measurements (test_bit_fit.BitFitContracts.test_training_independent_of_heldout_measurements) ... FAIL
+
+======================================================================
+FAIL: test_training_independent_of_heldout_measurements (test_bit_fit.BitFitContracts.test_training_independent_of_heldout_measurements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_fit.py", line 20, in test_training_independent_of_heldout_measurements
+    np.testing.assert_array_equal(first.scale, second.scale)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0]: 1.414213562373095 (ACTUAL), 81649658.09277262 (DESIRED)
+ [1]: 0.7071067811865475 (ACTUAL), 40824829.04638631 (DESIRED)
+Max absolute difference among violations: 81649656.67855905
+Max relative difference among violations: 0.99999998
+ ACTUAL: array([1.414214, 0.707107])
+ DESIRED: array([81649658.092773, 40824829.046386])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

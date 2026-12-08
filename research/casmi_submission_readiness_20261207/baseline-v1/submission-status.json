@@ -1,0 +1,81 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "submission_ref": "59522055",
+  "notebook": "missgigi/voracity-casmi-spectrum-relationships",
+  "notebook_version": 5,
+  "description": "Frozen B0 baseline: fold-0 FPNet, five fixed heads, CPU, no augmentation",
+  "submitted_at_utc": "2026-12-08T02:25:24.120000Z",
+  "observed_at_utc": "2026-12-08T02:49:33.685446+00:00",
+  "status": "COMPLETE",
+  "public_score": 0.295,
+  "source": "read-only Kaggle CLI competitions submissions --csv",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-08T02:28:00.752904Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:29:11.868781Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:30:28.379022Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:31:37.511481Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:32:50.805080Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:34:05.677308Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:35:20.028401Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:36:31.731168Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:38:01.234019Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:39:15.328228Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:40:35.562780Z",
+      "status": "PENDING",
+      "public_score": null
+    },
+    {
+      "observed_at_utc": "2026-12-08T02:49:33.685446+00:00",
+      "status": "COMPLETE",
+      "public_score": 0.295,
+      "source": "Root rechecked Kaggle CLI after user reported score"
+    }
+  ],
+  "new_submission_performed_by_monitor": false,
+  "hidden_labels_read": false,
+  "monitoring_finished": true,
+  "monitoring_stop_reason": "Bounded monitoring window ended; external Kaggle scoring remains in progress, not a failure.",
+  "official_rank": null,
+  "public_rank": null
+}

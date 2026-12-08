@@ -1,0 +1,220 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 22,
+  "mutant_count": 11,
+  "mutants": {
+    "remove_allowed_relationships": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships"
+      ],
+      "exit_code": 1,
+      "output": "test_tensor_parent_relations_are_actual_relationships (test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships) ... FAIL\n\n======================================================================\nFAIL: test_tensor_parent_relations_are_actual_relationships (test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-joqz7cpt\\test_layered.py\", line 59, in test_tensor_parent_relations_are_actual_relationships\n    self.assertEqual(linked['allowed_parent']['indices'],[[0,0,1],[1,0,1]])\nAssertionError: Lists differ: [] != [[0, 0, 1], [1, 0, 1]]\n\nSecond list contains 2 additional elements.\nFirst extra element 0:\n[0, 0, 1]\n\n- []\n+ [[0, 0, 1], [1, 0, 1]]\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_tensor_parent_relations_are_actual_relationships",
+      "mutant_source_sha256": "73d5ba64f8abe2102464ad50ee02ad27aaafc786f7f9f2a8f4553033eac0ea84"
+    },
+    "conflate_allowed_and_selected_relationships": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_allowed_edge_is_not_a_selected_edge"
+      ],
+      "exit_code": 1,
+      "output": "test_allowed_edge_is_not_a_selected_edge (test_layered.LayeredTests.test_allowed_edge_is_not_a_selected_edge) ... FAIL\n\n======================================================================\nFAIL: test_allowed_edge_is_not_a_selected_edge (test_layered.LayeredTests.test_allowed_edge_is_not_a_selected_edge)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-vhvp32zq\\test_layered.py\", line 71, in test_allowed_edge_is_not_a_selected_edge\n    self.assertEqual(view['allowed_parent']['indices'],[[0,0,1]])\nAssertionError: Lists differ: [] != [[0, 0, 1]]\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n[0, 0, 1]\n\n- []\n+ [[0, 0, 1]]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_allowed_edge_is_not_a_selected_edge",
+      "mutant_source_sha256": "01d4fb94d78d06039b90deebece769d645f009b6f9851f844e3383627a28933c"
+    },
+    "remove_selected_relationships": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships"
+      ],
+      "exit_code": 1,
+      "output": "test_tensor_parent_relations_are_actual_relationships (test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships) ... FAIL\n\n======================================================================\nFAIL: test_tensor_parent_relations_are_actual_relationships (test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-yr_ziiab\\test_layered.py\", line 60, in test_tensor_parent_relations_are_actual_relationships\n    self.assertEqual(linked['selected_parent_mass']['values'],[.6,.6])\nAssertionError: Lists differ: [] != [0.6, 0.6]\n\nSecond list contains 2 additional elements.\nFirst extra element 0:\n0.6\n\n- []\n+ [0.6, 0.6]\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_tensor_parent_relations_are_actual_relationships",
+      "mutant_source_sha256": "6a4e226fcb4b07823f9d8d552de614a9bb0ac6425ebaff0c6d887b2f6da62266"
+    },
+    "collapse_fragment_identity": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_all_methods_keep_same_observation_and_candidate_axes"
+      ],
+      "exit_code": 1,
+      "output": "test_all_methods_keep_same_observation_and_candidate_axes (test_layered.LayeredTests.test_all_methods_keep_same_observation_and_candidate_axes) ... FAIL\n\n======================================================================\nFAIL: test_all_methods_keep_same_observation_and_candidate_axes (test_layered.LayeredTests.test_all_methods_keep_same_observation_and_candidate_axes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-p04a8nxf\\test_layered.py\", line 50, in test_all_methods_keep_same_observation_and_candidate_axes\n    self.assertEqual(view['tokens'],[[7,2],[8,2]])\nAssertionError: Lists differ: [[0, 0]] != [[7, 2], [8, 2]]\n\nFirst differing element 0:\n[0, 0]\n[7, 2]\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n[8, 2]\n\n- [[0, 0]]\n+ [[7, 2], [8, 2]]\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_all_methods_keep_same_observation_and_candidate_axes",
+      "mutant_source_sha256": "955136b699afe800e2caa4122b3d962af8e07eb3c40cfa60a8af3007d0369500"
+    },
+    "pretend_missing_graph_available": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_missing_observation_has_mask_not_known_zero"
+      ],
+      "exit_code": 1,
+      "output": "test_missing_observation_has_mask_not_known_zero (test_layered.LayeredTests.test_missing_observation_has_mask_not_known_zero) ... FAIL\n\n======================================================================\nFAIL: test_missing_observation_has_mask_not_known_zero (test_layered.LayeredTests.test_missing_observation_has_mask_not_known_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-q_2kpgdg\\test_layered.py\", line 128, in test_missing_observation_has_mask_not_known_zero\n    self.assertEqual(view['graph_available_mask'],[True,False])\nAssertionError: Lists differ: [True, True] != [True, False]\n\nFirst differing element 1:\nTrue\nFalse\n\n- [True, True]\n+ [True, False]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_missing_observation_has_mask_not_known_zero",
+      "mutant_source_sha256": "58db6e90cfb0097d9c15ca4c607985902e7217b6b3d8876602024c309b7239d6"
+    },
+    "erase_measured_but_unbuilt_spectrum": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_measured_spectrum_with_missing_graph_keeps_measurement_mask"
+      ],
+      "exit_code": 1,
+      "output": "test_measured_spectrum_with_missing_graph_keeps_measurement_mask (test_layered.LayeredTests.test_measured_spectrum_with_missing_graph_keeps_measurement_mask) ... FAIL\n\n======================================================================\nFAIL: test_measured_spectrum_with_missing_graph_keeps_measurement_mask (test_layered.LayeredTests.test_measured_spectrum_with_missing_graph_keeps_measurement_mask)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-k3hsut28\\test_layered.py\", line 139, in test_measured_spectrum_with_missing_graph_keeps_measurement_mask\n    self.assertEqual(view['measurement_available_mask'],[True,True])\nAssertionError: Lists differ: [True, False] != [True, True]\n\nFirst differing element 1:\nFalse\nTrue\n\n- [True, False]\n+ [True, True]\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_measured_spectrum_with_missing_graph_keeps_measurement_mask",
+      "mutant_source_sha256": "10ba46fb28a13c99f67b29ec6813bd0ed51957ea8895a265203b16299bfff5dd"
+    },
+    "remove_integrity_verification": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_edited_relationship_is_detected_by_integrity_check"
+      ],
+      "exit_code": 1,
+      "output": "test_edited_relationship_is_detected_by_integrity_check (test_layered.LayeredTests.test_edited_relationship_is_detected_by_integrity_check) ... FAIL\n\n======================================================================\nFAIL: test_edited_relationship_is_detected_by_integrity_check (test_layered.LayeredTests.test_edited_relationship_is_detected_by_integrity_check)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-rtqmf6yb\\test_layered.py\", line 165, in test_edited_relationship_is_detected_by_integrity_check\n    with self.assertRaisesRegex(ValueError,'integrity'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_edited_relationship_is_detected_by_integrity_check",
+      "mutant_source_sha256": "25435dc5e43727e9c73b275d26485951df86989be90b5e8a5daf04cb0fa244d1"
+    },
+    "allow_wrong_objective": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_conflicting_objective_metadata_is_refused"
+      ],
+      "exit_code": 1,
+      "output": "test_conflicting_objective_metadata_is_refused (test_layered.LayeredTests.test_conflicting_objective_metadata_is_refused) ... FAIL\n\n======================================================================\nFAIL: test_conflicting_objective_metadata_is_refused (test_layered.LayeredTests.test_conflicting_objective_metadata_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-f6y3nqzs\\test_layered.py\", line 198, in test_conflicting_objective_metadata_is_refused\n    with self.assertRaisesRegex(ValueError,'objective'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_conflicting_objective_metadata_is_refused",
+      "mutant_source_sha256": "8f98b374a1435f567ed829ed85023a28d125e341641ff9ed3b9767cdae70428a"
+    },
+    "drop_unselected_node_provenance": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_peak_exclusivity_and_unselected_alternative_retained"
+      ],
+      "exit_code": 1,
+      "output": "test_peak_exclusivity_and_unselected_alternative_retained (test_layered.LayeredTests.test_peak_exclusivity_and_unselected_alternative_retained) ... FAIL\n\n======================================================================\nFAIL: test_peak_exclusivity_and_unselected_alternative_retained (test_layered.LayeredTests.test_peak_exclusivity_and_unselected_alternative_retained)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-nqxm3zv8\\test_layered.py\", line 84, in test_peak_exclusivity_and_unselected_alternative_retained\n    self.assertEqual(len(view['node_provenance']),3)\nAssertionError: 2 != 3\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_peak_exclusivity_and_unselected_alternative_retained",
+      "mutant_source_sha256": "70afde6fd90dab627179f1d78f2002d3c66e6ed25521193cb5c39b2236c766ea"
+    },
+    "treat_unknown_conditions_as_known": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_unknown_conditions_are_not_comparable"
+      ],
+      "exit_code": 1,
+      "output": "test_unknown_conditions_are_not_comparable (test_layered.LayeredTests.test_unknown_conditions_are_not_comparable) ... FAIL\n\n======================================================================\nFAIL: test_unknown_conditions_are_not_comparable (test_layered.LayeredTests.test_unknown_conditions_are_not_comparable)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-g91k_pdl\\test_layered.py\", line 152, in test_unknown_conditions_are_not_comparable\n    self.assertEqual(comparability(obj)['metadata_pairs'],[])\nAssertionError: Lists differ: [[0, 1]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[0, 1]\n\n- [[0, 1]]\n+ []\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_unknown_conditions_are_not_comparable",
+      "mutant_source_sha256": "f62989d1c2470b92edc6a4fccf6ad758a9e286589ef9a1f779390f6092eab087"
+    },
+    "average_mixed_energy": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_layered.LayeredTests.test_energy_is_preserved_not_averaged"
+      ],
+      "exit_code": 1,
+      "output": "test_energy_is_preserved_not_averaged (test_layered.LayeredTests.test_energy_is_preserved_not_averaged) ... FAIL\n\n======================================================================\nFAIL: test_energy_is_preserved_not_averaged (test_layered.LayeredTests.test_energy_is_preserved_not_averaged)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\layered-mutant-2gb00yzp\\test_layered.py\", line 160, in test_energy_is_preserved_not_averaged\n    self.assertEqual(comparability(obj)['energy_pairs'],[])\nAssertionError: Lists differ: [[0, 1]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[0, 1]\n\n- [[0, 1]]\n+ []\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_energy_is_preserved_not_averaged",
+      "mutant_source_sha256": "ba31a5f0670d059396329e97770ec2e2655f37122908c1fecf46b1052786d6ee"
+    }
+  },
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_layered"
+    ],
+    "exit_code": 0,
+    "output": "test_all_methods_keep_same_observation_and_candidate_axes (test_layered.LayeredTests.test_all_methods_keep_same_observation_and_candidate_axes) ... ok\ntest_allowed_edge_is_not_a_selected_edge (test_layered.LayeredTests.test_allowed_edge_is_not_a_selected_edge) ... ok\ntest_conflicting_objective_metadata_is_refused (test_layered.LayeredTests.test_conflicting_objective_metadata_is_refused) ... ok\ntest_duplicate_fragment_tokens_do_not_erase_peak_nodes (test_layered.LayeredTests.test_duplicate_fragment_tokens_do_not_erase_peak_nodes) ... ok\ntest_duplicate_observation_is_refused (test_layered.LayeredTests.test_duplicate_observation_is_refused) ... ok\ntest_edited_assignment_is_detected (test_layered.LayeredTests.test_edited_assignment_is_detected) ... ok\ntest_edited_relationship_is_detected_by_integrity_check (test_layered.LayeredTests.test_edited_relationship_is_detected_by_integrity_check) ... ok\ntest_energy_is_preserved_not_averaged (test_layered.LayeredTests.test_energy_is_preserved_not_averaged) ... ok\ntest_input_is_not_mutated_and_no_labels_are_needed (test_layered.LayeredTests.test_input_is_not_mutated_and_no_labels_are_needed) ... ok\ntest_invalid_metadata_type_is_refused (test_layered.LayeredTests.test_invalid_metadata_type_is_refused) ... ok\ntest_invalid_peak_measurements_are_refused_even_without_graph (test_layered.LayeredTests.test_invalid_peak_measurements_are_refused_even_without_graph) ... ok\ntest_measured_spectrum_with_missing_graph_keeps_measurement_mask (test_layered.LayeredTests.test_measured_spectrum_with_missing_graph_keeps_measurement_mask) ... ok\ntest_missing_method_is_refused (test_layered.LayeredTests.test_missing_method_is_refused) ... ok\ntest_missing_observation_has_mask_not_known_zero (test_layered.LayeredTests.test_missing_observation_has_mask_not_known_zero) ... ok\ntest_original_relationship_and_separate_removed_variant_retained (test_layered.LayeredTests.test_original_relationship_and_separate_removed_variant_retained) ... ok\ntest_peak_exclusivity_and_unselected_alternative_retained (test_layered.LayeredTests.test_peak_exclusivity_and_unselected_alternative_retained) ... ok\ntest_roundtrip_preserves_authoritative_layers_and_views (test_layered.LayeredTests.test_roundtrip_preserves_authoritative_layers_and_views) ... ok\ntest_source_index_and_ids_cannot_be_silently_coerced (test_layered.LayeredTests.test_source_index_and_ids_cannot_be_silently_coerced) ... ok\ntest_supplied_graph_measurements_and_results_are_reconstructible (test_layered.LayeredTests.test_supplied_graph_measurements_and_results_are_reconstructible) ... ok\ntest_tensor_parent_relations_are_actual_relationships (test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships) ... ok\ntest_unknown_conditions_are_not_comparable (test_layered.LayeredTests.test_unknown_conditions_are_not_comparable) ... ok\ntest_unrecognized_fields_are_not_silently_discarded (test_layered.LayeredTests.test_unrecognized_fields_are_not_silently_discarded) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.018s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_layered"
+    ],
+    "exit_code": 0,
+    "output": "test_all_methods_keep_same_observation_and_candidate_axes (test_layered.LayeredTests.test_all_methods_keep_same_observation_and_candidate_axes) ... ok\ntest_allowed_edge_is_not_a_selected_edge (test_layered.LayeredTests.test_allowed_edge_is_not_a_selected_edge) ... ok\ntest_conflicting_objective_metadata_is_refused (test_layered.LayeredTests.test_conflicting_objective_metadata_is_refused) ... ok\ntest_duplicate_fragment_tokens_do_not_erase_peak_nodes (test_layered.LayeredTests.test_duplicate_fragment_tokens_do_not_erase_peak_nodes) ... ok\ntest_duplicate_observation_is_refused (test_layered.LayeredTests.test_duplicate_observation_is_refused) ... ok\ntest_edited_assignment_is_detected (test_layered.LayeredTests.test_edited_assignment_is_detected) ... ok\ntest_edited_relationship_is_detected_by_integrity_check (test_layered.LayeredTests.test_edited_relationship_is_detected_by_integrity_check) ... ok\ntest_energy_is_preserved_not_averaged (test_layered.LayeredTests.test_energy_is_preserved_not_averaged) ... ok\ntest_input_is_not_mutated_and_no_labels_are_needed (test_layered.LayeredTests.test_input_is_not_mutated_and_no_labels_are_needed) ... ok\ntest_invalid_metadata_type_is_refused (test_layered.LayeredTests.test_invalid_metadata_type_is_refused) ... ok\ntest_invalid_peak_measurements_are_refused_even_without_graph (test_layered.LayeredTests.test_invalid_peak_measurements_are_refused_even_without_graph) ... ok\ntest_measured_spectrum_with_missing_graph_keeps_measurement_mask (test_layered.LayeredTests.test_measured_spectrum_with_missing_graph_keeps_measurement_mask) ... ok\ntest_missing_method_is_refused (test_layered.LayeredTests.test_missing_method_is_refused) ... ok\ntest_missing_observation_has_mask_not_known_zero (test_layered.LayeredTests.test_missing_observation_has_mask_not_known_zero) ... ok\ntest_original_relationship_and_separate_removed_variant_retained (test_layered.LayeredTests.test_original_relationship_and_separate_removed_variant_retained) ... ok\ntest_peak_exclusivity_and_unselected_alternative_retained (test_layered.LayeredTests.test_peak_exclusivity_and_unselected_alternative_retained) ... ok\ntest_roundtrip_preserves_authoritative_layers_and_views (test_layered.LayeredTests.test_roundtrip_preserves_authoritative_layers_and_views) ... ok\ntest_source_index_and_ids_cannot_be_silently_coerced (test_layered.LayeredTests.test_source_index_and_ids_cannot_be_silently_coerced) ... ok\ntest_supplied_graph_measurements_and_results_are_reconstructible (test_layered.LayeredTests.test_supplied_graph_measurements_and_results_are_reconstructible) ... ok\ntest_tensor_parent_relations_are_actual_relationships (test_layered.LayeredTests.test_tensor_parent_relations_are_actual_relationships) ... ok\ntest_unknown_conditions_are_not_comparable (test_layered.LayeredTests.test_unknown_conditions_are_not_comparable) ... ok\ntest_unrecognized_fields_are_not_silently_discarded (test_layered.LayeredTests.test_unrecognized_fields_are_not_silently_discarded) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.020s\n\nOK\n"
+  },
+  "sources": {
+    "layered.py": "0657ade913ce4f81c33805f7833c21bb2714c4107529cedd46da565a4a48ef78",
+    "test_layered.py": "afa3abf04c28d7e24027d79edeefb9fbf27782576d9b9a91bb9982bc09561f9a",
+    "layered_controls.py": "8f57a32453a232bbeb34cf625f017fa883a373620a468220e933b07726215da9"
+  },
+  "isolated_actual_source_mutations": true,
+  "intact_sources_unchanged": true,
+  "no_measurements_read": true,
+  "initial_red": {
+    "tool_chunk": "2b2676",
+    "failure": "ModuleNotFoundError: layered",
+    "before_implementation": true
+  },
+  "additional_red": [
+    {
+      "tool_chunk": "493064",
+      "failure": "missing reconstruct_observations before implementation"
+    },
+    {
+      "tool_chunk": "c17c90",
+      "failure": "ValueError not raised for invalid graph-unavailable peaks"
+    }
+  ]
+}

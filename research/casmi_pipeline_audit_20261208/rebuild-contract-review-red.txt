@@ -1,0 +1,99 @@
+test_attempt_after_failure_refused (test_rebuild_contract.RebuildContractTests.test_attempt_after_failure_refused) ... ok
+test_certificate_count_matches_candidate_count (test_rebuild_contract.RebuildContractTests.test_certificate_count_matches_candidate_count) ... ERROR
+test_changed_cache_and_manifest_refused_against_freeze (test_rebuild_contract.RebuildContractTests.test_changed_cache_and_manifest_refused_against_freeze) ... ERROR
+test_duplicate_candidate_refused (test_rebuild_contract.RebuildContractTests.test_duplicate_candidate_refused) ... ok
+test_duplicate_query_refused (test_rebuild_contract.RebuildContractTests.test_duplicate_query_refused) ... ok
+test_frozen_cache_manifest_admitted (test_rebuild_contract.RebuildContractTests.test_frozen_cache_manifest_admitted) ... ERROR
+test_invalid_digest_refused (test_rebuild_contract.RebuildContractTests.test_invalid_digest_refused) ... ok
+test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) ... 
+  test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=-1) ... FAIL
+  test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=0.5) ... FAIL
+  test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=nan) ... FAIL
+  test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=inf) ... FAIL
+test_load_refuses_reserved_before_any_measurement (test_rebuild_contract.RebuildContractTests.test_load_refuses_reserved_before_any_measurement) ... ok
+test_mask_preserves_common_features (test_rebuild_contract.RebuildContractTests.test_mask_preserves_common_features) ... ok
+test_missing_candidate_certificate_disables_entire_query (test_rebuild_contract.RebuildContractTests.test_missing_candidate_certificate_disables_entire_query) ... ok
+test_numeric_mask_refused (test_rebuild_contract.RebuildContractTests.test_numeric_mask_refused) ... ok
+test_opened_identity_and_unique_candidates_admitted (test_rebuild_contract.RebuildContractTests.test_opened_identity_and_unique_candidates_admitted) ... ok
+test_pairs_without_original_measurements_refused (test_rebuild_contract.RebuildContractTests.test_pairs_without_original_measurements_refused) ... FAIL
+test_reserved_identity_refused_before_measurements (test_rebuild_contract.RebuildContractTests.test_reserved_identity_refused_before_measurements) ... ok
+test_scalar_changes_survive_projection (test_rebuild_contract.RebuildContractTests.test_scalar_changes_survive_projection) ... ok
+test_solved_complete_query_is_available (test_rebuild_contract.RebuildContractTests.test_solved_complete_query_is_available) ... ok
+test_unattempted_cannot_be_certified (test_rebuild_contract.RebuildContractTests.test_unattempted_cannot_be_certified) ... ok
+
+======================================================================
+ERROR: test_certificate_count_matches_candidate_count (test_rebuild_contract.RebuildContractTests.test_certificate_count_matches_candidate_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 62, in test_certificate_count_matches_candidate_count
+    reader.check_certificate_axes(np.array([True]),np.array([True]),2)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'rebuild_inputs' has no attribute 'check_certificate_axes'
+
+======================================================================
+ERROR: test_changed_cache_and_manifest_refused_against_freeze (test_rebuild_contract.RebuildContractTests.test_changed_cache_and_manifest_refused_against_freeze)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 53, in test_changed_cache_and_manifest_refused_against_freeze
+    reader.bind_opened_manifest({'files':dict.fromkeys(['groups.json','layout.npz','base8.npz'],'changed')},
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'rebuild_inputs' has no attribute 'bind_opened_manifest'
+
+======================================================================
+ERROR: test_frozen_cache_manifest_admitted (test_rebuild_contract.RebuildContractTests.test_frozen_cache_manifest_admitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 58, in test_frozen_cache_manifest_admitted
+    reader.bind_opened_manifest({'files':expected.copy()},expected)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'rebuild_inputs' has no attribute 'bind_opened_manifest'
+
+======================================================================
+FAIL: test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 44, in test_invalid_pair_counts_refused
+    with self.subTest(count=count), self.assertRaisesRegex(ValueError,'Pair count'):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 44, in test_invalid_pair_counts_refused
+    with self.subTest(count=count), self.assertRaisesRegex(ValueError,'Pair count'):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 44, in test_invalid_pair_counts_refused
+    with self.subTest(count=count), self.assertRaisesRegex(ValueError,'Pair count'):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_pair_counts_refused (test_rebuild_contract.RebuildContractTests.test_invalid_pair_counts_refused) (count=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 44, in test_invalid_pair_counts_refused
+    with self.subTest(count=count), self.assertRaisesRegex(ValueError,'Pair count'):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pairs_without_original_measurements_refused (test_rebuild_contract.RebuildContractTests.test_pairs_without_original_measurements_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 48, in test_pairs_without_original_measurements_refused
+    with self.assertRaisesRegex(ValueError,'Pairs without'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.027s
+
+FAILED (failures=5, errors=3)

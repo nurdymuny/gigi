@@ -1,0 +1,110 @@
+{
+  "count": 8,
+  "records": [
+    {
+      "query_index": 153,
+      "key": "CSVOJBHLRRLOJX",
+      "source_index": 15,
+      "row_id": 1489290,
+      "adduct": "[M+Na]+",
+      "declared_mode": "negative",
+      "adduct_polarity": 1,
+      "precursor_mz": 1377.624,
+      "graph_common": false,
+      "instrument_type": "LC-ESI-QTOF",
+      "ingest_lib": "mona"
+    },
+    {
+      "query_index": 621,
+      "key": "MQDRUGPJOPOTJB",
+      "source_index": 5,
+      "row_id": 2335962,
+      "adduct": "[M-H]-",
+      "declared_mode": "positive",
+      "adduct_polarity": -1,
+      "precursor_mz": 421.1336,
+      "graph_common": false,
+      "instrument_type": "Linear Ion Trap",
+      "ingest_lib": "riken"
+    },
+    {
+      "query_index": 621,
+      "key": "MQDRUGPJOPOTJB",
+      "source_index": 6,
+      "row_id": 2335963,
+      "adduct": "[M-H]-",
+      "declared_mode": "positive",
+      "adduct_polarity": -1,
+      "precursor_mz": 421.1336,
+      "graph_common": false,
+      "instrument_type": "Linear Ion Trap",
+      "ingest_lib": "riken"
+    },
+    {
+      "query_index": 621,
+      "key": "MQDRUGPJOPOTJB",
+      "source_index": 7,
+      "row_id": 2335964,
+      "adduct": "[M-H]-",
+      "declared_mode": "positive",
+      "adduct_polarity": -1,
+      "precursor_mz": 461.1699,
+      "graph_common": false,
+      "instrument_type": "Linear Ion Trap",
+      "ingest_lib": "riken"
+    },
+    {
+      "query_index": 621,
+      "key": "MQDRUGPJOPOTJB",
+      "source_index": 8,
+      "row_id": 2335965,
+      "adduct": "[M-H]-",
+      "declared_mode": "positive",
+      "adduct_polarity": -1,
+      "precursor_mz": 461.1699,
+      "graph_common": false,
+      "instrument_type": "Linear Ion Trap",
+      "ingest_lib": "riken"
+    },
+    {
+      "query_index": 971,
+      "key": "UFNCPOJSDHJVEL",
+      "source_index": 11,
+      "row_id": 1551566,
+      "adduct": "[M+Na]+",
+      "declared_mode": "negative",
+      "adduct_polarity": 1,
+      "precursor_mz": 1373.6321,
+      "graph_common": false,
+      "instrument_type": "LC-ESI-QTOF",
+      "ingest_lib": "mona"
+    },
+    {
+      "query_index": 971,
+      "key": "UFNCPOJSDHJVEL",
+      "source_index": 12,
+      "row_id": 1551567,
+      "adduct": "[M+Na]+",
+      "declared_mode": "negative",
+      "adduct_polarity": 1,
+      "precursor_mz": 1373.6321,
+      "graph_common": false,
+      "instrument_type": "LC-ESI-QTOF",
+      "ingest_lib": "mona"
+    },
+    {
+      "query_index": 971,
+      "key": "UFNCPOJSDHJVEL",
+      "source_index": 13,
+      "row_id": 1551568,
+      "adduct": "[M+Na]+",
+      "declared_mode": "negative",
+      "adduct_polarity": 1,
+      "precursor_mz": 1373.6321,
+      "graph_common": false,
+      "instrument_type": "LC-ESI-QTOF",
+      "ingest_lib": "mona"
+    }
+  ],
+  "scope": "metadata contradiction, not inferred correct replacement"
+}

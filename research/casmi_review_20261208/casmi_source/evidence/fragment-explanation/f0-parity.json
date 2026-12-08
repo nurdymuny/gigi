@@ -1,0 +1,17 @@
+{
+  "stage": "F0 baseline parity",
+  "complete": true,
+  "mass_candidates_checked": 124426,
+  "mass_mismatches": [],
+  "queries": 1280,
+  "candidate_entries": 165444,
+  "candidate_spectra": 1085229,
+  "max_coverage_error": 0.0,
+  "discrepancies": [],
+  "invalid_spectra": 0,
+  "baseline_parity_passed": true,
+  "seconds": 329.53393699997105,
+  "graph_feasibility": "separate label-blind sample; full population graph census not yet performed",
+  "fresh_measurements_loaded": false,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d"
+}

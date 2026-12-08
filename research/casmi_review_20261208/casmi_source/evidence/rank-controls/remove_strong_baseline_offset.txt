@@ -1,0 +1,36 @@
+test_work_exhaustion_reports_partial_coverage (test_rank_voracity.RankContracts.test_work_exhaustion_reports_partial_coverage) ... FAIL
+
+======================================================================
+FAIL: test_work_exhaustion_reports_partial_coverage (test_rank_voracity.RankContracts.test_work_exhaustion_reports_partial_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 93, in test_work_exhaustion_reports_partial_coverage
+    np.testing.assert_array_equal(predict_catalog(bank,sparse.csr_matrix(p.x),p.offset,Fit((),np.zeros(0),0)),p.offset)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 64 / 64 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.0 (ACTUAL), 0.7 (DESIRED)
+ [1]: 0.0 (ACTUAL), -0.2 (DESIRED)
+ [2]: 0.0 (ACTUAL), 0.7 (DESIRED)
+ [3]: 0.0 (ACTUAL), -0.2 (DESIRED)
+ [4]: 0.0 (ACTUAL), 0.7 (DESIRED)
+Max absolute difference among violations: 0.7
+Max relative difference among violations: 1.
+ ACTUAL: array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+       0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+       0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+       0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+ DESIRED: array([ 0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7,
+       -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,
+        0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7, -0.2,  0.7,...
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1)

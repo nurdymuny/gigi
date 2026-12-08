@@ -1,0 +1,15 @@
+{
+  "fold_counts": {
+    "repeat-*-fold-*.json": 20,
+    "variance-*-*.json": 20,
+    "hash-*-*.json": 20
+  },
+  "old_development_identities": 1280,
+  "reserved_identities": 53501,
+  "reservation_overlap": 0,
+  "all_outer_and_inner_splits_disjoint": true,
+  "native_forward_retention_checks": 120,
+  "all_native_binary_hashes": "75ca89dc48e9c999719d9c79b3738f9389cf9ac9e9cb9a764e1fd7f00aae3d76",
+  "full_receipt_hashes_verified": true,
+  "fresh_results_opened": false
+}

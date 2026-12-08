@@ -1,0 +1,21 @@
+test_observable_fold (unittest.loader._FailedTest.test_observable_fold) ... ERROR
+
+======================================================================
+ERROR: test_observable_fold (unittest.loader._FailedTest.test_observable_fold)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_observable_fold
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_observable_fold.py", line 4, in <module>
+    from casmi.observable_fold import quotient_rows, quotient_value_gradient, certify_walks
+ModuleNotFoundError: No module named 'casmi.observable_fold'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

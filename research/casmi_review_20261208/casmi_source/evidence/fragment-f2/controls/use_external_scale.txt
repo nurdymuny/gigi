@@ -1,0 +1,14 @@
+test_scale_training_only (test_fragment_f2.F2.test_scale_training_only) ... FAIL
+
+======================================================================
+FAIL: test_scale_training_only (test_fragment_f2.F2.test_scale_training_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 76, in test_scale_training_only
+    self.assertAlmostEqual(scale[0],np.sqrt(2.5))
+AssertionError: np.float64(2886.751634623249) != np.float64(1.5811388300841898) within 7 places (np.float64(2885.170495793165) difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,22 @@
+{
+  "mode": "full",
+  "queries": 1280,
+  "raw_energy_vector_roundtrips": 3951,
+  "unchanged_per_spectrum_arrays": 5120,
+  "independent_rich_vector_reconstructions": 661776,
+  "energy_known_spectra": 2542,
+  "energy_slope_used_spectra": 2458,
+  "energy_slope_eligible_queries": 734,
+  "unknown_stratum_slope_samples": 0,
+  "energy_status_counts": {
+    "single_energy": 2542,
+    "mixed_energy": 961,
+    "missing": 448
+  },
+  "max_independent_reconstruction_error": 6.217248937900877e-15,
+  "holdout_sealed": true,
+  "no_ranking_fit": true,
+  "freeze_sha256": "b2f382b3be1a455d1bc35a45ee566c07bdf01d4d630f9665bcc32b9e0d8bd7a2",
+  "census_sha256": "331944dddd606be8d243838aaa5147f5a4f62a0c1c3546449804afffb6cb5cc9",
+  "source_script_sha256": "7596fe848fcae041ed133786c4670c351592c4ddab52fab9edd3768869186c3f"
+}

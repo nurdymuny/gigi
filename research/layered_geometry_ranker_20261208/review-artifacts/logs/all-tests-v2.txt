@@ -1,0 +1,101 @@
+test_candidate_order_reverses_with_geometry (test_budget_search.BudgetTests.test_candidate_order_reverses_with_geometry) ... ok
+test_direct_objective_and_budget_random (test_budget_search.BudgetTests.test_direct_objective_and_budget_random) ... ok
+test_empty_is_valid (test_budget_search.BudgetTests.test_empty_is_valid) ... ok
+test_geometry_removal_removes_escape (test_budget_search.BudgetTests.test_geometry_removal_removes_escape) ... ok
+test_greedy_gets_full_budget_not_voracity_seed_budget (test_budget_search.BudgetTests.test_greedy_gets_full_budget_not_voracity_seed_budget) ... ok
+test_invalid_budget (test_budget_search.BudgetTests.test_invalid_budget) ... ok
+test_no_same_peak_pair (test_budget_search.BudgetTests.test_no_same_peak_pair) ... ok
+test_pair_escapes_single_local_minimum (test_budget_search.BudgetTests.test_pair_escapes_single_local_minimum) ... ok
+test_pair_reservation_survives_single_budget_exhaustion (test_budget_search.BudgetTests.test_pair_reservation_survives_single_budget_exhaustion) ... ok
+test_regressing_refinement_cannot_erase_seed (test_budget_search.BudgetTests.test_regressing_refinement_cannot_erase_seed) ... ok
+test_reserved_refinement_runs_after_seed_exhaustion (test_budget_search.BudgetTests.test_reserved_refinement_runs_after_seed_exhaustion) ... ok
+test_seed_retained_without_refinement_gain (test_budget_search.BudgetTests.test_seed_retained_without_refinement_gain) ... ok
+test_stage_limits_and_every_proposal_are_charged (test_budget_search.BudgetTests.test_stage_limits_and_every_proposal_are_charged) ... ok
+test_three_way_escape_is_reported_as_remaining_limit (test_budget_search.BudgetTests.test_three_way_escape_is_reported_as_remaining_limit) ... ok
+test_binding_detects_checkpoint_and_viewplan (test_condition_views.ConditionTests.test_binding_detects_checkpoint_and_viewplan) ... ok
+test_binding_detects_prediction_bytes (test_condition_views.ConditionTests.test_binding_detects_prediction_bytes) ... ok
+test_cross_adduct_never_merges (test_condition_views.ConditionTests.test_cross_adduct_never_merges) ... ok
+test_cross_energy_never_merges (test_condition_views.ConditionTests.test_cross_energy_never_merges) ... ok
+test_cross_instrument_never_merges (test_condition_views.ConditionTests.test_cross_instrument_never_merges) ... ok
+test_cross_source_never_merges (test_condition_views.ConditionTests.test_cross_source_never_merges) ... ok
+test_encoder_item_preserves_condition_fields (test_condition_views.ConditionTests.test_encoder_item_preserves_condition_fields) ... ok
+test_explicit_charge_contradiction_refused (test_condition_views.ConditionTests.test_explicit_charge_contradiction_refused) ... ok
+test_invalid_row_preserves_query_and_reason (test_condition_views.ConditionTests.test_invalid_row_preserves_query_and_reason) ... ok
+test_known_labels_canonicalized (test_condition_views.ConditionTests.test_known_labels_canonicalized) ... ok
+test_missing_energy_kept_distinct_from_zero (test_condition_views.ConditionTests.test_missing_energy_kept_distinct_from_zero) ... ok
+test_mixed_energy_is_not_mean (test_condition_views.ConditionTests.test_mixed_energy_is_not_mean) ... ok
+test_polarity_contradiction_refused (test_condition_views.ConditionTests.test_polarity_contradiction_refused) ... ok
+test_precursor_mismatch_splits_merge (test_condition_views.ConditionTests.test_precursor_mismatch_splits_merge) ... ok
+test_same_conditions_merge (test_condition_views.ConditionTests.test_same_conditions_merge) ... ok
+test_unknown_adduct_refused (test_condition_views.ConditionTests.test_unknown_adduct_refused) ... ok
+test_unknown_conditions_not_equal (test_condition_views.ConditionTests.test_unknown_conditions_not_equal) ... ok
+test_unknown_mode_refused (test_condition_views.ConditionTests.test_unknown_mode_refused) ... ok
+test_all_alternatives_peaks_layers_factors_retained (test_layered_model.LayeredModelTests.test_all_alternatives_peaks_layers_factors_retained) ... ok
+test_batching_does_not_mix_candidates (test_layered_model.LayeredModelTests.test_batching_does_not_mix_candidates) ... ok
+test_cached_category_bounds_refuse_out_of_vocabulary (test_layered_model.LayeredModelTests.test_cached_category_bounds_refuse_out_of_vocabulary) ... ok
+test_condition_categories_reach_score (test_layered_model.LayeredModelTests.test_condition_categories_reach_score) ... C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_layered_model.py:91: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  score=self.model()(collate_graphs([a,b]));self.assertGreater(float(abs(score[0]-score[1])),1e-7)
+ok
+test_continuous_energy_gap_is_used (test_layered_model.LayeredModelTests.test_continuous_energy_gap_is_used) ... ok
+test_empty_candidate_exact_zero_correction (test_layered_model.LayeredModelTests.test_empty_candidate_exact_zero_correction) ... ok
+test_hydrogen_shift_is_not_discarded (test_layered_model.LayeredModelTests.test_hydrogen_shift_is_not_discarded) ... ok
+test_identity_factor_side_swap_invariance (test_layered_model.LayeredModelTests.test_identity_factor_side_swap_invariance) ... ok
+test_invalid_peak_reference_refused (test_layered_model.LayeredModelTests.test_invalid_peak_reference_refused) ... ok
+test_metric_is_positive_definite_and_learned (test_layered_model.LayeredModelTests.test_metric_is_positive_definite_and_learned) ... ok
+test_node_relabel_invariance (test_layered_model.LayeredModelTests.test_node_relabel_invariance) ... ok
+test_raw_energy_multisets_survive_equal_mean (test_layered_model.LayeredModelTests.test_raw_energy_multisets_survive_equal_mean) ... ok
+test_same_marginals_different_relationships_change_ranking (test_layered_model.LayeredModelTests.test_same_marginals_different_relationships_change_ranking) ... ok
+test_selection_unknown_is_not_known_false (test_layered_model.LayeredModelTests.test_selection_unknown_is_not_known_false) ... ok
+test_unknown_selected_true_refused (test_layered_model.LayeredModelTests.test_unknown_selected_true_refused) ... ok
+test_unselected_alternative_can_change_prediction (test_layered_model.LayeredModelTests.test_unselected_alternative_can_change_prediction) ... ok
+test_all_candidates_survive_oversized_chunk (test_neural_train.NeuralTrainTests.test_all_candidates_survive_oversized_chunk) ... ok
+test_chunked_gradient_matches_full_candidate_softmax (test_neural_train.NeuralTrainTests.test_chunked_gradient_matches_full_candidate_softmax) ... ok
+test_cuda_graph_scores_and_gradients_repeat_exactly (test_neural_train.NeuralTrainTests.test_cuda_graph_scores_and_gradients_repeat_exactly) ... ok
+test_fit_refuses_fractional_query_identity (test_neural_train.NeuralTrainTests.test_fit_refuses_fractional_query_identity) ... ok
+{"epoch": 1, "training_queries": 2, "fitted_queries": 2, "skipped_no_supervised_contrast": 0, "mean_training_loss": 0.6931470938632799, "max_gradient_norm": 0.00021188226444260333, "max_two_pass_replay_error": 0.0, "seconds": 0.04207440000027418, "cache": {"entries": 2, "tensor_bytes": 1856, "hits": 0, "misses": 2}}
+test_fit_tracks_later_parameter_gradients (test_neural_train.NeuralTrainTests.test_fit_tracks_later_parameter_gradients) ... ok
+test_graph_correction_promotes_planted_truth (test_neural_train.NeuralTrainTests.test_graph_correction_promotes_planted_truth) ... ok
+test_graph_zero_initialization_preserves_common_head (test_neural_train.NeuralTrainTests.test_graph_zero_initialization_preserves_common_head) ... ok
+test_nonzero_graph_evaluation_keeps_relationship_ranking (test_neural_train.NeuralTrainTests.test_nonzero_graph_evaluation_keeps_relationship_ranking) ... ok
+test_prepared_cache_reuses_collation (test_neural_train.NeuralTrainTests.test_prepared_cache_reuses_collation) ... ok
+test_replay_refusal_names_error_and_query_context (test_neural_train.NeuralTrainTests.test_replay_refusal_names_error_and_query_context) ... ok
+test_selection_blind_erases_selection_knowledge (test_neural_train.NeuralTrainTests.test_selection_blind_erases_selection_knowledge) ... ok
+test_training_validation_overlap_refused (test_neural_train.NeuralTrainTests.test_training_validation_overlap_refused) ... ok
+test_unlinked_removes_edges_and_matches_blind_mask (test_neural_train.NeuralTrainTests.test_unlinked_removes_edges_and_matches_blind_mask) ... ok
+test_zero_graph_evaluation_avoids_loading_measurements (test_neural_train.NeuralTrainTests.test_zero_graph_evaluation_avoids_loading_measurements) ... ok
+test_binding_refuses_a_changed_input (test_rank_experiment.ExperimentContract.test_binding_refuses_a_changed_input) ... ok
+test_external_partition_must_cover_each_query_once (test_rank_experiment.ExperimentContract.test_external_partition_must_cover_each_query_once) ... ok
+test_joint_tensor_and_receipt_replacement_cannot_escape_census (test_rank_experiment.ExperimentContract.test_joint_tensor_and_receipt_replacement_cannot_escape_census) ... ok
+test_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume) ... ok
+test_missing_answer_and_empty_query_remain_in_denominator (test_rank_experiment.ExperimentContract.test_missing_answer_and_empty_query_remain_in_denominator) ... ok
+test_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact) ... ok
+test_nonfinite_or_unregistered_epoch_refused (test_rank_experiment.ExperimentContract.test_nonfinite_or_unregistered_epoch_refused) ... ok
+test_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch) ... ok
+test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct) ... ok
+test_zero_uses_exact_reference_scores (test_rank_experiment.ExperimentContract.test_zero_uses_exact_reference_scores) ... ok
+test_zero_wins_exact_validation_tie (test_rank_experiment.ExperimentContract.test_zero_wins_exact_validation_tie) ... ok
+test_condition_input_used_and_unavailable_falls_back (test_strong_offsets.OffsetTests.test_condition_input_used_and_unavailable_falls_back) ... ok
+test_correction_changes_planted_rank (test_strong_offsets.OffsetTests.test_correction_changes_planted_rank) ... ok
+test_feature_digest_changes_when_values_change (test_strong_offsets.OffsetTests.test_feature_digest_changes_when_values_change) ... ok
+test_real_crossfit_uses_disjoint_roles_and_condition_feature (test_strong_offsets.OffsetTests.test_real_crossfit_uses_disjoint_roles_and_condition_feature) ... ok
+test_roles_refuse_duplicates (test_strong_offsets.OffsetTests.test_roles_refuse_duplicates) ... ok
+test_roles_refuse_overlap (test_strong_offsets.OffsetTests.test_roles_refuse_overlap) ... ok
+test_training_scale_never_reads_external (test_strong_offsets.OffsetTests.test_training_scale_never_reads_external) ... ok
+test_unassigned_scores_stay_nan (test_strong_offsets.OffsetTests.test_unassigned_scores_stay_nan) ... ok
+test_zero_wins_inner_ties_then_stronger_penalty (test_strong_offsets.OffsetTests.test_zero_wins_inner_ties_then_stronger_penalty) ... ok
+test_energy_factor_uses_actual_gap (test_tensor_bank.TensorTests.test_energy_factor_uses_actual_gap) ... ok
+test_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained) ... ok
+test_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing) ... ok
+test_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy) ... ok
+test_pack_unpack_is_exact_and_does_not_drop_empty_candidates (test_tensor_bank.TensorTests.test_pack_unpack_is_exact_and_does_not_drop_empty_candidates) ... ok
+test_signed_residual_and_mass_preserved (test_tensor_bank.TensorTests.test_signed_residual_and_mass_preserved) ... ok
+test_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused) ... ok
+test_unadmitted_identity_and_candidate_count_refused (test_tensor_bank.TensorTests.test_unadmitted_identity_and_candidate_count_refused) ... ok
+test_unknown_condition_never_connects_layers (test_tensor_bank.TensorTests.test_unknown_condition_never_connects_layers) ... ok
+test_unknown_selection_is_not_observed_false (test_tensor_bank.TensorTests.test_unknown_selection_is_not_observed_false) ... ok
+
+----------------------------------------------------------------------
+Ran 92 tests in 7.584s
+
+OK

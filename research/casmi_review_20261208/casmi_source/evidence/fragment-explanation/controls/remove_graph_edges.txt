@@ -1,0 +1,14 @@
+test_graph_observation_and_edges (test_fragments.Chemistry.test_graph_observation_and_edges) ... FAIL
+
+======================================================================
+FAIL: test_graph_observation_and_edges (test_fragments.Chemistry.test_graph_observation_and_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 155, in test_graph_observation_and_edges
+    self.assertGreater(sum(len(n.parents) for n in g.nodes),0)
+AssertionError: 0 not greater than 0
+
+----------------------------------------------------------------------
+Ran 1 test in 4.456s
+
+FAILED (failures=1)

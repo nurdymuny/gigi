@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "ignore_stationarity",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_newton",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "reject_all_warnings",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_curvature",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_common_shift",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ],
+  "sources_sha256": {
+    "casmi/rank_certified.py": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d",
+    "casmi/rank_development_pipeline.py": "4dae5e63a4ce27c70bf652880fac11677e77b9e95ce6f67a6db45fcf616bd003",
+    "tests/test_rank_solver.py": "b22a37ae8e7a1b74a8f76ef189baa7f08c78641698ad552449f685a727d6fd1f"
+  }
+}

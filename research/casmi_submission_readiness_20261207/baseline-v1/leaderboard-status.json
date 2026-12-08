@@ -1,0 +1,18 @@
+{
+  "source": "Official Kaggle public leaderboard download",
+  "archive_member": "enveda-CASMI26-molecule-id-mass-spectra-publicleaderboard-2026-12-08T02:29:17.csv",
+  "observed_at_utc": "2026-12-08T02:29:33.516058+00:00",
+  "leader": {
+    "Rank": "1",
+    "TeamId": "16926646",
+    "TeamName": "Shehab Alshehabi",
+    "LastSubmissionDate": "2026-12-07 16:40:13",
+    "Score": "0.578",
+    "SubmissionCount": "374",
+    "TeamMemberUserNames": "shehabalshehabi"
+  },
+  "listed_teams": 7091,
+  "account": "missgigi",
+  "matching_rows": [],
+  "rank_inferred": false
+}

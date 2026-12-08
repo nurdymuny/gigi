@@ -1,0 +1,14 @@
+test_reservation_excludes_every_opened_identity (test_bit_experiment.BitContracts.test_reservation_excludes_every_opened_identity) ... FAIL
+
+======================================================================
+FAIL: test_reservation_excludes_every_opened_identity (test_bit_experiment.BitContracts.test_reservation_excludes_every_opened_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_experiment.py", line 12, in test_reservation_excludes_every_opened_identity
+    self.assertFalse(set(result) & old)
+AssertionError: {'old_a', 'old_b'} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

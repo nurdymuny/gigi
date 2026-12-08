@@ -1,0 +1,21 @@
+test_cached_encoder_alignment_is_required (test_inference_adapter.InferenceAdapterTests.test_cached_encoder_alignment_is_required) ... ok
+test_candidate_mass_union (test_inference_adapter.InferenceAdapterTests.test_candidate_mass_union) ... ok
+test_duplicate_or_mixed_row_ids_are_refused (test_inference_adapter.InferenceAdapterTests.test_duplicate_or_mixed_row_ids_are_refused) ... ok
+test_empty_candidates_refuse_without_inventing_guesses (test_inference_adapter.InferenceAdapterTests.test_empty_candidates_refuse_without_inventing_guesses) ... ok
+test_encoder_batches_preserve_order_and_use_inference_only_loading (test_inference_adapter.InferenceAdapterTests.test_encoder_batches_preserve_order_and_use_inference_only_loading) ... ok
+test_encoder_checkpoint_digest_refuses_before_load (test_inference_adapter.InferenceAdapterTests.test_encoder_checkpoint_digest_refuses_before_load) ... ok
+test_exact_eight_features_and_baseline (test_inference_adapter.InferenceAdapterTests.test_exact_eight_features_and_baseline) ... ok
+test_fragment_coverage_receives_original_intensity_not_sqrt (test_inference_adapter.InferenceAdapterTests.test_fragment_coverage_receives_original_intensity_not_sqrt) ... ok
+test_mass_window_and_identity_dedup_are_both_required (test_inference_adapter.InferenceAdapterTests.test_mass_window_and_identity_dedup_are_both_required) ... ok
+test_missing_energy_stays_unknown (test_inference_adapter.InferenceAdapterTests.test_missing_energy_stays_unknown) ... ok
+test_missing_row_ids_use_input_order (test_inference_adapter.InferenceAdapterTests.test_missing_row_ids_use_input_order) ... ok
+test_numerical_arrays_and_source_peaks_are_validated (test_inference_adapter.InferenceAdapterTests.test_numerical_arrays_and_source_peaks_are_validated) ... ok
+test_opaque_molecule_ids_and_global_view_slices (test_inference_adapter.InferenceAdapterTests.test_opaque_molecule_ids_and_global_view_slices) ... ok
+test_permutation_with_stable_row_ids_does_not_change_features (test_inference_adapter.InferenceAdapterTests.test_permutation_with_stable_row_ids_does_not_change_features) ... ok
+test_query_structure_columns_are_refused (test_inference_adapter.InferenceAdapterTests.test_query_structure_columns_are_refused) ... ok
+test_view_selection_keeps_first_eight_per_mode_in_source_order (test_inference_adapter.InferenceAdapterTests.test_view_selection_keeps_first_eight_per_mode_in_source_order) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.044s
+
+OK

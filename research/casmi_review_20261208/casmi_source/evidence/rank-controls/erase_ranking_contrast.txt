@@ -1,0 +1,25 @@
+test_pre_screen_contrast_repairs_ranking_across_blocks (test_rank_voracity.RankContracts.test_pre_screen_contrast_repairs_ranking_across_blocks) ... FAIL
+
+======================================================================
+FAIL: test_pre_screen_contrast_repairs_ranking_across_blocks (test_rank_voracity.RankContracts.test_pre_screen_contrast_repairs_ranking_across_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 136, in test_pre_screen_contrast_repairs_ranking_across_blocks
+    self.assertEqual(folded.fit.support,(7,))
+AssertionError: Tuples differ: (4,) != (7,)
+
+First differing element 0:
+4
+7
+
+- (4,)
+?  ^
+
++ (7,)
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+FAILED (failures=1)

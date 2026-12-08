@@ -1,0 +1,66 @@
+{
+  "kind": "aggregate-only completed layered ranking receipts",
+  "copied": {
+    "ranking-results.json": "f5b358752464c0f0e98a0661f2a858180f9def4c9d42cb07330862f825df646e",
+    "ranking-audit.json": "2bc4ec3e02d678d7430f0159d213f463518b533b7e822460ac6bd0c84f8458a6",
+    "ranking-freeze.json": "4df55af25ccf3dd2fc02ce0543afed3131ad5df405ca125d1fc13f7e7da26851",
+    "common-parity.json": "805d135aee330f3eb39119a2232d9ac523d6a2e598646497d7f67699bf3b6e3c",
+    "feature-freeze.json": "7bd1f1968a30f4b0cf4efd6be3689347b93853ad1763382ec295e5cbf4d2edb5",
+    "pilot-feature-freeze.json": "4c4c39a5286ee849bc16e2128e56792f7258d4ed21021e323b8cb39f25341e87",
+    "optimization-summary.json": "5ec39a5bc285a277c7cbdc47d228a9085bc054aa8a2c20c04c93d403985c281e",
+    "audit-replay-regression.json": "c954a9da6fcfcb587519ee0549827c54579c38b04755c2166f9c3bb0d3791c31",
+    "bank-summary.json": {
+      "aggregate_sha256": "1a6397ab36dbfd135e564b41b67bcd1f01128b82cb4a99e8c0dbb166ce510a98",
+      "original_sha256": "ba2f422df4a91bf990e972b3bf1e5636fd11ae24260a936302427326581b2b2a"
+    },
+    "pilot-summary.json": {
+      "aggregate_sha256": "5d51d8fd3561dd59b5b764d11c9dad979946e1ed0fe8109081648c43b4e23b2d",
+      "original_sha256": "0d400c925bf99cde2deba63d40595c4fe4ed63e8bd0410b04d275f3294ff2c2b"
+    },
+    "joint-audit.json": {
+      "aggregate_sha256": "067f9e577a16c55ef2ad4e73fb8380a8b2a97afeb83fff1c8465f20bfc39f7b5",
+      "original_sha256": "03edc4ca95adbf1b0b46a3f0904b7303faf4af2a999a346ad8e0287b9577d632"
+    },
+    "pilot-audit.json": {
+      "aggregate_sha256": "9942bb2ff180dc32e73724c2d8b0bc3f37c30f1b68b15684c4f86041052b5e79",
+      "original_sha256": "299555d26a2769703abeeaf6670882d1ee2640b5f6ece77aa8fd80c11e098851"
+    }
+  },
+  "controls": {
+    "joint": {
+      "tests": 25,
+      "mutations": 16,
+      "sha256": "ce554725ce5e4f154179b0c675563528561e999cdb31566b2d7c26c177d462bd"
+    },
+    "search": {
+      "tests": 16,
+      "mutations": 9,
+      "sha256": "038da23fe216e322647baaa1d91b6a832e1523260c2c12ee753e2c30a7621263"
+    },
+    "bank": {
+      "tests": 11,
+      "mutations": 9,
+      "sha256": "ec3fa7bb4601a2ec000390607f3616c37ab500fddbf80c60cec1da4703276e3a"
+    },
+    "certificate": {
+      "tests": 1,
+      "mutations": 1,
+      "sha256": "a7ae9689aec4105447092b24cfb7480e0287e5b73ef531f2d4e646b31674aacc"
+    },
+    "refusal": {
+      "tests": 12,
+      "mutations": 9,
+      "sha256": "4542b87e1fbf355b03982b9af752790a40b4c51b17f0a81e6f21861c14350217"
+    },
+    "rank": {
+      "tests": 23,
+      "mutations": 13,
+      "sha256": "4942e25e33c6a8f0acc7724a196a507896dbbf858c2d7e8df4a407925330aa80"
+    }
+  },
+  "full_test_suite_sha256": "5d9ed7dd60d461ac98282d3020ee84da56d0f024b04d5e310f5b70420da9a361",
+  "environment_sha256": "a3ae9a3a34cdb9858b2cf33bec7067ee3282f0335f860273b496e49dc98b1382",
+  "report_script_sha256": "adedf3fdb201590fa77336dd7fcccc87810a104be2c31ea9e2feb822be2b563b",
+  "holdout_sealed": true,
+  "no_submission": true
+}

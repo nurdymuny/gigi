@@ -1,0 +1,52 @@
+test_empty_observations_refused (test_compatibility.BoundTests.test_empty_observations_refused) ... ok
+test_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) ... ok
+test_fingerprint_binds_weights_and_objective (test_compatibility.BoundTests.test_fingerprint_binds_weights_and_objective) ... ok
+test_fixed_nonuniform_weights (test_compatibility.BoundTests.test_fixed_nonuniform_weights) ... ok
+test_fully_measured_win_and_masked_version (test_compatibility.BoundTests.test_fully_measured_win_and_masked_version) ... ok
+test_invalid_bound_payload_refused (test_compatibility.BoundTests.test_invalid_bound_payload_refused) ... ok
+test_invalid_scores_refused (test_compatibility.BoundTests.test_invalid_scores_refused) ... ok
+test_invalid_weights_refused (test_compatibility.BoundTests.test_invalid_weights_refused) ... ok
+test_known_zero_distinct_from_unknown (test_compatibility.BoundTests.test_known_zero_distinct_from_unknown) ... ok
+test_lower_only_comparison_is_not_preference (test_compatibility.BoundTests.test_lower_only_comparison_is_not_preference) ... ok
+test_masking_cannot_create_new_dominance_exhaustively (test_compatibility.BoundTests.test_masking_cannot_create_new_dominance_exhaustively) ... ok
+test_masking_does_not_change_comparison_fingerprint (test_compatibility.BoundTests.test_masking_does_not_change_comparison_fingerprint) ... ok
+test_mismatched_or_duplicate_spectrum_ids_refused (test_compatibility.BoundTests.test_mismatched_or_duplicate_spectrum_ids_refused) ... ok
+test_missingness_keeps_whole_query_denominator (test_compatibility.BoundTests.test_missingness_keeps_whole_query_denominator) ... ok
+test_mutated_fingerprint_payload_refused (test_compatibility.BoundTests.test_mutated_fingerprint_payload_refused) ... ok
+test_numerical_boundary_tolerance_fixed (test_compatibility.BoundTests.test_numerical_boundary_tolerance_fixed) ... ok
+test_objective_id_must_name_an_output (test_compatibility.BoundTests.test_objective_id_must_name_an_output) ... ok
+test_overlapping_or_equal_bounds_unresolved (test_compatibility.BoundTests.test_overlapping_or_equal_bounds_unresolved) ... ok
+test_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win) ... ok
+test_deterministic_no_input_mutation_and_id_renaming (test_compatibility.LedgerTests.test_deterministic_no_input_mutation_and_id_renaming) ... ok
+test_double_charge_known_mass_remains_unsupported (test_compatibility.LedgerTests.test_double_charge_known_mass_remains_unsupported) ... ok
+test_duplicate_ids_refused (test_compatibility.LedgerTests.test_duplicate_ids_refused) ... ok
+test_duplicate_metadata_different_row_ids_are_preserved_not_claimed_independent (test_compatibility.LedgerTests.test_duplicate_metadata_different_row_ids_are_preserved_not_claimed_independent) ... ok
+test_empty_dimensions_are_preserved_without_winner (test_compatibility.LedgerTests.test_empty_dimensions_are_preserved_without_winner) ... ok
+test_exact_f2_mass_formula_at_inclusive_boundary (test_compatibility.LedgerTests.test_exact_f2_mass_formula_at_inclusive_boundary) ... ok
+test_invalid_candidate_masses_and_shapes_refused (test_compatibility.LedgerTests.test_invalid_candidate_masses_and_shapes_refused) ... ok
+test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) ... ok
+test_missing_measured_field_refused (test_compatibility.LedgerTests.test_missing_measured_field_refused) ... ok
+test_negative_ion_positive_control (test_compatibility.LedgerTests.test_negative_ion_positive_control) ... ok
+test_original_annotation_not_augmented_with_charge_alternatives (test_compatibility.LedgerTests.test_original_annotation_not_augmented_with_charge_alternatives) ... ok
+test_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score) ... ok
+test_partial_compatibility_is_per_cell_not_all_candidates (test_compatibility.LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates) ... ok
+test_polarity_conflict_is_not_eligible (test_compatibility.LedgerTests.test_polarity_conflict_is_not_eligible) ... ok
+test_rectangular_scope_preserves_all_original_ids (test_compatibility.LedgerTests.test_rectangular_scope_preserves_all_original_ids) ... ok
+test_sodium_remains_unsupported (test_compatibility.LedgerTests.test_sodium_remains_unsupported) ... ok
+test_supported_annotation_does_not_execute_graph (test_compatibility.LedgerTests.test_supported_annotation_does_not_execute_graph) ... ok
+test_unknown_adduct_and_invalid_measurement_remain_rows (test_compatibility.LedgerTests.test_unknown_adduct_and_invalid_measurement_remain_rows) ... ok
+test_actual_pair_mechanism_improves_assignment (test_synthetic_bridge.BridgeTests.test_actual_pair_mechanism_improves_assignment) ... ok
+test_actual_solver_arguments_match_declared_budgets (test_synthetic_bridge.BridgeTests.test_actual_solver_arguments_match_declared_budgets) ... ok
+test_all_methods_receive_identical_graphs_ids_and_declared_budgets (test_synthetic_bridge.BridgeTests.test_all_methods_receive_identical_graphs_ids_and_declared_budgets) ... ok
+test_dispatch_is_never_called_for_outside_or_unsupported_cells (test_synthetic_bridge.BridgeTests.test_dispatch_is_never_called_for_outside_or_unsupported_cells) ... ok
+test_full_measurement_positive_control_can_resolve (test_synthetic_bridge.BridgeTests.test_full_measurement_positive_control_can_resolve) ... ok
+test_known_zero_is_distinct_from_unavailable (test_synthetic_bridge.BridgeTests.test_known_zero_is_distinct_from_unavailable) ... ok
+test_missingness_cannot_become_available_only_perfect_score (test_synthetic_bridge.BridgeTests.test_missingness_cannot_become_available_only_perfect_score) ... ok
+test_nonidentical_shared_graph_hash_refused (test_synthetic_bridge.BridgeTests.test_nonidentical_shared_graph_hash_refused) ... ok
+test_relation_removal_erases_joint_advantage (test_synthetic_bridge.BridgeTests.test_relation_removal_erases_joint_advantage) ... ok
+test_score_target_does_not_claim_true_identity_or_uncertified_optimum (test_synthetic_bridge.BridgeTests.test_score_target_does_not_claim_true_identity_or_uncertified_optimum) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.074s
+
+OK

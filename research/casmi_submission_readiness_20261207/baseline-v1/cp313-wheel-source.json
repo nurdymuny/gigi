@@ -1,0 +1,19 @@
+{
+  "checked_date": "2026-12-07",
+  "purpose": "same RDKit version for observed CPython 3.13 Kaggle runtime",
+  "dataset": "metric/rdkit-2026-3-3-wheel",
+  "dataset_url": "https://www.kaggle.com/datasets/metric/rdkit-2026-3-3-wheel",
+  "filename": "rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+  "bytes": 37187145,
+  "sha256": "9a21f96d92c434c32a4c0d1cc6ebde5f0e57ddbbf24cbfbfd085a3a80e1ceab3",
+  "hash_source": "https://pypi.org/pypi/rdkit/2026.3.3/json",
+  "official_download_url": "https://files.pythonhosted.org/packages/d3/1a/a8b64f5304c19181fb4a0b859b7b4bd07d15b4e1379deb024d72cb012b9e/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+  "component_license": "BSD-3-Clause",
+  "requires_dist": ["numpy", "Pillow"],
+  "kaggle_filename_and_size_verified": true,
+  "mounted_bytes_verified_by_this_audit": false,
+  "new_upload_needed": false,
+  "downloaded_or_installed_by_this_audit": false,
+  "competition_measurements_read": false,
+  "fresh_holdout_read": false
+}

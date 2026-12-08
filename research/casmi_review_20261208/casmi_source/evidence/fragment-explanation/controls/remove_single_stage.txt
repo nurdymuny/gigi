@@ -1,0 +1,25 @@
+test_single_stage (test_fragments.Fragments.test_single_stage) ... FAIL
+
+======================================================================
+FAIL: test_single_stage (test_fragments.Fragments.test_single_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 40, in test_single_stage
+    self.assertEqual(improve(b,('c','d'),'single'),('c','p'))
+AssertionError: Tuples differ: ('c', 'd') != ('c', 'p')
+
+First differing element 1:
+'d'
+'p'
+
+- ('c', 'd')
+?        ^
+
++ ('c', 'p')
+?        ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

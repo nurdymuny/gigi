@@ -1,0 +1,222 @@
+{
+  "scope": "opened q9 planted-index gradient timing, no parameter learning or ranking",
+  "seed": 628431,
+  "cpu_threads_per_process": 2,
+  "per_process_gpu_memory_fraction": 0.18,
+  "startup_and_five_warmups_excluded": true,
+  "phases": [
+    {
+      "workers": 1,
+      "repetitions_per_worker": 20,
+      "wall_seconds": 3.244786800001748,
+      "gradient_queries": 20,
+      "queries_per_second": 6.163733161139963,
+      "sum_peak_allocated_bytes": 407847424,
+      "sum_peak_reserved_bytes": 507510784,
+      "records": [
+        {
+          "ok": true,
+          "worker": 0,
+          "candidates": 116,
+          "query": 9,
+          "repetitions": 20,
+          "started": 857452.082919,
+          "finished": 857455.3277058,
+          "seconds": 3.244786800001748,
+          "median_seconds": 0.16510614997241646,
+          "all_seconds": [
+            0.15350510005373508,
+            0.15197090001311153,
+            0.1653256999561563,
+            0.16052689997013658,
+            0.1657753000035882,
+            0.17312299995683134,
+            0.14310850005131215,
+            0.1748481000540778,
+            0.15104180003982037,
+            0.16391599993221462,
+            0.1706321999663487,
+            0.16985840001143515,
+            0.15824340004473925,
+            0.16765529999975115,
+            0.16924230009317398,
+            0.1648865999886766,
+            0.15210690000094473,
+            0.16948889999184757,
+            0.14901160006411374,
+            0.170401000068523
+          ],
+          "peak_allocated_bytes": 407847424,
+          "peak_reserved_bytes": 507510784,
+          "cache": {
+            "entries": 1,
+            "tensor_bytes": 13538916,
+            "hits": 0,
+            "misses": 1
+          },
+          "max_replay_error": 3.259629011154175e-09,
+          "parameters_unchanged": true
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "repetitions_per_worker": 20,
+      "wall_seconds": 3.8118051999481395,
+      "gradient_queries": 40,
+      "queries_per_second": 10.493715681101492,
+      "sum_peak_allocated_bytes": 815694848,
+      "sum_peak_reserved_bytes": 1015021568,
+      "records": [
+        {
+          "ok": true,
+          "worker": 0,
+          "candidates": 116,
+          "query": 9,
+          "repetitions": 20,
+          "started": 857473.8777345,
+          "finished": 857477.6894679,
+          "seconds": 3.8117333999834955,
+          "median_seconds": 0.18825714994454756,
+          "all_seconds": [
+            0.2140287000220269,
+            0.18685289996210486,
+            0.17793679994065315,
+            0.17649430001620203,
+            0.16734309995081276,
+            0.20004569995217025,
+            0.16823680000379682,
+            0.17743140005040914,
+            0.18875979993026704,
+            0.17933690000791103,
+            0.22864860005211085,
+            0.204987799981609,
+            0.19935759995132685,
+            0.18516769993584603,
+            0.1811257000081241,
+            0.1877544999588281,
+            0.19454789999872446,
+            0.2085365999955684,
+            0.19546670001000166,
+            0.18952010001521558
+          ],
+          "peak_allocated_bytes": 407847424,
+          "peak_reserved_bytes": 507510784,
+          "cache": {
+            "entries": 1,
+            "tensor_bytes": 13538916,
+            "hits": 0,
+            "misses": 1
+          },
+          "max_replay_error": 2.9103830456733704e-09,
+          "parameters_unchanged": true
+        },
+        {
+          "ok": true,
+          "worker": 1,
+          "candidates": 116,
+          "query": 9,
+          "repetitions": 20,
+          "started": 857473.8776627,
+          "finished": 857477.6671636,
+          "seconds": 3.7895008999621496,
+          "median_seconds": 0.18793494999408722,
+          "all_seconds": [
+            0.20614059991203249,
+            0.16238410002551973,
+            0.18586940004024655,
+            0.1439752000151202,
+            0.1900004999479279,
+            0.17175780003890395,
+            0.19019419990945607,
+            0.22095610003452748,
+            0.17397370003163815,
+            0.21450250002089888,
+            0.20509549998678267,
+            0.1976328999735415,
+            0.20726079994346946,
+            0.1634916999610141,
+            0.2344077000161633,
+            0.2243256000801921,
+            0.18300419999286532,
+            0.16932270000688732,
+            0.178902400075458,
+            0.1661491000559181
+          ],
+          "peak_allocated_bytes": 407847424,
+          "peak_reserved_bytes": 507510784,
+          "cache": {
+            "entries": 1,
+            "tensor_bytes": 13538916,
+            "hits": 0,
+            "misses": 1
+          },
+          "max_replay_error": 3.259629011154175e-09,
+          "parameters_unchanged": true
+        }
+      ]
+    },
+    {
+      "workers": 1,
+      "repetitions_per_worker": 20,
+      "wall_seconds": 2.975756400031969,
+      "gradient_queries": 20,
+      "queries_per_second": 6.720980252209198,
+      "sum_peak_allocated_bytes": 407847424,
+      "sum_peak_reserved_bytes": 507510784,
+      "records": [
+        {
+          "ok": true,
+          "worker": 0,
+          "candidates": 116,
+          "query": 9,
+          "repetitions": 20,
+          "started": 857493.8059743,
+          "finished": 857496.7817307,
+          "seconds": 2.975756400031969,
+          "median_seconds": 0.14998945005936548,
+          "all_seconds": [
+            0.14448599994648248,
+            0.134271000046283,
+            0.14790489990264177,
+            0.13734840007964522,
+            0.15152529999613762,
+            0.16414719994645566,
+            0.15723620005883276,
+            0.16104030003771186,
+            0.15559479990042746,
+            0.14956030005123466,
+            0.154210300068371,
+            0.1504186000674963,
+            0.15485890000127256,
+            0.14497619995381683,
+            0.13927619997411966,
+            0.13817699998617172,
+            0.15304569993168116,
+            0.14146870002150536,
+            0.14482440007850528,
+            0.1512675000121817
+          ],
+          "peak_allocated_bytes": 407847424,
+          "peak_reserved_bytes": 507510784,
+          "cache": {
+            "entries": 1,
+            "tensor_bytes": 13538916,
+            "hits": 0,
+            "misses": 1
+          },
+          "max_replay_error": 3.14321368932724e-09,
+          "parameters_unchanged": true
+        }
+      ]
+    }
+  ],
+  "two_over_single_throughput": 1.6288628771873987,
+  "no_holdout_read": true,
+  "no_ranking_labels_read": true,
+  "source_sha256": {
+    "layered_model.py": "26fa7d74f16d9d54c641dfa5c591422465052c63eb52304b7a4a2fb66460be1d",
+    "neural_train.py": "4a08d422cd1a95cbfc313dcccc71b347a0b23bb388564f7bf9528055a4dab6c4",
+    "concurrency_timing.py": "bbc9f1ded641a697238668d6dc3384df0942516e4a0e4a59c956dddf6dcabf08"
+  }
+}

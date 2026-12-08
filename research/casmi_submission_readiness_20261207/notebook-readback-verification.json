@@ -1,0 +1,18 @@
+{
+  "notebook_url": "https://www.kaggle.com/code/missgigi/voracity-casmi-spectrum-relationships/edit",
+  "private": true,
+  "internet": false,
+  "official_competition_attached": true,
+  "exact_code_cell_matches": 3,
+  "code_cells_compile": true,
+  "all_code_cells_unexecuted": true,
+  "markdown_cells_normalized_by_kaggle": [],
+  "inference_adapter_present": false,
+  "frozen_model_present": false,
+  "prediction_submission": false,
+  "files_sha256": {
+    "casmi_inference_scaffold.ipynb": "7b6d23cdd3424372713a0e712edf9c6ac07e460d5666681f11884e2d81220e29",
+    "notebook-readback\\voracity-casmi-spectrum-relationships.ipynb": "f276a2e5eb1446be4f5f4dfe954ced56a453337f0e72fe5432beb68f3d261d04",
+    "notebook-readback\\kernel-metadata.json": "6bfbc11f71bc580cde712275c7dd35db233285fd3eed82959cf3003489ba3d98"
+  }
+}

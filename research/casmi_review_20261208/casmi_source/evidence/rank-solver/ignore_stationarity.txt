@@ -1,0 +1,15 @@
+test_false_optimizer_success_is_refused_without_newton (test_rank_solver.SolverContracts.test_false_optimizer_success_is_refused_without_newton) ... FAIL
+
+======================================================================
+FAIL: test_false_optimizer_success_is_refused_without_newton (test_rank_solver.SolverContracts.test_false_optimizer_success_is_refused_without_newton)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\tests\test_rank_solver.py", line 26, in test_false_optimizer_success_is_refused_without_newton
+    with self.assertRaisesRegex(ValueError,'stationarity'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

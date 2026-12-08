@@ -1,0 +1,24 @@
+test_replay_refusal_names_error_and_query_context (test_neural_train.NeuralTrainTests.test_replay_refusal_names_error_and_query_context) ... ERROR
+test_cuda_graph_scores_and_gradients_repeat_exactly (test_neural_train.NeuralTrainTests.test_cuda_graph_scores_and_gradients_repeat_exactly) ... ERROR
+
+======================================================================
+ERROR: test_replay_refusal_names_error_and_query_context (test_neural_train.NeuralTrainTests.test_replay_refusal_names_error_and_query_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_neural_train.py", line 21, in test_replay_refusal_names_error_and_query_context
+    chunked_backward(forward,[None],0,context=dict(query=123,method='greedy',epoch=3))
+TypeError: chunked_backward() got an unexpected keyword argument 'context'
+
+======================================================================
+ERROR: test_cuda_graph_scores_and_gradients_repeat_exactly (test_neural_train.NeuralTrainTests.test_cuda_graph_scores_and_gradients_repeat_exactly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_neural_train.py", line 26, in test_cuda_graph_scores_and_gradients_repeat_exactly
+    neural.configure_runtime()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'neural_train' has no attribute 'configure_runtime'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)

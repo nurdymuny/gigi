@@ -1,0 +1,99 @@
+test_candidate_generation_failures_stay_in_denominator (test_evaluation.EvaluationTests.test_candidate_generation_failures_stay_in_denominator) ... ERROR
+test_duplicate_guesses_do_not_improve_rank (test_evaluation.EvaluationTests.test_duplicate_guesses_do_not_improve_rank) ... ERROR
+test_grouped_splits_stable_and_nonempty (test_evaluation.EvaluationTests.test_grouped_splits_stable_and_nonempty) ... ERROR
+test_missing_or_extra_molecules_refused (test_evaluation.EvaluationTests.test_missing_or_extra_molecules_refused) ... ERROR
+test_molecule_leakage_refused (test_evaluation.EvaluationTests.test_molecule_leakage_refused) ... ERROR
+test_paired_bootstrap_is_by_molecule (test_evaluation.EvaluationTests.test_paired_bootstrap_is_by_molecule) ... ERROR
+test_rank_and_cutoff (test_evaluation.EvaluationTests.test_rank_and_cutoff) ... ERROR
+test_spectrum_leakage_refused (test_evaluation.EvaluationTests.test_spectrum_leakage_refused) ... ERROR
+
+======================================================================
+ERROR: test_candidate_generation_failures_stay_in_denominator (test_evaluation.EvaluationTests.test_candidate_generation_failures_stay_in_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 27, in test_candidate_generation_failures_stay_in_denominator
+    self.assertEqual(candidate_recall({'a':'x','b':'y'},{'a':['x'],'b':['other']}),.5)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 14, in candidate_recall
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_duplicate_guesses_do_not_improve_rank (test_evaluation.EvaluationTests.test_duplicate_guesses_do_not_improve_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 9, in test_duplicate_guesses_do_not_improve_rank
+    self.assertEqual(molecule_scores({'a':'truth'},{'a':['wrong','wrong','truth']})['a'],1/3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 2, in molecule_scores
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_grouped_splits_stable_and_nonempty (test_evaluation.EvaluationTests.test_grouped_splits_stable_and_nonempty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 16, in test_grouped_splits_stable_and_nonempty
+    splits={g:assign_split(g) for g in groups}
+              ^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 5, in assign_split
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_or_extra_molecules_refused (test_evaluation.EvaluationTests.test_missing_or_extra_molecules_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 11, in test_missing_or_extra_molecules_refused
+    with self.assertRaisesRegex(ValueError,'molecule'):molecule_scores({'a':'truth'}, {})
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 2, in molecule_scores
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_molecule_leakage_refused (test_evaluation.EvaluationTests.test_molecule_leakage_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 21, in test_molecule_leakage_refused
+    assert_disjoint({'train':['a'],'validation':['b'],'test':['c']})
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 8, in assert_disjoint
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_paired_bootstrap_is_by_molecule (test_evaluation.EvaluationTests.test_paired_bootstrap_is_by_molecule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 31, in test_paired_bootstrap_is_by_molecule
+    r=paired_interval(first,second)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 17, in paired_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rank_and_cutoff (test_evaluation.EvaluationTests.test_rank_and_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 6, in test_rank_and_cutoff
+    s=molecule_scores({'a':'truth','b':'truth','c':'truth'}, {'a':['truth'],'b':['wrong','truth'],'c':['wrong']*25+['truth']})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 2, in molecule_scores
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_spectrum_leakage_refused (test_evaluation.EvaluationTests.test_spectrum_leakage_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_evaluation.py", line 24, in test_spectrum_leakage_refused
+    assert_no_spectrum_overlap({'ref-hash'},{'query-hash'})
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\evaluation.py", line 11, in assert_no_spectrum_overlap
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+FAILED (errors=8)

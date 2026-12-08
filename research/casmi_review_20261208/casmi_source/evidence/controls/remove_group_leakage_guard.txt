@@ -1,0 +1,15 @@
+test_molecule_leakage_refused (test_evaluation.EvaluationTests.test_molecule_leakage_refused) ... FAIL
+
+======================================================================
+FAIL: test_molecule_leakage_refused (test_evaluation.EvaluationTests.test_molecule_leakage_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-gates-dbvuz1nl\tests\test_evaluation.py", line 22, in test_molecule_leakage_refused
+    with self.assertRaisesRegex(ValueError,'overlap'):assert_disjoint({'train':['a'],'test':['a']})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

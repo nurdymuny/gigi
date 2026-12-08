@@ -1,0 +1,60 @@
+{
+  "source_sha256": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+  "records": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "assertion_failure": false
+    },
+    {
+      "name": "remove_rank_increment_guard",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "discard_near_collinearity",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_stereo_normalization",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_pretraining_guard",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_group_weights",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_training_normalization",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_context_interaction",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "ignore_measured_mass",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_identity_tiebreak",
+      "exit_code": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failure": false
+    }
+  ]
+}

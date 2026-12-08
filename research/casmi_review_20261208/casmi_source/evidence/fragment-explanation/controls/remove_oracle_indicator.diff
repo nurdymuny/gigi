@@ -1,0 +1,11 @@
+--- fragment_oracle.py
++++ fragment_oracle.py
+@@ -34,7 +34,7 @@
+     for i,v in enumerate(nodes):
+         if v.root:row([(n+i,1)],0)
+         else:
+-            row([(i,1),(n+i,-1)]+[(index[a],-1) for a in v.parents],0)
++            row([(i,1),(n+i,-1)]+[(index[a],-1) for a in v.parents],1)
+             row([(n+i,1),(i,-1)],0)
+             for parent in v.parents:row([(n+i,1),(index[parent],1)],1)
+     a=coo_matrix((vv,(rr,cc)),shape=(len(upper),2*n)).tocsc()

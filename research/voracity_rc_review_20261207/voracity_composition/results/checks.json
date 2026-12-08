@@ -1,0 +1,326 @@
+{
+  "source_hash": "d503f71b9fd03570bbbb5eac13cbff94922c24f245eb9a7acb463c95105610d7",
+  "projection_identity_cases": 100,
+  "projection_max_abs_error": 7.105427357601002e-15,
+  "alias_control": true,
+  "zero_control": true,
+  "rotation_sign_objective_control": true,
+  "composition_removal_control": true,
+  "conditioning_sweep": [
+    {
+      "epsilon": 0.12,
+      "condition": 8.333333333333334,
+      "retained_rank": 4,
+      "fixed_support_loss": 1.3767146037588616e-31,
+      "perturbation_norm": 1e-06,
+      "coefficient_change": 5.934831270886827e-06,
+      "theoretical_full_rank_change": 5.9348312715882855e-06,
+      "rc_loss": 1.3767146037588616e-31,
+      "rc_support": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "epsilon": 0.001,
+      "condition": 999.9999999999998,
+      "retained_rank": 4,
+      "fixed_support_loss": 1.6777073402634737e-26,
+      "perturbation_norm": 1e-06,
+      "coefficient_change": 0.0007071071346390896,
+      "theoretical_full_rank_change": 0.0007071071347398496,
+      "rc_loss": 1.6777073402634734e-26,
+      "rc_support": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "epsilon": 1e-06,
+      "condition": 1000000.0000000002,
+      "retained_rank": 4,
+      "fixed_support_loss": 8.259285428784861e-22,
+      "perturbation_norm": 9.999999999999997e-07,
+      "coefficient_change": 0.7071067811865476,
+      "theoretical_full_rank_change": 0.7071067811869012,
+      "rc_loss": 8.259285428784861e-22,
+      "rc_support": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "epsilon": 1e-10,
+      "condition": 9999999999.999998,
+      "retained_rank": 4,
+      "fixed_support_loss": 1.818989403545857e-12,
+      "perturbation_norm": 1e-06,
+      "coefficient_change": 7071.067811865475,
+      "theoretical_full_rank_change": 7071.067811865473,
+      "rc_loss": 1.8189894035458565e-12,
+      "rc_support": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "epsilon": 1e-12,
+      "condition": 999999999999.9999,
+      "retained_rank": 4,
+      "fixed_support_loss": 7.45058059692383e-09,
+      "perturbation_norm": 1e-06,
+      "coefficient_change": 707106.7811002308,
+      "theoretical_full_rank_change": 707106.7811865475,
+      "rc_loss": 7.450580596923828e-09,
+      "rc_support": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "epsilon": 1e-13,
+      "condition": 9999999999999.998,
+      "retained_rank": 2,
+      "fixed_support_loss": 2.0000000000000004,
+      "perturbation_norm": 1e-06,
+      "coefficient_change": 1.7849884655831547e-29,
+      "theoretical_full_rank_change": 7071067.811865474,
+      "rc_loss": 0.7199999999999998,
+      "rc_support": [
+        2,
+        5
+      ]
+    }
+  ],
+  "beam_failure": {
+    "dictionary": [
+      [
+        0.9928768384869221,
+        0.9928768384869221,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.11914522061843064,
+        -0.11914522061843064,
+        0.8,
+        0.0,
+        0.0,
+        0.0,
+        0.6363961030678927,
+        0.6363961030678927,
+        0.6363961030678927,
+        0.6363961030678927
+      ],
+      [
+        0.0,
+        0.0,
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.9928768384869221,
+        0.9928768384869221,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.11914522061843064,
+        -0.11914522061843064,
+        0.8,
+        0.6363961030678927,
+        0.6363961030678927,
+        0.6363961030678927,
+        0.6363961030678927
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4358898943540673,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4358898943540673,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4358898943540673,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4358898943540673
+      ]
+    ],
+    "observation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "oracle_loss": 3.2266668607152835e-31,
+    "oracle_support": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "width_sweep": [
+      {
+        "width": 1,
+        "loss": 0.11078717201166176,
+        "support": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "fits": 67
+      },
+      {
+        "width": 2,
+        "loss": 0.11078717201166176,
+        "support": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "fits": 98
+      },
+      {
+        "width": 4,
+        "loss": 0.11078717201166176,
+        "support": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "fits": 130
+      },
+      {
+        "width": 8,
+        "loss": 0.11078717201166176,
+        "support": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "fits": 189
+      },
+      {
+        "width": 16,
+        "loss": 0.11078717201166176,
+        "support": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "fits": 264
+      },
+      {
+        "width": 32,
+        "loss": 1.3767146037588616e-31,
+        "support": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "fits": 318
+      }
+    ]
+  }
+}

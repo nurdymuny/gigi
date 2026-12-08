@@ -1,0 +1,45 @@
+test_identity_not_pid_defines_duplicates (test_candidate_comparison.CandidateUnionTests.test_identity_not_pid_defines_duplicates) ... ok
+test_incomplete_cache_refused (test_candidate_comparison.CandidateUnionTests.test_incomplete_cache_refused) ... ok
+test_originals_survive_alternative (test_candidate_comparison.CandidateUnionTests.test_originals_survive_alternative) ... ok
+test_distinct_species_can_share_a_neutral_mass (test_consistency.ConsistencyTests.test_distinct_species_can_share_a_neutral_mass) ... ok
+test_duplicates_do_not_create_distinct_corroboration (test_consistency.ConsistencyTests.test_duplicates_do_not_create_distinct_corroboration) ... ok
+test_exact_metadata_dedup_does_not_merge_different_masses (test_consistency.ConsistencyTests.test_exact_metadata_dedup_does_not_merge_different_masses) ... ok
+test_extra_columns_rejected (test_consistency.ConsistencyTests.test_extra_columns_rejected) ... ok
+test_invalid_ppm_refused (test_consistency.ConsistencyTests.test_invalid_ppm_refused) ... ok
+test_invalid_rows_reported_without_changing_input (test_consistency.ConsistencyTests.test_invalid_rows_reported_without_changing_input) ... ok
+test_no_valid_rows_is_unresolved_not_consistent (test_consistency.ConsistencyTests.test_no_valid_rows_is_unresolved_not_consistent) ... ok
+test_seventeen_ppm_separation_has_common_ten_ppm_interval (test_consistency.ConsistencyTests.test_seventeen_ppm_separation_has_common_ten_ppm_interval) ... ok
+test_twenty_five_ppm_separation_has_no_common_interval (test_consistency.ConsistencyTests.test_twenty_five_ppm_separation_has_no_common_interval) ... ok
+test_dimer_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_dimer_does_not_get_double_hypothesis) ... ok
+test_invalid_precursors_never_create_mass (test_consistency.NeutralHypothesisTests.test_invalid_precursors_never_create_mass) ... ok
+test_invalid_table_and_nonpositive_mass_refused (test_consistency.NeutralHypothesisTests.test_invalid_table_and_nonpositive_mass_refused) ... ok
+test_missing_alternative_does_not_discard_original (test_consistency.NeutralHypothesisTests.test_missing_alternative_does_not_discard_original) ... ok
+test_molecular_multiplicity_is_not_charge (test_consistency.NeutralHypothesisTests.test_molecular_multiplicity_is_not_charge) ... ok
+test_negative_charge_multiplier_and_delta (test_consistency.NeutralHypothesisTests.test_negative_charge_multiplier_and_delta) ... ok
+test_negative_double_alternative_keeps_original (test_consistency.NeutralHypothesisTests.test_negative_double_alternative_keeps_original) ... ok
+test_negative_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_negative_polarity_mismatch_is_explicit) ... ok
+test_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative) ... ok
+test_other_positive_species_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_other_positive_species_does_not_get_double_hypothesis) ... ok
+test_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_polarity_mismatch_is_explicit) ... ok
+test_positive_charge_multiplier (test_consistency.NeutralHypothesisTests.test_positive_charge_multiplier) ... ok
+test_positive_double_alternative_keeps_original (test_consistency.NeutralHypothesisTests.test_positive_double_alternative_keeps_original) ... ok
+test_primitive_api_has_no_truth_or_peak_inputs (test_consistency.NeutralHypothesisTests.test_primitive_api_has_no_truth_or_peak_inputs) ... ok
+test_unknown_mode_and_adduct_are_explicit (test_consistency.NeutralHypothesisTests.test_unknown_mode_and_adduct_are_explicit) ... ok
+test_all_above_boundary_is_fully_removed (test_consistency.PeakLedgerTests.test_all_above_boundary_is_fully_removed) ... ok
+test_at_boundary_is_retained (test_consistency.PeakLedgerTests.test_at_boundary_is_retained) ... ok
+test_below_boundary_is_retained (test_consistency.PeakLedgerTests.test_below_boundary_is_retained) ... ok
+test_invalid_precursor_refused (test_consistency.PeakLedgerTests.test_invalid_precursor_refused) ... ok
+test_invalid_raw_peaks_refused_not_silently_dropped (test_consistency.PeakLedgerTests.test_invalid_raw_peaks_refused_not_silently_dropped) ... ok
+test_ledger_contains_no_charge_inference (test_consistency.PeakLedgerTests.test_ledger_contains_no_charge_inference) ... ok
+test_strict_above_boundary_and_intensity_fraction (test_consistency.PeakLedgerTests.test_strict_above_boundary_and_intensity_fraction) ... ok
+test_zero_intensity_is_unavailable_fraction (test_consistency.PeakLedgerTests.test_zero_intensity_is_unavailable_fraction) ... ok
+test_all_queries_receive_bounded_branch (test_measured_runner.RunnerTests.test_all_queries_receive_bounded_branch) ... ok
+test_cutoff_sees_original_ms2 (test_measured_runner.RunnerTests.test_cutoff_sees_original_ms2) ... ok
+test_opaque_names_have_no_effect (test_measured_runner.RunnerTests.test_opaque_names_have_no_effect) ... ok
+test_source_order_and_first_eight (test_measured_runner.RunnerTests.test_source_order_and_first_eight) ... ok
+test_truth_columns_rejected (test_measured_runner.RunnerTests.test_truth_columns_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.097s
+
+OK

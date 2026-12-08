@@ -1,0 +1,25 @@
+{
+  "source_sha256": "730f269b074704876f9f5ea7d3282fb1d45a2581c5b7966495d026adf81dfd75",
+  "restored_tests": 3,
+  "restored_passed": true,
+  "controls": [
+    {
+      "name": "remove_original_candidates",
+      "killed": true,
+      "assertion_failures": 2,
+      "output": "F.F\n======================================================================\nFAIL: test_identity_not_pid_defines_duplicates (test_candidate_comparison.CandidateUnionTests.test_identity_not_pid_defines_duplicates)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\test_candidate_comparison.py\", line 15, in test_identity_not_pid_defines_duplicates\n    self.assertEqual(added, ['new'])\nAssertionError: Lists differ: ['new', 'old'] != ['new']\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n'old'\n\n- ['new', 'old']\n+ ['new']\n\n======================================================================\nFAIL: test_originals_survive_alternative (test_candidate_comparison.CandidateUnionTests.test_originals_survive_alternative)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\test_candidate_comparison.py\", line 8, in test_originals_survive_alternative\n    self.assertEqual(keys, {'original', 'alternative'})\nAssertionError: Items in the second set but not the first:\n'original'\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "name": "remove_identity_deduplication",
+      "killed": true,
+      "assertion_failures": 1,
+      "output": "F..\n======================================================================\nFAIL: test_identity_not_pid_defines_duplicates (test_candidate_comparison.CandidateUnionTests.test_identity_not_pid_defines_duplicates)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\test_candidate_comparison.py\", line 15, in test_identity_not_pid_defines_duplicates\n    self.assertEqual(added, ['new'])\nAssertionError: Lists differ: ['new', 'new', 'old'] != ['new']\n\nFirst list contains 2 additional elements.\nFirst extra element 1:\n'new'\n\n- ['new', 'new', 'old']\n+ ['new']\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "ignore_missing_identities",
+      "killed": true,
+      "assertion_failures": 1,
+      "output": ".F.\n======================================================================\nFAIL: test_incomplete_cache_refused (test_candidate_comparison.CandidateUnionTests.test_incomplete_cache_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\test_candidate_comparison.py\", line 18, in test_incomplete_cache_refused\n    with self.assertRaisesRegex(ValueError, 'missing'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (failures=1)\n"
+    }
+  ]
+}

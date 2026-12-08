@@ -1,0 +1,8 @@
+test_exact_predeclared_selection (__main__.self_test.<locals>.SelectionTests.test_exact_predeclared_selection) ... ok
+test_late_matrix_corruption_is_not_ignored (__main__.self_test.<locals>.SelectionTests.test_late_matrix_corruption_is_not_ignored) ... ok
+test_one_eligible_candidate_not_replaced (__main__.self_test.<locals>.SelectionTests.test_one_eligible_candidate_not_replaced) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

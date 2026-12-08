@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -73,7 +73,7 @@
+         w=np.sqrt(np.asarray(intensity,dtype=np.float64))
+         mask=match_mask(masses,mz,frag.ion_deltas(adduct),frag.H_MASS);masks.append(mask)
+         if len(mz) and w.sum()>0:values.append(float(w[mask].sum()/w.sum()))
+-    return float(np.float32(np.mean(values))) if values else 0.,masks
++    return float(np.float32(np.max(values))) if values else 0.,masks
+ 
+ 
+ def valid_loss(parent,child,parent_shift,child_shift,bonds,h_mass):

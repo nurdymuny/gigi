@@ -1,0 +1,11 @@
+{
+  "source_rows": 2539608,
+  "selected_rows": 10728,
+  "usable_rows": 10678,
+  "raw_selected_identity_parity": true,
+  "conflicting_peak_hashes": 50,
+  "removed_rows": 50,
+  "rule": "identical sorted float64 peak coordinates and intensities under different official identities are excluded from query inputs",
+  "source_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "spectra_sha256": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88"
+}

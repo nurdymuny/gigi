@@ -1,0 +1,932 @@
+[
+  {
+    "fold": 0,
+    "pipeline": "common_rich",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8676792313377679
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8613747228381375
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8676792313377679
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8603584626755358
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8596325625593919
+      }
+    ]
+  },
+  {
+    "fold": 0,
+    "pipeline": "greedy_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8676792313377679
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8613747228381375
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8676792313377679
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8603584626755358
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8596325625593919
+      }
+    ]
+  },
+  {
+    "fold": 0,
+    "pipeline": "voracity_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8676792313377679
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8613747228381375
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8676792313377679
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8603584626755358
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8596325625593919
+      }
+    ]
+  },
+  {
+    "fold": 0,
+    "pipeline": "milp_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8676792313377679
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8613747228381375
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8676792313377679
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8603584626755358
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8596325625593919
+      }
+    ]
+  },
+  {
+    "fold": 0,
+    "pipeline": "separable",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8676792313377679
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8613747228381375
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8676792313377679
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8603584626755358
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8596325625593919
+      }
+    ]
+  },
+  {
+    "fold": 0,
+    "pipeline": "unlinked",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8676792313377679
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8613747228381375
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8676792313377679
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8603584626755358
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8596325625593919
+      }
+    ]
+  },
+  {
+    "fold": 1,
+    "pipeline": "common_rich",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8815410199556539
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8654586470440131
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8815410199556539
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8784885439763489
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8669220616781592
+      }
+    ]
+  },
+  {
+    "fold": 1,
+    "pipeline": "greedy_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8815410199556539
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8654586470440131
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8815410199556539
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8784885439763489
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8669220616781592
+      }
+    ]
+  },
+  {
+    "fold": 1,
+    "pipeline": "voracity_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8807280118255727
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8654586470440131
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8807280118255727
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8784885439763489
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8669220616781592
+      }
+    ]
+  },
+  {
+    "fold": 1,
+    "pipeline": "milp_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8807280118255727
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8654586470440131
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8807280118255727
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8784885439763489
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8669220616781592
+      }
+    ]
+  },
+  {
+    "fold": 1,
+    "pipeline": "separable",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8807280118255727
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8654586470440131
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8807280118255727
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8784885439763489
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8669220616781592
+      }
+    ]
+  },
+  {
+    "fold": 1,
+    "pipeline": "unlinked",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8807280118255727
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8654586470440131
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8807280118255727
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8784885439763489
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8669220616781592
+      }
+    ]
+  },
+  {
+    "fold": 2,
+    "pipeline": "common_rich",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8956233062330623
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8805826558265583
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8956233062330623
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8838346883468834
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8805826558265583
+      }
+    ]
+  },
+  {
+    "fold": 2,
+    "pipeline": "greedy_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.894810298102981
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8805826558265583
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.894810298102981
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8830216802168022
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8805826558265583
+      }
+    ]
+  },
+  {
+    "fold": 2,
+    "pipeline": "voracity_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.894810298102981
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8805826558265583
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.894810298102981
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8830216802168022
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8805826558265583
+      }
+    ]
+  },
+  {
+    "fold": 2,
+    "pipeline": "milp_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.894810298102981
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8805826558265583
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.894810298102981
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8830216802168022
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8805826558265583
+      }
+    ]
+  },
+  {
+    "fold": 2,
+    "pipeline": "separable",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.894810298102981
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8805826558265583
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.894810298102981
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8830216802168022
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8805826558265583
+      }
+    ]
+  },
+  {
+    "fold": 2,
+    "pipeline": "unlinked",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8931842818428184
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8805826558265583
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8931842818428184
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8830216802168022
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8805826558265583
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "pipeline": "common_rich",
+    "choice": {
+      "zero": false,
+      "penalty": 1.0,
+      "kappa": 0.5,
+      "mrr": 0.8634065040650406
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8540569105691057
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8619430894308943
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8634065040650406
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8516178861788618
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "pipeline": "greedy_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 1.0,
+      "kappa": 0.5,
+      "mrr": 0.8634065040650406
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8540569105691057
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8619430894308943
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8634065040650406
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8540569105691057
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "pipeline": "voracity_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 1.0,
+      "kappa": 0.5,
+      "mrr": 0.8634065040650406
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8540569105691057
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8619430894308943
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8634065040650406
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8540569105691057
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "pipeline": "milp_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8643821138211382
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8540569105691057
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8643821138211382
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8634065040650406
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8540569105691057
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "pipeline": "separable",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8643821138211382
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8540569105691057
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8643821138211382
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8634065040650406
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8540569105691057
+      }
+    ]
+  },
+  {
+    "fold": 3,
+    "pipeline": "unlinked",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8643821138211382
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8540569105691057
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8643821138211382
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8634065040650406
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8540569105691057
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "pipeline": "common_rich",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8593495934959351
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8574484052532834
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8593495934959351
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8566395663956639
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8581300813008129
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "pipeline": "greedy_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8585365853658536
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8574484052532834
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8585365853658536
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8566395663956639
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8581300813008129
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "pipeline": "voracity_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8585365853658536
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8574484052532834
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8585365853658536
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8566395663956639
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8581300813008129
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "pipeline": "milp_joint",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8585365853658536
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8574484052532834
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8585365853658536
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8566395663956639
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8581300813008129
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "pipeline": "separable",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8585365853658536
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8574484052532834
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8585365853658536
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8566395663956639
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8581300813008129
+      }
+    ]
+  },
+  {
+    "fold": 4,
+    "pipeline": "unlinked",
+    "choice": {
+      "zero": false,
+      "penalty": 0.1,
+      "kappa": 0.5,
+      "mrr": 0.8593495934959351
+    },
+    "options": [
+      {
+        "zero": true,
+        "mrr": 0.8574484052532834
+      },
+      {
+        "zero": false,
+        "penalty": 0.1,
+        "mrr": 0.8593495934959351
+      },
+      {
+        "zero": false,
+        "penalty": 1.0,
+        "mrr": 0.8557723577235773
+      },
+      {
+        "zero": false,
+        "penalty": 10.0,
+        "mrr": 0.8581300813008129
+      }
+    ]
+  }
+]

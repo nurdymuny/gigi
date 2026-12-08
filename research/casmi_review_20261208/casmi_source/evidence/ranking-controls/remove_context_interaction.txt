@@ -1,0 +1,14 @@
+test_context_changes_relative_scores (test_ranking.RankingContracts.test_context_changes_relative_scores) ... FAIL
+
+======================================================================
+FAIL: test_context_changes_relative_scores (test_ranking.RankingContracts.test_context_changes_relative_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 45, in test_context_changes_relative_scores
+    self.assertGreater(float((hot[0] - hot[1]) @ w), 0.)
+AssertionError: 0.0 not greater than 0.0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

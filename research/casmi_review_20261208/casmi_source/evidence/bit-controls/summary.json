@@ -1,0 +1,59 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "fresh_overlap",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "discard_perpendicular_energy",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "bit_order",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "row_not_molecule_loss",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "heldout_scaling",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "zero_correction",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "screen_reads_heldout",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "ignore_existing_baseline",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "compressed_regularization",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ]
+}

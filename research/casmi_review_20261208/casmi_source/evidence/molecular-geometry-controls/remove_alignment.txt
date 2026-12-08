@@ -1,0 +1,28 @@
+test_alignment_is_learned_and_frozen (test_molecular_geometry.GeometryContracts.test_alignment_is_learned_and_frozen) ... FAIL
+
+======================================================================
+FAIL: test_alignment_is_learned_and_frozen (test_molecular_geometry.GeometryContracts.test_alignment_is_learned_and_frozen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 43, in test_alignment_is_learned_and_frozen
+    np.testing.assert_allclose(model['bias'],bias)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0]: 0.0 (ACTUAL), 3.0 (DESIRED)
+ [1]: 0.0 (ACTUAL), -2.0 (DESIRED)
+Max absolute difference among violations: 3.
+Max relative difference among violations: 1.
+ ACTUAL: array([0., 0.])
+ DESIRED: array([ 3., -2.])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

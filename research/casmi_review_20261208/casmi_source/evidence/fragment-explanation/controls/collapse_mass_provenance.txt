@@ -1,0 +1,14 @@
+test_mass_provenance_and_rounding (test_fragments.Chemistry.test_mass_provenance_and_rounding) ... FAIL
+
+======================================================================
+FAIL: test_mass_provenance_and_rounding (test_fragments.Chemistry.test_mass_provenance_and_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 145, in test_mass_provenance_and_rounding
+    self.assertGreater(len(fs),len(unique_masses(fs)))
+AssertionError: 6 not greater than 6
+
+----------------------------------------------------------------------
+Ran 1 test in 4.158s
+
+FAILED (failures=1)

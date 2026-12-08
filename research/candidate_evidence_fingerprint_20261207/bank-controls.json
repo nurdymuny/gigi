@@ -1,0 +1,88 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 13,
+  "mutants": {
+    "reserved_overlap_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\reserved_overlap_guard_removed.txt",
+      "log_sha256": "dd82181f39d7c9c9a544de21324d62213f63533e8d76b05368d2a118b1bbb247",
+      "killed": true,
+      "target": "test_opened_and_reserved_boundary"
+    },
+    "candidate_order_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\candidate_order_guard_removed.txt",
+      "log_sha256": "9f080030629808110eb8419b5f0812ce89d6507429df306c2ba6a40761f637bf",
+      "killed": true,
+      "target": "test_candidate_order_is_not_a_set"
+    },
+    "spectrum_order_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\spectrum_order_guard_removed.txt",
+      "log_sha256": "dc45b577e32dac49627ffd72eba16bb9ad4edadcfc12bc5fa10a18166737c794",
+      "killed": true,
+      "target": "test_spectrum_order_is_not_a_set"
+    },
+    "metadata_scope_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\metadata_scope_guard_removed.txt",
+      "log_sha256": "7a3a2c5c0e9a94544fe13484d7fd405e23d77ef86ea9c213d43f25333962e74b",
+      "killed": true,
+      "target": "test_condition_alignment"
+    },
+    "shared_graph_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\shared_graph_guard_removed.txt",
+      "log_sha256": "8859073fc5d95862c541e2a4953e5f25e05427559e903314408f05037c823880",
+      "killed": true,
+      "target": "test_method_graph_identity_verified"
+    },
+    "budget_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\budget_guard_removed.txt",
+      "log_sha256": "1109b87ecd8998de5d1d7453db898b5e81c4bfe4bd701cae6573d4eda9732b9e",
+      "killed": true,
+      "target": "test_budget_verified"
+    },
+    "assignment_ledger_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\assignment_ledger_guard_removed.txt",
+      "log_sha256": "08e46c23f43f95671424525b188bd390382f03cde83beb637d0d3920eccc8a75",
+      "killed": true,
+      "target": "test_actual_assignment_score_verified"
+    },
+    "certificate_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\certificate_guard_removed.txt",
+      "log_sha256": "6667862f3fa2c5c8afa2c39543b25e5cf2a3fbc37108b16f9a0426c0d93b6427",
+      "killed": true,
+      "target": "test_optimality_certificate_verified"
+    },
+    "separable_optimum_guard_removed": {
+      "exit_code": 1,
+      "log": "local-work\\bank-controls\\separable_optimum_guard_removed.txt",
+      "log_sha256": "92c149f98222e14db48af9bf754a8d02a0924ab8e842f00d5b19512beb1a4415",
+      "killed": true,
+      "target": "test_no_edges_optimum_independently_verified"
+    }
+  },
+  "baseline": {
+    "exit_code": 0,
+    "log": "local-work\\bank-controls\\intact.txt",
+    "log_sha256": "1af03fdeab048a699c8861087f99af9554670a3f2c13c17f6b35056155401599"
+  },
+  "restored": {
+    "exit_code": 0,
+    "log": "local-work\\bank-controls\\restored.txt",
+    "log_sha256": "061389a2968c153e03bb9bf259fdd005973d4de3844c5434b5c65e51e6865555"
+  },
+  "sources": {
+    "bank.py": "3500e05805d996eb22eecd933173baf5660057e7e5bd895dcd0d84f0066def8c",
+    "test_bank.py": "c351621dbfc48047a9c3fd41b47f4bbedd99839daabdeacf21add85fab8cea1d",
+    "bank_controls.py": "fe02de361a3214cb29600815e50f5f320036be51faed90c946c33ef6c6ce4f5a"
+  },
+  "no_measurements_read": true,
+  "original_sources_unchanged": true,
+  "tdd_initial_red": "unittest test_bank failed with ModuleNotFoundError: bank before bank.py implementation"
+}

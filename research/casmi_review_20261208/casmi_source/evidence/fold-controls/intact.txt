@@ -1,0 +1,11 @@
+test_fold_exposes_weak_contrast_to_one_atom_search (test_folding.FoldContracts.test_fold_exposes_weak_contrast_to_one_atom_search) ... ok
+test_insufficient_evidence_keeps_raw_coordinates (test_folding.FoldContracts.test_insufficient_evidence_keeps_raw_coordinates) ... ok
+test_reconstruction_and_feature_order_are_binding (test_folding.FoldContracts.test_reconstruction_and_feature_order_are_binding) ... ok
+test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high (test_folding.FoldContracts.test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high) ... ok
+test_training_geometry_ignores_heldout_and_labels (test_folding.FoldContracts.test_training_geometry_ignores_heldout_and_labels) ... ok
+test_validation_acceptance_and_ties_keep_raw (test_folding.FoldContracts.test_validation_acceptance_and_ties_keep_raw) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK

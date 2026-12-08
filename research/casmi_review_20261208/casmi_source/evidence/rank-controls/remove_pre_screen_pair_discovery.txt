@@ -1,0 +1,14 @@
+test_full_catalog_folds_before_bounded_blocks (test_rank_voracity.RankContracts.test_full_catalog_folds_before_bounded_blocks) ... FAIL
+
+======================================================================
+FAIL: test_full_catalog_folds_before_bounded_blocks (test_rank_voracity.RankContracts.test_full_catalog_folds_before_bounded_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 111, in test_full_catalog_folds_before_bounded_blocks
+    self.assertEqual(len(paired),1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

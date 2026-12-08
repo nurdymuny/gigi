@@ -1,0 +1,15 @@
+test_pretraining_alias_refused (test_ranking.RankingContracts.test_pretraining_alias_refused) ... FAIL
+
+======================================================================
+FAIL: test_pretraining_alias_refused (test_ranking.RankingContracts.test_pretraining_alias_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 21, in test_pretraining_alias_refused
+    with self.assertRaisesRegex(ValueError, 'pretraining'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

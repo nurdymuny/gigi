@@ -1,0 +1,62 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 1,
+  "mutant_count": 1,
+  "sources": {
+    "joint.py": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4",
+    "test_certificate_regression.py": "64f6c6f2972fb3cd0c8a8ffcba101af21ba66b5fdcde5c11e6f3204f0986a61f",
+    "certificate_controls.py": "839197b2696998e2b9d0cadda9a67415c6f1c328f0fcc18b9692b0f68819659d",
+    "audit_joint.py": "412207328c27f7cfd4cba3fe7caf1b3a6a031f753ac24566149a2adb09824801",
+    "extract_certificate_fixture.py": "e631f56dbfaad4a5ef8aa14e3736b30dbd082ae26c024f146b226eee20d08ff1",
+    "certificate-fixture-manifest.json": "d3bb0fc063b494e8cf8255089627044dd6411f9fd3f2821b398e7d1a1633a489"
+  },
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_certificate_regression"
+    ],
+    "exit_code": 0,
+    "output": "test_known_feasible_assignment_cannot_exceed_certificate (test_certificate_regression.CertificateRegression.test_known_feasible_assignment_cannot_exceed_certificate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.075s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_certificate_regression"
+    ],
+    "exit_code": 0,
+    "output": "test_known_feasible_assignment_cannot_exceed_certificate (test_certificate_regression.CertificateRegression.test_known_feasible_assignment_cannot_exceed_certificate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.074s\n\nOK\n"
+  },
+  "mutants": {
+    "reenable_invalidating_presolve": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_certificate_regression"
+      ],
+      "exit_code": 1,
+      "output": "test_known_feasible_assignment_cannot_exceed_certificate (test_certificate_regression.CertificateRegression.test_known_feasible_assignment_cannot_exceed_certificate) ... FAIL\n\n======================================================================\nFAIL: test_known_feasible_assignment_cannot_exceed_certificate (test_certificate_regression.CertificateRegression.test_known_feasible_assignment_cannot_exceed_certificate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\certificate-mutant-1p5atmjn\\test_certificate_regression.py\", line 30, in test_known_feasible_assignment_cannot_exceed_certificate\n    self.assertGreaterEqual(result['bound']+1e-8,independent['score'])\nAssertionError: 1.052922994826807 not greater than or equal to 1.052928951287365\n\n----------------------------------------------------------------------\nRan 1 test in 0.064s\n\nFAILED (failures=1)\n",
+      "mutant_source_sha256": "e0434b2989e7f3244c1779926e4d55b9445da066261a34cd1784821bd71c5806",
+      "killed": true
+    }
+  },
+  "fixture_sha256": "8780f90dfd8519d698ee7a557e1a05fcd2640d33c5332897f4bd4f415e028d10",
+  "v1_reproduction_sha256": "00b553ebe2d2a7e112223f2e8674193b1c9a2b2f8fbe6565afaceb89c8c05492",
+  "solver_variants_sha256": "78bd05594fad2f1292f9d3039aa421e0ef957c54afcf3fb5d1dbc1821981eaf1",
+  "initial_red_sha256": "a42b5736f2c2c5ccab6dd9aa1306889fb8d7cd5c7aedeffb250c51a6af995cc9",
+  "objective_and_budget_unchanged": true,
+  "no_ranking_labels_or_metrics_used": true,
+  "private_fixture_not_embedded": true,
+  "scope": "known feasible assignment cannot exceed claimed bound; stored development incident, no new cohort"
+}

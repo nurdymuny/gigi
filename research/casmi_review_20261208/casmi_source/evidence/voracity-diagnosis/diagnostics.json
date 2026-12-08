@@ -1,0 +1,1037 @@
+{
+  "scope": "Retrospective development diagnostics, no fitting/tuning and no causal ablation of real-data performance.",
+  "fresh_holdout_opened": false,
+  "source_hashes": {
+    "variance-0-0.json": "0b41a8832b08e1ea5dab907a89640ba8029b26ec1273c9d845825f35ab54a87c",
+    "variance-0-1.json": "b30b78c031a0f114f36ef4802c8f9f69def0a3f91563bb2a45a84a1018903ae8",
+    "variance-0-2.json": "1d7d4b45ac8454aa28226286a301eda6cc5825f57005325ce6ecfd4ced9a532a",
+    "variance-0-3.json": "faac2e1d9a8c00bd9d3eea329d6b93759189600e6ba50976925cdbd45806fe8b",
+    "variance-0-4.json": "2093cb4e885a74589b8e9f7f5d420a36333d43029b4b279c88575a01510ae41c",
+    "variance-1-0.json": "5ebbf5b0fe2e089e57894b19f16a733e9cfa4e5599b99dbc53dd899fa55c3bb8",
+    "variance-1-1.json": "d99ce2d66ff2473926b6d93b012051d335f32333afc6370ca4f458d358a44e4a",
+    "variance-1-2.json": "7440f55f032e482e36c64c8994c44830ad55abf7abc2f866daa6ee545f78fcd7",
+    "variance-1-3.json": "acb168472b25592ce025225f689c279afed6f7fab0237d437cc1f7c3546f76cd",
+    "variance-1-4.json": "4eda22640c2998f4e38060aaedaf2bc4b34f28b5ef064f6b259e3fef5111e955",
+    "variance-2-0.json": "e582df0d1c0442a14a49195c596fd71a33efc10a038aed01f947af73db304073",
+    "variance-2-1.json": "dba60fab2a107896cf95417f81dc88062aafacf68bdd29b7af292d670b09f1ec",
+    "variance-2-2.json": "825b4bd0fd4cc583cb0cd06d6ffa8fa2557ccc4ec368a018aeb2fcb2d44b84ca",
+    "variance-2-3.json": "4357e2ab3fc5302a3353c756b4fa75b5fd793cb44f7fa5a848d1f19ab23abc31",
+    "variance-2-4.json": "735641f895d1575fbf2fa089fb60bea8eeaa7e55db14adc6b371f148c919d3a8",
+    "variance-3-0.json": "a663c04d7915fe85df055bca7d02146571cb3fe1fd771faf436970b3d29fd6ce",
+    "variance-3-1.json": "3239ad1b69d2376dd9575df28e9157873bde7cde752d2e5673f6b79d05261513",
+    "variance-3-2.json": "56c71a9e5cc36a7ca7609133223f5dcf5eedc98e3eae45e4bb01eabab46b6cca",
+    "variance-3-3.json": "9499323dc62feea4aa3cfce9cf034118575468dab9425c8f5ce556b161f52458",
+    "variance-3-4.json": "47b20b4eebad96ebe23156cbf2386270c8113a8f559477854e9392b39a68ea34",
+    "hash-0-0.json": "507bdf1b0dd746d0edbbe43ff4e7f93b4a4e2d5bbee180dd1743dbaff6179044",
+    "hash-0-1.json": "c47074ac5aa5053f25a5d9d756becb099fa6a4b5b3ad882a4bf4aa7b6309b11a",
+    "hash-0-2.json": "fad38956316bbcba7801891378585bac54b715d02add11595e44319fc81eb07f",
+    "hash-0-3.json": "ef68824c148568655ecb7e12e6c5b36f99a80b23cee54b5ae2609eddbf2350ea",
+    "hash-0-4.json": "3f004cb63070c18a7b6e3b9ff2fba6cb2542a1bc9a53c9a6218ee25c49ee9b2c",
+    "hash-1-0.json": "c8d9ad3274fe369404084cfee4e12a56f804a2e449cfdc7ff85c732f1306019d",
+    "hash-1-1.json": "4c53a2a33ee98f9a5ecf89fd8f25927f7f854b8a5c583e566ee0dcc193dd30b8",
+    "hash-1-2.json": "7c6726ef5477d8bee292324578c30ccee524db5bcb0dfd28881e77657f47ce67",
+    "hash-1-3.json": "ffd6a3e3c730a0bda5a06713bc2864b639fe6c945a2c19e01a5aede0ea524bb1",
+    "hash-1-4.json": "812a80635e2da73b00843b196b5249fc674ad870866cecb055ef80902759f848",
+    "hash-2-0.json": "86a90c5f0892ebf76a720c978369a40074402f084f3027eb111b564a176aa7af",
+    "hash-2-1.json": "a8d125cfb7cf60fc51d8cd0dfc165264a055a7548b0ba711be3b44eeabca19e2",
+    "hash-2-2.json": "c6e03952fbe16d15df1e82c33ada1e11c16cb05bf75bdde562e7298a78e42dcf",
+    "hash-2-3.json": "f775e8b2c2199a35166016a5264cb3e9763abfd401611855ca0bf4fbecd2bf63",
+    "hash-2-4.json": "fa5d4d8fc57d13796a6b1e61ad47c4cdc1a2ceeccc844d9ad7c5ba7770143840",
+    "hash-3-0.json": "64135008160851b4e0839fa4cdaa26bd474a611b7578f6c19269b6a3c319ff38",
+    "hash-3-1.json": "1aba45491378e2100c4366b10a6df93801c9bc83fb2f4af6054419534bd6e50d",
+    "hash-3-2.json": "375bbb4617cc769ded61d17c02765cbfd37243d3fecfea8008a4c8e2a4b960b6",
+    "hash-3-3.json": "b1c725d103240ac9a8d41cd88160e20d12e2395b7ae417987d47141e8519fb87",
+    "hash-3-4.json": "db7ba2aa6e0951f41da9553b6668c0a7d82756bb1754a180d06930b2d21de4c3"
+  },
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "results": {
+    "variance": {
+      "native": {
+        "raw_inner": {
+          "proposals": 60,
+          "different_support": 5,
+          "backward_selected": 5,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 0.004451931518833174,
+          "relative_training_loss_reduction_mean": 0.00013812642382920085
+        },
+        "raw_full": {
+          "proposals": 60,
+          "different_support": 2,
+          "backward_selected": 2,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 0.0018076187587517775,
+          "relative_training_loss_reduction_mean": 4.754342861740928e-05
+        },
+        "folded_inner": {
+          "proposals": 60,
+          "different_support": 5,
+          "backward_selected": 5,
+          "proposals_accepting_swaps": 1,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 0.002633794269738331,
+          "relative_training_loss_reduction_mean": 0.00010361797879937885
+        },
+        "folded_full": {
+          "proposals": 60,
+          "different_support": 1,
+          "backward_selected": 1,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 0.0030333648518263904,
+          "relative_training_loss_reduction_mean": 5.055608086377317e-05
+        }
+      },
+      "screen": {
+        "query_fold_evaluations": 5120,
+        "baseline_top1_correct": 3760,
+        "available_answer_below_top1": 1304,
+        "screen_cannot_distinguish_answer_from_winner": 187,
+        "full_bits_can_distinguish_screen_cannot": 187,
+        "answer_absent": 56
+      },
+      "fold_usage": {
+        "full_fits": 20,
+        "nonzero_corrections": 13,
+        "fits_selecting_contrast": 0,
+        "contrast_coordinates_selected": 0,
+        "shared_coordinates_selected": 11,
+        "unpaired_coordinates_selected": 31
+      },
+      "objective": {
+        "bins": [
+          "already_correct_margin_above_one",
+          "correct_margin_zero_to_one",
+          "wrong_or_tied"
+        ],
+        "calibrated_folds": 18,
+        "loss_fraction": [
+          0.9596495734070356,
+          0.0005820276671738531,
+          0.03976839892579051
+        ],
+        "pair_fraction": [
+          0.8635220393895473,
+          0.05546082359962486,
+          0.08101713701082787
+        ],
+        "raw_forward_budget4_loss_reduction_by_bin": [
+          30532.817530521424,
+          -673.4045072034163,
+          -595.031792646867
+        ],
+        "raw_forward_budget4_loss_reduction_share_by_bin": [
+          1.0433440327971422,
+          -0.023011062557428713,
+          -0.020332970239713512
+        ],
+        "maximum_native_loss_reconstruction_error": 2.1827872842550278e-11,
+        "folds": [
+          {
+            "file": "variance-0-0.json",
+            "beta": 4.033261594253795,
+            "pairs": 7805,
+            "queries": 1002,
+            "loss_by_margin_bin": [
+              31316.299515793333,
+              16.79352147475451,
+              1274.710360062777
+            ],
+            "pairs_by_margin_bin": [
+              6793,
+              409,
+              603
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29267.678329186652,
+              61.447162711057885,
+              1451.019022125631
+            ],
+            "native_loss_reconstruction_error": 2.1827872842550278e-11
+          },
+          {
+            "file": "variance-0-1.json",
+            "beta": 4.065517245426439,
+            "pairs": 7807,
+            "queries": 1002,
+            "loss_by_margin_bin": [
+              29664.970082399315,
+              18.566250638384776,
+              1279.4741448233294
+            ],
+            "pairs_by_margin_bin": [
+              6743,
+              438,
+              626
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28447.244724276963,
+              50.883280649130555,
+              1271.4634171995033
+            ],
+            "native_loss_reconstruction_error": 1.0913936421275139e-11
+          },
+          {
+            "file": "variance-0-2.json",
+            "beta": 4.030714934065356,
+            "pairs": 7870,
+            "queries": 1009,
+            "loss_by_margin_bin": [
+              30669.817805862003,
+              17.29243795144631,
+              1388.129980334054
+            ],
+            "pairs_by_margin_bin": [
+              6816,
+              424,
+              630
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29121.689458912464,
+              56.65262004892092,
+              1408.3028636988024
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "variance-0-3.json",
+            "beta": 4.090214463570906,
+            "pairs": 7793,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              30328.94107660097,
+              19.75466280938326,
+              1009.7304621049772
+            ],
+            "pairs_by_margin_bin": [
+              6703,
+              464,
+              626
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28202.006490194,
+              49.57622646270855,
+              1075.807588309902
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "variance-0-4.json",
+            "beta": 3.9466819602300176,
+            "pairs": 7817,
+            "queries": 1008,
+            "loss_by_margin_bin": [
+              29120.460798519176,
+              18.563448138470008,
+              1291.1001801812645
+            ],
+            "pairs_by_margin_bin": [
+              6701,
+              437,
+              679
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27402.318878600985,
+              54.62312796933715,
+              1303.9593934133509
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "variance-1-0.json",
+            "beta": 4.03643866857947,
+            "pairs": 7833,
+            "queries": 1006,
+            "loss_by_margin_bin": [
+              31200.703177977026,
+              16.399806096325776,
+              1222.8742313194773
+            ],
+            "pairs_by_margin_bin": [
+              6833,
+              407,
+              593
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29786.572349072914,
+              49.975767871681825,
+              1207.5851045373931
+            ],
+            "native_loss_reconstruction_error": 1.8189894035458565e-11
+          },
+          {
+            "file": "variance-1-1.json",
+            "beta": 4.0389561363001025,
+            "pairs": 7826,
+            "queries": 1007,
+            "loss_by_margin_bin": [
+              30324.388236635612,
+              18.639590782813254,
+              1126.6294200711511
+            ],
+            "pairs_by_margin_bin": [
+              6743,
+              442,
+              641
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28585.004941274296,
+              51.496142969919305,
+              1185.9277347444427
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "variance-1-2.json",
+            "beta": 4.01108422275447,
+            "pairs": 7842,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              28948.910817120977,
+              18.838103873749084,
+              1219.1124143545444
+            ],
+            "pairs_by_margin_bin": [
+              6780,
+              431,
+              631
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27346.366253801592,
+              70.60894530456892,
+              1214.0809470664703
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "variance-1-3.json",
+            "beta": 3.9921194050497575,
+            "pairs": 7795,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              29209.439065470764,
+              18.95310088694398,
+              1358.590934666091
+            ],
+            "pairs_by_margin_bin": [
+              6700,
+              443,
+              652
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27217.61915392732,
+              48.22000037439107,
+              1500.2224052051624
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "variance-2-0.json",
+            "beta": 3.935682911880374,
+            "pairs": 7849,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              28608.176836081497,
+              18.71454245620856,
+              1185.7834093110193
+            ],
+            "pairs_by_margin_bin": [
+              6755,
+              439,
+              655
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              26902.70926025189,
+              48.867351711758516,
+              1204.5828830145615
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "variance-2-1.json",
+            "beta": 4.12891920812566,
+            "pairs": 7825,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              31411.43429450539,
+              18.031728880468233,
+              1359.928646306056
+            ],
+            "pairs_by_margin_bin": [
+              6753,
+              439,
+              633
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29550.64168949616,
+              64.2806901746004,
+              1440.8006405660426
+            ],
+            "native_loss_reconstruction_error": 1.0913936421275139e-11
+          },
+          {
+            "file": "variance-2-3.json",
+            "beta": 3.976251612326806,
+            "pairs": 7795,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              29349.2083542074,
+              18.86164158644599,
+              1357.561764787805
+            ],
+            "pairs_by_margin_bin": [
+              6716,
+              444,
+              635
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27602.57770985236,
+              61.00550107623647,
+              1373.824458144974
+            ],
+            "native_loss_reconstruction_error": 2.1827872842550278e-11
+          },
+          {
+            "file": "variance-2-4.json",
+            "beta": 4.021259900621745,
+            "pairs": 7799,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              30420.703292877348,
+              18.202761377223542,
+              1128.2022358497834
+            ],
+            "pairs_by_margin_bin": [
+              6747,
+              417,
+              635
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28910.574776093472,
+              49.277326286072146,
+              1126.4654343666075
+            ],
+            "native_loss_reconstruction_error": 1.0913936421275139e-11
+          },
+          {
+            "file": "variance-3-0.json",
+            "beta": 4.03160616928905,
+            "pairs": 7813,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              30436.22514394268,
+              18.986846005970698,
+              1235.2279708156068
+            ],
+            "pairs_by_margin_bin": [
+              6766,
+              442,
+              605
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28972.47329202464,
+              53.462003333568354,
+              1196.9037431273923
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "variance-3-1.json",
+            "beta": 3.974624754459162,
+            "pairs": 7793,
+            "queries": 1004,
+            "loss_by_margin_bin": [
+              28484.229309416423,
+              18.08502215677468,
+              1276.1447546661432
+            ],
+            "pairs_by_margin_bin": [
+              6709,
+              436,
+              648
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27105.393742044806,
+              55.833445417073484,
+              1284.081146633753
+            ],
+            "native_loss_reconstruction_error": 1.4551915228366852e-11
+          },
+          {
+            "file": "variance-3-2.json",
+            "beta": 4.0894257157707585,
+            "pairs": 7831,
+            "queries": 1004,
+            "loss_by_margin_bin": [
+              31035.596604933373,
+              19.10023903471289,
+              1158.6435177942858
+            ],
+            "pairs_by_margin_bin": [
+              6748,
+              439,
+              644
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29611.027264870954,
+              53.44554674252214,
+              1189.8251352718999
+            ],
+            "native_loss_reconstruction_error": 2.1827872842550278e-11
+          },
+          {
+            "file": "variance-3-3.json",
+            "beta": 4.015678976905527,
+            "pairs": 7822,
+            "queries": 1004,
+            "loss_by_margin_bin": [
+              30597.546702956428,
+              17.430811710148653,
+              1274.10685002637
+            ],
+            "pairs_by_margin_bin": [
+              6778,
+              428,
+              616
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28705.22794524966,
+              57.6518380247262,
+              1293.8248142484947
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "variance-3-4.json",
+            "beta": 4.056838017780284,
+            "pairs": 7833,
+            "queries": 1007,
+            "loss_by_margin_bin": [
+              30642.08574234979,
+              17.36857906322315,
+              1305.2556602245568
+            ],
+            "pairs_by_margin_bin": [
+              6755,
+              427,
+              651
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28499.19306799706,
+              64.6806249985897,
+              1317.561998671773
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          }
+        ]
+      }
+    },
+    "hash": {
+      "native": {
+        "raw_inner": {
+          "proposals": 60,
+          "different_support": 1,
+          "backward_selected": 1,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 7.882065853545445e-05,
+          "relative_training_loss_reduction_mean": 1.313677642257574e-06
+        },
+        "raw_full": {
+          "proposals": 60,
+          "different_support": 0,
+          "backward_selected": 0,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 0.0,
+          "relative_training_loss_reduction_mean": 0.0
+        },
+        "folded_inner": {
+          "proposals": 60,
+          "different_support": 1,
+          "backward_selected": 1,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 7.882065853545445e-05,
+          "relative_training_loss_reduction_mean": 1.313677642257574e-06
+        },
+        "folded_full": {
+          "proposals": 60,
+          "different_support": 0,
+          "backward_selected": 0,
+          "proposals_accepting_swaps": 0,
+          "eligible_backward": 60,
+          "relative_training_loss_reduction_max": 0.0,
+          "relative_training_loss_reduction_mean": 0.0
+        }
+      },
+      "screen": {
+        "query_fold_evaluations": 5120,
+        "baseline_top1_correct": 3760,
+        "available_answer_below_top1": 1304,
+        "screen_cannot_distinguish_answer_from_winner": 156,
+        "full_bits_can_distinguish_screen_cannot": 156,
+        "answer_absent": 56
+      },
+      "fold_usage": {
+        "full_fits": 20,
+        "nonzero_corrections": 17,
+        "fits_selecting_contrast": 0,
+        "contrast_coordinates_selected": 0,
+        "shared_coordinates_selected": 0,
+        "unpaired_coordinates_selected": 44
+      },
+      "objective": {
+        "bins": [
+          "already_correct_margin_above_one",
+          "correct_margin_zero_to_one",
+          "wrong_or_tied"
+        ],
+        "calibrated_folds": 19,
+        "loss_fraction": [
+          0.9595503141025733,
+          0.0005765780636492064,
+          0.039873107833777385
+        ],
+        "pair_fraction": [
+          0.8636097403340581,
+          0.05552151989066697,
+          0.08086873977527485
+        ],
+        "raw_forward_budget4_loss_reduction_by_bin": [
+          23382.779188048095,
+          -894.4607347100052,
+          -2239.028850593553
+        ],
+        "raw_forward_budget4_loss_reduction_share_by_bin": [
+          1.154745655120605,
+          -0.0441724501085101,
+          -0.1105732050120949
+        ],
+        "maximum_native_loss_reconstruction_error": 3.637978807091713e-11,
+        "folds": [
+          {
+            "file": "hash-0-0.json",
+            "beta": 4.033261594253795,
+            "pairs": 7805,
+            "queries": 1002,
+            "loss_by_margin_bin": [
+              31316.299515793333,
+              16.79352147475451,
+              1274.710360062777
+            ],
+            "pairs_by_margin_bin": [
+              6793,
+              409,
+              603
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29899.655800343186,
+              62.159080875045674,
+              1460.3192814146669
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "hash-0-1.json",
+            "beta": 4.065517245426439,
+            "pairs": 7807,
+            "queries": 1002,
+            "loss_by_margin_bin": [
+              29664.970082399315,
+              18.566250638384776,
+              1279.4741448233294
+            ],
+            "pairs_by_margin_bin": [
+              6743,
+              438,
+              626
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28450.271622392655,
+              67.33027657557906,
+              1436.0716631970079
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "hash-0-2.json",
+            "beta": 4.030714934065356,
+            "pairs": 7870,
+            "queries": 1009,
+            "loss_by_margin_bin": [
+              30669.817805862003,
+              17.29243795144631,
+              1388.129980334054
+            ],
+            "pairs_by_margin_bin": [
+              6816,
+              424,
+              630
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29594.684133150018,
+              59.206545019072195,
+              1499.0553084325206
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "hash-0-3.json",
+            "beta": 4.090214463570906,
+            "pairs": 7793,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              30328.94107660097,
+              19.75466280938326,
+              1009.7304621049772
+            ],
+            "pairs_by_margin_bin": [
+              6703,
+              464,
+              626
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29180.072708500335,
+              69.91936710620264,
+              1097.3790471424352
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-11
+          },
+          {
+            "file": "hash-0-4.json",
+            "beta": 3.9466819602300176,
+            "pairs": 7817,
+            "queries": 1008,
+            "loss_by_margin_bin": [
+              29120.460798519176,
+              18.563448138470008,
+              1291.1001801812645
+            ],
+            "pairs_by_margin_bin": [
+              6701,
+              437,
+              679
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27833.62741031915,
+              71.37721689055616,
+              1350.1721077427526
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "hash-1-0.json",
+            "beta": 4.03643866857947,
+            "pairs": 7833,
+            "queries": 1006,
+            "loss_by_margin_bin": [
+              31200.703177977026,
+              16.399806096325776,
+              1222.8742313194773
+            ],
+            "pairs_by_margin_bin": [
+              6833,
+              407,
+              593
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29966.06926295111,
+              63.942402425091245,
+              1354.7266709809176
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "hash-1-1.json",
+            "beta": 4.0389561363001025,
+            "pairs": 7826,
+            "queries": 1007,
+            "loss_by_margin_bin": [
+              30324.388236635612,
+              18.639590782813254,
+              1126.6294200711511
+            ],
+            "pairs_by_margin_bin": [
+              6743,
+              442,
+              641
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29115.221667011894,
+              67.24928626709249,
+              1194.841875197747
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "hash-1-2.json",
+            "beta": 4.01108422275447,
+            "pairs": 7842,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              28948.910817120977,
+              18.838103873749084,
+              1219.1124143545444
+            ],
+            "pairs_by_margin_bin": [
+              6780,
+              431,
+              631
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27670.965114416933,
+              64.27664732034944,
+              1403.3972115884371
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "hash-1-3.json",
+            "beta": 3.9921194050497575,
+            "pairs": 7795,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              29209.439065470764,
+              18.95310088694398,
+              1358.590934666091
+            ],
+            "pairs_by_margin_bin": [
+              6700,
+              443,
+              652
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27890.325295392548,
+              63.944023980042296,
+              1467.6794775450314
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "hash-1-4.json",
+            "beta": 4.089097292403194,
+            "pairs": 7796,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              31515.13742423101,
+              18.145055252577464,
+              1324.6856603581382
+            ],
+            "pairs_by_margin_bin": [
+              6701,
+              448,
+              647
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              30348.370928813383,
+              65.95199254910023,
+              1460.8050741027023
+            ],
+            "native_loss_reconstruction_error": 1.8189894035458565e-11
+          },
+          {
+            "file": "hash-2-0.json",
+            "beta": 3.935682911880374,
+            "pairs": 7849,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              28608.176836081497,
+              18.71454245620856,
+              1185.7834093110193
+            ],
+            "pairs_by_margin_bin": [
+              6755,
+              439,
+              655
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              27500.675722586235,
+              72.57912038948933,
+              1248.3501185619755
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "hash-2-1.json",
+            "beta": 4.12891920812566,
+            "pairs": 7825,
+            "queries": 1003,
+            "loss_by_margin_bin": [
+              31411.43429450539,
+              18.031728880468233,
+              1359.928646306056
+            ],
+            "pairs_by_margin_bin": [
+              6753,
+              439,
+              633
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              30037.44272664414,
+              59.34099898946884,
+              1508.0851095334535
+            ],
+            "native_loss_reconstruction_error": 0.0
+          },
+          {
+            "file": "hash-2-2.json",
+            "beta": 4.112349332800843,
+            "pairs": 7824,
+            "queries": 1006,
+            "loss_by_margin_bin": [
+              31519.78408589019,
+              17.140157613482295,
+              1225.098122641942
+            ],
+            "pairs_by_margin_bin": [
+              6786,
+              432,
+              606
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              30251.62671374573,
+              55.361888453707884,
+              1365.6830738353203
+            ],
+            "native_loss_reconstruction_error": 1.4551915228366852e-11
+          },
+          {
+            "file": "hash-2-3.json",
+            "beta": 3.976251612326806,
+            "pairs": 7795,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              29349.2083542074,
+              18.86164158644599,
+              1357.561764787805
+            ],
+            "pairs_by_margin_bin": [
+              6716,
+              444,
+              635
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              28181.95930670716,
+              62.89217560312119,
+              1480.7591125881129
+            ],
+            "native_loss_reconstruction_error": 2.9103830456733704e-11
+          },
+          {
+            "file": "hash-2-4.json",
+            "beta": 4.021259900621745,
+            "pairs": 7799,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              30420.703292877348,
+              18.202761377223542,
+              1128.2022358497834
+            ],
+            "pairs_by_margin_bin": [
+              6747,
+              417,
+              635
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29280.843575011793,
+              72.63871146396707,
+              1217.7547466161413
+            ],
+            "native_loss_reconstruction_error": 7.275957614183426e-12
+          },
+          {
+            "file": "hash-3-0.json",
+            "beta": 4.03160616928905,
+            "pairs": 7813,
+            "queries": 1005,
+            "loss_by_margin_bin": [
+              30436.22514394268,
+              18.986846005970698,
+              1235.2279708156068
+            ],
+            "pairs_by_margin_bin": [
+              6766,
+              442,
+              605
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29212.995514271704,
+              67.69307766743648,
+              1285.8343795612254
+            ],
+            "native_loss_reconstruction_error": 3.637978807091713e-12
+          },
+          {
+            "file": "hash-3-1.json",
+            "beta": 3.974624754459162,
+            "pairs": 7793,
+            "queries": 1004,
+            "loss_by_margin_bin": [
+              28484.229309416423,
+              18.08502215677468,
+              1276.1447546661432
+            ],
+            "pairs_by_margin_bin": [
+              6709,
+              436,
+              648
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              26937.383211812412,
+              81.1716821511509,
+              1478.6693473768628
+            ],
+            "native_loss_reconstruction_error": 1.0913936421275139e-11
+          },
+          {
+            "file": "hash-3-3.json",
+            "beta": 4.015678976905527,
+            "pairs": 7822,
+            "queries": 1004,
+            "loss_by_margin_bin": [
+              30597.546702956428,
+              17.430811710148653,
+              1274.10685002637
+            ],
+            "pairs_by_margin_bin": [
+              6778,
+              428,
+              616
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29549.170901731515,
+              49.037049344671715,
+              1358.4953001476786
+            ],
+            "native_loss_reconstruction_error": 2.1827872842550278e-11
+          },
+          {
+            "file": "hash-3-4.json",
+            "beta": 4.056838017780284,
+            "pairs": 7833,
+            "queries": 1007,
+            "loss_by_margin_bin": [
+              30642.08574234979,
+              17.36857906322315,
+              1305.2556602245568
+            ],
+            "pairs_by_margin_bin": [
+              6755,
+              427,
+              651
+            ],
+            "raw_forward_budget4_loss_by_bin": [
+              29484.320958987322,
+              63.15726039365439,
+              1413.2971479336547
+            ],
+            "native_loss_reconstruction_error": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

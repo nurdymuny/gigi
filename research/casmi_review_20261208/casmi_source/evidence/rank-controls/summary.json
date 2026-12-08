@@ -1,0 +1,116 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "trust_quadratic_prediction",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_curvature_coupling",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "wrong_hessian",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_groups",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_backward",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_swaps",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_retention",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "erase_contrast",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "erase_ranking_contrast",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "discard_unscreened",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_pre_screen_pair_discovery",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "read_heldout_geometry",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_feature_binding",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "leak_crossfit_labels",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_provenance_guard",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_strong_baseline_offset",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "hide_unvisited_blocks",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_catalog_retention",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restore_old_squared_objective",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ],
+  "sources_sha256": {
+    "casmi/rank_bank.py": "a9030c3e1a8bbee79a43395de9859ba4eb6f7ddbb2b99a7314e9bf6302e83e66",
+    "casmi/rank_voracity.py": "efbd12d86e15fde03f5c6cb47ed3775477df148cc6289fe337509c3c5e182f3e",
+    "casmi/strong_baseline.py": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+    "casmi/rank_pipeline.py": "0405393e5fff3571ad9bfded0fab14931511cdba8f8df29b8a9150220f59515d",
+    "tests/test_rank_voracity.py": "f53ce368a81ab4f83efa11ca7af31f37734838f18c6e7eb26201a6112b6487bc"
+  }
+}

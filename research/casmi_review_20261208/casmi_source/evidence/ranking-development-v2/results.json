@@ -1,0 +1,183 @@
+{
+  "mrr": {
+    "strong_baseline": 0.8553707165230602,
+    "gradient_raw_forward": 0.8553707165230602,
+    "gradient_raw_forward_swap": 0.8553707165230602,
+    "gradient_raw_v2": 0.8553707165230602,
+    "gradient_raw_dense": 0.8534971176810011,
+    "gradient_folded_forward": 0.8553707165230602,
+    "gradient_folded_forward_swap": 0.8553707165230602,
+    "gradient_folded_v2": 0.8553707165230602,
+    "gradient_folded_dense": 0.8534971176810011,
+    "gradient_if_possible_forward": 0.8553707165230602,
+    "gradient_if_possible_forward_swap": 0.8553707165230602,
+    "gradient_if_possible_v2": 0.8553707165230602,
+    "gradient_if_possible_dense": 0.8534971176810011,
+    "hash_raw_forward": 0.8551419218802032,
+    "hash_raw_forward_swap": 0.8551419218802032,
+    "hash_raw_v2": 0.8551419218802032,
+    "hash_raw_dense": 0.8524542077412323,
+    "hash_folded_forward": 0.8551419218802032,
+    "hash_folded_forward_swap": 0.8551419218802032,
+    "hash_folded_v2": 0.8551419218802032,
+    "hash_folded_dense": 0.8524542077412323,
+    "hash_if_possible_forward": 0.8551419218802032,
+    "hash_if_possible_forward_swap": 0.8551419218802032,
+    "hash_if_possible_v2": 0.8551419218802032,
+    "hash_if_possible_dense": 0.8524542077412323
+  },
+  "comparisons": {
+    "gradient_folded_v2 minus gradient_folded_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "gradient_folded_forward minus gradient_raw_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "gradient_folded_v2 minus gradient_folded_forward_swap": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "gradient_if_possible_v2 minus gradient_if_possible_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "gradient_if_possible_v2 minus strong_baseline": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "gradient_folded_v2 minus gradient_folded_dense": {
+      "difference": 0.0018735988420591203,
+      "interval": [
+        -0.0012663445311116048,
+        0.005064714711206575
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "hash_folded_v2 minus hash_folded_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "hash_folded_forward minus hash_raw_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "hash_folded_v2 minus hash_folded_forward_swap": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "hash_if_possible_v2 minus hash_if_possible_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "hash_if_possible_v2 minus strong_baseline": {
+      "difference": -0.00022879464285714284,
+      "interval": [
+        -0.0012890624999999998,
+        0.0007589285714285713
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "hash_folded_v2 minus hash_folded_dense": {
+      "difference": 0.002687714138970933,
+      "interval": [
+        -0.000907334635850261,
+        0.00659710119524572
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    }
+  },
+  "fresh_holdout_opened": false,
+  "molecules": 1280,
+  "folds": 5,
+  "scope": "Development CV only; four scheduled blocks per fit, not exhaustive catalog search.",
+  "zero_choices": {
+    "gradient_raw_forward": 5,
+    "gradient_raw_forward_swap": 5,
+    "gradient_raw_v2": 5,
+    "gradient_raw_dense": 2,
+    "gradient_folded_forward": 5,
+    "gradient_folded_forward_swap": 5,
+    "gradient_folded_v2": 5,
+    "gradient_folded_dense": 2,
+    "hash_raw_forward": 3,
+    "hash_raw_forward_swap": 3,
+    "hash_raw_v2": 3,
+    "hash_raw_dense": 1,
+    "hash_folded_forward": 3,
+    "hash_folded_forward_swap": 3,
+    "hash_folded_v2": 3,
+    "hash_folded_dense": 1
+  },
+  "folded_acceptances": {
+    "gradient_if_possible_forward": 0,
+    "gradient_if_possible_forward_swap": 0,
+    "gradient_if_possible_v2": 0,
+    "gradient_if_possible_dense": 0,
+    "hash_if_possible_forward": 0,
+    "hash_if_possible_forward_swap": 0,
+    "hash_if_possible_v2": 0,
+    "hash_if_possible_dense": 0
+  }
+}

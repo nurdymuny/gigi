@@ -1,0 +1,19 @@
+test_budget_search (unittest.loader._FailedTest.test_budget_search) ... ERROR
+
+======================================================================
+ERROR: test_budget_search (unittest.loader._FailedTest.test_budget_search)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_budget_search
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_budget_search.py", line 11, in <module>
+    import budget_search as search
+ModuleNotFoundError: No module named 'budget_search'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,11 @@
+--- f2_fragment_graph.py
++++ f2_fragment_graph.py
+@@ -15,7 +15,7 @@
+ 
+ 
+ def precursor_consistent(masses,observed):
+-    return bool(np.isfinite(observed) and observed>0 and np.all(np.abs(np.asarray(masses)-observed)/observed*1e6<=10))
++    return bool(np.isfinite(observed) and observed>0 and np.any(np.abs(np.asarray(masses)-observed)/observed*1e6<=10))
+ 
+ 
+ def invalidate_spectrum(graphs,common,si,ci):

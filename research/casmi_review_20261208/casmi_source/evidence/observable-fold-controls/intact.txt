@@ -1,0 +1,10 @@
+test_lift_retains_wrong_candidate_before_answer (test_observable_fold.ObservableFoldContracts.test_lift_retains_wrong_candidate_before_answer) ... ok
+test_near_equal_contrasts_are_not_identified (test_observable_fold.ObservableFoldContracts.test_near_equal_contrasts_are_not_identified) ... ok
+test_notebook_query_certificate_and_forbidden_destination (test_observable_fold.ObservableFoldContracts.test_notebook_query_certificate_and_forbidden_destination) ... ok
+test_quotient_fit_matches_full_fit_and_training_scale (test_observable_fold.ObservableFoldContracts.test_quotient_fit_matches_full_fit_and_training_scale) ... ok
+test_quotient_loss_preserves_multiplicity_and_individual_answer (test_observable_fold.ObservableFoldContracts.test_quotient_loss_preserves_multiplicity_and_individual_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.018s
+
+OK

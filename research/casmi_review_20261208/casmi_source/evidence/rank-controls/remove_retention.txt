@@ -1,0 +1,25 @@
+test_forward_retention_rejects_a_worse_valid_fit (test_rank_voracity.RankContracts.test_forward_retention_rejects_a_worse_valid_fit) ... FAIL
+
+======================================================================
+FAIL: test_forward_retention_rejects_a_worse_valid_fit (test_rank_voracity.RankContracts.test_forward_retention_rejects_a_worse_valid_fit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 68, in test_forward_retention_rejects_a_worse_valid_fit
+    self.assertEqual(retain_greedy(p,greedy,bad).support,(0,))
+AssertionError: Tuples differ: (1,) != (0,)
+
+First differing element 0:
+1
+0
+
+- (1,)
+?  ^
+
++ (0,)
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

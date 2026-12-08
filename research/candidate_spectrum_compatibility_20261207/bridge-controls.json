@@ -1,0 +1,79 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 10,
+  "mutants": {
+    "relationship_removed": {
+      "exit_code": 1,
+      "log_sha256": "df6903e4a9a1ac94dcd61ed80db8b81c1d424a45af04bbaec6f5ea4b98566402",
+      "log": "local-work\\bridge-controls\\relationship_removed.txt",
+      "killed": true,
+      "targeted_assertion": "test_actual_pair_mechanism_improves_assignment"
+    },
+    "eligibility_guard_removed": {
+      "exit_code": 1,
+      "log_sha256": "5c9de23ae2a0b4f9737db825c7a6f99c73c04a839ca039f1059bfd6eb5421b85",
+      "log": "local-work\\bridge-controls\\eligibility_guard_removed.txt",
+      "killed": true,
+      "targeted_assertion": "test_dispatch_is_never_called_for_outside_or_unsupported_cells"
+    },
+    "unknown_imputed_zero": {
+      "exit_code": 1,
+      "log_sha256": "5a885ad90cfa8a9e39f1f77c2ab234fbcbf26806ce099634611157a594413bc1",
+      "log": "local-work\\bridge-controls\\unknown_imputed_zero.txt",
+      "killed": true,
+      "targeted_assertion": "test_missingness_cannot_become_available_only_perfect_score"
+    },
+    "voracity_replaced_by_greedy": {
+      "exit_code": 1,
+      "log_sha256": "0741a900af8fff60b7095ca3926d34f740f81aa83361d4adf758cab46dc0010f",
+      "log": "local-work\\bridge-controls\\voracity_replaced_by_greedy.txt",
+      "killed": true,
+      "targeted_assertion": "test_actual_pair_mechanism_improves_assignment"
+    },
+    "graph_identity_guard_removed": {
+      "exit_code": 1,
+      "log_sha256": "b04d6aa823e1860598246e1f92f6fffd034a4624f535b4598eb4024b28aef496",
+      "log": "local-work\\bridge-controls\\graph_identity_guard_removed.txt",
+      "killed": true,
+      "targeted_assertion": "test_nonidentical_shared_graph_hash_refused"
+    },
+    "actual_search_budget_changed": {
+      "exit_code": 1,
+      "log_sha256": "8d9955972dc4bdfadf07632d3055576ec2c7f17cf28ed7134616d71c324239f2",
+      "log": "local-work\\bridge-controls\\actual_search_budget_changed.txt",
+      "killed": true,
+      "targeted_assertion": "test_actual_solver_arguments_match_declared_budgets"
+    }
+  },
+  "baseline": {
+    "exit_code": 0,
+    "log_sha256": "8ea83333d882c9963524d8bfcf6a5d79f266e703216e4789cf4811105d411c93",
+    "log": "local-work\\bridge-controls\\baseline.txt"
+  },
+  "restored": {
+    "exit_code": 0,
+    "log_sha256": "299de5e0df6d7e1a1b7e48592e8b0597b1340ca32093f5b8743aae7de1d791e1",
+    "log": "local-work\\bridge-controls\\restored.txt"
+  },
+  "sources": {
+    "synthetic_bridge.py": "c1c546ff4a4cfd16e3f7d075e19a5850ff19ba19eb4b39158dc3f47e7d0a248a",
+    "test_synthetic_bridge.py": "50f6e0a0b4d992c1752add77b166176657a89173a746bf86a1bcfd93f6c15e88",
+    "compatibility.py": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5"
+  },
+  "prior_source_verification": {
+    "source_sha256": {
+      "casmi/fragment_score.py": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+      "casmi/fragment_search.py": "a08f04f80fe32d1935faed6d4ab0026418ac27df91834985b2724d4025a6c062",
+      "tests/test_fragments.py": "b839590e5144c64ea8ef596926c976b1ddb3c2db7c9e8013aa803ae4f74bca99",
+      "casmi/f2_fragment_oracle.py": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024"
+    },
+    "f0_freeze_sha256": "cff1fbaad214781ca2ee5b99a6394e257918d23883bd7f2b35e0871d3ea931fc",
+    "f2_freeze_sha256": "a2801f7ce3bf9704ccb5c62d31583fbbc06819a742596e58726310cc5508c442",
+    "original_fixture_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e"
+  },
+  "no_real_data_read": true,
+  "tdd_initial_red": "Before bridge implementation, unittest discovery failed with ModuleNotFoundError: synthetic_bridge; no solver/data run occurred.",
+  "mutations_were_isolated_copies": true,
+  "prior_sources_modified": false
+}

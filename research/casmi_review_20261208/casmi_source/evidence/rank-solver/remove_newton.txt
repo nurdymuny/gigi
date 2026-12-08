@@ -1,0 +1,25 @@
+test_failed_optimizer_is_repaired_by_newton (test_rank_solver.SolverContracts.test_failed_optimizer_is_repaired_by_newton) ... FAIL
+
+======================================================================
+FAIL: test_failed_optimizer_is_repaired_by_newton (test_rank_solver.SolverContracts.test_failed_optimizer_is_repaired_by_newton)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\tests\test_rank_solver.py", line 32, in test_failed_optimizer_is_repaired_by_newton
+    try:fit,certificate=solve_support(p,(0,1,2))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\casmi\rank_certified.py", line 79, in solve_support
+    raise ValueError(f'listwise stationarity not verified for support {support}: gap bound {gap:.6g}, required {gap_tolerance:g}')
+ValueError: listwise stationarity not verified for support (0, 1, 2): gap bound 0.965723, required 1e-10
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\tests\test_rank_solver.py", line 33, in test_failed_optimizer_is_repaired_by_newton
+    except ValueError as error:self.fail('Newton recovery refused: '+str(error))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Newton recovery refused: listwise stationarity not verified for support (0, 1, 2): gap bound 0.965723, required 1e-10
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

@@ -1,0 +1,16 @@
+test_candidate_generation_failures_stay_in_denominator (test_evaluation.EvaluationTests.test_candidate_generation_failures_stay_in_denominator) ... FAIL
+
+======================================================================
+FAIL: test_candidate_generation_failures_stay_in_denominator (test_evaluation.EvaluationTests.test_candidate_generation_failures_stay_in_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-gates-dbvuz1nl\tests\test_evaluation.py", line 28, in test_candidate_generation_failures_stay_in_denominator
+    self.assertEqual(molecule_scores({'a':'x','b':'y'},{'a':['x'],'b':['other']}),{'a':1.,'b':0.})
+AssertionError: {'a': 1.0} != {'a': 1.0, 'b': 0.0}
+- {'a': 1.0}
++ {'a': 1.0, 'b': 0.0}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

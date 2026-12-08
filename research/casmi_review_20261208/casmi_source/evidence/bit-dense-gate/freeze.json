@@ -1,0 +1,19 @@
+{
+  "protocol_sha256": "274c9c0345793469ec60e8306190888b183d62b84ce83018160f5ef3fbb084f2",
+  "source_sha256": "31585fad29c0bcd505b99b9e81672a4b585c5d7690bbd47b86a00f1e6c636bbc",
+  "fitting_source_sha256": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+  "numerics_source_sha256": "b830751ffffa264b75d85899b07021e3200fd6a76843a6266e9d7b2dd4f17b1e",
+  "inputs_sha256": "fd2bad056912258b2531901b906318e293cbf1639c5ad62fa5f6e25b33bf61d3",
+  "penalties": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "seeds": [
+    2026120610,
+    2026120611,
+    2026120612,
+    2026120613
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "training_structure_rows": 275810,
+  "excluded_rows": 55367,
+  "canonical_alias_rows_removed": 0,
+  "unparseable_held_rows": 0,
+  "unparseable_pretraining_rows": 0,
+  "counts": {
+    "train": 512,
+    "test": 512,
+    "validation": 256
+  },
+  "raw_member_rows": 1288,
+  "cohort_sha256": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9",
+  "official_identity_cache_sha256": "66a9274ec6c79e605c8e6e33d09ae5950fcaf894d8fc2ebda879392e73017dd0",
+  "limitation": "Published exclusion audit, not independent reconstruction of historical model training."
+}

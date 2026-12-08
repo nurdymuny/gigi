@@ -1,0 +1,15 @@
+test_alignment_is_learned_and_frozen (test_molecular_geometry.GeometryContracts.test_alignment_is_learned_and_frozen) ... ok
+test_context_block_preserves_mean_and_measured_reliability (test_molecular_geometry.GeometryContracts.test_context_block_preserves_mean_and_measured_reliability) ... ok
+test_duplicate_views_do_not_reweight_molecules (test_molecular_geometry.GeometryContracts.test_duplicate_views_do_not_reweight_molecules) ... ok
+test_geometry_ignores_external_labels_and_measurements (test_molecular_geometry.GeometryContracts.test_geometry_ignores_external_labels_and_measurements) ... ok
+test_geometry_refuses_nonfinite_or_unmeasured_fit (test_molecular_geometry.GeometryContracts.test_geometry_refuses_nonfinite_or_unmeasured_fit) ... ok
+test_greedy_and_voracity_receive_identical_geometry (test_molecular_geometry.GeometryContracts.test_greedy_and_voracity_receive_identical_geometry) ... ok
+test_learned_geometry_resolves_oblique_contrast (test_molecular_geometry.GeometryContracts.test_learned_geometry_resolves_oblique_contrast) ... ok
+test_negative_scatter_changes_the_selected_direction (test_molecular_geometry.GeometryContracts.test_negative_scatter_changes_the_selected_direction) ... ok
+test_repeated_view_covariance_changes_the_geometry (test_molecular_geometry.GeometryContracts.test_repeated_view_covariance_changes_the_geometry) ... ok
+test_unmeasured_query_keeps_zero_correction (test_molecular_geometry.GeometryContracts.test_unmeasured_query_keeps_zero_correction) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.036s
+
+OK

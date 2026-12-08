@@ -1,0 +1,31 @@
+test_mass_provenance_and_rounding (test_fragments.Chemistry.test_mass_provenance_and_rounding) ... FAIL
+
+======================================================================
+FAIL: test_mass_provenance_and_rounding (test_fragments.Chemistry.test_mass_provenance_and_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 143, in test_mass_provenance_and_rounding
+    np.testing.assert_array_equal(unique_masses(fs),self.frag.fragments_for_smiles(smiles))
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 6 / 6 (100%)
+First 5 mismatches are at indices:
+ [0]: 14.01565006414 (ACTUAL), 14.016 (DESIRED)
+ [1]: 15.02347509621 (ACTUAL), 15.023 (DESIRED)
+ [2]: 28.03130012828 (ACTUAL), 28.031 (DESIRED)
+ [3]: 29.03912516035 (ACTUAL), 29.039 (DESIRED)
+ [4]: 43.05477522449 (ACTUAL), 43.055 (DESIRED)
+Max absolute difference among violations: 0.0004751
+Max relative difference among violations: 3.16245896e-05
+ ACTUAL: array([14.01565 , 15.023475, 28.0313  , 29.039125, 43.054775, 58.07825 ])
+ DESIRED: array([14.016, 15.023, 28.031, 29.039, 43.055, 58.078])
+
+----------------------------------------------------------------------
+Ran 1 test in 8.066s
+
+FAILED (failures=1)

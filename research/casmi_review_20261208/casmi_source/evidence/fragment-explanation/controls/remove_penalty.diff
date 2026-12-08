@@ -1,0 +1,11 @@
+--- fragment_score.py
++++ fragment_score.py
+@@ -69,7 +69,7 @@
+         for i in sorted(selected):
+             n=self.nodes[i]
+             supported=n.root or bool(selected.intersection(n.parents))
+-            value += self.unary(n) - (0 if supported else self.kappa*self.graph.weights[n.peak])
++            value += self.unary(n) - (0 if supported else 0.0)
+         return value
+ 
+     def ledger(self,assignment):

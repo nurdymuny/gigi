@@ -1,0 +1,18 @@
+test_rank_and_cutoff (test_evaluation.EvaluationTests.test_rank_and_cutoff) ... FAIL
+
+======================================================================
+FAIL: test_rank_and_cutoff (test_evaluation.EvaluationTests.test_rank_and_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-gates-dbvuz1nl\tests\test_evaluation.py", line 7, in test_rank_and_cutoff
+    self.assertEqual(s,{'a':1.,'b':.5,'c':0.,'d':1/25})
+AssertionError: {'a': 1.0, 'b': 0.5, 'c': 0.0, 'd': 0.0} != {'a': 1.0, 'b': 0.5, 'c': 0.0, 'd': 0.04}
+- {'a': 1.0, 'b': 0.5, 'c': 0.0, 'd': 0.0}
++ {'a': 1.0, 'b': 0.5, 'c': 0.0, 'd': 0.04}
+?                                        +
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

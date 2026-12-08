@@ -1,0 +1,9 @@
+test_empty_input_refuses (test_run_baseline.MeasurementBoundaryTests.test_empty_input_refuses) ... ok
+test_file_order_is_source_order_when_row_ids_are_not_input_columns (test_run_baseline.MeasurementBoundaryTests.test_file_order_is_source_order_when_row_ids_are_not_input_columns) ... ok
+test_null_and_empty_identifiers_refuse_before_string_coercion (test_run_baseline.MeasurementBoundaryTests.test_null_and_empty_identifiers_refuse_before_string_coercion) ... ok
+test_parquet_projection_never_materializes_structure_labels (test_run_baseline.MeasurementBoundaryTests.test_parquet_projection_never_materializes_structure_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.149s
+
+OK

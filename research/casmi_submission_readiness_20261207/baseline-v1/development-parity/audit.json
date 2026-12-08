@@ -1,0 +1,124 @@
+{
+  "pass_all": true,
+  "queries": 1280,
+  "candidates": 165444,
+  "nonempty_queries": 1275,
+  "empty_query_count": 5,
+  "empty_opaque_ids": [
+    "dev-0071",
+    "dev-0171",
+    "dev-0294",
+    "dev-0391",
+    "dev-0756"
+  ],
+  "measured_query_groups": 1278,
+  "archived_zero_view_ids": [
+    "dev-0171",
+    "dev-0294"
+  ],
+  "all_candidates_exact": true,
+  "all_full_rankings_exact": true,
+  "comparisons": {
+    "raw_base8": {
+      "max_abs": 0.0,
+      "exact_queries": 1275
+    },
+    "context32": {
+      "max_abs": 0.0,
+      "exact_queries": 1275
+    },
+    "base8": {
+      "max_abs": 0.0,
+      "exact_queries": 1275
+    },
+    "baseline": {
+      "max_abs": 0.0,
+      "exact_queries": 1275
+    },
+    "outer_score": {
+      "max_abs": 0.0,
+      "exact_queries": 1275
+    }
+  },
+  "fresh_encoder": {
+    "logits": {
+      "max_abs": 0.0,
+      "exact": true
+    },
+    "elements": {
+      "max_abs": 0.0,
+      "exact": true
+    },
+    "views": 64,
+    "seconds": 0.7980177000863478,
+    "device": "cuda",
+    "dtype": "torch.bfloat16"
+  },
+  "fresh_encoder_complete_queries": [
+    {
+      "molecule_id": "dev-0000",
+      "candidates": 65,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    },
+    {
+      "molecule_id": "dev-0001",
+      "candidates": 6,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    },
+    {
+      "molecule_id": "dev-0002",
+      "candidates": 1,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    },
+    {
+      "molecule_id": "dev-0003",
+      "candidates": 46,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    },
+    {
+      "molecule_id": "dev-0004",
+      "candidates": 215,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    },
+    {
+      "molecule_id": "dev-0005",
+      "candidates": 124,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    },
+    {
+      "molecule_id": "dev-0006",
+      "candidates": 182,
+      "max_score_abs": 0.0,
+      "full_order_changed": false
+    }
+  ],
+  "fresh_encoder_changed_rankings": 0,
+  "source_sha256": {
+    "verify_development.py": "149637cd323418b9ee3c05ac4ffc6719ce66a0e5b212d047bdd9b349e07b797a",
+    "inference_adapter.py": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+    "baseline_head.py": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+    "runtime_assets.py": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a"
+  },
+  "input_sha256": {
+    "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "features": "e47c8fff18fe1218d4d76f7dcc6eaa1b787a2014aaa79ae6d2a8512d5d5558a7",
+    "spectra": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "encoder_cache": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+    "base8": "40b3d0f4dd7e23907d17ce2e2b46983ddbdf21a8ef2eb1038bdeb50d3bf960e1",
+    "layout": "b55435ea0c7737cc337d11bcd0a941d370b4c42f3bf0eec3332f5ba712e6780a"
+  },
+  "freeze_sha256": "9c21f4f18c574e929743071a3c9d7af0f3811b448c088201f462b1fac1d037f9",
+  "head_audit_sha256": "cd75f8fc729c95217f44178f11926c005b6d54c0814e9db55a46f80cbfec1d52",
+  "holdout_sealed": true,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "no_model_fit": true,
+  "deployment_ensemble_accuracy_evaluated": false,
+  "seconds": 777.6458222999936,
+  "query_checks_sha256": "7500bbf61f6bdb082f75e90f4d0735f533c6444a2431af62877a192184042f04"
+}

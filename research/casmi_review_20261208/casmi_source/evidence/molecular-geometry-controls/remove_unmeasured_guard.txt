@@ -1,0 +1,29 @@
+test_unmeasured_query_keeps_zero_correction (test_molecular_geometry.GeometryContracts.test_unmeasured_query_keeps_zero_correction) ... FAIL
+
+======================================================================
+FAIL: test_unmeasured_query_keeps_zero_correction (test_molecular_geometry.GeometryContracts.test_unmeasured_query_keeps_zero_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 92, in test_unmeasured_query_keeps_zero_correction
+    try:features=materialize(data,model,[3])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\casmi\molecular_geometry.py", line 110, in materialize
+    block=distance_blocks(data['candidates'][lo:hi],data['query'][i],data['views'][vlo:vhi],model)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\casmi\molecular_geometry.py", line 93, in distance_blocks
+    if not all(np.isfinite(v).all() for v in [candidates,query,views,head,bias]):raise ValueError('finite geometry required')
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: finite geometry required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 93, in test_unmeasured_query_keeps_zero_correction
+    except ValueError as error:self.fail('unmeasured data entered geometry: '+str(error))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unmeasured data entered geometry: finite geometry required
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

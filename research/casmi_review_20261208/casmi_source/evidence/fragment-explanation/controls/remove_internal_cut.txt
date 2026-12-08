@@ -1,0 +1,14 @@
+test_loss_admission (test_fragments.Fragments.test_loss_admission) ... FAIL
+
+======================================================================
+FAIL: test_loss_admission (test_fragments.Fragments.test_loss_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 118, in test_loss_admission
+    self.assertFalse(valid_loss(p,c,0,0,((3,4),),1.))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

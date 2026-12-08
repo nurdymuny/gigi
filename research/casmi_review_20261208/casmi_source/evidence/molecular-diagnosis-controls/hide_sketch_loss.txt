@@ -1,0 +1,14 @@
+test_sketch_alias_is_distinct_from_raw_alias (test_geometry_diagnosis.DiagnosisContracts.test_sketch_alias_is_distinct_from_raw_alias) ... FAIL
+
+======================================================================
+FAIL: test_sketch_alias_is_distinct_from_raw_alias (test_geometry_diagnosis.DiagnosisContracts.test_sketch_alias_is_distinct_from_raw_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\geometry-diagnosis-3u_ef0_g\tests\test_geometry_diagnosis.py", line 38, in test_sketch_alias_is_distinct_from_raw_alias
+    self.assertEqual(r['sketch_squared_separation'],0.)
+AssertionError: 2.0 != 0.0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

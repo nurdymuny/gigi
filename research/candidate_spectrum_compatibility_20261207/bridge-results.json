@@ -1,0 +1,3330 @@
+{
+  "scope": "planted synthetic integration only; no molecular ranking or real-data inference",
+  "source_sha256": "c1c546ff4a4cfd16e3f7d075e19a5850ff19ba19eb4b39158dc3f47e7d0a248a",
+  "compatibility_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+  "frozen": {
+    "source_sha256": {
+      "casmi/fragment_score.py": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+      "casmi/fragment_search.py": "a08f04f80fe32d1935faed6d4ab0026418ac27df91834985b2724d4025a6c062",
+      "tests/test_fragments.py": "b839590e5144c64ea8ef596926c976b1ddb3c2db7c9e8013aa803ae4f74bca99",
+      "casmi/f2_fragment_oracle.py": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024"
+    },
+    "f0_freeze_sha256": "cff1fbaad214781ca2ee5b99a6394e257918d23883bd7f2b35e0871d3ea931fc",
+    "f2_freeze_sha256": "a2801f7ce3bf9704ccb5c62d31583fbbc06819a742596e58726310cc5508c442",
+    "original_fixture_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e"
+  },
+  "test_sha256": "50f6e0a0b4d992c1752add77b166176657a89173a746bf86a1bcfd93f6c15e88",
+  "budgets": {
+    "heuristic_assignment_limit": 100000,
+    "milp_node_limit": 100000,
+    "milp_seconds": 60.0
+  },
+  "budget_units_note": "Heuristics count distinct assignment evaluations; MILP counts branch-and-bound nodes with a time ceiling. These are declared separate limits, not equal CPU work.",
+  "interval_target": "Normalized algorithm output; heuristic points are not optimal-score certificates or identity probabilities.",
+  "true_identity_labels_used": false,
+  "real_data_read": false,
+  "fresh_holdout_sealed": true,
+  "no_new_ranking_fit": true,
+  "examples": {
+    "linked": {
+      "ledger": {
+        "candidate_ids": [
+          "A",
+          "B"
+        ],
+        "candidate_masses": [
+          500.0,
+          500.004
+        ],
+        "spectrum_ids": [
+          "s0",
+          "s1"
+        ],
+        "row_capability": [
+          "supported_annotation",
+          "supported_annotation"
+        ],
+        "annotation_status": [
+          "ok",
+          "ok"
+        ],
+        "annotated_neutral_mass": [
+          500.002,
+          500.008
+        ],
+        "annotation_hypotheses": [
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.002,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          },
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.008,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          }
+        ],
+        "mass_state": [
+          [
+            "in_window",
+            "outside_window"
+          ],
+          [
+            "in_window",
+            "in_window"
+          ]
+        ],
+        "metadata_eligible": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "scores": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "score_state": [
+          [
+            "unknown",
+            "unknown"
+          ],
+          [
+            "unknown",
+            "unknown"
+          ]
+        ],
+        "graph_state": [
+          [
+            "not_computed",
+            "not_computed"
+          ],
+          [
+            "not_computed",
+            "not_computed"
+          ]
+        ],
+        "provenance": {
+          "schema": "candidate_spectrum_compatibility_v1",
+          "prior_consistency_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+          "ppm": 10.0,
+          "mass_rule": "abs(candidate_mass-observed_neutral_mass)/observed_neutral_mass*1e6 <= ppm",
+          "matrix_order": "candidate_ids rows; spectrum_ids columns",
+          "supported_adducts": [
+            "[M+H]+",
+            "[M-H]-"
+          ],
+          "graph_executed": false,
+          "automatic_charge_alternatives": false,
+          "annotations_confirmed": false,
+          "independent_replicates_claimed": false,
+          "outside_window_is_molecular_false": false
+        }
+      },
+      "methods": {
+        "greedy": {
+          "scores": {
+            "A": [
+              0.85,
+              null
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "not_computed"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925,
+              "known_coverage": 0.5,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "8d866dfae3d1e9d57c86b2e204c62dce2f19dabcaf17c4fac101195073be3cd7",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "8d866dfae3d1e9d57c86b2e204c62dce2f19dabcaf17c4fac101195073be3cd7",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "a",
+                  "d"
+                ],
+                "score": 0.85,
+                "graph_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 7,
+                "cache_hits": 13,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.85,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  }
+                ],
+                "ledger": {
+                  "score": 0.85,
+                  "selected_weight": 1.0,
+                  "supported_weight": 1.0,
+                  "unmatched_weight": 0,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "voracity": {
+          "scores": {
+            "A": [
+              0.9,
+              null
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "not_computed"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.45,
+              "upper": 0.95
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.45,
+              "upper": 0.95,
+              "known_coverage": 0.5,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "2d0b0adfb46613b0d84c25ffa16bf5c619cf861a11eed613e1924a96d3cbd640",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "2d0b0adfb46613b0d84c25ffa16bf5c619cf861a11eed613e1924a96d3cbd640",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "c",
+                  "p"
+                ],
+                "score": 0.9,
+                "graph_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 9,
+                "cache_hits": 60,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.85,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "c",
+                      "d"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "c",
+                      "p"
+                    ],
+                    "score": 0.9
+                  }
+                ],
+                "ledger": {
+                  "score": 0.9,
+                  "selected_weight": 1.0,
+                  "supported_weight": 1.0,
+                  "unmatched_weight": 0,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "milp": {
+          "scores": {
+            "A": [
+              0.9,
+              null
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "not_computed"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.45,
+              "upper": 0.95
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.45,
+              "upper": 0.95,
+              "known_coverage": 0.5,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "4da961453597d8c4ccab31a9713d556063828d4a699c5664d7b92b522a7258cc",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "4da961453597d8c4ccab31a9713d556063828d4a699c5664d7b92b522a7258cc",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "4254e62962df9115a2a0dc8d8db7488f17deac03b7ceebb9fdf3c1d277ab4a5e",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "c",
+                  "p"
+                ],
+                "score": 0.9,
+                "bound": 0.9,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 1,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "bound": 0.7,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "bound": 0.7,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        }
+      }
+    },
+    "without_relationship": {
+      "ledger": {
+        "candidate_ids": [
+          "A",
+          "B"
+        ],
+        "candidate_masses": [
+          500.0,
+          500.004
+        ],
+        "spectrum_ids": [
+          "s0",
+          "s1"
+        ],
+        "row_capability": [
+          "supported_annotation",
+          "supported_annotation"
+        ],
+        "annotation_status": [
+          "ok",
+          "ok"
+        ],
+        "annotated_neutral_mass": [
+          500.002,
+          500.008
+        ],
+        "annotation_hypotheses": [
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.002,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          },
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.008,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          }
+        ],
+        "mass_state": [
+          [
+            "in_window",
+            "outside_window"
+          ],
+          [
+            "in_window",
+            "in_window"
+          ]
+        ],
+        "metadata_eligible": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "scores": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "score_state": [
+          [
+            "unknown",
+            "unknown"
+          ],
+          [
+            "unknown",
+            "unknown"
+          ]
+        ],
+        "graph_state": [
+          [
+            "not_computed",
+            "not_computed"
+          ],
+          [
+            "not_computed",
+            "not_computed"
+          ]
+        ],
+        "provenance": {
+          "schema": "candidate_spectrum_compatibility_v1",
+          "prior_consistency_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+          "ppm": 10.0,
+          "mass_rule": "abs(candidate_mass-observed_neutral_mass)/observed_neutral_mass*1e6 <= ppm",
+          "matrix_order": "candidate_ids rows; spectrum_ids columns",
+          "supported_adducts": [
+            "[M+H]+",
+            "[M-H]-"
+          ],
+          "graph_executed": false,
+          "automatic_charge_alternatives": false,
+          "annotations_confirmed": false,
+          "independent_replicates_claimed": false,
+          "outside_window_is_molecular_false": false
+        }
+      },
+      "methods": {
+        "greedy": {
+          "scores": {
+            "A": [
+              0.85,
+              null
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "not_computed"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925,
+              "known_coverage": 0.5,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "8d866dfae3d1e9d57c86b2e204c62dce2f19dabcaf17c4fac101195073be3cd7",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "8d866dfae3d1e9d57c86b2e204c62dce2f19dabcaf17c4fac101195073be3cd7",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "decd776416ece3be15c69962a3a87d748dd2711e89a7b0790b833ac785cd8aa1",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "a",
+                  "d"
+                ],
+                "score": 0.85,
+                "graph_sha256": "decd776416ece3be15c69962a3a87d748dd2711e89a7b0790b833ac785cd8aa1",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 7,
+                "cache_hits": 13,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.85,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  }
+                ],
+                "ledger": {
+                  "score": 0.85,
+                  "selected_weight": 1.0,
+                  "supported_weight": 1.0,
+                  "unmatched_weight": 0,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "voracity": {
+          "scores": {
+            "A": [
+              0.85,
+              null
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "not_computed"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925,
+              "known_coverage": 0.5,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "2d0b0adfb46613b0d84c25ffa16bf5c619cf861a11eed613e1924a96d3cbd640",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "2d0b0adfb46613b0d84c25ffa16bf5c619cf861a11eed613e1924a96d3cbd640",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "decd776416ece3be15c69962a3a87d748dd2711e89a7b0790b833ac785cd8aa1",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "a",
+                  "d"
+                ],
+                "score": 0.85,
+                "graph_sha256": "decd776416ece3be15c69962a3a87d748dd2711e89a7b0790b833ac785cd8aa1",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 9,
+                "cache_hits": 59,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.85,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "c",
+                      "d"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "a",
+                      "d"
+                    ],
+                    "score": 0.85
+                  }
+                ],
+                "ledger": {
+                  "score": 0.85,
+                  "selected_weight": 1.0,
+                  "supported_weight": 1.0,
+                  "unmatched_weight": 0,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "milp": {
+          "scores": {
+            "A": [
+              0.85,
+              null
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "not_computed"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.425,
+              "upper": 0.925,
+              "known_coverage": 0.5,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "4da961453597d8c4ccab31a9713d556063828d4a699c5664d7b92b522a7258cc",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "4da961453597d8c4ccab31a9713d556063828d4a699c5664d7b92b522a7258cc",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "decd776416ece3be15c69962a3a87d748dd2711e89a7b0790b833ac785cd8aa1",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "a",
+                  "d"
+                ],
+                "score": 0.85,
+                "bound": 0.85,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "bound": 0.7,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "bound": 0.7,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        }
+      }
+    },
+    "unsupported": {
+      "ledger": {
+        "candidate_ids": [
+          "A"
+        ],
+        "candidate_masses": [
+          500.0
+        ],
+        "spectrum_ids": [
+          "s0"
+        ],
+        "row_capability": [
+          "unsupported_adduct"
+        ],
+        "annotation_status": [
+          "ok"
+        ],
+        "annotated_neutral_mass": [
+          500.00000000000006
+        ],
+        "annotation_hypotheses": [
+          {
+            "adduct": "[M+Na]+",
+            "neutral_mass": 500.00000000000006,
+            "n": 1,
+            "z": 1,
+            "delta": 22.989218,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          }
+        ],
+        "mass_state": [
+          [
+            "in_window"
+          ]
+        ],
+        "metadata_eligible": [
+          [
+            false
+          ]
+        ],
+        "scores": [
+          [
+            null
+          ]
+        ],
+        "score_state": [
+          [
+            "unknown"
+          ]
+        ],
+        "graph_state": [
+          [
+            "not_computed"
+          ]
+        ],
+        "provenance": {
+          "schema": "candidate_spectrum_compatibility_v1",
+          "prior_consistency_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+          "ppm": 10.0,
+          "mass_rule": "abs(candidate_mass-observed_neutral_mass)/observed_neutral_mass*1e6 <= ppm",
+          "matrix_order": "candidate_ids rows; spectrum_ids columns",
+          "supported_adducts": [
+            "[M+H]+",
+            "[M-H]-"
+          ],
+          "graph_executed": false,
+          "automatic_charge_alternatives": false,
+          "annotations_confirmed": false,
+          "independent_replicates_claimed": false,
+          "outside_window_is_molecular_false": false
+        }
+      },
+      "methods": {
+        "greedy": {
+          "scores": {
+            "A": [
+              null
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "not_computed"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "known_coverage": 0.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "c1f07b17a8d59e84a9b4956adfe0151f35d538f9f94850be2f4b91b6c9e01905",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "voracity": {
+          "scores": {
+            "A": [
+              null
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "not_computed"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "known_coverage": 0.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "74a394a340115d4157ea6f3d57a1227f8a0cf0e12aff5af1c38444fb223d074f",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "milp": {
+          "scores": {
+            "A": [
+              null
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "not_computed"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "known_coverage": 0.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "d17a6c278b47c076cde9e4be1598e4f35dafc2fbe65dc18d7079f9187ad902ea",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        }
+      }
+    },
+    "zero": {
+      "ledger": {
+        "candidate_ids": [
+          "A"
+        ],
+        "candidate_masses": [
+          500.0
+        ],
+        "spectrum_ids": [
+          "s0"
+        ],
+        "row_capability": [
+          "supported_annotation"
+        ],
+        "annotation_status": [
+          "ok"
+        ],
+        "annotated_neutral_mass": [
+          500.0
+        ],
+        "annotation_hypotheses": [
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.0,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          }
+        ],
+        "mass_state": [
+          [
+            "in_window"
+          ]
+        ],
+        "metadata_eligible": [
+          [
+            true
+          ]
+        ],
+        "scores": [
+          [
+            null
+          ]
+        ],
+        "score_state": [
+          [
+            "unknown"
+          ]
+        ],
+        "graph_state": [
+          [
+            "not_computed"
+          ]
+        ],
+        "provenance": {
+          "schema": "candidate_spectrum_compatibility_v1",
+          "prior_consistency_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+          "ppm": 10.0,
+          "mass_rule": "abs(candidate_mass-observed_neutral_mass)/observed_neutral_mass*1e6 <= ppm",
+          "matrix_order": "candidate_ids rows; spectrum_ids columns",
+          "supported_adducts": [
+            "[M+H]+",
+            "[M-H]-"
+          ],
+          "graph_executed": false,
+          "automatic_charge_alternatives": false,
+          "annotations_confirmed": false,
+          "independent_replicates_claimed": false,
+          "outside_window_is_molecular_false": false
+        }
+      },
+      "methods": {
+        "greedy": {
+          "scores": {
+            "A": [
+              0.0
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 0.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "known_coverage": 1.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "c1f07b17a8d59e84a9b4956adfe0151f35d538f9f94850be2f4b91b6c9e01905",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "057e9b585350bb548c7a3e0d03713b6260c299a472bf7b92ba450fe71dcc6c55",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [],
+                "score": 0.0,
+                "graph_sha256": "057e9b585350bb548c7a3e0d03713b6260c299a472bf7b92ba450fe71dcc6c55",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 1,
+                "cache_hits": 3,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.0,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [],
+                    "score": 0.0
+                  }
+                ],
+                "ledger": {
+                  "score": 0.0,
+                  "selected_weight": 0,
+                  "supported_weight": 0,
+                  "unmatched_weight": 1.0,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "voracity": {
+          "scores": {
+            "A": [
+              0.0
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 0.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "known_coverage": 1.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "74a394a340115d4157ea6f3d57a1227f8a0cf0e12aff5af1c38444fb223d074f",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "057e9b585350bb548c7a3e0d03713b6260c299a472bf7b92ba450fe71dcc6c55",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [],
+                "score": 0.0,
+                "graph_sha256": "057e9b585350bb548c7a3e0d03713b6260c299a472bf7b92ba450fe71dcc6c55",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 1,
+                "cache_hits": 24,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.0,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [],
+                    "score": 0.0
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [],
+                    "score": 0.0
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [],
+                    "score": 0.0
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [],
+                    "score": 0.0
+                  }
+                ],
+                "ledger": {
+                  "score": 0.0,
+                  "selected_weight": 0,
+                  "supported_weight": 0,
+                  "unmatched_weight": 1.0,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "milp": {
+          "scores": {
+            "A": [
+              0.0
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 0.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 0.0,
+              "known_coverage": 1.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "d17a6c278b47c076cde9e4be1598e4f35dafc2fbe65dc18d7079f9187ad902ea",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "057e9b585350bb548c7a3e0d03713b6260c299a472bf7b92ba450fe71dcc6c55",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [],
+                "score": 0.0,
+                "bound": 0.0,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        }
+      }
+    },
+    "uncomputed": {
+      "ledger": {
+        "candidate_ids": [
+          "A"
+        ],
+        "candidate_masses": [
+          500.0
+        ],
+        "spectrum_ids": [
+          "s0"
+        ],
+        "row_capability": [
+          "supported_annotation"
+        ],
+        "annotation_status": [
+          "ok"
+        ],
+        "annotated_neutral_mass": [
+          500.0
+        ],
+        "annotation_hypotheses": [
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.0,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          }
+        ],
+        "mass_state": [
+          [
+            "in_window"
+          ]
+        ],
+        "metadata_eligible": [
+          [
+            true
+          ]
+        ],
+        "scores": [
+          [
+            null
+          ]
+        ],
+        "score_state": [
+          [
+            "unknown"
+          ]
+        ],
+        "graph_state": [
+          [
+            "not_computed"
+          ]
+        ],
+        "provenance": {
+          "schema": "candidate_spectrum_compatibility_v1",
+          "prior_consistency_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+          "ppm": 10.0,
+          "mass_rule": "abs(candidate_mass-observed_neutral_mass)/observed_neutral_mass*1e6 <= ppm",
+          "matrix_order": "candidate_ids rows; spectrum_ids columns",
+          "supported_adducts": [
+            "[M+H]+",
+            "[M-H]-"
+          ],
+          "graph_executed": false,
+          "automatic_charge_alternatives": false,
+          "annotations_confirmed": false,
+          "independent_replicates_claimed": false,
+          "outside_window_is_molecular_false": false
+        }
+      },
+      "methods": {
+        "greedy": {
+          "scores": {
+            "A": [
+              null
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "not_computed"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "known_coverage": 0.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "c1f07b17a8d59e84a9b4956adfe0151f35d538f9f94850be2f4b91b6c9e01905",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "voracity": {
+          "scores": {
+            "A": [
+              null
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "not_computed"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "known_coverage": 0.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "74a394a340115d4157ea6f3d57a1227f8a0cf0e12aff5af1c38444fb223d074f",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "milp": {
+          "scores": {
+            "A": [
+              null
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "not_computed"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.0,
+              "upper": 1.0,
+              "known_coverage": 0.0,
+              "spectrum_count": 1,
+              "spectrum_ids": [
+                "s0"
+              ],
+              "normalized_weights": [
+                1.0
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "d17a6c278b47c076cde9e4be1598e4f35dafc2fbe65dc18d7079f9187ad902ea",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [],
+          "calls": [],
+          "candidate_ids": [
+            "A"
+          ],
+          "spectrum_ids": [
+            "s0"
+          ],
+          "weights": [
+            1.0
+          ],
+          "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        }
+      }
+    },
+    "complete": {
+      "ledger": {
+        "candidate_ids": [
+          "A",
+          "B"
+        ],
+        "candidate_masses": [
+          500.0,
+          500.0
+        ],
+        "spectrum_ids": [
+          "s0",
+          "s1"
+        ],
+        "row_capability": [
+          "supported_annotation",
+          "supported_annotation"
+        ],
+        "annotation_status": [
+          "ok",
+          "ok"
+        ],
+        "annotated_neutral_mass": [
+          500.0,
+          500.0
+        ],
+        "annotation_hypotheses": [
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.0,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          },
+          {
+            "adduct": "[M+H]+",
+            "neutral_mass": 500.0,
+            "n": 1,
+            "z": 1,
+            "delta": 1.007276,
+            "sign": 1,
+            "origin": "annotated",
+            "status": "unconfirmed"
+          }
+        ],
+        "mass_state": [
+          [
+            "in_window",
+            "in_window"
+          ],
+          [
+            "in_window",
+            "in_window"
+          ]
+        ],
+        "metadata_eligible": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "scores": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "score_state": [
+          [
+            "unknown",
+            "unknown"
+          ],
+          [
+            "unknown",
+            "unknown"
+          ]
+        ],
+        "graph_state": [
+          [
+            "not_computed",
+            "not_computed"
+          ],
+          [
+            "not_computed",
+            "not_computed"
+          ]
+        ],
+        "provenance": {
+          "schema": "candidate_spectrum_compatibility_v1",
+          "prior_consistency_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+          "ppm": 10.0,
+          "mass_rule": "abs(candidate_mass-observed_neutral_mass)/observed_neutral_mass*1e6 <= ppm",
+          "matrix_order": "candidate_ids rows; spectrum_ids columns",
+          "supported_adducts": [
+            "[M+H]+",
+            "[M-H]-"
+          ],
+          "graph_executed": false,
+          "automatic_charge_alternatives": false,
+          "annotations_confirmed": false,
+          "independent_replicates_claimed": false,
+          "outside_window_is_molecular_false": false
+        }
+      },
+      "methods": {
+        "greedy": {
+          "scores": {
+            "A": [
+              0.9,
+              0.1
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "scored"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.5,
+              "upper": 0.5
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.5,
+              "upper": 0.5,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "8d866dfae3d1e9d57c86b2e204c62dce2f19dabcaf17c4fac101195073be3cd7",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "8d866dfae3d1e9d57c86b2e204c62dce2f19dabcaf17c4fac101195073be3cd7",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [
+            [
+              "B",
+              "A"
+            ]
+          ],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "8cb118f8e5004ac561f334c14ae7298bdc4c326354d2bbf376cce3e9293bcca2",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.9,
+                "graph_sha256": "8cb118f8e5004ac561f334c14ae7298bdc4c326354d2bbf376cce3e9293bcca2",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.9,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.9
+                  }
+                ],
+                "ledger": {
+                  "score": 0.9,
+                  "selected_weight": 0.9,
+                  "supported_weight": 0.9,
+                  "unmatched_weight": 0.09999999999999998,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s1",
+              "graph_sha256": "8efa4396acd52e6498076b9bcfe7ee362d8b12990214179edfcaa03555d0c22e",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.1,
+                "graph_sha256": "8efa4396acd52e6498076b9bcfe7ee362d8b12990214179edfcaa03555d0c22e",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.1,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.1
+                  }
+                ],
+                "ledger": {
+                  "score": 0.1,
+                  "selected_weight": 0.1,
+                  "supported_weight": 0.1,
+                  "unmatched_weight": 0.9,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "greedy",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 6,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:greedy:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "voracity": {
+          "scores": {
+            "A": [
+              0.9,
+              0.1
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "scored"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.5,
+              "upper": 0.5
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.5,
+              "upper": 0.5,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "2d0b0adfb46613b0d84c25ffa16bf5c619cf861a11eed613e1924a96d3cbd640",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "2d0b0adfb46613b0d84c25ffa16bf5c619cf861a11eed613e1924a96d3cbd640",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [
+            [
+              "B",
+              "A"
+            ]
+          ],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "8cb118f8e5004ac561f334c14ae7298bdc4c326354d2bbf376cce3e9293bcca2",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.9,
+                "graph_sha256": "8cb118f8e5004ac561f334c14ae7298bdc4c326354d2bbf376cce3e9293bcca2",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.9,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.9
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.9
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.9
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.9
+                  }
+                ],
+                "ledger": {
+                  "score": 0.9,
+                  "selected_weight": 0.9,
+                  "supported_weight": 0.9,
+                  "unmatched_weight": 0.09999999999999998,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s1",
+              "graph_sha256": "8efa4396acd52e6498076b9bcfe7ee362d8b12990214179edfcaa03555d0c22e",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.1,
+                "graph_sha256": "8efa4396acd52e6498076b9bcfe7ee362d8b12990214179edfcaa03555d0c22e",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.1,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.1
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.1
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.1
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.1
+                  }
+                ],
+                "ledger": {
+                  "score": 0.1,
+                  "selected_weight": 0.1,
+                  "supported_weight": 0.1,
+                  "unmatched_weight": 0.9,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "method": "voracity",
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+                "kappa": 0.5,
+                "lambda_m": 0.5,
+                "work_limit": 100000,
+                "evaluations": 2,
+                "cache_hits": 32,
+                "budget_exhausted": false,
+                "greedy_complete": true,
+                "greedy_score": 0.7,
+                "trace": [
+                  {
+                    "stage": "greedy",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "single",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "backward",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  },
+                  {
+                    "stage": "pair",
+                    "assignment": [
+                      "root"
+                    ],
+                    "score": 0.7
+                  }
+                ],
+                "ledger": {
+                  "score": 0.7,
+                  "selected_weight": 0.7,
+                  "supported_weight": 0.7,
+                  "unmatched_weight": 0.30000000000000004,
+                  "coverage_forgone": 0
+                }
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:voracity:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        },
+        "milp": {
+          "scores": {
+            "A": [
+              0.9,
+              0.1
+            ],
+            "B": [
+              0.7,
+              0.7
+            ]
+          },
+          "graph_state": {
+            "A": [
+              "scored",
+              "scored"
+            ],
+            "B": [
+              "scored",
+              "scored"
+            ]
+          },
+          "bounds": {
+            "A": {
+              "lower": 0.5,
+              "upper": 0.5
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7
+            }
+          },
+          "interval_receipts": {
+            "A": {
+              "lower": 0.5,
+              "upper": 0.5,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "4da961453597d8c4ccab31a9713d556063828d4a699c5664d7b92b522a7258cc",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            },
+            "B": {
+              "lower": 0.7,
+              "upper": 0.7,
+              "known_coverage": 1.0,
+              "spectrum_count": 2,
+              "spectrum_ids": [
+                "s0",
+                "s1"
+              ],
+              "normalized_weights": [
+                0.5,
+                0.5
+              ],
+              "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+              "comparison_fingerprint": "4da961453597d8c4ccab31a9713d556063828d4a699c5664d7b92b522a7258cc",
+              "semantics": "completion envelope for normalized algorithm output; not statistical uncertainty or molecular truth"
+            }
+          },
+          "dominates": [
+            [
+              "B",
+              "A"
+            ]
+          ],
+          "calls": [
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s0",
+              "graph_sha256": "8cb118f8e5004ac561f334c14ae7298bdc4c326354d2bbf376cce3e9293bcca2",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.9,
+                "bound": 0.9,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "A",
+              "spectrum_id": "s1",
+              "graph_sha256": "8efa4396acd52e6498076b9bcfe7ee362d8b12990214179edfcaa03555d0c22e",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.1,
+                "bound": 0.1,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s0",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "bound": 0.7,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            },
+            {
+              "candidate_id": "B",
+              "spectrum_id": "s1",
+              "graph_sha256": "4e8d54e359b9adb9d64a45d1b300276f01dea7a57d3593caa687eaf17bf9efae",
+              "kappa": 0.5,
+              "lambda_m": 0.5,
+              "budgets": {
+                "heuristic_assignment_limit": 100000,
+                "milp_node_limit": 100000,
+                "milp_seconds": 60.0
+              },
+              "solver_result": {
+                "assignment": [
+                  "root"
+                ],
+                "score": 0.7,
+                "bound": 0.7,
+                "gap": 0.0,
+                "certified": true,
+                "status": 0,
+                "nodes": 0,
+                "objective_scale": 1000000.0
+              }
+            }
+          ],
+          "candidate_ids": [
+            "A",
+            "B"
+          ],
+          "spectrum_ids": [
+            "s0",
+            "s1"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "objective_id": "normalized_algorithm_output:milp:kappa=.5:lambda=.5:assignment100000:milp100000/60s",
+          "target": "normalized_algorithm_output",
+          "probability_of_true_identity": false,
+          "interval_certifies_optimal_graph_score": false
+        }
+      }
+    }
+  },
+  "controls_sha256": "dbb1c6e3deca2285bf54eca0ade9a4f03ee6c03235cce42e92a941d615d41ea6"
+}

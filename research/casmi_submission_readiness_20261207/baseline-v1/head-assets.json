@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "assets": {
+    "baseline_heads.json": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3"
+  },
+  "portable_files": [
+    "baseline_head.py",
+    "assets/baseline_heads.json"
+  ],
+  "scorer_sha256": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+  "audit_sha256": "cd75f8fc729c95217f44178f11926c005b6d54c0814e9db55a46f80cbfec1d52",
+  "contains_raw_identities": false,
+  "contains_labels": false,
+  "contains_measurements": false
+}

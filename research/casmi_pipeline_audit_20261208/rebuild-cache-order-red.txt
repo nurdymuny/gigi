@@ -1,0 +1,26 @@
+test_load_binds_encoder_before_measurements (test_rebuild_contract.RebuildContractTests.test_load_binds_encoder_before_measurements) ... FAIL
+
+======================================================================
+FAIL: test_load_binds_encoder_before_measurements (test_rebuild_contract.RebuildContractTests.test_load_binds_encoder_before_measurements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\test_rebuild_contract.py", line 96, in test_load_binds_encoder_before_measurements
+    with self.assertRaisesRegex(ValueError,'encoder cache'):reader.load()
+                                                            ^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\casmi_pipeline_audit_20261208\rebuild_inputs.py", line 98, in load
+    with np.load(checked(CACHE/'layout.npz',manifest['files']['layout.npz']),allow_pickle=False) as raw:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+AssertionError: Measurements opened too early
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (failures=1)

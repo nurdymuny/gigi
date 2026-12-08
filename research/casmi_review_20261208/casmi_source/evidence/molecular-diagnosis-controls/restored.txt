@@ -1,0 +1,10 @@
+test_exhaustive_audit_catches_a_planted_greedy_miss (test_geometry_diagnosis.DiagnosisContracts.test_exhaustive_audit_catches_a_planted_greedy_miss) ... ok
+test_exhaustive_audit_recognizes_a_greedy_optimum (test_geometry_diagnosis.DiagnosisContracts.test_exhaustive_audit_recognizes_a_greedy_optimum) ... ok
+test_head_loss_and_squaring_loss_are_distinct (test_geometry_diagnosis.DiagnosisContracts.test_head_loss_and_squaring_loss_are_distinct) ... ok
+test_probability_distance_can_reverse_a_logit_margin (test_geometry_diagnosis.DiagnosisContracts.test_probability_distance_can_reverse_a_logit_margin) ... ok
+test_sketch_alias_is_distinct_from_raw_alias (test_geometry_diagnosis.DiagnosisContracts.test_sketch_alias_is_distinct_from_raw_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK

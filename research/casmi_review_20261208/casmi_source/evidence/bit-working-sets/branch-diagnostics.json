@@ -1,0 +1,40 @@
+{
+  "variance": {
+    "backward_status_counts": {
+      "eligible_completed": 20
+    },
+    "selected_branches": {
+      "forward": 20
+    },
+    "folds_accepting_swaps": 0,
+    "selected_budget_counts": {
+      "1": 10,
+      "2": 6,
+      "4": 4
+    },
+    "source_pair_rows": [
+      7793,
+      7870
+    ],
+    "max_compact_rows": 65
+  },
+  "hash": {
+    "backward_status_counts": {
+      "eligible_completed": 20
+    },
+    "selected_branches": {
+      "forward": 20
+    },
+    "folds_accepting_swaps": 0,
+    "selected_budget_counts": {
+      "1": 9,
+      "2": 3,
+      "4": 8
+    },
+    "source_pair_rows": [
+      7793,
+      7870
+    ],
+    "max_compact_rows": 65
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+local-work/
+numba-cache/
+*.nbc
+*.nbi

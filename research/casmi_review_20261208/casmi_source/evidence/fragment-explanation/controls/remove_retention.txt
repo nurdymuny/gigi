@@ -1,0 +1,25 @@
+test_retention (test_fragments.Fragments.test_retention) ... FAIL
+
+======================================================================
+FAIL: test_retention (test_fragments.Fragments.test_retention)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 49, in test_retention
+    self.assertEqual(retain(b,('a','d'),('a','p')),('a','d'))
+AssertionError: Tuples differ: ('a', 'p') != ('a', 'd')
+
+First differing element 1:
+'p'
+'d'
+
+- ('a', 'p')
+?        ^
+
++ ('a', 'd')
+?        ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,21 @@
+test_ties_do_not_look_at_truth (test_ranking.RankingContracts.test_ties_do_not_look_at_truth) ... FAIL
+
+======================================================================
+FAIL: test_ties_do_not_look_at_truth (test_ranking.RankingContracts.test_ties_do_not_look_at_truth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 55, in test_ties_do_not_look_at_truth
+    self.assertEqual(stable_rank([2., 2., 1.], ['b', 'a', 'c']), [1, 0, 2])
+AssertionError: Lists differ: [0, 1, 2] != [1, 0, 2]
+
+First differing element 0:
+0
+1
+
+- [0, 1, 2]
++ [1, 0, 2]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-12-08T02:52:39.692825+00:00",
+  "protocol_sha256": "1fa5310506e8b1cac99abd9aa8b44911048d7ea565ead337f2fc24869ed10c98",
+  "source_sha256": "bda4bd077df7d1989f17a2dc31f1d6ddd64e562f6eea30c083ae857467fefcfb",
+  "core_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+  "ranking_helper_sha256": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+  "input_sha256": {
+    "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "spectra": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "identities": "66a9274ec6c79e605c8e6e33d09ae5950fcaf894d8fc2ebda879392e73017dd0",
+    "pool": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "chemistry": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+    "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+    "cohort": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9"
+  },
+  "measured_columns": [
+    "official_key",
+    "row_id",
+    "precursor_mz",
+    "adduct",
+    "ionization_mode",
+    "ms2_mzs",
+    "ms2_normalized_intensities"
+  ],
+  "fresh_holdout_sealed": true,
+  "reservation_roles": {
+    "train_pool": 47357,
+    "validation": 2048,
+    "test": 4096
+  },
+  "ms1_envelope_available": false,
+  "baseline_adapter_sha256": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+  "baseline_notebook_sha256": "52e5f42042649b4d88b962ce6ff4f4a78639b7f09c0d2f65a3fa2f62c4286427",
+  "disclosure": "Known case motivated charge-two probe; all results are retrospective development evidence."
+}

@@ -1,0 +1,19 @@
+test_layered_model (unittest.loader._FailedTest.test_layered_model) ... ERROR
+
+======================================================================
+ERROR: test_layered_model (unittest.loader._FailedTest.test_layered_model)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_layered_model
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_layered_model.py", line 7, in <module>
+    from layered_model import collate_graphs, LayeredRanker, validate_graph
+ModuleNotFoundError: No module named 'layered_model'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

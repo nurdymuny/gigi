@@ -1,0 +1,19 @@
+test_rank (unittest.loader._FailedTest.test_rank) ... ERROR
+
+======================================================================
+ERROR: test_rank (unittest.loader._FailedTest.test_rank)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rank
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_rank.py", line 5, in <module>
+    from rank import (Dataset, candidate_matrix, shared_mask, center_and_scale,
+ModuleNotFoundError: No module named 'rank'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

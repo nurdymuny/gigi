@@ -1,0 +1,23 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "versions": {
+    "numpy": "2.4.0",
+    "pandas": "3.0.1",
+    "scipy": "1.16.3",
+    "rdkit": "2026.3.3",
+    "pyarrow": "23.0.1"
+  },
+  "scope": "Diagnostic runtime; frozen encoder was not run",
+  "source_hashes": {
+    "PROTOCOL.md": "1fa5310506e8b1cac99abd9aa8b44911048d7ea565ead337f2fc24869ed10c98",
+    "consistency.py": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+    "run_census.py": "bda4bd077df7d1989f17a2dc31f1d6ddd64e562f6eea30c083ae857467fefcfb",
+    "test_consistency.py": "14306d263b9191c580c8bf39c2e421f6eb1376aa12f3377811badfa5acb0c620",
+    "test_measured_runner.py": "c7e9bc99e62cf17c80a43a391b3e03a36681e833b8b9187356ae0ffb328f5535",
+    "check_controls.py": "3c8f0e8e9ad344551ad551f985aa355b8c66ef2bf09b5dd56b5b90489831690f",
+    "check_runner_controls.py": "939938a3e9a1ca5694fae3087824e631cab2fa377e0e329b8569ba8b56a9587f",
+    "complete_candidate_comparison.py": "730f269b074704876f9f5ea7d3282fb1d45a2581c5b7966495d026adf81dfd75",
+    "test_candidate_comparison.py": "3b7e1c59fc1e138db81eb64ac048e7633f30c0cd6bc53445c9d4716d82af0f4a",
+    "prepare_identity_cache.py": "62c4aac7a85ce74ba4d9949aaea51688e5573f4403c54713cfc81797a442c852"
+  }
+}

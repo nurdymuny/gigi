@@ -1,0 +1,10 @@
+{
+  "folds": 5,
+  "stages_replayed": 10,
+  "molecules": 1280,
+  "all_archived_reciprocal_ranks_exact": true,
+  "mrr": 0.8553707165230602,
+  "top1": 994,
+  "input_manifest_sha256": "fd2bad056912258b2531901b906318e293cbf1639c5ad62fa5f6e25b33bf61d3",
+  "holdout_sealed": true
+}

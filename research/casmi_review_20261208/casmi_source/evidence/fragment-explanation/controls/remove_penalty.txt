@@ -1,0 +1,14 @@
+test_planted_edge_and_relative_penalty (test_fragments.Fragments.test_planted_edge_and_relative_penalty) ... FAIL
+
+======================================================================
+FAIL: test_planted_edge_and_relative_penalty (test_fragments.Fragments.test_planted_edge_and_relative_penalty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 21, in test_planted_edge_and_relative_penalty
+    self.assertAlmostEqual(p.score(('d','c')),.7)
+AssertionError: 1.0 != 0.7 within 7 places (0.30000000000000004 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

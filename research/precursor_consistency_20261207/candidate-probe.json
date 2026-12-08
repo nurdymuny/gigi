@@ -1,0 +1,36 @@
+{
+  "scope": "retrospective candidate availability and cost; not a ranking result",
+  "code_sha256": "730f269b074704876f9f5ea7d3282fb1d45a2581c5b7966495d026adf81dfd75",
+  "protocol_sha256": "1fa5310506e8b1cac99abd9aa8b44911048d7ea565ead337f2fc24869ed10c98",
+  "freeze_sha256": "7fbbc9b7f7b2ad1b37d81e399357e324c6bdf74a29792ab745ac3766ad0ad23e",
+  "decisions_sha256": "c50ca8adc07c75b0245fbf6f8bd578da17505e370181cddf9a70ea12fb8cff13",
+  "identity_cache_sha256": "26c2bab7a2d3a52fb88bdb8f83936f449fb5c28f83e9b1658fef6f893b32716d",
+  "answer_comparison_sha256": "20c841ee0c47c641fdf1f93b292da4db27649f534551eef0b8ae3075a82468df",
+  "queries": 1280,
+  "correct_before": 1266,
+  "correct_after": 1267,
+  "original_candidates": 165444,
+  "union_candidates": 181833,
+  "added_candidates": 16389,
+  "added_distractors": 16388,
+  "affected_queries": 1066,
+  "affected_previously_covered_queries": 1058,
+  "newly_available": [
+    "dev-0283"
+  ],
+  "lost_answers": [],
+  "empty_before": 5,
+  "empty_after": 3,
+  "added_candidate_quantiles": {
+    "min": 0.0,
+    "median": 8.0,
+    "p90": 29.0,
+    "max": 297.0
+  },
+  "fresh_holdout_sealed": true,
+  "measurements_reread": false,
+  "no_model_fit": true,
+  "no_ranking_score_computed": true,
+  "no_baseline_change": true,
+  "automatic_charge_corrections": 0
+}

@@ -1,0 +1,169 @@
+{
+  "scope": "metadata-only; no new rank outcomes, fitting or fresh holdout access",
+  "counts": {
+    "rows": 3951,
+    "malformed_or_empty": 448,
+    "all_values_valid": 3503,
+    "singleton_distinct_energy": 2542,
+    "multiple_distinct_energies": 961,
+    "original_builder_known": 0,
+    "singleton_slope_queries": 734,
+    "singleton_slope_rows": 2458,
+    "singleton_slope_queries_with_unknown_stratum": 0,
+    "singleton_slope_rows_with_unknown_stratum": 0,
+    "known_strata_only_singleton_slope_queries": 734,
+    "known_strata_only_singleton_slope_rows": 2458
+  },
+  "raw_types": {
+    "ndarray": 3503,
+    "NoneType": 448
+  },
+  "array_lengths": {
+    "1": 2542,
+    "3": 778,
+    "0": 448,
+    "4": 164,
+    "5": 8,
+    "2": 11
+  },
+  "valid_distinct_energy_counts": {
+    "1": 2542,
+    "3": 778,
+    "0": 448,
+    "4": 164,
+    "5": 8,
+    "2": 11
+  },
+  "most_common_energy_arrays": [
+    {
+      "values": [
+        40.0
+      ],
+      "rows": 667
+    },
+    {
+      "values": [
+        60.0
+      ],
+      "rows": 629
+    },
+    {
+      "values": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "rows": 602
+    },
+    {
+      "values": [
+        20.0
+      ],
+      "rows": 373
+    },
+    {
+      "values": [
+        13.0
+      ],
+      "rows": 17
+    },
+    {
+      "values": [
+        13.1
+      ],
+      "rows": 13
+    },
+    {
+      "values": [
+        12.8
+      ],
+      "rows": 12
+    },
+    {
+      "values": [
+        36.0
+      ],
+      "rows": 10
+    },
+    {
+      "values": [
+        13.2
+      ],
+      "rows": 10
+    },
+    {
+      "values": [
+        12.2
+      ],
+      "rows": 10
+    },
+    {
+      "values": [
+        39.0
+      ],
+      "rows": 9
+    },
+    {
+      "values": [
+        12.9
+      ],
+      "rows": 8
+    },
+    {
+      "values": [
+        39.1
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        29.4
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        12.5
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        39.5
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        19.7
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        13.3
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        13.6
+      ],
+      "rows": 7
+    },
+    {
+      "values": [
+        40.8
+      ],
+      "rows": 7
+    }
+  ],
+  "slope_unknown_queries": [],
+  "proposed_scalar_rule": "Use scalar only when input has one distinct, finite, nonnegative measured energy; retain complete raw vector; never average different exposures into an invented scalar.",
+  "sources": {
+    "script": "edfce8423534409b90ff22039939e9da684c250a83a94b4ee116e1436df4a76e",
+    "census": "5b3f5eae5758a3937f85390bb4f5fbaa4922fe161e1de56cd62834dbf418624a",
+    "full_feature_freeze": "6e7c9b26d40d4cfe3b6fd396cfb24d90914cbce82ac240bef60fc8943240d7e5"
+  },
+  "fresh_measurements_loaded": false
+}

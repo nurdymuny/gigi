@@ -1,0 +1,44 @@
+test_bits_reconstruct_dot_and_respect_bit_order (test_bit_experiment.BitContracts.test_bits_reconstruct_dot_and_respect_bit_order) ... ok
+test_listwise_gradient_and_equal_molecule_weight (test_bit_experiment.BitContracts.test_listwise_gradient_and_equal_molecule_weight) ... ok
+test_qr_preserves_unexplained_energy_and_every_subset (test_bit_experiment.BitContracts.test_qr_preserves_unexplained_energy_and_every_subset) ... ok
+test_reservation_excludes_every_opened_identity (test_bit_experiment.BitContracts.test_reservation_excludes_every_opened_identity) ... ok
+test_correction_fits_planted_bit_and_zero_retains_baseline (test_bit_fit.BitFitContracts.test_correction_fits_planted_bit_and_zero_retains_baseline) ... ok
+test_training_independent_of_heldout_measurements (test_bit_fit.BitFitContracts.test_training_independent_of_heldout_measurements) ... ok
+test_elastic_regularization_uses_original_row_count (test_bit_geometry.BitGeometryContracts.test_elastic_regularization_uses_original_row_count) ... ok
+test_residual_target_removes_existing_baseline_margin (test_bit_geometry.BitGeometryContracts.test_residual_target_removes_existing_baseline_margin) ... ok
+test_screen_is_training_only_and_answer_blind (test_bit_geometry.BitGeometryContracts.test_screen_is_training_only_and_answer_blind) ... ok
+test_candidate_generation_failures_stay_in_denominator (test_evaluation.EvaluationTests.test_candidate_generation_failures_stay_in_denominator) ... ok
+test_duplicate_guesses_do_not_improve_rank (test_evaluation.EvaluationTests.test_duplicate_guesses_do_not_improve_rank) ... ok
+test_grouped_splits_stable_and_nonempty (test_evaluation.EvaluationTests.test_grouped_splits_stable_and_nonempty) ... ok
+test_missing_or_extra_molecules_refused (test_evaluation.EvaluationTests.test_missing_or_extra_molecules_refused) ... ok
+test_molecule_leakage_refused (test_evaluation.EvaluationTests.test_molecule_leakage_refused) ... ok
+test_paired_bootstrap_is_by_molecule (test_evaluation.EvaluationTests.test_paired_bootstrap_is_by_molecule) ... ok
+test_rank_and_cutoff (test_evaluation.EvaluationTests.test_rank_and_cutoff) ... ok
+test_spectrum_leakage_refused (test_evaluation.EvaluationTests.test_spectrum_leakage_refused) ... ok
+test_fold_exposes_weak_contrast_to_one_atom_search (test_folding.FoldContracts.test_fold_exposes_weak_contrast_to_one_atom_search) ... ok
+test_insufficient_evidence_keeps_raw_coordinates (test_folding.FoldContracts.test_insufficient_evidence_keeps_raw_coordinates) ... ok
+test_reconstruction_and_feature_order_are_binding (test_folding.FoldContracts.test_reconstruction_and_feature_order_are_binding) ... ok
+test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high (test_folding.FoldContracts.test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high) ... ok
+test_training_geometry_ignores_heldout_and_labels (test_folding.FoldContracts.test_training_geometry_ignores_heldout_and_labels) ... ok
+test_validation_acceptance_and_ties_keep_raw (test_folding.FoldContracts.test_validation_acceptance_and_ties_keep_raw) ... ok
+test_lift_retains_wrong_candidate_before_answer (test_observable_fold.ObservableFoldContracts.test_lift_retains_wrong_candidate_before_answer) ... ok
+test_near_equal_contrasts_are_not_identified (test_observable_fold.ObservableFoldContracts.test_near_equal_contrasts_are_not_identified) ... ok
+test_notebook_query_certificate_and_forbidden_destination (test_observable_fold.ObservableFoldContracts.test_notebook_query_certificate_and_forbidden_destination) ... ok
+test_quotient_fit_matches_full_fit_and_training_scale (test_observable_fold.ObservableFoldContracts.test_quotient_fit_matches_full_fit_and_training_scale) ... ok
+test_quotient_loss_preserves_multiplicity_and_individual_answer (test_observable_fold.ObservableFoldContracts.test_quotient_loss_preserves_multiplicity_and_individual_answer) ... ok
+test_missing_arrays_are_not_empty_arrays (test_peaks.PeakIdentityTests.test_missing_arrays_are_not_empty_arrays) ... ok
+test_order_invariant_but_bit_changes_detected (test_peaks.PeakIdentityTests.test_order_invariant_but_bit_changes_detected) ... ok
+test_native_ranking_and_frozen_replay (test_pipeline.PipelineTest.test_native_ranking_and_frozen_replay) ... ok
+test_candidate_window_uses_measurement (test_ranking.RankingContracts.test_candidate_window_uses_measurement) ... ok
+test_context_changes_relative_scores (test_ranking.RankingContracts.test_context_changes_relative_scores) ... ok
+test_group_weight_not_row_weight (test_ranking.RankingContracts.test_group_weight_not_row_weight) ... ok
+test_pretraining_alias_refused (test_ranking.RankingContracts.test_pretraining_alias_refused) ... ok
+test_remove_redundancy_but_keep_near_collinearity (test_ranking.RankingContracts.test_remove_redundancy_but_keep_near_collinearity) ... ok
+test_scaler_fits_training_only (test_ranking.RankingContracts.test_scaler_fits_training_only) ... ok
+test_stereo_removed_before_tautomers (test_ranking.RankingContracts.test_stereo_removed_before_tautomers) ... ok
+test_ties_do_not_look_at_truth (test_ranking.RankingContracts.test_ties_do_not_look_at_truth) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 3.557s
+
+OK

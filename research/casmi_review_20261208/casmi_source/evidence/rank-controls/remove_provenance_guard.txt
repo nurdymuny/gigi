@@ -1,0 +1,15 @@
+test_crossfit_baseline_and_zero_correction (test_rank_voracity.RankContracts.test_crossfit_baseline_and_zero_correction) ... FAIL
+
+======================================================================
+FAIL: test_crossfit_baseline_and_zero_correction (test_rank_voracity.RankContracts.test_crossfit_baseline_and_zero_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 152, in test_crossfit_baseline_and_zero_correction
+    with self.assertRaisesRegex(ValueError,'overlap'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=1)

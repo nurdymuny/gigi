@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "test": "learned_contrast",
+      "method": "forward",
+      "raw_loss": 0.9987767063816018,
+      "folded_loss": 5.842042178053501e-31,
+      "failed_ablations": [
+        "remove_fold",
+        "remove_contrast"
+      ],
+      "restored_pass": true
+    },
+    {
+      "test": "learned_contrast",
+      "method": "v2",
+      "raw_loss": 0.9987767063816018,
+      "folded_loss": 5.842042178053501e-31,
+      "failed_ablations": [
+        "remove_fold",
+        "remove_contrast"
+      ],
+      "restored_pass": true
+    },
+    {
+      "test": "specified_coordinate_map",
+      "mechanism": "backward",
+      "disabled": "forward_swap",
+      "assertion_failed": true,
+      "restored_pass": true
+    },
+    {
+      "test": "specified_coordinate_map",
+      "mechanism": "swaps",
+      "disabled": "hybrid",
+      "assertion_failed": true,
+      "restored_pass": true
+    },
+    {
+      "test": "specified_coordinate_map",
+      "mechanism": "forward_retention_route",
+      "disabled": "backward",
+      "assertion_failed": true,
+      "restored_pass": true
+    }
+  ],
+  "caveat": "Backward-only API ablation changes multiple paths; isolated production forward-retention mutations remain in evidence/bit-rust-controls."
+}

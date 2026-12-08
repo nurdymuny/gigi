@@ -1,0 +1,21 @@
+test_molecular_geometry (unittest.loader._FailedTest.test_molecular_geometry) ... ERROR
+
+======================================================================
+ERROR: test_molecular_geometry (unittest.loader._FailedTest.test_molecular_geometry)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_molecular_geometry
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_molecular_geometry.py", line 4, in <module>
+    from casmi.molecular_geometry import learn_metric, fixed_metric, distance_blocks, fit_geometry, shared_search
+ModuleNotFoundError: No module named 'casmi.molecular_geometry'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

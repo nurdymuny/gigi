@@ -1,0 +1,99 @@
+{
+  "mrr": {
+    "strong_baseline": 0.8553707165230602,
+    "fixed_forward": 0.8554072225517537,
+    "fixed_forward_swap": 0.8554072225517537,
+    "fixed_v2": 0.8554072225517537,
+    "fixed_dense": 0.8545509651504897,
+    "learned_forward": 0.8548627685248779,
+    "learned_forward_swap": 0.8548627685248779,
+    "learned_v2": 0.8548627685248779,
+    "learned_dense": 0.8562823890519203,
+    "if_possible_forward": 0.8548627685248779,
+    "if_possible_forward_swap": 0.8548627685248779,
+    "if_possible_v2": 0.8548627685248779,
+    "if_possible_dense": 0.8559863959824898
+  },
+  "comparisons": {
+    "learned_forward minus fixed_forward": {
+      "difference": -0.0005444540268759018,
+      "interval": [
+        -0.004150564447488275,
+        0.0027816776702030556
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "learned_v2 minus learned_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "learned_v2 minus learned_forward_swap": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "if_possible_v2 minus strong_baseline": {
+      "difference": -0.0005079479981823728,
+      "interval": [
+        -0.004129604146938131,
+        0.0030093286975611164
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "if_possible_v2 minus if_possible_forward": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "learned_v2 minus learned_dense": {
+      "difference": -0.001419620527042402,
+      "interval": [
+        -0.004957947927723319,
+        0.002143213026123182
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    }
+  },
+  "zero_choices": {
+    "fixed_forward": 2,
+    "fixed_forward_swap": 2,
+    "fixed_v2": 2,
+    "fixed_dense": 2,
+    "learned_forward": 1,
+    "learned_forward_swap": 1,
+    "learned_v2": 1,
+    "learned_dense": 1
+  },
+  "learned_acceptances": {
+    "forward": 4,
+    "forward_swap": 4,
+    "v2": 4,
+    "dense": 2
+  },
+  "molecules": 1280,
+  "folds": 5,
+  "fresh_holdout_opened": false,
+  "encoder_inference": false
+}

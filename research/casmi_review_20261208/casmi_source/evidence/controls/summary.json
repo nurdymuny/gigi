@@ -1,0 +1,41 @@
+{
+  "source_sha256": "99f1a81ac1a63e22d24dd1340eef187646aa8d4d8366f2288d317894497698cb",
+  "records": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "assertion_failure": false
+    },
+    {
+      "name": "wrong_rank_cutoff",
+      "exit": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "deduplicate_before_scoring",
+      "exit": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_group_leakage_guard",
+      "exit": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "remove_spectrum_leakage_guard",
+      "exit": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "drop_failed_candidates",
+      "exit": 1,
+      "assertion_failure": true
+    },
+    {
+      "name": "restored",
+      "exit": 0,
+      "assertion_failure": false
+    }
+  ],
+  "original_unchanged": true
+}

@@ -1,0 +1,15 @@
+test_reconstruction_and_feature_order_are_binding (test_folding.FoldContracts.test_reconstruction_and_feature_order_are_binding) ... FAIL
+
+======================================================================
+FAIL: test_reconstruction_and_feature_order_are_binding (test_folding.FoldContracts.test_reconstruction_and_feature_order_are_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fold-removals-b0cymf46\tests\test_folding.py", line 63, in test_reconstruction_and_feature_order_are_binding
+    with self.assertRaisesRegex(ValueError, 'feature order'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

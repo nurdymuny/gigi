@@ -1,0 +1,10 @@
+--- fragment_search.py
++++ fragment_search.py
+@@ -58,6 +58,7 @@
+         if kind=='backward':
+             proposals=(tuple(i for i in current if i!=drop) for drop in current)
+         elif kind=='single':
++            return current
+             proposals=list(tuple(i for i in current if i!=drop) for drop in current)
+             for n in budget.problem.graph.nodes:
+                 proposals.append(tuple(sorted(tuple(i for i in current if nodes[i].peak!=n.peak)+(n.id,))))

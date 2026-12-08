@@ -1,0 +1,12 @@
+data/
+outputs/
+.venv/
+__pycache__/
+*.pyc
+.env*
+kaggle.json
+access_token
+*.parquet
+*.zip
+engine-data/
+engine.log

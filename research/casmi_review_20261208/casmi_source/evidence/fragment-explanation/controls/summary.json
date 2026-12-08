@@ -1,0 +1,185 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "gate": null,
+      "exit_code": 0,
+      "intended_assertion_failed": false
+    },
+    {
+      "name": "remove_relationships",
+      "gate": "test_planted_edge_and_relative_penalty",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_penalty",
+      "gate": "test_planted_edge_and_relative_penalty",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "absolute_penalty",
+      "gate": "test_relative_scale_with_many_small_peaks",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_pair_stage",
+      "gate": "test_pair_stage",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_backward",
+      "gate": "test_backward_stage",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_single_stage",
+      "gate": "test_single_stage",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_retention",
+      "gate": "test_retention",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_exclusivity",
+      "gate": "test_exclusivity",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_graph_binding",
+      "gate": "test_shared_graph",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_work_limit",
+      "gate": "test_budget",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "sum_tolerance",
+      "gate": "test_tolerance",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_atom_subset",
+      "gate": "test_loss_admission",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_composition",
+      "gate": "test_loss_admission",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_fresh_guard",
+      "gate": "test_sealed_boundary",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "candidate_specific_mask",
+      "gate": "test_common_spectrum_mask",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "wrong_mean_coverage",
+      "gate": "test_legacy_coverage_aggregation",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_rounding",
+      "gate": "test_mass_provenance_and_rounding",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_graph_edges",
+      "gate": "test_graph_observation_and_edges",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_oracle_indicator",
+      "gate": "test_oracle_indicator",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "unary_surrogate",
+      "gate": "test_full_objective_parent_recomputation",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_cut_check",
+      "gate": "test_loss_admission",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_internal_cut",
+      "gate": "test_loss_admission",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_adduct_guard",
+      "gate": "test_graph_observation_and_edges",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_node_limit",
+      "gate": "test_graph_observation_and_edges",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_edge_limit",
+      "gate": "test_graph_observation_and_edges",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "collapse_mass_provenance",
+      "gate": "test_mass_provenance_and_rounding",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "remove_spectrum_cap",
+      "gate": "test_frozen_spectrum_selection",
+      "exit_code": 1,
+      "intended_assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "gate": null,
+      "exit_code": 0,
+      "intended_assertion_failed": false
+    }
+  ],
+  "sources_sha256": {
+    "casmi/fragment_search.py": "a08f04f80fe32d1935faed6d4ab0026418ac27df91834985b2724d4025a6c062",
+    "casmi/fragment_score.py": "2c04a7c19d271a066694d52194b3cd19895e7d0068532184708e652a25c227d8",
+    "casmi/fragment_oracle.py": "d4be0b826888b4b835677ba89f60e76915623b5d6ee1f50b7002e6fe1d15ad16",
+    "casmi/fragment_graph.py": "76cdf63f44fe357013e09a658b56a485d9f7b05c09737212c0bb2e3d2cce388b",
+    "tests/test_fragments.py": "b839590e5144c64ea8ef596926c976b1ddb3c2db7c9e8013aa803ae4f74bca99"
+  }
+}

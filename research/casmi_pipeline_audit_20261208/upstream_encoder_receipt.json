@@ -1,0 +1,223 @@
+{
+  "scope": "64 opened views in original 16-view global batch boundaries; no inference on heldout or raw data",
+  "checkpoint_sha256": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+  "source_sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+  "torch": "2.11.0.dev20260108+cu128",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "nbits": 10226,
+  "d": 512,
+  "layers": 8,
+  "heads": 8,
+  "fp_bit_order_exact": true,
+  "total_views_reconstructed": 9798,
+  "canaries": [
+    {
+      "start": 0,
+      "views": 16,
+      "logits_exact": true,
+      "elements_exact": true,
+      "max_logit_error": 0.0,
+      "max_element_error": 0.0,
+      "mean_logit_error": 0.0
+    },
+    {
+      "start": 3200,
+      "views": 16,
+      "logits_exact": true,
+      "elements_exact": true,
+      "max_logit_error": 0.0,
+      "max_element_error": 0.0,
+      "mean_logit_error": 0.0
+    },
+    {
+      "start": 6400,
+      "views": 16,
+      "logits_exact": true,
+      "elements_exact": true,
+      "max_logit_error": 0.0,
+      "max_element_error": 0.0,
+      "mean_logit_error": 0.0
+    },
+    {
+      "start": 9776,
+      "views": 16,
+      "logits_exact": true,
+      "elements_exact": true,
+      "max_logit_error": 0.0,
+      "max_element_error": 0.0,
+      "mean_logit_error": 0.0
+    }
+  ],
+  "mixed_adduct_merge_count": 511,
+  "mixed_adduct_merge_examples": [
+    {
+      "key": "AAIIJIOWYALNCC",
+      "mode": "positive",
+      "adducts": [
+        "[M+H]+",
+        "[M+Na]+"
+      ]
+    },
+    {
+      "key": "AAYLOWNGAVZYIJ",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+",
+        "[M+Na]+"
+      ]
+    },
+    {
+      "key": "AGHHEHRVFDESNU",
+      "mode": "negative",
+      "adducts": [
+        "[M+CH2O2-H]-",
+        "[M-H]-"
+      ]
+    },
+    {
+      "key": "AGKXDRJEAONZNG",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "AHFYYJDQBFHOAI",
+      "mode": "negative",
+      "adducts": [
+        "[2M-H]-",
+        "[M-H]-"
+      ]
+    },
+    {
+      "key": "AKFIXMYXISUTAF",
+      "mode": "negative",
+      "adducts": [
+        "[M+CH2O2-H]-",
+        "[M-H]-"
+      ]
+    },
+    {
+      "key": "AKFIXMYXISUTAF",
+      "mode": "positive",
+      "adducts": [
+        "[M+H]+",
+        "[M+K]+",
+        "[M+NH4]+"
+      ]
+    },
+    {
+      "key": "ALKTXBDTYORZCN",
+      "mode": "positive",
+      "adducts": [
+        "[2M+H]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "ALOWKLDTEOHDCN",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "AOCCBINRVIKJHY",
+      "mode": "positive",
+      "adducts": [
+        "[M+H]+",
+        "[M+K]+",
+        "[M+Na]+",
+        "[M-H2O+H]+"
+      ]
+    },
+    {
+      "key": "AOMXURITGZJPKB",
+      "mode": "positive",
+      "adducts": [
+        "[M+H]+",
+        "[M+Na]+"
+      ]
+    },
+    {
+      "key": "AQSAMKPYZXDEHL",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "ARFAIMHPRJJTEZ",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "ASZIGQFYGXSPCO",
+      "mode": "positive",
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M+Na]+",
+        "[M-H2O+H]+"
+      ]
+    },
+    {
+      "key": "ATAMPVCZQHKABQ",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "AUSCLXINBZBFEL",
+      "mode": "negative",
+      "adducts": [
+        "[M+CH2O2-H]-",
+        "[M-H]-"
+      ]
+    },
+    {
+      "key": "AUSCLXINBZBFEL",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "AVVCYOMJAPXQRW",
+      "mode": "positive",
+      "adducts": [
+        "[2M+Na]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "AZXAYPAAJIEWGG",
+      "mode": "positive",
+      "adducts": [
+        "[2M+H]+",
+        "[M+H]+"
+      ]
+    },
+    {
+      "key": "AZXGLTMPLAHQBQ",
+      "mode": "negative",
+      "adducts": [
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ]
+    }
+  ],
+  "varying_precursor_merge_count": 832,
+  "elapsed_seconds": 40.590978499967605
+}

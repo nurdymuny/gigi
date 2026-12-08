@@ -1,0 +1,20 @@
+{
+  "complete_support_sets": 14,
+  "support_fits": 1918,
+  "prior_forward_voracity_objective_ties": 14,
+  "pair_records": 1256,
+  "exclusions": 24,
+  "source_bindings_verified": true,
+  "new_external_ranker_scores": 0,
+  "fresh_holdout_opened": false,
+  "receipts_sha256": {
+    "compression-pairs.json": "ed5f115fc05235e9cf4e3757a50e2cb1ad961a27beff9e66ee05d63edd40dc1f",
+    "freeze.json": "a13c75b6aad720b8ccb8ecc228125fc425bf40b7303c73ce1b8e1afd5104f4ee",
+    "results.json": "1f079e1aec0559606301bc48a1a5c7626cc8e93aae75e1fa72341eea2a631637",
+    "search-0.json": "29bb60229e36bb8b028aa6a9971c22aeff20b4b6740cd43f150198bbb5f9f779",
+    "search-1.json": "f7018ccaf857dacb5d68a5f6e0f4371bf9a4d81814da746fb97c5bacfc7e8f59",
+    "search-2.json": "6379797c1dcde8a195e46b844a98b472f71d3cdf156b5cee5d3f91084792c9f1",
+    "search-3.json": "fbbb7eeaaf6435398bc2991e43f225d413c8e4ac5b75baff637484c50c6326bb",
+    "search-4.json": "924fd2ab61997cc74722ea8651b47dfd4b1a9faa5d7de7e593ee33027cb7863c"
+  }
+}

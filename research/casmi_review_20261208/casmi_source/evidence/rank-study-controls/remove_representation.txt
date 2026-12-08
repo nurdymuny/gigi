@@ -1,0 +1,14 @@
+test_shared_access_across_representations_and_orders (test_rank_study.StudyContracts.test_shared_access_across_representations_and_orders) ... FAIL
+
+======================================================================
+FAIL: test_shared_access_across_representations_and_orders (test_rank_study.StudyContracts.test_shared_access_across_representations_and_orders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-study-controls-si40cofz\tests\test_rank_study.py", line 25, in test_shared_access_across_representations_and_orders
+    self.assertGreater(np.linalg.norm(raw.materialize(x,[0,7])-folded.materialize(x,[0,7])),1.)
+AssertionError: np.float64(0.0) not greater than 1.0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

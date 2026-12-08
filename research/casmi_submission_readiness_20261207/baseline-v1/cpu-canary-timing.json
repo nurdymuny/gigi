@@ -1,0 +1,76 @@
+{
+  "kind": "local_synthetic_cpu_feasibility_timing",
+  "competition_spectra_read": false,
+  "fresh_holdout_read": false,
+  "candidate_assets_read": false,
+  "production_policy_changed": false,
+  "fixture_source": "runtime_preflight.synthetic_records",
+  "prepared_views": 3,
+  "original_peak_counts": [
+    5,
+    5,
+    5
+  ],
+  "asset_manifest_sha256": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+  "checkpoint_sha256": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+  "load_verify_seconds": 1.6185547000495717,
+  "cold_cpu_canary_seconds": 0.1237104000756517,
+  "cpu_cases": {
+    "original_5_peak_canary": {
+      "views_per_run": 48,
+      "repeats_seconds": [
+        0.2485845999326557,
+        0.271773700020276
+      ],
+      "median_seconds": 0.26017914997646585,
+      "per_view_seconds": 0.005420398957843038,
+      "linear_encoder_only_estimate_2000_views_seconds": 10.840797915686077,
+      "single_canary_seconds": 0.035902900039218366,
+      "max_abs_logit_difference_from_original_unpadded_canary": 0.0,
+      "max_abs_element_difference_from_original_unpadded_canary": 0.0,
+      "finite_logits_and_elements": true,
+      "padding_preserves_canary_at_1e_5": true
+    },
+    "masked_160_peak_slots": {
+      "views_per_run": 48,
+      "repeats_seconds": [
+        3.735270499950275,
+        3.7959599000168964
+      ],
+      "median_seconds": 3.7656151999835856,
+      "per_view_seconds": 0.0784503166663247,
+      "linear_encoder_only_estimate_2000_views_seconds": 156.9006333326494,
+      "single_canary_seconds": 0.22826600004918873,
+      "max_abs_logit_difference_from_original_unpadded_canary": 8.106231689453125e-06,
+      "max_abs_element_difference_from_original_unpadded_canary": 2.6226043701171875e-06,
+      "finite_logits_and_elements": true,
+      "padding_preserves_canary_at_1e_5": true
+    }
+  },
+  "gpu_canary": {
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "autocast_dtype": "torch.bfloat16",
+    "cold_canary_seconds": 0.4085740000009537,
+    "warm_views": 48,
+    "warm_seconds": 0.046078499988652766,
+    "finite_logits_and_elements": true,
+    "max_abs_logit_difference_from_cpu": 0.04709577560424805,
+    "max_abs_element_difference_from_cpu": 0.007770061492919922
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0.dev20260108+cu128",
+    "numpy": "2.4.0",
+    "cpu_threads": 4,
+    "logical_cpu_count": 16,
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "caveats": [
+    "Four parallel CPU workers were active for the independent development parity run; timings are contended.",
+    "The masked-slot case keeps the same five observed peaks and pads to 160 slots; it is not a new chemistry fixture.",
+    "Linear 2000-view estimates cover encoder inference only, excluding candidates, canonicalization, fragment features and setup.",
+    "Local Windows CPU/GPU timing does not establish Kaggle CPU throughput or nine-hour completion.",
+    "No molecule ranking, quality selection or production fallback decision was made."
+  ]
+}

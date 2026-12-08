@@ -1,0 +1,172 @@
+{
+  "pass_all": true,
+  "scope": "one preselected development candidate; structural export only",
+  "query_index": 0,
+  "candidate_index": 0,
+  "spectra": 4,
+  "original_nodes": 800,
+  "original_parent_links": 74,
+  "token_count": 256,
+  "sparse_views": {
+    "greedy": {
+      "selected_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 79
+      },
+      "root_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 27
+      },
+      "selected_parent_mass": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 38
+      },
+      "allowed_parent": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 59
+      }
+    },
+    "voracity": {
+      "selected_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 79
+      },
+      "root_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 25
+      },
+      "selected_parent_mass": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 38
+      },
+      "allowed_parent": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 59
+      }
+    },
+    "milp": {
+      "selected_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 79
+      },
+      "root_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 25
+      },
+      "selected_parent_mass": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 41
+      },
+      "allowed_parent": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 59
+      }
+    },
+    "no_edges": {
+      "selected_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 79
+      },
+      "root_mass": {
+        "shape": [
+          4,
+          256
+        ],
+        "nonzero_coordinates": 30
+      },
+      "selected_parent_mass": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 0
+      },
+      "allowed_parent": {
+        "shape": [
+          4,
+          256,
+          256
+        ],
+        "nonzero_coordinates": 0
+      }
+    }
+  },
+  "original_graphs_preserved": true,
+  "no_edges_distinct_variant": true,
+  "all_methods_same_authoritative_evidence": true,
+  "supplied_records_reconstructed": true,
+  "json_roundtrip_exact": true,
+  "graph_available_count": 4,
+  "measurement_available_count": 4,
+  "metadata_pair_count": 6,
+  "graph_pair_count": 6,
+  "energy_pair_count": 3,
+  "artifacts": {
+    "freeze.json": "d94390b5186a678654efcbb5791661f8e8c5fe671165f535b97dd5cebfa08e22",
+    "evidence.json": "2e85704b9fb8cf04976b554b4b398c947b498061b9331cb5df8fc14db8778f05",
+    "tensor-views.json": "75958a2079832eaf2f7d0ed4b6c653503b063b55c6d52f0a75893d484432442e",
+    "comparability.json": "a333ae76ac6be3c7292b0a12177c5b55bc41c1c376a867f14aaf7d60a7ca4f45"
+  },
+  "source_files": {
+    "layered.py": "0657ade913ce4f81c33805f7833c21bb2714c4107529cedd46da565a4a48ef78",
+    "test_layered.py": "afa3abf04c28d7e24027d79edeefb9fbf27782576d9b9a91bb9982bc09561f9a",
+    "layered_controls.py": "8f57a32453a232bbeb34cf625f017fa883a373620a468220e933b07726215da9",
+    "export_layered_demo.py": "bf238520df8dfe6bccc176085fdea386f7607fcb6c05de6d9b8af640dc548344"
+  },
+  "controls_sha256": "1ccba18a63dcf2592865543ee2c5ffa07bf99c0fd484ebc69a2dee672a8fc511",
+  "no_fresh_holdout_measurements_read": true,
+  "no_new_ranker": true,
+  "no_label_comparisons": true,
+  "limits": [
+    "Sparse token tensors are derived views; full node tables remain authoritative for peak exclusivity.",
+    "Integrity seal detects edits; it is not authentication.",
+    "This export does not establish learned geometry or prediction improvement.",
+    "Lossless means supplied graph/measurement/result semantics, not raw acquisition or future schema fields."
+  ]
+}

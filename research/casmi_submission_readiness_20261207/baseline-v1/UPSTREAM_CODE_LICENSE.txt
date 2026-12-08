@@ -1,0 +1,39 @@
+The four imported files chem.py, fpnet.py, spectra.py and frag.py are provided
+by ahmedberatozer/casmi26-v3-models under the code license in that dataset card
+(13 October 2026 update). This notice covers that source, not the candidate
+data, pretrained checkpoint or newly written inference adapter.
+
+MIT License
+
+Copyright (c) 2026 Ahmed Berat Özer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Source: https://www.kaggle.com/datasets/ahmedberatozer/casmi26-v3-models
+Source description SHA-256, checked 7 December 2026:
+10589e42e0ac54252ccffd3c9152563eeb4f6e183271671bcb491054b1969b57
+
+Other components:
+- Candidate pool: competition training compilation and COCONUT; retain source
+  attribution and terms, including COCONUT CC BY 4.0.
+- Fold-safe FPNet checkpoint: Dmitrii Gluzdov; competition-derived
+  noncommercial use with attribution, with original training scripts available.
+- RDKit: RDKit developers, BSD-3-Clause; original wheel notices are retained.
+- New owned code and fitted head: Bee Rosa Davis. No new distribution license
+  is granted by this private preparation. No GIGI engine code is incorporated.

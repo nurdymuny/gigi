@@ -1,0 +1,14 @@
+test_group_weight_not_row_weight (test_ranking.RankingContracts.test_group_weight_not_row_weight) ... FAIL
+
+======================================================================
+FAIL: test_group_weight_not_row_weight (test_ranking.RankingContracts.test_group_weight_not_row_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 30, in test_group_weight_not_row_weight
+    self.assertAlmostEqual(float((y[owners == 1] ** 2).sum()), 1.)
+AssertionError: 3.0 != 1.0 within 7 places (2.0 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

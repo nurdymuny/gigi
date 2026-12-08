@@ -1,0 +1,24 @@
+test_bank_ignores_heldout_rows_and_keeps_feature_identity (test_rank_voracity.RankContracts.test_bank_ignores_heldout_rows_and_keeps_feature_identity) ... FAIL
+
+======================================================================
+FAIL: test_bank_ignores_heldout_rows_and_keeps_feature_identity (test_rank_voracity.RankContracts.test_bank_ignores_heldout_rows_and_keeps_feature_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 125, in test_bank_ignores_heldout_rows_and_keeps_feature_identity
+    self.assertEqual(bank.pairs,other.pairs);np.testing.assert_array_equal(bank.scale,other.scale)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'co[42 chars] [0.9999995758903225, 0.9999993883311814, 0.9999997238217461]}] != [{'co[42 chars] [0.9999997626747894, 0.9999996424862594, 0.9999998381808762]}]
+
+First differing element 0:
+{'col[40 chars]: [0.9999995758903225, 0.9999993883311814, 0.9999997238217461]}
+{'col[40 chars]: [0.9999997626747894, 0.9999996424862594, 0.9999998381808762]}
+
+  [{'columns': [0, 3],
+-   'correlations': [0.9999995758903225, 0.9999993883311814, 0.9999997238217461],
++   'correlations': [0.9999997626747894, 0.9999996424862594, 0.9999998381808762],
+    'sign': 1}]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)

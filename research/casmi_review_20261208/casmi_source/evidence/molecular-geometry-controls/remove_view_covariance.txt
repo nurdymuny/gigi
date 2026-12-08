@@ -1,0 +1,14 @@
+test_repeated_view_covariance_changes_the_geometry (test_molecular_geometry.GeometryContracts.test_repeated_view_covariance_changes_the_geometry) ... FAIL
+
+======================================================================
+FAIL: test_repeated_view_covariance_changes_the_geometry (test_molecular_geometry.GeometryContracts.test_repeated_view_covariance_changes_the_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 35, in test_repeated_view_covariance_changes_the_geometry
+    self.assertGreater(abs(model['head'][1,0]),.99)
+AssertionError: np.float64(0.0) not greater than 0.99
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

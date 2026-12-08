@@ -1,0 +1,25 @@
+test_catalog_retains_global_greedy_not_only_local_windows (test_rank_voracity.RankContracts.test_catalog_retains_global_greedy_not_only_local_windows) ... FAIL
+
+======================================================================
+FAIL: test_catalog_retains_global_greedy_not_only_local_windows (test_rank_voracity.RankContracts.test_catalog_retains_global_greedy_not_only_local_windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 77, in test_catalog_retains_global_greedy_not_only_local_windows
+    self.assertEqual(kept.support,(0,))
+AssertionError: Tuples differ: (1,) != (0,)
+
+First differing element 0:
+1
+0
+
+- (1,)
+?  ^
+
++ (0,)
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

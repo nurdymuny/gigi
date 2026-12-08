@@ -1,0 +1,47 @@
+{
+  "mrr": {
+    "fpnet_merged": 0.8298843599394221,
+    "bits": 0.8112260451384141,
+    "base8": 0.856218636677878,
+    "context32": 0.8544466481977967
+  },
+  "comparisons": {
+    "fpnet_merged": {
+      "difference": -0.018658314801007818,
+      "interval": [
+        -0.02524519439402817,
+        -0.012173234194926592
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "base8": {
+      "difference": -0.044992591539463785,
+      "interval": [
+        -0.05480307633920312,
+        -0.035532699432518515
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    },
+    "context32": {
+      "difference": -0.043220603059382565,
+      "interval": [
+        -0.052651266239720086,
+        -0.03420961789765435
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431
+    }
+  },
+  "promising": false,
+  "molecules": 1280,
+  "repeats": 4,
+  "folds": 5,
+  "fresh_evaluation_accessed": false,
+  "elapsed_seconds": 1009.5939549999312,
+  "interpretation": "Development evidence only; bootstrap conditions on correlated fitted CV models, not full refit uncertainty."
+}

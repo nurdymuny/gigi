@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "remove_zero_tie_preference",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "reverse_validation_selection",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "allow_external_overlap",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "allow_fresh_overlap",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "allow_invalid_inner",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "ignore_hash_order",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_representation",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ],
+  "sources_sha256": {
+    "casmi/rank_study.py": "d288ed81a933bd42b6486fb9559ccab00670ee52eb00118871dc67bbef04a931",
+    "tests/test_rank_study.py": "ddf5c7a86a34d7d77a1257d521c99f1414614e3c23cd359ad36690a9939ebc22"
+  }
+}

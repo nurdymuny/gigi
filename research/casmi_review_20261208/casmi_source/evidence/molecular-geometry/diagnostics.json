@@ -1,0 +1,97 @@
+{
+  "post_run_descriptive_dense_vs_baseline": {
+    "difference": 0.0009116725288600286,
+    "interval": [
+      -0.002323756961354618,
+      0.0041279044631583675
+    ],
+    "molecules": 1280,
+    "draws": 2000,
+    "seed": 628431
+  },
+  "fixed": {
+    "counts": {
+      "lower_training_loss_than_forward": 0,
+      "higher_inner_mrr_than_forward": 0,
+      "lower_inner_mrr_than_forward": 0,
+      "fits": 1298,
+      "backward_steps": 140,
+      "group_trials": 80,
+      "swaps": 79,
+      "newton_steps": 0,
+      "mean_axis_coefficients": 7,
+      "context_axis_coefficients": 13
+    },
+    "inner_training_loss_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "training_metric_diagnostics": []
+  },
+  "learned": {
+    "counts": {
+      "lower_training_loss_than_forward": 0,
+      "higher_inner_mrr_than_forward": 0,
+      "lower_inner_mrr_than_forward": 0,
+      "fits": 1225,
+      "backward_steps": 140,
+      "group_trials": 80,
+      "swaps": 85,
+      "newton_steps": 0,
+      "mean_axis_coefficients": 7,
+      "context_axis_coefficients": 13
+    },
+    "inner_training_loss_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "training_metric_diagnostics": [
+      {
+        "fold": 0,
+        "matched_training_distance": 47.12806989112663,
+        "hard_negative_training_distance": 77.74248651459226,
+        "multiview_training_queries": 949
+      },
+      {
+        "fold": 1,
+        "matched_training_distance": 47.68303262592324,
+        "hard_negative_training_distance": 77.89176444939568,
+        "multiview_training_queries": 950
+      },
+      {
+        "fold": 2,
+        "matched_training_distance": 45.8594154929346,
+        "hard_negative_training_distance": 76.66334744670704,
+        "multiview_training_queries": 963
+      },
+      {
+        "fold": 3,
+        "matched_training_distance": 48.88449542988948,
+        "hard_negative_training_distance": 79.26562685196743,
+        "multiview_training_queries": 953
+      },
+      {
+        "fold": 4,
+        "matched_training_distance": 45.86549688395684,
+        "hard_negative_training_distance": 76.73923881031186,
+        "multiview_training_queries": 953
+      }
+    ]
+  }
+}

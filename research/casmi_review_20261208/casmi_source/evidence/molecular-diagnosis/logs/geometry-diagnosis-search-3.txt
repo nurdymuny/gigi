@@ -1,0 +1,3 @@
+fold 3: inner penalty 0.1, all 137 supports audited
+fold 3: inner penalty 1.0, all 137 supports audited
+fold 3: outer penalty 1.0, all 137 supports audited

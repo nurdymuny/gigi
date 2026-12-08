@@ -1,0 +1,26 @@
+test_oracle_indicator (test_fragments.Fragments.test_oracle_indicator) ... FAIL
+
+======================================================================
+FAIL: test_oracle_indicator (test_fragments.Fragments.test_oracle_indicator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 75, in test_oracle_indicator
+    try:result=certify(g,.5)
+               ^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\casmi\fragment_oracle.py", line 50, in certify
+    if abs(score+result.fun)>1e-7:raise ValueError('oracle objective disagrees with independent ledger')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: oracle objective disagrees with independent ledger
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 76, in test_oracle_indicator
+    except ValueError as e:self.fail('executed oracle violated ledger: '+str(e))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: executed oracle violated ledger: oracle objective disagrees with independent ledger
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

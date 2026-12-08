@@ -1,0 +1,13 @@
+test_candidate_generation_failures_stay_in_denominator (test_evaluation.EvaluationTests.test_candidate_generation_failures_stay_in_denominator) ... ok
+test_duplicate_guesses_do_not_improve_rank (test_evaluation.EvaluationTests.test_duplicate_guesses_do_not_improve_rank) ... ok
+test_grouped_splits_stable_and_nonempty (test_evaluation.EvaluationTests.test_grouped_splits_stable_and_nonempty) ... ok
+test_missing_or_extra_molecules_refused (test_evaluation.EvaluationTests.test_missing_or_extra_molecules_refused) ... ok
+test_molecule_leakage_refused (test_evaluation.EvaluationTests.test_molecule_leakage_refused) ... ok
+test_paired_bootstrap_is_by_molecule (test_evaluation.EvaluationTests.test_paired_bootstrap_is_by_molecule) ... ok
+test_rank_and_cutoff (test_evaluation.EvaluationTests.test_rank_and_cutoff) ... ok
+test_spectrum_leakage_refused (test_evaluation.EvaluationTests.test_spectrum_leakage_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.111s
+
+OK

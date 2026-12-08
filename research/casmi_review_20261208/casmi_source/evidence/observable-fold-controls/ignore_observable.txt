@@ -1,0 +1,15 @@
+test_notebook_query_certificate_and_forbidden_destination (test_observable_fold.ObservableFoldContracts.test_notebook_query_certificate_and_forbidden_destination) ... FAIL
+
+======================================================================
+FAIL: test_notebook_query_certificate_and_forbidden_destination (test_observable_fold.ObservableFoldContracts.test_notebook_query_certificate_and_forbidden_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\observable-fold-removals-pn0xo6ae\tests\test_observable_fold.py", line 55, in test_notebook_query_certificate_and_forbidden_destination
+    with self.assertRaisesRegex(ValueError,'measurement distinguishes'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

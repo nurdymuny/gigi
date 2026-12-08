@@ -1,0 +1,131 @@
+{
+  "pass_all": true,
+  "scope": "Independent saved-array replay with vectorized metadata arithmetic; core build_ledger not rerun",
+  "input_sha256": {
+    "manifest": "c975d15483eeca22b7564ff2f5390dad016afb15a1539b1d1f7e5b288ff9fa66",
+    "arrays": "44d464adbef38a8847642aa770742e16e9ad645922d10b84a51466662ca0bea1",
+    "summary": "43e7b4d447c1490245b21c90c0a88978b1b94662b0c3d3ca9f4b2526011e0328",
+    "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "decisions": "c50ca8adc07c75b0245fbf6f8bd578da17505e370181cddf9a70ea12fb8cff13",
+    "f2_census": "5b3f5eae5758a3937f85390bb4f5fbaa4922fe161e1de56cd62834dbf418624a",
+    "chemistry": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1"
+  },
+  "core_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+  "queries": 1280,
+  "array_count": 2560,
+  "counts": {
+    "candidates": 165444,
+    "spectra": 8074,
+    "rectangular_cells": 1085229,
+    "eligible_cells": 672870,
+    "old_common_cells": 451974,
+    "old_scored_cells": 451872,
+    "added_eligible_cells": 220896,
+    "metadata_any_spectra": 5629,
+    "partial_spectra": 1673,
+    "old_partial_some_candidates": 1677,
+    "metadata_any_queries": 1194,
+    "newly_potential_queries": 254,
+    "candidate_rows_without_attempt": 13498
+  },
+  "polarity_mismatches": [
+    {
+      "opaque_id": "dev-0153",
+      "spectrum_id": "1489290",
+      "adduct": "[M+Na]+",
+      "mode": "negative",
+      "old_partial": false
+    },
+    {
+      "opaque_id": "dev-0621",
+      "spectrum_id": "2335962",
+      "adduct": "[M-H]-",
+      "mode": "positive",
+      "old_partial": true
+    },
+    {
+      "opaque_id": "dev-0621",
+      "spectrum_id": "2335963",
+      "adduct": "[M-H]-",
+      "mode": "positive",
+      "old_partial": true
+    },
+    {
+      "opaque_id": "dev-0621",
+      "spectrum_id": "2335964",
+      "adduct": "[M-H]-",
+      "mode": "positive",
+      "old_partial": true
+    },
+    {
+      "opaque_id": "dev-0621",
+      "spectrum_id": "2335965",
+      "adduct": "[M-H]-",
+      "mode": "positive",
+      "old_partial": true
+    },
+    {
+      "opaque_id": "dev-0971",
+      "spectrum_id": "1551566",
+      "adduct": "[M+Na]+",
+      "mode": "negative",
+      "old_partial": false
+    },
+    {
+      "opaque_id": "dev-0971",
+      "spectrum_id": "1551567",
+      "adduct": "[M+Na]+",
+      "mode": "negative",
+      "old_partial": false
+    },
+    {
+      "opaque_id": "dev-0971",
+      "spectrum_id": "1551568",
+      "adduct": "[M+Na]+",
+      "mode": "negative",
+      "old_partial": false
+    }
+  ],
+  "empty_candidate_cases": [
+    {
+      "opaque_id": "dev-0071",
+      "spectra": 8,
+      "candidates": 0
+    },
+    {
+      "opaque_id": "dev-0171",
+      "spectra": 0,
+      "candidates": 0
+    },
+    {
+      "opaque_id": "dev-0294",
+      "spectra": 0,
+      "candidates": 0
+    },
+    {
+      "opaque_id": "dev-0391",
+      "spectra": 2,
+      "candidates": 0
+    },
+    {
+      "opaque_id": "dev-0756",
+      "spectra": 8,
+      "candidates": 0
+    }
+  ],
+  "zero_candidate_all_reduction_explicitly_disabled": true,
+  "original_candidate_and_spectrum_order_exact": true,
+  "all_original_scored_cells_preserved": true,
+  "original_metadata_common_cells": 451974,
+  "original_scored_common_cells": 451872,
+  "metadata_eligible_but_previously_graph_refused_cells": 102,
+  "additional_cells_relative_to_metadata_rule": 220896,
+  "all_scores_declared_unknown": true,
+  "no_graph_score_arrays_present": true,
+  "no_new_graph_execution": true,
+  "no_core_reexecution": true,
+  "no_peak_arrays_read": true,
+  "no_holdout_measurements_read": true,
+  "no_kaggle_data_read": true,
+  "limitation": "Metadata eligibility does not establish graph construction success. The220896added cells are relative to451974old metadata-eligible cells, not451872old scored cells;102previously graph-refused cells remain eligible only for an attempt."
+}

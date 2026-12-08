@@ -1,0 +1,54 @@
+{
+  "kind": "official_downloadable_demo_input_feasibility_metadata_only",
+  "scope": "public demonstration input plumbing; not hidden evaluation or local holdout",
+  "input_hashes": {
+    "demonstration_test": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "candidate_pool": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "chemistry_helper": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1"
+  },
+  "source_sha256": "6ba978e67eba2a4c0435f59659224fb23696c8f42e2d14d70f90cf1b86606db6",
+  "read_columns": [
+    "molecule_id",
+    "precursor_mz",
+    "adduct",
+    "ionization_mode"
+  ],
+  "pool_columns": [
+    "mass"
+  ],
+  "selection": "first eight rows per exact ionization_mode string, preserving original file order",
+  "retrieval": "union of unchanged 10-ppm windows around recognized-adduct neutral mass",
+  "raw_rows": 1213,
+  "molecules": 400,
+  "retained_rows": 1213,
+  "invalid_metadata_rows": {},
+  "unrecognized_adduct_rows_before_selection": 0,
+  "unrecognized_adduct_rows_after_selection": 0,
+  "unrecognized_adduct_counts": {},
+  "unusable_neutral_mass_rows_after_selection": 0,
+  "molecules_without_usable_neutral_mass": 0,
+  "empty_raw_candidate_lists": 0,
+  "all_queries_have_raw_mass_candidates": true,
+  "raw_candidate_entries": 57962,
+  "raw_candidate_count_min": 2,
+  "raw_candidate_count_median": 108.0,
+  "raw_candidate_count_max": 592,
+  "independent_direct_window_checks": 20,
+  "molecule_id_set_sha256": "3fb6612fa6af13dfbaba24fe05f705b86627ec3451a17130ef53a44d5328a04c",
+  "peak_arrays_read": false,
+  "query_labels_read": false,
+  "catalog_smiles_read": false,
+  "encoder_run": false,
+  "predictions_generated": false,
+  "ranking_score_computed": false,
+  "fresh_local_holdout_read": false,
+  "raw_training_archive_read": false,
+  "retrieval_policy_changed": false,
+  "seconds": 0.41463760007172823,
+  "limitations": [
+    "Raw mass-window nonemptiness is necessary but does not prove post-canonicalization nonemptiness.",
+    "Peak validity, encoder compatibility, score finiteness and final CSV correctness are separate checks.",
+    "The downloadable demonstration is not the hidden Kaggle scoring set.",
+    "No candidate-recall or MRR claim can be made without labels, which were not read."
+  ]
+}

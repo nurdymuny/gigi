@@ -1,0 +1,34 @@
+test_crossfit_baseline_and_zero_correction (test_rank_voracity.RankContracts.test_crossfit_baseline_and_zero_correction) ... FAIL
+
+======================================================================
+FAIL: test_crossfit_baseline_and_zero_correction (test_rank_voracity.RankContracts.test_crossfit_baseline_and_zero_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 157, in test_crossfit_baseline_and_zero_correction
+    np.testing.assert_array_equal(baseline.training_scores[data.rows(predicted)],changed.training_scores[data.rows(predicted)])
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 12 / 12 (100%)
+First 5 mismatches are at indices:
+ [0]: 10.000484059452313 (ACTUAL), -2.4731632011694797 (DESIRED)
+ [1]: -0.00040303140173114703 (ACTUAL), -0.6544668687675121 (DESIRED)
+ [2]: 10.000531639162862 (ACTUAL), 0.3288232562207055 (DESIRED)
+ [3]: 8.233268432189265e-05 (ACTUAL), 0.26984108109479965 (DESIRED)
+ [4]: 9.999640843729868 (ACTUAL), -0.3423765092659794 (DESIRED)
+Max absolute difference among violations: 12.47364726
+Max relative difference among violations: 74.66997859
+ ACTUAL: array([ 1.000048e+01, -4.030314e-04,  1.000053e+01,  8.233268e-05,
+        9.999641e+00, -1.026490e-03,  1.000038e+01, -9.206295e-05,
+        1.000004e+01,  1.863815e-04,  1.000041e+01, -7.368241e-05])
+ DESIRED: array([-2.473163, -0.654467,  0.328823,  0.269841, -0.342377,  0.74169 ,
+        1.189347,  1.356595, -0.135741,  1.007962,  0.69065 ,  0.661476])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+FAILED (failures=1)

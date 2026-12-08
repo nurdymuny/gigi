@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "checkpoint_sha256": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+  "checkpoint_source": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+  "encoder_source_sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+  "preprocessing_builder_sha256": "82c9079244aee4ebf9d253ff19990731b98f2efbf779f7fc49d044e5163d965a",
+  "spectra_sha256": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+  "prediction_sha256": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+  "view_order_sha256": "c080ab6bdec21cdc0f706ebf92eab290fd23ae653ab24f28134432dcf7a549d3",
+  "views": 9798,
+  "logit_shape": [
+    9798,
+    10226
+  ],
+  "element_shape": [
+    9798,
+    10
+  ],
+  "scope": "audit-derived current binding, not proof of historical producer execution"
+}

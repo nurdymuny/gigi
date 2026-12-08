@@ -1,0 +1,51 @@
+{
+  "production_functions_used_only_here": [
+    "predict_saved",
+    "candidate_matrix",
+    "validate_layout"
+  ],
+  "query_index": 724,
+  "candidates": 24,
+  "target_candidate": "OORZHQCEPKXDLE",
+  "target_is_truth": true,
+  "actual_saved_baseline": true,
+  "before_rank": 2,
+  "after_rank": 1,
+  "raw_feature_injection": 47.39009829150688,
+  "scalar_coefficient": 0.08141261426930378,
+  "scale": 0.13550887604697118,
+  "score_expected_max_error": 3.552713678800501e-15,
+  "source_removal_controls": {
+    "drop_added_scalar": {
+      "killed": true,
+      "score_max_error": 27.52983699827201,
+      "injected_target_rank": 2
+    },
+    "drop_entire_correction": {
+      "killed": true,
+      "score_max_error": 30.057297722165917,
+      "injected_target_rank": 2
+    },
+    "remove_centering": {
+      "killed": true,
+      "score_max_error": 1.961192617064036,
+      "injected_target_rank": 1
+    },
+    "remove_scaling": {
+      "killed": true,
+      "score_max_error": 25.20406395293832,
+      "injected_target_rank": 1
+    },
+    "remove_scalar_append": {
+      "killed": true,
+      "max_error": 0.8719396189984995
+    }
+  },
+  "masked_injection_zeroed": true,
+  "original_unavailable_exact_baseline": true,
+  "lexical_tie_order": [
+    1,
+    0,
+    2
+  ]
+}

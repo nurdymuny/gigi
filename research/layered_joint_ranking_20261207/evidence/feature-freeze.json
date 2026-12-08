@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "inputs": {
+    "original_census_sha256": "0b54015b671baef057ff8b442388abf869e6c11a2063cbf46660d869dde211c1",
+    "energy_census_sha256": "331944dddd606be8d243838aaa5147f5a4f62a0c1c3546449804afffb6cb5cc9",
+    "energy_freeze_sha256": "b2f382b3be1a455d1bc35a45ee566c07bdf01d4d630f9665bcc32b9e0d8bd7a2",
+    "groups_sha256": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "cohort_sha256": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9",
+    "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+    "no_fresh_measurement_read": true,
+    "no_raw_spectrum_cache_read": true,
+    "prior_fingerprint_census_sha256": "45a8f3fd4e22a2e8682d4380076adaa4883719f8090fa6f92bb71bef61336e15",
+    "prior_fingerprint_freeze_sha256": "27df96d7274af8b5a1ffae30cc04323963171a60d469ee82f84c2a74c427ad44"
+  },
+  "sources": {
+    "bank.py": "dd82565da24c2009b4598a62b459861ec5a846e915a4316635c4c5993d4ea88a",
+    "test_bank.py": "57d75883fd648547517bf883ef08df17d471248528d005cd836976a226227f8e",
+    "bank_controls.py": "137ec13fe6d319ae2bc19ab15f932df50214a03e69f66a51a6a9c0a471fc197c",
+    "joint.py": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4",
+    "test_joint.py": "96174ec5ccc205ab0e43b15d03ebd8b25d749561d752212c4540a3fce891585f",
+    "joint_controls.py": "58e1dc664cb96036161c44e0e12facb6747477adb5ffe5515a01dad29b78eb32",
+    "search.py": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+    "test_search.py": "aeb17da991a23b1a0795006a34099118a478f4b998e04abccd8235d7a6c1d971",
+    "search_controls.py": "7e41b71841cba8aab00fe505ee3fbdafb9523c9fe7f08332a7d29ea373a0c764",
+    "PROTOCOL.md": "0a519ac1618deb60f8a1c7e0fffb01670bca5365401647ecdd35739d5495b841",
+    "DESIGN_NOTES.md": "25537477b75150cfecf3fd862b25c2c4ad05f52397948927e2c826b1314da643",
+    "test_certificate_regression.py": "64f6c6f2972fb3cd0c8a8ffcba101af21ba66b5fdcde5c11e6f3204f0986a61f",
+    "certificate_controls.py": "839197b2696998e2b9d0cadda9a67415c6f1c328f0fcc18b9692b0f68819659d",
+    "audit_joint.py": "412207328c27f7cfd4cba3fe7caf1b3a6a031f753ac24566149a2adb09824801",
+    "test_numerical_refusal.py": "e5d8a4330b57aaa489119e710c8239be11ecd4bcfa9274ce9d99e79a698a3ce2",
+    "refusal_controls.py": "d04154f160da7d7e898ad4e3ac2ba96a09b3be045b7ee5da1295d7e17d756f8e"
+  },
+  "controls_sha256": {
+    "joint-controls.json": "ce554725ce5e4f154179b0c675563528561e999cdb31566b2d7c26c177d462bd",
+    "search-controls.json": "038da23fe216e322647baaa1d91b6a832e1523260c2c12ee753e2c30a7621263",
+    "bank-controls.json": "ec3fa7bb4601a2ec000390607f3616c37ab500fddbf80c60cec1da4703276e3a",
+    "certificate-controls.json": "a7ae9689aec4105447092b24cfb7480e0287e5b73ef531f2d4e646b31674aacc",
+    "refusal-controls.json": "4542b87e1fbf355b03982b9af752790a40b4c51b17f0a81e6f21861c14350217"
+  },
+  "pilot_selection_sha256": "441feacf1cf218cbc8d1c2228305f7574ce818fc82c05be0437c89bdaa0c35b1",
+  "config": {
+    "mode": "full",
+    "workers": 8,
+    "beta": 0.25,
+    "gamma": 0.25,
+    "kappa": 0.5,
+    "lambda_m": 0.5,
+    "work_limit": 100000,
+    "milp_seconds": 2.0,
+    "milp_nodes": 100000,
+    "common_query_fallback": true,
+    "short_circuit_after_uncertified": true
+  },
+  "created_before_new_solves": true,
+  "holdout_sealed": true
+}

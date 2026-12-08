@@ -1,0 +1,32 @@
+{
+  "source": "User-downloaded official CASMI competition archive",
+  "source_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data",
+  "verified_at_utc": "2026-12-07T01:46:29.005440+00:00",
+  "archive_name": "enveda-CASMI26-molecule-id-mass-spectra.zip",
+  "archive_bytes": 3032290079,
+  "archive_sha256": "5f5c9bfd730090e5ab78313a2643a4492e8e2d9c9c03f0b2c734e934b51e7b45",
+  "files": [
+    {
+      "file": "sample_submission.csv",
+      "bytes": 43619,
+      "sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04",
+      "zip_crc32": "a3ff9b59",
+      "zip_crc_verified": true
+    },
+    {
+      "file": "test.parquet",
+      "bytes": 4848729,
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+      "zip_crc32": "472e1197",
+      "zip_crc_verified": true
+    },
+    {
+      "file": "train.parquet",
+      "bytes": 3033286496,
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "zip_crc32": "d097ecdb",
+      "zip_crc_verified": true
+    }
+  ],
+  "scope": "Local checksums and ZIP CRC verified; no publisher SHA-256 was supplied."
+}

@@ -1,0 +1,14 @@
+test_probability_distance_can_reverse_a_logit_margin (test_geometry_diagnosis.DiagnosisContracts.test_probability_distance_can_reverse_a_logit_margin) ... FAIL
+
+======================================================================
+FAIL: test_probability_distance_can_reverse_a_logit_margin (test_geometry_diagnosis.DiagnosisContracts.test_probability_distance_can_reverse_a_logit_margin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\geometry-diagnosis-3u_ef0_g\tests\test_geometry_diagnosis.py", line 31, in test_probability_distance_can_reverse_a_logit_margin
+    self.assertLess(result['probability_distance_margin'],0.)
+AssertionError: 6.0 not less than 0.0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

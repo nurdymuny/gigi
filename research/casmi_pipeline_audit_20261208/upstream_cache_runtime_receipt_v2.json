@@ -1,0 +1,31 @@
+{
+  "actual_matches_pinned_expected": true,
+  "expected_manifest_sha256": "fa14dc594847e5b6d70561e73ec1f4926367cd6972c95daed9a28a522136faf9",
+  "actual": {
+    "checkpoint_sha256": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+    "encoder_source_sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+    "preprocessing_builder_sha256": "82c9079244aee4ebf9d253ff19990731b98f2efbf779f7fc49d044e5163d965a",
+    "spectra_sha256": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "prediction_sha256": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+    "view_order_sha256": "c080ab6bdec21cdc0f706ebf92eab290fd23ae653ab24f28134432dcf7a549d3",
+    "views": 9798,
+    "logit_shape": [
+      9798,
+      10226
+    ],
+    "element_shape": [
+      9798,
+      10
+    ],
+    "helper_source_sha256": {
+      "chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+      "spectra.py": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74",
+      "frag.py": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    "fingerprint_bits_sha256": {
+      "checkpoint": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+      "candidate_pool": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677"
+    }
+  },
+  "source_sha256": "9b6c5d9d65c382f830d53b9b906aabf83d4682f7e413576a26a0d7393b883548"
+}

@@ -1,0 +1,18 @@
+{
+  "fresh_holdout_opened": false,
+  "source_hashes_match": true,
+  "baseline_crossfit_provenance_valid": true,
+  "saved_scores_reproduced": true,
+  "saved_objective_errors": {
+    "forward": 0.0,
+    "forward_swap": 0.0,
+    "v2": 0.0,
+    "dense_reference": 0.0
+  },
+  "all_10226_coordinates_retained": true,
+  "common_visited_coordinates": 20,
+  "unvisited_coordinates": 10206,
+  "partial_search_reported": true,
+  "new_model_fits": 0,
+  "whole_catalog_greedy_retained_and_charged": true
+}

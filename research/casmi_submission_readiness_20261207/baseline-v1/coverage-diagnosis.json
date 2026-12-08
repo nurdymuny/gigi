@@ -1,0 +1,242 @@
+{
+  "scope": "opened development metadata only; fixed 30ppm empty-only retrospective diagnostic",
+  "no_policy_change": true,
+  "no_ranking_fit_or_scoring": true,
+  "holdout_sealed": true,
+  "peak_arrays_read": false,
+  "self_checks": 4,
+  "mechanism_removal_controls": [
+    {
+      "name": "remove_empty_only_gate",
+      "killed": true,
+      "reason": "nonempty 10-ppm lists must not expand"
+    },
+    {
+      "name": "remove_expansion",
+      "killed": true,
+      "reason": "empty 10-ppm lists must examine the declared 30-ppm window"
+    },
+    {
+      "name": "remove_bound",
+      "killed": true,
+      "reason": "retry must remain bounded at 30 ppm"
+    }
+  ],
+  "source_sha256": "c7579685413227d5136b4664ead1e036412e99179405e5604134ac6ca3d1a2d3",
+  "inputs": {
+    "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "spectra": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "identities": "66a9274ec6c79e605c8e6e33d09ae5950fcaf894d8fc2ebda879392e73017dd0",
+    "pool": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "chemistry": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+    "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+    "cohort": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9"
+  },
+  "measured_columns": [
+    "official_key",
+    "row_id",
+    "precursor_mz",
+    "adduct",
+    "ionization_mode"
+  ],
+  "molecules": 1280,
+  "retained_measured_rows": 8074,
+  "original_present": 1266,
+  "proposed_present": 1266,
+  "original_empty": 5,
+  "proposed_empty": 4,
+  "unchanged_nonempty": 1275,
+  "candidate_entries_before": 165444,
+  "candidate_entries_after": 165445,
+  "missing_answer_cases": [
+    {
+      "opaque_id": "dev-0071",
+      "retained_measured_rows": 8,
+      "usable_neutral_masses": 8,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 0,
+      "candidates_proposed": 1,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 35.378727223530454,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": true,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0171",
+      "retained_measured_rows": 0,
+      "usable_neutral_masses": 0,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 0,
+      "candidates_proposed": 0,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": null,
+      "diagnosis": "no_opened_measured_rows",
+      "empty_only_retry_applied": true,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0240",
+      "retained_measured_rows": 1,
+      "usable_neutral_masses": 1,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 70,
+      "candidates_proposed": 70,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 22.168126446143166,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0283",
+      "retained_measured_rows": 1,
+      "usable_neutral_masses": 1,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 52,
+      "candidates_proposed": 52,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 999999.754050113,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0294",
+      "retained_measured_rows": 0,
+      "usable_neutral_masses": 0,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 0,
+      "candidates_proposed": 0,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": null,
+      "diagnosis": "no_opened_measured_rows",
+      "empty_only_retry_applied": true,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0329",
+      "retained_measured_rows": 1,
+      "usable_neutral_masses": 1,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 25,
+      "candidates_proposed": 25,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 275941.78361386596,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0391",
+      "retained_measured_rows": 2,
+      "usable_neutral_masses": 2,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 0,
+      "candidates_proposed": 0,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 8446.312255612202,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": true,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0459",
+      "retained_measured_rows": 2,
+      "usable_neutral_masses": 2,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 47,
+      "candidates_proposed": 47,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 366984.9936931191,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0489",
+      "retained_measured_rows": 1,
+      "usable_neutral_masses": 1,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 4,
+      "candidates_proposed": 4,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 667.0495310627957,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0564",
+      "retained_measured_rows": 1,
+      "usable_neutral_masses": 1,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 1,
+      "candidates_proposed": 1,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 17.13260256352352,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0756",
+      "retained_measured_rows": 8,
+      "usable_neutral_masses": 8,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 0,
+      "candidates_proposed": 0,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 7898.386173762474,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": true,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0955",
+      "retained_measured_rows": 2,
+      "usable_neutral_masses": 2,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 10,
+      "candidates_proposed": 10,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 2010.6477106916461,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-0962",
+      "retained_measured_rows": 1,
+      "usable_neutral_masses": 1,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 3,
+      "candidates_proposed": 3,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 38.250764366536984,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    },
+    {
+      "opaque_id": "dev-1195",
+      "retained_measured_rows": 8,
+      "usable_neutral_masses": 8,
+      "unrecognized_adduct_rows": 0,
+      "candidates_10ppm": 25,
+      "candidates_proposed": 25,
+      "catalog_witness_rows": 1,
+      "min_catalog_mass_error_ppm": 18.16965797893929,
+      "diagnosis": "catalog_present_outside_10ppm",
+      "empty_only_retry_applied": false,
+      "answer_in_proposed": false
+    }
+  ],
+  "caveats": [
+    "Catalog witnesses prove presence; no full-catalog canonicalization was performed to prove absence.",
+    "Thirty ppm was taken from an existing public baseline before inspecting these outcomes, not tuned here.",
+    "New candidate presence is not a ranking gain; no encoder features or ranking scores were computed.",
+    "Observed mass discrepancies do not identify whether calibration, adduct annotation or catalog chemistry caused them.",
+    "No rows removed by the previous overlap audit were restored."
+  ]
+}

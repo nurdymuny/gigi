@@ -1,0 +1,22 @@
+{
+  "molecules": 1280,
+  "candidates": 165444,
+  "single_views": 8074,
+  "all_encoder_views": 9798,
+  "unmeasured_queries": 2,
+  "input_bits": 10226,
+  "projected_dimensions": 64,
+  "seed": 2026120701,
+  "projection": "fixed sparse signed sketch, three entries per source bit; lossy",
+  "fresh_holdout_opened": false,
+  "encoder_inference": false,
+  "source_manifest_sha256": "fd2bad056912258b2531901b906318e293cbf1639c5ad62fa5f6e25b33bf61d3",
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "source_logits_sha256": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+  "source_fingerprints_sha256": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8",
+  "builder_sha256": "062f74bbacb4b1c806f51186d55a22e7fe671a23d8dfbf29c47d6a3522ce2d69",
+  "files": {
+    "inputs.npz": "13ae5a1d629495efa7698283d9966ea77d5bb142f106360272178fead7f44f85",
+    "projection.npz": "514cf27ab86f28d0d58bd12edf5bd3ca28ffe9fb3864a309e06893b47435218b"
+  }
+}

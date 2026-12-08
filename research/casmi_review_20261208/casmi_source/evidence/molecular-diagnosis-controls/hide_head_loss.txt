@@ -1,0 +1,14 @@
+test_head_loss_and_squaring_loss_are_distinct (test_geometry_diagnosis.DiagnosisContracts.test_head_loss_and_squaring_loss_are_distinct) ... FAIL
+
+======================================================================
+FAIL: test_head_loss_and_squaring_loss_are_distinct (test_geometry_diagnosis.DiagnosisContracts.test_head_loss_and_squaring_loss_are_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\geometry-diagnosis-3u_ef0_g\tests\test_geometry_diagnosis.py", line 44, in test_head_loss_and_squaring_loss_are_distinct
+    self.assertEqual(lost['head_squared_separation'],0.)
+AssertionError: 1.0 != 0.0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

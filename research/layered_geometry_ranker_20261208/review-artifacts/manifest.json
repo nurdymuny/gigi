@@ -1,0 +1,1683 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-08T15:41:47.897054+00:00",
+  "status": "stopped_by_user; interim only",
+  "completed_method_folds": [
+    "fold-0/greedy",
+    "fold-0/milp",
+    "fold-0/selection_blind",
+    "fold-0/unlinked",
+    "fold-0/voracity",
+    "fold-1/greedy",
+    "fold-1/milp",
+    "fold-1/selection_blind",
+    "fold-1/unlinked",
+    "fold-1/voracity",
+    "fold-2/greedy",
+    "fold-2/milp",
+    "fold-2/voracity",
+    "fold-3/greedy"
+  ],
+  "expected_method_folds": 25,
+  "source_run_sha256": "62a1371af9311153eca2d78401ab46da6c4c9a916ea3118fb7044f4e5b32a4cb",
+  "files": [
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/external.npz",
+      "bytes": 263135,
+      "sha256": "ca6aa8bd689153f1430326b0bf96120fb7877c43081d51add3fdd5d2e5ef19a3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-complete.json",
+      "bytes": 38071,
+      "sha256": "da9da38a5e2f58819392ab13682ad75ad509121a03bf7ac3b7f97593660f755b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-0.json",
+      "bytes": 3830,
+      "sha256": "f1c459c97ac9893f8d4f27f654a054b80c1af247f6633473086d3bdbff8ba88f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "5ee68fd5b792c85c9ddfa5685944dcd7c76d312ea6a4b67763e9a49f0aee3f3a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-1.json",
+      "bytes": 3844,
+      "sha256": "a1ed89d8c3cbd0d8394948e270b22a598ce7a318f3a436d7a83b67dda976c6f2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "babc4556c72acb8688102ba983a12153b027f17f6b5b088d863b7940549bc174"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-2.json",
+      "bytes": 3841,
+      "sha256": "383833e307bec9e07adeda35013e18f980b876eeb0b71e8153c3a7e14a5ebf30"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "42130ef1a462de717c17f092493cbcbd97a91c8f4211e22b62621a210fe55822"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-4.json",
+      "bytes": 3828,
+      "sha256": "e9f3a1db76ab3bda641263a53046a12477c61bd07a0e43a0d867ce69d89383e8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "e5d10297fbaab729ff40691ccdc4b8a5ec990360d0cb510e10acf8ac5f23d2c2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "a8278668e1a60f5c5dcfd19c3c61ffdc8c42aacaee8b5b44ec08fb0d68038d85"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8d8b3b4a243aa40deddbc836551ed19900dbeb893287010c1489d0e9f7c38803"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/outer-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/outer-epoch-2.json",
+      "bytes": 105,
+      "sha256": "f19dc54075d844c41ccb4b23fd699e1d2f221c4a0b323fbc081f652069d95a74"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/outer-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/outer-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "7cd2ae794bad7a0d05bf40e104979e634563891e9802482e2739ef6e0a0aa1d4"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/greedy/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/greedy/result.json",
+      "bytes": 513333,
+      "sha256": "512aa40fe3e60944e79decc1ed62d30cf4597b89c809679963cd82cfda2930bc"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/external.npz",
+      "bytes": 263063,
+      "sha256": "94c5c5a39215d8b184017f4bc0c984ec735ffdcd0c442d507ad171662bd37061"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-complete.json",
+      "bytes": 38077,
+      "sha256": "42d1fe3c481c9db31dcfba0d682c5fd4389197504653d50475844510c553caa8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-0.json",
+      "bytes": 3830,
+      "sha256": "4256a2ba5c3b5065a60995352b7c63e57180fc8920d4793c242fd6812645bd20"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "5ee68fd5b792c85c9ddfa5685944dcd7c76d312ea6a4b67763e9a49f0aee3f3a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-1.json",
+      "bytes": 3844,
+      "sha256": "15dc80aac3e40eb65bcd4cc68ba59633c9a89f9ffbdb144ebd074bb9d734fbfe"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "c6789e9597e283dbdd6d2a267c65d702be186d1cb85a512e41cc75e443950a98"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-2.json",
+      "bytes": 3841,
+      "sha256": "d5f03a01f9ce8f34d099c4981f52236f67bc8ca28d1d28ee80c4afd5356b87c7"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "ec4e8419e94d4f18813ff34b77eeaf9edfa668db674d59ef3755f8294c405cd0"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-4.json",
+      "bytes": 3829,
+      "sha256": "0d8f7849dfe2a3f8b4ed078ffe369da3a3f839a803396487f461f018dbe21cc2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "0ed05470b366993b65028d9e036b2e8f9a82093be81149145d0d402db12ae74c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "f87544a09dda4ad7003fc157d77e1ce7d4df472387939326bc249fd92ecb761b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8d8b3b4a243aa40deddbc836551ed19900dbeb893287010c1489d0e9f7c38803"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/outer-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/outer-epoch-1.json",
+      "bytes": 105,
+      "sha256": "ba0644e8a9db4fa8819611e48dc965ddade6283ddc896e5f68ebf6319996d7b3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/outer-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/outer-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "7817ae5968dd6742abfa6a78cc319e09062bdc50274407f562aa234c6a0cd286"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/milp/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/milp/result.json",
+      "bytes": 505876,
+      "sha256": "622afa88d72f677a6298d8ce1cc781e179171fb04e1caa8937f287fbeb66b93c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/external.npz",
+      "bytes": 263105,
+      "sha256": "43bbe014cbdba8008fc6f29a8389a4094e89818da9b15100fa74209a0a9f1c0f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-complete.json",
+      "bytes": 38108,
+      "sha256": "83995643e4d0efbd94f5c91922754e39d60cb881f5c456a8e700f1884b333672"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-0.json",
+      "bytes": 3831,
+      "sha256": "a52384a432bffdca1fc51a3bbc74b5a61762c9ecb90baa17d4e263baf57e5e88"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "5ee68fd5b792c85c9ddfa5685944dcd7c76d312ea6a4b67763e9a49f0aee3f3a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-1.json",
+      "bytes": 3841,
+      "sha256": "9c3a1545300edee8ef0e77c87e65c48211a99537b24fff13ae53a8782dec898d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "ad7a693f153fbc05c00a7eefc5eaac0ba95e29433da8b0ba149dcab1e7ac1e80"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-2.json",
+      "bytes": 3829,
+      "sha256": "17eeaec2c6cf2353c6fd5205ef45217789f2db226bb0f7da0f20feb0488beaff"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "52c0473726f754c468d3747068021bc090b43bb720cf00af2cb98afed9dfbc84"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-4.json",
+      "bytes": 3813,
+      "sha256": "290135e7fd90bb5b9fa7f9a70a905c835f8d731e1c708798407c62e41d0efc96"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "279d77cd4f90448c1edb0444a6bbc75d15fa2e42960cbb586d47c0de20c3804b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "2275ec4264cc5fc684fad8d508cfb3329fa5ca9a2b76d6590faaabca9841bdb8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8d8b3b4a243aa40deddbc836551ed19900dbeb893287010c1489d0e9f7c38803"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/outer-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/outer-epoch-2.json",
+      "bytes": 103,
+      "sha256": "f9d083a60e5ca5a6b55b42c2db7ff0b4304843359e3db1dd7f234c10a85d49e5"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/outer-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/outer-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "a2103f6f3a073b3a5dd7a9739d462ad41a7e333d770337650f52e081faeed52d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/selection_blind/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/selection_blind/result.json",
+      "bytes": 513354,
+      "sha256": "2b0a5f15f7f0d91ba2d7b078461261306323a3b32e8223d0c9c361b00be72ef7"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/external.npz",
+      "bytes": 263000,
+      "sha256": "a3168ae8c505da3ad71170c8071f844cbfc46de39c20296518504e6c27eb476b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-complete.json",
+      "bytes": 36971,
+      "sha256": "8be24a520a5161b22cf1bc0141200b15e952b0b76ab93cede5138ab4508df23a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-0.json",
+      "bytes": 3831,
+      "sha256": "15388de8cf62e94770c8a7727065b19d43ae3ba767a3b7b94ca99f08c8b8ace4"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "5ee68fd5b792c85c9ddfa5685944dcd7c76d312ea6a4b67763e9a49f0aee3f3a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-1.json",
+      "bytes": 3843,
+      "sha256": "65a8b7013dbb141f5d36944a4a4a5221ae0fae3d61810d8bd85e3c5da7dd2d72"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "b1447d17989243c3fdec290b28bf7741227cff16bbd3eb521dfb104b7c8d7ab8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-2.json",
+      "bytes": 3828,
+      "sha256": "c643e21c1fc0e3d74402e19b691700e008782ec1e3183e658b027b4b25642be3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "baa2456243622fe6922ceebe5ce66ec097a53ce5bb73ede1e80b1e832e8c58b4"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-4.json",
+      "bytes": 3829,
+      "sha256": "23c4f4479125bca92f455c95d06479f1d87bf96bd136ba5aa9170ad64a8a9292"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "f72123f0dedc526a4910307fdb35e5dffa998afcd9b3dc942615f16e78d5b6b6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/outer-epoch-0.json",
+      "bytes": 108,
+      "sha256": "20af312549b184b6f6f9a81793aa367c9b531ebec4143b587c78707cd417dd0c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8d8b3b4a243aa40deddbc836551ed19900dbeb893287010c1489d0e9f7c38803"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/outer-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/outer-epoch-1.json",
+      "bytes": 103,
+      "sha256": "e13ca0f88fc506cecdf7ffa62ca56a16d3dfe73f5ca1ddf9457814d00c31512f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/outer-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/outer-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "37e3aaed4077e808ca6343e0f04fb0dbfc39f50649133e23b6207a8798735281"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/unlinked/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/unlinked/result.json",
+      "bytes": 504586,
+      "sha256": "e1033172777f5e17d48ce4316acbc7049d3b3c226b57019204d386d0d5e1e53a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/external.npz",
+      "bytes": 263126,
+      "sha256": "2d83c16e8f94aa7d2ec97b6ade13af3cde0e4f2192f7e4ea7639e9fbe441b0f1"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-complete.json",
+      "bytes": 38050,
+      "sha256": "170d1472b875deaa1822130ddb2c1989dfb7a6b4de5d8a7ac2644f1651f5c2df"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-0.json",
+      "bytes": 3829,
+      "sha256": "a9d187650c0503dbb79eca557938d5f484b88c597486a7e6950d806c510244bf"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "5ee68fd5b792c85c9ddfa5685944dcd7c76d312ea6a4b67763e9a49f0aee3f3a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-1.json",
+      "bytes": 3844,
+      "sha256": "af407bfb3801e064420c1db130691092d4392ff3af412d7c8ad01754e20450c2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "73052b14189273f167c0e1ecad75d3059fb6688a74625a69c5c5cbf8006d11f5"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-2.json",
+      "bytes": 3841,
+      "sha256": "e8d17165fd5594aa5d4675e27cc9f161da10c30ad582446437fecf9a33da4fdc"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "139939ed4b1ac5b5c649ccfd5bedfad966f56dfa843776f820cb6b86d7678a68"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-4.json",
+      "bytes": 3842,
+      "sha256": "64a7113beb16ef1012c4eeb12489dc94f01e81a84885619230f8f7cebb7e6fa4"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "12b89f06dab6047602fc20759ddf51ac261b60dee6d251c03a707255dccd2a68"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "5845a2f84c2124f85bcbdf55071c0f853854b3b3dcf580d5861aeb3c912e2e5b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8d8b3b4a243aa40deddbc836551ed19900dbeb893287010c1489d0e9f7c38803"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/outer-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/outer-epoch-2.json",
+      "bytes": 104,
+      "sha256": "a415525ecdbc93bc09eea6ef783f1bfa29e388c130b2034e4bcdfc6eb047e056"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/outer-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/outer-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "dda9c7e134dfae519b93c818077acddba619ccbcda7b08cfc3eba5028ab1bed7"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-0/voracity/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-0/voracity/result.json",
+      "bytes": 513316,
+      "sha256": "0ecefba48b1fb9554b87170eb7cc8a393067528a423111222b5a8b3ec247b864"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/external.npz",
+      "bytes": 241483,
+      "sha256": "2c74a490b68fc2f2233e99a640a0019517bbd0f6cd97f4771a624157c5553f40"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-complete.json",
+      "bytes": 38328,
+      "sha256": "077a7859317891ce39b9c01ab99ed289446a2623ee309a38b901e32911794c42"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-0.json",
+      "bytes": 3772,
+      "sha256": "f37d3ce164c9ae0c0bc5b3843413e2938a89f3c76e3f606254af698cbc920d7f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "07ac42daa07c63bd893396f9447c0b79d5b15f5de7e0e41c09548aad8b35f821"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-1.json",
+      "bytes": 3787,
+      "sha256": "ed8c69078b0abbc1d37a58da788d3e9269ba32cc2953f4d099069eeaf84b957c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "cd27305ba7ee6cacd94e67af40a1e2fc766303441bce88f25d2a7f5f088c1ebc"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-2.json",
+      "bytes": 3800,
+      "sha256": "e57cd50216fac643a93a2ca5d43a4a2bf8d5a892b85e612e1aec3b104aae4762"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "b91a0b997d6a8d035c9c90f10bdd02a2593d36f089c79c03f1449852ab59d9f0"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-4.json",
+      "bytes": 3801,
+      "sha256": "ce7b1c1119060864d143c9cb7354c9572dad811b971602d053bc5b3a07e1f1ce"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "aef4a5dd0c5bd007313189ded93ceda94259f478ae0ec18858d6302db52e836d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "255fc7adee56953e8b1ca8cbd05056045ff3f7e18d020f051cfbb01fb0517cf8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "66e077bd9dc0f61a6e24bc82f2de2b35362dff9f930b421d9c679dba299eb8e6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/outer-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/outer-epoch-4.json",
+      "bytes": 104,
+      "sha256": "e023fdb8800f3337051f1425a2279b946d7d5a261f1e791d8c222b6c46125723"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/outer-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/outer-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "55866376141498e3234bc74c16784c46ebb31796fcb4ccf2e3c77c74913e6321"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/greedy/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/greedy/result.json",
+      "bytes": 488610,
+      "sha256": "0f79365cf0b175a5b39c72871ebcb647d2c337d8d5b8c7ddd7c906018a42b803"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/external.npz",
+      "bytes": 241506,
+      "sha256": "aa0c0c95b60f64ad318f6d8f31b796b7c64754f494cdbbf0f5e45adff8d38648"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-complete.json",
+      "bytes": 38323,
+      "sha256": "bcce5fa7b30d898aaee24821113b7e431ea480785a07173a3ee3a074de1a511b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-0.json",
+      "bytes": 3772,
+      "sha256": "c31023c716ca3701f09356ff6881f3413607860f04faedabd6e737a52d27341a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "07ac42daa07c63bd893396f9447c0b79d5b15f5de7e0e41c09548aad8b35f821"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-1.json",
+      "bytes": 3787,
+      "sha256": "cf6002f96f98b4d1e0be909b29ccba6a385cd43395397dc5cea2d7fcf4916755"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "868d6a5b8e854bc554ede0e6c132bb8dc95ea68f67f1a2629e3d2d311a770bc2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-2.json",
+      "bytes": 3801,
+      "sha256": "0254246da7a680a5315685d777f54b78946d16c1f41d6fe01057bfb223748eaa"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "114948d66b1454ea6d99a76beff82d72ade3493feb5c6574db13c6228c008dd3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-4.json",
+      "bytes": 3801,
+      "sha256": "a2fd736ab18e922e5cfe7a1ac4b3796b86cb1b885c27f8c958755e4ca5bedc7c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "a746c68462bdbb99650a7216860850702c3701058a85e6cf94ef21c65789d5cf"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "9ebdeeaf081702baad71dbc12f39d2c624b8b1f93db629541d2eea46881b682c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "66e077bd9dc0f61a6e24bc82f2de2b35362dff9f930b421d9c679dba299eb8e6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/outer-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/outer-epoch-4.json",
+      "bytes": 103,
+      "sha256": "3ad71b03c27f4776540bb0a6c24a318484ee12ee765a685586f5085e8a5ca3b6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/outer-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/outer-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "59e4541edc4c91b024259974f526c3dfe35faff535dc2b9920d3347a277d4b56"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/milp/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/milp/result.json",
+      "bytes": 488639,
+      "sha256": "a94a6379f67de0b30f25773d5685ab0138a422a755afca7f23b5fbe51aa51ce8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/external.npz",
+      "bytes": 241561,
+      "sha256": "b9bc4a8b38dc2d5db4205d7839f97fdeb10e6ffd49b3c068a0a7845a83298bbf"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-complete.json",
+      "bytes": 38332,
+      "sha256": "46a39ba53118e59bd59aaf257c612ec1249f9678bbce111ca356378d61e3159d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-0.json",
+      "bytes": 3773,
+      "sha256": "4ab10f918379aa11de65048b352c8321d56e2446f0f10cd6cbe2575abb9ad8d0"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "07ac42daa07c63bd893396f9447c0b79d5b15f5de7e0e41c09548aad8b35f821"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-1.json",
+      "bytes": 3787,
+      "sha256": "4db8194c481cb6918765b7837aaed3759b3ddd3fd7a60050cc10cee910320de8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "c818cccd02388e44dd6c8da94a8cc8947d956b2aed1522587e359f7ddb4b34a0"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-2.json",
+      "bytes": 3801,
+      "sha256": "d2d97c17e60f706da75e3914d234739de86cdc4888a5c5870f50d71c388bedc7"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "edab06b919c95e02cfa8bcfd713c1920b331fd0255ca21370d61c196bb014a39"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-4.json",
+      "bytes": 3801,
+      "sha256": "aa6845ea71b249f76059af6bd81b520bd3f1d20448ddcbb70d066d12122966f8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "2454b65b085b5a588bb98913ddadbaa5f458f6c914bb2566de36f3de80f678bb"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "9e46f3d0db7d17a702450818e3ea84d0eb6079789ea98296c37b620b7ecafea9"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "66e077bd9dc0f61a6e24bc82f2de2b35362dff9f930b421d9c679dba299eb8e6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/outer-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/outer-epoch-4.json",
+      "bytes": 104,
+      "sha256": "065f62100d3b1278070c6af2a588c2bd6320ba67081b1ef33560f9197ae84deb"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/outer-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/outer-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "7b3952eb5adab163ca8583377c9aed51e9796f4c0e0def72d3992e77a593e429"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/selection_blind/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/selection_blind/result.json",
+      "bytes": 488661,
+      "sha256": "48628bc2cddaf9c8f268ee5623b092a72d9ec22ac5e6af3881429f58e7bf6760"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/external.npz",
+      "bytes": 241454,
+      "sha256": "ca341ccdd4cbc259bb89075d09892e6a71da3c3a36a1b698dd20fb297eb1d2da"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-complete.json",
+      "bytes": 37184,
+      "sha256": "929350ba3c5e977bad0412146e933d80cecec80866822e5c829c18854ef11d5c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-0.json",
+      "bytes": 3772,
+      "sha256": "1ddb2352aa2c013bcb6b902501ae7f760a95ca9c0321ed4b0678ce2873fb87a4"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "07ac42daa07c63bd893396f9447c0b79d5b15f5de7e0e41c09548aad8b35f821"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-1.json",
+      "bytes": 3788,
+      "sha256": "50658de37341f335c24f674f81419485a30d8b98f495a6a50e7dd147e9aceb5c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "3f667f0173b5caca73426059cef34af95d896f77e2b0247ea0749625860b98fe"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-2.json",
+      "bytes": 3802,
+      "sha256": "918ab6ef1a50ef684f3ec721fc26056c04a289ede232d6b180a72830bf502c2f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "589301f13fa522443525484afc2e809c9f141d0924dcf66e9aa94e5ba4881bb7"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-4.json",
+      "bytes": 3801,
+      "sha256": "16b7c8bf4b319bd1ed59538e1fb0a5059157ec25f781380695dc55a7758b7699"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "b72a6065a32dc67047118fa6094635ff733a7c606ebf209f6b933027e606014b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "36254fae5edd9f966b26065872d7018f49a935794d07237b256dc2b074b4d598"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "66e077bd9dc0f61a6e24bc82f2de2b35362dff9f930b421d9c679dba299eb8e6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/outer-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/outer-epoch-4.json",
+      "bytes": 104,
+      "sha256": "8aa66a51fb3888e59071d1af44c3d48acc111654a713836f3a3a9225953296c3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/outer-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/outer-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "88c36bc4e08f25017ec7cf35541b1d1e55b330f1cf0297361440ceab705855cc"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/unlinked/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/unlinked/result.json",
+      "bytes": 486180,
+      "sha256": "ca65a1e7b6138fb88c1acf88c5323755562be035430921ec3356b6d41e6c7f38"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/external.npz",
+      "bytes": 241564,
+      "sha256": "cbd0a6e82cf221742cc48c2a6ad7eb0ddce4bc00bf555045607dc4d3de7a1353"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-complete.json",
+      "bytes": 38341,
+      "sha256": "ac9ff6471df0d159662c8f6109bea7e60fdfa7db2bf7b4b5a400c7bb6c5b201b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-0.json",
+      "bytes": 3773,
+      "sha256": "ab60e4071d79f84cb8f3655ff5f1d69ecd865b7e577df89b4742c87af2d953de"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "07ac42daa07c63bd893396f9447c0b79d5b15f5de7e0e41c09548aad8b35f821"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-1.json",
+      "bytes": 3788,
+      "sha256": "91ae29edcc54aceb7877474add7fdc8680892cae8d9272c7e6f6c7c3ba5c6646"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "c7683725b74d933051d50516122c5b1f692d8f464811c9ca1795ea2ab48c2a9c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-2.json",
+      "bytes": 3802,
+      "sha256": "8aa07447ab33dbbd8971e937bc91e7f378233b5f157e5634b31ddd3fbd282bd5"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "16f2a1bd412cb6c908f0316796c4c0a24bb895e4c8195c3ff660fa7ca2ab0f35"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-4.json",
+      "bytes": 3801,
+      "sha256": "d600ff50c6ea7497a95a14c09cd35dbcad4bfa3a5f1979132b71094c647d90e7"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "3d5ef3aee6b12299a9a2ee941065da7295d795a04d20a8baaa4ba88eb11c408e"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "7f431cfcad4eb7eba3a87ce43545c767054ec21d6945d712891a7986703be2e6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "66e077bd9dc0f61a6e24bc82f2de2b35362dff9f930b421d9c679dba299eb8e6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/outer-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/outer-epoch-4.json",
+      "bytes": 104,
+      "sha256": "2bb57101c7157c37f71fce37ff4ce2e6f5944cf80e730b3dfaaf93d6025ab5ff"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/outer-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/outer-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "29cdbf754207140f1318fbb5c40444d6a85391cd017040d06b1ed3cafa425917"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-1/voracity/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-1/voracity/result.json",
+      "bytes": 488640,
+      "sha256": "6b9de87d14c7519aedbf1912fe65543f6788743c31453c6ddc6eed4d488651b3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/external.npz",
+      "bytes": 249759,
+      "sha256": "420c7fbc93967c73242c572ca55efdaf987a96f10716d345db9a37d1ea664362"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-complete.json",
+      "bytes": 38320,
+      "sha256": "091fe2e4b498a1175e3bd96b4a2a6e42b1c95c4c18a66b2fdadf486688137e30"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-0.json",
+      "bytes": 3749,
+      "sha256": "5a36afdd0e6855fa8c901bb0ebfe9f0d3839eb05e740429a960b9fc2888da182"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8f098bbea44950c2f8eaeb2fe5d0c50963b44532627622cd591e573e4bd8c089"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-1.json",
+      "bytes": 3735,
+      "sha256": "3468768510992cbf70b997b89b2789bd8261e94985f3ef04204668840f87fae1"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "39cd9a0f83f9f8387355236d9a6fb1b24d762068a1eb43b2367bd90722740fa2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-2.json",
+      "bytes": 3719,
+      "sha256": "7f99b2a0db6c6a241647f9043893f33181d89bd7ff0a8716a873774da2c17a19"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "b358ba946bd76cf78750513abc0579198d6b95e6ad757dee802e237c20f373e2"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-4.json",
+      "bytes": 3734,
+      "sha256": "9b6ea50ca2ade52c513b0ae1eb89f337ace2d9e78986dc797af48cd0e4875d69"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "2862a61286f9c1381d89c4e746aa0d4ce7114184c650f1ccaec2ba0545bb0016"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "e5e1aae5ceca5c5f6a1037373df3f447751d70a2dc434f9ad5a4ef894c63e719"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "34238a615f978da796f1a7e906bfb6a30a6ae88e7fecdc511f605b46e4cf82ab"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/outer-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/outer-epoch-2.json",
+      "bytes": 105,
+      "sha256": "8a013c38cff04297d3b7b789c86f534329be48ae178b723708b2b859c44dc689"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/outer-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/outer-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "600108646a6a38367cc31eef07fd2da2f09ad2e0db25f6a52870de3babefe059"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/greedy/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/greedy/result.json",
+      "bytes": 489760,
+      "sha256": "6996262ab11fd79de1f7af452a051af86662251f07c74e25c3bc14d764f4641b"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/external.npz",
+      "bytes": 249731,
+      "sha256": "847750cc3b6b7f7df068d0ee6418f68bebec01d0a0523a95d72220baa57074a3"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-complete.json",
+      "bytes": 38292,
+      "sha256": "62f37b45834ec3005ab36003cac72327b070b8e2577f735893f2da9a41588d19"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-0.json",
+      "bytes": 3749,
+      "sha256": "e8a0bbae1c34bc4ea26591cbbb40942fb17b64448ae8d18baf8ac938211ac14d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8f098bbea44950c2f8eaeb2fe5d0c50963b44532627622cd591e573e4bd8c089"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-1.json",
+      "bytes": 3734,
+      "sha256": "41609429e2320d6ab6425acad6be8f7151b417ab2665276b20ccba2c5366df52"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "d083239cbf4e9fde216a6bbac5c52a7367f47ed97ee5316fa3f7b35c12ac85dd"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-2.json",
+      "bytes": 3719,
+      "sha256": "a9a56d5714584208c3032e3046d31b1aee0a56d7727a0e1cdef712547e23a270"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "9e46d707ffe36ed788633dd1903c6bfa83c947996a49f16bea26c97eb14744e9"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-4.json",
+      "bytes": 3734,
+      "sha256": "ed5396ef06ddceddeefa53ab2be7663b9ab1d905c61a1a5bf75ae9bc49bc2934"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "fc77c599e327dd2f9c057189a0041fe7e149579fb3d32976b54fddaa9fda785d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "59c6bd4d320414bca983d5b59a6d5e1ad061df988793c52b231783d1aed827c4"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "34238a615f978da796f1a7e906bfb6a30a6ae88e7fecdc511f605b46e4cf82ab"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/outer-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/outer-epoch-2.json",
+      "bytes": 104,
+      "sha256": "ec43fb403417e5299a870c0ccb3fdfe324f35a8ed27d26a118eb7764e665aa21"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/outer-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/outer-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "e0822e30f1beb8b85191fa171738fcb440391b8847db560eafb56f32ae060b46"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/milp/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/milp/result.json",
+      "bytes": 489720,
+      "sha256": "6c25e3cb3e8bd12173d58b003e670c65c429f6359068912be54d13cf67f8c151"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-complete.json",
+      "bytes": 38358,
+      "sha256": "83d6dae2fdc9764aa0f8a18434edff6b696766fb1d09f86d8045841d44a4e5aa"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-0.json",
+      "bytes": 3750,
+      "sha256": "4fc77e36d941ec3ffa66cef47ebe9c5dd317e65c01ade5ac92530a9b85946109"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8f098bbea44950c2f8eaeb2fe5d0c50963b44532627622cd591e573e4bd8c089"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-1.json",
+      "bytes": 3733,
+      "sha256": "778208298310a12b5dd9d863d6101f90cc4d9d1a484158d5603c051a3a825f7e"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "8058fe5c23d8682371928e522e87338e225dce5abf1abcc43e3e63324dd7f59a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-2.json",
+      "bytes": 3719,
+      "sha256": "1a222659c8713d3d4f034378dda70419a42dd8524ba0fb7cdc8b5ec7a14cf3a6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "4f913324ddb53c75693ab8ef34bd326652d5d4dae583fe2e38a758af755d9e58"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-4.json",
+      "bytes": 3734,
+      "sha256": "f182ec2d994141e3accdd934585bc52363fec13e9b0bed2a98568d2376f95bad"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "9cc5fc00a929a8bd122e734cc4c3f20429f519677a0713f59935247633783b67"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/outer-epoch-0.json",
+      "bytes": 108,
+      "sha256": "a5184b08ca46fb31c45b89203057cb4232bdf037d10710bc940907a8b633491f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/selection_blind/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/selection_blind/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "34238a615f978da796f1a7e906bfb6a30a6ae88e7fecdc511f605b46e4cf82ab"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/external.npz",
+      "bytes": 249760,
+      "sha256": "fca5fc4095742bb0c3cb4bd92454b5f2586235498081f13a33e4fcdfa5d6f6d5"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-complete.json",
+      "bytes": 38320,
+      "sha256": "d2c8e51cf19cf0489ec15c094361d1954c7f6e026d98bbacb69e8d0127af7f14"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-0.json",
+      "bytes": 3749,
+      "sha256": "0d2af98c2c4b4c64521dfc48881f83726ecef0ea15f75e82ec5d9d629d0ac7fb"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "8f098bbea44950c2f8eaeb2fe5d0c50963b44532627622cd591e573e4bd8c089"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-1.json",
+      "bytes": 3734,
+      "sha256": "274f02bd4e50155d073398cfdef6e18c363e00db7e47cb88b5afcc687c7d82bf"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "61dc6153aac6adcc3ab73a077035f177f080dc2b4f242cc789a4a4715dfdfb55"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-2.json",
+      "bytes": 3718,
+      "sha256": "3bdff6f9bd3d4f298ef3f488cf421577975b75b4db75cfd884b2944c526ea88f"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "b0c69f4106269a8ab2838cc7d79913da6d1aa29b09d721f54ee0af91a9410c05"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-4.json",
+      "bytes": 3749,
+      "sha256": "9c75b3b3e69a00663598d289b8ef4e8dd8b75327ca0ec402a0d0fe239122fd56"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "6f5b2f7f5a6dee6f9746bcd045cfb22acb851931ab68ea7a99ee5a75234d3741"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "f8cb9aeb063e5109b6a222ce40f647ca7cb2a8c549636dd37ea628fac6a23755"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "34238a615f978da796f1a7e906bfb6a30a6ae88e7fecdc511f605b46e4cf82ab"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/outer-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/outer-epoch-2.json",
+      "bytes": 105,
+      "sha256": "d5fa8f33794956731b02f42b8af3fd0632aae620c2b6da53c49fc9f8065f6cf1"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/outer-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/outer-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "ac340d20887674082b8ee02793e25089c153d6f175902f577a70b433da307aac"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-2/voracity/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-2/voracity/result.json",
+      "bytes": 489752,
+      "sha256": "f553c01ae3f3ec0b7a95a7266ae8dceaf1cd59fdbbbf3806a8fd3e5682116f23"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/external.npz",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/external.npz",
+      "bytes": 264251,
+      "sha256": "e6e4e91f81a30636c60b1c2928c2c9ebfe12dc4ea3ecd722808d1967cbaf9786"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-complete.json",
+      "bytes": 38604,
+      "sha256": "d790c9e7acd5fd26e254336ff7060f3f9c05a4987da3c9e15c50d6c6073f6fcd"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-0.json",
+      "bytes": 3769,
+      "sha256": "6ce14003ba62f15562e604800fd5ef5b3b7557bb746d4ddf6965ad47f436b3f6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "fb4d95ffb7ab8b81dca725a54a6de6e13fb6eea295a60137d1735cc080fb6150"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-1.json",
+      "bytes": 3768,
+      "sha256": "e3acf03b5bc6145f9920df4b509158900fb934db305717f60bc5333e72e3cf00"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "b922b2426177ab529e76f303f01b102a46dc540f5af5df1c567396c57ac1bcb6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-2.json",
+      "bytes": 3754,
+      "sha256": "29aa12ec60c1aa75abf3c6a1e2adf43129dcde4ec3076d14ce301ba731472cc8"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "b1f9e40b65581a340fa47ac1f14de29a69d2e2151d52f1d8cc1a583e08e01e72"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-4.json",
+      "bytes": 3783,
+      "sha256": "360cc5a2437b59639f27576c59e1aaefd7d9aad8e3a299a1fb9a1aa490e603cb"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "057b5bb237a073ccadaefc3e93ead172db4ff8a4b09ab5d8d0a4cbfb6c5de987"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "535204aa6d98c77e62669ee72c76b5c0d7e4633a1edbd62a7c0345f73cccc730"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "954acad54fafbc40ed74bc9ef602ed490ecfd8810b46b1ec9e3ae2ff3d43f0f6"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/outer-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/outer-epoch-4.json",
+      "bytes": 104,
+      "sha256": "7c372ed15ddb6d1f249d9e0698a42afbd658488f5a543eab1609f55243186de0"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/outer-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/outer-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "a3a22fbc74455424f661005acd44540f379396c800128badcfa52c7e873d159d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/greedy/result.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/greedy/result.json",
+      "bytes": 531019,
+      "sha256": "57e9feb7f238d7e8bc42325007b8305dd44dc459e807ce853b14906a4b0d923d"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-complete.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-complete.json",
+      "bytes": 38554,
+      "sha256": "77beea7be239cd6b4afe170cd6b54f0f87fc5fd914cf5425ba3d4a73eb60e71e"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-0.json",
+      "bytes": 3769,
+      "sha256": "0c16b549f723245c73bf8667b3f81a2ec050fae6709df4b16225985643fe2871"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "fb4d95ffb7ab8b81dca725a54a6de6e13fb6eea295a60137d1735cc080fb6150"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-1.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-1.json",
+      "bytes": 3768,
+      "sha256": "d2f1f3bbc4d571a08bf0922fe0963d9aecf447920dd23d40b6847330317c1895"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-1.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-1.pt",
+      "bytes": 64321,
+      "sha256": "85201dfa963aaf85ad704961a08b387c033e2293ed551007c458819ade529e94"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-2.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-2.json",
+      "bytes": 3754,
+      "sha256": "04d0e2e1f4a8cbbc5e6230d7754a8552746ca5e4cf883d31723114ec3e70469e"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-2.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-2.pt",
+      "bytes": 64321,
+      "sha256": "2471ad6a22430e1b1f5be3e55df779a27585c83cbe78558410c28d9eb94daf11"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-4.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-4.json",
+      "bytes": 3783,
+      "sha256": "752335a12425a36722c9ddc009ca38d1185ccccb166c7690a7ea4efabb2724af"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/inner-epoch-4.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/inner-epoch-4.pt",
+      "bytes": 64321,
+      "sha256": "d11704897b2f179a8bdbd0fdc2e0103175eaf75a033ab370cb126a5c712b9f2c"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/outer-epoch-0.json",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/outer-epoch-0.json",
+      "bytes": 107,
+      "sha256": "8bb100a884713199d9d5c2a5a11363d1fb493aa6e0f6a76a03c41a5f163e423a"
+    },
+    {
+      "source": "local-work/neural-run-v2/fold-3/voracity/outer-epoch-0.pt",
+      "published": "review-artifacts/neural-run-v2/fold-3/voracity/outer-epoch-0.pt",
+      "bytes": 64321,
+      "sha256": "954acad54fafbc40ed74bc9ef602ed490ecfd8810b46b1ec9e3ae2ff3d43f0f6"
+    },
+    {
+      "source": "local-work/neural-run-v2/freeze.json",
+      "published": "review-artifacts/neural-run-v2/freeze.json",
+      "bytes": 8132,
+      "sha256": "62a1371af9311153eca2d78401ab46da6c4c9a916ea3118fb7044f4e5b32a4cb"
+    },
+    {
+      "source": "local-work/failed-v1-sources/archive_reference.py",
+      "published": "review-artifacts/failed-v1-sources/archive_reference.py",
+      "bytes": 8209,
+      "sha256": "47fb47770cdfd5b129e5fb6a2a3277c9346bc89415b5ad14802c129813fcf1bf"
+    },
+    {
+      "source": "local-work/failed-v1-sources/bank_audit.py",
+      "published": "review-artifacts/failed-v1-sources/bank_audit.py",
+      "bytes": 21641,
+      "sha256": "dcbec66c4d61a6e430ae394d528dd05ec2e1399abc706f1e6bb750a878195583"
+    },
+    {
+      "source": "local-work/failed-v1-sources/budget-controls.json",
+      "published": "review-artifacts/failed-v1-sources/budget-controls.json",
+      "bytes": 12638,
+      "sha256": "b456f774860744746a3911b963b03a52b10718ea3bd68041d5cb9fa6133c86a1"
+    },
+    {
+      "source": "local-work/failed-v1-sources/budget_controls.py",
+      "published": "review-artifacts/failed-v1-sources/budget_controls.py",
+      "bytes": 3095,
+      "sha256": "6305207a1b95ffbad724d19f1fc88df544a702e7cfa502989747b45aeee36330"
+    },
+    {
+      "source": "local-work/failed-v1-sources/budget_replay.py",
+      "published": "review-artifacts/failed-v1-sources/budget_replay.py",
+      "bytes": 5067,
+      "sha256": "7dfd6d6927e7c434ecb3b21b4a69bf715e2e69f463880de76870d8dd7d189909"
+    },
+    {
+      "source": "local-work/failed-v1-sources/budget_search.py",
+      "published": "review-artifacts/failed-v1-sources/budget_search.py",
+      "bytes": 11996,
+      "sha256": "a31c02ba8118e0e3b809442b4333c671972a930fb8d66b10bb96b14a00520a97"
+    },
+    {
+      "source": "local-work/failed-v1-sources/concurrency_timing.py",
+      "published": "review-artifacts/failed-v1-sources/concurrency_timing.py",
+      "bytes": 5250,
+      "sha256": "bbc9f1ded641a697238668d6dc3384df0942516e4a0e4a59c956dddf6dcabf08"
+    },
+    {
+      "source": "local-work/failed-v1-sources/condition-controls.json",
+      "published": "review-artifacts/failed-v1-sources/condition-controls.json",
+      "bytes": 15991,
+      "sha256": "e140f4efc67b65b5841b3331ebd36c0474899ca49cc08c2961c96c8178aea7ba"
+    },
+    {
+      "source": "local-work/failed-v1-sources/condition_controls.py",
+      "published": "review-artifacts/failed-v1-sources/condition_controls.py",
+      "bytes": 3895,
+      "sha256": "aae662e80be30678adf7e26a85870fec8c0652f0871ba6eea0ed43f0bf95409d"
+    },
+    {
+      "source": "local-work/failed-v1-sources/condition_diagnostics.py",
+      "published": "review-artifacts/failed-v1-sources/condition_diagnostics.py",
+      "bytes": 4778,
+      "sha256": "5c34aed26012bdf4992e8b35f5d3b26be4fbebcf63a2a5f9cfcbf97e16fd0b6f"
+    },
+    {
+      "source": "local-work/failed-v1-sources/condition_views.py",
+      "published": "review-artifacts/failed-v1-sources/condition_views.py",
+      "bytes": 17751,
+      "sha256": "f47a0001d51b88e4f30eb74d80881892ab533e9c5fbaae5218babb46c1a24b86"
+    },
+    {
+      "source": "local-work/failed-v1-sources/evaluation_review.py",
+      "published": "review-artifacts/failed-v1-sources/evaluation_review.py",
+      "bytes": 16508,
+      "sha256": "21ea9f2f2dd44a5b51cea48668cb38c64a150241884a2b0260f25c3fd5d135fc"
+    },
+    {
+      "source": "local-work/failed-v1-sources/experiment-controls.json",
+      "published": "review-artifacts/failed-v1-sources/experiment-controls.json",
+      "bytes": 28757,
+      "sha256": "b2e9e7483085665a33db1aa5a436a177762da4ed85ab5e4dc51570f9fea5d641"
+    },
+    {
+      "source": "local-work/failed-v1-sources/experiment_controls.py",
+      "published": "review-artifacts/failed-v1-sources/experiment_controls.py",
+      "bytes": 8108,
+      "sha256": "f4fbe0719012c5c06d03322013254ea8cae072ea500fa20936268a53e6b38322"
+    },
+    {
+      "source": "local-work/failed-v1-sources/layered_model.py",
+      "published": "review-artifacts/failed-v1-sources/layered_model.py",
+      "bytes": 13782,
+      "sha256": "26fa7d74f16d9d54c641dfa5c591422465052c63eb52304b7a4a2fb66460be1d"
+    },
+    {
+      "source": "local-work/failed-v1-sources/model-controls.json",
+      "published": "review-artifacts/failed-v1-sources/model-controls.json",
+      "bytes": 18484,
+      "sha256": "72294365c568e05172b64b8e1120266857e5794dd8379d0365176c9e4840417c"
+    },
+    {
+      "source": "local-work/failed-v1-sources/model_controls.py",
+      "published": "review-artifacts/failed-v1-sources/model_controls.py",
+      "bytes": 4131,
+      "sha256": "1ada335576df90f402a29a2ae5a479d1a759b6cb43314990db7426214313d969"
+    },
+    {
+      "source": "local-work/failed-v1-sources/neural-controls.json",
+      "published": "review-artifacts/failed-v1-sources/neural-controls.json",
+      "bytes": 13591,
+      "sha256": "3e180d125aecb9a752197c5cdf3c8f8eee9f0271f7928860dcff8d79773f6a4e"
+    },
+    {
+      "source": "local-work/failed-v1-sources/neural_controls.py",
+      "published": "review-artifacts/failed-v1-sources/neural_controls.py",
+      "bytes": 3290,
+      "sha256": "fd96f72f0d0b84046f202d472d39aae33d076d9431f2515a3e8b29cde47a6cc8"
+    },
+    {
+      "source": "local-work/failed-v1-sources/neural_train.py",
+      "published": "review-artifacts/failed-v1-sources/neural_train.py",
+      "bytes": 17799,
+      "sha256": "4a08d422cd1a95cbfc313dcccc71b347a0b23bb388564f7bf9528055a4dab6c4"
+    },
+    {
+      "source": "local-work/failed-v1-sources/offset-controls.json",
+      "published": "review-artifacts/failed-v1-sources/offset-controls.json",
+      "bytes": 17265,
+      "sha256": "79d75501f0b4c03da709a6e2e97ffabcc1fa92e16074644b356976e821a977c7"
+    },
+    {
+      "source": "local-work/failed-v1-sources/offset_controls.py",
+      "published": "review-artifacts/failed-v1-sources/offset_controls.py",
+      "bytes": 2750,
+      "sha256": "bade4a357c000b086b8f4ab31325e89e3522397fc26991bfa744a2157f6da6ad"
+    },
+    {
+      "source": "local-work/failed-v1-sources/offset_verify.py",
+      "published": "review-artifacts/failed-v1-sources/offset_verify.py",
+      "bytes": 4521,
+      "sha256": "e3e4a26e103fa6cffca9ed6d45488bcd82a2300ce4dec9083a21666ef36d72b9"
+    },
+    {
+      "source": "local-work/failed-v1-sources/PROTOCOL.md",
+      "published": "review-artifacts/failed-v1-sources/PROTOCOL.md",
+      "bytes": 8686,
+      "sha256": "785f3fcd7cea3d2e3e39d99f00c4460a1183f2d52d2d2740ca01bee72a4ac43d"
+    },
+    {
+      "source": "local-work/failed-v1-sources/rank_experiment.py",
+      "published": "review-artifacts/failed-v1-sources/rank_experiment.py",
+      "bytes": 19025,
+      "sha256": "6ca55bc94895bdcd51b6735b81a377ba2ef47686355d8c60811cf5090374b1d5"
+    },
+    {
+      "source": "local-work/failed-v1-sources/review_model.py",
+      "published": "review-artifacts/failed-v1-sources/review_model.py",
+      "bytes": 8625,
+      "sha256": "4c46cf71dd625209a7e00d2f5c45c873dbcf30b49256698a402a2af6f38a40ba"
+    },
+    {
+      "source": "local-work/failed-v1-sources/strong_offsets.py",
+      "published": "review-artifacts/failed-v1-sources/strong_offsets.py",
+      "bytes": 14842,
+      "sha256": "f0884ce5e8c5db296ae5a2fa2e802e825fc6d1c7a03b42819b402e5621c73027"
+    },
+    {
+      "source": "local-work/failed-v1-sources/tensor-controls.json",
+      "published": "review-artifacts/failed-v1-sources/tensor-controls.json",
+      "bytes": 13735,
+      "sha256": "5983413d939fd00b60a62778b804ffff3c80efb09153d30162aeb8999c444afc"
+    },
+    {
+      "source": "local-work/failed-v1-sources/tensor_bank.py",
+      "published": "review-artifacts/failed-v1-sources/tensor_bank.py",
+      "bytes": 19093,
+      "sha256": "6c9b0f73e9d49fc173fb8b9b600747d3185b3a9348f6134d1d74f4f122747b27"
+    },
+    {
+      "source": "local-work/failed-v1-sources/tensor_controls.py",
+      "published": "review-artifacts/failed-v1-sources/tensor_controls.py",
+      "bytes": 3311,
+      "sha256": "3b1515740fe9e44073f1138c74897c8eb993594e380f632318ccbce90d57dc44"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_budget_search.py",
+      "published": "review-artifacts/failed-v1-sources/test_budget_search.py",
+      "bytes": 6033,
+      "sha256": "d74131bf0dbbee6ece087b7fce29edd0ffafd25ed08a635866ea315f04450ff1"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_condition_views.py",
+      "published": "review-artifacts/failed-v1-sources/test_condition_views.py",
+      "bytes": 4900,
+      "sha256": "5e3ab15a4bb4f531f4bcc42a52dcfd5d4b4600b5a8d525237dfcf8b2fb4a218f"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_layered_model.py",
+      "published": "review-artifacts/failed-v1-sources/test_layered_model.py",
+      "bytes": 6964,
+      "sha256": "7cd9997a35a2b9527b53796b2bc7c770aae69322f4c47966285931618cc84337"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_neural_train.py",
+      "published": "review-artifacts/failed-v1-sources/test_neural_train.py",
+      "bytes": 7460,
+      "sha256": "9ee83b9eac0d60e30f068de3615d85ddb391775101fa30d85322f7129a799850"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_rank_experiment.py",
+      "published": "review-artifacts/failed-v1-sources/test_rank_experiment.py",
+      "bytes": 4936,
+      "sha256": "acdc566b4934342a8a8d94161294ada3be1c974a96a201b020975678b841ec79"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_strong_offsets.py",
+      "published": "review-artifacts/failed-v1-sources/test_strong_offsets.py",
+      "bytes": 4083,
+      "sha256": "2183fa1513ee67739bf83af5e2539e22578793152ded02773109011c965af29c"
+    },
+    {
+      "source": "local-work/failed-v1-sources/test_tensor_bank.py",
+      "published": "review-artifacts/failed-v1-sources/test_tensor_bank.py",
+      "bytes": 4533,
+      "sha256": "a0cc3490c1b6b123e44eb3790a2973392fb7cefcb804af48db5b8b045f71f1eb"
+    },
+    {
+      "source": "local-work/failed-v1-sources/trained_wiring_review.py",
+      "published": "review-artifacts/failed-v1-sources/trained_wiring_review.py",
+      "bytes": 5624,
+      "sha256": "7acdc358be3d5c689902a61d77f9029e1a59ce22db8e9d3c30032c1f151b3644"
+    },
+    {
+      "source": "ranking-worker-a.log",
+      "published": "review-artifacts/logs/ranking-worker-a.txt",
+      "bytes": 2767,
+      "sha256": "fcb50c6967a1f095559617646f844f0b86bebf264f22524d3b4b4cf039fc161a"
+    },
+    {
+      "source": "ranking-worker-b.log",
+      "published": "review-artifacts/logs/ranking-worker-b.txt",
+      "bytes": 3934,
+      "sha256": "bf383341827ba9b50e112efc9f905522575fba8837a12d2b30e2c3f9e338adab"
+    },
+    {
+      "source": "ranking-v2-worker-a.log",
+      "published": "review-artifacts/logs/ranking-v2-worker-a.txt",
+      "bytes": 19413,
+      "sha256": "788f5889c88ba71138fc2e608195e725cf8b0605ffb454779844b627162ac6e5"
+    },
+    {
+      "source": "ranking-v2-worker-b.log",
+      "published": "review-artifacts/logs/ranking-v2-worker-b.txt",
+      "bytes": 19901,
+      "sha256": "d6daa0d6ab2b103c191b648d9f3ad716b4972d81e9c62c91791fc4d46f51a108"
+    },
+    {
+      "source": "all-tests-v2.log",
+      "published": "review-artifacts/logs/all-tests-v2.txt",
+      "bytes": 12849,
+      "sha256": "656ec3d11cce9211ca03954d2792065737963caaff0af65237d88a628450f54f"
+    }
+  ],
+  "bytes": 17888070,
+  "note": "Includes incomplete training checkpoints, never counted as completed results. No raw spectra, fresh holdout inputs, external pretrained weights or fitting included."
+}

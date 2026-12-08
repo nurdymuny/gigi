@@ -1,0 +1,23 @@
+{"event": "frozen", "queries": 1280, "candidates": 165444, "source_sha256": "329e06457dcfd7ebe452590aece7a4ba30aa2534170ca9356283d46319fa95a6", "config": {"method": "voracity", "device": "cuda", "epochs": 4, "checkpoints": [0, 1, 2, 4], "lr": 0.0003, "weight_decay": 0.001, "seed": 628431, "max_nodes": 100000, "max_incidences": 250000, "hidden": 16, "layers": 2, "cache_bytes": 12884901888}}
+{"epoch": 1, "training_queries": 819, "fitted_queries": 803, "skipped_no_supervised_contrast": 16, "mean_training_loss": 0.6838668452591194, "max_gradient_norm": 16.945085433462697, "max_two_pass_replay_error": 2.1420419216156006e-08, "seconds": 191.37602289998904, "cache": {"entries": 803, "tensor_bytes": 3882923740, "hits": 0, "misses": 803}}
+{"epoch": 2, "training_queries": 819, "fitted_queries": 803, "skipped_no_supervised_contrast": 16, "mean_training_loss": 0.6828749522536185, "max_gradient_norm": 17.51537390497627, "max_two_pass_replay_error": 1.2945383787155151e-07, "seconds": 294.86671550001483, "cache": {"entries": 1008, "tensor_bytes": 4770378872, "hits": 803, "misses": 1008}}
+{"epoch": 3, "training_queries": 819, "fitted_queries": 803, "skipped_no_supervised_contrast": 16, "mean_training_loss": 0.6820393849813654, "max_gradient_norm": 16.225405765992587, "max_two_pass_replay_error": 1.2852251529693604e-07, "seconds": 371.84090930002276, "cache": {"entries": 1008, "tensor_bytes": 4770378872, "hits": 1811, "misses": 1008}}
+{"epoch": 4, "training_queries": 819, "fitted_queries": 803, "skipped_no_supervised_contrast": 16, "mean_training_loss": 0.6807912827323285, "max_gradient_norm": 16.371690456651823, "max_two_pass_replay_error": 1.1548399925231934e-07, "seconds": 443.7523488999577, "cache": {"entries": 1008, "tensor_bytes": 4770378872, "hits": 2614, "misses": 1008}}
+{"fold": 1, "method": "greedy", "selected_epoch": 4, "inner_mrr": {"0": 0.86616459848809, "1": 0.8664549585345477, "2": 0.8668614625995884, "4": 0.8693004869898323}}
+{"epoch": 1, "training_queries": 1024, "fitted_queries": 1002, "skipped_no_supervised_contrast": 22, "mean_training_loss": 0.651470211550819, "max_gradient_norm": 18.02841802500216, "max_two_pass_replay_error": 1.3969838619232178e-08, "seconds": 91.87252360000275, "cache": {"entries": 1008, "tensor_bytes": 4770378872, "hits": 3821, "misses": 1008}}
+{"epoch": 2, "training_queries": 1024, "fitted_queries": 1002, "skipped_no_supervised_contrast": 22, "mean_training_loss": 0.6496743034857677, "max_gradient_norm": 17.039415414920985, "max_two_pass_replay_error": 1.30385160446167e-07, "seconds": 182.82988169998862, "cache": {"entries": 1008, "tensor_bytes": 4770378872, "hits": 4823, "misses": 1008}}
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\rank_experiment.py", line 305, in <module>
+    run(args.folds,args.methods,args.device,args.max_nodes,args.max_incidences)
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\rank_experiment.py", line 244, in run
+    fitted=neural.fit(outer['training_ids'],[],data=data,baseline=arrays['outer_baseline'],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\neural_train.py", line 230, in fit
+    record=chunked_backward(forward,chunks,truth)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\neural_train.py", line 149, in chunked_backward
+    require(error<=1e-6,'nondeterministic two-pass scores')
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\neural_train.py", line 22, in require
+    if not bool(value):raise ValueError(message)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: nondeterministic two-pass scores

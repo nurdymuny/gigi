@@ -1,0 +1,21 @@
+{
+  "status": "metadata_audit_only",
+  "files": [
+    {
+      "file": "test.parquet",
+      "bytes": 4848729,
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+      "rows": 1213,
+      "row_groups": 1,
+      "schema": "molecule_id: large_string\nspectrum_id: large_string\nms2_mzs: list<element: double>\n  child 0, element: double\nms2_normalized_intensities: list<element: double>\n  child 0, element: double\nbase_peak_intensity: double\nadduct: large_string\nionization_mode: large_string\ninstrument_type: large_string\nprecursor_mz: double\ncollision_energy_orig: large_string\ncollision_energy_ev: list<element: double>\n  child 0, element: double\ncollision_energy_orig_units: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1663"
+    },
+    {
+      "file": "train.parquet",
+      "bytes": 3033286496,
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "rows": 2539608,
+      "row_groups": 21,
+      "schema": "ingest_lib: string\nnormalized_smiles: string\ninchikey: string\ninchikey14: string\nmolecular_formula: string\nionization_mode: string\ninstrument_type: string\nadduct: string\nadduct_orig: string\nprecursor_mz: double\nprecursor_error_ppm: double\nms2_mzs: list<element: double>\n  child 0, element: double\nms2_normalized_intensities: list<element: double>\n  child 0, element: double\nnum_peaks: int64\nbase_peak_intensity: double\ncollision_energy_ev: list<element: double>\n  child 0, element: double\ncollision_energy_orig: string\ncollision_energy_orig_units: string"
+    }
+  ]
+}

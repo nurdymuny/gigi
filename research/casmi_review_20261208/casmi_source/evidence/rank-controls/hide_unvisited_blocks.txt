@@ -1,0 +1,15 @@
+test_work_exhaustion_reports_partial_coverage (test_rank_voracity.RankContracts.test_work_exhaustion_reports_partial_coverage) ... FAIL
+
+======================================================================
+FAIL: test_work_exhaustion_reports_partial_coverage (test_rank_voracity.RankContracts.test_work_exhaustion_reports_partial_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 90, in test_work_exhaustion_reports_partial_coverage
+    self.assertFalse(result.complete);self.assertLess(len(result.visited_coordinates),8)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+FAILED (failures=1)

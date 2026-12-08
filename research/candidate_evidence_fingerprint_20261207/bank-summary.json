@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "queries": 1280,
+  "feature_names": [
+    "pair_token_overlap_mean",
+    "pair_root_overlap_mean",
+    "pair_edge_overlap_mean",
+    "pair_token_overlap_sd",
+    "pair_root_overlap_sd",
+    "pair_edge_overlap_sd",
+    "energy_token_overlap_mean",
+    "energy_edge_overlap_mean",
+    "energy_low_parent_high_child_mean",
+    "energy_high_parent_low_child_mean",
+    "comparable_pair_fraction",
+    "energy_pair_fraction",
+    "pair_scores_available",
+    "energy_scores_available"
+  ],
+  "feature_freeze_sha256": "27df96d7274af8b5a1ffae30cc04323963171a60d469ee82f84c2a74c427ad44",
+  "available_queries": 940,
+  "pair_available_queries": 819,
+  "energy_pair_available_queries": 734,
+  "graphs_checked": 451872,
+  "strict_certificates_checked": 451872,
+  "identity_changed_candidates": {
+    "greedy": 101007,
+    "voracity": 100973,
+    "milp": 100967
+  },
+  "seconds": 637.9783091000281,
+  "holdout_sealed": true,
+  "no_new_solver_calls": true,
+  "no_new_ranking_fit": true,
+  "no_raw_spectrum_cache_read": true
+}

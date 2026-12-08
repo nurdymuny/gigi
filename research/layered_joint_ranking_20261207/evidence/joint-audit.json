@@ -1,0 +1,31 @@
+{
+  "pass_all": true,
+  "mode": "full",
+  "formula": "direct raw graph unary/support sum and dictionary token/ancestry comparisons; no joint.build, joint.score or search calls",
+  "queries_scanned": 1280,
+  "candidate_query_entries": 165444,
+  "attempted": 92971,
+  "certified": 92893,
+  "unresolved": 78,
+  "numerical_refusals": 9,
+  "joint_available_queries": 741,
+  "selected_queries": 16,
+  "selected_candidate_queries": 32,
+  "source_graphs_independently_read": 144,
+  "assignment_scores_independently_replayed": 96,
+  "method_counts": {
+    "milp": 32,
+    "greedy": 32,
+    "voracity": 32
+  },
+  "maximum_absolute_error": 5.551115123125783e-17,
+  "skipped": [],
+  "no_replacements": true,
+  "no_labels_compared": true,
+  "no_new_solves": true,
+  "holdout_sealed": true,
+  "feature_freeze_sha256": "7bd1f1968a30f4b0cf4efd6be3689347b93853ad1763382ec295e5cbf4d2edb5",
+  "bank_census_sha256": "ba2f422df4a91bf990e972b3bf1e5636fd11ae24260a936302427326581b2b2a",
+  "audit_source_sha256": "412207328c27f7cfd4cba3fe7caf1b3a6a031f753ac24566149a2adb09824801",
+  "seconds": 9.447122700046748
+}

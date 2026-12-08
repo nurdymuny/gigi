@@ -1,0 +1,16 @@
+{
+  "seed": 2026120601,
+  "counts": {
+    "train_pool": 47357,
+    "test": 4096,
+    "validation": 2048
+  },
+  "old_development_molecules": 1280,
+  "canonical_pretraining_overlap": 0,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "opened_cohort_sha256": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9",
+  "identity_sha256": "66a9274ec6c79e605c8e6e33d09ae5950fcaf894d8fc2ebda879392e73017dd0",
+  "split_sha256": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e",
+  "policy": "Fresh validation/test excluded from feature fitting, screening, development CV and tuning. Train pool is eligible, not yet used.",
+  "limitation": "Fresh to this project, not independently verified untouched by historical upstream model development."
+}

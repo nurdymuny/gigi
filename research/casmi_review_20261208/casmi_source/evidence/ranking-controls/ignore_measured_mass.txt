@@ -1,0 +1,23 @@
+test_candidate_window_uses_measurement (test_ranking.RankingContracts.test_candidate_window_uses_measurement) ... FAIL
+
+======================================================================
+FAIL: test_candidate_window_uses_measurement (test_ranking.RankingContracts.test_candidate_window_uses_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 51, in test_candidate_window_uses_measurement
+    np.testing.assert_array_equal(mass_candidates(masses, [100.002], ppm=10.), [2])
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 842, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+(shapes (2,), (1,) mismatch)
+ ACTUAL: array([0, 1])
+ DESIRED: array([2])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)

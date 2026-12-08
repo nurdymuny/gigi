@@ -1,0 +1,14 @@
+test_quotient_loss_preserves_multiplicity_and_individual_answer (test_observable_fold.ObservableFoldContracts.test_quotient_loss_preserves_multiplicity_and_individual_answer) ... FAIL
+
+======================================================================
+FAIL: test_quotient_loss_preserves_multiplicity_and_individual_answer (test_observable_fold.ObservableFoldContracts.test_quotient_loss_preserves_multiplicity_and_individual_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\observable-fold-removals-pn0xo6ae\tests\test_observable_fold.py", line 19, in test_quotient_loss_preserves_multiplicity_and_individual_answer
+    self.assertAlmostEqual(value,full,places=12)
+AssertionError: 0.15102557604888261 != 0.844172756608828 within 12 places (0.6931471805599454 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

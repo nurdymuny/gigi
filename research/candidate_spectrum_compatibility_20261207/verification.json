@@ -1,0 +1,33 @@
+{
+  "intact_tests": 47,
+  "pilot_selection_tests": 3,
+  "core_mutants_killed": 18,
+  "bridge_mutants_killed": 6,
+  "receipt_sources_current": true,
+  "independent_census_reproduced": true,
+  "pilot_cells_built": 6,
+  "pilot_cells_certified": 6,
+  "pilot_cells_with_edges": 0,
+  "no_new_ranking_fit": true,
+  "reservation_unchanged": true,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "versions": {
+    "numpy": "2.4.0",
+    "pandas": "3.0.1",
+    "scipy": "1.16.3",
+    "rdkit": "2026.3.3",
+    "pyarrow": "23.0.1",
+    "torch": "2.11.0.dev20260108+cu128",
+    "numba": "0.68.1"
+  },
+  "sha256": {
+    "verification-tests.txt": "8dca400b9d2ac88ad2075db0b7a2cefcc6d9c2686e5e56ec25a41c4054fbe2c2",
+    "verification-pilot-selection.txt": "e27bbb43845f288e5f1bfd4eb2e0c22bfd2fefd5d3288a8121da67cf2a73b677",
+    "controls.json": "59ac5e21fb8e12aab5839669ab1d9202423238f7715bc709dfacf4cda103fdd9",
+    "bridge-controls.json": "dbb1c6e3deca2285bf54eca0ade9a4f03ee6c03235cce42e92a941d615d41ea6",
+    "census-results.json": "43e7b4d447c1490245b21c90c0a88978b1b94662b0c3d3ca9f4b2526011e0328",
+    "census-independent-audit.json": "b2a7a4e1e43df81802071605c75ccef8bbb2e4fc6594a23c0ab9f3b139ea4eb1",
+    "pilot-results.json": "5d6016d477289a295d6a592692c8e5e9dd6d35fadf0af24285dd252acc61b8ad",
+    "README.md": "e3ffca4995da91c336b369ac3afc6dc21487de0f1c9120a49fefa5aab3f74e9c"
+  }
+}

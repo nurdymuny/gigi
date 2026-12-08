@@ -1,0 +1,9 @@
+fold 4: fitting inner geometry
+fold 4: inner fixed penalty=0.1 complete
+fold 4: inner fixed penalty=1.0 complete
+fold 4: inner learned penalty=0.1 complete
+fold 4: inner learned penalty=1.0 complete
+fold 4: fitting outer geometry
+fold 4: outer fixed complete
+fold 4: outer learned complete
+fold 4: saved in 148.6s

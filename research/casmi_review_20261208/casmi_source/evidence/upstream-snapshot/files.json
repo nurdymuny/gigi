@@ -1,0 +1,211 @@
+{
+  "downloads": [
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v2-pool/pool_fp.npy",
+      "sha256": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v2-pool/pool_frag_mass.npy",
+      "sha256": "9afbdc02856b287e06e6c9f61a9f0032b2dd53b20557942c1d00542d9c490ffc"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v2-pool/pool_frag_off.npy",
+      "sha256": "354015a6eab8b6762f9124384e959d606e961c35b999d1b088153d69538765e7"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v2-pool/pool_meta.parquet",
+      "sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v2-pool/train_structs.parquet",
+      "sha256": "f20aa1cac23af42e430a6633707fda34e48dea97114bdc3e443897f692df3656"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/chem.py",
+      "sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/fpnet.py",
+      "sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/frag.py",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/pool.py",
+      "sha256": "279444f6c03834adbbfc0fad321e24187585d7cd5afdc363eff083dc263a0286"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/spectra.py",
+      "sha256": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/traindata.py",
+      "sha256": "cecb329d96362f11d16b40a26f1888f092610ff6202812408c13e2c293c6a2bc"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/chem.py",
+      "sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/fpnet.py",
+      "sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/frag.py",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/pool.py",
+      "sha256": "279444f6c03834adbbfc0fad321e24187585d7cd5afdc363eff083dc263a0286"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/spectra.py",
+      "sha256": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74"
+    },
+    {
+      "directory": "assets",
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "file": "casmi26-v3-models/code/casmi/traindata.py",
+      "sha256": "cecb329d96362f11d16b40a26f1888f092610ff6202812408c13e2c293c6a2bc"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "audit_public_split.py",
+      "sha256": "74b871df50a832d37b5ba5945d6a73197432a12a82ffb822c1aa1b0fd01a8ab8"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "check_inputs_fold0.json",
+      "sha256": "fd86ff6d71318467d3b2e6b1acfba8c637832f9d439e00f119b3451be46d8fc9"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "eval_ckpt.py",
+      "sha256": "3f4b99080516bd19688b6517ece4db4acc8052367eb4a628c81ef2569dc07005"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "fp_bits.npy",
+      "sha256": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "fpnet_fold0.pt",
+      "sha256": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "identity_audit.json",
+      "sha256": "99a0350ec9b0e967e4d60154f3598c46d07f6b4ff3aa2257eeda1a78210d5dda"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "make_split.py",
+      "sha256": "136bb35028db11b614e6ad544b044f35199d614d52d2349e2191cda6df77d4fd"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "MANIFEST_FIVEFOLD.json",
+      "sha256": "1ee36e9b73172efd5f1cc90655949695718ffab5b258efe22f9d06ec8a13ff84"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "MODEL_INPUTS.json",
+      "sha256": "672a9a9c9a00c191c84faba8a1c8e2555969644e09d70844851de04f7889b6ef"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "SHA256SUMS_FIVEFOLD.txt",
+      "sha256": "73d1e104222c11d47e603ee18856bdf0ac5dd817b492cefdb73d35d74cd199bd"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "split.parquet",
+      "sha256": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "SPLIT_AUDIT.json",
+      "sha256": "d4b994b663a7ddd944603b5a2f025c0a76a4d1648fa6deccf402b5c026137661"
+    },
+    {
+      "directory": "fold-safe",
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "train_fpnet.py",
+      "sha256": "46b4dceebb2badeac78e0d5e55849169f5bef8da70a3adf1a7431fe34e603312"
+    }
+  ],
+  "notebooks": [
+    {
+      "directory": "fox",
+      "filename": "casmi-fox-analog-propagation.ipynb",
+      "id": "prvsiyan/casmi-fox-analog-propagation",
+      "sha256": "4f738ad418468ed49a65581b5185677462938ddd621cf40d6338cbb136e38b79"
+    },
+    {
+      "directory": "analog",
+      "filename": "analog-propagation-casmi-2026-baseline.ipynb",
+      "id": "prvsiyan/analog-propagation-casmi-2026-baseline",
+      "sha256": "74448d4ce49d53de7d69dcb027b86f2c5581798fc826b46c61653b755688fbf8"
+    },
+    {
+      "directory": "cosine",
+      "filename": "enveda-casmi-2026-fast-spectral-cosine-baseline.ipynb",
+      "id": "foysalemonshanto/enveda-casmi-2026-fast-spectral-cosine-baseline",
+      "sha256": "132736cdaf76a5b413b22839d6a232bd12c34a097cc400a1a109e4bdea3c0676"
+    },
+    {
+      "directory": "metric",
+      "filename": "casmi-mean-reciprocal-rank.ipynb",
+      "id": "metric/casmi-mean-reciprocal-rank",
+      "sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd"
+    }
+  ],
+  "official_metric_source_sha256": "fc59be0b4ecf7c0c0b5589998710536506f61bf54c5fa5b241dcc6b7929a6069"
+}

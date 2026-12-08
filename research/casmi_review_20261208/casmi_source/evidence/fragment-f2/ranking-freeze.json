@@ -1,0 +1,14 @@
+{
+  "feature_freeze": "a2801f7ce3bf9704ccb5c62d31583fbbc06819a742596e58726310cc5508c442",
+  "census": "5b3f5eae5758a3937f85390bb4f5fbaa4922fe161e1de56cd62834dbf418624a",
+  "base_inputs": {
+    "groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "layout.npz": "b55435ea0c7737cc337d11bcd0a941d370b4c42f3bf0eec3332f5ba712e6780a",
+    "base8.npz": "40b3d0f4dd7e23907d17ce2e2b46983ddbdf21a8ef2eb1038bdeb50d3bf960e1"
+  },
+  "penalties": [
+    0.1,
+    1.0,
+    10.0
+  ]
+}

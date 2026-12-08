@@ -1,0 +1,131 @@
+{
+  "baseline_models_replayed": 40,
+  "stage_checks": [
+    {
+      "fold": 0,
+      "stage": "inner",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 0,
+      "stage": "outer",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 1,
+      "stage": "inner",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 1,
+      "stage": "outer",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 2,
+      "stage": "inner",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 2,
+      "stage": "outer",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 3,
+      "stage": "inner",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 3,
+      "stage": "outer",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 4,
+      "stage": "inner",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    },
+    {
+      "fold": 4,
+      "stage": "outer",
+      "exact_external_ranks": true,
+      "baseline_max_error": 0.0,
+      "common38_max_error": 0.0,
+      "common38_scores_exact": true,
+      "training_only_scales": true
+    }
+  ],
+  "comparisons": {
+    "baseline_minus_old_baseline": {
+      "mean": -0.00815645628880923,
+      "percentile95": [
+        -0.014952731584056262,
+        -0.0015289492988884085
+      ],
+      "better": 53,
+      "worse": 71,
+      "tied": 1156
+    },
+    "common38_minus_baseline": {
+      "mean": 0.007772059104090355,
+      "percentile95": [
+        0.003679310825892857,
+        0.01196232293097527
+      ],
+      "better": 42,
+      "worse": 21,
+      "tied": 1217
+    },
+    "common38_minus_old_baseline": {
+      "mean": -0.0003843971847188762,
+      "percentile95": [
+        -0.007005039352753049,
+        0.006233648838141022
+      ],
+      "better": 65,
+      "worse": 65,
+      "tied": 1150
+    }
+  },
+  "bootstrap": "2000 paired molecule resamples, seed 628431; opened development only",
+  "source_sha256": "e3e4a26e103fa6cffca9ed6d45488bcd82a2300ce4dec9083a21666ef36d72b9",
+  "freeze_sha256": "cbe6832459994b19a116b7e587d4ee8884488fb5fe47b12cc5900846bf3fdf87",
+  "fresh_holdout_sealed": true
+}

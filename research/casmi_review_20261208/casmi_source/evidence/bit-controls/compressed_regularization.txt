@@ -1,0 +1,35 @@
+test_elastic_regularization_uses_original_row_count (test_bit_geometry.BitGeometryContracts.test_elastic_regularization_uses_original_row_count) ... FAIL
+
+======================================================================
+FAIL: test_elastic_regularization_uses_original_row_count (test_bit_geometry.BitGeometryContracts.test_elastic_regularization_uses_original_row_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_geometry.py", line 43, in test_elastic_regularization_uses_original_row_count
+    np.testing.assert_allclose(actual, d @ direct.coef_, rtol=1e-7, atol=1e-8)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 301 / 301 (100%)
+First 5 mismatches are at indices:
+ [0]: -1.2601132281203644 (ACTUAL), -1.2297891300650088 (DESIRED)
+ [1]: 1.1775169035374773 (ACTUAL), 1.1009738604417996 (DESIRED)
+ [2]: 0.7148883299669437 (ACTUAL), 0.7042664930388617 (DESIRED)
+ [3]: 2.514584660421314 (ACTUAL), 2.421943142255632 (DESIRED)
+ [4]: -0.32162023016754593 (ACTUAL), -0.2916989342852405 (DESIRED)
+Max absolute difference among violations: 0.13330909
+Max relative difference among violations: 16.06575151
+ ACTUAL: array([-1.260113e+00,  1.177517e+00,  7.148883e-01,  2.514585e+00,
+       -3.216202e-01, -1.470271e-01, -8.887721e-01, -7.075601e-02,
+       -2.153358e+00,  1.308997e-01, -4.838267e-01,  1.538403e+00,...
+ DESIRED: array([-1.229789e+00,  1.100974e+00,  7.042665e-01,  2.421943e+00,
+       -2.916989e-01, -1.567589e-01, -8.915807e-01, -9.998106e-02,
+       -2.102676e+00,  1.433575e-01, -4.975018e-01,  1.501714e+00,...
+
+----------------------------------------------------------------------
+Ran 1 test in 0.083s
+
+FAILED (failures=1)

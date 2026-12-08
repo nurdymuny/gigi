@@ -1,0 +1,29 @@
+{
+  "scope": "synthetic implementation diagnostics, not a molecular benchmark",
+  "scj_source_sha256": {
+    "scj\\schemas.py": "95da33e96f164da9a0659e40420658c735d1c124ce08cc9ea525e71002c99551",
+    "scj\\config.py": "1053f13291fbba98a93df5cce7d4addcce244dce5524266cd4b9a7ed9586baf0",
+    "scj\\spes.py": "70c5d7b7a96320f48e2ebd139dd67de148796e3ab7e71d74d32460cec02bfc47",
+    "scj\\geodesic\\metric.py": "d71cccfa094c29c9e385b581156107fa2f3a85995e48a824ed0181e07a9b3ec7"
+  },
+  "probe_sha256": "589d5dc80bbfd90e7b141bf3b447f10e7ef57284ad1fb395c2bd80b6c5563252",
+  "spes": {
+    "opposite_pcode_verdicts": [
+      "match",
+      "match"
+    ],
+    "reversed_call_order_verdict": "match",
+    "substring_only_verdict": "match",
+    "empty_reference_verdict": "inconclusive"
+  },
+  "metric_identical_point_distance_by_steps": {
+    "10": 0.0009999999310821295,
+    "20": 0.0019999993965029716
+  },
+  "source_files_unchanged": true,
+  "no_molecular_measurements_read": true,
+  "no_holdout_read": true,
+  "no_saved_weights_loaded": true,
+  "no_network_or_hunt_calls": true,
+  "limitation": "Documents the inspected implementation; these probes do not assess security findings or chemistry accuracy."
+}

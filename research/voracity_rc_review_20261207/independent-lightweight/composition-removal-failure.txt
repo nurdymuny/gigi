@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\voracity_rc_review_20261207\verify_lightweight.py", line 87, in main
+    checks.check()
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\voracity_rc_review_20261207\voracity_composition\checks.py", line 27, in check
+    assert compose(p).fit.loss<1e-20 and compose(p,compose_groups=False).fit.loss>.35
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

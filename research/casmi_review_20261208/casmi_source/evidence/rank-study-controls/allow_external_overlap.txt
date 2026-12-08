@@ -1,0 +1,15 @@
+test_partition_refuses_external_or_fresh_overlap (test_rank_study.StudyContracts.test_partition_refuses_external_or_fresh_overlap) ... FAIL
+
+======================================================================
+FAIL: test_partition_refuses_external_or_fresh_overlap (test_rank_study.StudyContracts.test_partition_refuses_external_or_fresh_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-study-controls-si40cofz\tests\test_rank_study.py", line 31, in test_partition_refuses_external_or_fresh_overlap
+    with self.assertRaisesRegex(ValueError,'external'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

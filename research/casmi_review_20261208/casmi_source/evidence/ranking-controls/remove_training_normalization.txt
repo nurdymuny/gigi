@@ -1,0 +1,28 @@
+test_scaler_fits_training_only (test_ranking.RankingContracts.test_scaler_fits_training_only) ... FAIL
+
+======================================================================
+FAIL: test_scaler_fits_training_only (test_ranking.RankingContracts.test_scaler_fits_training_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-ranking-gates-q780kvjv\tests\test_ranking.py", line 37, in test_scaler_fits_training_only
+    np.testing.assert_array_equal(scale, [5., 2.])
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0]: 1.0 (ACTUAL), 5.0 (DESIRED)
+ [1]: 1.0 (ACTUAL), 2.0 (DESIRED)
+Max absolute difference among violations: 4.
+Max relative difference among violations: 0.8
+ ACTUAL: array([1., 1.])
+ DESIRED: array([5., 2.])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=1)

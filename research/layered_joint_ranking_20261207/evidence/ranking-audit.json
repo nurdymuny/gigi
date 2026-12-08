@@ -1,0 +1,1113 @@
+{
+  "pass_all": true,
+  "scope": "independent saved-model replay; no fitting",
+  "score_vectors_replayed": 120,
+  "inner_choices_verified": 30,
+  "old_common_rich_comparators_exact": 5,
+  "stationarity_checks": 120,
+  "max_stationarity_gap": 1.5568486892339154e-11,
+  "paired_intervals_recomputed": 15,
+  "candidate_entries": 165444,
+  "molecules": 1280,
+  "independently_checked_added_scalar_rows": 827220,
+  "joint_available_queries": 741,
+  "common38_preserved_under_joint_mask": true,
+  "masked_joint_queries_do_not_promise_exact_old_rich_predictions": true,
+  "original_unavailable_B0_exact": true,
+  "holdout_sealed": true,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "ranking_freeze_sha256": "4df55af25ccf3dd2fc02ce0543afed3131ad5df405ca125d1fc13f7e7da26851",
+  "results_sha256": "f5b358752464c0f0e98a0661f2a858180f9def4c9d42cb07330862f825df646e",
+  "auditor_source_sha256": "7a337e610aa0193d21709ec17bc71562bcc4543be82b344c93025abbbca0eb69",
+  "historical_auditor_sha256": "aee596eab2286c908f7899d615011a0b042a434a31bdc3e8e6ef60c57fe3f610",
+  "fold_sha256": {
+    "0": "691da2bb873047b03cf2cab10c9e66f69b6815f7718f96a7700efac6164d69f9",
+    "1": "839d9ba443a4b385bdf7e63e9158a25f397b4db1c426b2b8fedae707d0dc5a53",
+    "2": "72bbc19a3225a8303b6bd1f922544d178a4a33ee7c3f8c0616869c8e866a5ca4",
+    "3": "8e8ebc5d1019f72e0b3512e9958bdb453c433a770b063fe9e44bcc6a8d33ecc7",
+    "4": "0648c9070e1e6363b71ee230576cada9ba7f08488d99f7e67946257357bd01b7"
+  },
+  "certificates": [
+    {
+      "fold": 0,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5060518275226406,
+      "recomputed_gap_bound": 1.5568486892339154e-11,
+      "stored_gap_bound": 1.5568486892339154e-11,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5460302988165469,
+      "recomputed_gap_bound": 8.779303399313704e-15,
+      "stored_gap_bound": 8.779303399313704e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5759508771210681,
+      "recomputed_gap_bound": 2.0207619085377621e-16,
+      "stored_gap_bound": 2.0207619085377621e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "common_rich",
+      "stage": "outer",
+      "objective": 0.5130233281514048,
+      "recomputed_gap_bound": 3.06257219377018e-13,
+      "stored_gap_bound": 3.06257219377018e-13,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5059668805414363,
+      "recomputed_gap_bound": 3.054462164999123e-13,
+      "stored_gap_bound": 3.054462164999123e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5456687114144807,
+      "recomputed_gap_bound": 1.06760361812803e-14,
+      "stored_gap_bound": 1.06760361812803e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5757053008445664,
+      "recomputed_gap_bound": 4.683887833714205e-16,
+      "stored_gap_bound": 4.683887833714205e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "greedy_joint",
+      "stage": "outer",
+      "objective": 0.5126339301110837,
+      "recomputed_gap_bound": 6.4090503944435514e-12,
+      "stored_gap_bound": 6.4090503944435514e-12,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5059297465521077,
+      "recomputed_gap_bound": 1.0058988329711929e-13,
+      "stored_gap_bound": 1.0058988329711929e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5456253404510448,
+      "recomputed_gap_bound": 1.0615555011479165e-14,
+      "stored_gap_bound": 1.0615555011479165e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5756905287586818,
+      "recomputed_gap_bound": 4.778929001191387e-16,
+      "stored_gap_bound": 4.778929001191387e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "voracity_joint",
+      "stage": "outer",
+      "objective": 0.5125830099809984,
+      "recomputed_gap_bound": 5.576986610479762e-12,
+      "stored_gap_bound": 5.576986610479762e-12,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5058731171552162,
+      "recomputed_gap_bound": 1.5235646580330548e-13,
+      "stored_gap_bound": 1.5235646580330548e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5455797690689803,
+      "recomputed_gap_bound": 1.0456654154373424e-14,
+      "stored_gap_bound": 1.0456654154373424e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5756688776511841,
+      "recomputed_gap_bound": 5.1478165009022e-16,
+      "stored_gap_bound": 5.1478165009022e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "milp_joint",
+      "stage": "outer",
+      "objective": 0.5125447696693775,
+      "recomputed_gap_bound": 6.768634598806799e-12,
+      "stored_gap_bound": 6.768634598806799e-12,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5059252068741205,
+      "recomputed_gap_bound": 8.200653574947571e-13,
+      "stored_gap_bound": 8.200653574947571e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5456092942929741,
+      "recomputed_gap_bound": 1.095472517477471e-14,
+      "stored_gap_bound": 1.095472517477471e-14,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.575676109169516,
+      "recomputed_gap_bound": 4.866247774406048e-16,
+      "stored_gap_bound": 4.866247774406048e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "separable",
+      "stage": "outer",
+      "objective": 0.5126736559351127,
+      "recomputed_gap_bound": 7.093663176990392e-12,
+      "stored_gap_bound": 7.093663176990392e-12,
+      "training_molecules": 744
+    },
+    {
+      "fold": 0,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.505775368860333,
+      "recomputed_gap_bound": 2.606555622492309e-13,
+      "stored_gap_bound": 2.606555622492309e-13,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.545404228449346,
+      "recomputed_gap_bound": 9.459768092889655e-15,
+      "stored_gap_bound": 9.459768092889655e-15,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5756339733287399,
+      "recomputed_gap_bound": 3.969224893614706e-16,
+      "stored_gap_bound": 3.969224893614706e-16,
+      "training_molecules": 591
+    },
+    {
+      "fold": 0,
+      "pipeline": "unlinked",
+      "stage": "outer",
+      "objective": 0.5124013321721379,
+      "recomputed_gap_bound": 7.99600220067766e-12,
+      "stored_gap_bound": 7.99600220067766e-12,
+      "training_molecules": 744
+    },
+    {
+      "fold": 1,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5324113469277727,
+      "recomputed_gap_bound": 1.9964823525254874e-13,
+      "stored_gap_bound": 1.9964823525254874e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5760817564821963,
+      "recomputed_gap_bound": 6.40883169951097e-15,
+      "stored_gap_bound": 6.40883169951097e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.6091734998812778,
+      "recomputed_gap_bound": 8.9061850985791e-17,
+      "stored_gap_bound": 8.9061850985791e-17,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "common_rich",
+      "stage": "outer",
+      "objective": 0.5143412930016964,
+      "recomputed_gap_bound": 1.46146601745069e-12,
+      "stored_gap_bound": 1.46146601745069e-12,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5321850062873545,
+      "recomputed_gap_bound": 3.61417247505344e-13,
+      "stored_gap_bound": 3.61417247505344e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5755958379545622,
+      "recomputed_gap_bound": 9.453918754842019e-15,
+      "stored_gap_bound": 9.453918754842019e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.6089109052196179,
+      "recomputed_gap_bound": 2.3539242500635563e-16,
+      "stored_gap_bound": 2.3539242500635563e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "greedy_joint",
+      "stage": "outer",
+      "objective": 0.5141444395524724,
+      "recomputed_gap_bound": 6.833504449973372e-13,
+      "stored_gap_bound": 6.833504449973372e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.532101074723909,
+      "recomputed_gap_bound": 5.475950278641095e-12,
+      "stored_gap_bound": 5.475950278641095e-12,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5755364861284629,
+      "recomputed_gap_bound": 9.153653681781957e-15,
+      "stored_gap_bound": 9.153653681781957e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.6088922686177889,
+      "recomputed_gap_bound": 2.395217496106859e-16,
+      "stored_gap_bound": 2.395217496106859e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "voracity_joint",
+      "stage": "outer",
+      "objective": 0.5141029827691425,
+      "recomputed_gap_bound": 8.367675531478569e-13,
+      "stored_gap_bound": 8.367675531478569e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5320347706607464,
+      "recomputed_gap_bound": 1.1638854981435975e-12,
+      "stored_gap_bound": 1.1638854981435975e-12,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5754781156330125,
+      "recomputed_gap_bound": 9.183408526239578e-15,
+      "stored_gap_bound": 9.183408526239578e-15,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.608865255306819,
+      "recomputed_gap_bound": 2.6420086519130856e-16,
+      "stored_gap_bound": 2.6420086519130856e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "milp_joint",
+      "stage": "outer",
+      "objective": 0.5140793386357887,
+      "recomputed_gap_bound": 1.0535881285913741e-12,
+      "stored_gap_bound": 1.0535881285913741e-12,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5322404489232003,
+      "recomputed_gap_bound": 1.1643162044141026e-12,
+      "stored_gap_bound": 1.1643162044141026e-12,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5755901652062927,
+      "recomputed_gap_bound": 1.0475214894202535e-14,
+      "stored_gap_bound": 1.0475214894202535e-14,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.6088890262237552,
+      "recomputed_gap_bound": 2.572238907867907e-16,
+      "stored_gap_bound": 2.572238907867907e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "separable",
+      "stage": "outer",
+      "objective": 0.5141719233754602,
+      "recomputed_gap_bound": 1.2822527934090418e-12,
+      "stored_gap_bound": 1.2822527934090418e-12,
+      "training_molecules": 729
+    },
+    {
+      "fold": 1,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5322354639928003,
+      "recomputed_gap_bound": 8.136047208023178e-13,
+      "stored_gap_bound": 8.136047208023178e-13,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5755259214540291,
+      "recomputed_gap_bound": 1.0080232314049083e-14,
+      "stored_gap_bound": 1.0080232314049083e-14,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.6088717368579643,
+      "recomputed_gap_bound": 2.0717438054502587e-16,
+      "stored_gap_bound": 2.0717438054502587e-16,
+      "training_molecules": 582
+    },
+    {
+      "fold": 1,
+      "pipeline": "unlinked",
+      "stage": "outer",
+      "objective": 0.5141903214101743,
+      "recomputed_gap_bound": 8.891107173563652e-13,
+      "stored_gap_bound": 8.891107173563652e-13,
+      "training_molecules": 729
+    },
+    {
+      "fold": 2,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5283227994123132,
+      "recomputed_gap_bound": 2.8004163303444254e-12,
+      "stored_gap_bound": 2.8004163303444254e-12,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5608811528795817,
+      "recomputed_gap_bound": 4.8640193413228905e-14,
+      "stored_gap_bound": 4.8640193413228905e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5866938694735221,
+      "recomputed_gap_bound": 4.531264311475373e-16,
+      "stored_gap_bound": 4.531264311475373e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "common_rich",
+      "stage": "outer",
+      "objective": 0.49266288420324766,
+      "recomputed_gap_bound": 5.896780654967392e-13,
+      "stored_gap_bound": 5.896780654967392e-13,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5279329094224244,
+      "recomputed_gap_bound": 8.737580343036079e-13,
+      "stored_gap_bound": 8.737580343036079e-13,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5604317589246535,
+      "recomputed_gap_bound": 1.445763509229306e-14,
+      "stored_gap_bound": 1.445763509229306e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5864597366592172,
+      "recomputed_gap_bound": 6.800590220047355e-16,
+      "stored_gap_bound": 6.800590220047355e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "greedy_joint",
+      "stage": "outer",
+      "objective": 0.4922907961381661,
+      "recomputed_gap_bound": 1.4369114021858203e-12,
+      "stored_gap_bound": 1.4369114021858203e-12,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5278866770471367,
+      "recomputed_gap_bound": 2.145246691856885e-13,
+      "stored_gap_bound": 2.145246691856885e-13,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5603990486071886,
+      "recomputed_gap_bound": 1.2175862576078592e-14,
+      "stored_gap_bound": 1.2175862576078592e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5864477848578676,
+      "recomputed_gap_bound": 6.773522273063386e-16,
+      "stored_gap_bound": 6.773522273063386e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "voracity_joint",
+      "stage": "outer",
+      "objective": 0.49228752599265213,
+      "recomputed_gap_bound": 1.7238971836478616e-12,
+      "stored_gap_bound": 1.7238971836478616e-12,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5279032566620024,
+      "recomputed_gap_bound": 3.695327689846173e-12,
+      "stored_gap_bound": 3.695327689846173e-12,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5603820151316712,
+      "recomputed_gap_bound": 8.95779865076576e-15,
+      "stored_gap_bound": 8.95779865076576e-15,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.586432898280169,
+      "recomputed_gap_bound": 6.530098424625237e-16,
+      "stored_gap_bound": 6.530098424625237e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "milp_joint",
+      "stage": "outer",
+      "objective": 0.4922628819300739,
+      "recomputed_gap_bound": 1.4473245408856892e-12,
+      "stored_gap_bound": 1.4473245408856892e-12,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5279751952932983,
+      "recomputed_gap_bound": 4.638024823535714e-13,
+      "stored_gap_bound": 4.638024823535714e-13,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5604109687048126,
+      "recomputed_gap_bound": 1.0190290972746301e-14,
+      "stored_gap_bound": 1.0190290972746301e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.586437746810483,
+      "recomputed_gap_bound": 6.565879956059918e-16,
+      "stored_gap_bound": 6.565879956059918e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "separable",
+      "stage": "outer",
+      "objective": 0.4923366505970247,
+      "recomputed_gap_bound": 1.6629286299964115e-12,
+      "stored_gap_bound": 1.6629286299964115e-12,
+      "training_molecules": 738
+    },
+    {
+      "fold": 2,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5276017870485599,
+      "recomputed_gap_bound": 7.496769618552448e-13,
+      "stored_gap_bound": 7.496769618552448e-13,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5602112973442718,
+      "recomputed_gap_bound": 2.0956656337389807e-14,
+      "stored_gap_bound": 2.0956656337389807e-14,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5864062867686467,
+      "recomputed_gap_bound": 6.956285620413121e-16,
+      "stored_gap_bound": 6.956285620413121e-16,
+      "training_molecules": 584
+    },
+    {
+      "fold": 2,
+      "pipeline": "unlinked",
+      "stage": "outer",
+      "objective": 0.4920014947084719,
+      "recomputed_gap_bound": 2.0586468067078322e-12,
+      "stored_gap_bound": 2.0586468067078322e-12,
+      "training_molecules": 738
+    },
+    {
+      "fold": 3,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.521650463865558,
+      "recomputed_gap_bound": 5.819423269259014e-13,
+      "stored_gap_bound": 5.819423269259014e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5578366149906661,
+      "recomputed_gap_bound": 5.012074368430295e-16,
+      "stored_gap_bound": 5.012074368430295e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5826385728657367,
+      "recomputed_gap_bound": 3.375627151024573e-17,
+      "stored_gap_bound": 3.375627151024573e-17,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "common_rich",
+      "stage": "outer",
+      "objective": 0.5677632200155439,
+      "recomputed_gap_bound": 4.920499177313835e-16,
+      "stored_gap_bound": 4.920499177313835e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5213097597484182,
+      "recomputed_gap_bound": 5.892007890354454e-13,
+      "stored_gap_bound": 5.892007890354454e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5573389698447221,
+      "recomputed_gap_bound": 1.081652474262572e-15,
+      "stored_gap_bound": 1.081652474262572e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5824201277738043,
+      "recomputed_gap_bound": 1.7882193180502113e-18,
+      "stored_gap_bound": 1.7882193180502113e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "greedy_joint",
+      "stage": "outer",
+      "objective": 0.5669949679231691,
+      "recomputed_gap_bound": 7.08923195808372e-15,
+      "stored_gap_bound": 7.08923195808372e-15,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5212731660991103,
+      "recomputed_gap_bound": 2.6034806377694204e-13,
+      "stored_gap_bound": 2.6034806377694204e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5573248657888747,
+      "recomputed_gap_bound": 1.0688951132715412e-15,
+      "stored_gap_bound": 1.0688951132715412e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5824171788318979,
+      "recomputed_gap_bound": 1.898115915396621e-18,
+      "stored_gap_bound": 1.898115915396621e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "voracity_joint",
+      "stage": "outer",
+      "objective": 0.5669436920228542,
+      "recomputed_gap_bound": 9.641230781504783e-16,
+      "stored_gap_bound": 9.641230781504783e-16,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5212340477145898,
+      "recomputed_gap_bound": 2.428897347944381e-13,
+      "stored_gap_bound": 2.428897347944381e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5572727776601675,
+      "recomputed_gap_bound": 9.277337706133566e-16,
+      "stored_gap_bound": 9.277337706133566e-16,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5823954877341385,
+      "recomputed_gap_bound": 4.7968881634275695e-18,
+      "stored_gap_bound": 4.7968881634275695e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "milp_joint",
+      "stage": "outer",
+      "objective": 0.5292861094474313,
+      "recomputed_gap_bound": 4.489097423447406e-13,
+      "stored_gap_bound": 4.489097423447406e-13,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5213658452517673,
+      "recomputed_gap_bound": 5.372677331976965e-13,
+      "stored_gap_bound": 5.372677331976965e-13,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5573436931529075,
+      "recomputed_gap_bound": 1.0728060308419935e-15,
+      "stored_gap_bound": 1.0728060308419935e-15,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5824123865859846,
+      "recomputed_gap_bound": 1.7832483246154724e-18,
+      "stored_gap_bound": 1.7832483246154724e-18,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "separable",
+      "stage": "outer",
+      "objective": 0.529609591268736,
+      "recomputed_gap_bound": 1.3628599174466686e-12,
+      "stored_gap_bound": 1.3628599174466686e-12,
+      "training_molecules": 739
+    },
+    {
+      "fold": 3,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5213854518094526,
+      "recomputed_gap_bound": 2.782223387067439e-12,
+      "stored_gap_bound": 2.782223387067439e-12,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5572480640279226,
+      "recomputed_gap_bound": 9.582511780416242e-17,
+      "stored_gap_bound": 9.582511780416242e-17,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5823940266805787,
+      "recomputed_gap_bound": 5.861854860631641e-19,
+      "stored_gap_bound": 5.861854860631641e-19,
+      "training_molecules": 592
+    },
+    {
+      "fold": 3,
+      "pipeline": "unlinked",
+      "stage": "outer",
+      "objective": 0.5293701535161035,
+      "recomputed_gap_bound": 6.371121837757396e-13,
+      "stored_gap_bound": 6.371121837757396e-13,
+      "training_molecules": 739
+    },
+    {
+      "fold": 4,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.5612533091366778,
+      "recomputed_gap_bound": 6.79835099387618e-12,
+      "stored_gap_bound": 6.79835099387618e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.6006433798211558,
+      "recomputed_gap_bound": 2.7052936860996918e-15,
+      "stored_gap_bound": 2.7052936860996918e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "common_rich",
+      "stage": "inner",
+      "objective": 0.6348924148418814,
+      "recomputed_gap_bound": 1.6535079523111501e-16,
+      "stored_gap_bound": 1.6535079523111501e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "common_rich",
+      "stage": "outer",
+      "objective": 0.5331585332760287,
+      "recomputed_gap_bound": 1.8965725340869733e-12,
+      "stored_gap_bound": 1.8965725340869733e-12,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5605381494250122,
+      "recomputed_gap_bound": 1.8694926185214275e-13,
+      "stored_gap_bound": 1.8694926185214275e-13,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.5998270962658463,
+      "recomputed_gap_bound": 7.063736605518853e-15,
+      "stored_gap_bound": 7.063736605518853e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "greedy_joint",
+      "stage": "inner",
+      "objective": 0.6344837058360318,
+      "recomputed_gap_bound": 3.445608212612342e-16,
+      "stored_gap_bound": 3.445608212612342e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "greedy_joint",
+      "stage": "outer",
+      "objective": 0.5330180084327518,
+      "recomputed_gap_bound": 1.0440323230716135e-12,
+      "stored_gap_bound": 1.0440323230716135e-12,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.5603699950048983,
+      "recomputed_gap_bound": 7.509269450343805e-12,
+      "stored_gap_bound": 7.509269450343805e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.599748487586819,
+      "recomputed_gap_bound": 7.165986461855973e-15,
+      "stored_gap_bound": 7.165986461855973e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "voracity_joint",
+      "stage": "inner",
+      "objective": 0.6344610087433148,
+      "recomputed_gap_bound": 3.514435637567913e-16,
+      "stored_gap_bound": 3.514435637567913e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "voracity_joint",
+      "stage": "outer",
+      "objective": 0.5329709101700345,
+      "recomputed_gap_bound": 8.782463461800706e-13,
+      "stored_gap_bound": 8.782463461800706e-13,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5605296156833732,
+      "recomputed_gap_bound": 9.900160975334756e-12,
+      "stored_gap_bound": 9.900160975334756e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.5997478557043073,
+      "recomputed_gap_bound": 7.358417270998443e-15,
+      "stored_gap_bound": 7.358417270998443e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "milp_joint",
+      "stage": "inner",
+      "objective": 0.6344362801890414,
+      "recomputed_gap_bound": 3.869765654555534e-16,
+      "stored_gap_bound": 3.869765654555534e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "milp_joint",
+      "stage": "outer",
+      "objective": 0.5329723950682264,
+      "recomputed_gap_bound": 8.951576947810064e-13,
+      "stored_gap_bound": 8.951576947810064e-13,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5605717369955059,
+      "recomputed_gap_bound": 3.063120046568315e-12,
+      "stored_gap_bound": 3.063120046568315e-12,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.5997717234870723,
+      "recomputed_gap_bound": 7.201667272327498e-15,
+      "stored_gap_bound": 7.201667272327498e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "separable",
+      "stage": "inner",
+      "objective": 0.6344377818593673,
+      "recomputed_gap_bound": 3.7794132685944203e-16,
+      "stored_gap_bound": 3.7794132685944203e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "separable",
+      "stage": "outer",
+      "objective": 0.5330080915693767,
+      "recomputed_gap_bound": 1.1359627122324948e-12,
+      "stored_gap_bound": 1.1359627122324948e-12,
+      "training_molecules": 746
+    },
+    {
+      "fold": 4,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.5602433343405537,
+      "recomputed_gap_bound": 3.134902857536626e-13,
+      "stored_gap_bound": 3.134902857536626e-13,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.599495753478889,
+      "recomputed_gap_bound": 6.488227405710894e-15,
+      "stored_gap_bound": 6.488227405710894e-15,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "unlinked",
+      "stage": "inner",
+      "objective": 0.6343795698306094,
+      "recomputed_gap_bound": 3.3866315527760724e-16,
+      "stored_gap_bound": 3.3866315527760724e-16,
+      "training_molecules": 597
+    },
+    {
+      "fold": 4,
+      "pipeline": "unlinked",
+      "stage": "outer",
+      "objective": 0.532775779919502,
+      "recomputed_gap_bound": 6.018938816927663e-13,
+      "stored_gap_bound": 6.018938816927663e-13,
+      "training_molecules": 746
+    }
+  ],
+  "seconds": 30.357110299984924
+}

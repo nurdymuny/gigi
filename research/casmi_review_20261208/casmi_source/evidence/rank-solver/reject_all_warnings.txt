@@ -1,0 +1,26 @@
+test_warning_status_with_stationary_solution_is_accepted (test_rank_solver.SolverContracts.test_warning_status_with_stationary_solution_is_accepted) ... FAIL
+
+======================================================================
+FAIL: test_warning_status_with_stationary_solution_is_accepted (test_rank_solver.SolverContracts.test_warning_status_with_stationary_solution_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\tests\test_rank_solver.py", line 42, in test_warning_status_with_stationary_solution_is_accepted
+    try:fit,c=solve_support(p,(0,1,2),newton_steps=0)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\casmi\rank_certified.py", line 56, in solve_support
+    if not result.success:raise ValueError('all warnings refused')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: all warnings refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-solver-controls-n23313vh\tests\test_rank_solver.py", line 43, in test_warning_status_with_stationary_solution_is_accepted
+    except ValueError as error:self.fail('Stationary warned fit refused: '+str(error))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stationary warned fit refused: all warnings refused
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

@@ -1,0 +1,19 @@
+test_neural_train (unittest.loader._FailedTest.test_neural_train) ... ERROR
+
+======================================================================
+ERROR: test_neural_train (unittest.loader._FailedTest.test_neural_train)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_neural_train
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_neural_train.py", line 7, in <module>
+    from neural_train import chunked_backward,partition_candidates,method_evidence,validate_roles,NeuralScorer,PreparedGraphCache
+ModuleNotFoundError: No module named 'neural_train'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,15 @@
+{
+  "fresh_holdout_opened": false,
+  "outer_molecules": 1280,
+  "baseline_provenance_checks": 40,
+  "catalogs_rebuilt_from_training_only": 10,
+  "nonzero_models_replayed": 186,
+  "greedy_retention_replays": 44,
+  "maximum_objective_error": 2.220446049250313e-16,
+  "all_scores_and_intervals_reproduced": true,
+  "new_coefficient_fits": 0,
+  "membership_choices_work_and_access_verified": true,
+  "source_removal_checks_verified": 31,
+  "original_attempt_source_snapshot_verified": true,
+  "dense_basis_equivalence_checks": 20
+}

@@ -1,0 +1,46 @@
+fold 2 inner: cross-fitting stronger baseline
+fold 2 inner: discovering full-catalog contrasts
+fold 2 inner gradient_raw_forward penalty=0.1 complete
+fold 2 inner gradient_raw_forward penalty=1.0 complete
+fold 2 inner gradient_raw_forward_swap penalty=0.1 complete
+fold 2 inner gradient_raw_forward_swap penalty=1.0 complete
+fold 2 inner gradient_raw_v2 penalty=0.1 complete
+fold 2 inner gradient_raw_v2 penalty=1.0 complete
+fold 2 inner gradient_raw_dense penalty=0.1 complete
+fold 2 inner gradient_raw_dense penalty=1.0 complete
+fold 2 inner gradient_folded_forward penalty=0.1 complete
+fold 2 inner gradient_folded_forward penalty=1.0 complete
+fold 2 inner gradient_folded_forward_swap penalty=0.1 complete
+fold 2 inner gradient_folded_forward_swap penalty=1.0 complete
+fold 2 inner gradient_folded_v2 penalty=0.1 complete
+fold 2 inner gradient_folded_v2 penalty=1.0 complete
+fold 2 inner gradient_folded_dense penalty=0.1 complete
+fold 2 inner gradient_folded_dense penalty=1.0 complete
+fold 2 inner hash_raw_forward penalty=0.1 complete
+fold 2 inner hash_raw_forward penalty=1.0 complete
+fold 2 inner hash_raw_forward_swap penalty=0.1 complete
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\scripts\run_rank_development.py", line 175, in <module>
+    elif args.fold is not None:run_fold(args.fold)
+                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\scripts\run_rank_development.py", line 109, in run_fold
+    options.append(fit_option(data,inner,representation,order,method,penalty))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\scripts\run_rank_development.py", line 74, in fit_option
+    result=search_catalog(st['x'],st['b'],st['starts'],st['truth'],bank,budget=2,method=method,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\rank_pipeline.py", line 65, in search_catalog
+    if method!='v2':return _catalog_path(*args,method=method,max_fits=max_fits,**policy)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\rank_pipeline.py", line 41, in _catalog_path
+    result=rank_search(p,budget,method,groups)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\rank_voracity.py", line 149, in rank_search
+    if method in ['forward_swap','v2','groups_only']:incumbent=polish(problem,incumbent)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\rank_voracity.py", line 107, in polish
+    if new not in best.support:candidate=accept_move(problem,candidate,problem.fit(rest+[new]))
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\casmi\rank_voracity.py", line 69, in fit
+    raise ValueError('listwise support refit failed: '+str(opt.message))
+ValueError: listwise support refit failed: ABNORMAL: 

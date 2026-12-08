@@ -1,0 +1,52 @@
+# Frozen bit-experiment source hashes must not depend on Windows checkout conversion.
+casmi/bit*.py text eol=lf
+scripts/*bit*.py text eol=lf
+tests/test_bit*.py text eol=lf
+docs/BIT*.md text eol=lf
+evidence/bit-holdout/reservation.csv text eol=lf
+# Preserve verbatim test/compiler output, including their trailing spaces/newlines.
+evidence/bit-controls/*.txt -whitespace
+evidence/bit-rust-controls/*.txt -whitespace
+# Frozen fold sources also retain their exact LF bytes across checkouts.
+casmi/*fold*.py text eol=lf
+scripts/*fold*.py text eol=lf
+tests/test_*fold*.py text eol=lf
+docs/FOLD*.md text eol=lf
+evidence/fold-controls/*.txt -whitespace
+evidence/observable-fold-controls/*.txt -whitespace
+casmi/rank*.py text eol=lf
+casmi/strong_baseline.py text eol=lf
+casmi/evaluation.py text eol=lf
+scripts/*rank*.py text eol=lf
+tests/test_rank*.py text eol=lf
+docs/RANKING*.md text eol=lf
+evidence/rank-controls/*.txt -whitespace
+evidence/rank-integration/source_snapshot/** -text
+evidence/rank-study-controls/*.txt -whitespace
+evidence/rank-solver/*.txt -whitespace
+evidence/ranking-development/logs/*.txt -whitespace
+evidence/ranking-development-v2/logs/*.txt -whitespace
+evidence/ranking-development/source_snapshot/** -text
+casmi/molecular_geometry.py text eol=lf
+scripts/*molecular_geometry*.py text eol=lf
+tests/test_molecular_geometry.py text eol=lf
+docs/MOLECULAR_GEOMETRY*.md text eol=lf
+evidence/molecular-geometry-controls/*.txt -whitespace
+evidence/molecular-geometry/logs/*.txt -whitespace
+casmi/geometry_diagnosis.py text eol=lf
+scripts/*geometry_diagnos*.py text eol=lf
+tests/test_geometry_diagnosis.py text eol=lf
+docs/GEOMETRY_DIAGNOSIS*.md text eol=lf
+evidence/molecular-diagnosis-controls/*.txt -whitespace
+evidence/molecular-diagnosis/logs/*.txt -whitespace
+evidence/molecular-diagnosis/*.json -text whitespace=cr-at-eol
+evidence/molecular-diagnosis-controls/*.json -text whitespace=cr-at-eol
+casmi/fragment_*.py text eol=lf
+scripts/*fragment*.py text eol=lf
+tests/test_fragments.py text eol=lf
+docs/FRAGMENT*.md text eol=lf
+# Preserve hash-bound receipts and literal mutation diffs / assertion logs.
+evidence/fragment-explanation/** -text -whitespace
+casmi/f2_fragment*.py text eol=lf
+tests/test_fragment_f2.py text eol=lf
+evidence/fragment-f2/** -text -whitespace

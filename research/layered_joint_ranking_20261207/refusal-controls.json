@@ -1,0 +1,202 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 12,
+  "mutant_count": 9,
+  "sources": {
+    "joint.py": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4",
+    "test_joint.py": "96174ec5ccc205ab0e43b15d03ebd8b25d749561d752212c4540a3fce891585f",
+    "test_numerical_refusal.py": "e5d8a4330b57aaa489119e710c8239be11ecd4bcfa9274ce9d99e79a698a3ce2",
+    "refusal_controls.py": "d04154f160da7d7e898ad4e3ac2ba96a09b3be045b7ee5da1295d7e17d756f8e",
+    "audit_joint.py": "412207328c27f7cfd4cba3fe7caf1b3a6a031f753ac24566149a2adb09824801",
+    "extract_certificate_fixture.py": "e631f56dbfaad4a5ef8aa14e3736b30dbd082ae26c024f146b226eee20d08ff1",
+    "numerical-refusal-fixture-manifest.json": "05ab914e084d0fa6252287b781de2c66b468c3a112b6a55bb3d2360befb6eeeb"
+  },
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_numerical_refusal"
+    ],
+    "exit_code": 0,
+    "output": "test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal) ... ok\ntest_fractional_incumbent_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal) ... ok\ntest_generic_coding_error_is_not_swallowed (test_numerical_refusal.NumericalRefusalTests.test_generic_coding_error_is_not_swallowed) ... ok\ntest_global_candidate_propagates_refusal (test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal) ... ok\ntest_infeasible_and_unbounded_native_claims_are_impossible (test_numerical_refusal.NumericalRefusalTests.test_infeasible_and_unbounded_native_claims_are_impossible) ... ok\ntest_infeasible_peak_choice_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_infeasible_peak_choice_returns_explicit_refusal) ... ok\ntest_missing_optimal_incumbent_is_refused (test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused) ... ok\ntest_native_error_is_a_refusal (test_numerical_refusal.NumericalRefusalTests.test_native_error_is_a_refusal) ... ok\ntest_nonfinite_primal_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal) ... ok\ntest_objective_mismatch_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal) ... ok\ntest_real_archived_invalid_certificate_is_refused (test_numerical_refusal.NumericalRefusalTests.test_real_archived_invalid_certificate_is_refused) ... ok\ntest_timeout_is_unresolved_without_false_numerical_claim (test_numerical_refusal.NumericalRefusalTests.test_timeout_is_unresolved_without_false_numerical_claim) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.025s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_numerical_refusal"
+    ],
+    "exit_code": 0,
+    "output": "test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal) ... ok\ntest_fractional_incumbent_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal) ... ok\ntest_generic_coding_error_is_not_swallowed (test_numerical_refusal.NumericalRefusalTests.test_generic_coding_error_is_not_swallowed) ... ok\ntest_global_candidate_propagates_refusal (test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal) ... ok\ntest_infeasible_and_unbounded_native_claims_are_impossible (test_numerical_refusal.NumericalRefusalTests.test_infeasible_and_unbounded_native_claims_are_impossible) ... ok\ntest_infeasible_peak_choice_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_infeasible_peak_choice_returns_explicit_refusal) ... ok\ntest_missing_optimal_incumbent_is_refused (test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused) ... ok\ntest_native_error_is_a_refusal (test_numerical_refusal.NumericalRefusalTests.test_native_error_is_a_refusal) ... ok\ntest_nonfinite_primal_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal) ... ok\ntest_objective_mismatch_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal) ... ok\ntest_real_archived_invalid_certificate_is_refused (test_numerical_refusal.NumericalRefusalTests.test_real_archived_invalid_certificate_is_refused) ... ok\ntest_timeout_is_unresolved_without_false_numerical_claim (test_numerical_refusal.NumericalRefusalTests.test_timeout_is_unresolved_without_false_numerical_claim) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.025s\n\nOK\n"
+  },
+  "mutants": {
+    "promote_refusal_to_certificate": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal"
+      ],
+      "exit_code": 1,
+      "output": "test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal) ... FAIL\n\n======================================================================\nFAIL: test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-bbtu8gbt\\test_numerical_refusal.py\", line 38, in test_false_native_bound_returns_explicit_refusal\n    self.check_refusal(result,'bound_below_feasible_score')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-bbtu8gbt\\test_numerical_refusal.py\", line 24, in check_refusal\n    self.assertFalse(result['certified'])\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_false_native_bound_returns_explicit_refusal"
+      ],
+      "mutant_source_sha256": "0f919d5238445cbf1520ca3384a69fc055bc27318b66669549a55760bb26f37c",
+      "killed": true
+    },
+    "ignore_invalid_native_bound": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal",
+        "test_numerical_refusal.NumericalRefusalTests.test_real_archived_invalid_certificate_is_refused"
+      ],
+      "exit_code": 1,
+      "output": "test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal) ... FAIL\ntest_real_archived_invalid_certificate_is_refused (test_numerical_refusal.NumericalRefusalTests.test_real_archived_invalid_certificate_is_refused) ... FAIL\n\n======================================================================\nFAIL: test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-yz8d59aa\\test_numerical_refusal.py\", line 38, in test_false_native_bound_returns_explicit_refusal\n    self.check_refusal(result,'bound_below_feasible_score')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-yz8d59aa\\test_numerical_refusal.py\", line 24, in check_refusal\n    self.assertFalse(result['certified'])\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_real_archived_invalid_certificate_is_refused (test_numerical_refusal.NumericalRefusalTests.test_real_archived_invalid_certificate_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-yz8d59aa\\test_numerical_refusal.py\", line 106, in test_real_archived_invalid_certificate_is_refused\n    self.assertFalse(result['certified']);self.assertEqual(result['status'],'numerical_refusal')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 2 tests in 0.016s\n\nFAILED (failures=2)\n",
+      "targets": [
+        "test_false_native_bound_returns_explicit_refusal",
+        "test_real_archived_invalid_certificate_is_refused"
+      ],
+      "mutant_source_sha256": "85d0d4874e4fa9f0214b19857efdb8c61020c94d388abe2695eeb5f6d2ed0b70",
+      "killed": true
+    },
+    "ignore_objective_ledger_mismatch": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal"
+      ],
+      "exit_code": 1,
+      "output": "test_objective_mismatch_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal) ... FAIL\n\n======================================================================\nFAIL: test_objective_mismatch_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-0hbty_nh\\test_numerical_refusal.py\", line 44, in test_objective_mismatch_returns_explicit_refusal\n    self.check_refusal(result,'objective_ledger_mismatch')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-0hbty_nh\\test_numerical_refusal.py\", line 24, in check_refusal\n    self.assertFalse(result['certified'])\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_objective_mismatch_returns_explicit_refusal"
+      ],
+      "mutant_source_sha256": "31641181c08637b9408cc408065d96645596e090cdc44e164c450abea21e222a",
+      "killed": true
+    },
+    "ignore_fractional_incumbent": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal"
+      ],
+      "exit_code": 1,
+      "output": "test_fractional_incumbent_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal) ... FAIL\n\n======================================================================\nFAIL: test_fractional_incumbent_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-99i1x93q\\test_numerical_refusal.py\", line 50, in test_fractional_incumbent_returns_explicit_refusal\n    self.check_refusal(result,'fractional_incumbent')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-99i1x93q\\test_numerical_refusal.py\", line 25, in check_refusal\n    self.assertEqual(result['status'],'numerical_refusal')\nAssertionError: 0 != 'numerical_refusal'\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_fractional_incumbent_returns_explicit_refusal"
+      ],
+      "mutant_source_sha256": "5c640fbc97f661e55c7c7cb68150f439b2b6906cef23aeaca09b6c87138828cb",
+      "killed": true
+    },
+    "trust_impossible_native_status": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_infeasible_and_unbounded_native_claims_are_impossible"
+      ],
+      "exit_code": 1,
+      "output": "test_infeasible_and_unbounded_native_claims_are_impossible (test_numerical_refusal.NumericalRefusalTests.test_infeasible_and_unbounded_native_claims_are_impossible) ... FAIL\n\n======================================================================\nFAIL: test_infeasible_and_unbounded_native_claims_are_impossible (test_numerical_refusal.NumericalRefusalTests.test_infeasible_and_unbounded_native_claims_are_impossible)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-c_i3moly\\test_numerical_refusal.py\", line 87, in test_infeasible_and_unbounded_native_claims_are_impossible\n    self.check_refusal(result,'impossible_native_status')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-c_i3moly\\test_numerical_refusal.py\", line 25, in check_refusal\n    self.assertEqual(result['status'],'numerical_refusal')\nAssertionError: 2 != 'numerical_refusal'\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_infeasible_and_unbounded_native_claims_are_impossible"
+      ],
+      "mutant_source_sha256": "d5a3b5d0e440be4bcbb9d8c23769bd4a406575be45a6076008e4a11edf3cfba8",
+      "killed": true
+    },
+    "trust_missing_optimal_incumbent": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused"
+      ],
+      "exit_code": 1,
+      "output": "test_missing_optimal_incumbent_is_refused (test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused) ... FAIL\n\n======================================================================\nFAIL: test_missing_optimal_incumbent_is_refused (test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-4kw8btlv\\test_numerical_refusal.py\", line 67, in test_missing_optimal_incumbent_is_refused\n    self.check_refusal(result,'missing_optimal_incumbent')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-4kw8btlv\\test_numerical_refusal.py\", line 25, in check_refusal\n    self.assertEqual(result['status'],'numerical_refusal')\nAssertionError: 0 != 'numerical_refusal'\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_missing_optimal_incumbent_is_refused"
+      ],
+      "mutant_source_sha256": "d3e6746edbb774b8742d5b5a98d0c2100d79bc0cfb8e5f6a0eee9fe959a0058a",
+      "killed": true
+    },
+    "lose_global_refusal_status": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal"
+      ],
+      "exit_code": 1,
+      "output": "test_global_candidate_propagates_refusal (test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal) ... FAIL\n\n======================================================================\nFAIL: test_global_candidate_propagates_refusal (test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-6jneq_kj\\test_numerical_refusal.py\", line 72, in test_global_candidate_propagates_refusal\n    self.assertFalse(result['certified']);self.assertEqual(result['status'],'numerical_refusal')\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'unresolved' != 'numerical_refusal'\n- unresolved\n+ numerical_refusal\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_global_candidate_propagates_refusal"
+      ],
+      "mutant_source_sha256": "21047971c1d4e1b44ee31d1a624bbc994f35715e1aaf92add1c0cae05590e9d9",
+      "killed": true
+    },
+    "ignore_nonfinite_incumbent": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal"
+      ],
+      "exit_code": 1,
+      "output": "test_nonfinite_primal_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal) ... FAIL\n\n======================================================================\nFAIL: test_nonfinite_primal_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-1qvt1tmf\\test_numerical_refusal.py\", line 62, in test_nonfinite_primal_returns_explicit_refusal\n    self.check_refusal(result,'invalid_primal_values')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-1qvt1tmf\\test_numerical_refusal.py\", line 26, in check_refusal\n    self.assertEqual(result['reason'],reason)\nAssertionError: 'objective_ledger_mismatch' != 'invalid_primal_values'\n- objective_ledger_mismatch\n+ invalid_primal_values\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_nonfinite_primal_returns_explicit_refusal"
+      ],
+      "mutant_source_sha256": "3da021d4faad4b8e64212f92d5f132e99a945e136a28444bb5443ee8d1cdd8ce",
+      "killed": true
+    },
+    "replace_safe_upper_bound_with_incumbent": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal"
+      ],
+      "exit_code": 1,
+      "output": "test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal) ... FAIL\n\n======================================================================\nFAIL: test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-a20d8o9q\\test_numerical_refusal.py\", line 38, in test_false_native_bound_returns_explicit_refusal\n    self.check_refusal(result,'bound_below_feasible_score')\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\refusal-mutant-a20d8o9q\\test_numerical_refusal.py\", line 30, in check_refusal\n    self.assertGreaterEqual(result['bound'],joint.exhaustive(p)['score'])\nAssertionError: 1.0 not greater than or equal to 1.15\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "targets": [
+        "test_false_native_bound_returns_explicit_refusal"
+      ],
+      "mutant_source_sha256": "e5f5452839b61f523fa305e971edac60f74eb25e35d5464920caef26874468a9",
+      "killed": true
+    }
+  },
+  "initial_red_sha256": "86044b1ec2c27c99620696ffbb8f02030e0811a6337b7218a1eb799eceaceb1b",
+  "private_real_fixture_sha256": "fa8c904d74ddedc35cafd129140bb63a219f7d6db8daec84a4b34d455758cff5",
+  "no_ranking_labels_compared": true,
+  "no_acceptance_tolerance_relaxed": true,
+  "no_generic_exception_catch": true,
+  "canonical_feasible_incumbent_and_analytic_bound": true
+}

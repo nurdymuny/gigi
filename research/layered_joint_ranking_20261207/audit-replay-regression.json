@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "audit_replay_import_order_regression",
+  "pass_all": true,
+  "description": "Only auditor BLAS initialization moved before NumPy import; no fitting, score changes, or tolerance changes.",
+  "old_auditor_sha256": "5477af7c38c42e05f7cabcbdfde4dc2b3f215b5216e82911e57920a566a63ea8",
+  "new_auditor_sha256": "7a337e610aa0193d21709ec17bc71562bcc4543be82b344c93025abbbca0eb69",
+  "historical_math_auditor_sha256": "aee596eab2286c908f7899d615011a0b042a434a31bdc3e8e6ef60c57fe3f610",
+  "original_blas": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "version": "0.3.29.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "corrected_blas": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "version": "0.3.29.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "blas_library_order": [
+    "NumPy",
+    "SciPy"
+  ],
+  "outer_models_checked": 30,
+  "models_with_byte_mismatch": 9,
+  "max_absolute_score_difference": 3.552713678800501e-15,
+  "all_reciprocal_ranks_unchanged": true,
+  "all_corrected_outer_hashes_match": true,
+  "preserved_old_failure": {
+    "reproduced": true,
+    "assertion": "AssertionError: candidate score bytes changed",
+    "source": "local-work\\audit-import-incident-v4\\audit_rank.py",
+    "log": "local-work\\audit-import-incident-v4\\preserved-old-replay.log",
+    "log_sha256": "216631b05ff5bd4584d9826b23cefb5c19f107a45f158da3466435ae181c11fa"
+  },
+  "intact_pass": {
+    "exit_code": 0,
+    "audit": "local-work\\ranking-v4\\audit.json",
+    "audit_sha256": "2bc4ec3e02d678d7430f0159d213f463518b533b7e822460ac6bd0c84f8458a6",
+    "score_vectors_replayed": 120,
+    "inner_choices_verified": 30,
+    "old_common_rich_comparators_exact": 5,
+    "paired_intervals_recomputed": 15,
+    "max_stationarity_gap": 1.5568486892339154e-11
+  },
+  "diagnostic": {
+    "path": "local-work\\audit-import-incident-v4\\diagnosis.json",
+    "sha256": "bf38ad234e110def2754182f635346b2046c72089012b5af4933fbf13e7d31bd",
+    "source_sha256": "0e9e23232c499c01a93ea9d2eb0174aaa95b1aea69e2b135e0b53fcf4654eded"
+  },
+  "unchanged_model_and_results_sha256": {
+    "ranking-freeze.json": "4df55af25ccf3dd2fc02ce0543afed3131ad5df405ca125d1fc13f7e7da26851",
+    "results.json": "f5b358752464c0f0e98a0661f2a858180f9def4c9d42cb07330862f825df646e",
+    "common-parity.json": "805d135aee330f3eb39119a2232d9ac523d6a2e598646497d7f67699bf3b6e3c",
+    "fold-0.json": "691da2bb873047b03cf2cab10c9e66f69b6815f7718f96a7700efac6164d69f9",
+    "fold-1.json": "839d9ba443a4b385bdf7e63e9158a25f397b4db1c426b2b8fedae707d0dc5a53",
+    "fold-2.json": "72bbc19a3225a8303b6bd1f922544d178a4a33ee7c3f8c0616869c8e866a5ca4",
+    "fold-3.json": "8e8ebc5d1019f72e0b3512e9958bdb453c433a770b063fe9e44bcc6a8d33ecc7",
+    "fold-4.json": "0648c9070e1e6363b71ee230576cada9ba7f08488d99f7e67946257357bd01b7"
+  },
+  "no_fitting": true,
+  "no_tolerance_relaxed": true,
+  "holdout_sealed": true,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d"
+}

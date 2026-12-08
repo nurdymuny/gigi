@@ -1,0 +1,15 @@
+test_spectrum_leakage_refused (test_evaluation.EvaluationTests.test_spectrum_leakage_refused) ... FAIL
+
+======================================================================
+FAIL: test_spectrum_leakage_refused (test_evaluation.EvaluationTests.test_spectrum_leakage_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-gates-dbvuz1nl\tests\test_evaluation.py", line 25, in test_spectrum_leakage_refused
+    with self.assertRaisesRegex(ValueError,'spectrum'):assert_no_spectrum_overlap({'shared'},{'shared'})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

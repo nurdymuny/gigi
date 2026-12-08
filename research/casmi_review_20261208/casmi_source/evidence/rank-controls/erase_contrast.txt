@@ -1,0 +1,35 @@
+test_full_catalog_folds_before_bounded_blocks (test_rank_voracity.RankContracts.test_full_catalog_folds_before_bounded_blocks) ... FAIL
+
+======================================================================
+FAIL: test_full_catalog_folds_before_bounded_blocks (test_rank_voracity.RankContracts.test_full_catalog_folds_before_bounded_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 116, in test_full_catalog_folds_before_bounded_blocks
+    np.testing.assert_allclose(bank.inverse(z),p.x,atol=1e-12)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-12
+
+Mismatched elements: 160 / 640 (25%)
+First 5 mismatches are at indices:
+ [0, 0]: -0.4008962246984403 (ACTUAL), -0.39511423212083224 (DESIRED)
+ [0, 7]: -0.40103322465038027 (ACTUAL), -0.40681719313261516 (DESIRED)
+ [1, 0]: 0.4008962246984403 (ACTUAL), 0.39511423212083224 (DESIRED)
+ [1, 7]: 0.40103322465038027 (ACTUAL), 0.40681719313261516 (DESIRED)
+ [2, 0]: -0.6620657797775833 (ACTUAL), -0.6585965595347033 (DESIRED)
+Max absolute difference among violations: 0.01210698
+Max relative difference among violations: 0.20908505
+ ACTUAL: array([[-4.008962e-01, -4.855182e-01, -5.680107e-01,  2.105656e-01,
+        -5.274203e-01, -6.360391e-01,  3.069965e-01, -4.010332e-01],
+       [ 4.008962e-01,  4.855182e-01,  5.680107e-01, -2.105656e-01,...
+ DESIRED: array([[-3.951142e-01, -4.855182e-01, -5.680107e-01,  2.105656e-01,
+        -5.274203e-01, -6.360391e-01,  3.069965e-01, -4.068172e-01],
+       [ 3.951142e-01,  4.855182e-01,  5.680107e-01, -2.105656e-01,...
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)

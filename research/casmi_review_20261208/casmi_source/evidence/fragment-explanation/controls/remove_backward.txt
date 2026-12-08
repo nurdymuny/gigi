@@ -1,0 +1,21 @@
+test_backward_stage (test_fragments.Fragments.test_backward_stage) ... FAIL
+
+======================================================================
+FAIL: test_backward_stage (test_fragments.Fragments.test_backward_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 45, in test_backward_stage
+    self.assertEqual(improve(b,unary_start(b.problem),'backward'),())
+AssertionError: Tuples differ: ('a',) != ()
+
+First tuple contains 1 additional elements.
+First extra element 0:
+'a'
+
+- ('a',)
++ ()
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

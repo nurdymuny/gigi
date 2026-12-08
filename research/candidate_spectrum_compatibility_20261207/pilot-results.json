@@ -1,0 +1,707 @@
+{
+  "schema": 1,
+  "kind": "six_cell_graph_plumbing_feasibility_not_ranking_evidence",
+  "selection_freeze_sha256": "159a3c78b052eca76b00e9b2d60010672bbb8d2706276e7b3a5f55dd36157336",
+  "output_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\pilot-local-work\\run-v1",
+  "config": {
+    "kappa": 0.5,
+    "lambda_m": 0.5,
+    "heuristic_assignment_checks": 100000,
+    "milp_nodes": 100000,
+    "milp_seconds": 60.0,
+    "max_graph_nodes": 2048,
+    "max_graph_edges": 16384,
+    "max_fragment_records": 200000,
+    "equal_wall_clock_budgets": false,
+    "score_target": "actual_algorithm_output"
+  },
+  "selected_queries": 3,
+  "attempted_cells": 6,
+  "built_cells": 6,
+  "refused_cells": 0,
+  "certified_milp_cells": 6,
+  "warmup_seconds": 7.210259199957363,
+  "results": [
+    {
+      "query_index": 1,
+      "opaque_id": "dev-0001",
+      "candidate_index": 0,
+      "pid": 596855,
+      "spectrum_index": 0,
+      "row_id": 1156496,
+      "candidate_count": 6,
+      "compatible_candidate_count": 5,
+      "spectrum_count": 15,
+      "spectrum_metadata": {
+        "row_id": "1156496",
+        "precursor_mz": 616.275,
+        "adduct": "[M+H]+",
+        "ionization_mode": "positive"
+      },
+      "score_state": "unknown",
+      "graph_state": "built",
+      "graph_sha256": "7ea0272c0f15d1571615e32a77605b521498dbd861be0efcc60540d900151711",
+      "methods": {
+        "greedy": {
+          "score": 0.0211928253410799,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "7ea0272c0f15d1571615e32a77605b521498dbd861be0efcc60540d900151711",
+          "seconds": 0.00013939989730715752,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "greedy",
+            "assignment": [
+              "025:000298:4"
+            ],
+            "score": 0.0211928253410799,
+            "evaluations": 2,
+            "cache_hits": 2,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.0211928253410799,
+            "graph_sha256": "7ea0272c0f15d1571615e32a77605b521498dbd861be0efcc60540d900151711",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "voracity": {
+          "score": 0.0211928253410799,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "7ea0272c0f15d1571615e32a77605b521498dbd861be0efcc60540d900151711",
+          "seconds": 5.0900038331747055e-05,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "voracity",
+            "assignment": [
+              "025:000298:4"
+            ],
+            "score": 0.0211928253410799,
+            "evaluations": 2,
+            "cache_hits": 11,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.0211928253410799,
+            "graph_sha256": "7ea0272c0f15d1571615e32a77605b521498dbd861be0efcc60540d900151711",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "milp": {
+          "score": 0.0211928253410799,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "7ea0272c0f15d1571615e32a77605b521498dbd861be0efcc60540d900151711",
+          "seconds": 0.001930300029926002,
+          "budget_unit": "MILP branch-and-bound nodes",
+          "solver_result": {
+            "assignment": [
+              "025:000298:4"
+            ],
+            "score": 0.0211928253410799,
+            "bound": 0.021192825341079895,
+            "gap": 0.0,
+            "certified": true,
+            "status": 0,
+            "nodes": 0,
+            "objective_scale": 1000000.0
+          }
+        }
+      },
+      "raw_peaks": 26,
+      "prepared_peaks": 26,
+      "matched_peaks": 1,
+      "fragment_records": 1873,
+      "unique_cached_fragment_masses": 88,
+      "graph_nodes": 1,
+      "graph_edges": 0,
+      "mass_provenance_parity": true,
+      "exact_match_mask_parity": true,
+      "graph_artifact_sha256": "d24ebfdf465814c40326dfc338038c2bbd90de55185bac6babcf28c7e75a2676",
+      "seconds": 0.7880177999613807
+    },
+    {
+      "query_index": 1,
+      "opaque_id": "dev-0001",
+      "candidate_index": 1,
+      "pid": 596856,
+      "spectrum_index": 0,
+      "row_id": 1156496,
+      "candidate_count": 6,
+      "compatible_candidate_count": 5,
+      "spectrum_count": 15,
+      "spectrum_metadata": {
+        "row_id": "1156496",
+        "precursor_mz": 616.275,
+        "adduct": "[M+H]+",
+        "ionization_mode": "positive"
+      },
+      "score_state": "unknown",
+      "graph_state": "built",
+      "graph_sha256": "a5c3ebf5b5476d137d4deb807862c471037703de26fac6bb4ceb18e3661ea685",
+      "methods": {
+        "greedy": {
+          "score": 0.12702898193958895,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "a5c3ebf5b5476d137d4deb807862c471037703de26fac6bb4ceb18e3661ea685",
+          "seconds": 0.0001333000836893916,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "greedy",
+            "assignment": [
+              "018:000345:3",
+              "022:000822:4",
+              "024:000812:2",
+              "025:000458:4"
+            ],
+            "score": 0.12702898193958895,
+            "evaluations": 17,
+            "cache_hits": 5,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.12702898193958895,
+            "graph_sha256": "a5c3ebf5b5476d137d4deb807862c471037703de26fac6bb4ceb18e3661ea685",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "voracity": {
+          "score": 0.12702898193958895,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "a5c3ebf5b5476d137d4deb807862c471037703de26fac6bb4ceb18e3661ea685",
+          "seconds": 6.820005364716053e-05,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "voracity",
+            "assignment": [
+              "018:000345:3",
+              "022:000822:4",
+              "024:000812:2",
+              "025:000458:4"
+            ],
+            "score": 0.12702898193958895,
+            "evaluations": 21,
+            "cache_hits": 42,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.12702898193958895,
+            "graph_sha256": "a5c3ebf5b5476d137d4deb807862c471037703de26fac6bb4ceb18e3661ea685",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "milp": {
+          "score": 0.12702898193958895,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "a5c3ebf5b5476d137d4deb807862c471037703de26fac6bb4ceb18e3661ea685",
+          "seconds": 0.0015068999491631985,
+          "budget_unit": "MILP branch-and-bound nodes",
+          "solver_result": {
+            "assignment": [
+              "018:000345:3",
+              "022:000822:4",
+              "024:000812:2",
+              "025:000458:4"
+            ],
+            "score": 0.12702898193958895,
+            "bound": 0.12702898193958895,
+            "gap": 0.0,
+            "certified": true,
+            "status": 0,
+            "nodes": 0,
+            "objective_scale": 1000000.0
+          }
+        }
+      },
+      "raw_peaks": 26,
+      "prepared_peaks": 26,
+      "matched_peaks": 4,
+      "fragment_records": 1498,
+      "unique_cached_fragment_masses": 122,
+      "graph_nodes": 6,
+      "graph_edges": 0,
+      "mass_provenance_parity": true,
+      "exact_match_mask_parity": true,
+      "graph_artifact_sha256": "68a4e371ba1b86512014c2f6658cc4750bb52297f7a930d3462b6dffc09100f3",
+      "seconds": 0.08479920006357133
+    },
+    {
+      "query_index": 3,
+      "opaque_id": "dev-0003",
+      "candidate_index": 0,
+      "pid": 145505,
+      "spectrum_index": 3,
+      "row_id": 4336,
+      "candidate_count": 46,
+      "compatible_candidate_count": 45,
+      "spectrum_count": 8,
+      "spectrum_metadata": {
+        "row_id": "4336",
+        "precursor_mz": 303.1074,
+        "adduct": "[M+H]+",
+        "ionization_mode": "positive"
+      },
+      "score_state": "unknown",
+      "graph_state": "built",
+      "graph_sha256": "c071b5d2a88f672ceb1ccb2a96b0d981182dee2896724b94c4ac474f00d16e33",
+      "methods": {
+        "greedy": {
+          "score": 0.051524595377155286,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "c071b5d2a88f672ceb1ccb2a96b0d981182dee2896724b94c4ac474f00d16e33",
+          "seconds": 0.00012859993148595095,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "greedy",
+            "assignment": [
+              "004:000144:4",
+              "006:000311:0",
+              "011:000309:3"
+            ],
+            "score": 0.051524595377155286,
+            "evaluations": 7,
+            "cache_hits": 4,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.051524595377155286,
+            "graph_sha256": "c071b5d2a88f672ceb1ccb2a96b0d981182dee2896724b94c4ac474f00d16e33",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "voracity": {
+          "score": 0.051524595377155286,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "c071b5d2a88f672ceb1ccb2a96b0d981182dee2896724b94c4ac474f00d16e33",
+          "seconds": 5.140004213899374e-05,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "voracity",
+            "assignment": [
+              "004:000144:4",
+              "006:000311:0",
+              "011:000309:3"
+            ],
+            "score": 0.051524595377155286,
+            "evaluations": 8,
+            "cache_hits": 25,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.051524595377155286,
+            "graph_sha256": "c071b5d2a88f672ceb1ccb2a96b0d981182dee2896724b94c4ac474f00d16e33",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "milp": {
+          "score": 0.051524595377155286,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "c071b5d2a88f672ceb1ccb2a96b0d981182dee2896724b94c4ac474f00d16e33",
+          "seconds": 0.0013061999343335629,
+          "budget_unit": "MILP branch-and-bound nodes",
+          "solver_result": {
+            "assignment": [
+              "004:000144:4",
+              "006:000311:0",
+              "011:000309:3"
+            ],
+            "score": 0.051524595377155286,
+            "bound": 0.051524595377155286,
+            "gap": 0.0,
+            "certified": true,
+            "status": 0,
+            "nodes": 0,
+            "objective_scale": 1000000.0
+          }
+        }
+      },
+      "raw_peaks": 230,
+      "prepared_peaks": 32,
+      "matched_peaks": 3,
+      "fragment_records": 332,
+      "unique_cached_fragment_masses": 61,
+      "graph_nodes": 3,
+      "graph_edges": 0,
+      "mass_provenance_parity": true,
+      "exact_match_mask_parity": true,
+      "graph_artifact_sha256": "a3706634775d58cfff3f6e384d7ea56006875e290a7e2e7699c6968cdff1b0ff",
+      "seconds": 0.03352840000297874
+    },
+    {
+      "query_index": 3,
+      "opaque_id": "dev-0003",
+      "candidate_index": 1,
+      "pid": 145506,
+      "spectrum_index": 3,
+      "row_id": 4336,
+      "candidate_count": 46,
+      "compatible_candidate_count": 45,
+      "spectrum_count": 8,
+      "spectrum_metadata": {
+        "row_id": "4336",
+        "precursor_mz": 303.1074,
+        "adduct": "[M+H]+",
+        "ionization_mode": "positive"
+      },
+      "score_state": "unknown",
+      "graph_state": "built",
+      "graph_sha256": "2486348a6fec9f80163bb51e4ce0aa7048382f5121368cb14df6b33876f48395",
+      "methods": {
+        "greedy": {
+          "score": 0.051524595377155286,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "2486348a6fec9f80163bb51e4ce0aa7048382f5121368cb14df6b33876f48395",
+          "seconds": 0.00011999998241662979,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "greedy",
+            "assignment": [
+              "004:000118:4",
+              "006:000305:0",
+              "011:000303:3"
+            ],
+            "score": 0.051524595377155286,
+            "evaluations": 7,
+            "cache_hits": 4,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.051524595377155286,
+            "graph_sha256": "2486348a6fec9f80163bb51e4ce0aa7048382f5121368cb14df6b33876f48395",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "voracity": {
+          "score": 0.051524595377155286,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "2486348a6fec9f80163bb51e4ce0aa7048382f5121368cb14df6b33876f48395",
+          "seconds": 4.970002919435501e-05,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "voracity",
+            "assignment": [
+              "004:000118:4",
+              "006:000305:0",
+              "011:000303:3"
+            ],
+            "score": 0.051524595377155286,
+            "evaluations": 8,
+            "cache_hits": 25,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.051524595377155286,
+            "graph_sha256": "2486348a6fec9f80163bb51e4ce0aa7048382f5121368cb14df6b33876f48395",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "milp": {
+          "score": 0.051524595377155286,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "2486348a6fec9f80163bb51e4ce0aa7048382f5121368cb14df6b33876f48395",
+          "seconds": 0.0013656000373885036,
+          "budget_unit": "MILP branch-and-bound nodes",
+          "solver_result": {
+            "assignment": [
+              "004:000118:4",
+              "006:000305:0",
+              "011:000303:3"
+            ],
+            "score": 0.051524595377155286,
+            "bound": 0.051524595377155286,
+            "gap": 0.0,
+            "certified": true,
+            "status": 0,
+            "nodes": 0,
+            "objective_scale": 1000000.0
+          }
+        }
+      },
+      "raw_peaks": 230,
+      "prepared_peaks": 32,
+      "matched_peaks": 3,
+      "fragment_records": 332,
+      "unique_cached_fragment_masses": 59,
+      "graph_nodes": 3,
+      "graph_edges": 0,
+      "mass_provenance_parity": true,
+      "exact_match_mask_parity": true,
+      "graph_artifact_sha256": "0d5c997f62b5631d8ac58544abaf1e3ef1909bcdf99eaccbfdd0f69e1d3ad8aa",
+      "seconds": 0.034651099937036633
+    },
+    {
+      "query_index": 5,
+      "opaque_id": "dev-0005",
+      "candidate_index": 1,
+      "pid": 261540,
+      "spectrum_index": 0,
+      "row_id": 5018,
+      "candidate_count": 124,
+      "compatible_candidate_count": 123,
+      "spectrum_count": 8,
+      "spectrum_metadata": {
+        "row_id": "5018",
+        "precursor_mz": 337.1233,
+        "adduct": "[M+H]+",
+        "ionization_mode": "positive"
+      },
+      "score_state": "unknown",
+      "graph_state": "built",
+      "graph_sha256": "e9202a0327a5ffcc3e77b324229ab60e87eacf418116591886df62212015c387",
+      "methods": {
+        "greedy": {
+          "score": 0.1452043921450565,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "e9202a0327a5ffcc3e77b324229ab60e87eacf418116591886df62212015c387",
+          "seconds": 0.00024209998082369566,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "greedy",
+            "assignment": [
+              "025:000477:0",
+              "028:000293:4",
+              "032:000162:0",
+              "033:000162:0",
+              "038:000162:1",
+              "048:000192:0",
+              "060:000436:0",
+              "061:000573:1",
+              "062:000051:4",
+              "064:000573:2",
+              "065:000573:2",
+              "069:000000:2",
+              "073:000000:3"
+            ],
+            "score": 0.1452043921450565,
+            "evaluations": 148,
+            "cache_hits": 14,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.1452043921450565,
+            "graph_sha256": "e9202a0327a5ffcc3e77b324229ab60e87eacf418116591886df62212015c387",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "voracity": {
+          "score": 0.1452043921450565,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "e9202a0327a5ffcc3e77b324229ab60e87eacf418116591886df62212015c387",
+          "seconds": 0.000255799968726933,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "voracity",
+            "assignment": [
+              "025:000477:0",
+              "028:000293:4",
+              "032:000162:0",
+              "033:000162:0",
+              "038:000162:1",
+              "048:000192:0",
+              "060:000436:0",
+              "061:000573:1",
+              "062:000051:4",
+              "064:000573:2",
+              "065:000573:2",
+              "069:000000:2",
+              "073:000000:3"
+            ],
+            "score": 0.1452043921450565,
+            "evaluations": 192,
+            "cache_hits": 267,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.1452043921450565,
+            "graph_sha256": "e9202a0327a5ffcc3e77b324229ab60e87eacf418116591886df62212015c387",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "milp": {
+          "score": 0.1452043921450565,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "e9202a0327a5ffcc3e77b324229ab60e87eacf418116591886df62212015c387",
+          "seconds": 0.0016295000677928329,
+          "budget_unit": "MILP branch-and-bound nodes",
+          "solver_result": {
+            "assignment": [
+              "025:000477:0",
+              "028:000293:4",
+              "032:000162:0",
+              "033:000162:0",
+              "038:000162:1",
+              "048:000192:0",
+              "060:000436:0",
+              "061:000573:1",
+              "062:000051:4",
+              "064:000573:2",
+              "065:000573:2",
+              "069:000000:2",
+              "073:000000:3"
+            ],
+            "score": 0.1452043921450565,
+            "bound": 0.14520439214505648,
+            "gap": 0.0,
+            "certified": true,
+            "status": 0,
+            "nodes": 0,
+            "objective_scale": 1000000.0
+          }
+        }
+      },
+      "raw_peaks": 196,
+      "prepared_peaks": 78,
+      "matched_peaks": 13,
+      "fragment_records": 587,
+      "unique_cached_fragment_masses": 93,
+      "graph_nodes": 22,
+      "graph_edges": 0,
+      "mass_provenance_parity": true,
+      "exact_match_mask_parity": true,
+      "graph_artifact_sha256": "5a347ae559dd1f3a00ec9c19f5efe5b55c394c9bf548181c9aeb043d6b8474c4",
+      "seconds": 0.04645509994588792
+    },
+    {
+      "query_index": 5,
+      "opaque_id": "dev-0005",
+      "candidate_index": 2,
+      "pid": 261541,
+      "spectrum_index": 0,
+      "row_id": 5018,
+      "candidate_count": 124,
+      "compatible_candidate_count": 123,
+      "spectrum_count": 8,
+      "spectrum_metadata": {
+        "row_id": "5018",
+        "precursor_mz": 337.1233,
+        "adduct": "[M+H]+",
+        "ionization_mode": "positive"
+      },
+      "score_state": "unknown",
+      "graph_state": "built",
+      "graph_sha256": "b610326d44c13b882b5f648ca77a11c87951b7a878e14b9a0c3bd47101521442",
+      "methods": {
+        "greedy": {
+          "score": 0.11751364648650287,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "b610326d44c13b882b5f648ca77a11c87951b7a878e14b9a0c3bd47101521442",
+          "seconds": 0.00017749995458871126,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "greedy",
+            "assignment": [
+              "001:000116:2",
+              "002:000116:3",
+              "003:000116:4",
+              "011:000380:2",
+              "034:000307:3",
+              "052:000315:1",
+              "053:000315:1",
+              "069:000000:2",
+              "073:000000:3"
+            ],
+            "score": 0.11751364648650287,
+            "evaluations": 63,
+            "cache_hits": 10,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.11751364648650287,
+            "graph_sha256": "b610326d44c13b882b5f648ca77a11c87951b7a878e14b9a0c3bd47101521442",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "voracity": {
+          "score": 0.11751364648650287,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "b610326d44c13b882b5f648ca77a11c87951b7a878e14b9a0c3bd47101521442",
+          "seconds": 0.00012600002810359,
+          "budget_unit": "distinct assignment evaluations",
+          "solver_result": {
+            "method": "voracity",
+            "assignment": [
+              "001:000116:2",
+              "002:000116:3",
+              "003:000116:4",
+              "011:000380:2",
+              "034:000307:3",
+              "052:000315:1",
+              "053:000315:1",
+              "069:000000:2",
+              "073:000000:3"
+            ],
+            "score": 0.11751364648650287,
+            "evaluations": 75,
+            "cache_hits": 115,
+            "budget_exhausted": false,
+            "greedy_complete": true,
+            "greedy_score": 0.11751364648650287,
+            "graph_sha256": "b610326d44c13b882b5f648ca77a11c87951b7a878e14b9a0c3bd47101521442",
+            "work_limit": 100000,
+            "kappa": 0.5,
+            "lambda_m": 0.5
+          }
+        },
+        "milp": {
+          "score": 0.11751364648650287,
+          "score_state": "known_algorithm_output",
+          "graph_sha256": "b610326d44c13b882b5f648ca77a11c87951b7a878e14b9a0c3bd47101521442",
+          "seconds": 0.0016533000161871314,
+          "budget_unit": "MILP branch-and-bound nodes",
+          "solver_result": {
+            "assignment": [
+              "001:000116:2",
+              "002:000116:3",
+              "003:000116:4",
+              "011:000380:2",
+              "034:000307:3",
+              "052:000315:1",
+              "053:000315:1",
+              "069:000000:2",
+              "073:000000:3"
+            ],
+            "score": 0.11751364648650287,
+            "bound": 0.11751364648650288,
+            "gap": 1.3877787807814457e-17,
+            "certified": true,
+            "status": 0,
+            "nodes": 0,
+            "objective_scale": 1000000.0
+          }
+        }
+      },
+      "raw_peaks": 196,
+      "prepared_peaks": 78,
+      "matched_peaks": 9,
+      "fragment_records": 454,
+      "unique_cached_fragment_masses": 87,
+      "graph_nodes": 12,
+      "graph_edges": 0,
+      "mass_provenance_parity": true,
+      "exact_match_mask_parity": true,
+      "graph_artifact_sha256": "cccf38ec27ef8602e7143df6b1e5b14d815a4910566fd35ac9ed3cc5d0aa1bec",
+      "seconds": 0.043201499967835844
+    }
+  ],
+  "answers_consulted": false,
+  "fresh_holdout_sealed": true,
+  "no_candidate_replacement": true,
+  "no_ranking_fit": true,
+  "no_mrr_computed": true,
+  "no_submission_change": true,
+  "caveats": [
+    "Selected by frozen metadata order, not representative sampling.",
+    "Assignment evaluations and MILP nodes are different work units.",
+    "A known heuristic output is not a certified optimal score.",
+    "Refused/uncomputed cells remain unknown, not zero."
+  ]
+}

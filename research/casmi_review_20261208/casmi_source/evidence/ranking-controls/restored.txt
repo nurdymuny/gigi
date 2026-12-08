@@ -1,0 +1,13 @@
+test_candidate_window_uses_measurement (test_ranking.RankingContracts.test_candidate_window_uses_measurement) ... ok
+test_context_changes_relative_scores (test_ranking.RankingContracts.test_context_changes_relative_scores) ... ok
+test_group_weight_not_row_weight (test_ranking.RankingContracts.test_group_weight_not_row_weight) ... ok
+test_pretraining_alias_refused (test_ranking.RankingContracts.test_pretraining_alias_refused) ... ok
+test_remove_redundancy_but_keep_near_collinearity (test_ranking.RankingContracts.test_remove_redundancy_but_keep_near_collinearity) ... ok
+test_scaler_fits_training_only (test_ranking.RankingContracts.test_scaler_fits_training_only) ... ok
+test_stereo_removed_before_tautomers (test_ranking.RankingContracts.test_stereo_removed_before_tautomers) ... ok
+test_ties_do_not_look_at_truth (test_ranking.RankingContracts.test_ties_do_not_look_at_truth) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.138s
+
+OK

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "intact",
+    "exit_code": 0,
+    "assertion_failed": false
+  },
+  {
+    "name": "test_leak",
+    "exit_code": 1,
+    "assertion_failed": true
+  },
+  {
+    "name": "restored",
+    "exit_code": 0,
+    "assertion_failed": false
+  }
+]

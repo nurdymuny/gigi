@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "mode": "pilot",
+  "queries": 16,
+  "feature_freeze_sha256": "4c4c39a5286ee849bc16e2128e56792f7258d4ed21021e323b8cb39f25341e87",
+  "eligible_queries": 16,
+  "joint_available_queries": 16,
+  "graphs_checked": 144,
+  "attempted": 32,
+  "certified": 32,
+  "unresolved": 0,
+  "numerical_refusals": 0,
+  "accepted_pair_moves": 4,
+  "budget_exhaustions": {
+    "greedy": 1,
+    "voracity": 2
+  },
+  "seconds": 4.915670100017451,
+  "holdout_sealed": true,
+  "no_new_ranking_fit": true,
+  "inputs": {
+    "original_census_sha256": "0b54015b671baef057ff8b442388abf869e6c11a2063cbf46660d869dde211c1",
+    "energy_census_sha256": "331944dddd606be8d243838aaa5147f5a4f62a0c1c3546449804afffb6cb5cc9",
+    "energy_freeze_sha256": "b2f382b3be1a455d1bc35a45ee566c07bdf01d4d630f9665bcc32b9e0d8bd7a2",
+    "groups_sha256": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "cohort_sha256": "55611c5a55f7c02e7019620c9ae0649565ed9cf1b61df7924d389bb19f91bab9",
+    "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+    "no_fresh_measurement_read": true,
+    "no_raw_spectrum_cache_read": true,
+    "prior_fingerprint_census_sha256": "45a8f3fd4e22a2e8682d4380076adaa4883719f8090fa6f92bb71bef61336e15",
+    "prior_fingerprint_freeze_sha256": "27df96d7274af8b5a1ffae30cc04323963171a60d469ee82f84c2a74c427ad44"
+  }
+}

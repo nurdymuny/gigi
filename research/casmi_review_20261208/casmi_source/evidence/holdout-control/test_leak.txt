@@ -1,0 +1,20 @@
+test_native_ranking_and_frozen_replay (test_pipeline.PipelineTest.test_native_ranking_and_frozen_replay) ... FAIL
+
+======================================================================
+FAIL: test_native_ranking_and_frozen_replay (test_pipeline.PipelineTest.test_native_ranking_and_frozen_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\casmi-holdout-control-fn1ksv4r\tests\test_pipeline.py", line 71, in test_native_ranking_and_frozen_replay
+    self.assertEqual(altered['scales'], frozen['scales'], 'test features changed training normalization')
+AssertionError: Lists differ: [2828.4299531719007, 7609.0795374369445, 9[559 chars]6648] != [4.898979485566356, 9.56282939235059, 11.4[579 chars]7162]
+
+First differing element 0:
+2828.4299531719007
+4.898979485566356
+
+Diff is 1424 characters long. Set self.maxDiff to None to see it. : test features changed training normalization
+
+----------------------------------------------------------------------
+Ran 1 test in 4.990s
+
+FAILED (failures=1)

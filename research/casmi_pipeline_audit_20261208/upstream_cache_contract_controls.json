@@ -1,0 +1,44 @@
+{
+  "source_sha256": "6fd24eaf8848017595b8cb8c214460faa459da4fc897080694bedca19c77a1e0",
+  "intact_pass": true,
+  "swaps": [
+    {
+      "field": "checkpoint_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "encoder_source_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "preprocessing_builder_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "spectra_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "prediction_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "view_order_sha256",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "views",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "logit_shape",
+      "swapped_value_refused": true
+    },
+    {
+      "field": "element_shape",
+      "swapped_value_refused": true
+    }
+  ],
+  "guard_removed_gate_failed": true,
+  "scope": "new reviewable audit-only contract; frozen production cache loader unchanged"
+}

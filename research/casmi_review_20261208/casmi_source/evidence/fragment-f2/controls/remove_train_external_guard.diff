@@ -1,0 +1,11 @@
+--- f2_fragment_rank.py
++++ f2_fragment_rank.py
+@@ -36,7 +36,7 @@
+ 
+ 
+ def fit_rank(data,matrix,offset,training,external,available,penalty):
+-    if set(training)&set(external):raise ValueError('ranking training/external overlap')
++    if False:raise ValueError("disabled")
+     x,scale=center_and_scale(data,matrix,training,available)
+     ids=[i for i in training if available[i] and data.lengths[i]>1 and data.groups[i]['key'] in data.groups[i]['candidates']]
+     if not ids:return dict(coefficients=np.zeros(x.shape[1]),scale=scale,scores=offset.copy(),certificate=None,training_ids=[])

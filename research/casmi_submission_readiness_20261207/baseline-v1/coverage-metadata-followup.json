@@ -1,0 +1,683 @@
+{
+  "scope": "bounded additive metadata/known-structure audit of twelve already opened development cases",
+  "prior_receipt_sha256": "2ae8c372e2ac14ed07604d835fe5ce1788af597f63e2cb156dc33d204165b759",
+  "source_sha256": "956f06a8519856409d15e641e9051f3b19c0df215d16dbb630f7c7d8bb08b4d2",
+  "input_sha256": {
+    "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "spectra": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "identities": "66a9274ec6c79e605c8e6e33d09ae5950fcaf894d8fc2ebda879392e73017dd0",
+    "pool": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "chemistry": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+    "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d"
+  },
+  "measured_columns": [
+    "official_key",
+    "row_id",
+    "precursor_mz",
+    "adduct",
+    "ionization_mode"
+  ],
+  "no_peak_arrays_read": true,
+  "no_raw_training_measurements_read": true,
+  "no_excluded_measurements_restored": true,
+  "no_test_labels_read": true,
+  "fresh_holdout_sealed": true,
+  "no_inference_fit_or_ranking": true,
+  "retrieval_policy_unchanged": true,
+  "no_threshold_or_adduct_grid_search": true,
+  "known_witness_completeness": "All full-pool raw-key matches plus every exact SMILES match in the existing official identity cache were independently canonicalized and included. Each case has one verified indexed witness.",
+  "global_completeness_limit": "Other differently written canonical-equivalent catalog structures are not ruled out; no exhaustive710701-structure canonicalization was attempted. The reported minimum is over verified indexed witnesses, not a certified global identity minimum.",
+  "cases": [
+    {
+      "opaque_id": "dev-0071",
+      "retained_rows": 8,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 35.378727223530454,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 2158654,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158655,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158656,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158657,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158658,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158659,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158660,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        },
+        {
+          "row_id": 2158662,
+          "precursor_mz": 153.06,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 152.05272354783
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 8465,
+          "stored_mass": 152.047344116,
+          "rdkit_exact_mass": 152.047344116,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C8H8O3",
+          "calculated_formula": "C8H8O3",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0240",
+      "retained_rows": 1,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 22.168126446143166,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 1196109,
+          "precursor_mz": 301.138,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 300.13072354783
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 140223,
+          "stored_mass": 300.124070212,
+          "rdkit_exact_mass": 300.124070212,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C14H21ClN2O3",
+          "calculated_formula": "C14H21ClN2O3",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0283",
+      "retained_rows": 1,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 999999.754050113,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 1202906,
+          "precursor_mz": 553.281,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 552.27372354783
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 697687,
+          "stored_mass": 1104.547311264,
+          "rdkit_exact_mass": 1104.547311264,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C66H72N8O8",
+          "calculated_formula": "C66H72N8O8",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause.",
+      "charge_consistency": {
+        "annotated": "[M+H]+",
+        "hypothetical": "[M+2H]2+",
+        "catalog_mass": 1104.547311264,
+        "measured_mz": 553.281,
+        "annotated_neutral_mass": 552.27372354783,
+        "annotated_mass_error_ppm": 999999.754050113,
+        "hypothetical_neutral_mass": 1104.54744709566,
+        "hypothetical_mass_error_ppm": 0.12297494351664193,
+        "expected_doubly_protonated_mz": 553.28093208417,
+        "observed_minus_expected_double_mz": 6.79158299590199e-05,
+        "interpretation": "Strong numerical consistency with a doubly protonated ion, not a confirmed charge correction.",
+        "isotope_spacing_checked": false,
+        "peak_arrays_checked": false,
+        "rule_applied": false
+      }
+    },
+    {
+      "opaque_id": "dev-0329",
+      "retained_rows": 1,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 275941.78361386596,
+      "independent_adduct_arithmetic_max_difference_da": 9.090399544220418e-10,
+      "observed": [
+        {
+          "row_id": 1210903,
+          "precursor_mz": 476.273,
+          "adduct": "[M+Na]+",
+          "mode": "positive",
+          "derived_neutral_mass": 453.283779299
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 232794,
+          "stored_mass": 328.20384475599997,
+          "rdkit_exact_mass": 328.20384475599997,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C21H28O3",
+          "calculated_formula": "C21H28O3",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause.",
+      "annotated_sodium_check": {
+        "expected_mz_from_catalog": 351.193065457,
+        "observed_mz": 476.273,
+        "interpretation": "The verified neutral connected structure does not match the observed sodium-adduct precursor; no salt or mass-calculation discrepancy was found."
+      }
+    },
+    {
+      "opaque_id": "dev-0391",
+      "retained_rows": 2,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 8446.312255612202,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 1506450,
+          "precursor_mz": 471.68,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 472.68727645217
+        },
+        {
+          "row_id": 2240279,
+          "precursor_mz": 471.68,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 472.68727645217
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 518264,
+          "stored_mass": 468.6948121160001,
+          "rdkit_exact_mass": 468.6948121160001,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C10H3Br4NO",
+          "calculated_formula": "C10H3Br4NO",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0459",
+      "retained_rows": 2,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 366984.9936931191,
+      "independent_adduct_arithmetic_max_difference_da": 9.090399544220418e-10,
+      "observed": [
+        {
+          "row_id": 1181803,
+          "precursor_mz": 451.1,
+          "adduct": "[M+Na]+",
+          "mode": "positive",
+          "derived_neutral_mass": 428.110779299
+        },
+        {
+          "row_id": 1181804,
+          "precursor_mz": 427.103,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 428.11027645217
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 586370,
+          "stored_mass": 585.2210109399998,
+          "rdkit_exact_mass": 585.2210109399998,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C30H35NO11",
+          "calculated_formula": "C30H35NO11",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause.",
+      "cross_polarity_consistency": {
+        "neutral_mass_spread_da": 0.0005028468299883571,
+        "neutral_mass_spread_ppm": 1.1745724462410123,
+        "catalog_mass": 585.2210109399998,
+        "interpretation": "Two different annotated adducts/polarities agree with each other near428.1105Da, but disagree with the verified585.2210Da structure. The cause of the association remains unknown."
+      }
+    },
+    {
+      "opaque_id": "dev-0489",
+      "retained_rows": 1,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 667.0495310627957,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 1237791,
+          "precursor_mz": 240.0,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 238.99272354783
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 48658,
+          "stored_mass": 239.152143532,
+          "rdkit_exact_mass": 239.152143532,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C13H21NO3",
+          "calculated_formula": "C13H21NO3",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0564",
+      "retained_rows": 1,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 17.13260256352352,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 1253368,
+          "precursor_mz": 195.095,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 194.08772354783
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 22584,
+          "stored_mass": 194.08439832,
+          "rdkit_exact_mass": 194.08439832,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C13H10N2",
+          "calculated_formula": "C13H10N2",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0756",
+      "retained_rows": 8,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 7898.386173762474,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 1286153,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286154,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286155,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286156,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286157,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286158,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286159,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        },
+        {
+          "row_id": 1286160,
+          "precursor_mz": 138.16,
+          "adduct": "[M-H]-",
+          "mode": "negative",
+          "derived_neutral_mass": 139.16727645217
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 5645,
+          "stored_mass": 138.06807956,
+          "rdkit_exact_mass": 138.06807956,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C8H10O2",
+          "calculated_formula": "C8H10O2",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0955",
+      "retained_rows": 2,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 2010.6477106916461,
+      "independent_adduct_arithmetic_max_difference_da": 5.089020760351559e-09,
+      "observed": [
+        {
+          "row_id": 1323383,
+          "precursor_mz": 517.339,
+          "adduct": "[M+NH4]+",
+          "mode": "positive",
+          "derived_neutral_mass": 499.30517444682005
+        },
+        {
+          "row_id": 1323384,
+          "precursor_mz": 464.296,
+          "adduct": "[M-2H2O+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 499.30985291531
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 545269,
+          "stored_mass": 500.31378912799994,
+          "rdkit_exact_mass": 500.31378912799994,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C30H44O6",
+          "calculated_formula": "C30H44O6",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-0962",
+      "retained_rows": 1,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 38.250764366536984,
+      "independent_adduct_arithmetic_max_difference_da": 3.39014150085859e-10,
+      "observed": [
+        {
+          "row_id": 1324572,
+          "precursor_mz": 171.12,
+          "adduct": "[M-H2O+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 188.12328823157
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 20185,
+          "stored_mass": 188.116092372,
+          "rdkit_exact_mass": 188.116092372,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C8H16N2O3",
+          "calculated_formula": "C8H16N2O3",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    },
+    {
+      "opaque_id": "dev-1195",
+      "retained_rows": 8,
+      "raw_key_matches": 1,
+      "exact_identity_cache_smiles_matches": 1,
+      "candidate_witnesses_checked": 1,
+      "independently_verified_witnesses": 1,
+      "all_indexed_witnesses_included": true,
+      "exhaustive_canonical_catalog_search": false,
+      "minimum_over_known_witnesses_ppm": 18.16965797893929,
+      "independent_adduct_arithmetic_max_difference_da": 7.901235221652314e-11,
+      "observed": [
+        {
+          "row_id": 2465328,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465329,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465330,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465331,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465332,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465333,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465334,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        },
+        {
+          "row_id": 2465335,
+          "precursor_mz": 333.2,
+          "adduct": "[M+H]+",
+          "mode": "positive",
+          "derived_neutral_mass": 332.19272354783
+        }
+      ],
+      "witnesses": [
+        {
+          "pool_index": 248467,
+          "stored_mass": 332.19875937599994,
+          "rdkit_exact_mass": 332.19875937599994,
+          "mass_difference_da": 0.0,
+          "stored_formula": "C20H28O4",
+          "calculated_formula": "C20H28O4",
+          "formula_matches": true,
+          "formal_charge": 0,
+          "disconnected_components": 1,
+          "independently_verified_official_identity": true,
+          "raw_catalog_key_matches": true
+        }
+      ],
+      "established": "No discrepancy in stored mass/formula, connectedness, formal charge or inspected adduct arithmetic.",
+      "cause_status": "Unresolved measurement/annotation/structure association; metadata alone does not identify the cause."
+    }
+  ]
+}

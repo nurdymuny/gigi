@@ -1,0 +1,292 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 25,
+  "mutant_count": 16,
+  "sources": {
+    "joint.py": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4",
+    "test_joint.py": "96174ec5ccc205ab0e43b15d03ebd8b25d749561d752212c4540a3fce891585f",
+    "joint_controls.py": "58e1dc664cb96036161c44e0e12facb6747477adb5ffe5515a01dad29b78eb32"
+  },
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_joint"
+    ],
+    "exit_code": 0,
+    "output": "test_analytic_components_preserve_cumulative_tiny_positive_gains (test_joint.JointTests.test_analytic_components_preserve_cumulative_tiny_positive_gains) ... ok\ntest_candidate_budget_is_shared_across_components (test_joint.JointTests.test_candidate_budget_is_shared_across_components) ... ok\ntest_components_join_across_spectra_and_competing_peaks (test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks) ... ok\ntest_components_leave_independent_peaks_separate (test_joint.JointTests.test_components_leave_independent_peaks_separate) ... ok\ntest_energy_orientation_uses_measured_order (test_joint.JointTests.test_energy_orientation_uses_measured_order) ... ok\ntest_exhausted_component_is_unresolved_without_candidate_deletion (test_joint.JointTests.test_exhausted_component_is_unresolved_without_candidate_deletion) ... ok\ntest_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices (test_joint.JointTests.test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices) ... ok\ntest_factor_contract_rejects_negative_and_out_of_range (test_joint.JointTests.test_factor_contract_rejects_negative_and_out_of_range) ... ok\ntest_identity_pair_escapes_single_reassignment_trap (test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap) ... ok\ntest_identity_removal_reverts_optimum (test_joint.JointTests.test_identity_removal_reverts_optimum) ... ok\ntest_limits_fail_closed (test_joint.JointTests.test_limits_fail_closed) ... ok\ntest_milp_agrees_with_exhaustive_and_bound (test_joint.JointTests.test_milp_agrees_with_exhaustive_and_bound) ... ok\ntest_missing_graph_is_unavailable_not_zero (test_joint.JointTests.test_missing_graph_is_unavailable_not_zero) ... ok\ntest_mixed_missing_and_equal_energy_do_not_make_energy_links (test_joint.JointTests.test_mixed_missing_and_equal_energy_do_not_make_energy_links) ... ok\ntest_node_token_coordinates_must_agree (test_joint.JointTests.test_node_token_coordinates_must_agree) ... ok\ntest_nonnegative_coupling_contract (test_joint.JointTests.test_nonnegative_coupling_contract) ... ok\ntest_parent_link_deletion_changes_support (test_joint.JointTests.test_parent_link_deletion_changes_support) ... ok\ntest_peak_exclusivity_and_invalid_assignments (test_joint.JointTests.test_peak_exclusivity_and_invalid_assignments) ... ok\ntest_random_small_generic_factors_agree_with_enumeration (test_joint.JointTests.test_random_small_generic_factors_agree_with_enumeration) ... ok\ntest_relationship_changes_candidate_ranking (test_joint.JointTests.test_relationship_changes_candidate_ranking) ... ok\ntest_shared_pair_denominator_not_matching_token_count (test_joint.JointTests.test_shared_pair_denominator_not_matching_token_count) ... ok\ntest_singletons_and_empty_node_graph (test_joint.JointTests.test_singletons_and_empty_node_graph) ... ok\ntest_spectrum_permutation_preserves_optimum (test_joint.JointTests.test_spectrum_permutation_preserves_optimum) ... ok\ntest_unknown_and_different_conditions_cannot_link (test_joint.JointTests.test_unknown_and_different_conditions_cannot_link) ... ok\ntest_within_parent_score_matches_planted_ledger (test_joint.JointTests.test_within_parent_score_matches_planted_ledger) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.033s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_joint"
+    ],
+    "exit_code": 0,
+    "output": "test_analytic_components_preserve_cumulative_tiny_positive_gains (test_joint.JointTests.test_analytic_components_preserve_cumulative_tiny_positive_gains) ... ok\ntest_candidate_budget_is_shared_across_components (test_joint.JointTests.test_candidate_budget_is_shared_across_components) ... ok\ntest_components_join_across_spectra_and_competing_peaks (test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks) ... ok\ntest_components_leave_independent_peaks_separate (test_joint.JointTests.test_components_leave_independent_peaks_separate) ... ok\ntest_energy_orientation_uses_measured_order (test_joint.JointTests.test_energy_orientation_uses_measured_order) ... ok\ntest_exhausted_component_is_unresolved_without_candidate_deletion (test_joint.JointTests.test_exhausted_component_is_unresolved_without_candidate_deletion) ... ok\ntest_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices (test_joint.JointTests.test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices) ... ok\ntest_factor_contract_rejects_negative_and_out_of_range (test_joint.JointTests.test_factor_contract_rejects_negative_and_out_of_range) ... ok\ntest_identity_pair_escapes_single_reassignment_trap (test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap) ... ok\ntest_identity_removal_reverts_optimum (test_joint.JointTests.test_identity_removal_reverts_optimum) ... ok\ntest_limits_fail_closed (test_joint.JointTests.test_limits_fail_closed) ... ok\ntest_milp_agrees_with_exhaustive_and_bound (test_joint.JointTests.test_milp_agrees_with_exhaustive_and_bound) ... ok\ntest_missing_graph_is_unavailable_not_zero (test_joint.JointTests.test_missing_graph_is_unavailable_not_zero) ... ok\ntest_mixed_missing_and_equal_energy_do_not_make_energy_links (test_joint.JointTests.test_mixed_missing_and_equal_energy_do_not_make_energy_links) ... ok\ntest_node_token_coordinates_must_agree (test_joint.JointTests.test_node_token_coordinates_must_agree) ... ok\ntest_nonnegative_coupling_contract (test_joint.JointTests.test_nonnegative_coupling_contract) ... ok\ntest_parent_link_deletion_changes_support (test_joint.JointTests.test_parent_link_deletion_changes_support) ... ok\ntest_peak_exclusivity_and_invalid_assignments (test_joint.JointTests.test_peak_exclusivity_and_invalid_assignments) ... ok\ntest_random_small_generic_factors_agree_with_enumeration (test_joint.JointTests.test_random_small_generic_factors_agree_with_enumeration) ... ok\ntest_relationship_changes_candidate_ranking (test_joint.JointTests.test_relationship_changes_candidate_ranking) ... ok\ntest_shared_pair_denominator_not_matching_token_count (test_joint.JointTests.test_shared_pair_denominator_not_matching_token_count) ... ok\ntest_singletons_and_empty_node_graph (test_joint.JointTests.test_singletons_and_empty_node_graph) ... ok\ntest_spectrum_permutation_preserves_optimum (test_joint.JointTests.test_spectrum_permutation_preserves_optimum) ... ok\ntest_unknown_and_different_conditions_cannot_link (test_joint.JointTests.test_unknown_and_different_conditions_cannot_link) ... ok\ntest_within_parent_score_matches_planted_ledger (test_joint.JointTests.test_within_parent_score_matches_planted_ledger) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.031s\n\nOK\n"
+  },
+  "mutants": {
+    "remove_cross_spectrum_identity": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap"
+      ],
+      "exit_code": 1,
+      "output": "test_identity_pair_escapes_single_reassignment_trap (test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap) ... FAIL\n\n======================================================================\nFAIL: test_identity_pair_escapes_single_reassignment_trap (test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-0ndi1eh_\\test_joint.py\", line 33, in test_identity_pair_escapes_single_reassignment_trap\n    self.assertAlmostEqual(p.score([0,2]), 1.15)\nAssertionError: 0.9 != 1.15 within 7 places (0.2499999999999999 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_identity_pair_escapes_single_reassignment_trap",
+      "mutant_source_sha256": "83737aff7ca2ce5c9ed29ba034d8ea968f32a68ea50a298aa0c64ad3b4c686f9",
+      "killed": true
+    },
+    "remove_energy_relationships": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_energy_orientation_uses_measured_order"
+      ],
+      "exit_code": 1,
+      "output": "test_energy_orientation_uses_measured_order (test_joint.JointTests.test_energy_orientation_uses_measured_order) ... FAIL\n\n======================================================================\nFAIL: test_energy_orientation_uses_measured_order (test_joint.JointTests.test_energy_orientation_uses_measured_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-dl7179n0\\test_joint.py\", line 67, in test_energy_orientation_uses_measured_order\n    self.assertAlmostEqual(p.score(selection)-base,.25*.4)\nAssertionError: 0.0 != 0.1 within 7 places (0.1 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_energy_orientation_uses_measured_order",
+      "mutant_source_sha256": "377aa65e9b378be7a161b0e509ee04edb6fca1018e403c73f612cd3ae77bedd5",
+      "killed": true
+    },
+    "remove_within_parent_support": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_within_parent_score_matches_planted_ledger"
+      ],
+      "exit_code": 1,
+      "output": "test_within_parent_score_matches_planted_ledger (test_joint.JointTests.test_within_parent_score_matches_planted_ledger) ... FAIL\n\n======================================================================\nFAIL: test_within_parent_score_matches_planted_ledger (test_joint.JointTests.test_within_parent_score_matches_planted_ledger)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-nc_ohfsd\\test_joint.py\", line 53, in test_within_parent_score_matches_planted_ledger\n    self.assertAlmostEqual(p.score([0,1]),1.)\nAssertionError: 0.7 != 1.0 within 7 places (0.30000000000000004 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_within_parent_score_matches_planted_ledger",
+      "mutant_source_sha256": "32b2a6b853e78e0f1cf0be9ec448a9330e507216c768389640583f54fd5562d1",
+      "killed": true
+    },
+    "replace_min_with_max": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap"
+      ],
+      "exit_code": 1,
+      "output": "test_identity_pair_escapes_single_reassignment_trap (test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap) ... FAIL\n\n======================================================================\nFAIL: test_identity_pair_escapes_single_reassignment_trap (test_joint.JointTests.test_identity_pair_escapes_single_reassignment_trap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-d6o3pf9l\\test_joint.py\", line 31, in test_identity_pair_escapes_single_reassignment_trap\n    self.assertAlmostEqual(p.score([0,3]), .95)\nAssertionError: 1.2 != 0.95 within 7 places (0.25 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_identity_pair_escapes_single_reassignment_trap",
+      "mutant_source_sha256": "6253969dc3f21850ed50630a30081dec95dded6939fdff5b1ed679303a04307b",
+      "killed": true
+    },
+    "match_unknown_conditions": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_unknown_and_different_conditions_cannot_link"
+      ],
+      "exit_code": 1,
+      "output": "test_unknown_and_different_conditions_cannot_link (test_joint.JointTests.test_unknown_and_different_conditions_cannot_link) ... FAIL\n\n======================================================================\nFAIL: test_unknown_and_different_conditions_cannot_link (test_joint.JointTests.test_unknown_and_different_conditions_cannot_link)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-myzhnspg\\test_joint.py\", line 75, in test_unknown_and_different_conditions_cannot_link\n    self.assertEqual(p.factors,())\nAssertionError: Tuples differ: (Factor(kind='identity', coefficient=0.25,[77 chars],)),) != ()\n\nFirst tuple contains 1 additional elements.\nFirst extra element 0:\nFactor(kind='identity', coefficient=0.25, left_indices=(0,), left_values=(1.0,), right_indices=(1,), right_values=(1.0,))\n\n+ ()\n- (Factor(kind='identity',\n-         coefficient=0.25,\n-         left_indices=(0,),\n-         left_values=(1.0,),\n-         right_indices=(1,),\n-         right_values=(1.0,)),)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_unknown_and_different_conditions_cannot_link",
+      "mutant_source_sha256": "7547eabc0204e48cb91d0a2424329cac4ac6a707cd758c53eee8a35e2ef776ad",
+      "killed": true
+    },
+    "average_mixed_energy": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_mixed_missing_and_equal_energy_do_not_make_energy_links"
+      ],
+      "exit_code": 1,
+      "output": "test_mixed_missing_and_equal_energy_do_not_make_energy_links (test_joint.JointTests.test_mixed_missing_and_equal_energy_do_not_make_energy_links) ... FAIL\n\n======================================================================\nFAIL: test_mixed_missing_and_equal_energy_do_not_make_energy_links (test_joint.JointTests.test_mixed_missing_and_equal_energy_do_not_make_energy_links)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-l457fhd8\\test_joint.py\", line 85, in test_mixed_missing_and_equal_energy_do_not_make_energy_links\n    self.assertFalse(any(f.kind=='energy' for f in p.factors))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_mixed_missing_and_equal_energy_do_not_make_energy_links",
+      "mutant_source_sha256": "a5d5e50a6107c33138108f1942b4fec538a823d090c4943bceb3f52e2f281b17",
+      "killed": true
+    },
+    "use_row_order_for_energy": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_energy_orientation_uses_measured_order"
+      ],
+      "exit_code": 1,
+      "output": "test_energy_orientation_uses_measured_order (test_joint.JointTests.test_energy_orientation_uses_measured_order) ... FAIL\n\n======================================================================\nFAIL: test_energy_orientation_uses_measured_order (test_joint.JointTests.test_energy_orientation_uses_measured_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-y489ypwt\\test_joint.py\", line 70, in test_energy_orientation_uses_measured_order\n    self.assertAlmostEqual(reverse.score(selection),base)\nAssertionError: 0.44999999999999996 != 0.35 within 7 places (0.09999999999999998 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_energy_orientation_uses_measured_order",
+      "mutant_source_sha256": "1dc2b94749bbf68d5b9cc5104fcf0736390fb270d0052c83bae30ad2e6b35e8b",
+      "killed": true
+    },
+    "drop_shared_pair_denominator": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_shared_pair_denominator_not_matching_token_count"
+      ],
+      "exit_code": 1,
+      "output": "test_shared_pair_denominator_not_matching_token_count (test_joint.JointTests.test_shared_pair_denominator_not_matching_token_count) ... FAIL\n\n======================================================================\nFAIL: test_shared_pair_denominator_not_matching_token_count (test_joint.JointTests.test_shared_pair_denominator_not_matching_token_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-klu68fif\\test_joint.py\", line 91, in test_shared_pair_denominator_not_matching_token_count\n    self.assertAlmostEqual(p.score([0,1,2]),1.+.25/3)\nAssertionError: 1.25 != 1.0833333333333333 within 7 places (0.16666666666666674 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_shared_pair_denominator_not_matching_token_count",
+      "mutant_source_sha256": "ab4a38c0246b5112e56c4815a8081678f2ae4eea3b47cec80bee372610030fdc",
+      "killed": true
+    },
+    "remove_peak_exclusivity": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_peak_exclusivity_and_invalid_assignments"
+      ],
+      "exit_code": 1,
+      "output": "test_peak_exclusivity_and_invalid_assignments (test_joint.JointTests.test_peak_exclusivity_and_invalid_assignments) ... \n  test_peak_exclusivity_and_invalid_assignments (test_joint.JointTests.test_peak_exclusivity_and_invalid_assignments) (bad=[0, 1]) ... FAIL\n\n======================================================================\nFAIL: test_peak_exclusivity_and_invalid_assignments (test_joint.JointTests.test_peak_exclusivity_and_invalid_assignments) (bad=[0, 1])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-2rnt65ae\\test_joint.py\", line 100, in test_peak_exclusivity_and_invalid_assignments\n    with self.subTest(bad=bad),self.assertRaises(ValueError):p.score(bad)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_peak_exclusivity_and_invalid_assignments",
+      "mutant_source_sha256": "6a074290976deeca488a94710cd4e29cd9e94e42e8fe19cd53a74edd33c895c2",
+      "killed": true
+    },
+    "split_connected_relationships": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks"
+      ],
+      "exit_code": 1,
+      "output": "test_components_join_across_spectra_and_competing_peaks (test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks) ... FAIL\n\n======================================================================\nFAIL: test_components_join_across_spectra_and_competing_peaks (test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-vo1mt1qg\\test_joint.py\", line 112, in test_components_join_across_spectra_and_competing_peaks\n    self.assertEqual(components(p),[(0,1,2,3)])\nAssertionError: Lists differ: [(0, 1), (2, 3)] != [(0, 1, 2, 3)]\n\nFirst differing element 0:\n(0, 1)\n(0, 1, 2, 3)\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n(2, 3)\n\n- [(0, 1), (2, 3)]\n?       -  -\n\n+ [(0, 1, 2, 3)]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_components_join_across_spectra_and_competing_peaks",
+      "mutant_source_sha256": "69b8c6b7c4ec53c12a786d0aef0717e965b32b44bdb5c9ec223223b3e802ef51",
+      "killed": true
+    },
+    "split_competing_alternatives": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks"
+      ],
+      "exit_code": 1,
+      "output": "test_components_join_across_spectra_and_competing_peaks (test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks) ... FAIL\n\n======================================================================\nFAIL: test_components_join_across_spectra_and_competing_peaks (test_joint.JointTests.test_components_join_across_spectra_and_competing_peaks)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-8z3y8_h2\\test_joint.py\", line 112, in test_components_join_across_spectra_and_competing_peaks\n    self.assertEqual(components(p),[(0,1,2,3)])\nAssertionError: Lists differ: [(0, 2), (1,), (3,)] != [(0, 1, 2, 3)]\n\nFirst differing element 0:\n(0, 2)\n(0, 1, 2, 3)\n\nFirst list contains 2 additional elements.\nFirst extra element 1:\n(1,)\n\n- [(0, 2), (1,), (3,)]\n+ [(0, 1, 2, 3)]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_components_join_across_spectra_and_competing_peaks",
+      "mutant_source_sha256": "066b6c6441da7b7331d2ce59dff79f178338a35a305e8a27054669d5984164fa",
+      "killed": true
+    },
+    "reset_candidate_node_budget": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_candidate_budget_is_shared_across_components"
+      ],
+      "exit_code": 1,
+      "output": "test_candidate_budget_is_shared_across_components (test_joint.JointTests.test_candidate_budget_is_shared_across_components) ... FAIL\n\n======================================================================\nFAIL: test_candidate_budget_is_shared_across_components (test_joint.JointTests.test_candidate_budget_is_shared_across_components)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-un8_cs3k\\test_joint.py\", line 181, in test_candidate_budget_is_shared_across_components\n    self.assertEqual(calls,[(1.8,10),(.5,3)])\nAssertionError: Lists differ: [(1.8, 10), (0.5, 10)] != [(1.8, 10), (0.5, 3)]\n\nFirst differing element 1:\n(0.5, 10)\n(0.5, 3)\n\n- [(1.8, 10), (0.5, 10)]\n?                   ^^\n\n+ [(1.8, 10), (0.5, 3)]\n?                   ^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_candidate_budget_is_shared_across_components",
+      "mutant_source_sha256": "3a12e58dbb826b0c506405a12b3b31532711e3fe4449fded05fef2381cb7e148",
+      "killed": true
+    },
+    "reset_candidate_time_budget": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_candidate_budget_is_shared_across_components"
+      ],
+      "exit_code": 1,
+      "output": "test_candidate_budget_is_shared_across_components (test_joint.JointTests.test_candidate_budget_is_shared_across_components) ... FAIL\n\n======================================================================\nFAIL: test_candidate_budget_is_shared_across_components (test_joint.JointTests.test_candidate_budget_is_shared_across_components)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-j55g35tf\\test_joint.py\", line 181, in test_candidate_budget_is_shared_across_components\n    self.assertEqual(calls,[(1.8,10),(.5,3)])\nAssertionError: Lists differ: [(2.0, 10), (2.0, 3)] != [(1.8, 10), (0.5, 3)]\n\nFirst differing element 0:\n(2.0, 10)\n(1.8, 10)\n\n- [(2.0, 10), (2.0, 3)]\n?   ^ ^        ^ ^\n\n+ [(1.8, 10), (0.5, 3)]\n?   ^ ^        ^ ^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_candidate_budget_is_shared_across_components",
+      "mutant_source_sha256": "11a039f98c4cb49753d6f1fdc25617523d9d2ebc696349f4be093ad56620c17f",
+      "killed": true
+    },
+    "claim_uncertified_component_optimal": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_exhausted_component_is_unresolved_without_candidate_deletion"
+      ],
+      "exit_code": 1,
+      "output": "test_exhausted_component_is_unresolved_without_candidate_deletion (test_joint.JointTests.test_exhausted_component_is_unresolved_without_candidate_deletion) ... FAIL\n\n======================================================================\nFAIL: test_exhausted_component_is_unresolved_without_candidate_deletion (test_joint.JointTests.test_exhausted_component_is_unresolved_without_candidate_deletion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-mgoxers0\\test_joint.py\", line 192, in test_exhausted_component_is_unresolved_without_candidate_deletion\n    self.assertFalse(result['certified'])\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "target": "test_exhausted_component_is_unresolved_without_candidate_deletion",
+      "mutant_source_sha256": "6199c0f33fd8a16939ebca7d2a9fade46dab205b3dc99179ceb3394b813bd301",
+      "killed": true
+    },
+    "restore_tolerance_in_analytic_optimum": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_analytic_components_preserve_cumulative_tiny_positive_gains"
+      ],
+      "exit_code": 1,
+      "output": "test_analytic_components_preserve_cumulative_tiny_positive_gains (test_joint.JointTests.test_analytic_components_preserve_cumulative_tiny_positive_gains) ... FAIL\n\n======================================================================\nFAIL: test_analytic_components_preserve_cumulative_tiny_positive_gains (test_joint.JointTests.test_analytic_components_preserve_cumulative_tiny_positive_gains)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-bpqtvx_v\\test_joint.py\", line 126, in test_analytic_components_preserve_cumulative_tiny_positive_gains\n    self.assertEqual(result['assignment'],expected)\nAssertionError: Lists differ: [] != [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23[903 chars] 401]\n\nSecond list contains 201 additional elements.\nFirst extra element 0:\n1\n\nDiff is 1558 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 1 test in 0.009s\n\nFAILED (failures=1)\n",
+      "target": "test_analytic_components_preserve_cumulative_tiny_positive_gains",
+      "mutant_source_sha256": "f9dcbc53484c876f8040ea2566c3cb6648534bc77ab005f685a4aeef23bd5aa0",
+      "killed": true
+    },
+    "remove_exact_canonical_ties": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_joint.JointTests.test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices"
+      ],
+      "exit_code": 1,
+      "output": "test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices (test_joint.JointTests.test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices) ... FAIL\n\n======================================================================\nFAIL: test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices (test_joint.JointTests.test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\joint-mutant-61od_843\\test_joint.py\", line 138, in test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices\n    self.assertEqual(exhaustive(p)['assignment'],[1])\nAssertionError: Lists differ: [0, 2] != [1]\n\nFirst differing element 0:\n0\n1\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n2\n\n- [0, 2]\n+ [1]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_exhaustive_exact_ties_choose_fewer_then_lexicographic_indices",
+      "mutant_source_sha256": "bc18d04c329c82c868349e69f4a4a0c16e183ce586680d862a8be5b1d279c39f",
+      "killed": true
+    }
+  },
+  "isolated_actual_source_mutations": true,
+  "no_measurements_read": true,
+  "initial_red": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_joint"
+    ],
+    "exit_code": 1,
+    "failure": "ModuleNotFoundError: No module named 'joint'",
+    "note": "Test-first execution recorded before joint.py existed; source-removal runs above are complete captured subprocess receipts."
+  }
+}

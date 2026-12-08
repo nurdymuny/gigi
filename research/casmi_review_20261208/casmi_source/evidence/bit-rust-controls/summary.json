@@ -1,0 +1,105 @@
+{
+  "records": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "assertion_failure": false,
+      "compiled": true
+    },
+    {
+      "name": "remove_backward",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_qr_rotations",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_dual_normalization",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_swaps",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_perpendicular",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_frame_binding",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_checksum",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_condition_guard",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_owner_scope",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_persistence",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_float_roundtrip",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_forward_comparison",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_cache_recency",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "remove_returned_coefficients",
+      "exit": 101,
+      "assertion_failure": true,
+      "compiled": true
+    },
+    {
+      "name": "restored",
+      "exit": 0,
+      "assertion_failure": false,
+      "compiled": true
+    }
+  ],
+  "sources": {
+    "src/voracity.rs": "c936dbbbf92a3858f12d2e811864e0171b53522a229914a45ba7f99df3908aea",
+    "src/voracity/solver.rs": "be560c84fd18f5e7d0ca9ada19baf00fcce9c2156331cd42f7976469f2bf00f5"
+  },
+  "originals_untouched": true
+}

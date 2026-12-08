@@ -1,0 +1,21 @@
+test_rank_voracity (unittest.loader._FailedTest.test_rank_voracity) ... ERROR
+
+======================================================================
+ERROR: test_rank_voracity (unittest.loader._FailedTest.test_rank_voracity)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rank_voracity
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\tests\test_rank_voracity.py", line 4, in <module>
+    from casmi.rank_voracity import RankProblem, rank_search, accept_move, Fit
+ModuleNotFoundError: No module named 'casmi.rank_voracity'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

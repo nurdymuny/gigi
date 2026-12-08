@@ -1,0 +1,25 @@
+{
+  "comparators": 5,
+  "checks": [
+    {
+      "fold": 0,
+      "common_rich_choices_and_reciprocal_ranks_exact": true
+    },
+    {
+      "fold": 1,
+      "common_rich_choices_and_reciprocal_ranks_exact": true
+    },
+    {
+      "fold": 2,
+      "common_rich_choices_and_reciprocal_ranks_exact": true
+    },
+    {
+      "fold": 3,
+      "common_rich_choices_and_reciprocal_ranks_exact": true
+    },
+    {
+      "fold": 4,
+      "common_rich_choices_and_reciprocal_ranks_exact": true
+    }
+  ]
+}

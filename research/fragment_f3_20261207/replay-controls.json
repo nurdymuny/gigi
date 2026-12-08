@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "replay_layout.py": "7a21eff836351222a6fe9cdc9c23113bb8dee59fb83937d7ee0cbcc21dfb15a3",
+    "test_replay_layout.py": "74d23bd44d8c910f30c4ccfcebd0df485fada16dbd95a1f3a59fe7469fb913a6",
+    "check_replay_controls.py": "b0f4170da868d6d004cac27e0f8ed5906d44be0d51ae449ef3f84032321e6746"
+  },
+  "baseline_pass": true,
+  "restored_pass": true,
+  "baseline": {
+    "returncode": 0,
+    "output": "test_fortran_centering_replays_exact_fitter_semantics (test_replay_layout.ReplayLayoutTests.test_fortran_centering_replays_exact_fitter_semantics) ... ok\ntest_real_fit_replay_for_both_array_orders (test_replay_layout.ReplayLayoutTests.test_real_fit_replay_for_both_array_orders) ... ok\ntest_zero_and_unavailable_preserve_baseline_bytes (test_replay_layout.ReplayLayoutTests.test_zero_and_unavailable_preserve_baseline_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.005s\n\nOK\n"
+  },
+  "restored": {
+    "returncode": 0,
+    "output": "test_fortran_centering_replays_exact_fitter_semantics (test_replay_layout.ReplayLayoutTests.test_fortran_centering_replays_exact_fitter_semantics) ... ok\ntest_real_fit_replay_for_both_array_orders (test_replay_layout.ReplayLayoutTests.test_real_fit_replay_for_both_array_orders) ... ok\ntest_zero_and_unavailable_preserve_baseline_bytes (test_replay_layout.ReplayLayoutTests.test_zero_and_unavailable_preserve_baseline_bytes) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.005s\n\nOK\n"
+  },
+  "mutants": {
+    "restore_c_order_copy": {
+      "killed": true,
+      "returncode": 1,
+      "output": "test_fortran_centering_replays_exact_fitter_semantics (test_replay_layout.ReplayLayoutTests.test_fortran_centering_replays_exact_fitter_semantics) ... FAIL\n\n======================================================================\nFAIL: test_fortran_centering_replays_exact_fitter_semantics (test_replay_layout.ReplayLayoutTests.test_fortran_centering_replays_exact_fitter_semantics)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\f3-replay-layout-nvwdun6q\\test_replay_layout.py\", line 32, in test_fortran_centering_replays_exact_fitter_semantics\n    self.assertEqual(score_digest(replay), score_digest(expected))\nAssertionError: '88309baad93954336eee78cf2f31666acbb300cc87fd84018e51aeacf5df9ec4' != 'a45805dd760fb7c44d20c70db75d7c8e30f27c8cc550280ef0e0320dc07c6eda'\n- 88309baad93954336eee78cf2f31666acbb300cc87fd84018e51aeacf5df9ec4\n+ a45805dd760fb7c44d20c70db75d7c8e30f27c8cc550280ef0e0320dc07c6eda\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    }
+  },
+  "scope": "synthetic replay arithmetic only; no model or hyperparameter change"
+}

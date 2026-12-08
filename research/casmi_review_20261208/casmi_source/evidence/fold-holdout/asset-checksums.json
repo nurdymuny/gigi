@@ -1,0 +1,16 @@
+{
+  "casmi26-v2-pool/pool_fp.npy": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8",
+  "casmi26-v2-pool/pool_frag_mass.npy": "9afbdc02856b287e06e6c9f61a9f0032b2dd53b20557942c1d00542d9c490ffc",
+  "casmi26-v2-pool/pool_frag_off.npy": "354015a6eab8b6762f9124384e959d606e961c35b999d1b088153d69538765e7",
+  "casmi26-v2-pool/pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+  "casmi26-v2-pool/train_structs.parquet": "f20aa1cac23af42e430a6633707fda34e48dea97114bdc3e443897f692df3656",
+  "casmi26-v3-models/code/casmi/chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+  "casmi26-v3-models/code/casmi/fpnet.py": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+  "casmi26-v3-models/code/casmi/frag.py": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de",
+  "casmi26-v3-models/code/casmi/pool.py": "279444f6c03834adbbfc0fad321e24187585d7cd5afdc363eff083dc263a0286",
+  "casmi26-v3-models/code/casmi/spectra.py": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74",
+  "casmi26-v3-models/code/casmi/traindata.py": "cecb329d96362f11d16b40a26f1888f092610ff6202812408c13e2c293c6a2bc",
+  "fpnet_fold0.pt": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+  "fp_bits.npy": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+  "split.parquet": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e"
+}

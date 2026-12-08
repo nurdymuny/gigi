@@ -1,0 +1,469 @@
+{
+  "schema": "source_removal_controls_v1",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+  "test_sha256": "0b94e15fbf71b0e7711cfdd1335bd021fed33c0aea80851c05fdb208cd4f0b7c",
+  "control_script_sha256": "dbf21011aecb3d9a215e9094a0d036f499fef4fe6d52aa72a1f09d2080402bde",
+  "intact_before": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_compatibility"
+    ],
+    "exit_code": 0,
+    "output": "test_empty_observations_refused (test_compatibility.BoundTests.test_empty_observations_refused) ... ok\ntest_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) ... ok\ntest_fingerprint_binds_weights_and_objective (test_compatibility.BoundTests.test_fingerprint_binds_weights_and_objective) ... ok\ntest_fixed_nonuniform_weights (test_compatibility.BoundTests.test_fixed_nonuniform_weights) ... ok\ntest_fully_measured_win_and_masked_version (test_compatibility.BoundTests.test_fully_measured_win_and_masked_version) ... ok\ntest_invalid_bound_payload_refused (test_compatibility.BoundTests.test_invalid_bound_payload_refused) ... ok\ntest_invalid_scores_refused (test_compatibility.BoundTests.test_invalid_scores_refused) ... ok\ntest_invalid_weights_refused (test_compatibility.BoundTests.test_invalid_weights_refused) ... ok\ntest_known_zero_distinct_from_unknown (test_compatibility.BoundTests.test_known_zero_distinct_from_unknown) ... ok\ntest_lower_only_comparison_is_not_preference (test_compatibility.BoundTests.test_lower_only_comparison_is_not_preference) ... ok\ntest_masking_cannot_create_new_dominance_exhaustively (test_compatibility.BoundTests.test_masking_cannot_create_new_dominance_exhaustively) ... ok\ntest_masking_does_not_change_comparison_fingerprint (test_compatibility.BoundTests.test_masking_does_not_change_comparison_fingerprint) ... ok\ntest_mismatched_or_duplicate_spectrum_ids_refused (test_compatibility.BoundTests.test_mismatched_or_duplicate_spectrum_ids_refused) ... ok\ntest_missingness_keeps_whole_query_denominator (test_compatibility.BoundTests.test_missingness_keeps_whole_query_denominator) ... ok\ntest_mutated_fingerprint_payload_refused (test_compatibility.BoundTests.test_mutated_fingerprint_payload_refused) ... ok\ntest_numerical_boundary_tolerance_fixed (test_compatibility.BoundTests.test_numerical_boundary_tolerance_fixed) ... ok\ntest_objective_id_must_name_an_output (test_compatibility.BoundTests.test_objective_id_must_name_an_output) ... ok\ntest_overlapping_or_equal_bounds_unresolved (test_compatibility.BoundTests.test_overlapping_or_equal_bounds_unresolved) ... ok\ntest_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win) ... ok\ntest_deterministic_no_input_mutation_and_id_renaming (test_compatibility.LedgerTests.test_deterministic_no_input_mutation_and_id_renaming) ... ok\ntest_double_charge_known_mass_remains_unsupported (test_compatibility.LedgerTests.test_double_charge_known_mass_remains_unsupported) ... ok\ntest_duplicate_ids_refused (test_compatibility.LedgerTests.test_duplicate_ids_refused) ... ok\ntest_duplicate_metadata_different_row_ids_are_preserved_not_claimed_independent (test_compatibility.LedgerTests.test_duplicate_metadata_different_row_ids_are_preserved_not_claimed_independent) ... ok\ntest_empty_dimensions_are_preserved_without_winner (test_compatibility.LedgerTests.test_empty_dimensions_are_preserved_without_winner) ... ok\ntest_exact_f2_mass_formula_at_inclusive_boundary (test_compatibility.LedgerTests.test_exact_f2_mass_formula_at_inclusive_boundary) ... ok\ntest_invalid_candidate_masses_and_shapes_refused (test_compatibility.LedgerTests.test_invalid_candidate_masses_and_shapes_refused) ... ok\ntest_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) ... ok\ntest_missing_measured_field_refused (test_compatibility.LedgerTests.test_missing_measured_field_refused) ... ok\ntest_negative_ion_positive_control (test_compatibility.LedgerTests.test_negative_ion_positive_control) ... ok\ntest_original_annotation_not_augmented_with_charge_alternatives (test_compatibility.LedgerTests.test_original_annotation_not_augmented_with_charge_alternatives) ... ok\ntest_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score) ... ok\ntest_partial_compatibility_is_per_cell_not_all_candidates (test_compatibility.LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates) ... ok\ntest_polarity_conflict_is_not_eligible (test_compatibility.LedgerTests.test_polarity_conflict_is_not_eligible) ... ok\ntest_rectangular_scope_preserves_all_original_ids (test_compatibility.LedgerTests.test_rectangular_scope_preserves_all_original_ids) ... ok\ntest_sodium_remains_unsupported (test_compatibility.LedgerTests.test_sodium_remains_unsupported) ... ok\ntest_supported_annotation_does_not_execute_graph (test_compatibility.LedgerTests.test_supported_annotation_does_not_execute_graph) ... ok\ntest_unknown_adduct_and_invalid_measurement_remain_rows (test_compatibility.LedgerTests.test_unknown_adduct_and_invalid_measurement_remain_rows) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 0.010s\n\nOK\n"
+  },
+  "controls": [
+    {
+      "name": "all_candidate_gate",
+      "target": "LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "a43e866be2bbf74c8e54d4e2869706495b95190a3d039988eae7812b9d6dbbfc",
+      "replacements": [
+        {
+          "old": "    return dict(candidate_ids=candidate_ids,",
+          "new": "    metadata_eligible = [[all(column) for column in zip(*metadata_eligible)] for _ in candidate_ids]\n    return dict(candidate_ids=candidate_ids,"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates"
+      ],
+      "exit_code": 1,
+      "output": "test_partial_compatibility_is_per_cell_not_all_candidates (test_compatibility.LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates) ... FAIL\n\n======================================================================\nFAIL: test_partial_compatibility_is_per_cell_not_all_candidates (test_compatibility.LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-nw9b4zry\\test_compatibility.py\", line 42, in test_partial_compatibility_is_per_cell_not_all_candidates\n    self.assertEqual(ledger['metadata_eligible'], [[True, False, True], [False, True, True]])\nAssertionError: Lists differ: [[False, False, True], [False, False, True]] != [[True, False, True], [False, True, True]]\n\nFirst differing element 0:\n[False, False, True]\n[True, False, True]\n\n- [[False, False, True], [False, False, True]]\n+ [[True, False, True], [False, True, True]]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "mass_window_removed",
+      "target": "LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "c015c4be9ce8e6a4dc7dfb1dd0e06504e3575338b58a57c4409f8229d30aeadf",
+      "replacements": [
+        {
+          "old": "in_window = abs(candidate_mass - observed_mass) / observed_mass * 1e6 <= tolerance",
+          "new": "in_window = True"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score"
+      ],
+      "exit_code": 1,
+      "output": "test_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score) ... FAIL\n\n======================================================================\nFAIL: test_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-vn4ezdl7\\test_compatibility.py\", line 47, in test_outside_mass_is_flag_not_false_molecule_or_zero_score\n    self.assertEqual(ledger['mass_state'], [['outside_window']])\nAssertionError: Lists differ: [['in_window']] != [['outside_window']]\n\nFirst differing element 0:\n['in_window']\n['outside_window']\n\n- [['in_window']]\n?     ^\n\n+ [['outside_window']]\n?    ++++ ^^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "polarity_check_bypassed",
+      "target": "LedgerTests.test_polarity_conflict_is_not_eligible",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "05529a97314b480c3a15d7c42df02dd476602d1e8892f5f2a66ec920736deec8",
+      "replacements": [
+        {
+          "old": "row['ionization_mode'], adduct_table, include_double=False)",
+          "new": "('positive' if row['adduct'].endswith('+') else 'negative'), adduct_table, include_double=False)"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_polarity_conflict_is_not_eligible"
+      ],
+      "exit_code": 1,
+      "output": "test_polarity_conflict_is_not_eligible (test_compatibility.LedgerTests.test_polarity_conflict_is_not_eligible) ... FAIL\n\n======================================================================\nFAIL: test_polarity_conflict_is_not_eligible (test_compatibility.LedgerTests.test_polarity_conflict_is_not_eligible)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-k1g0cx0a\\test_compatibility.py\", line 74, in test_polarity_conflict_is_not_eligible\n    self.assertEqual(ledger['annotation_status'], ['polarity_mismatch'])\nAssertionError: Lists differ: ['ok'] != ['polarity_mismatch']\n\nFirst differing element 0:\n'ok'\n'polarity_mismatch'\n\n- ['ok']\n+ ['polarity_mismatch']\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "unsupported_charge_admitted",
+      "target": "LedgerTests.test_double_charge_known_mass_remains_unsupported",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "942dcecf59bf4d57753803b172ed997a875f6355b4624453753d12697050036d",
+      "replacements": [
+        {
+          "old": "SUPPORTED_ADDUCTS = frozenset(('[M+H]+', '[M-H]-'))",
+          "new": "SUPPORTED_ADDUCTS = frozenset(('[M+H]+', '[M-H]-', '[M+2H]2+', '[M-2H]2-', '[M+Na]+'))"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_double_charge_known_mass_remains_unsupported"
+      ],
+      "exit_code": 1,
+      "output": "test_double_charge_known_mass_remains_unsupported (test_compatibility.LedgerTests.test_double_charge_known_mass_remains_unsupported) ... FAIL\n\n======================================================================\nFAIL: test_double_charge_known_mass_remains_unsupported (test_compatibility.LedgerTests.test_double_charge_known_mass_remains_unsupported)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-_ncvyvf0\\test_compatibility.py\", line 63, in test_double_charge_known_mass_remains_unsupported\n    self.assertEqual(ledger['row_capability'], ['unsupported_adduct'])\nAssertionError: Lists differ: ['supported_annotation'] != ['unsupported_adduct']\n\nFirst differing element 0:\n'supported_annotation'\n'unsupported_adduct'\n\n- ['supported_annotation']\n+ ['unsupported_adduct']\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "rectangular_columns_dropped",
+      "target": "LedgerTests.test_rectangular_scope_preserves_all_original_ids",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "24e024377d4a0dac918360414c36972ac982903700a6aeaeb69f0fb341ed5521",
+      "replacements": [
+        {
+          "old": "mass_state.append(cells)",
+          "new": "mass_state.append(cells[:1])"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_rectangular_scope_preserves_all_original_ids"
+      ],
+      "exit_code": 1,
+      "output": "test_rectangular_scope_preserves_all_original_ids (test_compatibility.LedgerTests.test_rectangular_scope_preserves_all_original_ids) ... FAIL\n\n======================================================================\nFAIL: test_rectangular_scope_preserves_all_original_ids (test_compatibility.LedgerTests.test_rectangular_scope_preserves_all_original_ids)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-p0fblkmw\\test_compatibility.py\", line 35, in test_rectangular_scope_preserves_all_original_ids\n    self.assertEqual([len(v) for v in ledger[name]], [3, 3])\nAssertionError: Lists differ: [1, 1] != [3, 3]\n\nFirst differing element 0:\n1\n3\n\n- [1, 1]\n+ [3, 3]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "known_only_denominator",
+      "target": "BoundTests.test_missingness_keeps_whole_query_denominator",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "65adc7a8ad6230f190cce73043a086b2371a80fec9a77a9d9c5e772a5401ddc8",
+      "replacements": [
+        {
+          "old": "normalized = _weights(weights, len(scores))",
+          "new": "normalized = _weights([1. if value is not None else 0. for value in values], len(scores))"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_missingness_keeps_whole_query_denominator"
+      ],
+      "exit_code": 1,
+      "output": "test_missingness_keeps_whole_query_denominator (test_compatibility.BoundTests.test_missingness_keeps_whole_query_denominator) ... FAIL\n\n======================================================================\nFAIL: test_missingness_keeps_whole_query_denominator (test_compatibility.BoundTests.test_missingness_keeps_whole_query_denominator)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-5ef0251w\\test_compatibility.py\", line 160, in test_missingness_keeps_whole_query_denominator\n    self.assertAlmostEqual(result['lower'], .45)\nAssertionError: 0.9 != 0.45 within 7 places (0.45 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "unknown_imputed_perfect",
+      "target": "BoundTests.test_unknown_does_not_create_certified_win",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "14990acf1ee9866b49a97e7d88dbf54a2d705b0fb7088bb1aa98eb04d1553e6e",
+      "replacements": [
+        {
+          "old": "value = None if score is None else _number(score)",
+          "new": "value = 1. if score is None else _number(score)"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_unknown_does_not_create_certified_win"
+      ],
+      "exit_code": 1,
+      "output": "test_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win) ... FAIL\n\n======================================================================\nFAIL: test_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-kmx38ejh\\test_compatibility.py\", line 168, in test_unknown_does_not_create_certified_win\n    self.assertEqual(strict_preference(left, right), 'unresolved')\nAssertionError: 'left' != 'unresolved'\n- left\n+ unresolved\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "unknown_imputed_zero",
+      "target": "BoundTests.test_unknown_does_not_create_certified_win",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "37f4264c48c21328ee47825d594a83104a8d3ceedbbdeb764d918b66b878cf18",
+      "replacements": [
+        {
+          "old": "value = None if score is None else _number(score)",
+          "new": "value = 0. if score is None else _number(score)"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_unknown_does_not_create_certified_win"
+      ],
+      "exit_code": 1,
+      "output": "test_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win) ... FAIL\n\n======================================================================\nFAIL: test_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-tpkuw6c3\\test_compatibility.py\", line 168, in test_unknown_does_not_create_certified_win\n    self.assertEqual(strict_preference(left, right), 'unresolved')\nAssertionError: 'right' != 'unresolved'\n- right\n+ unresolved\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "lower_only_preference",
+      "target": "BoundTests.test_lower_only_comparison_is_not_preference",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "d294fe461c20e07ede8c72a9f57d1c8da8710c17e55721a685bad76688fe9d6c",
+      "replacements": [
+        {
+          "old": "if left_lower > right_upper + DOMINANCE_TOLERANCE:",
+          "new": "if left_lower > right_lower + DOMINANCE_TOLERANCE:"
+        },
+        {
+          "old": "if right_lower > left_upper + DOMINANCE_TOLERANCE:",
+          "new": "if right_lower > left_lower + DOMINANCE_TOLERANCE:"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_lower_only_comparison_is_not_preference"
+      ],
+      "exit_code": 1,
+      "output": "test_lower_only_comparison_is_not_preference (test_compatibility.BoundTests.test_lower_only_comparison_is_not_preference) ... FAIL\n\n======================================================================\nFAIL: test_lower_only_comparison_is_not_preference (test_compatibility.BoundTests.test_lower_only_comparison_is_not_preference)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-q0s1y2yd\\test_compatibility.py\", line 255, in test_lower_only_comparison_is_not_preference\n    self.assertEqual(strict_preference(left, right), 'unresolved')\nAssertionError: 'left' != 'unresolved'\n- left\n+ unresolved\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "midpoint_preference",
+      "target": "BoundTests.test_overlapping_or_equal_bounds_unresolved",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "f456dc4207e47d82cc31adbd73cfe668b43c8271c7d036ba71deea0705988159",
+      "replacements": [
+        {
+          "old": "if left_lower > right_upper + DOMINANCE_TOLERANCE:",
+          "new": "if left_lower + left_upper > right_lower + right_upper + DOMINANCE_TOLERANCE:"
+        },
+        {
+          "old": "if right_lower > left_upper + DOMINANCE_TOLERANCE:",
+          "new": "if right_lower + right_upper > left_lower + left_upper + DOMINANCE_TOLERANCE:"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_overlapping_or_equal_bounds_unresolved"
+      ],
+      "exit_code": 1,
+      "output": "test_overlapping_or_equal_bounds_unresolved (test_compatibility.BoundTests.test_overlapping_or_equal_bounds_unresolved) ... FAIL\n\n======================================================================\nFAIL: test_overlapping_or_equal_bounds_unresolved (test_compatibility.BoundTests.test_overlapping_or_equal_bounds_unresolved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-p8qbnycd\\test_compatibility.py\", line 246, in test_overlapping_or_equal_bounds_unresolved\n    self.assertEqual(strict_preference(interval_bounds([.8, None], ['a', 'b']),\nAssertionError: 'left' != 'unresolved'\n- left\n+ unresolved\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "label_boundary_removed",
+      "target": "LedgerTests.test_label_and_structure_fields_are_refused",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "86e910c2727dcfaacb0b53e959e14fcffe2eff37bd4e28a149f6bc29295f782e",
+      "replacements": [
+        {
+          "old": "set(row) != SPECTRUM_FIELDS",
+          "new": "not SPECTRUM_FIELDS.issubset(row)"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused"
+      ],
+      "exit_code": 1,
+      "output": "test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) ... \n  test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='label') ... FAIL\n  test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='answer') ... FAIL\n  test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='smiles') ... FAIL\n  test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='true_key') ... FAIL\n  test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='candidate_key') ... FAIL\n  test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='peaks') ... FAIL\n\n======================================================================\nFAIL: test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='label')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-qyt7plqn\\test_compatibility.py\", line 117, in test_label_and_structure_fields_are_refused\n    with self.subTest(name=name), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='answer')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-qyt7plqn\\test_compatibility.py\", line 117, in test_label_and_structure_fields_are_refused\n    with self.subTest(name=name), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='smiles')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-qyt7plqn\\test_compatibility.py\", line 117, in test_label_and_structure_fields_are_refused\n    with self.subTest(name=name), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='true_key')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-qyt7plqn\\test_compatibility.py\", line 117, in test_label_and_structure_fields_are_refused\n    with self.subTest(name=name), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='candidate_key')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-qyt7plqn\\test_compatibility.py\", line 117, in test_label_and_structure_fields_are_refused\n    with self.subTest(name=name), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) (name='peaks')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-qyt7plqn\\test_compatibility.py\", line 117, in test_label_and_structure_fields_are_refused\n    with self.subTest(name=name), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=6)\n"
+    },
+    {
+      "name": "different_scopes_compared",
+      "target": "BoundTests.test_fingerprint_binds_order_and_ids",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "ef9b736736daec704e4daeddb57a7c640327c41457dfa2920b463d8a2a7bb86c",
+      "replacements": [
+        {
+          "old": "if left_scope != right_scope:",
+          "new": "if False:"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids"
+      ],
+      "exit_code": 1,
+      "output": "test_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) ... \n  test_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) (ids=['b', 'a']) ... FAIL\n  test_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) (ids=['a', 'different']) ... FAIL\n\n======================================================================\nFAIL: test_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) (ids=['b', 'a'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-uqtx411p\\test_compatibility.py\", line 223, in test_fingerprint_binds_order_and_ids\n    with self.subTest(ids=ids), self.assertRaises(ValueError):\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) (ids=['a', 'different'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-uqtx411p\\test_compatibility.py\", line 223, in test_fingerprint_binds_order_and_ids\n    with self.subTest(ids=ids), self.assertRaises(ValueError):\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "name": "fingerprint_scope_not_verified",
+      "target": "BoundTests.test_mutated_fingerprint_payload_refused",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "32bd25f10570621c068c6bae4d7dfb67142b8038da193c886e70b3c2ef688c7e",
+      "replacements": [
+        {
+          "old": "if bounds['comparison_fingerprint'] != fingerprint:",
+          "new": "if False:"
+        },
+        {
+          "old": "return lower, upper, fingerprint",
+          "new": "return lower, upper, bounds['comparison_fingerprint']"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_mutated_fingerprint_payload_refused"
+      ],
+      "exit_code": 1,
+      "output": "test_mutated_fingerprint_payload_refused (test_compatibility.BoundTests.test_mutated_fingerprint_payload_refused) ... FAIL\n\n======================================================================\nFAIL: test_mutated_fingerprint_payload_refused (test_compatibility.BoundTests.test_mutated_fingerprint_payload_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-3jwi8cpa\\test_compatibility.py\", line 242, in test_mutated_fingerprint_payload_refused\n    with self.assertRaises(ValueError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "objective_not_bound",
+      "target": "BoundTests.test_fingerprint_binds_weights_and_objective",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "ce125c1c1e1d862736f6791d6a33d72d596dac754c2bbf77844d4acae5912542",
+      "replacements": [
+        {
+          "old": "normalized_weights=normalized_weights, objective_id=objective_id)",
+          "new": "normalized_weights=normalized_weights, objective_id='unbound')"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_fingerprint_binds_weights_and_objective"
+      ],
+      "exit_code": 1,
+      "output": "test_fingerprint_binds_weights_and_objective (test_compatibility.BoundTests.test_fingerprint_binds_weights_and_objective) ... FAIL\n\n======================================================================\nFAIL: test_fingerprint_binds_weights_and_objective (test_compatibility.BoundTests.test_fingerprint_binds_weights_and_objective)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-2c7jlj_b\\test_compatibility.py\", line 230, in test_fingerprint_binds_weights_and_objective\n    with self.assertRaises(ValueError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "outside_or_uncomputed_score_zero",
+      "target": "LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "9402de0c1f9d6d2b820a95b5d1f6fba5b1ee25c4ff89a36c813052b36702bf65",
+      "replacements": [
+        {
+          "old": "scores=[[None for _ in spectrum_ids] for _ in candidate_ids],",
+          "new": "scores=[[0. for _ in spectrum_ids] for _ in candidate_ids],"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score"
+      ],
+      "exit_code": 1,
+      "output": "test_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score) ... FAIL\n\n======================================================================\nFAIL: test_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-wc23zlb1\\test_compatibility.py\", line 49, in test_outside_mass_is_flag_not_false_molecule_or_zero_score\n    self.assertEqual(ledger['scores'], [[None]])\nAssertionError: Lists differ: [[0.0]] != [[None]]\n\nFirst differing element 0:\n[0.0]\n[None]\n\n- [[0.0]]\n+ [[None]]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "always_unresolved",
+      "target": "BoundTests.test_fully_measured_win_and_masked_version",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "b7f599bbe32079b0bbf8c0582c433283f6155cca29c13176175cd3295d6ba3cc",
+      "replacements": [
+        {
+          "old": "        return 'left'",
+          "new": "        return 'unresolved'"
+        },
+        {
+          "old": "        return 'right'",
+          "new": "        return 'unresolved'"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_fully_measured_win_and_masked_version"
+      ],
+      "exit_code": 1,
+      "output": "test_fully_measured_win_and_masked_version (test_compatibility.BoundTests.test_fully_measured_win_and_masked_version) ... FAIL\n\n======================================================================\nFAIL: test_fully_measured_win_and_masked_version (test_compatibility.BoundTests.test_fully_measured_win_and_masked_version)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-romfbjy0\\test_compatibility.py\", line 173, in test_fully_measured_win_and_masked_version\n    self.assertEqual(strict_preference(left, right), 'right')\nAssertionError: 'unresolved' != 'right'\n- unresolved\n+ right\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "numeric_guard_removed",
+      "target": "BoundTests.test_numerical_boundary_tolerance_fixed",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "f4576115fb72725f000e4bf3d6fcffbb42b7162458180c58edf7ceee3222322d",
+      "replacements": [
+        {
+          "old": "DOMINANCE_TOLERANCE = 1e-12",
+          "new": "DOMINANCE_TOLERANCE = 0."
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_numerical_boundary_tolerance_fixed"
+      ],
+      "exit_code": 1,
+      "output": "test_numerical_boundary_tolerance_fixed (test_compatibility.BoundTests.test_numerical_boundary_tolerance_fixed) ... FAIL\n\n======================================================================\nFAIL: test_numerical_boundary_tolerance_fixed (test_compatibility.BoundTests.test_numerical_boundary_tolerance_fixed)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-3rl2fuid\\test_compatibility.py\", line 260, in test_numerical_boundary_tolerance_fixed\n    self.assertEqual(strict_preference(left, right), 'unresolved')\nAssertionError: 'left' != 'unresolved'\n- left\n+ unresolved\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "known_zero_made_unknown",
+      "target": "BoundTests.test_known_zero_distinct_from_unknown",
+      "killed": true,
+      "original_source_sha256": "601b9d86241d83b8152413d60f505f5f6f57c58a581f795d11be637e65653ce5",
+      "mutant_source_sha256": "4282a66be26ad7e9596f06910dcae59c65b62af8b951e0f6fff9779d8d8eb860",
+      "replacements": [
+        {
+          "old": "value = None if score is None else _number(score)",
+          "new": "value = None if score is None or score == 0 else _number(score)"
+        },
+        {
+          "old": "if score is not None and (value is None or not 0 <= value <= 1):",
+          "new": "if score is not None and score != 0 and (value is None or not 0 <= value <= 1):"
+        }
+      ],
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility.BoundTests.test_known_zero_distinct_from_unknown"
+      ],
+      "exit_code": 1,
+      "output": "test_known_zero_distinct_from_unknown (test_compatibility.BoundTests.test_known_zero_distinct_from_unknown) ... FAIL\n\n======================================================================\nFAIL: test_known_zero_distinct_from_unknown (test_compatibility.BoundTests.test_known_zero_distinct_from_unknown)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_spectrum_compatibility_20261207\\control-y2ci9kqx\\test_compatibility.py\", line 180, in test_known_zero_distinct_from_unknown\n    self.assertEqual((zero['lower'], zero['upper'], zero['known_coverage']), (0., 0., 1.))\nAssertionError: Tuples differ: (0.0, 1.0, 0.0) != (0.0, 0.0, 1.0)\n\nFirst differing element 1:\n1.0\n0.0\n\n- (0.0, 1.0, 0.0)\n+ (0.0, 0.0, 1.0)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "intact_after": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_compatibility"
+    ],
+    "exit_code": 0,
+    "output": "test_empty_observations_refused (test_compatibility.BoundTests.test_empty_observations_refused) ... ok\ntest_fingerprint_binds_order_and_ids (test_compatibility.BoundTests.test_fingerprint_binds_order_and_ids) ... ok\ntest_fingerprint_binds_weights_and_objective (test_compatibility.BoundTests.test_fingerprint_binds_weights_and_objective) ... ok\ntest_fixed_nonuniform_weights (test_compatibility.BoundTests.test_fixed_nonuniform_weights) ... ok\ntest_fully_measured_win_and_masked_version (test_compatibility.BoundTests.test_fully_measured_win_and_masked_version) ... ok\ntest_invalid_bound_payload_refused (test_compatibility.BoundTests.test_invalid_bound_payload_refused) ... ok\ntest_invalid_scores_refused (test_compatibility.BoundTests.test_invalid_scores_refused) ... ok\ntest_invalid_weights_refused (test_compatibility.BoundTests.test_invalid_weights_refused) ... ok\ntest_known_zero_distinct_from_unknown (test_compatibility.BoundTests.test_known_zero_distinct_from_unknown) ... ok\ntest_lower_only_comparison_is_not_preference (test_compatibility.BoundTests.test_lower_only_comparison_is_not_preference) ... ok\ntest_masking_cannot_create_new_dominance_exhaustively (test_compatibility.BoundTests.test_masking_cannot_create_new_dominance_exhaustively) ... ok\ntest_masking_does_not_change_comparison_fingerprint (test_compatibility.BoundTests.test_masking_does_not_change_comparison_fingerprint) ... ok\ntest_mismatched_or_duplicate_spectrum_ids_refused (test_compatibility.BoundTests.test_mismatched_or_duplicate_spectrum_ids_refused) ... ok\ntest_missingness_keeps_whole_query_denominator (test_compatibility.BoundTests.test_missingness_keeps_whole_query_denominator) ... ok\ntest_mutated_fingerprint_payload_refused (test_compatibility.BoundTests.test_mutated_fingerprint_payload_refused) ... ok\ntest_numerical_boundary_tolerance_fixed (test_compatibility.BoundTests.test_numerical_boundary_tolerance_fixed) ... ok\ntest_objective_id_must_name_an_output (test_compatibility.BoundTests.test_objective_id_must_name_an_output) ... ok\ntest_overlapping_or_equal_bounds_unresolved (test_compatibility.BoundTests.test_overlapping_or_equal_bounds_unresolved) ... ok\ntest_unknown_does_not_create_certified_win (test_compatibility.BoundTests.test_unknown_does_not_create_certified_win) ... ok\ntest_deterministic_no_input_mutation_and_id_renaming (test_compatibility.LedgerTests.test_deterministic_no_input_mutation_and_id_renaming) ... ok\ntest_double_charge_known_mass_remains_unsupported (test_compatibility.LedgerTests.test_double_charge_known_mass_remains_unsupported) ... ok\ntest_duplicate_ids_refused (test_compatibility.LedgerTests.test_duplicate_ids_refused) ... ok\ntest_duplicate_metadata_different_row_ids_are_preserved_not_claimed_independent (test_compatibility.LedgerTests.test_duplicate_metadata_different_row_ids_are_preserved_not_claimed_independent) ... ok\ntest_empty_dimensions_are_preserved_without_winner (test_compatibility.LedgerTests.test_empty_dimensions_are_preserved_without_winner) ... ok\ntest_exact_f2_mass_formula_at_inclusive_boundary (test_compatibility.LedgerTests.test_exact_f2_mass_formula_at_inclusive_boundary) ... ok\ntest_invalid_candidate_masses_and_shapes_refused (test_compatibility.LedgerTests.test_invalid_candidate_masses_and_shapes_refused) ... ok\ntest_label_and_structure_fields_are_refused (test_compatibility.LedgerTests.test_label_and_structure_fields_are_refused) ... ok\ntest_missing_measured_field_refused (test_compatibility.LedgerTests.test_missing_measured_field_refused) ... ok\ntest_negative_ion_positive_control (test_compatibility.LedgerTests.test_negative_ion_positive_control) ... ok\ntest_original_annotation_not_augmented_with_charge_alternatives (test_compatibility.LedgerTests.test_original_annotation_not_augmented_with_charge_alternatives) ... ok\ntest_outside_mass_is_flag_not_false_molecule_or_zero_score (test_compatibility.LedgerTests.test_outside_mass_is_flag_not_false_molecule_or_zero_score) ... ok\ntest_partial_compatibility_is_per_cell_not_all_candidates (test_compatibility.LedgerTests.test_partial_compatibility_is_per_cell_not_all_candidates) ... ok\ntest_polarity_conflict_is_not_eligible (test_compatibility.LedgerTests.test_polarity_conflict_is_not_eligible) ... ok\ntest_rectangular_scope_preserves_all_original_ids (test_compatibility.LedgerTests.test_rectangular_scope_preserves_all_original_ids) ... ok\ntest_sodium_remains_unsupported (test_compatibility.LedgerTests.test_sodium_remains_unsupported) ... ok\ntest_supported_annotation_does_not_execute_graph (test_compatibility.LedgerTests.test_supported_annotation_does_not_execute_graph) ... ok\ntest_unknown_adduct_and_invalid_measurement_remain_rows (test_compatibility.LedgerTests.test_unknown_adduct_and_invalid_measurement_remain_rows) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 0.010s\n\nOK\n"
+  },
+  "killed": 18,
+  "original_source_unchanged": true
+}

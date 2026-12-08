@@ -1,0 +1,43 @@
+{
+  "official_source_sha256": "fc59be0b4ecf7c0c0b5589998710536506f61bf54c5fa5b241dcc6b7929a6069",
+  "official_doctests": 10,
+  "failed": 0,
+  "comparisons": [
+    {
+      "case": 0,
+      "local": 1.0,
+      "official": 1.0
+    },
+    {
+      "case": 1,
+      "local": 0.5,
+      "official": 0.5
+    },
+    {
+      "case": 2,
+      "local": 0.04,
+      "official": 0.04
+    },
+    {
+      "case": 3,
+      "local": 0.0,
+      "official": 0.0
+    },
+    {
+      "case": 4,
+      "local": 1.0,
+      "official": 1.0
+    },
+    {
+      "case": 5,
+      "local": 1.0,
+      "official": 1.0
+    },
+    {
+      "case": 6,
+      "local": 1.0,
+      "official": 1.0
+    }
+  ],
+  "rdkit": "2026.03.3"
+}

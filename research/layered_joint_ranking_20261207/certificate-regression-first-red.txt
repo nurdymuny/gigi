@@ -1,0 +1,14 @@
+test_known_feasible_assignment_cannot_exceed_certificate (test_certificate_regression.CertificateRegression.test_known_feasible_assignment_cannot_exceed_certificate) ... FAIL
+
+======================================================================
+FAIL: test_known_feasible_assignment_cannot_exceed_certificate (test_certificate_regression.CertificateRegression.test_known_feasible_assignment_cannot_exceed_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_certificate_regression.py", line 30, in test_known_feasible_assignment_cannot_exceed_certificate
+    self.assertGreaterEqual(result['bound']+1e-8,independent['score'])
+AssertionError: 1.052922994826807 not greater than or equal to 1.052928951287365
+
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+FAILED (failures=1)

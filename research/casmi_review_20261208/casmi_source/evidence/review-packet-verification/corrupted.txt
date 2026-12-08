@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\outputs\review-verify-vtkm3ysm\voracity-casmi-review\replay_inputs.py", line 70, in <module>
+    main()
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\outputs\review-verify-vtkm3ysm\voracity-casmi-review\replay_inputs.py", line 25, in main
+    count = verify_manifest(ROOT)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\voracity-casmi26\outputs\review-verify-vtkm3ysm\voracity-casmi-review\replay_inputs.py", line 20, in verify_manifest
+    raise ValueError('Review input checksum mismatch: ' + name)
+ValueError: Review input checksum mismatch: inputs/groups.json

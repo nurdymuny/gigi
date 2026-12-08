@@ -1,0 +1,29 @@
+test_duplicate_views_do_not_reweight_molecules (test_molecular_geometry.GeometryContracts.test_duplicate_views_do_not_reweight_molecules) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_views_do_not_reweight_molecules (test_molecular_geometry.GeometryContracts.test_duplicate_views_do_not_reweight_molecules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 79, in test_duplicate_views_do_not_reweight_molecules
+    np.testing.assert_allclose(a['view_covariance'],b['view_covariance'],atol=1e-12)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-12
+
+Mismatched elements: 1 / 4 (25%)
+Mismatch at index:
+ [0, 0]: 2.0 (ACTUAL), 1.4285714285714286 (DESIRED)
+Max absolute difference among violations: 0.57142857
+Max relative difference among violations: 0.4
+ ACTUAL: array([[2., 0.],
+       [0., 0.]])
+ DESIRED: array([[1.428571, 0.      ],
+       [0.      , 0.      ]])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

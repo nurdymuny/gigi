@@ -1,0 +1,29 @@
+{
+  "controls": [
+    {
+      "mechanism": "backward",
+      "fixture": "weak_difference_1009",
+      "intact_loss": 0.00039843242932470924,
+      "disabled_method": "forward_swap",
+      "assertion_failed": true,
+      "restored_pass": true
+    },
+    {
+      "mechanism": "swaps",
+      "fixture": "coherent_0",
+      "intact_loss": 0.7079589838690035,
+      "disabled_method": "hybrid",
+      "assertion_failed": true,
+      "restored_pass": true
+    },
+    {
+      "mechanism": "forward_retention",
+      "fixture": "coherent_1",
+      "intact_loss": 0.061371759706042375,
+      "disabled_method": "backward",
+      "assertion_failed": true,
+      "restored_pass": true
+    }
+  ],
+  "scope": "Live endpoint decision-path ablations; no Rust source edits. Existing source-mutation suite is separate."
+}

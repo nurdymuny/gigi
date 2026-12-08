@@ -1,0 +1,17 @@
+test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high (test_folding.FoldContracts.test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high) ... FAIL
+
+======================================================================
+FAIL: test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high (test_folding.FoldContracts.test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fold-removals-b0cymf46\tests\test_folding.py", line 40, in test_sign_instability_refuses_pair_even_when_pooled_correlation_is_high
+    self.assertEqual(fold.status, 'unfolded_no_stable_pairs')
+AssertionError: 'folded' != 'unfolded_no_stable_pairs'
+- folded
++ unfolded_no_stable_pairs
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

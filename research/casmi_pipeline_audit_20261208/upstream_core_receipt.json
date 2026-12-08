@@ -1,0 +1,148 @@
+{
+  "scope": "opened1280 only; public catalog; fresh exclusion identities only",
+  "checks": {
+    "pinned_sha256": 14,
+    "pool_sorted": 1,
+    "unique_source_row_ids": 1,
+    "prediction_input_hash": 1,
+    "candidate_unique": 1280,
+    "candidate_pid_unique": 1280,
+    "candidate_length": 1280,
+    "view_alignment": 1280,
+    "selected_spectra_count": 1280,
+    "candidate_mass_admitted": 1280,
+    "independent_raw8_reconstruction": 1280,
+    "independent_scaled8_reconstruction": 1280,
+    "flattened_base8_row_alignment": 1280,
+    "merged_offset_alignment": 1280,
+    "total_views": 1,
+    "total_rows": 1,
+    "fold_identity_roles": 5,
+    "fold_unique_outer": 5,
+    "stage_model_count": 10,
+    "baseline_model_roles": 40,
+    "baseline_tuning_roles": 40,
+    "baseline_dimensions": 40,
+    "baseline_coverage": 10,
+    "complete_outer_partition": 1
+  },
+  "failures": [],
+  "hashes": {
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\bits-v1\\development\\groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\bits-v1\\development\\layout.npz": "b55435ea0c7737cc337d11bcd0a941d370b4c42f3bf0eec3332f5ba712e6780a",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\bits-v1\\development\\base8.npz": "40b3d0f4dd7e23907d17ce2e2b46983ddbdf21a8ef2eb1038bdeb50d3bf960e1",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\bits-v1\\development\\view-alignment.json": "703a7444060185b4278e02938ca33908cb06cea0ddb722911965abf765fe31f1",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\features.npz": "e47c8fff18fe1218d4d76f7dcc6eaa1b787a2014aaa79ae6d2a8512d5d5558a7",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\spectra.parquet": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\fpnet-predictions.npz": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\fold-safe\\fpnet_fold0.pt": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\fold-safe\\fp_bits.npy": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_fp.npy": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_frag_mass.npy": "9afbdc02856b287e06e6c9f61a9f0032b2dd53b20557942c1d00542d9c490ffc",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_frag_off.npy": "354015a6eab8b6762f9124384e959d606e961c35b999d1b088153d69538765e7",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\evidence\\ranking-development-v2\\fold-0.json": "8290b01d1d8663eaa00a1613c60b5d13141a339e652ffea04a2a9c8521546532",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\evidence\\ranking-development-v2\\fold-1.json": "5fa94b18ff92040a7e3f7d4b47a94344496b0d4e369cd08110933a5d154c3821",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\evidence\\ranking-development-v2\\fold-2.json": "eed7a8ddfd1e67fd60bcdd59c58391b28b0e16690d4e418e10e2963f4da39d43",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\evidence\\ranking-development-v2\\fold-3.json": "6763a5552bac2d7666c35f25aca4666d631dc839ac735de6629bbd0360768ed0",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\evidence\\ranking-development-v2\\fold-4.json": "33459a2a068d35747ca72a1f1a82fa2a1041f1596e250448252d2208457d2604"
+  },
+  "counts": {
+    "queries": 1280,
+    "candidate_rows": 165444,
+    "spectra_in_opened_parquet": 10678,
+    "selected_spectra": 8074,
+    "views": 9798,
+    "truth_absent_queries": 14
+  },
+  "max_raw8_error": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.942890293094024e-16,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_scaled8_error": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.5289106626332796e-14,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_base8_alignment_error": 0.0,
+  "max_merged_offset_error": 0.0,
+  "mode_counts": {
+    "positive": 5853,
+    "negative": 2221
+  },
+  "adduct_counts": {
+    "[M+H]+": 4200,
+    "[M-H]-": 1469,
+    "[M+Na]+": 112,
+    "[M]+": 14,
+    "[2M+Na]+": 902,
+    "[M+CH2O2-H]-": 367,
+    "[2M-H]-": 265,
+    "[M+K]+": 36,
+    "[M+NH4]+": 93,
+    "[2M+H]+": 435,
+    "[M-H2O+H]+": 37,
+    "[M+C2H4O2-H]-": 46,
+    "[M+Cl]-": 64,
+    "[2M+Na-2H]-": 4,
+    "[M+2H]2+": 3,
+    "[M-2H2O+H]+": 16,
+    "[M-H5O3]+": 2,
+    "[M-H2O-H]-": 2,
+    "[2M+CH2O2-H]-": 2,
+    "[2M+C2H4O2-H]-": 2,
+    "[M+C2H4N]+": 3
+  },
+  "unknown_modes": 0,
+  "polarity_mismatches": 8,
+  "selected_raw_energy_status": {
+    "single": 5160,
+    "mixed": 1958,
+    "missing": 956
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train": 1024,
+      "external": 256,
+      "inner_validation": 205
+    },
+    {
+      "fold": 1,
+      "train": 1024,
+      "external": 256,
+      "inner_validation": 205
+    },
+    {
+      "fold": 2,
+      "train": 1024,
+      "external": 256,
+      "inner_validation": 205
+    },
+    {
+      "fold": 3,
+      "train": 1024,
+      "external": 256,
+      "inner_validation": 205
+    },
+    {
+      "fold": 4,
+      "train": 1024,
+      "external": 256,
+      "inner_validation": 205
+    }
+  ],
+  "elapsed_seconds": 516.5114024999784
+}

@@ -1,0 +1,27 @@
+test_derivatives_and_confusion_geometry (test_rank_voracity.RankContracts.test_derivatives_and_confusion_geometry) ... FAIL
+
+======================================================================
+FAIL: test_derivatives_and_confusion_geometry (test_rank_voracity.RankContracts.test_derivatives_and_confusion_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 23, in test_derivatives_and_confusion_geometry
+    np.testing.assert_allclose(h[:,j],(p.evaluate(t+step)[1]-p.evaluate(t-step)[1])/(2*eps),atol=1e-8)
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-08
+
+Mismatched elements: 1 / 2 (50%)
+Mismatch at index:
+ [1]: 0.0 (ACTUAL), -0.1818560782296252 (DESIRED)
+Max absolute difference among violations: 0.18185608
+Max relative difference among violations: 1.
+ ACTUAL: array([0.437838, 0.      ])
+ DESIRED: array([ 0.437838, -0.181856])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

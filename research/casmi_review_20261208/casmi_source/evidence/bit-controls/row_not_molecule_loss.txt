@@ -1,0 +1,14 @@
+test_listwise_gradient_and_equal_molecule_weight (test_bit_experiment.BitContracts.test_listwise_gradient_and_equal_molecule_weight) ... FAIL
+
+======================================================================
+FAIL: test_listwise_gradient_and_equal_molecule_weight (test_bit_experiment.BitContracts.test_listwise_gradient_and_equal_molecule_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_experiment.py", line 35, in test_listwise_gradient_and_equal_molecule_weight
+    self.assertAlmostEqual(value, expected)
+AssertionError: 0.3220378545696433 != np.float64(0.7938446364241082) within 7 places (np.float64(0.4718067818544649) difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

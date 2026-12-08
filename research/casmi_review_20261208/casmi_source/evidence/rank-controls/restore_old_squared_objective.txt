@@ -1,0 +1,25 @@
+test_ranking_objective_does_not_reward_shrinking_correct_margin (test_rank_voracity.RankContracts.test_ranking_objective_does_not_reward_shrinking_correct_margin) ... FAIL
+
+======================================================================
+FAIL: test_ranking_objective_does_not_reward_shrinking_correct_margin (test_rank_voracity.RankContracts.test_ranking_objective_does_not_reward_shrinking_correct_margin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 32, in test_ranking_objective_does_not_reward_shrinking_correct_margin
+    self.assertEqual(result.fit.support,(1,))
+AssertionError: Tuples differ: (0,) != (1,)
+
+First differing element 0:
+0
+1
+
+- (0,)
+?  ^
+
++ (1,)
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

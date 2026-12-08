@@ -1,0 +1,5726 @@
+{
+  "root": "C:\\Users\\nurdm\\OneDrive\\Documents\\biochar-phosphorus-gigi",
+  "scope": "current modified and untracked nonignored files plus evidence ZIPs omitted by global zip ignore",
+  "head": "ab31ccfd90008c6fd0974fc16e9b2d251b93c3fc",
+  "branch": "main",
+  "ahead_commits": [],
+  "file_count": 138,
+  "total_bytes": 8105993,
+  "groups": {
+    ".gitattributes": {
+      "files": 1,
+      "bytes": 1217
+    },
+    ".github/workflows": {
+      "files": 3,
+      "bytes": 9623
+    },
+    "README.md": {
+      "files": 1,
+      "bytes": 34893
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "files": 1,
+      "bytes": 3865
+    },
+    "benchmarks/package_benchmark": {
+      "files": 36,
+      "bytes": 4669612
+    },
+    "data/README.md": {
+      "files": 1,
+      "bytes": 8604
+    },
+    "data/source": {
+      "files": 2,
+      "bytes": 45738
+    },
+    "docs": {
+      "files": 8,
+      "bytes": 111152
+    },
+    "experiments/__init__.py": {
+      "files": 1,
+      "bytes": 0
+    },
+    "experiments/cycle_screening": {
+      "files": 30,
+      "bytes": 391629
+    },
+    "experiments/cycle_screening_c1": {
+      "files": 15,
+      "bytes": 667057
+    },
+    "experiments/cycle_screening_c2": {
+      "files": 16,
+      "bytes": 991594
+    },
+    "experiments/measurement_design": {
+      "files": 22,
+      "bytes": 1169258
+    }
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 1217,
+      "sha256": "ac8e4ec10d4b7770ed0419b7ce092b993ce6831392e9a55b7fa7151a68c4d47b",
+      "git_state": "modified",
+      "recommendation": "include"
+    },
+    {
+      "path": ".github/workflows/cycle-c1.yml",
+      "bytes": 3089,
+      "sha256": "7b5903f7e73556cb78425b7023e492c93a8d4274975740684fa7969abda5e911",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": ".github/workflows/cycle-c2.yml",
+      "bytes": 2970,
+      "sha256": "dc9271a0ebcf066ddf894d40ca95e95de6edabbc1191c78435bf0ac3a07af796",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": ".github/workflows/measurement-design.yml",
+      "bytes": 3564,
+      "sha256": "aaf31293a61ba6a6cfdea78ce3a1b97cdb94b1566ea94cf7cf5d1f88a62e7cc9",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "README.md",
+      "bytes": 34893,
+      "sha256": "7cec3ee0fb392b203a2248462d9ea6eb9316fc3ecb4be3b5961aefc73105e714",
+      "git_state": "modified",
+      "recommendation": "include"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 3865,
+      "sha256": "a3796b3796ba61e293c44458a1b7af20d180a5b60671f73dacb45cb9c6d2319b",
+      "git_state": "modified",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/DESIGN.md",
+      "bytes": 8676,
+      "sha256": "248bd8f2919add5a8bc556b6ab263aafbc7e874424a5fd1ea8fe9062041852fd",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/README.md",
+      "bytes": 6174,
+      "sha256": "9afa1f9f1f12da3cc73645384641d80d66111f87e86fa372ab06fd74120db1d6",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/REPAIRED_RESULTS.md",
+      "bytes": 6608,
+      "sha256": "35048b4a1cf056ebf172ca2fc286be2665f17cc47ee0836375e7c40d6d65f5de",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/RESULTS.md",
+      "bytes": 6521,
+      "sha256": "7f1889fc7859bd38b635023c7c7def29253d97be2738953138b7d561d140ec74",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/common.py",
+      "bytes": 6019,
+      "sha256": "afa984c80904c99125eaebe30246c887adc26ba81aa963887d6c8c18d1d7dcc6",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/checksums.json",
+      "bytes": 1994,
+      "sha256": "02cef16cfa067c1426007e8fc1c2ad4e8786f402d2b0bb9a1cf38c7d017c8904",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+      "bytes": 835868,
+      "sha256": "82bea11ac14b5cdf715f7cb489fab7224c7f81c8f3f24845548375658427e3da",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/clean-checkout/summary.json",
+      "bytes": 36892,
+      "sha256": "9043c241a32e04a510e2bb6304b738c446451173e53d8d2e016ba1ee31945ccb",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/durability/raw_run.zip",
+      "bytes": 8785,
+      "sha256": "e3fa4acfdf9c7f3df74dcd78ec87209a024d9573f79599375db4c6286467d6f7",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/durability/results.json",
+      "bytes": 280,
+      "sha256": "383ec2658ad797495fd18d7d9b3fc83caaec054c43115b69dfcf879503cbbeb4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/checksums.json",
+      "bytes": 751,
+      "sha256": "814a028f07ed8f7ba61c7c67865e00b6a98b31add1e9f4f54ae4f197b11e85c6",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/engine_verification.zip",
+      "bytes": 80597,
+      "sha256": "981d3214a2c603b6fe96c1212659cc6a1121289973041f9292de280a6ac7fe6f",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+      "bytes": 1095477,
+      "sha256": "2b5ebcda76760ba3a4e38af8cfc3c3f17aebb469c2a2b9d6e38666a9f4b00493",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/summary.json",
+      "bytes": 31740,
+      "sha256": "b6c8092ddee7e08c0ffab7ed1b9af5ba2fc3bb40352727a0a3795466a9292371",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/verification.json",
+      "bytes": 8438,
+      "sha256": "61b6fb14384e7e6ebc09430ff331e2ecd7b7d4df56ec0b8730a76e292a95c4a4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v1/console.txt",
+      "bytes": 1639,
+      "sha256": "186cdbce720ccfea540511c95cfe638b592a628dd7f9998ef1a82fdb94c13a5b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v1/frozen_input_bytes.zip",
+      "bytes": 68121,
+      "sha256": "baaee9eb20a06e1033f41a937d760211689e23c38a961fb6f4f03e0e91fed8fc",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+      "bytes": 779965,
+      "sha256": "9d065360a599307f2ea09f00704347e50d5199a0cc9d7a4452d9bfa4959728f8",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v1/summary.json",
+      "bytes": 18667,
+      "sha256": "6b3ba4d8c1bf7768b46cfb1e56a9a16c1318cfd03db4e3d2f50b7a9b1cc3cb6b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v2/primary_gigi.json",
+      "bytes": 46672,
+      "sha256": "b0f0e817b5d8ede05d9d1f7e5a37e7358ddd4bb0f33da8f2633ccd7a5c45b48e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v2/primary_sqlite.json",
+      "bytes": 46672,
+      "sha256": "b0f0e817b5d8ede05d9d1f7e5a37e7358ddd4bb0f33da8f2633ccd7a5c45b48e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+      "bytes": 834715,
+      "sha256": "8d7dcadc56517e330d36d24a0d58212f97a122641d76d16384f74d5422b502fe",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v2/summary.json",
+      "bytes": 36892,
+      "sha256": "887178128bbad98f0e0bdbef65b2b95c3668cfb7f7af385177229104ec92bbb4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/fixtures.py",
+      "bytes": 6886,
+      "sha256": "b89b5e199a2c82a5bfcd6b6679270137853812e6f483f0af1bfb9608c2817c91",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/freeze.py",
+      "bytes": 1212,
+      "sha256": "caee512a4654ea960c11a72e4a87c07092442cfece5c5da12af64256381c449b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/frozen_v1/manifest.json",
+      "bytes": 1391,
+      "sha256": "4626221ff9abce76255be00b1f82fbb7d7c77205bbd774acb34f0797009d9939",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/frozen_v1/oracle.json",
+      "bytes": 7582,
+      "sha256": "3f984b0b2d585402cde106088f68c907e22b34fe7c67c90a4b8be02d8088bf68",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/frozen_v1/packages.json",
+      "bytes": 319178,
+      "sha256": "bd444a0aba79539ef43e4c00847e2d8bbceb0ab9426789118771f64ec9a3b7ae",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/frozen_v2/manifest.json",
+      "bytes": 1515,
+      "sha256": "4cc0ce3f49efcc69c898e1dd4a6c552ebdd9e6b47f3423b2c2b45b2d88bf0c47",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/frozen_v2/oracle.json",
+      "bytes": 7582,
+      "sha256": "3f984b0b2d585402cde106088f68c907e22b34fe7c67c90a4b8be02d8088bf68",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/frozen_v2/packages.json",
+      "bytes": 319178,
+      "sha256": "bd444a0aba79539ef43e4c00847e2d8bbceb0ab9426789118771f64ec9a3b7ae",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/probe_durability.py",
+      "bytes": 1771,
+      "sha256": "6e0de85e87b8e842fcdb35e507bb929cedd8181cfcf30c86229321d79ddcdafb",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/protocol_snapshot.txt",
+      "bytes": 14969,
+      "sha256": "32becdc45369c27930ccd85d40006be17af69886d18b4ebf23165b799ab161d4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/requirements.txt",
+      "bytes": 27,
+      "sha256": "ce13e1e7d04bd26ed664e999689ecbf5dde6720cf924c4dbd9e344bcc0f8b062",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/run.py",
+      "bytes": 13606,
+      "sha256": "835a76007d909a30321d6492a03a283dd9fb49989da50d57abe04802bf0bed4c",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "benchmarks/package_benchmark/stores.py",
+      "bytes": 6552,
+      "sha256": "4fb09658226835df1d00ca6ee38255a4b700e9caeff2d7b4121866f2e3cae9c5",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 8604,
+      "sha256": "4ccee911bcb217b04fc0e874b7815d7c38d97f52158abfbe6ee30a826a2e4bcc",
+      "git_state": "modified",
+      "recommendation": "include"
+    },
+    {
+      "path": "data/source/dharmakeerthi_2020/Dharmakeerthi_Datadryad.xlsx",
+      "bytes": 44816,
+      "sha256": "bbe8d6a7e402f546abf2c483ff905e5595f3bf62bcbab02d83e2eaddd5b3cea7",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "data/source/dharmakeerthi_2020/provenance.json",
+      "bytes": 922,
+      "sha256": "1763cbf714b27afdee12eccc6801a88f4b620e805ec066cafe702e51c5998dab",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/COLUMN_CALIBRATION_AND_BENCHMARK_PROTOCOL.md",
+      "bytes": 14969,
+      "sha256": "32becdc45369c27930ccd85d40006be17af69886d18b4ebf23165b799ab161d4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/CYCLE_SCREENING_C1.md",
+      "bytes": 1326,
+      "sha256": "5a94cd4562ca5053571784bd54041d1c590bd75677a1ccbaafd760ddec0cda02",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/CYCLE_SCREENING_SPEC.md",
+      "bytes": 21421,
+      "sha256": "a03c4d0e5798b73696b30e443efb8421d41c7da6c9cb50ccec3c7fdccccd0813",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/GIGI_RESPONSE_ENGINE_SPEC.md",
+      "bytes": 18591,
+      "sha256": "85d99230f5a92af1ff23b4dc2d8f7351ab0ae25bc02a52381127f75f84315891",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/PHOSPHORUS_RELEASE_RESEARCH_SPEC.md",
+      "bytes": 30372,
+      "sha256": "0b6285f7e5650f0f27b53f547847d73f4b9f439044fe696b839814c4e99b4c3d",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/PHOSPHORUS_SPEC_REVIEW_RESPONSE.md",
+      "bytes": 14917,
+      "sha256": "2f149ddb25ec06b2992145ad0846b0e2fb83929fa7113ca3a5c0f0974fc0cf39",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/check_cycle_screening.py",
+      "bytes": 7281,
+      "sha256": "4b55ea0b5526e309fead09b5a502cfa728dfb6333893c16487826a6cc49d06bf",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/check_review_math.py",
+      "bytes": 2275,
+      "sha256": "e1980601cd7f87064a7e9b3c63838ed0f9cd49f3164ca81e3d72ed53c9dffcc2",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/PROTOCOL.md",
+      "bytes": 3953,
+      "sha256": "88bac5c96f689500a5f7907f80238de4961f648dc177570a94c922f3e124eaa9",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/README.md",
+      "bytes": 4753,
+      "sha256": "b00c812900935c169c9c407bf915c4f22eeb1b95125101acc00d8853a674d2cc",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/RESULTS.md",
+      "bytes": 3695,
+      "sha256": "3e9ac1d6ed608bf5763b8dfe3cb226b18b941e52af3db48e82d607be922ba2d9",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/core.py",
+      "bytes": 7167,
+      "sha256": "0d28c204a177d975142b643947ce898c00eaef30e5ea3f27112af3c59df77e69",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/all_targets.log",
+      "bytes": 237909,
+      "sha256": "31de40a90e610e1810cfef9110fa1c9fd50fad38fc09b533175acac8e3a239ff",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/http_receipts.jsonl",
+      "bytes": 42803,
+      "sha256": "a09aedd22c5c17b4d61fbca1734b79c45716fb342d275c6c396a9c7b7bb172ea",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/live_verification.json",
+      "bytes": 2830,
+      "sha256": "fad164f689b4f30febda84e9a8c95580def2f321419514d58a54a0388f533aaf",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/manifest.json",
+      "bytes": 3687,
+      "sha256": "44d1d2bdb8a77697eaf8327f728314931380ed6141726e80b50939ca8222a8b8",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/baseline.log",
+      "bytes": 8622,
+      "sha256": "15cf1278d860f802fa89d7ea1eb07519aaa832dfcc0b3c532ea53a0a02c00a87",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/failure_precedence.log",
+      "bytes": 8919,
+      "sha256": "ade0be7e858356f2d1742ac8597c9df2f6a11e182b238a5534bca5caddbc206e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/global_unknown.log",
+      "bytes": 8867,
+      "sha256": "939622f0b92a84ba2b3b8eaf984fe2cd5a402df4d428a4bb7458eadecf452f7f",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/incomplete_counterfactuals.log",
+      "bytes": 9223,
+      "sha256": "471b999caad75f98b2bf08a84be5342c1468b07cac850a4731e62122de586bd2",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/missing_is_failure.log",
+      "bytes": 8875,
+      "sha256": "4042e2b35dcbfc140900fa6af4b84c5dc4058fa6e9c426be41d122df4a7885db",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/mutations.json",
+      "bytes": 1171,
+      "sha256": "61808d4c51978b2b2d0c2fd4084638f3496f450f74166d3f78c09e86cfb0757d",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/engine_evidence/mutations/restored.log",
+      "bytes": 8622,
+      "sha256": "76c8779df16e1b8923361d5092ac71440d0ccc1b104d647b0e7aa31659a5ca3e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/requirements.txt",
+      "bytes": 30,
+      "sha256": "bbe7e0d48fd759d782cbcda080791a5af33842b74f2c08ad9730a700a9646fcd",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/ambiguity_preservation.log",
+      "bytes": 877,
+      "sha256": "0cd0a103863218b2ba1eaccfc7212d4c10e5736c8c2c8d4957e3a043bb6d7fb7",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/c0.log",
+      "bytes": 1704,
+      "sha256": "e2dc2fd9e223d8fefaf63cca31648008fee34fc874b7e14264ee92a73b1770fa",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/finite_settling.log",
+      "bytes": 816,
+      "sha256": "726fa3045b037b8ac06b2725c5bb33279e64cbb9a1e3841d726745bd1d30ec20",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/forcing.log",
+      "bytes": 815,
+      "sha256": "b2ffebbca4adad34689c97e4aa73e8320faeba2be7525e95d696fe8759ca5c2e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/mass_ledger_guard.log",
+      "bytes": 883,
+      "sha256": "a9c37f7a1bd50e0fbedcbdbeb0c643ef8b726380f967acc61f052c1c6eb857c4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/real_clock.log",
+      "bytes": 839,
+      "sha256": "748b5591a26da7c29efb6bdedaf5f6c2f106b77e17d85176b2839e63efe4261f",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/results.json",
+      "bytes": 7056,
+      "sha256": "5d7d51ba7bbec7e0223271f5c2e6ec7a99084700d81043f60810040bb6f21aaa",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/routed_feed.log",
+      "bytes": 827,
+      "sha256": "3a02ec447416188594b4bdad79ca38c413115997084625a8bd36192370f02cf4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/shared_anchor_guard.log",
+      "bytes": 872,
+      "sha256": "68d73d0e6598dfd38ec1485c56e7c9e131908470c2691cdedbe95bdb7f7a065e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/state_alignment.log",
+      "bytes": 875,
+      "sha256": "a273aaef97ee4482181f51f9cd751491def4ef4e72523627850d9c4cc394eca6",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/results/tracer_conditioning.log",
+      "bytes": 949,
+      "sha256": "3705733770cc42fe9ef34c01f7076a9de3a61d01f89dac69b607bf7c50c02556",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/run_c0.py",
+      "bytes": 4999,
+      "sha256": "0bb68c4899d18a2fdf10265dcdc9ce012009c162ee2c79f699a8649e1036a6dd",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening/test_c0.py",
+      "bytes": 8991,
+      "sha256": "94262f82d818114864be9083dc175c9e3c4c39d81b71a036fc4f241725731764",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/AMENDMENTS.md",
+      "bytes": 2055,
+      "sha256": "0fec97d5d58b6132610716284c56475491c6cc299867ee2caa9a071db5af8149",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/PROTOCOL.md",
+      "bytes": 5422,
+      "sha256": "f825dd44e58412479586f0ffbbf0b396c391ce13a3851a0e604b1d439da2e23a",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/README.md",
+      "bytes": 10259,
+      "sha256": "c04a1099df1b0b957f7c3af55d72cbc7cb2aba5de76c4f426a1beb32dd8abd3d",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/backends.py",
+      "bytes": 9953,
+      "sha256": "90dc701aa50d3ef3764f40dd4b52017d0c5ea3979bd634f600d429d58eb7df46",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/check_workflow_mutations.py",
+      "bytes": 5042,
+      "sha256": "42eccbfb1536dfd61d880fa91f92fdc14cf65826fc18dcaf97743612fd38c2ff",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/evidence/manifest.json",
+      "bytes": 20646,
+      "sha256": "c5396cd7a272e58720290cfecd04a69fc949657d3e3d6c748476c42642437057",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/evidence/raw_runs.zip",
+      "bytes": 557557,
+      "sha256": "677d7d98e80beca208a0f0d165f992d1d03c33e28591d1463e894fbb0d21c19c",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/evidence/results.json",
+      "bytes": 11255,
+      "sha256": "830a409ee8a99a423c8c49650f6d429d409366e8bcc90d39a40fabc54bcefcad",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/freeze.json",
+      "bytes": 913,
+      "sha256": "bf213907c68aeb176f75d4a6aa43e0bab60c041ee88f6a31e2f2810389fc05e4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/freeze_v2.json",
+      "bytes": 1095,
+      "sha256": "77082abd4c4476d85fda5c9319819ce4b8f0b8e1e1ebc6ca132cb948ac4e642f",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/frozen_requests.json",
+      "bytes": 21993,
+      "sha256": "86656545cbd284730bc2d52e203415f3f0bc2bb0cf545fc2927a10b558bab61a",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/run_c1.py",
+      "bytes": 3955,
+      "sha256": "d7983ce7cf76be1756841dc86afe320fc5ec454af835cce5dd48346744555507",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/test_c1.py",
+      "bytes": 11338,
+      "sha256": "13234b120b0ff0762d4ef7dc3c0bc9e38cddf7f3b87fbf078d37d704eb0cac32",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c1/verify_evidence.py",
+      "bytes": 5574,
+      "sha256": "392b4b5c8b83eab2a71a97fdbf1292d9ab08d159c6a76969efb28d08fce1abbb",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/PROTOCOL.md",
+      "bytes": 5394,
+      "sha256": "54ed1ca2bd5c6ffa36e61f17b90a591c02e69396c5a77791d38e7bf2552a68f0",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/README.md",
+      "bytes": 11191,
+      "sha256": "f81fd8aaabdd827d50651a82e0ccae62576c57d130078e0c2468b2f340d047b4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/backends.py",
+      "bytes": 6358,
+      "sha256": "7e03c14760ce41af13518eb4749973e50a9223eab7ceb57d336af1453e5c07a8",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/check_mutations.py",
+      "bytes": 3757,
+      "sha256": "b379bf220b734fb3309f4bb387965868748b43ed97f5cf6f57110031b22040f7",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/core.py",
+      "bytes": 3471,
+      "sha256": "604c2151a02c0e0125d4f05267f2c96f428055371e5ab3a79b6bc776ba953b43",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/evidence/manifest.json",
+      "bytes": 13884,
+      "sha256": "55cdca20b7e2187cfcdf43cd77c88d614b8e5e06cc33d2f0b4bd4d8ca0a5f053",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/evidence/raw_runs.zip",
+      "bytes": 517655,
+      "sha256": "3f862d05c07716b4742469bae5ff07d1e3dbe9aabf87a43bae75606da6322927",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/evidence/results.json",
+      "bytes": 103920,
+      "sha256": "cba990d36618fce54b721da82e8ecd9beb68102016fae2a6b081b20b6d776004",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/figures/heldout_predictions.png",
+      "bytes": 140992,
+      "sha256": "b5993ad05e6e1f57de1944bf61409f6a10de4dcc5465993edeb3e09923a5858b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/figures/heldout_predictions.svg",
+      "bytes": 167404,
+      "sha256": "02a0fcad8b43272c588ec89e9d0f0f9e6aedb15be7ee62816e9dd7bb97ac6f75",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/freeze.json",
+      "bytes": 553,
+      "sha256": "805672c333dbb362f1c471255f41fd9b1b25afab7b788ee6369900151969c81d",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/plot_results.py",
+      "bytes": 2413,
+      "sha256": "4b9196a49d3aba15647941996cac38700c9e7cb5ba4fdfd8bfbeeef311c66827",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/run_c2.py",
+      "bytes": 4260,
+      "sha256": "d59477780270a59c5865ddc6fc5138df89603a265b5458de548fdb0613f8ed5e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/test_c2.py",
+      "bytes": 6084,
+      "sha256": "ee289d29a8a5934add688423052791026b5d2232b826a2c42b0c9dc3444e6e9b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/cycle_screening_c2/verify_evidence.py",
+      "bytes": 4258,
+      "sha256": "198241b18d6085de71c8ebad8c8f1a998a7265895442bf028ff921568560a259",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/GEOMETRY_PROTOCOL.md",
+      "bytes": 3178,
+      "sha256": "302bfb5b4e1adb6b6d36b07111120488b1d13a6172032f51bbb4cc56f99b3875",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/MATH_REVIEW.md",
+      "bytes": 13096,
+      "sha256": "529dc5b4bfbb1e7d2b72585686aef8971aa9f2a2cf6a91f1beb883a4cb24145e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/PROTOCOL.md",
+      "bytes": 5773,
+      "sha256": "a0c30225893a235732bbb5b81637efce7d31714af6af6ecfb7ae4423707c9110",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/README.md",
+      "bytes": 9918,
+      "sha256": "538f945bafe31a688320e1595e67404d6f7aef821a6e39f95065399a8b5eb700",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/RESULTS.md",
+      "bytes": 10360,
+      "sha256": "703b7d2e82546802fe24110faa46ebb86ecc0a722857f700c772ea022a30e20b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/cases.json",
+      "bytes": 118065,
+      "sha256": "0bcf346349ba4203881804d400a3a09da8cf8eaae6a91815a327375d5f2f1b97",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/comparison.svg",
+      "bytes": 21817,
+      "sha256": "0fdea2bc9444923d050c8003334e4f404648a1dfeb392d1f29c4af4011d8b8bf",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/evidence.zip",
+      "bytes": 669607,
+      "sha256": "3621af57a8017a1d49f4301b716ec979afb98db389cad339882ace39bb23b1f8",
+      "git_state": "ignored_archive",
+      "recommendation": "explicitly_include_reviewed_evidence_archive"
+    },
+    {
+      "path": "experiments/measurement_design/evidence_manifest.json",
+      "bytes": 16082,
+      "sha256": "aba7724735bc52a2b9eba0ac1352d1ae4c2c680df3398983f762bd9084ab17ea",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/fixtures.py",
+      "bytes": 4123,
+      "sha256": "827bf3963fe989a4c3f64a726d2acf7866e4e3b0c107916d0cf7f4d362fce49b",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/freeze.json",
+      "bytes": 472,
+      "sha256": "908ff41ff8324b5460fb72a876ba2518b673909605773266bcc55ecc3a81c3fe",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/geometry.svg",
+      "bytes": 7507,
+      "sha256": "39455b2fc481b3861791063b9e7bb5af3c8fce0e9619a2f088a89181ba6a9d4e",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/geometry_freeze.json",
+      "bytes": 218,
+      "sha256": "ebdb3bc86471bb62844a44aa9810d5b8d3495aaeaabe8e38a61ba21ecdc9de51",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/reference.py",
+      "bytes": 6833,
+      "sha256": "34a828ac2f691e28f10861b95e5f210ef4aa00705c5417621ccbfb3640b8f5d4",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/report.py",
+      "bytes": 9126,
+      "sha256": "4072d5c707009ab827b4c26abe558ad015e5906d9bb5c7dcac86256599605ac1",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/requirements.txt",
+      "bytes": 46,
+      "sha256": "ce8f6f8530015e8299ac8db25feb1cb867bef0cde75321a8592daaa2b9fcde15",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/results/results.json",
+      "bytes": 254684,
+      "sha256": "bd14bccd388e1f1297bcc69a9c8841feb0cb307b8530e33d9bc6373abc5e1264",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/review_math.py",
+      "bytes": 2094,
+      "sha256": "81dfc1a49339fc1814f7dac5eb92802a2277c022501d231c975acac6c05024f5",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/run.py",
+      "bytes": 3936,
+      "sha256": "3f03f49faace07b8c78a972aa05cea872bcb61c6dbf1f26ae1ec8c25008b8426",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/test_design.py",
+      "bytes": 7122,
+      "sha256": "2830864f3d403e01e252cdca1e7afa1cb078524ffc0fe8bdd529ec4d8bf55bdf",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "experiments/measurement_design/verify_evidence.py",
+      "bytes": 5201,
+      "sha256": "64d7210646530a9dfb61bc3e412be11c777641e048dd0e32a52545eeda32d8d5",
+      "git_state": "untracked_visible",
+      "recommendation": "include"
+    },
+    {
+      "path": "tests/test_package_benchmark.py",
+      "bytes": 1751,
+      "sha256": "aef6bf42658e5d7d09edad80eac128546708f71c76615098b39cacf552242b4f",
+      "git_state": "untracked recovered exact historical Git blob",
+      "recommendation": "include",
+      "provenance": "a6ba5bbffafbcda4045de3c7d5b0550144a85663:tests/test_package_benchmark.py"
+    }
+  ],
+  "archives": [
+    {
+      "path": "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+      "bytes": 835868,
+      "members": [
+        {
+          "path": "build.log",
+          "bytes": 5062,
+          "compressed_bytes": 1565
+        },
+        {
+          "path": "clean_replay.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96683
+        },
+        {
+          "path": "clean_replay_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "clean_replay_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "database/gigi.wal",
+          "bytes": 3505,
+          "compressed_bytes": 897
+        },
+        {
+          "path": "database/gigi.wal.1796588316.compacted",
+          "bytes": 693418,
+          "compressed_bytes": 87348
+        },
+        {
+          "path": "database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 231,
+          "compressed_bytes": 183
+        },
+        {
+          "path": "database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 261,
+          "compressed_bytes": 166
+        },
+        {
+          "path": "database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 188,
+          "compressed_bytes": 148
+        },
+        {
+          "path": "database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay.dhoom",
+          "bytes": 26,
+          "compressed_bytes": 28
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay_decisions.dhoom",
+          "bytes": 32481,
+          "compressed_bytes": 2631
+        },
+        {
+          "path": "database/snapshots/benchmark_primary.dhoom",
+          "bytes": 267,
+          "compressed_bytes": 207
+        },
+        {
+          "path": "database/snapshots/benchmark_primary_decisions.dhoom",
+          "bytes": 32476,
+          "compressed_bytes": 2625
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch.dhoom",
+          "bytes": 276050,
+          "compressed_bytes": 45209
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch_decisions.dhoom",
+          "bytes": 32489,
+          "compressed_bytes": 2644
+        },
+        {
+          "path": "engine.log",
+          "bytes": 353185,
+          "compressed_bytes": 16521
+        },
+        {
+          "path": "http_receipts.jsonl",
+          "bytes": 4421067,
+          "compressed_bytes": 340289
+        },
+        {
+          "path": "mutations/calibration_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2376
+        },
+        {
+          "path": "mutations/clock_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/currentness_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/freeze_mutant.py",
+          "bytes": 6182,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/identity_mutant.py",
+          "bytes": 6184,
+          "compressed_bytes": 2377
+        },
+        {
+          "path": "mutations/mass_mutant.py",
+          "bytes": 6180,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/resolution_mutant.py",
+          "bytes": 6186,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/units_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "primary.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 97246
+        },
+        {
+          "path": "primary_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "primary_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "summary.json",
+          "bytes": 38158,
+          "compressed_bytes": 3045
+        },
+        {
+          "path": "without_atomic_batch.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96683
+        },
+        {
+          "path": "without_atomic_batch_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "without_atomic_batch_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [
+        "clean_replay.sqlite",
+        "database/gigi.wal",
+        "primary.sqlite",
+        "without_atomic_batch.sqlite"
+      ],
+      "uncompressed_bytes": 7507499,
+      "member_count": 39
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/durability/raw_run.zip",
+      "bytes": 8785,
+      "members": [
+        {
+          "path": "database/gigi.wal",
+          "bytes": 3152,
+          "compressed_bytes": 825
+        },
+        {
+          "path": "database/gigi.wal.1796588258.compacted",
+          "bytes": 5202,
+          "compressed_bytes": 1426
+        },
+        {
+          "path": "database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 21,
+          "compressed_bytes": 23
+        },
+        {
+          "path": "database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 223,
+          "compressed_bytes": 152
+        },
+        {
+          "path": "database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "database/snapshots/probe_false.dhoom",
+          "bytes": 235,
+          "compressed_bytes": 183
+        },
+        {
+          "path": "database/snapshots/probe_false_decisions.dhoom",
+          "bytes": 25,
+          "compressed_bytes": 27
+        },
+        {
+          "path": "database/snapshots/probe_true.dhoom",
+          "bytes": 14,
+          "compressed_bytes": 16
+        },
+        {
+          "path": "database/snapshots/probe_true_decisions.dhoom",
+          "bytes": 24,
+          "compressed_bytes": 26
+        },
+        {
+          "path": "engine.log",
+          "bytes": 14112,
+          "compressed_bytes": 2332
+        },
+        {
+          "path": "http_receipts.jsonl",
+          "bytes": 4948,
+          "compressed_bytes": 629
+        },
+        {
+          "path": "results.json",
+          "bytes": 292,
+          "compressed_bytes": 193
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [
+        "database/gigi.wal"
+      ],
+      "uncompressed_bytes": 28399,
+      "member_count": 19
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/engine_verification.zip",
+      "bytes": 80597,
+      "members": [
+        {
+          "path": "original_live_failure/database/gigi.wal",
+          "bytes": 2675,
+          "compressed_bytes": 705
+        },
+        {
+          "path": "original_live_failure/database/gigi.wal.1796588968.compacted",
+          "bytes": 4039,
+          "compressed_bytes": 1180
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 21,
+          "compressed_bytes": 23
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 201,
+          "compressed_bytes": 144
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 158,
+          "compressed_bytes": 128
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "original_live_failure/database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "original_live_failure/database/snapshots/restart_tx.dhoom",
+          "bytes": 45,
+          "compressed_bytes": 45
+        },
+        {
+          "path": "original_live_failure/engine.log",
+          "bytes": 12391,
+          "compressed_bytes": 2174
+        },
+        {
+          "path": "original_live_failure/http_receipts.jsonl",
+          "bytes": 3208,
+          "compressed_bytes": 665
+        },
+        {
+          "path": "original_live_failure/results.json",
+          "bytes": 2387,
+          "compressed_bytes": 461
+        },
+        {
+          "path": "repaired_live_success/database/gigi.wal",
+          "bytes": 3114,
+          "compressed_bytes": 919
+        },
+        {
+          "path": "repaired_live_success/database/gigi.wal.1796589820.compacted",
+          "bytes": 4210,
+          "compressed_bytes": 1215
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 21,
+          "compressed_bytes": 23
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 201,
+          "compressed_bytes": 144
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 158,
+          "compressed_bytes": 129
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "repaired_live_success/database/snapshots/restart_tx.dhoom",
+          "bytes": 45,
+          "compressed_bytes": 47
+        },
+        {
+          "path": "repaired_live_success/engine.log",
+          "bytes": 15459,
+          "compressed_bytes": 2299
+        },
+        {
+          "path": "repaired_live_success/http_receipts.jsonl",
+          "bytes": 3877,
+          "compressed_bytes": 687
+        },
+        {
+          "path": "repaired_live_success/results.json",
+          "bytes": 2848,
+          "compressed_bytes": 418
+        },
+        {
+          "path": "mechanism_removal/omit_durable_commit.log",
+          "bytes": 6529,
+          "compressed_bytes": 2136
+        },
+        {
+          "path": "mechanism_removal/omit_torn_tail_recovery.log",
+          "bytes": 7086,
+          "compressed_bytes": 2257
+        },
+        {
+          "path": "mechanism_removal/publish_before_durable_commit.log",
+          "bytes": 6736,
+          "compressed_bytes": 2182
+        },
+        {
+          "path": "mechanism_removal/replace_append_with_stale_cursor.log",
+          "bytes": 6721,
+          "compressed_bytes": 2167
+        },
+        {
+          "path": "mechanism_removal/results.json",
+          "bytes": 2284,
+          "compressed_bytes": 490
+        },
+        {
+          "path": "mechanism_removal/split_atomic_frame.log",
+          "bytes": 29586,
+          "compressed_bytes": 4829
+        },
+        {
+          "path": "tests/red-tests.log",
+          "bytes": 16933,
+          "compressed_bytes": 4892
+        },
+        {
+          "path": "tests/focused-tests-final.log",
+          "bytes": 6446,
+          "compressed_bytes": 2089
+        },
+        {
+          "path": "tests/fault-tests-final.log",
+          "bytes": 6686,
+          "compressed_bytes": 2120
+        },
+        {
+          "path": "tests/python-unittest.log",
+          "bytes": 3377,
+          "compressed_bytes": 781
+        },
+        {
+          "path": "tests/all-targets-verified.log",
+          "bytes": 196626,
+          "compressed_bytes": 35974
+        },
+        {
+          "path": "verification.json",
+          "bytes": 8438,
+          "compressed_bytes": 1262
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [
+        "original_live_failure/database/gigi.wal",
+        "repaired_live_success/database/gigi.wal"
+      ],
+      "uncompressed_bytes": 352768,
+      "member_count": 44
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+      "bytes": 1095477,
+      "members": [
+        {
+          "path": "build.log",
+          "bytes": 5117,
+          "compressed_bytes": 1591
+        },
+        {
+          "path": "clean_replay.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96500
+        },
+        {
+          "path": "clean_replay_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2690
+        },
+        {
+          "path": "clean_replay_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2690
+        },
+        {
+          "path": "database/gigi.wal",
+          "bytes": 3505,
+          "compressed_bytes": 876
+        },
+        {
+          "path": "database/gigi.wal.1796589817.compacted",
+          "bytes": 1434322,
+          "compressed_bytes": 190893
+        },
+        {
+          "path": "database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 231,
+          "compressed_bytes": 182
+        },
+        {
+          "path": "database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 261,
+          "compressed_bytes": 167
+        },
+        {
+          "path": "database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 188,
+          "compressed_bytes": 148
+        },
+        {
+          "path": "database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay.dhoom",
+          "bytes": 276042,
+          "compressed_bytes": 43059
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay_decisions.dhoom",
+          "bytes": 32481,
+          "compressed_bytes": 2533
+        },
+        {
+          "path": "database/snapshots/benchmark_primary.dhoom",
+          "bytes": 276240,
+          "compressed_bytes": 42941
+        },
+        {
+          "path": "database/snapshots/benchmark_primary_decisions.dhoom",
+          "bytes": 32476,
+          "compressed_bytes": 2528
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch.dhoom",
+          "bytes": 276050,
+          "compressed_bytes": 44471
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch_decisions.dhoom",
+          "bytes": 32489,
+          "compressed_bytes": 2537
+        },
+        {
+          "path": "engine.log",
+          "bytes": 352927,
+          "compressed_bytes": 16052
+        },
+        {
+          "path": "http_receipts.jsonl",
+          "bytes": 5052060,
+          "compressed_bytes": 414735
+        },
+        {
+          "path": "mutations/calibration_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/clock_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2380
+        },
+        {
+          "path": "mutations/currentness_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2380
+        },
+        {
+          "path": "mutations/freeze_mutant.py",
+          "bytes": 6182,
+          "compressed_bytes": 2380
+        },
+        {
+          "path": "mutations/identity_mutant.py",
+          "bytes": 6184,
+          "compressed_bytes": 2379
+        },
+        {
+          "path": "mutations/mass_mutant.py",
+          "bytes": 6180,
+          "compressed_bytes": 2380
+        },
+        {
+          "path": "mutations/resolution_mutant.py",
+          "bytes": 6186,
+          "compressed_bytes": 2380
+        },
+        {
+          "path": "mutations/units_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2380
+        },
+        {
+          "path": "primary.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 97046
+        },
+        {
+          "path": "primary_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2690
+        },
+        {
+          "path": "primary_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2690
+        },
+        {
+          "path": "summary.json",
+          "bytes": 32844,
+          "compressed_bytes": 1912
+        },
+        {
+          "path": "without_atomic_batch.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96500
+        },
+        {
+          "path": "without_atomic_batch_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2690
+        },
+        {
+          "path": "without_atomic_batch_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2690
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [
+        "clean_replay.sqlite",
+        "database/gigi.wal",
+        "primary.sqlite",
+        "without_atomic_batch.sqlite"
+      ],
+      "uncompressed_bytes": 9425868,
+      "member_count": 39
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v1/frozen_input_bytes.zip",
+      "bytes": 68121,
+      "members": [
+        {
+          "path": "benchmarks/package_benchmark/common.py",
+          "bytes": 6019,
+          "compressed_bytes": 2354
+        },
+        {
+          "path": "benchmarks/package_benchmark/fixtures.py",
+          "bytes": 6860,
+          "compressed_bytes": 2460
+        },
+        {
+          "path": "benchmarks/package_benchmark/freeze.py",
+          "bytes": 1199,
+          "compressed_bytes": 653
+        },
+        {
+          "path": "benchmarks/package_benchmark/run.py",
+          "bytes": 12059,
+          "compressed_bytes": 4094
+        },
+        {
+          "path": "benchmarks/package_benchmark/stores.py",
+          "bytes": 6552,
+          "compressed_bytes": 1933
+        },
+        {
+          "path": "benchmarks/package_benchmark/DESIGN.md",
+          "bytes": 7552,
+          "compressed_bytes": 3542
+        },
+        {
+          "path": "benchmarks/package_benchmark/requirements.txt",
+          "bytes": 27,
+          "compressed_bytes": 26
+        },
+        {
+          "path": "benchmarks/package_benchmark/protocol_snapshot.txt",
+          "bytes": 14969,
+          "compressed_bytes": 6410
+        },
+        {
+          "path": "benchmarks/package_benchmark/frozen_v1/packages.json",
+          "bytes": 319179,
+          "compressed_bytes": 42680
+        },
+        {
+          "path": "benchmarks/package_benchmark/frozen_v1/oracle.json",
+          "bytes": 7583,
+          "compressed_bytes": 1486
+        },
+        {
+          "path": "benchmarks/package_benchmark/frozen_v1/manifest.json",
+          "bytes": 1412,
+          "compressed_bytes": 673
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [],
+      "uncompressed_bytes": 383411,
+      "member_count": 11
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+      "bytes": 779965,
+      "members": [
+        {
+          "path": "build.log",
+          "bytes": 5062,
+          "compressed_bytes": 1565
+        },
+        {
+          "path": "clean_replay.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96683
+        },
+        {
+          "path": "clean_replay_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "clean_replay_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "database/gigi.wal",
+          "bytes": 3505,
+          "compressed_bytes": 892
+        },
+        {
+          "path": "database/gigi.wal.1796588147.compacted",
+          "bytes": 693388,
+          "compressed_bytes": 87379
+        },
+        {
+          "path": "database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 231,
+          "compressed_bytes": 180
+        },
+        {
+          "path": "database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 261,
+          "compressed_bytes": 166
+        },
+        {
+          "path": "database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 188,
+          "compressed_bytes": 149
+        },
+        {
+          "path": "database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay.dhoom",
+          "bytes": 26,
+          "compressed_bytes": 28
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay_decisions.dhoom",
+          "bytes": 32481,
+          "compressed_bytes": 2631
+        },
+        {
+          "path": "database/snapshots/benchmark_primary.dhoom",
+          "bytes": 267,
+          "compressed_bytes": 208
+        },
+        {
+          "path": "database/snapshots/benchmark_primary_decisions.dhoom",
+          "bytes": 32476,
+          "compressed_bytes": 2632
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch.dhoom",
+          "bytes": 276050,
+          "compressed_bytes": 43790
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch_decisions.dhoom",
+          "bytes": 32489,
+          "compressed_bytes": 2652
+        },
+        {
+          "path": "engine.log",
+          "bytes": 353095,
+          "compressed_bytes": 16504
+        },
+        {
+          "path": "http_receipts.jsonl",
+          "bytes": 3918238,
+          "compressed_bytes": 287263
+        },
+        {
+          "path": "mutations/calibration_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2376
+        },
+        {
+          "path": "mutations/clock_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/currentness_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/freeze_mutant.py",
+          "bytes": 6182,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/identity_mutant.py",
+          "bytes": 6184,
+          "compressed_bytes": 2377
+        },
+        {
+          "path": "mutations/mass_mutant.py",
+          "bytes": 6180,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/resolution_mutant.py",
+          "bytes": 6186,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/units_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "primary.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 97246
+        },
+        {
+          "path": "primary_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "primary_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "summary.json",
+          "bytes": 19302,
+          "compressed_bytes": 1564
+        },
+        {
+          "path": "without_atomic_batch.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96683
+        },
+        {
+          "path": "without_atomic_batch_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "without_atomic_batch_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [
+        "clean_replay.sqlite",
+        "database/gigi.wal",
+        "primary.sqlite",
+        "without_atomic_batch.sqlite"
+      ],
+      "uncompressed_bytes": 6985694,
+      "member_count": 39
+    },
+    {
+      "path": "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+      "bytes": 834715,
+      "members": [
+        {
+          "path": "build.log",
+          "bytes": 5062,
+          "compressed_bytes": 1565
+        },
+        {
+          "path": "clean_replay.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96683
+        },
+        {
+          "path": "clean_replay_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "clean_replay_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "database/gigi.wal",
+          "bytes": 3505,
+          "compressed_bytes": 884
+        },
+        {
+          "path": "database/gigi.wal.1796588270.compacted",
+          "bytes": 693388,
+          "compressed_bytes": 87377
+        },
+        {
+          "path": "database/snapshots/_gigi_anomaly_log.dhoom",
+          "bytes": 231,
+          "compressed_bytes": 180
+        },
+        {
+          "path": "database/snapshots/_gigi_audit_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_bundle_log.dhoom",
+          "bytes": 261,
+          "compressed_bytes": 166
+        },
+        {
+          "path": "database/snapshots/_gigi_conn_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_ingest_log.dhoom",
+          "bytes": 188,
+          "compressed_bytes": 148
+        },
+        {
+          "path": "database/snapshots/_gigi_query_log.dhoom",
+          "bytes": 19,
+          "compressed_bytes": 21
+        },
+        {
+          "path": "database/snapshots/_gigi_slow_log.dhoom",
+          "bytes": 18,
+          "compressed_bytes": 20
+        },
+        {
+          "path": "database/snapshots/_gigi_stream_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_system_log.dhoom",
+          "bytes": 20,
+          "compressed_bytes": 22
+        },
+        {
+          "path": "database/snapshots/_gigi_wal_log.dhoom",
+          "bytes": 17,
+          "compressed_bytes": 19
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay.dhoom",
+          "bytes": 26,
+          "compressed_bytes": 28
+        },
+        {
+          "path": "database/snapshots/benchmark_clean_replay_decisions.dhoom",
+          "bytes": 32481,
+          "compressed_bytes": 2626
+        },
+        {
+          "path": "database/snapshots/benchmark_primary.dhoom",
+          "bytes": 267,
+          "compressed_bytes": 207
+        },
+        {
+          "path": "database/snapshots/benchmark_primary_decisions.dhoom",
+          "bytes": 32476,
+          "compressed_bytes": 2625
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch.dhoom",
+          "bytes": 276050,
+          "compressed_bytes": 44077
+        },
+        {
+          "path": "database/snapshots/benchmark_without_atomic_batch_decisions.dhoom",
+          "bytes": 32489,
+          "compressed_bytes": 2652
+        },
+        {
+          "path": "engine.log",
+          "bytes": 353095,
+          "compressed_bytes": 16483
+        },
+        {
+          "path": "http_receipts.jsonl",
+          "bytes": 4421067,
+          "compressed_bytes": 340289
+        },
+        {
+          "path": "mutations/calibration_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2376
+        },
+        {
+          "path": "mutations/clock_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/currentness_mutant.py",
+          "bytes": 6187,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/freeze_mutant.py",
+          "bytes": 6182,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/identity_mutant.py",
+          "bytes": 6184,
+          "compressed_bytes": 2377
+        },
+        {
+          "path": "mutations/mass_mutant.py",
+          "bytes": 6180,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/resolution_mutant.py",
+          "bytes": 6186,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "mutations/units_mutant.py",
+          "bytes": 6181,
+          "compressed_bytes": 2378
+        },
+        {
+          "path": "primary.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 97246
+        },
+        {
+          "path": "primary_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "primary_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "summary.json",
+          "bytes": 38158,
+          "compressed_bytes": 3046
+        },
+        {
+          "path": "without_atomic_batch.sqlite",
+          "bytes": 425984,
+          "compressed_bytes": 96683
+        },
+        {
+          "path": "without_atomic_batch_gigi.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        },
+        {
+          "path": "without_atomic_batch_sqlite.json",
+          "bytes": 48514,
+          "compressed_bytes": 2850
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [
+        "clean_replay.sqlite",
+        "database/gigi.wal",
+        "primary.sqlite",
+        "without_atomic_batch.sqlite"
+      ],
+      "uncompressed_bytes": 7507379,
+      "member_count": 39
+    },
+    {
+      "path": "experiments/cycle_screening_c1/evidence/raw_runs.zip",
+      "bytes": 557557,
+      "members": [
+        {
+          "path": "audit/pack_evidence.py",
+          "bytes": 3345,
+          "compressed_bytes": 1477
+        },
+        {
+          "path": "biochar/offline-tests.log",
+          "bytes": 3377,
+          "compressed_bytes": 780
+        },
+        {
+          "path": "c0_replay/ambiguity_preservation.log",
+          "bytes": 877,
+          "compressed_bytes": 326
+        },
+        {
+          "path": "c0_replay/c0.log",
+          "bytes": 1704,
+          "compressed_bytes": 419
+        },
+        {
+          "path": "c0_replay/finite_settling.log",
+          "bytes": 816,
+          "compressed_bytes": 309
+        },
+        {
+          "path": "c0_replay/forcing.log",
+          "bytes": 815,
+          "compressed_bytes": 324
+        },
+        {
+          "path": "c0_replay/mass_ledger_guard.log",
+          "bytes": 883,
+          "compressed_bytes": 315
+        },
+        {
+          "path": "c0_replay/real_clock.log",
+          "bytes": 839,
+          "compressed_bytes": 318
+        },
+        {
+          "path": "c0_replay/results.json",
+          "bytes": 7056,
+          "compressed_bytes": 2177
+        },
+        {
+          "path": "c0_replay/routed_feed.log",
+          "bytes": 827,
+          "compressed_bytes": 331
+        },
+        {
+          "path": "c0_replay/shared_anchor_guard.log",
+          "bytes": 872,
+          "compressed_bytes": 314
+        },
+        {
+          "path": "c0_replay/state_alignment.log",
+          "bytes": 875,
+          "compressed_bytes": 362
+        },
+        {
+          "path": "c0_replay/tracer_conditioning.log",
+          "bytes": 949,
+          "compressed_bytes": 337
+        },
+        {
+          "path": "engine/all-targets.log",
+          "bytes": 237903,
+          "compressed_bytes": 44433
+        },
+        {
+          "path": "engine/baseline-build.log",
+          "bytes": 7432,
+          "compressed_bytes": 2245
+        },
+        {
+          "path": "final/C0.log",
+          "bytes": 1704,
+          "compressed_bytes": 420
+        },
+        {
+          "path": "final/C1.log",
+          "bytes": 1256,
+          "compressed_bytes": 294
+        },
+        {
+          "path": "final/live/http_receipts.jsonl",
+          "bytes": 1800516,
+          "compressed_bytes": 100262
+        },
+        {
+          "path": "final/live/server.log",
+          "bytes": 3481,
+          "compressed_bytes": 1126
+        },
+        {
+          "path": "final/results.json",
+          "bytes": 11255,
+          "compressed_bytes": 3040
+        },
+        {
+          "path": "initial/C0.log",
+          "bytes": 1704,
+          "compressed_bytes": 420
+        },
+        {
+          "path": "initial/C1.log",
+          "bytes": 1023,
+          "compressed_bytes": 253
+        },
+        {
+          "path": "initial/live/http_receipts.jsonl",
+          "bytes": 1729432,
+          "compressed_bytes": 90485
+        },
+        {
+          "path": "initial/live/server.log",
+          "bytes": 3487,
+          "compressed_bytes": 1130
+        },
+        {
+          "path": "initial/results.json",
+          "bytes": 10070,
+          "compressed_bytes": 2712
+        },
+        {
+          "path": "native_mutants/controller_first_run.py",
+          "bytes": 5512,
+          "compressed_bytes": 2079
+        },
+        {
+          "path": "native_mutants/forcing-build.log",
+          "bytes": 7519,
+          "compressed_bytes": 2285
+        },
+        {
+          "path": "native_mutants/forcing-console.log",
+          "bytes": 2510,
+          "compressed_bytes": 713
+        },
+        {
+          "path": "native_mutants/forcing/C1.log",
+          "bytes": 2383,
+          "compressed_bytes": 644
+        },
+        {
+          "path": "native_mutants/forcing/live/http_receipts.jsonl",
+          "bytes": 1804,
+          "compressed_bytes": 751
+        },
+        {
+          "path": "native_mutants/forcing/live/server.log",
+          "bytes": 3536,
+          "compressed_bytes": 1143
+        },
+        {
+          "path": "native_mutants/forcing/results.json",
+          "bytes": 1603,
+          "compressed_bytes": 746
+        },
+        {
+          "path": "native_mutants/independent_export-build.log",
+          "bytes": 7522,
+          "compressed_bytes": 2284
+        },
+        {
+          "path": "native_mutants/independent_export-console.log",
+          "bytes": 2576,
+          "compressed_bytes": 733
+        },
+        {
+          "path": "native_mutants/independent_export/C1.log",
+          "bytes": 2449,
+          "compressed_bytes": 664
+        },
+        {
+          "path": "native_mutants/independent_export/live/http_receipts.jsonl",
+          "bytes": 1627,
+          "compressed_bytes": 728
+        },
+        {
+          "path": "native_mutants/independent_export/live/server.log",
+          "bytes": 3569,
+          "compressed_bytes": 1151
+        },
+        {
+          "path": "native_mutants/independent_export/results.json",
+          "bytes": 1607,
+          "compressed_bytes": 747
+        },
+        {
+          "path": "native_mutants/mass_units-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/mass_units-console.log",
+          "bytes": 2542,
+          "compressed_bytes": 722
+        },
+        {
+          "path": "native_mutants/mass_units/C1.log",
+          "bytes": 2415,
+          "compressed_bytes": 655
+        },
+        {
+          "path": "native_mutants/mass_units/live/http_receipts.jsonl",
+          "bytes": 1956,
+          "compressed_bytes": 809
+        },
+        {
+          "path": "native_mutants/mass_units/live/server.log",
+          "bytes": 3545,
+          "compressed_bytes": 1145
+        },
+        {
+          "path": "native_mutants/mass_units/results.json",
+          "bytes": 1599,
+          "compressed_bytes": 744
+        },
+        {
+          "path": "native_mutants/phase_carry-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/phase_carry-console.log",
+          "bytes": 2375,
+          "compressed_bytes": 684
+        },
+        {
+          "path": "native_mutants/phase_carry/C1.log",
+          "bytes": 2248,
+          "compressed_bytes": 615
+        },
+        {
+          "path": "native_mutants/phase_carry/live/http_receipts.jsonl",
+          "bytes": 15397,
+          "compressed_bytes": 1174
+        },
+        {
+          "path": "native_mutants/phase_carry/live/server.log",
+          "bytes": 3548,
+          "compressed_bytes": 1143
+        },
+        {
+          "path": "native_mutants/phase_carry/results.json",
+          "bytes": 1612,
+          "compressed_bytes": 753
+        },
+        {
+          "path": "native_mutants/real_clock-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/real_clock-console.log",
+          "bytes": 1865,
+          "compressed_bytes": 735
+        },
+        {
+          "path": "native_mutants/real_clock/C1.log",
+          "bytes": 1738,
+          "compressed_bytes": 662
+        },
+        {
+          "path": "native_mutants/real_clock/live/http_receipts.jsonl",
+          "bytes": 4394,
+          "compressed_bytes": 1488
+        },
+        {
+          "path": "native_mutants/real_clock/live/server.log",
+          "bytes": 3545,
+          "compressed_bytes": 1145
+        },
+        {
+          "path": "native_mutants/real_clock/results.json",
+          "bytes": 1603,
+          "compressed_bytes": 747
+        },
+        {
+          "path": "native_mutants/restored-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/restored-console.log",
+          "bytes": 3061,
+          "compressed_bytes": 669
+        },
+        {
+          "path": "native_mutants/restored/C0.log",
+          "bytes": 1704,
+          "compressed_bytes": 420
+        },
+        {
+          "path": "native_mutants/restored/C1.log",
+          "bytes": 1150,
+          "compressed_bytes": 276
+        },
+        {
+          "path": "native_mutants/restored/live/http_receipts.jsonl",
+          "bytes": 1781226,
+          "compressed_bytes": 99376
+        },
+        {
+          "path": "native_mutants/restored/live/server.log",
+          "bytes": 3539,
+          "compressed_bytes": 1143
+        },
+        {
+          "path": "native_mutants/restored/results.json",
+          "bytes": 10972,
+          "compressed_bytes": 2930
+        },
+        {
+          "path": "native_mutants/results.json",
+          "bytes": 3269,
+          "compressed_bytes": 1082
+        },
+        {
+          "path": "native_mutants/structural_ledger-build.log",
+          "bytes": 7807,
+          "compressed_bytes": 2356
+        },
+        {
+          "path": "native_mutants/structural_ledger-console.log",
+          "bytes": 939,
+          "compressed_bytes": 391
+        },
+        {
+          "path": "native_mutants/structural_ledger/C1.log",
+          "bytes": 812,
+          "compressed_bytes": 324
+        },
+        {
+          "path": "native_mutants/structural_ledger/live/http_receipts.jsonl",
+          "bytes": 3963,
+          "compressed_bytes": 1413
+        },
+        {
+          "path": "native_mutants/structural_ledger/live/server.log",
+          "bytes": 3566,
+          "compressed_bytes": 1149
+        },
+        {
+          "path": "native_mutants/structural_ledger/results.json",
+          "bytes": 1606,
+          "compressed_bytes": 749
+        },
+        {
+          "path": "native_mutants/trace_product-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/trace_product-console.log",
+          "bytes": 932,
+          "compressed_bytes": 408
+        },
+        {
+          "path": "native_mutants/trace_product/C1.log",
+          "bytes": 805,
+          "compressed_bytes": 338
+        },
+        {
+          "path": "native_mutants/trace_product/live/http_receipts.jsonl",
+          "bytes": 2999,
+          "compressed_bytes": 1097
+        },
+        {
+          "path": "native_mutants/trace_product/live/server.log",
+          "bytes": 3554,
+          "compressed_bytes": 1146
+        },
+        {
+          "path": "native_mutants/trace_product/results.json",
+          "bytes": 1602,
+          "compressed_bytes": 747
+        },
+        {
+          "path": "workflow_final/ambiguity_preservation.log",
+          "bytes": 997,
+          "compressed_bytes": 405
+        },
+        {
+          "path": "workflow_final/ambiguity_preservation/C1.log",
+          "bytes": 870,
+          "compressed_bytes": 335
+        },
+        {
+          "path": "workflow_final/ambiguity_preservation/live/http_receipts.jsonl",
+          "bytes": 34055,
+          "compressed_bytes": 6506
+        },
+        {
+          "path": "workflow_final/ambiguity_preservation/live/server.log",
+          "bytes": 3578,
+          "compressed_bytes": 1154
+        },
+        {
+          "path": "workflow_final/ambiguity_preservation/results.json",
+          "bytes": 1755,
+          "compressed_bytes": 820
+        },
+        {
+          "path": "workflow_final/batch_request_carry.log",
+          "bytes": 2278,
+          "compressed_bytes": 786
+        },
+        {
+          "path": "workflow_final/batch_request_carry/C1.log",
+          "bytes": 2151,
+          "compressed_bytes": 711
+        },
+        {
+          "path": "workflow_final/batch_request_carry/live/http_receipts.jsonl",
+          "bytes": 96786,
+          "compressed_bytes": 9329
+        },
+        {
+          "path": "workflow_final/batch_request_carry/live/server.log",
+          "bytes": 3569,
+          "compressed_bytes": 1153
+        },
+        {
+          "path": "workflow_final/batch_request_carry/results.json",
+          "bytes": 1747,
+          "compressed_bytes": 813
+        },
+        {
+          "path": "workflow_final/finite_settling.log",
+          "bytes": 949,
+          "compressed_bytes": 383
+        },
+        {
+          "path": "workflow_final/finite_settling/C0.log",
+          "bytes": 822,
+          "compressed_bytes": 316
+        },
+        {
+          "path": "workflow_final/finite_settling/live/http_receipts.jsonl",
+          "bytes": 790,
+          "compressed_bytes": 426
+        },
+        {
+          "path": "workflow_final/finite_settling/live/server.log",
+          "bytes": 3557,
+          "compressed_bytes": 1148
+        },
+        {
+          "path": "workflow_final/finite_settling/results.json",
+          "bytes": 1761,
+          "compressed_bytes": 825
+        },
+        {
+          "path": "workflow_final/forcing_adapter.log",
+          "bytes": 948,
+          "compressed_bytes": 402
+        },
+        {
+          "path": "workflow_final/forcing_adapter/C0.log",
+          "bytes": 821,
+          "compressed_bytes": 332
+        },
+        {
+          "path": "workflow_final/forcing_adapter/live/http_receipts.jsonl",
+          "bytes": 13037,
+          "compressed_bytes": 1778
+        },
+        {
+          "path": "workflow_final/forcing_adapter/live/server.log",
+          "bytes": 3557,
+          "compressed_bytes": 1152
+        },
+        {
+          "path": "workflow_final/forcing_adapter/results.json",
+          "bytes": 1753,
+          "compressed_bytes": 816
+        },
+        {
+          "path": "workflow_final/long_request_carry.log",
+          "bytes": 1591,
+          "compressed_bytes": 663
+        },
+        {
+          "path": "workflow_final/long_request_carry/C1.log",
+          "bytes": 1464,
+          "compressed_bytes": 593
+        },
+        {
+          "path": "workflow_final/long_request_carry/live/http_receipts.jsonl",
+          "bytes": 19377,
+          "compressed_bytes": 1954
+        },
+        {
+          "path": "workflow_final/long_request_carry/live/server.log",
+          "bytes": 3567,
+          "compressed_bytes": 1153
+        },
+        {
+          "path": "workflow_final/long_request_carry/results.json",
+          "bytes": 1745,
+          "compressed_bytes": 810
+        },
+        {
+          "path": "workflow_final/real_clock_adapter.log",
+          "bytes": 974,
+          "compressed_bytes": 400
+        },
+        {
+          "path": "workflow_final/real_clock_adapter/C0.log",
+          "bytes": 847,
+          "compressed_bytes": 329
+        },
+        {
+          "path": "workflow_final/real_clock_adapter/live/http_receipts.jsonl",
+          "bytes": 20486,
+          "compressed_bytes": 1894
+        },
+        {
+          "path": "workflow_final/real_clock_adapter/live/server.log",
+          "bytes": 3566,
+          "compressed_bytes": 1152
+        },
+        {
+          "path": "workflow_final/real_clock_adapter/results.json",
+          "bytes": 1763,
+          "compressed_bytes": 824
+        },
+        {
+          "path": "workflow_final/results.json",
+          "bytes": 3688,
+          "compressed_bytes": 987
+        },
+        {
+          "path": "workflow_final/routed_feed.log",
+          "bytes": 987,
+          "compressed_bytes": 414
+        },
+        {
+          "path": "workflow_final/routed_feed/C1.log",
+          "bytes": 860,
+          "compressed_bytes": 347
+        },
+        {
+          "path": "workflow_final/routed_feed/live/http_receipts.jsonl",
+          "bytes": 6414,
+          "compressed_bytes": 2009
+        },
+        {
+          "path": "workflow_final/routed_feed/live/server.log",
+          "bytes": 3545,
+          "compressed_bytes": 1149
+        },
+        {
+          "path": "workflow_final/routed_feed/results.json",
+          "bytes": 1755,
+          "compressed_bytes": 820
+        },
+        {
+          "path": "workflow_final/shared_anchor_guard.log",
+          "bytes": 1006,
+          "compressed_bytes": 390
+        },
+        {
+          "path": "workflow_final/shared_anchor_guard/C0.log",
+          "bytes": 878,
+          "compressed_bytes": 320
+        },
+        {
+          "path": "workflow_final/shared_anchor_guard/live/http_receipts.jsonl",
+          "bytes": 41752,
+          "compressed_bytes": 3169
+        },
+        {
+          "path": "workflow_final/shared_anchor_guard/live/server.log",
+          "bytes": 3570,
+          "compressed_bytes": 1154
+        },
+        {
+          "path": "workflow_final/shared_anchor_guard/results.json",
+          "bytes": 1759,
+          "compressed_bytes": 819
+        },
+        {
+          "path": "workflow_final/state_alignment.log",
+          "bytes": 1007,
+          "compressed_bytes": 437
+        },
+        {
+          "path": "workflow_final/state_alignment/C0.log",
+          "bytes": 879,
+          "compressed_bytes": 367
+        },
+        {
+          "path": "workflow_final/state_alignment/live/http_receipts.jsonl",
+          "bytes": 41752,
+          "compressed_bytes": 3169
+        },
+        {
+          "path": "workflow_final/state_alignment/live/server.log",
+          "bytes": 3557,
+          "compressed_bytes": 1151
+        },
+        {
+          "path": "workflow_final/state_alignment/results.json",
+          "bytes": 1759,
+          "compressed_bytes": 820
+        },
+        {
+          "path": "workflow_final/tracer_conditioning.log",
+          "bytes": 1010,
+          "compressed_bytes": 407
+        },
+        {
+          "path": "workflow_final/tracer_conditioning/C1.log",
+          "bytes": 883,
+          "compressed_bytes": 336
+        },
+        {
+          "path": "workflow_final/tracer_conditioning/live/http_receipts.jsonl",
+          "bytes": 52578,
+          "compressed_bytes": 10202
+        },
+        {
+          "path": "workflow_final/tracer_conditioning/live/server.log",
+          "bytes": 3569,
+          "compressed_bytes": 1152
+        },
+        {
+          "path": "workflow_final/tracer_conditioning/results.json",
+          "bytes": 1755,
+          "compressed_bytes": 819
+        },
+        {
+          "path": "workflow_mutants/ambiguity_preservation.log",
+          "bytes": 997,
+          "compressed_bytes": 405
+        },
+        {
+          "path": "workflow_mutants/ambiguity_preservation/C1.log",
+          "bytes": 870,
+          "compressed_bytes": 335
+        },
+        {
+          "path": "workflow_mutants/ambiguity_preservation/live/http_receipts.jsonl",
+          "bytes": 34055,
+          "compressed_bytes": 6506
+        },
+        {
+          "path": "workflow_mutants/ambiguity_preservation/live/server.log",
+          "bytes": 3584,
+          "compressed_bytes": 1154
+        },
+        {
+          "path": "workflow_mutants/ambiguity_preservation/results.json",
+          "bytes": 1755,
+          "compressed_bytes": 818
+        },
+        {
+          "path": "workflow_mutants/finite_settling.log",
+          "bytes": 949,
+          "compressed_bytes": 383
+        },
+        {
+          "path": "workflow_mutants/finite_settling/C0.log",
+          "bytes": 822,
+          "compressed_bytes": 315
+        },
+        {
+          "path": "workflow_mutants/finite_settling/live/http_receipts.jsonl",
+          "bytes": 790,
+          "compressed_bytes": 426
+        },
+        {
+          "path": "workflow_mutants/finite_settling/live/server.log",
+          "bytes": 3563,
+          "compressed_bytes": 1152
+        },
+        {
+          "path": "workflow_mutants/finite_settling/results.json",
+          "bytes": 1761,
+          "compressed_bytes": 825
+        },
+        {
+          "path": "workflow_mutants/forcing_adapter.log",
+          "bytes": 948,
+          "compressed_bytes": 402
+        },
+        {
+          "path": "workflow_mutants/forcing_adapter/C0.log",
+          "bytes": 821,
+          "compressed_bytes": 332
+        },
+        {
+          "path": "workflow_mutants/forcing_adapter/live/http_receipts.jsonl",
+          "bytes": 13037,
+          "compressed_bytes": 1778
+        },
+        {
+          "path": "workflow_mutants/forcing_adapter/live/server.log",
+          "bytes": 3563,
+          "compressed_bytes": 1152
+        },
+        {
+          "path": "workflow_mutants/forcing_adapter/results.json",
+          "bytes": 1753,
+          "compressed_bytes": 814
+        },
+        {
+          "path": "workflow_mutants/real_clock_adapter.log",
+          "bytes": 974,
+          "compressed_bytes": 398
+        },
+        {
+          "path": "workflow_mutants/real_clock_adapter/C0.log",
+          "bytes": 847,
+          "compressed_bytes": 328
+        },
+        {
+          "path": "workflow_mutants/real_clock_adapter/live/http_receipts.jsonl",
+          "bytes": 20486,
+          "compressed_bytes": 1894
+        },
+        {
+          "path": "workflow_mutants/real_clock_adapter/live/server.log",
+          "bytes": 3572,
+          "compressed_bytes": 1154
+        },
+        {
+          "path": "workflow_mutants/real_clock_adapter/results.json",
+          "bytes": 1763,
+          "compressed_bytes": 824
+        },
+        {
+          "path": "workflow_mutants/results.json",
+          "bytes": 2991,
+          "compressed_bytes": 849
+        },
+        {
+          "path": "workflow_mutants/routed_feed.log",
+          "bytes": 987,
+          "compressed_bytes": 413
+        },
+        {
+          "path": "workflow_mutants/routed_feed/C1.log",
+          "bytes": 860,
+          "compressed_bytes": 346
+        },
+        {
+          "path": "workflow_mutants/routed_feed/live/http_receipts.jsonl",
+          "bytes": 6414,
+          "compressed_bytes": 2009
+        },
+        {
+          "path": "workflow_mutants/routed_feed/live/server.log",
+          "bytes": 3551,
+          "compressed_bytes": 1149
+        },
+        {
+          "path": "workflow_mutants/routed_feed/results.json",
+          "bytes": 1755,
+          "compressed_bytes": 821
+        },
+        {
+          "path": "workflow_mutants/shared_anchor_guard.log",
+          "bytes": 1006,
+          "compressed_bytes": 390
+        },
+        {
+          "path": "workflow_mutants/shared_anchor_guard/C0.log",
+          "bytes": 878,
+          "compressed_bytes": 321
+        },
+        {
+          "path": "workflow_mutants/shared_anchor_guard/live/http_receipts.jsonl",
+          "bytes": 41752,
+          "compressed_bytes": 3169
+        },
+        {
+          "path": "workflow_mutants/shared_anchor_guard/live/server.log",
+          "bytes": 3575,
+          "compressed_bytes": 1155
+        },
+        {
+          "path": "workflow_mutants/shared_anchor_guard/results.json",
+          "bytes": 1759,
+          "compressed_bytes": 820
+        },
+        {
+          "path": "workflow_mutants/state_alignment.log",
+          "bytes": 1007,
+          "compressed_bytes": 436
+        },
+        {
+          "path": "workflow_mutants/state_alignment/C0.log",
+          "bytes": 879,
+          "compressed_bytes": 368
+        },
+        {
+          "path": "workflow_mutants/state_alignment/live/http_receipts.jsonl",
+          "bytes": 41752,
+          "compressed_bytes": 3169
+        },
+        {
+          "path": "workflow_mutants/state_alignment/live/server.log",
+          "bytes": 3563,
+          "compressed_bytes": 1151
+        },
+        {
+          "path": "workflow_mutants/state_alignment/results.json",
+          "bytes": 1759,
+          "compressed_bytes": 819
+        },
+        {
+          "path": "workflow_mutants/tracer_conditioning.log",
+          "bytes": 1010,
+          "compressed_bytes": 407
+        },
+        {
+          "path": "workflow_mutants/tracer_conditioning/C1.log",
+          "bytes": 883,
+          "compressed_bytes": 336
+        },
+        {
+          "path": "workflow_mutants/tracer_conditioning/live/http_receipts.jsonl",
+          "bytes": 52578,
+          "compressed_bytes": 10202
+        },
+        {
+          "path": "workflow_mutants/tracer_conditioning/live/server.log",
+          "bytes": 3575,
+          "compressed_bytes": 1156
+        },
+        {
+          "path": "workflow_mutants/tracer_conditioning/results.json",
+          "bytes": 1755,
+          "compressed_bytes": 818
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [],
+      "uncompressed_bytes": 6474066,
+      "member_count": 168
+    },
+    {
+      "path": "experiments/cycle_screening_c2/evidence/raw_runs.zip",
+      "bytes": 517655,
+      "members": [
+        {
+          "path": "audit/pack_evidence.py",
+          "bytes": 3334,
+          "compressed_bytes": 1449
+        },
+        {
+          "path": "biochar/offline-tests.log",
+          "bytes": 3377,
+          "compressed_bytes": 781
+        },
+        {
+          "path": "c0_replay/ambiguity_preservation.log",
+          "bytes": 877,
+          "compressed_bytes": 326
+        },
+        {
+          "path": "c0_replay/c0.log",
+          "bytes": 1704,
+          "compressed_bytes": 420
+        },
+        {
+          "path": "c0_replay/finite_settling.log",
+          "bytes": 816,
+          "compressed_bytes": 308
+        },
+        {
+          "path": "c0_replay/forcing.log",
+          "bytes": 815,
+          "compressed_bytes": 324
+        },
+        {
+          "path": "c0_replay/mass_ledger_guard.log",
+          "bytes": 883,
+          "compressed_bytes": 314
+        },
+        {
+          "path": "c0_replay/real_clock.log",
+          "bytes": 839,
+          "compressed_bytes": 320
+        },
+        {
+          "path": "c0_replay/results.json",
+          "bytes": 7056,
+          "compressed_bytes": 2177
+        },
+        {
+          "path": "c0_replay/routed_feed.log",
+          "bytes": 827,
+          "compressed_bytes": 330
+        },
+        {
+          "path": "c0_replay/shared_anchor_guard.log",
+          "bytes": 872,
+          "compressed_bytes": 313
+        },
+        {
+          "path": "c0_replay/state_alignment.log",
+          "bytes": 875,
+          "compressed_bytes": 359
+        },
+        {
+          "path": "c0_replay/tracer_conditioning.log",
+          "bytes": 949,
+          "compressed_bytes": 338
+        },
+        {
+          "path": "c1_replay/C0.log",
+          "bytes": 1704,
+          "compressed_bytes": 420
+        },
+        {
+          "path": "c1_replay/C1.log",
+          "bytes": 1256,
+          "compressed_bytes": 297
+        },
+        {
+          "path": "c1_replay/live/http_receipts.jsonl",
+          "bytes": 1800516,
+          "compressed_bytes": 100262
+        },
+        {
+          "path": "c1_replay/live/server.log",
+          "bytes": 3493,
+          "compressed_bytes": 1130
+        },
+        {
+          "path": "c1_replay/results.json",
+          "bytes": 11381,
+          "compressed_bytes": 3094
+        },
+        {
+          "path": "engine/all-targets.log",
+          "bytes": 237902,
+          "compressed_bytes": 44402
+        },
+        {
+          "path": "engine/baseline-build.log",
+          "bytes": 7432,
+          "compressed_bytes": 2245
+        },
+        {
+          "path": "initial/live/http_receipts.jsonl",
+          "bytes": 600670,
+          "compressed_bytes": 52758
+        },
+        {
+          "path": "initial/live/server.log",
+          "bytes": 16851,
+          "compressed_bytes": 2005
+        },
+        {
+          "path": "initial/results.json",
+          "bytes": 103794,
+          "compressed_bytes": 3730
+        },
+        {
+          "path": "initial/tests.log",
+          "bytes": 1138,
+          "compressed_bytes": 241
+        },
+        {
+          "path": "native_mutants/failure_precedence-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/failure_precedence-console.log",
+          "bytes": 1429,
+          "compressed_bytes": 525
+        },
+        {
+          "path": "native_mutants/failure_precedence/live/http_receipts.jsonl",
+          "bytes": 218773,
+          "compressed_bytes": 19999
+        },
+        {
+          "path": "native_mutants/failure_precedence/live/server.log",
+          "bytes": 6460,
+          "compressed_bytes": 1508
+        },
+        {
+          "path": "native_mutants/failure_precedence/results.json",
+          "bytes": 1749,
+          "compressed_bytes": 878
+        },
+        {
+          "path": "native_mutants/failure_precedence/tests.log",
+          "bytes": 1346,
+          "compressed_bytes": 480
+        },
+        {
+          "path": "native_mutants/incomplete_counterfactuals-build.log",
+          "bytes": 7574,
+          "compressed_bytes": 2289
+        },
+        {
+          "path": "native_mutants/incomplete_counterfactuals-console.log",
+          "bytes": 1613,
+          "compressed_bytes": 600
+        },
+        {
+          "path": "native_mutants/incomplete_counterfactuals/live/http_receipts.jsonl",
+          "bytes": 219426,
+          "compressed_bytes": 20194
+        },
+        {
+          "path": "native_mutants/incomplete_counterfactuals/live/server.log",
+          "bytes": 6477,
+          "compressed_bytes": 1524
+        },
+        {
+          "path": "native_mutants/incomplete_counterfactuals/results.json",
+          "bytes": 5310,
+          "compressed_bytes": 1157
+        },
+        {
+          "path": "native_mutants/incomplete_counterfactuals/tests.log",
+          "bytes": 1530,
+          "compressed_bytes": 559
+        },
+        {
+          "path": "native_mutants/missing_is_failure-build.log",
+          "bytes": 7228,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/missing_is_failure-console.log",
+          "bytes": 1424,
+          "compressed_bytes": 529
+        },
+        {
+          "path": "native_mutants/missing_is_failure/live/http_receipts.jsonl",
+          "bytes": 220048,
+          "compressed_bytes": 20430
+        },
+        {
+          "path": "native_mutants/missing_is_failure/live/server.log",
+          "bytes": 6437,
+          "compressed_bytes": 1509
+        },
+        {
+          "path": "native_mutants/missing_is_failure/results.json",
+          "bytes": 1738,
+          "compressed_bytes": 876
+        },
+        {
+          "path": "native_mutants/missing_is_failure/tests.log",
+          "bytes": 1341,
+          "compressed_bytes": 486
+        },
+        {
+          "path": "native_mutants/restored-build.log",
+          "bytes": 7229,
+          "compressed_bytes": 2226
+        },
+        {
+          "path": "native_mutants/restored-console.log",
+          "bytes": 1221,
+          "compressed_bytes": 293
+        },
+        {
+          "path": "native_mutants/restored/live/http_receipts.jsonl",
+          "bytes": 600670,
+          "compressed_bytes": 52758
+        },
+        {
+          "path": "native_mutants/restored/live/server.log",
+          "bytes": 16903,
+          "compressed_bytes": 2026
+        },
+        {
+          "path": "native_mutants/restored/results.json",
+          "bytes": 103920,
+          "compressed_bytes": 3788
+        },
+        {
+          "path": "native_mutants/restored/tests.log",
+          "bytes": 1138,
+          "compressed_bytes": 242
+        },
+        {
+          "path": "native_mutants/results.json",
+          "bytes": 1176,
+          "compressed_bytes": 534
+        },
+        {
+          "path": "python_mutants/holdout_gigi.log",
+          "bytes": 1241,
+          "compressed_bytes": 532
+        },
+        {
+          "path": "python_mutants/holdout_gigi/live/http_receipts.jsonl",
+          "bytes": 243217,
+          "compressed_bytes": 21095
+        },
+        {
+          "path": "python_mutants/holdout_gigi/live/server.log",
+          "bytes": 5397,
+          "compressed_bytes": 1424
+        },
+        {
+          "path": "python_mutants/holdout_gigi/results.json",
+          "bytes": 1748,
+          "compressed_bytes": 880
+        },
+        {
+          "path": "python_mutants/holdout_gigi/tests.log",
+          "bytes": 1159,
+          "compressed_bytes": 489
+        },
+        {
+          "path": "python_mutants/holdout_sqlite.log",
+          "bytes": 1241,
+          "compressed_bytes": 532
+        },
+        {
+          "path": "python_mutants/holdout_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/holdout_sqlite/live/server.log",
+          "bytes": 3554,
+          "compressed_bytes": 1149
+        },
+        {
+          "path": "python_mutants/holdout_sqlite/results.json",
+          "bytes": 1750,
+          "compressed_bytes": 879
+        },
+        {
+          "path": "python_mutants/holdout_sqlite/tests.log",
+          "bytes": 1159,
+          "compressed_bytes": 489
+        },
+        {
+          "path": "python_mutants/latest_revision_gigi.log",
+          "bytes": 1175,
+          "compressed_bytes": 474
+        },
+        {
+          "path": "python_mutants/latest_revision_gigi/live/http_receipts.jsonl",
+          "bytes": 226573,
+          "compressed_bytes": 20542
+        },
+        {
+          "path": "python_mutants/latest_revision_gigi/live/server.log",
+          "bytes": 7413,
+          "compressed_bytes": 1558
+        },
+        {
+          "path": "python_mutants/latest_revision_gigi/results.json",
+          "bytes": 4774,
+          "compressed_bytes": 1138
+        },
+        {
+          "path": "python_mutants/latest_revision_gigi/tests.log",
+          "bytes": 1092,
+          "compressed_bytes": 431
+        },
+        {
+          "path": "python_mutants/latest_revision_sqlite.log",
+          "bytes": 1174,
+          "compressed_bytes": 471
+        },
+        {
+          "path": "python_mutants/latest_revision_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/latest_revision_sqlite/live/server.log",
+          "bytes": 3578,
+          "compressed_bytes": 1154
+        },
+        {
+          "path": "python_mutants/latest_revision_sqlite/results.json",
+          "bytes": 4779,
+          "compressed_bytes": 1139
+        },
+        {
+          "path": "python_mutants/latest_revision_sqlite/tests.log",
+          "bytes": 1092,
+          "compressed_bytes": 430
+        },
+        {
+          "path": "python_mutants/results.json",
+          "bytes": 4153,
+          "compressed_bytes": 754
+        },
+        {
+          "path": "python_mutants/signed_uptake_gigi.log",
+          "bytes": 1228,
+          "compressed_bytes": 505
+        },
+        {
+          "path": "python_mutants/signed_uptake_gigi/live/http_receipts.jsonl",
+          "bytes": 226283,
+          "compressed_bytes": 20480
+        },
+        {
+          "path": "python_mutants/signed_uptake_gigi/live/server.log",
+          "bytes": 6453,
+          "compressed_bytes": 1512
+        },
+        {
+          "path": "python_mutants/signed_uptake_gigi/results.json",
+          "bytes": 1747,
+          "compressed_bytes": 877
+        },
+        {
+          "path": "python_mutants/signed_uptake_gigi/tests.log",
+          "bytes": 1145,
+          "compressed_bytes": 461
+        },
+        {
+          "path": "python_mutants/signed_uptake_sqlite.log",
+          "bytes": 1227,
+          "compressed_bytes": 505
+        },
+        {
+          "path": "python_mutants/signed_uptake_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/signed_uptake_sqlite/live/server.log",
+          "bytes": 3572,
+          "compressed_bytes": 1156
+        },
+        {
+          "path": "python_mutants/signed_uptake_sqlite/results.json",
+          "bytes": 1748,
+          "compressed_bytes": 877
+        },
+        {
+          "path": "python_mutants/signed_uptake_sqlite/tests.log",
+          "bytes": 1145,
+          "compressed_bytes": 462
+        },
+        {
+          "path": "python_mutants/sql_failure_precedence_sqlite.log",
+          "bytes": 1383,
+          "compressed_bytes": 513
+        },
+        {
+          "path": "python_mutants/sql_failure_precedence_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/sql_failure_precedence_sqlite/live/server.log",
+          "bytes": 3599,
+          "compressed_bytes": 1159
+        },
+        {
+          "path": "python_mutants/sql_failure_precedence_sqlite/results.json",
+          "bytes": 1750,
+          "compressed_bytes": 879
+        },
+        {
+          "path": "python_mutants/sql_failure_precedence_sqlite/tests.log",
+          "bytes": 1301,
+          "compressed_bytes": 471
+        },
+        {
+          "path": "python_mutants/sql_missing_sqlite.log",
+          "bytes": 1378,
+          "compressed_bytes": 519
+        },
+        {
+          "path": "python_mutants/sql_missing_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/sql_missing_sqlite/live/server.log",
+          "bytes": 3566,
+          "compressed_bytes": 1151
+        },
+        {
+          "path": "python_mutants/sql_missing_sqlite/results.json",
+          "bytes": 1739,
+          "compressed_bytes": 874
+        },
+        {
+          "path": "python_mutants/sql_missing_sqlite/tests.log",
+          "bytes": 1296,
+          "compressed_bytes": 477
+        },
+        {
+          "path": "python_mutants/study_scope_gigi.log",
+          "bytes": 1373,
+          "compressed_bytes": 523
+        },
+        {
+          "path": "python_mutants/study_scope_gigi/live/http_receipts.jsonl",
+          "bytes": 220471,
+          "compressed_bytes": 20415
+        },
+        {
+          "path": "python_mutants/study_scope_gigi/live/server.log",
+          "bytes": 6426,
+          "compressed_bytes": 1512
+        },
+        {
+          "path": "python_mutants/study_scope_gigi/results.json",
+          "bytes": 1736,
+          "compressed_bytes": 870
+        },
+        {
+          "path": "python_mutants/study_scope_gigi/tests.log",
+          "bytes": 1290,
+          "compressed_bytes": 479
+        },
+        {
+          "path": "python_mutants/study_scope_sqlite.log",
+          "bytes": 1374,
+          "compressed_bytes": 513
+        },
+        {
+          "path": "python_mutants/study_scope_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/study_scope_sqlite/live/server.log",
+          "bytes": 3566,
+          "compressed_bytes": 1153
+        },
+        {
+          "path": "python_mutants/study_scope_sqlite/results.json",
+          "bytes": 1737,
+          "compressed_bytes": 870
+        },
+        {
+          "path": "python_mutants/study_scope_sqlite/tests.log",
+          "bytes": 1292,
+          "compressed_bytes": 469
+        },
+        {
+          "path": "python_mutants/units_gigi.log",
+          "bytes": 1373,
+          "compressed_bytes": 507
+        },
+        {
+          "path": "python_mutants/units_gigi/live/http_receipts.jsonl",
+          "bytes": 220076,
+          "compressed_bytes": 20394
+        },
+        {
+          "path": "python_mutants/units_gigi/live/server.log",
+          "bytes": 6406,
+          "compressed_bytes": 1505
+        },
+        {
+          "path": "python_mutants/units_gigi/results.json",
+          "bytes": 1736,
+          "compressed_bytes": 872
+        },
+        {
+          "path": "python_mutants/units_gigi/tests.log",
+          "bytes": 1290,
+          "compressed_bytes": 463
+        },
+        {
+          "path": "python_mutants/units_sqlite.log",
+          "bytes": 1374,
+          "compressed_bytes": 511
+        },
+        {
+          "path": "python_mutants/units_sqlite/live/http_receipts.jsonl",
+          "bytes": 0,
+          "compressed_bytes": 2
+        },
+        {
+          "path": "python_mutants/units_sqlite/live/server.log",
+          "bytes": 3548,
+          "compressed_bytes": 1148
+        },
+        {
+          "path": "python_mutants/units_sqlite/results.json",
+          "bytes": 1737,
+          "compressed_bytes": 871
+        },
+        {
+          "path": "python_mutants/units_sqlite/tests.log",
+          "bytes": 1292,
+          "compressed_bytes": 467
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [],
+      "uncompressed_bytes": 5513675,
+      "member_count": 110
+    },
+    {
+      "path": "experiments/measurement_design/evidence.zip",
+      "bytes": 669607,
+      "members": [
+        {
+          "path": "initial/live/http_receipts.jsonl",
+          "bytes": 136309,
+          "compressed_bytes": 10734
+        },
+        {
+          "path": "initial/live/server.log",
+          "bytes": 3511,
+          "compressed_bytes": 1136
+        },
+        {
+          "path": "initial/results.json",
+          "bytes": 89009,
+          "compressed_bytes": 5482
+        },
+        {
+          "path": "initial/tests.log",
+          "bytes": 1091,
+          "compressed_bytes": 224
+        },
+        {
+          "path": "early_strategy_smoke/live/http_receipts.jsonl",
+          "bytes": 51698,
+          "compressed_bytes": 3441
+        },
+        {
+          "path": "early_strategy_smoke/live/server.log",
+          "bytes": 3539,
+          "compressed_bytes": 1140
+        },
+        {
+          "path": "early_strategy_smoke/results.json",
+          "bytes": 1797,
+          "compressed_bytes": 844
+        },
+        {
+          "path": "early_strategy_smoke/tests.log",
+          "bytes": 8392,
+          "compressed_bytes": 920
+        },
+        {
+          "path": "voracity_initial/live/http_receipts.jsonl",
+          "bytes": 305013,
+          "compressed_bytes": 17463
+        },
+        {
+          "path": "voracity_initial/live/server.log",
+          "bytes": 3455,
+          "compressed_bytes": 1131
+        },
+        {
+          "path": "voracity_initial/results.json",
+          "bytes": 254319,
+          "compressed_bytes": 12086
+        },
+        {
+          "path": "voracity_initial/tests.log",
+          "bytes": 1503,
+          "compressed_bytes": 266
+        },
+        {
+          "path": "mutations/availability-build.log",
+          "bytes": 7236,
+          "compressed_bytes": 2230
+        },
+        {
+          "path": "mutations/availability-test_availability/live/http_receipts.jsonl",
+          "bytes": 4266,
+          "compressed_bytes": 1487
+        },
+        {
+          "path": "mutations/availability-test_availability/live/server.log",
+          "bytes": 3602,
+          "compressed_bytes": 1150
+        },
+        {
+          "path": "mutations/availability-test_availability/results.json",
+          "bytes": 1905,
+          "compressed_bytes": 901
+        },
+        {
+          "path": "mutations/availability-test_availability/tests.log",
+          "bytes": 1092,
+          "compressed_bytes": 424
+        },
+        {
+          "path": "mutations/availability-test_availability-console.log",
+          "bytes": 1174,
+          "compressed_bytes": 468
+        },
+        {
+          "path": "mutations/budget-build.log",
+          "bytes": 7236,
+          "compressed_bytes": 2230
+        },
+        {
+          "path": "mutations/budget-test_budget/live/http_receipts.jsonl",
+          "bytes": 4254,
+          "compressed_bytes": 1479
+        },
+        {
+          "path": "mutations/budget-test_budget/live/server.log",
+          "bytes": 3567,
+          "compressed_bytes": 1148
+        },
+        {
+          "path": "mutations/budget-test_budget/results.json",
+          "bytes": 1899,
+          "compressed_bytes": 896
+        },
+        {
+          "path": "mutations/budget-test_budget/tests.log",
+          "bytes": 1062,
+          "compressed_bytes": 418
+        },
+        {
+          "path": "mutations/budget-test_budget-console.log",
+          "bytes": 1144,
+          "compressed_bytes": 461
+        },
+        {
+          "path": "mutations/floor-build.log",
+          "bytes": 7236,
+          "compressed_bytes": 2230
+        },
+        {
+          "path": "mutations/floor-test_floor/live/http_receipts.jsonl",
+          "bytes": 4569,
+          "compressed_bytes": 1511
+        },
+        {
+          "path": "mutations/floor-test_floor/live/server.log",
+          "bytes": 3560,
+          "compressed_bytes": 1149
+        },
+        {
+          "path": "mutations/floor-test_floor/results.json",
+          "bytes": 1898,
+          "compressed_bytes": 894
+        },
+        {
+          "path": "mutations/floor-test_floor/tests.log",
+          "bytes": 860,
+          "compressed_bytes": 339
+        },
+        {
+          "path": "mutations/floor-test_floor-console.log",
+          "bytes": 942,
+          "compressed_bytes": 386
+        },
+        {
+          "path": "mutations/geometry_coordinates-build.log",
+          "bytes": 7237,
+          "compressed_bytes": 2231
+        },
+        {
+          "path": "mutations/geometry_coordinates-test_geometry_objective/live/http_receipts.jsonl",
+          "bytes": 4460,
+          "compressed_bytes": 1566
+        },
+        {
+          "path": "mutations/geometry_coordinates-test_geometry_objective/live/server.log",
+          "bytes": 3644,
+          "compressed_bytes": 1160
+        },
+        {
+          "path": "mutations/geometry_coordinates-test_geometry_objective/results.json",
+          "bytes": 1911,
+          "compressed_bytes": 897
+        },
+        {
+          "path": "mutations/geometry_coordinates-test_geometry_objective/tests.log",
+          "bytes": 986,
+          "compressed_bytes": 370
+        },
+        {
+          "path": "mutations/geometry_coordinates-test_geometry_objective-console.log",
+          "bytes": 1068,
+          "compressed_bytes": 417
+        },
+        {
+          "path": "mutations/geometry_pair-build.log",
+          "bytes": 7547,
+          "compressed_bytes": 2299
+        },
+        {
+          "path": "mutations/geometry_pair-test_geometry_joint/live/http_receipts.jsonl",
+          "bytes": 4791,
+          "compressed_bytes": 1597
+        },
+        {
+          "path": "mutations/geometry_pair-test_geometry_joint/live/server.log",
+          "bytes": 3611,
+          "compressed_bytes": 1154
+        },
+        {
+          "path": "mutations/geometry_pair-test_geometry_joint/results.json",
+          "bytes": 1907,
+          "compressed_bytes": 896
+        },
+        {
+          "path": "mutations/geometry_pair-test_geometry_joint/tests.log",
+          "bytes": 1004,
+          "compressed_bytes": 405
+        },
+        {
+          "path": "mutations/geometry_pair-test_geometry_joint-console.log",
+          "bytes": 1086,
+          "compressed_bytes": 450
+        },
+        {
+          "path": "mutations/joint_search-build.log",
+          "bytes": 7236,
+          "compressed_bytes": 2230
+        },
+        {
+          "path": "mutations/joint_search-test_joint_search/live/http_receipts.jsonl",
+          "bytes": 4301,
+          "compressed_bytes": 1511
+        },
+        {
+          "path": "mutations/joint_search-test_joint_search/live/server.log",
+          "bytes": 3602,
+          "compressed_bytes": 1153
+        },
+        {
+          "path": "mutations/joint_search-test_joint_search/results.json",
+          "bytes": 1905,
+          "compressed_bytes": 900
+        },
+        {
+          "path": "mutations/joint_search-test_joint_search/tests.log",
+          "bytes": 994,
+          "compressed_bytes": 406
+        },
+        {
+          "path": "mutations/joint_search-test_joint_search-console.log",
+          "bytes": 1076,
+          "compressed_bytes": 449
+        },
+        {
+          "path": "mutations/model_not_nuisance-build.log",
+          "bytes": 7236,
+          "compressed_bytes": 2230
+        },
+        {
+          "path": "mutations/model_not_nuisance-test_model_not_nuisance/live/http_receipts.jsonl",
+          "bytes": 3879,
+          "compressed_bytes": 1463
+        },
+        {
+          "path": "mutations/model_not_nuisance-test_model_not_nuisance/live/server.log",
+          "bytes": 3638,
+          "compressed_bytes": 1157
+        },
+        {
+          "path": "mutations/model_not_nuisance-test_model_not_nuisance/results.json",
+          "bytes": 1911,
+          "compressed_bytes": 902
+        },
+        {
+          "path": "mutations/model_not_nuisance-test_model_not_nuisance/tests.log",
+          "bytes": 925,
+          "compressed_bytes": 351
+        },
+        {
+          "path": "mutations/model_not_nuisance-test_model_not_nuisance-console.log",
+          "bytes": 1007,
+          "compressed_bytes": 397
+        },
+        {
+          "path": "mutations/posterior-build.log",
+          "bytes": 7547,
+          "compressed_bytes": 2303
+        },
+        {
+          "path": "mutations/posterior-test_geometry_online/live/http_receipts.jsonl",
+          "bytes": 4888,
+          "compressed_bytes": 1626
+        },
+        {
+          "path": "mutations/posterior-test_geometry_online/live/server.log",
+          "bytes": 3602,
+          "compressed_bytes": 1156
+        },
+        {
+          "path": "mutations/posterior-test_geometry_online/results.json",
+          "bytes": 1908,
+          "compressed_bytes": 896
+        },
+        {
+          "path": "mutations/posterior-test_geometry_online/tests.log",
+          "bytes": 888,
+          "compressed_bytes": 393
+        },
+        {
+          "path": "mutations/posterior-test_geometry_online-console.log",
+          "bytes": 970,
+          "compressed_bytes": 437
+        },
+        {
+          "path": "mutations/posterior-test_posterior/live/http_receipts.jsonl",
+          "bytes": 4246,
+          "compressed_bytes": 1525
+        },
+        {
+          "path": "mutations/posterior-test_posterior/live/server.log",
+          "bytes": 3584,
+          "compressed_bytes": 1150
+        },
+        {
+          "path": "mutations/posterior-test_posterior/results.json",
+          "bytes": 1902,
+          "compressed_bytes": 896
+        },
+        {
+          "path": "mutations/posterior-test_posterior/tests.log",
+          "bytes": 787,
+          "compressed_bytes": 332
+        },
+        {
+          "path": "mutations/posterior-test_posterior-console.log",
+          "bytes": 869,
+          "compressed_bytes": 378
+        },
+        {
+          "path": "mutations/restored/live/http_receipts.jsonl",
+          "bytes": 305013,
+          "compressed_bytes": 17463
+        },
+        {
+          "path": "mutations/restored/live/server.log",
+          "bytes": 3536,
+          "compressed_bytes": 1139
+        },
+        {
+          "path": "mutations/restored/results.json",
+          "bytes": 254319,
+          "compressed_bytes": 12089
+        },
+        {
+          "path": "mutations/restored/tests.log",
+          "bytes": 1503,
+          "compressed_bytes": 267
+        },
+        {
+          "path": "mutations/restored-build.log",
+          "bytes": 7237,
+          "compressed_bytes": 2231
+        },
+        {
+          "path": "mutations/restored-console.log",
+          "bytes": 1586,
+          "compressed_bytes": 322
+        },
+        {
+          "path": "mutations/results.json",
+          "bytes": 4468,
+          "compressed_bytes": 1326
+        },
+        {
+          "path": "mutations/shared_nuisance-build.log",
+          "bytes": 7237,
+          "compressed_bytes": 2231
+        },
+        {
+          "path": "mutations/shared_nuisance-test_geometry_joint/live/http_receipts.jsonl",
+          "bytes": 5279,
+          "compressed_bytes": 1648
+        },
+        {
+          "path": "mutations/shared_nuisance-test_geometry_joint/live/server.log",
+          "bytes": 3617,
+          "compressed_bytes": 1159
+        },
+        {
+          "path": "mutations/shared_nuisance-test_geometry_joint/results.json",
+          "bytes": 1907,
+          "compressed_bytes": 898
+        },
+        {
+          "path": "mutations/shared_nuisance-test_geometry_joint/tests.log",
+          "bytes": 1004,
+          "compressed_bytes": 405
+        },
+        {
+          "path": "mutations/shared_nuisance-test_geometry_joint-console.log",
+          "bytes": 1086,
+          "compressed_bytes": 450
+        },
+        {
+          "path": "mutations/surprise-build.log",
+          "bytes": 7236,
+          "compressed_bytes": 2230
+        },
+        {
+          "path": "mutations/surprise-test_surprise/live/http_receipts.jsonl",
+          "bytes": 4262,
+          "compressed_bytes": 1533
+        },
+        {
+          "path": "mutations/surprise-test_surprise/live/server.log",
+          "bytes": 3578,
+          "compressed_bytes": 1148
+        },
+        {
+          "path": "mutations/surprise-test_surprise/results.json",
+          "bytes": 1901,
+          "compressed_bytes": 896
+        },
+        {
+          "path": "mutations/surprise-test_surprise/tests.log",
+          "bytes": 949,
+          "compressed_bytes": 360
+        },
+        {
+          "path": "mutations/surprise-test_surprise-console.log",
+          "bytes": 1031,
+          "compressed_bytes": 406
+        },
+        {
+          "path": "final/live/http_receipts.jsonl",
+          "bytes": 305013,
+          "compressed_bytes": 17463
+        },
+        {
+          "path": "final/live/server.log",
+          "bytes": 3514,
+          "compressed_bytes": 1136
+        },
+        {
+          "path": "final/results.json",
+          "bytes": 254684,
+          "compressed_bytes": 12242
+        },
+        {
+          "path": "final/tests.log",
+          "bytes": 1503,
+          "compressed_bytes": 267
+        },
+        {
+          "path": "c0/ambiguity_preservation.log",
+          "bytes": 877,
+          "compressed_bytes": 325
+        },
+        {
+          "path": "c0/c0.log",
+          "bytes": 1704,
+          "compressed_bytes": 419
+        },
+        {
+          "path": "c0/finite_settling.log",
+          "bytes": 816,
+          "compressed_bytes": 308
+        },
+        {
+          "path": "c0/forcing.log",
+          "bytes": 815,
+          "compressed_bytes": 323
+        },
+        {
+          "path": "c0/mass_ledger_guard.log",
+          "bytes": 883,
+          "compressed_bytes": 316
+        },
+        {
+          "path": "c0/real_clock.log",
+          "bytes": 839,
+          "compressed_bytes": 318
+        },
+        {
+          "path": "c0/results.json",
+          "bytes": 7056,
+          "compressed_bytes": 2177
+        },
+        {
+          "path": "c0/routed_feed.log",
+          "bytes": 827,
+          "compressed_bytes": 332
+        },
+        {
+          "path": "c0/shared_anchor_guard.log",
+          "bytes": 872,
+          "compressed_bytes": 314
+        },
+        {
+          "path": "c0/state_alignment.log",
+          "bytes": 875,
+          "compressed_bytes": 360
+        },
+        {
+          "path": "c0/tracer_conditioning.log",
+          "bytes": 949,
+          "compressed_bytes": 337
+        },
+        {
+          "path": "c1/C0.log",
+          "bytes": 1704,
+          "compressed_bytes": 421
+        },
+        {
+          "path": "c1/C1.log",
+          "bytes": 1256,
+          "compressed_bytes": 295
+        },
+        {
+          "path": "c1/live/http_receipts.jsonl",
+          "bytes": 1800516,
+          "compressed_bytes": 100262
+        },
+        {
+          "path": "c1/live/server.log",
+          "bytes": 3431,
+          "compressed_bytes": 1126
+        },
+        {
+          "path": "c1/results.json",
+          "bytes": 11381,
+          "compressed_bytes": 3094
+        },
+        {
+          "path": "c2/live/http_receipts.jsonl",
+          "bytes": 600670,
+          "compressed_bytes": 52758
+        },
+        {
+          "path": "c2/live/server.log",
+          "bytes": 16879,
+          "compressed_bytes": 2020
+        },
+        {
+          "path": "c2/results.json",
+          "bytes": 104169,
+          "compressed_bytes": 3899
+        },
+        {
+          "path": "c2/tests.log",
+          "bytes": 1138,
+          "compressed_bytes": 242
+        },
+        {
+          "path": "engine/all-targets.log",
+          "bytes": 238841,
+          "compressed_bytes": 44727
+        },
+        {
+          "path": "engine/final-build.log",
+          "bytes": 7439,
+          "compressed_bytes": 2249
+        },
+        {
+          "path": "offline-tests.log",
+          "bytes": 3377,
+          "compressed_bytes": 781
+        },
+        {
+          "path": "math-review.json",
+          "bytes": 506,
+          "compressed_bytes": 277
+        },
+        {
+          "path": "engine/source/src/experiment_design.rs",
+          "bytes": 21126,
+          "compressed_bytes": 5870
+        },
+        {
+          "path": "engine/source/src/bin/response_handlers/mod.rs",
+          "bytes": 3474,
+          "compressed_bytes": 1406
+        },
+        {
+          "path": "engine/source/src/bin/gigi_stream.rs",
+          "bytes": 932627,
+          "compressed_bytes": 206987
+        },
+        {
+          "path": "engine/source/src/lib.rs",
+          "bytes": 18231,
+          "compressed_bytes": 7940
+        },
+        {
+          "path": "engine/source/openapi.json",
+          "bytes": 117344,
+          "compressed_bytes": 15708
+        },
+        {
+          "path": "engine/source/tests/experiment_design.rs",
+          "bytes": 6925,
+          "compressed_bytes": 1771
+        },
+        {
+          "path": "engine/source/scripts/verify_measurement_design_mutations.py",
+          "bytes": 5092,
+          "compressed_bytes": 2105
+        }
+      ],
+      "unsafe_members": [],
+      "binary_or_runtime_members": [],
+      "uncompressed_bytes": 6119393,
+      "member_count": 119
+    }
+  ],
+  "secret_scan": {
+    "patterns": [
+      "github_token",
+      "openai_key",
+      "aws_access_key",
+      "private_key",
+      "literal_bearer",
+      "credential_assignment",
+      "credential_url"
+    ],
+    "text_bytes_scanned": 44105503,
+    "findings": [],
+    "unscanned": [],
+    "limits": "Pattern-based review, not proof that no secret can exist; scan findings never print matched values."
+  },
+  "license": {
+    "head_license_text": "Copyright (c) 2026 Bee Rosa Davis\n\nThis repository contains materials under different licenses:\n\n1. Original analysis software, tests, build scripts and workflow configuration\n   are licensed under the PolyForm Noncommercial License 1.0.0.\n   Full terms: LICENSES/PolyForm-Noncommercial-1.0.0.txt\n\n   Required Notice: Copyright (c) 2026 Bee Rosa Davis.\n\n2. Original manuscript text, documentation and original figures, including\n   their LaTeX/TikZ source, are licensed under Creative Commons\n   Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).\n   Full terms: LICENSES/CC-BY-NC-4.0.txt\n   Attribution: Bee Rosa Davis, gigi-biochar,\n   https://github.com/nurdymuny/gigi-biochar\n\n3. Third-party data and source material retain their own terms. In particular,\n   the Padilla et al. article/table is CC BY 4.0 and Dryad data are CC0.\n   These noncommercial licenses do not restrict the underlying third-party\n   measurements, facts, or rights already available under those source terms.\n   See THIRD_PARTY_NOTICES.md and the per-source provenance manifests.\n\nGIGI is a separate dependency and is not relicensed by this repository.\n",
+    "unchanged_license_tracked": true
+  },
+  "dryad_workbook": {
+    "bytes": 44816,
+    "sha256": "bbe8d6a7e402f546abf2c483ff905e5595f3bf62bcbab02d83e2eaddd5b3cea7",
+    "sha256_matches": true,
+    "md5_matches": true,
+    "declared_license": "CC0-1.0"
+  },
+  "omissions": [
+    "experiments/response_engine",
+    "experiments/voracity_search"
+  ],
+  "no_new_experiments": true,
+  "no_commits_or_push": true,
+  "binary_runtime_review": [
+    {
+      "archive": "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+      "member": "clean_replay.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+      "member": "database/gigi.wal",
+      "bytes": 3505,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 9,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 68,
+      "printable_strings_sha256": "6b1c9b711813e1559ab678406222615928249282ebb7a0073f9106c2d307dfcb"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+      "member": "primary.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 82,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 651,
+          "json_documents": 651,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "planted",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": [
+        {
+          "case_id": "rollback-False",
+          "kind": "source",
+          "payload": {
+            "planted": "must disappear on rollback"
+          }
+        }
+      ]
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+      "member": "without_atomic_batch.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/durability/raw_run.zip",
+      "member": "database/gigi.wal",
+      "bytes": 3152,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 65,
+      "printable_strings_sha256": "d73491522a70c50528efdef0e96d0f431524761f7935524ca5e8236fc712e45c"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/repaired-v2/engine_verification.zip",
+      "member": "original_live_failure/database/gigi.wal",
+      "bytes": 2675,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 0,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 60,
+      "printable_strings_sha256": "da3eb582e64af22fd077fe17dee3f9b3e831f94ccdfde4cf9e241d72f621c8af"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/repaired-v2/engine_verification.zip",
+      "member": "repaired_live_success/database/gigi.wal",
+      "bytes": 3114,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 0,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 67,
+      "printable_strings_sha256": "878faf407ea0c27c67cb30aa704478fc6b4b0ead7d4816fe5e0664f3bb72faa5"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+      "member": "clean_replay.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+      "member": "database/gigi.wal",
+      "bytes": 3505,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 9,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 68,
+      "printable_strings_sha256": "dfe2a091808f8cb4e76e4f507533357616f8f3f4d1433f02682558fd284d377c"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+      "member": "primary.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 82,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 651,
+          "json_documents": 651,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "planted",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": [
+        {
+          "case_id": "rollback-False",
+          "kind": "source",
+          "payload": {
+            "planted": "must disappear on rollback"
+          }
+        }
+      ]
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+      "member": "without_atomic_batch.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+      "member": "clean_replay.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+      "member": "database/gigi.wal",
+      "bytes": 3505,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 9,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 68,
+      "printable_strings_sha256": "a21e1acefb35070c3db267a4fa03207f78c542ca2623a87b165e12f17e9522a5"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+      "member": "primary.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 82,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 651,
+          "json_documents": 651,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "planted",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": [
+        {
+          "case_id": "rollback-False",
+          "kind": "source",
+          "payload": {
+            "planted": "must disappear on rollback"
+          }
+        }
+      ]
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+      "member": "without_atomic_batch.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+      "member": "clean_replay.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+      "member": "database/gigi.wal",
+      "bytes": 3505,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 0,
+        "package_id": 0,
+        "case_id": 9,
+        "corrupted": 0,
+        "valid": 0,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Raw binary scanned for credential formats; SQLite opened through deserialize could not be queried because archived header uses WAL mode. No disk store was opened or changed.",
+      "printable_strings_count": 68,
+      "printable_strings_sha256": "7677e7965be4f166dfa375e218d2f8fbc63fed03e89ea4d5a62b1a8508648159"
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+      "member": "primary.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 82,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 651,
+          "json_documents": 651,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "planted",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": [
+        {
+          "case_id": "rollback-False",
+          "kind": "source",
+          "payload": {
+            "planted": "must disappear on rollback"
+          }
+        }
+      ]
+    },
+    {
+      "archive": "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+      "member": "without_atomic_batch.sqlite",
+      "bytes": 425984,
+      "credential_format_hits": 0,
+      "printable_evidence_terms": {
+        "synthetic": 83,
+        "package_id": 0,
+        "case_id": 6,
+        "corrupted": 0,
+        "valid": 335,
+        "biochar": 0,
+        "api_key": 0,
+        "authorization": 0,
+        "password": 0
+      },
+      "note": "Inspected main-database pages entirely in memory; only copied header bytes18/19 changed from WAL to rollback mode to permit deserialize. Original archive bytes unchanged. No claim to WAL transaction replay.",
+      "sqlite_in_memory_inspection": [
+        {
+          "table": "cases",
+          "rows": 80,
+          "json_documents": 0,
+          "json_keys": [],
+          "synthetic_text_values": 0
+        },
+        {
+          "table": "records",
+          "rows": 650,
+          "json_documents": 650,
+          "json_keys": [
+            "backend",
+            "capture_rate",
+            "cells",
+            "cohorts",
+            "conditions",
+            "decay_observations",
+            "decay_times",
+            "dependencies",
+            "error_budget_mg",
+            "evidence_class",
+            "feed_mg_h",
+            "feed_range",
+            "first_scored_outcome_at",
+            "flow_l_h",
+            "frozen_at",
+            "grid_delta_mg",
+            "ledger",
+            "material",
+            "origin",
+            "parameter_fit_at",
+            "ph",
+            "ph_range",
+            "phase_h",
+            "physical_ids",
+            "prediction_replaced_at",
+            "release_rate",
+            "revision_note",
+            "scoring_rule_selected_at",
+            "states",
+            "step_delta_mg",
+            "structure_selected_at",
+            "time_unit",
+            "times",
+            "times_h",
+            "tracer",
+            "unit",
+            "value"
+          ],
+          "synthetic_text_values": 82
+        },
+        {
+          "table": "decisions",
+          "rows": 80,
+          "json_documents": 80,
+          "json_keys": [
+            "decision",
+            "reasons",
+            "scored_result"
+          ],
+          "synthetic_text_values": 0
+        }
+      ],
+      "rows_matching_frozen_synthetic_corpus": 650,
+      "additional_rows": []
+    }
+  ],
+  "recovery_candidates": [
+    {
+      "destination": "tests/test_package_benchmark.py",
+      "git_commit": "a6ba5bbffafbcda4045de3c7d5b0550144a85663",
+      "git_blob": "7216b4f0c77404020532587ed55b9dfa812de8a9",
+      "bytes": 1751,
+      "sha256": "aef6bf42658e5d7d09edad80eac128546708f71c76615098b39cacf552242b4f",
+      "credential_format_hits": 0,
+      "in_archive": [],
+      "source": "immutable local Git history; no replacement test implemented",
+      "working_copy_restored": true,
+      "verification": "Root reports exact recovered source ran its three development unit tests successfully; publication audit itself did not run benchmarks or training."
+    }
+  ],
+  "public_remote_feature_branches": [
+    "origin/feat/cycle-screening-c0",
+    "origin/feat/cycle-screening-c1",
+    "origin/feat/cycle-screening-c2",
+    "origin/feat/measurement-design-benchmark",
+    "origin/feat/voracity-dual-refinement",
+    "origin/feat/voracity-structural-search",
+    "origin/main"
+  ],
+  "publication_caveats": [
+    "All ten evidence ZIPs are currently ignored by '*.zip'; explicitly stage the reviewed paths.",
+    "THIRD_PARTY_NOTICES currently says no database snapshot included; clarify exception for synthetic SQLite/WAL benchmark persistence evidence.",
+    "No AGENTS.md found in repository or checked ancestors; user-provided owner instructions still apply.",
+    "LICENSE working-file hydration/read stalled; unchanged tracked license content was read from HEAD.",
+    "Historical engine revisions and separate public Voracity feature branches should be linked from the central review index.",
+    "Missing package test recovered byte-exact by root from recorded Git commit; three unit tests passed, no new benchmark or fitting run."
+  ],
+  "allowed_working_tree_files": [
+    ".gitattributes",
+    ".github/workflows/cycle-c1.yml",
+    ".github/workflows/cycle-c2.yml",
+    ".github/workflows/measurement-design.yml",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "benchmarks/package_benchmark/DESIGN.md",
+    "benchmarks/package_benchmark/README.md",
+    "benchmarks/package_benchmark/REPAIRED_RESULTS.md",
+    "benchmarks/package_benchmark/RESULTS.md",
+    "benchmarks/package_benchmark/common.py",
+    "benchmarks/package_benchmark/evidence/checksums.json",
+    "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/clean-checkout/summary.json",
+    "benchmarks/package_benchmark/evidence/durability/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/durability/results.json",
+    "benchmarks/package_benchmark/evidence/repaired-v2/checksums.json",
+    "benchmarks/package_benchmark/evidence/repaired-v2/engine_verification.zip",
+    "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/repaired-v2/summary.json",
+    "benchmarks/package_benchmark/evidence/repaired-v2/verification.json",
+    "benchmarks/package_benchmark/evidence/v1/console.txt",
+    "benchmarks/package_benchmark/evidence/v1/frozen_input_bytes.zip",
+    "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/v1/summary.json",
+    "benchmarks/package_benchmark/evidence/v2/primary_gigi.json",
+    "benchmarks/package_benchmark/evidence/v2/primary_sqlite.json",
+    "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/v2/summary.json",
+    "benchmarks/package_benchmark/fixtures.py",
+    "benchmarks/package_benchmark/freeze.py",
+    "benchmarks/package_benchmark/frozen_v1/manifest.json",
+    "benchmarks/package_benchmark/frozen_v1/oracle.json",
+    "benchmarks/package_benchmark/frozen_v1/packages.json",
+    "benchmarks/package_benchmark/frozen_v2/manifest.json",
+    "benchmarks/package_benchmark/frozen_v2/oracle.json",
+    "benchmarks/package_benchmark/frozen_v2/packages.json",
+    "benchmarks/package_benchmark/probe_durability.py",
+    "benchmarks/package_benchmark/protocol_snapshot.txt",
+    "benchmarks/package_benchmark/requirements.txt",
+    "benchmarks/package_benchmark/run.py",
+    "benchmarks/package_benchmark/stores.py",
+    "data/README.md",
+    "data/source/dharmakeerthi_2020/Dharmakeerthi_Datadryad.xlsx",
+    "data/source/dharmakeerthi_2020/provenance.json",
+    "docs/COLUMN_CALIBRATION_AND_BENCHMARK_PROTOCOL.md",
+    "docs/CYCLE_SCREENING_C1.md",
+    "docs/CYCLE_SCREENING_SPEC.md",
+    "docs/GIGI_RESPONSE_ENGINE_SPEC.md",
+    "docs/PHOSPHORUS_RELEASE_RESEARCH_SPEC.md",
+    "docs/PHOSPHORUS_SPEC_REVIEW_RESPONSE.md",
+    "docs/check_cycle_screening.py",
+    "docs/check_review_math.py",
+    "experiments/__init__.py",
+    "experiments/cycle_screening/PROTOCOL.md",
+    "experiments/cycle_screening/README.md",
+    "experiments/cycle_screening/RESULTS.md",
+    "experiments/cycle_screening/__init__.py",
+    "experiments/cycle_screening/core.py",
+    "experiments/cycle_screening/engine_evidence/all_targets.log",
+    "experiments/cycle_screening/engine_evidence/http_receipts.jsonl",
+    "experiments/cycle_screening/engine_evidence/live_verification.json",
+    "experiments/cycle_screening/engine_evidence/manifest.json",
+    "experiments/cycle_screening/engine_evidence/mutations/baseline.log",
+    "experiments/cycle_screening/engine_evidence/mutations/failure_precedence.log",
+    "experiments/cycle_screening/engine_evidence/mutations/global_unknown.log",
+    "experiments/cycle_screening/engine_evidence/mutations/incomplete_counterfactuals.log",
+    "experiments/cycle_screening/engine_evidence/mutations/missing_is_failure.log",
+    "experiments/cycle_screening/engine_evidence/mutations/mutations.json",
+    "experiments/cycle_screening/engine_evidence/mutations/restored.log",
+    "experiments/cycle_screening/requirements.txt",
+    "experiments/cycle_screening/results/ambiguity_preservation.log",
+    "experiments/cycle_screening/results/c0.log",
+    "experiments/cycle_screening/results/finite_settling.log",
+    "experiments/cycle_screening/results/forcing.log",
+    "experiments/cycle_screening/results/mass_ledger_guard.log",
+    "experiments/cycle_screening/results/real_clock.log",
+    "experiments/cycle_screening/results/results.json",
+    "experiments/cycle_screening/results/routed_feed.log",
+    "experiments/cycle_screening/results/shared_anchor_guard.log",
+    "experiments/cycle_screening/results/state_alignment.log",
+    "experiments/cycle_screening/results/tracer_conditioning.log",
+    "experiments/cycle_screening/run_c0.py",
+    "experiments/cycle_screening/test_c0.py",
+    "experiments/cycle_screening_c1/AMENDMENTS.md",
+    "experiments/cycle_screening_c1/PROTOCOL.md",
+    "experiments/cycle_screening_c1/README.md",
+    "experiments/cycle_screening_c1/__init__.py",
+    "experiments/cycle_screening_c1/backends.py",
+    "experiments/cycle_screening_c1/check_workflow_mutations.py",
+    "experiments/cycle_screening_c1/evidence/manifest.json",
+    "experiments/cycle_screening_c1/evidence/raw_runs.zip",
+    "experiments/cycle_screening_c1/evidence/results.json",
+    "experiments/cycle_screening_c1/freeze.json",
+    "experiments/cycle_screening_c1/freeze_v2.json",
+    "experiments/cycle_screening_c1/frozen_requests.json",
+    "experiments/cycle_screening_c1/run_c1.py",
+    "experiments/cycle_screening_c1/test_c1.py",
+    "experiments/cycle_screening_c1/verify_evidence.py",
+    "experiments/cycle_screening_c2/PROTOCOL.md",
+    "experiments/cycle_screening_c2/README.md",
+    "experiments/cycle_screening_c2/__init__.py",
+    "experiments/cycle_screening_c2/backends.py",
+    "experiments/cycle_screening_c2/check_mutations.py",
+    "experiments/cycle_screening_c2/core.py",
+    "experiments/cycle_screening_c2/evidence/manifest.json",
+    "experiments/cycle_screening_c2/evidence/raw_runs.zip",
+    "experiments/cycle_screening_c2/evidence/results.json",
+    "experiments/cycle_screening_c2/figures/heldout_predictions.png",
+    "experiments/cycle_screening_c2/figures/heldout_predictions.svg",
+    "experiments/cycle_screening_c2/freeze.json",
+    "experiments/cycle_screening_c2/plot_results.py",
+    "experiments/cycle_screening_c2/run_c2.py",
+    "experiments/cycle_screening_c2/test_c2.py",
+    "experiments/cycle_screening_c2/verify_evidence.py",
+    "experiments/measurement_design/GEOMETRY_PROTOCOL.md",
+    "experiments/measurement_design/MATH_REVIEW.md",
+    "experiments/measurement_design/PROTOCOL.md",
+    "experiments/measurement_design/README.md",
+    "experiments/measurement_design/RESULTS.md",
+    "experiments/measurement_design/__init__.py",
+    "experiments/measurement_design/cases.json",
+    "experiments/measurement_design/comparison.svg",
+    "experiments/measurement_design/evidence.zip",
+    "experiments/measurement_design/evidence_manifest.json",
+    "experiments/measurement_design/fixtures.py",
+    "experiments/measurement_design/freeze.json",
+    "experiments/measurement_design/geometry.svg",
+    "experiments/measurement_design/geometry_freeze.json",
+    "experiments/measurement_design/reference.py",
+    "experiments/measurement_design/report.py",
+    "experiments/measurement_design/requirements.txt",
+    "experiments/measurement_design/results/results.json",
+    "experiments/measurement_design/review_math.py",
+    "experiments/measurement_design/run.py",
+    "experiments/measurement_design/test_design.py",
+    "experiments/measurement_design/verify_evidence.py",
+    "tests/test_package_benchmark.py"
+  ],
+  "explicit_ignored_archive_allowlist": [
+    "benchmarks/package_benchmark/evidence/clean-checkout/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/durability/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/repaired-v2/engine_verification.zip",
+    "benchmarks/package_benchmark/evidence/repaired-v2/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/v1/frozen_input_bytes.zip",
+    "benchmarks/package_benchmark/evidence/v1/raw_run.zip",
+    "benchmarks/package_benchmark/evidence/v2/raw_run.zip",
+    "experiments/cycle_screening_c1/evidence/raw_runs.zip",
+    "experiments/cycle_screening_c2/evidence/raw_runs.zip",
+    "experiments/measurement_design/evidence.zip"
+  ],
+  "exclude_paths": [
+    ".git/",
+    ".venv/",
+    "__pycache__/",
+    "build/",
+    ".runtime/",
+    ".env",
+    "paper/*.aux",
+    "paper/*.log",
+    "paper/*.out",
+    "paper/*.toc",
+    "paper/*.fls",
+    "paper/*.fdb_latexmk",
+    "paper/*.synctex.gz"
+  ],
+  "binary_evidence_decision": "Include frozen synthetic SQLite/WAL witnesses unchanged. SQLite record payloads match the frozen synthetic corpus apart from explicit rollback probes. WAL schemas, probe values, and one local startup path are diagnostic fixtures, not personal/live scientific records. Pattern scan found no credential formats.",
+  "privacy_disclosures": [
+    "Frozen WAL startup log contains already-used local username/path and ephemeral listen port. No credentials found; archive must remain hash-identical."
+  ]
+}

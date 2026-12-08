@@ -1,0 +1,17 @@
+{
+  "mutants": {
+    "remove_completion_guard": {
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_incomplete_final_report_is_refused (test_artifact_manifest.ArtifactManifestTests.test_incomplete_final_report_is_refused) ... FAIL\n\n======================================================================\nFAIL: test_incomplete_final_report_is_refused (test_artifact_manifest.ArtifactManifestTests.test_incomplete_final_report_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\artifact-mutants\\remove_completion_guard\\test_artifact_manifest.py\", line 10, in test_incomplete_final_report_is_refused\n    with self.assertRaisesRegex(ValueError,'only 7/25'):validate_completion(7,25,True)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "remove_score_mask_guard": {
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_changed_score_mask_is_refused (test_artifact_manifest.ArtifactManifestTests.test_changed_score_mask_is_refused) ... FAIL\n\n======================================================================\nFAIL: test_changed_score_mask_is_refused (test_artifact_manifest.ArtifactManifestTests.test_changed_score_mask_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\artifact-mutants\\remove_score_mask_guard\\test_artifact_manifest.py\", line 26, in test_changed_score_mask_is_refused\n    with self.assertRaisesRegex(ValueError,'availability mask'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    }
+  },
+  "source_sha256": "4314f417c23e2c88322a78547b7d8c7409cc1eacd89c7a8023d6f6c733dae0ea",
+  "no_run_artifacts_modified": true,
+  "no_holdout_read": true
+}

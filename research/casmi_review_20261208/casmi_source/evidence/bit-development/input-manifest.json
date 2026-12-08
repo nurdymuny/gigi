@@ -1,0 +1,20 @@
+{
+  "molecules": 1280,
+  "candidates": 165444,
+  "bits": 10226,
+  "views": 9798,
+  "fresh_identities_accessed": 0,
+  "bit_sum_matches_merged_score": true,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "source_logits_sha256": "3c021af00b447642b24c08c27a9eb192a904175cf5daadd7c7ae68587ce4b207",
+  "source_fingerprints_sha256": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8",
+  "source_groups_sha256": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+  "files": {
+    "base8.npz": "40b3d0f4dd7e23907d17ce2e2b46983ddbdf21a8ef2eb1038bdeb50d3bf960e1",
+    "bits.npz": "e65cc27695d915b8ae0cc0cf4a2ad42659ed3c327974e7f66e715e5da63cd2a1",
+    "context32.npz": "8905b16f49ad4d6b5dd37884b0c368335b8558f9ea83e1ee3bdc7d2e4f8ebc49",
+    "groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "layout.npz": "b55435ea0c7737cc337d11bcd0a941d370b4c42f3bf0eec3332f5ba712e6780a",
+    "view-alignment.json": "703a7444060185b4278e02938ca33908cb06cea0ddb722911965abf765fe31f1"
+  }
+}

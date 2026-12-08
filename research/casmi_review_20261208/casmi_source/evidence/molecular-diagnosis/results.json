@@ -1,0 +1,436 @@
+{
+  "search": {
+    "cases": 14,
+    "supports_per_case": 137,
+    "all_support_fits": 1918,
+    "cases_with_improvement_over_1e_8": 0,
+    "maximum_measured_improvement": 0.0,
+    "maximum_possible_improvement_bound": 1.2212453270876722e-15,
+    "positive_pair_interactions": [
+      23,
+      13,
+      20,
+      7,
+      23,
+      20,
+      7,
+      11,
+      26,
+      19,
+      20,
+      18,
+      15,
+      31
+    ],
+    "maximum_pair_interaction": 0.00045065224778739754
+  },
+  "compression": {
+    "all": {
+      "pairs": 1256,
+      "raw_aliases": 0,
+      "new_sketch_aliases": 0,
+      "new_head_aliases": 0,
+      "new_energy_aliases": 0,
+      "sketch_distance_ratio": {
+        "n": 1256,
+        "quantiles": {
+          "min": 0.5212876427829701,
+          "p10": 0.7769097222222225,
+          "median": 0.9807177513802916,
+          "p90": 1.2444606256742186,
+          "max": 1.7129629629629632
+        }
+      },
+      "head_span_fraction": {
+        "n": 1256,
+        "quantiles": {
+          "min": 0.014571674914258497,
+          "p10": 0.05579043093184569,
+          "median": 0.11317278912350996,
+          "p90": 0.19804999403349982,
+          "max": 0.3672627305233082
+        }
+      },
+      "view_covariance_offdiagonal_fraction": {
+        "n": 1192,
+        "quantiles": {
+          "min": 0.1603388273173094,
+          "p10": 0.4818516954556742,
+          "median": 0.6332773648785159,
+          "p90": 0.7420812807110283,
+          "max": 0.8322666189373769
+        }
+      },
+      "transitions": {
+        "logit_margin -> probability_distance_margin": {
+          "favorable_before": 957,
+          "favorable_after": 941,
+          "favorable_to_unfavorable": 56,
+          "unfavorable_to_favorable": 40
+        },
+        "probability_distance_margin -> sketch_distance_margin": {
+          "favorable_before": 941,
+          "favorable_after": 656,
+          "favorable_to_unfavorable": 447,
+          "unfavorable_to_favorable": 162
+        },
+        "sketch_distance_margin -> aligned_sketch_distance_margin": {
+          "favorable_before": 656,
+          "favorable_after": 633,
+          "favorable_to_unfavorable": 207,
+          "unfavorable_to_favorable": 184
+        },
+        "aligned_sketch_distance_margin -> learned_distance_margin": {
+          "favorable_before": 633,
+          "favorable_after": 632,
+          "favorable_to_unfavorable": 257,
+          "unfavorable_to_favorable": 256
+        },
+        "learned_distance_margin -> completed_metric_margin": {
+          "favorable_before": 632,
+          "favorable_after": 630,
+          "favorable_to_unfavorable": 210,
+          "unfavorable_to_favorable": 208
+        }
+      }
+    },
+    "baseline_errors": {
+      "pairs": 272,
+      "raw_aliases": 0,
+      "new_sketch_aliases": 0,
+      "new_head_aliases": 0,
+      "new_energy_aliases": 0,
+      "sketch_distance_ratio": {
+        "n": 272,
+        "quantiles": {
+          "min": 0.5749354005167964,
+          "p10": 0.7689766081871348,
+          "median": 0.9813986648519029,
+          "p90": 1.2153940276471604,
+          "max": 1.641273450824333
+        }
+      },
+      "head_span_fraction": {
+        "n": 272,
+        "quantiles": {
+          "min": 0.019229504610916343,
+          "p10": 0.061104033294388536,
+          "median": 0.11646813422476955,
+          "p90": 0.1828302653757805,
+          "max": 0.27888980593177876
+        }
+      },
+      "view_covariance_offdiagonal_fraction": {
+        "n": 250,
+        "quantiles": {
+          "min": 0.1603388273173094,
+          "p10": 0.4557077250109442,
+          "median": 0.6346520746099,
+          "p90": 0.7625118435894473,
+          "max": 0.8193873384370669
+        }
+      },
+      "transitions": {
+        "logit_margin -> probability_distance_margin": {
+          "favorable_before": 29,
+          "favorable_after": 45,
+          "favorable_to_unfavorable": 6,
+          "unfavorable_to_favorable": 22
+        },
+        "probability_distance_margin -> sketch_distance_margin": {
+          "favorable_before": 45,
+          "favorable_after": 142,
+          "favorable_to_unfavorable": 19,
+          "unfavorable_to_favorable": 116
+        },
+        "sketch_distance_margin -> aligned_sketch_distance_margin": {
+          "favorable_before": 142,
+          "favorable_after": 130,
+          "favorable_to_unfavorable": 47,
+          "unfavorable_to_favorable": 35
+        },
+        "aligned_sketch_distance_margin -> learned_distance_margin": {
+          "favorable_before": 130,
+          "favorable_after": 127,
+          "favorable_to_unfavorable": 58,
+          "unfavorable_to_favorable": 55
+        },
+        "learned_distance_margin -> completed_metric_margin": {
+          "favorable_before": 127,
+          "favorable_after": 122,
+          "favorable_to_unfavorable": 48,
+          "unfavorable_to_favorable": 43
+        }
+      }
+    },
+    "baseline_correct": {
+      "pairs": 984,
+      "raw_aliases": 0,
+      "new_sketch_aliases": 0,
+      "new_head_aliases": 0,
+      "new_energy_aliases": 0,
+      "sketch_distance_ratio": {
+        "n": 984,
+        "quantiles": {
+          "min": 0.5212876427829701,
+          "p10": 0.7801314005666516,
+          "median": 0.9804296823035716,
+          "p90": 1.2477539588176496,
+          "max": 1.7129629629629632
+        }
+      },
+      "head_span_fraction": {
+        "n": 984,
+        "quantiles": {
+          "min": 0.014571674914258497,
+          "p10": 0.053702222426643915,
+          "median": 0.11178222007518682,
+          "p90": 0.20080418292172517,
+          "max": 0.3672627305233082
+        }
+      },
+      "view_covariance_offdiagonal_fraction": {
+        "n": 942,
+        "quantiles": {
+          "min": 0.19046636925297766,
+          "p10": 0.48704438632354635,
+          "median": 0.6331591659268526,
+          "p90": 0.7382978225598387,
+          "max": 0.8322666189373769
+        }
+      },
+      "transitions": {
+        "logit_margin -> probability_distance_margin": {
+          "favorable_before": 928,
+          "favorable_after": 896,
+          "favorable_to_unfavorable": 50,
+          "unfavorable_to_favorable": 18
+        },
+        "probability_distance_margin -> sketch_distance_margin": {
+          "favorable_before": 896,
+          "favorable_after": 514,
+          "favorable_to_unfavorable": 428,
+          "unfavorable_to_favorable": 46
+        },
+        "sketch_distance_margin -> aligned_sketch_distance_margin": {
+          "favorable_before": 514,
+          "favorable_after": 503,
+          "favorable_to_unfavorable": 160,
+          "unfavorable_to_favorable": 149
+        },
+        "aligned_sketch_distance_margin -> learned_distance_margin": {
+          "favorable_before": 503,
+          "favorable_after": 505,
+          "favorable_to_unfavorable": 199,
+          "unfavorable_to_favorable": 201
+        },
+        "learned_distance_margin -> completed_metric_margin": {
+          "favorable_before": 505,
+          "favorable_after": 508,
+          "favorable_to_unfavorable": 162,
+          "unfavorable_to_favorable": 165
+        }
+      }
+    }
+  },
+  "excluded": [
+    {
+      "key": "JGAZREYAEMBDPU",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 47
+    },
+    {
+      "key": "COOGVHJHSCBOQT",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "YIIRVUDGRKEWBV",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 25
+    },
+    {
+      "key": "FFNWMBDISAYHDC",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 70
+    },
+    {
+      "key": "WSUKXTDODKPVPK",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "TYZVTQJWFGGFHD",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 10
+    },
+    {
+      "key": "LOMMDWBTANPFEJ",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 1
+    },
+    {
+      "key": "JVBOUYIVPAHNGB",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 4
+    },
+    {
+      "key": "MDTUNLAVMRZGDV",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "PETRWTHZSKVLRE",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 0
+    },
+    {
+      "key": "AAPVQEMYVNZIOO",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "YZEUHQHUFTYLPH",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "UCGDDTHMMVWVMV",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 3
+    },
+    {
+      "key": "FBWFIAPIBNBCQD",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "IIACRCGMVDHOTQ",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "ICCCQEGUOIWMQK",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 0
+    },
+    {
+      "key": "GAMLYESVMHAAFK",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 52
+    },
+    {
+      "key": "MSIDSSLYDVKLRA",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "BHUIUXNAPJIDOG",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 0
+    },
+    {
+      "key": "KPEBVBYZPUKUFB",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "DAAGOCSHXCDWDY",
+      "measured": false,
+      "answer_available": false,
+      "candidates": 0
+    },
+    {
+      "key": "SRPNDYDTXKPGBN",
+      "measured": true,
+      "answer_available": true,
+      "candidates": 1
+    },
+    {
+      "key": "GXIWSIXBBVGHCQ",
+      "measured": true,
+      "answer_available": false,
+      "candidates": 25
+    },
+    {
+      "key": "GFRLHYDLHJNYMU",
+      "measured": false,
+      "answer_available": false,
+      "candidates": 0
+    }
+  ],
+  "training_objective": [
+    {
+      "fold": 0,
+      "queries": 1002,
+      "already_correct": 790,
+      "already_correct_fraction": 0.7884231536926147,
+      "negative_scatter_energy_share": 0.7985361955040181,
+      "positive_scatter_energy_share": 0.784322748121478
+    },
+    {
+      "fold": 1,
+      "queries": 1002,
+      "already_correct": 782,
+      "already_correct_fraction": 0.780439121756487,
+      "negative_scatter_energy_share": 0.7789382251921786,
+      "positive_scatter_energy_share": 0.7617380793634891
+    },
+    {
+      "fold": 2,
+      "queries": 1009,
+      "already_correct": 803,
+      "already_correct_fraction": 0.7958374628344896,
+      "negative_scatter_energy_share": 0.8122249908498363,
+      "positive_scatter_energy_share": 0.8029132480738325
+    },
+    {
+      "fold": 3,
+      "queries": 1003,
+      "already_correct": 783,
+      "already_correct_fraction": 0.7806580259222333,
+      "negative_scatter_energy_share": 0.7954760993605949,
+      "positive_scatter_energy_share": 0.7727224841294505
+    },
+    {
+      "fold": 4,
+      "queries": 1008,
+      "already_correct": 785,
+      "already_correct_fraction": 0.7787698412698413,
+      "negative_scatter_energy_share": 0.788070311653173,
+      "positive_scatter_energy_share": 0.7723105851930024
+    }
+  ],
+  "ordinary_context_correlation": {
+    "n": 40,
+    "quantiles": {
+      "min": 0.9679869659456397,
+      "p10": 0.9729316317747257,
+      "median": 0.9776868739653347,
+      "p90": 0.982643317464119,
+      "max": 0.9859050750131727
+    }
+  },
+  "fresh_holdout_opened": false,
+  "new_external_ranker_scores": 0
+}

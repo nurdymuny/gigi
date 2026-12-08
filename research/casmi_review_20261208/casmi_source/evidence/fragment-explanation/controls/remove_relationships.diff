@@ -1,0 +1,11 @@
+--- fragment_score.py
++++ fragment_score.py
+@@ -68,7 +68,7 @@
+         value=0.
+         for i in sorted(selected):
+             n=self.nodes[i]
+-            supported=n.root or bool(selected.intersection(n.parents))
++            supported=n.root or False
+             value += self.unary(n) - (0 if supported else self.kappa*self.graph.weights[n.peak])
+         return value
+ 

@@ -1,0 +1,19 @@
+test_condition_views (unittest.loader._FailedTest.test_condition_views) ... ERROR
+
+======================================================================
+ERROR: test_condition_views (unittest.loader._FailedTest.test_condition_views)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_condition_views
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_condition_views.py", line 5, in <module>
+    from condition_views import validate_condition, plan_views, model_metadata, validate_binding
+ModuleNotFoundError: No module named 'condition_views'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

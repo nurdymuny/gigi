@@ -1,0 +1,16 @@
+{
+  "files": {
+    "runtime_assets.py": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+    "inference_adapter.py": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+    "baseline_head.py": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+    "run_baseline.py": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+    "runtime_preflight.py": "8c198bfe3839147727c1178e8f0adea9d8d152018c11662fdbb5c604c3c951e8",
+    "submission_contract.py": "20935ca934ade193d1f8dfe9001a6ce7a074bda211874f7a41ba8c93500f5e43",
+    "asset-manifest.json": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+    "baseline_heads.json": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3",
+    "UPSTREAM_CODE_LICENSE.txt": "cfa70e674b198926d600d43d48fc758cda21ce4e02fd07a3e3a6c2bc6532768c"
+  },
+  "notebook_sha256": "52e5f42042649b4d88b962ce6ff4f4a78639b7f09c0d2f65a3fa2f62c4286427",
+  "metadata_sha256": "23e31e2c15fa749b93bfe4b36b3ab76a86c64d957ce8d659995dc95b4a961fb6",
+  "scope": "private baseline inference; no local measurements or labels embedded"
+}

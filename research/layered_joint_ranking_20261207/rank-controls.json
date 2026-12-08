@@ -1,0 +1,224 @@
+{
+  "sources": {
+    "rank.py": "c8da7fb955975f7bc4aa69f0cd7a230272b507c705ef918ffde5f31112826725",
+    "test_rank.py": "a799f26cc936231bcc77ba1687498c64a7db04767a80ed16990fa68b2d1819c8",
+    "rank_controls.py": "6c333312bbbdb228e14e6e3c135ef64f3e7529f2a8332cbd96f4541d6c10a9b8"
+  },
+  "baseline_pass": true,
+  "restored_pass": true,
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_rank"
+    ],
+    "exit_code": 0,
+    "output": "test_attempts_stop_after_failed_certificate (test_rank.RankTests.test_attempts_stop_after_failed_certificate) ... ok\ntest_cannot_drop_candidate (test_rank.RankTests.test_cannot_drop_candidate) ... ok\ntest_certificate_claim_cannot_disagree_with_candidates (test_rank.RankTests.test_certificate_claim_cannot_disagree_with_candidates) ... ok\ntest_common_baseline_excludes_new_score (test_rank.RankTests.test_common_baseline_excludes_new_score) ... ok\ntest_common_mask_requires_every_candidate_certified (test_rank.RankTests.test_common_mask_requires_every_candidate_certified) ... ok\ntest_common_mask_requires_old_evidence_and_actual_cross_pair (test_rank.RankTests.test_common_mask_requires_old_evidence_and_actual_cross_pair) ... ok\ntest_common_parity_checks_scores_and_choices (test_rank.RankTests.test_common_parity_checks_scores_and_choices) ... ok\ntest_failed_certificate_disables_every_method_scalar (test_rank.RankTests.test_failed_certificate_disables_every_method_scalar) ... ok\ntest_fit_refuses_overlap (test_rank.RankTests.test_fit_refuses_overlap) ... ok\ntest_fortran_replay_is_exact (test_rank.RankTests.test_fortran_replay_is_exact) ... ok\ntest_ineligible_has_no_claimed_attempts (test_rank.RankTests.test_ineligible_has_no_claimed_attempts) ... ok\ntest_joint_mask_does_not_disable_common_rich_correction (test_rank.RankTests.test_joint_mask_does_not_disable_common_rich_correction) ... ok\ntest_joint_optimized_score_reaches_ranking (test_rank.RankTests.test_joint_optimized_score_reaches_ranking) ... ok\ntest_nonfinite_scalar_refused (test_rank.RankTests.test_nonfinite_scalar_refused) ... ok\ntest_nonzero_tie_prefers_stronger_penalty (test_rank.RankTests.test_nonzero_tie_prefers_stronger_penalty) ... ok\ntest_old_unavailable_keeps_exact_b0 (test_rank.RankTests.test_old_unavailable_keeps_exact_b0) ... ok\ntest_partition_refuses_fresh (test_rank.RankTests.test_partition_refuses_fresh) ... ok\ntest_partition_refuses_overlap (test_rank.RankTests.test_partition_refuses_overlap) ... ok\ntest_rank_26_gets_zero (test_rank.RankTests.test_rank_26_gets_zero) ... ok\ntest_training_only_scaling (test_rank.RankTests.test_training_only_scaling) ... ok\ntest_unavailable_joint_masks_only_scalar (test_rank.RankTests.test_unavailable_joint_masks_only_scalar) ... ok\ntest_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score) ... ok\ntest_zero_choice_wins_tie (test_rank.RankTests.test_zero_choice_wins_tie) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.016s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_rank"
+    ],
+    "exit_code": 0,
+    "output": "test_attempts_stop_after_failed_certificate (test_rank.RankTests.test_attempts_stop_after_failed_certificate) ... ok\ntest_cannot_drop_candidate (test_rank.RankTests.test_cannot_drop_candidate) ... ok\ntest_certificate_claim_cannot_disagree_with_candidates (test_rank.RankTests.test_certificate_claim_cannot_disagree_with_candidates) ... ok\ntest_common_baseline_excludes_new_score (test_rank.RankTests.test_common_baseline_excludes_new_score) ... ok\ntest_common_mask_requires_every_candidate_certified (test_rank.RankTests.test_common_mask_requires_every_candidate_certified) ... ok\ntest_common_mask_requires_old_evidence_and_actual_cross_pair (test_rank.RankTests.test_common_mask_requires_old_evidence_and_actual_cross_pair) ... ok\ntest_common_parity_checks_scores_and_choices (test_rank.RankTests.test_common_parity_checks_scores_and_choices) ... ok\ntest_failed_certificate_disables_every_method_scalar (test_rank.RankTests.test_failed_certificate_disables_every_method_scalar) ... ok\ntest_fit_refuses_overlap (test_rank.RankTests.test_fit_refuses_overlap) ... ok\ntest_fortran_replay_is_exact (test_rank.RankTests.test_fortran_replay_is_exact) ... ok\ntest_ineligible_has_no_claimed_attempts (test_rank.RankTests.test_ineligible_has_no_claimed_attempts) ... ok\ntest_joint_mask_does_not_disable_common_rich_correction (test_rank.RankTests.test_joint_mask_does_not_disable_common_rich_correction) ... ok\ntest_joint_optimized_score_reaches_ranking (test_rank.RankTests.test_joint_optimized_score_reaches_ranking) ... ok\ntest_nonfinite_scalar_refused (test_rank.RankTests.test_nonfinite_scalar_refused) ... ok\ntest_nonzero_tie_prefers_stronger_penalty (test_rank.RankTests.test_nonzero_tie_prefers_stronger_penalty) ... ok\ntest_old_unavailable_keeps_exact_b0 (test_rank.RankTests.test_old_unavailable_keeps_exact_b0) ... ok\ntest_partition_refuses_fresh (test_rank.RankTests.test_partition_refuses_fresh) ... ok\ntest_partition_refuses_overlap (test_rank.RankTests.test_partition_refuses_overlap) ... ok\ntest_rank_26_gets_zero (test_rank.RankTests.test_rank_26_gets_zero) ... ok\ntest_training_only_scaling (test_rank.RankTests.test_training_only_scaling) ... ok\ntest_unavailable_joint_masks_only_scalar (test_rank.RankTests.test_unavailable_joint_masks_only_scalar) ... ok\ntest_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score) ... ok\ntest_zero_choice_wins_tie (test_rank.RankTests.test_zero_choice_wins_tie) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.012s\n\nOK\n"
+  },
+  "mutants": {
+    "erase_joint_score": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_joint_optimized_score_reaches_ranking"
+      ],
+      "exit_code": 1,
+      "output": "test_joint_optimized_score_reaches_ranking (test_rank.RankTests.test_joint_optimized_score_reaches_ranking) ... FAIL\n\n======================================================================\nFAIL: test_joint_optimized_score_reaches_ranking (test_rank.RankTests.test_joint_optimized_score_reaches_ranking)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-it3vtooz\\test_rank.py\", line 66, in test_joint_optimized_score_reaches_ranking\n    for i in range(16,24):self.assertGreater(fitted['scores'][2*i+1],fitted['scores'][2*i]+.1)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.float64(0.0) not greater than np.float64(0.1)\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "target": "test_joint_optimized_score_reaches_ranking",
+      "killed": true
+    },
+    "leak_scalar_into_baseline": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_common_baseline_excludes_new_score"
+      ],
+      "exit_code": 1,
+      "output": "test_common_baseline_excludes_new_score (test_rank.RankTests.test_common_baseline_excludes_new_score) ... FAIL\n\n======================================================================\nFAIL: test_common_baseline_excludes_new_score (test_rank.RankTests.test_common_baseline_excludes_new_score)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-ubws_hgy\\test_rank.py\", line 73, in test_common_baseline_excludes_new_score\n    np.testing.assert_array_equal(candidate_matrix(rich,joint*100,np.ones(48,bool),'common'),rich)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\n(shapes (48, 39), (48, 38) mismatch)\n ACTUAL: array([[  0.,   0.,   0., ...,   0.,   0.,   0.],\n       [  1.,   0.,   0., ...,   0.,   0., 100.],\n       [  2.,   0.,   0., ...,   0.,   0.,   0.],...\n DESIRED: array([[ 0.,  0.,  0., ...,  0.,  0.,  0.],\n       [ 1.,  0.,  0., ...,  0.,  0.,  0.],\n       [ 2.,  0.,  0., ...,  0.,  0.,  0.],...\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n",
+      "target": "test_common_baseline_excludes_new_score",
+      "killed": true
+    },
+    "ignore_common_query_mask": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_unavailable_joint_masks_only_scalar"
+      ],
+      "exit_code": 1,
+      "output": "test_unavailable_joint_masks_only_scalar (test_rank.RankTests.test_unavailable_joint_masks_only_scalar) ... FAIL\n\n======================================================================\nFAIL: test_unavailable_joint_masks_only_scalar (test_rank.RankTests.test_unavailable_joint_masks_only_scalar)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-48r5cecc\\test_rank.py\", line 83, in test_unavailable_joint_masks_only_scalar\n    np.testing.assert_array_equal(actual[-2:,38],np.zeros(2))\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 1 / 2 (50%)\nMismatch at index:\n [1]: 1.0 (ACTUAL), 0.0 (DESIRED)\nMax absolute difference among violations: 1.\nMax relative difference among violations: inf\n ACTUAL: array([0., 1.])\n DESIRED: array([0., 0.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=1)\n",
+      "target": "test_unavailable_joint_masks_only_scalar",
+      "killed": true
+    },
+    "erase_rich_when_joint_unavailable": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_unavailable_joint_masks_only_scalar"
+      ],
+      "exit_code": 1,
+      "output": "test_unavailable_joint_masks_only_scalar (test_rank.RankTests.test_unavailable_joint_masks_only_scalar) ... FAIL\n\n======================================================================\nFAIL: test_unavailable_joint_masks_only_scalar (test_rank.RankTests.test_unavailable_joint_masks_only_scalar)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-9ayabndi\\test_rank.py\", line 82, in test_unavailable_joint_masks_only_scalar\n    np.testing.assert_array_equal(actual[-2:,:38],rich[-2:])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 2 / 76 (2.63%)\nMismatch at indices:\n [0, 0]: 0.0 (ACTUAL), 46.0 (DESIRED)\n [1, 0]: 0.0 (ACTUAL), 47.0 (DESIRED)\nMax absolute difference among violations: 47.\nMax relative difference among violations: 1.\n ACTUAL: array([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,\n        0., 0., 0., 0., 0., 0.],...\n DESIRED: array([[46.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,\n         0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,\n         0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.,  0.],...\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=1)\n",
+      "target": "test_unavailable_joint_masks_only_scalar",
+      "killed": true
+    },
+    "ignore_certification_mask": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_common_mask_requires_every_candidate_certified"
+      ],
+      "exit_code": 1,
+      "output": "test_common_mask_requires_every_candidate_certified (test_rank.RankTests.test_common_mask_requires_every_candidate_certified) ... FAIL\n\n======================================================================\nFAIL: test_common_mask_requires_every_candidate_certified (test_rank.RankTests.test_common_mask_requires_every_candidate_certified)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-xgv8lh9m\\test_rank.py\", line 88, in test_common_mask_requires_every_candidate_certified\n    np.testing.assert_array_equal(actual,[True,False,True,True])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 1 / 4 (25%)\nMismatch at index:\n [1]: True (ACTUAL), False (DESIRED)\n ACTUAL: array([ True,  True,  True,  True])\n DESIRED: array([ True, False,  True,  True])\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "target": "test_common_mask_requires_every_candidate_certified",
+      "killed": true
+    },
+    "ignore_pair_availability": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_common_mask_requires_old_evidence_and_actual_cross_pair"
+      ],
+      "exit_code": 1,
+      "output": "test_common_mask_requires_old_evidence_and_actual_cross_pair (test_rank.RankTests.test_common_mask_requires_old_evidence_and_actual_cross_pair) ... FAIL\n\n======================================================================\nFAIL: test_common_mask_requires_old_evidence_and_actual_cross_pair (test_rank.RankTests.test_common_mask_requires_old_evidence_and_actual_cross_pair)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-kf0h1c01\\test_rank.py\", line 92, in test_common_mask_requires_old_evidence_and_actual_cross_pair\n    np.testing.assert_array_equal(actual,[True,False,False])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 1 / 3 (33.3%)\nMismatch at index:\n [2]: True (ACTUAL), False (DESIRED)\n ACTUAL: array([ True, False,  True])\n DESIRED: array([ True, False, False])\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+      "target": "test_common_mask_requires_old_evidence_and_actual_cross_pair",
+      "killed": true
+    },
+    "remove_fresh_guard": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_partition_refuses_fresh"
+      ],
+      "exit_code": 1,
+      "output": "test_partition_refuses_fresh (test_rank.RankTests.test_partition_refuses_fresh) ... FAIL\n\n======================================================================\nFAIL: test_partition_refuses_fresh (test_rank.RankTests.test_partition_refuses_fresh)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-ceh98n6n\\test_rank.py\", line 115, in test_partition_refuses_fresh\n    with self.assertRaisesRegex(ValueError,'fresh identity'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_partition_refuses_fresh",
+      "killed": true
+    },
+    "remove_baseline_rank_parity": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_common_parity_checks_scores_and_choices"
+      ],
+      "exit_code": 1,
+      "output": "test_common_parity_checks_scores_and_choices (test_rank.RankTests.test_common_parity_checks_scores_and_choices) ... FAIL\n\n======================================================================\nFAIL: test_common_parity_checks_scores_and_choices (test_rank.RankTests.test_common_parity_checks_scores_and_choices)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-jrf9y317\\test_rank.py\", line 132, in test_common_parity_checks_scores_and_choices\n    with self.assertRaisesRegex(ValueError,'common rich'):validate_common_parity(bad,archived)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_common_parity_checks_scores_and_choices",
+      "killed": true
+    },
+    "remove_baseline_choice_parity": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_common_parity_checks_scores_and_choices"
+      ],
+      "exit_code": 1,
+      "output": "test_common_parity_checks_scores_and_choices (test_rank.RankTests.test_common_parity_checks_scores_and_choices) ... FAIL\n\n======================================================================\nFAIL: test_common_parity_checks_scores_and_choices (test_rank.RankTests.test_common_parity_checks_scores_and_choices)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-jzlvouv3\\test_rank.py\", line 134, in test_common_parity_checks_scores_and_choices\n    with self.assertRaisesRegex(ValueError,'common rich'):validate_common_parity(bad,archived)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_common_parity_checks_scores_and_choices",
+      "killed": true
+    },
+    "accept_forged_query_certificate": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_certificate_claim_cannot_disagree_with_candidates"
+      ],
+      "exit_code": 1,
+      "output": "test_certificate_claim_cannot_disagree_with_candidates (test_rank.RankTests.test_certificate_claim_cannot_disagree_with_candidates) ... FAIL\n\n======================================================================\nFAIL: test_certificate_claim_cannot_disagree_with_candidates (test_rank.RankTests.test_certificate_claim_cannot_disagree_with_candidates)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-dedl5yyr\\test_rank.py\", line 36, in test_certificate_claim_cannot_disagree_with_candidates\n    with self.assertRaisesRegex(ValueError,'certif'):validate_query_arrays(record,arrays,True)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_certificate_claim_cannot_disagree_with_candidates",
+      "killed": true
+    },
+    "continue_after_failed_certificate": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_attempts_stop_after_failed_certificate"
+      ],
+      "exit_code": 1,
+      "output": "test_attempts_stop_after_failed_certificate (test_rank.RankTests.test_attempts_stop_after_failed_certificate) ... FAIL\n\n======================================================================\nFAIL: test_attempts_stop_after_failed_certificate (test_rank.RankTests.test_attempts_stop_after_failed_certificate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-9r3xj62u\\test_rank.py\", line 52, in test_attempts_stop_after_failed_certificate\n    with self.assertRaisesRegex(ValueError,'after'):validate_query_arrays(record,arrays,True)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_attempts_stop_after_failed_certificate",
+      "killed": true
+    },
+    "fabricate_uncertified_heuristic_score": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score"
+      ],
+      "exit_code": 1,
+      "output": "test_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score) ... FAIL\n\n======================================================================\nFAIL: test_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-ooed7ttr\\test_rank.py\", line 60, in test_uncertified_candidate_cannot_claim_heuristic_score\n    with self.assertRaisesRegex(ValueError,'heuristic'):validate_query_arrays(record,arrays,True)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_uncertified_candidate_cannot_claim_heuristic_score",
+      "killed": true
+    },
+    "prefer_nonzero_on_tie": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rank.RankTests.test_zero_choice_wins_tie"
+      ],
+      "exit_code": 1,
+      "output": "test_zero_choice_wins_tie (test_rank.RankTests.test_zero_choice_wins_tie) ... FAIL\n\n======================================================================\nFAIL: test_zero_choice_wins_tie (test_rank.RankTests.test_zero_choice_wins_tie)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\joint-rank-mutant-lg6uasr6\\test_rank.py\", line 137, in test_zero_choice_wins_tie\n    self.assertTrue(choose([dict(zero=False,mrr=.7,penalty=10),dict(zero=True,mrr=.7)])['zero'])\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "target": "test_zero_choice_wins_tie",
+      "killed": true
+    }
+  },
+  "test_count": 23,
+  "mutant_count": 13,
+  "initial_red": "test_rank (unittest.loader._FailedTest.test_rank) ... ERROR\n\n======================================================================\nERROR: test_rank (unittest.loader._FailedTest.test_rank)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_rank\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\unittest\\loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\test_rank.py\", line 5, in <module>\n    from rank import (Dataset, candidate_matrix, shared_mask, center_and_scale,\nModuleNotFoundError: No module named 'rank'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n",
+  "additional_red": "test_rank (unittest.loader._FailedTest.test_rank) ... ERROR\n\n======================================================================\nERROR: test_rank (unittest.loader._FailedTest.test_rank)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_rank\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\unittest\\loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\test_rank.py\", line 5, in <module>\n    from rank import (Dataset, candidate_matrix, shared_mask, center_and_scale,\nImportError: cannot import name 'validate_query_arrays' from 'rank' (C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n",
+  "uncertified_score_first_red": "test_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score) ... FAIL\n\n======================================================================\nFAIL: test_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\test_rank.py\", line 59, in test_uncertified_candidate_cannot_claim_heuristic_score\n    with self.assertRaisesRegex(ValueError,'heuristic'):validate_query_arrays(record,arrays,True)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=1)\n",
+  "scope": "synthetic direct-score ranking fixtures; no opened or fresh measurements read",
+  "inherited_fitter": "immutable previous audited numerical helpers; existing training/fallback controls remain required inputs"
+}

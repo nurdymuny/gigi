@@ -1,0 +1,87 @@
+{
+  "baseline": {
+    "pass_all": true,
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "output": "test_energy_factor_uses_actual_gap (test_tensor_bank.TensorTests.test_energy_factor_uses_actual_gap) ... ok\ntest_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained) ... ok\ntest_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing) ... ok\ntest_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy) ... ok\ntest_pack_unpack_is_exact_and_does_not_drop_empty_candidates (test_tensor_bank.TensorTests.test_pack_unpack_is_exact_and_does_not_drop_empty_candidates) ... ok\ntest_signed_residual_and_mass_preserved (test_tensor_bank.TensorTests.test_signed_residual_and_mass_preserved) ... ok\ntest_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused) ... ok\ntest_unadmitted_identity_and_candidate_count_refused (test_tensor_bank.TensorTests.test_unadmitted_identity_and_candidate_count_refused) ... ok\ntest_unknown_condition_never_connects_layers (test_tensor_bank.TensorTests.test_unknown_condition_never_connects_layers) ... ok\ntest_unknown_selection_is_not_observed_false (test_tensor_bank.TensorTests.test_unknown_selection_is_not_observed_false) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.007s\n\nOK\n"
+  },
+  "mutants": {
+    "remove_all_relations": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy) ... FAIL\n\n======================================================================\nFAIL: test_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 26, in test_keeps_every_alternative_peak_layer_and_energy\n    self.assertGreater(np.sum(value['factor_type']==0),0)\nAssertionError: np.int64(0) not greater than 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "remove_raw_energy_vector": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy) ... FAIL\n\n======================================================================\nFAIL: test_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 23, in test_keeps_every_alternative_peak_layer_and_energy\n    np.testing.assert_allclose(value['layer_energy_values'],[.2,.2,.4])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\n(shapes (0,), (3,) mismatch)\n ACTUAL: array([], dtype=float64)\n DESIRED: array([0.2, 0.2, 0.4])\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    "erase_residual_sign": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_signed_residual_and_mass_preserved (test_tensor_bank.TensorTests.test_signed_residual_and_mass_preserved) ... FAIL\n\n======================================================================\nFAIL: test_signed_residual_and_mass_preserved (test_tensor_bank.TensorTests.test_signed_residual_and_mass_preserved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 32, in test_signed_residual_and_mass_preserved\n    np.testing.assert_allclose(value['node_x'][:3,1],[.1,-.2,.3])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\nMismatched elements: 1 / 3 (33.3%)\nMismatch at index:\n [1]: 0.2 (ACTUAL), -0.2 (DESIRED)\nMax absolute difference among violations: 0.4\nMax relative difference among violations: 2.\n ACTUAL: array([0.1, 0.2, 0.3])\n DESIRED: array([ 0.1, -0.2,  0.3])\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "erase_actual_energy_gap": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_energy_factor_uses_actual_gap (test_tensor_bank.TensorTests.test_energy_factor_uses_actual_gap) ... FAIL\n\n======================================================================\nFAIL: test_energy_factor_uses_actual_gap (test_tensor_bank.TensorTests.test_energy_factor_uses_actual_gap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 40, in test_energy_factor_uses_actual_gap\n    np.testing.assert_allclose(value['factor_x'][value['factor_type']==2,1],.3)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\nMismatched elements: 1 / 1 (100%)\nMismatch at index:\n [0]: 0.0 (ACTUAL), 0.3 (DESIRED)\nMax absolute difference among violations: 0.3\nMax relative difference among violations: 1.\n ACTUAL: array([0.])\n DESIRED: array(0.3)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "invent_known_assignment": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_unknown_selection_is_not_observed_false (test_tensor_bank.TensorTests.test_unknown_selection_is_not_observed_false) ... FAIL\n\n======================================================================\nFAIL: test_unknown_selection_is_not_observed_false (test_tensor_bank.TensorTests.test_unknown_selection_is_not_observed_false)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 50, in test_unknown_selection_is_not_observed_false\n    self.assertFalse(value['selected_known'].any())\nAssertionError: np.True_ is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "accept_stale_geometry": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused) ... FAIL\n\n======================================================================\nFAIL: test_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 70, in test_stale_supplied_geometry_is_refused\n    with self.assertRaisesRegex(ValueError,'Supplied geometry'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "hide_invalid_energy": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing) ... FAIL\n\n======================================================================\nFAIL: test_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 65, in test_invalid_energy_refuses_instead_of_becoming_missing\n    with self.assertRaisesRegex(ValueError,'Invalid recorded energy'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    "erase_hydrogen_shift": {
+      "killed": true,
+      "pass_all": false,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "output": "test_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained) ... FAIL\n\n======================================================================\nFAIL: test_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\test_tensor_bank.py\", line 76, in test_hydrogen_shift_and_double_precision_are_retained\n    self.assertEqual(graph['node_h_shift'][2],2)\nAssertionError: np.int32(0) != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    }
+  },
+  "restored": {
+    "pass_all": true,
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "output": "test_energy_factor_uses_actual_gap (test_tensor_bank.TensorTests.test_energy_factor_uses_actual_gap) ... ok\ntest_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained) ... ok\ntest_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing) ... ok\ntest_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy) ... ok\ntest_pack_unpack_is_exact_and_does_not_drop_empty_candidates (test_tensor_bank.TensorTests.test_pack_unpack_is_exact_and_does_not_drop_empty_candidates) ... ok\ntest_signed_residual_and_mass_preserved (test_tensor_bank.TensorTests.test_signed_residual_and_mass_preserved) ... ok\ntest_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused) ... ok\ntest_unadmitted_identity_and_candidate_count_refused (test_tensor_bank.TensorTests.test_unadmitted_identity_and_candidate_count_refused) ... ok\ntest_unknown_condition_never_connects_layers (test_tensor_bank.TensorTests.test_unknown_condition_never_connects_layers) ... ok\ntest_unknown_selection_is_not_observed_false (test_tensor_bank.TensorTests.test_unknown_selection_is_not_observed_false) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.006s\n\nOK\n"
+  },
+  "source_sha256": {
+    "tensor_bank.py": "6c9b0f73e9d49fc173fb8b9b600747d3185b3a9348f6134d1d74f4f122747b27",
+    "test_tensor_bank.py": "a0cc3490c1b6b123e44eb3790a2973392fb7cefcb804af48db5b8b045f71f1eb",
+    "tensor_controls.py": "3b1515740fe9e44073f1138c74897c8eb993594e380f632318ccbce90d57dc44"
+  }
+}

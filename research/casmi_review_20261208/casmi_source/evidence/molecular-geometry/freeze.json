@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "docs/MOLECULAR_GEOMETRY_PROTOCOL.md": "a4a06cc7faa2e6d33124021e9f14184c790d2993be6ce598330a70822cdfebcf",
+    "scripts/build_molecular_geometry_inputs.py": "062f74bbacb4b1c806f51186d55a22e7fe671a23d8dfbf29c47d6a3522ce2d69",
+    "scripts/run_molecular_geometry.py": "7ea212099a1267e7160f78ad04bf944ce85f010661bcf7859cbe2665c8ca053c",
+    "casmi/molecular_geometry.py": "8c58b1484eef2b39870535ce761e5541617d911e09d4a3cc5830c2bdfe539d4c",
+    "casmi/rank_certified.py": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d",
+    "casmi/rank_voracity.py": "efbd12d86e15fde03f5c6cb47ed3775477df148cc6289fe337509c3c5e182f3e",
+    "casmi/rank_study.py": "d288ed81a933bd42b6486fb9559ccab00670ee52eb00118871dc67bbef04a931",
+    "casmi/strong_baseline.py": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+    "casmi/bit_fit.py": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+    "casmi/ranking.py": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+    "casmi/evaluation.py": "99f1a81ac1a63e22d24dd1340eef187646aa8d4d8366f2288d317894497698cb",
+    "scripts/run_bit_dense_gate.py": "31585fad29c0bcd505b99b9e81672a4b585c5d7690bbd47b86a00f1e6c636bbc",
+    "scripts/run_rank_development.py": "8e4913564e19f2cd43ca05d9755b8db44dcc2a8d857a4f3e6069f7df75719266"
+  },
+  "inputs": "63b5d8ae3a12513ac44de01e852d7971c05a0491e20a550c99db194a1982363e",
+  "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "prior_folds": {
+    "0": "8290b01d1d8663eaa00a1613c60b5d13141a339e652ffea04a2a9c8521546532",
+    "1": "5fa94b18ff92040a7e3f7d4b47a94344496b0d4e369cd08110933a5d154c3821",
+    "2": "eed7a8ddfd1e67fd60bcdd59c58391b28b0e16690d4e418e10e2963f4da39d43",
+    "3": "6763a5552bac2d7666c35f25aca4666d631dc839ac735de6629bbd0360768ed0",
+    "4": "33459a2a068d35747ca72a1f1a82fa2a1041f1596e250448252d2208457d2604"
+  },
+  "dimensions": 8,
+  "blocks": 2,
+  "budget": 2,
+  "max_fits": 256,
+  "penalties": [
+    0.1,
+    1.0
+  ]
+}

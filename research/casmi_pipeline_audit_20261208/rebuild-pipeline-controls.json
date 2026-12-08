@@ -1,0 +1,102 @@
+{
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_rebuild_pipeline"
+    ],
+    "exit_code": 0,
+    "output": "test_common_columns_and_added_slot_preserved (test_rebuild_pipeline.PipelineTests.test_common_columns_and_added_slot_preserved) ... ok\ntest_masked_scalar_does_not_promote_truth (test_rebuild_pipeline.PipelineTests.test_masked_scalar_does_not_promote_truth) ... ok\ntest_original_unavailable_preserves_exact_offset (test_rebuild_pipeline.PipelineTests.test_original_unavailable_preserves_exact_offset) ... ok\ntest_saved_scale_and_coefficient_are_applied (test_rebuild_pipeline.PipelineTests.test_saved_scale_and_coefficient_are_applied) ... ok\ntest_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth) ... ok\ntest_zero_head_preserves_exact_offset (test_rebuild_pipeline.PipelineTests.test_zero_head_preserves_exact_offset) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_rebuild_pipeline"
+    ],
+    "exit_code": 0,
+    "output": "test_common_columns_and_added_slot_preserved (test_rebuild_pipeline.PipelineTests.test_common_columns_and_added_slot_preserved) ... ok\ntest_masked_scalar_does_not_promote_truth (test_rebuild_pipeline.PipelineTests.test_masked_scalar_does_not_promote_truth) ... ok\ntest_original_unavailable_preserves_exact_offset (test_rebuild_pipeline.PipelineTests.test_original_unavailable_preserves_exact_offset) ... ok\ntest_saved_scale_and_coefficient_are_applied (test_rebuild_pipeline.PipelineTests.test_saved_scale_and_coefficient_are_applied) ... ok\ntest_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth) ... ok\ntest_zero_head_preserves_exact_offset (test_rebuild_pipeline.PipelineTests.test_zero_head_preserves_exact_offset) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n"
+  },
+  "tests": 6,
+  "mutants": {
+    "drop_scalar": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth"
+      ],
+      "exit_code": 1,
+      "output": "test_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth) ... FAIL\n\n======================================================================\nFAIL: test_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\local-work\\pipeline-mutants\\drop_scalar\\test_rebuild_pipeline.py\", line 21, in test_scalar_promotes_planted_truth\n    np.testing.assert_allclose(score,np.array([2./3.,-1./3.,8./3.]),atol=1e-14,rtol=1e-14)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-14, atol=1e-14\n\nMismatched elements: 3 / 3 (100%)\nMismatch at indices:\n [0]: 2.0 (ACTUAL), 0.6666666666666666 (DESIRED)\n [1]: 1.0 (ACTUAL), -0.3333333333333333 (DESIRED)\n [2]: 0.0 (ACTUAL), 2.6666666666666665 (DESIRED)\nMax absolute difference among violations: 2.66666667\nMax relative difference among violations: 4.\n ACTUAL: array([2., 1., 0.])\n DESIRED: array([ 0.666667, -0.333333,  2.666667])\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nFAILED (failures=1)\n",
+      "killed": true
+    },
+    "ignore_joint_mask": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rebuild_pipeline.PipelineTests.test_masked_scalar_does_not_promote_truth"
+      ],
+      "exit_code": 1,
+      "output": "test_masked_scalar_does_not_promote_truth (test_rebuild_pipeline.PipelineTests.test_masked_scalar_does_not_promote_truth) ... FAIL\n\n======================================================================\nFAIL: test_masked_scalar_does_not_promote_truth (test_rebuild_pipeline.PipelineTests.test_masked_scalar_does_not_promote_truth)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\local-work\\pipeline-mutants\\ignore_joint_mask\\test_rebuild_pipeline.py\", line 28, in test_masked_scalar_does_not_promote_truth\n    np.testing.assert_array_equal(score,self.offset)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 3 / 3 (100%)\nMismatch at indices:\n [0]: 0.6666666666666667 (ACTUAL), 2.0 (DESIRED)\n [1]: -0.33333333333333326 (ACTUAL), 1.0 (DESIRED)\n [2]: 2.666666666666667 (ACTUAL), 0.0 (DESIRED)\nMax absolute difference among violations: 2.66666667\nMax relative difference among violations: 1.33333333\n ACTUAL: array([ 0.666667, -0.333333,  2.666667])\n DESIRED: array([2., 1., 0.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nFAILED (failures=1)\n",
+      "killed": true
+    },
+    "swap_common_and_scalar_columns": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth"
+      ],
+      "exit_code": 1,
+      "output": "test_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth) ... FAIL\n\n======================================================================\nFAIL: test_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\local-work\\pipeline-mutants\\swap_common_and_scalar_columns\\test_rebuild_pipeline.py\", line 21, in test_scalar_promotes_planted_truth\n    np.testing.assert_allclose(score,np.array([2./3.,-1./3.,8./3.]),atol=1e-14,rtol=1e-14)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-14, atol=1e-14\n\nMismatched elements: 3 / 3 (100%)\nMismatch at indices:\n [0]: 2.0 (ACTUAL), 0.6666666666666666 (DESIRED)\n [1]: 1.0 (ACTUAL), -0.3333333333333333 (DESIRED)\n [2]: 0.0 (ACTUAL), 2.6666666666666665 (DESIRED)\nMax absolute difference among violations: 2.66666667\nMax relative difference among violations: 4.\n ACTUAL: array([2., 1., 0.])\n DESIRED: array([ 0.666667, -0.333333,  2.666667])\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nFAILED (failures=1)\n",
+      "killed": true
+    },
+    "drop_head_correction": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth"
+      ],
+      "exit_code": 1,
+      "output": "test_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth) ... FAIL\n\n======================================================================\nFAIL: test_scalar_promotes_planted_truth (test_rebuild_pipeline.PipelineTests.test_scalar_promotes_planted_truth)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\local-work\\pipeline-mutants\\drop_head_correction\\test_rebuild_pipeline.py\", line 21, in test_scalar_promotes_planted_truth\n    np.testing.assert_allclose(score,np.array([2./3.,-1./3.,8./3.]),atol=1e-14,rtol=1e-14)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-14, atol=1e-14\n\nMismatched elements: 3 / 3 (100%)\nMismatch at indices:\n [0]: 2.0 (ACTUAL), 0.6666666666666666 (DESIRED)\n [1]: 1.0 (ACTUAL), -0.3333333333333333 (DESIRED)\n [2]: 0.0 (ACTUAL), 2.6666666666666665 (DESIRED)\nMax absolute difference among violations: 2.66666667\nMax relative difference among violations: 4.\n ACTUAL: array([2., 1., 0.])\n DESIRED: array([ 0.666667, -0.333333,  2.666667])\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n",
+      "killed": true
+    },
+    "ignore_original_availability": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_rebuild_pipeline.PipelineTests.test_original_unavailable_preserves_exact_offset"
+      ],
+      "exit_code": 1,
+      "output": "test_original_unavailable_preserves_exact_offset (test_rebuild_pipeline.PipelineTests.test_original_unavailable_preserves_exact_offset) ... FAIL\n\n======================================================================\nFAIL: test_original_unavailable_preserves_exact_offset (test_rebuild_pipeline.PipelineTests.test_original_unavailable_preserves_exact_offset)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_pipeline_audit_20261208\\local-work\\pipeline-mutants\\ignore_original_availability\\test_rebuild_pipeline.py\", line 34, in test_original_unavailable_preserves_exact_offset\n    np.testing.assert_array_equal(score,self.offset)\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 3 / 3 (100%)\nMismatch at indices:\n [0]: 0.6666666666666667 (ACTUAL), 2.0 (DESIRED)\n [1]: -0.33333333333333326 (ACTUAL), 1.0 (DESIRED)\n [2]: 2.666666666666667 (ACTUAL), 0.0 (DESIRED)\nMax absolute difference among violations: 2.66666667\nMax relative difference among violations: 1.33333333\n ACTUAL: array([ 0.666667, -0.333333,  2.666667])\n DESIRED: array([2., 1., 0.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n",
+      "killed": true
+    }
+  },
+  "no_real_measurements_read": true,
+  "sources": {
+    "rebuild_pipeline.py": "56612d6c4d4a31d7cf0acd2275206000addbfcf3cb370a0ffdb935647da38ce3",
+    "test_rebuild_pipeline.py": "4b12e0e2a7261a7f86e6fd058f1c285f4c06775cc18d8c15489c2e23ea46efe5",
+    "rebuild_pipeline_controls.py": "b63278a8645605d750b218f3233a8859ff77acc7fb31db295e5381f481b4921b",
+    "rebuild_inputs.py": "88cd89bc2c177ec614ff8653c72c365b7377bdb5e7a8777c2035955f5396e6b7",
+    "ranking_reference.py": "69800df307a1471463e6b9e7fb95311081c21de092d882aa15d1d0f806b389e1"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "ignore_multiplicity",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "answer_whole_group",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "round_distinctions",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_lift",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "ignore_scale_multiplicity",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "ignore_observable",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "ignore_equitable",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ]
+}

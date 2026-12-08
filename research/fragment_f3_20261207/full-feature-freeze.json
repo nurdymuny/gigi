@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "mode": "full",
+  "kappa": 0.5,
+  "methods": [
+    "greedy",
+    "voracity",
+    "milp",
+    "no_edges"
+  ],
+  "source_files": {
+    "build_bank.py": "8b145dd3e61583796f21e434fd0887648bd87705fcca88df0b45b5936c820870",
+    "features.py": "a9f8a40d8a8c231c791daac025d43fa7806571935805e2aa9bb31892bd3e0db2",
+    "test_bank.py": "35d6d56a3a3f49bd6f049d7026dd477aa9b4d989f28bd7881c08a0ed3d075660",
+    "PROTOCOL.md": "cac21ac641c47d0a0025d98580e9dd7436a5359af2754f8c8180469436cf7c75",
+    "test_features.py": "381769456a135952b5ec56d716eda4e3f6fe6a8e1ee957e9b5caef6106c41915",
+    "controls.py": "10af68ee7792e4fda598ce741948820c65274c9dbbe65050a221403d6b33d3a5",
+    "run_ranking.py": "9ae6111b2c8e82c4556b09af6083f8fda7547337a3d1af88bf964e0d81ee33ac",
+    "test_ranking.py": "419c690b230cba08619d1af4aa75dae70de394103d37d7eec1707a2398d32a14",
+    "check_ranking_controls.py": "fef710c0036a81656e649e4a1f8e12dc88143373546f3ab8c3993cba03b19ba8"
+  },
+  "original_f2_freeze_sha256": "a2801f7ce3bf9704ccb5c62d31583fbbc06819a742596e58726310cc5508c442",
+  "original_census_sha256": "5b3f5eae5758a3937f85390bb4f5fbaa4922fe161e1de56cd62834dbf418624a",
+  "inputs": {
+    "evidence\\bit-holdout\\reservation.csv": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\groups.json": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\spectra.parquet": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\pilot-v1\\features.npz": "e47c8fff18fe1218d4d76f7dcc6eaa1b787a2014aaa79ae6d2a8512d5d5558a7",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_frag_mass.npy": "9afbdc02856b287e06e6c9f61a9f0032b2dd53b20557942c1d00542d9c490ffc",
+    "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v2-pool\\pool_frag_off.npy": "354015a6eab8b6762f9124384e959d606e961c35b999d1b088153d69538765e7"
+  },
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "config": {
+    "work_limit": 100000,
+    "milp_seconds": 60,
+    "milp_nodes": 100000,
+    "workers": 8,
+    "original_common_indices_only": true,
+    "no_new_labels": true
+  },
+  "controls": {
+    "feature-controls.json": "67446e59fb14dc5704fc0bbae3d14cdc27c30b6bbe1263bd3ceff6b915920b07",
+    "ranking-controls.json": "88af644c15da5c72b1cf79acbce4901b2a4821f42896e4c52a432b6646b66f7b"
+  }
+}

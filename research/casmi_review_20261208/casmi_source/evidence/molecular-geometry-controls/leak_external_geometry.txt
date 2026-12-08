@@ -1,0 +1,26 @@
+test_geometry_ignores_external_labels_and_measurements (test_molecular_geometry.GeometryContracts.test_geometry_ignores_external_labels_and_measurements) ... FAIL
+
+======================================================================
+FAIL: test_geometry_ignores_external_labels_and_measurements (test_molecular_geometry.GeometryContracts.test_geometry_ignores_external_labels_and_measurements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 67, in test_geometry_ignores_external_labels_and_measurements
+    try:b=fit_geometry(data,[0,1,2],scores,dimensions=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\casmi\molecular_geometry.py", line 71, in fit_geometry
+    if not np.isfinite(scores).all():raise ValueError('finite training baseline required')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: finite training baseline required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\molecular-geometry-controls-rmdwv_uq\tests\test_molecular_geometry.py", line 68, in test_geometry_ignores_external_labels_and_measurements
+    except ValueError as error:self.fail('held-out data affected fitting: '+str(error))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: held-out data affected fitting: finite training baseline required
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

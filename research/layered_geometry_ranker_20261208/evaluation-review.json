@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "frozen_run_sha256": "329e06457dcfd7ebe452590aece7a4ba30aa2534170ca9356283d46319fa95a6",
+  "checked_method_folds": 1,
+  "expected_method_folds": 25,
+  "records": [
+    {
+      "fold": 0,
+      "method": "greedy",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8501434546356421,
+      "exact_zero_fallback": null,
+      "external_sha256": "ec90191dcd5f6c66c8d9fcff04be774476cf2b1bac1038354d20ae29d7920828",
+      "result_sha256": "f461836e282d02fc697f5ceadae8663c5fa295ac46df8a1318954025180dde02",
+      "max_replay_error": 8.046627044677734e-07
+    }
+  ],
+  "final": null,
+  "error": "AssertionError: ranking-worker-b.log: Traceback (most recent call last):",
+  "latest_events": [],
+  "reviewer_source_sha256": "21ea9f2f2dd44a5b51cea48668cb38c64a150241884a2b0260f25c3fd5d135fc",
+  "no_fitting_or_inference": true,
+  "opened_labels_used_for_metric_replay_only": true,
+  "fresh_holdout_sealed": true
+}

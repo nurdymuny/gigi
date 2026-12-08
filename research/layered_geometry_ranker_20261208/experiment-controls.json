@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "baseline_pass": true,
+  "restored_pass": true,
+  "baseline": {
+    "exit_code": 0,
+    "output": "test_binding_refuses_a_changed_input (test_rank_experiment.ExperimentContract.test_binding_refuses_a_changed_input) ... ok\ntest_external_partition_must_cover_each_query_once (test_rank_experiment.ExperimentContract.test_external_partition_must_cover_each_query_once) ... ok\ntest_joint_tensor_and_receipt_replacement_cannot_escape_census (test_rank_experiment.ExperimentContract.test_joint_tensor_and_receipt_replacement_cannot_escape_census) ... ok\ntest_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume) ... ok\ntest_missing_answer_and_empty_query_remain_in_denominator (test_rank_experiment.ExperimentContract.test_missing_answer_and_empty_query_remain_in_denominator) ... ok\ntest_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact) ... ok\ntest_nonfinite_or_unregistered_epoch_refused (test_rank_experiment.ExperimentContract.test_nonfinite_or_unregistered_epoch_refused) ... ok\ntest_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch) ... ok\ntest_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct) ... ok\ntest_zero_uses_exact_reference_scores (test_rank_experiment.ExperimentContract.test_zero_uses_exact_reference_scores) ... ok\ntest_zero_wins_exact_validation_tie (test_rank_experiment.ExperimentContract.test_zero_wins_exact_validation_tie) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.029s\n\nOK\n"
+  },
+  "restored": {
+    "exit_code": 0,
+    "output": "test_binding_refuses_a_changed_input (test_rank_experiment.ExperimentContract.test_binding_refuses_a_changed_input) ... ok\ntest_external_partition_must_cover_each_query_once (test_rank_experiment.ExperimentContract.test_external_partition_must_cover_each_query_once) ... ok\ntest_joint_tensor_and_receipt_replacement_cannot_escape_census (test_rank_experiment.ExperimentContract.test_joint_tensor_and_receipt_replacement_cannot_escape_census) ... ok\ntest_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume) ... ok\ntest_missing_answer_and_empty_query_remain_in_denominator (test_rank_experiment.ExperimentContract.test_missing_answer_and_empty_query_remain_in_denominator) ... ok\ntest_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact) ... ok\ntest_nonfinite_or_unregistered_epoch_refused (test_rank_experiment.ExperimentContract.test_nonfinite_or_unregistered_epoch_refused) ... ok\ntest_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch) ... ok\ntest_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct) ... ok\ntest_zero_uses_exact_reference_scores (test_rank_experiment.ExperimentContract.test_zero_uses_exact_reference_scores) ... ok\ntest_zero_wins_exact_validation_tie (test_rank_experiment.ExperimentContract.test_zero_wins_exact_validation_tie) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.033s\n\nOK\n"
+  },
+  "mutants": {
+    "remove_exact_zero_fallback": {
+      "exit_code": 1,
+      "output": "test_zero_uses_exact_reference_scores (test_rank_experiment.ExperimentContract.test_zero_uses_exact_reference_scores) ... FAIL\n\n======================================================================\nFAIL: test_zero_uses_exact_reference_scores (test_rank_experiment.ExperimentContract.test_zero_uses_exact_reference_scores)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\remove_exact_zero_fallback\\test_rank_experiment.py\", line 32, in test_zero_uses_exact_reference_scores\n    np.testing.assert_array_equal(actual[:2],reference[:2])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 2 / 2 (100%)\nMismatch at indices:\n [0]: 1.00001 (ACTUAL), 1.0 (DESIRED)\n [1]: 2.00001 (ACTUAL), 2.0 (DESIRED)\nMax absolute difference among violations: 1.e-05\nMax relative difference among violations: 1.e-05\n ACTUAL: array([1.00001, 2.00001])\n DESIRED: array([1., 2.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.017s\n\nFAILED (failures=1)\n",
+      "test": "test_zero_uses_exact_reference_scores",
+      "removed": "if epoch==0:result[indices]=reference[indices]",
+      "replacement": "if epoch==0:result[indices]=candidate[indices]",
+      "mutant_sha256": "6f877aae686e4034eaf1a3c4fa7da5c19b042bf86f2040c8113f8ade46edf8e9",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\remove_exact_zero_fallback",
+      "killed": true
+    },
+    "allow_inner_outer_contamination": {
+      "exit_code": 1,
+      "output": "test_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact) ... FAIL\n\n======================================================================\nFAIL: test_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_inner_outer_contamination\\test_rank_experiment.py\", line 25, in test_nested_roles_are_exact\n    with self.assertRaises(ValueError):run.check_roles(broken,4)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+      "test": "test_nested_roles_are_exact",
+      "removed": "require(set(stages['inner']['training_ids'])|set(stages['inner']['external_ids'])==set(stages['outer']['training_ids']),",
+      "replacement": "require(True,",
+      "mutant_sha256": "b54267a1f32b914e2856a8b4f0a975e4ad11758397cca4d211d638a78dd385ee",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_inner_outer_contamination",
+      "killed": true
+    },
+    "allow_training_external_overlap": {
+      "exit_code": 1,
+      "output": "test_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact) ... FAIL\n\n======================================================================\nFAIL: test_nested_roles_are_exact (test_rank_experiment.ExperimentContract.test_nested_roles_are_exact)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_training_external_overlap\\test_rank_experiment.py\", line 27, in test_nested_roles_are_exact\n    with self.assertRaises(ValueError):run.check_roles(broken,4)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_nested_roles_are_exact",
+      "removed": "require(not set(training)&set(external),'training and external overlap')",
+      "replacement": "require(True,'training and external overlap')",
+      "mutant_sha256": "70095141d8ba79d46d8a9903d6e0c4783ebe466febb2265385b368561a9a6ada",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_training_external_overlap",
+      "killed": true
+    },
+    "remove_partition_coverage": {
+      "exit_code": 1,
+      "output": "test_external_partition_must_cover_each_query_once (test_rank_experiment.ExperimentContract.test_external_partition_must_cover_each_query_once) ... FAIL\n\n======================================================================\nFAIL: test_external_partition_must_cover_each_query_once (test_rank_experiment.ExperimentContract.test_external_partition_must_cover_each_query_once)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\remove_partition_coverage\\test_rank_experiment.py\", line 54, in test_external_partition_must_cover_each_query_once\n    with self.assertRaises(ValueError):run.check_partition(partition,3)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_external_partition_must_cover_each_query_once",
+      "removed": "require(len(values)==count and set(values)==set(range(count)),'external folds must cover each query exactly once')",
+      "replacement": "require(True,'external folds must cover each query exactly once')",
+      "mutant_sha256": "5a225e1c8037f408bc7fe51b0748d106f50608d02b92c468892adf2fb5031a6a",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\remove_partition_coverage",
+      "killed": true
+    },
+    "remove_provenance_hash_binding": {
+      "exit_code": 1,
+      "output": "test_binding_refuses_a_changed_input (test_rank_experiment.ExperimentContract.test_binding_refuses_a_changed_input) ... FAIL\n\n======================================================================\nFAIL: test_binding_refuses_a_changed_input (test_rank_experiment.ExperimentContract.test_binding_refuses_a_changed_input)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\remove_provenance_hash_binding\\test_rank_experiment.py\", line 63, in test_binding_refuses_a_changed_input\n    with self.assertRaises(ValueError):run.check_bindings(binding)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.013s\n\nFAILED (failures=1)\n",
+      "test": "test_binding_refuses_a_changed_input",
+      "removed": "require(sha(path)==digest,f'Frozen source/input changed: {path}')",
+      "replacement": "require(True,f'Frozen source/input changed: {path}')",
+      "mutant_sha256": "2b5340c57ec10064e06707cbcb070338fe439fe75c70273ec96bc17469055860",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\remove_provenance_hash_binding",
+      "killed": true
+    },
+    "trust_mutable_query_receipt_instead_of_frozen_census": {
+      "exit_code": 1,
+      "output": "test_joint_tensor_and_receipt_replacement_cannot_escape_census (test_rank_experiment.ExperimentContract.test_joint_tensor_and_receipt_replacement_cannot_escape_census) ... FAIL\n\n======================================================================\nFAIL: test_joint_tensor_and_receipt_replacement_cannot_escape_census (test_rank_experiment.ExperimentContract.test_joint_tensor_and_receipt_replacement_cannot_escape_census)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\trust_mutable_query_receipt_instead_of_frozen_census\\test_rank_experiment.py\", line 76, in test_joint_tensor_and_receipt_replacement_cannot_escape_census\n    with self.assertRaises(ValueError):loader(0)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.012s\n\nFAILED (failures=1)\n",
+      "test": "test_joint_tensor_and_receipt_replacement_cannot_escape_census",
+      "removed": "expected=records[qi];path=directory/'queries'/f'{qi:04d}.npz'",
+      "replacement": "expected=records[qi];path=directory/'queries'/f'{qi:04d}.npz';expected=read(path.with_suffix('.json'))",
+      "mutant_sha256": "21aba6667824e1fafd82be770b5280f340fa34538d358bd78f0356bedc977b8b",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\trust_mutable_query_receipt_instead_of_frozen_census",
+      "killed": true
+    },
+    "allow_changed_resume_roles": {
+      "exit_code": 1,
+      "output": "test_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch) ... FAIL\n\n======================================================================\nFAIL: test_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_changed_resume_roles\\test_rank_experiment.py\", line 84, in test_resume_cannot_change_roles_or_selected_epoch\n    with self.assertRaises(ValueError):run.check_inner_resume(dict(good,**changed),roles,'hash')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_resume_cannot_change_roles_or_selected_epoch",
+      "removed": "require(saved['training_ids']==roles['training_ids'] and saved['validation_ids']==roles['external_ids'],'resumed inner roles changed')",
+      "replacement": "require(True,'resumed inner roles changed')",
+      "mutant_sha256": "3f3798d3e299d60658b5b939983e50465b37824b5c214df7a711673bd9d1c834",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_changed_resume_roles",
+      "killed": true
+    },
+    "allow_unjustified_resume_checkpoint": {
+      "exit_code": 1,
+      "output": "test_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch) ... FAIL\n\n======================================================================\nFAIL: test_resume_cannot_change_roles_or_selected_epoch (test_rank_experiment.ExperimentContract.test_resume_cannot_change_roles_or_selected_epoch)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_unjustified_resume_checkpoint\\test_rank_experiment.py\", line 84, in test_resume_cannot_change_roles_or_selected_epoch\n    with self.assertRaises(ValueError):run.check_inner_resume(dict(good,**changed),roles,'hash')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_resume_cannot_change_roles_or_selected_epoch",
+      "removed": "require(saved['selected_epoch']==choose_epoch(values),'resumed epoch does not follow frozen selection rule')",
+      "replacement": "require(True,'resumed epoch does not follow frozen selection rule')",
+      "mutant_sha256": "3a84a67143b31db76a3364066a90318e8e8b9ca6024b18d785efc4ce677c87d1",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_unjustified_resume_checkpoint",
+      "killed": true
+    },
+    "allow_resume_method_relabelling": {
+      "exit_code": 1,
+      "output": "test_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume) ... FAIL\n\n======================================================================\nFAIL: test_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_resume_method_relabelling\\test_rank_experiment.py\", line 89, in test_method_and_fold_cannot_be_relabelled_on_resume\n    with self.assertRaises(ValueError):run.check_run_identity(good,2,'voracity')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_method_and_fold_cannot_be_relabelled_on_resume",
+      "removed": "require(record['fold']==fold and record['method']==method,'checkpoint fold or method was relabelled')",
+      "replacement": "require(record['fold']==fold,'checkpoint fold or method was relabelled')",
+      "mutant_sha256": "de5b0ccaf38ee0809e57e53be3c7fcedfdbd768a5b65ed762d5cf5973fbc3154",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_resume_method_relabelling",
+      "killed": true
+    },
+    "allow_resume_fold_relabelling": {
+      "exit_code": 1,
+      "output": "test_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume) ... FAIL\n\n======================================================================\nFAIL: test_method_and_fold_cannot_be_relabelled_on_resume (test_rank_experiment.ExperimentContract.test_method_and_fold_cannot_be_relabelled_on_resume)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_resume_fold_relabelling\\test_rank_experiment.py\", line 90, in test_method_and_fold_cannot_be_relabelled_on_resume\n    with self.assertRaises(ValueError):run.check_run_identity(good,1,'greedy')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_method_and_fold_cannot_be_relabelled_on_resume",
+      "removed": "require(record['fold']==fold and record['method']==method,'checkpoint fold or method was relabelled')",
+      "replacement": "require(record['method']==method,'checkpoint fold or method was relabelled')",
+      "mutant_sha256": "df507335b57c3e99c026f95f9f989ff19a3c40cbbae98fff8a59552a487eecd2",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\allow_resume_fold_relabelling",
+      "killed": true
+    },
+    "drop_missing_answers_from_denominator": {
+      "exit_code": 1,
+      "output": "test_missing_answer_and_empty_query_remain_in_denominator (test_rank_experiment.ExperimentContract.test_missing_answer_and_empty_query_remain_in_denominator) ... FAIL\n\n======================================================================\nFAIL: test_missing_answer_and_empty_query_remain_in_denominator (test_rank_experiment.ExperimentContract.test_missing_answer_and_empty_query_remain_in_denominator)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\drop_missing_answers_from_denominator\\test_rank_experiment.py\", line 48, in test_missing_answer_and_empty_query_remain_in_denominator\n    self.assertEqual(result['mrr'],1/3)\nAssertionError: 1.0 != 0.3333333333333333\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_missing_answer_and_empty_query_remain_in_denominator",
+      "removed": "result['rr'].append(1/rank if rank is not None and rank<=25 else 0.)",
+      "replacement": "if rank is not None:result['rr'].append(1/rank if rank<=25 else 0.)",
+      "mutant_sha256": "835f597d2de08f2f2b29ec4483cc74fa39613c5ce6d60c43ebdb5765c58ca703",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\drop_missing_answers_from_denominator",
+      "killed": true
+    },
+    "prefer_later_checkpoint_on_ties": {
+      "exit_code": 1,
+      "output": "test_zero_wins_exact_validation_tie (test_rank_experiment.ExperimentContract.test_zero_wins_exact_validation_tie) ... FAIL\n\n======================================================================\nFAIL: test_zero_wins_exact_validation_tie (test_rank_experiment.ExperimentContract.test_zero_wins_exact_validation_tie)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\prefer_later_checkpoint_on_ties\\test_rank_experiment.py\", line 14, in test_zero_wins_exact_validation_tie\n    self.assertEqual(run.choose_epoch({0:.5,1:.5,2:.49,4:.5}),0)\nAssertionError: 4 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_zero_wins_exact_validation_tie",
+      "removed": "return max(values,key=lambda epoch:(values[epoch],-epoch))",
+      "replacement": "return max(values,key=lambda epoch:(values[epoch],epoch))",
+      "mutant_sha256": "fe22fe56e19704c94f8b5bb90d57c8c72ba63b06a3921f8417af3aebb2875e79",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\prefer_later_checkpoint_on_ties",
+      "killed": true
+    },
+    "equate_score_motion_and_order_motion": {
+      "exit_code": 1,
+      "output": "test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct) ... FAIL\n\n======================================================================\nFAIL: test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\equate_score_motion_and_order_motion\\test_rank_experiment.py\", line 39, in test_score_and_true_rank_motion_are_distinct\n    self.assertEqual(report['changed_full_orders'],1)\nAssertionError: 2 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_score_and_true_rank_motion_are_distinct",
+      "removed": "changed_full_orders=sum(a!=b for a,b in zip(left['orders'],right['orders']))",
+      "replacement": "changed_full_orders=int(changed)",
+      "mutant_sha256": "7089eee2398468d60caaeeefbaf07b72b0eb13e340e0232dc002895e2898286f",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\equate_score_motion_and_order_motion",
+      "killed": true
+    },
+    "erase_true_rank_motion": {
+      "exit_code": 1,
+      "output": "test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct) ... FAIL\n\n======================================================================\nFAIL: test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\erase_true_rank_motion\\test_rank_experiment.py\", line 43, in test_score_and_true_rank_motion_are_distinct\n    self.assertEqual(report['changed_true_ranks'],1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_score_and_true_rank_motion_are_distinct",
+      "removed": "changed_true_ranks=sum(a!=b for a,b in zip(left['ranks'],right['ranks']))",
+      "replacement": "changed_true_ranks=0",
+      "mutant_sha256": "3f76cfd4f7e5159d7bb94359b79af5f8d77ead8444d9fbe56f6987724e478a3b",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\erase_true_rank_motion",
+      "killed": true
+    },
+    "erase_score_motion": {
+      "exit_code": 1,
+      "output": "test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct) ... FAIL\n\n======================================================================\nFAIL: test_score_and_true_rank_motion_are_distinct (test_rank_experiment.ExperimentContract.test_score_and_true_rank_motion_are_distinct)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\erase_score_motion\\test_rank_experiment.py\", line 38, in test_score_and_true_rank_motion_are_distinct\n    self.assertEqual(report['changed_score_queries'],2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "test": "test_score_and_true_rank_motion_are_distinct",
+      "removed": "changed_score_queries=int(changed)",
+      "replacement": "changed_score_queries=0",
+      "mutant_sha256": "40870d59016529f17d20a5555a74477f662f26775aa1f8aabc199d95e095757f",
+      "mutant_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\experiment-mutants\\erase_score_motion",
+      "killed": true
+    }
+  },
+  "sources": {
+    "rank_experiment.py": "53830d38c05ee5c26c772debf0c2ef72def3d4032bd38f4267531c81ed4a4c4f",
+    "test_rank_experiment.py": "acdc566b4934342a8a8d94161294ada3be1c974a96a201b020975678b841ec79",
+    "experiment_controls.py": "f4fbe0719012c5c06d03322013254ea8cae072ea500fa20936268a53e6b38322"
+  },
+  "tests": 11,
+  "source_removals": 15,
+  "no_real_measurements_read": true,
+  "no_fitting": true,
+  "fresh_holdout_sealed": true,
+  "original_sources_unchanged": true,
+  "limits": "Synthetic orchestrator contract gates; not a full real-data training replay."
+}

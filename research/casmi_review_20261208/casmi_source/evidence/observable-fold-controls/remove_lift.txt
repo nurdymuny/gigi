@@ -1,0 +1,25 @@
+test_lift_retains_wrong_candidate_before_answer (test_observable_fold.ObservableFoldContracts.test_lift_retains_wrong_candidate_before_answer) ... FAIL
+
+======================================================================
+FAIL: test_lift_retains_wrong_candidate_before_answer (test_observable_fold.ObservableFoldContracts.test_lift_retains_wrong_candidate_before_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\observable-fold-removals-pn0xo6ae\tests\test_observable_fold.py", line 33, in test_lift_retains_wrong_candidate_before_answer
+    self.assertEqual(values.shape,(3,))
+AssertionError: Tuples differ: (2,) != (3,)
+
+First differing element 0:
+2
+3
+
+- (2,)
+?  ^
+
++ (3,)
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

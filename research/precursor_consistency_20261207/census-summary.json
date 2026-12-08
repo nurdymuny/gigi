@@ -1,0 +1,147 @@
+{
+  "kind": "retrospective opened-development charge/availability diagnostic",
+  "protocol_sha256": "1fa5310506e8b1cac99abd9aa8b44911048d7ea565ead337f2fc24869ed10c98",
+  "freeze_sha256": "7fbbc9b7f7b2ad1b37d81e399357e324c6bdf74a29792ab745ac3766ad0ad23e",
+  "decisions_sha256": "c50ca8adc07c75b0245fbf6f8bd578da17505e370181cddf9a70ea12fb8cff13",
+  "answer_comparison_sha256": "20c841ee0c47c641fdf1f93b292da4db27649f534551eef0b8ae3075a82468df",
+  "queries": 1280,
+  "opened_rows": 10678,
+  "retained_rows": 8074,
+  "rows_not_used_by_view_cap": 2604,
+  "no_measurement_queries": [
+    "dev-0171",
+    "dev-0294"
+  ],
+  "query_consistency_status_counts": {
+    "multiple_distinct_annotations": 815,
+    "single_valid_annotation": 463,
+    "no_valid_annotations": 2
+  },
+  "no_common_mass_queries": [
+    "dev-0086",
+    "dev-0114",
+    "dev-0153",
+    "dev-0309",
+    "dev-0324",
+    "dev-0348",
+    "dev-0410",
+    "dev-0421",
+    "dev-0468",
+    "dev-0482",
+    "dev-0533",
+    "dev-0567",
+    "dev-1008",
+    "dev-1081",
+    "dev-1268"
+  ],
+  "same_polarity_merge_groups": 1724,
+  "merge_groups_with_multiple_adducts": 510,
+  "merge_groups_without_common_mass": 14,
+  "queries_with_incompatible_same_polarity_merges": [
+    "dev-0086",
+    "dev-0114",
+    "dev-0153",
+    "dev-0309",
+    "dev-0324",
+    "dev-0410",
+    "dev-0421",
+    "dev-0468",
+    "dev-0482",
+    "dev-0533",
+    "dev-0567",
+    "dev-1008",
+    "dev-1081",
+    "dev-1268"
+  ],
+  "cutoff": {
+    "rows_with_removed_positive_peaks": 1533,
+    "queries_with_removed_positive_peaks": 761,
+    "positive_peaks_removed": 52443,
+    "positive_peaks_total": 1674313,
+    "removed_intensity_fraction_pooled": 0.05313160060236239,
+    "pooled_intensity_caveat": "Input intensities are normalized per spectrum; this is not an absolute ion-current fraction.",
+    "per_spectrum_fraction_quantiles": {
+      "min": 0.0,
+      "median": 0.0,
+      "p90": 0.0002874994283052101,
+      "max": 1.0
+    },
+    "lead_case": [
+      {
+        "row_id": 1202906,
+        "precursor_mz": 553.281,
+        "adduct": "[M+H]+",
+        "mode": "positive",
+        "hypotheses": {
+          "status": "ok",
+          "hypotheses": [
+            {
+              "adduct": "[M+H]+",
+              "neutral_mass": 552.27372354783,
+              "n": 1,
+              "z": 1,
+              "delta": 1.00727645217,
+              "sign": 1,
+              "origin": "annotated",
+              "status": "unconfirmed"
+            },
+            {
+              "adduct": "[M+2H]2+",
+              "neutral_mass": 1104.54744709566,
+              "n": 1,
+              "z": 2,
+              "delta": 2.01455290434,
+              "sign": 1,
+              "origin": "charge_alternative",
+              "status": "unconfirmed"
+            }
+          ],
+          "notes": []
+        },
+        "cutoff": {
+          "status": "ok",
+          "cutoff_mz": 555.281,
+          "peak_count": 30,
+          "positive_peak_count": 30,
+          "removed_peak_count": 0,
+          "removed_positive_peak_count": 0,
+          "total_positive_intensity": 4.911111111111111,
+          "removed_positive_intensity": 0.0,
+          "removed_intensity_fraction": 0.0
+        }
+      }
+    ]
+  },
+  "hypothesis_status_counts": {
+    "ok": 8066,
+    "polarity_mismatch": 8
+  },
+  "original_candidates": 165444,
+  "union_candidates": 181833,
+  "added_candidates": 16389,
+  "added_distractors": 16388,
+  "affected_queries": 1066,
+  "affected_previously_covered_queries": 1058,
+  "recall_before": 0.9890625,
+  "recall_after": 0.98984375,
+  "correct_before": 1266,
+  "correct_after": 1267,
+  "newly_available": [
+    "dev-0283"
+  ],
+  "lost_answers": [],
+  "empty_before": 5,
+  "empty_after": 3,
+  "added_candidate_quantiles": {
+    "min": 0.0,
+    "median": 8.0,
+    "p90": 29.0,
+    "max": 297.0
+  },
+  "fresh_holdout_sealed": true,
+  "no_model_fit": true,
+  "no_ranking_score_computed": true,
+  "no_baseline_change": true,
+  "automatic_charge_corrections": 0,
+  "output_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\local-work\\census-v2"
+}

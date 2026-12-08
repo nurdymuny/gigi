@@ -1,0 +1,267 @@
+{
+  "scope": "already-opened development; conditional exploratory intervals, not fresh confirmation or Kaggle score",
+  "ranking_freeze_sha256": "c5375b006892582b4f3dd6993737d52d97b042d35883f31e43c5e15045d1e399",
+  "molecules": 1280,
+  "available_queries": 940,
+  "baseline_fallback_queries": 340,
+  "mrr": {
+    "baseline": 0.8553707165230602,
+    "greedy_rich": 0.8646972945155689,
+    "greedy_fingerprint": 0.8656971366872861,
+    "greedy_identity_removed": 0.8646972945155689,
+    "voracity_rich": 0.8635105974754411,
+    "voracity_fingerprint": 0.8612902353722667,
+    "voracity_identity_removed": 0.8635105974754411,
+    "milp_rich": 0.8649019665230602,
+    "milp_fingerprint": 0.8654649625548062,
+    "milp_identity_removed": 0.8649019665230602,
+    "no_edges_rich": 0.864838516518204,
+    "no_edges_fingerprint": 0.8647734123515374
+  },
+  "top1": {
+    "baseline": 994,
+    "greedy_rich": 1016,
+    "greedy_fingerprint": 1018,
+    "greedy_identity_removed": 1016,
+    "voracity_rich": 1013,
+    "voracity_fingerprint": 1009,
+    "voracity_identity_removed": 1013,
+    "milp_rich": 1017,
+    "milp_fingerprint": 1017,
+    "milp_identity_removed": 1017,
+    "no_edges_rich": 1016,
+    "no_edges_fingerprint": 1016
+  },
+  "comparisons": {
+    "greedy_fingerprint_minus_baseline": {
+      "difference": 0.010326420164225872,
+      "interval": [
+        0.005698143330382631,
+        0.015163258684721827
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 46,
+      "worse": 20,
+      "equal": 1214
+    },
+    "greedy_fingerprint_minus_greedy_identity_removed": {
+      "difference": 0.0009998421717171719,
+      "interval": [
+        -7.255098417207786e-05,
+        0.002322096523268398
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 9,
+      "worse": 9,
+      "equal": 1262
+    },
+    "greedy_fingerprint_minus_greedy_rich": {
+      "difference": 0.0009998421717171719,
+      "interval": [
+        -7.255098417207786e-05,
+        0.002322096523268398
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 9,
+      "worse": 9,
+      "equal": 1262
+    },
+    "greedy_fingerprint_minus_no_edges_fingerprint": {
+      "difference": 0.0009237243357487921,
+      "interval": [
+        -0.0017316329480264604,
+        0.003529219860189629
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 16,
+      "worse": 14,
+      "equal": 1250
+    },
+    "milp_fingerprint_minus_baseline": {
+      "difference": 0.010094246031746032,
+      "interval": [
+        0.004986316201159952,
+        0.015413806733630952
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 42,
+      "worse": 20,
+      "equal": 1218
+    },
+    "milp_fingerprint_minus_milp_identity_removed": {
+      "difference": 0.0005629960317460319,
+      "interval": [
+        -0.002603926401289683,
+        0.003997589595734126
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 12,
+      "worse": 15,
+      "equal": 1253
+    },
+    "milp_fingerprint_minus_milp_rich": {
+      "difference": 0.0005629960317460319,
+      "interval": [
+        -0.002603926401289683,
+        0.003997589595734126
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 12,
+      "worse": 15,
+      "equal": 1253
+    },
+    "milp_fingerprint_minus_no_edges_fingerprint": {
+      "difference": 0.0006915502032689531,
+      "interval": [
+        -0.002559911334325397,
+        0.004412362485604668
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 16,
+      "worse": 18,
+      "equal": 1246
+    },
+    "no_edges_fingerprint_minus_no_edges_rich": {
+      "difference": -6.510416666666665e-05,
+      "interval": [
+        -0.00019531249999999996,
+        0.0
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 0,
+      "worse": 1,
+      "equal": 1279
+    },
+    "voracity_fingerprint_minus_baseline": {
+      "difference": 0.005919518849206349,
+      "interval": [
+        0.0017108611874236867,
+        0.010301815643124233
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 34,
+      "worse": 19,
+      "equal": 1227
+    },
+    "voracity_fingerprint_minus_greedy_fingerprint": {
+      "difference": -0.004406901315019522,
+      "interval": [
+        -0.007440656565656566,
+        -0.001340755827147641
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 13,
+      "worse": 25,
+      "equal": 1242
+    },
+    "voracity_fingerprint_minus_milp_fingerprint": {
+      "difference": -0.004174727182539683,
+      "interval": [
+        -0.008351415240575396,
+        -0.00048260788690476287
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 14,
+      "worse": 23,
+      "equal": 1243
+    },
+    "voracity_fingerprint_minus_milp_rich": {
+      "difference": -0.003611731150793651,
+      "interval": [
+        -0.006363614521329365,
+        -0.0009916062127976201
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 9,
+      "worse": 21,
+      "equal": 1250
+    },
+    "voracity_fingerprint_minus_no_edges_fingerprint": {
+      "difference": -0.003483176979270729,
+      "interval": [
+        -0.006967108087225275,
+        -0.00018795050435675592
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 15,
+      "worse": 28,
+      "equal": 1237
+    },
+    "voracity_fingerprint_minus_voracity_identity_removed": {
+      "difference": -0.0022203621031746034,
+      "interval": [
+        -0.005352833581349205,
+        0.0008737599206349196
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 7,
+      "worse": 13,
+      "equal": 1260
+    },
+    "voracity_fingerprint_minus_voracity_rich": {
+      "difference": -0.0022203621031746034,
+      "interval": [
+        -0.005352833581349205,
+        0.0008737599206349196
+      ],
+      "molecules": 1280,
+      "draws": 2000,
+      "seed": 628431,
+      "better": 7,
+      "worse": 13,
+      "equal": 1260
+    }
+  },
+  "primary": "voracity_fingerprint_minus_voracity_rich",
+  "representation_gate": false,
+  "relationship_gate": false,
+  "search_advantage_gate": false,
+  "zero_selections": {
+    "greedy_rich": 0,
+    "greedy_fingerprint": 0,
+    "greedy_identity_removed": 0,
+    "voracity_rich": 1,
+    "voracity_fingerprint": 1,
+    "voracity_identity_removed": 1,
+    "milp_rich": 0,
+    "milp_fingerprint": 0,
+    "milp_identity_removed": 0,
+    "no_edges_rich": 0,
+    "no_edges_fingerprint": 0
+  },
+  "fitted_head_replays": 55,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "holdout_sealed": true,
+  "archived_rich_comparator_reciprocal_ranks_and_choices_exact": true,
+  "wall_seconds": 263.71357230003923
+}

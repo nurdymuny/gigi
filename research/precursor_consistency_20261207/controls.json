@@ -1,0 +1,150 @@
+{
+  "pass_all": true,
+  "synthetic_only": true,
+  "real_measurements_read": false,
+  "isolated_source_mutations": true,
+  "source_sha256": "e39c60cbc95a7048795e63580f2e042446deea4fd4e6f7ff61f5f0ecfaa36cb8",
+  "tests_sha256": "14306d263b9191c580c8bf39c2e421f6eb1376aa12f3377811badfa5acb0c620",
+  "control_source_sha256": "3c8f0e8e9ad344551ad551f985aa355b8c66ef2bf09b5dd56b5b90489831690f",
+  "controls": 13,
+  "intact_before": {
+    "exit_code": 0,
+    "output": "test_distinct_species_can_share_a_neutral_mass (test_consistency.ConsistencyTests.test_distinct_species_can_share_a_neutral_mass) ... ok\ntest_duplicates_do_not_create_distinct_corroboration (test_consistency.ConsistencyTests.test_duplicates_do_not_create_distinct_corroboration) ... ok\ntest_exact_metadata_dedup_does_not_merge_different_masses (test_consistency.ConsistencyTests.test_exact_metadata_dedup_does_not_merge_different_masses) ... ok\ntest_extra_columns_rejected (test_consistency.ConsistencyTests.test_extra_columns_rejected) ... ok\ntest_invalid_ppm_refused (test_consistency.ConsistencyTests.test_invalid_ppm_refused) ... ok\ntest_invalid_rows_reported_without_changing_input (test_consistency.ConsistencyTests.test_invalid_rows_reported_without_changing_input) ... ok\ntest_no_valid_rows_is_unresolved_not_consistent (test_consistency.ConsistencyTests.test_no_valid_rows_is_unresolved_not_consistent) ... ok\ntest_seventeen_ppm_separation_has_common_ten_ppm_interval (test_consistency.ConsistencyTests.test_seventeen_ppm_separation_has_common_ten_ppm_interval) ... ok\ntest_twenty_five_ppm_separation_has_no_common_interval (test_consistency.ConsistencyTests.test_twenty_five_ppm_separation_has_no_common_interval) ... ok\ntest_dimer_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_dimer_does_not_get_double_hypothesis) ... ok\ntest_invalid_precursors_never_create_mass (test_consistency.NeutralHypothesisTests.test_invalid_precursors_never_create_mass) ... ok\ntest_invalid_table_and_nonpositive_mass_refused (test_consistency.NeutralHypothesisTests.test_invalid_table_and_nonpositive_mass_refused) ... ok\ntest_missing_alternative_does_not_discard_original (test_consistency.NeutralHypothesisTests.test_missing_alternative_does_not_discard_original) ... ok\ntest_molecular_multiplicity_is_not_charge (test_consistency.NeutralHypothesisTests.test_molecular_multiplicity_is_not_charge) ... ok\ntest_negative_charge_multiplier_and_delta (test_consistency.NeutralHypothesisTests.test_negative_charge_multiplier_and_delta) ... ok\ntest_negative_double_alternative_keeps_original (test_consistency.NeutralHypothesisTests.test_negative_double_alternative_keeps_original) ... ok\ntest_negative_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_negative_polarity_mismatch_is_explicit) ... ok\ntest_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative) ... ok\ntest_other_positive_species_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_other_positive_species_does_not_get_double_hypothesis) ... ok\ntest_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_polarity_mismatch_is_explicit) ... ok\ntest_positive_charge_multiplier (test_consistency.NeutralHypothesisTests.test_positive_charge_multiplier) ... ok\ntest_positive_double_alternative_keeps_original (test_consistency.NeutralHypothesisTests.test_positive_double_alternative_keeps_original) ... ok\ntest_primitive_api_has_no_truth_or_peak_inputs (test_consistency.NeutralHypothesisTests.test_primitive_api_has_no_truth_or_peak_inputs) ... ok\ntest_unknown_mode_and_adduct_are_explicit (test_consistency.NeutralHypothesisTests.test_unknown_mode_and_adduct_are_explicit) ... ok\ntest_all_above_boundary_is_fully_removed (test_consistency.PeakLedgerTests.test_all_above_boundary_is_fully_removed) ... ok\ntest_at_boundary_is_retained (test_consistency.PeakLedgerTests.test_at_boundary_is_retained) ... ok\ntest_below_boundary_is_retained (test_consistency.PeakLedgerTests.test_below_boundary_is_retained) ... ok\ntest_invalid_precursor_refused (test_consistency.PeakLedgerTests.test_invalid_precursor_refused) ... ok\ntest_invalid_raw_peaks_refused_not_silently_dropped (test_consistency.PeakLedgerTests.test_invalid_raw_peaks_refused_not_silently_dropped) ... ok\ntest_ledger_contains_no_charge_inference (test_consistency.PeakLedgerTests.test_ledger_contains_no_charge_inference) ... ok\ntest_strict_above_boundary_and_intensity_fraction (test_consistency.PeakLedgerTests.test_strict_above_boundary_and_intensity_fraction) ... ok\ntest_zero_intensity_is_unavailable_fraction (test_consistency.PeakLedgerTests.test_zero_intensity_is_unavailable_fraction) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 0.001s\n\nOK\n"
+  },
+  "mutations": [
+    {
+      "name": "remove_charge_multiplier",
+      "target": "test_consistency.NeutralHypothesisTests.test_positive_charge_multiplier",
+      "removed": "mz * z - delta",
+      "replacement": "mz - delta",
+      "mutant_sha256": "ec8e17b399a7a2ffdcd6113b6780cade8f64997b9866e1b65f847cfb1b2c1ddc",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_positive_charge_multiplier (test_consistency.NeutralHypothesisTests.test_positive_charge_multiplier) ... FAIL\n\n======================================================================\nFAIL: test_positive_charge_multiplier (test_consistency.NeutralHypothesisTests.test_positive_charge_multiplier)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_charge_multiplier\\test_consistency.py\", line 38, in test_positive_charge_multiplier\n    self.assertAlmostEqual(result['hypotheses'][0]['neutral_mass'], 200.)\nAssertionError: 98.99272400000001 != 200.0 within 7 places (101.00727599999999 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_molecular_multiplicity",
+      "target": "test_consistency.NeutralHypothesisTests.test_molecular_multiplicity_is_not_charge",
+      "removed": "(mz * z - delta) / n",
+      "replacement": "(mz * z - delta) / 1",
+      "mutant_sha256": "209a32ba9386cc7e3ed5b8f828d02ff60a8d7425a29210415c50ef2a5fe47f64",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_molecular_multiplicity_is_not_charge (test_consistency.NeutralHypothesisTests.test_molecular_multiplicity_is_not_charge) ... FAIL\n\n======================================================================\nFAIL: test_molecular_multiplicity_is_not_charge (test_consistency.NeutralHypothesisTests.test_molecular_multiplicity_is_not_charge)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_molecular_multiplicity\\test_consistency.py\", line 48, in test_molecular_multiplicity_is_not_charge\n    self.assertAlmostEqual(result['hypotheses'][0]['neutral_mass'], 100.)\nAssertionError: 200.0 != 100.0 within 7 places (100.0 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_original_retention",
+      "target": "test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative",
+      "removed": "hypotheses = [original]",
+      "replacement": "hypotheses = []",
+      "mutant_sha256": "4cd29b2b319f769ac2b2fd0d4f06a3ae1851d19342935f2a4bea7eaa0c7d1f72",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative) ... FAIL\n\n======================================================================\nFAIL: test_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_original_retention\\test_consistency.py\", line 29, in test_original_retained_without_requesting_alternative\n    self.assertEqual(len(result['hypotheses']), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_polarity_check",
+      "target": "test_consistency.NeutralHypothesisTests.test_polarity_mismatch_is_explicit",
+      "removed": "if sign != mode_sign:",
+      "replacement": "if False:",
+      "mutant_sha256": "7a249af42b67e7a6234e52bfb031a1b531e50aed93be7efa62d775e317afa66a",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_polarity_mismatch_is_explicit) ... FAIL\n\n======================================================================\nFAIL: test_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_polarity_mismatch_is_explicit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_polarity_check\\test_consistency.py\", line 74, in test_polarity_mismatch_is_explicit\n    self.assertEqual(result['status'], 'polarity_mismatch')\nAssertionError: 'ok' != 'polarity_mismatch'\n- ok\n+ polarity_mismatch\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_allowed_alternative_types",
+      "target": "test_consistency.NeutralHypothesisTests.test_other_positive_species_does_not_get_double_hypothesis",
+      "removed": "target = ALLOWED_DOUBLE.get(adduct)",
+      "replacement": "target = '[M+2H]2+' if mode_sign == 1 else '[M-2H]2-'",
+      "mutant_sha256": "c8b3d212af703e44a4ad05a786a162832a325a172f19224ff13cd91a09304c90",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_other_positive_species_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_other_positive_species_does_not_get_double_hypothesis) ... FAIL\n\n======================================================================\nFAIL: test_other_positive_species_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_other_positive_species_does_not_get_double_hypothesis)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_allowed_alternative_types\\test_consistency.py\", line 66, in test_other_positive_species_does_not_get_double_hypothesis\n    self.assertEqual([h['adduct'] for h in result['hypotheses']], ['[M+Na]+'])\nAssertionError: Lists differ: ['[M+Na]+', '[M+2H]2+'] != ['[M+Na]+']\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n'[M+2H]2+'\n\n- ['[M+Na]+', '[M+2H]2+']\n+ ['[M+Na]+']\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_exact_duplicate_guard",
+      "target": "test_consistency.ConsistencyTests.test_duplicates_do_not_create_distinct_corroboration",
+      "removed": "if key in seen:",
+      "replacement": "if False:",
+      "mutant_sha256": "a583b4f94a78ef37e8f62a71d21b47f54527f24795225613bbf5a3361c0941e4",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_duplicates_do_not_create_distinct_corroboration (test_consistency.ConsistencyTests.test_duplicates_do_not_create_distinct_corroboration) ... FAIL\n\n======================================================================\nFAIL: test_duplicates_do_not_create_distinct_corroboration (test_consistency.ConsistencyTests.test_duplicates_do_not_create_distinct_corroboration)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_exact_duplicate_guard\\test_consistency.py\", line 125, in test_duplicates_do_not_create_distinct_corroboration\n    self.assertEqual(result['valid_distinct_rows'], 1)\nAssertionError: 3 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "replace_intersection_with_naive_spread",
+      "target": "test_consistency.ConsistencyTests.test_seventeen_ppm_separation_has_common_ten_ppm_interval",
+      "removed": "no_common_mass = low > high",
+      "replacement": "no_common_mass = spread > tolerance",
+      "mutant_sha256": "7fcf7b0de6fe3a250d6fda6c636000be2531f81b4e97c4028c7466939f8c0268",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_seventeen_ppm_separation_has_common_ten_ppm_interval (test_consistency.ConsistencyTests.test_seventeen_ppm_separation_has_common_ten_ppm_interval) ... FAIL\n\n======================================================================\nFAIL: test_seventeen_ppm_separation_has_common_ten_ppm_interval (test_consistency.ConsistencyTests.test_seventeen_ppm_separation_has_common_ten_ppm_interval)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\replace_intersection_with_naive_spread\\test_consistency.py\", line 141, in test_seventeen_ppm_separation_has_common_ten_ppm_interval\n    self.assertFalse(result['no_common_mass'])\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_interval_intersection",
+      "target": "test_consistency.ConsistencyTests.test_twenty_five_ppm_separation_has_no_common_interval",
+      "removed": "no_common_mass = low > high",
+      "replacement": "no_common_mass = False",
+      "mutant_sha256": "83b155973400902f8a51bb202c3b5b13137d4ad3d3277134c5b0dd71ebdaeb48",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_twenty_five_ppm_separation_has_no_common_interval (test_consistency.ConsistencyTests.test_twenty_five_ppm_separation_has_no_common_interval) ... FAIL\n\n======================================================================\nFAIL: test_twenty_five_ppm_separation_has_no_common_interval (test_consistency.ConsistencyTests.test_twenty_five_ppm_separation_has_no_common_interval)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_interval_intersection\\test_consistency.py\", line 147, in test_twenty_five_ppm_separation_has_no_common_interval\n    self.assertTrue(result['no_common_mass'])\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_high_mz_predicate",
+      "target": "test_consistency.PeakLedgerTests.test_all_above_boundary_is_fully_removed",
+      "removed": "removed = [value > cutoff for value in masses]",
+      "replacement": "removed = [False for value in masses]",
+      "mutant_sha256": "3a36a7190814c4d316f247f79ba87396d880dab44d2270c6f4994de2d2425c4a",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_all_above_boundary_is_fully_removed (test_consistency.PeakLedgerTests.test_all_above_boundary_is_fully_removed) ... FAIL\n\n======================================================================\nFAIL: test_all_above_boundary_is_fully_removed (test_consistency.PeakLedgerTests.test_all_above_boundary_is_fully_removed)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_high_mz_predicate\\test_consistency.py\", line 209, in test_all_above_boundary_is_fully_removed\n    self.assertEqual(result['removed_peak_count'], 2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "make_high_mz_boundary_inclusive",
+      "target": "test_consistency.PeakLedgerTests.test_at_boundary_is_retained",
+      "removed": "removed = [value > cutoff for value in masses]",
+      "replacement": "removed = [value >= cutoff for value in masses]",
+      "mutant_sha256": "74eb6e7679b963dc057363ecfed222623585df7535c19ee8b0b14d3b6031f6fd",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_at_boundary_is_retained (test_consistency.PeakLedgerTests.test_at_boundary_is_retained) ... FAIL\n\n======================================================================\nFAIL: test_at_boundary_is_retained (test_consistency.PeakLedgerTests.test_at_boundary_is_retained)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\make_high_mz_boundary_inclusive\\test_consistency.py\", line 199, in test_at_boundary_is_retained\n    self.assertEqual(result['removed_peak_count'], 0)\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_measured_column_boundary",
+      "target": "test_consistency.ConsistencyTests.test_extra_columns_rejected",
+      "removed": "if not isinstance(row, Mapping) or set(row) != MEASURED_FIELDS:",
+      "replacement": "if not isinstance(row, Mapping):",
+      "mutant_sha256": "e4da4df8910a6f1efc8a99f21e68c6f29dc9d170688de53e15dafc59783e7d15",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_extra_columns_rejected (test_consistency.ConsistencyTests.test_extra_columns_rejected) ... FAIL\n\n======================================================================\nFAIL: test_extra_columns_rejected (test_consistency.ConsistencyTests.test_extra_columns_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\remove_measured_column_boundary\\test_consistency.py\", line 176, in test_extra_columns_rejected\n    with self.assertRaisesRegex(ValueError, 'only'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "invent_zero_intensity_fraction",
+      "target": "test_consistency.PeakLedgerTests.test_zero_intensity_is_unavailable_fraction",
+      "removed": "removed_total / total if total > 0 else None",
+      "replacement": "removed_total / total if total > 0 else 0.",
+      "mutant_sha256": "476b6ffc1cfd0ec730ff0477d5f73298644980d40900acab6fa4cf8e2e06861b",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_zero_intensity_is_unavailable_fraction (test_consistency.PeakLedgerTests.test_zero_intensity_is_unavailable_fraction) ... FAIL\n\n======================================================================\nFAIL: test_zero_intensity_is_unavailable_fraction (test_consistency.PeakLedgerTests.test_zero_intensity_is_unavailable_fraction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\invent_zero_intensity_fraction\\test_consistency.py\", line 216, in test_zero_intensity_is_unavailable_fraction\n    self.assertIsNone(result['removed_intensity_fraction'])\nAssertionError: 0.0 is not None\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "promote_annotation_to_confirmed",
+      "target": "test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative",
+      "removed": "origin=origin, status='unconfirmed'",
+      "replacement": "origin=origin, status='confirmed'",
+      "mutant_sha256": "b1f3a7801ce0dcf7c88727e560a44309732ade5d897af390d7536ca48d4bb301",
+      "killed": true,
+      "exit_code": 1,
+      "output": "test_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative) ... FAIL\n\n======================================================================\nFAIL: test_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\precursor_consistency_20261207\\precursor-controls-yxqfhsz7\\promote_annotation_to_confirmed\\test_consistency.py\", line 33, in test_original_retained_without_requesting_alternative\n    self.assertEqual(hypothesis['status'], 'unconfirmed')\nAssertionError: 'confirmed' != 'unconfirmed'\n- confirmed\n+ unconfirmed\n? ++\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "intact_after": {
+    "exit_code": 0,
+    "output": "test_distinct_species_can_share_a_neutral_mass (test_consistency.ConsistencyTests.test_distinct_species_can_share_a_neutral_mass) ... ok\ntest_duplicates_do_not_create_distinct_corroboration (test_consistency.ConsistencyTests.test_duplicates_do_not_create_distinct_corroboration) ... ok\ntest_exact_metadata_dedup_does_not_merge_different_masses (test_consistency.ConsistencyTests.test_exact_metadata_dedup_does_not_merge_different_masses) ... ok\ntest_extra_columns_rejected (test_consistency.ConsistencyTests.test_extra_columns_rejected) ... ok\ntest_invalid_ppm_refused (test_consistency.ConsistencyTests.test_invalid_ppm_refused) ... ok\ntest_invalid_rows_reported_without_changing_input (test_consistency.ConsistencyTests.test_invalid_rows_reported_without_changing_input) ... ok\ntest_no_valid_rows_is_unresolved_not_consistent (test_consistency.ConsistencyTests.test_no_valid_rows_is_unresolved_not_consistent) ... ok\ntest_seventeen_ppm_separation_has_common_ten_ppm_interval (test_consistency.ConsistencyTests.test_seventeen_ppm_separation_has_common_ten_ppm_interval) ... ok\ntest_twenty_five_ppm_separation_has_no_common_interval (test_consistency.ConsistencyTests.test_twenty_five_ppm_separation_has_no_common_interval) ... ok\ntest_dimer_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_dimer_does_not_get_double_hypothesis) ... ok\ntest_invalid_precursors_never_create_mass (test_consistency.NeutralHypothesisTests.test_invalid_precursors_never_create_mass) ... ok\ntest_invalid_table_and_nonpositive_mass_refused (test_consistency.NeutralHypothesisTests.test_invalid_table_and_nonpositive_mass_refused) ... ok\ntest_missing_alternative_does_not_discard_original (test_consistency.NeutralHypothesisTests.test_missing_alternative_does_not_discard_original) ... ok\ntest_molecular_multiplicity_is_not_charge (test_consistency.NeutralHypothesisTests.test_molecular_multiplicity_is_not_charge) ... ok\ntest_negative_charge_multiplier_and_delta (test_consistency.NeutralHypothesisTests.test_negative_charge_multiplier_and_delta) ... ok\ntest_negative_double_alternative_keeps_original (test_consistency.NeutralHypothesisTests.test_negative_double_alternative_keeps_original) ... ok\ntest_negative_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_negative_polarity_mismatch_is_explicit) ... ok\ntest_original_retained_without_requesting_alternative (test_consistency.NeutralHypothesisTests.test_original_retained_without_requesting_alternative) ... ok\ntest_other_positive_species_does_not_get_double_hypothesis (test_consistency.NeutralHypothesisTests.test_other_positive_species_does_not_get_double_hypothesis) ... ok\ntest_polarity_mismatch_is_explicit (test_consistency.NeutralHypothesisTests.test_polarity_mismatch_is_explicit) ... ok\ntest_positive_charge_multiplier (test_consistency.NeutralHypothesisTests.test_positive_charge_multiplier) ... ok\ntest_positive_double_alternative_keeps_original (test_consistency.NeutralHypothesisTests.test_positive_double_alternative_keeps_original) ... ok\ntest_primitive_api_has_no_truth_or_peak_inputs (test_consistency.NeutralHypothesisTests.test_primitive_api_has_no_truth_or_peak_inputs) ... ok\ntest_unknown_mode_and_adduct_are_explicit (test_consistency.NeutralHypothesisTests.test_unknown_mode_and_adduct_are_explicit) ... ok\ntest_all_above_boundary_is_fully_removed (test_consistency.PeakLedgerTests.test_all_above_boundary_is_fully_removed) ... ok\ntest_at_boundary_is_retained (test_consistency.PeakLedgerTests.test_at_boundary_is_retained) ... ok\ntest_below_boundary_is_retained (test_consistency.PeakLedgerTests.test_below_boundary_is_retained) ... ok\ntest_invalid_precursor_refused (test_consistency.PeakLedgerTests.test_invalid_precursor_refused) ... ok\ntest_invalid_raw_peaks_refused_not_silently_dropped (test_consistency.PeakLedgerTests.test_invalid_raw_peaks_refused_not_silently_dropped) ... ok\ntest_ledger_contains_no_charge_inference (test_consistency.PeakLedgerTests.test_ledger_contains_no_charge_inference) ... ok\ntest_strict_above_boundary_and_intensity_fraction (test_consistency.PeakLedgerTests.test_strict_above_boundary_and_intensity_fraction) ... ok\ntest_zero_intensity_is_unavailable_fraction (test_consistency.PeakLedgerTests.test_zero_intensity_is_unavailable_fraction) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 0.001s\n\nOK\n"
+  }
+}

@@ -1,0 +1,15 @@
+test_shared_graph (test_fragments.Fragments.test_shared_graph) ... FAIL
+
+======================================================================
+FAIL: test_shared_graph (test_fragments.Fragments.test_shared_graph)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 55, in test_shared_graph
+    with self.assertRaisesRegex(ValueError,'hash mismatch'):solve(fixture(),'greedy',expected_hash='bad')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,11 @@
+--- fragment_graph.py
++++ fragment_graph.py
+@@ -137,7 +137,7 @@
+ 
+ def common_usable(statuses):
+     """One spectrum mask for every candidate; no method-specific rescue."""
+-    return [all(row[i]=='ok' for row in statuses) for i in range(len(statuses[0]))] if statuses else []
++    return [statuses[0][i]=='ok' for i in range(len(statuses[0]))] if statuses else []
+ 
+ 
+ def baseline_rows(frame):

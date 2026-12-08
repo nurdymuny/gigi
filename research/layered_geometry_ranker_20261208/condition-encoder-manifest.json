@@ -1,0 +1,65 @@
+{
+  "binding": {
+    "schema": 1,
+    "inputs": {
+      "checkpoint": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+      "helpers": {
+        "chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+        "fpnet.py": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+        "spectra.py": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74",
+        "frag.py": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de"
+      },
+      "bit_order": {
+        "checkpoint": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+        "candidate_pool": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677"
+      },
+      "groups": "26323348786ad683c088da000fb18f8cfc08bc6526a382092d7b87d4fb274022",
+      "spectra": "35c97b3840c0361886d86c59b4665aeb74e0be8926265ed252a1642d06df5d88",
+      "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+      "source": "f47a0001d51b88e4f30eb74d80881892ab533e9c5fbaae5218babb46c1a24b86",
+      "config": {
+        "schema": 1,
+        "selected_rows": "original first8 per literal mode by row_id before condition checks",
+        "precursor_merge_ppm": 10.0,
+        "merge_conditions": [
+          "adduct",
+          "mode",
+          "charge",
+          "instrument",
+          "source",
+          "exact_scalar_energy"
+        ],
+        "mixed_missing_energy": "retain raw; ce_known=0; no merge",
+        "unknown_stratum": "single only",
+        "contradictions": "exclude row with named reason; retain query/candidate universe",
+        "pool": "one merged replica per known condition cluster; all unmerged singles remain",
+        "inference_batch": 16,
+        "seed": 628431
+      }
+    },
+    "plan_sha256": "cbabf1c879ad6c27cd5ffbfbdeebb503e040a02c69e058413959b6ae697db229"
+  },
+  "prediction_sha256": "97362892eaa2060ef815c043365c1eb2f4c412d211c7243646bfde9a63e9a294",
+  "z_shape": [
+    8391,
+    10226
+  ],
+  "e_shape": [
+    8391,
+    10
+  ],
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "torch": "2.11.0.dev20260108+cu128",
+  "seconds": 81.9360425999621,
+  "counts": {
+    "queries": 1280,
+    "candidate_entries": 165444,
+    "original_selected_rows": 8074,
+    "valid_singles": 8066,
+    "safe_merges": 325,
+    "rejected_rows": 8,
+    "unavailable_queries": 2
+  },
+  "fresh_holdout_sealed": true
+}

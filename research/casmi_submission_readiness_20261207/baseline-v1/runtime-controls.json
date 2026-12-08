@@ -1,0 +1,29 @@
+{
+  "controls": [
+    {
+      "mechanism": "manifest_hash",
+      "removed_exit": 1,
+      "removed_stderr": "F\n======================================================================\nFAIL: test_changed_manifest_is_refused (test_runtime_assets.RuntimeAssetsTests.test_changed_manifest_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\casmi-runtime-control-8craw0gg\\test_runtime_assets.py\", line 19, in test_changed_manifest_is_refused\n    with self.assertRaisesRegex(ValueError, 'manifest SHA'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n",
+      "restored_exit": 0
+    },
+    {
+      "mechanism": "asset_hash",
+      "removed_exit": 1,
+      "removed_stderr": "F\n======================================================================\nFAIL: test_asset_bytes_are_checked_not_only_size (test_runtime_assets.RuntimeAssetsTests.test_asset_bytes_are_checked_not_only_size)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\casmi-runtime-control-fi7ptn4q\\test_runtime_assets.py\", line 31, in test_asset_bytes_are_checked_not_only_size\n    with self.assertRaisesRegex(ValueError, 'asset SHA'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (failures=1)\n",
+      "restored_exit": 0
+    },
+    {
+      "mechanism": "path_boundary",
+      "removed_exit": 1,
+      "removed_stderr": "F\n======================================================================\nFAIL: test_path_escape_is_refused (test_runtime_assets.RuntimeAssetsTests.test_path_escape_is_refused)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\casmi-runtime-control-uc5j4dn3\\test_runtime_assets.py\", line 42, in test_path_escape_is_refused\n    with self.assertRaisesRegex(ValueError, 'escapes'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=1)\n",
+      "restored_exit": 0
+    },
+    {
+      "mechanism": "ambiguous_mount",
+      "removed_exit": 1,
+      "removed_stderr": "F\n======================================================================\nFAIL: test_both_documented_mount_layouts_and_ambiguity (test_runtime_assets.RuntimeAssetsTests.test_both_documented_mount_layouts_and_ambiguity)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\casmi-runtime-control-708ql1jp\\test_runtime_assets.py\", line 53, in test_both_documented_mount_layouts_and_ambiguity\n    with self.assertRaisesRegex(ValueError, 'ambiguous'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nFAILED (failures=1)\n",
+      "restored_exit": 0
+    }
+  ],
+  "killed": 4
+}

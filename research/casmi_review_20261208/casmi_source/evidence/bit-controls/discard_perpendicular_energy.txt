@@ -1,0 +1,14 @@
+test_qr_preserves_unexplained_energy_and_every_subset (test_bit_experiment.BitContracts.test_qr_preserves_unexplained_energy_and_every_subset) ... FAIL
+
+======================================================================
+FAIL: test_qr_preserves_unexplained_energy_and_every_subset (test_bit_experiment.BitContracts.test_qr_preserves_unexplained_energy_and_every_subset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\bits-controls-5sr92hvu\tests\test_bit_experiment.py", line 27, in test_qr_preserves_unexplained_energy_and_every_subset
+    self.assertAlmostEqual(actual, expected, places=10)
+AssertionError: np.float64(3.0283982965404794) != np.float64(92.76520253796156) within 10 places (np.float64(89.73680424142108) difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

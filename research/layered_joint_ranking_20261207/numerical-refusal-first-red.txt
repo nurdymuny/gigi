@@ -1,0 +1,102 @@
+test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal) ... ERROR
+test_fractional_incumbent_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal) ... ERROR
+test_generic_coding_error_is_not_swallowed (test_numerical_refusal.NumericalRefusalTests.test_generic_coding_error_is_not_swallowed) ... ok
+test_global_candidate_propagates_refusal (test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal) ... ERROR
+test_infeasible_peak_choice_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_infeasible_peak_choice_returns_explicit_refusal) ... ERROR
+test_missing_optimal_incumbent_is_refused (test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused) ... FAIL
+test_nonfinite_primal_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal) ... ERROR
+test_objective_mismatch_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal) ... ERROR
+test_timeout_is_unresolved_without_false_numerical_claim (test_numerical_refusal.NumericalRefusalTests.test_timeout_is_unresolved_without_false_numerical_claim) ... ok
+
+======================================================================
+ERROR: test_false_native_bound_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_false_native_bound_returns_explicit_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 32, in test_false_native_bound_returns_explicit_refusal
+    result=joint._milp_component(p,2.,100000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 268, in _milp_component
+    if bound<score-1e-8:raise ValueError('joint MILP bound below feasible score')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: joint MILP bound below feasible score
+
+======================================================================
+ERROR: test_fractional_incumbent_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_fractional_incumbent_returns_explicit_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 44, in test_fractional_incumbent_returns_explicit_refusal
+    result=joint._milp_component(p,2.,100000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 261, in _milp_component
+    if np.max(np.abs(result.x[:n]-np.round(result.x[:n])))>1e-8:raise ValueError('fractional joint MILP incumbent')
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: fractional joint MILP incumbent
+
+======================================================================
+ERROR: test_global_candidate_propagates_refusal (test_numerical_refusal.NumericalRefusalTests.test_global_candidate_propagates_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 66, in test_global_candidate_propagates_refusal
+    with patch('joint.milp',return_value=native(p,bound=.8)):result=joint.certify(p)
+                                                                    ^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 294, in certify
+    else:r=_milp_component(sub,remaining,node_limit-used)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 268, in _milp_component
+    if bound<score-1e-8:raise ValueError('joint MILP bound below feasible score')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: joint MILP bound below feasible score
+
+======================================================================
+ERROR: test_infeasible_peak_choice_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_infeasible_peak_choice_returns_explicit_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 50, in test_infeasible_peak_choice_returns_explicit_refusal
+    result=joint._milp_component(p,2.,100000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 262, in _milp_component
+    selected=np.flatnonzero(result.x[:n]>.5).tolist();value=problem.score(selected)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 79, in score
+    if len(set(self.peaks[list(chosen)]))!=len(chosen):raise ValueError('peak exclusivity violated')
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: peak exclusivity violated
+
+======================================================================
+ERROR: test_nonfinite_primal_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_nonfinite_primal_returns_explicit_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 56, in test_nonfinite_primal_returns_explicit_refusal
+    result=joint._milp_component(p,2.,100000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 264, in _milp_component
+    if abs(value+float(result.fun)/SCALE)>1e-8:raise ValueError('joint MILP objective/ledger mismatch')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: joint MILP objective/ledger mismatch
+
+======================================================================
+ERROR: test_objective_mismatch_returns_explicit_refusal (test_numerical_refusal.NumericalRefusalTests.test_objective_mismatch_returns_explicit_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 38, in test_objective_mismatch_returns_explicit_refusal
+    result=joint._milp_component(p,2.,100000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\joint.py", line 264, in _milp_component
+    if abs(value+float(result.fun)/SCALE)>1e-8:raise ValueError('joint MILP objective/ledger mismatch')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: joint MILP objective/ledger mismatch
+
+======================================================================
+FAIL: test_missing_optimal_incumbent_is_refused (test_numerical_refusal.NumericalRefusalTests.test_missing_optimal_incumbent_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 62, in test_missing_optimal_incumbent_is_refused
+    self.check_refusal(result,'missing_optimal_incumbent')
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_numerical_refusal.py", line 20, in check_refusal
+    self.assertEqual(result['status'],'numerical_refusal')
+AssertionError: 0 != 'numerical_refusal'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+FAILED (failures=1, errors=6)

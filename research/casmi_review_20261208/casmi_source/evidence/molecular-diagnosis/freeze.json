@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "docs/GEOMETRY_DIAGNOSIS_PROTOCOL.md": "61be8e8c9f8d58a509fc30461b88291c03c818bbc3e8a495654a034dd9b3b049",
+    "scripts/diagnose_molecular_geometry.py": "b49f11e087b0f550e1ffbb6a5bdb700745bfab50b5003c27d5912b54d730cac0",
+    "casmi/geometry_diagnosis.py": "b2244dff58f6d1b0f2df8b49a93fb2361fe17b13f1a9996c1563ac7ba4b7dda6",
+    "tests/test_geometry_diagnosis.py": "fc752cb290766764b381a4d04a7f790018722eb3d5c67a1d1b9f85062765a410",
+    "casmi/rank_certified.py": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d",
+    "casmi/rank_voracity.py": "efbd12d86e15fde03f5c6cb47ed3775477df148cc6289fe337509c3c5e182f3e",
+    "casmi/molecular_geometry.py": "8c58b1484eef2b39870535ce761e5541617d911e09d4a3cc5830c2bdfe539d4c"
+  },
+  "study_freeze": "c6a47cf9884262c6065f971982afe5aeb37c7a7047d5a8c50653ef6eef7b1c20",
+  "study_results": "f566c0b36d604d0d1a5a501d15994f56b43331cee82b917c61e31f4deb47186f",
+  "folds": {
+    "0": "8e2cc55c9270557bbe6a7bcb5886b21cd49067a20ef10ca51514ff481defb84f",
+    "1": "89a7a9f9bfa967ec7b8b0f6f11dfbe43f4b529975171027c434903dd13156c90",
+    "2": "804e79f8e91c71a413936a82f3b5b08acafc2f89abb5cb45e6a6e12e8853f9ee",
+    "3": "483b77fcf0788eb9476aed53a2c54ee95e5fa75bbb44a8940ceec3f4fabf5c8a",
+    "4": "e9582199340fa53edc1b2c8e061d4a1e62a7b56da3d0965413725f0c0011a911"
+  },
+  "inputs": "63b5d8ae3a12513ac44de01e852d7971c05a0491e20a550c99db194a1982363e",
+  "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d"
+}

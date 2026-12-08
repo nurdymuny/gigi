@@ -1,0 +1,21 @@
+{
+  "scj_head": "2311ffb3e64712a437026cd17229e41b517d0247",
+  "dirty_worktree_reviewed": true,
+  "sha256": {
+    "scj-hunt/src/features.rs": "a5a997446c27236e1e84edc6e197d32365c68689ea114bcdcb8b39738bd3b436",
+    "scj-hunt/src/ingest.rs": "9dc29a7e03a0733169af6777bd97057f6321f065185b42b1f29b54c71f937566",
+    "scj-hunt/src/score.rs": "ef23875f25920ba7e4e4e1ab2f60372c825adb7b7d45669ab1fdf47f91b5ee57",
+    "scj-hunt/src/query.rs": "cbb75689eb41f1ff45a539d0078be6515f11308df2ccd878b2aa60f11753b6e0",
+    "scj-hunt/src/gigi.rs": "10fe7f60f88d3e66a10f8a51fbd9f28016fb7a22a5d2fac41185c6d13ff5a666",
+    "scj/hunt/reachability_gate.py": "ef6ac0217508f1be12f57433b16158ec5cfeffb8cc0a0fa52a8649569cac11bc",
+    "scj/gasm/provenance.py": "c1a635fff9819f2e173b094ca3edf72fd1eb9e12a7cf41d29281c02bd6bf8e9d",
+    "scj/gasm/heat_kernel.py": "200c0349cb35310b8f17f347beee0dbd6a21a5ba2247927be91f3c9df8f62448",
+    "scj/gasm/laplacian.py": "eb1d3cad14db38fd003c4b04a047e978b62d1bde6f13bb259542a2722cf79d84",
+    "scj/embeddings.py": "977be6ac13a9c4996113d3e9f437e65d70dbd23029f2a89f96dd1655d87f8657",
+    "scj/geodesic/metric.py": "d71cccfa094c29c9e385b581156107fa2f3a85995e48a824ed0181e07a9b3ec7",
+    "scj/geodesic/cache.py": "3e12486b74951e64ef9d969f051433a9aaa5ec4aa744abb0cf1fa27c3b1d2f4d",
+    "scj/spes.py": "70c5d7b7a96320f48e2ebd139dd67de148796e3ab7e71d74d32460cec02bfc47",
+    "scj/pipeline.py": "6db6fd23efb2098b2b6a17e2c46d8c5fa6920ad2420e931cfbc9083575fa7f3f",
+    "scj/scoring.py": "c426ac0e94d4c9536fa2e0edd1fd7c3571716eb6e43ac82f44d76d025ead8762"
+  }
+}

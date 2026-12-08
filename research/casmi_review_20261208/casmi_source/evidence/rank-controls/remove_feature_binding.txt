@@ -1,0 +1,15 @@
+test_bank_ignores_heldout_rows_and_keeps_feature_identity (test_rank_voracity.RankContracts.test_bank_ignores_heldout_rows_and_keeps_feature_identity) ... FAIL
+
+======================================================================
+FAIL: test_bank_ignores_heldout_rows_and_keeps_feature_identity (test_rank_voracity.RankContracts.test_bank_ignores_heldout_rows_and_keeps_feature_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 126, in test_bank_ignores_heldout_rows_and_keeps_feature_identity
+    with self.assertRaisesRegex(ValueError,'feature'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)

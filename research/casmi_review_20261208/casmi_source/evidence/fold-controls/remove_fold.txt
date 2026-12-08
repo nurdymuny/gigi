@@ -1,0 +1,14 @@
+test_fold_exposes_weak_contrast_to_one_atom_search (test_folding.FoldContracts.test_fold_exposes_weak_contrast_to_one_atom_search) ... FAIL
+
+======================================================================
+FAIL: test_fold_exposes_weak_contrast_to_one_atom_search (test_folding.FoldContracts.test_fold_exposes_weak_contrast_to_one_atom_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fold-removals-b0cymf46\tests\test_folding.py", line 31, in test_fold_exposes_weak_contrast_to_one_atom_search
+    self.assertLess(best_loss(z.toarray()), 1e-20)
+AssertionError: np.float64(0.7819501895180339) not less than 1e-20
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

@@ -1,0 +1,27 @@
+test_graph_observation_and_edges (test_fragments.Chemistry.test_graph_observation_and_edges) ... ok
+test_legacy_coverage_aggregation (test_fragments.Chemistry.test_legacy_coverage_aggregation) ... ok
+test_mass_provenance_and_rounding (test_fragments.Chemistry.test_mass_provenance_and_rounding) ... ok
+test_backward_stage (test_fragments.Fragments.test_backward_stage) ... ok
+test_budget (test_fragments.Fragments.test_budget) ... ok
+test_common_spectrum_mask (test_fragments.Fragments.test_common_spectrum_mask) ... ok
+test_exclusivity (test_fragments.Fragments.test_exclusivity) ... ok
+test_frozen_spectrum_selection (test_fragments.Fragments.test_frozen_spectrum_selection) ... ok
+test_full_objective_parent_recomputation (test_fragments.Fragments.test_full_objective_parent_recomputation) ... ok
+test_loss_admission (test_fragments.Fragments.test_loss_admission) ... ok
+test_optimal_greedy_and_ties (test_fragments.Fragments.test_optimal_greedy_and_ties) ... ok
+test_oracle_indicator (test_fragments.Fragments.test_oracle_indicator) ... ok
+test_oracle_random_dags (test_fragments.Fragments.test_oracle_random_dags) ... ok
+test_pair_stage (test_fragments.Fragments.test_pair_stage) ... ok
+test_planted_edge_and_relative_penalty (test_fragments.Fragments.test_planted_edge_and_relative_penalty) ... ok
+test_relative_scale_with_many_small_peaks (test_fragments.Fragments.test_relative_scale_with_many_small_peaks) ... ok
+test_retention (test_fragments.Fragments.test_retention) ... ok
+test_sealed_boundary (test_fragments.Fragments.test_sealed_boundary) ... ok
+test_search_and_oracles (test_fragments.Fragments.test_search_and_oracles) ... ok
+test_shared_graph (test_fragments.Fragments.test_shared_graph) ... ok
+test_single_stage (test_fragments.Fragments.test_single_stage) ... ok
+test_tolerance (test_fragments.Fragments.test_tolerance) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 4.445s
+
+OK

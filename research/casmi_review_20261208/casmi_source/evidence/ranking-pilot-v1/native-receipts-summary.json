@@ -1,0 +1,313 @@
+{
+  "binary_sha256": "75ca89dc48e9c999719d9c79b3738f9389cf9ac9e9cb9a764e1fd7f00aae3d76",
+  "full_private_receipts_sha256": "59bffbb8c5bfe80060abddee702db3a5fb4fd1533c6d1e1afc09839fa43989b7",
+  "requests": [
+    {
+      "path": "/v1/voracity",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "implementation": "native-qr-delete-v1",
+        "endpoints": [
+          "/v1/voracity/prepare",
+          "/v1/voracity/project",
+          "/v1/voracity/query"
+        ],
+        "bounds": {
+          "rows": 4096,
+          "atoms": 64,
+          "budget": 4,
+          "batch": 128,
+          "workers": 2
+        },
+        "persistence": "immutable content-addressed frames and atomic observation batches",
+        "documentation": "docs/VORACITY_RUNTIME.md"
+      },
+      "seconds": 0.5231116999639198
+    },
+    {
+      "path": "/v1/voracity/prepare",
+      "request_sha256": "84f4e8531566aa2e96f0851ab45499da2b72be3ca00b56462a8e0f268b2dec63",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "rank": 30,
+        "condition": 1934.9846858543597
+      },
+      "seconds": 0.03436559997498989
+    },
+    {
+      "path": "/v1/voracity/project",
+      "request_sha256": "aff20479cfb1af32231610784e07543b00aef006e3c0165c81280bd817ee8ec5",
+      "result": {
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "batch": "c2f9c087159ecf6577bda93be9cfc915bd7a91e1e671e54aa6abb6ea6e15ed22",
+        "count": 1,
+        "projection_products": 1
+      },
+      "seconds": 0.017685100086964667
+    },
+    {
+      "path": "/v1/voracity/query",
+      "request_sha256": "c0b500e37660431a64c04860441417f078fa2598ba47d7adae63645e3f08be90",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "batch": "c2f9c087159ecf6577bda93be9cfc915bd7a91e1e671e54aa6abb6ea6e15ed22",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              0,
+              3,
+              21,
+              29
+            ],
+            "coefficients": [
+              5.459514039958867,
+              8.078289209823582,
+              -1.3127729132435564,
+              7.120039850920208
+            ],
+            "loss": 149.00690003095065,
+            "backward_status": "not_requested",
+            "selected_branch": "forward",
+            "swap_status": "not_requested",
+            "forward_loss": 149.00690003095065,
+            "backward_loss": null,
+            "residual_route": "unresolved_residual",
+            "work": {
+              "fits": 115,
+              "backward_factorizations": 0,
+              "qr_deletions": 0,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.012201600009575486
+    },
+    {
+      "path": "/v1/voracity/query",
+      "request_sha256": "03e608d3999a1f4a2a81e91dce80a928e9eb8a23fd79a35d3dc5b78ac9f075ef",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "batch": "c2f9c087159ecf6577bda93be9cfc915bd7a91e1e671e54aa6abb6ea6e15ed22",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              3,
+              26,
+              27,
+              29
+            ],
+            "coefficients": [
+              13.313946024891678,
+              1.3192127519219854,
+              -1.5900847606594892,
+              7.336062602442743
+            ],
+            "loss": 148.24462684685204,
+            "backward_status": "not_requested",
+            "selected_branch": "forward",
+            "swap_status": "local_optimum",
+            "forward_loss": 149.00690003095065,
+            "backward_loss": null,
+            "residual_route": "unresolved_residual",
+            "work": {
+              "fits": 342,
+              "backward_factorizations": 0,
+              "qr_deletions": 0,
+              "accepted_swaps": 2
+            }
+          }
+        ]
+      },
+      "seconds": 0.011176800006069243
+    },
+    {
+      "path": "/v1/voracity/query",
+      "request_sha256": "f006ef500a5391944e1d331386c7479c0996421f482ebdb39ba56239b34fb5cb",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "batch": "c2f9c087159ecf6577bda93be9cfc915bd7a91e1e671e54aa6abb6ea6e15ed22",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              0,
+              7,
+              21,
+              25
+            ],
+            "coefficients": [
+              8.963686735618566,
+              7.354241911131869,
+              -1.3168166580690375,
+              4.311261420512078
+            ],
+            "loss": 149.16489501018248,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "not_requested",
+            "forward_loss": 149.00690003095065,
+            "backward_loss": 149.16489501018248,
+            "residual_route": "unresolved_residual",
+            "work": {
+              "fits": 142,
+              "backward_factorizations": 0,
+              "qr_deletions": 26,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.0018032999942079186
+    },
+    {
+      "path": "/v1/voracity/query",
+      "request_sha256": "78865f45c1f38f76ccc7852201cb0e78037b76521203927f8afd5006f4a664d8",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "batch": "c2f9c087159ecf6577bda93be9cfc915bd7a91e1e671e54aa6abb6ea6e15ed22",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              0,
+              3,
+              21,
+              29
+            ],
+            "coefficients": [
+              5.459514039958867,
+              8.078289209823582,
+              -1.3127729132435564,
+              7.120039850920208
+            ],
+            "loss": 149.00690003095065,
+            "backward_status": "eligible_completed",
+            "selected_branch": "forward",
+            "swap_status": "not_requested",
+            "forward_loss": 149.00690003095065,
+            "backward_loss": 149.16489501018248,
+            "residual_route": "unresolved_residual",
+            "work": {
+              "fits": 142,
+              "backward_factorizations": 0,
+              "qr_deletions": 26,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.011612999951466918
+    },
+    {
+      "path": "/v1/voracity/query",
+      "request_sha256": "3ec70724e79ded958e2b662f3defa2280e4cbece94f44b419d2dac90a7ed2fa4",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "b524b3ee229ecf63b18c03a0526b49238bf393be0e426f897535d28be33edaee",
+        "batch": "c2f9c087159ecf6577bda93be9cfc915bd7a91e1e671e54aa6abb6ea6e15ed22",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              3,
+              26,
+              27,
+              29
+            ],
+            "coefficients": [
+              13.313946024891678,
+              1.3192127519219854,
+              -1.5900847606594892,
+              7.336062602442743
+            ],
+            "loss": 148.24462684685204,
+            "backward_status": "eligible_completed",
+            "selected_branch": "forward",
+            "swap_status": "local_optimum",
+            "forward_loss": 149.00690003095065,
+            "backward_loss": 149.16489501018248,
+            "residual_route": "unresolved_residual",
+            "work": {
+              "fits": 369,
+              "backward_factorizations": 0,
+              "qr_deletions": 26,
+              "accepted_swaps": 2
+            }
+          }
+        ]
+      },
+      "seconds": 0.0022818000288680196
+    },
+    {
+      "path": "/v1/voracity/prepare",
+      "request_sha256": "aaa7c800b8745e6d0a88f1d83085c9eb22b681fd597a66e506acbe9be9990063",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "8fd33df05188710683ce34c8091ef6b7cff24cde0685ce841c52782f69a40fd2",
+        "rank": 8,
+        "condition": 20.41837744702093
+      },
+      "seconds": 0.02303419995587319
+    },
+    {
+      "path": "/v1/voracity/project",
+      "request_sha256": "bcfa845ab6e3a70b635fe293416c292831a65df3e6f79a5046758797a4267338",
+      "result": {
+        "frame": "8fd33df05188710683ce34c8091ef6b7cff24cde0685ce841c52782f69a40fd2",
+        "batch": "638cdb71b0099cf88d8b80a080b1845b1dce8286a96f78db9669e9c789bd4436",
+        "count": 1,
+        "projection_products": 1
+      },
+      "seconds": 0.0197393000125885
+    },
+    {
+      "path": "/v1/voracity/query",
+      "request_sha256": "4b93864fc0a42a20d33340b1a327a1f61b16c1b01b6dfb41e6bbb1c71fde70da",
+      "result": {
+        "schema_version": "voracity-prepared-v1",
+        "frame": "8fd33df05188710683ce34c8091ef6b7cff24cde0685ce841c52782f69a40fd2",
+        "batch": "638cdb71b0099cf88d8b80a080b1845b1dce8286a96f78db9669e9c789bd4436",
+        "kernel": "updated",
+        "results": [
+          {
+            "support": [
+              3,
+              4,
+              5,
+              7
+            ],
+            "coefficients": [
+              12.96095787676123,
+              1.2601951290121793,
+              -1.5420257230155379,
+              7.616850356706396
+            ],
+            "loss": 148.28756450543045,
+            "backward_status": "eligible_completed",
+            "selected_branch": "backward",
+            "swap_status": "local_optimum",
+            "forward_loss": 149.06363832809052,
+            "backward_loss": 148.28756450543045,
+            "residual_route": "unresolved_residual",
+            "work": {
+              "fits": 46,
+              "backward_factorizations": 0,
+              "qr_deletions": 4,
+              "accepted_swaps": 0
+            }
+          }
+        ]
+      },
+      "seconds": 0.011161100002937019
+    }
+  ]
+}

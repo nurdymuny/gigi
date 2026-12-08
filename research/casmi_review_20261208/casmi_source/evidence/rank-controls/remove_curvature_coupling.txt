@@ -1,0 +1,14 @@
+test_curvature_prioritizes_complementary_group (test_rank_voracity.RankContracts.test_curvature_prioritizes_complementary_group) ... FAIL
+
+======================================================================
+FAIL: test_curvature_prioritizes_complementary_group (test_rank_voracity.RankContracts.test_curvature_prioritizes_complementary_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\rank-controls-dim3xvhi\tests\test_rank_voracity.py", line 62, in test_curvature_prioritizes_complementary_group
+    self.assertGreater(group_gain(p,p.fit(()),(0,1)),group_gain(p,p.fit(()),(2,3)))
+AssertionError: 0.014905261790097057 not greater than 0.31442967078082373
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

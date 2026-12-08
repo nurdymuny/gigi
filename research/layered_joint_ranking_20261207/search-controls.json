@@ -1,0 +1,194 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 16,
+  "mutant_count": 9,
+  "mutants": {
+    "remove_pair_proposals": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_single_swaps_cannot_escape_but_joint_move_does"
+      ],
+      "exit_code": 1,
+      "output": "test_single_swaps_cannot_escape_but_joint_move_does (test_search.SearchTests.test_single_swaps_cannot_escape_but_joint_move_does) ... FAIL\n\n======================================================================\nFAIL: test_single_swaps_cannot_escape_but_joint_move_does (test_search.SearchTests.test_single_swaps_cannot_escape_but_joint_move_does)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\remove_pair_proposals\\test_search.py\", line 23, in test_single_swaps_cannot_escape_but_joint_move_does\n    self.assertEqual(voracity['assignment'], [1,3])\nAssertionError: Lists differ: [0, 2] != [1, 3]\n\nFirst differing element 0:\n0\n1\n\n- [0, 2]\n+ [1, 3]\n\n----------------------------------------------------------------------\nRan 1 test in 0.218s\n\nFAILED (failures=1)\n",
+      "seconds": 2.046423599938862,
+      "target": "test_single_swaps_cannot_escape_but_joint_move_does",
+      "mutant_source_sha256": "76b38be047c4b23d3aa7eb47b483e051b4f9d899d4dc771adfecbd28f8a8f58f",
+      "killed": true
+    },
+    "remove_pair_rank_reversal": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_candidate_ranking_reverses_only_with_joint_relationship"
+      ],
+      "exit_code": 1,
+      "output": "test_candidate_ranking_reverses_only_with_joint_relationship (test_search.SearchTests.test_candidate_ranking_reverses_only_with_joint_relationship) ... FAIL\n\n======================================================================\nFAIL: test_candidate_ranking_reverses_only_with_joint_relationship (test_search.SearchTests.test_candidate_ranking_reverses_only_with_joint_relationship)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\remove_pair_rank_reversal\\test_search.py\", line 41, in test_candidate_ranking_reverses_only_with_joint_relationship\n    self.assertGreater(true_v['score'], wrong_v['score'])\nAssertionError: 1.0 not greater than 1.05\n\n----------------------------------------------------------------------\nRan 1 test in 0.214s\n\nFAILED (failures=1)\n",
+      "seconds": 1.926759700058028,
+      "target": "test_candidate_ranking_reverses_only_with_joint_relationship",
+      "mutant_source_sha256": "76b38be047c4b23d3aa7eb47b483e051b4f9d899d4dc771adfecbd28f8a8f58f",
+      "killed": true
+    },
+    "remove_single_reassignment": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_single_replacement_is_a_real_search_mechanism"
+      ],
+      "exit_code": 1,
+      "output": "test_single_replacement_is_a_real_search_mechanism (test_search.SearchTests.test_single_replacement_is_a_real_search_mechanism) ... FAIL\n\n======================================================================\nFAIL: test_single_replacement_is_a_real_search_mechanism (test_search.SearchTests.test_single_replacement_is_a_real_search_mechanism)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\remove_single_reassignment\\test_search.py\", line 117, in test_single_replacement_is_a_real_search_mechanism\n    self.assertEqual(voracity['accepted_single_moves'],1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.213s\n\nFAILED (failures=1)\n",
+      "seconds": 1.9370148000307381,
+      "target": "test_single_replacement_is_a_real_search_mechanism",
+      "mutant_source_sha256": "e0af30603ee36443cac147fd6f65ac349ed16ff2ae9f4a7bc491572c160252fd",
+      "killed": true
+    },
+    "erase_shared_greedy_charge": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_shared_greedy_work_is_charged_to_voracity"
+      ],
+      "exit_code": 1,
+      "output": "test_shared_greedy_work_is_charged_to_voracity (test_search.SearchTests.test_shared_greedy_work_is_charged_to_voracity) ... FAIL\n\n======================================================================\nFAIL: test_shared_greedy_work_is_charged_to_voracity (test_search.SearchTests.test_shared_greedy_work_is_charged_to_voracity)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\erase_shared_greedy_charge\\test_search.py\", line 47, in test_shared_greedy_work_is_charged_to_voracity\n    self.assertEqual(voracity['stage_work']['greedy'], greedy['work'])\nAssertionError: 0 != 7\n\n----------------------------------------------------------------------\nRan 1 test in 0.220s\n\nFAILED (failures=1)\n",
+      "seconds": 1.9031323998933658,
+      "target": "test_shared_greedy_work_is_charged_to_voracity",
+      "mutant_source_sha256": "27c148b1e5504bafecdd2dbdbe4b0ede8e41d34379d03d525752de0172a13039",
+      "killed": true
+    },
+    "do_not_charge_pairs": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_pair_evaluation_costs_the_same_budget_unit"
+      ],
+      "exit_code": 1,
+      "output": "test_pair_evaluation_costs_the_same_budget_unit (test_search.SearchTests.test_pair_evaluation_costs_the_same_budget_unit) ... FAIL\n\n======================================================================\nFAIL: test_pair_evaluation_costs_the_same_budget_unit (test_search.SearchTests.test_pair_evaluation_costs_the_same_budget_unit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\do_not_charge_pairs\\test_search.py\", line 136, in test_pair_evaluation_costs_the_same_budget_unit\n    self.assertEqual(with_pair['work'],sum(with_pair['stage_work'].values()))\nAssertionError: 12 != 13\n\n----------------------------------------------------------------------\nRan 1 test in 0.221s\n\nFAILED (failures=1)\n",
+      "seconds": 1.9263882999075577,
+      "target": "test_pair_evaluation_costs_the_same_budget_unit",
+      "mutant_source_sha256": "c22968ddca2f78d93d181ad1a972752d6d7a933e56c6f67a57ad3f1cff01f65b",
+      "killed": true
+    },
+    "accept_zero_gain_moves": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_zero_gain_moves_are_not_accepted"
+      ],
+      "exit_code": 1,
+      "output": "test_zero_gain_moves_are_not_accepted (test_search.SearchTests.test_zero_gain_moves_are_not_accepted) ... FAIL\n\n======================================================================\nFAIL: test_zero_gain_moves_are_not_accepted (test_search.SearchTests.test_zero_gain_moves_are_not_accepted)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\accept_zero_gain_moves\\test_search.py\", line 123, in test_zero_gain_moves_are_not_accepted\n    self.assertEqual(result['accepted_single_moves'],0)\nAssertionError: 49998 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.214s\n\nFAILED (failures=1)\n",
+      "seconds": 1.9084105000365525,
+      "target": "test_zero_gain_moves_are_not_accepted",
+      "mutant_source_sha256": "d804e22542c7b5b810d228ffb3d8ff0be092ffe3401af774b1c8c26d047efcb4",
+      "killed": true
+    },
+    "truncate_nodes_at_2048": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_unrelated_dictionary_size_is_not_limited_to_2048"
+      ],
+      "exit_code": 1,
+      "output": "test_unrelated_dictionary_size_is_not_limited_to_2048 (test_search.SearchTests.test_unrelated_dictionary_size_is_not_limited_to_2048) ... FAIL\n\n======================================================================\nFAIL: test_unrelated_dictionary_size_is_not_limited_to_2048 (test_search.SearchTests.test_unrelated_dictionary_size_is_not_limited_to_2048)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\truncate_nodes_at_2048\\test_search.py\", line 81, in test_unrelated_dictionary_size_is_not_limited_to_2048\n    self.assertEqual(result['work'],n+1)\nAssertionError: 2049 != 2102\n\n----------------------------------------------------------------------\nRan 1 test in 0.218s\n\nFAILED (failures=1)\n",
+      "seconds": 2.0536905999761075,
+      "target": "test_unrelated_dictionary_size_is_not_limited_to_2048",
+      "mutant_source_sha256": "fbdc9b695170fba97265ba94f63311d224bd7d2c4f59b6150c06b11c82c6bf97",
+      "killed": true
+    },
+    "remove_canonical_tie_order": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_deterministic_ties_use_canonical_node_identifiers"
+      ],
+      "exit_code": 1,
+      "output": "test_deterministic_ties_use_canonical_node_identifiers (test_search.SearchTests.test_deterministic_ties_use_canonical_node_identifiers) ... FAIL\n\n======================================================================\nFAIL: test_deterministic_ties_use_canonical_node_identifiers (test_search.SearchTests.test_deterministic_ties_use_canonical_node_identifiers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\remove_canonical_tie_order\\test_search.py\", line 88, in test_deterministic_ties_use_canonical_node_identifiers\n    self.assertEqual(solve(problem,method='greedy')['assignment'],[1])\nAssertionError: Lists differ: [0] != [1]\n\nFirst differing element 0:\n0\n1\n\n- [0]\n+ [1]\n\n----------------------------------------------------------------------\nRan 1 test in 0.205s\n\nFAILED (failures=1)\n",
+      "seconds": 1.8694255999289453,
+      "target": "test_deterministic_ties_use_canonical_node_identifiers",
+      "mutant_source_sha256": "40465028cc9fae8399bda837f70950cf9f753deed2fa7b12d982c668a3101f70",
+      "killed": true
+    },
+    "free_empty_candidate": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_search.SearchTests.test_empty_problem"
+      ],
+      "exit_code": 1,
+      "output": "test_empty_problem (test_search.SearchTests.test_empty_problem) ... FAIL\n\n======================================================================\nFAIL: test_empty_problem (test_search.SearchTests.test_empty_problem)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\local-work\\search-mutants\\free_empty_candidate\\test_search.py\", line 95, in test_empty_problem\n    self.assertEqual(result['work'],1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.207s\n\nFAILED (failures=1)\n",
+      "seconds": 1.813408200046979,
+      "target": "test_empty_problem",
+      "mutant_source_sha256": "0a1bc4a77c5432e41d4ea0963d57ca7831b7d1a78f4d42475e19fee58941567b",
+      "killed": true
+    }
+  },
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_search"
+    ],
+    "exit_code": 0,
+    "output": "test_budget_exhaustion_returns_valid_shared_incumbent (test_search.SearchTests.test_budget_exhaustion_returns_valid_shared_incumbent) ... ok\ntest_candidate_ranking_reverses_only_with_joint_relationship (test_search.SearchTests.test_candidate_ranking_reverses_only_with_joint_relationship) ... ok\ntest_deterministic_ties_use_canonical_node_identifiers (test_search.SearchTests.test_deterministic_ties_use_canonical_node_identifiers) ... ok\ntest_empty_problem (test_search.SearchTests.test_empty_problem) ... ok\ntest_factor_weights_and_minimum_are_used (test_search.SearchTests.test_factor_weights_and_minimum_are_used) ... ok\ntest_invalid_budget_and_method_refused (test_search.SearchTests.test_invalid_budget_and_method_refused) ... ok\ntest_pair_evaluation_costs_the_same_budget_unit (test_search.SearchTests.test_pair_evaluation_costs_the_same_budget_unit) ... ok\ntest_pairs_respect_peak_exclusivity (test_search.SearchTests.test_pairs_respect_peak_exclusivity) ... ok\ntest_relationship_deletion_removes_group_advantage (test_search.SearchTests.test_relationship_deletion_removes_group_advantage) ... ok\ntest_shared_greedy_work_is_charged_to_voracity (test_search.SearchTests.test_shared_greedy_work_is_charged_to_voracity) ... ok\ntest_single_replacement_is_a_real_search_mechanism (test_search.SearchTests.test_single_replacement_is_a_real_search_mechanism) ... ok\ntest_single_swaps_cannot_escape_but_joint_move_does (test_search.SearchTests.test_single_swaps_cannot_escape_but_joint_move_does) ... ok\ntest_solve_and_shared_execution_agree (test_search.SearchTests.test_solve_and_shared_execution_agree) ... ok\ntest_sparse_deltas_match_direct_ledgers_on_overlapping_factors (test_search.SearchTests.test_sparse_deltas_match_direct_ledgers_on_overlapping_factors) ... ok\ntest_unrelated_dictionary_size_is_not_limited_to_2048 (test_search.SearchTests.test_unrelated_dictionary_size_is_not_limited_to_2048) ... ok\ntest_zero_gain_moves_are_not_accepted (test_search.SearchTests.test_zero_gain_moves_are_not_accepted) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.239s\n\nOK\n",
+    "seconds": 1.876292199944146
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_search"
+    ],
+    "exit_code": 0,
+    "output": "test_budget_exhaustion_returns_valid_shared_incumbent (test_search.SearchTests.test_budget_exhaustion_returns_valid_shared_incumbent) ... ok\ntest_candidate_ranking_reverses_only_with_joint_relationship (test_search.SearchTests.test_candidate_ranking_reverses_only_with_joint_relationship) ... ok\ntest_deterministic_ties_use_canonical_node_identifiers (test_search.SearchTests.test_deterministic_ties_use_canonical_node_identifiers) ... ok\ntest_empty_problem (test_search.SearchTests.test_empty_problem) ... ok\ntest_factor_weights_and_minimum_are_used (test_search.SearchTests.test_factor_weights_and_minimum_are_used) ... ok\ntest_invalid_budget_and_method_refused (test_search.SearchTests.test_invalid_budget_and_method_refused) ... ok\ntest_pair_evaluation_costs_the_same_budget_unit (test_search.SearchTests.test_pair_evaluation_costs_the_same_budget_unit) ... ok\ntest_pairs_respect_peak_exclusivity (test_search.SearchTests.test_pairs_respect_peak_exclusivity) ... ok\ntest_relationship_deletion_removes_group_advantage (test_search.SearchTests.test_relationship_deletion_removes_group_advantage) ... ok\ntest_shared_greedy_work_is_charged_to_voracity (test_search.SearchTests.test_shared_greedy_work_is_charged_to_voracity) ... ok\ntest_single_replacement_is_a_real_search_mechanism (test_search.SearchTests.test_single_replacement_is_a_real_search_mechanism) ... ok\ntest_single_swaps_cannot_escape_but_joint_move_does (test_search.SearchTests.test_single_swaps_cannot_escape_but_joint_move_does) ... ok\ntest_solve_and_shared_execution_agree (test_search.SearchTests.test_solve_and_shared_execution_agree) ... ok\ntest_sparse_deltas_match_direct_ledgers_on_overlapping_factors (test_search.SearchTests.test_sparse_deltas_match_direct_ledgers_on_overlapping_factors) ... ok\ntest_unrelated_dictionary_size_is_not_limited_to_2048 (test_search.SearchTests.test_unrelated_dictionary_size_is_not_limited_to_2048) ... ok\ntest_zero_gain_moves_are_not_accepted (test_search.SearchTests.test_zero_gain_moves_are_not_accepted) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.204s\n\nOK\n",
+    "seconds": 1.7773483999771997
+  },
+  "sources": {
+    "search.py": "82078b017686d198fb452f5b5468a94e456ddb74f1bd19ccf3eeff535b529cbc",
+    "test_search.py": "aeb17da991a23b1a0795006a34099118a478f4b998e04abccd8235d7a6c1d971",
+    "search_controls.py": "7e41b71841cba8aab00fe505ee3fbdafb9523c9fe7f08332a7d29ea373a0c764",
+    "joint.py": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4"
+  },
+  "isolated_actual_source_mutations": true,
+  "compiled_numba_mutations": true,
+  "intact_sources_unchanged": true,
+  "no_measurements_read": true,
+  "discarded_mutant_attempt": "Initial truncation mutation caused a shape-mismatch setup error; revised it to silently omit nodes so the planted late-node assertion, rather than setup, must fail. First receipt retained under local-work.",
+  "initial_red": {
+    "exit_code": 1,
+    "kind": "test-first import failure before core implementation",
+    "message": "ModuleNotFoundError: No module named 'joint'"
+  }
+}

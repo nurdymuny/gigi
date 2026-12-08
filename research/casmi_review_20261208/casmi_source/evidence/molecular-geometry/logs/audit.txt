@@ -1,0 +1,18 @@
+audited geometry fold 0
+audited geometry fold 1
+audited geometry fold 2
+audited geometry fold 3
+audited geometry fold 4
+{
+  "molecules": 1280,
+  "learned_heads_rebuilt": 10,
+  "ranking_fits_replayed": 108,
+  "shared_matrix_hashes_verified": 108,
+  "maximum_objective_error": 2.220446049250313e-16,
+  "maximum_independent_feature_error": 3.552713678800501e-14,
+  "source_removal_checks_verified": 33,
+  "fresh_holdout_opened": false,
+  "encoder_cache_unchanged": true,
+  "all_scores_and_choices_reproduced": true,
+  "new_ranking_fits": 0
+}

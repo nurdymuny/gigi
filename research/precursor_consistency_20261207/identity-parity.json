@@ -1,0 +1,18 @@
+{
+  "serial_completed": true,
+  "parallel_completed": true,
+  "comparison": "all 1280 case records, byte-for-byte",
+  "cases": 1280,
+  "serial_answer_comparison_sha256": "20c841ee0c47c641fdf1f93b292da4db27649f534551eef0b8ae3075a82468df",
+  "parallel_answer_comparison_sha256": "20c841ee0c47c641fdf1f93b292da4db27649f534551eef0b8ae3075a82468df",
+  "exact_match": true,
+  "decision_sha256": "c50ca8adc07c75b0245fbf6f8bd578da17505e370181cddf9a70ea12fb8cff13",
+  "identity_cache_sha256": "26c2bab7a2d3a52fb88bdb8f83936f449fb5c28f83e9b1658fef6f893b32716d",
+  "identity_pid_count": 13839,
+  "parallel_workers": 4,
+  "parallel_identity_seconds": 456.71934750000946,
+  "independent_fixed_sample_parity": true,
+  "same_rdkit_identity_rule": true,
+  "speedup_claimed": false,
+  "note": "Parallel cache also reused verified identity caches; this is not a matched speed benchmark. Both runs completed; neither was stopped."
+}

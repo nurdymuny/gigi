@@ -1,0 +1,41 @@
+test_energy_factor_uses_actual_gap (test_tensor_bank.TensorTests.test_energy_factor_uses_actual_gap) ... ok
+test_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained) ... ERROR
+test_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing) ... FAIL
+test_keeps_every_alternative_peak_layer_and_energy (test_tensor_bank.TensorTests.test_keeps_every_alternative_peak_layer_and_energy) ... ok
+test_pack_unpack_is_exact_and_does_not_drop_empty_candidates (test_tensor_bank.TensorTests.test_pack_unpack_is_exact_and_does_not_drop_empty_candidates) ... ok
+test_signed_residual_and_mass_preserved (test_tensor_bank.TensorTests.test_signed_residual_and_mass_preserved) ... ok
+test_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused) ... FAIL
+test_unknown_condition_never_connects_layers (test_tensor_bank.TensorTests.test_unknown_condition_never_connects_layers) ... ok
+test_unknown_selection_is_not_observed_false (test_tensor_bank.TensorTests.test_unknown_selection_is_not_observed_false) ... ok
+
+======================================================================
+ERROR: test_hydrogen_shift_and_double_precision_are_retained (test_tensor_bank.TensorTests.test_hydrogen_shift_and_double_precision_are_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_tensor_bank.py", line 76, in test_hydrogen_shift_and_double_precision_are_retained
+    self.assertEqual(graph['node_h_shift'][2],2)
+                     ~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'node_h_shift'
+
+======================================================================
+FAIL: test_invalid_energy_refuses_instead_of_becoming_missing (test_tensor_bank.TensorTests.test_invalid_energy_refuses_instead_of_becoming_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_tensor_bank.py", line 65, in test_invalid_energy_refuses_instead_of_becoming_missing
+    with self.assertRaisesRegex(ValueError,'Invalid recorded energy'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_stale_supplied_geometry_is_refused (test_tensor_bank.TensorTests.test_stale_supplied_geometry_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_geometry_ranker_20261208\test_tensor_bank.py", line 70, in test_stale_supplied_geometry_is_refused
+    with self.assertRaisesRegex(ValueError,'Supplied geometry'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+FAILED (failures=2, errors=1)

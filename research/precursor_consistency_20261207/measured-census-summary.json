@@ -1,0 +1,19 @@
+{
+  "source_decisions_sha256": "c50ca8adc07c75b0245fbf6f8bd578da17505e370181cddf9a70ea12fb8cff13",
+  "measurements_only": true,
+  "query_count": 1280,
+  "retained_rows": 8074,
+  "no_common_mass_query_count": 15,
+  "same_polarity_groups": 1724,
+  "same_polarity_groups_multiple_adducts": 510,
+  "same_polarity_groups_no_common_mass": 14,
+  "rows_with_positive_intensity_clipped": 1533,
+  "queries_with_positive_intensity_clipped": 761,
+  "removed_fraction_among_clipped_quantiles": {
+    "minimum": 1.013380790388816e-06,
+    "median": 0.0003360071769000909,
+    "p90": 0.011396164518601523,
+    "maximum": 1.0
+  },
+  "caveat": "These are losses from the precursor+2 cutoff alone, not necessarily peaks surviving the separate intensity floor/top160 cap or useful chemistry; no charge inference."
+}

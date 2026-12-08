@@ -1,0 +1,24 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-uiuc4bd9)
+    Finished `test` profile [unoptimized] target(s) in 2.36s
+     Running tests\voracity_reference.rs (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\mutation-target\debug\deps\voracity_reference-a09942f7177ef9aa.exe)
+
+running 1 test
+test noisy_forward_candidate_is_retained_when_backward_is_worse ... FAILED
+
+failures:
+
+---- noisy_forward_candidate_is_retained_when_backward_is_worse stdout ----
+
+thread 'noisy_forward_candidate_is_retained_when_backward_is_worse' (21828) panicked at tests\voracity_reference.rs:12:5:
+assertion `left == right` failed
+  left: Array [Number(0), Number(5), Number(9)]
+ right: Array [Number(0), Number(5), Number(11)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    noisy_forward_candidate_is_retained_when_backward_is_worse
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.21s
+
+error: test failed, to rerun pass `--test voracity_reference`

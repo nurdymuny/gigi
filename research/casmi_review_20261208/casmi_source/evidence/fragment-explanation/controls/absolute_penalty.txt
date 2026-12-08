@@ -1,0 +1,14 @@
+test_relative_scale_with_many_small_peaks (test_fragments.Fragments.test_relative_scale_with_many_small_peaks) ... FAIL
+
+======================================================================
+FAIL: test_relative_scale_with_many_small_peaks (test_fragments.Fragments.test_relative_scale_with_many_small_peaks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-controls-e64sm44o\tests\test_fragments.py", line 29, in test_relative_scale_with_many_small_peaks
+    self.assertAlmostEqual(Problem(g,.25).score(('x',)),.0075)
+AssertionError: -0.24 != 0.0075 within 7 places (0.2475 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

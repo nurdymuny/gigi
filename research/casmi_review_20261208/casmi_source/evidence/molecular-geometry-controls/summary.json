@@ -1,0 +1,63 @@
+{
+  "records": [
+    {
+      "name": "intact",
+      "exit_code": 0,
+      "assertion_failed": false
+    },
+    {
+      "name": "remove_learned_geometry",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_unmeasured_guard",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_negative_geometry",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_view_covariance",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_alignment",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "remove_context",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "leak_external_geometry",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "weight_views_as_independent",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "give_selectors_different_geometry",
+      "exit_code": 1,
+      "assertion_failed": true
+    },
+    {
+      "name": "restored",
+      "exit_code": 0,
+      "assertion_failed": false
+    }
+  ],
+  "sources_sha256": {
+    "casmi/molecular_geometry.py": "8c58b1484eef2b39870535ce761e5541617d911e09d4a3cc5830c2bdfe539d4c",
+    "tests/test_molecular_geometry.py": "b9450744074166ee80d9643edabb8ba0810cc9ef00319a9675b37d27723eb954"
+  }
+}

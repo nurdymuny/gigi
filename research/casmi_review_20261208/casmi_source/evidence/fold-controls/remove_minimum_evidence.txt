@@ -1,0 +1,17 @@
+test_insufficient_evidence_keeps_raw_coordinates (test_folding.FoldContracts.test_insufficient_evidence_keeps_raw_coordinates) ... FAIL
+
+======================================================================
+FAIL: test_insufficient_evidence_keeps_raw_coordinates (test_folding.FoldContracts.test_insufficient_evidence_keeps_raw_coordinates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fold-removals-b0cymf46\tests\test_folding.py", line 69, in test_insufficient_evidence_keeps_raw_coordinates
+    self.assertEqual(fold.status, 'unfolded_insufficient_groups')
+AssertionError: 'folded' != 'unfolded_insufficient_groups'
+- folded
++ unfolded_insufficient_groups
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

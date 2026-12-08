@@ -1,0 +1,8 @@
+test_partition_refuses_external_or_fresh_overlap (test_rank_study.StudyContracts.test_partition_refuses_external_or_fresh_overlap) ... ok
+test_shared_access_across_representations_and_orders (test_rank_study.StudyContracts.test_shared_access_across_representations_and_orders) ... ok
+test_zero_correction_wins_ties_and_worse_validation (test_rank_study.StudyContracts.test_zero_correction_wins_ties_and_worse_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

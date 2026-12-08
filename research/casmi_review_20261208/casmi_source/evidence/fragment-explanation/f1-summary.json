@@ -1,0 +1,18 @@
+{
+  "stage": "F1",
+  "graphs": 200,
+  "parameter_runs": 600,
+  "certified": 600,
+  "distinct_greedy_gap_graphs": 29,
+  "distinct_voracity_closes_gap_graphs": 29,
+  "search_opportunity_passed": true,
+  "budget_exhaustions": {
+    "greedy": 0,
+    "greedy_swap": 0,
+    "voracity": 15
+  },
+  "seconds": 214.01950489997398,
+  "holdout_sealed": true,
+  "ranking_run": false,
+  "implementation_freeze_sha256": "cff1fbaad214781ca2ee5b99a6394e257918d23883bd7f2b35e0871d3ea931fc"
+}

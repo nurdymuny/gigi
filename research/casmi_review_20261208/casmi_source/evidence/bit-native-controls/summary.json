@@ -1,0 +1,103 @@
+{
+  "controls": [
+    {
+      "mechanism": "backward",
+      "original_rows": 4161,
+      "compact_rows": 19,
+      "disabled_method": "forward_swap",
+      "assertion_failure": "('forward_swap', {'support': [0, 3, 7], 'coefficients': [0.06484160844211082, 0.9999552510105406, -0.005313667916939201], 'loss': 0.06477695644995779, 'backward_status': 'not_requested', 'selected_branch': 'forward', 'swap_status': 'local_optimum', 'forward_loss': 0.06477695644995779, 'backward_loss': None, 'residual_route': 'unresolved_residual', 'work': {'fits': 82, 'backward_factorizations': 0, 'qr_deletions': 0, 'accepted_swaps': 0}}, {'support': [3, 13, 16], 'loss': 0.0003984324293247086, 'backward_status': 'eligible_completed', 'swap_status': 'local_optimum', 'selected_branch': 'backward', 'coefficients': [0.999955251010533, 0.32848452083118207, -0.3275986417792598]})",
+      "restored_pass": true,
+      "intact": {
+        "support": [
+          3,
+          13,
+          16
+        ],
+        "coefficients": [
+          0.9999552510105404,
+          0.3284845208311777,
+          -0.32759864177925774
+        ],
+        "loss": 0.06289843242932472,
+        "backward_status": "eligible_completed",
+        "selected_branch": "backward",
+        "swap_status": "local_optimum",
+        "forward_loss": 0.06477695644995779,
+        "backward_loss": 0.06289843242932472,
+        "residual_route": "unresolved_residual",
+        "work": {
+          "fits": 111,
+          "backward_factorizations": 0,
+          "qr_deletions": 15,
+          "accepted_swaps": 0
+        }
+      }
+    },
+    {
+      "mechanism": "swaps",
+      "original_rows": 4129,
+      "compact_rows": 13,
+      "disabled_method": "hybrid",
+      "assertion_failure": "('hybrid', {'support': [2, 4, 8], 'coefficients': [-0.7661559198073189, 1.897132581857671, 1.8547099703811698], 'loss': 0.8222925068362886, 'backward_status': 'eligible_completed', 'selected_branch': 'backward', 'swap_status': 'not_requested', 'forward_loss': 1.2674129558574005, 'backward_loss': 0.8222925068362886, 'residual_route': 'unresolved_residual', 'work': {'fits': 44, 'backward_factorizations': 0, 'qr_deletions': 9, 'accepted_swaps': 0}}, {'support': [2, 4, 6], 'loss': 0.7079589838690035, 'backward_status': 'eligible_completed', 'swap_status': 'local_optimum', 'selected_branch': 'backward', 'coefficients': [-0.7647998366111445, 1.9098841688482506, 1.8689267578201787]})",
+      "restored_pass": true,
+      "intact": {
+        "support": [
+          2,
+          4,
+          6
+        ],
+        "coefficients": [
+          -0.7647998366111265,
+          1.9098841688482673,
+          1.868926757820162
+        ],
+        "loss": 0.7704589838690048,
+        "backward_status": "eligible_completed",
+        "selected_branch": "backward",
+        "swap_status": "local_optimum",
+        "forward_loss": 1.2674129558574005,
+        "backward_loss": 0.8222925068362886,
+        "residual_route": "unresolved_residual",
+        "work": {
+          "fits": 85,
+          "backward_factorizations": 0,
+          "qr_deletions": 9,
+          "accepted_swaps": 1
+        }
+      }
+    },
+    {
+      "mechanism": "forward_retention",
+      "original_rows": 4129,
+      "compact_rows": 13,
+      "disabled_method": "backward",
+      "assertion_failure": "('backward', {'support': [0, 5, 9], 'coefficients': [-0.1557672408887122, 0.7390118424473048, 0.2802410007308435], 'loss': 0.12791352946125936, 'backward_status': 'eligible_completed', 'selected_branch': 'backward', 'swap_status': 'not_requested', 'forward_loss': 0.12387175970604236, 'backward_loss': 0.12791352946125936, 'residual_route': 'unresolved_residual', 'work': {'fits': 44, 'backward_factorizations': 0, 'qr_deletions': 9, 'accepted_swaps': 0}}, {'support': [0, 5, 11], 'loss': 0.0613717597060424, 'backward_status': 'eligible_completed', 'swap_status': 'local_optimum', 'selected_branch': 'forward', 'coefficients': [-0.14414696386572112, 0.7341011659785143, 0.28753853171587895]})",
+      "restored_pass": true,
+      "intact": {
+        "support": [
+          0,
+          5,
+          11
+        ],
+        "coefficients": [
+          -0.14414696386572087,
+          0.7341011659785197,
+          0.28753853171587407
+        ],
+        "loss": 0.12387175970604236,
+        "backward_status": "eligible_completed",
+        "selected_branch": "forward",
+        "swap_status": "local_optimum",
+        "forward_loss": 0.12387175970604236,
+        "backward_loss": 0.12791352946125936,
+        "residual_route": "unresolved_residual",
+        "work": {
+          "fits": 61,
+          "backward_factorizations": 0,
+          "qr_deletions": 9,
+          "accepted_swaps": 0
+        }
+      }
+    }
+  ]
+}

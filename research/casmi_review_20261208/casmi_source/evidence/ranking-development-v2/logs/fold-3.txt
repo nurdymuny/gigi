@@ -1,0 +1,53 @@
+fold 3 inner: cross-fitting stronger baseline
+fold 3 inner: discovering full-catalog contrasts
+fold 3 inner gradient_raw_forward penalty=0.1 complete
+fold 3 inner gradient_raw_forward penalty=1.0 complete
+fold 3 inner gradient_raw_forward_swap penalty=0.1 complete
+fold 3 inner gradient_raw_forward_swap penalty=1.0 complete
+fold 3 inner gradient_raw_v2 penalty=0.1 complete
+fold 3 inner gradient_raw_v2 penalty=1.0 complete
+fold 3 inner gradient_raw_dense penalty=0.1 complete
+fold 3 inner gradient_raw_dense penalty=1.0 complete
+fold 3 inner gradient_folded_forward penalty=0.1 complete
+fold 3 inner gradient_folded_forward penalty=1.0 complete
+fold 3 inner gradient_folded_forward_swap penalty=0.1 complete
+fold 3 inner gradient_folded_forward_swap penalty=1.0 complete
+fold 3 inner gradient_folded_v2 penalty=0.1 complete
+fold 3 inner gradient_folded_v2 penalty=1.0 complete
+fold 3 inner gradient_folded_dense penalty=0.1 complete
+fold 3 inner gradient_folded_dense penalty=1.0 complete
+fold 3 inner hash_raw_forward penalty=0.1 complete
+fold 3 inner hash_raw_forward penalty=1.0 complete
+fold 3 inner hash_raw_forward_swap penalty=0.1 complete
+fold 3 inner hash_raw_forward_swap penalty=1.0 complete
+fold 3 inner hash_raw_v2 penalty=0.1 complete
+fold 3 inner hash_raw_v2 penalty=1.0 complete
+fold 3 inner hash_raw_dense penalty=0.1 complete
+fold 3 inner hash_raw_dense penalty=1.0 complete
+fold 3 inner hash_folded_forward penalty=0.1 complete
+fold 3 inner hash_folded_forward penalty=1.0 complete
+fold 3 inner hash_folded_forward_swap penalty=0.1 complete
+fold 3 inner hash_folded_forward_swap penalty=1.0 complete
+fold 3 inner hash_folded_v2 penalty=0.1 complete
+fold 3 inner hash_folded_v2 penalty=1.0 complete
+fold 3 inner hash_folded_dense penalty=0.1 complete
+fold 3 inner hash_folded_dense penalty=1.0 complete
+fold 3 outer: cross-fitting stronger baseline
+fold 3 outer: discovering full-catalog contrasts
+fold 3 outer gradient_raw_forward complete
+fold 3 outer gradient_raw_forward_swap complete
+fold 3 outer gradient_raw_v2 complete
+fold 3 outer gradient_raw_dense complete
+fold 3 outer gradient_folded_forward complete
+fold 3 outer gradient_folded_forward_swap complete
+fold 3 outer gradient_folded_v2 complete
+fold 3 outer gradient_folded_dense complete
+fold 3 outer hash_raw_forward complete
+fold 3 outer hash_raw_forward_swap complete
+fold 3 outer hash_raw_v2 complete
+fold 3 outer hash_raw_dense complete
+fold 3 outer hash_folded_forward complete
+fold 3 outer hash_folded_forward_swap complete
+fold 3 outer hash_folded_v2 complete
+fold 3 outer hash_folded_dense complete
+fold 3 finished and saved (671.7s)

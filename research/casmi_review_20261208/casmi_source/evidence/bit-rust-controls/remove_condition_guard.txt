@@ -1,0 +1,24 @@
+   Compiling gigi v0.4.1 (C:\Users\nurdm\AppData\Local\Temp\voracity-removals-uiuc4bd9)
+    Finished `test` profile [unoptimized] target(s) in 2.10s
+     Running tests\voracity_runtime.rs (C:\Users\nurdm\AppData\Local\DavisGeometric\gigi-voracity-runtime\mutation-target\debug\deps\voracity_runtime-1d62d2d801eeb15b.exe)
+
+running 1 test
+test rank_condition_and_wide_refusals_preserve_fallback ... FAILED
+
+failures:
+
+---- rank_condition_and_wide_refusals_preserve_fallback stdout ----
+
+thread 'rank_condition_and_wide_refusals_preserve_fallback' (34480) panicked at tests\voracity_runtime.rs:111:9:
+assertion `left == right` failed
+  left: String("eligible_completed")
+ right: "refused_condition_limit"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rank_condition_and_wide_refusals_preserve_fallback
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test voracity_runtime`

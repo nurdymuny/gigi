@@ -1,0 +1,126 @@
+{
+  "completed": true,
+  "diagnostic_not_equivalence_claim": true,
+  "local_hardware_not_kaggle_t4": true,
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "torch": "2.11.0.dev20260108+cu128",
+  "forced_dtype": "torch.float16",
+  "cache_dtype": "original BF16 inference exported as float32",
+  "view_count": 64,
+  "logits": {
+    "max_abs": 0.16796875,
+    "rms": 0.01322355186644813,
+    "exact_values": 20297,
+    "values": 654464
+  },
+  "elements": {
+    "max_abs": 0.0234375,
+    "rms": 0.00498062528945458,
+    "exact_values": 32,
+    "values": 640
+  },
+  "complete_queries": [
+    {
+      "molecule_id": "dev-0000",
+      "candidates": 65,
+      "scores": {
+        "max_abs": 0.03856672016718932,
+        "rms": 0.01873915995253775,
+        "exact_values": 0,
+        "values": 65
+      },
+      "full_order_changed": false,
+      "top25_changed": false,
+      "top1_changed": false
+    },
+    {
+      "molecule_id": "dev-0001",
+      "candidates": 6,
+      "scores": {
+        "max_abs": 0.03137106682861179,
+        "rms": 0.017333528151761562,
+        "exact_values": 0,
+        "values": 6
+      },
+      "full_order_changed": true,
+      "top25_changed": true,
+      "top1_changed": false
+    },
+    {
+      "molecule_id": "dev-0002",
+      "candidates": 1,
+      "scores": {
+        "max_abs": 0.3257895668298403,
+        "rms": 0.3257895668298403,
+        "exact_values": 0,
+        "values": 1
+      },
+      "full_order_changed": false,
+      "top25_changed": false,
+      "top1_changed": false
+    },
+    {
+      "molecule_id": "dev-0003",
+      "candidates": 46,
+      "scores": {
+        "max_abs": 0.17926520519498013,
+        "rms": 0.054865087231678364,
+        "exact_values": 0,
+        "values": 46
+      },
+      "full_order_changed": false,
+      "top25_changed": false,
+      "top1_changed": false
+    },
+    {
+      "molecule_id": "dev-0004",
+      "candidates": 215,
+      "scores": {
+        "max_abs": 0.05377322462061329,
+        "rms": 0.022112414284585248,
+        "exact_values": 0,
+        "values": 215
+      },
+      "full_order_changed": true,
+      "top25_changed": false,
+      "top1_changed": false
+    },
+    {
+      "molecule_id": "dev-0005",
+      "candidates": 124,
+      "scores": {
+        "max_abs": 0.09489143059276373,
+        "rms": 0.04852215867456713,
+        "exact_values": 0,
+        "values": 124
+      },
+      "full_order_changed": true,
+      "top25_changed": true,
+      "top1_changed": false
+    },
+    {
+      "molecule_id": "dev-0006",
+      "candidates": 182,
+      "scores": {
+        "max_abs": 0.1747790505030551,
+        "rms": 0.05613586863598918,
+        "exact_values": 0,
+        "values": 182
+      },
+      "full_order_changed": true,
+      "top25_changed": true,
+      "top1_changed": false
+    }
+  ],
+  "rank_changes": {
+    "full_order_changed": 4,
+    "top25_changed": 3,
+    "top1_changed": 0
+  },
+  "freeze_sha256": "31d5feb0d6e7ed1d3de3d6760b173575fd6ffe7c3ec5759836d1094a0fcabfc7",
+  "holdout_sealed": true,
+  "reservation_sha256": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "no_model_fit": true,
+  "accuracy_evaluated": false,
+  "seconds": 30.36749209999107
+}

@@ -1,0 +1,15 @@
+test_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score) ... FAIL
+
+======================================================================
+FAIL: test_uncertified_candidate_cannot_claim_heuristic_score (test_rank.RankTests.test_uncertified_candidate_cannot_claim_heuristic_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\OneDrive\Documents\gigi\research\layered_joint_ranking_20261207\test_rank.py", line 59, in test_uncertified_candidate_cannot_claim_heuristic_score
+    with self.assertRaisesRegex(ValueError,'heuristic'):validate_query_arrays(record,arrays,True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

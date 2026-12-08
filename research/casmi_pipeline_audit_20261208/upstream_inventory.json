@@ -1,0 +1,4646 @@
+{
+  "scope": "reachable upstream modules, not third-party library internals; root source inventory supplies whole project catalog",
+  "modules": [
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\prepare_fold_holdout.py",
+      "sha256": "e601cb46875de8cb7be28204ec2ebca2c082708618517ca8a67661d429c36872",
+      "stage": "cohort",
+      "entrypoints": [
+        "main"
+      ],
+      "input_output_contract": "published split/catalog identities -> 1280 official query identities; 1288 raw aliases",
+      "units_and_assumptions": "identity strings, no physical units",
+      "execution_status": "historical only; never invoked by active rank or this audit",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 21,
+          "end_line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 26,
+          "end_line": 97,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "hashlib",
+          "line": 6
+        },
+        {
+          "name": "json",
+          "line": 7
+        },
+        {
+          "name": "os",
+          "line": 8
+        },
+        {
+          "name": "sys",
+          "line": 9
+        },
+        {
+          "name": "concurrent.futures",
+          "symbols": [
+            "ProcessPoolExecutor"
+          ],
+          "line": 10
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 11
+        },
+        {
+          "name": "pandas",
+          "line": 12
+        },
+        {
+          "name": "casmi.ranking",
+          "symbols": [
+            "canonical_identity",
+            "require_excluded"
+          ],
+          "line": 16
+        },
+        {
+          "name": "casmi.evaluation",
+          "symbols": [
+            "assign_split",
+            "assert_disjoint"
+          ],
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_rank_features.py",
+      "sha256": "82c9079244aee4ebf9d253ff19990731b98f2efbf779f7fc49d044e5163d965a",
+      "stage": "measurement_extraction",
+      "entrypoints": [
+        "extract_and_audit"
+      ],
+      "input_output_contract": "raw source spectra -> opened spectra.parquet (10678 records)",
+      "units_and_assumptions": "m/z, base-normalized intensity, precursor m/z, adduct, eV vector",
+      "execution_status": "historical only; forbidden missing-cache branch scans raw train",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 35,
+          "end_line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_upstream",
+          "line": 40,
+          "end_line": 49,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "extract_and_audit",
+          "line": 52,
+          "end_line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "energy_values",
+          "line": 103,
+          "end_line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "model_item",
+          "line": 109,
+          "end_line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 121,
+          "end_line": 223,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "infer",
+          "line": 161,
+          "end_line": 168,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "hashlib",
+          "line": 6
+        },
+        {
+          "name": "importlib",
+          "line": 7
+        },
+        {
+          "name": "json",
+          "line": 8
+        },
+        {
+          "name": "os",
+          "line": 9
+        },
+        {
+          "name": "sys",
+          "line": 10
+        },
+        {
+          "name": "time",
+          "line": 11
+        },
+        {
+          "name": "types",
+          "line": 12
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 13
+        },
+        {
+          "name": "numpy",
+          "line": 17
+        },
+        {
+          "name": "pandas",
+          "line": 18
+        },
+        {
+          "name": "pyarrow.parquet",
+          "line": 19
+        },
+        {
+          "name": "casmi.ranking",
+          "symbols": [
+            "canonical_identity",
+            "mass_candidates",
+            "expand_context"
+          ],
+          "line": 23
+        },
+        {
+          "name": "casmi.peaks",
+          "symbols": [
+            "peak_digest"
+          ],
+          "line": 24
+        },
+        {
+          "name": "torch",
+          "line": 147
+        },
+        {
+          "name": "concurrent.futures",
+          "symbols": [
+            "ProcessPoolExecutor"
+          ],
+          "line": 195
+        },
+        {
+          "name": "scripts",
+          "symbols": [
+            "candidate_features"
+          ],
+          "line": 196
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_rank_features.py",
+      "sha256": "82c9079244aee4ebf9d253ff19990731b98f2efbf779f7fc49d044e5163d965a",
+      "stage": "encoder_view_preparation",
+      "entrypoints": [
+        "energy_values",
+        "model_item",
+        "main"
+      ],
+      "input_output_contract": "first8 source-order spectra per literal ion mode + one raw-m/z merged view per mode -> 9798 views",
+      "units_and_assumptions": "<=160 peaks, m/z float32, sqrt(relative intensity), eV mean, adduct index, polarity +/-1",
+      "execution_status": "historical; currently cached, canary replay only",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 35,
+          "end_line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_upstream",
+          "line": 40,
+          "end_line": 49,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "extract_and_audit",
+          "line": 52,
+          "end_line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "energy_values",
+          "line": 103,
+          "end_line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "model_item",
+          "line": 109,
+          "end_line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 121,
+          "end_line": 223,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "infer",
+          "line": 161,
+          "end_line": 168,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "hashlib",
+          "line": 6
+        },
+        {
+          "name": "importlib",
+          "line": 7
+        },
+        {
+          "name": "json",
+          "line": 8
+        },
+        {
+          "name": "os",
+          "line": 9
+        },
+        {
+          "name": "sys",
+          "line": 10
+        },
+        {
+          "name": "time",
+          "line": 11
+        },
+        {
+          "name": "types",
+          "line": 12
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 13
+        },
+        {
+          "name": "numpy",
+          "line": 17
+        },
+        {
+          "name": "pandas",
+          "line": 18
+        },
+        {
+          "name": "pyarrow.parquet",
+          "line": 19
+        },
+        {
+          "name": "casmi.ranking",
+          "symbols": [
+            "canonical_identity",
+            "mass_candidates",
+            "expand_context"
+          ],
+          "line": 23
+        },
+        {
+          "name": "casmi.peaks",
+          "symbols": [
+            "peak_digest"
+          ],
+          "line": 24
+        },
+        {
+          "name": "torch",
+          "line": 147
+        },
+        {
+          "name": "concurrent.futures",
+          "symbols": [
+            "ProcessPoolExecutor"
+          ],
+          "line": 195
+        },
+        {
+          "name": "scripts",
+          "symbols": [
+            "candidate_features"
+          ],
+          "line": 196
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v3-models\\code\\casmi\\fpnet.py",
+      "sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+      "stage": "frozen_encoder",
+      "entrypoints": [
+        "prep_peaks",
+        "collate",
+        "FPNet.forward"
+      ],
+      "input_output_contract": "views (B,N) peaks + metadata -> z(B,10226), e(B,10)",
+      "units_and_assumptions": "fingerprint logits; element log1p-count regression outputs",
+      "execution_status": "not active local rank; fresh inference in submitted B0; 64-view canary run",
+      "symbols": [
+        {
+          "name": "prep_peaks",
+          "line": 24,
+          "end_line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SinEmb",
+          "line": 43,
+          "end_line": 53,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 45,
+          "end_line": 49,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "forward",
+          "line": 51,
+          "end_line": 53,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Block",
+          "line": 56,
+          "end_line": 72,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 57,
+          "end_line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "forward",
+          "line": 65,
+          "end_line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FPNet",
+          "line": 75,
+          "end_line": 132,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 76,
+          "end_line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "encode",
+          "line": 92,
+          "end_line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "forward",
+          "line": 108,
+          "end_line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "collate",
+          "line": 138,
+          "end_line": 155,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "unpack_gpu",
+          "line": 158,
+          "end_line": 162,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "autocast_dtype",
+          "line": 165,
+          "end_line": 169,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "save_ckpt",
+          "line": 172,
+          "end_line": 177,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_model",
+          "line": 180,
+          "end_line": 184,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ModelBank",
+          "line": 187,
+          "end_line": 211,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 190,
+          "end_line": 194,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "logits_el",
+          "line": 197,
+          "end_line": 208,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "logits",
+          "line": 210,
+          "end_line": 211,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "math",
+          "line": 9
+        },
+        {
+          "name": "time",
+          "line": 10
+        },
+        {
+          "name": "typing",
+          "symbols": [
+            "Dict",
+            "List",
+            "Optional",
+            "Sequence",
+            "Tuple"
+          ],
+          "line": 11
+        },
+        {
+          "name": "numpy",
+          "line": 13
+        },
+        {
+          "name": "torch",
+          "line": 14
+        },
+        {
+          "name": "torch.nn",
+          "line": 15
+        },
+        {
+          "name": "torch.nn.functional",
+          "line": 16
+        },
+        {
+          "name": ".",
+          "symbols": [
+            "chem"
+          ],
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v3-models\\code\\casmi\\spectra.py",
+      "sha256": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74",
+      "stage": "polarity_merge",
+      "entrypoints": [
+        "merge_spectra"
+      ],
+      "input_output_contract": "raw peak arrays in same ion mode -> near-duplicate max-intensity merged m/z",
+      "units_and_assumptions": "0.005 Da merge tolerance, each source normalized basepeak1",
+      "execution_status": "historical + submitted inference; no adduct coordinate alignment",
+      "symbols": [
+        {
+          "name": "clean_peaks",
+          "line": 11,
+          "end_line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_weights",
+          "line": 58,
+          "end_line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "prep_query",
+          "line": 87,
+          "end_line": 122,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "entropy_sim",
+          "line": 126,
+          "end_line": 171,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cosine_sim",
+          "line": 175,
+          "end_line": 200,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "hybrid_sim",
+          "line": 204,
+          "end_line": 270,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "search",
+          "line": 274,
+          "end_line": 289,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "search_shift",
+          "line": 293,
+          "end_line": 304,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "merge_spectra",
+          "line": 307,
+          "end_line": 334,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 2
+        },
+        {
+          "name": "numpy",
+          "line": 4
+        },
+        {
+          "name": "numba",
+          "symbols": [
+            "njit",
+            "prange"
+          ],
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v3-models\\code\\casmi\\chem.py",
+      "sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+      "stage": "mass_and_fingerprint_definition",
+      "entrypoints": [
+        "neutral_mass",
+        "raw_fingerprint",
+        "struct_record"
+      ],
+      "input_output_contract": "adduct,m/z -> neutral mass; candidate SMILES -> mixed raw fingerprint",
+      "units_and_assumptions": "neutral molecular Da; 16551 raw bits selected to10226 informative bits",
+      "execution_status": "candidate assets cached; neutral_mass historical/inference",
+      "symbols": [
+        {
+          "name": "_ad",
+          "line": 41,
+          "end_line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "adduct_index",
+          "line": 114,
+          "end_line": 115,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "neutral_mass",
+          "line": 118,
+          "end_line": 127,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "precursor_mz_from_mass",
+          "line": 130,
+          "end_line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "adduct_delta",
+          "line": 135,
+          "end_line": 136,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "parse_formula",
+          "line": 142,
+          "end_line": 159,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "formula_mass",
+          "line": 162,
+          "end_line": 163,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "formula_string",
+          "line": 166,
+          "end_line": 177,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_rdkit",
+          "line": 186,
+          "end_line": 200,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "score_key",
+          "line": 203,
+          "end_line": 214,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "raw_key",
+          "line": 217,
+          "end_line": 227,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "standardize_smiles",
+          "line": 230,
+          "end_line": 246,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "mol_props",
+          "line": 249,
+          "end_line": 260,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_fp_gens",
+          "line": 269,
+          "end_line": 282,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "raw_fingerprint",
+          "line": 285,
+          "end_line": 298,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "struct_record",
+          "line": 301,
+          "end_line": 311,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tanimoto_matrix",
+          "line": 314,
+          "end_line": 319,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 6
+        },
+        {
+          "name": "re",
+          "line": 8
+        },
+        {
+          "name": "collections",
+          "symbols": [
+            "Counter"
+          ],
+          "line": 9
+        },
+        {
+          "name": "typing",
+          "symbols": [
+            "Dict",
+            "Iterable",
+            "Optional",
+            "Tuple"
+          ],
+          "line": 10
+        },
+        {
+          "name": "numpy",
+          "line": 12
+        },
+        {
+          "name": "rdkit",
+          "symbols": [
+            "Chem",
+            "RDLogger"
+          ],
+          "line": 188
+        },
+        {
+          "name": "rdkit.Chem",
+          "symbols": [
+            "Descriptors",
+            "rdMolDescriptors",
+            "rdFingerprintGenerator",
+            "MACCSkeys"
+          ],
+          "line": 189
+        },
+        {
+          "name": "rdkit.Chem.MolStandardize",
+          "symbols": [
+            "rdMolStandardize"
+          ],
+          "line": 190
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\ranking.py",
+      "sha256": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+      "stage": "candidate_identity_and_universe",
+      "entrypoints": [
+        "canonical_identity",
+        "mass_candidates",
+        "stable_rank"
+      ],
+      "input_output_contract": "neutral-mass union +/-10ppm -> pool rowIDs; official tautomer/stereo identity dedup",
+      "units_and_assumptions": "Da/ppm; official canonical InChIKey14; stable identity tie break",
+      "execution_status": "candidate universe frozen; stable_rank active",
+      "symbols": [
+        {
+          "name": "canonical_identity",
+          "line": 11,
+          "end_line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_excluded",
+          "line": 28,
+          "end_line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "pair_rows",
+          "line": 33,
+          "end_line": 53,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fit_scaler",
+          "line": 56,
+          "end_line": 58,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "independent_columns",
+          "line": 61,
+          "end_line": 75,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "expand_context",
+          "line": 78,
+          "end_line": 79,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "mass_candidates",
+          "line": 82,
+          "end_line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "stable_rank",
+          "line": 93,
+          "end_line": 97,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "functools",
+          "symbols": [
+            "lru_cache"
+          ],
+          "line": 6
+        },
+        {
+          "name": "numpy",
+          "line": 7
+        },
+        {
+          "name": "rdkit",
+          "line": 12
+        },
+        {
+          "name": "rdkit",
+          "symbols": [
+            "Chem",
+            "RDLogger"
+          ],
+          "line": 13
+        },
+        {
+          "name": "rdkit.Chem.MolStandardize",
+          "symbols": [
+            "rdMolStandardize"
+          ],
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\candidate_features.py",
+      "sha256": "747cdcbf8477354ad5b34ab022ce614acb46762786f22e03fbf828fbe5e5e62c",
+      "stage": "eight_features",
+      "entrypoints": [
+        "calculate"
+      ],
+      "input_output_contract": "candidate fingerprints + z/e + prepared peaks -> candidate x8 standardized and x32 context features",
+      "units_and_assumptions": "logit dotproducts, soft Tanimoto, negative mean abs logcount error, negative min abs ppm, sqrt-intensity coverage; then withinquery zscore",
+      "execution_status": "historical cached; independently all1280 reconstructed by audit",
+      "symbols": [
+        {
+          "name": "initialize",
+          "line": 12,
+          "end_line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate",
+          "line": 31,
+          "end_line": 90,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "json",
+          "line": 2
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 3
+        },
+        {
+          "name": "types",
+          "symbols": [
+            "SimpleNamespace"
+          ],
+          "line": 4
+        },
+        {
+          "name": "numpy",
+          "line": 5
+        },
+        {
+          "name": "pandas",
+          "line": 6
+        },
+        {
+          "name": "casmi.ranking",
+          "symbols": [
+            "canonical_identity",
+            "mass_candidates",
+            "expand_context"
+          ],
+          "line": 7
+        },
+        {
+          "name": "scripts.build_rank_features",
+          "symbols": [
+            "CACHE",
+            "POOL",
+            "load_upstream",
+            "energy_values"
+          ],
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\AppData\\Local\\DavisGeometric\\voracity-casmi26\\baseline\\assets\\casmi26-v3-models\\code\\casmi\\frag.py",
+      "sha256": "809f5582494cee4cf6dcace4b04699b8427e81022b78d42162cc0239a57773de",
+      "stage": "legacy_fragment_coverage",
+      "entrypoints": [
+        "mol_graph",
+        "fragment_masses",
+        "ion_deltas",
+        "frag_features"
+      ],
+      "input_output_contract": "candidate fragment masses + peaks -> five coverage summaries; mean intensity coverage retained",
+      "units_and_assumptions": "one/two bond cuts, +/-2H mass shifts, max(0.01Da,15ppm) tolerance, sqrt intensity",
+      "execution_status": "public tables cached; no active local rank chemistry",
+      "symbols": [
+        {
+          "name": "mol_graph",
+          "line": 21,
+          "end_line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_components",
+          "line": 40,
+          "end_line": 70,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fragment_masses",
+          "line": 74,
+          "end_line": 119,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fragments_for_smiles",
+          "line": 122,
+          "end_line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "explain_peaks",
+          "line": 133,
+          "end_line": 153,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ion_deltas",
+          "line": 156,
+          "end_line": 175,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "frag_features",
+          "line": 178,
+          "end_line": 200,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "formula_vec",
+          "line": 210,
+          "end_line": 216,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "subformula_masses",
+          "line": 220,
+          "end_line": 257,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "subformula_features",
+          "line": 260,
+          "end_line": 280,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "typing",
+          "symbols": [
+            "List",
+            "Optional",
+            "Tuple"
+          ],
+          "line": 9
+        },
+        {
+          "name": "numpy",
+          "line": 11
+        },
+        {
+          "name": "numba",
+          "symbols": [
+            "njit"
+          ],
+          "line": 12
+        },
+        {
+          "name": ".",
+          "symbols": [
+            "chem"
+          ],
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_bit_development.py",
+      "sha256": "f685e2cd8aa9fe0d954cccb2bce6d90806b450e74b5668cb40612335624f7a99",
+      "stage": "flat_layout",
+      "entrypoints": [
+        "main"
+      ],
+      "input_output_contract": "groups + raw8/x32/logits -> lengths1280, baseline165444, base8(165444,8), bits(165444,10226)",
+      "units_and_assumptions": "baseline raw merged-dot/std without centering; base8 already perquery centered/scaled",
+      "execution_status": "historical; only groups/layout/base8 active in joint rank",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 18,
+          "end_line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 23,
+          "end_line": 85,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "hashlib",
+          "line": 2
+        },
+        {
+          "name": "json",
+          "line": 3
+        },
+        {
+          "name": "os",
+          "line": 4
+        },
+        {
+          "name": "sys",
+          "line": 5
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 6
+        },
+        {
+          "name": "numpy",
+          "line": 7
+        },
+        {
+          "name": "pandas",
+          "line": 8
+        },
+        {
+          "name": "scipy",
+          "symbols": [
+            "sparse"
+          ],
+          "line": 9
+        },
+        {
+          "name": "casmi.bit_experiment",
+          "symbols": [
+            "bit_contributions"
+          ],
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\bit_fit.py",
+      "sha256": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+      "stage": "B0_fit_and_dataset",
+      "entrypoints": [
+        "Dataset",
+        "prepare_training",
+        "fit_correction",
+        "predict"
+      ],
+      "input_output_contract": "perquery candidates + eightfeatures -> beta and eightcoefficients/scales; Dataset row offsets",
+      "units_and_assumptions": "dimensionless listwise scores; beta bounded[.01,100]",
+      "execution_status": "Dataset active; B0 fitting historical saved models reused",
+      "symbols": [
+        {
+          "name": "Dataset",
+          "line": 10,
+          "end_line": 29,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 11,
+          "end_line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rows",
+          "line": 18,
+          "end_line": 19,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "scores",
+          "line": 21,
+          "end_line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Training",
+          "line": 33,
+          "end_line": 40,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "prepare_training",
+          "line": 43,
+          "end_line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fit_correction",
+          "line": 66,
+          "end_line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "predict",
+          "line": 77,
+          "end_line": 78,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "dataclass"
+          ],
+          "line": 2
+        },
+        {
+          "name": "numpy",
+          "line": 3
+        },
+        {
+          "name": "scipy",
+          "symbols": [
+            "sparse"
+          ],
+          "line": 4
+        },
+        {
+          "name": "scipy.optimize",
+          "symbols": [
+            "minimize"
+          ],
+          "line": 5
+        },
+        {
+          "name": ".bit_experiment",
+          "symbols": [
+            "listwise_value_gradient"
+          ],
+          "line": 6
+        },
+        {
+          "name": ".ranking",
+          "symbols": [
+            "stable_rank"
+          ],
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\strong_baseline.py",
+      "sha256": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+      "stage": "crossfitted_B0",
+      "entrypoints": [
+        "train_baseline",
+        "crossfit_baseline",
+        "validate_provenance"
+      ],
+      "input_output_contract": "train/external query IDs -> 3-way OOF training offsets plus one external head",
+      "units_and_assumptions": "eightfeature listwise correction, train-only scaling/tuning",
+      "execution_status": "fitting historical; provenance validation active",
+      "symbols": [
+        {
+          "name": "Baseline",
+          "line": 9,
+          "end_line": 13,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ordered",
+          "line": 16,
+          "end_line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_provenance",
+          "line": 20,
+          "end_line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "train_baseline",
+          "line": 35,
+          "end_line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "crossfit_baseline",
+          "line": 49,
+          "end_line": 68,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "dataclass"
+          ],
+          "line": 2
+        },
+        {
+          "name": "hashlib",
+          "line": 3
+        },
+        {
+          "name": "numpy",
+          "line": 4
+        },
+        {
+          "name": ".bit_fit",
+          "symbols": [
+            "prepare_training",
+            "fit_correction",
+            "predict"
+          ],
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_rank_development.py",
+      "sha256": "8e4913564e19f2cd43ca05d9755b8db44dcc2a8d857a4f3e6069f7df75719266",
+      "stage": "saved_B0_stages",
+      "entrypoints": [
+        "stage",
+        "run_fold"
+      ],
+      "input_output_contract": "5fold split records -> saved inner and outer B0 models with identity roles",
+      "units_and_assumptions": "1280 opened development; no fresh evaluation",
+      "execution_status": "historical B0 coefficient/partition source; sparse rank contrast models not active current joint",
+      "symbols": [
+        {
+          "name": "jsonable",
+          "line": 24,
+          "end_line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "frozen",
+          "line": 33,
+          "end_line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_freeze",
+          "line": 44,
+          "end_line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "stage",
+          "line": 49,
+          "end_line": 62,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fit_option",
+          "line": 65,
+          "end_line": 91,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_fold",
+          "line": 94,
+          "end_line": 141,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summarize",
+          "line": 144,
+          "end_line": 169,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "os",
+          "line": 2
+        },
+        {
+          "name": "argparse",
+          "line": 5
+        },
+        {
+          "name": "json",
+          "line": 5
+        },
+        {
+          "name": "time",
+          "line": 5
+        },
+        {
+          "name": "sys",
+          "line": 5
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 6
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "asdict",
+            "is_dataclass"
+          ],
+          "line": 7
+        },
+        {
+          "name": "numpy",
+          "line": 8
+        },
+        {
+          "name": "pandas",
+          "line": 9
+        },
+        {
+          "name": "scripts.run_bit_dense_gate",
+          "symbols": [
+            "load",
+            "sha",
+            "CACHE"
+          ],
+          "line": 12
+        },
+        {
+          "name": "casmi.strong_baseline",
+          "symbols": [
+            "crossfit_baseline"
+          ],
+          "line": 13
+        },
+        {
+          "name": "casmi.rank_bank",
+          "symbols": [
+            "build_bank"
+          ],
+          "line": 14
+        },
+        {
+          "name": "casmi.rank_development_pipeline",
+          "symbols": [
+            "training_view",
+            "search_catalog",
+            "predict_catalog"
+          ],
+          "line": 15
+        },
+        {
+          "name": "casmi.rank_certified",
+          "symbols": [
+            "RankProblem",
+            "Fit"
+          ],
+          "line": 16
+        },
+        {
+          "name": "casmi.rank_study",
+          "symbols": [
+            "BankView",
+            "choose_option",
+            "assert_partition"
+          ],
+          "line": 17
+        },
+        {
+          "name": "casmi.evaluation",
+          "symbols": [
+            "paired_interval"
+          ],
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\run_fragment_f2.py",
+      "sha256": "71901d36162372a99365a6028612730dadbecd56710c1e92d64b0ee2e1237935",
+      "stage": "offset_replay",
+      "entrypoints": [
+        "offsets"
+      ],
+      "input_output_contract": "saved provenance/models + base8/layout ->165444 offsets with valid stage rows",
+      "units_and_assumptions": "beta*rawMerged/std + base8@(coeff/scale)",
+      "execution_status": "active on every rank replay; no B0 refit",
+      "symbols": [
+        {
+          "name": "jsonable",
+          "line": 20,
+          "end_line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "offsets",
+          "line": 28,
+          "end_line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load",
+          "line": 39,
+          "end_line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "trial",
+          "line": 68,
+          "end_line": 73,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 76,
+          "end_line": 124,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "os",
+          "line": 2
+        },
+        {
+          "name": "sys",
+          "line": 4
+        },
+        {
+          "name": "json",
+          "line": 4
+        },
+        {
+          "name": "time",
+          "line": 4
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 5
+        },
+        {
+          "name": "numpy",
+          "line": 6
+        },
+        {
+          "name": "pandas",
+          "line": 7
+        },
+        {
+          "name": "scipy",
+          "symbols": [
+            "sparse"
+          ],
+          "line": 8
+        },
+        {
+          "name": "scripts.build_fragment_f2",
+          "symbols": [
+            "OUT",
+            "LOCAL",
+            "METHODS",
+            "KAPPAS",
+            "sha",
+            "write",
+            "RESERVATION"
+          ],
+          "line": 10
+        },
+        {
+          "name": "scripts.build_rank_features",
+          "symbols": [
+            "CACHE"
+          ],
+          "line": 11
+        },
+        {
+          "name": "casmi.bit_fit",
+          "symbols": [
+            "Dataset"
+          ],
+          "line": 12
+        },
+        {
+          "name": "casmi.strong_baseline",
+          "symbols": [
+            "validate_provenance"
+          ],
+          "line": 13
+        },
+        {
+          "name": "casmi.rank_study",
+          "symbols": [
+            "assert_partition"
+          ],
+          "line": 14
+        },
+        {
+          "name": "casmi.f2_fragment_rank",
+          "symbols": [
+            "fit_rank",
+            "choose"
+          ],
+          "line": 15
+        },
+        {
+          "name": "casmi.evaluation",
+          "symbols": [
+            "paired_interval"
+          ],
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_fragment_inputs.py",
+      "sha256": "b11ff110dc98ae03a379854c794de58cef7d7f5a391ef44db77932ca4a13effd",
+      "stage": "opened_admission",
+      "entrypoints": [
+        "load_opened"
+      ],
+      "input_output_contract": "reservation/cohort + cached spectra + public assets -> authorized opened inputs",
+      "units_and_assumptions": "IDs checked before spectrum arrays",
+      "execution_status": "historical graph builder admission; not called by active rank",
+      "symbols": [
+        {
+          "name": "load_opened",
+          "line": 21,
+          "end_line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 40,
+          "end_line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 45,
+          "end_line": 113,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "os",
+          "line": 6
+        },
+        {
+          "name": "argparse",
+          "line": 9
+        },
+        {
+          "name": "hashlib",
+          "line": 9
+        },
+        {
+          "name": "json",
+          "line": 9
+        },
+        {
+          "name": "sys",
+          "line": 9
+        },
+        {
+          "name": "time",
+          "line": 9
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 10
+        },
+        {
+          "name": "numpy",
+          "line": 11
+        },
+        {
+          "name": "pandas",
+          "line": 12
+        },
+        {
+          "name": "scripts.build_rank_features",
+          "symbols": [
+            "CACHE",
+            "POOL",
+            "OUT",
+            "load_upstream",
+            "sha"
+          ],
+          "line": 14
+        },
+        {
+          "name": "casmi.fragment_graph",
+          "symbols": [
+            "require_opened",
+            "coverage",
+            "match_mask",
+            "baseline_rows"
+          ],
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\fragment_graph.py",
+      "sha256": "76cdf63f44fe357013e09a658b56a485d9f7b05c09737212c0bb2e3d2cce388b",
+      "stage": "fragment_hypotheses",
+      "entrypoints": [
+        "enumerate_fragments",
+        "valid_loss",
+        "baseline_rows"
+      ],
+      "input_output_contract": "candidate atoms/bonds -> fragments with atom sets/cuts/composition/mass; source rows -> first8/mode",
+      "units_and_assumptions": "one/two cuts, mass round0.001Da float32 match cache; conservative atom/cut ancestry",
+      "execution_status": "historical; graph cache retained",
+      "symbols": [
+        {
+          "name": "Refusal",
+          "line": 15,
+          "end_line": 15,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Fragment",
+          "line": 19,
+          "end_line": 24,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "enumerate_fragments",
+          "line": 27,
+          "end_line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "add",
+          "line": 34,
+          "end_line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "unique_masses",
+          "line": 51,
+          "end_line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "match_mask",
+          "line": 55,
+          "end_line": 67,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "coverage",
+          "line": 70,
+          "end_line": 76,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "valid_loss",
+          "line": 79,
+          "end_line": 88,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build_graph",
+          "line": 91,
+          "end_line": 130,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_opened",
+          "line": 133,
+          "end_line": 135,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "common_usable",
+          "line": 138,
+          "end_line": 140,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "baseline_rows",
+          "line": 143,
+          "end_line": 145,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "dataclass",
+            "asdict"
+          ],
+          "line": 6
+        },
+        {
+          "name": "itertools",
+          "symbols": [
+            "combinations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "collections",
+          "symbols": [
+            "Counter"
+          ],
+          "line": 8
+        },
+        {
+          "name": "hashlib",
+          "line": 9
+        },
+        {
+          "name": "json",
+          "line": 10
+        },
+        {
+          "name": "numpy",
+          "line": 11
+        },
+        {
+          "name": ".fragment_score",
+          "symbols": [
+            "Graph",
+            "Node"
+          ],
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_graph.py",
+      "sha256": "32f131d5f37ddf86b8143cbaf93a55864cf9a0930a8d44772f337e01db142911",
+      "stage": "graph_matching",
+      "entrypoints": [
+        "Prepared",
+        "build_indexed",
+        "precursor_consistent"
+      ],
+      "input_output_contract": "fragment hypotheses + prepared peaks -> peak:fragment:Hshift nodes and parent edges",
+      "units_and_assumptions": "<=2048 nodes, <=16384 edges; rho=mass error/tolerance; sqrt-intensity weights sum1",
+      "execution_status": "historical; original graphs cached and reused",
+      "symbols": [
+        {
+          "name": "IndexedGraph",
+          "line": 10,
+          "end_line": 14,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "digest",
+          "line": 13,
+          "end_line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "precursor_consistent",
+          "line": 17,
+          "end_line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "invalidate_spectrum",
+          "line": 21,
+          "end_line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Prepared",
+          "line": 26,
+          "end_line": 35,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 27,
+          "end_line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build_indexed",
+          "line": 38,
+          "end_line": 74,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "hashlib",
+          "line": 2
+        },
+        {
+          "name": "json",
+          "line": 2
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "asdict"
+          ],
+          "line": 3
+        },
+        {
+          "name": "functools",
+          "symbols": [
+            "cached_property"
+          ],
+          "line": 4
+        },
+        {
+          "name": "numpy",
+          "line": 5
+        },
+        {
+          "name": ".fragment_score",
+          "symbols": [
+            "Graph",
+            "Node"
+          ],
+          "line": 6
+        },
+        {
+          "name": ".fragment_graph",
+          "symbols": [
+            "Refusal",
+            "valid_loss"
+          ],
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\scripts\\build_fragment_f2.py",
+      "sha256": "7d85670d4330f244dbfb6685b6ee562cebd7d8074ec7a4626a33587279f5972b",
+      "stage": "common_graph_mask",
+      "entrypoints": [
+        "calculate"
+      ],
+      "input_output_contract": "all candidates x selected spectra -> common spectra usable for every candidate",
+      "units_and_assumptions": "only[M+H]+/[M-H]-; all candidate masses must agree within10ppm per spectrum",
+      "execution_status": "historical frozen; original940queries/3951spectra retained",
+      "symbols": [
+        {
+          "name": "frozen",
+          "line": 23,
+          "end_line": 33,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "initialize",
+          "line": 36,
+          "end_line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate",
+          "line": 45,
+          "end_line": 119,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 122,
+          "end_line": 150,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "os",
+          "line": 2
+        },
+        {
+          "name": "sys",
+          "line": 4
+        },
+        {
+          "name": "json",
+          "line": 4
+        },
+        {
+          "name": "time",
+          "line": 4
+        },
+        {
+          "name": "hashlib",
+          "line": 4
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 5
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "replace"
+          ],
+          "line": 6
+        },
+        {
+          "name": "multiprocessing",
+          "symbols": [
+            "get_context"
+          ],
+          "line": 7
+        },
+        {
+          "name": "numpy",
+          "line": 8
+        },
+        {
+          "name": "pandas",
+          "line": 9
+        },
+        {
+          "name": "scripts.build_fragment_inputs",
+          "symbols": [
+            "load_opened",
+            "write",
+            "sha",
+            "RESERVATION",
+            "LOCAL"
+          ],
+          "line": 11
+        },
+        {
+          "name": "scripts.build_rank_features",
+          "symbols": [
+            "CACHE",
+            "POOL",
+            "load_upstream"
+          ],
+          "line": 12
+        },
+        {
+          "name": "casmi.fragment_graph",
+          "symbols": [
+            "baseline_rows",
+            "enumerate_fragments",
+            "unique_masses",
+            "Refusal"
+          ],
+          "line": 13
+        },
+        {
+          "name": "casmi.f2_fragment_graph",
+          "symbols": [
+            "Prepared",
+            "build_indexed",
+            "precursor_consistent",
+            "invalidate_spectrum"
+          ],
+          "line": 14
+        },
+        {
+          "name": "casmi.f2_fragment_fast",
+          "symbols": [
+            "solve_fast"
+          ],
+          "line": 15
+        },
+        {
+          "name": "casmi.f2_fragment_oracle",
+          "symbols": [
+            "certify_strict"
+          ],
+          "line": 16
+        },
+        {
+          "name": "casmi.f2_fragment_rank",
+          "symbols": [
+            "features"
+          ],
+          "line": 17
+        },
+        {
+          "name": "casmi.fragment_score",
+          "symbols": [
+            "Graph"
+          ],
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_fast.py",
+      "sha256": "794bfec8fafae000dc4bd9a749a2ce7582da78dcfb7152b59a61dc58803706af",
+      "stage": "single_spectrum_search",
+      "entrypoints": [
+        "solve_fast"
+      ],
+      "input_output_contract": "shared graph -> greedy/greedy_swap/voracity assignment and score",
+      "units_and_assumptions": "100000 work limit; kappa .25/.5/1 F2, .5 F3",
+      "execution_status": "historical original graph bank",
+      "symbols": [
+        {
+          "name": "key_of",
+          "line": 12,
+          "end_line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "better",
+          "line": 21,
+          "end_line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "evaluate",
+          "line": 32,
+          "end_line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "walk",
+          "line": 54,
+          "end_line": 95,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "execute",
+          "line": 99,
+          "end_line": 125,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "solve_fast",
+          "line": 128,
+          "end_line": 143,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "numpy",
+          "line": 6
+        },
+        {
+          "name": "numba",
+          "symbols": [
+            "njit"
+          ],
+          "line": 7
+        },
+        {
+          "name": ".fragment_score",
+          "symbols": [
+            "Problem"
+          ],
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_oracle.py",
+      "sha256": "6e272f7a860f1af60d8d59c90b9cc897f2bce32618f49cda6e78b44738708024",
+      "stage": "single_spectrum_oracle",
+      "entrypoints": [
+        "certify_strict"
+      ],
+      "input_output_contract": "shared graph -> strict MILP certificate and assignment",
+      "units_and_assumptions": "60s,100000nodes,scaled objective; all451872F3certified",
+      "execution_status": "historical cached",
+      "symbols": [
+        {
+          "name": "certify_strict",
+          "line": 10,
+          "end_line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "row",
+          "line": 16,
+          "end_line": 18,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "warnings",
+          "line": 2
+        },
+        {
+          "name": "numpy",
+          "line": 3
+        },
+        {
+          "name": "scipy.optimize",
+          "symbols": [
+            "milp",
+            "Bounds",
+            "LinearConstraint"
+          ],
+          "line": 4
+        },
+        {
+          "name": "scipy.sparse",
+          "symbols": [
+            "coo_matrix"
+          ],
+          "line": 5
+        },
+        {
+          "name": ".fragment_score",
+          "symbols": [
+            "Problem"
+          ],
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\f2_fragment_rank.py",
+      "sha256": "506dc36523eb89a99e527a039bda818d1d4e583aaccfcb87299c46f24a86c595",
+      "stage": "single_spectrum_evidence",
+      "entrypoints": [
+        "features"
+      ],
+      "input_output_contract": "graph/assignment/prepared m/z ->8 values",
+      "units_and_assumptions": "unary,logmasscount,logexplanationcount,ambiguousweight,objective delta,coverage forgone,supportedweight,signedppmSD",
+      "execution_status": "historical F2/F3 cached measurements",
+      "symbols": [
+        {
+          "name": "features",
+          "line": 7,
+          "end_line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "center_and_scale",
+          "line": 24,
+          "end_line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fit_rank",
+          "line": 38,
+          "end_line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "choose",
+          "line": 55,
+          "end_line": 57,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "numpy",
+          "line": 2
+        },
+        {
+          "name": ".fragment_score",
+          "symbols": [
+            "Problem"
+          ],
+          "line": 3
+        },
+        {
+          "name": ".rank_certified",
+          "symbols": [
+            "RankProblem"
+          ],
+          "line": 4
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\build_bank.py",
+      "sha256": "8b145dd3e61583796f21e434fd0887648bd87705fcca88df0b45b5936c820870",
+      "stage": "retained_F3_bank",
+      "entrypoints": [
+        "calculate"
+      ],
+      "input_output_contract": "same F2 common graph universe -> nc x ns x12; full graph traces; nc x38",
+      "units_and_assumptions": "12 means +12SD+12energy slopes+2availability",
+      "execution_status": "historical re-solves same frozen graphs; currently immutable",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 44,
+          "end_line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 51,
+          "end_line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata_value",
+          "line": 58,
+          "end_line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "energy_value",
+          "line": 66,
+          "end_line": 68,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "initialize",
+          "line": 71,
+          "end_line": 77,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_no_edges_optimum",
+          "line": 80,
+          "end_line": 89,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "check_mean_parity",
+          "line": 92,
+          "end_line": 94,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate",
+          "line": 97,
+          "end_line": 203,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "emit",
+          "line": 125,
+          "end_line": 125,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "source_freeze",
+          "line": 206,
+          "end_line": 217,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_control_receipt",
+          "line": 220,
+          "end_line": 229,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 232,
+          "end_line": 283,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "os",
+          "line": 6
+        },
+        {
+          "name": "argparse",
+          "line": 11
+        },
+        {
+          "name": "gzip",
+          "line": 12
+        },
+        {
+          "name": "hashlib",
+          "line": 13
+        },
+        {
+          "name": "io",
+          "line": 14
+        },
+        {
+          "name": "json",
+          "line": 15
+        },
+        {
+          "name": "sys",
+          "line": 16
+        },
+        {
+          "name": "time",
+          "line": 17
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "asdict",
+            "replace"
+          ],
+          "line": 18
+        },
+        {
+          "name": "multiprocessing",
+          "symbols": [
+            "get_context"
+          ],
+          "line": 19
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 20
+        },
+        {
+          "name": "numpy",
+          "line": 27
+        },
+        {
+          "name": "pandas",
+          "line": 28
+        },
+        {
+          "name": "scripts.build_fragment_inputs",
+          "symbols": [
+            "load_opened",
+            "RESERVATION"
+          ],
+          "line": 29
+        },
+        {
+          "name": "scripts.build_rank_features",
+          "symbols": [
+            "CACHE",
+            "POOL",
+            "load_upstream"
+          ],
+          "line": 30
+        },
+        {
+          "name": "casmi.fragment_graph",
+          "symbols": [
+            "baseline_rows",
+            "enumerate_fragments",
+            "unique_masses"
+          ],
+          "line": 31
+        },
+        {
+          "name": "casmi.f2_fragment_graph",
+          "symbols": [
+            "Prepared",
+            "build_indexed",
+            "precursor_consistent"
+          ],
+          "line": 32
+        },
+        {
+          "name": "casmi.f2_fragment_fast",
+          "symbols": [
+            "solve_fast"
+          ],
+          "line": 33
+        },
+        {
+          "name": "casmi.f2_fragment_oracle",
+          "symbols": [
+            "certify_strict"
+          ],
+          "line": 34
+        },
+        {
+          "name": "casmi.fragment_score",
+          "symbols": [
+            "Graph",
+            "Problem"
+          ],
+          "line": 35
+        },
+        {
+          "name": "casmi.f2_fragment_rank",
+          "symbols": [
+            "features"
+          ],
+          "line": 36
+        },
+        {
+          "name": "features",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\features.py",
+      "sha256": "a9f8a40d8a8c231c791daac025d43fa7806571935805e2aa9bb31892bd3e0db2",
+      "stage": "F3_evidence",
+      "entrypoints": [
+        "selected_topology",
+        "per_spectrum",
+        "aggregate"
+      ],
+      "input_output_contract": "8F2 +4topology ->12/spectrum, aggregated38",
+      "units_and_assumptions": "rootweight,parent-support,rootreachability,weightedshortestdepth; slopes feature/eV",
+      "execution_status": "v1 aggregate superseded; topology reused",
+      "symbols": [
+        {
+          "name": "selected_topology",
+          "line": 33,
+          "end_line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "per_spectrum",
+          "line": 77,
+          "end_line": 82,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_energy",
+          "line": 85,
+          "end_line": 91,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "energy_diagnostics",
+          "line": 94,
+          "end_line": 127,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "aggregate",
+          "line": 130,
+          "end_line": 163,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "relationship_ablation",
+          "line": 166,
+          "end_line": 170,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "math",
+          "line": 9
+        },
+        {
+          "name": "collections",
+          "symbols": [
+            "defaultdict"
+          ],
+          "line": 10
+        },
+        {
+          "name": "numpy",
+          "line": 12
+        },
+        {
+          "name": "casmi.fragment_score",
+          "symbols": [
+            "Problem"
+          ],
+          "line": 44
+        },
+        {
+          "name": "casmi.f2_fragment_rank",
+          "symbols": [
+            "features"
+          ],
+          "line": 79
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "replace"
+          ],
+          "line": 168
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\features_v2.py",
+      "sha256": "37f9a06c0295563f5cea7585e974089a7033ec831cc6f64aed963acee4e82bed",
+      "stage": "corrected_energy",
+      "entrypoints": [
+        "decode_energy",
+        "metadata_complete",
+        "energy_diagnostics",
+        "aggregate"
+      ],
+      "input_output_contract": "raw eV vectors + exact fourfield strata -> valid scalar/strict withinstratum slopes",
+      "units_and_assumptions": "single distinct finite nonnegative eV only; no scalar for mixed; feature/eV",
+      "execution_status": "v2 cached active, no current slope recomputation",
+      "symbols": [
+        {
+          "name": "decode_energy",
+          "line": 23,
+          "end_line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata_complete",
+          "line": 51,
+          "end_line": 62,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "energy_diagnostics",
+          "line": 65,
+          "end_line": 78,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "aggregate",
+          "line": 81,
+          "end_line": 87,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "math",
+          "line": 9
+        },
+        {
+          "name": "numpy",
+          "line": 11
+        },
+        {
+          "name": "features",
+          "symbols": [
+            "BASE_NAMES",
+            "TOPOLOGY_NAMES",
+            "SPECTRUM_NAMES",
+            "FEATURE_NAMES",
+            "B1_RICH_INDICES",
+            "per_spectrum",
+            "selected_topology",
+            "relationship_ablation"
+          ],
+          "line": 13
+        },
+        {
+          "name": "features",
+          "symbols": [
+            "aggregate"
+          ],
+          "line": 16
+        },
+        {
+          "name": "features",
+          "symbols": [
+            "energy_diagnostics"
+          ],
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\reaggregate.py",
+      "sha256": "3d764205bb7e7d17bbb122edda356764d2f685168899c9ae8c9f3c9c123daf98",
+      "stage": "energy_cache",
+      "entrypoints": [
+        "raw_energy_pack",
+        "run"
+      ],
+      "input_output_contract": "retained nc x ns x12 + source metadata -> corrected nc x38",
+      "units_and_assumptions": "raw vectors flattened/offsets preserved; first24columns identical",
+      "execution_status": "historical no solver rerun",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 24,
+          "end_line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 31,
+          "end_line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 34,
+          "end_line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata_value",
+          "line": 39,
+          "end_line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata_only",
+          "line": 45,
+          "end_line": 57,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_controls",
+          "line": 60,
+          "end_line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "raw_energy_pack",
+          "line": 69,
+          "end_line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 77,
+          "end_line": 160,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "os",
+          "line": 6
+        },
+        {
+          "name": "argparse",
+          "line": 8
+        },
+        {
+          "name": "hashlib",
+          "line": 8
+        },
+        {
+          "name": "json",
+          "line": 8
+        },
+        {
+          "name": "sys",
+          "line": 8
+        },
+        {
+          "name": "time",
+          "line": 8
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 9
+        },
+        {
+          "name": "numpy",
+          "line": 15
+        },
+        {
+          "name": "pandas",
+          "line": 16
+        },
+        {
+          "name": "casmi.fragment_graph",
+          "symbols": [
+            "require_opened",
+            "baseline_rows"
+          ],
+          "line": 17
+        },
+        {
+          "name": "features_v2",
+          "line": 18
+        },
+        {
+          "name": "features",
+          "symbols": [
+            "B1_RICH_INDICES"
+          ],
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_energy_ranking.py",
+      "sha256": "c59c7e3f4942882d69987779490cec4ebd3455f1cf0b2bf074279424df6b115b",
+      "stage": "energy_admission",
+      "entrypoints": [
+        "preflight"
+      ],
+      "input_output_contract": "frozen source/audit/census hashes -> admission receipt",
+      "units_and_assumptions": "identity/source/hash contract",
+      "execution_status": "active admission gate",
+      "symbols": [
+        {
+          "name": "read",
+          "line": 12,
+          "end_line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sha",
+          "line": 16,
+          "end_line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_equal",
+          "line": 20,
+          "end_line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "preflight",
+          "line": 25,
+          "end_line": 103,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 106,
+          "end_line": 111,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 2
+        },
+        {
+          "name": "argparse",
+          "line": 4
+        },
+        {
+          "name": "hashlib",
+          "line": 5
+        },
+        {
+          "name": "json",
+          "line": 6
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 7
+        },
+        {
+          "name": "run_ranking",
+          "symbols": [
+            "run",
+            "write"
+          ],
+          "line": 108
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\run_ranking.py",
+      "sha256": "9ae6111b2c8e82c4556b09af6083f8fda7547337a3d1af88bf964e0d81ee33ac",
+      "stage": "shared_rich_input",
+      "entrypoints": [
+        "load_inputs"
+      ],
+      "input_output_contract": "layout/base8 + corrected banks -> candidate matrices by method/view",
+      "units_and_assumptions": "current sharedrich selects milp_rich ncx38",
+      "execution_status": "active loading; legacy fitter not used for current joint fitting",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 42,
+          "end_line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 46,
+          "end_line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "jsonable",
+          "line": 50,
+          "end_line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 58,
+          "end_line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_partition",
+          "line": 66,
+          "end_line": 67,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "candidate_matrix",
+          "line": 70,
+          "end_line": 84,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "predict_saved",
+          "line": 87,
+          "end_line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "score_digest",
+          "line": 107,
+          "end_line": 108,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "trial",
+          "line": 111,
+          "end_line": 128,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_inputs",
+          "line": 131,
+          "end_line": 198,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "freeze",
+          "line": 201,
+          "end_line": 218,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "paired_report",
+          "line": 221,
+          "end_line": 225,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 228,
+          "end_line": 315,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "os",
+          "line": 9
+        },
+        {
+          "name": "argparse",
+          "line": 12
+        },
+        {
+          "name": "hashlib",
+          "line": 13
+        },
+        {
+          "name": "json",
+          "line": 14
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 15
+        },
+        {
+          "name": "sys",
+          "line": 16
+        },
+        {
+          "name": "time",
+          "line": 17
+        },
+        {
+          "name": "numpy",
+          "line": 24
+        },
+        {
+          "name": "pandas",
+          "line": 25
+        },
+        {
+          "name": "scipy",
+          "symbols": [
+            "sparse"
+          ],
+          "line": 26
+        },
+        {
+          "name": "casmi.bit_fit",
+          "symbols": [
+            "Dataset"
+          ],
+          "line": 27
+        },
+        {
+          "name": "casmi.evaluation",
+          "symbols": [
+            "paired_interval"
+          ],
+          "line": 28
+        },
+        {
+          "name": "casmi.f2_fragment_rank",
+          "symbols": [
+            "center_and_scale",
+            "fit_rank",
+            "choose"
+          ],
+          "line": 29
+        },
+        {
+          "name": "casmi.rank_study",
+          "symbols": [
+            "assert_partition"
+          ],
+          "line": 30
+        },
+        {
+          "name": "scripts.run_fragment_f2",
+          "symbols": [
+            "offsets"
+          ],
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\fingerprint.py",
+      "sha256": "83c2a55723f1583a328a8842a265d56970bdb087141116fac0234162359e41f8",
+      "stage": "pair_metadata",
+      "entrypoints": [
+        "fingerprint"
+      ],
+      "input_output_contract": "same-stratum spectrum pairs ->14fixed correspondence summaries; pair counts",
+      "units_and_assumptions": "complete exact(adduct,mode,instrument,source); strict singleton energy ordering",
+      "execution_status": "14vectors inactive current joint; pair-count census reused",
+      "symbols": [
+        {
+          "name": "_token",
+          "line": 25,
+          "end_line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "describe_spectrum",
+          "line": 38,
+          "end_line": 79,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_metadata_complete",
+          "line": 82,
+          "end_line": 87,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_energy",
+          "line": 90,
+          "end_line": 98,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_overlap",
+          "line": 101,
+          "end_line": 102,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_cross_parent_child",
+          "line": 105,
+          "end_line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_namespace",
+          "line": 113,
+          "end_line": 119,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fingerprint",
+          "line": 122,
+          "end_line": 171,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "collections",
+          "symbols": [
+            "defaultdict"
+          ],
+          "line": 8
+        },
+        {
+          "name": "itertools",
+          "symbols": [
+            "combinations"
+          ],
+          "line": 9
+        },
+        {
+          "name": "math",
+          "line": 10
+        },
+        {
+          "name": "numpy",
+          "line": 12
+        },
+        {
+          "name": "casmi.fragment_score",
+          "symbols": [
+            "Problem"
+          ],
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\bank.py",
+      "sha256": "3500e05805d996eb22eecd933173baf5660057e7e5bd895dcd0d84f0066def8c",
+      "stage": "trace_admission",
+      "entrypoints": [
+        "preflight",
+        "validate_header",
+        "verify_graph_record"
+      ],
+      "input_output_contract": "censuses + original traces -> authorized pairs/validated graph cells",
+      "units_and_assumptions": "identity/order/digest and objective ledger checks",
+      "execution_status": "active joint bank build; no raw query loader",
+      "symbols": [
+        {
+          "name": "require",
+          "line": 40,
+          "end_line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sha",
+          "line": 45,
+          "end_line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 50,
+          "end_line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 54,
+          "end_line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "assert_opened_keys",
+          "line": 62,
+          "end_line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_header",
+          "line": 69,
+          "end_line": 76,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_graph_record",
+          "line": 79,
+          "end_line": 109,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "preflight",
+          "line": 112,
+          "end_line": 150,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate",
+          "line": 153,
+          "end_line": 240,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 243,
+          "end_line": 302,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 6
+        },
+        {
+          "name": "os",
+          "line": 8
+        },
+        {
+          "name": "argparse",
+          "line": 12
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "replace"
+          ],
+          "line": 13
+        },
+        {
+          "name": "gzip",
+          "line": 14
+        },
+        {
+          "name": "hashlib",
+          "line": 15
+        },
+        {
+          "name": "json",
+          "line": 16
+        },
+        {
+          "name": "multiprocessing",
+          "symbols": [
+            "get_context"
+          ],
+          "line": 17
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 18
+        },
+        {
+          "name": "sys",
+          "line": 19
+        },
+        {
+          "name": "time",
+          "line": 20
+        },
+        {
+          "name": "numpy",
+          "line": 28
+        },
+        {
+          "name": "casmi.fragment_score",
+          "symbols": [
+            "Graph",
+            "Node",
+            "Problem"
+          ],
+          "line": 29
+        },
+        {
+          "name": "csv",
+          "line": 114
+        },
+        {
+          "name": "fingerprint",
+          "line": 155
+        },
+        {
+          "name": "fingerprint",
+          "line": 244
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\bank.py",
+      "sha256": "dd82565da24c2009b4598a62b459861ec5a846e915a4316635c4c5993d4ea88a",
+      "stage": "joint_bank",
+      "entrypoints": [
+        "preflight",
+        "calculate",
+        "run"
+      ],
+      "input_output_contract": "all retained candidate-spectrum graphs + metadata ->5scalar arrays and certified/attempted flags",
+      "units_and_assumptions": "separable/unlinked means; joint solves100000work,2sMILP,100000nodes; wholequery fallback",
+      "execution_status": "joint build reuses original graphs; cached full-v4 when rank runs",
+      "symbols": [
+        {
+          "name": "require",
+          "line": 24,
+          "end_line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sha",
+          "line": 27,
+          "end_line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 30,
+          "end_line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "native",
+          "line": 32,
+          "end_line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 39,
+          "end_line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_digest",
+          "line": 45,
+          "end_line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "legacy",
+          "line": 48,
+          "end_line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "preflight",
+          "line": 56,
+          "end_line": 64,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "common_available",
+          "line": 66,
+          "end_line": 75,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_outputs",
+          "line": 77,
+          "end_line": 80,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reconcile_certificate",
+          "line": 82,
+          "end_line": 102,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "select_pilot",
+          "line": 104,
+          "end_line": 107,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "selection_only",
+          "line": 109,
+          "end_line": 117,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "controls",
+          "line": 119,
+          "end_line": 126,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "freeze",
+          "line": 128,
+          "end_line": 142,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate",
+          "line": 144,
+          "end_line": 243,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 245,
+          "end_line": 273,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 2
+        },
+        {
+          "name": "os",
+          "line": 3
+        },
+        {
+          "name": "argparse",
+          "line": 5
+        },
+        {
+          "name": "gzip",
+          "line": 6
+        },
+        {
+          "name": "hashlib",
+          "line": 7
+        },
+        {
+          "name": "importlib.util",
+          "line": 8
+        },
+        {
+          "name": "json",
+          "line": 9
+        },
+        {
+          "name": "multiprocessing",
+          "symbols": [
+            "get_context"
+          ],
+          "line": 10
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 11
+        },
+        {
+          "name": "sys",
+          "line": 12
+        },
+        {
+          "name": "time",
+          "line": 13
+        },
+        {
+          "name": "numpy",
+          "line": 14
+        },
+        {
+          "name": "joint",
+          "symbols": [
+            "build",
+            "certify"
+          ],
+          "line": 145
+        },
+        {
+          "name": "search",
+          "symbols": [
+            "solve_both"
+          ],
+          "line": 146
+        },
+        {
+          "name": "joint",
+          "symbols": [
+            "numerical_refusal"
+          ],
+          "line": 89
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\joint.py",
+      "sha256": "0b54ac67c5cafd86aa9c44054658fe9fdc8a01a027d3cdc92f373eb3296dbeb4",
+      "stage": "joint_problem",
+      "entrypoints": [
+        "build",
+        "certify"
+      ],
+      "input_output_contract": "full layered explanation nodes + same-stratum pairs -> immutable factors,score",
+      "units_and_assumptions": "beta=.25,gamma=.25,kappa=.5,lambda_m=.5; pair normalized",
+      "execution_status": "current joint build only; not active replay",
+      "symbols": [
+        {
+          "name": "Factor",
+          "line": 35,
+          "end_line": 55,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__post_init__",
+          "line": 43,
+          "end_line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "JointProblem",
+          "line": 58,
+          "end_line": 93,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 59,
+          "end_line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "score",
+          "line": 74,
+          "end_line": 87,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "digest",
+          "line": 90,
+          "end_line": 93,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_energy",
+          "line": 96,
+          "end_line": 101,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_known",
+          "line": 104,
+          "end_line": 105,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_token",
+          "line": 108,
+          "end_line": 113,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build",
+          "line": 116,
+          "end_line": 166,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "add",
+          "line": 148,
+          "end_line": 151,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "components",
+          "line": 169,
+          "end_line": 188,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "find",
+          "line": 172,
+          "end_line": 174,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "union",
+          "line": 175,
+          "end_line": 177,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "restrict",
+          "line": 191,
+          "end_line": 200,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "exhaustive",
+          "line": 203,
+          "end_line": 216,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_unary_incumbent",
+          "line": 219,
+          "end_line": 226,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upper_bound",
+          "line": 229,
+          "end_line": 237,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "mass",
+          "line": 233,
+          "end_line": 236,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_diagnostic_value",
+          "line": 240,
+          "end_line": 246,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "numerical_refusal",
+          "line": 249,
+          "end_line": 261,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_milp_component",
+          "line": 264,
+          "end_line": 328,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "row",
+          "line": 268,
+          "end_line": 270,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "certify",
+          "line": 331,
+          "end_line": 361,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "collections",
+          "symbols": [
+            "Counter",
+            "defaultdict"
+          ],
+          "line": 6
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "dataclass"
+          ],
+          "line": 7
+        },
+        {
+          "name": "hashlib",
+          "line": 8
+        },
+        {
+          "name": "itertools",
+          "line": 9
+        },
+        {
+          "name": "json",
+          "line": 10
+        },
+        {
+          "name": "math",
+          "line": 11
+        },
+        {
+          "name": "numbers",
+          "symbols": [
+            "Integral"
+          ],
+          "line": 12
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 13
+        },
+        {
+          "name": "sys",
+          "line": 14
+        },
+        {
+          "name": "time",
+          "line": 15
+        },
+        {
+          "name": "warnings",
+          "line": 16
+        },
+        {
+          "name": "numpy",
+          "line": 18
+        },
+        {
+          "name": "scipy.optimize",
+          "symbols": [
+            "Bounds",
+            "LinearConstraint",
+            "milp"
+          ],
+          "line": 19
+        },
+        {
+          "name": "scipy.sparse",
+          "symbols": [
+            "coo_matrix"
+          ],
+          "line": 20
+        },
+        {
+          "name": "casmi.fragment_score",
+          "symbols": [
+            "Graph",
+            "Node"
+          ],
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_joint_ranking_20261207\\rank.py",
+      "sha256": "c8da7fb955975f7bc4aa69f0cd7a230272b507c705ef918ffde5f31112826725",
+      "stage": "active_rank",
+      "entrypoints": [
+        "load_inputs",
+        "shared_mask",
+        "candidate_matrix",
+        "run"
+      ],
+      "input_output_contract": "base8/B0 + common38 + one masked jointscalar ->38/39column head matrices",
+      "units_and_assumptions": "all candidate lists; scalar mask oldavailable &pairs &allcertified; oldunavailable exactB0",
+      "execution_status": "active entrypoint; caches replay or fits correction if fold head absent",
+      "symbols": [
+        {
+          "name": "require",
+          "line": 34,
+          "end_line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sha",
+          "line": 38,
+          "end_line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 39,
+          "end_line": 39,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_module",
+          "line": 42,
+          "end_line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_partition",
+          "line": 64,
+          "end_line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "choose",
+          "line": 68,
+          "end_line": 70,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "shared_mask",
+          "line": 73,
+          "end_line": 78,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "candidate_matrix",
+          "line": 81,
+          "end_line": 89,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_common_parity",
+          "line": 92,
+          "end_line": 95,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_controls",
+          "line": 98,
+          "end_line": 103,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_query_arrays",
+          "line": 106,
+          "end_line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_inputs",
+          "line": 135,
+          "end_line": 185,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "freeze",
+          "line": 188,
+          "end_line": 205,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 208,
+          "end_line": 278,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "os",
+          "line": 8
+        },
+        {
+          "name": "argparse",
+          "line": 12
+        },
+        {
+          "name": "hashlib",
+          "line": 13
+        },
+        {
+          "name": "importlib.util",
+          "line": 14
+        },
+        {
+          "name": "json",
+          "line": 15
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 16
+        },
+        {
+          "name": "sys",
+          "line": 17
+        },
+        {
+          "name": "time",
+          "line": 18
+        },
+        {
+          "name": "numpy",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\ranking.py",
+      "sha256": "784c529d2f088d8fac950ec53af4250c6c0286338bb3df75455fefdf9f0deaa1",
+      "stage": "active_numerics",
+      "entrypoints": [
+        "center_and_scale",
+        "fit_rank",
+        "predict_saved",
+        "evaluate_full_candidates"
+      ],
+      "input_output_contract": "matrix + B0 offsets -> listwise correction; stable fullcandidate rank ->RR@25",
+      "units_and_assumptions": "querycentering/trainweightedscale/ridge; cached model replay exactscores",
+      "execution_status": "imported audited numerical helper; own bank loading not active",
+      "symbols": [
+        {
+          "name": "require",
+          "line": 40,
+          "end_line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sha",
+          "line": 45,
+          "end_line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 49,
+          "end_line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "jsonable",
+          "line": 53,
+          "end_line": 58,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 61,
+          "end_line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_partition",
+          "line": 69,
+          "end_line": 70,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "candidate_matrix",
+          "line": 73,
+          "end_line": 82,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_layout",
+          "line": 85,
+          "end_line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "center_and_scale",
+          "line": 93,
+          "end_line": 105,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fit_rank",
+          "line": 108,
+          "end_line": 130,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "predict_saved",
+          "line": 133,
+          "end_line": 149,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "choose",
+          "line": 152,
+          "end_line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "evaluate_full_candidates",
+          "line": 157,
+          "end_line": 161,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "score_digest",
+          "line": 164,
+          "end_line": 165,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "trial",
+          "line": 168,
+          "end_line": 183,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_module",
+          "line": 186,
+          "end_line": 191,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_inputs",
+          "line": 194,
+          "end_line": 255,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "freeze",
+          "line": 258,
+          "end_line": 277,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "paired_report",
+          "line": 280,
+          "end_line": 284,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 287,
+          "end_line": 378,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "os",
+          "line": 9
+        },
+        {
+          "name": "argparse",
+          "line": 13
+        },
+        {
+          "name": "hashlib",
+          "line": 14
+        },
+        {
+          "name": "importlib.util",
+          "line": 15
+        },
+        {
+          "name": "json",
+          "line": 16
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 17
+        },
+        {
+          "name": "sys",
+          "line": 18
+        },
+        {
+          "name": "time",
+          "line": 19
+        },
+        {
+          "name": "numpy",
+          "line": 26
+        },
+        {
+          "name": "casmi.bit_fit",
+          "symbols": [
+            "Dataset"
+          ],
+          "line": 27
+        },
+        {
+          "name": "casmi.evaluation",
+          "symbols": [
+            "paired_interval"
+          ],
+          "line": 28
+        },
+        {
+          "name": "casmi.rank_certified",
+          "symbols": [
+            "RankProblem"
+          ],
+          "line": 29
+        },
+        {
+          "name": "casmi.rank_study",
+          "symbols": [
+            "assert_partition"
+          ],
+          "line": 30
+        },
+        {
+          "name": "scripts.run_fragment_f2",
+          "symbols": [
+            "offsets"
+          ],
+          "line": 31
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_submission_readiness_20261207\\baseline-v1\\inference_adapter.py",
+      "sha256": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+      "stage": "submitted_preparation",
+      "entrypoints": [
+        "prepare_views",
+        "build_evidence",
+        "FPNetEncoder"
+      ],
+      "input_output_contract": "measured test columns ->same spectralviews and B0features",
+      "units_and_assumptions": "no graph/relationships; fresh frozenencoder inference",
+      "execution_status": "submitted B0 only; source inspected, never run in audit",
+      "symbols": [
+        {
+          "name": "canonical_identity",
+          "line": 27,
+          "end_line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Helpers",
+          "line": 46,
+          "end_line": 51,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CandidateAssets",
+          "line": 55,
+          "end_line": 83,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__post_init__",
+          "line": 62,
+          "end_line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "GroupViews",
+          "line": 87,
+          "end_line": 92,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ViewPlan",
+          "line": 96,
+          "end_line": 98,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "GroupEvidence",
+          "line": 102,
+          "end_line": 110,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "NoCandidatesError",
+          "line": 113,
+          "end_line": 118,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 116,
+          "end_line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "energy_values",
+          "line": 121,
+          "end_line": 124,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_model_item",
+          "line": 127,
+          "end_line": 136,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "prepare_views",
+          "line": 139,
+          "end_line": 195,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build_evidence",
+          "line": 198,
+          "end_line": 262,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "mass_candidates",
+          "line": 265,
+          "end_line": 274,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FPNetEncoder",
+          "line": 277,
+          "end_line": 316,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 280,
+          "end_line": 300,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "infer",
+          "line": 302,
+          "end_line": 316,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 10
+        },
+        {
+          "name": "dataclasses",
+          "symbols": [
+            "dataclass"
+          ],
+          "line": 12
+        },
+        {
+          "name": "functools",
+          "symbols": [
+            "lru_cache"
+          ],
+          "line": 13
+        },
+        {
+          "name": "hashlib",
+          "line": 14
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 15
+        },
+        {
+          "name": "numpy",
+          "line": 17
+        },
+        {
+          "name": "rdkit",
+          "line": 29
+        },
+        {
+          "name": "rdkit",
+          "symbols": [
+            "Chem",
+            "RDLogger"
+          ],
+          "line": 30
+        },
+        {
+          "name": "rdkit.Chem.MolStandardize",
+          "symbols": [
+            "rdMolStandardize"
+          ],
+          "line": 31
+        },
+        {
+          "name": "torch",
+          "line": 281
+        },
+        {
+          "name": "torch",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_submission_readiness_20261207\\baseline-v1\\baseline_head.py",
+      "sha256": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+      "stage": "submitted_score",
+      "entrypoints": [
+        "score_head",
+        "score_ensemble"
+      ],
+      "input_output_contract": "same B0features ->mean of five frozen outer heads",
+      "units_and_assumptions": "arithmetic score mean, no correction",
+      "execution_status": "submitted B0 only; differs from heldout-fold CV procedure",
+      "symbols": [
+        {
+          "name": "sha256",
+          "line": 20,
+          "end_line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_parameters",
+          "line": 25,
+          "end_line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_package",
+          "line": 40,
+          "end_line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_package",
+          "line": 55,
+          "end_line": 58,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "score_head",
+          "line": 61,
+          "end_line": 80,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "score_ensemble",
+          "line": 83,
+          "end_line": 89,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "stable_order",
+          "line": 92,
+          "end_line": 101,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 7
+        },
+        {
+          "name": "hashlib",
+          "line": 9
+        },
+        {
+          "name": "json",
+          "line": 10
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 11
+        },
+        {
+          "name": "numpy",
+          "line": 13
+        },
+        {
+          "name": "scipy",
+          "symbols": [
+            "sparse"
+          ],
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\casmi_submission_readiness_20261207\\baseline-v1\\run_baseline.py",
+      "sha256": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+      "stage": "submitted_entrypoint",
+      "entrypoints": [
+        "run"
+      ],
+      "input_output_contract": "measured test parquet + pinnedassets + fiveheads ->top25SMILES CSV",
+      "units_and_assumptions": "official canonical identity tie break",
+      "execution_status": "source/hash checked only; no notebook/submission executed",
+      "symbols": [
+        {
+          "name": "read_measurements",
+          "line": 13,
+          "end_line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 26,
+          "end_line": 109,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 112,
+          "end_line": 127,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "__future__",
+          "symbols": [
+            "annotations"
+          ],
+          "line": 2
+        },
+        {
+          "name": "argparse",
+          "line": 4
+        },
+        {
+          "name": "json",
+          "line": 5
+        },
+        {
+          "name": "platform",
+          "line": 6
+        },
+        {
+          "name": "time",
+          "line": 7
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 8
+        },
+        {
+          "name": "runtime_assets",
+          "symbols": [
+            "load_manifest",
+            "verify_assets",
+            "import_helpers",
+            "resolve_kaggle_root",
+            "sha256"
+          ],
+          "line": 10
+        },
+        {
+          "name": "pandas",
+          "line": 14
+        },
+        {
+          "name": "inference_adapter",
+          "symbols": [
+            "MEASURED_COLUMNS"
+          ],
+          "line": 15
+        },
+        {
+          "name": "numpy",
+          "line": 28
+        },
+        {
+          "name": "pandas",
+          "line": 29
+        },
+        {
+          "name": "scipy",
+          "line": 30
+        },
+        {
+          "name": "torch",
+          "line": 31
+        },
+        {
+          "name": "rdkit",
+          "line": 32
+        },
+        {
+          "name": "numba",
+          "line": 33
+        },
+        {
+          "name": "inference_adapter",
+          "symbols": [
+            "Helpers",
+            "CandidateAssets",
+            "FPNetEncoder",
+            "prepare_views",
+            "build_evidence",
+            "canonical_identity"
+          ],
+          "line": 34
+        },
+        {
+          "name": "baseline_head",
+          "symbols": [
+            "load_package",
+            "score_ensemble",
+            "stable_order"
+          ],
+          "line": 36
+        },
+        {
+          "name": "submission_contract",
+          "symbols": [
+            "write_submission"
+          ],
+          "line": 37
+        },
+        {
+          "name": "resource",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "file": "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\casmi\\native.py",
+      "sha256": "2e21cbeede1e2aa6206af411d2a29f8a0fb5a4a0d419c0a6f1fbfd6a776753c2",
+      "stage": "earlier_native_GIGI",
+      "entrypoints": [
+        "NativeEngine"
+      ],
+      "input_output_contract": "tabular featurebundle ->GQL Voracity/greedy regression",
+      "units_and_assumptions": "isolated127.0.0.1 HTTP engine",
+      "execution_status": "earlier pilot/bit working-set studies only; absent current active path",
+      "symbols": [
+        {
+          "name": "NativeEngine",
+          "line": 12,
+          "end_line": 66,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 13,
+          "end_line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 20,
+          "end_line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "call",
+          "line": 43,
+          "end_line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "prepare",
+          "line": 53,
+          "end_line": 56,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "query",
+          "line": 58,
+          "end_line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 61,
+          "end_line": 66,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        {
+          "name": "hashlib",
+          "line": 2
+        },
+        {
+          "name": "json",
+          "line": 3
+        },
+        {
+          "name": "os",
+          "line": 4
+        },
+        {
+          "name": "socket",
+          "line": 5
+        },
+        {
+          "name": "subprocess",
+          "line": 6
+        },
+        {
+          "name": "time",
+          "line": 7
+        },
+        {
+          "name": "urllib.request",
+          "line": 8
+        },
+        {
+          "name": "pathlib",
+          "symbols": [
+            "Path"
+          ],
+          "line": 9
+        }
+      ]
+    }
+  ]
+}

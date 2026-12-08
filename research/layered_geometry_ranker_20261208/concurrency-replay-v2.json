@@ -1,0 +1,125 @@
+{
+  "scope": "two independent CUDA processes replay trained weights without learning or labels",
+  "query": 123,
+  "workers": 2,
+  "repetitions_per_worker": 5,
+  "wall_seconds": 4.873926299973391,
+  "gradient_queries_per_second": 2.0517339378017665,
+  "exact_scores_and_gradients_between_workers": true,
+  "records": [
+    {
+      "ok": true,
+      "worker": 0,
+      "runtime": {
+        "deterministic_algorithms": true,
+        "deterministic_warn_only": false,
+        "cublas_workspace_config": ":4096:8",
+        "cuda_initialized_when_module_loaded": false,
+        "replay_absolute_tolerance": 1e-06
+      },
+      "records": [
+        {
+          "seconds": 1.1421938999556005,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.9694871000247076,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.946379299974069,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.9384804000146687,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.8768611999694258,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        }
+      ],
+      "started": 858917.3061729,
+      "finished": 858922.1800992,
+      "candidates": 474,
+      "chunks": 4,
+      "parameters_unchanged": true,
+      "scores_sha256": "7056bc50b7b49e10a074548707860f1906a7b55d7a8a46974ff0ef6c726746f4",
+      "gradients_sha256": "9996b0ad737bc71a7f5ca19ad930d26c4b7bb6f1044ae4ee7d65bfed74cc5471",
+      "peak_allocated_bytes": 458840576,
+      "peak_reserved_bytes": 555745280
+    },
+    {
+      "ok": true,
+      "worker": 1,
+      "runtime": {
+        "deterministic_algorithms": true,
+        "deterministic_warn_only": false,
+        "cublas_workspace_config": ":4096:8",
+        "cuda_initialized_when_module_loaded": false,
+        "replay_absolute_tolerance": 1e-06
+      },
+      "records": [
+        {
+          "seconds": 1.1436604000627995,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.9679317000554875,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.9462718999711797,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.9387614999432117,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        },
+        {
+          "seconds": 0.8756712999893352,
+          "replay_error": 0.0,
+          "logits_equal": true,
+          "gradients_equal": true
+        }
+      ],
+      "started": 858917.306238,
+      "finished": 858922.1790579,
+      "candidates": 474,
+      "chunks": 4,
+      "parameters_unchanged": true,
+      "scores_sha256": "7056bc50b7b49e10a074548707860f1906a7b55d7a8a46974ff0ef6c726746f4",
+      "gradients_sha256": "9996b0ad737bc71a7f5ca19ad930d26c4b7bb6f1044ae4ee7d65bfed74cc5471",
+      "peak_allocated_bytes": 458840576,
+      "peak_reserved_bytes": 555745280
+    }
+  ],
+  "combined_peak_allocated_bytes": 917681152,
+  "combined_peak_reserved_bytes": 1111490560,
+  "no_holdout_read": true,
+  "no_ranking_labels_read": true,
+  "no_parameter_updates": true,
+  "source_sha256": {
+    "neural_train.py": "8c38e58eaa7c0a327ef89a51e5719a77e2d67e4845ac39039ce1afb6dc6ce480",
+    "layered_model.py": "26fa7d74f16d9d54c641dfa5c591422465052c63eb52304b7a4a2fb66460be1d",
+    "concurrency_replay_v2.py": "e5782b59527096de87caa854d7c97c03208259835f6ed25c3f56c27c6b15f24b"
+  }
+}

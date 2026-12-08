@@ -1,0 +1,26 @@
+test_oracle_resolves_small_objective_difference (test_fragment_f2.F2.test_oracle_resolves_small_objective_difference) ... FAIL
+
+======================================================================
+FAIL: test_oracle_resolves_small_objective_difference (test_fragment_f2.F2.test_oracle_resolves_small_objective_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fragment-f2-controls-94nm5t1n\tests\test_fragment_f2.py", line 21, in test_oracle_resolves_small_objective_difference
+    self.assertTrue(r['certified']);self.assertEqual(r['assignment'],('b',))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('a',) != ('b',)
+
+First differing element 0:
+'a'
+'b'
+
+- ('a',)
+?   ^
+
++ ('b',)
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

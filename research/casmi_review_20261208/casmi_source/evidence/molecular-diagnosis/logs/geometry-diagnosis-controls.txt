@@ -1,0 +1,1 @@
+Five diagnostic mechanism removals failed; intact/restored passed

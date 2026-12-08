@@ -1,0 +1,8 @@
+local-work/
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+condition-*.npz
+offset-*.npz
+archived-reference.npz

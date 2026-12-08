@@ -1,0 +1,17 @@
+test_validation_acceptance_and_ties_keep_raw (test_folding.FoldContracts.test_validation_acceptance_and_ties_keep_raw) ... FAIL
+
+======================================================================
+FAIL: test_validation_acceptance_and_ties_keep_raw (test_folding.FoldContracts.test_validation_acceptance_and_ties_keep_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nurdm\AppData\Local\Temp\fold-removals-b0cymf46\tests\test_folding.py", line 54, in test_validation_acceptance_and_ties_keep_raw
+    self.assertEqual(choose_representation(.9, .8), 'raw')
+AssertionError: 'folded' != 'raw'
+- folded
++ raw
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

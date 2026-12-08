@@ -1,0 +1,203 @@
+{
+  "results": {
+    "variance": {
+      "mrr": {
+        "forward": 0.8294465193342428,
+        "forward_swap": 0.8294465193342428,
+        "backward": 0.828789940578401,
+        "hybrid": 0.8294515556249451,
+        "v2": 0.8294515556249451,
+        "listwise_dense64": 0.8253485252661719,
+        "ridge_pair": 0.8286157781044627,
+        "elastic_pair": 0.8290138671655154,
+        "fpnet_merged": 0.8298843599394221
+      },
+      "v2_comparisons": {
+        "forward": {
+          "difference": 5.03629070205158e-06,
+          "interval": [
+            0.0,
+            1.4722879023150784e-05
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "forward_swap": {
+          "difference": 5.03629070205158e-06,
+          "interval": [
+            0.0,
+            1.4722879023150784e-05
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "backward": {
+          "difference": 0.0006616150465440016,
+          "interval": [
+            0.00019027565157218185,
+            0.001211742638981782
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "hybrid": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "listwise_dense64": {
+          "difference": 0.004103030358773333,
+          "interval": [
+            0.0019243374447000332,
+            0.006728475365449926
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "ridge_pair": {
+          "difference": 0.0008357775204824407,
+          "interval": [
+            -0.0010345271324426403,
+            0.0028535040726172085
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "elastic_pair": {
+          "difference": 0.00043768845942982463,
+          "interval": [
+            -0.0006677070483826756,
+            0.001580127717976582
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "fpnet_merged": {
+          "difference": -0.000432804314476922,
+          "interval": [
+            -0.0011873874134843427,
+            0.0001663640885995165
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        }
+      },
+      "backward_status_counts": {
+        "eligible_completed": 20
+      }
+    },
+    "hash": {
+      "mrr": {
+        "forward": 0.8293775206015068,
+        "forward_swap": 0.829360548546916,
+        "backward": 0.8292569244149715,
+        "hybrid": 0.829360548546916,
+        "v2": 0.829360548546916,
+        "listwise_dense64": 0.8286950176118749,
+        "ridge_pair": 0.8278519444583562,
+        "elastic_pair": 0.8293885764975869,
+        "fpnet_merged": 0.8298843599394221
+      },
+      "v2_comparisons": {
+        "forward": {
+          "difference": -1.6972054590940464e-05,
+          "interval": [
+            -0.0004168178013392857,
+            0.0003700896548584642
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "forward_swap": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "backward": {
+          "difference": 0.00010362413194444453,
+          "interval": [
+            -6.72743055555554e-05,
+            0.00035590277777777785
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "hybrid": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "listwise_dense64": {
+          "difference": 0.0006655309350409554,
+          "interval": [
+            -0.0021151088740502593,
+            0.0035448776468026415
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "ridge_pair": {
+          "difference": 0.001508604088559831,
+          "interval": [
+            -0.0011483860648899712,
+            0.004260637782858327
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "elastic_pair": {
+          "difference": -2.8027950670963393e-05,
+          "interval": [
+            -0.0014243115342135908,
+            0.001474603187757934
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        },
+        "fpnet_merged": {
+          "difference": -0.0005238113925061956,
+          "interval": [
+            -0.0017456745270481896,
+            0.0007936163452998534
+          ],
+          "molecules": 1280,
+          "draws": 2000,
+          "seed": 628431
+        }
+      },
+      "backward_status_counts": {
+        "eligible_completed": 20
+      }
+    }
+  },
+  "elapsed_seconds": 595.13208999997,
+  "fresh_evaluation_accessed": false,
+  "interpretation": "Development only. Native supports are refitted under listwise loss; least-squares guarantees do not extend to rank. Backward-only refusals fall back explicitly to baseline."
+}

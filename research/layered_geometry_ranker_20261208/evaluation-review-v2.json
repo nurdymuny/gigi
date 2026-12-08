@@ -1,0 +1,175 @@
+{
+  "status": "pending",
+  "frozen_run_sha256": "62a1371af9311153eca2d78401ab46da6c4c9a916ea3118fb7044f4e5b32a4cb",
+  "checked_method_folds": 14,
+  "expected_method_folds": 25,
+  "records": [
+    {
+      "fold": 0,
+      "method": "greedy",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8501434546356421,
+      "exact_zero_fallback": null,
+      "external_sha256": "ca6aa8bd689153f1430326b0bf96120fb7877c43081d51add3fdd5d2e5ef19a3",
+      "result_sha256": "512aa40fe3e60944e79decc1ed62d30cf4597b89c809679963cd82cfda2930bc",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 0,
+      "method": "milp",
+      "selected_epoch": 1,
+      "queries": 256,
+      "mrr": 0.850946406024531,
+      "exact_zero_fallback": null,
+      "external_sha256": "94c5c5a39215d8b184017f4bc0c984ec735ffdcd0c442d507ad171662bd37061",
+      "result_sha256": "622afa88d72f677a6298d8ce1cc781e179171fb04e1caa8937f287fbeb66b93c",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 0,
+      "method": "selection_blind",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8509898088023087,
+      "exact_zero_fallback": null,
+      "external_sha256": "43bbe014cbdba8008fc6f29a8389a4094e89818da9b15100fa74209a0a9f1c0f",
+      "result_sha256": "2b0a5f15f7f0d91ba2d7b078461261306323a3b32e8223d0c9c361b00be72ef7",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 0,
+      "method": "unlinked",
+      "selected_epoch": 1,
+      "queries": 256,
+      "mrr": 0.850946406024531,
+      "exact_zero_fallback": null,
+      "external_sha256": "a3168ae8c505da3ad71170c8071f844cbfc46de39c20296518504e6c27eb476b",
+      "result_sha256": "e1033172777f5e17d48ce4316acbc7049d3b3c226b57019204d386d0d5e1e53a",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 0,
+      "method": "voracity",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8501434546356421,
+      "exact_zero_fallback": null,
+      "external_sha256": "2d83c16e8f94aa7d2ec97b6ade13af3cde0e4f2192f7e4ea7639e9fbe441b0f1",
+      "result_sha256": "0ecefba48b1fb9554b87170eb7cc8a393067528a423111222b5a8b3ec247b864",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 1,
+      "method": "greedy",
+      "selected_epoch": 4,
+      "queries": 256,
+      "mrr": 0.8598028273809524,
+      "exact_zero_fallback": null,
+      "external_sha256": "2c74a490b68fc2f2233e99a640a0019517bbd0f6cd97f4771a624157c5553f40",
+      "result_sha256": "0f79365cf0b175a5b39c72871ebcb647d2c337d8d5b8c7ddd7c906018a42b803",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 1,
+      "method": "milp",
+      "selected_epoch": 4,
+      "queries": 256,
+      "mrr": 0.8598028273809524,
+      "exact_zero_fallback": null,
+      "external_sha256": "aa0c0c95b60f64ad318f6d8f31b796b7c64754f494cdbbf0f5e45adff8d38648",
+      "result_sha256": "a94a6379f67de0b30f25773d5685ab0138a422a755afca7f23b5fbe51aa51ce8",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 1,
+      "method": "selection_blind",
+      "selected_epoch": 4,
+      "queries": 256,
+      "mrr": 0.8598725818452382,
+      "exact_zero_fallback": null,
+      "external_sha256": "b9bc4a8b38dc2d5db4205d7839f97fdeb10e6ffd49b3c068a0a7845a83298bbf",
+      "result_sha256": "48628bc2cddaf9c8f268ee5623b092a72d9ec22ac5e6af3881429f58e7bf6760",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 1,
+      "method": "unlinked",
+      "selected_epoch": 4,
+      "queries": 256,
+      "mrr": 0.8614304315476191,
+      "exact_zero_fallback": null,
+      "external_sha256": "ca341ccdd4cbc259bb89075d09892e6a71da3c3a36a1b698dd20fb297eb1d2da",
+      "result_sha256": "ca65a1e7b6138fb88c1acf88c5323755562be035430921ec3356b6d41e6c7f38",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 1,
+      "method": "voracity",
+      "selected_epoch": 4,
+      "queries": 256,
+      "mrr": 0.8594773065476191,
+      "exact_zero_fallback": null,
+      "external_sha256": "cbd0a6e82cf221742cc48c2a6ad7eb0ddce4bc00bf555045607dc4d3de7a1353",
+      "result_sha256": "6b9de87d14c7519aedbf1912fe65543f6788743c31453c6ddc6eed4d488651b3",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 2,
+      "method": "greedy",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8434866240530303,
+      "exact_zero_fallback": null,
+      "external_sha256": "420c7fbc93967c73242c572ca55efdaf987a96f10716d345db9a37d1ea664362",
+      "result_sha256": "6996262ab11fd79de1f7af452a051af86662251f07c74e25c3bc14d764f4641b",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 2,
+      "method": "milp",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8434866240530303,
+      "exact_zero_fallback": null,
+      "external_sha256": "847750cc3b6b7f7df068d0ee6418f68bebec01d0a0523a95d72220baa57074a3",
+      "result_sha256": "6c25e3cb3e8bd12173d58b003e670c65c429f6359068912be54d13cf67f8c151",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 2,
+      "method": "voracity",
+      "selected_epoch": 2,
+      "queries": 256,
+      "mrr": 0.8434866240530303,
+      "exact_zero_fallback": null,
+      "external_sha256": "fca5fc4095742bb0c3cb4bd92454b5f2586235498081f13a33e4fcdfa5d6f6d5",
+      "result_sha256": "f553c01ae3f3ec0b7a95a7266ae8dceaf1cd59fdbbbf3806a8fd3e5682116f23",
+      "max_replay_error": 0.0
+    },
+    {
+      "fold": 3,
+      "method": "greedy",
+      "selected_epoch": 4,
+      "queries": 256,
+      "mrr": 0.8512481945903362,
+      "exact_zero_fallback": null,
+      "external_sha256": "e6e4e91f81a30636c60b1c2928c2c9ebfe12dc4ea3ecd722808d1967cbaf9786",
+      "result_sha256": "57e9feb7f238d7e8bc42325007b8305dd44dc459e807ce853b14906a4b0d923d",
+      "max_replay_error": 0.0
+    }
+  ],
+  "final": null,
+  "error": null,
+  "latest_events": [],
+  "reviewer_source_sha256": "3dfc4ad1817f628f266bf9ec67874e5a26c8dd588b811e7a97b2d59bb92382ce",
+  "run_directory": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\local-work\\neural-run-v2",
+  "worker_logs": [
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\ranking-v2-worker-a.log",
+    "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\layered_geometry_ranker_20261208\\ranking-v2-worker-b.log"
+  ],
+  "output_suffix": "v2",
+  "no_fitting_or_inference": true,
+  "opened_labels_used_for_metric_replay_only": true,
+  "fresh_holdout_sealed": true
+}

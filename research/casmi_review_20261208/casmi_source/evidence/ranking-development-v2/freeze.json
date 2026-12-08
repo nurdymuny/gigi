@@ -1,0 +1,36 @@
+{
+  "sources": {
+    "docs/RANKING_DEVELOPMENT_PROTOCOL.md": "0a01840bdf0d1f238b1d5bec5f2e1d6ae3da10756ede27364d1d7f5c0ee5b432",
+    "scripts/run_rank_development.py": "8e4913564e19f2cd43ca05d9755b8db44dcc2a8d857a4f3e6069f7df75719266",
+    "scripts/run_bit_dense_gate.py": "31585fad29c0bcd505b99b9e81672a4b585c5d7690bbd47b86a00f1e6c636bbc",
+    "casmi/rank_study.py": "d288ed81a933bd42b6486fb9559ccab00670ee52eb00118871dc67bbef04a931",
+    "casmi/rank_bank.py": "a9030c3e1a8bbee79a43395de9859ba4eb6f7ddbb2b99a7314e9bf6302e83e66",
+    "casmi/rank_pipeline.py": "0405393e5fff3571ad9bfded0fab14931511cdba8f8df29b8a9150220f59515d",
+    "casmi/rank_voracity.py": "efbd12d86e15fde03f5c6cb47ed3775477df148cc6289fe337509c3c5e182f3e",
+    "casmi/strong_baseline.py": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+    "casmi/bit_fit.py": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+    "casmi/bit_experiment.py": "b830751ffffa264b75d85899b07021e3200fd6a76843a6266e9d7b2dd4f17b1e",
+    "casmi/ranking.py": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+    "casmi/evaluation.py": "99f1a81ac1a63e22d24dd1340eef187646aa8d4d8366f2288d317894497698cb",
+    "casmi/rank_certified.py": "cfdd7bdf06899e0f5da266ae87eba9b47c6b1d1818d80177ecfef781568e945d",
+    "casmi/rank_development_pipeline.py": "4dae5e63a4ce27c70bf652880fac11677e77b9e95ce6f67a6db45fcf616bd003",
+    "docs/RANKING_SOLVER_AMENDMENT.md": "fdf0919cfb601d9b8b161eaecc9164dc69e8c612f92af26d251fa97caec34839"
+  },
+  "input_manifest": "fd2bad056912258b2531901b906318e293cbf1639c5ad62fa5f6e25b33bf61d3",
+  "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "split_sources": {
+    "variance-0-0.json": "0b41a8832b08e1ea5dab907a89640ba8029b26ec1273c9d845825f35ab54a87c",
+    "variance-0-1.json": "b30b78c031a0f114f36ef4802c8f9f69def0a3f91563bb2a45a84a1018903ae8",
+    "variance-0-2.json": "1d7d4b45ac8454aa28226286a301eda6cc5825f57005325ce6ecfd4ced9a532a",
+    "variance-0-3.json": "faac2e1d9a8c00bd9d3eea329d6b93759189600e6ba50976925cdbd45806fe8b",
+    "variance-0-4.json": "2093cb4e885a74589b8e9f7f5d420a36333d43029b4b279c88575a01510ae41c"
+  },
+  "penalties": [
+    0.1,
+    1.0
+  ],
+  "budget": 2,
+  "block_width": 12,
+  "blocks": 4,
+  "max_fits": 192
+}

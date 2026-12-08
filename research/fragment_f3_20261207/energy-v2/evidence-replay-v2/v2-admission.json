@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "original_energy_aggregates_rejected": true,
+  "approved_v2_bank": "C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\fragment_f3_20261207\\energy-v2",
+  "energy_audit_sha256": "2f93bf2131197bf6415b131644665a26c1177a38fec9f1a3102afdd47c3c600e",
+  "solver_audit_sha256": "333cc7aa843edace22aeab0b593e38e8726dbfc5359f02bed79900fd9b6aea6a",
+  "ranking_controls_sha256": "88af644c15da5c72b1cf79acbce4901b2a4821f42896e4c52a432b6646b66f7b",
+  "pipeline_controls_sha256": "72a56fdb29f1a483f3c1e6ee53c27b1bf25dfeecf1cb1a89fb44572f44ed9dfa",
+  "feature_control_receipts_sha256": {
+    "feature-controls.json": "67446e59fb14dc5704fc0bbae3d14cdc27c30b6bbe1263bd3ceff6b915920b07",
+    "feature-controls-v2.json": "b6210c937ea90a62587e66fff3421f20d77b141c4cb2fe986964fb735077e17d"
+  },
+  "feature_freeze_sha256": "b2f382b3be1a455d1bc35a45ee566c07bdf01d4d630f9665bcc32b9e0d8bd7a2",
+  "census_sha256": "331944dddd606be8d243838aaa5147f5a4f62a0c1c3546449804afffb6cb5cc9",
+  "preflight_source_sha256": "c59c7e3f4942882d69987779490cec4ebd3455f1cf0b2bf074279424df6b115b",
+  "replay_correction": {
+    "replay_control_sha256": "d027a2a51adc6eded08e89f8e06fc1b2fa5ab734a825d2960dca58996765d6f6",
+    "diagnosis_sha256": "283b2e99e68324e918810f6d3e92f9109968b578cad92114a1c3df4b20e4867d",
+    "correction_sources": {
+      "replay_layout.py": "7a21eff836351222a6fe9cdc9c23113bb8dee59fb83937d7ee0cbcc21dfb15a3",
+      "test_replay_layout.py": "74d23bd44d8c910f30c4ccfcebd0df485fada16dbd95a1f3a59fe7469fb913a6",
+      "check_replay_controls.py": "b0f4170da868d6d004cac27e0f8ed5906d44be0d51ae449ef3f84032321e6746",
+      "run_replay_ranking.py": "9da3bb408d280a38f9ce4f1550b58e912666060d573bbc049f50d2656e514d94",
+      "audit_ranking.py": "aee596eab2286c908f7899d615011a0b042a434a31bdc3e8e6ef60c57fe3f610",
+      "REPLAY_AMENDMENT.md": "9620044aa8558891ba775fb013ed2d3adfb367a187585028a969d232205de797",
+      "diagnose_replay_layout.py": "35bbf63ac4c2cd07637f9e0a03a54f30a7fdb94050d4225ca272bbbea73eaccc"
+    },
+    "change": "replay copying only: retain frozen fitter input memory order",
+    "source_copy_order": "K",
+    "model_and_hyperparameters_unchanged": true,
+    "amendment_timing": "after thirteen fold-0 pipelines, before complete F3 results",
+    "original_partial_freeze_sha256": "5868b369ac2bf95a34914fd1aca6b04cc0da39ab183132deaba67070a625e900",
+    "original_partial_outputs_sha256": {
+      "fold-0.json": "55f07edc8afe045d235ead558adef2f3145067bf3f817fa9ecfd9eed33046b09"
+    },
+    "original_failed_log_sha256": "71490c65ce315381131dd02206d1d9ab4a14cf4e12548a50792c9a9cae96efbd"
+  }
+}

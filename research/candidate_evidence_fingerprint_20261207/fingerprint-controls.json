@@ -1,0 +1,240 @@
+{
+  "baseline_pass": true,
+  "restored_pass": true,
+  "test_count": 19,
+  "mutants": {
+    "discard_selected_edges": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_parent_relationship_cannot_be_replaced_by_token_overlap"
+      ],
+      "exit_code": 1,
+      "output": "test_parent_relationship_cannot_be_replaced_by_token_overlap (test_fingerprint.FingerprintTests.test_parent_relationship_cannot_be_replaced_by_token_overlap) ... FAIL\n\n======================================================================\nFAIL: test_parent_relationship_cannot_be_replaced_by_token_overlap (test_fingerprint.FingerprintTests.test_parent_relationship_cannot_be_replaced_by_token_overlap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-g4whmapm\\test_fingerprint.py\", line 51, in test_parent_relationship_cannot_be_replaced_by_token_overlap\n    self.assertEqual(linked['values'][2], .6)\nAssertionError: np.float64(0.0) != 0.6\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_parent_relationship_cannot_be_replaced_by_token_overlap",
+      "mutant_source_sha256": "50a52d9fd5e9eb6601581d52cb950ae52b797a7c4dcdcaea86099dbac7761d48"
+    },
+    "discard_hypothesis_edges": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order"
+      ],
+      "exit_code": 1,
+      "output": "test_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order) ... FAIL\n\n======================================================================\nFAIL: test_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-87go3j22\\test_fingerprint.py\", line 131, in test_real_energy_controls_direction_not_row_order\n    self.assertEqual(out['values'][8],.4)\nAssertionError: np.float64(0.0) != 0.4\n\n----------------------------------------------------------------------\nRan 1 test in 0.030s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_real_energy_controls_direction_not_row_order",
+      "mutant_source_sha256": "738228001a0629c6db432557cf4d8418d9ebff7ac601254da1bf5da90a66cb30"
+    },
+    "replace_identity_overlap_with_total_coverage": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_cross_spectrum_identity_is_not_coverage"
+      ],
+      "exit_code": 1,
+      "output": "test_cross_spectrum_identity_is_not_coverage (test_fingerprint.FingerprintTests.test_cross_spectrum_identity_is_not_coverage) ... FAIL\n\n======================================================================\nFAIL: test_cross_spectrum_identity_is_not_coverage (test_fingerprint.FingerprintTests.test_cross_spectrum_identity_is_not_coverage)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-4oyjlbqn\\test_fingerprint.py\", line 38, in test_cross_spectrum_identity_is_not_coverage\n    self.assertEqual(disjoint['values'][0], 0.)\nAssertionError: np.float64(1.0) != 0.0\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_cross_spectrum_identity_is_not_coverage",
+      "mutant_source_sha256": "9fa532b59a4d24e9ae3aab7f7cea7d2d7eee1b55d54e57ab256f12ec97887fd0"
+    },
+    "omit_cross_view_identity_ablation": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_identity_removal_preserves_within_spectrum_but_erases_correspondence"
+      ],
+      "exit_code": 1,
+      "output": "test_identity_removal_preserves_within_spectrum_but_erases_correspondence (test_fingerprint.FingerprintTests.test_identity_removal_preserves_within_spectrum_but_erases_correspondence) ... FAIL\n\n======================================================================\nFAIL: test_identity_removal_preserves_within_spectrum_but_erases_correspondence (test_fingerprint.FingerprintTests.test_identity_removal_preserves_within_spectrum_but_erases_correspondence)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-_m7gz703\\test_fingerprint.py\", line 91, in test_identity_removal_preserves_within_spectrum_but_erases_correspondence\n    np.testing.assert_array_equal(out['values'][:10],np.zeros(10))\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 7 / 10 (70%)\nFirst 5 mismatches are at indices:\n [0]: 1.0 (ACTUAL), 0.0 (DESIRED)\n [1]: 0.4 (ACTUAL), 0.0 (DESIRED)\n [2]: 0.6 (ACTUAL), 0.0 (DESIRED)\n [6]: 1.0 (ACTUAL), 0.0 (DESIRED)\n [7]: 0.6 (ACTUAL), 0.0 (DESIRED)\nMax absolute difference among violations: 1.\nMax relative difference among violations: inf\n ACTUAL: array([1. , 0.4, 0.6, 0. , 0. , 0. , 1. , 0.6, 0.4, 0.4])\n DESIRED: array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_identity_removal_preserves_within_spectrum_but_erases_correspondence",
+      "mutant_source_sha256": "2dc6abe8e877070716b85e2fb4def46640cf81d7264a0f92d0b354bcc926b501"
+    },
+    "destroy_all_cross_view_correspondence": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_api_and_identical_positive_control"
+      ],
+      "exit_code": 1,
+      "output": "test_api_and_identical_positive_control (test_fingerprint.FingerprintTests.test_api_and_identical_positive_control) ... FAIL\n\n======================================================================\nFAIL: test_api_and_identical_positive_control (test_fingerprint.FingerprintTests.test_api_and_identical_positive_control)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-s459tpst\\test_fingerprint.py\", line 31, in test_api_and_identical_positive_control\n    np.testing.assert_allclose(out['values'], [1., .4, .6, 0., 0., 0., 1., .6, .4, .4, 1., 1., 1., 1.])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\nMismatched elements: 7 / 14 (50%)\nFirst 5 mismatches are at indices:\n [0]: 0.0 (ACTUAL), 1.0 (DESIRED)\n [1]: 0.0 (ACTUAL), 0.4 (DESIRED)\n [2]: 0.0 (ACTUAL), 0.6 (DESIRED)\n [6]: 0.0 (ACTUAL), 1.0 (DESIRED)\n [7]: 0.0 (ACTUAL), 0.6 (DESIRED)\nMax absolute difference among violations: 1.\nMax relative difference among violations: 1.\n ACTUAL: array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 1., 1., 1., 1.])\n DESIRED: array([1. , 0.4, 0.6, 0. , 0. , 0. , 1. , 0.6, 0.4, 0.4, 1. , 1. , 1. ,\n       1. ])\n\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_api_and_identical_positive_control",
+      "mutant_source_sha256": "82c93bdb80b6a51463173380217c1b791fda923acfa2d665cbd98acaf54565a7"
+    },
+    "pool_distinct_strata": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_distinct_strata_never_pooled"
+      ],
+      "exit_code": 1,
+      "output": "test_distinct_strata_never_pooled (test_fingerprint.FingerprintTests.test_distinct_strata_never_pooled) ... FAIL\n\n======================================================================\nFAIL: test_distinct_strata_never_pooled (test_fingerprint.FingerprintTests.test_distinct_strata_never_pooled)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-8tj4tkgs\\test_fingerprint.py\", line 98, in test_distinct_strata_never_pooled\n    self.assertEqual(out['pair_count'],0)\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_distinct_strata_never_pooled",
+      "mutant_source_sha256": "67529f87b2da5275fa0134b729b8fcc8b122bc6eadbc049cb7baba492a07381b"
+    },
+    "treat_unknown_metadata_as_matching": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_unknown_metadata_does_not_match_unknown"
+      ],
+      "exit_code": 1,
+      "output": "test_unknown_metadata_does_not_match_unknown (test_fingerprint.FingerprintTests.test_unknown_metadata_does_not_match_unknown) ... FAIL\n\n======================================================================\nFAIL: test_unknown_metadata_does_not_match_unknown (test_fingerprint.FingerprintTests.test_unknown_metadata_does_not_match_unknown)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-jvxcij2o\\test_fingerprint.py\", line 105, in test_unknown_metadata_does_not_match_unknown\n    self.assertEqual(out['pair_count'],0)\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_unknown_metadata_does_not_match_unknown",
+      "mutant_source_sha256": "defada5e5de9ae2caa8207a715d5d633eaf8238fd6a5f42b27c104ca552153df"
+    },
+    "use_row_order_instead_of_energy": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order"
+      ],
+      "exit_code": 1,
+      "output": "test_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order) ... FAIL\n\n======================================================================\nFAIL: test_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-e_yqillb\\test_fingerprint.py\", line 130, in test_real_energy_controls_direction_not_row_order\n    np.testing.assert_array_equal(out['values'],reverse_input['values'])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 2 / 14 (14.3%)\nMismatch at indices:\n [8]: 0.4 (ACTUAL), 0.0 (DESIRED)\n [9]: 0.0 (ACTUAL), 0.4 (DESIRED)\nMax absolute difference among violations: 0.4\nMax relative difference among violations: 1.\n ACTUAL: array([0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0.4, 0. , 1. , 1. , 1. ,\n       1. ])\n DESIRED: array([0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0.4, 1. , 1. , 1. ,\n       1. ])\n\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_real_energy_controls_direction_not_row_order",
+      "mutant_source_sha256": "6a3ff80a626b04a929f2abbfd6613239810f4e7e1d5a5e24ccaeb0047d0f1616"
+    },
+    "average_mixed_energy": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered"
+      ],
+      "exit_code": 1,
+      "output": "test_mixed_missing_equal_energy_not_ordered (test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered) ... \n  test_mixed_missing_equal_energy_not_ordered (test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered) (energies=[[10, 20], [30]]) ... FAIL\n\n======================================================================\nFAIL: test_mixed_missing_equal_energy_not_ordered (test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered) (energies=[[10, 20], [30]])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-nux5jqao\\test_fingerprint.py\", line 121, in test_mixed_missing_equal_energy_not_ordered\n    self.assertEqual(out['energy_pair_count'],0)\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_mixed_missing_equal_energy_not_ordered",
+      "mutant_source_sha256": "991993c55629925236f10eed211e981ed77ffaa12cb7a995ae51433dfedb500e"
+    },
+    "drop_missing_pairs_from_denominator": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_missing_descriptor_keeps_scope_and_disables_block"
+      ],
+      "exit_code": 1,
+      "output": "test_missing_descriptor_keeps_scope_and_disables_block (test_fingerprint.FingerprintTests.test_missing_descriptor_keeps_scope_and_disables_block) ... FAIL\n\n======================================================================\nFAIL: test_missing_descriptor_keeps_scope_and_disables_block (test_fingerprint.FingerprintTests.test_missing_descriptor_keeps_scope_and_disables_block)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-3bn26ipl\\test_fingerprint.py\", line 140, in test_missing_descriptor_keeps_scope_and_disables_block\n    self.assertEqual(complete['pair_count'],missing['pair_count'])\nAssertionError: 3 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_missing_descriptor_keeps_scope_and_disables_block",
+      "mutant_source_sha256": "97effc8b4267e0708b1c5d077b94ddab38ad10e8f22bb61033083ae5687816f0"
+    },
+    "duplicate_child_mass_per_parent": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_parent_mass_is_distributed_not_duplicated"
+      ],
+      "exit_code": 1,
+      "output": "test_parent_mass_is_distributed_not_duplicated (test_fingerprint.FingerprintTests.test_parent_mass_is_distributed_not_duplicated) ... FAIL\n\n======================================================================\nFAIL: test_parent_mass_is_distributed_not_duplicated (test_fingerprint.FingerprintTests.test_parent_mass_is_distributed_not_duplicated)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-x0lb8whv\\test_fingerprint.py\", line 156, in test_parent_mass_is_distributed_not_duplicated\n    self.assertEqual(d['edges'],{('a','c'):.3,('b','c'):.3})\nAssertionError: {('b', 'c'): 0.6, ('a', 'c'): 0.6} != {('a', 'c'): 0.3, ('b', 'c'): 0.3}\n- {('a', 'c'): 0.6, ('b', 'c'): 0.6}\n?                ^                ^\n\n+ {('a', 'c'): 0.3, ('b', 'c'): 0.3}\n?                ^                ^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_parent_mass_is_distributed_not_duplicated",
+      "mutant_source_sha256": "9c242ce84dd35258fc21b5b5542025c5520a43a62d89ca8938b8454e41162070"
+    },
+    "include_peak_index_in_fragment_identity": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_parse_token_ignores_peak_position"
+      ],
+      "exit_code": 1,
+      "output": "test_parse_token_ignores_peak_position (test_fingerprint.FingerprintTests.test_parse_token_ignores_peak_position) ... FAIL\n\n======================================================================\nFAIL: test_parse_token_ignores_peak_position (test_fingerprint.FingerprintTests.test_parse_token_ignores_peak_position)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-c0et99ej\\test_fingerprint.py\", line 162, in test_parse_token_ignores_peak_position\n    self.assertEqual(d['selected'],{(123,2):.4,(124,3):.6})\nAssertionError: {(0, 123, 2): 0.4, (1, 124, 3): 0.6} != {(123, 2): 0.4, (124, 3): 0.6}\n- {(0, 123, 2): 0.4, (1, 124, 3): 0.6}\n?   ---               ---\n\n+ {(123, 2): 0.4, (124, 3): 0.6}\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "killed": true,
+      "target": "test_parse_token_ignores_peak_position",
+      "mutant_source_sha256": "c19ca422fdef2834f2f774a723eb5a2010aa805012c4e410c5a3880bb6c58a7b"
+    },
+    "admit_nonfinite_metadata": {
+      "command": [
+        "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown"
+      ],
+      "exit_code": 1,
+      "output": "test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) ... \n  test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) (value=inf) ... FAIL\n  test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) (value=-inf) ... FAIL\n  test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) (value=np.float32(inf)) ... FAIL\n\n======================================================================\nFAIL: test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) (value=inf)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-wn1sfv5z\\test_fingerprint.py\", line 113, in test_nonfinite_metadata_is_unknown\n    self.assertEqual(out['pair_count'],0)\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) (value=-inf)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-wn1sfv5z\\test_fingerprint.py\", line 113, in test_nonfinite_metadata_is_unknown\n    self.assertEqual(out['pair_count'],0)\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) (value=np.float32(inf))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\OneDrive\\Documents\\gigi\\research\\candidate_evidence_fingerprint_20261207\\local-work\\fingerprint-mutant-wn1sfv5z\\test_fingerprint.py\", line 113, in test_nonfinite_metadata_is_unknown\n    self.assertEqual(out['pair_count'],0)\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.013s\n\nFAILED (failures=3)\n",
+      "killed": true,
+      "target": "test_nonfinite_metadata_is_unknown",
+      "mutant_source_sha256": "96a738a6c038917d63e106cca8a524128bbb34d756a61f639cacf03bb7c7d823"
+    }
+  },
+  "baseline": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_fingerprint"
+    ],
+    "exit_code": 0,
+    "output": "test_api_and_identical_positive_control (test_fingerprint.FingerprintTests.test_api_and_identical_positive_control) ... ok\ntest_assignment_and_token_contracts (test_fingerprint.FingerprintTests.test_assignment_and_token_contracts) ... ok\ntest_cross_spectrum_identity_is_not_coverage (test_fingerprint.FingerprintTests.test_cross_spectrum_identity_is_not_coverage) ... ok\ntest_distinct_strata_never_pooled (test_fingerprint.FingerprintTests.test_distinct_strata_never_pooled) ... ok\ntest_equal_node_overlap_different_parent_pairings (test_fingerprint.FingerprintTests.test_equal_node_overlap_different_parent_pairings) ... ok\ntest_global_relabeling_invariance (test_fingerprint.FingerprintTests.test_global_relabeling_invariance) ... ok\ntest_graph_node_and_peak_relabeling_invariance (test_fingerprint.FingerprintTests.test_graph_node_and_peak_relabeling_invariance) ... ok\ntest_identity_removal_preserves_within_spectrum_but_erases_correspondence (test_fingerprint.FingerprintTests.test_identity_removal_preserves_within_spectrum_but_erases_correspondence) ... ok\ntest_missing_descriptor_keeps_scope_and_disables_block (test_fingerprint.FingerprintTests.test_missing_descriptor_keeps_scope_and_disables_block) ... ok\ntest_mixed_missing_equal_energy_not_ordered (test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered) ... ok\ntest_no_observation_does_not_manufacture_pair (test_fingerprint.FingerprintTests.test_no_observation_does_not_manufacture_pair) ... ok\ntest_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) ... ok\ntest_parent_mass_is_distributed_not_duplicated (test_fingerprint.FingerprintTests.test_parent_mass_is_distributed_not_duplicated) ... ok\ntest_parent_relationship_cannot_be_replaced_by_token_overlap (test_fingerprint.FingerprintTests.test_parent_relationship_cannot_be_replaced_by_token_overlap) ... ok\ntest_parse_token_ignores_peak_position (test_fingerprint.FingerprintTests.test_parse_token_ignores_peak_position) ... ok\ntest_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order) ... ok\ntest_three_spectrum_permutation_invariance (test_fingerprint.FingerprintTests.test_three_spectrum_permutation_invariance) ... ok\ntest_unknown_metadata_does_not_match_unknown (test_fingerprint.FingerprintTests.test_unknown_metadata_does_not_match_unknown) ... ok\ntest_valid_empty_assignment_is_known_zero (test_fingerprint.FingerprintTests.test_valid_empty_assignment_is_known_zero) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.035s\n\nOK\n"
+  },
+  "restored": {
+    "command": [
+      "C:\\Users\\nurdm\\OneDrive\\Documents\\voracity-casmi26\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_fingerprint"
+    ],
+    "exit_code": 0,
+    "output": "test_api_and_identical_positive_control (test_fingerprint.FingerprintTests.test_api_and_identical_positive_control) ... ok\ntest_assignment_and_token_contracts (test_fingerprint.FingerprintTests.test_assignment_and_token_contracts) ... ok\ntest_cross_spectrum_identity_is_not_coverage (test_fingerprint.FingerprintTests.test_cross_spectrum_identity_is_not_coverage) ... ok\ntest_distinct_strata_never_pooled (test_fingerprint.FingerprintTests.test_distinct_strata_never_pooled) ... ok\ntest_equal_node_overlap_different_parent_pairings (test_fingerprint.FingerprintTests.test_equal_node_overlap_different_parent_pairings) ... ok\ntest_global_relabeling_invariance (test_fingerprint.FingerprintTests.test_global_relabeling_invariance) ... ok\ntest_graph_node_and_peak_relabeling_invariance (test_fingerprint.FingerprintTests.test_graph_node_and_peak_relabeling_invariance) ... ok\ntest_identity_removal_preserves_within_spectrum_but_erases_correspondence (test_fingerprint.FingerprintTests.test_identity_removal_preserves_within_spectrum_but_erases_correspondence) ... ok\ntest_missing_descriptor_keeps_scope_and_disables_block (test_fingerprint.FingerprintTests.test_missing_descriptor_keeps_scope_and_disables_block) ... ok\ntest_mixed_missing_equal_energy_not_ordered (test_fingerprint.FingerprintTests.test_mixed_missing_equal_energy_not_ordered) ... ok\ntest_no_observation_does_not_manufacture_pair (test_fingerprint.FingerprintTests.test_no_observation_does_not_manufacture_pair) ... ok\ntest_nonfinite_metadata_is_unknown (test_fingerprint.FingerprintTests.test_nonfinite_metadata_is_unknown) ... ok\ntest_parent_mass_is_distributed_not_duplicated (test_fingerprint.FingerprintTests.test_parent_mass_is_distributed_not_duplicated) ... ok\ntest_parent_relationship_cannot_be_replaced_by_token_overlap (test_fingerprint.FingerprintTests.test_parent_relationship_cannot_be_replaced_by_token_overlap) ... ok\ntest_parse_token_ignores_peak_position (test_fingerprint.FingerprintTests.test_parse_token_ignores_peak_position) ... ok\ntest_real_energy_controls_direction_not_row_order (test_fingerprint.FingerprintTests.test_real_energy_controls_direction_not_row_order) ... ok\ntest_three_spectrum_permutation_invariance (test_fingerprint.FingerprintTests.test_three_spectrum_permutation_invariance) ... ok\ntest_unknown_metadata_does_not_match_unknown (test_fingerprint.FingerprintTests.test_unknown_metadata_does_not_match_unknown) ... ok\ntest_valid_empty_assignment_is_known_zero (test_fingerprint.FingerprintTests.test_valid_empty_assignment_is_known_zero) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.031s\n\nOK\n"
+  },
+  "sources": {
+    "fingerprint.py": "83c2a55723f1583a328a8842a265d56970bdb087141116fac0234162359e41f8",
+    "test_fingerprint.py": "433a1a4cf777c3988e3891c62db754c0d39474843c50aed78bed985ba704d241",
+    "fingerprint_controls.py": "2d46b33b0d2ce8c6e416cb9d9ac01b4208b514a00b7c179894af12aecdc996d6"
+  },
+  "isolated_source_mutations": true,
+  "intact_sources_unchanged": true,
+  "no_measurements_read": true,
+  "initial_red": {
+    "exit_code": 1,
+    "tool_chunk": "7934a0",
+    "failure": "ModuleNotFoundError: No module named fingerprint",
+    "timing": "tests written and executed before fingerprint.py existed"
+  }
+}

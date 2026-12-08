@@ -1,0 +1,899 @@
+{
+  "scope": "Metadata audit only; provided InChIKey14 values are not independently canonicalized yet.",
+  "train_rows": 2539608,
+  "distinct_provided_inchikey14": 275810,
+  "rows_missing_identity": 0,
+  "provided_identities_with_multiple_rows": 258777,
+  "maximum_rows_per_provided_identity": 1468,
+  "training_has_molecule_id": false,
+  "training_has_spectrum_id": false,
+  "test_rows": 1213,
+  "test_molecules": 400,
+  "test_unique_spectrum_ids": 1213,
+  "sample_submission_rows": 400,
+  "sample_submission_ids_match_test": true,
+  "test_has_structure_labels": false,
+  "categories": {
+    "ingest_lib": [
+      {
+        "value": "enveda-180",
+        "rows": 1153785
+      },
+      {
+        "value": "pluskal_ms2",
+        "rows": 527581
+      },
+      {
+        "value": "riken",
+        "rows": 347171
+      },
+      {
+        "value": "gnps",
+        "rows": 220849
+      },
+      {
+        "value": "massbank",
+        "rows": 101727
+      },
+      {
+        "value": "mona",
+        "rows": 92416
+      },
+      {
+        "value": "spectraverse",
+        "rows": 50933
+      },
+      {
+        "value": "msdial",
+        "rows": 40765
+      },
+      {
+        "value": "drug_plus",
+        "rows": 2545
+      },
+      {
+        "value": "enveda-np-examples",
+        "rows": 1184
+      },
+      {
+        "value": "masaryk",
+        "rows": 652
+      }
+    ],
+    "ionization_mode": [
+      {
+        "value": "positive",
+        "rows": 1899640
+      },
+      {
+        "value": "negative",
+        "rows": 639968
+      }
+    ],
+    "instrument_type": [
+      {
+        "value": "timsTOF",
+        "rows": 1154969
+      },
+      {
+        "value": "Orbitrap",
+        "rows": 745562
+      },
+      {
+        "value": "QTOF",
+        "rows": 125936
+      },
+      {
+        "value": "LC-ESI-QTOF",
+        "rows": 104482
+      },
+      {
+        "value": "ESI-QFT",
+        "rows": 77342
+      },
+      {
+        "value": "LC-ESI-QFT",
+        "rows": 55024
+      },
+      {
+        "value": "LC-ESI-ITFT",
+        "rows": 45109
+      },
+      {
+        "value": "qTof",
+        "rows": 33777
+      },
+      {
+        "value": null,
+        "rows": 33053
+      },
+      {
+        "value": "ToF",
+        "rows": 26535
+      },
+      {
+        "value": "qtof",
+        "rows": 26111
+      },
+      {
+        "value": "LC-ESI-QQ",
+        "rows": 19283
+      },
+      {
+        "value": "orbitrap",
+        "rows": 15361
+      },
+      {
+        "value": "Linear Ion Trap",
+        "rows": 10241
+      },
+      {
+        "value": "Hybrid FT",
+        "rows": 9137
+      },
+      {
+        "value": "Flow-injection QqQ/MS",
+        "rows": 8721
+      },
+      {
+        "value": "iontrap",
+        "rows": 8595
+      },
+      {
+        "value": "Maxis II HD Q-TOF Bruker",
+        "rows": 7589
+      },
+      {
+        "value": "ESI-QTOF",
+        "rows": 5708
+      },
+      {
+        "value": "LC-ESI-QQQ",
+        "rows": 3097
+      },
+      {
+        "value": "qToF",
+        "rows": 2853
+      },
+      {
+        "value": "Ion Trap",
+        "rows": 1958
+      },
+      {
+        "value": "LC-ESI-IT",
+        "rows": 1714
+      },
+      {
+        "value": "LC-ESI-TOF",
+        "rows": 1321
+      },
+      {
+        "value": "QQQ",
+        "rows": 1281
+      },
+      {
+        "value": "QIT",
+        "rows": 1261
+      },
+      {
+        "value": "ESI-TOF",
+        "rows": 1219
+      },
+      {
+        "value": "LC-Q-TOF/MS",
+        "rows": 1006
+      },
+      {
+        "value": "LC-APPI-QQ",
+        "rows": 986
+      },
+      {
+        "value": "nan",
+        "rows": 972
+      },
+      {
+        "value": "QqQ",
+        "rows": 733
+      },
+      {
+        "value": "Quattro_QQQ:10eV",
+        "rows": 728
+      },
+      {
+        "value": "Quattro_QQQ:25eV",
+        "rows": 722
+      },
+      {
+        "value": "Quattro_QQQ:40eV",
+        "rows": 715
+      },
+      {
+        "value": "LC-ESI-QIT",
+        "rows": 620
+      },
+      {
+        "value": "LC-ESI-Orbitrap",
+        "rows": 531
+      },
+      {
+        "value": "Q-Exactive Plus",
+        "rows": 401
+      },
+      {
+        "value": "LC-QTOF",
+        "rows": 388
+      },
+      {
+        "value": "N/A",
+        "rows": 376
+      },
+      {
+        "value": "LC-Orbitrap MS",
+        "rows": 347
+      },
+      {
+        "value": "FAB-EBEB",
+        "rows": 340
+      },
+      {
+        "value": "",
+        "rows": 297
+      },
+      {
+        "value": "impact HD",
+        "rows": 284
+      },
+      {
+        "value": "Q-Exactive Plus Orbitrap Res 70k",
+        "rows": 277
+      },
+      {
+        "value": "APCI-ITFT",
+        "rows": 276
+      },
+      {
+        "value": "Maxis HD qTOF",
+        "rows": 252
+      },
+      {
+        "value": "LC-ESI-QEHF",
+        "rows": 238
+      },
+      {
+        "value": "Q-TOF",
+        "rows": 203
+      },
+      {
+        "value": "Q-Exactive Plus Orbitrap Res 14k",
+        "rows": 200
+      },
+      {
+        "value": "qTOF",
+        "rows": 161
+      },
+      {
+        "value": "LC-APCI-ITFT",
+        "rows": 153
+      },
+      {
+        "value": "LC-ESI-FT",
+        "rows": 152
+      },
+      {
+        "value": "LC-ESI-ITTOF",
+        "rows": 146
+      },
+      {
+        "value": "ESI-ITFT",
+        "rows": 140
+      },
+      {
+        "value": "LC-APCI-QFT",
+        "rows": 130
+      },
+      {
+        "value": "ESI-FT",
+        "rows": 122
+      },
+      {
+        "value": "LC-ESI-Q-Orbitrap",
+        "rows": 111
+      },
+      {
+        "value": "GC-APCI-QTOF",
+        "rows": 78
+      },
+      {
+        "value": "LC-ESI-Q",
+        "rows": 57
+      },
+      {
+        "value": "MALDI-TOFTOF",
+        "rows": 46
+      },
+      {
+        "value": "in source CID",
+        "rows": 42
+      },
+      {
+        "value": "GC-EI-Q",
+        "rows": 35
+      },
+      {
+        "value": "MALDI-QITTOF",
+        "rows": 22
+      },
+      {
+        "value": "LIT",
+        "rows": 11
+      },
+      {
+        "value": "Qtof",
+        "rows": 10
+      },
+      {
+        "value": "ESI-ITTOF",
+        "rows": 9
+      },
+      {
+        "value": "LC-Orbitrap MSLC-Orbitrap MS",
+        "rows": 8
+      },
+      {
+        "value": "SYNAPT QTOF, Waters",
+        "rows": 8
+      },
+      {
+        "value": "Q Exactive HF",
+        "rows": 7
+      },
+      {
+        "value": "ESI-QQ",
+        "rows": 6
+      },
+      {
+        "value": "Hybrid Ft",
+        "rows": 5
+      },
+      {
+        "value": "APCI-ITTOF",
+        "rows": 3
+      },
+      {
+        "value": "LC-ESI-HRMS-FT",
+        "rows": 3
+      },
+      {
+        "value": "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)",
+        "rows": 2
+      },
+      {
+        "value": "MALDI-QIT",
+        "rows": 2
+      },
+      {
+        "value": "Q-Exactive",
+        "rows": 1
+      },
+      {
+        "value": "DIRECT INFUSION NANOESI-ION TRAP",
+        "rows": 1
+      },
+      {
+        "value": "Waters SYNAPT",
+        "rows": 1
+      },
+      {
+        "value": "Thermo LTQ",
+        "rows": 1
+      },
+      {
+        "value": "LC-ESI-HRMS",
+        "rows": 1
+      },
+      {
+        "value": "QIT-FT",
+        "rows": 1
+      },
+      {
+        "value": "SI-BE",
+        "rows": 1
+      },
+      {
+        "value": "FAB-BE",
+        "rows": 1
+      }
+    ],
+    "adduct": [
+      {
+        "value": "[M+H]+",
+        "rows": 1324585
+      },
+      {
+        "value": "[M-H]-",
+        "rows": 465688
+      },
+      {
+        "value": "[2M+Na]+",
+        "rows": 190033
+      },
+      {
+        "value": "[M+Na]+",
+        "rows": 178092
+      },
+      {
+        "value": "[2M+H]+",
+        "rows": 92041
+      },
+      {
+        "value": "[M+CH2O2-H]-",
+        "rows": 83188
+      },
+      {
+        "value": "[2M-H]-",
+        "rows": 56172
+      },
+      {
+        "value": "[M+NH4]+",
+        "rows": 53452
+      },
+      {
+        "value": "[M+Cl]-",
+        "rows": 27511
+      },
+      {
+        "value": "[M-H2O+H]+",
+        "rows": 21682
+      },
+      {
+        "value": "[M+K]+",
+        "rows": 18955
+      },
+      {
+        "value": "[M]+",
+        "rows": 8818
+      },
+      {
+        "value": "[M+C2H4O2-H]-",
+        "rows": 7436
+      },
+      {
+        "value": "[M-2H2O+H]+",
+        "rows": 3439
+      },
+      {
+        "value": "[M+2H]2+",
+        "rows": 1717
+      },
+      {
+        "value": "[2M+Na-2H]-",
+        "rows": 1431
+      },
+      {
+        "value": "[2M+CH2O2-H]-",
+        "rows": 665
+      },
+      {
+        "value": "[M-H2O]+",
+        "rows": 624
+      },
+      {
+        "value": "[M-CH3]-",
+        "rows": 619
+      },
+      {
+        "value": "[M-2H]-",
+        "rows": 454
+      },
+      {
+        "value": "[M]-",
+        "rows": 446
+      },
+      {
+        "value": "[2M+NH4]+",
+        "rows": 378
+      },
+      {
+        "value": "[M-H2O-H]-",
+        "rows": 285
+      },
+      {
+        "value": "[M-H5O3]+",
+        "rows": 230
+      },
+      {
+        "value": "[2M+C2H4O2-H]-",
+        "rows": 187
+      },
+      {
+        "value": "[M+C2H4N]+",
+        "rows": 158
+      },
+      {
+        "value": "[M+3H]3+",
+        "rows": 138
+      },
+      {
+        "value": "[M+2Na-H]+",
+        "rows": 110
+      },
+      {
+        "value": "[2M+K]+",
+        "rows": 109
+      },
+      {
+        "value": "[M-H2]2-",
+        "rows": 103
+      },
+      {
+        "value": "[M+Ca]2+",
+        "rows": 85
+      },
+      {
+        "value": "[M-C3H6NO2]-",
+        "rows": 72
+      },
+      {
+        "value": "[M+CH5O]+",
+        "rows": 67
+      },
+      {
+        "value": "[M-H2N]+",
+        "rows": 61
+      },
+      {
+        "value": "[M+Br]-",
+        "rows": 45
+      },
+      {
+        "value": "[M+HNa]2+",
+        "rows": 44
+      },
+      {
+        "value": "[2M+Ca]2+",
+        "rows": 33
+      },
+      {
+        "value": "[M+Na-H2]-",
+        "rows": 32
+      },
+      {
+        "value": "[M+K-H2]-",
+        "rows": 32
+      },
+      {
+        "value": "[M+C2F3O2]-",
+        "rows": 25
+      },
+      {
+        "value": "[M+C2H3NNa]+",
+        "rows": 24
+      },
+      {
+        "value": "[2M-HO]+",
+        "rows": 19
+      },
+      {
+        "value": "[M+CH3]+",
+        "rows": 18
+      },
+      {
+        "value": "[M+H-O3S]+",
+        "rows": 17
+      },
+      {
+        "value": "[3M+Na]+",
+        "rows": 15
+      },
+      {
+        "value": "[Cat]2+",
+        "rows": 15
+      },
+      {
+        "value": "[M+C2H2NaO2]-",
+        "rows": 15
+      },
+      {
+        "value": "[M+Na2]2+",
+        "rows": 14
+      },
+      {
+        "value": "[2M-H3O2]+",
+        "rows": 14
+      },
+      {
+        "value": "[M+Ca-H]+",
+        "rows": 12
+      },
+      {
+        "value": "[M-CH3F2O2]-",
+        "rows": 11
+      },
+      {
+        "value": "[4M+Ca]2+",
+        "rows": 10
+      },
+      {
+        "value": "[M+CH3O2]+",
+        "rows": 9
+      },
+      {
+        "value": "[3M+Ca]2+",
+        "rows": 9
+      },
+      {
+        "value": "[M-C6H9O5]+",
+        "rows": 8
+      },
+      {
+        "value": "[M-C6H11O5]-",
+        "rows": 8
+      },
+      {
+        "value": "[M-H7O4]+",
+        "rows": 7
+      },
+      {
+        "value": "[M-CO2-H]-",
+        "rows": 7
+      },
+      {
+        "value": "[M+C6H11N3]+",
+        "rows": 7
+      },
+      {
+        "value": "[M+Li]+",
+        "rows": 6
+      },
+      {
+        "value": "[M-C12H19O9]+",
+        "rows": 6
+      },
+      {
+        "value": "[3M-H]-",
+        "rows": 6
+      },
+      {
+        "value": "[M-C6H9O8S]+",
+        "rows": 6
+      },
+      {
+        "value": "[2M+Ca-H]+",
+        "rows": 5
+      },
+      {
+        "value": "[M+Li-H]+",
+        "rows": 4
+      },
+      {
+        "value": "[M+Na-H]+",
+        "rows": 4
+      },
+      {
+        "value": "[M+H3O]+",
+        "rows": 4
+      },
+      {
+        "value": "[2M-H]+",
+        "rows": 4
+      },
+      {
+        "value": "[M-C3H7O2]-",
+        "rows": 4
+      },
+      {
+        "value": "[5M+Ca]2+",
+        "rows": 4
+      },
+      {
+        "value": "[M+N-O2]+",
+        "rows": 3
+      },
+      {
+        "value": "[M-C9H9O5]+",
+        "rows": 3
+      },
+      {
+        "value": "[M+H-CO]+",
+        "rows": 3
+      },
+      {
+        "value": "[M-C6H11O6]+",
+        "rows": 3
+      },
+      {
+        "value": "[M+C4H8N2]+",
+        "rows": 3
+      },
+      {
+        "value": "[M-H9O5]+",
+        "rows": 3
+      },
+      {
+        "value": "[M+H-CO2]+",
+        "rows": 2
+      },
+      {
+        "value": "[M-O3P]+",
+        "rows": 2
+      },
+      {
+        "value": "[M-C2H3O]-",
+        "rows": 2
+      },
+      {
+        "value": "[M+C2H5N]2+",
+        "rows": 2
+      },
+      {
+        "value": "[2M+H-O2]+",
+        "rows": 2
+      },
+      {
+        "value": "[3M+H4N]+",
+        "rows": 2
+      },
+      {
+        "value": "[3M+Ca-H]+",
+        "rows": 2
+      },
+      {
+        "value": "[2M+C2H4N]+",
+        "rows": 2
+      },
+      {
+        "value": "[M-H4O3]2+",
+        "rows": 2
+      },
+      {
+        "value": "[M+C2H7N2]+",
+        "rows": 2
+      },
+      {
+        "value": "[2M+Na2-H]+",
+        "rows": 2
+      },
+      {
+        "value": "[M+HO]-",
+        "rows": 1
+      },
+      {
+        "value": "[2M+Na-H2O]+",
+        "rows": 1
+      },
+      {
+        "value": "[3M+Na-H4O2]+",
+        "rows": 1
+      },
+      {
+        "value": "[M+H-O]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M+Na2-H3]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M+Na3-H4]-",
+        "rows": 1
+      },
+      {
+        "value": "[M-C7H11O6]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M+Na-O3]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C8H9O]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C5H7O3]+",
+        "rows": 1
+      },
+      {
+        "value": "[M+Na-H2O]+",
+        "rows": 1
+      },
+      {
+        "value": "[M+C2HO]-",
+        "rows": 1
+      },
+      {
+        "value": "[M-CH4]-",
+        "rows": 1
+      },
+      {
+        "value": "[M+H3]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C4H7]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C5H9N2O]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C6H9O4]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C3H5]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-O]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C7H5O]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M+Na-O2]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M-H3]-",
+        "rows": 1
+      },
+      {
+        "value": "[M-C4H11O2]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-C6H13O2]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M+Na-H5N]-",
+        "rows": 1
+      },
+      {
+        "value": "[M-C18H29O14]+",
+        "rows": 1
+      },
+      {
+        "value": "[M-H21]-",
+        "rows": 1
+      },
+      {
+        "value": "[M+Na3]3+",
+        "rows": 1
+      },
+      {
+        "value": "[M-H2O2]2+",
+        "rows": 1
+      },
+      {
+        "value": "[M-CH3O]+",
+        "rows": 1
+      },
+      {
+        "value": "[2M-H5O3]+",
+        "rows": 1
+      },
+      {
+        "value": "[M+C2H7OS]+",
+        "rows": 1
+      },
+      {
+        "value": "[M+HO]+",
+        "rows": 1
+      },
+      {
+        "value": "[3M+K]+",
+        "rows": 1
+      }
+    ]
+  },
+  "limitations": [
+    "No peak-level duplicate audit yet.",
+    "Repeat rows are not necessarily independent measurements.",
+    "No model fitted, no held-out score and no leaderboard result."
+  ]
+}

@@ -9,7 +9,8 @@ omega = 0 and -8. lam = 2 is g^{-1} dg for the identity map S^3 -> SU(2) (degree
 2I\\S^3 with CS = 1/120. Hence CS(2I\\S^3) = -<omega> / (8 * 120) (mod 1, up to orientation), <.> the Haar average.
 The flat sectors: theta 0, alpha 1/120, beta 49/120 (Stage 0); with the other orientation, -1/120 and -49/120.
 Checks: the quadrature weights sum to 1; the calibration reproduces lam = 0, 2 through the same code path.
-Writes e03f_cs.json."""
+Writes e03f_cs.json.
+Audit 2026-12-08: the volume factor sqrt(t) was missing for t != 1 (no run so far used t != 1)."""
 import json
 from pathlib import Path
 
@@ -36,11 +37,12 @@ def omega_avg(S, y, t=1.0):
                         if cl:
                             om -= 0.5 * e * cl * np.einsum("nc,nc->n", A[:, i], A[:, l])
     om += 2 * np.einsum("nc,nc->n", A[:, 0], np.cross(A[:, 1], A[:, 2]))
-    return float((S.W * om).sum())
+    return float((S.W * om).sum()) * float(np.prod(s))   # volume factor sqrt(t): the frame coefficient of
+                                                          # theta^1^theta^2^theta^3 against the unit-sphere Haar measure
 
 
-def cs(S, y):
-    return -omega_avg(S, y) / (8 * 120)
+def cs(S, y, t=1.0):
+    return -omega_avg(S, y, t) / (8 * 120)
 
 
 def report(name, S, y):

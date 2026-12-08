@@ -20,8 +20,15 @@ between the spectrum object and each candidate object, find the correct molecule
 included ($\alpha^\ast>0$) than when it is not ($\alpha=0$)? Nothing else changes between the two: the same objects,
 the same data and the same solver family.
 
-- **H1 (structure helps).** $\mathrm{MRR}@25(\alpha^\ast)>\mathrm{MRR}@25(0)$.
-- **H0 (it does not).** No reliable difference.
+- **H1 (structure helps, compared directly).** $\mathrm{MRR}@25(\alpha^\ast)>\mathrm{MRR}@25(0)$ in the
+  fused Gromov–Wasserstein arm.
+- **H2 (structure helps, Riemannian).** $\mathrm{MRR}@25(\beta^\ast)>\mathrm{MRR}@25(0)$ in the Fisher–Rao arm
+  (mathematics, Section 5).
+- **H3 (which geometry), secondary.** The paired difference between M1 and M3.
+- **H0.** No reliable difference.
+
+H1 and H2 are the two primary contrasts, tested with a Holm correction at family-wise level 0.05. H3 is reported
+with its interval and is not used to declare success.
 
 **Prior evidence leans to H0.** In F3, removing parent links nearly tied the full method. This study must be able
 to report H0 as plainly as H1.
@@ -52,6 +59,8 @@ The inputs are:
 | --- | --- | --- |
 | **M0** | $\mathrm{FGW}_0(S_q,K_c)$, exact LP | Structure-free control: the assignment problem (Theorem 2) |
 | **M1** | $\widehat{\mathrm{FGW}}_{\alpha^\ast}(S_q,K_c)$, Frank–Wolfe | Structure on |
+| **M2** | $d_0(q,c)$: Fisher–Rao on mass densities, closed form | Riemannian, structure off |
+| **M3** | $d_{\beta^\ast}(q,c)$: Fisher–Rao on mass and loss densities | Riemannian, structure on |
 | R-greedy | Legacy greedy explained-intensity score | Reference only: links to earlier work |
 | R-FPNet | Frozen FPNet baseline alone | Reference only: what a learned model gets |
 
@@ -59,7 +68,8 @@ References are reported, never combined with M0 or M1.
 
 **Hyperparameters.** $\alpha,\lambda,\nu,\rho,\Lambda,\tau'$ are chosen on **inner** folds only, from a grid fixed
 in this registration before freezing.
-- $\alpha$ ranges over $\{0.1,0.25,0.5,0.75,0.9\}$.
+- $\alpha$ ranges over $\{0.1,0.25,0.5,0.75,0.9\}$, and $\beta$ over the same grid.
+- The Riemannian arm's kernel width is the instrument tolerance $\tau$. It is fixed, not tuned.
 - M0 tunes its own parameters on the same inner folds, so neither method gets more tuning.
 
 ## Gates
@@ -74,11 +84,21 @@ in this registration before freezing.
 5. A **planted-mass test**, where only masses differ: both must rank it first.
 6. Theorem 3 checked numerically: the shift stays within the bound under random mass perturbations.
 
-**G1, exactness.** On 200 random small (query, candidate) pairs solved exactly as a MIQP, the Frank–Wolfe excess
+**G0-R, Riemannian mechanism.**
+1. $d_\beta$ checked as a metric on random objects.
+2. The stability bound (mathematics, Section 5) checked under random mass shifts.
+3. The planted-structure test as in G0, with $\beta$ in place of $\alpha$.
+4. Quadrature: grid step $\tau/8$ against $\tau/16$ changes no score by more than $10^{-6}$.
+
+**Size-bias control, both arms.** Report the within-query rank correlation between score and catalogue size
+$|F_c|$. Also report each method's MRR on queries whose candidates are size-matched (catalogue sizes within 10%
+of the correct one's). A method whose advantage disappears there is reported as size-driven.
+
+**G1, exactness (first arm only; the Riemannian arm is closed form).** On 200 random small (query, candidate) pairs solved exactly as a MIQP, the Frank–Wolfe excess
 $\widehat{\mathrm{FGW}}-\mathrm{FGW}$ must have median $\le1\%$ and 95th percentile $\le5\%$ of the within-query
 score spread. If this fails, the theorems do not describe the computation, and that is reported.
 
-**G2, development result.** Over the five outer folds, H1 is supported only if the paired query-bootstrap 95%
+**G2, development result.** Over the five outer folds, H1 (and separately H2) is supported only if the paired query-bootstrap 95%
 interval for $\mathrm{MRR}(\alpha^\ast)-\mathrm{MRR}(0)$ excludes 0 **and** the correct molecule's rank improves on
 more queries than it worsens. The counts of improved, worsened and tied queries are always reported.
 
@@ -105,7 +125,8 @@ A combination where geometry moves scores by about 1/1,000 of their spread is re
 
 ## Decisions needed from Bee before registering
 
-1. **The neutral-loss library $L$.** Options:
+1. **The neutral-loss library $L$**, used by the first arm. The Riemannian arm uses every observed mass difference
+   and needs no library. Options:
    - a cited literature list;
    - a declared formula enumeration with chemical constraints.
 
@@ -115,6 +136,8 @@ A combination where geometry moves scores by about 1/1,000 of their spread is re
    metric proof.
 4. **Fragment weights.** Uniform (as drafted) or from a declared fragmentation model.
 5. **Whether to port to GIGI** for the final run.
+6. **Whether to keep both arms**, or run the Riemannian arm alone first. It is exact and much cheaper: no
+   optimiser, no G1 gate, and about a millisecond per pair.
 
 ## What success and failure mean
 

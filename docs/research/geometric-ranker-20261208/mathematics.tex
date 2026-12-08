@@ -26,7 +26,9 @@ I define one object for a measured MS/MS spectrum and one for a candidate
 molecule, both of the same mathematical type: a finite set with weights, a
 feature on each point, and a metric on the set that records structure. I compare
 the two with the fused Gromov--Wasserstein distance, and I rank candidates by
-that distance and nothing else. The note proves, or cites to a specific source,
+that distance and nothing else. A second, Riemannian arm (Section~\ref{sec:fr})
+embeds both objects in the Fisher--Rao manifold of densities and ranks by its
+closed-form geodesic distance, so the two choices can be compared. The note proves, or cites to a specific source,
 every property the ranking relies on:
 \begin{itemize}
 \item every ingredient is a metric;
@@ -290,6 +292,142 @@ as a mixed-integer program, and requires it to be small against the typical scor
 spread. If it is not small, the theorems do not describe what was run, and that
 is reported.
 
+\section{A Riemannian arm: Fisher--Rao on mass and loss densities}\label{sec:fr}
+
+The arm above compares the objects as they are. This arm makes the opposite
+choice. It maps each object into one fixed Riemannian manifold and ranks by the
+manifold's geodesic distance. Running both arms tests whether a smooth embedding
+keeps what matters.
+
+\paragraph{The manifold.}
+Let \(\mathcal P\) be the set of probability densities on \(\mathbb R\) that are
+positive everywhere. Its Fisher--Rao metric is \(g_p(h,k)=\int hk/p\) on tangent
+vectors with \(\int h=0\). By \v{C}encov's theorem~\cite{cencov,amari} it is the
+Riemannian metric on statistical models that is invariant under sufficient
+statistics, unique up to scale.
+
+\begin{lemma}[Closed-form geodesic distance]\label{lem:fr}
+The map \(p\mapsto2\sqrt p\) is an isometry from \((\mathcal P,g)\) onto an open
+subset of the sphere of radius 2 in \(L^2(\mathbb R)\). The induced distance is
+\[
+d_{\mathrm{FR}}(p,q)=2\arccos\mathrm{BC}(p,q),\qquad
+\mathrm{BC}(p,q)=\int\sqrt{p\,q}\in[0,1],
+\]
+and it is a metric.
+\end{lemma}
+\begin{proof}
+\emph{Isometry.} If \(u=2\sqrt p\), then \(\|u\|_{L^2}^2=4\), and a variation
+\(h\) of \(p\) gives \(\delta u=h/\sqrt p\). Hence
+\(\langle\delta u,\delta u'\rangle=\int hk/p=g_p(h,k)\).
+
+\emph{Distance.} On a sphere of radius 2 the geodesic distance is \(2\) times the
+angle, and the angle between \(2\sqrt p\) and \(2\sqrt q\) is
+\(\arccos\langle\sqrt p,\sqrt q\rangle=\arccos\mathrm{BC}\). The image lies in one
+closed orthant (\(\sqrt p\ge0\)), so the minimising great-circle arc stays in that
+orthant and keeps \(\sqrt{\cdot}\ge0\) along the way. The angle on a sphere is a
+metric, and the map is injective on densities, so \(d_{\mathrm{FR}}\) is a metric.
+\end{proof}
+
+\paragraph{The two embeddings.}
+Let \(N_\tau\) be the Gaussian density with standard deviation \(\tau\), the
+instrument tolerance. For query \(q\), with peak weights \(w_p\) as before
+(including the precursor):
+\[
+P_q=\sum_p w_p\,N_\tau(\cdot-m_p),\qquad
+D_q=\frac{\sum_{m_p>m_{p'}}w_pw_{p'}\,N_{\sqrt2\tau}(\cdot-(m_p-m_{p'}))}{\sum_{m_p>m_{p'}}w_pw_{p'}} .
+\]
+\(P_q\) is the mass density. \(D_q\) is the density of all observed mass
+differences, the loss spectrum.
+
+For candidate \(c\), with fragment weights \(\kappa_f\) as before (including the
+root), and with parent\(\to\)child edges \(E_c\) where the child has exactly one
+more cut than the parent:
+\[
+P_c=\sum_f\kappa_f\,N_\tau(\cdot-m_f),\qquad
+D_c=\frac1{|E_c|}\sum_{(f\to f')\in E_c}N_{\sqrt2\tau}(\cdot-(m_f-m_{f'})) .
+\]
+\(D_c\) is the density of the neutral losses the candidate's own bond cuts produce.
+It is the structural part. The \(\sqrt2\tau\) is the width of a difference of two
+\(\tau\)-blurred masses.
+
+\paragraph{The distance and the switch.}
+On the product manifold \(\mathcal P\times\mathcal P\) with the product metric
+weighted \((1-\beta,\beta)\),
+\[
+d_\beta(q,c)=\sqrt{(1-\beta)\,d_{\mathrm{FR}}(P_q,P_c)^2+\beta\,d_{\mathrm{FR}}(D_q,D_c)^2} .
+\]
+This is the geodesic distance of a Riemannian product, because geodesic distance
+on a product is the root sum of squares of the factor distances. So it is a
+metric. Setting \(\beta=0\) compares masses alone, and \(\beta>0\) adds the loss
+structure. This is the same kind of switch as \(\alpha\) in the first arm.
+
+\begin{theorem}[Structure decides the rank, Riemannian arm]
+For a query \(q\) and candidates \(c,c'\),
+\(|d_\beta(q,c)-d_\beta(q,c')|\le d_\beta(c,c')\).
+\end{theorem}
+\begin{proof}
+\(d_\beta\) is a metric, so the triangle inequality applies in both directions.
+\end{proof}
+
+Unlike Theorem~\ref{thm:lip}, this one needs no external citation and holds for
+the computed value. The distance has a closed form, so there is no optimiser and
+no gap between the proved and the computed quantity.
+
+\begin{theorem}[Stability, Riemannian arm]
+If every peak mass and the precursor move by at most \(\delta\), with weights
+fixed, then
+\[
+d_{\mathrm{FR}}(P_q,P'_q)\le2\arccos e^{-\delta^2/(8\tau^2)}\le\frac{\delta}{\tau},\qquad
+d_{\mathrm{FR}}(D_q,D'_q)\le\frac{\delta}{\tau}\sqrt2 .
+\]
+Hence \(|d_\beta(q',c)-d_\beta(q,c)|\le\frac\delta\tau\sqrt{1+\beta}\).
+\end{theorem}
+\begin{proof}
+\emph{One component.} For one component,
+\(\mathrm{BC}(N_\tau(\cdot-a),N_\tau(\cdot-b))=e^{-(a-b)^2/(8\tau^2)}\), the
+Bhattacharyya coefficient of two equal Gaussians.
+
+\emph{Mixtures.} The function \((x,y)\mapsto\sqrt{xy}\) is jointly concave and
+positively homogeneous. So for mixtures with the same weights,
+\(\mathrm{BC}(\sum w_ia_i,\sum w_ib_i)\ge\sum w_i\,\mathrm{BC}(a_i,b_i)\ge e^{-\delta^2/(8\tau^2)}\).
+
+\emph{Inverting.} \(\arccos e^{-x^2/8}\le x/2\) for \(x\ge0\). Both sides vanish
+at \(0\), and \(\cos(x/2)\le e^{-x^2/8}\), since
+\(\log\cos y\le-y^2/2\) for \(|y|<\pi/2\).
+
+\emph{The loss density.} A mass difference moves by at most \(2\delta\) against
+width \(\sqrt2\tau\). Applying the same bound gives
+\(2\delta/(\sqrt2\tau)=\sqrt2\,\delta/\tau\).
+
+\emph{Combining.} The last line follows from the product formula and the reverse
+triangle inequality.
+\end{proof}
+
+\paragraph{What this arm gives up.}
+The embedding is a summary, which is the price of a fixed smooth manifold.
+\begin{itemize}
+\item \(P\) forgets which peak would be explained by which fragment. \(D\) keeps
+  the loss \emph{values} but forgets how the cleavage steps chain together.
+\item The first arm keeps both, through the coupling and the cut-set metric.
+\item Uniform fragment weights dilute large catalogues: \(\mathrm{BC}\) falls as
+  \(|F_c|\) grows. This is a size bias, declared here and controlled for in the
+  registration.
+\item The integrals are computed on a grid of step \(\tau/8\) over the support,
+  which is a quadrature error. A gate measures it against a grid of half the step.
+\end{itemize}
+
+\paragraph{How the two arms answer the question.}
+\begin{itemize}
+\item \textbf{Within each arm.} Structure on against off: \(\alpha^\ast\) against
+  \(0\), and \(\beta^\ast\) against \(0\).
+\item \textbf{Between arms.} The first arm at \(\alpha^\ast\) against the
+  Riemannian arm at \(\beta^\ast\).
+\end{itemize}
+If the Riemannian arm matches the first, the smooth summary keeps what matters,
+and it is cheaper and exact. If it falls short, then the information it summarises
+away, namely which peak goes to which fragment and how the cuts chain together, is
+what carries the signal.
+
 \section{What is and is not claimed}
 
 \paragraph{Claimed (proved or cited).}
@@ -299,14 +437,18 @@ is reported.
   noted above), so rank differences are bounded by structural differences
   (Theorem~\ref{thm:lip}).
 \item Ranks are stable under mass error (Theorem~\ref{thm:stab}).
+\item The Riemannian arm's distance is a closed-form metric, and both its theorems
+  hold for the computed value (Section~\ref{sec:fr}).
 \item \(\alpha=0\) is the assignment problem (Theorem~\ref{thm:alpha0}).
 \end{itemize}
 
 \paragraph{Not claimed.}
 \begin{itemize}
-\item That this space is a Riemannian manifold. It is a finite metric
-  construction. Sturm~\cite{sturm} shows the related Gromov--Wasserstein space of
-  metric measure spaces is geodesic, but nothing here depends on that.
+\item That the space of the first arm is a Riemannian manifold. Its objects vary
+  in size and are discrete. Sturm~\cite{sturm} shows the Gromov--Wasserstein space
+  is geodesic with curvature bounded below, which is the non-smooth analogue, but
+  nothing here depends on that. The second arm (Section~\ref{sec:fr}) is
+  Riemannian, at the cost of summarising.
 \item That the fragment catalogue or the loss library describes real chemistry.
 \item That structure will help. Earlier evidence points the other way: in F3,
   removing parent links nearly tied the full method. This construction lets the
@@ -324,6 +466,10 @@ is reported.
 \end{itemize}
 
 \begin{thebibliography}{9}
+\bibitem{cencov} N.~N.~\v{C}encov, \emph{Statistical Decision Rules and Optimal
+Inference}, Transl.\ Math.\ Monogr.\ 53, AMS (1982).
+\bibitem{amari} S.~Amari and H.~Nagaoka, \emph{Methods of Information Geometry},
+Transl.\ Math.\ Monogr.\ 191, AMS (2000).
 \bibitem{vayer} T.~Vayer, L.~Chapel, R.~Flamary, R.~Tavenard and N.~Courty,
 \emph{Fused Gromov--Wasserstein distance for structured objects},
 Algorithms 13 (2020) 212, \href{https://doi.org/10.3390/a13090212}{doi:10.3390/a13090212};

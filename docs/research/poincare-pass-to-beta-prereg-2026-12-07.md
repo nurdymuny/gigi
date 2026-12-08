@@ -60,3 +60,32 @@ largest force falls below $10^{-3}$ with the climbing image on. The cap is 6,000
     $\theta$–$\alpha$ tunnel;
   - a pass **above it** means $\beta$ is reachable but costlier.
 - No claim is made off the round sphere ($t\neq1$), and none is certified.
+
+## Amendment 1 (8 December 2026, written after pair 1 failed G1 and before any amended run)
+
+**Why.** Pair 1 hit its cap with the largest force at $3.6\times10^{-3}$, against $10^{-3}$
+([results](poincare-pass-to-beta-results-2026-12-07.md)). An independent audit then found no error in the evaluator
+([audit](poincare-e03-code-audit-2026-12-08.md)). The force oscillated between $0.003$ and $0.012$ while FIRE
+reset, and the top image moved by only $2\times10^{-4}$ over the last 3,600 iterations. That points to the optimiser
+stalling on a stiff band: the largest curvature is about 1,300 and the softest about 0.01.
+
+**What changes.**
+- **Optimiser.** Global L-BFGS on the stacked NEB forces of the movable images (Sheppard, Terrell and Henkelman,
+  J. Chem. Phys. 128, 134106 (2008)):
+  - memory 20;
+  - initial inverse curvature $0.01$;
+  - each image moves at most $0.1$ per step;
+  - the memory resets whenever a step is not a descent direction for the NEB force.
+
+  Script: `e03g2_neb_lbfgs.py`.
+- **Start.** The final band of the failed run (`neb_alpha_beta_path.npy`), with the climbing image on from the
+  first step, as it was at the end of that run.
+- **Cap.** 10,000 iterations.
+
+**What does not change.**
+- the endpoints, the 11 images, the tangent, the spring and the climbing-image rule;
+- the convergence line, $10^{-3}$;
+- gates G2 and G3, and how the result is read: as an upper bound, compared with the sphaleron.
+
+**The record.** The FIRE run stays FAILED. Amendment 1 is a new run under these written rules, and its result is
+reported beside the failure, not in place of it.

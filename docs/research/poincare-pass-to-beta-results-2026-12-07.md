@@ -54,3 +54,48 @@ and `neb_alpha_beta_path.npy`.
 3. **Pair 2 ($\theta\to\beta^*$),** as registered, once pair 1 is scored.
 
 Neither 1 nor 2 starts until it is written down first.
+
+## Amendment 1 result (8 December 2026)
+
+Amendment 1 swapped the optimiser for global L-BFGS on the NEB forces and restarted from the failed band. It was
+registered (eb2e3b02) before it ran. Receipts: `e03g2_neb_alpha_beta.{json,txt}`, `neb2_alpha_beta_path.npy`,
+`neb2_saddle.npy`, `e03g3_gates.{py,json,txt}`.
+
+**G1, convergence: PASS.** After 5,212 iterations the largest NEB force is $9.0\times10^{-4}$, below
+$10^{-3}$. The climbing image has gradient norm $2.9\times10^{-4}$.
+
+**G2, a pass: PASS, as registered.**
+- The full 540×540 Hessian at the climbing image has symmetrisation error $4.4\times10^{-7}$.
+- Its spectrum is one negative eigenvalue, $-41.76$; six at numerical zero, from $-1.08\times10^{-6}$ to
+  $7.05\times10^{-6}$ (the six symmetry modes); then a gap to $8.5\times10^{-4}$.
+- Beyond the six zero modes there is exactly one negative eigenvalue.
+- **Disclosure.** As first written, the gate script counted every eigenvalue below $-10^{-6}$ and printed 2. One of
+  the six symmetry zero modes sits at $-1.08\times10^{-6}$. The registration's wording ("beyond the six symmetry
+  zero modes") is what is scored here. The script now sets the six aside explicitly, and both counts are recorded in
+  `e03g3_gates.json`.
+
+**G3, the ends: PASS.** $120\cdot\mathrm{CS}$ is $1.0000$ at $\alpha$ and $-71.0004\equiv49 \pmod{120}$ at
+$\beta^*$. Along the band it falls monotonically (1.0, −1.0, −6.5, −14.8, −24.9, −35.7, −46.7, −56.6, −64.4, −69.4,
+−71.0).
+
+**The result.** In the 540-coordinate truncation, at $t=1$, there is a saddle of index one between $\alpha$ and
+this copy of $\beta$, at energy
+$$
+E_{\rm pass}=453.381\ \text{(builder units)}\approx28.3\ \text{(BVQ units)},
+$$
+about 300 times the homogeneous sphaleron ($1.5$). The profile is
+0 → 47.7 → 173.8 → 313.2 → 416.1 → **453.4** → 414.9 → 310.7 → 172.6 → 49.3 → 0.16.
+
+**How to read it, as registered.**
+- This is an **upper bound** on the lowest pass between these sectors. Adding sectors can only open lower roads.
+- This copy of $\beta$ is $72/120$ of a Chern–Simons unit from $\alpha$. The copy at $49/120$, which is $48/120$ away,
+  is not in this truncation, so a lower pass to it is not ruled out.
+- Read against the comparison: the soft multiplet does lead downhill into $\beta$, but over this route the climb
+  from $\alpha$ is far costlier than the known $\theta$–$\alpha$ tunnel.
+- The profile's near-symmetry (to within about 1%) is still an unexamined hint of a symmetry carrying $\alpha$ onto
+  $\beta^*$.
+
+**Next, not yet registered.**
+- Pair 2 ($\theta\to\beta^*$), as registered.
+- A route to the $49/120$ copy of $\beta$, which needs a large gauge transformation the truncation cannot express.
+- The symmetry hint.

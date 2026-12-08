@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\dgshorttitle}{Ranking Molecules by Structured Distance}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../../papers/dgstyle}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\FGW}{\mathrm{FGW}}
+\newcommand{\cuts}{\operatorname{cuts}}
+\title{Ranking Molecules by Structured Distance\\[3pt]\large The mathematics behind the geometric ranker (draft for registration)}
+\author{Bee Rosa Davis\\[1pt]{\normalsize\itshape Davis Geometric}}
+\date{8 December 2026 \\ \small Draft. Not yet registered; nothing has been run.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I define one object for a measured MS/MS spectrum and one for a candidate
+molecule, both of the same mathematical type: a finite set with weights, a
+feature on each point, and a metric on the set that records structure. I compare
+the two with the fused Gromov--Wasserstein distance, and I rank candidates by
+that distance and nothing else. The note proves, or cites to a specific source,
+every property the ranking relies on:
+\begin{itemize}
+\item every ingredient is a metric;
+\item a candidate's score can differ from a structurally close candidate's only
+  by their distance;
+\item the score is stable under mass error;
+\item the structure-free case is exactly the assignment problem that greedy,
+  Voracity and the MILP solve.
+\end{itemize}
+The last point is what makes the experiment clean. Structure enters through one
+parameter, \(\alpha\). Setting \(\alpha=0\) turns it off and leaves everything
+else identical.
+\end{abstract}
+
+\section{Why the previous pipeline could not test the idea}
+
+The rebuilt ranker scored candidate \(c\) for query \(q\) as
+\[
+s_{qc}=b_{qc}+\bigl(x^{38}_{qc}/\sigma\bigr)^{\!\top}\theta+g_\phi(G_{qc},z_{qc}),
+\]
+a frozen neural baseline \(b\) (FPNet), a linear head on 38 older features, and a
+graph correction \(g_\phi\) initialised at zero and trained for two epochs. The
+assignment solver entered only through the selection flags \(z\).
+
+In the saved fold-0 scores the spread of \(s\) across 33,991 scored candidates
+is \(7.5\). Replacing greedy by Voracity moves \(s\) by \(0.0066\) (standard
+deviation of the difference). Removing the assignments entirely moves it by
+\(0.037\).
+
+The geometry was a residual of about one part in a thousand on a score decided
+by something else. That is why the correct molecule's rank changed on 1 of 768
+queries. It is also why every rebuild gave the same numbers. Nothing below uses
+a learned baseline: the distance is the score.
+
+\section{The objects}
+
+\begin{definition}[Structured space]
+A \emph{structured space} is \(X=(V,\mu,\varphi,C)\):
+\begin{itemize}
+\item \(V\) is a finite set;
+\item \(\mu\) is a probability vector on \(V\) with every entry positive;
+\item \(\varphi:V\to\Omega\) is a feature map into a metric space
+  \((\Omega,d_\Omega)\);
+\item \(C:V\times V\to[0,\infty)\) is a metric on \(V\).
+\end{itemize}
+\end{definition}
+
+\paragraph{The feature space.}
+Let \(\Omega=\mathbb R\cup\{\ast\}\), where a real point is an ion mass in daltons
+and \(\ast\) is a \emph{void} that stands for ``no partner''. Fix \(\tau>0\) and
+\(\lambda>0\), and put
+\[
+d_\Omega(x,y)=\min\!\Bigl(\tfrac{|x-y|}{\tau},\,2\lambda\Bigr),\qquad
+d_\Omega(x,\ast)=\lambda,\qquad d_\Omega(\ast,\ast)=0 .
+\]
+Throughout, \(\tau=0.01\) Da. This is the legacy tolerance
+\(\max(0.01\text{ Da},15\,\text{ppm})\) below 667 Da, where nearly all fragments
+lie. Above 667 Da it is slightly stricter. That departure is declared, not hidden.
+
+\begin{lemma}\label{lem:omega}
+\(d_\Omega\) is a metric on \(\Omega\).
+\end{lemma}
+\begin{proof}
+\emph{On \(\mathbb R\).} \(|x-y|/\tau\) is a metric, and \(\min(d,K)\) of a metric
+is a metric for any \(K>0\). Symmetry and positivity are clear, and the
+triangle inequality holds because \(\min(a+b,K)\le\min(a,K)+\min(b,K)\).
+
+\emph{With the void.} For real \(x,y\),
+\(d_\Omega(x,y)\le2\lambda=d_\Omega(x,\ast)+d_\Omega(\ast,y)\). Also
+\(d_\Omega(x,\ast)=\lambda\le d_\Omega(x,y)+\lambda=d_\Omega(x,y)+d_\Omega(y,\ast)\).
+The remaining cases are equalities.
+\end{proof}
+
+\paragraph{The candidate object.}
+For a candidate molecule \(c\), the fragment catalogue (RDKit bond cuts, at most
+two) gives ion forms \(f\), each with a cut set \(\cuts(f)\) and a mass \(m_f\).
+The uncut precursor ion is the root \(r\), with \(\cuts(r)=\varnothing\). Let
+\(V_c=\{r\}\cup F_c\cup\{v\}\), with \(v\) the void, and define
+\[
+C_c(f,f')=\min\Bigl(|\cuts(f)\,\triangle\,\cuts(f')|+\mathbf 1[f\ne f'],\;\Lambda\Bigr),
+\qquad C_c(v,\cdot)=\Lambda,\quad C_c(v,v)=0 .
+\]
+This counts the bond-cleavage steps separating two fragments, plus one if they are
+different nodes. The features are \(\varphi(f)=m_f\) and \(\varphi(v)=\ast\).
+The weights are \(\rho\) on the root, \(1-\rho-\nu\) shared equally over \(F_c\),
+and \(\nu\) on the void.
+
+\paragraph{The spectrum object.}
+For query \(q\), with measured peaks \(p\) of mass \(m_p\) and intensity \(I_p\),
+and precursor mass \(m_0\), let \(V_q=\{0\}\cup P_q\cup\{v\}\). The weights are
+\(\rho\) on the precursor node \(0\), \((1-\rho-\nu)\,\sqrt{I_p}/\sum\sqrt{I}\) on
+the peaks (the legacy square-root weighting), and \(\nu\) on the void.
+
+The structure comes from a fixed neutral-loss library \(L\subset(0,\infty)\),
+declared before any data is read. Peaks \(p,p'\) with \(m_p>m_{p'}\) get an edge
+of cost
+\[
+e(p,p')=1+\min_{\ell\in L}\frac{|(m_p-m_{p'})-\ell|}{\tau'} .
+\]
+The \(1\) makes one edge cost one cleavage step, so the two sides are measured in
+the same unit. Let \(\mathrm{sp}(p,p')\) be the shortest-path length in this
+weighted graph, and put
+\[
+C_q(p,p')=\min\bigl(\mathrm{sp}(p,p'),\,\Lambda\bigr),\qquad C_q(v,\cdot)=\Lambda,\quad C_q(v,v)=0 .
+\]
+
+\begin{lemma}\label{lem:struct}
+\(C_c\) and \(C_q\) are metrics.
+\end{lemma}
+\begin{proof}
+\emph{\(C_c\).} The size of the symmetric difference is a metric on sets
+(Hamming). Adding \(\mathbf 1[f\ne f']\) keeps it a metric. It makes distinct
+nodes with equal cut sets positive, and
+\(\mathbf 1[x\ne z]\le\mathbf 1[x\ne y]+\mathbf 1[y\ne z]\). Truncation at
+\(\Lambda\) preserves the metric (Lemma~\ref{lem:omega}).
+
+\emph{\(C_q\).} Edge costs are at least 1. So shortest-path length on the graph
+completed with \(+\infty\) for missing pairs is an extended metric, and
+\(\min(\cdot,\Lambda)\) makes it finite.
+
+\emph{The void row.} The void lies at \(\Lambda\) from every other node. All
+other entries are at most \(\Lambda\), so the triangle inequality holds by the
+same argument as in Lemma~\ref{lem:omega}.
+\end{proof}
+
+\begin{remark}
+\(C_q\) is computed from the spectrum and the fixed library alone, never from the
+candidate. That is what lets one spectrum object be compared with every candidate
+by a single distance. Why does \(C_q\) use a loss library rather than raw mass
+differences? If the features already match peaks to fragments, raw mass
+differences add nothing. The library is the part that carries chemistry.
+\end{remark}
+
+\section{The distance and the ranking}
+
+\begin{definition}[Fused Gromov--Wasserstein, exponent one]
+For structured spaces \(X\) and \(Y\) and \(\alpha\in[0,1]\),
+\[
+\FGW_\alpha(X,Y)=\min_{\pi\in\Pi(\mu_X,\mu_Y)}\;
+(1-\alpha)\sum_{i,j}d_\Omega\bigl(\varphi(i),\varphi(j)\bigr)\pi_{ij}
++\alpha\sum_{i,j,k,l}\bigl|C_X(i,k)-C_Y(j,l)\bigr|\,\pi_{ij}\pi_{kl},
+\]
+where \(\Pi\) is the set of couplings with the given marginals.
+\end{definition}
+
+The minimum exists: the objective is continuous and \(\Pi\) is a non-empty
+compact polytope.
+
+\paragraph{Cited fact.}
+Vayer, Chapel, Flamary, Tavenard and Courty~\cite{vayer} prove that \(\FGW\)
+with exponent one is a distance on structured spaces up to strong isomorphism:
+measure-preserving bijections that preserve both the features and the structure
+metric. For larger exponents they prove only a relaxed triangle inequality.
+
+\emph{Before registration I will check their exact statement, including their
+exponent conventions and whether the structure matrices must be metrics. The
+registration will quote it.} Everything below that uses the triangle inequality
+is conditional on that check.
+
+\paragraph{The ranking rule.}
+\[
+\text{rank candidates of }q\text{ by increasing }\ \FGW_\alpha(S_q,K_c).
+\]
+No baseline, learned head or correction is added.
+
+\begin{theorem}[Structure decides the rank]\label{thm:lip}
+For a query \(q\) and candidates \(c,c'\), the exact distances satisfy
+\[
+\bigl|\FGW_\alpha(S_q,K_c)-\FGW_\alpha(S_q,K_{c'})\bigr|\le\FGW_\alpha(K_c,K_{c'}) .
+\]
+\end{theorem}
+\begin{proof}
+The triangle inequality, applied in both directions.
+\end{proof}
+
+\begin{corollary}
+Candidates are points of one metric space, and the query is a point of the same
+space. A candidate's score is fixed by where it sits. Two candidates can only be
+separated by the query if they are themselves apart: no amount of ``other
+evidence'' enters. A candidate strongly isomorphic to the correct one ties with
+it. This is a real limit, and stereoisomers with identical fragment sets are the
+expected case. Ties are scored at their mean rank.
+\end{corollary}
+
+\begin{theorem}[The structure-free case is the assignment problem]\label{thm:alpha0}
+At \(\alpha=0\), \(\FGW_0(S_q,K_c)\) is a linear transportation problem with cost
+\(d_\Omega(m_p,m_f)\): the truncated mass error, or \(\lambda\) for an
+assignment to the void. It has an optimal coupling with at most
+\(|V_q|+|V_c|-1\) nonzero entries. When all atoms on both sides carry equal mass,
+it has a permutation optimum, which is the peak-to-fragment assignment.
+\end{theorem}
+\begin{proof}
+The quadratic term vanishes, leaving a linear program over the transportation
+polytope.
+\begin{itemize}
+\item Basic feasible solutions of the transportation polytope have support
+  forming a forest on the bipartite graph. Hence they have at most
+  \(|V_q|+|V_c|-1\) nonzeros.
+\item With equal masses the polytope is the Birkhoff polytope, scaled. Its
+  vertices are permutation matrices (Birkhoff--von Neumann).
+\item A linear objective attains its minimum at a vertex.
+\end{itemize}
+\end{proof}
+
+\begin{remark}
+Greedy, Voracity and the MILP are solvers, heuristic or exact, for assignment
+problems of this kind. So \(\alpha=0\) is the structure-free method, and
+\(\alpha>0\) adds the structure and nothing else. The comparison
+\(\alpha^\ast\) against \(0\) is the clean test of whether structure helps ranking.
+\end{remark}
+
+\begin{theorem}[Stability under mass error]\label{thm:stab}
+Suppose every peak mass and the precursor mass move by at most \(\delta\), with
+weights and structure library fixed. Let \(S'_q\) be the perturbed object. Then
+for every candidate,
+\[
+\bigl|\FGW_\alpha(S'_q,K_c)-\FGW_\alpha(S_q,K_c)\bigr|
+\le(1-\alpha)\frac{\delta}{\tau}+\alpha\,\frac{2n\,\delta}{\tau'},
+\]
+where \(n=|V_q|\).
+\end{theorem}
+\begin{proof}
+The two objects share \(V_q\) and \(\mu\), so they share the same set of
+couplings. For a fixed coupling \(\pi\):
+\begin{itemize}
+\item \emph{Feature term.} Each \(d_\Omega(m_p,\cdot)\) is \(1/\tau\)-Lipschitz
+  in \(m_p\), so this term changes by at most \((1-\alpha)(\delta/\tau)\sum\pi
+  =(1-\alpha)\delta/\tau\).
+\item \emph{Structure term.} Each mass difference moves by at most \(2\delta\), so
+  each edge cost moves by at most \(2\delta/\tau'\). A shortest path uses at most
+  \(n-1\) edges, and the minimum over paths of functions each changing by at most
+  \(2(n-1)\delta/\tau'\) changes by at most that much. Truncation does not
+  increase this. So every \(C_q\) entry moves by at most \(2n\delta/\tau'\), and
+  since \(\sum\pi_{ij}\pi_{kl}=1\) the term changes by at most \(\alpha\) times that.
+\end{itemize}
+Finally, \(|\min_\pi f-\min_\pi g|\le\sup_\pi|f-g|\).
+\end{proof}
+
+\section{Computing it, and what is exact}
+
+\begin{itemize}
+\item \textbf{\(\alpha=0\) is exact.} It is a linear program: network simplex, or
+  the existing MILP.
+\item \textbf{\(\alpha>0\) is a quadratic assignment-type problem.} It is solved by
+  the conditional-gradient (Frank--Wolfe) method of~\cite{vayer} as implemented in
+  POT~\cite{pot}, with deterministic initialisation at the product coupling
+  \(\mu_q\mu_c^\top\).
+\end{itemize}
+The computed value \(\widehat{\FGW}\) is the objective at a feasible coupling, so
+\[
+\widehat{\FGW}_\alpha\ \ge\ \FGW_\alpha
+\]
+always. For non-convex objectives the method converges to a stationary point at
+rate \(O(1/\sqrt t)\) in the Frank--Wolfe gap~\cite{lacoste}, not necessarily to
+the global minimum.
+
+Theorems~\ref{thm:lip} and~\ref{thm:stab} hold for the exact distance. Ranking uses
+\(\widehat{\FGW}\). So the registration includes a gate that measures the gap
+\(\widehat{\FGW}-\FGW\) on a random subsample of small instances, solved exactly
+as a mixed-integer program, and requires it to be small against the typical score
+spread. If it is not small, the theorems do not describe what was run, and that
+is reported.
+
+\section{What is and is not claimed}
+
+\paragraph{Claimed (proved or cited).}
+\begin{itemize}
+\item The ingredients are metrics (Lemmas~\ref{lem:omega},~\ref{lem:struct}).
+\item With the cited result, \(\FGW_\alpha\) is a distance (to be confirmed as
+  noted above), so rank differences are bounded by structural differences
+  (Theorem~\ref{thm:lip}).
+\item Ranks are stable under mass error (Theorem~\ref{thm:stab}).
+\item \(\alpha=0\) is the assignment problem (Theorem~\ref{thm:alpha0}).
+\end{itemize}
+
+\paragraph{Not claimed.}
+\begin{itemize}
+\item That this space is a Riemannian manifold. It is a finite metric
+  construction. Sturm~\cite{sturm} shows the related Gromov--Wasserstein space of
+  metric measure spaces is geodesic, but nothing here depends on that.
+\item That the fragment catalogue or the loss library describes real chemistry.
+\item That structure will help. Earlier evidence points the other way: in F3,
+  removing parent links nearly tied the full method. This construction lets the
+  data answer the question with nothing else in the score.
+\end{itemize}
+
+\paragraph{Choices to fix before registering.}
+\begin{itemize}
+\item the loss library \(L\), declared and cited before data;
+\item the grid for \(\alpha,\lambda,\nu,\rho,\Lambda,\tau'\);
+\item whether to keep \(\tau\) absolute (as here) or reproduce the legacy maximum
+  rule exactly;
+\item whether fragment weights should be uniform (as here) or come from a
+  declared fragmentation model.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{vayer} T.~Vayer, L.~Chapel, R.~Flamary, R.~Tavenard and N.~Courty,
+\emph{Fused Gromov--Wasserstein distance for structured objects},
+Algorithms 13 (2020) 212, \href{https://doi.org/10.3390/a13090212}{doi:10.3390/a13090212};
+see also ICML 2019, \href{https://arxiv.org/abs/1805.09114}{arXiv:1805.09114}.
+\bibitem{memoli} F.~M\'emoli, \emph{Gromov--Wasserstein distances and the metric
+approach to object matching}, Found.\ Comput.\ Math.\ 11 (2011) 417--487.
+\bibitem{pot} R.~Flamary et al., \emph{POT: Python Optimal Transport},
+J.~Mach.\ Learn.\ Res.\ 22 (2021) 1--8.
+\bibitem{lacoste} S.~Lacoste-Julien, \emph{Convergence rate of Frank--Wolfe for
+non-convex objectives}, \href{https://arxiv.org/abs/1607.00345}{arXiv:1607.00345}.
+\bibitem{sturm} K.-T.~Sturm, \emph{The space of spaces: curvature bounds and
+gradient flows on the space of metric measure spaces},
+\href{https://arxiv.org/abs/1208.0434}{arXiv:1208.0434}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+{
+ "G0R1_metric": {
+  "identity_max": 0.0,
+  "symmetry_max": 0.0,
+  "triangle_max_violation": 0.0,
+  "closed_form_err": 1.8144374891448933e-12,
+  "pass_": true
+ },
+ "G0R2_stability": {
+  "max_shift_over_bound": 0.020327380984763714,
+  "pass_": true
+ },
+ "G0R3_planted_structure": {
+  "trials": 40,
+  "beta0_ties": 40,
+  "beta_pos_true_first": 40,
+  "pass_": true
+ },
+ "G0R4_planted_mass": {
+  "trials": 40,
+  "beta0_true_first": 40,
+  "beta_pos_true_first": 40,
+  "pass_": true
+ },
+ "G0R5_quadrature": {
+  "max_change_step8_vs16": 1.2540857241560843e-11,
+  "pass_": true
+ },
+ "G0R6_invariance": {
+  "max_change": 4.440892098500626e-16,
+  "pass_": true
+ },
+ "all_pass": true
+}

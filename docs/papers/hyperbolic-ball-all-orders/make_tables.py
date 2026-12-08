@@ -73,6 +73,38 @@ def cert_table():
         print(r"\bottomrule", r"\end{tabular}", sep="\n", file=fh)
 
 
+def gap_table():
+    """Certified l=1 minus l=0 gap from the paired certificates in dimensions n and n+2 (dimension shift)."""
+    import mpmath as mp
+    mp.mp.dps = 40
+    rows = list(csv.DictReader(open(HERE / "checks" / "certified-all-dimensions.csv")))
+    get = lambda n, R: next(r for r in rows if int(r["n"]) == n and float(r["R"]) == R)  # noqa: E731
+    with (TAB / "gap.tex").open("w", encoding="utf-8", newline="\n") as fh:
+        print(r"\begin{tabular}{@{}rrll@{}}", r"\toprule", sep="\n", file=fh)
+        print(r"$n$ & $R$ & $\lambda_2-\lambda_1$, certified digits & half-width \\", r"\midrule", sep="\n", file=fh)
+        for n in (2, 3, 4, 6, 8):
+            a = mp.mpf(n - 1) / 2
+            for R in (20.0, 40.0):
+                lo, hi = get(n, R), get(n + 2, R)
+                gap = (mp.mpf(hi["lambda1_from_series"]) - (a + 1) ** 2) - (mp.mpf(lo["lambda1_from_series"]) - a ** 2)
+                hw = float(lo["certified_half_width"]) + float(hi["certified_half_width"])
+                places = min(int(-math.log10(hw)), 21)   # the receipt stores about 24 decimals per eigenvalue
+                print(f"{n} & {int(R)} & ${Decimal(mp.nstr(gap, 40)):.{places}f}$ & {sci(hw)} \\\\", file=fh)
+        print(r"\bottomrule", r"\end{tabular}", sep="\n", file=fh)
+
+
+def wall_table():
+    import json
+    d = json.loads((HERE / "checks" / "review-expansions.json").read_text())
+    with (TAB / "wall-term.tex").open("w", encoding="utf-8", newline="\n") as fh:
+        print(r"\begin{tabular}{@{}rrrrr@{}}", r"\toprule", sep="\n", file=fh)
+        print(r"$n$ & $R$ & $\lambda_1-\alpha^2-q^2$ & $-2\pi^2\alpha(\alpha-1)e^{-2R}/W^3$ & relative error \\",
+              r"\midrule", sep="\n", file=fh)
+        for r in d["first_wall_term"]:
+            print(f"{r['n']} & {r['R']} & {sci(r['actual'])} & {sci(r['predicted'])} & {float(r['rel_err']):.3f} \\\\", file=fh)
+        print(r"\bottomrule", r"\end{tabular}", sep="\n", file=fh)
+
+
 def main():
     TAB.mkdir(exist_ok=True)
     disk = coefficients(None, 14)
@@ -83,6 +115,8 @@ def main():
     coeff_table("disk-coefficients.tex", disk, [N for N in range(2, 15) if N not in (3, 4, 6)])
     coeff_table("n4-coefficients.tex", coefficients(1, 11), [5, 7, 8, 9, 10, 11])
     cert_table()
+    gap_table()
+    wall_table()
     print("wrote", sorted(p.name for p in TAB.glob("*.tex")))
 
 

@@ -38,7 +38,7 @@ space $\HH^n$, and put $\alpha=(n-1)/2$. The terms $\alpha^2+\pi^2/R^2$ and the 
 I give the whole expansion.
 
 With $W=R+\psi(1)-\psi(\alpha)$, the eigenvalue is
-$\lambda_1=\alpha^2+\sum_{N\ge2}C_NW^{-N}+O(e^{-2R}/W^2)$, and the series converges.
+$\lambda_1=\alpha^2+\sum_{N\ge2}C_NW^{-N}+O(e^{-2R}/W^3)$, and the series converges.
 Every coefficient follows from one rule, $C_N=\tfrac{2}{N}[u^{N-2}](\pi+g_\alpha(u))^N$. Here $g_\alpha$ is
 an explicit odd series whose coefficients are differences of Hurwitz zeta values.
 
@@ -54,23 +54,29 @@ consequences:
 With explicit constants, the same argument encloses $\lambda_1(R)$ rigorously for every $R\ge R_n$, with
 no eigenvalue solver. I verify this in interval arithmetic for $2\le n\le10$ on all of $[R_n,1000]$, with
 $R_n\le7.5$, and analytically beyond. For example, $\lambda_1(20)$ of the disk is
-$0.271678838709000107\pm2.4\times10^{-19}$.
+$0.2716788387090001075\pm2.4\times10^{-19}$.
+The same rule gives every radial eigenvalue. Through a dimension shift, it also gives every non-radial level and
+the fundamental gap at all orders, with certified values.
 \end{abstract}
 
 \section{Introduction}
 
 A geodesic ball $B_R$ in $\HH^n$ (curvature $-1$) is the simplest curved room. Its lowest Dirichlet note
-$\lambda_1(R)$ tends to McKean's floor $\alpha^2=(n-1)^2/4$ as $R\to\infty$~\cite{McKean}. Two terms of the
-approach are known:
+$\lambda_1(R)$ tends to McKean's floor $\alpha^2=(n-1)^2/4$ as $R\to\infty$~\cite{McKean}. Its first two corrections are known, and so are some exact cases:
 \begin{itemize}
 \item The leading correction $\pi^2/R^2$ is due to Savo~\cite{Savo} and Artamoshin~\cite{Artamoshin}.
 \item Kristály~\cite{Kristaly} found the $R^{-3}$ term. In the variable $W=R+\psi(1)-\psi(\alpha)$ it is
   exactly $\lambda_1\approx\alpha^2+\pi^2/W^2$. For the disk the shift is $2\log 2$.
-\item Park~\cite{Park} reads the same constant as a zero-energy scattering length.
+\item Park~\cite{Park} reads the same constant as a zero-energy scattering length. In even dimension
+  $n=2p+2$ he writes the $R^{-3}$ coefficient as $4\pi^2(\sum_{j=1}^{p}\frac1{2j-1}-\log2)$. This is exactly
+  $-2\pi^2\ell_\alpha$, since $\psi(1)-\psi(p+\tfrac12)=2\log2-2\sum_{j\le p}\frac1{2j-1}$.
+\item Nguyen, Stancu and Wei~\cite{NSW} bound the fundamental gap of a ball by $C(n)/R^3$.
 \item In $\HH^3$ the formula $\lambda_1=1+\pi^2/R^2$ is exact (Savo~\cite{Savo}, Borisov--Freitas~\cite{BF}).
 \end{itemize}
 I found no result beyond $R^{-3}$. That includes the zeros of the conical function
 $P_{-1/2+i\tau}(\cosh R)$ in $\tau$, which give the $n=2$ case directly~\cite{DLMF}.
+Kristály states his $R^{-3}$ term separately for odd and even $n$. Here the single digamma shift $\ell_\alpha$
+covers both, and the whole series is stated once for every $n$.
 
 This paper gives the rest, in three theorems.
 \begin{itemize}
@@ -105,7 +111,8 @@ $F$ in $\varepsilon_\alpha$ satisfies $|F-1|<1$,
 \[
 \phi_k(R)=2\,|T_k(R)|\,\sin\Theta_\alpha(k,R),\qquad |T_k(R)|>0 .
 \]
-So $\alpha^2+k^2$ is a Dirichlet eigenvalue of $B_R$ exactly when $\Theta_\alpha(k,R)\in\pi\mathbb Z$.
+So $\alpha^2+k^2$ is a radial Dirichlet eigenvalue of $B_R$ exactly when $\Theta_\alpha(k,R)\in\pi\mathbb Z$.
+(Non-radial eigenvalues are reached through Proposition~\ref{prop:shift}.)
 In $\HH^3$, $\varepsilon_1\equiv0$.
 \end{theorem}
 
@@ -167,7 +174,8 @@ The series~\eqref{eq:g} converges for $|u|<\min(\alpha,1)$, which is $1/2$ for t
 $n\ge3$. Without the wall term, the first root solves $Wk-g_\alpha(k)=\pi$.
 
 \begin{theorem}[All orders]\label{thm:allorders}
-Set $r=0.44$, $W_0=8.4944$ for $n=2$, and $r=0.88$, $W_0=4.2472$ for $n\ge3$.
+Let $G=\zeta(3)(\artanh0.88-0.88)=0.595941\ldots$ and $W_0=(\pi+G)/r$, with $r=0.44$ for $n=2$
+($W_0=8.494395\ldots$) and $r=0.88$ for $n\ge3$ ($W_0=4.247197\ldots$).
 \begin{enumerate}
 \item For $|t|<1/W_0$ the equation $q=t(\pi+g_\alpha(q))$ has a unique root with $|q|<r$, analytic in $t$,
   and
@@ -179,17 +187,17 @@ C_N=\frac2N[u^{N-2}](\pi+g_\alpha(u))^N
 Moreover $\bigl|q(t)^2-\sum_{N\le M}C_Nt^N\bigr|\le r^2(W_0|t|)^{M+1}/(1-W_0|t|)$.
 \item For $R\ge R_n$ (Theorem~\ref{thm:certified}),
 \[
-\lambda_1(R)=\alpha^2+q(1/W)^2+\rho,\qquad|\rho|\le\eta(2q_{\rm up}+\eta)=O_n\bigl(e^{-2R}/W^2\bigr),
+\lambda_1(R)=\alpha^2+q(1/W)^2+\rho,\qquad|\rho|\le\eta(2q_{\rm up}+\eta)=O_n\bigl(e^{-2R}/W^3\bigr),
 \]
-with $\eta$ and $q_{\rm up}$ as in~\eqref{eq:eta}. Hence $\lambda_1=\alpha^2+\sum_NC_NW^{-N}+O(e^{-2R}/W^2)$,
+with $\eta$ and $q_{\rm up}$ as in~\eqref{eq:eta}. Hence $\lambda_1=\alpha^2+\sum_NC_NW^{-N}+O(e^{-2R}/W^3)$,
 and the series converges.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 On $|u|=r$, the bound $|c_m|\le2^m\zeta(3)/m$ (disk) or $|c_m|\le\zeta(3)/m$ ($n\ge3$) gives
-$|g_\alpha|\le\zeta(3)(\artanh 0.88-0.88)<0.5960$. In both cases $|\zeta(m,\alpha)-\zeta(m,1)|$ is at most
-$(2^m-2)\zeta(m)$ or $\zeta(m)$. So $|t(\pi+g)|<r$ when $|t|<r/(\pi+0.5960)=1/W_0$.
+$|g_\alpha|\le G$. In both cases $|\zeta(m,\alpha)-\zeta(m,1)|$ is at most
+$(2^m-2)\zeta(m)$ or $\zeta(m)$. So $|t(\pi+g)|<r$ when $|t|<r/(\pi+G)=1/W_0$.
 
 Rouché's theorem gives one root in $|u|<r$. It is simple, so it is analytic in $t$, and the
 Lagrange--Bürmann formula applied to $q^2$ gives the coefficient rule. Expanding
@@ -291,9 +299,9 @@ Let $2\le n\le10$ and $R\ge R_n$ (Table~\ref{tab:cert}). Let $P(u)$ bound $\sup_
 $P(u)=2\zeta(3)(2u)^2/(1-4u^2)$ for $n=2$ and $P(u)=\zeta(3)u^2/(1-u^2)$ for $n\ge3$. Let $k_{\rm ray}$ be the
 Rayleigh bound below, and define
 \begin{equation}\label{eq:eta}
-k_{\rm up}=\frac{\pi+0.5960+k_{\rm ray}E_1}{W},\qquad
+k_{\rm up}=\frac{\pi+G+k_{\rm ray}E_1}{W},\qquad
 \eta=\frac{k_{\rm up}E_1}{W-P(k_{\rm up})},\qquad
-q_{\rm up}=\frac{\pi+0.5960}{W}.
+q_{\rm up}=\frac{\pi+G}{W}.
 \end{equation}
 Then
 \[
@@ -332,7 +340,9 @@ Every hypothesis holds with a margin that only grows with $R$.
 \input{tables/certified.tex}
 \caption{Theorem~\ref{thm:certified} with $M=80$: the certified radius $R_n$, the number of interval cells
 covering $[R_n,1000]$, and the certified half-width at three radii. Every enclosure contains the first zero
-of $\phi_k(R)$, computed directly at 110 digits (\texttt{checks/certified-all-dimensions.csv}).}
+of $\phi_k(R)$, computed directly at 110 digits (\texttt{checks/certified-all-dimensions.csv}). In $\HH^3$
+($n=3$) the eigenvalue is exactly $1+\pi^2/R^2$. That row is the same general certificate applied blindly; its
+bounds do not know that $g_1\equiv0$ and $\varepsilon_1\equiv0$.}
 \label{tab:cert}
 \end{table}
 
@@ -351,6 +361,82 @@ It grows slowly with $n$ through the hypergeometric parameters.}
 \label{fig:cert}
 \end{figure}
 
+\section{Three consequences}\label{sec:more}
+
+\paragraph{The first wall term, explicitly.}
+Expand the hypergeometric factor in $\varepsilon_\alpha$ to first order in $\csch^2R\approx4e^{-2R}$. With
+$a=\tfrac{\alpha-ik}2$, $b=\tfrac{1-\alpha-ik}2$ and $c=1-ik$, the first term gives
+$\arg F\approx e^{-2R}k\bigl(1+\alpha(\alpha-1)/(1+k^2)\bigr)$. Adding $k\log(1-e^{-2R})\approx-ke^{-2R}$ leaves
+\[
+\varepsilon_\alpha(k,R)=\frac{\alpha(\alpha-1)\,k}{1+k^2}\,e^{-2R}+O(e^{-4R}),
+\]
+and, through $Wk-g(k)=\pi-\varepsilon$,
+\[
+\lambda_1-\alpha^2-q(1/W)^2=-\frac{2\pi^2\alpha(\alpha-1)}{W^3}\,e^{-2R}\,\bigl(1+O(W^{-1})\bigr).
+\]
+It vanishes at $\alpha=1$, as it must. It has the sign of $\alpha(1-\alpha)$: it is positive for the disk and
+negative for $n\ge4$. Table~\ref{tab:wall} compares it with the exact difference. It is within $1\%$ for the disk
+and within $3\%$ at $R=20$ for $n=4,6$, and the gap closes like $1/W$.
+
+This leading-order formula is derived, not certified. Building it into Theorem~\ref{thm:certified}, with a bound
+on the next term, would tighten every enclosure past $R\approx10$ by about a factor of $100$. That is the next
+refinement.
+
+\begin{table}[t]\centering\small
+\input{tables/wall-term.tex}
+\caption{The first wall term against the exact difference between the first eigenvalue and the phase root, both
+computed at 110 digits (\texttt{checks/review-expansions.json}).}
+\label{tab:wall}
+\end{table}
+
+\paragraph{Every radial eigenvalue.}
+By Theorem~\ref{thm:phase}, the $j$-th radial Dirichlet eigenvalue sits at $\Theta=j\pi$. The argument of
+Theorem~\ref{thm:allorders}, with $\pi$ replaced by $j\pi$, gives
+\[
+\lambda^{\rm rad}_j=\alpha^2+\sum_{N\ge2}C^{(j)}_NW^{-N}+O(e^{-2R}),\qquad
+C^{(j)}_N=\frac2N[u^{N-2}](j\pi+g_\alpha(u))^N,
+\]
+convergent for $W>(j\pi+G)/r$. Against direct zeros, $j=2,3$ agree to the size of the wall term in $\HH^2$ and
+$\HH^4$ at $R=20$ and $40$. One case lies outside the disk of convergence: the disk with $j=3$ at $R=20$, where
+$W=21.39<(3\pi+G)/0.44=22.77$. There the series misses by $3\times10^{-6}$, so the radius condition is real.
+
+\paragraph{Non-radial eigenvalues, and the gap at all orders.}
+\begin{proposition}[Dimension shift]\label{prop:shift}
+Let $f(r)Y_l$ be an eigenfunction of $B_R\subset\HH^n$, where $Y_l$ is a spherical harmonic of degree $l$. Then
+$f=(\sinh r)^l h$, where $h$ is a radial eigenfunction of the ball of the same radius in $\HH^{n+2l}$, and
+\[
+\lambda=\lambda^{\rm rad}(\HH^{n+2l})-l(l+n-1),\qquad l(l+n-1)=\alpha_{n+2l}^2-\alpha_n^2 .
+\]
+\end{proposition}
+This is the usual separation of variables. Substituting $f=(\sinh r)^lh$ into
+$f''+(n-1)\coth r\,f'-l(l+n-2)\sinh^{-2}r\,f+\lambda f=0$ turns the centrifugal term into the radial equation of
+$\HH^{n+2l}$. Direct shooting of the degree-$l$ equation agrees to $10^{-14}$--$10^{-21}$
+(\texttt{checks/check-review-expansions.py}).
+
+So the whole spectrum comes from radial problems in higher dimension, and every level has its own all-order series.
+For large $R$ the second eigenvalue is the $l=1$ level: its series starts at $\pi^2/W'^2$ with
+$W'=R+\psi(1)-\psi(\alpha+1)$, below the second radial level at $4\pi^2/W^2$. Raising $l$ raises the level by
+min--max. Hence
+\[
+\lambda_2-\lambda_1=q_{\alpha+1}(1/W')^2-q_\alpha(1/W)^2+O(e^{-2R}/W^3),
+\]
+with every coefficient from Theorem~\ref{thm:allorders}. Since $W-W'=\psi(\alpha+1)-\psi(\alpha)=1/\alpha$, the
+leading term is $\pi^2(W'^{-2}-W^{-2})\approx2\pi^2/(\alpha R^3)=4\pi^2/((n-1)R^3)$. That agrees with Park~\cite{Park},
+and it gives the constant in the $C(n)/R^3$ bound of~\cite{NSW} exactly, at all orders.
+
+The certificates of Theorem~\ref{thm:certified} in dimensions $n$ and $n+2$ together enclose the gap. The $l=1$
+level of $\HH^n$ is $\alpha_n^2$ plus the radial $k^2$ of $\HH^{n+2}$. Table~\ref{tab:gap} gives the gap for
+$n\le8$. The series matches direct zeros to $10^{-20}$ at $R=20$ and $10^{-38}$ at $R=40$.
+
+\begin{table}[t]\centering\small
+\input{tables/gap.tex}
+\caption{The fundamental gap, as the difference of the certified $l=0$ level (dimension $n$) and the $l=1$ level
+(the radial level of dimension $n+2$, shifted). The half-width is the sum of the two certificates'. Digits are
+rounded to the half-width and capped at the precision stored in the receipt. The ordering of the levels,
+$l=1$ below the second radial level, is read from their values.}
+\label{tab:gap}
+\end{table}
+
 \section{Discussion}
 
 \paragraph{What is new.}
@@ -360,7 +446,10 @@ The leading term and the shift $W$ are Savo's, Artamoshin's and Kristály's. Wha
 \item the convergent all-order series and its coefficient rule;
 \item the parity and ingredient structure of the coefficients, including the sign change between
   $\HH^2$ and $\HH^4$;
-\item explicit constants, and enclosures valid for every radius past $R_n$.
+\item explicit constants, and enclosures valid for every radius past $R_n$;
+\item one digamma formula for every dimension, where Kristály's expansion comes in two parity cases;
+\item every radial eigenvalue, every non-radial one through the dimension shift, and the fundamental gap at all
+  orders, with certified values.
 \end{itemize}
 In the variable $\tau=k$, Theorem~\ref{thm:allorders} is also a convergent large-$R$ expansion of the first
 zero of the conical function $P_{-1/2+i\tau}(\cosh R)$.
@@ -386,6 +475,8 @@ In \texttt{checks/}:
 \item \texttt{certify-all-dimensions.py} checks the exact condition and the pointwise certificates against
   direct zeros.
 \item \texttt{certify-all-radii.py} covers $[R_n,1000]$.
+\item \texttt{check-review-expansions.py} checks Section~\ref{sec:more}: the wall term, the $j$-th radial
+  eigenvalues, the dimension shift and the gap.
 \end{itemize}
 \texttt{make\_tables.py} and \texttt{make\_figures.py} regenerate every table and figure from these.
 
@@ -404,6 +495,8 @@ hyperbolic space, \emph{Math. Proc. Cambridge Philos. Soc.} 160 (2016) 191--208.
 arXiv:2606.10416 (2026).
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \S\S5.5, 5.7, 14.20, 15.4, 15.8,
 \url{https://dlmf.nist.gov}.
+\bibitem{NSW} X.~H.~Nguyen, A.~Stancu, G.~Wei, The fundamental gap of horoconvex domains in $\mathbb H^n$,
+\emph{Int. Math. Res. Not. IMRN}; arXiv:2101.10176.
 \bibitem{Lengths} B.~R.~Davis, \emph{By the Length of Its Ends}, v1.0, doi:10.5281/zenodo.24950842.
 \end{thebibliography}
 

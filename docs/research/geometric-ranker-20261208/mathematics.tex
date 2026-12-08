@@ -10,6 +10,7 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 \newcommand{\FGW}{\mathrm{FGW}}
@@ -183,10 +184,10 @@ with exponent one is a distance on structured spaces up to strong isomorphism:
 measure-preserving bijections that preserve both the features and the structure
 metric. For larger exponents they prove only a relaxed triangle inequality.
 
-\emph{Before registration I will check their exact statement, including their
-exponent conventions and whether the structure matrices must be metrics. The
-registration will quote it.} Everything below that uses the triangle inequality
-is conditional on that check.
+Checked against the journal version (\emph{Algorithms} 13 (2020) 212, Definition~8 and Theorem~1): for
+\(0<\alpha<1\) and exponent \(q=1\), with metric structure and features in a metric space, \(\FGW\) is symmetric
+and satisfies the triangle inequality. For \(q>1\) the inequality is relaxed by \(2^{q-1}\). It vanishes exactly
+on strongly isomorphic objects.
 
 \paragraph{The ranking rule.}
 \[
@@ -291,6 +292,73 @@ Theorems~\ref{thm:lip} and~\ref{thm:stab} hold for the exact distance. Ranking u
 as a mixed-integer program, and requires it to be small against the typical score
 spread. If it is not small, the theorems do not describe what was run, and that
 is reported.
+
+\section{Amendment: what can be computed exactly}\label{sec:amend}
+
+\paragraph{Exponent two, and the solver.}
+The exponent-one functional of Section~3 has a loss \(|C_X-C_Y|\) that cannot be decomposed. At real sizes (about
+130 spectrum nodes and 430 candidate nodes) its quadratic term is out of reach. Standard solvers handle the squared
+loss, exponent \(q=2\), for which Vayer et al.~\cite{vayer} (\emph{Algorithms} 13 (2020) 212, Theorem~1) prove
+only a relaxed triangle inequality, with factor \(2\).
+
+The squared problem is still non-convex. On small instances, conditional gradient from three deterministic starts
+ends 8--10\% above the global optimum found by spatial branch and bound (SCIP). That is the case even with
+\(5\times8\) nodes (receipt \texttt{g0f-gates.json}). So the computed number would not be the distance the theorems
+describe, and that arm is not run.
+
+\paragraph{The exact structural arm.}
+Each node \(i\) of an object \(X\) has a \emph{local profile} \(h_X(i)\): the law of \(C_X(i,\cdot)\) under
+\(\mu_X\). It is a probability measure on \([0,\Lambda]\) that records how node \(i\) sits in its object's structure.
+Let \(P=\mathcal P([0,\Lambda])\) carry the 1-Wasserstein metric \(W_1\). On \(\Omega\times P\) put
+\[
+\rho_\alpha\bigl((a,h),(b,h')\bigr)=(1-\alpha)\,d_\Omega(a,b)+\alpha\,W_1(h,h'),
+\]
+a metric, being a positive combination of metrics. Each object maps to a measure on this space by
+\(E_X=(\varphi,h_X)_\#\mu_X\). Define
+\[
+\Delta_\alpha(X,Y)=\min_{\pi\in\Pi(\mu_X,\mu_Y)}\sum_{i,j}\rho_\alpha\bigl((\varphi(i),h_X(i)),(\varphi(j),h_Y(j))\bigr)\,\pi_{ij}.
+\]
+This construction is related to the local-distribution lower bounds of Mémoli~\cite{memoli}. I have not verified
+that source's exact statements, and nothing below depends on them.
+
+\begin{proposition}[Exact, and a pseudometric]\label{prop:tlb}
+\(\Delta_\alpha(X,Y)=W_1^{\rho_\alpha}(E_X,E_Y)\), the 1-Wasserstein distance between the two image measures on
+\((\Omega\times P,\rho_\alpha)\). Hence \(\Delta_\alpha\) is symmetric, satisfies the triangle inequality with
+constant \(1\), and vanishes on identical objects. It is a linear program, solved exactly.
+\end{proposition}
+\begin{proof}
+\emph{First direction.} The cost depends on \(i,j\) only through the images \(F_X(i)=(\varphi(i),h_X(i))\) and
+\(F_Y(j)\). Any coupling \(\pi\) of \(\mu_X,\mu_Y\) pushes forward to a coupling of \(E_X,E_Y\) with the same cost,
+so \(W_1^{\rho_\alpha}(E_X,E_Y)\le\Delta_\alpha\).
+
+\emph{Second direction.} Take a coupling \(\gamma\) of \(E_X,E_Y\). Spread each atom \(\gamma(u,v)\) over the nodes
+\(i\in F_X^{-1}(u)\) and \(j\in F_Y^{-1}(v)\) in proportion to \(\mu_X(i)\mu_Y(j)\). This gives a coupling of
+\(\mu_X,\mu_Y\) with the same cost, so \(\Delta_\alpha\le W_1^{\rho_\alpha}(E_X,E_Y)\).
+
+\emph{Conclusion.} \(W_1\) on a metric space is a metric on its probability measures. Pulled back to objects, it is
+a pseudometric: two objects with the same image measure are at distance zero.
+\end{proof}
+
+\begin{corollary}
+For every query and candidates \(c,c'\),
+\(|\Delta_\alpha(S_q,K_c)-\Delta_\alpha(S_q,K_{c'})|\le\Delta_\alpha(K_c,K_{c'})\) for the computed values. At
+\(\alpha=0\), \(\Delta_0\) is the assignment problem of Theorem~\ref{thm:alpha0}. Under mass shifts of at most
+\(\delta\), the score moves by at most \((1-\alpha)\delta/\tau+\alpha\,2n\delta/\tau'\), as in
+Theorem~\ref{thm:stab}.
+\end{corollary}
+
+\paragraph{What it keeps and what it loses.}
+\emph{Keeps:}
+\begin{itemize}
+\item every node individually;
+\item its mass;
+\item its full distance profile to the rest of its own object, so each peak or fragment carries its structural
+  context;
+\item a coupling of peaks to fragments.
+\end{itemize}
+\emph{Loses:} the requirement that \emph{pairs} of matched nodes keep their mutual distance, which is the quadratic
+term of Gromov--Wasserstein. It sits between the Riemannian arm, which keeps no correspondence, and full
+Gromov--Wasserstein, which keeps every pairwise relation but cannot be computed.
 
 \section{A Riemannian arm: Fisher--Rao on mass and loss densities}\label{sec:fr}
 
@@ -475,7 +543,7 @@ Transl.\ Math.\ Monogr.\ 191, AMS (2000).
 Algorithms 13 (2020) 212, \href{https://doi.org/10.3390/a13090212}{doi:10.3390/a13090212};
 see also ICML 2019, \href{https://arxiv.org/abs/1805.09114}{arXiv:1805.09114}.
 \bibitem{memoli} F.~M\'emoli, \emph{Gromov--Wasserstein distances and the metric
-approach to object matching}, Found.\ Comput.\ Math.\ 11 (2011) 417--487.
+approach to object matching}, Found.\ Comput.\ Math.\ 11 (2011) 417--487 (cited as related work; its statements not verified here).
 \bibitem{pot} R.~Flamary et al., \emph{POT: Python Optimal Transport},
 J.~Mach.\ Learn.\ Res.\ 22 (2021) 1--8.
 \bibitem{lacoste} S.~Lacoste-Julien, \emph{Convergence rate of Frank--Wolfe for

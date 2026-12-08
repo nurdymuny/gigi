@@ -1,0 +1,36 @@
+{
+ "w1_exact": {
+  "max_err": 3.552713678800501e-15,
+  "pass_": true
+ },
+ "pseudometric": {
+  "identity_max": 0.0,
+  "symmetry_max": 1.7763568394002505e-15,
+  "triangle_max_violation": 0.0,
+  "pass_": true
+ },
+ "lp_exact": {
+  "max_diff_vs_highs": 1.3322676295501878e-15,
+  "pass_": true
+ },
+ "invariance": {
+  "max_change": 1.1102230246251565e-15,
+  "pass_": true
+ },
+ "planted_structure": {
+  "trials": 30,
+  "alpha0_ties": 30,
+  "alpha_pos_true_first": 30,
+  "pass_": true
+ },
+ "planted_mass": {
+  "trials": 30,
+  "all_alpha_true_first": 30,
+  "pass_": true
+ },
+ "stability": {
+  "max_change_over_bound": 0.15498921199294466,
+  "pass_": true
+ },
+ "all_pass": true
+}

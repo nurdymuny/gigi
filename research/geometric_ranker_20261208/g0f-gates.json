@@ -1,0 +1,33 @@
+{
+ "metrics": {
+  "checked": 31,
+  "all_metric": true
+ },
+ "relaxed_triangle": {
+  "max_violation": 0.0,
+  "pass_": true
+ },
+ "invariance": {
+  "max_change": 0.04123971975472118,
+  "pass_": false
+ },
+ "planted_structure": {
+  "trials": 30,
+  "alpha0_ties": 30,
+  "alpha_pos_true_first": 19,
+  "pass_": false
+ },
+ "planted_mass": {
+  "trials": 30,
+  "all_alpha_true_first": 24,
+  "pass_": false
+ },
+ "G1_exactness": {
+  "solved_exactly": 60,
+  "median_excess": 0.2759297582920903,
+  "p95_excess": 0.4671301707212313,
+  "scale": 3.5940386646340667,
+  "pass_": false
+ },
+ "all_pass": false
+}

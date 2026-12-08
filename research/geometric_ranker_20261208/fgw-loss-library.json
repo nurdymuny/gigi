@@ -1,0 +1,213 @@
+{
+ "rule": [
+  "L = the 50 most frequent single-cut parent->child neutral losses (fragment_graph.valid_loss, shifts 0), rounded to",
+  "0.001 Da, over 2,000 molecules drawn uniformly (seed 20261208) from the candidate pool's SMILES (pool_meta.parquet).",
+  "Uses candidate structures only: no spectra, no labels, no development identities. Writes fgw-loss-library.json."
+ ],
+ "pool_size": 710701,
+ "sample": 2000,
+ "seed": 20261208,
+ "losses": [
+  {
+   "mass": 15.023,
+   "count": 103312
+  },
+  {
+   "mass": 15.995,
+   "count": 76312
+  },
+  {
+   "mass": 17.003,
+   "count": 53812
+  },
+  {
+   "mass": 29.039,
+   "count": 21057
+  },
+  {
+   "mass": 43.055,
+   "count": 20581
+  },
+  {
+   "mass": 57.07,
+   "count": 19647
+  },
+  {
+   "mass": 14.016,
+   "count": 18685
+  },
+  {
+   "mass": 31.018,
+   "count": 17925
+  },
+  {
+   "mass": 71.086,
+   "count": 17091
+  },
+  {
+   "mass": 85.102,
+   "count": 14360
+  },
+  {
+   "mass": 99.117,
+   "count": 12822
+  },
+  {
+   "mass": 42.047,
+   "count": 12647
+  },
+  {
+   "mass": 28.031,
+   "count": 12316
+  },
+  {
+   "mass": 113.133,
+   "count": 12252
+  },
+  {
+   "mass": 127.149,
+   "count": 10152
+  },
+  {
+   "mass": 141.164,
+   "count": 9648
+  },
+  {
+   "mass": 155.18,
+   "count": 9359
+  },
+  {
+   "mass": 169.196,
+   "count": 8813
+  },
+  {
+   "mass": 183.211,
+   "count": 7781
+  },
+  {
+   "mass": 56.063,
+   "count": 7703
+  },
+  {
+   "mass": 84.094,
+   "count": 7686
+  },
+  {
+   "mass": 197.227,
+   "count": 6862
+  },
+  {
+   "mass": 70.078,
+   "count": 6755
+  },
+  {
+   "mass": 43.018,
+   "count": 6742
+  },
+  {
+   "mass": 59.013,
+   "count": 6114
+  },
+  {
+   "mass": 98.11,
+   "count": 5773
+  },
+  {
+   "mass": 211.243,
+   "count": 5727
+  },
+  {
+   "mass": 126.141,
+   "count": 5162
+  },
+  {
+   "mass": 44.998,
+   "count": 4851
+  },
+  {
+   "mass": 225.258,
+   "count": 4701
+  },
+  {
+   "mass": 55.055,
+   "count": 4455
+  },
+  {
+   "mass": 27.995,
+   "count": 4284
+  },
+  {
+   "mass": 16.019,
+   "count": 4082
+  },
+  {
+   "mass": 112.125,
+   "count": 4071
+  },
+  {
+   "mass": 69.07,
+   "count": 4023
+  },
+  {
+   "mass": 18.998,
+   "count": 4000
+  },
+  {
+   "mass": 239.274,
+   "count": 3932
+  },
+  {
+   "mass": 111.117,
+   "count": 3759
+  },
+  {
+   "mass": 82.078,
+   "count": 3366
+  },
+  {
+   "mass": 77.039,
+   "count": 3255
+  },
+  {
+   "mass": 27.023,
+   "count": 3178
+  },
+  {
+   "mass": 253.29,
+   "count": 3132
+  },
+  {
+   "mass": 45.034,
+   "count": 3070
+  },
+  {
+   "mass": 140.157,
+   "count": 3040
+  },
+  {
+   "mass": 139.149,
+   "count": 3031
+  },
+  {
+   "mass": 124.125,
+   "count": 3006
+  },
+  {
+   "mass": 97.102,
+   "count": 2989
+  },
+  {
+   "mass": 153.164,
+   "count": 2965
+  },
+  {
+   "mass": 167.18,
+   "count": 2761
+  },
+  {
+   "mass": 13.008,
+   "count": 2710
+  }
+ ],
+ "total_edges": 1682400
+}

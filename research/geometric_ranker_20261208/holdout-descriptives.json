@@ -1,0 +1,95 @@
+{
+ "rule": "label-blind and score-free; see HOLDOUT-DESCRIPTIVES-PLAN.md",
+ "development": {
+  "queries": 1280,
+  "queries_with_spectrum": 1198,
+  "spectra_per_query": {
+   "median": 4.0,
+   "q1": 3.0,
+   "q3": 6.0,
+   "max": 16.0
+  },
+  "peaks_per_spectrum": {
+   "median": 43.0,
+   "q1": 21.0,
+   "q3": 83.0,
+   "max": 160.0
+  },
+  "adducts": {
+   "[M+H]+": 4196,
+   "[M-H]-": 1469
+  },
+  "precursor_mz": {
+   "median": 332.1301,
+   "q1": 305.1761,
+   "q3": 366.132,
+   "max": 1355.65
+  },
+  "top5_weight_share": {
+   "median": 0.4417249509677373,
+   "q1": 0.2932718040036486,
+   "q3": 0.6355056516068012,
+   "max": 1.0
+  },
+  "candidates_per_query": {
+   "median": 98.5,
+   "q1": 40.0,
+   "q3": 189.0,
+   "max": 619.0
+  },
+  "share_over_25_candidates": 0.81796875,
+  "queries_without_candidates": 5,
+  "peak_overlap_audit": {
+   "selected_rows": 10728,
+   "usable_rows": 10678,
+   "conflicting_peak_hashes": 50,
+   "removed_rows": 50
+  }
+ },
+ "test": {
+  "queries": 4096,
+  "queries_with_spectrum": 3846,
+  "spectra_per_query": {
+   "median": 4.0,
+   "q1": 3.0,
+   "q3": 6.0,
+   "max": 16.0
+  },
+  "peaks_per_spectrum": {
+   "median": 41.0,
+   "q1": 20.0,
+   "q3": 81.0,
+   "max": 160.0
+  },
+  "adducts": {
+   "[M+H]+": 13810,
+   "[M-H]-": 4784
+  },
+  "precursor_mz": {
+   "median": 331.087,
+   "q1": 302.1199,
+   "q3": 362.20895,
+   "max": 1617.75
+  },
+  "top5_weight_share": {
+   "median": 0.4472337624966488,
+   "q1": 0.29603920265736416,
+   "q3": 0.6373818139095364,
+   "max": 1.0
+  },
+  "candidates_per_query": {
+   "median": 91.0,
+   "q1": 40.0,
+   "q3": 174.0,
+   "max": 765.0
+  },
+  "share_over_25_candidates": 0.824951171875,
+  "queries_without_candidates": 7,
+  "peak_overlap_audit": {
+   "selected_rows": 39391,
+   "usable_rows": 39010,
+   "conflicting_peak_hashes": 331,
+   "removed_rows": 381
+  }
+ }
+}

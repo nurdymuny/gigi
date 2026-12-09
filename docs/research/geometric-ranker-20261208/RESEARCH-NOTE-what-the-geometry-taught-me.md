@@ -101,6 +101,10 @@ The failures suggested the next hypothesis, which I registered before writing an
   | Correct molecule moved up / down | | **371 / 98** |
 
 - **Breadth.** Every fold improved, and size-matched candidates improved too.
+- **Correction (9 December).** Every registered run above weighted peaks ∝ I, not the registered √I: the trace field I
+  read as √I was I itself. Rerun as registered, H3 is +0.101 (bound +0.085), 409 up and 134 down, from 0.369 to 0.470.
+  It is still supported, on development. H2 and H1 will be rerun the same way. The details, and two pipeline fixes
+  found by the confirmation gates, are in [`CORRECTION-2026-12-09.md`](CORRECTION-2026-12-09.md).
 - **On the 940 queries with a usable spectrum,** that is about **0.66**, with no neural encoder in the score.
 
 ## What I learned
@@ -129,7 +133,10 @@ The failures suggested the next hypothesis, which I registered before writing an
   - It runs on the exact RDKit the official identity rule requires (2026.03.3).
   - Before any reserved data is read, parity gates require the rebuilt pipeline to reproduce the development
     candidate lists and peaks exactly.
-  - **No reserved data has been read.**
+  - **Correction (9 December).** This line said that no reserved data had been read. That was too strong. The
+    duplicate-peak audit the frozen extractor requires hashed the peaks of every row, reserved test and validation
+    rows included. Its only effect on development was 2 of 50 exclusions. No reserved candidate list, answer or score
+    has been read. See [`CORRECTION-2026-12-09.md`](CORRECTION-2026-12-09.md).
 - **The 340 out-of-scope development queries.** Their adducts fall outside the prepared scope.
 - **Richer structure.** Formation-weighted local profiles, energy-resolved spectra, or the explained subgraph. Each
   is a new hypothesis, and gets its own registration.

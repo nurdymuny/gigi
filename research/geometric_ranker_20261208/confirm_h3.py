@@ -266,9 +266,12 @@ def score_rec(task):
     return key
 
 
-def score(label, coefs, model_for, workers):
+def score(label, coefs, model_for, workers, fresh=False):
     recs = json.loads((WORK / label / "inputs.json").read_text())
-    out_dir = WORK / label / "scores"; out_dir.mkdir(exist_ok=True)
+    out_dir = WORK / label / "scores"
+    if fresh:
+        assert not out_dir.exists(), f"{out_dir} exists: the one-look score must start from an empty directory"
+    out_dir.mkdir(exist_ok=True)
     tasks = [(k, r, model_for(k), str(out_dir)) for k, r in recs.items()]
     t0 = time.time()
     with Pool(workers, initializer=_init_score, initargs=(coefs,)) as pool:
@@ -296,14 +299,42 @@ def summarise(label, seed):
     r0, r5 = np.array(r0), np.array(r5); d = r5 - r0
     rng = np.random.default_rng(seed)
     boots = np.array([d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)])
+    sp_only = np.array([bool(rec["spectra"]) for rec in recs.values()])
     has = np.array([bool(rec["spectra"]) and k in rec["candidates"] for k, rec in recs.items()])
     return dict(n=len(d), mrr_M0=float(r0.mean()), mrr_M5=float(r5.mean()), diff=float(d.mean()),
                 one_sided_975_lower=float(np.quantile(boots, 0.025)), improved=int((d > 0).sum()), worsened=int((d < 0).sum()),
-                tied=int((d == 0).sum()), queries_with_spectrum_and_truth=int(has.sum()),
+                tied=int((d == 0).sum()),
+                registered_spectrum_subset=dict(rule="at least one usable spectrum (the registered descriptive subset)",
+                                                n=int(sp_only.sum()), mrr_M0=float(r0[sp_only].mean()) if sp_only.any() else None,
+                                                mrr_M5=float(r5[sp_only].mean()) if sp_only.any() else None),
+                queries_with_spectrum_and_truth=int(has.sum()),
                 mrr_M0_on_those=float(r0[has].mean()) if has.any() else None, mrr_M5_on_those=float(r5[has].mean()) if has.any() else None,
                 queries_without_spectra=int(sum(1 for r in recs.values() if not r["spectra"])),
                 queries_without_truth=int(sum(1 for k, r in recs.items() if k not in r["candidates"])),
                 size_matched=dict(mrr_M0=float(np.mean(s0)), mrr_M5=float(np.mean(s5))))
+
+
+PIN = HERE / "confirm-pin.json"
+CODE = ("confirm_h3.py", "likely_frag.py", "fgw_arm.py", "tlb_arm.py", "fr_casmi.py")
+
+
+def pin_now(stage):
+    """Hashes that must not change between this stage and scoring."""
+    d = dict(model=R.sha(HERE / "confirm-model.json"), code={p: R.sha(HERE / p) for p in CODE},
+             reservation=R.sha(R.WS / "casmi/evidence/bit-holdout/reservation.csv"),
+             row_digests=R.sha(WORK / "row-digests.npz"), gates=R.sha(HERE / "confirm-gates.json"))
+    if stage == "inputs":
+        d["holdout_inputs"] = R.sha(WORK / "holdout" / "inputs.json")
+        d["holdout_audit"] = R.sha(WORK / "holdout" / "peak-overlap-audit.json")
+    return d
+
+
+def check_pin(stage):
+    pins = json.loads(PIN.read_text())
+    assert stage in pins, f"no committed pin for stage {stage}"
+    now = pin_now(stage)
+    bad = [k for k in pins[stage] if pins[stage][k] != now.get(k)]
+    assert not bad, f"pinned hashes changed: {bad}"
 
 
 def holdout_keys():
@@ -314,7 +345,7 @@ def holdout_keys():
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    w = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+    w = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 12
     if cmd == "build-dev":
         groups = json.loads((R.WS / "cache/bits-v1/development/groups.json").read_text())
         build([g["key"] for g in groups], "dev")
@@ -329,16 +360,26 @@ if __name__ == "__main__":
         score("dev", coefs, lambda key: fold_of[key], w)
         res = summarise("dev", 20261208)
         (HERE / "confirm-dev-replay.json").write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))
+    elif cmd == "pin":
+        stage = sys.argv[2]
+        pins = json.loads(PIN.read_text()) if PIN.exists() else {}
+        assert stage not in pins, f"stage {stage} already pinned"
+        pins[stage] = pin_now(stage)
+        PIN.write_text(json.dumps(pins, indent=1) + "\n"); print(json.dumps(pins[stage], indent=1))
     elif cmd == "build-holdout":
         assert json.loads((HERE / "confirm-gates.json").read_text())["pass"] and (HERE / "confirm-model.json").exists(), \
             "C4: gates must pass and the refitted model must exist before any reserved row is read"
+        check_pin("model")
+        assert not (WORK / "holdout").exists(), "the holdout build must start from an empty directory"
         build(holdout_keys(), "holdout")
     elif cmd == "score-holdout":
+        check_pin("model"); check_pin("inputs")
         coef = json.loads((HERE / "confirm-model.json").read_text())["coef"]
-        score("holdout", [coef], lambda key: 0, w)
+        score("holdout", [coef], lambda key: 0, w, fresh=True)
     elif cmd == "report-holdout":
         res = summarise("holdout", 20261209)
         res["H3_confirmed"] = bool(res["one_sided_975_lower"] > 0 and res["improved"] > res["worsened"])
         res["code_sha256"] = {p: R.sha(HERE / p) for p in ("confirm_h3.py", "likely_frag.py", "fgw_arm.py", "tlb_arm.py", "fr_casmi.py")}
         res["model_sha256"] = R.sha(HERE / "confirm-model.json")
+        res["pins"] = json.loads(PIN.read_text())
         (HERE / "confirm-holdout-result.json").write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))

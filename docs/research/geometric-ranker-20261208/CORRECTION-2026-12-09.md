@@ -1,6 +1,9 @@
 # Correction before the confirmation: peak weights, the identity map, and the peak-overlap rule
 
-Bee Rosa Davis · 9 December 2026 · Written before any reserved spectrum, candidate list or answer was read.
+Bee Rosa Davis · 9 December 2026 · Written before the confirmation set was built or scored. No reserved candidate
+list or answer has been read. Reserved rows' peak arrays **were** read and hashed by the duplicate audit: see
+[What the duplicate audit accessed](#what-the-duplicate-audit-accessed). An earlier version of this note and the
+commit messages of c7eabf1f and e667babc said that no reserved data had been read. That was too strong.
 
 The confirmation registration ([`REGISTRATION-HOLDOUT-CONFIRMATION.md`](REGISTRATION-HOLDOUT-CONFIRMATION.md)) requires
 the rebuilt pipeline to reproduce the development candidate lists (C1) and prepared peaks (C2) exactly before anything
@@ -40,7 +43,7 @@ and the affected result has been rerun and is reported beside the original.
 - **The fix.** The builder applies the same rule and the same identity check.
 - **The audit needs a hash of every row of `train.parquet`.** The frozen pipeline did the same. I cache those hashes
   once (`row-digests.npz`). Only one thing is ever used from the other rows: whether an exact peak list also occurs
-  under another identity.
+  under another identity. What that means for the sealed sets is set out below.
 - **On development it reproduces the frozen audit exactly:** 10,728 rows selected, 50 removed (frozen:
   `casmi/evidence/fold-holdout/peak-overlap-audit.json`).
 
@@ -54,6 +57,36 @@ and the affected result has been rerun and is reported beside the original.
 
 The receipt is `confirm-gates.json`. The first two attempts' inputs and gate files are kept in
 `~/casmi26-data/work-confirm/dev-first-attempt` and `dev-second-attempt`.
+
+## What the duplicate audit accessed
+
+The receipt is `research/geometric_ranker_20261208/confirm-audit-access.json`.
+
+- **What was read.** Every row of `train.parquet`: 2,539,608 rows, columns `inchikey14`, `ms2_mzs` and
+  `ms2_normalized_intensities`.
+  - That includes **39,391 rows of test-role identities** and **18,034 rows of validation-role identities**.
+  - The peak arrays of those rows were read and hashed.
+- **What was kept.** A SHA-256 digest and the raw `inchikey14` per row: `row-digests.npz`, SHA-256 `0e9eea24…`.
+  - No peak array was kept.
+  - Nothing computed from reserved rows other than digests.
+- **What was used.** Only the equality of a selected development row's digest with a row of a different official
+  identity.
+  - 50 development rows were removed this way.
+  - For **2** of them, one of the other owners is a test-role identity: its exact peak list also occurs under a
+    reserved test molecule.
+  - The other owners are train-pool (27), unreserved (6) and unmapped (38) rows; a digest can have several.
+- **What this means.**
+  - Information from reserved rows entered the development inputs in exactly one way: 2 exclusions.
+  - The frozen pipeline (`extract_and_audit`) made the same scan and the same exclusions. C1 reproduces its candidate
+    lists exactly.
+  - No reserved candidate list, truth or score has been computed or read.
+- **A deviation from C4 as written.** The registration's C4 says that the builder reads reserved rows only after C1
+  and C2 pass and the coefficients are committed. The hash scan ran during the development build, which came before
+  both. I did not foresee that the frozen extractor's audit needs every row, and the registration did not provide for
+  it. I record it here as a deviation. The holdout's own candidate lists, spectra and answers are still built only
+  after the model and its pin are committed.
+- **The holdout build will use the same rule.** It removes a test row whose exact peaks occur under another identity,
+  including development, train-pool and validation identities, by digest equality only.
 
 ## H3 rerun with √I, beside the original
 
@@ -86,6 +119,36 @@ I keep the frozen value. Holding γ fixed for all folds, under √I, gives (desc
 
 γ = 0.5 and γ = 1 give the same gain within 0.001, and γ = 0.5 worsens fewer queries. **No amendment is made:** the
 registered method, with γ = 0.5, goes to the confirmation unchanged.
+
+## C3, development replay (reported, not a gate)
+
+M0 and M5 with γ = 0.5 and the five H3 fold models, recomputed on development with the confirmation pipeline's own
+spectra (every supported baseline row, instead of F2's common-spectra mask). Receipt: `confirm-dev-replay.json`.
+
+| | M0 | M5 | gain (97.5% bound) | improved / worsened |
+| --- | ---: | ---: | ---: | --- |
+| all 1,280 queries | 0.476 | 0.604 | +0.128 (+0.111) | 508 / 123 |
+| registered subset: at least one usable spectrum (1,198) | 0.509 | 0.645 | | |
+| stricter subset: a usable spectrum **and** the truth among the candidates (1,189) | 0.512 | 0.650 | | |
+
+The input change moves the development result up. That is a property of the inputs, not evidence about the
+holdout. **H3 is supported on development only. The holdout is still closed.**
+
+## Safeguards added before the holdout is opened
+
+1. **Pins.** `confirm_h3.py pin model` records the SHA-256 of:
+   - the refitted model;
+   - the five code files;
+   - the reservation list;
+   - the row-digest cache;
+   - the gate receipt.
+
+   `pin inputs`, run after the build and before scoring, adds the holdout inputs and their audit. Both pins are
+   committed. `build-holdout` and `score-holdout` refuse to run if any pinned hash has changed.
+2. **Fresh directories.** `build-holdout` refuses to run if a holdout directory exists. `score-holdout` refuses if a
+   score directory exists, so scores cannot be resumed or mixed.
+3. **Both descriptive subsets.** The report gives MRR on the registered spectrum-only subset and, separately, on the
+   stricter spectrum-and-truth subset.
 
 ## Still to rerun
 

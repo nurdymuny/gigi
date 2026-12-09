@@ -1,0 +1,25 @@
+{
+ "n": 1280,
+ "mrr_M0": 0.476028041670725,
+ "mrr_M5": 0.6037190957131223,
+ "diff": 0.1276910540423973,
+ "one_sided_975_lower": 0.11129562999045695,
+ "improved": 508,
+ "worsened": 123,
+ "tied": 649,
+ "registered_spectrum_subset": {
+  "rule": "at least one usable spectrum (the registered descriptive subset)",
+  "n": 1198,
+  "mrr_M0": 0.5086109293309916,
+  "mrr_M5": 0.645042105603336
+ },
+ "queries_with_spectrum_and_truth": 1189,
+ "mrr_M0_on_those": 0.5124608017985938,
+ "mrr_M5_on_those": 0.6499246783118559,
+ "queries_without_spectra": 82,
+ "queries_without_truth": 14,
+ "size_matched": {
+  "mrr_M0": 0.5909596737997151,
+  "mrr_M5": 0.695186917691591
+ }
+}

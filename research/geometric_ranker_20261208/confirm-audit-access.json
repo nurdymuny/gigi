@@ -1,0 +1,31 @@
+{
+ "source": "train.parquet",
+ "rows_hashed": 2539608,
+ "columns_read": [
+  "inchikey14",
+  "ms2_mzs",
+  "ms2_normalized_intensities"
+ ],
+ "stored": [
+  "sha256 peak digest per row",
+  "raw inchikey14 per row"
+ ],
+ "cache": "row-digests.npz",
+ "cache_sha256": "0e9eea246d68aab37d516381e9346505ffa0398626f9c0546b9514c1f5bf459d",
+ "rows_by_reservation_role": {
+  "other": 68001,
+  "test": 39391,
+  "train_pool": 431777,
+  "unmapped": 1982405,
+  "validation": 18034
+ },
+ "used_for": "equality of a selected row's digest with any row of a different official identity",
+ "dev_conflicting_digests": 50,
+ "other_owner_roles_of_dev_conflicts": {
+  "unmapped": 38,
+  "other": 6,
+  "train_pool": 27,
+  "test": 2
+ },
+ "note": "Peak arrays of every row, reserved test and validation rows included, were read and hashed. Nothing but digest equality entered the development inputs."
+}

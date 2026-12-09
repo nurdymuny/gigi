@@ -1,0 +1,18 @@
+{
+ "planted_recovery": {
+  "signs": true,
+  "order": true,
+  "max_null_coef": 0.05528415048793881,
+  "pass_": true
+ },
+ "gamma0_is_M0": {
+  "pass_": true
+ },
+ "fold_disjoint": {
+  "pass_": true
+ },
+ "deterministic_fit": {
+  "pass_": true
+ },
+ "all_pass": true
+}

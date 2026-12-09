@@ -1,0 +1,17 @@
+{
+ "identity_map_matches_cohort": true,
+ "C1": {
+  "queries": 1280,
+  "mismatched": 0,
+  "examples": [],
+  "pass_": true
+ },
+ "C2": {
+  "f3_spectra_checked": 3951,
+  "mismatched": 0,
+  "pass_": true
+ },
+ "dev_queries_with_spectra": 1198,
+ "rdkit": "2026.03.3",
+ "pass": true
+}

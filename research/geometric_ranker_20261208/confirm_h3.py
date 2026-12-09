@@ -27,6 +27,9 @@ COLS = ["inchikey14", "ms2_mzs", "ms2_normalized_intensities", "precursor_mz", "
         "normalized_smiles"]
 
 
+AUDIT = []
+
+
 def prep_peaks_fn():
     """The exact source of fpnet.prep_peaks (and MAX_PEAKS), executed with NumPy only (fpnet.py imports torch)."""
     src = (R.UP / "fpnet.py").read_text()
@@ -44,20 +47,83 @@ def ranking_mod():
     return importlib.import_module("casmi.ranking")
 
 
-def read_rows(keys):
-    """All train.parquet rows of the given identities, with global source row ids (the extract_and_audit rule)."""
+def key_map(keys):
+    """raw inchikey14 -> official key, from the upstream identity-only split (as the frozen extractor's cohort did)."""
+    import pandas as pd
+    s = pd.read_parquet(R.WS / "cache/baseline/fold-safe/split.parquet", columns=["inchikey14", "key"])
+    s = s[s.key.isin(set(keys))]
+    return dict(zip(s.inchikey14, s.key))
+
+
+def peak_digest(mz, intensity):
+    """casmi/peaks.py peak_digest, verbatim rule: sha256 of lexsorted float64 (mz, intensity)."""
+    import hashlib
+    mz, intensity = np.asarray(mz, "<f8"), np.asarray(intensity, "<f8")
+    if mz.ndim != 1 or intensity.ndim != 1 or len(mz) != len(intensity) or not np.isfinite(mz).all() \
+            or not np.isfinite(intensity).all():
+        raise ValueError("invalid measured peak arrays")
+    order = np.lexsort((intensity, mz))
+    return hashlib.sha256(mz[order].tobytes() + intensity[order].tobytes()).hexdigest()
+
+
+def all_row_digests():
+    """Peak digest and raw inchikey14 of every train.parquet row, cached once (the audit pass of extract_and_audit).
+    Only equality with the selected rows' digests is ever used."""
     import pyarrow.parquet as pq
-    keys = set(keys); out, off = [], 0
+    cache = WORK / "row-digests.npz"
+    if cache.exists():
+        z = np.load(cache, allow_pickle=False)
+        return z["digest"], z["ik"]
+    dig, ik = [], []
+    for j, batch in enumerate(pq.ParquetFile(R.RAW / "train.parquet").iter_batches(batch_size=16384, columns=COLS[:3])):
+        for row in batch.to_pylist():
+            dig.append(peak_digest(row["ms2_mzs"], row["ms2_normalized_intensities"])); ik.append(row["inchikey14"])
+        if (j + 1) % 40 == 0:
+            print(f"peak audit: {(j + 1) * 16384} rows", flush=True)
+    dig, ik = np.array(dig, "U64"), np.array(ik, "U14")
+    WORK.mkdir(parents=True, exist_ok=True)
+    np.savez(cache, digest=dig, ik=ik)
+    return dig, ik
+
+
+def read_rows(keys):
+    """All train.parquet rows of the given identities, with global source row ids (the extract_and_audit rule):
+    rows are selected by raw inchikey14 through the identity map and labelled with the official key; a row whose
+    structure identity disagrees is an error; rows whose exact peaks also occur under a different official identity
+    are excluded (the peak-overlap audit)."""
+    import pyarrow.parquet as pq
+    import pandas as pd
+    rk = ranking_mod()
+    kmap = key_map(keys); out, off = [], 0
     pf = pq.ParquetFile(R.RAW / "train.parquet")
     for batch in pf.iter_batches(batch_size=16384, columns=COLS):
         ids = batch.column(0).to_pylist()
-        take = [i for i, k in enumerate(ids) if k in keys]
+        take = [i for i, k in enumerate(ids) if k in kmap]
         if take:
             for i, row in zip(take, batch.take(np.array(take)).to_pylist()):
                 row["row_id"] = off + i
+                row["official_key"] = kmap[row["inchikey14"]]
+                if rk.canonical_identity(row["normalized_smiles"]) != row["official_key"]:
+                    raise ValueError(f"raw/published structure identity disagreement at source row {off + i}")
+                row["peak_sha256"] = peak_digest(row["ms2_mzs"], row["ms2_normalized_intensities"])
                 out.append(row)
         off += batch.num_rows
-    return out
+    owners = {}
+    for row in out:
+        owners.setdefault(row["peak_sha256"], set()).add(row["official_key"])
+    s = pd.read_parquet(R.WS / "cache/baseline/fold-safe/split.parquet", columns=["inchikey14", "key"])
+    mapping = dict(zip(s.inchikey14, s.key))
+    dig, ik = all_row_digests()
+    assert len(dig) == off, "digest cache does not cover train.parquet"
+    conflicts = set()
+    for d, k in zip(dig, ik):
+        if d in owners and owners[d] != {mapping.get(k)}:
+            conflicts.add(d)
+    good = [r for r in out if r["peak_sha256"] not in conflicts]
+    AUDIT.append(dict(selected_rows=len(out), usable_rows=len(good), conflicting_peak_hashes=len(conflicts),
+                      removed_rows=len(out) - len(good)))
+    print(f"peak-overlap audit: {len(out)} selected, {len(out) - len(good)} removed", flush=True)
+    return good
 
 
 def build(keys, label):
@@ -68,7 +134,7 @@ def build(keys, label):
     rows = read_rows(keys)
     by = {}
     for r in rows:
-        by.setdefault(r["inchikey14"], []).append(r)
+        by.setdefault(r["official_key"], []).append(r)
     ident_cache = {}
     recs = {}
     for key in sorted(keys):
@@ -96,6 +162,7 @@ def build(keys, label):
         recs[key] = dict(key=key, pids=kept, candidates=ckeys, spectra=spectra, n_rows=len(rs), n_baseline=len(base))
     (WORK / label).mkdir(parents=True, exist_ok=True)
     (WORK / label / "inputs.json").write_text(json.dumps(recs))
+    (WORK / label / "peak-overlap-audit.json").write_text(json.dumps(AUDIT[-1], indent=1) + "\n")
     print(f"{label}: built {len(recs)} identities", flush=True)
     return recs
 
@@ -114,14 +181,19 @@ def gates():
         for sp in h["spectra"]:
             c2_checked += 1
             m = mine.get(sp["source_index"])
+            # F3 stores I = sqrt^2 (build_bank.py); compare in that convention, at float32 as prep_peaks returns
             ok = m is not None and np.array_equal(np.asarray(m["mz"], np.float32), np.asarray(sp["mz"], np.float32)) and \
-                np.array_equal(np.asarray(m["sqrt_i"], np.float32), np.asarray(sp["intensity"], np.float32))
+                np.array_equal(np.asarray(m["sqrt_i"], np.float32) ** 2, np.asarray(sp["intensity"], np.float32))
             c2_bad += int(not ok)
-    out = dict(C1=dict(queries=len(groups), mismatched=len(c1_bad), examples=c1_bad[:10], pass_=not c1_bad),
+    import pandas as pd
+    cohort = pd.read_csv(R.WS / "casmi/evidence/fold-holdout/cohort.csv")
+    km = key_map([g["key"] for g in groups])
+    map_ok = all(km.get(i) == k for i, k in zip(cohort.inchikey14, cohort.official_key))
+    out = dict(identity_map_matches_cohort=bool(map_ok), C1=dict(queries=len(groups), mismatched=len(c1_bad), examples=c1_bad[:10], pass_=not c1_bad),
                C2=dict(f3_spectra_checked=c2_checked, mismatched=c2_bad, pass_=c2_bad == 0),
                dev_queries_with_spectra=sum(1 for r in recs.values() if r["spectra"]),
                rdkit=__import__("rdkit").__version__)
-    out["pass"] = out["C1"]["pass_"] and out["C2"]["pass_"]
+    out["pass"] = out["C1"]["pass_"] and out["C2"]["pass_"] and out["identity_map_matches_cohort"]
     (HERE / "confirm-gates.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
     return out["pass"]

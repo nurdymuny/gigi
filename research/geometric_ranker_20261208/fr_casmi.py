@@ -103,7 +103,9 @@ def query_peaks(qi):
     out = []
     for si, st, rid in zip(h["source_indices"], h["strata"], h["row_ids"]):
         r = spectra[si]
-        out.append(dict(mz=np.asarray(r["mz"], float), sqrt_i=np.asarray(r["intensity"], float),
+        # The F3 header's "intensity" is the relative intensity I (build_bank.py: pi = sqrt*sqrt), not sqrt(I).
+        # Corrected 9 December 2026: earlier runs read it as sqrt(I), so their peak weights were proportional to I.
+        out.append(dict(mz=np.asarray(r["mz"], float), sqrt_i=np.sqrt(np.asarray(r["intensity"], float)),
                         adduct=st[0], row_id=int(rid)))
     return h["key"], h["pids"], out
 

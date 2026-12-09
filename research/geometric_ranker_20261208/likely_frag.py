@@ -341,7 +341,7 @@ def report():
     out["degenerate"] = dict(refused=int(sum(Z[q]["info"][:, 1].sum() for q in Z)),
                              queries_without_spectra=int(sum(1 for q in Z if int(Z[q]["n_spectra"]) == 0)))
     out["code_sha256"] = {p: R.sha(HERE / p) for p in ("likely_frag.py", "fgw_arm.py", "tlb_arm.py", "fr_casmi.py")}
-    (HERE / "lf-result.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / os.environ.get("CASMI_LF_RESULT", "lf-result.json")).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "folds"}, indent=1))
     for f in out["folds"]:
         print(f["fold"], "gamma*", f["gamma_star"], "outer M0 %.4f M5 %.4f" % (f["outer_mrr_M0"], f["outer_mrr_M5"]))

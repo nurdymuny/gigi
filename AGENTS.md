@@ -86,16 +86,18 @@ and call it correct.
 
 ## 3 · `POST /v1/gql` can return success having done nothing
 
-If `/v1/gql` cannot bind a statement to a bundle, it returns:
+Some statements without a registered dispatch path still reach a fallback
+that returns:
 
 ```json
 {"status": "ok"}
 ```
 
 **having executed nothing.** HTTP 200. This is a known sharp edge in the
-dispatcher, not a sign your query worked. If you get `{"status":"ok"}` from a
-statement you expected to return data, your verb is not wired into
-`get_bundle_name` — that is a real bug, but the symptom looks like success.
+dispatcher, not a sign your query worked. Some bundle-less verbs have
+explicit handlers. A response with a `notice` can instead mean the verb
+was recognized but did no work. For a read, check the expected result
+shape and planted values; for a write, check the resulting state.
 
 A verb that *did* run returns rows or a value:
 
@@ -106,7 +108,7 @@ A verb that *did* run returns rows or a value:
 
 ---
 
-## 4 · GQL errors come back as 500, REST as 422
+## 4 · Error codes depend on the surface
 
 The same refusal has a different status code depending on the surface:
 
@@ -115,9 +117,10 @@ POST /v1/bundles/b/texture   {"field":"nope"}   -> 422  {"error": "field 'nope' 
 POST /v1/gql  {"query":"TEXTURE b ON nope;"}    -> 500  {"error": "field 'nope' not found"}
 ```
 
-`/v1/gql` maps every execution error to 500, for every verb. **Do not read that
-as a server crash, and do not retry it** — it is a permanent input error. The
-message is identical to what REST gives you.
+The legacy GQL execution path can return 500 for an input refusal, as in
+this example. Other paths use codes such as 400 for parse errors, 404 for
+missing bundles, or 501 for unsupported operations. **Read the error
+body before retrying or classifying a 500 as a crash.**
 
 ---
 
@@ -140,18 +143,10 @@ row index gives perfectly uniform gaps, which is mathematically `index = 0`, a
 maximally damning "your feed is metered" verdict on healthy data. The verb
 refuses that input by name, but only because someone got it wrong first.
 
-Unknown request keys are currently **ignored**, not rejected — and that is how a
-typo becomes a wrong answer rather than an error. Measured on one bundle:
-
-```
-{"field":"v","order":"seq","max_lag":64}   -> 200, exponent 0.585823
-{"field":"v","order":"seq","maxLag":64}    -> 200, exponent 0.502294   <- typo
-{"field":"v","order":"seq"}                -> 200, exponent 0.502294   <- the default
-```
-
-The camelCase spelling silently fell back to the default and returned a
-materially different number with no complaint. **If a parameter seems to have no
-effect, check its spelling before concluding it is unimplemented.**
+The REST TEXTURE, PRECEDENCE and CADENCE request types reject unknown keys
+(for example, `maxLag` instead of `max_lag` returns 422 on TEXTURE).
+Other routes may not enforce the same rule; use the documented spelling
+and check the response.
 
 ---
 

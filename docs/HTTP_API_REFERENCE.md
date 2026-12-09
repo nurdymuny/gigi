@@ -64,14 +64,16 @@ documented per endpoint.
 
 | Code | Meaning                                                    |
 |------|------------------------------------------------------------|
-| 200  | OK — operation succeeded                                   |
+| 200  | OK — inspect the body for data or a no-work NOTICE on GQL     |
 | 400  | Bad request — malformed body, bad params, validation fail  |
 | 401  | Unauthorized — missing or wrong `X-API-Key`                |
 | 403  | Forbidden — JWT namespace claim denies the bundle path     |
 | 404  | Not found — bundle, record, or sub-resource missing        |
 | 409  | Conflict — bundle already exists / version mismatch        |
+| 422  | Unprocessable input — several typed REST validation errors |
 | 429  | Rate limited                                               |
-| 500  | Internal server error                                      |
+| 500  | Server error or legacy GQL execution refusal; read the body |
+| 501  | Not implemented on this surface                            |
 | 503  | Not ready — WAL replay in progress                         |
 
 ### Endpoint tags
@@ -99,8 +101,8 @@ Each endpoint below carries a tag in its heading:
 | Schema                  | `/v1/bundles/{name}/{schema,add-…}`      | always on          |
 | Import / Export         | `/v1/bundles/{name}/{export,import,…}`   | always on          |
 | Joins                   | `/v1/bundles/{name}/join`                | always on          |
-| Transactions (atomic)   | `/v1/bundles/{name}/transaction`         | always on          |
-| Transactions (2-PC)     | `/v1/transactions/*`                     | `transactions`     |
+| Transaction (one bundle) | `/v1/bundles/{name}/transaction`         | always on          |
+| Staged inserts           | `/v1/transactions/*`                     | `transactions`     |
 | PRISM compatibility     | `/v1/bundles/{name}/points*`             | always on          |
 | GQL                     | `/v1/gql`                                | always on          |
 | Brain primitives        | `/v1/bundles/{name}/brain/*`             | `kahler`           |
@@ -976,12 +978,16 @@ with PRISM tooling; otherwise prefer the canonical endpoints above.
 
 ---
 
-# Atomic transactions (always-on)
+# Single-bundle transaction (always-on)
 
 ## `POST /v1/bundles/{name}/transaction` `[write]`
 
 **What it does:** runs an array of operations on a single bundle as
-all-or-nothing. Order is preserved; failures roll back the batch.
+all-or-nothing. Order is preserved. The engine validates up to 10,000
+operations on a private copy, syncs a single write-ahead log frame,
+then publishes the changes. Failed validation leaves the live bundle
+unchanged. Budget time and memory for the full bundle. This does not
+make writes across bundles atomic.
 
 **Request body:**
 
@@ -1002,21 +1008,26 @@ all-or-nothing. Order is preserved; failures roll back the batch.
 
 ```json
 {
-  "status": "ok",
-  "results": ["inserted","updated","incremented","deleted"],
+  "status": "committed",
+  "ops": 4,
   "total": 152,
-  "curvature": 0.0413
+  "curvature": 0.0413,
+  "confidence": 0.9604
 }
 ```
 
-**Errors:** `400` rollback (body has `error`), `404` bundle not found.
+**Errors:** `400` for invalid operation specifications, `404` if the
+bundle is missing, `409` for rejected operations or batch limits, and
+`503` if the transaction cannot be persisted.
 
 ---
 
-# Two-phase transactions (`transactions` feature)
+# Staged inserts (`transactions` feature)
 
-Atomic Sheaf Commits Phase-A surface. Cross-bundle ACID with the three
-GIGI invariants (cocycle bound, K-monotone, connection-coherent).
+Phase-A HTTP surface, disabled in the default build. Staged records live in
+memory and are not written until commit. There is no cross-bundle atomicity,
+crash recovery, or snapshot-isolated read API. The separate 2PC and MVCC
+implementation is not wired into these handlers.
 
 ## `POST /v1/transactions/begin` `[write]`
 
@@ -1025,8 +1036,11 @@ GIGI invariants (cocycle bound, K-monotone, connection-coherent).
 **Response (200):**
 
 ```json
-{ "tx_id": "tx_8c14…", "status": "open" }
+{ "tx_id": "tx_8c14…", "snap_id": 1, "opened_at": "epoch:1796853930", "isolation": "snapshot_isolation" }
 ```
+
+The `isolation` field labels the requested mode. It does not attach other
+queries to a transaction snapshot.
 
 ## `GET /v1/transactions/{tx_id}` `[read]`
 
@@ -1041,19 +1055,22 @@ GIGI invariants (cocycle bound, K-monotone, connection-coherent).
 ```json
 {
   "bundle": "demo",
-  "op":     "insert",
-  "record": { "id": 11, "name": "dave" }
+  "records": [{ "id": 11, "name": "dave" }]
 }
 ```
 
 ## `POST /v1/transactions/{tx_id}/commit` `[write]`
 
-**What it does:** prepares + commits. All staged writes apply atomically
-or none do.
+**What it does:** applies staged inserts bundle by bundle in sorted name
+order. If a later bundle fails, earlier writes may already be applied.
 
 ## `POST /v1/transactions/{tx_id}/rollback` `[write]`
 
-**What it does:** discards all staged writes.
+**What it does:** discards pending writes for an open transaction. It does
+not undo writes already applied by commit.
+
+Do not substitute GQL `BEGIN`, `COMMIT`, or `ROLLBACK` for either REST
+surface. Those statements open no transaction.
 
 ---
 

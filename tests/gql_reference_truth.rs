@@ -1,10 +1,9 @@
 //! The table that confesses — automated.
 //!
 //! `GQL_REFERENCE.md` carries an implementation-status table. This test
-//! makes the ✅ rows produce a receipt: one statement per claimed-working
-//! feature, executed against a real engine, asserting it parses AND
-//! executes without error. When a doc row and the engine disagree, this
-//! file fails instead of a reader's afternoon.
+//! smoke-tests selected documented forms against the embedded engine,
+//! asserting they parse and execute without error. It is not an exhaustive
+//! enumeration of the reference table or an HTTP test.
 //!
 //! Two kinds of entries:
 //! - `works(stmt)`  — documented ✅ and must succeed.
@@ -118,6 +117,10 @@ fn known_gaps_error_loudly() {
         (
             "FIBER RANK sensors OVER city RANK BY temp;",
             "window functions are not implemented",
+        ),
+        (
+            "TRANSLATE SQL 'SELECT id FROM sensors';",
+            "the proposed SQL translator is not implemented",
         ),
         (
             "COVER sensors WHERE nonexistent_field > 1;",

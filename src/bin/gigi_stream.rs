@@ -13404,6 +13404,21 @@ async fn gql_query(
                 }
             }
         }
+        gigi::parser::Statement::Select { columns, group_by, .. }
+            if group_by.is_some()
+                || columns.iter().any(|column| matches!(column, gigi::parser::SelectCol::Agg(..))) =>
+        {
+            emit_quick("SELECT", t0.elapsed().as_micros() as u64, true);
+            return (
+                StatusCode::NOT_IMPLEMENTED,
+                Json(serde_json::json!({
+                    "error": concat!(
+                        "SELECT aggregation and GROUP BY are not implemented on /v1/gql. ",
+                        "Use INTEGRATE <bundle> [OVER <group>] MEASURE <aggregate> instead."
+                    )
+                })),
+            );
+        }
         gigi::parser::Statement::AtlasBegin
         | gigi::parser::Statement::AtlasCommit
         | gigi::parser::Statement::AtlasRollback => {
@@ -15796,7 +15811,21 @@ fn execute_gql_on_store_read(
         }
         // SQL compat: SELECT * FROM bundle [WHERE ...] — used by observability + ad-hoc queries.
         Statement::Select { columns, condition, .. } => {
-            use gigi::parser::SelectCol;
+            use gigi::parser::{Condition, SelectCol};
+            let predicate_field = match condition {
+                Some(Condition::Eq(field, _) | Condition::In(field, _) | Condition::Between(field, ..)) => Some(field),
+                None => None,
+            };
+            let known = store.field_names();
+            let projection_fields = columns.iter().filter_map(|column| match column {
+                SelectCol::Name(name) => Some(name),
+                _ => None,
+            });
+            for field in projection_fields.chain(predicate_field) {
+                if !known.contains(field) {
+                    return Err(format!("Field '{field}' not found in SELECT. Available fields: {}.", known.join(", ")));
+                }
+            }
             let all_rows: Vec<_> = store.records().collect();
             let filtered: Vec<_> = match condition {
                 None => all_rows,
@@ -19672,6 +19701,72 @@ mod tests {
         let json: serde_json::Value =
             serde_json::from_slice(&body).unwrap_or(serde_json::json!({}));
         (status, json)
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn http_select_refuses_unimplemented_aggregation_without_dropping_clauses() {
+        let _guard = stream_env_lock().lock().unwrap_or_else(|p| p.into_inner());
+        let dir = tempfile::tempdir().unwrap();
+        let previous = std::env::var_os("GIGI_DATA_DIR");
+        std::env::set_var("GIGI_DATA_DIR", dir.path());
+        let (logger, _ingester) = Logger::new(LogConfig::default(), "http-sql-subset-test");
+        let state = Arc::new(StreamState::new(logger, Arc::new(Metrics::new())));
+        match previous {
+            Some(path) => std::env::set_var("GIGI_DATA_DIR", path),
+            None => std::env::remove_var("GIGI_DATA_DIR"),
+        }
+        state.ready.store(true, Ordering::Release);
+
+        for query in [
+            "CREATE BUNDLE samples (id INT BASE, site TEXT FIBER INDEX, reading NUMERIC FIBER);",
+            "INSERT INTO samples (id, site, reading) VALUES (1, 'A', 2.0);",
+            "INSERT INTO samples (id, site, reading) VALUES (2, 'A', 8.0);",
+            "INSERT INTO samples (id, site, reading) VALUES (3, 'B', 12.0);",
+        ] {
+            let (status, reply) = post_gql_body_for_test(state.clone(), query).await;
+            assert_eq!(status, StatusCode::OK, "{query}: {reply}");
+        }
+
+        let (status, reply) = post_gql_body_for_test(
+            state.clone(), "SELECT reading FROM samples WHERE id = 2;",
+        ).await;
+        assert_eq!(status, StatusCode::OK);
+        let rows = reply["rows"].as_array().expect("projected rows");
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].as_object().expect("projected row").len(), 1);
+        assert_eq!(rows[0]["reading"].as_f64(), Some(8.0));
+
+        let (status, reply) = post_gql_body_for_test(
+            state.clone(), "INTEGRATE samples OVER site MEASURE avg(reading);",
+        ).await;
+        assert_eq!(status, StatusCode::OK);
+        let rows = reply["rows"].as_array().expect("grouped rows");
+        assert_eq!(rows.len(), 2);
+        for (site, mean) in [("A", 5.0), ("B", 12.0)] {
+            let row = rows.iter().find(|row| row["site"] == site).expect("group");
+            assert_eq!(row["avg_reading"], mean);
+        }
+
+        for query in [
+            "SELECT site, AVG(reading) FROM samples GROUP BY site;",
+            "SELECT AVG(reading) FROM samples;",
+            "SELECT site FROM samples GROUP BY site;",
+        ] {
+            let (status, reply) = post_gql_body_for_test(state.clone(), query).await;
+            assert_eq!(status, StatusCode::NOT_IMPLEMENTED, "{query}: {reply}");
+            assert!(reply["error"].as_str().unwrap_or("").contains("INTEGRATE"));
+            assert!(reply.get("rows").is_none());
+        }
+
+        for query in [
+            "SELECT spelling_error FROM samples WHERE id = 2;",
+            "SELECT reading FROM samples WHERE spelling_error = 2;",
+        ] {
+            let (status, reply) = post_gql_body_for_test(state.clone(), query).await;
+            assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR, "{query}: {reply}");
+            assert!(reply["error"].as_str().unwrap_or("").contains("spelling_error"));
+            assert!(reply.get("rows").is_none());
+        }
     }
 
     /// EMIT over GQL — route-handler dispatch contract.

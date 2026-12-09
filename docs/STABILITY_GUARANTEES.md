@@ -3,9 +3,10 @@
 gigi ships behind feature flags, and not every flag carries the same
 contract. This document declares which surfaces are safe to build a
 product on, which are safe to experiment with, and which you should
-pin by commit hash. The math under the hood is settled work; the
-caveats here are about **API stability and ops experience**, not about
-whether the geometry is right.
+pin by commit hash. These tiers describe **API stability and ops
+experience**, not scientific validation, numerical certification or
+evidence that a feature is deployed. Read each operation's assumptions
+and check the intended instance separately.
 
 ## The three tiers
 
@@ -29,20 +30,19 @@ response objects are closed.
 allowed within minor versions. Request shapes, error codes, and
 persisted formats may shift between commits. If you depend on a
 research-grade surface in production, pin a commit hash and capture
-your own integration tests against that pinned copy. The math
-underneath is not in question; the surface is.
+your own integration tests against that pinned copy.
 
 ## Feature-flag stability
 
 | Feature flag      | Tier                    | Stability promise                                                                                                         | When to depend on it                                                              |
 |-------------------|-------------------------|---------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| *(no feature)*    | Production-stable       | Core CRUD, query, range, aggregate, join, schema evolution, stats, curvature, spectral gap. Persisted format frozen.      | Any production use — this is what `gigi-stream.fly.dev` runs.                     |
+| *(no feature)*    | Production-stable       | Core CRUD, query, range, aggregate, schema evolution, stats, curvature, spectral gap; REST join on heap bundles. | Baseline engine interfaces, not a list of the public deployment's enabled features. |
 | `kahler`          | Production-stable       | 12-layer Kähler substrate (L1–L12). Brain primitives at `/v1/bundles/{name}/brain/*`. Additive over base — byte-identical when off. | Production reads and writes against brain primitives.                              |
 | `lattice`         | Production-stable       | Graph-topology primitive (vertices + signed edges + face-cycle table). Canonical buckyball constructor. `LATTICE` GQL verb. | Building gauge or Halcyon-shaped applications.                                    |
 | `gauge`           | Production-stable       | Group-erased connection algebra. SU(2) ships with full math; U(1) and Z_N compile but panic at use site.                  | SU(2) work in production. Avoid U(1) / Z_N at runtime until those constructors land. |
 | `halcyon`         | Production-stable       | Composite (`lattice + gauge`). SU(2) Yang-Mills thermalization. Read routes live. Snapshot verb (Part V) lands next.       | SU(2) thermalization research with semver caveats on Part V snapshot format.       |
 | `causal_states`   | Production-stable       | TV / Hellinger / KL diagnostics, update commutator, regime classifier. 36/36 validation gates green.                       | Causal-state diagnostics in production.                                            |
-| `transactions`    | Production-stable       | Atomic sheaf commits — 2PC + recovery + the three GIGI invariants (cocycle bound, K-monotone, connection-coherent).        | Multi-bundle ACID writes in production.                                            |
+| `transactions`    | Research-grade          | Phase-A HTTP staged inserts. Commit applies bundle by bundle; an error can leave earlier bundles written. The 2PC, MVCC and coherence modules are not wired into these handlers. | Do not depend on cross-bundle atomicity, snapshot-isolated reads, or transaction recovery. |
 | `imagine`         | Research with caveats   | IMAGINE / WALK extrapolation. RK4 geodesic integrator (T11 green) and gauge-equivariance proof (T12 green). Safety envelope `K_ceiling = 4.0`. | Forward-projection in production with awareness that new provenance fields may appear. |
 | `wish`            | Research with caveats   | Boundary-value-problem geodesic verb. `WishOutcome` trichotomy (Granted / Unreachable / Indeterminate). Relaxation solver default; Shooting available. Gates W1–W5 green. | BVP geodesics in production with awareness that solver selection and metric trait surface may grow. |
 | `sharded`         | Research-grade          | Atlas-cover sharding (ChartId, ShardId, Atlas, Transition, SpectralRegime, Clean Finger Move). Types defined; execution bodies are `todo!()` until Phase B. 13 test gates passing on the API skeleton (Penguins T13 cross-chart loop included). | Experimentation only. Pin a commit hash before depending on it.                    |
@@ -178,7 +178,7 @@ current major version.
 | `/v1/bundles/{name}/get`                       | POST      | Point lookup by key.                                                   |
 | `/v1/bundles/{name}/query`                     | POST      | Predicate query. Response carries curvature and confidence per record. |
 | `/v1/bundles/{name}/range`                     | POST      | Range scan.                                                            |
-| `/v1/bundles/{name}/join`                      | POST      | Cross-bundle join.                                                     |
+| `/v1/bundles/{name}/join`                      | POST      | Cross-bundle join on heap bundles; distinct from GQL `PULLBACK` dispatch. |
 | `/v1/bundles/{name}/aggregate`                 | POST      | Group-by aggregation.                                                  |
 | `/v1/bundles/{name}/stream`                    | GET (WS)  | WebSocket subscription.                                                |
 | `/v1/bundles/{name}/stats`                     | GET       | Bundle stats (record count, Welford moments, curvature, spectral gap). |
@@ -186,9 +186,7 @@ current major version.
 | `/v1/bundles/{name}/curvature`                 | GET       | Aggregate curvature.                                                   |
 | `/v1/bundles/{name}/spectral`                  | GET       | Spectral-gap connectivity diagnostic.                                  |
 | `/v1/bundles/{name}/consistency`               | GET       | Cocycle-bound consistency check.                                       |
-| `/v1/transactions/begin`                       | POST      | Open a multi-bundle transaction.                                       |
-| `/v1/transactions/{id}/commit`                 | POST      | Two-phase commit.                                                      |
-| `/v1/transactions/{id}/rollback`               | POST      | Roll back.                                                             |
+| `/v1/bundles/{name}/transaction`               | POST      | Durable single-bundle batch, published after its write-ahead log frame is synced. Not a cross-bundle guarantee. |
 | `/v1/causal_states/commutator`                 | POST      | TV / Hellinger / KL commutator with regime classifier.                 |
 | `/v1/bundles/{name}/brain/attend`              | POST      | Attention primitive.                                                   |
 | `/v1/bundles/{name}/brain/confidence`          | POST      | Per-record confidence.                                                 |
@@ -224,6 +222,20 @@ Surface and behavior may change between commits. Pin before depending.
 |------------------------------------------------|--------|----------------------------------------------------------------------------------------|
 | `/v1/patterns` (and GQL `DEFINE PATTERN`, `HUNT`, `DROP PATTERN`, `SHOW PATTERNS`, `EXCLUDING IN`) | POST | Parser surface stable; executor incomplete. |
 | Any `sharded`-feature endpoints                | —      | Skeleton only. Phase B integrates with `BundleStore`.                                  |
+| `/v1/transactions/begin`, `/v1/transactions/{tx_id}`, and its `/write`, `/commit`, `/rollback` subpaths | GET status; POST others | Feature-gated, in-memory staging. Rollback discards pending writes; it does not undo already-applied writes. |
+
+GQL `BEGIN`, `COMMIT`, `ROLLBACK` and their `ATLAS` spellings are
+not transaction entry points. See [the HTTP reference](HTTP_API_REFERENCE.md)
+for the two distinct REST contracts.
+
+### Deployment evidence
+
+The repository's [Dockerfile](../Dockerfile) configures an opt-in feature
+set, including `transactions`; a default local Cargo build does not
+imply that set. The public `GET /v1/health` answered `200` with
+`gigi-stream` version `0.4.1` on 2026-12-09. It does not report the
+deployed source commit or feature flags. A health response is not
+evidence that a specific verb or authenticated route is available.
 
 ## What does production-stable actually mean
 

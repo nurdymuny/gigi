@@ -1,5 +1,5 @@
 # GQL — Geometric Query Language
-## Version 2.2 — Complete Reference
+## Version 2.2 — Language Reference and Implementation Status
 
 **Authors:** Bee Rosa Davis · Davis Geometric  
 **The query language for fiber bundle databases.**
@@ -11,12 +11,12 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 ## Design Principles
 
 1. **Geometric primitives, not relational.** SECTION, BUNDLE, COVER, PULLBACK, INTEGRATE — not SELECT, FROM, JOIN, GROUP BY.
-2. **Confidence is not optional.** Every query returns confidence. Always.
+2. **Expose evidence where the operation provides it.** Some queries return confidence, uncertainty or diagnostics. Other responses contain rows, scalars, write acknowledgments or refusals without a confidence field.
 3. **Analytics are verbs, not plugins.** CURVATURE, SPECTRAL, HOLONOMY, CONSISTENCY are first-class.
 4. **The wire format is part of the language.** EMIT controls DHOOM serialization.
 5. **Silence means agreement.** Omitted clauses inherit bundle defaults.
 6. **Geometry determines complexity.** SECTION AT = O(1). COVER ON = O(|r|). PULLBACK = O(|left|). INTEGRATE = O(|group|).
-7. **SQL compatibility via TRANSLATE.** Any SQL → GQL. Not all GQL → SQL.
+7. **Limited SQL syntax.** GIGI accepts a subset of SQL-shaped statements. GQL is the native query language; this is not a general SQL translator, PostgreSQL dialect or drop-in migration interface.
 
 ---
 
@@ -24,15 +24,15 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 
 | Status | Meaning |
 |---|---|
-| ✅ Implemented | Working in current server (`gigi-stream`) |
-| ⚠️ Parsed | Accepted by parser, silently does nothing |
-| ❌ 501 | Returns HTTP 501 Not Implemented |
+| ✅ Implemented | An implementation exists on the named surface. Feature flags, storage modes and input requirements still apply. |
+| ⚠️ Partial | A limited form works, or syntax exists without the advertised execution. Read the row. |
+| ❌ Unsupported | Rejected by the parser or executor; the HTTP status depends on the route and failure. |
 
-> **This table is enforced.** `tests/gql_reference_truth.rs` runs one
-> statement per ✅ row against a real engine and fails CI when a row and
-> the engine disagree — the table has to produce a receipt like everything
-> else. Unknown fields, unsupported clauses, and trailing input now error
-> loudly instead of returning silently wrong answers (audit 2026-07-02).
+> [Reference smoke tests](tests/gql_reference_truth.rs) exercise a selected
+> set of supported forms and known refusals using the embedded engine. They
+> do not certify every row, storage mode or deployment. See
+> [Stability Guarantees](docs/STABILITY_GUARANTEES.md) for deployment and
+> feature boundaries.
 
 | Feature | Status | Notes |
 |---|---|---|
@@ -47,7 +47,7 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 | SHOW FIELDS ON b | ✅ | One row per field: name, kind (base/fiber), type, indexed, range — DESCRIBE gives counts, this gives names |
 | HAVING | ❌ | Not implemented — rejected loudly (was listed ✅; caught by tests/gql_reference_truth.rs) |
 | FIBER / TRANSPORT (window) | ❌ | Not implemented — rejected loudly (was listed ✅) |
-| PULLBACK | ✅ | Joins |
+| PULLBACK | ⚠️ | Embedded heap-bundle join; the tested `/v1/gql` form returns a no-work NOTICE. HTTP callers can use `POST /v1/bundles/{name}/join` on heap bundles. |
 | PRODUCT / UNION / INTERSECT / SUBTRACT | ❌ | Not implemented — rejected loudly (were listed ✅) |
 | ATLAS (transactions) | ❌ | BEGIN / COMMIT / ROLLBACK parse but open no transaction — 501 on `/v1/gql`, NOTICE in the embedded executor. ATLAS SAVEPOINT / ROLLBACK TO / ISOLATION are parse errors. Staged writes live at `/v1/transactions/*` (`--features transactions`) |
 | SHOW BUNDLES / DESCRIBE | ✅ | |
@@ -68,10 +68,12 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 | GAUGE `<bundle>` ROTATE_KEY FORWARD_SECRET | ✅ | v0.2 — atomic (s, g) → (s', g') rotation, in-process atomic |
 | PROJECT INVARIANT (…) FROM `<b>` [WHERE …] | ✅ | v0.2 — 0-decrypt analytics ring (curvature, confidence, capacity(τ), spectral_gap, β₀, β₁, holonomy_avg) |
 | SUBSCRIBE / UNSUBSCRIBE | ✅ | WebSocket subscriptions |
-| EXPLAIN / TRANSLATE SQL | ✅ | |
+| EXPLAIN | ✅ | See the individual EXPLAIN forms below. |
+| TRANSLATE SQL | ❌ | No command in the current parser. See [limited SQL syntax](#limited-sql-syntax). |
 | COMPLETE / PROPAGATE / SUGGEST_ADJACENCY | ⚠️ | Parsed; sheaf module built but not wired |
 | CREATE/DROP TRIGGER | ⚠️ | Parsed; TriggerManager built but not wired |
 | INVALIDATE CACHE / COMPACT / ANALYZE / VACUUM / REBUILD INDEX | ⚠️ | Parsed; no-op — returns a NOTICE saying so (never a bare ok) |
+| ITERATE | ⚠️ | Parsed; returns a no-work NOTICE, not a traversal result. |
 | SHOW INDEXES / SHOW TRIGGERS / etc. | ⚠️ | Parsed; no-op |
 | WEAVE / UNWEAVE ROLE | ❌ | 501 |
 | GRANT / REVOKE / POLICY | ❌ | 501 |
@@ -79,11 +81,16 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 | BACKUP / RESTORE / VERIFY BACKUP | ❌ | 501 |
 | COMMENT ON | ❌ | 501 |
 | SET (session variables) | ❌ | 501 |
-| SELECT (SQL compat) | ⚠️ | Falls through; use COVER/PULLBACK instead |
+| SELECT (SQL-shaped reads) | ⚠️ | Basic projection and one optional predicate; use `INTEGRATE` for aggregates and `PULLBACK` for native joins. See [limited SQL syntax](#limited-sql-syntax). |
 
 ---
 
-## Complete SQL → GQL Mapping
+## SQL and GQL Concept Mapping
+
+These are design analogies, not a compatibility matrix or a translation
+contract. Entries may describe proposed syntax. Do not send the left
+column to GIGI or treat the right column as executable without checking
+[implementation status](#implementation-status) and the specific verb.
 
 | SQL | GQL | Geometric Meaning |
 |---|---|---|
@@ -142,7 +149,7 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 | EXPLAIN SELECT ... | EXPLAIN (any statement) | Geometric query plan |
 | SHOW TABLES | SHOW BUNDLES | Bundle catalog |
 | DESCRIBE t | DESCRIBE t | Schema + geometric properties |
-| **GQL-Only (impossible in SQL)** | | |
+| **Native geometric verbs (outside the SQL-shaped subset)** | | |
 | — | CURVATURE t ON f BY g | Local data variability K |
 | — | CONFIDENCE t | Query trust 1/(1+K) |
 | — | SPECTRAL t | Index connectivity λ₁ |
@@ -165,7 +172,7 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 | — | SNAPSHOT t AS name | Point-in-time capture |
 | — | DIFF t1 AGAINST t2 | Bundle comparison with ΔK |
 | — | EMIT DHOOM / JSON / CSV | Wire format control |
-| — | TRANSLATE SQL "..." | SQL-to-GQL compiler |
+| — | TRANSLATE SQL "..." | Proposed SQL-to-GQL command; not implemented |
 | — | COVER t ... CONFIDENCE >= c | Filter by geometric trust |
 | — | HAVING CURVATURE(f) > v | Filter groups by curvature |
 | **Spectral Geometry** | | |
@@ -221,7 +228,7 @@ SQL thinks in tables and rows. GQL thinks in bundles, sections, and fibers. Ever
 | — | SUBSCRIBE PHASE t ON f | Phase transition events |
 | — | SUBSCRIBE DIVERGENCE t THRESHOLD ε | Distribution drift events |
 
-**Score: 45 SQL operations matched. 50+ GQL-only operations. 0 SQL operations missing.**
+The comparisons above do not establish SQL operation counts or parity.
 
 ---
 
@@ -653,36 +660,22 @@ COVER sensors PROJECT (
   CURVATURE() AS K
 );
 
--- Set operations
-UNION (COVER sensors ON region = 'EU') WITH (COVER sensors ON region = 'NA');
-INTERSECT (COVER sensors WHERE temp > 30) WITH (COVER sensors WHERE humidity > 80);
-SUBTRACT (COVER sensors ON city = 'Moscow') MINUS (COVER sensors WHERE temp > 0);
-
--- Subqueries
-COVER sensors ON city IN (
-  INTEGRATE sensors OVER city
-    MEASURE avg(temp) AS avg_t
-    HAVING avg_t < 0
-    PROJECT city
-);
-
--- CTEs
-WITH cold AS (
-  INTEGRATE sensors OVER city MEASURE avg(temp) AS avg_t HAVING avg_t < 5
-)
-COVER sensors ON city IN (cold PROJECT city) WHERE wind > 8;
-
 -- Filter by geometric functions
 COVER sensors WHERE ANOMALY() = TRUE;
 COVER sensors WHERE Z_SCORE() > 3.0;
 COVER sensors WHERE CONFIDENCE() < 0.90;
 ```
 
+Set operators, nested query operands and SQL-style CTEs are not part of
+the executable `COVER` contract. Compose supported queries in the client.
+
 ---
 
 ## V. Aggregation — INTEGRATE ✅
 
 INTEGRATE = fiber integral ∫_U h dσ. OVER = base partition. MEASURE = integrand.
+GQL does not accept `HAVING`. Filter returned groups in the client, or
+consult the separate REST aggregate contract for its own `having` input.
 
 ```sql
 -- Per-group (response auto-includes per-group K and confidence)
@@ -693,16 +686,6 @@ INTEGRATE sensors MEASURE avg(temp), stddev(temp), min(temp), max(temp);
 
 -- Multi-level grouping
 INTEGRATE sensors OVER region, city MEASURE avg(temp);
-
--- HAVING (post-aggregation filter)
-INTEGRATE sensors OVER city
-  MEASURE avg(temp) AS avg_t, count(*)
-  HAVING avg_t < 0;
-
--- HAVING with curvature (GQL-only)
-INTEGRATE sensors OVER city
-  MEASURE avg(temp)
-  HAVING CURVATURE(temp) > 0.02;
 
 -- Restrict scope before aggregation
 INTEGRATE sensors OVER city
@@ -853,17 +836,23 @@ COVER sensors PROJECT (
 
 ---
 
-## VII. Joins — PULLBACK (O(|left|)) ✅
+## VII. Joins — PULLBACK and REST
+
+This form executes in the embedded engine on heap bundles. It is not a
+working join over `POST /v1/gql`: the server currently returns a no-work
+NOTICE. For HTTP use [the REST join endpoint](docs/HTTP_API_REFERENCE.md)
+on heap bundles. Do not assume SQL inner/outer-join, chaining, storage-mode
+or projection parity.
 
 ```sql
-PULLBACK readings ALONG sensor_id ONTO sensors;                              -- inner join
-PULLBACK readings ALONG sensor_id ONTO sensors PRESERVE LEFT;                -- left join
-PULLBACK orders ALONG customer_id ONTO customers ALONG region ONTO regions;  -- chain
-PULLBACK sensors AS s1 ALONG region ONTO sensors AS s2;                      -- self-join
-PRODUCT sensors WITH regions;                                                -- cross product
+PULLBACK readings ALONG sensor_id ONTO sensors;
 ```
 
-### Recursive Joins — ITERATE ✅
+### Recursive Joins — ITERATE (design only)
+
+`ITERATE` is parsed without executing a traversal; the examples below
+illustrate the design, not working queries. SQL `WITH RECURSIVE` and GQL
+`PRODUCT` are not available.
 
 ```sql
 -- WITH RECURSIVE equivalent
@@ -944,28 +933,27 @@ Two real things, neither of them the syntax above:
 
 1. **`POST /v1/bundles/{name}/transaction`** (always compiled). A
    single-bundle op list (`insert` / `update` / `delete` / `increment`)
-   applied together, with rollback on failure. The rollback works by
-   snapshotting **every record in the bundle** before the first op and
-   re-inserting them on error — so it costs O(bundle size) in time and
-   memory per call regardless of how many ops you send. Fine for small
-   bundles; do not put it on a hot path.
+   applied together. The engine validates against a private copy of the
+   bundle, syncs one write-ahead log frame, then publishes the changes.
+   Failed validation does not modify the live bundle. Copying the bundle
+   costs O(bundle size) in time and memory before processing the ops.
 
-2. **`POST /v1/transactions/{begin,write,commit,rollback}`** — requires
+2. **`POST /v1/transactions/begin`, `GET /v1/transactions/{tx_id}`, and
+   `POST /v1/transactions/{tx_id}/{write,commit,rollback}`** — require
    `--features transactions`, off by default. Phase-A: writes are staged
    in memory and applied via `batch_insert` at commit, bundle by bundle.
    Per the handler's own comment, *"if any insert fails, the prior
    bundles' writes are already applied"* — so this is a write lifecycle,
    **not cross-bundle atomicity**. The 2PC coordinator, MVCC snapshot
    isolation, deadlock detector, and geometric-coherence engine in
-   `src/transactions/` (3,146 lines, TX1–TX18 gates green) are validated
-   against their own gates but are **not wired to live bundles** — no
-   file outside `src/transactions/` references `MvccStore`,
-   `Coordinator`, or `GeometricCoherenceEngine`.
+   `src/transactions/` have their own tests but are **not wired into
+   these HTTP handlers**. The `isolation` label returned by `begin` is
+   not a snapshot-isolated read contract.
 
 See `theory/transactions/ATOMIC_SHEAF_COMMIT_SPEC.md` for the intended
 design.
 
-### Error handling in transactions
+### Proposed GQL error handling (not executable)
 
 ```sql
 ATLAS BEGIN;
@@ -1028,26 +1016,33 @@ EXPLAIN COVER sensors ON city = 'Moscow' WHERE temp < -25;
 --   Wire: DHOOM ~54% smaller than JSON
 ```
 
-### TRANSLATE — SQL compatibility bridge ✅
+### Limited SQL syntax
+
+The engine has no `TRANSLATE SQL` verb. On `POST /v1/gql`, the
+SQL-shaped subset includes `INSERT INTO bundle (columns) VALUES (...)`
+and plain `SELECT` with named columns or `*` and at most one `WHERE`
+predicate using `=`, `IN`, or `BETWEEN`. A SELECT reads one bundle and
+does not define an output order. `CREATE BUNDLE` defines the schema.
 
 ```sql
-TRANSLATE SQL "SELECT city, AVG(temp), COUNT(*)
-               FROM sensors WHERE region='EU'
-               GROUP BY city HAVING AVG(temp)<10
-               ORDER BY AVG(temp) LIMIT 5";
--- Output:
--- INTEGRATE sensors OVER city
---   MEASURE avg(temp) AS avg_t, count(*)
---   RESTRICT TO (COVER sensors ON region = 'EU')
---   HAVING avg_t < 10
---   RANK BY avg_t ASC FIRST 5;
+CREATE BUNDLE readings (id INT BASE, site TEXT FIBER INDEX, temp NUMERIC FIBER);
+INSERT INTO readings (id, site, temp) VALUES (1, 'A', 2.0);
+SELECT temp FROM readings WHERE id = 1;
+INTEGRATE readings OVER site MEASURE avg(temp), count(*);
 ```
+
+Use native `COVER` for richer filters, sorting and pagination, and
+`INTEGRATE` for grouped or global aggregation. Do not use SQL-shaped
+`SELECT ... JOIN`, `GROUP BY` or aggregate projections on the HTTP GQL
+route. The embedded executor has a separate limited grouped-SELECT path;
+that is not a dialect or API parity guarantee. GQL `HAVING`, SQL windows,
+set operations and CTEs are not supported.
 
 ---
 
 ## XI. Geometric Operations (GQL-Only)
 
-These are impossible in SQL. They exist because the data lives on a fiber bundle.
+These are native geometric verbs, not part of the SQL-shaped subset.
 
 ### CURVATURE — Local data variability ✅
 
@@ -2484,57 +2479,20 @@ pred_atom       = field comp_op value | field "MATCHES" string
 
 ---
 
-## XXVI. PostgreSQL Parity Checklist
+## XXVI. SQL Workload Boundaries
 
-| Category | PostgreSQL | GQL v2.1 | Status |
-|---|---|---|---|
-| CRUD | ✓ | ✓ | ✅ SECTION, REDEFINE, RETRACT, UPSERT |
-| Range queries | ✓ | ✓ | ✅ COVER with ON/WHERE, DISTINCT, RANK, FIRST, SKIP |
-| Aggregation | ✓ | ✓ | ✅ INTEGRATE with FILTER clause |
-| Window functions | ✓ | ✓ | ✅ FIBER operations + TRANSPORT |
-| Joins | ✓ | ✓ | ✅ PULLBACK + PRODUCT + set ops |
-| Subqueries / CTEs | ✓ | ✓ | ✅ Nested covers + WITH + WITH RECURSIVE |
-| Recursive queries | ✓ | ✓ | ✅ ITERATE |
-| Transactions | ✓ | ✓ | ✅ ATLAS with FLAT/CURVED isolation |
-| Constraints | ✓ | ✓ | ✅ CHECK, UNIQUE, REFERENCES, MORPHISM, IN, EXCLUDE |
-| Access control | ✓ | ✓ | ❌ Specified; returns 501 |
-| Row-level security | ✓ | ✓ | ❌ POLICY specified; returns 501 |
-| Audit trail | ✓ | ✓ | ❌ Specified; returns 501 |
-| Math functions | ✓ | ✓ | ✅ |
-| String functions | ✓ | ✓ | ✅ |
-| Date functions | ✓ | ✓ | ✅ |
-| Type casting | ✓ | ✓ | ✅ CAST, :: shorthand |
-| Conditional expressions | ✓ | ✓ | ✅ CLASSIFY, IF, RESOLVE, VOIDIF, GREATEST, LEAST |
-| RETURNING | ✓ | ✓ | ✅ On SECTION, REDEFINE, RETRACT |
-| Conditional aggregation | ✓ | ✓ | ✅ FILTER (WHERE ...) on any aggregate |
-| Generate series | ✓ | ✓ | ✅ GENERATE BASE + FILL |
-| Bulk import | ✓ | ✓ | ✅ INGEST from CSV/JSON/JSONL/DHOOM/SQL/URL |
-| Bulk export | ✓ | ✓ | ✅ EMIT TO file (CSV/JSON/DHOOM) |
-| Prepared statements | ✓ | ✓ | ❌ Specified; returns 501 |
-| Triggers | ✓ | ✓ | ⚠️ Parsed; TriggerManager built but not wired |
-| Cascade operations | ✓ | ✓ | ⚠️ Parsed; not wired |
-| Backup/restore | ✓ | ✓ | ❌ Specified; returns 501 |
-| Maintenance | ✓ | ✓ | ⚠️ COMPACT/ANALYZE/VACUUM parsed; no-op |
-| Session management | ✓ | ✓ | ❌ SET/RESET return 501 |
-| Information schema | ✓ | ✓ | ✅ SHOW BUNDLES/FIELDS/INDEXES/CONSTRAINTS/etc. |
-| Comments | ✓ | ✓ | ❌ Returns 501 |
-| **GQL-only (no SQL equivalent)** | | | |
-| Curvature / Ricci / Spectral | — | ✓ | ✅ |
-| Fiber Laplacian eigenmodes (SPECTRAL … ON FIBER … MODES k) | — | ✓ | ✅ |
-| Betti / Euler / Topology | — | ✓ | ✅ |
-| Entropy / Free Energy | — | ✓ | ✅ |
-| Geodesic / Similarity | — | ✓ | ✅ |
-| Phase transitions | — | ✓ | ✅ |
-| Anomaly detection | — | ✓ | ✅ |
-| Double Cover (S + d² = 1) | — | ✓ | ✅ |
-| Geometric encryption | — | ✓ | ✅ GaugeKey on ENCRYPTED fields |
-| Confidence filtering | — | ✓ | ✅ |
-| Global fiber holonomy (HOLONOMY … ON FIBER … AROUND) | — | ✓ | ✅ |
-| Local fiber holonomy (HOLONOMY … NEAR … WITHIN … ON FIBER) | — | ✓ | ✅ |
-| Fiber parallel transport matrix (TRANSPORT … FROM … TO … ON FIBER) | — | ✓ | ✅ |
-| Cross-bundle gauge invariance test (GAUGE … VS … ON FIBER) | — | ✓ | ✅ |
-| Sheaf restriction / gluing | — | ✓ | ⚠️ Sheaf module built; not wired |
-| Subscriptions (WebSocket) | — | ✓ | ✅ |
+The grammar and concept mapping above are not claims of PostgreSQL
+compatibility. Before porting a workload, test its queries and their
+result semantics on the intended build, storage mode and API surface.
+
+| Need | Current entry point or limit |
+|---|---|
+| Schema, writes, point and range reads | Native `BUNDLE`, `SECTION`, `REDEFINE`, `RETRACT`, `COVER`; see the [SQL-shaped subset](#limited-sql-syntax) for alternate syntax. |
+| Aggregation and joins | `INTEGRATE` for aggregation; embedded heap-bundle `PULLBACK` or REST `/join`, not SQL joins or set operators on `/v1/gql`. |
+| Group filters, windows and recursion | No GQL `HAVING`, FIBER window functions or SQL CTEs. `ITERATE` is a parsed no-op. |
+| Transactions | Use the [REST entry points](docs/HTTP_API_REFERENCE.md). No GQL transaction execution or HTTP cross-bundle 2PC. |
+| Administration | Refer to the implementation-status table. A returned NOTICE is not evidence of execution. |
+| Scientific operators | Native operations with their own inputs, diagnostics and limits. See [stability by feature and endpoint](docs/STABILITY_GUARANTEES.md). |
 
 ## Homogeneous Three-Sphere Ricci Flow (RICCI_FLOW)
 

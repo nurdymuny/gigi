@@ -166,7 +166,15 @@ heading to zero.
 - **six negative eigenvalues**: $-0.00488$ (three-fold) and $-0.00263$ (three-fold).
 
 L-BFGS-B stopped on its relative-reduction test at a shallow saddle. There is more downhill room, as the reading
-of Result 3 predicted. A descent along those directions is running (`e03h_descend819.py`).
+of Result 3 predicted.
+
+**The descent** (`e03h_descend819.py`, `e03h_descend819.json`, end point `y819_descended.npy`). One round stepped
+along the most negative direction and relaxed again (14,675 iterations).
+- The energy fell from $0.010123$ to **$0.007600$**, with gradient $8.5\times10^{-7}$.
+- All six former negative directions now curve upward, with Rayleigh quotients $2.27$–$3.53$. The second round found
+  no further decrease along them.
+- The Chern–Simons value stays at $120\cdot\mathrm{CS}=-71.00001\equiv49$, so it is still $\beta$.
+- The full 819×819 Hessian at the new point has not been computed, so this is not yet claimed as a strict minimum.
 
 **Correction.** The `y540_start.npy` pushed with Result 3 was not the mapped start. It was left over from a first
 attempt with a wrong change of basis; its energy is 14,655, not 377.6. Nothing in Results 3–4 used it:

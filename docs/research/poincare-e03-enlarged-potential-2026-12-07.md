@@ -171,8 +171,11 @@ of Result 3 predicted.
 **The descent** (`e03h_descend819.py`, `e03h_descend819.json`, end point `y819_descended.npy`). One round stepped
 along the most negative direction and relaxed again (14,675 iterations).
 - The energy fell from $0.010123$ to **$0.007600$**, with gradient $8.5\times10^{-7}$.
-- All six former negative directions now curve upward, with Rayleigh quotients $2.27$–$3.53$. The second round found
-  no further decrease along them.
+- At the new point, all six former negative directions curve upward, with finite-difference Rayleigh quotients
+  $2.27$–$3.53$. Because of that, the script stopped after this one descent: it attempts another round only when
+  one of those six curves downward. **No second descent was attempted.** (An earlier version of this note said a
+  second round had found no further decrease. That was wrong; corrected 9 December.)
+- Those six checks do not establish a minimum. They probe six directions out of 819.
 - The Chern–Simons value stays at $120\cdot\mathrm{CS}=-71.00001\equiv49$, so it is still $\beta$.
 - The full 819×819 Hessian at the new point has not been computed, so this is not yet claimed as a strict minimum.
 

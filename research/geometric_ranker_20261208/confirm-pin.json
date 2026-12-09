@@ -11,5 +11,20 @@
   "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
   "row_digests": "0e9eea246d68aab37d516381e9346505ffa0398626f9c0546b9514c1f5bf459d",
   "gates": "b782147d3e48dedeba4e78d1bd321fe105ca9a5d7a43b951c6ce768eaebd0b19"
+ },
+ "inputs": {
+  "model": "96ae807ec4bb8ba09fe3ba435cc89f69bec6482b37c2588de6a9e1119f13b935",
+  "code": {
+   "confirm_h3.py": "1409bdf294ad763bfc19609e69782bf100716c412cb082b33a2e8a240bd2471d",
+   "likely_frag.py": "ab5681fbf577e3b1de8f05aa2c561d48b855774ab5aa1cee77c298adac1f7e06",
+   "fgw_arm.py": "3f4989a80607b7474f403fbf3d79b4fca9db124a78fd60738810928f1fc8ebd3",
+   "tlb_arm.py": "91b047d685a895921c94996b93831407cee8089cedec82e85cfcdc46cbb0e572",
+   "fr_casmi.py": "167c6a8936ddd51812707dda6046ee383d5ffcae5fcd4519673dde8500a6a62e"
+  },
+  "reservation": "a875859bb5aaadf5faf83e010f159fcbe48d073543da75d5a7d36bc39ef34e9d",
+  "row_digests": "0e9eea246d68aab37d516381e9346505ffa0398626f9c0546b9514c1f5bf459d",
+  "gates": "b782147d3e48dedeba4e78d1bd321fe105ca9a5d7a43b951c6ce768eaebd0b19",
+  "holdout_inputs": "675e3099ab3c18f42b0e21dfb52cae193f2f02a8a2e51ac05f1c6eb3d016ad14",
+  "holdout_audit": "631f6d2ac17b6d4c786b9a817875ad6b5286eaae25deada8de898d70e5b6ba9c"
  }
 }

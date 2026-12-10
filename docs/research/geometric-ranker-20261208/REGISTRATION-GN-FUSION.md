@@ -74,3 +74,13 @@ Each item is computed with the in-fold temperatures, by outer fold and pooled:
 - The fused system is a **hybrid**, not geometry-first. G's contribution is reported by removal (X1), as the note
   requires.
 - The sealed 2,048-molecule validation set stays closed.
+
+## Implementation amendment and audit — 10 December 2026
+
+The [endpoint and calibration audit](GN-FUSION-AUDIT.md) corrects the endpoint
+tie policy to recover B0 and M5 exactly, with executed mechanism-removal tests.
+The original registration and development numbers above are preserved. The
+audit establishes that calibration of single-head scores does not validate the
+deployed five-head ensemble, and that temperature fitting over reused OOF scores
+is not end-to-end nested validation. No new temperature fit, weight selection,
+encoder run, sealed-holdout access, or fusion submission was performed.

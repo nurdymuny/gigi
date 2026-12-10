@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "policy": "gn-logmix-decimal10-exact-endpoints-v2",
+  "no_empirical_fitting": true,
+  "no_encoder_run": true,
+  "no_holdout_access": true,
+  "metadata": {
+    "fold_sha256": [
+      "8290b01d1d8663eaa00a1613c60b5d13141a339e652ffea04a2a9c8521546532",
+      "5fa94b18ff92040a7e3f7d4b47a94344496b0d4e369cd08110933a5d154c3821",
+      "eed7a8ddfd1e67fd60bcdd59c58391b28b0e16690d4e418e10e2963f4da39d43",
+      "6763a5552bac2d7666c35f25aca4666d631dc839ac735de6629bbd0360768ed0",
+      "33459a2a068d35747ca72a1f1a82fa2a1041f1596e250448252d2208457d2604"
+    ],
+    "heads_sha256": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3",
+    "deployment_heads_exactly_match_archived_external_heads": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "external_counts": [
+      256,
+      256,
+      256,
+      256,
+      256
+    ],
+    "declared_training_counts": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "own_score_model_training_overlap": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "calibration_score_model_training_overlap": [
+      [
+        0,
+        256,
+        256,
+        256,
+        256
+      ],
+      [
+        256,
+        0,
+        256,
+        256,
+        256
+      ],
+      [
+        256,
+        256,
+        0,
+        256,
+        256
+      ],
+      [
+        256,
+        256,
+        256,
+        0,
+        256
+      ],
+      [
+        256,
+        256,
+        256,
+        256,
+        0
+      ]
+    ],
+    "matrix_axes": "rows: evaluated fold k; columns: cached-score model j; count of k in declared training set of j",
+    "interpretation": "Individual cached predictions are OOF, but calibration on the other OOF folds is not end-to-end nested: their models were trained on members of the evaluated fold.",
+    "neural_calibration_scorer": "one held-out fold head per query",
+    "deployment_neural_scorer": {
+      "rule": "arithmetic_mean_of_scores",
+      "fold_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "deployment_accuracy_disclosure": "not evaluated; OOF B0 performance does not evaluate this ensemble",
+    "geometry_training_source": "likely_frag.fit uses these outer_stage.training_ids; confirm_h3 dev scoring uses lf-models.json by held-out fold",
+    "geometry_provenance_limit": "Code and declared training sets checked; lf-models.json does not archive per-model effective identity hashes. No independent coefficient refit performed."
+  },
+  "archived_development": {
+    "sha256": "b2bbe7b7a0ccea49abe9d1601a64db823cd8351adb775e67994fec1d316733cb",
+    "calibration": {
+      "N": {
+        "heldout_nll_calibrated": 860.2746561049914,
+        "heldout_nll_T1": 857.8271559685675,
+        "improves": false
+      },
+      "G": {
+        "heldout_nll_calibrated": 2289.757502336224,
+        "heldout_nll_T1": 5038.7421972489365,
+        "improves": true
+      }
+    },
+    "frozen_temperatures": {
+      "T_N": 1.021690064201961,
+      "T_G": 0.019402732167646715,
+      "fitted_on": {
+        "N": 1266,
+        "G": 1189
+      },
+      "note": "N fitted on held-out fold-head scores; the notebook applies it to the 5-head ensemble"
+    }
+  },
+  "replay": {
+    "windows_sha256": "64d355f2c1a416d5ea4389eda17adf8bb0a29adf531863b5789cca8110b02429",
+    "kaggle_sha256": "27d010a7d079f20fb3572a0dc3fa4cab2bc57a55b5ffb453d3acceb4948670d8",
+    "queries": 400,
+    "candidates": 57962,
+    "G_available": 391,
+    "endpoint_checks_across_two_exports": {
+      "N_full_order_mismatches": 0,
+      "M5_full_order_mismatches": 0
+    },
+    "diagnostic_weights": {
+      "0.0": {
+        "full_order_cross_platform": 1,
+        "top25_cross_platform": 0,
+        "top1_cross_platform": 0,
+        "top1_changed_from_N": 0
+      },
+      "0.5": {
+        "full_order_cross_platform": 0,
+        "top25_cross_platform": 0,
+        "top1_cross_platform": 0,
+        "top1_changed_from_N": 17
+      },
+      "1.0": {
+        "full_order_cross_platform": 0,
+        "top25_cross_platform": 0,
+        "top1_cross_platform": 0,
+        "top1_changed_from_N": 200
+      }
+    },
+    "scope": "Existing unlabeled public-demo outputs only. 0.5 is a diagnostic, not a selected weight. No accuracy inference."
+  },
+  "calibration_validated_for_deployment": false,
+  "source_sha256": {
+    "gn_fusion.py": "d25c148e31f247759c84eb9830ca4b80dbbf0d9612d452895bb170ad974d229d",
+    "audit_gn_calibration.py": "9b3788659df53956dd8aeea41a293d1f4d751807720f5f2cfce376d8cb030082",
+    "gn_fusion_dev.py": "ab1621b03eb6c540062d599e90b9cf55a5b8468ae03bc86ba0432beac6e8e26c",
+    "likely_frag.py": "ab5681fbf577e3b1de8f05aa2c561d48b855774ab5aa1cee77c298adac1f7e06",
+    "confirm_h3.py": "1409bdf294ad763bfc19609e69782bf100716c412cb082b33a2e8a240bd2471d",
+    "lf-models.json": "d68a8edba3a20154eb0e3c923e119b8c0b071d039be381f4b5617e5b5c7eca9e"
+  }
+}

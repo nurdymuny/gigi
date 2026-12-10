@@ -25,7 +25,7 @@ class ExportTests(unittest.TestCase):
             raise RuntimeError('CASMI_BASELINE_PACKAGE must name the verified B0 notebook payload')
         sys.path.insert(0, package)
 
-    def run_fixture(self, destination, identity=lambda s:s, scores=None):
+    def run_fixture(self, destination, identity=lambda s:s, scores=None, gn_params=None):
         import pandas as pd
         import runtime_assets as A
         import inference_adapter as I
@@ -51,7 +51,8 @@ class ExportTests(unittest.TestCase):
             stack.enter_context(patch.object(I,'canonical_identity',side_effect=identity))
             scorer=stack.enter_context(patch.object(M,'score_all',return_value={
                 'example':(np.array([[0.,.8],[0.,.1]]) if scores is None else scores,np.ones((2,2)))}))
-            receipt=run_m5.run('input','manifest','hash','head','hash',{},destination,destination,'m5')
+            receipt=run_m5.run('input','manifest','hash','head','hash',{},destination,destination,
+                               'gn' if gn_params is not None else 'm5', gn_params=gn_params)
             scorer.assert_called_once()
             return receipt
 
@@ -87,6 +88,32 @@ class ExportTests(unittest.TestCase):
             p=Path(td)
             with self.assertRaisesRegex(ContractError,'duplicate canonical guess'):
                 self.run_fixture(p,identity=lambda s:'same')
+            self.assertFalse((p/'submission.csv').exists())
+
+    def test_gn_endpoints_export_exact_component_csv(self):
+        import gn_fusion as GF
+        with tempfile.TemporaryDirectory() as td:
+            for w, component in ((0., 'b0'), (1., 'm5')):
+                p = Path(td)/str(w); p.mkdir()
+                params = dict(policy=GF.POLICY, T_G=.001, T_N=1., w_G=w)
+                self.run_fixture(p, scores=np.array([[0., 1.+4.9e-13], [0., 1.]]), gn_params=params)
+                self.assertEqual((p/'submission.csv').read_bytes(), (p/f'submission-{component}.csv').read_bytes())
+                with (p/'submission.csv').open(newline='') as f:
+                    self.assertEqual(list(csv.DictReader(f)), [{'molecule_id':'example', 'smiles':'CCO;CCN'}])
+
+    def test_gn_invalid_temperature_does_not_publish(self):
+        import gn_fusion as GF
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            with self.assertRaises(ValueError):
+                self.run_fixture(p, gn_params=dict(policy=GF.POLICY, T_G=np.inf, T_N=1., w_G=.5))
+            self.assertFalse((p/'submission.csv').exists())
+
+    def test_gn_old_policy_does_not_publish(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            with self.assertRaisesRegex(AssertionError, 'frozen G\\+N parameters required'):
+                self.run_fixture(p, gn_params=dict(policy='gn-logmix-decimal10-b0-canonical-v1', T_G=.02, T_N=1., w_G=.5))
             self.assertFalse((p/'submission.csv').exists())
 
 

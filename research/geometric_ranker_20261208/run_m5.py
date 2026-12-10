@@ -50,7 +50,7 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
         import gn_fusion as GF
         assert gn_params is not None and gn_params.get("policy") == GF.POLICY, "frozen G+N parameters required"
         T_G, T_N, w_G = float(gn_params["T_G"]), float(gn_params["T_N"]), float(gn_params["w_G"])
-        assert T_G > 0 and T_N > 0 and 0.0 <= w_G <= 1.0
+        GF.validate_parameters(T_G, T_N, w_G)
     t0 = time.perf_counter()
     working = Path(working); working.mkdir(parents=True, exist_ok=True)
     manifest = load_manifest(manifest_path, manifest_sha)

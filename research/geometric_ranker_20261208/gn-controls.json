@@ -1,0 +1,30 @@
+{
+  "source_sha256": "d25c148e31f247759c84eb9830ca4b80dbbf0d9612d452895bb170ad974d229d",
+  "controls": {
+    "remove_M5_endpoint": {
+      "test": "test_w1_recovers_m5_near_ties_at_every_temperature",
+      "assertion_failures": 8,
+      "execution_errors": 0,
+      "killed": true
+    },
+    "remove_N_endpoint": {
+      "test": "test_endpoints_do_not_evaluate_mixture",
+      "assertion_failures": 1,
+      "execution_errors": 0,
+      "killed": true
+    },
+    "remove_parameter_validation": {
+      "test": "test_invalid_parameters_refused",
+      "assertion_failures": 6,
+      "execution_errors": 0,
+      "killed": true
+    },
+    "remove_geometry_from_mixture": {
+      "test": "test_interior_matches_independent_probability_mixture",
+      "assertion_failures": 1,
+      "execution_errors": 0,
+      "killed": true
+    }
+  },
+  "pass": true
+}

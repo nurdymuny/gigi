@@ -38,14 +38,14 @@
    "extrapolated": 4.866665666951767
   }
  },
- "F2_SF_used": null,
- "P1": "None",
- "P2": "None",
+ "F2_SF_used": 1,
+ "P1": "73/15",
+ "P2": "73/15",
  "gate": {
   "R1a": true,
-  "R1b": null,
-  "R1c": null,
+  "R1b": true,
+  "R1c": true,
   "R1d": false,
-  "pass_": null
+  "pass_": false
  }
 }

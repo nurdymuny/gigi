@@ -1,0 +1,481 @@
+{
+ "controls": {
+  "C4_hermitian_max": 0.0,
+  "C2_round_spectrum_max_dev": 9.947598300641403e-13,
+  "C1_theta_kernel_by_sector": {
+   "0": 3,
+   "12": 0,
+   "20": 0,
+   "24": 0,
+   "30": 0,
+   "32": 0,
+   "36": 0,
+   "40": 0,
+   "42": 0,
+   "44": 0,
+   "48": 0,
+   "50": 0,
+   "52": 0,
+   "54": 0,
+   "56": 0,
+   "60": 0
+  },
+  "C3_curvature_at_alpha": 0.0,
+  "C3_curvature_at_half": 1.0,
+  "C3_min_abs_eig_at_alpha": {
+   "0": 1.9999999999999996,
+   "12": 9.999999999999973,
+   "20": 17.9999999999999,
+   "24": 21.99999999999994,
+   "30": 27.99999999999987,
+   "32": 29.999999999999826,
+   "36": 33.99999999999983,
+   "40": 37.999999999999716,
+   "42": 39.99999999999965,
+   "44": 41.9999999999998,
+   "48": 45.99999999999978,
+   "50": 47.999999999999595,
+   "52": 49.99999999999966,
+   "54": 51.99999999999974,
+   "56": 53.99999999999948,
+   "60": 57.99999999999955
+  },
+  "pass": true
+ },
+ "sectors": [
+  {
+   "j": 0,
+   "mult": 1,
+   "size": 12,
+   "sf": 1,
+   "sf_weighted": 1,
+   "min_abs_eig_on_path": 5.260178579826973e-16,
+   "crossings": [
+    {
+     "s": 0.49999999974999987,
+     "net_neg_to_pos": 1
+    }
+   ]
+  },
+  {
+   "j": 12,
+   "mult": 1,
+   "size": 156,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 9.999999999999973,
+   "crossings": []
+  },
+  {
+   "j": 20,
+   "mult": 1,
+   "size": 252,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 17.9999999999999,
+   "crossings": []
+  },
+  {
+   "j": 24,
+   "mult": 1,
+   "size": 300,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 21.99999999999994,
+   "crossings": []
+  },
+  {
+   "j": 30,
+   "mult": 1,
+   "size": 372,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 27.99999999999987,
+   "crossings": []
+  },
+  {
+   "j": 32,
+   "mult": 1,
+   "size": 396,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 29.999999999999826,
+   "crossings": []
+  },
+  {
+   "j": 36,
+   "mult": 1,
+   "size": 444,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 33.99999999999983,
+   "crossings": []
+  },
+  {
+   "j": 40,
+   "mult": 1,
+   "size": 492,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 37.999999999999716,
+   "crossings": []
+  },
+  {
+   "j": 42,
+   "mult": 1,
+   "size": 516,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 39.99999999999965,
+   "crossings": []
+  },
+  {
+   "j": 44,
+   "mult": 1,
+   "size": 540,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 41.9999999999998,
+   "crossings": []
+  },
+  {
+   "j": 48,
+   "mult": 1,
+   "size": 588,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 45.99999999999978,
+   "crossings": []
+  },
+  {
+   "j": 50,
+   "mult": 1,
+   "size": 612,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 47.999999999999595,
+   "crossings": []
+  },
+  {
+   "j": 52,
+   "mult": 1,
+   "size": 636,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 49.99999999999966,
+   "crossings": []
+  },
+  {
+   "j": 54,
+   "mult": 1,
+   "size": 660,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 51.99999999999974,
+   "crossings": []
+  },
+  {
+   "j": 56,
+   "mult": 1,
+   "size": 684,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 53.99999999999948,
+   "crossings": []
+  },
+  {
+   "j": 60,
+   "mult": 2,
+   "size": 732,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 57.99999999999955,
+   "crossings": []
+  }
+ ],
+ "tail": [
+  {
+   "j": 62,
+   "mult": 1,
+   "size": 756,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 59.999999999999766,
+   "crossings": []
+  },
+  {
+   "j": 64,
+   "mult": 1,
+   "size": 780,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 61.99999999999948,
+   "crossings": []
+  },
+  {
+   "j": 66,
+   "mult": 1,
+   "size": 804,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 63.99999999999925,
+   "crossings": []
+  },
+  {
+   "j": 68,
+   "mult": 1,
+   "size": 828,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 65.99999999999933,
+   "crossings": []
+  },
+  {
+   "j": 70,
+   "mult": 1,
+   "size": 852,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 67.99999999999947,
+   "crossings": []
+  },
+  {
+   "j": 72,
+   "mult": 2,
+   "size": 876,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 69.99999999999949,
+   "crossings": []
+  },
+  {
+   "j": 74,
+   "mult": 1,
+   "size": 900,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 71.99999999999939,
+   "crossings": []
+  },
+  {
+   "j": 76,
+   "mult": 1,
+   "size": 924,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 73.99999999999916,
+   "crossings": []
+  },
+  {
+   "j": 78,
+   "mult": 1,
+   "size": 948,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 75.99999999999919,
+   "crossings": []
+  },
+  {
+   "j": 80,
+   "mult": 2,
+   "size": 972,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 77.99999999999893,
+   "crossings": []
+  },
+  {
+   "j": 82,
+   "mult": 1,
+   "size": 996,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 79.99999999999964,
+   "crossings": []
+  },
+  {
+   "j": 84,
+   "mult": 2,
+   "size": 1020,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 81.99999999999923,
+   "crossings": []
+  },
+  {
+   "j": 86,
+   "mult": 1,
+   "size": 1044,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 83.99999999999913,
+   "crossings": []
+  },
+  {
+   "j": 88,
+   "mult": 1,
+   "size": 1068,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 85.99999999999855,
+   "crossings": []
+  },
+  {
+   "j": 90,
+   "mult": 2,
+   "size": 1092,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 87.99999999999828,
+   "crossings": []
+  },
+  {
+   "j": 92,
+   "mult": 2,
+   "size": 1116,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 89.99999999999929,
+   "crossings": []
+  },
+  {
+   "j": 94,
+   "mult": 1,
+   "size": 1140,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 91.99999999999874,
+   "crossings": []
+  },
+  {
+   "j": 96,
+   "mult": 2,
+   "size": 1164,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 93.99999999999906,
+   "crossings": []
+  },
+  {
+   "j": 98,
+   "mult": 1,
+   "size": 1188,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 95.99999999999866,
+   "crossings": []
+  },
+  {
+   "j": 100,
+   "mult": 2,
+   "size": 1212,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 97.99999999999925,
+   "crossings": []
+  },
+  {
+   "j": 102,
+   "mult": 2,
+   "size": 1236,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 99.99999999999925,
+   "crossings": []
+  },
+  {
+   "j": 104,
+   "mult": 2,
+   "size": 1260,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 101.99999999999915,
+   "crossings": []
+  },
+  {
+   "j": 106,
+   "mult": 1,
+   "size": 1284,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 103.99999999999663,
+   "crossings": []
+  },
+  {
+   "j": 108,
+   "mult": 2,
+   "size": 1308,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 105.99999999999929,
+   "crossings": []
+  },
+  {
+   "j": 110,
+   "mult": 2,
+   "size": 1332,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 107.9999999999992,
+   "crossings": []
+  },
+  {
+   "j": 112,
+   "mult": 2,
+   "size": 1356,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 109.99999999999842,
+   "crossings": []
+  },
+  {
+   "j": 114,
+   "mult": 2,
+   "size": 1380,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 111.99999999999794,
+   "crossings": []
+  },
+  {
+   "j": 116,
+   "mult": 2,
+   "size": 1404,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 113.99999999999875,
+   "crossings": []
+  },
+  {
+   "j": 118,
+   "mult": 1,
+   "size": 1428,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 115.99999999999866,
+   "crossings": []
+  },
+  {
+   "j": 120,
+   "mult": 3,
+   "size": 1452,
+   "sf": 0,
+   "sf_weighted": 0,
+   "min_abs_eig_on_path": 117.99999999999893,
+   "crossings": []
+  }
+ ],
+ "convention": "Floer/FS90: theta kernel counts positive; SF = N_neg(0) - N_neg(1)",
+ "SF_theta_to_alpha": 1,
+ "SF_mod8": 1,
+ "tail_nonzero_sf": [],
+ "gate": {
+  "predicted_mod8": {
+   "4": "FS90 orientation",
+   "1": "reversed orientation"
+  },
+  "pass_": true,
+  "implied_orientation": "reversed"
+ },
+ "seconds": 6780
+}

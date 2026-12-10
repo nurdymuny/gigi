@@ -5,11 +5,12 @@ Bee Rosa Davis · 10 December 2026 · Results of R1, scored against
 committed before any R1 code. Code: `research/poincare-floer-20261210/r1_rho.py` (da6304cf, plus the fix noted
 below). Receipt: `r1_rho.json`.
 
-**Status of the gates.**
-- R1-a: **passed**.
+**Status of the gates** (updated the same day, after F2 scored: its count is exactly 1, in the orientation opposite
+to Fintushel–Stern's).
+- R1-a, R1-b and R1-c: **passed**.
 - R1-d: **failed as registered**.
-- R1-b and R1-c: **pending**. They are scored against F2's final count, which was still running when this was
-  written; this note will be updated when they are.
+- **R1 therefore fails as a whole, as registered, on the numerical cross-check alone.** The exact value, and its
+  agreement with Auckly and with my own spectral flow, stand.
 
 ## The result
 
@@ -60,8 +61,8 @@ the rooms. That mechanism is visible here and invisible in an index formula.
 | gate | requirement | outcome |
 | --- | --- | --- |
 | R1-a | closed-form room spectra equal F2's operator, every $j\le120$, to $10^{-10}$ | **passed**: $4.4\times10^{-12}$ at $\theta$, $3.9\times10^{-12}$ at $\alpha$ |
-| R1-b | $\rho$ equals Auckly's Lemma 1 applied to my own numbers: $2(\mathrm{SF}_{F2}-8\cdot\tfrac1{120})+3$ | **pending F2**. If F2's count is 1, this is $73/15$ |
-| R1-c | $\rho=\pm73/15$, the sign set by F2's orientation | **pending F2**. The magnitude matches |
+| R1-b | $\rho$ equals Auckly's Lemma 1 applied to my own numbers: $2(\mathrm{SF}_{F2}-8\cdot\tfrac1{120})+3$ | **passed**: F2 counted 1, so the prediction is $73/15$ |
+| R1-c | $\rho=\pm73/15$, the sign set by F2's orientation | **passed**: $+73/15$, Auckly's orientation |
 | R1-d | two smooth-cutoff estimates agree with the exact value to $10^{-6}$ | **failed**: exponential $4.8666546$ (off by $1.2\times10^{-5}$), Gaussian $4.8666657$ (off by $1.0\times10^{-6}$) |
 
 **About R1-d.** Both cutoff sums move steadily toward $73/15$ as the cutoff shrinks:
@@ -89,8 +90,7 @@ else changed. It was committed before the rerun. The rerun reproduced the same e
 - **What is not claimed.**
   - The value is not new.
   - Nothing here concerns $\beta$ yet.
-  - R1-b and R1-c wait on F2.
-  - The numerical cross-check failed its registered tolerance.
+  - The numerical cross-check failed its registered tolerance, so R1 fails as a whole as registered.
 
 ## What it opens
 

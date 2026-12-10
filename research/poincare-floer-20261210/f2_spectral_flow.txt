@@ -1,0 +1,60 @@
+controls {"C4_hermitian_max": 0.0, "C2_round_spectrum_max_dev": 9.947598300641403e-13, "C1_theta_kernel_by_sector": {"0": 3, "12": 0, "20": 0, "24": 0, "30": 0, "32": 0, "36": 0, "40": 0, "42": 0, "44": 0, "48": 0, "50": 0, "52": 0, "54": 0, "56": 0, "60": 0}, "C3_curvature_at_alpha": 0.0, "C3_curvature_at_half": 1.0, "C3_min_abs_eig_at_alpha": {"0": 1.9999999999999996, "12": 9.999999999999973, "20": 17.9999999999999, "24": 21.99999999999994, "30": 27.99999999999987, "32": 29.999999999999826, "36": 33.99999999999983, "40": 37.999999999999716, "42": 39.99999999999965, "44": 41.9999999999998, "48": 45.99
+{'j': 0, 'mult': 1, 'sf': 1, 'min_abs_eig_on_path': 5.260178579826973e-16} 1 crossings 13 s
+{'j': 12, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 9.999999999999973} 0 crossings 17 s
+{'j': 20, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 17.9999999999999} 0 crossings 27 s
+{'j': 24, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 21.99999999999994} 0 crossings 42 s
+{'j': 30, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 27.99999999999987} 0 crossings 70 s
+{'j': 32, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 29.999999999999826} 0 crossings 101 s
+{'j': 36, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 33.99999999999983} 0 crossings 145 s
+{'j': 40, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 37.999999999999716} 0 crossings 201 s
+{'j': 42, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 39.99999999999965} 0 crossings 267 s
+{'j': 44, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 41.9999999999998} 0 crossings 345 s
+{'j': 48, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 45.99999999999978} 0 crossings 442 s
+{'j': 50, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 47.999999999999595} 0 crossings 550 s
+{'j': 52, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 49.99999999999966} 0 crossings 673 s
+{'j': 54, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 51.99999999999974} 0 crossings 809 s
+{'j': 56, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 53.99999999999948} 0 crossings 960 s
+{'j': 60, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 57.99999999999955} 0 crossings 1143 s
+{'j': 62, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 59.999999999999766} 0 crossings 1193 s
+{'j': 64, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 61.99999999999948} 0 crossings 1248 s
+{'j': 66, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 63.99999999999925} 0 crossings 1309 s
+{'j': 68, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 65.99999999999933} 0 crossings 1375 s
+{'j': 70, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 67.99999999999947} 0 crossings 1447 s
+{'j': 72, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 69.99999999999949} 0 crossings 1525 s
+{'j': 74, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 71.99999999999939} 0 crossings 1607 s
+{'j': 76, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 73.99999999999916} 0 crossings 1695 s
+{'j': 78, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 75.99999999999919} 0 crossings 1793 s
+{'j': 80, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 77.99999999999893} 0 crossings 1898 s
+{'j': 82, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 79.99999999999964} 0 crossings 2012 s
+{'j': 84, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 81.99999999999923} 0 crossings 2135 s
+{'j': 86, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 83.99999999999913} 0 crossings 2269 s
+{'j': 88, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 85.99999999999855} 0 crossings 2414 s
+{'j': 90, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 87.99999999999828} 0 crossings 2559 s
+{'j': 92, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 89.99999999999929} 0 crossings 2713 s
+{'j': 94, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 91.99999999999874} 0 crossings 2881 s
+{'j': 96, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 93.99999999999906} 0 crossings 3057 s
+{'j': 98, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 95.99999999999866} 0 crossings 3245 s
+{'j': 100, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 97.99999999999925} 0 crossings 3476 s
+{'j': 102, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 99.99999999999925} 0 crossings 3725 s
+{'j': 104, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 101.99999999999915} 0 crossings 3978 s
+{'j': 106, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 103.99999999999663} 0 crossings 4288 s
+{'j': 108, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 105.99999999999929} 0 crossings 4572 s
+{'j': 110, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 107.9999999999992} 0 crossings 4861 s
+{'j': 112, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 109.99999999999842} 0 crossings 5165 s
+{'j': 114, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 111.99999999999794} 0 crossings 5498 s
+{'j': 116, 'mult': 2, 'sf': 0, 'min_abs_eig_on_path': 113.99999999999875} 0 crossings 5898 s
+{'j': 118, 'mult': 1, 'sf': 0, 'min_abs_eig_on_path': 115.99999999999866} 0 crossings 6365 s
+{'j': 120, 'mult': 3, 'sf': 0, 'min_abs_eig_on_path': 117.99999999999893} 0 crossings 6780 s
+{
+ "SF_theta_to_alpha": 1,
+ "SF_mod8": 1,
+ "tail_nonzero_sf": [],
+ "gate": {
+  "predicted_mod8": {
+   "4": "FS90 orientation",
+   "1": "reversed orientation"
+  },
+  "pass_": true,
+  "implied_orientation": "reversed"
+ }
+}

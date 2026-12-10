@@ -56,8 +56,42 @@ The B0 comparison target is the prior notebook's CSV SHA-256
 The run must also pass the existing CSV contract, and `submission.csv` must equal
 `submission-m5.csv`. The separate 2,048-molecule validation set is not used.
 
+## Export integration failure and correction
+
+The full public-demonstration attempt completed M5 scoring for all 400 molecules,
+then failed after 1,639 seconds while exporting the first audit CSV:
+`ContractError('Kaggle output filename must be submission.csv')`.
+`run_m5.py` had passed `submission-b0.csv` to the existing strict writer. The
+earlier controls did not exercise that integration boundary. This was an export
+defect, not an interrupted fragment-scoring run.
+
+`test_m5_export.py` now drives the runner through export using the actual frozen
+B0 CSV writer and synthetic inference outputs. Before the fix it reproduced the
+same exception. After the fix it checks all three ranked CSVs and the selected
+M5 output. Invalid canonical guesses still prevent publishing `submission.csv`.
+
+```sh
+CASMI_BASELINE_PACKAGE=/path/to/verified-b0-payload \
+  python -m unittest discover -s research/geometric_ranker_20261208 -p 'test_m5_*.py' -v
+```
+
+All five notebook/export tests pass. Each variant is written to
+`audit/<variant>/submission.csv` through the unchanged strict writer. The
+convenient `submission-<variant>.csv` files are copies of those validated bytes.
+The selected output remains the root `submission.csv`.
+
+All 400 completed M5 NPZs were copied out of temporary storage and SHA-256 hashed.
+Export recovery rebuilds B0, whose full scores were only held in memory, and
+reuses the M5 arrays. It verifies input/source pins, the exact query set, array
+dimensions, spectrum counts and score validity. The original NPZs lack explicit
+candidate-ID bindings; those are reconstructed from the unchanged pinned input
+and B0 pipeline, and saved during recovery. This is a disclosed recovery step,
+not a claim of an uninterrupted successful run.
+
 ## Status
 
-The full public-demonstration check is running. This note does not yet claim
-end-to-end parity, a Kaggle runtime pass, a new submission, or a leaderboard score.
-The model, scoring code and frozen bundle manifest have not changed.
+Recovery is running; exact B0 CSV parity and complete CSV validation are still
+pending. No Kaggle runtime pass, new submission or leaderboard score is claimed.
+The scientific scorer and model are unchanged. The bundle manifest changes only
+the deployment runner hash for the export correction. Rebuild the notebook using
+this updated manifest; the first preflight ZIP retains the broken export runner.

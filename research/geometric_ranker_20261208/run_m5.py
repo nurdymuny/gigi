@@ -10,6 +10,7 @@ The variant is chosen before the run (VARIANT). Nothing here is fitted at infere
 from __future__ import annotations
 
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -81,7 +82,11 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
             preds[v].append({"molecule_id": mid, "smiles": ";".join(str(pool.iloc[k["pids"][j]].smiles) for j in list(o)[:25])})
     expected = list(dict.fromkeys(frame["molecule_id"]))
     for v in preds:
-        write_submission(working / f"submission-{v}.csv", preds[v], expected, canonical_identity)
+        audit_dir = working / "audit" / v
+        audit_dir.mkdir(parents=True, exist_ok=True)
+        write_submission(audit_dir / "submission.csv", preds[v], expected, canonical_identity)
+        # Preserve convenient audit aliases, but only copy bytes validated by the strict writer.
+        shutil.copyfile(audit_dir / "submission.csv", working / f"submission-{v}.csv")
     write_submission(working / "submission.csv", preds[variant], expected, canonical_identity)
     receipt = dict(variant=variant, molecules=len(keep), m5_fallback_to_b0=int(fallback),
                    candidate_entries=int(sum(len(k["pids"]) for k in keep.values())),

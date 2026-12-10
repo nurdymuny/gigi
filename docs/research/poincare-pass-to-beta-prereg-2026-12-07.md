@@ -117,3 +117,13 @@ amend pair 2's optimiser before it runs, rather than run FIRE knowing it stalls 
 - The barrier $E_{\rm saddle}-E(\theta)$ is an upper bound on the lowest $\theta$–$\beta$ pass in this truncation.
 - It is compared with the homogeneous sphaleron ($1.5$) and with pair 1's $453.381$.
 - If G1 fails, I report FAILED with the final force and profile, and claim no barrier.
+
+## Status of pair 2 (θ → β, Amendment 2): stopped before the cap, not scored (10 December 2026)
+
+I stopped the run at iteration 5,700 of the registered 10,000 (5 h 05 min) to free the CPU for the CASMI deadline. It
+had not converged: the largest NEB force was 0.125 against the registered 0.001, and over the last ~3,000 iterations it
+had moved between 0.12 and 4.7 without a steady decline. The climbing image was on. The highest image sat at energy
+453.381, the same as pair 1's α → β saddle to the digits printed. That is an observation about an unconverged band,
+not a barrier. **G1–G3 were not scored, and no pass height from θ to β is claimed.** The log is
+`research/poincare-small-volume-20261206/e03g4_neb_theta_beta.txt`. A rerun, if any, starts from the registration and
+Amendment 2 as written.

@@ -93,6 +93,7 @@ counterexample, read by the fields that live on it.
 
 - The $\theta\to\beta$ pass finishes and is scored against its registered gates, whatever it shows.
 - I submit the geometry to CASMI and learn whether it transfers.
-- I read Fintushel–Stern before I register anything about Floer homology.
+- I read Fintushel–Stern before I register anything about Floer homology. The specification is
+  [`poincare-floer-target-spec-2026-12-10.md`](poincare-floer-target-spec-2026-12-10.md).
 
 Whatever happens with the job, these problems will still be here in the morning. That helps more than I can say.

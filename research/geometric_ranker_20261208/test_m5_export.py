@@ -25,7 +25,7 @@ class ExportTests(unittest.TestCase):
             raise RuntimeError('CASMI_BASELINE_PACKAGE must name the verified B0 notebook payload')
         sys.path.insert(0, package)
 
-    def run_fixture(self, destination, identity=lambda s:s):
+    def run_fixture(self, destination, identity=lambda s:s, scores=None):
         import pandas as pd
         import runtime_assets as A
         import inference_adapter as I
@@ -50,7 +50,7 @@ class ExportTests(unittest.TestCase):
                 stack.enter_context(patch.object(obj,name,return_value=value))
             stack.enter_context(patch.object(I,'canonical_identity',side_effect=identity))
             scorer=stack.enter_context(patch.object(M,'score_all',return_value={
-                'example':(np.array([[0.,.8],[0.,.1]]),np.ones((2,2)))}))
+                'example':(np.array([[0.,.8],[0.,.1]]) if scores is None else scores,np.ones((2,2)))}))
             receipt=run_m5.run('input','manifest','hash','head','hash',{},destination,destination,'m5')
             scorer.assert_called_once()
             return receipt
@@ -66,6 +66,20 @@ class ExportTests(unittest.TestCase):
                     rows=list(csv.DictReader(f))
                 self.assertEqual(rows,[{'molecule_id':'example','smiles':expected}])
                 self.assertEqual((p/'audit'/variant/'submission.csv').read_bytes(),(p/f'submission-{variant}.csv').read_bytes())
+            with np.load(p/'m5-score-audit.npz', allow_pickle=False) as z:
+                np.testing.assert_array_equal(z['pids'], [0, 1])
+                np.testing.assert_array_equal(z['offsets'], [0, 2])
+                np.testing.assert_array_equal(z['distances'], [[0., .8], [0., .1]])
+
+    def test_export_is_invariant_to_ulp_perturbations(self):
+        with tempfile.TemporaryDirectory() as td:
+            outputs = []
+            for i, distances in enumerate(([1., np.nextafter(1., 0.)], [np.nextafter(1., 0.), 1.])):
+                p = Path(td)/str(i)
+                p.mkdir()
+                self.run_fixture(p, scores=np.column_stack((np.zeros(2), distances)))
+                outputs.append([(p/f'submission-{v}.csv').read_bytes() for v in ('b0', 'm5', 'fuse')])
+            self.assertEqual(outputs[0], outputs[1])
 
     def test_invalid_guesses_do_not_publish_submission(self):
         from submission_contract import ContractError

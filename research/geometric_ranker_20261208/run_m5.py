@@ -17,11 +17,20 @@ from pathlib import Path
 import numpy as np
 
 
-def percentile(scores):
-    """Within-molecule percentile, 1 = best; higher score is better."""
-    s = np.asarray(scores, float)
-    order = np.argsort(np.argsort(-s, kind="stable"), kind="stable")
-    return 1 - order / max(len(s) - 1, 1)
+def fuse_orders(b0_order, m5_order):
+    """Mean ordinal percentiles, computed as integer rank sums; ties use B0.
+
+    Both inputs are complete, already tie-resolved permutations. Re-sorting raw
+    M5 distances here would reintroduce the numerical instability removed by rank.
+    """
+    b0_order, m5_order = np.asarray(b0_order), np.asarray(m5_order)
+    n = len(b0_order)
+    positions = np.arange(n)
+    if not np.array_equal(np.sort(b0_order), positions) or not np.array_equal(np.sort(m5_order), positions):
+        raise ValueError('two complete aligned rank permutations required')
+    rb, rm = np.empty(n, dtype=int), np.empty(n, dtype=int)
+    rb[b0_order], rm[m5_order] = positions, positions
+    return np.lexsort((rb, rb + rm))
 
 
 def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, working, bundle, variant,
@@ -69,15 +78,14 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
     fallback = 0
     for mid, k in keep.items():
         b0 = k["b0"]
-        o_b0 = stable_order(b0, k["identities"])[:25]
+        o_b0 = np.asarray(stable_order(b0, k["identities"]))
         S = m5[mid][0]
-        o_m5, used_fb = M.rank(S, b0)
+        o_m5, used_fb = M.rank(S, b0, identities=k["identities"])
         fallback += used_fb
         if used_fb:
             o_fu = o_b0
         else:
-            fused = 0.5 * percentile(b0) + 0.5 * percentile(-S[:, 1])
-            o_fu = np.lexsort((-b0, -fused))
+            o_fu = fuse_orders(o_b0, o_m5)
         for v, o in (("b0", o_b0), ("m5", o_m5), ("fuse", o_fu)):
             preds[v].append({"molecule_id": mid, "smiles": ";".join(str(pool.iloc[k["pids"][j]].smiles) for j in list(o)[:25])})
     expected = list(dict.fromkeys(frame["molecule_id"]))
@@ -88,7 +96,17 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
         # Preserve convenient audit aliases, but only copy bytes validated by the strict writer.
         shutil.copyfile(audit_dir / "submission.csv", working / f"submission-{v}.csv")
     write_submission(working / "submission.csv", preds[variant], expected, canonical_identity)
+    # Explicit candidate bindings and unrounded scores make cross-platform
+    # numerical audits possible. Contains predictions, no query answer labels.
+    np.savez_compressed(working / "m5-score-audit.npz",
+                        molecule_ids=np.asarray(list(keep)),
+                        offsets=np.r_[0, np.cumsum([len(k['pids']) for k in keep.values()])],
+                        pids=np.concatenate([k['pids'] for k in keep.values()]),
+                        identities=np.concatenate([k['identities'] for k in keep.values()]),
+                        b0=np.concatenate([k['b0'] for k in keep.values()]),
+                        distances=np.concatenate([m5[mid][0] for mid in keep]))
     receipt = dict(variant=variant, molecules=len(keep), m5_fallback_to_b0=int(fallback),
+                   tie_policy=M.TIE_POLICY, distance_decimals=M.DISTANCE_DECIMALS,
                    candidate_entries=int(sum(len(k["pids"]) for k in keep.values())),
                    seconds=dict(b0=t_b0 - t0, m5=t_m5 - t_b0, total=time.perf_counter() - t0))
     (working / "m5-audit.json").write_text(json.dumps(receipt, indent=2) + "\n")

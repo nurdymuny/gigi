@@ -21,6 +21,8 @@ HERE = Path(__file__).resolve().parent
 SUPPORTED = ("[M+H]+", "[M-H]-")
 _CH = None
 _COEF = None
+DISTANCE_DECIMALS = 12
+TIE_POLICY = 'm5-decimal12-b0-canonical-v1'
 
 
 def setup(pool_dir, code_dir, workbench_dir, working):
@@ -94,12 +96,32 @@ def score_all(records, workers=4, coefs=None, model_for=None):
     return res
 
 
-def rank(S, fallback_scores=None, column=1):
-    """Candidate order: ascending M5 distance; ties and the undefined case use the fallback (higher is better).
-    Returns (order, used_fallback)."""
+def distance_keys(distances):
+    """Fixed decimal grid for ranking only; raw distances are never overwritten.
+
+    This is a total-order key, not a non-transitive pairwise isclose comparator.
+    Perturbations straddling a grid boundary can still change the key. The policy
+    is a numerical convention, not a measurement-uncertainty estimate.
+    """
+    return np.round(np.asarray(distances, dtype=np.float64), DISTANCE_DECIMALS)
+
+
+def rank(S, fallback_scores=None, column=1, identities=None):
+    """Ascending rounded M5 distance, descending B0, then canonical identity.
+
+    Undefined M5 uses B0 and canonical identity exactly as the B0 exporter does.
+    Legacy callers without identities retain index tie-breaking; deployment
+    always supplies the unique canonical identities. Returns (order, fallback).
+    """
     n = len(S)
     fb = np.zeros(n) if fallback_scores is None else np.asarray(fallback_scores, float)
+    if fb.shape != (n,) or not np.isfinite(fb).all():
+        raise ValueError('aligned finite fallback scores required')
+    ids = np.arange(n) if identities is None else np.asarray(identities)
+    if ids.shape != (n,) or (identities is not None and
+            (any(not isinstance(k, str) or not k for k in identities) or len(set(identities)) != n)):
+        raise ValueError('unique aligned canonical identities required')
     d = S[:, column]
     if n and np.isfinite(d).all():
-        return np.lexsort((-fb, d)), False
-    return np.argsort(-fb, kind="stable"), True
+        return np.lexsort((ids, -fb, distance_keys(d))), False
+    return np.lexsort((ids, -fb)), True

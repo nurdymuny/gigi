@@ -108,9 +108,10 @@ cached-score loading. It is not a measurement of M5 inference time. The original
 attempt took 1,639 seconds through scoring and the failed export; recovery time
 must not replace that as an end-to-end inference timing claim.
 
-The next deployment gate is a complete private Kaggle notebook run and comparison
-with the local CSVs. No Kaggle runtime pass, new submission or leaderboard score
-is claimed here. The scientific scorer and model are unchanged. The bundle
-manifest changes only the deployment runner hash for the export correction.
-Rebuild the notebook using this updated manifest; the first preflight ZIP retains
-the broken export runner.
+The first complete private Kaggle run passed execution and the CSV contract,
+but failed exact M5/fusion byte parity. Eight M5 lists reordered numerically tied
+lower guesses; all first guesses and candidate sets matched. No submission was
+made. See [the numerical tie policy](M5_NUMERICAL_TIES.md) for the frozen correction,
+mechanism-removal control and second-run verification requirements. Original
+failure receipts are retained. Rebuild the notebook from the current bundle
+manifest; older preflight ZIPs retain earlier deployment code.

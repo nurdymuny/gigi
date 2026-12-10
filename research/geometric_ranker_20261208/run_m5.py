@@ -5,6 +5,8 @@ Variants:
 - b0:   B0's ranking (reproduces the submitted notebook's output);
 - m5:   ascending M5 distance; molecules with no usable [M+H]+/[M-H]- spectrum fall back to B0's order;
 - fuse: the mean of the B0 and M5 within-molecule percentiles (weight 0.5 each); B0 alone where M5 is undefined.
+- gn:   the registered G+N decision fusion (REGISTRATION-GN-FUSION.md; gn_fusion.order) with frozen temperatures and
+        weight read from gn-fusion-params.json in the bundle; B0 alone where M5 is undefined.
 The variant is chosen before the run (VARIANT). Nothing here is fitted at inference time.
 """
 from __future__ import annotations
@@ -34,7 +36,7 @@ def fuse_orders(b0_order, m5_order):
 
 
 def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, working, bundle, variant,
-        device="cpu", workers=4):
+        device="cpu", workers=4, gn_params=None):
     import pandas as pd
     from runtime_assets import load_manifest, verify_assets, import_helpers
     from inference_adapter import Helpers, CandidateAssets, FPNetEncoder, prepare_views, build_evidence, canonical_identity
@@ -43,7 +45,12 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
     from run_baseline import read_measurements
     import m5_submission as M
 
-    assert variant in ("b0", "m5", "fuse")
+    assert variant in ("b0", "m5", "fuse", "gn")
+    if variant == "gn" or gn_params is not None:
+        import gn_fusion as GF
+        assert gn_params is not None and gn_params.get("policy") == GF.POLICY, "frozen G+N parameters required"
+        T_G, T_N, w_G = float(gn_params["T_G"]), float(gn_params["T_N"]), float(gn_params["w_G"])
+        assert T_G > 0 and T_N > 0 and 0.0 <= w_G <= 1.0
     t0 = time.perf_counter()
     working = Path(working); working.mkdir(parents=True, exist_ok=True)
     manifest = load_manifest(manifest_path, manifest_sha)
@@ -74,7 +81,8 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
     m5 = M.score_all(records, workers=workers)
     t_m5 = time.perf_counter()
 
-    preds = {v: [] for v in ("b0", "m5", "fuse")}
+    variants = ("b0", "m5", "fuse") + (("gn",) if gn_params is not None else ())
+    preds = {v: [] for v in variants}
     fallback = 0
     for mid, k in keep.items():
         b0 = k["b0"]
@@ -86,7 +94,11 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
             o_fu = o_b0
         else:
             o_fu = fuse_orders(o_b0, o_m5)
-        for v, o in (("b0", o_b0), ("m5", o_m5), ("fuse", o_fu)):
+        orders = [("b0", o_b0), ("m5", o_m5), ("fuse", o_fu)]
+        if gn_params is not None:
+            o_gn, _ = GF.order(None if used_fb else S[:, 1], b0, k["identities"], T_G, T_N, w_G)
+            orders.append(("gn", o_gn))
+        for v, o in orders:
             preds[v].append({"molecule_id": mid, "smiles": ";".join(str(pool.iloc[k["pids"][j]].smiles) for j in list(o)[:25])})
     expected = list(dict.fromkeys(frame["molecule_id"]))
     for v in preds:
@@ -106,6 +118,7 @@ def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, wor
                         b0=np.concatenate([k['b0'] for k in keep.values()]),
                         distances=np.concatenate([m5[mid][0] for mid in keep]))
     receipt = dict(variant=variant, molecules=len(keep), m5_fallback_to_b0=int(fallback),
+                   gn_params=gn_params,
                    tie_policy=M.TIE_POLICY, distance_decimals=M.DISTANCE_DECIMALS,
                    candidate_entries=int(sum(len(k["pids"]) for k in keep.values())),
                    seconds=dict(b0=t_b0 - t0, m5=t_m5 - t_b0, total=time.perf_counter() - t0))

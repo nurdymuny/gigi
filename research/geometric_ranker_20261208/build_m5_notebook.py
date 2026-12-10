@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 B0, MANIFEST, VARIANT, OUT = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-assert VARIANT in ("b0", "m5", "fuse")
+assert VARIANT in ("b0", "m5", "fuse", "gn")
 nb = json.loads(Path(B0).read_text())
 bundle_sha = json.loads(Path(MANIFEST).read_text())["files"]
 
@@ -59,8 +59,11 @@ if not competition.is_dir():
     competition = Path("/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra")
 input_path = competition / "test.parquet"
 assert input_path.is_file(), "Official test.parquet mount is required"
+gn_file = bundle / "gn-fusion-params.json"       # hash-checked above with the rest of the bundle
+gn_params = json.loads(gn_file.read_text()) if gn_file.exists() else None
+assert VARIANT != "gn" or gn_params is not None, "the gn variant needs its frozen parameters"
 audit = run_m5(input_path, asset_manifest, EXPECTED["asset-manifest.json"], head, EXPECTED["baseline_heads.json"],
-               roots, Path("/kaggle/working"), bundle, VARIANT, device="cpu", workers=4)
+               roots, Path("/kaggle/working"), bundle, VARIANT, device="cpu", workers=4, gn_params=gn_params)
 assert audit["seconds"]["total"] < 8 * 3600, "Less than one hour of runtime margin remains"
 print("Wrote /kaggle/working/submission.csv (" + VARIANT + "); this run alone is not a scored submission")
 '''

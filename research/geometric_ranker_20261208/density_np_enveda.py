@@ -22,8 +22,10 @@ def auc(x, t):
 
 def main():
     import pandas as pd
-    from rdkit import Chem
-    from rdkit.Contrib.NP_Score import npscorer
+    import sys
+    from rdkit import Chem, RDConfig
+    sys.path.insert(0, str(Path(RDConfig.RDContribDir) / "NP_Score"))
+    import npscorer  # RDKit Contrib NP_Score (this environment does not expose it as rdkit.Contrib)
     mp = Path(npscorer.__file__).parent / "publicnp.model.gz"
     assert sha(mp) == MODEL_SHA, "NP model differs from Buoyancy D0's pinned model"
     w = npscorer.readNPModel()
@@ -57,7 +59,9 @@ def main():
     out = dict(queries=len(lists), scored=len(a_np), excluded_short_lists=excluded, candidates_scored=len(cache),
                np_auc_mean=float(a_np.mean()), np_auc_ci95=[lo, hi], truth_above_median=float(np.mean(above)),
                b0_auc_mean_reference=float(a_b0.mean()), development_np_auc_buoyancy_d0=0.4070,
-               np_model_sha256=MODEL_SHA, npscorer_sha256=sha(npscorer.__file__), reading=reading)
+               np_model_sha256=MODEL_SHA, npscorer_sha256=sha(npscorer.__file__),
+               control_200_vs_buoyancy_d0="not run: Buoyancy D0 descriptors are on the Windows machine; npscorer.py hash differs (unverified version difference)",
+               reading=reading)
     (HERE / "density-np-enveda.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 

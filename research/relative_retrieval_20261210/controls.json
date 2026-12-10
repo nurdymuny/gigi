@@ -1,0 +1,68 @@
+{
+  "tests": "test_actual_file_boundary (test_core.Controls.test_actual_file_boundary) ... ok\ntest_charge_and_availability (test_core.Controls.test_charge_and_availability) ... ok\ntest_common_pool_budget (test_core.Controls.test_common_pool_budget) ... ok\ntest_empty_and_random (test_core.Controls.test_empty_and_random) ... ok\ntest_fingerprint_effect (test_core.Controls.test_fingerprint_effect) ... ok\ntest_freeze_tampering (test_core.Controls.test_freeze_tampering) ... ok\ntest_hash_and_freeze (test_core.Controls.test_hash_and_freeze) ... ok\ntest_holdout_file_boundary (test_core.Controls.test_holdout_file_boundary) ... ok\ntest_library_exclusion (test_core.Controls.test_library_exclusion) ... ok\ntest_mass_shifts (test_core.Controls.test_mass_shifts) ... ok\ntest_no_answer_fields (test_core.Controls.test_no_answer_fields) ... ok\ntest_planted_pipeline (test_core.Controls.test_planted_pipeline) ... ok\ntest_soft_tanimoto_and_ties (test_core.Controls.test_soft_tanimoto_and_ties) ... ok\ntest_view_binding (test_core.Controls.test_view_binding) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 2.627s\n\nOK\n",
+  "mutants": [
+    {
+      "name": "answers_allowed",
+      "killed": true,
+      "output": "test_no_answer_fields (test_core.Controls.test_no_answer_fields) ... FAIL\n\n======================================================================\nFAIL: test_no_answer_fields (test_core.Controls.test_no_answer_fields)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-z5ched0l\\test_core.py\", line 13, in test_no_answer_fields\n    with self.assertRaisesRegex(ValueError, 'query boundary'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "predictions_ignored",
+      "killed": true,
+      "output": "test_fingerprint_effect (test_core.Controls.test_fingerprint_effect) ... FAIL\n\n======================================================================\nFAIL: test_fingerprint_effect (test_core.Controls.test_fingerprint_effect)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-blzaysw3\\test_core.py\", line 20, in test_fingerprint_effect\n    self.assertEqual(C.order([7, 9], C.predicted_scores(q, [[1, 0], [0, 1]])).tolist(), [9, 7])\nAssertionError: Lists differ: [7, 9] != [9, 7]\n\nFirst differing element 0:\n7\n9\n\n- [7, 9]\n+ [9, 7]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "NP_exclusion_removed",
+      "killed": true,
+      "output": "test_library_exclusion (test_core.Controls.test_library_exclusion) ... FAIL\n\n======================================================================\nFAIL: test_library_exclusion (test_core.Controls.test_library_exclusion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-y2o3ewcv\\test_core.py\", line 23, in test_library_exclusion\n    np.testing.assert_array_equal(C.library_ids([1, 1, 2, 1], ['a', 'np', 'c', 'd'], {'np'}), [0, 3])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\n(shapes (3,), (2,) mismatch)\n ACTUAL: array([0, 1, 3])\n DESIRED: array([0, 3])\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "mass_shifts_removed",
+      "killed": true,
+      "output": "test_mass_shifts (test_core.Controls.test_mass_shifts) ... FAIL\n\n======================================================================\nFAIL: test_mass_shifts (test_core.Controls.test_mass_shifts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-01ejpmyi\\test_core.py\", line 28, in test_mass_shifts\n    np.testing.assert_array_equal(ids, [0, 2])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\n(shapes (1,), (2,) mismatch)\n ACTUAL: array([1])\n DESIRED: array([0, 2])\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "charge_multiplicity_removed",
+      "killed": true,
+      "output": "test_charge_and_availability (test_core.Controls.test_charge_and_availability) ... FAIL\n\n======================================================================\nFAIL: test_charge_and_availability (test_core.Controls.test_charge_and_availability)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-wm187ajm\\test_core.py\", line 44, in test_charge_and_availability\n    np.testing.assert_allclose(m, [100., 100.])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\nMismatched elements: 2 / 2 (100%)\nMismatch at indices:\n [0]: 49.0 (ACTUAL), 100.0 (DESIRED)\n [1]: 200.0 (ACTUAL), 100.0 (DESIRED)\nMax absolute difference among violations: 100.\nMax relative difference among violations: 1.\n ACTUAL: array([ 49., 200.])\n DESIRED: array([100., 100.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "view_binding_removed",
+      "killed": true,
+      "output": "test_view_binding (test_core.Controls.test_view_binding) ... FAIL\n\n======================================================================\nFAIL: test_view_binding (test_core.Controls.test_view_binding)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-zvi_3pg9\\test_core.py\", line 50, in test_view_binding\n    with self.assertRaisesRegex(ValueError, 'view binding'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "hash_check_removed",
+      "killed": true,
+      "output": "test_hash_and_freeze (test_core.Controls.test_hash_and_freeze) ... FAIL\n\n======================================================================\nFAIL: test_hash_and_freeze (test_core.Controls.test_hash_and_freeze)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-yndiqsm2\\test_core.py\", line 58, in test_hash_and_freeze\n    with self.assertRaisesRegex(ValueError, 'hash'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "budget_removed",
+      "killed": true,
+      "output": "test_common_pool_budget (test_core.Controls.test_common_pool_budget) ... FAIL\n\n======================================================================\nFAIL: test_common_pool_budget (test_core.Controls.test_common_pool_budget)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-z_xsfl8l\\test_core.py\", line 75, in test_common_pool_budget\n    with self.assertRaisesRegex(ValueError, 'pool/budget'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "freeze_checks_removed",
+      "killed": true,
+      "output": "test_freeze_tampering (test_core.Controls.test_freeze_tampering) ... FAIL\n\n======================================================================\nFAIL: test_freeze_tampering (test_core.Controls.test_freeze_tampering)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-46gevwf0\\test_core.py\", line 69, in test_freeze_tampering\n    with self.assertRaisesRegex(ValueError, 'hash'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "label_file_guard_removed",
+      "killed": true,
+      "output": "test_actual_file_boundary (test_core.Controls.test_actual_file_boundary) ... FAIL\n\n======================================================================\nFAIL: test_actual_file_boundary (test_core.Controls.test_actual_file_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-atdzycux\\test_core.py\", line 114, in test_actual_file_boundary\n    self.assertNotEqual(p.returncode, 0)\nAssertionError: 0 == 0\n\n----------------------------------------------------------------------\nRan 1 test in 1.312s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "holdout_guard_removed",
+      "killed": true,
+      "output": "test_holdout_file_boundary (test_core.Controls.test_holdout_file_boundary) ... FAIL\n\n======================================================================\nFAIL: test_holdout_file_boundary (test_core.Controls.test_holdout_file_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\relative-control-4n8lta85\\test_core.py\", line 123, in test_holdout_file_boundary\n    self.assertNotEqual(p.returncode, 0)\nAssertionError: 0 == 0\n\n----------------------------------------------------------------------\nRan 1 test in 1.303s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "mutants_killed": 11,
+  "source_sha256": {
+    "core.py": "b606f2db4d2e19fcf240c976d1913ff6205c56ae8da19782ce4926ebdc4abd0a",
+    "run.py": "7ceeb5f3c44b2f61b3d8d20ef718ca595a844d3ed9bd0d1790ca53e9c770ae83",
+    "test_core.py": "69a0ffe1f73b3b227c9eaeceb9de75bde1fc879dca7f65afa2fda56b0cca01c6"
+  },
+  "initial_red": "ModuleNotFoundError: core (tests written before implementation)",
+  "challenge_data_read": false
+}

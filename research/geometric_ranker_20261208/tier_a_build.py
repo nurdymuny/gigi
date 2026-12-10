@@ -171,6 +171,7 @@ def stage_merge():
     sys.path.insert(0, str(Path.home() / "casmi26-data/workspace/gigi/research/casmi_submission_readiness_20261207/baseline-v1"))
     spec = importlib.util.spec_from_file_location("b0_adapter_rule", Path.home() / "casmi26-data/workspace/gigi/research/casmi_submission_readiness_20261207/baseline-v1/inference_adapter.py")
     ad = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = ad  # dataclasses need the module registered before exec
     spec.loader.exec_module(ad)
     masses = pm.mass.to_numpy(float)
     rule = R.make_rule(pm.src.to_numpy())

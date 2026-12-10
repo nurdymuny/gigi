@@ -1,0 +1,91 @@
+"""Kaggle runner: B0 exactly as submitted (59522055), then M5 on the same candidates; writes submission.csv for the
+chosen variant and every variant's CSV for audit.
+
+Variants:
+- b0:   B0's ranking (reproduces the submitted notebook's output);
+- m5:   ascending M5 distance; molecules with no usable [M+H]+/[M-H]- spectrum fall back to B0's order;
+- fuse: the mean of the B0 and M5 within-molecule percentiles (weight 0.5 each); B0 alone where M5 is undefined.
+The variant is chosen before the run (VARIANT). Nothing here is fitted at inference time.
+"""
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+
+def percentile(scores):
+    """Within-molecule percentile, 1 = best; higher score is better."""
+    s = np.asarray(scores, float)
+    order = np.argsort(np.argsort(-s, kind="stable"), kind="stable")
+    return 1 - order / max(len(s) - 1, 1)
+
+
+def run(input_path, manifest_path, manifest_sha, head_path, head_sha, roots, working, bundle, variant,
+        device="cpu", workers=4):
+    import pandas as pd
+    from runtime_assets import load_manifest, verify_assets, import_helpers
+    from inference_adapter import Helpers, CandidateAssets, FPNetEncoder, prepare_views, build_evidence, canonical_identity
+    from baseline_head import load_package, score_ensemble, stable_order
+    from submission_contract import write_submission
+    from run_baseline import read_measurements
+    import m5_submission as M
+
+    assert variant in ("b0", "m5", "fuse")
+    t0 = time.perf_counter()
+    working = Path(working); working.mkdir(parents=True, exist_ok=True)
+    manifest = load_manifest(manifest_path, manifest_sha)
+    paths = verify_assets(manifest, roots)
+    package = load_package(head_path, head_sha)
+    helpers = Helpers(*import_helpers(paths, working / "verified-code"))
+    encoder = FPNetEncoder(paths["checkpoint"], manifest["assets"]["checkpoint"]["sha256"], helpers, device=device,
+                           batch_size=manifest["encoder"]["batch_size"])
+    pool = pd.read_parquet(paths["pool_meta"], columns=["smiles", "mass", "formula"])
+    assets = CandidateAssets(pool, np.load(paths["pool_fp"], mmap_mode="r", allow_pickle=False),
+                             np.load(paths["pool_frag_mass"], mmap_mode="r", allow_pickle=False),
+                             np.load(paths["pool_frag_off"], mmap_mode="r", allow_pickle=False), encoder.nbits)
+    frame = read_measurements(input_path)
+    plan = prepare_views(frame, helpers)
+    z, e = encoder.infer(plan.items)
+    t_b0 = time.perf_counter()
+
+    # B0, unchanged; keep what M5 needs.
+    keep = {}
+    for group in plan.groups:
+        ev = build_evidence(group, z, e, assets, helpers)
+        keep[group.molecule_id] = dict(pids=[int(p) for p in ev.pids], identities=list(ev.identities),
+                                       b0=np.asarray(score_ensemble(package, ev.base8, ev.baseline), float),
+                                       rows=[dict(r) for r in group.rows])
+    # M5 on the same candidates, through the confirmed code.
+    M.setup(Path(paths["pool_meta"]).parent, Path(paths["code_chem"]).parent, Path(bundle) / "workbench", working)
+    records = {mid: dict(pids=k["pids"], spectra=M.spectra_for(k["rows"])) for mid, k in keep.items()}
+    m5 = M.score_all(records, workers=workers)
+    t_m5 = time.perf_counter()
+
+    preds = {v: [] for v in ("b0", "m5", "fuse")}
+    fallback = 0
+    for mid, k in keep.items():
+        b0 = k["b0"]
+        o_b0 = stable_order(b0, k["identities"])[:25]
+        S = m5[mid][0]
+        o_m5, used_fb = M.rank(S, b0)
+        fallback += used_fb
+        if used_fb:
+            o_fu = o_b0
+        else:
+            fused = 0.5 * percentile(b0) + 0.5 * percentile(-S[:, 1])
+            o_fu = np.lexsort((-b0, -fused))
+        for v, o in (("b0", o_b0), ("m5", o_m5), ("fuse", o_fu)):
+            preds[v].append({"molecule_id": mid, "smiles": ";".join(str(pool.iloc[k["pids"][j]].smiles) for j in list(o)[:25])})
+    expected = list(dict.fromkeys(frame["molecule_id"]))
+    for v in preds:
+        write_submission(working / f"submission-{v}.csv", preds[v], expected, canonical_identity)
+    write_submission(working / "submission.csv", preds[variant], expected, canonical_identity)
+    receipt = dict(variant=variant, molecules=len(keep), m5_fallback_to_b0=int(fallback),
+                   candidate_entries=int(sum(len(k["pids"]) for k in keep.values())),
+                   seconds=dict(b0=t_b0 - t0, m5=t_m5 - t_b0, total=time.perf_counter() - t0))
+    (working / "m5-audit.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps(receipt, indent=2), flush=True)
+    return receipt

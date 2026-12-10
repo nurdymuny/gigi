@@ -1,0 +1,151 @@
+% Floer section (DRAFT, 10 December 2026). Receipts: research/poincare-floer-20261210/ and
+% docs/research/poincare-floer-*-2026-12-10.md. Every computation below was registered before its code.
+\section{Reading the Floer grading from the rooms}\label{sec:floer}
+The sectors used throughout this paper also carry topology. In this section we
+use them to read the Floer gradings of \(\alpha\) and \(\beta\) from the
+spectrum of the operator whose spectral flow defines them. All of it is at the
+round metric. The values obtained are known
+\cite{fintushelstern,saveliev,auckly,daemi}; what is new is the route. The
+grading of \(\alpha\) and its rho invariant are exact. The gap to \(\beta\) is
+computed in truncation for the field of Section~\ref{sec:beta}. Each
+computation was registered, with its gates, before its code was written, and
+one registered check failed; we report it below.
+
+\paragraph{The operator and conventions.}
+For a connection \(a\) on the trivial bundle, let
+\[
+K_a=\begin{pmatrix}0&d_a^{*}\\ d_a&{*}d_a\end{pmatrix}
+\quad\text{on}\quad(\Omega^0\oplus\Omega^1)\otimes\mathfrak{su}(2),
+\]
+the odd signature operator of instanton Floer theory, with the orientation
+given by the left-invariant frame \(X_1,X_2,X_3\). Spectral flow is counted
+with Floer's rule at \(\theta\), where the three constant gauge directions span
+the kernel and are counted as positive at the start
+\cite{fintushelstern}. Every left-invariant connection \(a\) preserves the
+Peter--Weyl sectors. In sector \(j\), \(K_a\) is a finite Hermitian matrix with
+\(D_i=\rho_j(X_i)\otimes\mathbb 1+\mathbb 1\otimes T_i\), and on the quotient
+sector \(j\) enters with the multiplicity \(m_j\) of the Molien series
+\((1+t^{30})/((1-t^{12})(1-t^{20}))\). The surviving sectors are \(0,12,20,24,30,
+\dots\), and sector \(60\) enters twice.
+
+\paragraph{Closed-form spectra.}
+Write \(S(0)=\{0,-2,-2,-2\}\) and, for \(k\ge1\),
+\[
+S(k)=\big\{\pm\sqrt{k(k+2)}\ (k+1\text{ each}),\ -(k+2)\ (k+3),\ +k\ (k-1)\big\},
+\]
+with multiplicities in brackets. At \(\theta\), sector \(j\) is three copies of
+\(S(j)\). At \(\alpha\), \(D_i\) is the tensor representation
+\(\mathrm{spin}\,\tfrac j2\otimes\mathrm{spin}\,1\). Since \(K\) depends on the
+\(D_i\) through the same algebraic formula, sector \(j\) at \(\alpha\) is unitarily
+equivalent to
+\[
+S(j+2)\oplus S(j)\oplus S(j-2),
+\]
+omitting the terms with negative index. Both statements agree with the numerical
+operator in every sector \(j\le120\), to \(4.4\times10^{-12}\).
+
+\begin{proposition}[The grading of \(\alpha\)]\label{prop:sfalpha}
+Along \(a_s=s\,a_\alpha\), \(0\le s\le1\), the spectral flow from \(\theta\) to
+\(\alpha\) is \(1\). It occurs in sector \(0\) alone.
+\end{proposition}
+\begin{proof}[Argument]
+For a continuous family of finite Hermitian matrices the spectral flow is the
+change in the number of negative eigenvalues between the ends. From the closed
+forms, for \(j\ge3\),
+\[
+N^-_j(\theta)=3\big[(j+1)+(j+3)\big]=6j+12,
+\]
+\[
+N^-_j(\alpha)=\big[(j+3)+(j+5)\big]+\big[(j+1)+(j+3)\big]+\big[(j-1)+(j+1)\big]=6j+12,
+\]
+so no sector \(j\ge3\) contributes. In sector \(0\), \(N^-_0(\theta)=9\) with the
+kernel counted as positive, and \(N^-_0(\alpha)=8\). Sectors \(1\) and \(2\) carry
+no \(2I\) invariant, \(m_1=m_2=0\). (In sector \(2\) the identity fails: the copy of
+\(S(0)\) at \(\alpha\) has three negative eigenvalues and a zero, since on the
+three-sphere itself \(\alpha\) is gauge equivalent to \(\theta\).)
+\end{proof}
+The argument rests on the two closed forms. The second is the tensor identity
+above. We have written it out, and its certification, together with interval
+inertia counts for every surviving sector up to \(60\), is registered as the next
+step; until then we call the proposition computed and its argument complete
+only modulo that check. Independently, a direct numerical spectral flow
+along the path, over every surviving sector to \(60\) with the tail checked to
+\(120\), finds exactly one crossing. It is in sector \(0\) at
+\(s=0.49999999975\), and every eigenvalue in sectors \(62\)--\(120\) stays at
+\(|\lambda|\ge60\). The count \(1\) agrees with Auckly's
+\(\mathrm{SF}(\theta,\alpha)=1\) \cite{auckly} and with Daemi's grading of
+\(\alpha\) \cite{daemi}. Our orientation is therefore opposite to that of
+Fintushel and Stern, in which \(\alpha\) has grade \(4\) \cite{fintushelstern}.
+We found Auckly's paper after registering this computation, and the
+registration did not change.
+
+\paragraph{The rho invariant.}
+With the same closed forms the eta invariants are sums of a few integers with
+multiplicities polynomial in \(j\), weighted by \(m_j\). Since \(m_j\) is periodic
+of period \(60\) up to linear growth, each sum splits into \(60\) residue classes,
+and each is a finite combination of Hurwitz zeta functions continued by
+\(\zeta(-k,a)=-B_{k+1}(a)/(k+1)\). In exact rational arithmetic,
+\[
+\eta(K_\theta)=-\tfrac{361}{60},\qquad\eta(K_\alpha)=-\tfrac{23}{20},\qquad
+\rho(\alpha)=\eta(K_\alpha)-\eta(K_\theta)=\tfrac{73}{15}.
+\]
+This is Auckly's value, obtained there by a flat cobordism and the
+\(G\)-signature theorem \cite{auckly}. It also equals his formula
+\(\rho=2\big(\mathrm{SF}-8\,\Delta\mathrm{CS}\big)+3\) applied to our count
+\(\mathrm{SF}=1\) and \(\Delta\mathrm{CS}=1/120\). The sector picture shows where
+the invariant lives: since sector \(j\) at \(\alpha\) consists of sectors \(j\pm2\)
+and \(j\) at \(\theta\), \(\rho(\alpha)\) is the untwisted eta pieces weighted by
+the second difference \(m_{k-2}+m_{k+2}-2m_k\), plus sector \(0\). Our registered
+cross-check, two smoothed-cutoff sums extrapolated to zero, moved steadily
+towards \(73/15\) but missed its \(10^{-6}\) tolerance (errors \(1.2\times10^{-5}\)
+and \(1.0\times10^{-6}\)). That check therefore failed as registered. The exact
+value does not depend on it.
+
+\paragraph{The gap to \(\beta\).}
+The \(\beta\) field of Section~\ref{sec:beta} is not left-invariant: it couples
+sector \(12\) to sectors \(0\), \(24\) and \(36\). We compute the spectral flow of
+\(K\) along the straight path from \(\alpha\) to that field on the coupled
+operator, at three truncations (Table~\ref{tab:floer}). In all three the
+count from \(\alpha\) to \(\beta\) is \(-4\equiv4\pmod 8\), the count from \(\theta\)
+is \(-3\equiv5\), and the counts add: \(1+(-4)=-3\). The smallest
+\(|\lambda|\) of \(K\) at \(\beta\) is \(5.99996\), far from zero.
+\begin{table}[tbp]\centering\small
+\caption{Spectral flow on the coupled operator. The general builder
+reproduces the exact sector spectra to \(1.2\times10^{-12}\). Computed in
+truncation, not certified.}\label{tab:floer}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+highest sector & size & \(\alpha\to\beta\) & \(\theta\to\beta\) & \(\theta\to\alpha\)\\
+\midrule
+36 & 1{,}932 & \(-4\) & \(-3\) & \(1\)\\
+44 & 3{,}480 & \(-4\) & \(-3\) & \(1\)\\
+50 & 4{,}680 & \(-4\) & \(-3\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+So, in our orientation, \(\alpha\) and \(\beta\) sit in gradings \(1\) and \(5\),
+which are Daemi's values \cite{daemi}, and Saveliev's two generators of the
+Floer homology of the Poincar\'e sphere, in degrees \(0\) and \(4\) in the
+convention of Fintushel and Stern \cite{saveliev}. This identifies the field
+reached by energy descent in Section~\ref{sec:beta} as the second irreducible
+flat connection by a second invariant, independent of its Chern--Simons value.
+
+The four crossings are single and non-degenerate, at
+\(s=0.4994275\), \(0.5388906\), \(0.5411749\) and \(0.5434476\) (highest sector
+\(36\)), each from negative to positive. A coarser first locator reported the last
+three as one crossing of multiplicity three, which we read as a symmetric
+family. A registered test of that reading failed: the three eigenvalues at the
+first of them are \(0\), \(0.038\) and \(0.075\), and no rotation of the sphere
+combined with a constant gauge transformation maps the computed \(\beta\) field
+to itself. The near-even spacing of the three crossings is an observation, not
+a result.
+
+\paragraph{Scope.}
+Nothing in this section is new topology. The gradings and \(\rho(\alpha)\) have
+been known since \cite{fintushelstern,auckly,saveliev}. What the sector
+computation adds is the anatomy: the whole grade of \(\alpha\) is one vibration
+in sector \(0\), and the gap to \(\beta\) is four single vibrations. It also
+checks, on independent invariants, that the operator, the conventions and the
+field of Section~\ref{sec:beta} are the ones topologists use. The \(\beta\)
+computations are in truncation; the closed form of \(\beta\), and hence an exact
+\(\rho(\beta)\), remain open.

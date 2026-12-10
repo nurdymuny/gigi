@@ -474,7 +474,8 @@ together with the fraction of intensity left unexplained.
 
 **Correction, 10 December: positive $\Gamma$ is not implied by Proposition 9 or Corollary 1.** Depth sets the leading
 power of reaction time at fixed rates; barriers differ across branches. An exact CTMC counterexample has negative
-$\Gamma$ for its correct graph, even with $\tau\|Q\|_1<0.02$. The single-path barrier-sum relation applies to the
+$\Gamma$ for its correct graph, even with $\tau\|Q\|_1<0.02$. (Reproduced independently on the Mac with SciPy's matrix exponential: onsets 0.25, 0.5, 1 and 2,
+Kendall $\tau_b=-0.2357$.) The single-path barrier-sum relation applies to the
 leading term, not an exact finite-time slope. Proposition 10 preserves observed onset order under monotone energy
 relabeling, but supplies no expected sign. The threshold $\eta$ also remains a choice. I therefore do not use positive
 $\Gamma$ as a correctness requirement or penalize candidates on that assumed ordering. See the

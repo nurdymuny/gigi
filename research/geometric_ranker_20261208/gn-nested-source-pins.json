@@ -1,0 +1,29 @@
+{
+  "reference": "Unmodified B0 fit numerics and arithmetic-mean deployment scorer; Windows source copies before nested fit",
+  "files": {
+    "__init__.py": {
+      "sha256": "ebe8d12bb2cc2e74eb87d51ebb6fdd2cc44c1c4822385b292b00b6ac98117c80",
+      "lf_sha256": "ebe8d12bb2cc2e74eb87d51ebb6fdd2cc44c1c4822385b292b00b6ac98117c80"
+    },
+    "baseline_head.py": {
+      "sha256": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+      "lf_sha256": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be"
+    },
+    "bit_experiment.py": {
+      "sha256": "b830751ffffa264b75d85899b07021e3200fd6a76843a6266e9d7b2dd4f17b1e",
+      "lf_sha256": "b830751ffffa264b75d85899b07021e3200fd6a76843a6266e9d7b2dd4f17b1e"
+    },
+    "bit_fit.py": {
+      "sha256": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351",
+      "lf_sha256": "825daee2f7a668e2d1d9ab8f49ae61f9413d20e257e9a9d3819672cf59f3f351"
+    },
+    "ranking.py": {
+      "sha256": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e",
+      "lf_sha256": "0849c987ee79b340356525cc22b9cf429e7562e3b397be56fb01279d346a8d0e"
+    },
+    "strong_baseline.py": {
+      "sha256": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4",
+      "lf_sha256": "8a6639597602a4e9ba061c974825f3946b91f0dd21e30a6fcc31dfd23bf1e1d4"
+    }
+  }
+}

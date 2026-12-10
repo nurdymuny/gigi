@@ -1,0 +1,42 @@
+{
+  "source_sha256": "d7ea59dd9e3b8c82120fdfd7a215d69f1d94d2beea9783208502cf862711f1ba",
+  "controls": {
+    "allow_role_overlap": {
+      "test": "test_roles_refuse_overlap",
+      "killed": true,
+      "assertion_failures": 3,
+      "execution_errors": 0
+    },
+    "accept_wrong_cache": {
+      "test": "test_hash_guard_precedes_loading",
+      "killed": true,
+      "assertion_failures": 1,
+      "execution_errors": 0
+    },
+    "substitute_first_head": {
+      "test": "test_actual_five_head_mean_reverses_first_head",
+      "killed": true,
+      "assertion_failures": 1,
+      "execution_errors": 0
+    },
+    "calibrate_on_evaluation_labels": {
+      "test": "test_calibration_never_uses_evaluation_labels",
+      "killed": true,
+      "assertion_failures": 1,
+      "execution_errors": 0
+    },
+    "expose_external_labels_to_trainer": {
+      "test": "test_training_subset_has_no_external_labels",
+      "killed": true,
+      "assertion_failures": 1,
+      "execution_errors": 0
+    },
+    "ignore_geometry_model_index": {
+      "test": "test_geometry_wrong_model_refused",
+      "killed": true,
+      "assertion_failures": 1,
+      "execution_errors": 0
+    }
+  },
+  "pass": true
+}

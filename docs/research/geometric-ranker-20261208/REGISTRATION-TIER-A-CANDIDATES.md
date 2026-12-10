@@ -134,3 +134,31 @@ reason the first build reported zero new structures from sources 4 and 7. ChEBI 
 - Merge, the controls and the proxy lists run only after `supp`.
 
 **Nothing has been merged, listed or scored.** K, the gates and the sources are unchanged.
+
+## Amendment 3 (10 December 2026, after the build's controls, before any A1 or A2 score)
+
+**Build status.** The merged pool has 1,143,000 molecules (432,299 new: LOTUS 1,898, PubChemLite 373,592, ChEBI
+39,600, LIPID MAPS 17,209). C1 passed 1,000/1,000, C2 passed 2,000/2,000, and the merge spot check passed 2,000/2,000.
+Hashes are in `MANIFEST-A.json`.
+
+**A2's coverage counts are uninformative by construction.** New-source structures exclude every identity already in
+the pool, and every Enveda truth is in the pool. So "truths found in the new sources" is 0 by design. This was a flaw in
+my registration. A2 keeps only its dilution part: B0 MRR on the 250 lists with and without the new candidates. The
+median list grows from 59 to 102.5 entries, with a median of 21 new candidates per list.
+
+**Where A1 and A2 run.** The development encoder outputs (`pilot-v1/fpnet-predictions.npz`, pinned) are already on the
+Mac. Everything after the encoder is NumPy. So both arms of A1 run on the Mac (`tier_a_eval.py`), mirroring
+`verify_development.py`, and the 2 GB merged pool never moves. Windows sends two small files:
+- the development `spectra.parquet` (pinned SHA-256 `35c97b38…`);
+- the frozen encoder outputs for the 250 Enveda queries (`tier_a_np_encoder_windows.py`).
+
+**Which scores.** The primary is **each development query's held-out fold head**: the head trained without that query,
+as in the development parity record. This is leakage-safe. The deployed five-head ensemble, whose heads saw these
+queries, is reported as descriptive.
+
+**Controls:**
+- **C3:** the base arm reproduces every archived development candidate list (pids and identities);
+- **C4:** every base identity is present in the expanded list;
+- **C5 (for A2):** the base arm reproduces the Tier 0 lists and the five-head `np_b0` scores.
+
+The gate is unchanged: held-out MRR_A ≥ MRR_base − 0.015.

@@ -51,7 +51,7 @@ Input files, descriptor code/model, B0 score receipts and fold bindings are
 hash-checked. No GPU, raw train.parquet, fresh holdout or public-notebook execution.
 
 ```powershell
-python -m unittest test_buoyancy -v
+python -m unittest discover -s . -v
 python check_controls.py controls.json
 python run_buoyancy.py --workspace C:\casmi-prepared-workspace --nested C:\saved-gn-nested-run --out C:\buoyancy-d0-new --workers 4
 ```
@@ -70,3 +70,25 @@ training, new cohort or submission follows a result.
 This model is explicitly candidate-list dependent: adding distinct structures
 with identical fingerprints can change its answer. Exact duplicate identities
 are refused; the list-sensitivity fixture records the remaining limitation.
+
+## Audit and execution record
+
+After completion, run `python verify_buoyancy.py C:\buoyancy-d0-new`. It checks
+all input/output hashes, independently reconstructs the 7,680 query/method ranks,
+checks the 40 coefficient selections against calibration-only losses, verifies
+the exact B0 endpoint, and uses an independent root solver on small real lists.
+
+The first run, from `7ca7c2c7`, stopped when an empty candidate list reached the
+kernel constructor. No aggregate ranking result was produced or used to revise
+the method. A new regression test reproduced that failure; `ff5dd161` adds the
+registered zero-MRR handling for empty lists and a removal control that fails
+when the handling is deleted. The corrected run uses a new output directory;
+partial scores from the failed run are not reused. The grid, data membership,
+priors, kernel, objective and claim gates are unchanged.
+
+## Completed result
+
+Both gates fail. B0 MRR@25 is 0.85531; prior-only 0.85450; interactions-only
+0.85489; full buoyancy 0.85412; shuffled-full 0.85397. Full minus B0 is -0.00119,
+with paired 95% interval [-0.00447,+0.00209]. No submission or new tuning follows.
+[Full results and interpretation](../../docs/research/geometric-ranker-20261208/BUOYANCY-D0-RESULTS.md).

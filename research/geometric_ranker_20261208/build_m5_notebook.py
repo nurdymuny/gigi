@@ -25,15 +25,24 @@ run_cell = f'''# M5: confirmed code, unchanged (hash-checked against the bundle 
 import hashlib, importlib, subprocess
 VARIANT = {VARIANT!r}
 BUNDLE_SHA = {json.dumps(bundle_sha)}
-bundle = resolve_kaggle_root("/kaggle/input", "voracity-m5-bundle")
+import shutil
+mounted = resolve_kaggle_root("/kaggle/input", "voracity-m5-bundle")
 for rel, digest in BUNDLE_SHA.items():
-    assert sha256(bundle / rel) == digest, "bundle file differs: " + rel
+    assert sha256(mounted / rel) == digest, "bundle file differs: " + rel
+# The dataset is flat; rebuild the two folders the code expects in the working directory.
+bundle = Path("/kaggle/working/m5-bundle")
+(bundle / "workbench").mkdir(parents=True, exist_ok=True)
+for rel in BUNDLE_SHA:
+    dest = bundle / "workbench" / rel[len("workbench__"):] if rel.startswith("workbench__") else bundle / rel
+    shutil.copyfile(mounted / rel, dest)
 try:
     import ot
     assert ot.__version__ == "0.9.6"
 except (ImportError, AssertionError):
-    whl = next((bundle / "wheels").glob("pot-0.9.6-*.whl"))
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", str(whl)])
+    whl = next(bundle.glob("pot-0.9.6-*.whl"))
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", "--force-reinstall", str(whl)])
+    for name in [m for m in sys.modules if m == "ot" or m.startswith("ot.")]:
+        del sys.modules[name]
     importlib.invalidate_caches()
     import ot
 print("POT", ot.__version__)

@@ -1,0 +1,44 @@
+{
+  "pass_all": true,
+  "initial_red": "ModuleNotFoundError: buoyancy; tests written first",
+  "tests": "test_attraction (test_buoyancy.BuoyancyTests.test_attraction) ... ok\ntest_batched_grid_matches_scalar (test_buoyancy.BuoyancyTests.test_batched_grid_matches_scalar) ... ok\ntest_endpoint (test_buoyancy.BuoyancyTests.test_endpoint) ... ok\ntest_equivariance (test_buoyancy.BuoyancyTests.test_equivariance) ... ok\ntest_identity_order (test_buoyancy.BuoyancyTests.test_identity_order) ... ok\ntest_kernel_sets (test_buoyancy.BuoyancyTests.test_kernel_sets) ... ok\ntest_list_dependence_is_visible (test_buoyancy.BuoyancyTests.test_list_dependence_is_visible) ... ok\ntest_optimizer (test_buoyancy.BuoyancyTests.test_optimizer) ... ok\ntest_prior (test_buoyancy.BuoyancyTests.test_prior) ... ok\ntest_refusals (test_buoyancy.BuoyancyTests.test_refusals) ... ok\ntest_repulsion (test_buoyancy.BuoyancyTests.test_repulsion) ... ok\ntest_selection_exclusion (test_buoyancy.BuoyancyTests.test_selection_exclusion) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.025s\n\nOK\n",
+  "mutants": [
+    {
+      "name": "remove_prior",
+      "test": "test_prior",
+      "killed": true,
+      "output": "test_prior (test_buoyancy.BuoyancyTests.test_prior) ... FAIL\n\n======================================================================\nFAIL: test_prior (test_buoyancy.BuoyancyTests.test_prior)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-_wjsdy_q\\test_buoyancy.py\", line 16, in test_prior\n    self.assertEqual(int(np.argmax(r['logits'])), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_relationships_attraction",
+      "test": "test_attraction",
+      "killed": true,
+      "output": "test_attraction (test_buoyancy.BuoyancyTests.test_attraction) ... FAIL\n\n======================================================================\nFAIL: test_attraction (test_buoyancy.BuoyancyTests.test_attraction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-nrv2861c\\test_buoyancy.py\", line 21, in test_attraction\n    self.assertGreater(r['logits'][1], r['logits'][0]+.05)\nAssertionError: np.float64(1.364472753915177) not greater than np.float64(1.6210544921696457)\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_relationships_repulsion",
+      "test": "test_repulsion",
+      "killed": true,
+      "output": "test_repulsion (test_buoyancy.BuoyancyTests.test_repulsion) ... FAIL\n\n======================================================================\nFAIL: test_repulsion (test_buoyancy.BuoyancyTests.test_repulsion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-olf9wker\\test_buoyancy.py\", line 27, in test_repulsion\n    self.assertEqual(int(np.argmax(r['logits'])), 2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_equilibrium",
+      "test": "test_attraction",
+      "killed": true,
+      "output": "test_attraction (test_buoyancy.BuoyancyTests.test_attraction) ... FAIL\n\n======================================================================\nFAIL: test_attraction (test_buoyancy.BuoyancyTests.test_attraction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-y5qahr43\\test_buoyancy.py\", line 21, in test_attraction\n    self.assertGreater(r['logits'][1], r['logits'][0]+.05)\nAssertionError: np.float64(0.9) not greater than np.float64(1.05)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_exclusion",
+      "test": "test_selection_exclusion",
+      "killed": true,
+      "output": "test_selection_exclusion (test_buoyancy.BuoyancyTests.test_selection_exclusion) ... FAIL\n\n======================================================================\nFAIL: test_selection_exclusion (test_buoyancy.BuoyancyTests.test_selection_exclusion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-nw7v2cg_\\test_buoyancy.py\", line 78, in test_selection_exclusion\n    with self.assertRaisesRegex(ValueError, 'overlap'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_alignment",
+      "test": "test_identity_order",
+      "killed": true,
+      "output": "test_identity_order (test_buoyancy.BuoyancyTests.test_identity_order) ... FAIL\n\n======================================================================\nFAIL: test_identity_order (test_buoyancy.BuoyancyTests.test_identity_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-pk_vvwmk\\test_buoyancy.py\", line 85, in test_identity_order\n    with self.assertRaisesRegex(ValueError, 'order'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "source_sha256": "29da68672a00100d29ce10054963fa3042cf8cb911938ce6f0509257eea9ac3a"
+}

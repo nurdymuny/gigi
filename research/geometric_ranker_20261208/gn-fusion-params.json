@@ -1,0 +1,10 @@
+{
+ "policy": "gn-logmix-decimal10-exact-endpoints-v2",
+ "T_G": 0.019402732167646715,
+ "T_N": 1.021690064201961,
+ "w_G": 0.3866943866943867,
+ "r_G": 0.186,
+ "r_N": 0.295,
+ "rule": "w_G = r_G / (r_G + r_N); r_N = B0 public 59522055, r_G = M5 v2 public 59666035",
+ "registration": "docs/research/geometric-ranker-20261208/REGISTRATION-GN-FUSION.md"
+}

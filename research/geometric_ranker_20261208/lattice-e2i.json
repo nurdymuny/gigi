@@ -1,0 +1,80 @@
+{
+ "queries": 250,
+ "usable": 235,
+ "library": 248439,
+ "results": {
+  "0.7": {
+   "A_similar_any": 109,
+   "B1": 51,
+   "B2": 85,
+   "B2_by_first_transformation": {
+    "+CH2": 9,
+    "-O": 8,
+    "-CH2": 8,
+    "+O": 8,
+    "+H2": 7,
+    "+H2-O": 4,
+    "-CH2-CH2": 4,
+    "+CH2+CH2": 3,
+    "-hexose": 3,
+    "-C2H2O": 3,
+    "-pentose": 2,
+    "+O-H2": 2,
+    "+pentose-hexose": 2,
+    "+deoxyhexose-glucuronide": 2,
+    "+glucuronide-pentose": 1
+   },
+   "null_B2": [
+    46,
+    35,
+    30,
+    13,
+    36,
+    53,
+    21,
+    57,
+    54,
+    51
+   ],
+   "null_B2_mean": 39.6,
+   "null_B2_max": 57
+  },
+  "0.5": {
+   "A_similar_any": 207,
+   "B1": 104,
+   "B2": 161,
+   "B2_by_first_transformation": {
+    "+O": 21,
+    "+CH2": 15,
+    "+H2": 14,
+    "-O": 13,
+    "-CH2": 11,
+    "-H2": 5,
+    "+H2O": 4,
+    "-C2H2O": 4,
+    "+C2H2O-coumaroyl": 3,
+    "-hexose": 3,
+    "+CH2-O": 3,
+    "+CH2+CH2": 3,
+    "+H2-O": 3,
+    "+C2H2O": 3,
+    "+O-C2H2O": 2
+   },
+   "null_B2": [
+    102,
+    80,
+    77,
+    39,
+    80,
+    109,
+    70,
+    118,
+    120,
+    109
+   ],
+   "null_B2_mean": 90.4,
+   "null_B2_max": 120
+  }
+ },
+ "reading": "worth building"
+}

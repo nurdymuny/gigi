@@ -1,0 +1,49 @@
+{
+ "queries": 250,
+ "coverage": 1.0,
+ "G_available": 234,
+ "mrr": {
+  "N": 0.5550056171279701,
+  "G": 0.3009798226197607,
+  "fusion": 0.5121286008633983
+ },
+ "mrr_given_covered": {
+  "N": 0.5550056171279701,
+  "G": 0.3009798226197607,
+  "fusion": 0.5121286008633983
+ },
+ "by_truth_source": {
+  "1": {
+   "n": 1,
+   "N": 1.0,
+   "G": 0.0,
+   "fusion": 1.0
+  },
+  "3": {
+   "n": 249,
+   "N": 0.5532184910923394,
+   "G": 0.3021885769274706,
+   "fusion": 0.5101692779752995
+  }
+ },
+ "fusion_minus_N": {
+  "diff": -0.04287701626457179,
+  "ci95": [
+   -0.060545797393095374,
+   -0.02588059437802743
+  ],
+  "improved": 15,
+  "worsened": 86
+ },
+ "G_minus_N": -0.25402579450820933,
+ "params": {
+  "policy": "gn-logmix-decimal10-exact-endpoints-v2",
+  "T_G": 0.019402732167646715,
+  "T_N": 1.021690064201961,
+  "w_G": 0.3866943866943867,
+  "r_G": 0.186,
+  "r_N": 0.295,
+  "rule": "w_G = r_G / (r_G + r_N); r_N = B0 public 59522055, r_G = M5 v2 public 59666035",
+  "registration": "docs/research/geometric-ranker-20261208/REGISTRATION-GN-FUSION.md"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "alpha": {
+  "rotation_numbers": [
+   1,
+   1,
+   1
+  ],
+  "e": 31,
+  "cs_e2_over_4a_mod1": "1/120",
+  "R": "65.0",
+  "mu_FS": 4,
+  "mu_reversed": 1
+ },
+ "beta": {
+  "rotation_numbers": [
+   1,
+   1,
+   3
+  ],
+  "e": 43,
+  "cs_e2_over_4a_mod1": "49/120",
+  "R": "125.0",
+  "mu_FS": 0,
+  "mu_reversed": 5
+ }
+}

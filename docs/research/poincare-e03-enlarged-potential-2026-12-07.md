@@ -177,7 +177,23 @@ along the most negative direction and relaxed again (14,675 iterations).
   second round had found no further decrease. That was wrong; corrected 9 December.)
 - Those six checks do not establish a minimum. They probe six directions out of 819.
 - The Chern–Simons value stays at $120\cdot\mathrm{CS}=-71.00001\equiv49$, so it is still $\beta$.
-- The full 819×819 Hessian at the new point has not been computed, so this is not yet claimed as a strict minimum.
+- **The full 819×819 Hessian at the new point** (10 December; `e03i_fullhess819_descended.py`,
+  `e03i_fullhess819_descended.json`). It uses the same method as `e03e`: central differences of the exact adjoint
+  gradient, h = 10⁻⁵, asymmetry 1.2 × 10⁻⁹.
+  - **Six eigenvalues are zero** to within 6.4 × 10⁻⁹. These are the six symmetry directions, as at the point before
+    the descent.
+  - **The other 813 are all positive.** The smallest is 3.0 × 10⁻⁴, then 5.2 × 10⁻⁴ and 9.7 × 10⁻⁴; the largest is
+    1,741.
+  - **All six former negative directions are gone.** Before the descent they sat at −0.0049 (three-fold) and −0.0026
+    (three-fold).
+  - **So within this truncation the point is a local minimum,** modulo the symmetry.
+  - **What this does not show.**
+    - It holds for the 819-mode space (sectors 0, 12, 20, 24, 30) only. Modes outside it could still lower the energy,
+      as they did at 377.6.
+    - The Hessian is a finite-difference estimate, not a certificate.
+    - The lowest curvatures are soft: 3 × 10⁻⁴ against a largest of 1,741.
+    - The script's own summary counts 49 values as "near zero". That band is 10⁻⁴ × the largest eigenvalue (0.17), too
+      coarse for these values, so I report the values themselves.
 
 **Correction.** The `y540_start.npy` pushed with Result 3 was not the mapped start. It was left over from a first
 attempt with a wrong change of basis; its energy is 14,655, not 377.6. Nothing in Results 3–4 used it:

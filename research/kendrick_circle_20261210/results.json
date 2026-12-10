@@ -1,0 +1,211 @@
+{
+  "kind": "circle_D0_development_diagnostic",
+  "queries": 256,
+  "available_queries": 182,
+  "truths_absent": 1,
+  "all_queries": {
+    "line": {
+      "mrr": 0.07805239777678079,
+      "expected_mrr_ties": 0.07903709829761413,
+      "top1": 8,
+      "mean_within_query_auc": 0.5824837840432787,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 3
+    },
+    "circle": {
+      "mrr": 0.09665521217145605,
+      "expected_mrr_ties": 0.09860833717145605,
+      "top1": 12,
+      "mean_within_query_auc": 0.623140143267724,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 3
+    },
+    "mass_circle": {
+      "mrr": 0.09865368929404429,
+      "expected_mrr_ties": 0.09969535596071095,
+      "top1": 13,
+      "mean_within_query_auc": 0.6226295559000982,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 3
+    },
+    "coverage": {
+      "mrr": 0.47316519201284823,
+      "expected_mrr_ties": 0.47592286385003574,
+      "top1": 99,
+      "mean_within_query_auc": 0.9423107071553334,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 24
+    },
+    "scramble_0": {
+      "mrr": 0.0682711275072595,
+      "expected_mrr_ties": 0.0682711275072595,
+      "top1": 7,
+      "mean_within_query_auc": 0.48108301869696235,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    },
+    "scramble_1": {
+      "mrr": 0.07659178882061889,
+      "expected_mrr_ties": 0.07659178882061889,
+      "top1": 9,
+      "mean_within_query_auc": 0.5165091875175192,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    },
+    "scramble_2": {
+      "mrr": 0.06414090368333768,
+      "expected_mrr_ties": 0.06414090368333768,
+      "top1": 5,
+      "mean_within_query_auc": 0.5139616840501294,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    },
+    "B0": {
+      "mrr": 0.8532304067460317,
+      "expected_mrr_ties": 0.8532304067460317,
+      "top1": 198,
+      "mean_within_query_auc": 0.9809410934701706,
+      "auc_queries": 254,
+      "queries_with_truth_ties": 0
+    }
+  },
+  "common_available": {
+    "line": {
+      "mrr": 0.10978798808162572,
+      "expected_mrr_ties": 0.11117306134169898,
+      "top1": 8,
+      "mean_within_query_auc": 0.5824837840432787,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 3
+    },
+    "circle": {
+      "mrr": 0.13595458415325687,
+      "expected_mrr_ties": 0.13870183690050958,
+      "top1": 12,
+      "mean_within_query_auc": 0.623140143267724,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 3
+    },
+    "mass_circle": {
+      "mrr": 0.13876562889711722,
+      "expected_mrr_ties": 0.1402308303623187,
+      "top1": 13,
+      "mean_within_query_auc": 0.6226295559000982,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 3
+    },
+    "coverage": {
+      "mrr": 0.6655510393147755,
+      "expected_mrr_ties": 0.6694299623385117,
+      "top1": 99,
+      "mean_within_query_auc": 0.9423107071553334,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 24
+    },
+    "scramble_0": {
+      "mrr": 0.09602971781240896,
+      "expected_mrr_ties": 0.09602971781240896,
+      "top1": 7,
+      "mean_within_query_auc": 0.48108301869696235,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    },
+    "scramble_1": {
+      "mrr": 0.1077335051542771,
+      "expected_mrr_ties": 0.1077335051542771,
+      "top1": 9,
+      "mean_within_query_auc": 0.5165091875175192,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    },
+    "scramble_2": {
+      "mrr": 0.09022017221392555,
+      "expected_mrr_ties": 0.09022017221392555,
+      "top1": 5,
+      "mean_within_query_auc": 0.5139616840501294,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    },
+    "B0": {
+      "mrr": 0.8757326007326007,
+      "expected_mrr_ties": 0.8757326007326007,
+      "top1": 145,
+      "mean_within_query_auc": 0.9835723036793742,
+      "auc_queries": 180,
+      "queries_with_truth_ties": 0
+    }
+  },
+  "circle_minus": {
+    "line": {
+      "delta": 0.01860281439467526,
+      "ci95": [
+        0.005247360452979605,
+        0.03339240406862752
+      ],
+      "lower_familywise": 0.004015016119027781,
+      "improved": 62,
+      "worsened": 41,
+      "tied": 153
+    },
+    "coverage": {
+      "delta": -0.37650997984139223,
+      "ci95": [
+        -0.43017086471169047,
+        -0.32424210826227534
+      ],
+      "lower_familywise": -0.4347038663440464,
+      "improved": 8,
+      "worsened": 154,
+      "tied": 94
+    },
+    "scrambled_mean": {
+      "delta": 0.02698727216771736,
+      "ci95": [
+        0.006314655935271101,
+        0.04926433292291227
+      ],
+      "lower_familywise": 0.00460811727126072,
+      "improved": 66,
+      "worsened": 73,
+      "tied": 117
+    },
+    "B0": {
+      "delta": -0.7565751945745758,
+      "ci95": [
+        -0.8010666778592493,
+        -0.7119769650825
+      ],
+      "lower_familywise": -0.8042633411045707,
+      "improved": 5,
+      "worsened": 236,
+      "tied": 15
+    }
+  },
+  "primary_gate_pass": false,
+  "b0_top1_errors_rescued": 2,
+  "b0_top1_correct_damaged": 188,
+  "masks_checked": 84151,
+  "peak_checks": 5050695,
+  "coverage_max_error": 2.9774289922457342e-08,
+  "catalog_duplicate_candidates": 366,
+  "exact_circle_duplicate_candidates": 366,
+  "spectra": 742,
+  "cached_spectra": 742,
+  "exclusions": {},
+  "seconds": 23.53099999999904,
+  "fresh_holdout_opened": false,
+  "no_fitting": true,
+  "no_encoder_run": true,
+  "registration_sha256": "82873752c1a498b11b509dee6db68215aa97ff9515e3d4309febff041a708a60",
+  "source_commit": "57512f7dc8fd83c09d5ae6ca00e4e33a751532cf",
+  "source_hashes": {
+    "check_controls.py": "ccb09788b2ca4f116c808bf0f8f0ef32c0571f2ccb4761493280631447c896e8",
+    "circle.py": "e7baec8db1ce60200b4b23f0e45c92481ab1be9bcec95e091720e5621e28a7e3",
+    "run_circle.py": "07b48f26e082956531732291ebf6f3c0575c00c54d8d334e1072518dc38fccce",
+    "test_circle.py": "de9ecdc067b9ae3dcfeeb611db39b55a554d97af6eb0dec7e7ad0e960a4297e2"
+  },
+  "input_manifest_sha256": "ba09d90cee95e264b2e7f44a391d20e1bd362e096be65951466cc1b6e0a9b59d",
+  "evidence_sha256": {
+    "query-metrics.json": "9a77f6604af1ffa8ed337f504741751799a73f829e7f321f3978c80bcddb94b1"
+  }
+}

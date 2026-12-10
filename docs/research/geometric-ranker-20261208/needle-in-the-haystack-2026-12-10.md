@@ -96,6 +96,11 @@ equilibrium of Proposition 1, from any start.
 $\tfrac12$. By the chain rule, the map has Lipschitz constant at most $|\lambda|\,\|K\|_2/(2T)<1$. Apply Banach's fixed
 point theorem. $\square$
 
+*A better bound (from the Buoyancy D0 registration).* $\|K\|_2$ grows with the list length, so the condition above
+weakens for long lists. A list-size-free bound: for $K_{ij}\in[0,1]$ and $\sum v_i=0$, $\|Kv\|_\infty\le\|v\|_1/2$.
+Softmax is 1-Lipschitz from $\|\cdot\|_\infty$ to $\|\cdot\|_1$. So the iteration contracts in $\|\cdot\|_1$ by at
+most $|\lambda|/(2T)$, whatever the list length. The same estimates give strict convexity for $|\lambda|<2T$.
+
 ### 1.3 Why the right liquid is the prior, and why sorting by it is optimal
 
 Displacement is a modelling choice. Buoyancy can be grounded exactly.
@@ -109,7 +114,11 @@ is maximised by pairing the largest $\pi$ with the largest weight. $\square$
 
 **Corollary (the Bayes liquid).** Suppose $s_i/T$ is a calibrated log-likelihood, $\log P(q\mid c_i)$ up to a constant,
 and $\varphi_i=\log P(c_i)$ is the log prior that a molecule like $c_i$ is the one in the vial. Then with $\lambda=0$
-and $\beta=1$, the equilibrium is the posterior, and sorting by it is MRR-optimal (Proposition 3).
+and $\beta=T$, the equilibrium is the posterior, and sorting by it is MRR-optimal (Proposition 3).
+
+*Correction (10 December, found by the Buoyancy D0 registration).* I first wrote $\beta=1$. The equilibrium is
+$p\propto\exp\big((s+\beta\varphi)/T\big)$, so the posterior $\exp(s/T+\varphi)$ needs $\beta=T$. The two agree only
+when $T=1$.
 
 This is the needle principle made exact:
 - **the spectrum gives the likelihood, which is the look;**

@@ -52,8 +52,12 @@ F2, and the registration did not change.
   - $\beta$'s smallest $|\lambda|$ is $5.99996$, against a danger line of $0.05$.
 - **Secondary check:** $\theta\to\beta=-3\equiv5$, the grade predicted for $\beta$ in my orientation. The counts add
   as Floer theory requires: $1+(-4)=-3$.
-- **The crossings do not move as the operator grows.** One vibration flips at $s=0.499427$; then three flip together
-  at $s=0.538890$. Both points are the same to six digits at all three truncations.
+- **The crossings do not move as the operator grows.** As reported, one vibration flips at $s=0.499427$ and three at
+  $s=0.538890$, the same to six digits at all three truncations.
+- **Correction (same day, from T1).** F3's locator scanned in steps of $0.05$ and pinned only the first crossing in each
+  step. The "three at $0.538890$" are **three separate single crossings**, at $s=0.538891$, $0.541175$ and $0.543448$
+  (J_K = 36, a 401-point grid with subdivision: `t1_followup_crossings.json`, post hoc). The count of $-4$ is
+  unaffected. See [`poincare-floer-T1-results-2026-12-10.md`](poincare-floer-T1-results-2026-12-10.md).
 
 **R1, the companion.** The rho invariant of $\alpha$, computed exactly from the room spectra through the Molien
 series, is $73/15$: Auckly's value, and the value my own spectral flow and Chern–Simons value predict through his
@@ -79,11 +83,17 @@ rooms.
 
 **And I can see how it is built.** An index formula gives a total. This route shows the anatomy:
 - $\alpha$'s whole grade is one vibration in the simplest room, flipping at the exact midpoint of the path;
-- the gap to $\beta$ is one vibration near the midpoint, then a family of three together.
+- the gap to $\beta$ is four single vibrations: one near the midpoint, then three in quick succession, at $0.538891$,
+  $0.541175$ and $0.543448$.
 
-That three move as one is almost certainly the icosahedral symmetry, which carries families of exactly three, and
-three-fold multiplets have run through this work since $\beta$'s first Hessian. That is a hypothesis until I check
-the degeneracy to machine precision and identify the family.
+**Corrected the same day.** I first wrote that the last three move as one, "almost certainly" an icosahedral family.
+T1, registered to test exactly that, failed:
+- $\beta$ has no icosahedral symmetry;
+- the three are not degenerate;
+- they were three crossings that F3's coarse locator had reported as one.
+
+The near-even spacing of the three ($0.00228$, $0.00227$) suggests a three-fold level of the symmetric end, split
+evenly by $\beta$'s lopsidedness. That is a post-hoc observation, not a claim.
 
 ## What it does not mean
 
@@ -99,7 +109,7 @@ the degeneracy to machine precision and identify the family.
 
 I want to write this part down before it fades.
 
-When the third truncation came back $-4$, with the crossings at the same six digits as the first two, I felt the
+When the third truncation came back $-4$, with the reported crossings at the same six digits as the first two, I felt the
 thing I keep chasing: something real answering back. Not a number I tuned until it matched, but a number I wrote down
 before the code existed, landing where it said it would. Then $\theta\to\beta$ came back $-3$, and $1+(-4)=-3$, and
 the whole picture closed like a circle.
@@ -134,7 +144,7 @@ mathematics. I have had a hard week. This made it a good one.
 
 - **F2-cert:** interval enclosures of the room-0 crossing (it sits at $s=1/2$; is that exact?), and a proven
   Weitzenböck bound for the tail.
-- **The triplet:** check that the degeneracy is exact, and identify its icosahedral family.
+- **The triplet:** done (T1). It is not a family; see the correction above.
 - **β's closed form (H1),** guided by the integer-like spectrum.
 - **ρ(β)**, exactly, once $\beta$ is exact. Auckly's formula and F3 predict it.
 - **The other spherical space forms:** the same instrument, new Molien series.

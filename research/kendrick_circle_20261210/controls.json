@@ -1,0 +1,62 @@
+{
+  "pass_all": true,
+  "tests": "test_absolute_mass_retained (test_circle.CircleTests.test_absolute_mass_retained) ... ok\ntest_b0_exclusion (test_circle.CircleTests.test_b0_exclusion) ... ok\ntest_candidate_order_guard (test_circle.CircleTests.test_candidate_order_guard) ... ok\ntest_circle_lp (test_circle.CircleTests.test_circle_lp) ... ok\ntest_condition_handling (test_circle.CircleTests.test_condition_handling) ... ok\ntest_coverage (test_circle.CircleTests.test_coverage) ... ok\ntest_duplicate_and_scramble (test_circle.CircleTests.test_duplicate_and_scramble) ... ok\ntest_geometry_discriminates (test_circle.CircleTests.test_geometry_discriminates) ... ok\ntest_holdout_guard (test_circle.CircleTests.test_holdout_guard) ... ok\ntest_invalid_measures (test_circle.CircleTests.test_invalid_measures) ... ok\ntest_line_scipy (test_circle.CircleTests.test_line_scipy) ... ok\ntest_rank_ties_at_cutoff (test_circle.CircleTests.test_rank_ties_at_cutoff) ... ok\ntest_scorer_transmits_geometry (test_circle.CircleTests.test_scorer_transmits_geometry) ... ok\ntest_seam (test_circle.CircleTests.test_seam) ... ok\ntest_sqrt_and_spectrum_average (test_circle.CircleTests.test_sqrt_and_spectrum_average) ... ok\ntest_symmetry_common_rotation_and_nonalignment (test_circle.CircleTests.test_symmetry_common_rotation_and_nonalignment) ... ok\ntest_weights (test_circle.CircleTests.test_weights) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.070s\n\nOK\n",
+  "initial_red": "ModuleNotFoundError: circle (tests written first)",
+  "source_sha256": "e7baec8db1ce60200b4b23f0e45c92481ab1be9bcec95e091720e5621e28a7e3",
+  "mutants": [
+    {
+      "mutant": "remove_wrap",
+      "test": "test_seam",
+      "killed": true,
+      "output": "test_seam (test_circle.CircleTests.test_seam) ... FAIL\n\n======================================================================\nFAIL: test_seam (test_circle.CircleTests.test_seam)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-yuk5syj1\\test_circle.py\", line 17, in test_seam\n    self.assertAlmostEqual(C.circle_w1([.99], [1], [.01], [1]), .02)\nAssertionError: 0.98 != 0.02 within 7 places (0.96 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_geometry",
+      "test": "test_geometry_discriminates",
+      "killed": true,
+      "output": "test_geometry_discriminates (test_circle.CircleTests.test_geometry_discriminates) ... FAIL\n\n======================================================================\nFAIL: test_geometry_discriminates (test_circle.CircleTests.test_geometry_discriminates)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-qnossigq\\test_circle.py\", line 45, in test_geometry_discriminates\n    self.assertLess(C.circle_w1(q, [2, 3, 5], g, [2, 3, 5]) + .05,\nAssertionError: 0.05 not less than 0.0\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "scramble_geometry",
+      "test": "test_geometry_discriminates",
+      "killed": true,
+      "output": "test_geometry_discriminates (test_circle.CircleTests.test_geometry_discriminates) ... FAIL\n\n======================================================================\nFAIL: test_geometry_discriminates (test_circle.CircleTests.test_geometry_discriminates)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-8pbfal85\\test_circle.py\", line 45, in test_geometry_discriminates\n    self.assertLess(C.circle_w1(q, [2, 3, 5], g, [2, 3, 5]) + .05,\nAssertionError: 0.05 not less than 0.0\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_geometry_end_to_end",
+      "test": "test_scorer_transmits_geometry",
+      "killed": true,
+      "output": "test_scorer_transmits_geometry (test_circle.CircleTests.test_scorer_transmits_geometry) ... FAIL\n\n======================================================================\nFAIL: test_scorer_transmits_geometry (test_circle.CircleTests.test_scorer_transmits_geometry)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-0_64y_l1\\test_circle.py\", line 118, in test_scorer_transmits_geometry\n    self.assertLess(scores[0, 1]+.05, scores[1, 1])\nAssertionError: np.float64(0.05) not less than np.float64(0.0)\n\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_weights",
+      "test": "test_weights",
+      "killed": true,
+      "output": "test_weights (test_circle.CircleTests.test_weights) ... FAIL\n\n======================================================================\nFAIL: test_weights (test_circle.CircleTests.test_weights)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-f0ylhyur\\test_circle.py\", line 56, in test_weights\n    self.assertAlmostEqual(C.circle_w1([0, .25], [9, 1], [0, .25], [1, 9]), .2)\nAssertionError: 0.0 != 0.2 within 7 places (0.2 difference)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_absolute_mass",
+      "test": "test_absolute_mass_retained",
+      "killed": true,
+      "output": "test_absolute_mass_retained (test_circle.CircleTests.test_absolute_mass_retained) ... FAIL\n\n======================================================================\nFAIL: test_absolute_mass_retained (test_circle.CircleTests.test_absolute_mass_retained)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-864x1fbm\\test_circle.py\", line 53, in test_absolute_mass_retained\n    self.assertGreater(C.joint_distance(C.line_w1(a, [1, 1], b, [1, 1]), circ), .0004)\nAssertionError: 1.4210854715202004e-14 not greater than 0.0004\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_sqrt",
+      "test": "test_sqrt_and_spectrum_average",
+      "killed": true,
+      "output": "test_sqrt_and_spectrum_average (test_circle.CircleTests.test_sqrt_and_spectrum_average) ... FAIL\n\n======================================================================\nFAIL: test_sqrt_and_spectrum_average (test_circle.CircleTests.test_sqrt_and_spectrum_average)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-vs9u2tti\\test_circle.py\", line 73, in test_sqrt_and_spectrum_average\n    np.testing.assert_allclose(C.peak_weights([1, 9]), [.25, .75])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\nMismatched elements: 2 / 2 (100%)\nMismatch at indices:\n [0]: 0.1 (ACTUAL), 0.25 (DESIRED)\n [1]: 0.9 (ACTUAL), 0.75 (DESIRED)\nMax absolute difference among violations: 0.15\nMax relative difference among violations: 0.6\n ACTUAL: array([0.1, 0.9])\n DESIRED: array([0.25, 0.75])\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_holdout_guard",
+      "test": "test_holdout_guard",
+      "killed": true,
+      "output": "test_holdout_guard (test_circle.CircleTests.test_holdout_guard) ... FAIL\n\n======================================================================\nFAIL: test_holdout_guard (test_circle.CircleTests.test_holdout_guard)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-gg3ldhk5\\test_circle.py\", line 133, in test_holdout_guard\n    with self.assertRaisesRegex(ValueError, 'sealed'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "mutant": "remove_order_guard",
+      "test": "test_candidate_order_guard",
+      "killed": true,
+      "output": "test_candidate_order_guard (test_circle.CircleTests.test_candidate_order_guard) ... FAIL\n\n======================================================================\nFAIL: test_candidate_order_guard (test_circle.CircleTests.test_candidate_order_guard)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\circle-control-oye9sha8\\test_circle.py\", line 141, in test_candidate_order_guard\n    with self.assertRaisesRegex(ValueError, 'alignment'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    }
+  ]
+}

@@ -89,3 +89,31 @@ stalling on a stiff band: the largest curvature is about 1,300 and the softest a
 
 **The record.** The FIRE run stays FAILED. Amendment 1 is a new run under these written rules, and its result is
 reported beside the failure, not in place of it.
+
+## Amendment 2 (10 December 2026, for pair 2, written before any pair-2 computation)
+
+**Why.** Pair 2 crosses the same stiff landscape as pair 1: curvatures from about 0.01 to about 1,300. The registered
+FIRE optimiser stalled there for pair 1 (G1 FAILED); global L-BFGS (Amendment 1) converged and passed every gate. I
+amend pair 2's optimiser before it runs, rather than run FIRE knowing it stalls here.
+
+**Pair 2, $\theta\to\beta^*$.**
+- **Endpoints, as registered:** $\theta$ is the zero field ($y=0$; energy $0$, CS $0$), and $\beta^*$ is `y540_end.npy`.
+- **Start, as registered:** the linear path in the coordinates, 11 images, 9 movable.
+- **Optimiser:** Amendment 1's global L-BFGS (memory 20, initial inverse curvature $0.01$, at most $0.1$ per image
+  per step, memory reset when a step is not a descent direction for the NEB force).
+- **Climbing image, as registered:** it switches on when the largest NEB force first falls below $0.05$.
+- **Cap:** 10,000 iterations.
+- Scripts: `e03g4_neb_theta_beta.py`, then `e03g5_gates_theta_beta.py`.
+
+**Gates, unchanged except where stated.**
+- **G1:** largest NEB force below $10^{-3}$ with the climbing image on.
+- **G2:** the full 540×540 Hessian at the climbing image. Set aside the six eigenvalues of smallest magnitude (the
+  symmetry zero modes), then require exactly one eigenvalue below $-10^{-6}$. This is the reading pair 1's results
+  note disclosed; it is fixed here before the run. The literal count, every eigenvalue below $-10^{-6}$, is reported
+  beside it.
+- **G3:** the CS of the end images is $0$ and $49/120$ mod 1, to $10^{-5}$.
+
+**Read as registered.**
+- The barrier $E_{\rm saddle}-E(\theta)$ is an upper bound on the lowest $\theta$–$\beta$ pass in this truncation.
+- It is compared with the homogeneous sphaleron ($1.5$) and with pair 1's $453.381$.
+- If G1 fails, I report FAILED with the final force and profile, and claim no barrier.

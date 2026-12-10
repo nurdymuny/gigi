@@ -87,3 +87,31 @@ after this registration.
 - It is not analog generation. Molecules absent from every catalog stay unreachable.
 - A gain on the probe would show that coverage was costing points. It would not show which source helped.
 - The source attribution in A2 is descriptive.
+
+## Amendment 1 (10 December 2026, after download, before any featurisation or scoring)
+
+Implementation details fixed after reading B0's code and the downloaded files. None of them changes a gate or K.
+
+1. **Licences as recorded at download:**
+   - LOTUS v11 (Zenodo 19360665) is **CC BY 4.0**, not CC0 as I first wrote;
+   - PubChemLite 3.5.0 (Zenodo 24777699) and ChEBI are CC BY 4.0;
+   - LIPID MAPS is used through its CC0 TSV of IDs, InChIKeys and SMILES.
+   
+   File hashes are in `tier_a_build.py`, and the Zenodo MD5s match.
+2. **Merge, not append.** B0 requires a mass-sorted pool and returns candidates in pid order. The new structures are
+   therefore merged into mass order, with base rows first at equal mass, and pids renumbered; `pid_v2` keeps each base
+   row's old pid. The base content of every list is unchanged; only interleaving and tie order differ. B0 z-scores its
+   features across each list, so the new rows also shift the standardised features of base rows. A1 measures exactly
+   that.
+3. **The cap as code.** `tier_a_rule.py` replaces B0's `mass_candidates`. It keeps every base pid in the window, and at
+   most 150 new pids by smallest |ppm| (min over the observed masses; ties by pid). It returns pid order. **Control
+   C2:** on the unchanged v2 pool it must equal the deployed function on 2,000 random queries. The Mac, Windows and
+   the notebook all import it.
+4. **De-duplication against the pool uses the pool's own key** (`chem.score_key`: tautomer-canonical InChIKey14 of
+   the standardised, stereo-free SMILES).
+   - A cheap pre-filter first drops rows whose source InChIKey14 is already a pool key.
+   - Within a list, B0's deployed first-occurrence de-duplication by `canonical_identity` is unchanged.
+5. **C1 is extended:** rebuilt fingerprints, fragments, formula and mass must all match on the 1,000-molecule
+   sample. A 2,000-row spot check confirms that every base row is bit-identical under its new pid.
+6. **To keep transfers small,** the Windows machine gets the new-structure files and the manifest. It rebuilds the
+   merged pool with the same merge code, and must match the manifest's hashes before any run.

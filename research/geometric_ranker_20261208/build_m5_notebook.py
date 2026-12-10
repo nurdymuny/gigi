@@ -26,7 +26,7 @@ import hashlib, importlib, subprocess
 VARIANT = {VARIANT!r}
 BUNDLE_SHA = {json.dumps(bundle_sha)}
 import shutil
-mounted = resolve_kaggle_root("/kaggle/input", "voracity-m5-bundle")
+mounted = resolve_kaggle_root("/kaggle/input", "missgigi/voracity-m5-bundle")
 for rel, digest in BUNDLE_SHA.items():
     assert sha256(mounted / rel) == digest, "bundle file differs: " + rel
 # The dataset is flat; rebuild the two folders the code expects in the working directory.
@@ -45,6 +45,7 @@ except (ImportError, AssertionError):
         del sys.modules[name]
     importlib.invalidate_caches()
     import ot
+assert ot.__version__ == "0.9.6", "Loaded POT differs from the confirmed runtime"
 print("POT", ot.__version__)
 sys.path.insert(0, str(bundle))
 from run_m5 import run as run_m5

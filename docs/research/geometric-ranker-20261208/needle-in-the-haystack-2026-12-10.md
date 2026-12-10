@@ -192,6 +192,14 @@ $$
 
 *Proof.* $(m+kM_R)N_R/M_R=mN_R/M_R+kN_R$, and $kN_R$ is an integer. $\square$
 
+**Correction (10 December, found by the Circle D0 registration).** Proposition 4 is true but understates what the
+circle forgets. The same computation shows $\phi_R(m+kP)=\phi_R(m)$ for the much finer period $P=M_R/N_R$ (for CH₂,
+$P\approx1.00112$ Da), since $(m+kP)N_R/M_R=mN_R/M_R+k$. So the circle quotients the mass line by $P\mathbb Z$, which
+contains $M_R\mathbb Z$ as the subgroup of index $N_R$. **It forgets nominal mass entirely, not only the homologous
+series.** Any two masses differing by about a whole number of Daltons, with a matching defect, land on the same point.
+"A molecule and its homologues are the same point" is true, but so are many unrelated pairs. Circle D0's alias test
+demonstrates the loss.
+
 So on this circle, a molecule and its homologues (one more CH₂, two more, …) are the **same point**. This is my compass
 example, 350° beside 10°, inside the data: a representation chosen so that what chemistry treats as "the same series"
 is the same, and the arithmetic stops being misleading.

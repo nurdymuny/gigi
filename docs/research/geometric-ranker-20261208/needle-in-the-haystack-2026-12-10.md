@@ -339,9 +339,12 @@ medium, not by straining my eyes.
 
 ---
 
-## 6. Chain reactions: de-evolution and evolution
+## 6. "She saw my chain, started relaxing .. now that what the fuck i call a chain reaction"
 
-*Added the same evening, after a literature search. Parked and unregistered, like the rest. The question: instead of
+### Chain reactions: de-evolution and evolution
+
+*The lyric is where this section started: a chain that makes something change state, and the change tells you what it
+is. Added the same evening, after a literature search. Parked and unregistered, like the rest. The question: instead of
 looking at a candidate, make it transform, and see whether the transformations it can undergo are the ones the data
 shows.*
 

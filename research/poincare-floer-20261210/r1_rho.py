@@ -108,6 +108,8 @@ def main():
     out["eta_theta"], out["eta_alpha"], out["rho_alpha"] = str(eta_theta), str(eta_alpha), str(rho)
     print("eta_theta", eta_theta, "eta_alpha", eta_alpha, "rho", rho, float(rho), flush=True)
     # R1-d: two smooth cutoffs on the difference, extrapolated to eps -> 0
+    m = F2.molien(6000)                                     # multiplicities for the cutoff sums
+
     def cut(eps, kind, J=6000):
         tot = 0.0
         for j in range(J + 1):

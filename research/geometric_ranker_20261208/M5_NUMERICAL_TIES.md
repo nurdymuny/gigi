@@ -69,3 +69,23 @@ remain unchanged; only the two deployment modules change in the bundle.
 No labels or remaining sealed validation measurements are needed. The policy was
 fixed before looking at a new Kaggle score. Private-run verification and an
 actual competition submission remain separate steps.
+
+## Second private run: passed
+
+Kaggle notebook version 2 completed on 10 December 2026. The automatic verifier
+downloaded its outputs and passed the predeclared comparison. See
+[`m5-kaggle-v2-verification.json`](m5-kaggle-v2-verification.json).
+
+- All three variant CSVs match their Windows references byte-for-byte, including
+  the root `submission.csv`, which is M5. All 400 molecules are covered.
+- Pool IDs, canonical candidate identities, query IDs and offsets match exactly
+  for 57,962 candidate entries. Nine queries use the declared B0 fallback.
+- The maximum raw transport-distance difference is 7.994e-15, below the fixed
+  1e-12 absolute comparison tolerance. Raw B0 scores differ by up to 1.0431e-4;
+  their exported rankings nevertheless match exactly. We claim CSV parity,
+  not bit-identical internal floating-point computation.
+- Kaggle's inference/export runtime is 2,211.3 seconds (36 minutes 51 seconds),
+  excluding notebook setup. Windows reused its checksum-pinned M5 arrays and
+  rebuilt B0; its replay timing is not fresh M5 inference timing.
+- The remaining sealed validation data were not opened. No competition
+  submission or new leaderboard score is implied by this preflight pass.

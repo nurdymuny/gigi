@@ -115,3 +115,10 @@ made. See [the numerical tie policy](M5_NUMERICAL_TIES.md) for the frozen correc
 mechanism-removal control and second-run verification requirements. Original
 failure receipts are retained. Rebuild the notebook from the current bundle
 manifest; older preflight ZIPs retain earlier deployment code.
+
+**Second private Kaggle run passed.** Version 2 reproduces all three Windows CSVs
+byte-for-byte after the tie correction. Candidate bindings match exactly and
+raw transport distances agree within 7.994e-15. The receipt is
+[`m5-kaggle-v2-verification.json`](m5-kaggle-v2-verification.json). This is a
+runtime/reproducibility pass on the public demonstration, not a new accuracy
+result or competition submission.

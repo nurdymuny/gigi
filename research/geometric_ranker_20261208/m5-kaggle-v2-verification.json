@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-10T18:13:46.554077+00:00",
+  "kernel": "missgigi/casmi-m5-confirmed-likely-fragment-transport/2",
+  "private": true,
+  "internet": false,
+  "csv_sha256": {
+    "b0": "2796a700346b7988f16756e5b49c21560081b16e80591a843949ce9c901110b0",
+    "m5": "e8e082058bbccbdb574be9c526f16dddeb24e844afc251a630e5f01c4b582727",
+    "fuse": "1d07d4faf496f69793d624ddf8dfa0ced02af83cc3b7034914f587b9029a4039"
+  },
+  "all_csvs_exact_local_match": true,
+  "raw_candidate_bindings_exact": true,
+  "max_absolute_raw_distance_difference": 7.993605777301127e-15,
+  "distance_tolerance": 1e-12,
+  "max_absolute_b0_score_difference": 0.00010430965196306374,
+  "audit": {
+    "variant": "m5",
+    "molecules": 400,
+    "m5_fallback_to_b0": 9,
+    "tie_policy": "m5-decimal12-b0-canonical-v1",
+    "distance_decimals": 12,
+    "candidate_entries": 57962,
+    "seconds": {
+      "b0": 165.176895021,
+      "m5": 2043.905969561,
+      "total": 2211.282221184
+    }
+  },
+  "local_reference": "B0 recomputed; 400 checksum-pinned Windows M5 arrays reused and re-exported",
+  "holdout_opened": false,
+  "competition_submission_made": false
+}

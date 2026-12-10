@@ -1,0 +1,93 @@
+{
+  "spec_sha256": "5e9419656b2afa0c0d47c8c24d954aeb7875a120ab0ca9e62fb540a54e79274a",
+  "status": "PASS",
+  "control_sha256": "21cb4fa53e242b6823e7be8102a1356a289d30e23b69c34eb732e97b1bf4f043",
+  "archive_sha256": "d860f8841cbd275c9ad5e961cdb994ade0362202d35592e28beb7d7a59da2bec",
+  "members": {
+    "research/su2-floor-family-20261119/edge_polynomial.srepr": "159af52064e2a166ef08c0eff1ead3beab641f3f5d20d09ddf034031a8ec00e4",
+    "scripts/edge_wp3_slice_iff.py": "f6a6a6a05fe05927b974b8a811388eafb6936df66c4cae2f71ef8de5f01a41b2",
+    "scripts/ricci_su2_exact_edge.py": "4b4b116e5cdd2778079e4fc0ff1614538b37cd59f8893f55c09d06856458c11b",
+    "scripts/ricci_su2_gap_certificates_t.py": "c448d2a4121e16879d525b251d1957b599fab9569e524aa7696b230deeb8ab4e",
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_outward.py": "5090711b1c19f19d024683810c59598ce93d5564fea8a3d07fae0d807f9441df"
+  },
+  "driver_sha256": "52da77f9dfb127edcdb2e183ebeab7cdd6883b719c2831f9391f96ffa626899e",
+  "slice_module_sha256": "8f6037014091e3f14d5f64423db0f317430269a1773fe3a200c700222359f57b",
+  "sympy": "1.14.0",
+  "numpy": "2.4.0",
+  "block": [
+    4,
+    0
+  ],
+  "t": "3",
+  "y": "3/2",
+  "window": [
+    "-3",
+    "1"
+  ],
+  "inertia_order": [
+    "negative",
+    "zero",
+    "positive"
+  ],
+  "gauge_fixed_exact_parity": true,
+  "charge_preserved": true,
+  "gauge_rank": 3,
+  "physical_dimension": 6,
+  "derivative_gram": [
+    "64/3",
+    "24",
+    "64/3"
+  ],
+  "ad_norm_bound_squared": "27/2",
+  "direct_builder_probes": [
+    {
+      "x": "-3",
+      "B_max_entry_error": 7.105427357601002e-15,
+      "G_max_entry_error": 8.881784197001252e-16,
+      "gauge_min_singular": 4.279181090508609,
+      "slice_inertia": [
+        0,
+        0,
+        6
+      ],
+      "nearest_gap": 24.22562479637438
+    },
+    {
+      "x": "-1/2",
+      "B_max_entry_error": 7.105427357601002e-15,
+      "G_max_entry_error": 4.440892098500626e-16,
+      "gauge_min_singular": 3.4557992139777745,
+      "slice_inertia": [
+        0,
+        0,
+        6
+      ],
+      "nearest_gap": 1.6751802115718908
+    },
+    {
+      "x": "0",
+      "B_max_entry_error": 7.105427357601002e-15,
+      "G_max_entry_error": 2.220446049250313e-16,
+      "gauge_min_singular": 3.3377456179646,
+      "slice_inertia": [
+        1,
+        0,
+        5
+      ],
+      "nearest_gap": 0.8198819040658574
+    },
+    {
+      "x": "1",
+      "B_max_entry_error": 7.105427357601002e-15,
+      "G_max_entry_error": 2.220446049250313e-16,
+      "gauge_min_singular": 3.2193091062768846,
+      "slice_inertia": [
+        2,
+        0,
+        4
+      ],
+      "nearest_gap": 1.7467387330210222
+    }
+  ]
+}

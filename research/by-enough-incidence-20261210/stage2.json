@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "spec_sha256": "56f88b17b6319004dccb8d258507f55fa972b6ef8ce7aa9a24becb9a2455be2b",
+  "python_module_sha256": "02178cabb2456d10d6bf2d20f9c50a107f75c7c9f05193d352c3cf5b1bb3c75c",
+  "sympy_version": "1.14.0",
+  "t": "3",
+  "y": "3/2",
+  "operator": "H+GG*",
+  "inertia_order": [
+    "negative",
+    "zero",
+    "positive"
+  ],
+  "stage": 2,
+  "block": [
+    4,
+    0
+  ],
+  "stage1_sha256": "9b5ca4d259626fa193a49b7700901ab488dd4450d0ef2c8a281e734bec2a7f08",
+  "larger_module_sha256": "9b0fbc770375332fb1bd6bbdbf6d9a43265833640b20f17e3222d6829a74b23d",
+  "doi": "10.5281/zenodo.25068826",
+  "archive_sha256": "d860f8841cbd275c9ad5e961cdb994ade0362202d35592e28beb7d7a59da2bec",
+  "latex_sha256": "1ee6dbc26740080a452f18733c063c5cb8eb3ed4dbfcb12fe3a7ab7308e67c73",
+  "paper_tex_sha256": "b7fe894f96f7743a930f352f9fa0337b5e608fa15aea3523fc318ed5ddeeb987",
+  "used_archive_members": {
+    "research/su2-floor-family-20261119/edge_polynomial.srepr": "159af52064e2a166ef08c0eff1ead3beab641f3f5d20d09ddf034031a8ec00e4",
+    "scripts/edge_wp3_slice_iff.py": "f6a6a6a05fe05927b974b8a811388eafb6936df66c4cae2f71ef8de5f01a41b2",
+    "scripts/ricci_su2_exact_edge.py": "4b4b116e5cdd2778079e4fc0ff1614538b37cd59f8893f55c09d06856458c11b",
+    "scripts/ricci_su2_gap_certificates_t.py": "c448d2a4121e16879d525b251d1957b599fab9569e524aa7696b230deeb8ab4e",
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_outward.py": "5090711b1c19f19d024683810c59598ce93d5564fea8a3d07fae0d807f9441df"
+  },
+  "published_determinant_exact": true,
+  "boundaries": [
+    {
+      "x": "-3",
+      "inertia": [
+        0,
+        0,
+        9
+      ]
+    },
+    {
+      "x": "1",
+      "inertia": [
+        3,
+        0,
+        6
+      ]
+    }
+  ],
+  "results": {
+    "window": [
+      "-3",
+      "1"
+    ],
+    "dimension": 9,
+    "det_degree": 12,
+    "cells": [
+      {
+        "x": "-2041046/1210735",
+        "inertia": [
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "x": "-521785921003/2747325684276",
+        "inertia": [
+          1,
+          0,
+          8
+        ]
+      },
+      {
+        "x": "3603591949751/61233529949890",
+        "inertia": [
+          2,
+          0,
+          7
+        ]
+      },
+      {
+        "x": "1061738/1885911",
+        "inertia": [
+          3,
+          0,
+          6
+        ]
+      }
+    ],
+    "events": [
+      {
+        "lo": "-449887/1210735",
+        "hi": "-625336/1682903",
+        "approx": -0.3715817251501798,
+        "kind": "floor_loss",
+        "at": [
+          0,
+          1,
+          8
+        ],
+        "left": [
+          0,
+          0,
+          9
+        ],
+        "right": [
+          1,
+          0,
+          8
+        ]
+      },
+      {
+        "lo": "-6749/816246",
+        "hi": "-123949/14990795",
+        "approx": -0.00826834067176641,
+        "kind": "excited_tie",
+        "at": [
+          1,
+          1,
+          7
+        ],
+        "left": [
+          1,
+          0,
+          8
+        ],
+        "right": [
+          2,
+          0,
+          7
+        ]
+      },
+      {
+        "lo": "257274/2042371",
+        "hi": "237565/1885911",
+        "approx": 0.12596829860993186,
+        "kind": "excited_tie",
+        "at": [
+          2,
+          1,
+          6
+        ],
+        "left": [
+          2,
+          0,
+          7
+        ],
+        "right": [
+          3,
+          0,
+          6
+        ]
+      }
+    ],
+    "rejected_conjugates": [
+      {
+        "lo": "-8189153/2852075",
+        "hi": "-5332190/1857067"
+      },
+      {
+        "lo": "-4922361/2096339",
+        "hi": "-4013548/1709293"
+      },
+      {
+        "lo": "-2029397/1159365",
+        "hi": "-3375008/1928093"
+      },
+      {
+        "lo": "-2334404/1982669",
+        "hi": "-2043419/1735528"
+      },
+      {
+        "lo": "-1447226/1348625",
+        "hi": "-1909497/1779401"
+      },
+      {
+        "lo": "-237565/1885911",
+        "hi": "-257274/2042371"
+      },
+      {
+        "lo": "123949/14990795",
+        "hi": "6749/816246"
+      },
+      {
+        "lo": "625336/1682903",
+        "hi": "449887/1210735"
+      }
+    ]
+  }
+}

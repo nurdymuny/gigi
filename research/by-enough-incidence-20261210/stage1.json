@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "spec_sha256": "56f88b17b6319004dccb8d258507f55fa972b6ef8ce7aa9a24becb9a2455be2b",
+  "python_module_sha256": "02178cabb2456d10d6bf2d20f9c50a107f75c7c9f05193d352c3cf5b1bb3c75c",
+  "sympy_version": "1.14.0",
+  "t": "3",
+  "y": "3/2",
+  "operator": "H+GG*",
+  "inertia_order": [
+    "negative",
+    "zero",
+    "positive"
+  ],
+  "stage": 1,
+  "block": [
+    0,
+    -1
+  ],
+  "results": {
+    "window": [
+      "-5",
+      "-4"
+    ],
+    "dimension": 2,
+    "det_degree": 3,
+    "cells": [
+      {
+        "x": "-49684951/10338556",
+        "inertia": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "x": "-2328215/540717",
+        "inertia": [
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "events": [
+      {
+        "lo": "-23838561/5169278",
+        "hi": "-2493562/540717",
+        "approx": -4.611584248322314,
+        "kind": "floor_gain",
+        "at": [
+          0,
+          1,
+          1
+        ],
+        "left": [
+          1,
+          0,
+          1
+        ],
+        "right": [
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "rejected_conjugates": [],
+    "published_cubic_exact": true,
+    "smallest_real_root": true,
+    "witnesses": [
+      {
+        "x": "-231/50",
+        "inertia": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "x": "-23/5",
+        "inertia": [
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "scaled_determinant": "30*x**3 + 55*sqrt(3)*x**2/2 - 775*x/2 + 657*sqrt(3)/8"
+  }
+}

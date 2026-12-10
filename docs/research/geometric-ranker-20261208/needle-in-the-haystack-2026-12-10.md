@@ -336,3 +336,194 @@ Both ideas come from the same place as everything else I do: the representation 
 On a compass, 350° and 10° are neighbours. On the Kendrick circle, a molecule and its homologue are the same point. In
 the barn, the needle and the hay are told apart by a property no one was looking at. I find the needle by choosing the
 medium, not by straining my eyes.
+
+---
+
+## 6. Chain reactions: de-evolution and evolution
+
+*Added the same evening, after a literature search. Parked and unregistered, like the rest. The question: instead of
+looking at a candidate, make it transform, and see whether the transformations it can undergo are the ones the data
+shows.*
+
+There are two directions, and they solve different problems:
+- **de-evolution** (break the candidate apart) **ranks** the candidates we have;
+- **evolution** (transform known molecules into new ones) **creates** candidates no catalog holds.
+
+### 6.1 What is already known
+
+- **Forward fragmentation simulation is the established way to score candidates against a spectrum:**
+  - **Combinatorial bond cleavage:** MetFrag (Wolf et al. 2010; Ruttkies et al. 2016) and MAGMa (Ridder et al. 2012).
+  - **CFM-ID** (Allen, Greiner and Wishart; Metabolomics 2014, arXiv 1312.0264) models fragmentation as a stochastic,
+    homogeneous Markov process. Its **Combined-Energy** variant (CE-CFM) fits one model to spectra at 10, 20 and
+    40 eV jointly. Later benchmarks find it works best when the prediction energy matches the measured one.
+  - **Fragmentation trees** (SIRIUS; Böcker and Rasche 2008, then Dührkop and colleagues).
+  - **Neural simulators:**
+    - ICEBERG (Goldman, Li and Coley, arXiv 2304.13136; a 2025 version takes collision energy and polarity as inputs);
+    - FraGNNet (arXiv 2404.02360);
+    - MARASON.
+    
+    The leading CASMI public notebooks score candidates with an ICEBERG-type simulator.
+- **Energy-resolved MS/MS:**
+  - **Breakdown curves** (fragment intensity against collision energy) separate isomers that single spectra cannot,
+    because each channel has its own threshold. Examples: diastereomers such as Thr and allo-Thr; stereoisomeric
+    natural products (2009).
+  - **An open problem:** that literature names as unsolved the **scaling of the collision-energy axis** across
+    instruments, so breakdown curves are hard to compare between machines.
+- **The physics underneath:**
+  - survival-yield curves and RRKM kinetics (Wysocki et al. 1987; Vékey 1996; Knyazev and Stein 2010);
+  - internal-energy distributions that are only roughly thermal.
+- **Biotransformation prediction:** BioTransformer (Djoumbou-Feunang et al. 2019; 3.0 in 2022; a 4.0 preprint in
+  2025) applies curated reaction rules, including multi-step sequences. GNPS molecular networking links spectra by
+  known mass shifts.
+
+**What I can add is not a better simulator.** Two things look new to me, and the reader should check that against the
+breakdown-curve literature, where the qualitative idea (secondary fragments need more energy) is certainly familiar:
+- **a parameter-free consistency statistic** that uses the *order* in which fragments switch on as the energy rises.
+  It is invariant to the unknown energy scale, which is the open problem above.
+- **a lattice-first evolution** that solves the arithmetic before touching the chemistry.
+
+### 6.2 De-evolution: the fragmentation cascade as a Markov process
+
+Model one candidate's fragmentation, as CFM-ID does, by a continuous-time Markov chain:
+- the states are its fragments (the precursor $0$, and every fragment reachable by bond cleavages);
+- a cleavage $e$ takes fragment $u$ to fragment $v$ at rate $k_e(E)$, depending on the collision energy $E$.
+
+The fragments form a directed acyclic graph, since bonds only break. Order the states topologically. Then the
+generator is $Q(E)=-D(E)+N(E)$:
+- $D$ is diagonal (each fragment's total loss rate);
+- $N$ is strictly lower-triangular (gains from parents).
+
+After an effective reaction time $\tau$, the fragment populations are $x(E)=e^{\tau Q(E)}e_0$.
+
+**Proposition 9 (the low-energy expansion: depth sets the order of appearance).** Let $d(f)$ be the length of the
+shortest cleavage path from the precursor to fragment $f$. As $\tau\|Q\|\to0$,
+$$
+x_f(E)=\frac{\tau^{\,d(f)}}{d(f)!}\sum_{\text{paths }0\to f\text{ of length }d(f)}\;\prod_{e\in\text{path}}k_e(E)\;+\;O\big(\tau^{\,d(f)+1}\big).
+$$
+
+*Proof.*
+- **The expansion.** $e^{\tau Q}=\sum_{j\ge0}\tau^jQ^j/j!$.
+- **The leading term.** Every term of $(Q^j)_{f0}$ is a product of $j$ matrix entries along a walk from $0$ to $f$.
+  Steps through $N$ advance along the graph; steps through $-D$ stay in place. A walk with $j$ steps must contain at
+  least $d(f)$ steps of $N$, so $(Q^j)_{f0}=0$ for $j<d(f)$. At $j=d(f)$, the only surviving walks use $N$ at every
+  step, and these are exactly the shortest paths.
+- **The remainder.** It collects $j>d(f)$. $\square$
+
+**Corollary 1 (barriers add along a path).** Suppose each rate is Arrhenius-like in an effective temperature,
+$k_e=A_e\exp(-B_e/\theta(E))$ with $B_e>0$, and $\theta$ depends on $E$ but not on the candidate. In the low-energy
+regime, for a fragment with a single shortest path,
+$$
+\frac{d\log x_f}{d(1/\theta)}=-\sum_{e\in\text{path}}B_e .
+$$
+So **a fragment's apparent barrier is the sum of the barriers along its path,** and a deeper fragment's apparent
+barrier is at least that of any fragment on the way to it.
+
+*Proof.* Take logarithms of the leading term in Proposition 9 and differentiate. $\tau^{d}/d!$ and $\prod A_e$ do not
+depend on $\theta$. $\square$
+
+**Why θ is shared.** In a collision cell, the energy available per collision is the centre-of-mass energy
+$E_{\mathrm{cm}}=E_{\mathrm{lab}}\,m_{\mathrm{gas}}/(m_{\mathrm{gas}}+M_{\mathrm{ion}})$. Within one query every
+candidate has the same precursor mass $M_{\mathrm{ion}}$, by construction of the list. So whatever $\theta(E)$ is
+(instrument, gas, pressure, a non-Boltzmann shape), **it is the same function for every candidate in the list.** That
+is what makes a within-list comparison possible without knowing it.
+
+**Proposition 10 (the onset order does not depend on the energy scale).** For an observed fragment mass $m$, measured
+at energies $E_1<\dots<E_r$, define its **onset** $\varepsilon_m$ as the smallest $E_j$ at which its relative
+intensity exceeds a fixed threshold $\eta$. If the instrument's true energy scale is $\tilde E=g(E)$ for any strictly
+increasing $g$, the onset order of the peaks is unchanged. So is any rank statistic computed from it.
+
+*Proof.* A strictly increasing $g$ preserves the order of the $E_j$, and the threshold acts on intensities, not on
+energies. $\square$
+
+**The consistency statistic.** For a candidate $c$, let $d_c(m)\in\{1,2,\infty\}$ be the minimal number of cleavages
+after which $c$ has a fragment explaining $m$; `frag.py` already enumerates depths 1 and 2. Over the peaks that $c$
+explains, define
+$$
+\Gamma(c)=\text{Kendall's }\tau_b\big(\{\varepsilon_m\},\{d_c(m)\}\big),
+$$
+together with the fraction of intensity left unexplained.
+
+By Proposition 9 and Corollary 1, the right molecule should show **positive** $\Gamma$: its shallow fragments switch
+on first. A wrong molecule that explains an early peak only as a deep fragment, or a late peak as a shallow one, is
+penalised. By Proposition 10, $\Gamma$ needs no energy calibration. It has no fitted parameters at all.
+
+**Caveats I know about.**
+- **Depth is a proxy.** In `frag.py`, "depth" counts broken bonds, not reaction steps. A ring fragment needs two
+  bonds broken in one step.
+- **The expansion holds only at low energy.** At high energy, deep fragments can be depleted by their own losses. That
+  is why the statistic uses onsets, the low-energy side, and never peak heights.
+- **Real chemistry is messier than bond cleavage:** rearrangements, hydrogen transfers and competing channels all
+  happen.
+- **Stepped-energy rows** (one spectrum summed over several energies; several of the Enveda rows are like this) carry
+  no ordering and are excluded.
+- **Coverage:** of the 250 Tier 0 molecules, 133 have three or more distinct single-energy settings. The statistic
+  exists only for them.
+
+**Hypothesis E1.** On the Tier 0 Enveda molecules with at least three energies, the truth's $\Gamma$ exceeds the median
+decoy's in a majority of queries. As a tenth feature, or as a buoyancy-style field (§1), it improves MRR over B0 in a
+paired registered test.
+
+It fails if $\Gamma$ of truths is indistinguishable from decoys (within-list AUC near ½), which is the density test of
+§1.3 applied to $\Gamma$.
+
+### 6.3 Evolution: solve the arithmetic before the chemistry
+
+For a molecule that is in no catalog, the only way to rank it is to create it. Take a known library molecule $\ell$
+with formula $f_\ell$, and a set of transformations with formula vectors $t_1,\dots,t_r$ (from the biotransformation
+literature). The product of a sequence of transformations has formula
+$$f_\ell+\sum_in_it_i,\qquad n_i\ge0 .$$
+
+**Proposition 11 (the lattice prunes before the chemistry).** Given the query's formula class (or its precursor mass
+$M_q$ with tolerance $\varepsilon$), the multisets $(n_1,\dots,n_r)$ with $\sum n_i\le k$ that can possibly lead from
+$\ell$ to the query are exactly the non-negative integer solutions of:
+- **(a)** $\sum_in_it_i=f_q-f_\ell$, if the query formula is known;
+- **(b)** $\big|\sum_in_i\,\mu(t_i)-(M_q-\mu(f_\ell))\big|\le\varepsilon M_q$, if only its mass is.
+
+There are at most $\binom{k+r}{r}$ of them. That is polynomial in $k$ for fixed $r$, against the exponential number
+of structural sequences that applying the rules site by site would generate.
+
+*Proof.*
+- Formula and mass are additive over transformations, and the order of steps does not change the total.
+- The number of multisets of size at most $k$ from $r$ types is $\binom{k+r}{r}$. $\square$
+
+So I enumerate the cheap thing (which transformations, how many) first, and run the expensive structural rule
+application only on the few multisets that survive.
+
+**Proposition 12 (when two transformations cannot be told apart by mass).** Two multisets whose mass changes differ by
+$\delta$ give products whose masses differ by $\delta$. At precursor mass $M$ and relative error $\varepsilon$ per
+measurement, they are distinguishable by mass only if $\delta>2\varepsilon M$.
+
+*Example.* $+$O against $+$CH₄ differ by $0.0364$ Da: separable at 5 ppm up to $M\approx3600$. $+$C₂H₂O against
+$+$C₃H₆ differ by $0.0364$ Da as well. Their *formulas* still differ, which is why case (a) of Proposition 11, the
+lattice, is stronger than (b), the mass.
+
+*Proof.* Each measured mass lies within $\varepsilon M$ of its true value. The two intervals are disjoint exactly when
+$\delta>2\varepsilon M$. $\square$
+
+**Hypothesis E2** (it extends Conjecture C2). For the 250 Enveda molecules:
+- **(i) The count:** a useful fraction of truths (I will name the threshold in the registration) are reachable from a
+  training-library molecule by at most $k=2$ transformations from a fixed rule set. This needs no ranking.
+- **(ii) The ranking:** among the products generated for each query, the truth ranks well under B0 plus $\Gamma$.
+
+If (i) is small, analog generation is not worth building for this set, and I stop there.
+
+### 6.4 How the pieces fit
+
+- **The pipeline:**
+  - **Evolution** proposes candidates the catalogs lack (§6.3);
+  - **the barn** sets their prior density (§1);
+  - **de-evolution** checks that each candidate breaks apart in the order the energy movie shows (§6.2);
+  - **the circle** compares fragment patterns without knowing the offset (§2).
+- **The common thread.** Every step exploits a property of the object that a single snapshot of the spectrum does not
+  show: how often it occurs, what it can become, and in what order it falls apart.
+
+**Tests added to §4 (unregistered):**
+
+| Test | Question | Cost |
+| --- | --- | --- |
+| **E1** | onset-order consistency $\Gamma$: AUC of truth against decoys, then a paired MRR test as a feature | hours, using `frag.py` depths |
+| **E2-i** | the fraction of Enveda truths reachable in at most 2 transformations from the library | an hour, lattice only |
+| **E2-ii** | ranking of generated analogs | days |
+
+*References to check before posting:* the CFM-ID journal date (2014 versus 2015); the exact ICEBERG versions; the
+2009 stereoisomer breakdown-curve paper's authors. These are from search results, not yet read in full.

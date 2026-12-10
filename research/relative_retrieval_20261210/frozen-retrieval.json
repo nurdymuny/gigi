@@ -1,0 +1,16 @@
+{
+  "evaluated": false,
+  "commit": "913c1ac50503ea0979aeb2da90324fc1f419595d",
+  "files": {
+    "views.npz": "a318a136377d9c6c06356225c3b4b8d12af59418046553ba99d92a9cffcbeb27",
+    "plan.json": "7a0da4f0746fe4b1c7f4afe644b0fceb01535822b163a6a11f50fe921252abe7",
+    "encoder.json": "a0278681dc1fb1cbe3e7f2ee5e15dbfe3028c9d1a140149d41458a6e4c0f8c31",
+    "retrieval.json": "d3609202eded2fdca25cabf4c1ac52e99686fb83bae4e975cad4689a5a358c00",
+    "retrieval-receipt.json": "aa56a028fbf109afed8aeb07bc0904ade2af7d63352eebae83d33ba867b9ac6e"
+  },
+  "source_sha256": {
+    "core.py": "b606f2db4d2e19fcf240c976d1913ff6205c56ae8da19782ce4926ebdc4abd0a",
+    "run.py": "7ceeb5f3c44b2f61b3d8d20ef718ca595a844d3ed9bd0d1790ca53e9c770ae83"
+  },
+  "registration_sha256": "305428f557c9876e3b30aa6536cd8b45abee956f4203665bba8f3c4909c10df5"
+}

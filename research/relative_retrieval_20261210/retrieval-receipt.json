@@ -1,0 +1,23 @@
+{
+  "queries": 250,
+  "library_rows": 248439,
+  "duplicate_library_keys": 0,
+  "shifts": 274,
+  "empty_pools": 0,
+  "pool_min": 2,
+  "pool_median": 2785.5,
+  "pool_max": 11080,
+  "seconds": 77.96211909999693,
+  "no_fitting": true,
+  "labels_read": false,
+  "pinned_inputs": {
+    "manifest": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+    "adapter": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+    "runtime": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+    "rows": "01a352f64dbfad1ae2d5bfe7e3c45b332cf2c82f41d23b1dcb43ca88c012874e",
+    "split": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e",
+    "labels": "d6bbb34ce974f23d14523572e7dfa226c1809ce91f3159b92b8d35b6e38b5d10",
+    "lattice": "25a5b0224a82d6ce388b8c86036e75ce76e871ebe5c9aedee9fe7e362bf92b27"
+  },
+  "encoder_seconds": 89.16403640000135
+}

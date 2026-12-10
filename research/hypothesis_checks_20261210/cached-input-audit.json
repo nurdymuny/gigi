@@ -1,0 +1,39 @@
+{
+  "np_parity": {
+    "records": 200,
+    "windows_source_sha256": "ff44e9bd6beaa00ed83d222619919a6de0f81d57ad13fce57362de92a563ed6e",
+    "lf_source_sha256": "fad19fda1fbf6688c54a15f8dd6ff4fb8d4c0139a3c11537e9b81d1d0332a56c",
+    "model_sha256": "34db5b02d762e05a0243e640aee24202a5303b7ec810ced7ff929a233e082ab6",
+    "difference_only_line_endings": true,
+    "max_cached_descriptor_error": 0.0,
+    "max_cached_confidence_error": 0.0,
+    "sampled_pids_sha256": "84de420dec05a9db59f1cae63809707ff574b90394b700694770c87f2639b424",
+    "cached_descriptors_sha256": "076374a63d644c03a5f1c84c26aac1a968cf13c4c16cbc48bab7ee3222619df8",
+    "rdkit_version": "2026.03.3",
+    "actual_mac_runtime_replayed": false
+  },
+  "readiness": {
+    "queries": 250,
+    "measured_rows": 1184,
+    "single_energy_rows": 773,
+    "multi_energy_rows": 411,
+    "missing_energy_rows": 0,
+    "queries_with_three_energies_any_conditions": 124,
+    "queries_with_three_energies_same_adduct_mode": 123,
+    "instrument_metadata_present": false,
+    "b0_export_fields": [
+      "molecule_ids",
+      "identities",
+      "b0",
+      "offsets"
+    ],
+    "encoder_logits_in_export": false,
+    "next_required_artifact": "Opaque-query frozen encoder logits with view plan and input/model hashes"
+  },
+  "no_empirical_ranking": true,
+  "no_new_encoder_run": true,
+  "no_truth_positions_read": true,
+  "fresh_holdout_opened": false,
+  "measured_rows_sha256": "01a352f64dbfad1ae2d5bfe7e3c45b332cf2c82f41d23b1dcb43ca88c012874e",
+  "b0_sha256": "d1d6e651175988a29542f3ec8192c9f47c491a62136702acd0180e464616abca"
+}

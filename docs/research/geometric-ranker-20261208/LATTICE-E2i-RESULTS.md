@@ -7,6 +7,11 @@ identities stay private.
 
 **Reading, by the registered rule: worth building.**
 
+**Follow-up boundary, 10 December:** this is oracle feasibility, using the known query's formula and fingerprint.
+It does not demonstrate retrieval from a measured spectrum or successful product generation. Before building the
+reaction generator, the next gate should retrieve relatives from measured mass and frozen-encoder predictions with
+the answer fields withheld. See the [follow-up checks and draft protocol](FOLLOWUP-HYPOTHESIS-CHECKS.md#2-relatives-exist-retrieving-them-is-a-different-test).
+
 ## Inputs
 
 - **Queries:** the 250 Enveda NP identities. 235 have formulas within C, H, N, O and S; the other 15 count as misses.

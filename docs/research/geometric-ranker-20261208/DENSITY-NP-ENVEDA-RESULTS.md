@@ -14,7 +14,7 @@ committed before the run. Receipt: [`density-np-enveda.json`](../../../research/
 | **Enveda natural products, 250 queries** | **0.660** [0.626, 0.693] | **74.8%** |
 | (reference: B0's score on the same Enveda lists) | 0.927 | — |
 
-- **Coverage:** all 250 lists were scored (21,050 candidates); none was too short.
+- **Coverage:** all 250 lists were scored (21,050 unique candidate PIDs across 22,523 list entries); none was too short.
 - **The interval** is a paired query bootstrap (10,000 resamples, seed 20261210). Its lower bound, 0.626, is well above
   0.5.
 
@@ -22,8 +22,9 @@ committed before the run. Receipt: [`density-np-enveda.json`](../../../research/
 
 - **The same liquid sinks the needle in one barn and floats it in the other.** On development, the true molecules are
   *less* natural-product-like than their decoys. On natural-product haystacks, they are *more* so, in three lists out of
-  four. This is exactly the population dependence Conjecture B1 predicted (§1.3 of the needle note). It is also why
-  Buoyancy D0, which could only see development, found nothing to gain.
+  four. This is the population dependence Conjecture B1 predicted (§1.3 of the needle note). It explains why
+  development alone cannot settle the natural-product hypothesis. Whether it explains Buoyancy D0's lack of
+  incremental ranking gain remains untested.
 - **It is a much weaker signal than B0** (0.66 against 0.93), and it may overlap with what B0 already knows. Whether it
   *adds* to B0 on natural products is a separate question. It needs its own registered test, on data where the
   coefficient is not chosen on the same molecules it is scored on.
@@ -32,9 +33,11 @@ committed before the run. Receipt: [`density-np-enveda.json`](../../../research/
 
 ## Limits
 
-- **Version.** The NP model file matches Buoyancy D0's pinned hash exactly. The local `npscorer.py` differs in hash, and
-  the 200-molecule cross-check against Buoyancy D0's descriptors could not run here, because those are on the Windows
-  machine. This is recorded as an unverified version difference.
+- **Version, updated 10 December.** The original run recorded different `npscorer.py` hashes and could not perform
+  the Windows descriptor replay. The follow-up verified that the difference is exclusively CRLF versus LF; the
+  model hashes match. Both source encodings reproduced 200 cached Windows descriptors and confidence values with
+  zero error. This resolves source parity, not a replay of the Mac runtime. See the
+  [audit and receipt](FOLLOWUP-HYPOTHESIS-CHECKS.md#1-the-scorer-difference-is-line-endings). The original run receipt is unchanged.
 - **What the descriptor may be separating.** The Enveda truths are curated natural products, and many decoys are
   synthetic-looking training structures. The descriptor may partly separate "natural against synthetic" rather than
   "right natural product against wrong one". For a hidden set rich in natural products, that may be exactly the useful

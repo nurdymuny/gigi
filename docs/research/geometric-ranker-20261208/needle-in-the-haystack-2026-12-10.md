@@ -406,8 +406,9 @@ There are two directions, and they solve different problems:
 
 **What I can add is not a better simulator.** Two things look new to me, and the reader should check that against the
 breakdown-curve literature, where the qualitative idea (secondary fragments need more energy) is certainly familiar:
-- **a parameter-free consistency statistic** that uses the *order* in which fragments switch on as the energy rises.
+- **an onset-order statistic** that uses the *order* in which fragments switch on as the energy rises.
   It is invariant to the unknown energy scale, which is the open problem above.
+  It still requires a detection threshold, and the positive-depth interpretation below does not hold generally.
 - **a lattice-first evolution** that solves the arithmetic before touching the chemistry.
 
 ### 6.2 De-evolution: the fragmentation cascade as a Markov process
@@ -423,7 +424,7 @@ generator is $Q(E)=-D(E)+N(E)$:
 
 After an effective reaction time $\tau$, the fragment populations are $x(E)=e^{\tau Q(E)}e_0$.
 
-**Proposition 9 (the low-energy expansion: depth sets the order of appearance).** Let $d(f)$ be the length of the
+**Proposition 9 (the short-time expansion: depth sets the leading power of time).** Let $d(f)$ be the length of the
 shortest cleavage path from the precursor to fragment $f$. As $\tau\|Q\|\to0$,
 $$
 x_f(E)=\frac{\tau^{\,d(f)}}{d(f)!}\sum_{\text{paths }0\to f\text{ of length }d(f)}\;\prod_{e\in\text{path}}k_e(E)\;+\;O\big(\tau^{\,d(f)+1}\big).
@@ -439,12 +440,12 @@ $$
 
 **Corollary 1 (barriers add along a path).** Suppose each rate is Arrhenius-like in an effective temperature,
 $k_e=A_e\exp(-B_e/\theta(E))$ with $B_e>0$, and $\theta$ depends on $E$ but not on the candidate. In the low-energy
-regime, for a fragment with a single shortest path,
+regime, for the leading term $x_f^{\mathrm{lead}}$ of a fragment with a single shortest path,
 $$
-\frac{d\log x_f}{d(1/\theta)}=-\sum_{e\in\text{path}}B_e .
+\frac{d\log x_f^{\mathrm{lead}}}{d(1/\theta)}=-\sum_{e\in\text{path}}B_e .
 $$
-So **a fragment's apparent barrier is the sum of the barriers along its path,** and a deeper fragment's apparent
-barrier is at least that of any fragment on the way to it.
+Thus the leading term's apparent barrier is the sum along its path. It is at least the corresponding prefix-path
+barrier, not necessarily the barrier on another branch. This assumes $\tau$ and the prefactors are independent of $\theta$.
 
 *Proof.* Take logarithms of the leading term in Proposition 9 and differentiate. $\tau^{d}/d!$ and $\prod A_e$ do not
 depend on $\theta$. $\square$
@@ -471,9 +472,13 @@ $$
 $$
 together with the fraction of intensity left unexplained.
 
-By Proposition 9 and Corollary 1, the right molecule should show **positive** $\Gamma$: its shallow fragments switch
-on first. A wrong molecule that explains an early peak only as a deep fragment, or a late peak as a shallow one, is
-penalised. By Proposition 10, $\Gamma$ needs no energy calibration. It has no fitted parameters at all.
+**Correction, 10 December: positive $\Gamma$ is not implied by Proposition 9 or Corollary 1.** Depth sets the leading
+power of reaction time at fixed rates; barriers differ across branches. An exact CTMC counterexample has negative
+$\Gamma$ for its correct graph, even with $\tau\|Q\|_1<0.02$. The single-path barrier-sum relation applies to the
+leading term, not an exact finite-time slope. Proposition 10 preserves observed onset order under monotone energy
+relabeling, but supplies no expected sign. The threshold $\eta$ also remains a choice. I therefore do not use positive
+$\Gamma$ as a correctness requirement or penalize candidates on that assumed ordering. See the
+[counterexample, controls and revised next step](FOLLOWUP-HYPOTHESIS-CHECKS.md#3-depth-does-not-impose-a-global-energy-onset-order).
 
 **Caveats I know about.**
 - **Depth is a proxy.** In `frag.py`, "depth" counts broken bonds, not reaction steps. A ring fragment needs two
@@ -484,10 +489,12 @@ penalised. By Proposition 10, $\Gamma$ needs no energy calibration. It has no fi
   happen.
 - **Stepped-energy rows** (one spectrum summed over several energies; several of the Enveda rows are like this) carry
   no ordering and are excluded.
-- **Coverage:** of the 250 Tier 0 molecules, 133 have three or more distinct single-energy settings. The statistic
-  exists only for them.
+- **Coverage, corrected for the exported Tier 0 package:** 124 of 250 queries have three or more distinct
+  single-energy settings across conditions; 123 do within one adduct and ionization mode. Multi-energy rows are
+  excluded. Instrument metadata is absent from this export, so even this does not certify comparable trajectories.
+  See the [measured-input census](../../../research/hypothesis_checks_20261210/cached-input-audit.json).
 
-**Hypothesis E1.** On the Tier 0 Enveda molecules with at least three energies, the truth's $\Gamma$ exceeds the median
+**Hypothesis E1 (unvalidated conjecture, pending redesign after the counterexample).** On the Tier 0 Enveda molecules with at least three energies, the truth's $\Gamma$ exceeds the median
 decoy's in a majority of queries. As a tenth feature, or as a buoyancy-style field (§1), it improves MRR over B0 in a
 paired registered test.
 

@@ -1,0 +1,240 @@
+{
+  "pass_all": true,
+  "tests": "test_blind_input_guard (test_checks.HypothesisTests.test_blind_input_guard) ... ok\ntest_conservation_and_ode (test_checks.HypothesisTests.test_conservation_and_ode) ... ok\ntest_depth_counterexample (test_checks.HypothesisTests.test_depth_counterexample) ... ok\ntest_remove_branch_barriers (test_checks.HypothesisTests.test_remove_branch_barriers) ... ok\ntest_shifted_mass_pool (test_checks.HypothesisTests.test_shifted_mass_pool) ... ok\ntest_unobserved_parent (test_checks.HypothesisTests.test_unobserved_parent) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n",
+  "mutants": [
+    {
+      "name": "erase_barrier_heterogeneity",
+      "killed": true,
+      "output": "test_depth_counterexample (test_checks.HypothesisTests.test_depth_counterexample) ... FAIL\n\n======================================================================\nFAIL: test_depth_counterexample (test_checks.HypothesisTests.test_depth_counterexample)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\hypothesis-check-uocq_h2o\\test_checks.py\", line 11, in test_depth_counterexample\n    self.assertLess(r['kendall_tau'], 0.)\nAssertionError: 1.0 not less than 0.0\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "allow_true_query_answers",
+      "killed": true,
+      "output": "test_blind_input_guard (test_checks.HypothesisTests.test_blind_input_guard) ... FAIL\n\n======================================================================\nFAIL: test_blind_input_guard (test_checks.HypothesisTests.test_blind_input_guard)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\hypothesis-check-53e5unze\\test_checks.py\", line 36, in test_blind_input_guard\n    with self.assertRaisesRegex(ValueError, 'forbidden'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "ignore_predicted_fingerprint",
+      "killed": true,
+      "output": "test_blind_input_guard (test_checks.HypothesisTests.test_blind_input_guard) ... FAIL\n\n======================================================================\nFAIL: test_blind_input_guard (test_checks.HypothesisTests.test_blind_input_guard)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\hypothesis-check-fd7kmy6_\\test_checks.py\", line 40, in test_blind_input_guard\n    np.testing.assert_allclose(C.blind_scores(q, np.array([[1, 0], [0, 1]])), [2., -2.])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1768, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 983, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=1e-07, atol=0\n\nMismatched elements: 2 / 2 (100%)\nMismatch at indices:\n [0]: 0.0 (ACTUAL), 2.0 (DESIRED)\n [1]: 0.0 (ACTUAL), -2.0 (DESIRED)\nMax absolute difference among violations: 2.\nMax relative difference among violations: 1.\n ACTUAL: array([0., 0.])\n DESIRED: array([ 2., -2.])\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "ignore_mass_transformations",
+      "killed": true,
+      "output": "test_shifted_mass_pool (test_checks.HypothesisTests.test_shifted_mass_pool) ... FAIL\n\n======================================================================\nFAIL: test_shifted_mass_pool (test_checks.HypothesisTests.test_shifted_mass_pool)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\hypothesis-check-3yxwcjh0\\test_checks.py\", line 44, in test_shifted_mass_pool\n    np.testing.assert_array_equal(p, [1, 3])\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\testing\\_private\\utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\n(shapes (1,), (2,) mismatch)\n ACTUAL: array([2])\n DESIRED: array([1, 3])\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "counterexample": {
+    "theta": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "effective_time": 0.01,
+    "threshold": 0.0001,
+    "states": [
+      "hard_A",
+      "hard_B",
+      "easy_parent",
+      "deep_child"
+    ],
+    "depths": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "onset": [
+      1.0,
+      2.0,
+      0.25,
+      0.5
+    ],
+    "onset_deep": 0.5,
+    "onset_hard_shallow": 1.0,
+    "kendall_tau": -0.2357022603955159,
+    "max_time_generator_norm": 0.018213457001263353,
+    "populations": [
+      [
+        0.99981686038322,
+        4.2479652224311787e-20,
+        1.4250335767552418e-23,
+        0.00018312284569647016,
+        1.677108346500324e-08
+      ],
+      [
+        0.998647562515632,
+        2.0597595173467823e-11,
+        3.772581151735706e-13,
+        0.0013515225072802434,
+        9.149561128817479e-07
+      ],
+      [
+        0.9963274505136592,
+        4.531651189611783e-07,
+        6.132922972756434e-08,
+        0.0036652848018070504,
+        6.75019018506038e-06
+      ],
+      [
+        0.9938614448018683,
+        6.717245145905605e-05,
+        2.4711363904873375e-05,
+        0.0060283521810617245,
+        1.8319201706050996e-05
+      ],
+      [
+        0.990934612163448,
+        0.0008171236773302991,
+        0.0004956105630779593,
+        0.007722497308532482,
+        3.015628761125658e-05
+      ]
+    ],
+    "relative_fragment_intensities": [
+      [
+        2.3197352609254815e-16,
+        7.781844866681811e-20,
+        1.0,
+        9.158378574348747e-05
+      ],
+      [
+        1.5240290163511746e-08,
+        2.791356511944086e-10,
+        1.0,
+        0.0006769817801428802
+      ],
+      [
+        0.0001236370823729059,
+        1.673245956148563e-05,
+        1.0,
+        0.0018416550282074715
+      ],
+      [
+        0.011142755008587689,
+        0.004099190485669529,
+        1.0,
+        0.0030388406575849033
+      ],
+      [
+        0.10581080765511829,
+        0.06417749897178546,
+        1.0,
+        0.0039049916635046683
+      ]
+    ]
+  },
+  "equal_barriers": {
+    "theta": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "effective_time": 0.01,
+    "threshold": 0.0001,
+    "states": [
+      "hard_A",
+      "hard_B",
+      "easy_parent",
+      "deep_child"
+    ],
+    "depths": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "onset": [
+      0.25,
+      0.25,
+      0.25,
+      0.5
+    ],
+    "onset_deep": 0.5,
+    "onset_hard_shallow": 0.25,
+    "kendall_tau": 1.0,
+    "max_time_generator_norm": 0.04672804698428429,
+    "populations": [
+      [
+        0.9994506817638754,
+        0.00018310607870820902,
+        0.00018310607870820902,
+        0.00018308930967234603,
+        1.6769035863053534e-08
+      ],
+      [
+        0.9959481723973295,
+        0.00135060920089019,
+        0.00135060920089019,
+        0.0013496950696316277,
+        9.14131258562534e-07
+      ],
+      [
+        0.9890242942172964,
+        0.0036585685942345223,
+        0.0036585685942345223,
+        0.003651834922466075,
+        6.733671768447017e-06
+      ],
+      [
+        0.9819686264224213,
+        0.006010457859192882,
+        0.006010457859192882,
+        0.005992211910236112,
+        1.8245948956769307e-05
+      ],
+      [
+        0.9769068020133803,
+        0.0076977326622065705,
+        0.0076977326622065705,
+        0.00766771905708858,
+        3.001360511799058e-05
+      ]
+    ],
+    "relative_fragment_intensities": [
+      [
+        1.0,
+        1.0,
+        0.9999084190105468,
+        9.158098945352896e-05
+      ],
+      [
+        1.0,
+        1.0,
+        0.9993231711601256,
+        0.000676828839874649
+      ],
+      [
+        1.0,
+        1.0,
+        0.9981594791528416,
+        0.0018405208471582299
+      ],
+      [
+        1.0,
+        1.0,
+        0.9969642996616533,
+        0.003035700338346516
+      ],
+      [
+        1.0,
+        1.0,
+        0.9961009811024814,
+        0.0038990188975187297
+      ]
+    ]
+  },
+  "parent_detection_counterexample": {
+    "parent": 9.049279108270424e-05,
+    "child": 0.0950720891729577,
+    "threshold": 0.001,
+    "effective_time": 1.0,
+    "regime": "fast intermediate depletion; outside uniform small-time expansion"
+  },
+  "initial_red": "ModuleNotFoundError: checks; tests written first",
+  "source_sha256": "517c29a80ff28e0fa695ea4651971a33d88dbb92e2cadc7a24faeabcaac65e88",
+  "challenge_data_read": false
+}

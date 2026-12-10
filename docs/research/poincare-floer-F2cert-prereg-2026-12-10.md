@@ -83,3 +83,12 @@ is what the certificate establishes.
 
 [FS90] Fintushel–Stern, Proc. LMS 61 (1990) 109–137, §3. Auckly, arXiv:math/9712222. Daemi, arXiv:1810.08176,
 Example 3.21. F0: [`poincare-floer-F0-conventions-2026-12-10.md`](poincare-floer-F0-conventions-2026-12-10.md).
+
+## Amendment 1 (10 December 2026, before any code)
+
+While drafting the paper's Floer section I found an error in E2 as written. The identity
+$N^-_j(\theta)=N^-_j(\alpha)=6j+12$ holds for $j\ge3$, **not** $j\ge2$. At $j=2$ the summand $S(j-2)=S(0)$ has three
+negative eigenvalues and one zero, not $(j-1)+(j+1)=4$ negatives, so $N^-_2(\alpha)=23$. This does not change the
+claim, because $m_1=m_2=0$: sectors 1 and 2 carry no $2I$ invariant. E2 now reads: equal counts for every $j\ge3$,
+$9\to8$ in sector 0, and $m_1=m_2=0$. **G-b** additionally checks $m_1=m_2=0$ from the Molien series in exact
+arithmetic. Nothing else changes.

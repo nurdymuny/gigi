@@ -2,8 +2,11 @@
 
 **10 December update:** A separately [registered geometry-only Circle D0 diagnostic](REGISTRATION-CIRCLE-D0.md)
 has now run. [Its results](CIRCLE-D0-RESULTS.md) show improvement over line distance and scrambled controls,
-but a large deficit to fragment coverage. The original C1 fusion proposal and buoyancy experiments below
-remain unrun. The text below preserves the original parked proposal.
+but a large deficit to fragment coverage. A separately [registered buoyancy diagnostic](REGISTRATION-BUOYANCY-D0.md)
+also ran: [NP-likeness and fingerprint interactions did not reliably improve B0](BUOYANCY-D0-RESULTS.md).
+The original C1 fusion, occurrence-prior and analog-generation proposals remain unrun.
+The text below preserves the original proposal; the buoyancy registration corrects the Bayes coefficient
+scaling in §1.3 and avoids treating a raw NP descriptor as a calibrated log prior.
 
 Bee Rosa Davis · 10 December 2026 · **A parked research note, not a registration.** Nothing here has been run.
 Everything below that is labelled a proposition is proved in the note. Everything labelled a conjecture or a

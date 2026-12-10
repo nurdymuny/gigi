@@ -1,0 +1,14 @@
+{
+  "pass_all": true,
+  "endpoint_checks": 1280,
+  "independent_rank_checks": 7680,
+  "independent_selection_checks": 40,
+  "real_equilibrium_checks": {
+    "count": 16,
+    "max_logit_error": 2.4868995751603507e-13,
+    "max_stationarity_error": 7.022993298022584e-13
+  },
+  "input_source_output_hashes_verified": true,
+  "results_sha256": "cb1d5bd5ae5b1ae49f63b9076037ea4a895af7984a4eeab82c770c980e2397a6",
+  "no_fitting": true
+}

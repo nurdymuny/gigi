@@ -1,0 +1,52 @@
+{
+  "pass_all": true,
+  "initial_red": "ModuleNotFoundError: buoyancy; tests written first",
+  "regression_red": "Empty candidate list test reproduced ValueError as an assertion failure before the fix",
+  "runner_sha256": "a9fb3e0d4cb77e717bb3309be502db75bd2fc715ddc1973b7762f38767ef299d",
+  "tests": "test_attraction (test_buoyancy.BuoyancyTests.test_attraction) ... ok\ntest_batched_grid_matches_scalar (test_buoyancy.BuoyancyTests.test_batched_grid_matches_scalar) ... ok\ntest_endpoint (test_buoyancy.BuoyancyTests.test_endpoint) ... ok\ntest_equivariance (test_buoyancy.BuoyancyTests.test_equivariance) ... ok\ntest_identity_order (test_buoyancy.BuoyancyTests.test_identity_order) ... ok\ntest_kernel_sets (test_buoyancy.BuoyancyTests.test_kernel_sets) ... ok\ntest_list_dependence_is_visible (test_buoyancy.BuoyancyTests.test_list_dependence_is_visible) ... ok\ntest_optimizer (test_buoyancy.BuoyancyTests.test_optimizer) ... ok\ntest_prior (test_buoyancy.BuoyancyTests.test_prior) ... ok\ntest_refusals (test_buoyancy.BuoyancyTests.test_refusals) ... ok\ntest_repulsion (test_buoyancy.BuoyancyTests.test_repulsion) ... ok\ntest_selection_exclusion (test_buoyancy.BuoyancyTests.test_selection_exclusion) ... ok\ntest_empty_candidate_list (test_runner.RunnerTests.test_empty_candidate_list) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.054s\n\nOK\n",
+  "mutants": [
+    {
+      "name": "remove_prior",
+      "test": "test_prior",
+      "killed": true,
+      "output": "test_prior (test_buoyancy.BuoyancyTests.test_prior) ... FAIL\n\n======================================================================\nFAIL: test_prior (test_buoyancy.BuoyancyTests.test_prior)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-ojknp7gi\\test_buoyancy.py\", line 16, in test_prior\n    self.assertEqual(int(np.argmax(r['logits'])), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_relationships_attraction",
+      "test": "test_attraction",
+      "killed": true,
+      "output": "test_attraction (test_buoyancy.BuoyancyTests.test_attraction) ... FAIL\n\n======================================================================\nFAIL: test_attraction (test_buoyancy.BuoyancyTests.test_attraction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-mdf5fy1t\\test_buoyancy.py\", line 21, in test_attraction\n    self.assertGreater(r['logits'][1], r['logits'][0]+.05)\nAssertionError: np.float64(1.364472753915177) not greater than np.float64(1.6210544921696457)\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_relationships_repulsion",
+      "test": "test_repulsion",
+      "killed": true,
+      "output": "test_repulsion (test_buoyancy.BuoyancyTests.test_repulsion) ... FAIL\n\n======================================================================\nFAIL: test_repulsion (test_buoyancy.BuoyancyTests.test_repulsion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-zhldj_93\\test_buoyancy.py\", line 27, in test_repulsion\n    self.assertEqual(int(np.argmax(r['logits'])), 2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_equilibrium",
+      "test": "test_attraction",
+      "killed": true,
+      "output": "test_attraction (test_buoyancy.BuoyancyTests.test_attraction) ... FAIL\n\n======================================================================\nFAIL: test_attraction (test_buoyancy.BuoyancyTests.test_attraction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-lec0lmf6\\test_buoyancy.py\", line 21, in test_attraction\n    self.assertGreater(r['logits'][1], r['logits'][0]+.05)\nAssertionError: np.float64(0.9) not greater than np.float64(1.05)\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_exclusion",
+      "test": "test_selection_exclusion",
+      "killed": true,
+      "output": "test_selection_exclusion (test_buoyancy.BuoyancyTests.test_selection_exclusion) ... FAIL\n\n======================================================================\nFAIL: test_selection_exclusion (test_buoyancy.BuoyancyTests.test_selection_exclusion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-icdfzeol\\test_buoyancy.py\", line 78, in test_selection_exclusion\n    with self.assertRaisesRegex(ValueError, 'overlap'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_alignment",
+      "test": "test_identity_order",
+      "killed": true,
+      "output": "test_identity_order (test_buoyancy.BuoyancyTests.test_identity_order) ... FAIL\n\n======================================================================\nFAIL: test_identity_order (test_buoyancy.BuoyancyTests.test_identity_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-control-2predr4n\\test_buoyancy.py\", line 85, in test_identity_order\n    with self.assertRaisesRegex(ValueError, 'order'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "remove_empty_list_path",
+      "test": "test_empty_candidate_list",
+      "killed": true,
+      "output": "test_empty_candidate_list (test_runner.RunnerTests.test_empty_candidate_list) ... C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-empty-control-nl17gc6u\\run_buoyancy.py:142: RuntimeWarning: Mean of empty slice\n  phi = np.asarray(raw_phi, float); phi = phi-phi.mean()\nC:\\Users\\nurdm\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\_core\\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide\n  ret = ret.dtype.type(ret / rcount)\nFAIL\n\n======================================================================\nFAIL: test_empty_candidate_list (test_runner.RunnerTests.test_empty_candidate_list)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\buoyancy-empty-control-nl17gc6u\\test_runner.py\", line 19, in test_empty_candidate_list\n    self.assertIsNone(error, 'an empty candidate list must be scored as unavailable, not sent to the solver')\nAssertionError: ValueError('binary fingerprint matrix required') is not None : an empty candidate list must be scored as unavailable, not sent to the solver\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "source_sha256": "29da68672a00100d29ce10054963fa3042cf8cb911938ce6f0509257eea9ac3a"
+}

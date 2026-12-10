@@ -67,8 +67,9 @@ $2I$-equivariant polynomial map, built from icosahedral invariants. Then its fin
   $\lambda(\Sigma(2,3,5))=\pm1$, the sign set by orientation.
 - **The answer.** Fintushel and Stern computed the gradings for Brieskorn spheres. For $\Sigma(2,3,5)$ both generators
   sit in odd degrees, so the differential vanishes, and the homology is $\mathbb Z\oplus\mathbb Z$.
-  - **To check against the paper:** the gradings (I recall $1$ and $5$, a difference of $4$ mod 8) and the
-    orientation convention.
+  - **Checked in F0** ([`poincare-floer-F0-conventions-2026-12-10.md`](poincare-floer-F0-conventions-2026-12-10.md)):
+    the gradings are $1$ and $5$ in Daemi's convention and $0$ and $4$ in Fintushel–Stern's. Every convention puts
+    them $4$ apart mod 8.
 
 **Why this is the right target.** Floer homology is built from exactly my objects: the flat connections and the paths
 between them. Its numbers are known. If I measure them correctly, my method can see topology. If I do not, the known

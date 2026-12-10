@@ -55,25 +55,26 @@ def casmi():
     return chem, frag
 
 
-def read_sources():
+COLS = {4: ("structure_smiles", "structure_inchikey", ","), 5: ("SMILES", "InChIKey", ","),
+        6: ("smiles", "standard_inchi_key", "\t"), 7: ("smiles", "inchi_key", "\t")}
+
+
+def read_sources(which=(4, 5, 6, 7)):
+    """Amendment 2: columns are selected BY NAME. (pandas usecols returns file order; the first build renamed
+    LOTUS and LIPID MAPS columns positionally and swapped SMILES with InChIKey.)"""
     import pandas as pd
     out = []
-    for s, (_, fn, h) in SOURCES.items():
+    for s in which:
+        _, fn, h = SOURCES[s]
         p = RAW / fn
         assert sha(p) == h, f"{fn} hash differs from the recorded download"
-        if s == 4:
-            d = pd.read_csv(p, usecols=["structure_smiles", "structure_inchikey"], dtype=str)
-            d.columns = ["smiles", "ik"]
-        elif s == 5:
-            d = pd.read_csv(p, usecols=["SMILES", "InChIKey"], dtype=str)
-            d.columns = ["smiles", "ik"]
-        elif s == 6:
-            d = pd.read_csv(p, sep="\t", usecols=["smiles", "standard_inchi_key"], dtype=str)
-            d.columns = ["smiles", "ik"]
-        else:
-            d = pd.read_csv(p, sep="\t", usecols=["smiles", "inchi_key"], dtype=str)
-            d.columns = ["smiles", "ik"]
+        smi, ik, sep = COLS[s]
+        d = pd.read_csv(p, sep=sep, usecols=[smi, ik], dtype=str)[[smi, ik]]
+        d.columns = ["smiles", "ik"]
         d = d.dropna(subset=["smiles"]).drop_duplicates("smiles")
+        assert d.ik.dropna().str.match(r"^[A-Z]{14}-").mean() > 0.99, f"src {s}: InChIKey column check failed"
+        assert d.smiles.str.contains(r"[A-Za-z]").all() and not d.smiles.str.match(r"^[A-Z]{14}-[A-Z]{10}-[A-Z]$").any(), \
+            f"src {s}: SMILES column check failed"
         d["src"] = s
         print(f"[src {s}] {len(d):,} distinct SMILES", flush=True)
         out.append(d)
@@ -272,5 +273,46 @@ def stage_proxy():
     print(json.dumps(a2, indent=1))
 
 
+def stage_supp():
+    """Amendment 2: add LOTUS (4) and LIPID MAPS (7) to an ext/ built while they were mis-read. Same rules: pool-key
+    pre-filter and de-duplication, standardise + score_key, cross-source de-duplication with the lowest src winning
+    (a key already in ext from src 5/6 is relabelled 4 if LOTUS has it), identical featurisation."""
+    import pandas as pd
+    os.environ.setdefault("NUMBA_CACHE_DIR", str(OUT / "numba-cache"))
+    pool_keys = set(pd.read_parquet(V2 / "pool_meta.parquet", columns=["key"]).key)
+    em = pd.read_parquet(OUT / "ext/ext_meta.parquet")
+    assert set(em.src.unique()) <= {5, 6}, "supp expects an ext/ without src 4 and 7"
+    d = read_sources((4, 7))
+    d = d[~d.ik.str[:14].isin(pool_keys)].reset_index(drop=True)
+    with Pool(8, initializer=casmi) as P:
+        sk = P.map(_std_key, d.smiles.tolist(), chunksize=200)
+    d["std"] = [a for a, _ in sk]
+    d["key"] = [b for _, b in sk]
+    print(f"supp standardise + key: {len(d):,}; failed {d.key.isna().sum():,}", flush=True)
+    d = d.dropna(subset=["std", "key"])
+    d = d[~d.key.isin(pool_keys)].sort_values(["src", "std"]).drop_duplicates("key")
+    ext_src = dict(zip(em.key, em.src))
+    relabel = d[(d.src == 4) & d.key.isin(ext_src)].key
+    em.loc[em.key.isin(set(relabel)), "src"] = 4
+    new = d[~d.key.isin(ext_src)].reset_index(drop=True)
+    print(f"supp: relabel {len(relabel):,} ext rows to src 4; new {len(new):,}", new.src.value_counts().to_dict(), flush=True)
+    with Pool(8, initializer=_init_feat) as P:
+        feats = P.map(_features, new["std"].tolist(), chunksize=100)
+    keep = [i for i, f in enumerate(feats) if f is not None]
+    new = new.iloc[keep].reset_index(drop=True)
+    feats = [feats[i] for i in keep]
+    add = pd.DataFrame(dict(key=new.key.values, smiles=new["std"].values, formula=[f[0] for f in feats],
+                            mass=[f[1] for f in feats], n_heavy=[f[2] for f in feats], src=new.src.values.astype(int),
+                            train_sid=-1, np_likeness=np.nan))
+    efp = np.load(OUT / "ext/ext_fp.npy"); efm = np.load(OUT / "ext/ext_frag_mass.npy"); efo = np.load(OUT / "ext/ext_frag_off.npy")
+    lens = np.array([len(f[4]) for f in feats])
+    meta = pd.concat([em, add], ignore_index=True)
+    meta.to_parquet(OUT / "ext/ext_meta.parquet", index=False)
+    np.save(OUT / "ext/ext_fp.npy", np.concatenate([efp, np.stack([f[3] for f in feats])]) if feats else efp)
+    np.save(OUT / "ext/ext_frag_off.npy", np.r_[efo, efo[-1] + np.cumsum(lens)].astype(np.int64))
+    np.save(OUT / "ext/ext_frag_mass.npy", np.concatenate([efm] + [f[4].astype(np.float32) for f in feats]))
+    print(json.dumps(dict(ext_total=len(meta), by_src=meta.src.value_counts().sort_index().to_dict()), default=int))
+
+
 if __name__ == "__main__":
-    {"ext": stage_ext, "merge": stage_merge, "proxy": stage_proxy}[sys.argv[1]]()
+    {"ext": stage_ext, "supp": stage_supp, "merge": stage_merge, "proxy": stage_proxy}[sys.argv[1]]()

@@ -115,3 +115,22 @@ Implementation details fixed after reading B0's code and the downloaded files. N
    sample. A 2,000-row spot check confirms that every base row is bit-identical under its new pid.
 6. **To keep transfers small,** the Windows machine gets the new-structure files and the manifest. It rebuilds the
    merged pool with the same merge code, and must match the manifest's hashes before any run.
+
+## Amendment 2 (10 December 2026, after the first build's keying step, before any merge, list or score)
+
+**What went wrong.** The first `ext` stage read LOTUS and LIPID MAPS with their SMILES and InChIKey columns swapped:
+`pandas` `usecols` returns columns in file order, and those two files list the InChIKey first. Every LOTUS and LIPID
+MAPS row was then "standardised" from an InChIKey string and failed. That is most of the 305,569 failures, and the
+reason the first build reported zero new structures from sources 4 and 7. ChEBI and PubChemLite were read correctly.
+
+**The fix.**
+- Columns are now selected by name, with assertions that the SMILES and InChIKey columns hold what they should.
+- To avoid repeating the hour of correct work, the build first completes `ext` for sources 5 and 6. A new `supp` stage
+  then adds sources 4 and 7 under exactly the registered rules: pool-key pre-filter, standardise plus `score_key`,
+  pool and cross-source de-duplication with the lowest `src` winning, and identical featurisation.
+- A structure already in `ext` from PubChemLite or ChEBI that LOTUS also holds is relabelled `src` 4. Its stored SMILES
+  is the 5/6 source's standardised string for the same key, and its features are from that string. This is the only
+  difference from a single pass.
+- Merge, the controls and the proxy lists run only after `supp`.
+
+**Nothing has been merged, listed or scored.** K, the gates and the sources are unchanged.

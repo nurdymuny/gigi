@@ -1,0 +1,226 @@
+{
+ "controls": {
+  "factorisation_max_dev": 2.424922536124218e-15,
+  "beta_projection_max_dev": 4.689582056016661e-13,
+  "beta_homogeneous_part": [
+   [
+    6.121182750914917,
+    0.01681000703654008,
+    0.08403523833519012
+   ],
+   [
+    0.01579024446963631,
+    6.400188549744846,
+    0.1402407941751909
+   ],
+   [
+    0.15647075665918472,
+    0.3711304820916508,
+    5.999022596817052
+   ]
+  ]
+ },
+ "runs": {
+  "36": {
+   "JK": 36,
+   "rule": [
+    104,
+    27
+   ],
+   "basis_functions": 161,
+   "K_size": 1932,
+   "K3_orthonormality": 7.66053886991358e-15,
+   "derivative_antisymmetry": 2.842170943040401e-14,
+   "K1_vs_F2_max_dev": 8.810729923425242e-13,
+   "K2_hermitian": 2.842170943040401e-14,
+   "K4_beta_min_abs_eig": 5.9999728642179475,
+   "alpha_min_abs_eig": 2.0000000000000564,
+   "N_neg": {
+    "theta": 1005,
+    "alpha": 1004,
+    "beta": 1008
+   },
+   "SF_alpha_to_beta": -4,
+   "SF_theta_to_beta": -3,
+   "SF_theta_to_alpha": 1,
+   "N_neg_along_segment": [
+    1004,
+    1004,
+    1004,
+    1004,
+    1004,
+    1004,
+    1004,
+    1004,
+    1004,
+    1004,
+    1005,
+    1008,
+    1008,
+    1008,
+    1008,
+    1008,
+    1008,
+    1008,
+    1008,
+    1008,
+    1008
+   ],
+   "crossings": [
+    {
+     "s_interval": [
+      0.4994270324707031,
+      0.49942779541015625
+     ],
+     "net_neg_to_pos": -1
+    },
+    {
+     "s_interval": [
+      0.5388900756835939,
+      0.5388908386230471
+     ],
+     "net_neg_to_pos": -3
+    }
+   ],
+   "seconds": 2033
+  },
+  "44": {
+   "JK": 44,
+   "rule": [
+    120,
+    31
+   ],
+   "basis_functions": 290,
+   "K_size": 3480,
+   "K3_orthonormality": 4.773959005888173e-15,
+   "derivative_antisymmetry": 6.02947054263725e-14,
+   "K1_vs_F2_max_dev": 1.0871303857129533e-12,
+   "K2_hermitian": 6.02947054263725e-14,
+   "K4_beta_min_abs_eig": 5.999961711504539,
+   "alpha_min_abs_eig": 2.000000000000053,
+   "N_neg": {
+    "theta": 1797,
+    "alpha": 1796,
+    "beta": 1800
+   },
+   "SF_alpha_to_beta": -4,
+   "SF_theta_to_beta": -3,
+   "SF_theta_to_alpha": 1,
+   "N_neg_along_segment": [
+    1796,
+    1796,
+    1796,
+    1796,
+    1796,
+    1796,
+    1796,
+    1796,
+    1796,
+    1796,
+    1797,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800
+   ],
+   "crossings": [
+    {
+     "s_interval": [
+      0.4994270324707031,
+      0.49942779541015625
+     ],
+     "net_neg_to_pos": -1
+    },
+    {
+     "s_interval": [
+      0.5388900756835939,
+      0.5388908386230471
+     ],
+     "net_neg_to_pos": -3
+    }
+   ],
+   "seconds": 2805
+  },
+  "50": {
+   "JK": 50,
+   "rule": [
+    132,
+    34
+   ],
+   "basis_functions": 390,
+   "K_size": 4680,
+   "K3_orthonormality": 1.5654144647214707e-14,
+   "derivative_antisymmetry": 1.0658141036401503e-13,
+   "K1_vs_F2_max_dev": 1.2008172234345693e-12,
+   "K2_hermitian": 1.0658141036401503e-13,
+   "K4_beta_min_abs_eig": 5.999961570841081,
+   "alpha_min_abs_eig": 2.0000000000000244,
+   "N_neg": {
+    "theta": 2409,
+    "alpha": 2408,
+    "beta": 2412
+   },
+   "SF_alpha_to_beta": -4,
+   "SF_theta_to_beta": -3,
+   "SF_theta_to_alpha": 1,
+   "N_neg_along_segment": [
+    2408,
+    2408,
+    2408,
+    2408,
+    2408,
+    2408,
+    2408,
+    2408,
+    2408,
+    2408,
+    2409,
+    2412,
+    2412,
+    2412,
+    2412,
+    2412,
+    2412,
+    2412,
+    2412,
+    2412,
+    2412
+   ],
+   "crossings": [
+    {
+     "s_interval": [
+      0.4994270324707031,
+      0.49942779541015625
+     ],
+     "net_neg_to_pos": -1
+    },
+    {
+     "s_interval": [
+      0.5388900756835939,
+      0.5388908386230471
+     ],
+     "net_neg_to_pos": -3
+    }
+   ],
+   "seconds": 4715
+  }
+ },
+ "gate": {
+  "controls_pass": true,
+  "stable_across_JK": true,
+  "SF_alpha_to_beta": [
+   -4
+  ],
+  "SF_mod8": [
+   4
+  ],
+  "pass_": true
+ },
+ "seconds": 4715
+}

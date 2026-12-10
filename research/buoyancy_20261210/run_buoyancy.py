@@ -132,6 +132,13 @@ def score_init(workspace):
 
 def score_query(task):
     qi, ids, pids, s, raw_phi, destination = task  # No truth label is supplied.
+    if not pids:
+        np.savez_compressed(Path(destination)/f'{qi:04d}.npz', original=np.empty((0, len(B.GRID))),
+                            shuffled=np.empty((0, len(B.GRID))), b0=np.empty(0), phi=np.empty(0),
+                            kernel=np.empty((0, 0)), permutation=np.empty(0, int),
+                            identities=np.array([], dtype='U14'), pids=np.empty(0, int))
+        return dict(qi=qi, max_iterations=0, max_residual=0., kernel_entries_checked=0,
+                    duplicate_fingerprint_candidates=0)
     phi = np.asarray(raw_phi, float); phi = phi-phi.mean()
     packed = np.asarray(FP[pids])
     bits = np.unpackbits(packed, axis=1)
@@ -203,12 +210,14 @@ def evaluate(a, groups, plan, pre, run_info, seconds):
                     m, order = metrics(values, ids, truth); row['metrics'][name] = m
                     beta, lam = B.GRID[j]
                     prior_shift = beta*phi; graph_shift = values-s-prior_shift
-                    graph_shift -= graph_shift.mean()  # Common score shifts cannot change ranks.
+                    if len(graph_shift):
+                        graph_shift -= graph_shift.mean()  # Common score shifts cannot change ranks.
                     row['diagnostics'][name] = dict(candidate_order_changed=bool(not np.array_equal(order, base_order)),
                                                    truth_rank_changed=bool(m['rank'] != bm['rank']),
-                                                   baseline_spread=float(np.std(s)), prior_spread=float(np.std(prior_shift)),
-                                                   graph_spread=float(np.std(graph_shift)),
-                                                   graph_max_abs_centered=float(np.abs(graph_shift).max()))
+                                                   baseline_spread=float(np.std(s)) if len(s) else 0.,
+                                                   prior_spread=float(np.std(prior_shift)) if len(s) else 0.,
+                                                   graph_spread=float(np.std(graph_shift)) if len(s) else 0.,
+                                                   graph_max_abs_centered=float(np.abs(graph_shift).max()) if len(s) else 0.)
                 rows.append(row)
     rows.sort(key=lambda r: r['qi'])
     B.require([r['qi'] for r in rows] == list(range(n)), 'evaluation does not cover each query once')
@@ -229,6 +238,7 @@ def evaluate(a, groups, plan, pre, run_info, seconds):
         pairs[x+'_minus_'+y] = paired([r['metrics'][x]['rr'] for r in rows], [r['metrics'][y]['rr'] for r in rows])
     auc = [r['prior_auc'] for r in rows if r['prior_auc'] is not None]
     summary = dict(kind='buoyancy_D0_nested_development', queries=n, candidate_entries=pre['candidate_entries'],
+                   empty_candidate_lists=sum(not g['pids'] for g in groups),
                    metrics=aggregate, comparisons=pairs, selected_parameters=selections, diagnostics=diagnostics,
                    prior_gate_pass=pairs['prior_minus_B0']['lower_gate'] > 0,
                    interaction_gate_pass=pairs['full_minus_prior']['lower_gate'] > 0 and pairs['full_minus_shuffled']['lower_gate'] > 0,

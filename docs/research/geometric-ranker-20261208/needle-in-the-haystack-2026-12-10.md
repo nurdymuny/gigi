@@ -1,0 +1,338 @@
+# The needle in the haystack: buoyancy, magnets and the mass-defect circle
+
+Bee Rosa Davis · 10 December 2026 · **A parked research note, not a registration.** Nothing here has been run.
+Everything below that is labelled a proposition is proved in the note. Everything labelled a conjecture or a
+hypothesis is open, and stays labelled until a registered test decides it. I am writing it down now, four days before
+the CASMI deadline, so that it is waiting for me when the competition closes.
+
+## Where it comes from
+
+If I had to find a needle in a haystack, I would not search. I would fill the barn with a liquid that makes hay float
+and metal sink, or I would walk through with a magnet. I would not look harder at the things I can see. I would use a
+property the needle has and the hay does not, even if nobody can see that property.
+
+That is what CASMI's ranking problem looks like to me. For every unknown spectrum we have a haystack: a list of 60 to
+200 molecules of the right mass. Exactly one is the needle. Today a neural network (B0) looks hard at each candidate
+and scores it. Tier 0 showed that when the needle is in the haystack, B0 finds it well (MRR 0.555 on unseen natural
+products). But B0 scores every straw on its own, and it never asks what the haystack as a whole is made of.
+
+This note works out two ways to change that:
+- **Buoyancy:** a medium in which candidates settle at their own level, pushed by properties they carry, not only by
+  how well they match the spectrum.
+- **The mass-defect circle:** a space that spectra already live in, where the room method I used on the Poincaré
+  sphere applies directly.
+
+The second came from asking whether I could push molecules onto the Berger or Poincaré sphere and watch where they
+land. The honest answer is no, not those spheres, for a reason I give in §3.1. But the instinct behind it, a space with
+a built-in wrap-around and a ladder of notes, leads somewhere real.
+
+---
+
+## 1. Buoyancy: ranking as the equilibrium of a medium
+
+### 1.1 The setup
+
+- **The haystack.** For one query spectrum $q$, the candidate list is $C=\{c_1,\dots,c_n\}$. B0 gives each a score
+  $s_i$.
+- **Placement.** I place a probability $p_i\ge0$ on each candidate, $\sum_ip_i=1$, meaning how much of the "volume" each
+  candidate occupies at the bottom of the barn. Rank is the order of $p_i$.
+- **The free energy of a placement:**
+$$
+F(p)=\underbrace{-\sum_i p_i s_i}_{\text{fit to the spectrum}}
+\;\underbrace{-\;\beta\sum_i p_i\varphi_i}_{\text{buoyancy}}
+\;+\;\underbrace{T\sum_ip_i\log p_i}_{\text{temperature}}
+\;+\;\underbrace{\frac\lambda2\sum_{i,j}K_{ij}\,p_ip_j}_{\text{displacement}}.
+$$
+- **Buoyancy.** $\varphi_i$ is an *intrinsic* property of candidate $i$, the density of the hay or of the needle. It
+  does not depend on the spectrum. Examples:
+  - how often the molecule has been documented;
+  - its natural-product likeness;
+  - how many independent databases hold it;
+  - how many organisms it has been reported from.
+- **Displacement.** $K_{ij}\in[0,1]$ is the Tanimoto similarity of the two candidates' fingerprints. Two near-identical
+  bodies cannot occupy the same place.
+  - $\lambda>0$ is repulsion: a crowd of look-alikes pushes itself down.
+  - $\lambda<0$ is attraction: a family that agrees lifts itself up.
+
+With $\beta=\lambda=0$, the minimiser is $p_i\propto e^{s_i/T}$, and sorting by it is **exactly today's ranking**.
+Buoyancy and displacement are the two new forces.
+
+### 1.2 The medium settles to one place
+
+**Proposition 1 (unique settling).**
+- **(a)** If $\lambda\ge0$, $F$ has exactly one minimiser on the open simplex.
+- **(b)** If $\lambda<0$, the same holds whenever $|\lambda|\,\rho(K)<T$, where $\rho(K)$ is the largest eigenvalue of
+  $K$.
+
+*Proof.* The pair sum runs over all $i,j$, including $i=j$ (where $K_{ii}=1$; this adds only $\tfrac\lambda2\sum p_i^2$).
+The Hessian of $F$ is
+$$H=T\,\mathrm{diag}(1/p)+\lambda K .$$
+- **(a)** The Tanimoto kernel on binary vectors is positive semidefinite (Gower 1971; Bouchard, Jousselme and Doré
+  2013). With $\lambda\ge0$, $\lambda K\succeq0$, while $T\,\mathrm{diag}(1/p)\succ0$. So $H\succ0$ everywhere on the
+  open simplex.
+- **(b)** With $\lambda<0$ and $1/p_i\ge1$: $v^{\mathsf T}Hv\ge T\|v\|^2-|\lambda|\rho(K)\|v\|^2>0$ for $v\neq0$.
+- **Uniqueness.** In both cases $F$ is strictly convex on the convex simplex, so it has at most one minimiser. The
+  entropy term's gradient diverges at the boundary, so the minimiser exists and lies in the interior. $\square$
+
+**The settling rule.** Setting the gradient to zero on the simplex gives a self-consistent field:
+$$
+p_i=\frac{\exp\!\big((s_i+\beta\varphi_i-\lambda\,(Kp)_i)/T\big)}{\sum_j\exp\!\big((s_j+\beta\varphi_j-\lambda\,(Kp)_j)/T\big)}.
+$$
+Each candidate feels the spectrum, its own buoyancy, and the pressure $(Kp)_i$ of the look-alikes around it.
+
+**Proposition 2 (the settling converges).** The iteration $p\leftarrow\mathrm{softmax}\big((s+\beta\varphi-\lambda Kp)/T\big)$
+is a contraction in the Euclidean norm whenever $|\lambda|\,\|K\|_2<2T$. It then converges geometrically to the unique
+equilibrium of Proposition 1, from any start.
+
+*Proof.* The Jacobian of softmax at any point is $\mathrm{diag}(p)-pp^{\mathsf T}$, whose spectral norm is at most
+$\tfrac12$. By the chain rule, the map has Lipschitz constant at most $|\lambda|\,\|K\|_2/(2T)<1$. Apply Banach's fixed
+point theorem. $\square$
+
+### 1.3 Why the right liquid is the prior, and why sorting by it is optimal
+
+Displacement is a modelling choice. Buoyancy can be grounded exactly.
+
+**Proposition 3 (sorting by the posterior maximises expected MRR).** Suppose exactly one candidate is the truth, and
+$\pi_i=P(\text{truth}=c_i\mid q)$. Among all orderings of $C$, the expected reciprocal rank
+$\mathbb E[1/\mathrm{rank}(\text{truth})]=\sum_i\pi_i/r_i$ is maximised by sorting in decreasing $\pi$.
+
+*Proof.* The weights $1/r$ for ranks $r=1,\dots,n$ are decreasing. By the rearrangement inequality, $\sum_i\pi_i w_{r_i}$
+is maximised by pairing the largest $\pi$ with the largest weight. $\square$
+
+**Corollary (the Bayes liquid).** Suppose $s_i/T$ is a calibrated log-likelihood, $\log P(q\mid c_i)$ up to a constant,
+and $\varphi_i=\log P(c_i)$ is the log prior that a molecule like $c_i$ is the one in the vial. Then with $\lambda=0$
+and $\beta=1$, the equilibrium is the posterior, and sorting by it is MRR-optimal (Proposition 3).
+
+This is the needle principle made exact:
+- **the spectrum gives the likelihood, which is the look;**
+- **the liquid gives the prior, which is the density;**
+- **the barn settles to the posterior.**
+
+The temperature $T$ is the calibration of B0. We already fit it (T_N = 1.0217 in the G+N work).
+
+**The density test: before filling the barn, check that hay floats.** A liquid only helps if needles and straws differ in
+density. For a candidate property $\varphi$, the diagnostic is computable without fitting a ranker: within each list,
+compare $\varphi$ of the truth with $\varphi$ of the others. Report the within-list AUC
+$$\mathrm{AUC}_\varphi=P(\varphi_{\text{truth}}>\varphi_{\text{decoy}}).$$
+- $\mathrm{AUC}_\varphi=\tfrac12$ means the liquid is useless.
+- Far from $\tfrac12$ means it separates.
+
+The sign tells you whether the needle floats or sinks.
+
+**The trap: the wrong liquid for this haystack.** The leading public notebooks use a "documentation prior": molecules
+that are often written about are more likely. That is a good liquid for a haystack of well-known compounds. It may be
+the **wrong** liquid for CASMI's hidden set, which the leaders themselves describe as rich in novel natural products,
+molecules nobody has written about yet. There, the needle is *under*-documented, and a documentation prior pushes it
+down.
+
+**Conjecture B1.** On natural-product haystacks, the useful liquid is natural-product likeness or organism occurrence
+(from LOTUS), not documentation count. The density test decides it: AUC on the Tier 0 Enveda set (unseen natural
+products) against AUC on development.
+
+### 1.4 The magnet
+
+A magnet is a field that pulls on one property only. Let $m(c)\in\mathbb R^{10}$ be a candidate's element counts, and
+$B(q)$ the composition predicted from the spectrum. The magnetic energy is $-\,B(q)\cdot m(c_i)$. Its log-scaled
+version is **already one of B0's eight features** (element agreement). So the magnet exists, and what is new is the
+liquid.
+
+The magnet idea generalises, though: any property the network can predict from the spectrum (ring count, a functional
+group, a biosynthetic class) is a field, and each field is one more term in $F$.
+
+### 1.5 Displacement: what crowds do
+
+$\lambda$ is not Bayes-grounded, and its sign is an empirical question:
+- **Repulsion ($\lambda>0$)** lowers candidates that sit in crowds of look-alikes. Within a crowd, the most central
+  member is pushed hardest. It favours distinctive candidates.
+- **Attraction ($\lambda<0$)** lets a family that B0 likes as a whole lift itself up. Beyond $|\lambda|\rho(K)=T$,
+  Proposition 1 can fail: the medium can **condense** onto one family, with several equilibria. This is the
+  Curie–Weiss transition in a new place.
+
+**Hypothesis B2 (either sign; the test decides).** At small $|\lambda|$, one sign of displacement improves MRR over
+$\lambda=0$ on unseen natural products. My guess is attraction: B0 spreads its belief over isomer families, and the
+truth's family is usually right even when the member is wrong. But I hold that guess loosely.
+
+### 1.6 What would kill it
+
+- **B1 dies** if no available property has a within-list AUC meaningfully away from ½ on the Enveda proxy.
+- **B2 dies** if neither sign of $\lambda$ beats $\lambda=0$ in a registered paired comparison.
+- **Either way:** buoyancy can only reorder a list. It cannot add a missing needle. Coverage (Tier A) and analog
+  generation (§2.5) address that.
+
+---
+
+## 2. The mass-defect circle
+
+### 2.1 Why not the Poincaré sphere itself
+
+My first picture was to push molecules onto the Berger or Poincaré sphere and read where they land. Two facts stop it.
+- **The Poincaré sphere is $S^3$ folded by the 120 rotations of the binary icosahedral group.** Embedding molecules there
+  declares any two molecules related by one of those rotations *the same*. Molecules have no such symmetry. The space
+  would erase exactly what we need to see.
+- **It is three-dimensional,** and a molecule's fingerprint has thousands of independent coordinates. A projection that
+  small mostly reflects the projection.
+
+What I actually wanted was the **wrap-around** and the **ladder of notes**. Mass spectra already have a wrap-around.
+
+### 2.2 The circle mass spectra live on
+
+A measured mass has a whole part and a fractional part. Chemists noticed long ago (Kendrick 1963) that the fractional
+part, rescaled to a chosen building block, is the informative one. For a building block $R$ with exact mass $M_R$ and
+nominal mass $N_R$ (for CH₂, $M_R=14.01565$ and $N_R=14$), define the **Kendrick angle**
+$$
+\phi_R(m)=2\pi\cdot\operatorname{frac}\!\Big(m\,\frac{N_R}{M_R}\Big)\in S^1 .
+$$
+
+**Proposition 4 (the circle forgets the building block).** $\phi_R(m+kM_R)=\phi_R(m)$ for every integer $k$.
+
+*Proof.* $(m+kM_R)N_R/M_R=mN_R/M_R+kN_R$, and $kN_R$ is an integer. $\square$
+
+So on this circle, a molecule and its homologues (one more CH₂, two more, …) are the **same point**. This is my compass
+example, 350° beside 10°, inside the data: a representation chosen so that what chemistry treats as "the same series"
+is the same, and the arithmetic stops being misleading.
+
+**Proposition 5 (one building block at a time).** Let $R_1,R_2$ have masses with irrational ratio. Then every
+continuous function of $m$ that is invariant under both $m\mapsto m+M_{R_1}$ and $m\mapsto m+M_{R_2}$ is constant.
+
+*Proof.* The group $M_{R_1}\mathbb Z+M_{R_2}\mathbb Z$ is dense in $\mathbb R$ (Kronecker). A continuous function
+constant on the orbits of a dense subgroup is constant. $\square$
+
+This matters. **Mass alone can quotient out one kind of transformation, never two.** To be blind to methylation *and*
+hydroxylation *and* glycosylation at once, I must leave the mass line and work with formulas (§2.5).
+
+### 2.3 Rooms on the circle
+
+A spectrum with peaks at masses $m_k$ and intensities $w_k$ becomes a measure on the circle,
+$$\mu_q=\sum_kw_k\,\delta_{\phi_R(m_k)},$$
+and a candidate becomes the measure $\nu_c$ of its fragment masses. The pool already stores those fragments. The rooms
+of the circle are its Fourier modes:
+$$\hat\mu(n)=\sum_kw_k\,e^{in\phi_R(m_k)},\qquad n\in\mathbb Z .$$
+This is the same move I made on the Poincaré sphere: split the space into rooms where the symmetry acts simply, and
+read the low ones.
+
+**Proposition 6 (the low rooms are calibration-stable).** If every mass is measured with relative error at most
+$\varepsilon$ (in ppm, $\varepsilon\cdot10^{-6}$), and masses are at most $m_{\max}$, then for every $n$
+$$
+\big|\hat\mu_{\text{measured}}(n)-\hat\mu_{\text{true}}(n)\big|\;\le\;2\pi\,|n|\,m_{\max}\,\varepsilon\,\frac{N_R}{M_R}\,\|w\|_1 .
+$$
+
+*Proof.*
+- Each angle moves by at most $2\pi m_k\varepsilon N_R/M_R$.
+- $|e^{ia}-e^{ib}|\le|a-b|$, so each term moves by at most $|n|$ times that, weighted by $w_k$.
+- Sum over $k$. $\square$
+
+*Numbers.* At $m_{\max}=1000$, $\varepsilon=5$ ppm and CH₂ ($N_R/M_R\approx0.9989$), the relative error is at most
+about $0.031\,|n|$. Rooms up to $n\approx3$ move by under 10% of the total intensity; room 30 can move by nearly all
+of it.
+
+**Proposition 7 (an uncertainty principle).** On the circle, a room $n$ resolves defect differences of about $1/n$ of
+a Dalton-cycle. Proposition 6 makes room $n$ reliable only while $2\pi n\,m\,\varepsilon\ll1$. So the smallest defect
+difference reliably resolved at mass $m$ is of order $2\pi m\varepsilon$:
+- at $m=1000$ and 5 ppm, about 0.03 Da;
+- at $m=100$, about 0.003 Da.
+
+*Reading.* This is not a new limit on the instrument: it is the ppm error expressed on the circle. But it says where
+the circle helps: **light fragments, and coarse family structure in heavy ones.** That is a prediction, not a hope.
+
+**Proposition 8 (the magnitudes do not care where the circle starts).** A constant mass shift $\Delta$ (an unknown
+adduct, a hydrogen transfer, a systematic calibration offset) rotates every angle by the same $\psi=2\pi\,\Delta N_R/M_R$.
+Then $\hat\mu(n)\mapsto e^{in\psi}\hat\mu(n)$, so the **power spectrum** $|\hat\mu(n)|^2$ is invariant.
+
+*Proof.* Substitution. $\square$
+
+This gives a match that does not need to know the shift:
+$$
+S(q,c)=\max_{\psi\in S^1}\;\sum_{|n|\le N}a_n\,\hat\mu_q(n)\,\overline{\hat\nu_c(n)}\,e^{in\psi},
+$$
+the peak of a smoothed circular cross-correlation. With $a_n=e^{-\sigma^2n^2/2}$, it is the overlap of the two measures
+blurred by a wrapped Gaussian, a positive-definite kernel. The best $\psi$ is itself informative: it estimates the
+shift.
+
+### 2.4 The bridge to M5
+
+M5 compared spectra by optimal transport along the mass line. On a circle, optimal transport has a closed form (Rabin,
+Delon and Gousseau 2011):
+$$
+W_1(\mu,\nu)=\min_{c\in\mathbb R}\int_0^{1}\big|F_\mu(x)-F_\nu(x)-c\big|\,dx ,
+$$
+where $F$ is the cumulative distribution around the circle from a fixed origin. The minimum over $c$ is attained at a
+median of $F_\mu-F_\nu$, so it costs one sort.
+
+This is the geometry channel rebuilt in a representation that has already forgotten the homologous series, and that
+is blind to constant offsets when the optimisation over rotations is added.
+
+**Hypothesis C1.** Circular power-spectrum or $W_1$ features carry information B0's fragment-coverage feature does
+not. Concretely, adding the shift-free circular match as a ninth feature improves MRR on the Tier 0 proxy, in a paired
+registered test.
+
+### 2.5 Two building blocks and more: the transformation lattice
+
+Proposition 5 says the mass line can forget only one building block. The leaders' "class 3" molecules (novel natural
+products, related to known ones by a hydroxylation, a methylation or a sugar) need several. The way out is to leave
+the line.
+
+- **The formula lattice.** A formula is a vector $f\in\mathbb Z^d$ of element counts (C, H, N, O, P, S, …). A
+  biotransformation is a fixed vector $t$:
+  - $+$O is $(0,0,0,1,\dots)$;
+  - $+$CH₂ is $(1,2,0,0,\dots)$;
+  - $+$C₆H₁₀O₅ (a hexose) is $(6,10,0,5,\dots)$;
+  - and so on.
+- **The quotient.** Let $L=\mathrm{span}_{\mathbb Z}\{t_1,\dots,t_r\}$. Two molecules related by any sequence of these
+  transformations have formulas in the same coset of $L$. By the Smith normal form,
+  $$\mathbb Z^d/L\;\cong\;\mathbb Z^{\,d-\operatorname{rank}L}\oplus\bigoplus_j\mathbb Z/e_j\mathbb Z,$$
+  so the class of a formula is a short integer vector plus a finite remainder. It can be computed exactly.
+- **Mass on the quotient.** Mass $\mu(f)=\sum_ef_eM_e$ is a homomorphism $\mathbb Z^d\to\mathbb R$. On the quotient it
+  is defined only modulo $\mu(L)$, which by Proposition 5 is dense. So **mass cannot decide the class, and the formula
+  must.** B0's encoder predicts element counts, and the precursor mass narrows the formula. Together they place the
+  query in a coset.
+
+**Conjecture C2 (analogs live in the same coset).** For the Tier 0 Enveda molecules, a useful fraction have a training
+library molecule in the same coset of $L$, within a few transformation steps. The fraction is computable today without
+any ranking, and it measures how much an analog channel could recover. If it is small, analog generation is not worth
+building for this set. If it is large, the coset is where to look, and the candidates are generated by applying the
+transformations to the coset's library members. This is what the leading notebooks do by mass shifts and modified
+cosine (GNPS molecular networking, Watrous et al. 2012). The lattice says why it works and where it must fail: two
+transformations with equal mass change are indistinguishable without the formula.
+
+---
+
+## 3. What is known, and what would be mine
+
+- **Already known:**
+  - Kendrick mass defect (Kendrick 1963) and its plotting use (Hughey et al. 2001; fractional-base variants by
+    Fouquet and Sato);
+  - optimal transport on the circle (Rabin, Delon and Gousseau 2011);
+  - the positive semidefiniteness of the Tanimoto kernel (Gower 1971; Bouchard et al. 2013);
+  - mean-field equilibria and the Curie–Weiss transition;
+  - listwise ranking (for example ListNet, Cao et al. 2007);
+  - documentation priors and biotransformation analogs, both in the current public notebooks.
+
+  The citations above are from memory and must be checked before any version of this is posted.
+- **What would be mine,** if the tests support it:
+  - the needle principle as an exact statement: the liquid is the prior, and Proposition 3 says sorting by the
+    posterior it produces is optimal;
+  - the density test as a gate, before any liquid is used;
+  - the warning that the fashionable liquid is wrong for novel natural products (Conjecture B1);
+  - the room method on the mass-defect circle, with its stability bound, its uncertainty principle and its shift-free
+    match;
+  - the one-building-block theorem (Proposition 5) as the reason analogs need formulas, and the transformation lattice
+    as the place they live.
+
+## 4. Tests, to be registered after 14 December
+
+None of these is registered. Each will be, with its gates, before any code.
+
+| Test | Question | Data | Cost |
+| --- | --- | --- | --- |
+| **D0, the density test** | which properties $\varphi$ separate truth from decoys within lists (AUC and sign) | development and the Tier 0 proxy | minutes; no ranker fitted |
+| **B1** | does the Bayes liquid ($\beta=1$, $\varphi$ = the best D0 property as a calibrated log prior) beat B0? | Tier 0 proxy, paired bootstrap | an hour |
+| **B2** | does either sign of displacement beat $\lambda=0$ at small $|\lambda|$? | as B1 | an hour |
+| **C1** | does the shift-free circular match add to B0? | as B1 | a day |
+| **C2** | what fraction of Enveda truths have a library molecule in their coset of $L$, within $k$ steps? | training library and Enveda formulas | an hour; no ranking |
+
+## 5. Why I like it
+
+Both ideas come from the same place as everything else I do: the representation decides what the arithmetic can see.
+On a compass, 350° and 10° are neighbours. On the Kendrick circle, a molecule and its homologue are the same point. In
+the barn, the needle and the hay are told apart by a property no one was looking at. I find the needle by choosing the
+medium, not by straining my eyes.

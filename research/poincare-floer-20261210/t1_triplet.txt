@@ -1,0 +1,17 @@
+beta coefficients (3, 3, 91) 1316 s
+S0 OT,MT 1.1723955140041653e-13
+H {'size': 1, 'angles': [0], 'class_sizes': {0: 1, 72: 0, 144: 0, 120: 0, 180: 0}, 'closed': True}
+triplet {'s_star': 0.5388906130645423, 'spread_at_crossing': 0.07496621872929816, 'character_by_angle': {0: (2.9999999999999982, 0.0)}, 'irrep_match_max_dev': {'T1': 1.7763568394002505e-15, 'T2': 1.7763568394002505e-15}}
+lone {'s_star': 0.4994274811349344, 'spread_at_crossing': 0.0, 'character_by_angle': {0: (0.9999999999999993, 0.0)}, 'irrep_match_max_dev': {'A': 6.661338147750939e-16}}
+{
+ "S0": true,
+ "S1": true,
+ "D": false,
+ "F": false,
+ "family": [
+  "T1",
+  "T2"
+ ],
+ "H_size": 1,
+ "pass_": false
+}

@@ -1,0 +1,89 @@
+# Registration: Tier A, expanding the candidate catalog
+
+Bee Rosa Davis · 10 December 2026 · **Registered before any external structure is downloaded, featurised or scored.**
+
+## Why
+
+- **Tier 0** ([results](TIER0-NP-PROXY-RESULTS.md), 83c044d3): when the truth is in the list, B0 ranks unseen
+  natural products at MRR 0.555. B0's public score is 0.295, so on the hidden set the truth is often missing from the
+  candidate list.
+- **The public 0.53-class notebooks** add PubChem, LOTUS, ChEBI, LIPID MAPS and PubChemLite to the same base pool,
+  and generate analogs for molecules in no catalog.
+
+Tier A tests the cheapest part of that: a curated catalog expansion, ranked by the unchanged B0.
+
+## The sources
+
+Each is downloaded once. Its URL, version or date, file SHA-256 and licence are recorded in a manifest before it is
+used. A source whose licence turns out not to permit this use is dropped and the drop recorded. No source is added
+after this registration.
+
+| Source | Content | Expected licence |
+| --- | --- | --- |
+| **LOTUS** (frozen Zenodo release) | natural products with organism occurrences | CC0 |
+| **PubChemLite for Exposomics** (Zenodo) | about 400k exposure- and literature-relevant PubChem compounds | CC BY 4.0 |
+| **ChEBI** (complete structures) | curated small molecules of biological interest | CC BY 4.0 |
+| **LIPID MAPS LMSD** | lipid structures | to be confirmed at download |
+
+**PubChem in full (106M) is out of scope.** That is Tier B.
+
+## The construction
+
+1. **Standardise each SMILES** with the pool's own `chem.standardize_smiles`. Compute the identity with the pool's
+   `canonical_identity` and the key with `chem.score_key`. Drop structures that fail, and drop structures whose
+   identity is already in `casmi26-v2-pool`.
+2. **Features, made exactly as the pool's:**
+   - fingerprints: `chem.raw_fingerprint`, then the pool's `fp_bits` selection, then packed;
+   - fragment masses: `frag.fragments_for_smiles` with its defaults;
+   - also formula, monoisotopic mass and heavy-atom count.
+   
+   **Control C1, already run before this registration:** 100 random pool molecules (40 source 2, 40 source 3,
+   20 source 1) were rebuilt from SMILES. Fingerprints, fragment masses and keys were identical in 100 of 100. C1 is
+   repeated on 1,000 molecules in the build, and must again be identical in all of them.
+3. **The extended pool:** the existing pool unchanged (pids 0–710,700), with the new structures appended. They get
+   `src` 4 (LOTUS), 5 (PubChemLite), 6 (ChEBI) and 7 (LIPID MAPS); a structure found in several sources takes the
+   lowest number. The files and schema are the same as `casmi26-v2-pool`.
+4. **The candidate rule, with a burden cap:**
+   - the base list is exactly the deployed 10-ppm list from pool sources 1–3, unchanged in content and order;
+   - then up to **K = 150** new-source candidates are appended. They must lie within the same 10-ppm window, have an
+     identity not already in the list, and are taken in order of increasing |ppm| error (ties by pid).
+   
+   K is fixed here and is not tuned.
+
+## Tests, in order
+
+- **A1, dilution on development (gate).** B0 as deployed on the 1,280 opened development molecules. Their truths are
+  already covered, so new candidates can only act as distractors.
+  - **Gate:** MRR@25 with the expanded lists ≥ MRR with the base lists − 0.015.
+  - **If it fails, there is no leaderboard probe.** The result is reported, and K is not changed.
+- **A2, the natural-product proxy (descriptive).** For the 250 Enveda NP truths:
+  - how many have their identity in sources 4–7;
+  - how many of those are not in sources 1–2. This is the coverage the new sources would add if source 3 did not
+    already hold them.
+  - B0 MRR with expanded lists on the 250 (dilution on unseen NPs).
+- **A3, one leaderboard probe (if A1 passes).** B0 on the expanded lists, otherwise identical to the deployed B0.
+  - The comparison is against B0's **0.295**.
+  - One submission, made by me. **The probe is read as the effect of the expansion. It is not a confirmation.**
+- **The final selection rule.** The two final submissions are B0, plus the Tier A probe only if it scores above
+  0.295. Otherwise both are B0-based versions already scored.
+
+## Execution and data handling
+
+- **The Mac:**
+  - downloads and standardises the sources;
+  - builds the extended pool and its manifest;
+  - runs C1;
+  - builds the expanded lists for development and the proxy.
+- **The Windows machine:**
+  - runs B0 for A1 and A2 against those lists, with the same identity-and-pid equality check as Tier 0;
+  - builds the Kaggle notebook variant.
+- **Glue code is committed before any scoring run.** The extended pool and all scores stay in the private Drive
+  folder and are never committed (this repository is public).
+- **I confirm** that the competition's rules permit these external datasets before the probe.
+- **No public-notebook code is used.**
+
+## What it is not
+
+- It is not analog generation. Molecules absent from every catalog stay unreachable.
+- A gain on the probe would show that coverage was costing points. It would not show which source helped.
+- The source attribution in A2 is descriptive.

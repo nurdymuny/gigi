@@ -1,0 +1,17 @@
+{
+  "pass_all": true,
+  "independent_rank_checks": 2048,
+  "checked_input_files": 266,
+  "source_and_output_hashes_verified": true,
+  "common_b0_correct_damaged": 135,
+  "common_b0_errors_rescued": 2,
+  "no_new_cohort": true,
+  "no_fitting": true,
+  "results_sha256": "b8f5290f5cdc8d18d95a6a709dc59cc0678dad9b8088d2549352bd56ecdea6a6",
+  "real_numerical_checks": {
+    "count": 12,
+    "max_circle_lp_error": 7.355227538141662e-16,
+    "max_line_scipy_error": 1.4068746168049984e-12
+  },
+  "scope": "Public aggregate receipt; full per-pair numerical checks remain in private verification.json"
+}

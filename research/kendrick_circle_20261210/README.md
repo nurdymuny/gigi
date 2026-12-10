@@ -80,3 +80,19 @@ against the old match-mask implementation, then against upstream mean coverage.
 The source is committed before empirical scoring. `controls.json` is a synthetic
 receipt; `results.json`, when present here, is aggregate development evidence only.
 No Rust or live-engine test claim is made.
+
+## Completed diagnostic
+
+The registered gate failed: on the same 182 available queries, circle MRR@25 was
+0.1360, coverage 0.6656 and the saved B0 reference 0.8757. Circle beats the line
+distance and scrambled controls but is not competitive with coverage.
+[Full results and limitations](../../docs/research/geometric-ranker-20261208/CIRCLE-D0-RESULTS.md).
+
+The independent, read-only post-run audit can be repeated with:
+
+```powershell
+python verify_circle.py C:\circle-d0-new
+```
+
+It checks input/output hashes, reconstructs every rank independently, and compares
+twelve real spectrum/candidate measures against an independent transport LP.

@@ -1,5 +1,10 @@
 # The needle in the haystack: buoyancy, magnets and the mass-defect circle
 
+**10 December update:** A separately [registered geometry-only Circle D0 diagnostic](REGISTRATION-CIRCLE-D0.md)
+has now run. [Its results](CIRCLE-D0-RESULTS.md) show improvement over line distance and scrambled controls,
+but a large deficit to fragment coverage. The original C1 fusion proposal and buoyancy experiments below
+remain unrun. The text below preserves the original parked proposal.
+
 Bee Rosa Davis · 10 December 2026 · **A parked research note, not a registration.** Nothing here has been run.
 Everything below that is labelled a proposition is proved in the note. Everything labelled a conjecture or a
 hypothesis is open, and stays labelled until a registered test decides it. I am writing it down now, four days before

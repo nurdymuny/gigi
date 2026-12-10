@@ -1,0 +1,18 @@
+{
+ "queries": 250,
+ "scored": 250,
+ "excluded_short_lists": 0,
+ "candidates_scored": 21050,
+ "np_auc_mean": 0.6596027377580359,
+ "np_auc_ci95": [
+  0.626183741636518,
+  0.6926349546391812
+ ],
+ "truth_above_median": 0.748,
+ "b0_auc_mean_reference": 0.9268805959758352,
+ "development_np_auc_buoyancy_d0": 0.407,
+ "np_model_sha256": "34db5b02d762e05a0243e640aee24202a5303b7ec810ced7ff929a233e082ab6",
+ "npscorer_sha256": "fad19fda1fbf6688c54a15f8dd6ff4fb8d4c0139a3c11537e9b81d1d0332a56c",
+ "control_200_vs_buoyancy_d0": "not run: Buoyancy D0 descriptors are on the Windows machine; npscorer.py hash differs (unverified version difference)",
+ "reading": "B1 survives (needle floats)"
+}

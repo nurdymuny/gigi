@@ -1,0 +1,18 @@
+{
+  "tests": "test_filter_and_source_order (test_export.ExportControls.test_filter_and_source_order) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nOK\n",
+  "mutants": [
+    {
+      "name": "NP_filter_removed",
+      "killed": true,
+      "output": "test_filter_and_source_order (test_export.ExportControls.test_filter_and_source_order) ... FAIL\n\n======================================================================\nFAIL: test_filter_and_source_order (test_export.ExportControls.test_filter_and_source_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\oracle-export-control-dgfywl2i\\test_export.py\", line 18, in test_filter_and_source_order\n    self.assertEqual(E.collect_np_queries(path), {'q': 'first'})\nAssertionError: {'excluded': 'never_return', 'q': 'first'} != {'q': 'first'}\n- {'excluded': 'never_return', 'q': 'first'}\n+ {'q': 'first'}\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "first_source_row_replaced",
+      "killed": true,
+      "output": "test_filter_and_source_order (test_export.ExportControls.test_filter_and_source_order) ... FAIL\n\n======================================================================\nFAIL: test_filter_and_source_order (test_export.ExportControls.test_filter_and_source_order)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\nurdm\\AppData\\Local\\Temp\\oracle-export-control-tbe240ha\\test_export.py\", line 18, in test_filter_and_source_order\n    self.assertEqual(E.collect_np_queries(path), {'q': 'first'})\nAssertionError: {'q': 'later'} != {'q': 'first'}\n- {'q': 'later'}\n+ {'q': 'first'}\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "exporter_sha256": "63904e1eb98654bea69a67163538dadb88f94c0136bf2eead4a5b8c157507c05",
+  "real_raw_data_read": false,
+  "limitation": "The full Mac export has not run; only the synthetic selector and its two mutants were tested."
+}

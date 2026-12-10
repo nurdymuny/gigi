@@ -2,6 +2,8 @@
 
 Read the [frozen registration](../../docs/research/geometric-ranker-20261208/REGISTRATION-RELATIVE-RETRIEVAL.md). This is a parent-retrieval gate on the already-open Tier 0 proxy. It is not a Kaggle submission, a molecule-ranker evaluation, a new geometric metric or a trained model. No reserved holdout is used.
 
+**Run status:** predictions and retrieval are complete and frozen; evaluation stopped on an oracle mismatch (83 versus 85 feasible queries). See the [failure receipt and Mac handoff](../../docs/research/geometric-ranker-20261208/RELATIVE-RETRIEVAL-R1-STATUS.md). No valid method comparison is available yet. Do not bypass that gate.
+
 ## Tests first
 
 Python 3.12, NumPy, SciPy, pandas and threadpoolctl:

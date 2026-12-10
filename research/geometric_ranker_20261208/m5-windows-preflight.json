@@ -1,0 +1,40 @@
+{
+  "status": "passed_local_recovered_preflight",
+  "date": "2026-12-10",
+  "deployment_commit": "4e616c65",
+  "scientific_source_revision": "af41b1df",
+  "variant": "m5",
+  "scope": "Previously downloaded public demonstration; no answer-label accuracy evaluation",
+  "molecules": 400,
+  "candidate_entries": 57962,
+  "m5_fallback_to_b0": 9,
+  "changed_ranked_lists": 387,
+  "changed_top1": 200,
+  "baseline_byte_identical": true,
+  "input_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+  "output_sha256": {
+    "b0": "2796a700346b7988f16756e5b49c21560081b16e80591a843949ce9c901110b0",
+    "m5": "1089f4b61e0a101680dbe1027e2dbce18ae48d2196827aef62543f9444229012",
+    "fuse": "a00d0f3c17591e12d703e37323c6a4322857f2b0e21dc47ab8d3948fedbb0303"
+  },
+  "model_sha256": "96ae807ec4bb8ba09fe3ba435cc89f69bec6482b37c2588de6a9e1119f13b935",
+  "deployment_runner_sha256": "23824071b023de2edb8e1699dd8fe40a22499cb2c34f35824f9cfd6f6d4ad325",
+  "notebook_sha256": "4ae1c5c916d5f5dbf2c7c96efb4bc6bccd0d71f5ed996cc9d4b0842aa3f73f2a",
+  "package_sha256": "8203a6dda8f5649bf5cb590a32f3739237ceb54c30ad0e64a1966daf1ef96dc7",
+  "original_attempt": {
+    "completed_m5_queries": 400,
+    "seconds": 1639.1987285614014,
+    "failed_at": "audit CSV filename contract"
+  },
+  "recovery": {
+    "seconds": 601.3034162521362,
+    "reused_m5_queries": 400,
+    "recomputed_m5_queries": 0,
+    "candidate_bindings": "Reconstructed deterministically from unchanged pinned input/B0 pipeline; absent from original NPZs"
+  },
+  "timing_note": "Recovery excludes M5 inference. The runner m5 timing field includes B0 candidate-feature work; do not interpret it as M5-only runtime.",
+  "no_fitting": true,
+  "remaining_2048_validation_opened": false,
+  "kaggle_runtime_verified": false,
+  "new_competition_submission": false
+}

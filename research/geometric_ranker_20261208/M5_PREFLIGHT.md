@@ -90,8 +90,27 @@ not a claim of an uninterrupted successful run.
 
 ## Status
 
-Recovery is running; exact B0 CSV parity and complete CSV validation are still
-pending. No Kaggle runtime pass, new submission or leaderboard score is claimed.
-The scientific scorer and model are unchanged. The bundle manifest changes only
-the deployment runner hash for the export correction. Rebuild the notebook using
-this updated manifest; the first preflight ZIP retains the broken export runner.
+**Local recovered preflight passed.** The aggregate receipt is
+[`m5-windows-preflight.json`](m5-windows-preflight.json).
+
+- All 400 molecules exported, covering 57,962 candidate entries.
+- B0 is byte-identical to the prior submitted notebook's demonstration CSV.
+- All variant CSVs passed the strict writer; the selected root CSV is exactly M5.
+- M5 changes 387 complete ranked lists and 200 first choices relative to B0.
+  Nine molecules use the declared B0 fallback. These are ranking-change counts,
+  not accuracy measurements.
+- Recovery took 601 seconds, reused all 400 M5 score files, and performed zero
+  M5 rescores. Both the inference process and watchdog exited after completion.
+- The remaining 2,048-molecule validation set was not opened.
+
+The recovery receipt's stage named `m5` includes B0 candidate-feature work and
+cached-score loading. It is not a measurement of M5 inference time. The original
+attempt took 1,639 seconds through scoring and the failed export; recovery time
+must not replace that as an end-to-end inference timing claim.
+
+The next deployment gate is a complete private Kaggle notebook run and comparison
+with the local CSVs. No Kaggle runtime pass, new submission or leaderboard score
+is claimed here. The scientific scorer and model are unchanged. The bundle
+manifest changes only the deployment runner hash for the export correction.
+Rebuild the notebook using this updated manifest; the first preflight ZIP retains
+the broken export runner.

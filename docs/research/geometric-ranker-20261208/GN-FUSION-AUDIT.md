@@ -8,6 +8,10 @@ not establish a fusion accuracy gain, and I have not fitted another model,
 rerun the encoder, opened the remaining holdout, or submitted another notebook.
 The already-submitted M5 v2 is separate and unchanged.
 
+Follow-up: the [nested ensemble evaluation](GN-NESTED-RESULTS.md) now tests the
+actual five-head scoring procedure with separate calibration and evaluation
+roles. This original audit remains unchanged as the record of the defect.
+
 The original registration and development receipt remain on the record. This
 is an amendment and audit of revision `f513d598`, not a replacement account of
 what was registered or measured.

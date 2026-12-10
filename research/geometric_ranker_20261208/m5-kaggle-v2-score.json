@@ -1,0 +1,16 @@
+{
+  "submission_ref": "59666035",
+  "notebook": "missgigi/casmi-m5-confirmed-likely-fragment-transport",
+  "version": 2,
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "checked_at": "2026-12-10T19:00:32.532980+00:00",
+  "status": "SubmissionStatus.COMPLETE",
+  "submitted_at_utc": "2026-12-10 18:15:30.130000",
+  "description": "M5 v2: frozen likely-fragment transport, deterministic numerical ties; verified Windows/Kaggle CSV parity; no inference fitting",
+  "output_file": "submission.csv",
+  "public_score": 0.186,
+  "prior_b0_submission": "59522055",
+  "prior_b0_public_score": 0.295,
+  "automatic_resubmission": false,
+  "public_score_change_from_b0": -0.10899999999999999
+}

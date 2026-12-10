@@ -1,0 +1,20 @@
+{
+  "pass_": true,
+  "audited_heads": 25,
+  "evaluated_queries": 1280,
+  "per_query_rank_checks": 3840,
+  "maximum_independent_score_error": 2.842170943040401e-14,
+  "training_calibration_evaluation_overlap": 0,
+  "empirical_refits": 0,
+  "encoder_runs": 0,
+  "model_receipt_sha256": {
+    "block-0-model.json": "2aa84fb241835d096c6f4b301a97cb3738aa657fa6413af0f81f796186a9c4b7",
+    "block-1-model.json": "e77ab338499d0d7578ada847b1bf7ebff8b80e8061e6b27c6547e57fda59b312",
+    "block-2-model.json": "0af316e0efcf95a931c7417f50167054d19b46cd6b8fa4e18d065ff24a97ccd8",
+    "block-3-model.json": "27e33bb66821a319ace4547fe9c67ea9ea22510a37d468d71f4294e1bfbe70a2",
+    "block-4-model.json": "5e71bab9654beff01b79ea7fbce5d5cde7d0f8f3aa80d7b6173b4573e7b01358"
+  },
+  "configuration_sha256": "378ad32862826360a0cca271eae48aa6b0440c6fbaf0100d110f422892781407",
+  "results_sha256": "acc83db17ff21b37c38a776a8d096ca2e27c2f89cf02cb01f03d01f8dbd33d29",
+  "query_metrics_sha256": "e555146f792455ab9e91f20b61cc7ebdedc2ab6033db76a1b678cb0eff053d7e"
+}

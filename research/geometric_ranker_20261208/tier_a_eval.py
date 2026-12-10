@@ -79,7 +79,12 @@ def a1(workers=8):
     man_a = json.loads((TA / "MANIFEST-A.json").read_text())
     for f, h in man_a["files"].items():
         assert sha(TA / "pool-A" / f) == h, f"pool-A {f} differs from MANIFEST-A"
-    CACHE, WORK = V.CACHE, V.WORK
+    # verify_development.py hard-codes the Windows paths; the Mac holds the same files under the same pins.
+    CACHE = Path.home() / "casmi26-data/workspace/cache"
+    WORK = Path.home() / "casmi26-data/workspace/casmi"
+    if os.name == "nt":
+        CACHE, WORK = V.CACHE, V.WORK
+    SPECTRA = Path(os.environ.get("TIER_A_DEV_SPECTRA", CACHE / "pilot-v1/spectra.parquet"))
     original, opened = CACHE / "pilot-v1", CACHE / "bits-v1/development"
     manifest = load_manifest(B0DIR / "asset-manifest.json", V.MANIFEST_HASH)
     paths = verify_assets(manifest, dict(pool=CACHE / "baseline/assets/casmi26-v2-pool",
@@ -90,7 +95,7 @@ def a1(workers=8):
     pa = V.read(WORK / "evidence/fold-holdout/peak-overlap-audit.json")
     sm = V.read(opened / "manifest.json")
     inputs = {"groups": (original / "groups.json", fa["groups_sha256"]),
-              "spectra": (original / "spectra.parquet", pa["spectra_sha256"]),
+              "spectra": (SPECTRA, pa["spectra_sha256"]),
               "encoder_cache": (original / "fpnet-predictions.npz", sm["source_logits_sha256"])}
     for name, (p, h) in inputs.items():
         assert sha(p) == h, f"opened input hash changed: {name}"

@@ -1,8 +1,9 @@
 # What the geometry taught me: from a residual ranker to a registered result
 
 Bee Rosa Davis · 9 December 2026 · Research note. Every number here is in a receipt on this branch
-(`feat/geometric-ranker-registration`). The confirmation on the sealed test set is **pending**, and this note claims
-nothing about it.
+(`feat/geometric-ranker-registration`). The confirmation on the sealed test set came
+after this note was first written: H3 is **confirmed**, 0.491 → 0.626 on 4,096 fresh molecules
+([`RESULT-HOLDOUT-CONFIRMATION.md`](RESULT-HOLDOUT-CONFIRMATION.md)).
 
 ## Where I started
 
@@ -150,5 +151,5 @@ The failures suggested the next hypothesis, which I registered before writing an
 | Fused Gromov–Wasserstein | `g0f-gates.json` (failed gates; not run) | — |
 | Exact structural arm | [`REGISTRATION-STRUCTURAL.md`](REGISTRATION-STRUCTURAL.md) | [`RESULT-STRUCTURAL.md`](RESULT-STRUCTURAL.md) |
 | Likely fragments | [`REGISTRATION-LIKELY-FRAGMENTS.md`](REGISTRATION-LIKELY-FRAGMENTS.md) | [`RESULT-LIKELY-FRAGMENTS.md`](RESULT-LIKELY-FRAGMENTS.md) |
-| Confirmation | [`REGISTRATION-HOLDOUT-CONFIRMATION.md`](REGISTRATION-HOLDOUT-CONFIRMATION.md) | pending |
+| Confirmation | [`REGISTRATION-HOLDOUT-CONFIRMATION.md`](REGISTRATION-HOLDOUT-CONFIRMATION.md) | [`RESULT-HOLDOUT-CONFIRMATION.md`](RESULT-HOLDOUT-CONFIRMATION.md): **confirmed**, 0.491 → 0.626 |
 | What the prepared data preserves | [`PREPARED-EVIDENCE-REVIEW.md`](PREPARED-EVIDENCE-REVIEW.md) | — |

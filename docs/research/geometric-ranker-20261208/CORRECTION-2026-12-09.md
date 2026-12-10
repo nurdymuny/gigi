@@ -150,7 +150,21 @@ holdout. **H3 is supported on development only. The holdout is still closed.**
 3. **Both descriptive subsets.** The report gives MRR on the registered spectrum-only subset and, separately, on the
    stricter spectrum-and-truth subset.
 
-## Still to rerun
+## H2 and H1 rerun with √I (10 December), beside the originals
 
-H2 (Riemannian) and H1 (exact structural) were also run with peaks weighted ∝ I. Both will be rerun with √I and
-reported beside their originals. Neither is part of the confirmation.
+The same registered protocols and code, each run into a fresh directory. The original receipts are unchanged. The
+corrected ones are `fr-casmi-result-sqrtI.json` and `tlb-casmi-result-sqrtI.json`.
+
+| | original (∝ I) | corrected (∝ √I) |
+| --- | --- | --- |
+| **H2, Riemannian:** β = 0 → β* | 0.357 → 0.361, +0.005 (bound −0.002) | 0.346 → 0.344, −0.002 (bound −0.008) |
+| H2, improved / worsened | 176 / 147 | 152 / 150 |
+| **H1, exact structural:** α = 0 → α* | 0.401 → 0.390, −0.011 (bound −0.017) | 0.369 → 0.365, −0.004 (bound −0.009) |
+| H1, improved / worsened | 85 / 169 | 77 / 141 |
+
+**Both verdicts stand: neither H2 nor H1 is supported.**
+- The reasons given in their result notes do not depend on the peak weighting:
+  - summarised structure adds nothing;
+  - structure built from every possible cut matches by chance.
+- **A consistency check.** H1's structure-off score under √I is 0.3693, identical to H3's uniform-weight M0 (0.3693).
+  That is as it must be: they are the same exact transport with structure switched off.

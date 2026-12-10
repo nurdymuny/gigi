@@ -12,6 +12,8 @@
 
 **Geometric Intrinsic Global Index** — a fiber-bundle database engine.
 
+**Molecular-ranking strategy:** [Better evidence for the geometry](docs/research/voracity-geometric-evidence-fusion-2026-12-10.md). Condition-aware transport, complementary neural/reference channels, and a reproducible mathematical sensitivity model for MRR lift. Separates measured results from assumptions; includes eight analytic checks and four mechanism-removal controls. No new molecular experiment or score forecast is claimed.
+
 **Shared research references:** [Coordinate translations, Jacobians, and the Geometry of Sameness](docs/research/coordinate-translations-and-sameness.md). Includes source evidence, scope, and a [proposal for typed research relationships](docs/RESEARCH_RELATIONSHIP_REGISTRY_PROPOSAL.md).
 
 **Research reflection:** [What Voracity has to preserve: from phosphorus filters to molecular ranking](docs/research/voracity-what-the-representation-must-preserve-2026-12-07.md). Bee's account of the biochar origin, geometric search, prepared runtime, CASMI experiments and current representation bottleneck, with mathematics and line-level code/evidence references.

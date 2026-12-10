@@ -1,0 +1,38 @@
+{
+  "analytic_tests": 8,
+  "analytic_tests_passed": true,
+  "removal_controls": [
+    {
+      "mechanism_removed": "coverage_removed",
+      "test": "test_coverage_is_an_exact_multiplier_and_caps_score",
+      "assertion_failed": true,
+      "execution_errors": 0
+    },
+    {
+      "mechanism_removed": "correlation_ignored",
+      "test": "test_identical_channels_add_no_information",
+      "assertion_failed": true,
+      "execution_errors": 0
+    },
+    {
+      "mechanism_removed": "true_score_conditioning_removed",
+      "test": "test_exchangeable_null_is_uniform_rank_not_independent_pairs",
+      "assertion_failed": true,
+      "execution_errors": 0
+    },
+    {
+      "mechanism_removed": "rank_cutoff_removed",
+      "test": "test_full_rank_closed_form_and_endpoints",
+      "assertion_failed": true,
+      "execution_errors": 0
+    }
+  ],
+  "molecular_data_read": false,
+  "holdout_opened": false,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.4.0",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8"
+  }
+}

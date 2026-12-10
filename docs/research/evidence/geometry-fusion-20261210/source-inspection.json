@@ -1,0 +1,24 @@
+{
+  "public_notebooks": [
+    {
+      "url": "https://www.kaggle.com/code/cosmorin/how-to-reach-silver-casmi26-0-532-reproduction",
+      "inspected_date": "2026-12-10",
+      "sha256": "e58fb9d70c2f6f2dc2e55a8eb0d6714a119aa55827c8b84a2b5e0d9cae820f88",
+      "bytes": 1013537,
+      "execution_performed": false,
+      "reported_score_independently_reproduced": false
+    },
+    {
+      "url": "https://www.kaggle.com/code/mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap",
+      "inspected_date": "2026-12-10",
+      "sha256": "ed0d878bcf4f12b2ccbfa11e9a2bbc65116acbc89b4c63ea9e0e93a2166745aa",
+      "bytes": 953700,
+      "execution_performed": false,
+      "reported_score_independently_reproduced": false
+    }
+  ],
+  "primary_references": [
+    "https://arxiv.org/abs/1803.00567",
+    "https://machine-learning.martinsewell.com/ensembles/stacking/Wolpert1992.pdf"
+  ]
+}

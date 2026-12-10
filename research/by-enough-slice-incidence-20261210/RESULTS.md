@@ -1,8 +1,54 @@
-# Gauge-orthogonal replay: two ties, one floor loss
+# The Table 2 crossing is exact in the physical competitor block
 
 10 December 2026. One slice of [By Enough v2](https://doi.org/10.5281/zenodo.25068826):
 `t=3`, `y=3/2`, `-3 <= x <= 1`, sector 4, charge zero. The comparison is
 against the same exact sector-4 Helike eigenvalue on both sides.
+
+Table 2 of By Enough v2 reported the gauge-orthogonal edge `-0.351580` as
+double precision and uncertified. In its reported competitor block
+`B_(4,0)`, this is a simple algebraic root `x_S` of the bordered
+determinant over `Q(sqrt(3))`. Its rational enclosure is
+`(-1001332/2848089, -748955/2130253)`, of width `1.65e-13` (rounded).
+It is the only floor loss in this block: the twist is at its floor for
+`-3 <= x <= x_S` and is above a physical rival for every `x_S < x <= 1`.
+The shift from the unit-penalty edge is `+0.020001419900`, the paper's
+rounded `+0.020`. This certifies the reported competitor's crossing, not
+on its own the minimum over all the physical blocks.
+
+## What this extends in the paper
+
+**Count, don't track.** A determinant zero says there is a tie. Exact
+signed inertia says how many rivals are already below it, without following
+an eigenvector. At the next unit-penalty tie `r_next = -0.008268340672...`,
+the below count goes from one to two, not to zero. At the third tie it goes
+from two to three. The complete unit-penalty root census therefore gives
+at least one rival strictly below the twist throughout `(x_A,1]`,
+including at both excited ties, with `x_A = -0.371581725150...`.
+
+**Gauge-fixed statement, on the full window.** For `t=3, y=3/2`, on
+`[-3,1]` the twist is a lowest eigenvalue of `H+GG*` in every sector
+`j<=12` if and only if `x<=x_A`. The other (non-twist) blocks need only
+be above the twist on the left: item 2 of the published theorem covers
+`[-3,x_A+0.02]`, which contains `[-3,x_A]`. The `B_(4,0)` count
+settles that block on the left, including equality at `x_A`, and one
+undercutting block suffices on the entire right. This extends item 3 on
+this slice beyond `r_next` up to and including `x=1`. It inherits the
+published theorem's transcription qualification for the other blocks.
+The `y=sqrt(3)` slice and sectors above 12 are not part of the extension.
+
+**Physical statement, and how the remaining strip was closed.** For
+`x_S < x <= 1` the twist is not the physical floor in sector 4, hence
+not the floor in every sector `j<=12`. On the left, item 2 also applies
+after compression to the gauge-orthogonal subspace: `GG*` has zero
+quadratic form there, and a positive definite form stays positive when
+restricted. Thus, together with the `B_(4,0)` result, it gives the
+physical floor for `[-3,x_A+0.02]`. This replay left only
+`(x_A+0.02,x_S]`, an interval of length about `1.4199e-6`.
+A [separate, frozen strip certificate](../by-enough-physical-strip-20261210/RESULTS.md)
+now covers all 116 other competing blocks there, including at `x_S`.
+Together these give the physical floor in every sector `j<=12` if and
+only if `x<=x_S` on this window. The sector-0 regain near `-4.6116`
+is gauge-fixed and outside this window.
 
 ## Ordered gates
 
@@ -48,10 +94,9 @@ gauge-fixed coordinates cease to be incidences of the gauge-orthogonal
 problem. The term "moves" compares the same **ordered rank**, not tracked
 eigenvectors through a gauge-penalty homotopy.
 
-One additional check agrees with the published rounded slice edge:
-the charge-zero floor loss rounds to `-0.351580`. The present result is
-for this block only; it does not certify the competition with other charge
-blocks, other sectors, or a quantum spectrum.
+The [penalty continuation](../by-enough-penalty-continuation-20261210/RESULTS.md)
+separately checks which roots actually connect between the two operators.
+Neither calculation is a statement about a quantum spectrum.
 
 ## Rerun
 

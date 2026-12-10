@@ -1,0 +1,842 @@
+{
+  "status": "PASS",
+  "doi": "10.5281/zenodo.25068826",
+  "block": [
+    4,
+    0
+  ],
+  "t": "3",
+  "y": "3/2",
+  "x_window": [
+    "-3",
+    "1"
+  ],
+  "inertias": [
+    "strictly_below_twist",
+    "equal_to_twist",
+    "strictly_above_twist"
+  ],
+  "archive_sha256": "d860f8841cbd275c9ad5e961cdb994ade0362202d35592e28beb7d7a59da2bec",
+  "archive_members": {
+    "research/su2-floor-family-20261119/edge_polynomial.srepr": "159af52064e2a166ef08c0eff1ead3beab641f3f5d20d09ddf034031a8ec00e4",
+    "scripts/edge_wp3_slice_iff.py": "f6a6a6a05fe05927b974b8a811388eafb6936df66c4cae2f71ef8de5f01a41b2",
+    "scripts/ricci_su2_exact_edge.py": "4b4b116e5cdd2778079e4fc0ff1614538b37cd59f8893f55c09d06856458c11b",
+    "scripts/ricci_su2_gap_certificates_t.py": "c448d2a4121e16879d525b251d1957b599fab9569e524aa7696b230deeb8ab4e",
+    "scripts/ricci_su3_test2_family.py": "2303f38ca3822cdc3c17a27164f614e36174de9e83f24f591c42e8eae1451305",
+    "scripts/ricci_su2_outward.py": "5090711b1c19f19d024683810c59598ce93d5564fea8a3d07fae0d807f9441df"
+  },
+  "sympy": "1.14.0",
+  "pinned_inputs": {
+    "by-enough-penalty-continuation-20261210/SPEC.md": "f5ab48ac19505973abaf1e2350c95dc34b80b79905f31466451c6c65c59caed5",
+    "by-enough-incidence-20261210/stage2.json": "21cb4fa53e242b6823e7be8102a1356a289d30e23b69c34eb732e97b1bf4f043",
+    "by-enough-slice-incidence-20261210/preflight.json": "aafe3ae0fd79d2190a71ca8ac5683d4bddb686f1ece1920a23e9b73d2641b94a",
+    "by-enough-slice-incidence-20261210/slice.json": "1da1db485cbcef70c989fbd531a6de3368aed6352fa6a0fd9b2bd0fe2c3ac75f"
+  },
+  "driver_sha256": "b90012a7ccd940297973e85e96764e2b81d447a3e4cd54e120f196e3ee3297e9",
+  "continuation_module_sha256": "426918bcb47852ea9e884415e86176dc40a513478590caf03479833eb4268534",
+  "control_tests_sha256": "15178e526571c315f5da1252ecc91f32508db59ace2430b14b2f31cb763d6f7a",
+  "endpoint_parity": {
+    "rational_brackets_and_inertia": true,
+    "unit_roots": 3,
+    "slice_roots": 2,
+    "published_determinant": true,
+    "direct_border_at_half": true,
+    "gauge_rank": 3
+  },
+  "polynomial": {
+    "degree_x_z": [
+      14,
+      3
+    ],
+    "expanded_srepr_sha256": "6845583f64efec08499564885f04e652e432cd472e0b10bebfb76b721b6bd012"
+  },
+  "boundary": {
+    "left": [],
+    "right": [
+      {
+        "before": [
+          3,
+          0,
+          6
+        ],
+        "after": [
+          2,
+          0,
+          7
+        ],
+        "rank": 3,
+        "at": [
+          2,
+          1,
+          6
+        ],
+        "floor_verdict": "excited_tie",
+        "x": 1,
+        "z_lo": "553445/1107876",
+        "z_hi": "3476151/6958495",
+        "kind": "exit",
+        "alpha_lo": "6958495/3476151",
+        "alpha_hi": "1107876/553445",
+        "alpha_approx": 2.0017815681772464,
+        "sign_dx_dalpha": 1,
+        "sign_Fx": 1,
+        "sign_Fz": 1
+      }
+    ]
+  },
+  "no_collision": {
+    "proved": true,
+    "visited": 163,
+    "max_depth": 13,
+    "discharged_by_value": 42,
+    "discharged_by_derivative": 40,
+    "unresolved": []
+  },
+  "ancestry_certified": true,
+  "stations": [
+    {
+      "z": "1",
+      "alpha": "1",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-449887/1210735",
+          "x_hi": "-625336/1682903",
+          "x_approx": -0.3715817251501798
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "-6749/816246",
+          "x_hi": "-123949/14990795",
+          "x_approx": -0.00826834067176641
+        },
+        {
+          "before": [
+            2,
+            0,
+            7
+          ],
+          "after": [
+            3,
+            0,
+            6
+          ],
+          "rank": 3,
+          "at": [
+            2,
+            1,
+            6
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "257274/2042371",
+          "x_hi": "237565/1885911",
+          "x_approx": 0.12596829860993186
+        }
+      ],
+      "rejected_conjugates": 8,
+      "witnesses": [
+        {
+          "x": "-2041046/1210735",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-521785921003/2747325684276",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "3603591949751/61233529949890",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        },
+        {
+          "x": "1061738/1885911",
+          "inertia": [
+            3,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "z": "4/5",
+      "alpha": "5/4",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-234951/640547",
+          "x_hi": "-4294003/11706742",
+          "x_approx": -0.36679744031266603
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "99387/1759814",
+          "x_hi": "140363/2485363",
+          "x_approx": 0.05647585483477298
+        },
+        {
+          "before": [
+            2,
+            0,
+            7
+          ],
+          "after": [
+            3,
+            0,
+            6
+          ],
+          "rank": 3,
+          "at": [
+            2,
+            1,
+            6
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "1441720/4591581",
+          "x_hi": "138181/440078",
+          "x_approx": 0.31399206504276767
+        }
+      ],
+      "rejected_conjugates": 7,
+      "witnesses": [
+        {
+          "x": "-1078296/640547",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-799143578536/5150422116497",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "4227685628263/22823491057806",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        },
+        {
+          "x": "578259/880156",
+          "inertia": [
+            3,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "z": "2/3",
+      "alpha": "3/2",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-3655041/10045417",
+          "x_hi": "-3667643/10080052",
+          "x_approx": -0.36385159521002963
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "147290/2246213",
+          "x_hi": "82737/1261762",
+          "x_approx": 0.06557258817413855
+        },
+        {
+          "before": [
+            2,
+            0,
+            7
+          ],
+          "after": [
+            3,
+            0,
+            6
+          ],
+          "rank": 3,
+          "at": [
+            2,
+            1,
+            6
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "10996487/20190071",
+          "x_hi": "66629/122334",
+          "x_approx": 0.5446482580474377
+        }
+      ],
+      "rejected_conjugates": 7,
+      "witnesses": [
+        {
+          "x": "-16895646/10045417",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-6753616526879/45283887686152",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "15545415334421/50950128730204",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        },
+        {
+          "x": "188963/244668",
+          "inertia": [
+            3,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "z": "1/2",
+      "alpha": "2",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-205177/569271",
+          "x_hi": "-2059962/5715439",
+          "x_approx": -0.3604206081109217
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "117395/1667456",
+          "x_hi": "155161/2203877",
+          "x_approx": 0.07040365682826226
+        },
+        {
+          "before": [
+            2,
+            0,
+            7
+          ],
+          "after": [
+            3,
+            0,
+            6
+          ],
+          "rank": 3,
+          "at": [
+            2,
+            1,
+            6
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "1521697/1524133",
+          "x_hi": "2817888/2822399",
+          "x_approx": 0.9984017142862054
+        }
+      ],
+      "rejected_conjugates": 6,
+      "witnesses": [
+        {
+          "x": "-956495/569271",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-2763932035267/19060486106368",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "138081500757/258384743357",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        },
+        {
+          "x": "5640287/5644798",
+          "inertia": [
+            3,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "z": "1/3",
+      "alpha": "3",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-1248158/3493829",
+          "x_hi": "-1408273/3942021",
+          "x_approx": -0.3572464479514805
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "24036/329429",
+          "x_hi": "821525/11259534",
+          "x_approx": 0.07296261106352023
+        }
+      ],
+      "rejected_conjugates": 5,
+      "witnesses": [
+        {
+          "x": "-11729645/6987658",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-369175549361/2597232072018",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "12081059/22519068",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "z": "1/5",
+      "alpha": "5",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-2928046/8250879",
+          "x_hi": "-157851/444805",
+          "x_approx": -0.3548768561505842
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "599227/8062386",
+          "x_hi": "98642/1327193",
+          "x_approx": 0.07432377958589141
+        }
+      ],
+      "rejected_conjugates": 5,
+      "witnesses": [
+        {
+          "x": "-27680683/16501758",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-59183325103/421904659380",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "1425835/2654386",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "z": "1/10",
+      "alpha": "10",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            9
+          ],
+          "after": [
+            1,
+            0,
+            8
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            8
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-3001209/8497397",
+          "x_hi": "-164701/466322",
+          "x_approx": -0.35319157148935465
+        },
+        {
+          "before": [
+            1,
+            0,
+            8
+          ],
+          "after": [
+            2,
+            0,
+            7
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            7
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "159103/2117977",
+          "x_hi": "85212/1134341",
+          "x_approx": 0.07512026806733066
+        }
+      ],
+      "rejected_conjugates": 5,
+      "witnesses": [
+        {
+          "x": "-14246700/8497397",
+          "inertia": [
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "x": "-274639700711/1975318541188",
+          "inertia": [
+            1,
+            0,
+            8
+          ]
+        },
+        {
+          "x": "1219553/2268682",
+          "inertia": [
+            2,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "z": "0",
+      "alpha": "infinity",
+      "status": "interior_census",
+      "events": [
+        {
+          "before": [
+            0,
+            0,
+            6
+          ],
+          "after": [
+            1,
+            0,
+            5
+          ],
+          "rank": 1,
+          "at": [
+            0,
+            1,
+            5
+          ],
+          "floor_verdict": "floor_loss",
+          "x_lo": "-1001332/2848089",
+          "x_hi": "-748955/2130253",
+          "x_approx": -0.35158030525021
+        },
+        {
+          "before": [
+            1,
+            0,
+            5
+          ],
+          "after": [
+            2,
+            0,
+            4
+          ],
+          "rank": 2,
+          "at": [
+            1,
+            1,
+            4
+          ],
+          "floor_verdict": "excited_tie",
+          "x_lo": "375121/4949683",
+          "x_hi": "294304/3883311",
+          "x_approx": 0.07578687362405406
+        }
+      ],
+      "rejected_conjugates": 5,
+      "witnesses": [
+        {
+          "x": "-9545599/5696178",
+          "inertia": [
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "x": "-1453993597826/10544077059799",
+          "inertia": [
+            1,
+            0,
+            5
+          ]
+        },
+        {
+          "x": "4177615/7766622",
+          "inertia": [
+            2,
+            0,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

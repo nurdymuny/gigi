@@ -39,19 +39,26 @@ with multiplicities in brackets. At \(\theta\), sector \(j\) is three copies of
 \(D_i\) through the same algebraic formula, sector \(j\) at \(\alpha\) is unitarily
 equivalent to
 \[
-S(j+2)\oplus S(j)\oplus S(j-2),
+S(j+2)\oplus S(j)\oplus S(j-2)\quad(j\ge2),\qquad S(3)\oplus S(1)\ (j=1),\qquad S(2)\ (j=0),
 \]
-omitting the terms with negative index. Both statements agree with the numerical
+by Clebsch--Gordan: \(V_j\otimes V_2\) is \(V_{j+2}\oplus V_j\oplus V_{j-2}\) for \(j\ge2\),
+\(V_3\oplus V_1\) for \(j=1\), and \(V_2\) for \(j=0\). Both statements agree with the numerical
 operator in every sector \(j\le120\), to \(4.4\times10^{-12}\).
 
 \begin{proposition}[The grading of \(\alpha\); certified]\label{prop:sfalpha}
 Along \(a_s=s\,a_\alpha\), \(0\le s\le1\), the spectral flow from \(\theta\) to
 \(\alpha\) is \(1\). It occurs in sector \(0\) alone.
 \end{proposition}
-\begin{proof}[Argument]
-For a continuous family of finite Hermitian matrices the spectral flow is the
-change in the number of negative eigenvalues between the ends. From the closed
-forms, for \(j\ge3\),
+\begin{proof}
+The closed forms hold for every \(j\). At \(\theta\), \(S(k)\) is the classical spectrum of the
+round three-sphere: curl \(-(k+2)\) and \(+k\) on coexact forms in our orientation, and the exact pairs
+\(\pm\sqrt{k(k+2)}\) from the Laplacian \cite{baer,cv}. At \(\alpha\), the operators \(D_i\)
+in sector \(j\) are the generators of \(V_j\otimes V_2\), and \(K\) is the same linear
+expression in the \(D_i\) at both ends. It therefore commutes with the Clebsch--Gordan
+decomposition of \(V_j\otimes V_2\), and on each summand \(V_k\) it is the \(\theta\)-operator
+of sector \(k\). That gives the decomposition stated above. For a continuous family of
+finite Hermitian matrices the spectral flow is the change in the number of negative
+eigenvalues between the ends. From the closed forms, for \(j\ge3\),
 \[
 N^-_j(\theta)=3\big[(j+1)+(j+3)\big]=6j+12,
 \]
@@ -64,13 +71,13 @@ no \(2I\) invariant, \(m_1=m_2=0\). (In sector \(2\) the identity fails: the cop
 \(S(0)\) at \(\alpha\) has three negative eigenvalues and a zero, since on the
 three-sphere itself \(\alpha\) is gauge equivalent to \(\theta\).)
 \end{proof}
-The argument rests on the two closed forms, and both are now certified. The diagonal \(U(1)\) charge
+The proof covers every sector. It is also verified independently, by exact computation. The diagonal \(U(1)\) charge
 \(J^{\mathrm{spin}}_z+J^{\mathrm{adj}}_z+L^{\mathrm{frame}}_z\) commutes with \(K_{a_s}\) and splits each sector into
 blocks of size at most \(12\). In a similar basis every entry of \(K\) is a Gaussian rational. The block characteristic
 polynomials, computed exactly, reproduce the closed forms as identities of integer polynomials in every sector
 \(j\le60\) at both ends. Because every root is real, Descartes' rule gives the exact inertia: \(9\to8\) negative
 eigenvalues in sector \(0\), equal counts in every other sector, and exactly three zero modes, all in sector \(0\) at
-\(\theta\). The closed forms carry the count to every \(j>60\). The proposition is therefore proved. In sector \(0\) the
+\(\theta\). This verification does not use the closed forms. It agrees with the proof in every sector it covers. In sector \(0\) the
 determinant along the path is exactly
 \[
 \det K_{a_s}\big|_{j=0}=2^{15}\,s^6\,(s+1)^5\,(2s-1),

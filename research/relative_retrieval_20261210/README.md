@@ -6,6 +6,8 @@ Read the [frozen registration](../../docs/research/geometric-ranker-20261208/REG
 
 ## Tests first
 
+**Next gate, specification only:** [R2: relative-assisted candidate ranking](../../docs/research/geometric-ranker-20261208/REGISTRATION-RELATIVE-RANKING-R2.md). It keeps the original candidate lists and frozen top-25 relatives, tests relationship-only ranking and fixed fusion against B0 and ordinary neighbor baselines, and requires mechanism-removal controls. R2 has not been implemented or scored; the fresh holdout remains sealed.
+
 Python 3.12, NumPy, SciPy, pandas and threadpoolctl:
 
 ```powershell

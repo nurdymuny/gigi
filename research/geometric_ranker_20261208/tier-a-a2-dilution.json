@@ -1,0 +1,18 @@
+{
+ "queries": 250,
+ "C5_lists_reproduced": 250,
+ "C5_order_reproduced": 250,
+ "C5_max_score_diff": 7.105427357601002e-15,
+ "mrr": {
+  "base": 0.5550056171279701,
+  "A": 0.5240981030605476
+ },
+ "diff": -0.03090751406742254,
+ "ci95": [
+  -0.0476625572859784,
+  -0.015950917252061887
+ ],
+ "improved": 11,
+ "worsened": 52,
+ "encoder_export_sha256": "7043bd60a24ddb352e2eb50c69115e8782a1b08731ef428e2af2af0300a7dcd8"
+}

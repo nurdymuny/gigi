@@ -1,0 +1,35 @@
+{
+ "notebook_sha256": "5289e1c9a4a68de9b59bda4a51c26c006a61c6808a502eaf5e7ef6fd7ccb02ac",
+ "kernel_metadata_sha256": "b250056f3ef85ec9ba877fc26bb5ba1311ddc30304d5813c04f27f5c1ca35212",
+ "asset_manifest_sha256": "6d8b69c37178154c36b7f94c03b5b0efb2d4dc98b381f1e1e848fe9bbb336584",
+ "embedded_files": {
+  "runtime_assets.py": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+  "inference_adapter.py": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+  "baseline_head.py": "ff6854e212f7196f745bfda1cd044428f1145ced4292399fbae1ca9a22af22be",
+  "run_baseline.py": "031c4ef9efd40bc229bfa3412e1e2f4faa02936eec83ac28d9e5d873cd7b4d66",
+  "runtime_preflight.py": "8c198bfe3839147727c1178e8f0adea9d8d152018c11662fdbb5c604c3c951e8",
+  "submission_contract.py": "20935ca934ade193d1f8dfe9001a6ce7a074bda211874f7a41ba8c93500f5e43",
+  "asset-manifest.json": "6d8b69c37178154c36b7f94c03b5b0efb2d4dc98b381f1e1e848fe9bbb336584",
+  "baseline_heads.json": "e9f549f50f6dacb74f6c5e4fd9d0ad53922b05ce8372dbd45d8a5b939588b8e3",
+  "UPSTREAM_CODE_LICENSE.txt": "cfa70e674b198926d600d43d48fc758cda21ce4e02fd07a3e3a6c2bc6532768c",
+  "tier_a_rule.py": "472a5598cbc40c13cd4aec1aaee46425bf0a1bc0a991799a474a7f0f5716b3eb"
+ },
+ "b0_unchanged_files": [
+  "runtime_assets.py",
+  "inference_adapter.py",
+  "baseline_head.py",
+  "run_baseline.py",
+  "runtime_preflight.py",
+  "submission_contract.py",
+  "baseline_heads.json",
+  "UPSTREAM_CODE_LICENSE.txt"
+ ],
+ "pool_dataset": "missgigi/casmi26-tier-a-pool",
+ "pool_files": {
+  "pool_meta.parquet": "329111739ddc54e0652dab935f841c7a89f2fc614d3c00f366c1976a74a91e7a",
+  "pool_fp.npy": "99b48190a6f4691bb307f7f973d810de6e284b5385778e85a0b47018c6bb2496",
+  "pool_frag_mass.npy": "867d8718de161c5d6232ea8a249d6c6a89b4bfbaaf2d043fc431f6594b088b77",
+  "pool_frag_off.npy": "95fe6e1c1c400441d2a9d2f27ece4d41a51d2cc66df12882b4d220eeb08ef9d7",
+  "fp_bits.npy": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677"
+ }
+}

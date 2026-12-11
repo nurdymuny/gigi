@@ -92,3 +92,43 @@ negative eigenvalues and one zero, not $(j-1)+(j+1)=4$ negatives, so $N^-_2(\alp
 claim, because $m_1=m_2=0$: sectors 1 and 2 carry no $2I$ invariant. E2 now reads: equal counts for every $j\ge3$,
 $9\to8$ in sector 0, and $m_1=m_2=0$. **G-b** additionally checks $m_1=m_2=0$ from the Molien series in exact
 arithmetic. Nothing else changes.
+
+## Amendment 2 (11 December 2026, before any F2-cert code): exact charge blocks replace interval inertia
+
+**What I found before writing code.** The diagonal U(1) charge
+$$Q = J_z^{\text{spin}}\otimes1\otimes1 + 1\otimes J_z^{\text{adj}}\otimes1 + 1\otimes1\otimes L_z^{\text{frame}},\qquad J^{\text{adj}}_i=\tfrac i2T_i,$$
+with the frame generator acting on the 1-form index the way $J^{\text{adj}}$ acts on $\mathfrak{su}(2)$ and trivially on
+$\Omega^0$, commutes with $K_{a_s}$. This was checked numerically at $s=0$, $0.37$ and $1$ for $j\in\{0,1,2,5,12\}$, to
+$10^{-10}$. Each room $j$ then splits into charge blocks of size at most 12.
+
+**The new method, exact throughout.**
+1. **An integer-friendly basis.** Use the spin basis $g_k=e_k/(c_1\cdots c_k)$, in which $J_+g_k=g_{k-1}$ and
+   $J_-g_{k-1}=k(j-k+1)\,g_k$, and the unnormalised spherical bases $(1,\pm i,0)$ and $(0,0,1)$ for the internal and
+   frame indices. This is a similarity transform: it preserves characteristic polynomials, and every entry becomes a
+   Gaussian rational. The charge operator must come out **exactly** diagonal in this basis, and every nonzero entry of
+   $K$ must lie inside a charge block. **That is the exact conservation check; any violation refuses.**
+2. **E3, exact instead of interval.** For each block $M$, compute the characteristic polynomial $P(z)=p(z)^2$ of the
+   real form $\begin{pmatrix}A&-B\\B&A\end{pmatrix}$ of $M=A+iB$ exactly (FLINT `fmpq_mat`). Because $M$ is similar to a
+   Hermitian matrix, every root of $P$ is real, so Descartes' rule counts the positive and negative roots **exactly**.
+   The zero multiplicity is the order of $P$ at 0. All counts are halved for $p$. This is done for **every room
+   $j\le60$** at $\theta$ and at $\alpha$, not only the surviving ones.
+3. **E1, exact.** For every $j\le60$, the product of the block polynomials must equal $q_j(z)^2$:
+   - at $\theta$, $q_j=S_j^3$;
+   - at $\alpha$, $q_j=S_{j+2}S_jS_{j-2}$ (terms with negative index omitted);
+   - here $S_k(z)=(z^2-k(k+2))^{k+1}(z+k+2)^{k+3}(z-k)^{k-1}$ and $S_0=z(z+2)^3$.
+   
+   This replaces "symbolic for $j\le20$" with an exact identity of integer polynomials up to $j=60$. The written
+   tensor-identity argument still covers $j>60$.
+4. **E2** is unchanged: $\mathrm{SF}=\sum_jm_j[N^-_j(\theta)-N^-_j(\alpha)]$, with the $\theta$ kernel counted as
+   positive. The rooms $j\le60$ are taken from the exact counts of step 2, the rooms $j>60$ from the closed forms. G-b
+   also checks $m_1=m_2=0$.
+5. **E4, exact.** For room 0, compute $\det K_{a_s}$ as a polynomial in $s$ exactly (charge blocks, with $s$ symbolic).
+   Isolate its roots in $[0,1]$, and count exact inertia at rational points either side of each root.
+
+**Gates, restated.**
+- **G-a:** step 1's exact conservation check and E1 hold for every $j\le60$, at both ends.
+- **G-b:** E2 gives exactly 1.
+- **G-c:** step 2's counts equal the closed-form counts in every room $j\le60$, at both ends, with exactly 3 zeros in
+  room 0 at $\theta$ and none anywhere else.
+
+E4 is reported, not gated. **The interval-LDL route is dropped. It would certify less than this does.**

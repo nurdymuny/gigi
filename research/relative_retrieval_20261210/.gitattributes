@@ -1,0 +1,3 @@
+# Preserve the byte-exact Windows evaluation receipts and their published hashes.
+mac-oracle-results.json -text
+mac-oracle-evaluation-receipt.json -text

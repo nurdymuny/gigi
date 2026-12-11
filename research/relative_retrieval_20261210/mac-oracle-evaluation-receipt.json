@@ -1,0 +1,10 @@
+{
+  "adapter_commit": "bf02a361a35079bbbf31cfbc10f9c814dda7f730",
+  "freeze_sha256": "b5547465a08b883a2c476018f022ba1af831dd83f0f313958488949ac8cc5176",
+  "oracle_sha256": "87fd19f4bcdb5fc3dd312b2637596d9b4fe83786141b75ce60785d66b378501c",
+  "results_sha256": "2644a5ba6fba00de7fda730b2adf4cdf9b5232df756487bf1c1153907cdca68a",
+  "evaluation_private_sha256": "32508a622648ce4b44cdca9a2cff5e05e7bbd799569ace8c663e6b5a38d4b7e2",
+  "frozen_tree_sha256_before": "c05f56fd94efe3ed109498e31597a93376767781a2fdbafe7d1ec4e3f4f6fb53",
+  "frozen_directory_unchanged": true,
+  "gate_pass": true
+}

@@ -2,6 +2,8 @@
 
 Bee Rosa Davis · 10 December 2026
 
+**11 December update:** this is the preserved failure record. The original-source Mac oracle was subsequently authenticated and evaluated through a separately committed adapter, without changing the frozen retrievals or this reconstruction evaluator. The registered gate passed; see the [result and receipts](RELATIVE-RETRIEVAL-R1-RESULTS.md). The chronology below describes the original stop.
+
 **The measured retrieval ran. The registered performance comparison is not yet available.** The evaluator correctly stopped when its catalog-based reconstruction found 83 oracle-feasible queries instead of the original 85. I have not relaxed that check or computed a ranking verdict on the changed target set.
 
 ## Completed

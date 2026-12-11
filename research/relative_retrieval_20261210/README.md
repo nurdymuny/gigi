@@ -2,7 +2,7 @@
 
 Read the [frozen registration](../../docs/research/geometric-ranker-20261208/REGISTRATION-RELATIVE-RETRIEVAL.md). This is a parent-retrieval gate on the already-open Tier 0 proxy. It is not a Kaggle submission, a molecule-ranker evaluation, a new geometric metric or a trained model. No reserved holdout is used.
 
-**Run status:** predictions and retrieval are complete and frozen; evaluation stopped on an oracle mismatch (83 versus 85 feasible queries). See the [failure receipt and Mac handoff](../../docs/research/geometric-ranker-20261208/RELATIVE-RETRIEVAL-R1-STATUS.md). No valid method comparison is available yet. Do not bypass that gate.
+**Run status (11 December):** the separately committed [original-source oracle adapter](../../docs/research/geometric-ranker-20261208/RELATIVE-RETRIEVAL-ORACLE-ADAPTER.md) verified the 235/85 census and scored the unchanged frozen retrievals. The registered gate passed: primary hit@25 is 63/250, versus 17/250 mass-only and 7.1875/250 mean random. See [results and receipts](../../docs/research/geometric-ranker-20261208/RELATIVE-RETRIEVAL-R1-RESULTS.md). The [83-versus-85 reconstruction failure](../../docs/research/geometric-ranker-20261208/RELATIVE-RETRIEVAL-R1-STATUS.md) and original `run.py evaluate` remain unchanged; use the separate adapter for the authenticated Mac artifact.
 
 ## Tests first
 

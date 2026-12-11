@@ -1,0 +1,356 @@
+{
+  "methods": {
+    "predicted": {
+      "1": {
+        "mean": 0.116,
+        "ci": [
+          0.076,
+          0.156
+        ],
+        "expected_hit_queries": 29.0,
+        "hit_rate_oracle_feasible": 0.3411764705882353,
+        "mean_parent_recall_feasible": 0.16411170528817587
+      },
+      "5": {
+        "mean": 0.204,
+        "ci": [
+          0.156,
+          0.252
+        ],
+        "expected_hit_queries": 51.0,
+        "hit_rate_oracle_feasible": 0.6,
+        "mean_parent_recall_feasible": 0.42191155249978773
+      },
+      "25": {
+        "mean": 0.252,
+        "ci": [
+          0.2,
+          0.304
+        ],
+        "expected_hit_queries": 63.0,
+        "hit_rate_oracle_feasible": 0.7411764705882353,
+        "mean_parent_recall_feasible": 0.6474161785926492
+      },
+      "100": {
+        "mean": 0.288,
+        "ci": [
+          0.232,
+          0.344
+        ],
+        "expected_hit_queries": 72.0,
+        "hit_rate_oracle_feasible": 0.8470588235294118,
+        "mean_parent_recall_feasible": 0.7937017231134879
+      }
+    },
+    "soft_tanimoto": {
+      "1": {
+        "mean": 0.012,
+        "ci": [
+          0.0,
+          0.028
+        ],
+        "expected_hit_queries": 3.0,
+        "hit_rate_oracle_feasible": 0.03529411764705882,
+        "mean_parent_recall_feasible": 0.03529411764705882
+      },
+      "5": {
+        "mean": 0.036,
+        "ci": [
+          0.016,
+          0.06
+        ],
+        "expected_hit_queries": 9.0,
+        "hit_rate_oracle_feasible": 0.10588235294117647,
+        "mean_parent_recall_feasible": 0.0715686274509804
+      },
+      "25": {
+        "mean": 0.08,
+        "ci": [
+          0.048,
+          0.116
+        ],
+        "expected_hit_queries": 20.0,
+        "hit_rate_oracle_feasible": 0.23529411764705882,
+        "mean_parent_recall_feasible": 0.1797300738477209
+      },
+      "100": {
+        "mean": 0.14,
+        "ci": [
+          0.096,
+          0.184
+        ],
+        "expected_hit_queries": 35.0,
+        "hit_rate_oracle_feasible": 0.4117647058823529,
+        "mean_parent_recall_feasible": 0.36236737119090057
+      }
+    },
+    "mass_only": {
+      "1": {
+        "mean": 0.012,
+        "ci": [
+          0.0,
+          0.028
+        ],
+        "expected_hit_queries": 3.0,
+        "hit_rate_oracle_feasible": 0.03529411764705882,
+        "mean_parent_recall_feasible": 0.023529411764705882
+      },
+      "5": {
+        "mean": 0.04,
+        "ci": [
+          0.016,
+          0.064
+        ],
+        "expected_hit_queries": 10.0,
+        "hit_rate_oracle_feasible": 0.11764705882352941,
+        "mean_parent_recall_feasible": 0.10196078431372549
+      },
+      "25": {
+        "mean": 0.068,
+        "ci": [
+          0.04,
+          0.1
+        ],
+        "expected_hit_queries": 17.0,
+        "hit_rate_oracle_feasible": 0.2,
+        "mean_parent_recall_feasible": 0.18823529411764706
+      },
+      "100": {
+        "mean": 0.1,
+        "ci": [
+          0.064,
+          0.14
+        ],
+        "expected_hit_queries": 25.0,
+        "hit_rate_oracle_feasible": 0.29411764705882354,
+        "mean_parent_recall_feasible": 0.2745098039215686
+      }
+    },
+    "random": {
+      "1": {
+        "mean": 0.001625,
+        "ci": [
+          0.000625,
+          0.002875
+        ],
+        "expected_hit_queries": 0.40625,
+        "hit_rate_oracle_feasible": 0.004779411764705883,
+        "mean_parent_recall_feasible": 0.0022634432560903147
+      },
+      "5": {
+        "mean": 0.007875,
+        "ci": [
+          0.00375,
+          0.012875
+        ],
+        "expected_hit_queries": 1.96875,
+        "hit_rate_oracle_feasible": 0.023161764705882354,
+        "mean_parent_recall_feasible": 0.008646204693998813
+      },
+      "25": {
+        "mean": 0.02875,
+        "ci": [
+          0.0165,
+          0.042875
+        ],
+        "expected_hit_queries": 7.1875,
+        "hit_rate_oracle_feasible": 0.08455882352941177,
+        "mean_parent_recall_feasible": 0.0421700195229607
+      },
+      "100": {
+        "mean": 0.075875,
+        "ci": [
+          0.051625,
+          0.10275
+        ],
+        "expected_hit_queries": 18.96875,
+        "hit_rate_oracle_feasible": 0.22316176470588237,
+        "mean_parent_recall_feasible": 0.15048762307953484
+      }
+    },
+    "random_exact": {
+      "1": {
+        "mean": 0.0015076126353703327,
+        "ci": [
+          0.000798248155721391,
+          0.002401237271079505
+        ],
+        "expected_hit_queries": 0.3769031588425832,
+        "hit_rate_oracle_feasible": 0.004434154809912743,
+        "mean_parent_recall_feasible": null
+      },
+      "5": {
+        "mean": 0.007215068207228003,
+        "ci": [
+          0.003910850500437098,
+          0.011293282471439525
+        ],
+        "expected_hit_queries": 1.8037670518070008,
+        "hit_rate_oracle_feasible": 0.021220788844788244,
+        "mean_parent_recall_feasible": null
+      },
+      "25": {
+        "mean": 0.029702617482727702,
+        "ci": [
+          0.017776590095748432,
+          0.04368016823923982
+        ],
+        "expected_hit_queries": 7.425654370681926,
+        "hit_rate_oracle_feasible": 0.08736063965508149,
+        "mean_parent_recall_feasible": null
+      },
+      "100": {
+        "mean": 0.07799922424807335,
+        "ci": [
+          0.05356208333039041,
+          0.10464919304315459
+        ],
+        "expected_hit_queries": 19.499806062018337,
+        "hit_rate_oracle_feasible": 0.22940948308256862,
+        "mean_parent_recall_feasible": null
+      }
+    },
+    "mismatched": {
+      "1": {
+        "mean": 0.004,
+        "ci": [
+          0.0,
+          0.012
+        ],
+        "expected_hit_queries": 1.0,
+        "hit_rate_oracle_feasible": 0.011764705882352941,
+        "mean_parent_recall_feasible": 0.00392156862745098
+      },
+      "5": {
+        "mean": 0.008,
+        "ci": [
+          0.0,
+          0.02
+        ],
+        "expected_hit_queries": 2.0,
+        "hit_rate_oracle_feasible": 0.023529411764705882,
+        "mean_parent_recall_feasible": 0.0196078431372549
+      },
+      "25": {
+        "mean": 0.024,
+        "ci": [
+          0.008,
+          0.044
+        ],
+        "expected_hit_queries": 6.0,
+        "hit_rate_oracle_feasible": 0.07058823529411765,
+        "mean_parent_recall_feasible": 0.048039215686274506
+      },
+      "100": {
+        "mean": 0.072,
+        "ci": [
+          0.04,
+          0.104
+        ],
+        "expected_hit_queries": 18.0,
+        "hit_rate_oracle_feasible": 0.21176470588235294,
+        "mean_parent_recall_feasible": 0.19411764705882353
+      }
+    }
+  },
+  "predicted_minus_at_25": {
+    "mass_only": {
+      "mean": 0.184,
+      "ci": [
+        0.128,
+        0.244
+      ]
+    },
+    "random": {
+      "mean": 0.22325,
+      "ci": [
+        0.168625,
+        0.27975
+      ]
+    },
+    "soft_tanimoto": {
+      "mean": 0.172,
+      "ci": [
+        0.12,
+        0.224
+      ]
+    },
+    "mismatched": {
+      "mean": 0.228,
+      "ci": [
+        0.176,
+        0.28
+      ]
+    }
+  },
+  "gate_pass": true,
+  "pool_queries_with_relative": 85,
+  "pool_recall_feasible": 1.0,
+  "verification": {
+    "oracle_sha256": "87fd19f4bcdb5fc3dd312b2637596d9b4fe83786141b75ce60785d66b378501c",
+    "freeze_sha256": "b5547465a08b883a2c476018f022ba1af831dd83f0f313958488949ac8cc5176",
+    "queries": 250,
+    "usable": 235,
+    "feasible": 85,
+    "official_identity_matches": 250,
+    "source_keys_in_np_fold": 250,
+    "source_keys_differing_from_official": 16,
+    "library_rows": 248439,
+    "pinned_inputs_verified": {
+      "workspace/cache/baseline/assets/casmi26-v2-pool/pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+      "workspace/cache/baseline/assets/casmi26-v2-pool/pool_fp.npy": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8",
+      "workspace/cache/baseline/assets/casmi26-v2-pool/fp_bits.npy": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+      "workspace/cache/baseline/assets/casmi26-v3-models/code/casmi/chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+      "workspace/cache/baseline/fold-safe/split.parquet": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e"
+    },
+    "labels_sha256": "d6bbb34ce974f23d14523572e7dfa226c1809ce91f3159b92b8d35b6e38b5d10",
+    "source_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "source_manifest_sha256": "5f6201bd618311da0cd50faa6169b84d71b08ba77a035e84ba2fd229493ffdaf",
+    "source_train_verification": "Matches the existing 7 December checksum receipt; raw train not reopened.",
+    "exporter_git_commit": "4d428ec9",
+    "exporter_sha256": "63904e1eb98654bea69a67163538dadb88f94c0136bf2eead4a5b8c157507c05",
+    "lattice_source_sha256": "bc5bf5145db55d781695a1f95a3f194a1d047f52c5ce02fdd6c5596e46ef0402",
+    "source_hash_basis": "Exact Git blob bytes (Mac LF); no arbitrary hash bypass.",
+    "no_fitting": true,
+    "holdout_opened": false,
+    "raw_training_table_opened": false,
+    "old_failure_receipt_sha256": "9f155c9d40ec224882a7daa93e2763f0c771c4a2505c814ee59a11f5d7f8d0d7",
+    "stage": "score",
+    "adapter_commit": "bf02a361a35079bbbf31cfbc10f9c814dda7f730",
+    "adapter_sha256": "d8739d342f4c2749ca2f35d43b1b008f777f2140101dd1096dd814ce6dd86c2b"
+  },
+  "retrieval": {
+    "queries": 250,
+    "library_rows": 248439,
+    "duplicate_library_keys": 0,
+    "shifts": 274,
+    "empty_pools": 0,
+    "pool_min": 2,
+    "pool_median": 2785.5,
+    "pool_max": 11080,
+    "seconds": 77.96211909999693,
+    "no_fitting": true,
+    "labels_read": false,
+    "pinned_inputs": {
+      "manifest": "e4f4624f3938ccd254bccab2f476f3fc136e2e942996097ac0392603074a0035",
+      "adapter": "93bc2b34946d5fb2865d09bfd76dca6c4224508914d0be41c58438dd3e041acd",
+      "runtime": "10e270746d61e39f90a5c02ac4c44a6e40aff9fa46a56da680673ac6b30d349a",
+      "rows": "01a352f64dbfad1ae2d5bfe7e3c45b332cf2c82f41d23b1dcb43ca88c012874e",
+      "split": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e",
+      "labels": "d6bbb34ce974f23d14523572e7dfa226c1809ce91f3159b92b8d35b6e38b5d10",
+      "lattice": "25a5b0224a82d6ce388b8c86036e75ce76e871ebe5c9aedee9fe7e362bf92b27"
+    },
+    "encoder_seconds": 89.16403640000135
+  },
+  "freeze_sha256": "b5547465a08b883a2c476018f022ba1af831dd83f0f313958488949ac8cc5176",
+  "oracle": {
+    "usable": 235,
+    "feasible": 85
+  },
+  "no_fitting": true,
+  "holdout_opened": false,
+  "no_kaggle_action": true,
+  "frozen_directory_unchanged": true,
+  "evaluation_seconds": 20.55573860000004,
+  "interpretation": "Parent retrieval only; not chemical reachability or molecule-ranking MRR"
+}

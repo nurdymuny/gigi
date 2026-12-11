@@ -1,0 +1,33 @@
+{
+  "oracle_sha256": "87fd19f4bcdb5fc3dd312b2637596d9b4fe83786141b75ce60785d66b378501c",
+  "freeze_sha256": "b5547465a08b883a2c476018f022ba1af831dd83f0f313958488949ac8cc5176",
+  "queries": 250,
+  "usable": 235,
+  "feasible": 85,
+  "official_identity_matches": 250,
+  "source_keys_in_np_fold": 250,
+  "source_keys_differing_from_official": 16,
+  "library_rows": 248439,
+  "pinned_inputs_verified": {
+    "workspace/cache/baseline/assets/casmi26-v2-pool/pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "workspace/cache/baseline/assets/casmi26-v2-pool/pool_fp.npy": "f02d91eeb4e2be5687ce678c199aa09a3acda1e821478372fc23fd1c7edf55e8",
+    "workspace/cache/baseline/assets/casmi26-v2-pool/fp_bits.npy": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+    "workspace/cache/baseline/assets/casmi26-v3-models/code/casmi/chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+    "workspace/cache/baseline/fold-safe/split.parquet": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e"
+  },
+  "labels_sha256": "d6bbb34ce974f23d14523572e7dfa226c1809ce91f3159b92b8d35b6e38b5d10",
+  "source_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "source_manifest_sha256": "5f6201bd618311da0cd50faa6169b84d71b08ba77a035e84ba2fd229493ffdaf",
+  "source_train_verification": "Matches the existing 7 December checksum receipt; raw train not reopened.",
+  "exporter_git_commit": "4d428ec9",
+  "exporter_sha256": "63904e1eb98654bea69a67163538dadb88f94c0136bf2eead4a5b8c157507c05",
+  "lattice_source_sha256": "bc5bf5145db55d781695a1f95a3f194a1d047f52c5ce02fdd6c5596e46ef0402",
+  "source_hash_basis": "Exact Git blob bytes (Mac LF); no arbitrary hash bypass.",
+  "no_fitting": true,
+  "holdout_opened": false,
+  "raw_training_table_opened": false,
+  "old_failure_receipt_sha256": "9f155c9d40ec224882a7daa93e2763f0c771c4a2505c814ee59a11f5d7f8d0d7",
+  "stage": "verify",
+  "adapter_commit": null,
+  "adapter_sha256": "d8739d342f4c2749ca2f35d43b1b008f777f2140101dd1096dd814ce6dd86c2b"
+}

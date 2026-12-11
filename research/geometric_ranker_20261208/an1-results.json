@@ -1,0 +1,51 @@
+{
+ "queries": 250,
+ "C0_base_mrr": 0.5550056171279701,
+ "C0_pass": true,
+ "generation_recall": 0.1,
+ "generation_hits": 25,
+ "products_median": 47.5,
+ "products_total": 8479,
+ "products_by_op": {
+  "methylation": 637,
+  "reduction": 696,
+  "acetylation": 473,
+  "hydroxylation": 6109,
+  "dehydroxylation": 407,
+  "demethylation": 146,
+  "deacetylation": 11
+ },
+ "truth_hits_by_op": {
+  "demethylation": 3,
+  "dehydroxylation": 4,
+  "hydroxylation": 3,
+  "methylation": 7,
+  "reduction": 7,
+  "deacetylation": 1
+ },
+ "arm_i_truth_removed": {
+  "mrr": 0.05465,
+  "ci95": [
+   0.030865000000000004,
+   0.08184999999999999
+  ],
+  "truth_in_top25": 23
+ },
+ "arm_ii_truth_present": {
+  "mrr": 0.5204598629389934,
+  "diff": -0.03454575418897669,
+  "ci95": [
+   -0.052696880374811315,
+   -0.017975786150621193
+  ],
+  "improved": 11,
+  "worsened": 50
+ },
+ "seconds": 229.83252000808716,
+ "rule": {
+  "G1_recall_ge_5pct": true,
+  "G2_armi_mrr_ge_0_02": true,
+  "G3_armi_gt_dilution": true,
+  "probe": true
+ }
+}

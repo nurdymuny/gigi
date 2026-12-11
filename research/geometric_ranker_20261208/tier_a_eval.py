@@ -160,5 +160,64 @@ def a1(workers=8):
     print(json.dumps(out, indent=1))
 
 
+def a2(npz_path, workers=8):
+    """A2 dilution on the 250 Enveda queries from the Windows encoder export (Amendment 3). All five heads are
+    held-out for these queries (np fold), so the deployed ensemble is the score. C5: the base arm reproduces the
+    Tier 0 lists exactly and the np_b0 ensemble scores (order exactly; values to 1e-3, GPU bf16 reruns)."""
+    import pandas as pd
+    import verify_development as V
+    from inference_adapter import Helpers, prepare_views
+    from runtime_assets import load_manifest, verify_assets, import_helpers
+    from baseline_head import load_package, score_ensemble, stable_order
+    T0 = Path.home() / "casmi26-data/tier0"
+    man0 = json.loads((T0 / "MANIFEST.json").read_text())
+    assert sha(T0 / "np_rows.parquet") == man0["np_rows_sha256"]
+    z = np.load(npz_path)
+    assert str(z["np_rows_sha256"]) == man0["np_rows_sha256"], "encoder export was not made from these rows"
+    CACHE = Path.home() / "casmi26-data/workspace/cache"
+    manifest = load_manifest(B0DIR / "asset-manifest.json", V.MANIFEST_HASH)
+    paths = verify_assets(manifest, dict(pool=CACHE / "baseline/assets/casmi26-v2-pool",
+                                         models=CACHE / "baseline/assets/casmi26-v3-models", folds=CACHE / "baseline/fold-safe"))
+    helpers = Helpers(*import_helpers(paths, B0DIR / "local-work/ta2-main"))
+    frame = pd.read_parquet(T0 / "np_rows.parquet")
+    frame["row_id"] = frame["row_id"].astype("int64")
+    plan = prepare_views(frame, helpers)
+    lay = [(str(m), int(s), int(a), int(b)) for m, s, a, b in zip(z["molecule_id"], z["start"], z["singles"], z["merges"])]
+    assert lay == [(g.molecule_id, g.start, g.singles, g.merges) for g in plan.groups], "view plan differs from the export"
+    assert len(plan.items) == len(z["z"])
+    lists = json.loads((T0 / "np_lists.json").read_text())
+    b0 = np.load(T0 / "np_b0.npz")
+    package = load_package(B0DIR / "assets/baseline_heads.json", V.read(B0DIR / "head-assets.json")["assets"]["baseline_heads.json"])
+    nbits = manifest["encoder"]["output_bits"]
+    res = {}
+    for arm, pool_dir in {"base": str(CACHE / "baseline/assets/casmi26-v2-pool"), "A": str(TA / "pool-A")}.items():
+        with ProcessPoolExecutor(max_workers=workers, initializer=init_worker,
+                                 initargs=(paths, pool_dir, str(npz_path), nbits, arm)) as ex:
+            res[arm] = dict(ex.map(compute, plan.groups, chunksize=2))
+    off = b0["offsets"]
+    rr = {"base": [], "A": []}
+    c5_lists = c5_order = 0
+    c5_maxdiff = 0.0
+    for q, (mid, L) in enumerate(lists.items()):
+        for arm in ("base", "A"):
+            ids, pids, b8, bl = res[arm][mid]
+            s = score_ensemble(package, b8, bl)
+            if arm == "base":
+                c5_lists += ids == L["identities"] and pids == L["pids"]
+                ref = b0["b0"][off[q]:off[q + 1]]
+                c5_maxdiff = max(c5_maxdiff, float(np.max(np.abs(np.asarray(s) - ref))))
+                c5_order += stable_order(s, ids) == stable_order(ref, L["identities"])
+            rr[arm].append(rr25([ids[k] for k in stable_order(s, ids)], L["truth"]))
+    d = np.array(rr["A"]) - np.array(rr["base"])
+    rng = np.random.default_rng(20261210)
+    bs = np.array([d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)])
+    out = dict(queries=len(lists), C5_lists_reproduced=c5_lists, C5_order_reproduced=c5_order,
+               C5_max_score_diff=c5_maxdiff, mrr=dict(base=float(np.mean(rr["base"])), A=float(np.mean(rr["A"]))),
+               diff=float(d.mean()), ci95=[float(np.quantile(bs, .025)), float(np.quantile(bs, .975))],
+               improved=int((d > 0).sum()), worsened=int((d < 0).sum()), encoder_export_sha256=sha(npz_path))
+    (HERE / "tier-a-a2-dilution.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"a1": a1}[sys.argv[1]]()
+    a2(sys.argv[2]) if sys.argv[1] == "a2" else a1()

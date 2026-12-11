@@ -185,6 +185,8 @@ def S(k):
 def closed(j, end):
     if end == "theta":
         return S(j) ** 3
+    if j == 0:
+        return S(2)                      # registered E1(b): room 0 at alpha is S(2) only (dimension 12)
     return S(j + 2) * S(j) * (S(j - 2) if j >= 2 else flint.fmpq_poly([1]))
 
 
@@ -195,11 +197,11 @@ def closed_counts(j, end):
             return 0, 0
         if k == 0:
             return 3, 1
-        return (k + 1) + (k + 3), 0
+        return (k + 1) + (k + 3), 0  # per copy of S(k); theta multiplies by 3
     if end == "theta":
         n, z = neg0(j)
         return 3 * n, 3 * z
-    parts = [neg0(j + 2), neg0(j)] + ([neg0(j - 2)] if j >= 2 else [])
+    parts = [neg0(2)] if j == 0 else [neg0(j + 2), neg0(j)] + ([neg0(j - 2)] if j >= 2 else [])
     return sum(p[0] for p in parts), sum(p[1] for p in parts)
 
 

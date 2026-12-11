@@ -1,0 +1,43 @@
+{
+  "kind": "an1_static_and_synthetic_preflight",
+  "reviewed_commit": "ef9307ba",
+  "notebook_sha256": "e2d3e92697ba3cf572c0f542942927fd2992405a2d23fcfa7d5b8ee60570c97c",
+  "metadata_sha256": "c2142526e096e017f1c299cc76d8e67eaf4831dea396f79f21772ecc2e9ac29a",
+  "embedded_module_sha256": "8054ba36928667dbfdf9ba21fc6b1cfcc095c828555883810f03f26917866915",
+  "r1_core_sha256": "b606f2db4d2e19fcf240c976d1913ff6205c56ae8da19782ce4926ebdc4abd0a",
+  "chemistry_sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+  "package_integrity_pass": true,
+  "b0_files_byte_identical": 9,
+  "private_notebook": true,
+  "internet_off": true,
+  "synthetic_findings": {
+    "parent_views": {
+      "actual": [
+        10.0,
+        0.0
+      ],
+      "r1_merged": [
+        0.0,
+        10.0
+      ],
+      "matches_r1": false
+    },
+    "contradictory_polarity": {
+      "an1_accepted_masses": 2,
+      "r1_accepted_masses": 0,
+      "r1_skipped": {
+        "polarity_mismatch": 2
+      }
+    },
+    "truth_present_cap": {
+      "evaluation_products": 49,
+      "notebook_products": 50,
+      "lists_identical": false
+    }
+  },
+  "ready_for_registered_probe": false,
+  "cohort_or_holdout_opened": false,
+  "fitting_or_inference": false,
+  "kaggle_upload_or_submission": false,
+  "scope": "Counterexamples establish semantic differences, not their cohort MRR impact."
+}

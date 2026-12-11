@@ -1,5 +1,7 @@
 # AN1 results: one-step analogs recover 10% of truths that no catalog holds; the registered rule says probe
 
+**Later Windows preflight qualification (11 December):** the original run-3 results below are preserved. [Static and synthetic checks](AN1-WINDOWS-PREFLIGHT.md) found differences in registered parent-view selection, polarity validation, and truth-present cap/dedup semantics. The private notebook was not uploaded or submitted from Windows. The registered-probe claim requires a corrected replay and per-query candidate-list parity; aggregate MRR parity alone is insufficient.
+
 Bee Rosa Davis · 11 December 2026 · Scored against [`REGISTRATION-ANALOG-AN1.md`](REGISTRATION-ANALOG-AN1.md) (930c02c6).
 Code: `an1_analogs.py`. Receipt: [`an1-results.json`](../../../research/geometric_ranker_20261208/an1-results.json).
 Products and per-query results stay private.

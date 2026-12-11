@@ -153,7 +153,7 @@ def real_charpoly(A, B):
     m = len(A)
     rows = [[A[r][c] for c in range(m)] + [-B[r][c] for c in range(m)] for r in range(m)] + \
            [[B[r][c] for c in range(m)] + [A[r][c] for c in range(m)] for r in range(m)]
-    M = flint.fmpq_mat(2 * m, 2 * m, [x for row in rows for x in row])
+    M = flint.fmpq_mat(2 * m, 2 * m, [flint.fmpq(x.numerator, x.denominator) for row in rows for x in row])
     return M.charpoly()
 
 

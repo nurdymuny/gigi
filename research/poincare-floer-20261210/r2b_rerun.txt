@@ -1,0 +1,41 @@
+50 True
+44 True
+36 True
+{
+ "controls": {
+  "C_theta": true,
+  "C_alpha_corrected": true,
+  "C_0": true,
+  "C_eta": true
+ },
+ "eta": {
+  "theta": "-361/60",
+  "alpha": "-23/20",
+  "beta": "9/20"
+ },
+ "rho_beta": "97/15",
+ "R2b": true,
+ "R2a": {
+  "50": {
+   "levels_predicted": 8,
+   "levels_numerical": 8,
+   "pass_": true,
+   "max_value_dev": 1.9091345571098373e-07
+  },
+  "44": {
+   "levels_predicted": 8,
+   "levels_numerical": 8,
+   "pass_": true,
+   "max_value_dev": 5.406061802659679e-07
+  },
+  "36": {
+   "levels_predicted": 8,
+   "levels_numerical": 8,
+   "pass_": true,
+   "max_value_dev": 0.00016360534545967198
+  }
+ },
+ "window": 12.5,
+ "seconds": 193.15231490135193,
+ "R2prime": "pass"
+}

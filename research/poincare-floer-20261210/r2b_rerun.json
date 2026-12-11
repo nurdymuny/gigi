@@ -1,0 +1,212 @@
+{
+ "controls": {
+  "C_theta": true,
+  "C_alpha_corrected": true,
+  "C_0": true,
+  "C_eta": true
+ },
+ "eta": {
+  "theta": "-361/60",
+  "alpha": "-23/20",
+  "beta": "9/20"
+ },
+ "rho_beta": "97/15",
+ "R2b": true,
+ "R2a": {
+  "50": {
+   "levels_predicted": 8,
+   "levels_numerical": 8,
+   "rows": [
+    {
+     "predicted": -12.0,
+     "predicted_mult": 13,
+     "numerical": -12.0,
+     "numerical_mult": 13,
+     "match": true
+    },
+    {
+     "predicted": -10.954451,
+     "predicted_mult": 11,
+     "numerical": -10.954451,
+     "numerical_mult": 11,
+     "match": true
+    },
+    {
+     "predicted": -8.0,
+     "predicted_mult": 9,
+     "numerical": -8.0,
+     "numerical_mult": 9,
+     "match": true
+    },
+    {
+     "predicted": -6.928203,
+     "predicted_mult": 7,
+     "numerical": -6.928203,
+     "numerical_mult": 7,
+     "match": true
+    },
+    {
+     "predicted": 6.0,
+     "predicted_mult": 5,
+     "numerical": 6.0,
+     "numerical_mult": 5,
+     "match": true
+    },
+    {
+     "predicted": 6.928203,
+     "predicted_mult": 7,
+     "numerical": 6.928203,
+     "numerical_mult": 7,
+     "match": true
+    },
+    {
+     "predicted": 10.0,
+     "predicted_mult": 9,
+     "numerical": 10.0,
+     "numerical_mult": 9,
+     "match": true
+    },
+    {
+     "predicted": 10.954451,
+     "predicted_mult": 11,
+     "numerical": 10.954451,
+     "numerical_mult": 11,
+     "match": true
+    }
+   ],
+   "pass_": true,
+   "max_value_dev": 1.9091345571098373e-07
+  },
+  "44": {
+   "levels_predicted": 8,
+   "levels_numerical": 8,
+   "rows": [
+    {
+     "predicted": -12.0,
+     "predicted_mult": 13,
+     "numerical": -12.0,
+     "numerical_mult": 13,
+     "match": true
+    },
+    {
+     "predicted": -10.954451,
+     "predicted_mult": 11,
+     "numerical": -10.954451,
+     "numerical_mult": 11,
+     "match": true
+    },
+    {
+     "predicted": -8.0,
+     "predicted_mult": 9,
+     "numerical": -8.0,
+     "numerical_mult": 9,
+     "match": true
+    },
+    {
+     "predicted": -6.928203,
+     "predicted_mult": 7,
+     "numerical": -6.928203,
+     "numerical_mult": 7,
+     "match": true
+    },
+    {
+     "predicted": 6.0,
+     "predicted_mult": 5,
+     "numerical": 6.0,
+     "numerical_mult": 5,
+     "match": true
+    },
+    {
+     "predicted": 6.928203,
+     "predicted_mult": 7,
+     "numerical": 6.928203,
+     "numerical_mult": 7,
+     "match": true
+    },
+    {
+     "predicted": 10.0,
+     "predicted_mult": 9,
+     "numerical": 10.000001,
+     "numerical_mult": 9,
+     "match": true
+    },
+    {
+     "predicted": 10.954451,
+     "predicted_mult": 11,
+     "numerical": 10.954452,
+     "numerical_mult": 11,
+     "match": true
+    }
+   ],
+   "pass_": true,
+   "max_value_dev": 5.406061802659679e-07
+  },
+  "36": {
+   "levels_predicted": 8,
+   "levels_numerical": 8,
+   "rows": [
+    {
+     "predicted": -12.0,
+     "predicted_mult": 13,
+     "numerical": -12.000126,
+     "numerical_mult": 13,
+     "match": true
+    },
+    {
+     "predicted": -10.954451,
+     "predicted_mult": 11,
+     "numerical": -10.954576,
+     "numerical_mult": 11,
+     "match": true
+    },
+    {
+     "predicted": -8.0,
+     "predicted_mult": 9,
+     "numerical": -8.000009,
+     "numerical_mult": 9,
+     "match": true
+    },
+    {
+     "predicted": -6.928203,
+     "predicted_mult": 7,
+     "numerical": -6.928212,
+     "numerical_mult": 7,
+     "match": true
+    },
+    {
+     "predicted": 6.0,
+     "predicted_mult": 5,
+     "numerical": 6.000013,
+     "numerical_mult": 5,
+     "match": true
+    },
+    {
+     "predicted": 6.928203,
+     "predicted_mult": 7,
+     "numerical": 6.928216,
+     "numerical_mult": 7,
+     "match": true
+    },
+    {
+     "predicted": 10.0,
+     "predicted_mult": 9,
+     "numerical": 10.000164,
+     "numerical_mult": 9,
+     "match": true
+    },
+    {
+     "predicted": 10.954451,
+     "predicted_mult": 11,
+     "numerical": 10.954614,
+     "numerical_mult": 11,
+     "match": true
+    }
+   ],
+   "pass_": true,
+   "max_value_dev": 0.00016360534545967198
+  }
+ },
+ "window": 12.5,
+ "seconds": 193.15231490135193,
+ "R2prime": "pass"
+}

@@ -41,7 +41,10 @@ $$\eta(K_\beta)=\tfrac{9}{20},\qquad \rho(\beta)=\eta_\beta-\eta_\theta=\tfrac{9
   13 states) has only 4 at $J_K=36$.
   - **Post-hoc diagnostic, not a gate.** At $J_K=44$ and $50$ that level holds all 13. Seven of them sit at
     $-12.0002$ to $-12.0005$, just outside the registered window edge. So at $J_K=50$, F3's descended $\beta$ reproduces
-    **every predicted level with its exact multiplicity**. The $J_K=36$ shortfall is truncation.
+    **every predicted level with its exact multiplicity**. ~~The $J_K=36$ shortfall is truncation.~~
+  - **Correction (R2′, same day).** The diagnosis above was wrong. R2′ (window $|\lambda|\le12.5$) found the full $-12$
+    level at $J_K=36$ too. The shortfall was the window edge cutting a degenerate level whose members sit at
+    $-12.000x$, not truncation.
 
 ## What it means
 
@@ -51,5 +54,5 @@ $$\eta(K_\beta)=\tfrac{9}{20},\qquad \rho(\beta)=\eta_\beta-\eta_\theta=\tfrac{9
   \pmod8$ through Auckly's identity, independent of F3's truncation. Combined with F2-cert, the $\mathbb Z/8$ gradings of
   both generators (1 and 5) are now exact. That is a consequence of R2b, not of R2 as a whole.
 - **Not new topology.** Whether Auckly or others list $\rho(\beta)$ for $\Sigma(2,3,5)$ is to be checked and disclosed.
-- **Next:** a clean re-registration of the controls with the corrected $k=0$ term, and of R2a at $J_K\ge44$ with a window
+- **Done the same day:** [R2′](poincare-floer-R2b-rerun-results-2026-12-11.md) passes. ~~Next:~~ a clean re-registration of the controls with the corrected $k=0$ term, and of R2a at $J_K\ge44$ with a window
   that does not cut a degenerate level, if a passing registered record is wanted.

@@ -136,6 +136,27 @@ convention of Fintushel and Stern \cite{saveliev}. This identifies the field
 reached by energy descent in Section~\ref{sec:beta} as the second irreducible
 flat connection by a second invariant, independent of its Chern--Simons value.
 
+\paragraph{\(\beta\) exactly, from twisted sectors.}
+The gap to \(\beta\) can also be read without the field. Every flat connection on \(\Sigma\) pulls back to \(S^3\) as
+\(g^{-1}dg\), with \(g\) equivariant for its holonomy, and gauge covariance makes \(K_a\) unitarily equivalent to the
+round operator on forms with the twisted invariance \(f(\gamma x)=\mathrm{Ad}\rho(\gamma)f(x)\). Hence the spectrum of
+\(K_a\) on \(\Sigma\) is \(\bigoplus_kS(k)^{\oplus n_k}\) with \(n_k=\dim(V_k\otimes\mathrm{Ad}\rho)^{2I}\): three
+trivial lines for \(\theta\), the icosahedral \(\mathbf 3\) for \(\alpha\), and its Galois conjugate \(\mathbf 3'\) for
+\(\beta\). The multiplicities follow from the characters of \(2I\) in \(\mathbb Q(\sqrt5)\). For \(\beta\) they begin
+\(n_k=0\) for \(k\le5\) and \(n_6=n_{10}=n_{14}=1\), so the smallest \(|\lambda|\) is exactly \(6\). With R1's continuation,
+\[
+\eta(K_\beta)=\tfrac{9}{20},\qquad \rho(\beta)=\tfrac{97}{15},
+\]
+exactly. The same machinery reproduces \(\eta(K_\theta)\) and \(\eta(K_\alpha)\). Through Auckly's identity
+\cite{auckly} and \(\mathrm{CS}(\beta)\equiv49/120\), this gives \(\mathrm{SF}(\theta\to\beta)\equiv5\pmod 8\) independently
+of the truncation in Table~\ref{tab:floer}, and it selects the lift \(\mathrm{CS}=-71/120\), the value measured for the
+descended field in Section~\ref{sec:beta}. The value \(97/15\) is implicit in \cite{fintushelstern,auckly}; the
+computation here is independent of it. Finally, the coupled operator at the descended field reproduces every predicted
+level with \(|\lambda|\le12.5\), values and multiplicities, to \(1.9\times10^{-7}\) at the largest truncation. That
+identifies the field with the \(\mathbf 3'\) connection by its spectrum as well. A first registered run of this
+comparison failed, on a control formula written wrongly at \(k=0\) and on a spectral window that cut a degenerate level;
+the corrected rerun passes.
+
 The four crossings are single and non-degenerate, at
 \(s=0.4994275\), \(0.5388906\), \(0.5411749\) and \(0.5434476\) (highest sector
 \(36\)), each from negative to positive. A coarser first locator reported the last
@@ -153,5 +174,7 @@ computation adds is the anatomy: the whole grade of \(\alpha\) is one vibration
 in sector \(0\), and the gap to \(\beta\) is four single vibrations. It also
 checks, on independent invariants, that the operator, the conventions and the
 field of Section~\ref{sec:beta} are the ones topologists use. The \(\beta\)
-computations are in truncation; the closed form of \(\beta\), and hence an exact
-\(\rho(\beta)\), remain open.
+grading mod \(8\) and \(\rho(\beta)\) are now exact through the twisted sectors; an explicit closed form of the
+descended field remains open. A natural conjecture is \(g=P/|P|\) for the degree-\(7\) polynomial intertwiner
+\(\mathbb C^2\to\mathbb C^2\) carrying \(\mathbf 2\) to the Galois-conjugate \(\mathbf 2'\): its topological degree
+\(49\) matches \(120\,\mathrm{CS}\equiv49\pmod{120}\).

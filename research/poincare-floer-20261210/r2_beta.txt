@@ -1,0 +1,27 @@
+controls {'C_theta': True, 'C_alpha': False, 'C_0': True, 'C_eta': True} rho_beta 97/15 2s
+{
+ "controls": {
+  "C_theta": true,
+  "C_alpha": false,
+  "C_0": true,
+  "C_eta": true
+ },
+ "eta": {
+  "theta": "-361/60",
+  "alpha": "-23/20",
+  "beta": "9/20"
+ },
+ "rho_alpha": "73/15",
+ "rho_beta": "97/15",
+ "rho_beta_in_predicted_class": true,
+ "implied_cs_lift_for_SF_minus3": "-71/120",
+ "R2a": {
+  "predicted_count": 72,
+  "numerical_count": 63,
+  "predicted_smallest_abs": 6.0,
+  "numerical_smallest_abs": 5.9999728642179475,
+  "pass": false
+ },
+ "seconds": 27.566022872924805,
+ "R2": "fail"
+}

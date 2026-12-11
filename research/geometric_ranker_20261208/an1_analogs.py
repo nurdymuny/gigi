@@ -80,7 +80,9 @@ def generate(group, measured, base_ids):
     zq = S["z"][group.start:group.start + group.singles].mean(axis=0)
     seen, prods = set(base_ids), []
     tally = {}
-    for op, (d, _) in OPS.items():
+    # registered order: parent score (desc), then operation (registration order), then site
+    queue = []
+    for oi, (op, (d, _)) in enumerate(OPS.items()):
         dm = delta(d)
         cand = set()
         for m in measured:
@@ -94,32 +96,33 @@ def generate(group, measured, base_ids):
         pids = S["lib"][idx]
         f = np.unpackbits(np.asarray(S["fp"][pids]), axis=1)[:, :S["nbits"]].astype(np.float64)
         sc = f @ zq
-        top = pids[np.lexsort((pids, -sc))][:TOP_PARENTS]
-        for p in top:
-            mol = Chem.MolFromSmiles(S["pool"].smiles.iloc[int(p)])
-            if mol is None:
-                continue
-            for r in S["rx"][op]:
-                for prod in r.RunReactants((mol,)):
-                    pm = prod[0]
-                    try:
-                        Chem.SanitizeMol(pm)
-                        smi = chem.standardize_smiles(Chem.MolToSmiles(pm))
-                    except Exception:
-                        continue
-                    if not smi:
-                        continue
-                    props = chem.mol_props(smi)
-                    if props is None or not any(abs(props[1] - m) / m * 1e6 <= PPM for m in measured):
-                        continue
-                    ident = canon(smi)
-                    if not ident or ident in seen:
-                        continue
-                    seen.add(ident)
-                    prods.append(dict(smiles=smi, identity=ident, formula=props[0], mass=props[1], op=op, parent=int(p)))
-                    tally[op] = tally.get(op, 0) + 1
-                    if len(prods) >= CAP:
-                        return prods, tally
+        o = np.lexsort((pids, -sc))[:TOP_PARENTS]
+        queue += [(-float(sc[k]), oi, int(pids[k]), op) for k in o]
+    for _, _, p, op in sorted(queue):
+        mol = Chem.MolFromSmiles(S["pool"].smiles.iloc[p])
+        if mol is None:
+            continue
+        for r in S["rx"][op]:
+            for prod in r.RunReactants((mol,)):
+                pm = prod[0]
+                try:
+                    Chem.SanitizeMol(pm)
+                    smi = chem.standardize_smiles(Chem.MolToSmiles(pm))
+                except Exception:
+                    continue
+                if not smi:
+                    continue
+                props = chem.mol_props(smi)
+                if props is None or not any(abs(props[1] - m) / m * 1e6 <= PPM for m in measured):
+                    continue
+                ident = canon(smi)
+                if not ident or ident in seen:
+                    continue
+                seen.add(ident)
+                prods.append(dict(smiles=smi, identity=ident, formula=props[0], mass=props[1], op=op, parent=p))
+                tally[op] = tally.get(op, 0) + 1
+                if len(prods) >= CAP:
+                    return prods, tally
     return prods, tally
 
 

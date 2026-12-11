@@ -1,0 +1,27 @@
+{
+ "queries": 1280,
+ "C3_base_lists_reproduced": 1280,
+ "C4_base_ids_in_A": 1280,
+ "mrr_heldout": {
+  "base": 0.8553707165230602,
+  "A": 0.8442041299325546,
+  "diff": -0.011166586590505623,
+  "ci95": [
+   -0.01596639698785422,
+   -0.006539981494985548
+  ],
+  "improved": 12,
+  "worsened": 71
+ },
+ "mrr_ensemble_descriptive": {
+  "base": 0.858270608297952,
+  "A": 0.8451801893389549
+ },
+ "added_candidates": {
+  "median": 22.0,
+  "max": 150
+ },
+ "gate": "A1 passes iff MRR_A >= MRR_base - 0.015 (held-out head)",
+ "pool_A_manifest_sha256": "1c1d36471fa01942caf3b65f9fbbb56879c877bf1cd0b1720bcef610f24c270a",
+ "A1": "pass"
+}

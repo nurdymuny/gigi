@@ -173,11 +173,12 @@ def work(item):
     measured = np.asarray(STATE["helpers"].chem.neutral_mass([r["precursor_mz"] for r in group.rows],
                                                               [r["adduct"] for r in group.rows]), float)
     measured = measured[np.isfinite(measured) & (measured > 0)]
-    prods, tally = generate(group, measured, base_ids)
+    # arm (i) removes the truth from the base list, so generation de-duplicates against base minus truth
+    prods, tally = generate(group, measured, [i for i in base_ids if i != truth])
     gen_hit = any(d["identity"] == truth for d in prods)
     c0, _ = rank(group, base_pids, [], truth, False)
     rr_i, n_i = rank(group, base_pids, prods, truth, True)
-    rr_ii, n_ii = rank(group, base_pids, prods, truth, False)
+    rr_ii, n_ii = rank(group, base_pids, [p for p in prods if p["identity"] != truth], truth, False)  # truth already listed
     return dict(mid=mid, n_prod=len(prods), tally=tally, gen_hit=gen_hit, c0=c0, rr_i=rr_i, rr_ii=rr_ii,
                 products=prods, n_i=n_i, n_ii=n_ii)
 

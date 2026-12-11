@@ -44,7 +44,7 @@ S(j+2)\oplus S(j)\oplus S(j-2),
 omitting the terms with negative index. Both statements agree with the numerical
 operator in every sector \(j\le120\), to \(4.4\times10^{-12}\).
 
-\begin{proposition}[The grading of \(\alpha\)]\label{prop:sfalpha}
+\begin{proposition}[The grading of \(\alpha\); certified]\label{prop:sfalpha}
 Along \(a_s=s\,a_\alpha\), \(0\le s\le1\), the spectral flow from \(\theta\) to
 \(\alpha\) is \(1\). It occurs in sector \(0\) alone.
 \end{proposition}
@@ -64,15 +64,21 @@ no \(2I\) invariant, \(m_1=m_2=0\). (In sector \(2\) the identity fails: the cop
 \(S(0)\) at \(\alpha\) has three negative eigenvalues and a zero, since on the
 three-sphere itself \(\alpha\) is gauge equivalent to \(\theta\).)
 \end{proof}
-The argument rests on the two closed forms. The second is the tensor identity
-above. We have written it out, and its certification, together with interval
-inertia counts for every surviving sector up to \(60\), is registered as the next
-step; until then we call the proposition computed and its argument complete
-only modulo that check. Independently, a direct numerical spectral flow
-along the path, over every surviving sector to \(60\) with the tail checked to
-\(120\), finds exactly one crossing. It is in sector \(0\) at
-\(s=0.49999999975\), and every eigenvalue in sectors \(62\)--\(120\) stays at
-\(|\lambda|\ge60\). The count \(1\) agrees with Auckly's
+The argument rests on the two closed forms, and both are now certified. The diagonal \(U(1)\) charge
+\(J^{\mathrm{spin}}_z+J^{\mathrm{adj}}_z+L^{\mathrm{frame}}_z\) commutes with \(K_{a_s}\) and splits each sector into
+blocks of size at most \(12\). In a similar basis every entry of \(K\) is a Gaussian rational. The block characteristic
+polynomials, computed exactly, reproduce the closed forms as identities of integer polynomials in every sector
+\(j\le60\) at both ends. Because every root is real, Descartes' rule gives the exact inertia: \(9\to8\) negative
+eigenvalues in sector \(0\), equal counts in every other sector, and exactly three zero modes, all in sector \(0\) at
+\(\theta\). The closed forms carry the count to every \(j>60\). The proposition is therefore proved. In sector \(0\) the
+determinant along the path is exactly
+\[
+\det K_{a_s}\big|_{j=0}=2^{15}\,s^6\,(s+1)^5\,(2s-1),
+\]
+so the single crossing is the simple root \(s=\tfrac12\), where one eigenvalue moves from negative to positive. The
+factor \(s^6\) records Floer's rule at \(\theta\) as the path itself enforces it: the three zero modes leave zero like
+\(s^2\), and upward. A direct numerical spectral flow over every surviving sector to \(120\) agrees (F2).
+The count \(1\) agrees with Auckly's
 \(\mathrm{SF}(\theta,\alpha)=1\) \cite{auckly} and with Daemi's grading of
 \(\alpha\) \cite{daemi}. Our orientation is therefore opposite to that of
 Fintushel and Stern, in which \(\alpha\) has grade \(4\) \cite{fintushelstern}.

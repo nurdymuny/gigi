@@ -1,0 +1,59 @@
+j=0: theta {'neg': 9, 'zero': 3, 'pos': 0, 'max_block': 4, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 8, 'zero': 0, 'pos': 4, 'max_block': 4, 'e1_identity': True, 'counts_match_closed': True}  (0s)
+j=10: theta {'neg': 72, 'zero': 0, 'pos': 60, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 72, 'zero': 0, 'pos': 60, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True}  (0s)
+j=20: theta {'neg': 132, 'zero': 0, 'pos': 120, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 132, 'zero': 0, 'pos': 120, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True}  (1s)
+j=30: theta {'neg': 192, 'zero': 0, 'pos': 180, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 192, 'zero': 0, 'pos': 180, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True}  (3s)
+j=40: theta {'neg': 252, 'zero': 0, 'pos': 240, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 252, 'zero': 0, 'pos': 240, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True}  (6s)
+j=50: theta {'neg': 312, 'zero': 0, 'pos': 300, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 312, 'zero': 0, 'pos': 300, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True}  (11s)
+j=60: theta {'neg': 372, 'zero': 0, 'pos': 360, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True} alpha {'neg': 372, 'zero': 0, 'pos': 360, 'max_block': 12, 'e1_identity': True, 'counts_match_closed': True}  (18s)
+{
+ "jmax": 60,
+ "m1": 0,
+ "m2": 0,
+ "G_a": true,
+ "G_b": {
+  "sf_rooms_le_60": 1,
+  "m1_m2_zero": true,
+  "closed_form_tail_equal_counts_j3_to_1999": true,
+  "SF": 1
+ },
+ "G_c": {
+  "counts_match_closed_all": true,
+  "zero_modes_only_theta_room0": true
+ },
+ "E4": {
+  "det_room0": "32768*s**6*(s + 1)**5*(2*s - 1)",
+  "roots_in_0_1": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "1/2"
+  ],
+  "inertia_before_0": {
+   "neg": 9,
+   "zero": 0,
+   "pos": 3
+  },
+  "inertia_after_0": {
+   "neg": 9,
+   "zero": 0,
+   "pos": 3
+  },
+  "multiplicity_0": 6,
+  "inertia_before_1/2": {
+   "neg": 9,
+   "zero": 0,
+   "pos": 3
+  },
+  "inertia_after_1/2": {
+   "neg": 8,
+   "zero": 0,
+   "pos": 4
+  },
+  "multiplicity_1/2": 1
+ },
+ "seconds": 18.250181913375854,
+ "F2cert": "pass"
+}

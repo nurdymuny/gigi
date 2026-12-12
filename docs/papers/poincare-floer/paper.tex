@@ -33,7 +33,8 @@ A field reached by energy descent in an enlarged truncation approximates \(\beta
 Chern--Simons value, spectral flow \(-4\) from \(\alpha\) at three truncations, low spectrum level by
 level, and holonomy along representatives of all \(120\) loop classes. We also give the flat class
 \(\beta\) in closed form, as \(G^{-1}dG\) for a
-degree-\(49\) map \(G\) built from the unique lowest-degree polynomial intertwiner of \(\mathbf 2\) and \(\mathbf 2'\). Finally, the deformation operator of the
+degree-\(49\) map \(G\) built from the unique lowest-degree polynomial intertwiner of \(\mathbf 2\) and \(\mathbf 2'\), the classical rational map of the charge-\(7\)
+icosahedral Skyrmion. Finally, the deformation operator of the
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; at three squashings, its computed
 kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and an a priori
 bound closes every higher sector: numerical evidence of regularity in every sector, consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
@@ -440,8 +441,14 @@ As numerical checks, three random regular values each have exactly \(49\) preima
 is \(49\) to \(2\times10^{-14}\), against \(1\) for the identity; and the equivariance of \(G\) holds to
 \(9\times10^{-16}\) for all \(120\) elements. The sign is a genuine check: an antiholomorphic intertwiner would give
 degree \(-49\) and \(\mathrm{CS}=71/120\), which is not \(\beta\). The computation was registered before its code was
-written. The construction may well be classical, close to Klein's icosahedral forms; I have not found it stated, and
-claim only the explicit form and its checks. It describes the gauge class of \(\beta\); it does not say which
+written. The polynomial itself is classical. Up to rotations of source and target it is the degree-\(7\) map with
+icosahedral symmetry of Houghton, Manton and Sutcliffe \cite{hms}, the rational map of the charge-\(7\) Skyrmion,
+whose two components transform in the second two-dimensional representation of the binary icosahedral group
+\cite{bhs}; written with a five-fold axis along \(v_1\), its components are
+\(v_1^7\mp7v_1^5v_2^2-7v_1^2v_2^5\mp v_2^7\). The distribution of \(|P|\) on \(S^3\), which rotations of source and
+target preserve, agrees for the two forms (minimum over maximum \(0.86066\)). What is added here is the gauge-theoretic
+reading: the homogeneous lift of that rational map is a gauge transformation whose Maurer--Cartan form descends to
+\(\beta\), and its degree \(7^2=49\) is \(120\,\mathrm{CS}(\beta)\). I have not found this use of it stated. It describes the gauge class of \(\beta\); it does not say which
 representative the energy descent of Section~\ref{sec:beta} reached.
 
 
@@ -533,9 +540,13 @@ projections}, Appendix D, \href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/
 \bibitem{daemi} A.~Daemi, \emph{Chern--Simons functional and the homology cobordism group}, Example 3.21,
 \href{https://arxiv.org/abs/1810.08176}{arXiv:1810.08176}.
 \bibitem{floer} A.~Floer, \emph{An instanton-invariant for 3-manifolds}, Comm.\ Math.\ Phys.\ 118 (1988), 215--240.
+\bibitem{bhs} R.~A.~Battye, C.~J.~Houghton and P.~M.~Sutcliffe, \emph{Icosahedral Skyrmions}, J.\ Math.\ Phys.\ 44
+(2003), 3543--3554.
 \bibitem{fintushelstern} R.~Fintushel and R.~J.~Stern, \emph{Instanton homology of Seifert fibred homology three
 spheres}, Proc.\ London Math.\ Soc.\ (3) 61 (1990), 109--137,
 \href{https://doi.org/10.1112/plms/s3-61.1.109}{doi:10.1112/plms/s3-61.1.109}.
+\bibitem{hms} C.~J.~Houghton, N.~S.~Manton and P.~M.~Sutcliffe, \emph{Rational maps, monopoles and Skyrmions},
+Nucl.\ Phys.\ B 510 (1998), 507--537.
 \bibitem{magnus} S.~Blanes, F.~Casas, J.~A.~Oteo and J.~Ros, \emph{The Magnus expansion and some of its
 applications}, Phys.\ Rep.\ 470 (2009), 151--238.
 \bibitem{neb} G.~Henkelman, B.~P.~Uberuaga and H.~J\'onsson, \emph{A climbing image nudged elastic band method

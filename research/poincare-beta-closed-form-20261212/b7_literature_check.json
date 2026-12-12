@@ -1,0 +1,10 @@
+{
+ "ours": {
+  "min_over_max": 0.8606636329505865,
+  "meansq_over_maxsq": 0.833302501859641
+ },
+ "BHS": {
+  "min_over_max": 0.8606638287763964,
+  "meansq_over_maxsq": 0.8333681266787965
+ }
+}

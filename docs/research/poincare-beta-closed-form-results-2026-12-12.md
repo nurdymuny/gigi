@@ -31,6 +31,14 @@ where α, the identity map, has 1/120. The sign was a real test: an antiholomorp
 
 ## Scope
 
-This is the gauge class of β; the descent reached some representative of it in its own gauge, approximately flat. The
-construction may be classical (Klein's icosahedral forms). I haven't found it stated, and claim only the explicit form
-and its checks.
+This is the gauge class of β; the descent reached some representative of it in its own gauge, approximately flat. 
+
+## Literature (added after the run, not registered)
+
+**The polynomial is classical.** It is the degree-7 icosahedral rational map of Houghton–Manton–Sutcliffe (Nucl. Phys.
+B 510 (1998) 507), the map of the charge-7 Skyrmion. Battye–Houghton–Sutcliffe (J. Math. Phys. 44 (2003) 3543,
+eq. 3.12) write it with a five-fold axis along z as p₇ = x⁷ − 7x⁵y² − 7x²y⁵ − y⁷, q₇ = x⁷ + 7x⁵y² − 7x²y⁵ + y⁷, and note
+that its components form a basis of the second two-dimensional representation, which is **2′**. Our form is the same
+map in another frame: the distribution of |P| on S³, which unitary changes of source and target preserve, agrees
+(min/max 0.86066 for both; `b7_literature_check.py`). What I add is the gauge-theory reading: its homogeneous lift is
+the gauge transformation whose Maurer–Cartan form is β, and 7² = 49 = 120·CS(β). I haven't found that stated.

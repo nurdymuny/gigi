@@ -1,0 +1,32 @@
+# AN1 amendment 1: corrected registered gate passes
+
+Bee Rosa Davis · 11 December 2026
+
+The three [preflight findings](AN1-WINDOWS-PREFLIGHT.md) are corrected. The unchanged registered gate passes on all 250 already-open Tier 0 queries. This is a development proxy result, not a hidden-test score or proof of an advantage over B0 on Kaggle.
+
+The [amendment](AN1-AMENDMENT-1.md) was committed and pushed as `3085d2f60423d6494434e050f998b222c6043439` before code changes. The shared generator, evaluator, notebook adapter, planted tests and mutation receipts were committed and pushed as `d7769cd336131dbc7a7990b8a5ab2e79fe2c5397` before real scoring. No operations, parent budget, cap, cohort or decision thresholds changed.
+
+## Tests and replay
+
+Six planted tests pass. Four source-removal mutants fail by assertion with zero execution errors: single views substituted for merged views, polarity rejection removed, unknown-polarity rejection removed, and a capped arm-(i) list reused for arm (ii). The 51-product fixture returns 50 eligible products in the truth-present arm. [Control receipt](../../../research/geometric_ranker_20261208/an1-amendment1-controls.json).
+
+The development replay used the verified encoder cache `7043bd60a24ddb352e2eb50c69115e8782a1b08731ef428e2af2af0300a7dcd8`, unchanged B0 files, and the registered library of 248,439 structures. No encoder inference or fitting ran. Eight CPU workers completed scoring in 250.56 seconds, excluding subsequent bootstrap serialization and process cleanup.
+
+| Measurement | Corrected result | Fixed requirement |
+|---|---:|---|
+| C0 MRR@25 | 0.5550056171279701 | reproduces Tier 0 |
+| C0 per-query full ranking | 250/250 exact | cached B0 parity |
+| Generation recall | 25/250 = 10.0% | >= 5% |
+| Arm (i), truth removed, MRR@25 | 0.0548457143 [0.0310057143, 0.0820553333] | >= 0.02 |
+| Arm (ii), truth present, MRR@25 | 0.5202999153 | report dilution |
+| Arm (ii) change from C0 | -0.0347057018 [-0.0527709738, -0.0181982507] | arm (i) > absolute cost |
+
+All three decision conditions hold. Arm (i) places the truth in the top 25 for 24 queries. Arm (ii) improves reciprocal rank for 11 queries and worsens it for 50. There were 8,487 products in arm (i) and 8,476 in arm (ii), generated independently. No generation mass exclusions were needed on this cohort; the polarity controls remain necessary and are demonstrated synthetically.
+
+Intervals retain the original 10,000 query-bootstrap resamples, seed 20261210 and sequential draw order. No parameter was selected from this replay. The corrected gate was executed once. Existing runs 1–3, their results, the original build receipt and the preflight remain unchanged.
+
+[Complete corrected aggregate result](../../../research/geometric_ranker_20261208/an1-corrected-results.json). The full input/source hashes, ordered products, candidate evidence, scores, rankings and output freeze remain in the private `casmi-an1-20261211/corrected-run1` directory. Nothing private is published. The sealed holdout remains closed.
+
+## Conditional next stages
+
+At this record's creation, the gate permits the separate all-query notebook-module parity test. Exact product/candidate identities must precede feature/score comparisons at the predeclared `rtol=1e-10, atol=1e-10`, followed by exact rankings. A mismatch stops progression. Only successful parity permits the private end-to-end notebook run and one Kaggle probe. B0 at 0.295 remains the standing final unless that probe scores above 0.295.

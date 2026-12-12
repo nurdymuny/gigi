@@ -1,0 +1,40 @@
+{
+  "queries": 250,
+  "commit": "d7769cd336131dbc7a7990b8a5ab2e79fe2c5397",
+  "C0_base_mrr": 0.5550056171279701,
+  "C0_pass": true,
+  "C0_per_query_rank_parity": true,
+  "generation_hits": 25,
+  "generation_recall": 0.1,
+  "arm_i_truth_removed": {
+    "mrr": 0.05484571428571429,
+    "ci95": [
+      0.031005714285714286,
+      0.08205533333333331
+    ],
+    "truth_in_top25": 24
+  },
+  "arm_ii_truth_present": {
+    "mrr": 0.5202999153418334,
+    "diff": -0.03470570178613657,
+    "ci95": [
+      -0.05277097379907674,
+      -0.018198250703544836
+    ],
+    "improved": 11,
+    "worsened": 50
+  },
+  "generation_skipped": {},
+  "products_i": 8487,
+  "products_ii": 8476,
+  "rule": {
+    "G1_recall_ge_5pct": true,
+    "G2_armi_mrr_ge_0_02": true,
+    "G3_armi_gt_dilution": true,
+    "probe": true
+  },
+  "seconds": 250.55719409999438,
+  "device": "CPU; reused GPU encoder cache",
+  "no_fitting": true,
+  "holdout_access": false
+}

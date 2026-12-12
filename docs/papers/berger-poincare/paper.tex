@@ -15,7 +15,7 @@
 \newcommand{\EA}{\mathcal E}
 \title{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere}
 \author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
-\date{10 December 2026 \\ \small Working manuscript for review}
+\date{12 December 2026 \\ \small Working manuscript for review}
 
 \begin{document}
 \maketitle
@@ -46,18 +46,12 @@ cost and the remaining modes' reward are each about \(2/R\), and between
 the crossings they differ by at most about \(7/180\) of the cost: their ratio
 is exactly stationary at the round metric, and its maximum there is computed. Its local transverse curvatures distinguish the two wells,
 and separation bounds extend from the plane into a small neighbourhood.
-Leaving the homogeneous family, a computed relaxation from the condensed soft
-multiplet drains towards \(\beta\) (energy \(0.010\) at the last truncation and still
-falling): its Chern--Simons value
-approaches \(49/120\) to \(2\times10^{-8}\) at the round metric, in truncation.
-A registered elastic band finds an index-one pass between \(\alpha\) and that
-\(\beta\) field at about \(300\) times the sphaleron energy, an upper bound.
-Neither result establishes a controlled two-well quantum spectrum.
-These are relative Gaussian and classical results, not a comparison of
-interacting vacua.
-Read from the same sectors, the spectral flow gives the Floer gradings \(1\)
-and \(5\) of \(\alpha\) and \(\beta\), and \(\rho(\alpha)=73/15\) exactly: the known
-values, reached by a new route.
+Within the homogeneous family the instanton is unique up to translation and gauge: the
+flow at the inclusion has exactly one unstable direction for every \(t\).
+None of this establishes a controlled two-well quantum spectrum; these are relative
+Gaussian and classical results, not a comparison of interacting vacua. A companion paper
+\cite{companion} follows the field off the homogeneous family to \(\beta\), reads the
+Floer gradings from the same sectors, and tests the instanton's regularity.
 \end{abstract}
 
 \section{The same local field, different allowed vibrations}
@@ -134,12 +128,12 @@ the left multiplicity space from the right curl block. Taking
 \(\G\)-equivariants with the adjoint twist replaces the left multiplicity
 \(j+1\) of the cover by
 \begin{equation}
- m_\rho(j)=\langle \chi_j,\chi_{\Ad\rho}\rangle_\G,\qquad
- w_\rho(j)=m_\rho(j)-3m_0(j),\quad
- m_0(j)=\langle\chi_j,1\rangle_\G .
+ \nu_\rho(j)=\langle \chi_j,\chi_{\Ad\rho}\rangle_\G,\qquad
+ w_\rho(j)=\nu_\rho(j)-3\nu_0(j),\quad
+ \nu_0(j)=\langle\chi_j,1\rangle_\G .
  \label{eq:weights}
 \end{equation}
-We use \(m_\theta=3m_0\). All odd \(j\) vanish because the central
+We use \(\nu_\theta=3\nu_0\). All odd \(j\) vanish because the central
 element \(-1\) acts trivially on the twists. In the rest of the paper
 frequencies and energies are stated at \(R=1\) unless explicitly
 rescaled.
@@ -220,8 +214,8 @@ proof it comes from \(j=10\).
 \end{figure}
 
 \section{Relative one-loop energy at the round metric}
-Let \(K_\rho\) be the coexact heat trace of \((*d_\rho)^2\) and set
-\(\Da_\rho(\tau)=K_\rho(\tau)-K_\theta(\tau)\). The twisted and trivial
+Let \(Z_\rho\) be the coexact heat trace of \((*d_\rho)^2\) and set
+\(\Da_\rho(\tau)=Z_\rho(\tau)-Z_\theta(\tau)\). The twisted and trivial
 local bulk heat coefficients agree. After separating the scalar
 heat trace (for the exact one-forms), the difference also has the
 constant \(\dim H^0_{\rho}-\dim H^0_{\theta}=-3\): neither nontrivial
@@ -246,10 +240,10 @@ energy difference has the expression
    \int_0^\infty \tau^{-3/2}\big(\Da_\rho(\tau)+3\big)\,d\tau .
  \label{eq:energy}
 \end{equation}
-To see the normalization, split the Mellin integral at \(T>0\)
+To see the normalization, split the Mellin integral at \(\tau_0>0\)
 and integrate the small-time constant \(-3\) by analytic
-continuation. Its term at \(s=-1/2\) is \(6/\sqrt T\),
-equal to the integral of \(+3\) on \([T,\infty)\) in
+continuation. Its term at \(s=-1/2\) is \(6/\sqrt{\tau_0}\),
+equal to the integral of \(+3\) on \([\tau_0,\infty)\) in
 \eqref{eq:energy}. No extrapolation of the individual vacuum energies
 is required.
 
@@ -303,7 +297,7 @@ not exclude further zeros outside the two brackets.
 \end{theorem}
 \begin{proof}
 The endpoint signs follow from the computation and bounds below.
-These also give continuity: the spectral tails for \(\tau\ge T\)
+These also give continuity: the spectral tails for \(\tau\ge \tau_0\)
 are uniform on the parameter region used, as is the integrable
 small-time bound for \(\Da_\alpha+3\). Each retained level is
 continuous, so each bracket contains a zero by the intermediate value
@@ -327,13 +321,13 @@ end of this section.
 \end{figure}
 
 \subsection*{A sign enclosure that does not fit heat coefficients}
-For \(9/20\le t\le3\) choose \(T=1/20000\) and \(J=1800\).
-For the interval \([T,\infty)\) use the finite sum
+For \(9/20\le t\le3\) choose \(\tau_0=1/20000\) and \(J=1800\).
+For the interval \([\tau_0,\infty)\) use the finite sum
 \begin{equation}
- \frac{6}{\sqrt T}
+ \frac{6}{\sqrt{\tau_0}}
  +\sum_{j\le J}w_\alpha(j)
        \sum_{\lambda\ {\rm in}\ j} |\lambda|\,
-       \Gamma(-1/2,T|\lambda|^2),
+       \Gamma(-1/2,\tau_0|\lambda|^2),
  \label{eq:sum}
 \end{equation}
 before division by \(2\Gamma(-1/2)\). For \(j\ge1\) every cover
@@ -349,16 +343,16 @@ With \(|w_\alpha(j)|\le 6(j+1)\) and \(2(j+1)\) frequencies for
 \(j\ge1\), the unseen sectors in \eqref{eq:sum} contribute in
 absolute value at most
 \begin{equation}
- \frac{24}{\sqrt T}\,
- \frac{(J+2)^2e^{-T(J+1)^2/3}}{1-q},
- \qquad q=\left(\frac{J+3}{J+2}\right)^2e^{-T(2J+3)/3}.
+ \frac{24}{\sqrt{\tau_0}}\,
+ \frac{(J+2)^2e^{-\tau_0(J+1)^2/3}}{1-q},
+ \qquad q=\left(\frac{J+3}{J+2}\right)^2e^{-\tau_0(2J+3)/3}.
  \label{eq:high}
 \end{equation}
 This uses the integral bound
 \(\int_T^\infty \tau^{-3/2}e^{-\tau\lambda^2}d\tau
-\le 2e^{-T\lambda^2}/\sqrt T\) and a decreasing geometric ratio.
+\le 2e^{-\tau_0\lambda^2}/\sqrt{\tau_0}\) and a decreasing geometric ratio.
 
-For the integral below \(T\), the round deck displacement is at least
+For the integral below \(\tau_0\), the round deck displacement is at least
 \(\pi/5\), and the Berger metric gives a lower bound
 \(\min(1,\sqrt t)\pi/5>2/5\) throughout the region.
 Let \(f_\tau(s)=(4\pi\tau)^{-1/2}e^{-s^2/(4\tau)}\) and take an even
@@ -375,7 +369,7 @@ spectral multiplier, sufficient for a continuous kernel: factor through
 \((1+\Delta_p)^{-1}\) on each side and use \(H^2\) embedding in
 dimension three.
 
-For \(0<\tau\le T\), the Gaussian derivative estimate for \(0\le k\le4\)
+For \(0<\tau\le \tau_0\), the Gaussian derivative estimate for \(0\le k\le4\)
 is
 \[
  \int_{|s|\ge1/5}|f_\tau^{(k)}(s)|\,ds
@@ -394,21 +388,21 @@ is at most 4, and the rest is bounded by
 \(36\sum_{j\ge1}(j+1)^2/j^4\), using the frequency floor above.
 Since \(|\chi_{\Ad\rho}-3|\le4\), \eqref{eq:deck} is bounded by
 \(8\cdot10^{16}\tau^{-2}e^{-1/(200\tau)}\) in absolute value.
-Its contribution to the integral in \eqref{eq:energy} on \((0,T)\) is
+Its contribution to the integral in \eqref{eq:energy} on \((0,\tau_0)\) is
 therefore at most
 \begin{equation}
- 8\cdot10^{16}\,c^{-5/2}\Gamma(5/2,c/T),\qquad c=1/200.
+ 8\cdot10^{16}\,c^{-5/2}\Gamma(5/2,c/\tau_0),\qquad c=1/200.
  \label{eq:small}
 \end{equation}
 This bound uses the full omitted interval, not just the heat-trace
-value at \(T\).
+value at \(\tau_0\).
 
 \input{bracket-table}
 
 \subsection*{The derivative over the whole bracket}
 Write \(2\Gamma(-\tfrac12)\,\EA_\alpha=S+R_{\rm high}+R_{\rm small}\), with
 \(S\) the finite sum \eqref{eq:sum}, \(R_{\rm high}\) the sectors \(j>J\)
-and \(R_{\rm small}\) the integral below \(T\). For \(S'\) we use a Taylor
+and \(R_{\rm small}\) the integral below \(\tau_0\). For \(S'\) we use a Taylor
 model at the bracket midpoint to fourth order, computed with power-series
 ball arithmetic so that the cancellation between sectors is kept, and
 enclose the fifth coefficient over the whole bracket. Since
@@ -418,8 +412,9 @@ enclose the fifth coefficient over the whole bracket. Since
 
 For \(R_{\rm small}\) we differentiate the deck traces in \eqref{eq:deck}
 by Duhamel's formula,
-\(\partial_t\Tr(U_\gamma e^{-\tau K})=-\int_0^\tau
-\Tr(U_\gamma e^{-(\tau-\sigma)K}(\partial_tK)e^{-\sigma K})\,d\sigma\),
+\(\partial_t\Tr(U_\gamma e^{-\tau L_t})=-\int_0^\tau
+\Tr(U_\gamma e^{-(\tau-\sigma)L_t}(\partial_tL_t)e^{-\sigma L_t})\,d\sigma\),
+where \(L_t\) is the relevant Hodge Laplacian,
 and split each heat operator with a \(C^6\) cutoff equal to one on
 \(|s|\le1/5\) and zero on \(|s|\ge43/200\). The deck displacement is at
 least \(\min(1,\sqrt t)\,\pi/5\), which exceeds \(0.43\) on both brackets,
@@ -469,15 +464,15 @@ run on the cover \(SU(2)\), with the gauge transformation lifted. The rank-one a
 
 \begin{theorem}[An instanton for every squashing]
 For every \(t>0\) there is an anti-self-dual solution on
-\(\mathbb R\times M_t\) that tends to \(\alpha\) as \(\tau\to-\infty\) and to
-\(\theta\) as \(\tau\to\infty\), and lies in the family at every time, in the
+\(\mathbb R_r\times M_t\) that tends to \(\alpha\) as \(r\to-\infty\) and to
+\(\theta\) as \(r\to\infty\), and lies in the family at every time, in the
 plane \(M=\operatorname{diag}(a,b,b)\). Its action is \(8\pi^2/(120g^2)\). For
 \(t\ne1\) it is not the round path \(M=\lambda\mathbb 1\).
 \end{theorem}
 \begin{proof}
 The Berger metric is left-invariant, so \(*F_A\) is left-invariant
 whenever \(A\) is, and the anti-self-dual equation in temporal gauge,
-\(\partial_\tau A=-*F_A\), never leaves the family. On it the equation is
+\(\partial_r A=-*F_A\), never leaves the family. On it the equation is
 the gradient flow \(\dot M=-\mathsf K_t^{-1}\nabla c\), and on the plane
 \(\operatorname{diag}(a,b,b)\) it reads
 \[
@@ -515,7 +510,7 @@ positive root \(\sqrt{t+8}-\sqrt t\), the lowest frequency of the six-mode
 band: it escapes \(\alpha\) through the band's softest mode. At \(\theta\)
 the rates are the edge branches \(2\sqrt t\), in the direction \(E_{00}\), and
 \(2/\sqrt t\), in \(E_{11}+E_{22}\). Near \(\theta\) the orbit satisfies
-\(a=C\,e^{-2\sqrt t\,\tau}+\tfrac{t}{t-2}\,b^2+\dots\). For \(t>1\) it arrives tangent to the
+\(a=C\,e^{-2\sqrt t\,r}+\tfrac{t}{t-2}\,b^2+\dots\). For \(t>1\) it arrives tangent to the
 \(b\)-axis: for \(t>2\) with \(a\approx\tfrac{t}{t-2}b^2\), and for \(1<t<2\), where the first
 term decays more slowly and \(t/(t-2)<0\) while \(a>0\) forces \(C>0\), with
 \(a\sim C\,b^{t}\); at \(t=2\) the two terms resonate and \(a\sim b^2\log(1/b)\). For \(t<1\) it arrives tangent to the \(a\)-axis: the only curve
@@ -524,6 +519,8 @@ entering \(\theta\) along the faster direction is the strong-stable curve
 square that contains the instanton. Only at \(t=1\), where the rates coincide,
 does it arrive along the diagonal. This is the shape
 in Figure~\ref{fig:valley}.
+The integrated paths reproduce all of these
+rates to \(10^{-5}\).
 
 Within the homogeneous family the instanton is unique. The linearisation of the flow at \(\alpha\) has, with
 \(s=\sqrt t\), characteristic polynomial \(\lambda^3(s\lambda+4)^2(\lambda^2+2s\lambda-8)(s\lambda+2s^2+2)^2/s^4\). Its
@@ -532,22 +529,16 @@ rotations. So the unstable manifold of \(\alpha\) is one-dimensional modulo gaug
 (computed at \(t=0.4,1,3\)), one reaches \(\theta\) and is the instanton, and the other leaves every bounded set in finite
 time. Up to time translation and gauge, the planar instanton is therefore the only one in the homogeneous family. This
 matches the one-dimensional moduli space expected from \(\mathrm{SF}(\theta\to\alpha)=1\)
-(Section~\ref{sec:floer}). Against non-homogeneous perturbations we computed the deformation operator
-\(\partial_\tau-K_{A(\tau)}\) along the instanton. Because the instanton is homogeneous, it splits into one finite ODE
-operator per Peter--Weyl sector. In every surviving sector \(j\le36\), at \(t=0.4\), \(1\) and \(3\), the only kernel is
-the time translation in sector \(0\), and every cokernel vanishes. The index is \(1\) in sector \(0\) and \(0\) elsewhere,
-reproducing the spectral flow sector by sector. The decaying subspaces from the two ends meet at angles whose smallest
-singular value is at least \(0.81\). The instanton is therefore regular and locally unique up to translation against
-those perturbations. This is computed, not certified, and it covers neither sectors above \(36\) nor global uniqueness. The integrated paths reproduce all of these
-rates to \(10^{-5}\).
+\cite{companion}. Its regularity against non-homogeneous perturbations is examined in
+\cite{companion}.
 
 \paragraph{Separation along and off the valley.}
-Let \(\rho^2\) be the lowest eigenvalue of the background Feynman-gauge
+Let \(\varpi^2\) be the lowest eigenvalue of the background Feynman-gauge
 operator in the surviving \(j\ge12\) sectors divided by the spectral norm
 of the homogeneous Hessian \(H_0\). Using the spectral norm matters away
 from a minimum, where \(H_0\) can have negative eigenvalues. On the plane
 region \(0\le a,b\le1,\ c(a,b)\le1\), which contains the instanton,
-the reported lower bounds for \(\rho\) range from \(1.310\) at \(t=3\)
+the reported lower bounds for \(\varpi\) range from \(1.310\) at \(t=3\)
 to \(2.240\) at \(t=1\) on the nine-point grid. At \(t=1\) the smallest
 sampled ratio is not at \(\alpha\): the ratio at the corner \((a,b)=(1,0)\) is already lower.
 
@@ -562,16 +553,16 @@ The calculation bounds changes of the quadratic operator blocks away
 from the plane, using ball-arithmetic residuals in sectors \(12,20\)
 with padded floating-point norm estimates and an analytic bound for
 all \(j\ge24\). Table~\ref{tab:transverse} gives the largest tested radius
-with a reported lower bound \(\rho>1.3\). These are sufficient radii
+with a reported lower bound \(\varpi>1.3\). These are sufficient radii
 on the sampled \(t\)-grid, not thresholds where separation fails.
 
 \paragraph{One-loop potential along the valley.} Away from the flat points
 the relative Gaussian energy of the remaining modes,
 \[
- V_1(M)=\tfrac12\sum_{j\ge12}m_0(j)\big[\Tr\sqrt{(H+B B^*)_j}
+ V_1(M)=\tfrac12\sum_{j\ge12}\nu_0(j)\big[\Tr\sqrt{(H+B B^*)_j}
  -\Tr\sqrt{(B^* B)_j}\big]\Big|_\theta^M,
 \]
-where \(B\) is the infinitesimal gauge map and \(m_0(j)\) counts the copies
+where \(B\) is the infinitesimal gauge map and \(\nu_0(j)\) counts the copies
 of sector \(j\) that survive the quotient, needs renormalisation.
 We use \(\zeta\)-function regularisation at
 scale \(1/R\). The coefficient of \(\log\mu\) equals
@@ -620,7 +611,7 @@ transverse charge block and forbids coupling to the in-plane block.
 We differentiate the tower traces by the Daleckii--Krein formula
 and check the result against dense finite differences. Three
 finite-displacement tests, each along both normals with
-\(T=2\times10^{-3}\), give at most \(1.0\%\) relative discrepancy
+heat cutoff \(\tau_0=2\times10^{-3}\), give at most \(1.0\%\) relative discrepancy
 from the quadratic model at kinetic distance \(0.1\) and \(9.5\%\)
 at distance \(0.3\). These are pointwise checks, not uniform errors.
 
@@ -662,150 +653,6 @@ mass outside the tube. A revised coupling grid and a separation
 region covering the actual wavefunction are needed before testing
 the registered leakage criterion. We report no Stage 2 energies
 and make no ground-state claim.
-
-\section{Beyond the homogeneous family: a classical road towards \(\beta\)}
-\label{sec:beta}
-Proposition~\ref{prop:flat} places \(\theta\) and \(\alpha\) in the homogeneous family and
-\(\beta\) outside it. This section records what happens when the field is allowed
-to leave the family. All of it is at the round metric \(t=1\). The first statement
-is proved; the rest is computed in truncation and is not certified.
-
-\paragraph{The soft multiplet.}
-At the homogeneous background \(M=\lambda\mathbb 1\), the background Feynman
-operator in sector \(j\ge4\) has the exact eigenvalue \(j^2-4(j-1)\lambda\), with
-multiplicity \(j-3\) in each copy of \(V_j\). Its eigenvectors are orthogonal to
-the gauge directions. On the quotient the first sector with a 2I invariant is
-\(j=12\), where Klein's invariants have degrees \(12,20,30\). There the eigenvalue
-is \(144-44\lambda\) on a nine-fold multiplet, and it changes sign at
-\(\lambda^\ast=36/11\). The same identity gives \(j^2\) at \(\theta\) and \((j-2)^2\)
-at \(\alpha\), the free and twisted frequencies. Off the valley, the first
-sector-12 instability lies a Frobenius distance of about \(3.1\)--\(4.8\) from
-the two wells for \(0.4\le t\le3\) (sampled upper bounds). It is closer to
-\(\alpha\) than to \(\theta\), and sector 12 always goes first.
-
-\paragraph{Relaxation in an enlarged space.}
-We write a field on \(2I\backslash S^3\) as a homogeneous part plus the
-2I-invariant fields of sectors \(12,20,24,30\), each of which carries exactly one
-invariant. That is \(9+117+189+225+279\) real coordinates. Every integral is
-evaluated exactly, by a Hopf product rule of sufficient degree. We start from the
-condensed soft multiplet and minimise, adding one family of sectors at a time:
-\begin{center}\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-sectors & coordinates & energy at the end & Hessian there\\
-\midrule
-\(0,12\) & 126 & \(377.62\) & minimum\\
-\(0,12,20,24\) & 540 & \(0.1556\) & minimum\\
-\(0,12,20,24,30\) & 819 & \(0.0101\) & six shallow negative directions\\
-\bottomrule
-\end{tabular}
-\end{center}
-Energies are in the builder normalisation, in which the homogeneous sphaleron
-has energy \(1.5\). Each local minimum of a truncation is drained by the next
-sectors. The last point is not yet a minimum: the descent along its negative
-directions continues. The energy is still falling at the last truncation (\(0.0101\)),
-consistent with an approach to a flat connection (Figure~\ref{fig:enlarged}).
-
-\paragraph{Which flat connection.}
-In the left-invariant frame we evaluate the Chern--Simons form
-\[
-\omega=\epsilon^{ijk}A_i\!\cdot\!E_jA_k-\tfrac12\epsilon^{ijk}c_{jk}{}^{l}\,
-A_i\!\cdot\!A_l+2A_1\!\cdot\!(A_2\times A_3)
-\]
-and normalise it on the homogeneous family, where the flat point \(M=\mathbb 1\)
-is \(\alpha\) with \(\mathrm{CS}=1/120\). The sphaleron then has
-\(\mathrm{CS}=1/240\), half of \(\alpha\)'s, as it must. The relaxed fields give
-\[
-120\,\mathrm{CS}=-71.00040\ (540\text{ coordinates}),\qquad
-120\,\mathrm{CS}=-70.9999975\ (819\text{ coordinates}),
-\]
-and \(-71\equiv49\pmod{120}\). This is \(\beta\), with \(\mathrm{CS}=49/120\).
-The distance to it falls from \(3.3\times10^{-6}\) to \(2.1\times10^{-8}\) as the
-energy falls by a factor of \(15\). So, in the enlarged space, the soft multiplet
-is the start of a downhill road from the region of the valley into \(\beta\),
-the flat class that no homogeneous field reaches.
-
-\begin{figure}[tbp]
- \centering
- \includegraphics[width=0.66\linewidth]{figures/enlarged.pdf}
- \caption{Relaxing the condensed soft multiplet with more sectors free. The
- energy (circles) falls from \(377.6\) to \(0.0101\), and the Chern--Simons value
- approaches \(49/120\) (squares, distance mod 1). The dotted line is the homogeneous
- sphaleron. Computed at \(t=1\) in truncation; data in
- \texttt{figures/enlarged.csv}, read from the receipts by
- \texttt{make\_enlarged\_figure.py}.}
- \label{fig:enlarged}
-\end{figure}
-
-\paragraph{The pass to \(\beta\).}
-How high is the climb from \(\alpha\) to \(\beta\) along this road? We measured it with
-a climbing-image nudged elastic band of eleven fields between \(\alpha\) (\(M=\mathbb 1\))
-and the relaxed \(\beta\) field, in the 540-coordinate truncation. The method and its
-three pass/fail lines were registered before it ran. The first run, with the FIRE
-optimiser, hit its iteration cap with the largest force at \(3.6\times10^{-3}\),
-against the registered \(10^{-3}\). We record it as failed. A registered amendment
-replaced the optimiser with global L-BFGS on the band forces and restarted from that
-band.
-\begin{itemize}
-\item \emph{Convergence.} The largest force fell to \(9.0\times10^{-4}\).
-\item \emph{A pass.} The full Hessian at the top has exactly one negative eigenvalue,
-  \(-41.76\), beyond the six symmetry zero modes. Those lie between
-  \(-1.1\times10^{-6}\) and \(7.1\times10^{-6}\), with a gap to \(8.5\times10^{-4}\).
-\item \emph{The right ends.} The end fields have \(120\,\mathrm{CS}=1\) and
-  \(-71\equiv49\), and the value falls monotonically along the band
-  (Figure~\ref{fig:pass}).
-\end{itemize}
-So in this truncation there is a saddle of index one between \(\alpha\) and \(\beta\),
-at energy
-\[
-E_{\rm pass}=453.38\quad\text{(builder units)},
-\]
-about \(300\) times the homogeneous sphaleron. It is an upper bound. More sectors can
-only lower it. And the copy of \(\beta\) reached here is \(72/120\) of a
-Chern--Simons unit from \(\alpha\). The copy at \(49/120\) needs a large gauge
-transformation the truncation cannot express, so a lower pass to it is not excluded.
-
-\begin{figure}[tbp]
- \centering
- \includegraphics[width=\linewidth]{figures/pass.pdf}
- \caption{The converged band from \(\alpha\) to \(\beta\) at \(t=1\), in the
- 540-coordinate truncation. Left: energy, with the index-one saddle (diamond) at
- \(453.4\) and the homogeneous sphaleron (dotted). Right: \(120\,\mathrm{CS}\) along
- the band, from \(1\) at \(\alpha\) to \(-71\equiv49\pmod{120}\) at \(\beta\). Data in
- \texttt{figures/pass.csv}, read from the receipts by
- \texttt{make\_pass\_figure.py}.}
- \label{fig:pass}
-\end{figure}
-
-\paragraph{Checks.}
-An independent audit tested the evaluator against facts it was not tuned to:
-\begin{itemize}
-\item At \(A=0\) the sector-\(j\) Hessian is exactly \(0\), \(j^2\) and
-  \((j+2)^2\), with multiplicities \(3(j+1)\), \(3(j-1)\) and \(3(j+3)\): the
-  coexact spectrum \((k+1)^2\) of the unit sphere.
-\item On the homogeneous family \(M=\lambda\mathbb 1\) the energy is \(24(\lambda^2-\lambda)^2\):
-  zero at \(\theta\) (\(\lambda=0\)) and \(\alpha\) (\(\lambda=1\)), and \(3/2\) at the sphaleron
-  \(\lambda=1/2\). (The audit wrote this as \(\tfrac32(\mu^2-2\mu)^2\) with \(\mu=2\lambda\).)
-\item The variation of the Chern--Simons functional matches the curvature used
-  in the energy to \(10^{-10}\).
-\item The fields are invariant under the deck group to \(10^{-14}\).
-\end{itemize}
-It found no error in any reported value.
-
-\paragraph{What is not shown.}
-\begin{itemize}
-\item The minima and energies are those of a truncation. More sectors can only
-  lower them, and the approach to \(\beta\) is computed, not proved.
-\item The pass height is an upper bound, from one truncation and one copy of
-  \(\beta\). The lowest pass between the two classes, and whether it runs to the
-  nearer copy, are open.
-\item Nothing here is claimed for \(t\neq1\), and nothing is claimed about the
-  quantum spectrum. What follows for Section~\ref{sec:reversal} is only that a classical route to
-  the third flat class begins in the enlarged slow space, so a two-sector
-  picture of the low-lying states may be incomplete.
-\end{itemize}
-
-\input{floer-section}
 
 \section{What the reversal requires}\label{sec:reversal}
 In homogeneous coordinates the six frequencies at the inclusion
@@ -912,6 +759,8 @@ spheres: solution to Atiyah's problem},
 \bibitem{daemi} A.~Daemi, \emph{Chern--Simons functional and the homology
 cobordism group}, Example 3.21,
 \href{https://arxiv.org/abs/1810.08176}{arXiv:1810.08176}.
+\bibitem{companion} B.~R.~Davis, \emph{The Floer Grading of the Poincar\'e Sphere, Read from Its Spectrum},
+companion working manuscript, December 2026 (\texttt{docs/papers/poincare-floer}).
 \bibitem{cgt} J.~Cheeger, M.~Gromov and M.~Taylor, \emph{Finite
 propagation speed, kernel estimates for functions of the Laplace
 operator, and the geometry of complete Riemannian manifolds},

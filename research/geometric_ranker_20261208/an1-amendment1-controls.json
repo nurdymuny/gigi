@@ -1,0 +1,28 @@
+{
+  "clean_tests": 6,
+  "clean_pass": true,
+  "mutations": {
+    "remove_merged_views": {
+      "tests": 1,
+      "assertion_failures": 1,
+      "errors": 0
+    },
+    "remove_polarity_rejection": {
+      "tests": 1,
+      "assertion_failures": 1,
+      "errors": 0
+    },
+    "remove_unknown_polarity_rejection": {
+      "tests": 1,
+      "assertion_failures": 1,
+      "errors": 0
+    },
+    "reuse_capped_arm": {
+      "tests": 1,
+      "assertion_failures": 1,
+      "errors": 0
+    }
+  },
+  "source_sha256": "6857f6e68420e1b81ae1580759fb0f389986efa7309425c0b6831246e81ca8cb",
+  "real_data_read": false
+}

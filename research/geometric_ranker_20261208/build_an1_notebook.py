@@ -1,119 +1,78 @@
-"""Build the private Kaggle notebook for the single AN1 probe (REGISTRATION-ANALOG-AN1.md, ANALOG-AN1-RESULTS.md).
-
-B0's frozen notebook files byte-identical (same asset manifest and public datasets, the original casmi26-v2-pool), plus
-an1_kaggle.py and the 265 np-fold keys. The run cell calls an1_kaggle.run_an1 instead of run_baseline.run; run_an1 uses
-B0's own verification, encoder, evidence and submission contract, with the analog step per query.
-"""
+"""Build private amendment-1 notebook only after corrected gate and parity pass."""
+import argparse
+import ast
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-B0 = Path.home() / "casmi26-data/workspace/gigi/research/casmi_submission_readiness_20261207/baseline-v1"
-OUT = Path.home() / "casmi26-data/an1/an1-notebook"
-sys.path.insert(0, str(B0))
-import build_notebook as BN  # noqa: E402
 
 
-def sha(b):
-    return hashlib.sha256(b).hexdigest()
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
 
 
 def main():
-    files = {name: (B0 / name).read_bytes().decode("utf-8") for name in BN.CODE_FILES}
-    files["submission_contract.py"] = (B0.parent / "submission_contract.py").read_bytes().decode("utf-8")
-    files["asset-manifest.json"] = (B0 / "asset-manifest.json").read_bytes().decode("utf-8")
-    files["baseline_heads.json"] = (B0 / "assets/baseline_heads.json").read_bytes().decode("utf-8")
-    files["UPSTREAM_CODE_LICENSE.txt"] = (B0 / "UPSTREAM_CODE_LICENSE.txt").read_bytes().decode("utf-8")
-    files["an1_kaggle.py"] = (HERE / "an1_kaggle.py").read_bytes().decode("utf-8")
-    files["an1_np_fold_keys.json"] = (Path.home() / "casmi26-data/an1/an1_np_fold_keys.json").read_bytes().decode("utf-8")
-    digests = {n: sha(c.encode("utf-8")) for n, c in files.items()}
-    b0 = json.loads((B0 / "notebook-build.json").read_text())["files"]
-    same = [n for n in b0 if digests.get(n) == b0[n]]
-    assert set(same) == set(b0), f"B0 files differ: {set(b0) - set(same)}"
-    intro = """# PRIVATE — CASMI B0 + one-step analog channel (AN1; one registered leaderboard probe)
-
-B0's frozen inference, unchanged, plus per query: one-step analogs (7 fixed SMARTS operations) of the top-5 library
-parents per operation ranked by the frozen encoder's predicted fingerprint logits; at most 50 analogs; B0's five-head
-ensemble ranks the B0 list together with the analogs. Registered: REGISTRATION-ANALOG-AN1.md; decision rule passed in
-ANALOG-AN1-RESULTS.md. Base pool and checkpoint retain their original terms. No fitting; no labels read.
-"""
-    write_sources = f'''import hashlib, json, os, sys
-from pathlib import Path
-os.environ["OMP_NUM_THREADS"] = "4"
-os.environ["OPENBLAS_NUM_THREADS"] = "4"
-os.environ["MKL_NUM_THREADS"] = "4"
-os.environ["NUMBA_NUM_THREADS"] = "4"
-os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
-PACKAGE = Path("/kaggle/working/baseline-package")
-PACKAGE.mkdir(parents=True, exist_ok=True)
-FILES = json.loads({json.dumps(json.dumps(files))})
-EXPECTED = {digests!r}
-for name, content in FILES.items():
-    payload = content.encode("utf-8")
-    assert hashlib.sha256(payload).hexdigest() == EXPECTED[name], name
-    destination = PACKAGE / name
-    destination.write_bytes(payload)
-    assert hashlib.sha256(destination.read_bytes()).hexdigest() == EXPECTED[name]
-sys.path.insert(0, str(PACKAGE))
-print("Verified code/head package:", EXPECTED)
-'''
-    wheel = f'''# Offline scorer-compatible chemistry toolkit, installed before any chemistry import.
-import importlib.metadata, subprocess
-from runtime_assets import resolve_kaggle_root, sha256
-WHEELS = {BN.WHEELS!r}
-assert sys.version_info[:2] in WHEELS, "No reviewed RDKit wheel for this Python ABI"
-wheel_name, wheel_sha = WHEELS[sys.version_info[:2]]
-wheel_root = resolve_kaggle_root("/kaggle/input", {BN.WHEEL_DATASET!r})
-wheel_path = wheel_root / wheel_name
-assert sha256(wheel_path) == wheel_sha, "RDKit wheel bytes differ"
-try:
-    rdkit_version = importlib.metadata.version("rdkit")
-except importlib.metadata.PackageNotFoundError:
-    rdkit_version = None
-if rdkit_version != "2026.3.3":
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", str(wheel_path)])
-import rdkit
-assert rdkit.__version__ == "2026.03.3", rdkit.__version__
-print("Official RDKit:", rdkit.__version__)
-'''
-    run = '''from an1_kaggle import run_an1
-from runtime_assets import load_manifest
-asset_manifest = PACKAGE / "asset-manifest.json"
-head = PACKAGE / "baseline_heads.json"
-manifest = load_manifest(asset_manifest, EXPECTED["asset-manifest.json"])
-roots = {key: resolve_kaggle_root("/kaggle/input", dataset)
-         for key, dataset in manifest["datasets"].items()}
-competition = Path("/kaggle/input/enveda-CASMI26-molecule-id-mass-spectra")
-if not competition.is_dir():
-    competition = Path("/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra")
-input_path = competition / "test.parquet"
-assert input_path.is_file(), "Official test.parquet mount is required"
-audit = run_an1(input_path, asset_manifest, EXPECTED["asset-manifest.json"], head, EXPECTED["baseline_heads.json"],
-                roots, Path("/kaggle/working"), PACKAGE / "an1_np_fold_keys.json", device="cuda")
-assert audit["seconds"] < 8 * 3600, "Less than one hour of runtime margin remains"
-print("Validated /kaggle/working/submission.csv; this run alone is not a scored submission")
-'''
-    nb = {"cells": [BN.cell("markdown", intro), BN.cell("code", write_sources), BN.cell("code", wheel), BN.cell("code", run)],
-          "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-                       "language_info": {"name": "python", "version": "3.13"}},
-          "nbformat": 4, "nbformat_minor": 4}
-    OUT.mkdir(parents=True, exist_ok=True)
-    fn = "casmi-b0-an1-analogs.ipynb"
-    (OUT / fn).write_text(json.dumps(nb, indent=2) + "\n", encoding="utf-8")
-    manifest = json.loads(files["asset-manifest.json"])
-    meta = {"id": "missgigi/casmi-b0-an1-analogs", "title": "CASMI B0 — AN1 analogs", "code_file": fn, "language": "python",
-            "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False,
-            "dataset_sources": list(manifest["datasets"].values()) + [BN.WHEEL_DATASET],
-            "competition_sources": ["enveda-CASMI26-molecule-id-mass-spectra"], "kernel_sources": [], "model_sources": [],
-            "docker_image": BN.DOCKER_IMAGE, "docker_image_pinning_type": "original"}
-    (OUT / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    rec = dict(notebook_sha256=sha((OUT / fn).read_bytes()), kernel_metadata_sha256=sha((OUT / "kernel-metadata.json").read_bytes()),
-               embedded_files=digests, b0_files_identical=sorted(same), added=["an1_kaggle.py", "an1_np_fold_keys.json"])
-    (HERE / "an1-notebook-build.json").write_text(json.dumps(rec, indent=1) + "\n")
-    print(json.dumps(rec, indent=1))
+    ap = argparse.ArgumentParser()
+    for name in ('original','keys','gate','out'):
+        ap.add_argument('--'+name,type=Path,required=True)
+    a = ap.parse_args()
+    assert not a.out.resolve().is_relative_to(HERE.parents[1]), 'private notebook outside public repo'
+    historical = json.loads((HERE/'an1-notebook-build.json').read_text())
+    nb_path = a.original/'casmi-b0-an1-analogs.ipynb'
+    meta_path = a.original/'kernel-metadata.json'
+    assert sha(nb_path.read_bytes()) == historical['notebook_sha256']
+    assert sha(meta_path.read_bytes()) == historical['kernel_metadata_sha256']
+    gate = json.loads((a.gate/'results.json').read_text())
+    parity = json.loads((a.gate/'parity/results.json').read_text())
+    freeze = json.loads((a.gate/'FREEZE.json').read_text())
+    assert gate['rule']['probe'] and gate['C0_pass']
+    assert parity['queries'] == 250 and parity['all_identities_exact'] and parity['all_rankings_exact']
+    for name,digest in freeze['sources'].items():
+        assert sha((HERE/name).read_bytes()) == digest, 'source changed since scored gate'
+    nb,meta = json.loads(nb_path.read_bytes()),json.loads(meta_path.read_bytes())
+    source = ''.join(nb['cells'][1]['source'])
+    tree = ast.parse(source)
+    nodes = {n.targets[0].id:n for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name)}
+    files = json.loads(ast.literal_eval(nodes['FILES'].value.args[0]))
+    for name,digest in historical['embedded_files'].items():
+        assert sha(files[name].encode()) == digest
+    keys = a.keys.read_bytes()
+    assert sha(keys) == historical['embedded_files']['an1_np_fold_keys.json']
+    assert len(json.loads(keys)) == 265
+    files['an1_np_fold_keys.json'] = keys.decode()
+    for name in ('an1_core.py','an1_kaggle.py'):
+        files[name] = (HERE/name).read_bytes().decode()
+    digests = {name:sha(body.encode()) for name,body in files.items()}
+    for name in historical['b0_files_identical']:
+        assert digests[name] == historical['embedded_files'][name]
+    lines = source.splitlines(keepends=True)
+    for name,replacement in sorted([
+        ('FILES','FILES = json.loads('+repr(json.dumps(files))+')\n'),
+        ('EXPECTED','EXPECTED = '+repr(digests)+'\n')],key=lambda pair:nodes[pair[0]].lineno,reverse=True):
+        n = nodes[name]
+        lines[n.lineno-1:n.end_lineno] = [replacement]
+    nb['cells'][1]['source'] = ''.join(lines).splitlines(keepends=True)
+    nb['cells'][0]['source'] = ['# PRIVATE — AN1 amendment 1\n',
+        'Corrected gate and all-query identity, feature, score and ranking parity passed.\n',
+        'Shared generator: merged-view parents, R1 polarity checks, arm-specific cap. No fitting.\n']
+    for cell in nb['cells']:
+        if cell['cell_type'] == 'code':
+            compile(''.join(cell['source']),'<notebook>','exec')
+            cell['execution_count'] = None
+            cell['outputs'] = []
+    assert meta['is_private'] and meta['enable_gpu'] and not meta['enable_internet']
+    a.out.mkdir(parents=True,exist_ok=False)
+    (a.out/nb_path.name).write_text(json.dumps(nb,indent=2)+'\n',encoding='utf-8',newline='\n')
+    (a.out/meta_path.name).write_bytes(meta_path.read_bytes())
+    receipt = dict(notebook_sha256=sha((a.out/nb_path.name).read_bytes()),
+                   kernel_metadata_sha256=sha(meta_path.read_bytes()),embedded_files=digests,
+                   b0_files_identical=historical['b0_files_identical'],
+                   gate_sha256=sha((a.gate/'results.json').read_bytes()),
+                   parity_sha256=sha((a.gate/'parity/results.json').read_bytes()))
+    (a.out/'build-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',newline='\n')
+    print(json.dumps(receipt,indent=2))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

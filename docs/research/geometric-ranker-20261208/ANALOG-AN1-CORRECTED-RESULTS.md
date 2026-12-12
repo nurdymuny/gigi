@@ -10,7 +10,7 @@ The [amendment](AN1-AMENDMENT-1.md) was committed and pushed as `3085d2f60423d64
 
 Six planted tests pass. Four source-removal mutants fail by assertion with zero execution errors: single views substituted for merged views, polarity rejection removed, unknown-polarity rejection removed, and a capped arm-(i) list reused for arm (ii). The 51-product fixture returns 50 eligible products in the truth-present arm. [Control receipt](../../../research/geometric_ranker_20261208/an1-amendment1-controls.json).
 
-The development replay used the verified encoder cache `7043bd60a24ddb352e2eb50c69115e8782a1b08731ef428e2af2af0300a7dcd8`, unchanged B0 files, and the registered library of 248,439 structures. No encoder inference or fitting ran. Eight CPU workers completed scoring in 250.56 seconds, excluding subsequent bootstrap serialization and process cleanup.
+The development replay used the verified encoder cache `7043bd60a24ddb352e2eb50c69115e8782a1b08731ef428e2af2af0300a7dcd8`, unchanged B0 files, and the registered library of 248,439 structures. No encoder inference or fitting ran. Eight CPU workers completed the replay in 250.56 seconds before bootstrap/report serialization.
 
 | Measurement | Corrected result | Fixed requirement |
 |---|---:|---|
@@ -30,3 +30,11 @@ Intervals retain the original 10,000 query-bootstrap resamples, seed 20261210 an
 ## Conditional next stages
 
 At this record's creation, the gate permits the separate all-query notebook-module parity test. Exact product/candidate identities must precede feature/score comparisons at the predeclared `rtol=1e-10, atol=1e-10`, followed by exact rankings. A mismatch stops progression. Only successful parity permits the private end-to-end notebook run and one Kaggle probe. B0 at 0.295 remains the standing final unless that probe scores above 0.295.
+
+## Subsequent parity and build
+
+All 250 per-query comparisons passed under commit `b7f96eff7c71c5236746a0c7d8b7beed7ba9102b`: ordered products, final candidate identities and rankings are exact. Maximum absolute differences in raw features, standardized features, baseline offsets and scores are all **0.0**. The parity replay took 224.91 seconds. [Parity receipt](../../../research/geometric_ranker_20261208/an1-corrected-parity.json).
+
+The corrected private notebook embeds the shared generator; all nine original B0 files remain byte-identical. The 265 excluded identities were obtained solely from the authenticated private package. Notebook SHA-256: `40b0e2087bf1af4638f1ae0a9e44bfda6aea1c2e6292ea7efb2d9d1946b847d9`. [Build receipt](../../../research/geometric_ranker_20261208/an1-corrected-notebook-build.json). The complete development output freeze SHA-256 is `d75280d995ba02ecf2a33ff690c76a48807e948c200c5f4404e851c56499fdf7`.
+
+These receipts precede the authorized private end-to-end Kaggle run. Development parity uses the same cached inputs on CPU; it does not establish equality of fresh GPU inference with B0's original CPU float32 execution. The actual Kaggle dtype and output audit must be recorded with the probe.

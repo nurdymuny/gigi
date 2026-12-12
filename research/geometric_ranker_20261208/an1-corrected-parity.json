@@ -1,0 +1,15 @@
+{
+  "queries": 250,
+  "all_identities_exact": true,
+  "all_rankings_exact": true,
+  "rtol": 1e-10,
+  "atol": 1e-10,
+  "max_abs": {
+    "raw_base8": 0.0,
+    "base8": 0.0,
+    "baseline": 0.0,
+    "scores": 0.0
+  },
+  "seconds": 224.91077380000206,
+  "commit": "b7f96eff7c71c5236746a0c7d8b7beed7ba9102b"
+}

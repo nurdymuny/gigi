@@ -4,6 +4,8 @@ Bee Rosa Davis · 11 December 2026
 
 The three [preflight findings](AN1-WINDOWS-PREFLIGHT.md) are corrected. The unchanged registered gate passes on all 250 already-open Tier 0 queries. This is a development proxy result, not a hidden-test score or proof of an advantage over B0 on Kaggle.
 
+**Final public-probe outcome:** AN1 scored **0.282**, below B0's **0.295** by **0.013 MRR**. The registered final-selection rule fails, so **B0 remains the final pick**. Passing the development gate did not translate into a leaderboard improvement.
+
 The [amendment](AN1-AMENDMENT-1.md) was committed and pushed as `3085d2f60423d6494434e050f998b222c6043439` before code changes. The shared generator, evaluator, notebook adapter, planted tests and mutation receipts were committed and pushed as `d7769cd336131dbc7a7990b8a5ab2e79fe2c5397` before real scoring. No operations, parent budget, cap, cohort or decision thresholds changed.
 
 ## Tests and replay
@@ -68,3 +70,11 @@ python an1_analogs.py parity --config /private/config.json --out /private/new-re
 Each new replay requires a new output directory. The evaluator refuses dirty tracked source, incorrect input hashes, mismatched cache/view/candidate bindings, or C0 ranking differences. Parity additionally verifies the saved output freeze before comparison. These commands describe reproduction; the reported result above comes from the single corrected replay, not repeated attempts to obtain a favorable result.
 
 The notebook builder takes `--original` (the authenticated original private AN1 notebook folder), `--keys` (its private exclusion file), `--gate` (the successful replay folder with parity receipt) and `--out` (a new private folder). It refuses to build without successful gate/parity receipts or if scoring source changed after the freeze. Do not commit that notebook or its private keys. Uploading and submission are separate actions, not side effects of the replay or builder.
+
+## Completed public score and final decision
+
+Kaggle reports submission **59728044**, private notebook version **1**, as `SubmissionStatus.COMPLETE` with public score **0.282**. The saved monitor result was independently confirmed through the competition submissions API. [Completed score receipt](../../../research/geometric_ranker_20261208/an1-kaggle-result.json).
+
+The fixed rule requires a score strictly above **0.295**. AN1 is **0.013 MRR lower**, so it does not replace B0. This closes the one registered probe; no additional submission, parameter change or experiment was made to recover a favorable outcome. All earlier receipts remain unchanged, and the reserved holdout remains sealed.
+
+This is a public leaderboard comparison, not a paired statistical significance test. The previously recorded GPU float16 versus original B0 CPU float32 difference also remains a limitation on attributing the score change solely to analog generation.

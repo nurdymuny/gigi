@@ -1,0 +1,14 @@
+{
+  "kernel": "missgigi/casmi-b0-an1-analogs",
+  "version": 1,
+  "submitted_at_utc": "2026-12-12T02:08:10.235066+00:00",
+  "submission_sha256": "2b62de91d56534bdcd14c2058c31bb2bc5c066008dab08cb4c08a88fb8cf5a0b",
+  "baseline_public_score": 0.295,
+  "description": "Registered AN1 amendment 1 probe: merged-view analog parents, R1 polarity checks, independent cap; frozen B0; no fitting",
+  "submission_ref": 59728044,
+  "message": "",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.282,
+  "change_from_b0": -0.013000000000000012,
+  "registered_selection_gate_passed": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "kernel": "missgigi/casmi-b0-an1-analogs",
+  "version": 1,
+  "molecules": 400,
+  "submission_sha256": "2b62de91d56534bdcd14c2058c31bb2bc5c066008dab08cb4c08a88fb8cf5a0b",
+  "notebook_sha256": "40b0e2087bf1af4638f1ae0a9e44bfda6aea1c2e6292ea7efb2d9d1946b847d9",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "runtime_seconds": 790.1159993540001,
+  "holdout_opened": false,
+  "no_fitting": true,
+  "comparison_caveat": "AN1 uses GPU inference; the 0.295 B0 used CPU float32."
+}

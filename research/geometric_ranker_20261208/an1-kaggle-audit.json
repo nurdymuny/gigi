@@ -1,0 +1,12 @@
+{
+  "kind": "b0_plus_an1_analogs",
+  "no_fitting": true,
+  "molecules": 400,
+  "views": 1710,
+  "analogs_median": 50.0,
+  "analogs_total": 18916,
+  "submission_sha256": "2b62de91d56534bdcd14c2058c31bb2bc5c066008dab08cb4c08a88fb8cf5a0b",
+  "device": "cuda",
+  "encoder_autocast_dtype": "torch.float16",
+  "seconds": 790.1159993540001
+}

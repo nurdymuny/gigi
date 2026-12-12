@@ -38,3 +38,17 @@ All 250 per-query comparisons passed under commit `b7f96eff7c71c5236746a0c7d8b7b
 The corrected private notebook embeds the shared generator; all nine original B0 files remain byte-identical. The 265 excluded identities were obtained solely from the authenticated private package. Notebook SHA-256: `40b0e2087bf1af4638f1ae0a9e44bfda6aea1c2e6292ea7efb2d9d1946b847d9`. [Build receipt](../../../research/geometric_ranker_20261208/an1-corrected-notebook-build.json). The complete development output freeze SHA-256 is `d75280d995ba02ecf2a33ff690c76a48807e948c200c5f4404e851c56499fdf7`.
 
 These receipts precede the authorized private end-to-end Kaggle run. Development parity uses the same cached inputs on CPU; it does not establish equality of fresh GPU inference with B0's original CPU float32 execution. The actual Kaggle dtype and output audit must be recorded with the probe.
+
+## Private notebook completed; one probe submitted
+
+At 6:08 PM Pacific on 11 December, private [notebook version 1](https://www.kaggle.com/code/missgigi/casmi-b0-an1-analogs) was submitted once as **59728044** after end-to-end execution and independent local output validation. The initial response was `PENDING`; this paragraph records the submission stage, not a score.
+
+The notebook used a T4 GPU, internet off, and exactly B0's four datasets. Downloaded executable cell sources matched the local build byte-for-byte. Kaggle's notebook transport changed only the encoding of a dash in the Markdown heading. All nine embedded B0 files retained their original hashes.
+
+The run processed 400 molecules and 1,710 views, generated 18,916 analogs (median 50), and took 790.116 seconds. The encoder used `torch.float16` on CUDA. The CSV passed exact molecule-ID coverage, one-to-25 guesses per query, official RDKit canonicalization and uniqueness checks, and matched its audit SHA-256: `2b62de91d56534bdcd14c2058c31bb2bc5c066008dab08cb4c08a88fb8cf5a0b`. The log contained the analog progress lines, audit JSON and `Validated /kaggle/working/submission.csv`.
+
+- [Full inference audit JSON](../../../research/geometric_ranker_20261208/an1-kaggle-audit.json)
+- [Output validation receipt](../../../research/geometric_ranker_20261208/an1-kaggle-validation.json)
+- [One-probe submission receipt](../../../research/geometric_ranker_20261208/an1-kaggle-submission.json)
+
+The submitted notebook SHA-256 is `40b0e2087bf1af4638f1ae0a9e44bfda6aea1c2e6292ea7efb2d9d1946b847d9`. No private identities, spectra, per-query evidence or CSV predictions were committed. The reserved holdout remained closed.

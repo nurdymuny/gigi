@@ -38,7 +38,7 @@ PAPERS = {
     ),
     "B": dict(
         title="The Floer Grading of the Poincaré Sphere, Read from Its Spectrum",
-        tag="floer-grading-v3", folder="docs/papers/poincare-floer", pdf="floer-grading-poincare.pdf",
+        tag="floer-grading-v4", folder="docs/papers/poincare-floer", pdf="floer-grading-poincare.pdf",
         prefix="floer-grading-poincare-v1", zenodo="docs/papers/poincare-floer/zenodo",
         trees=[PF, CYL, SV],
         notes=r"docs/research/poincare-(floer-(?!milestone).*|instanton-.*|e0[123]-.*|enlarged-.*|pass-to-beta-.*)\.md",
@@ -50,6 +50,7 @@ PAPERS = {
             f"{PF}/reg0_unstable.json": ("u_constant_1", True),
             f"{PF}/reg1_regularity.json": ("REG1", "pass"),
             f"{PF}/reg1_apriori.json": ("closes_all_surviving_sectors_ge_12", True),
+            f"{PF}/reg2_apriori.json": ("REG2", "pass"),
         },
         figures=2,
     ),

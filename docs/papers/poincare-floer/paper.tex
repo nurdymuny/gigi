@@ -31,10 +31,10 @@ multiplicities; this gives \(\rho(\beta)=97/15\) and, through Auckly's identity,
 A field reached by energy descent in an enlarged truncation is identified as \(\beta\) four ways: by its
 Chern--Simons value, by the spectral flow \(\alpha\to\beta=-4\) at three truncations, by its low spectrum level by
 level, and by the holonomy of all \(120\) loops of \(2I\). Finally, the deformation operator of the
-\(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; in every surviving sector up
-to \(36\), at three squashings, its computed kernel is only time translation and its cokernel vanishes, numerical
-evidence of regularity consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
-the four registered checks that failed are reported with their corrections.
+\(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; at three squashings, its computed
+kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and an a priori
+bound closes every higher sector: numerical evidence of regularity in every sector, consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
+the five registered checks that failed are reported with their corrections.
 \end{abstract}
 
 \section{Introduction}
@@ -204,10 +204,11 @@ round metric. The values obtained are known
 \cite{fintushelstern,saveliev,auckly,daemi}; what is new is the route. The
 grading of \(\alpha\) and its rho invariant are exact. The gap to \(\beta\) is
 computed in truncation for the field of Section~\ref{sec:beta}. Each
-computation was registered, with its gates, before its code was written. Four registered checks failed and
+computation was registered, with its gates, before its code was written. Five registered checks failed and
 are reported where they occur: the first optimiser run of the elastic band (Section~\ref{sec:beta}), the
-smoothed-cutoff cross-check of \(\rho(\alpha)\), the symmetric-family reading of three crossings, and the first
-run of the spectral comparison for \(\beta\).
+smoothed-cutoff cross-check of \(\rho(\alpha)\), the symmetric-family reading of three crossings, the first
+run of the spectral comparison for \(\beta\), and the first run of the high-sector bound
+(Section~\ref{sec:regular}).
 
 \paragraph{The operator and conventions.}
 For a connection \(a\) on the trivial bundle, let
@@ -421,24 +422,46 @@ equals that of Section~\ref{sec:floer} at \(t=1\) exactly; the translation mode 
 integration of four sectors to \(10^{-6}\). An independent computation of the second variation of the action at
 \(t=3\) finds a single zero mode, the time translation.
 
-\paragraph{All sectors at the round metric.} At \(t=1\) the high sectors close a priori; this bound was added
-after review and is not part of the registered test. Write \(K_j(r)=K_j^{\rm free}+V(M(r))\), where the connection
-term \(V\) is linear in \(M\) and does not act on the spin factor, so its norm is the same in every sector. Along the
-instanton \(\sup_r\|V(M(r))\|=4\), attained at \(\alpha\), and \(\sup_r\|K_j'(r)\|=\sup_r\|V(\dot M(r))\|=2\); both
-were computed along the path. The free operator has smallest \(|\lambda|\) exactly \(j\) in sector \(j\)
-(Section~\ref{sec:floer}), so by Weyl's inequality \(|\lambda(K_j(r))|\ge j-4\) for all \(r\). Integrating by parts,
+\paragraph{All sectors, a priori.} The high sectors close by an a priori bound, added after review and
+outside the registered REG-1 test. Write \(K_j(r)=K_j^{\rm free}+V(M(r))\), where the connection term \(V\) is linear in
+\(M\) and does not act on the spin factor, so its norm is the same in every sector. Integrating by parts,
 \[
-\|\mathcal D_ju\|^2=\|u'\|^2+\|K_ju\|^2+\langle u,K_j'u\rangle\ \ge\ \big((j-4)^2-2\big)\|u\|^2 ,
+\|\mathcal D_ju\|^2=\|u'\|^2+\|K_ju\|^2+\langle u,K_j'u\rangle\ \ge\ \big((g_j-X)^2-Y\big)\|u\|^2 ,
+\qquad X=\sup_r\|V(M(r))\|,\quad Y=\sup_r\|V(\dot M(r))\|,
 \]
-and the same bound holds for the adjoint \(-\partial_r-K_j\). For \(j\ge6\) both are injective with closed range, so
-\(\mathcal D_j\) is invertible. Every surviving sector \(j\ge12\) therefore has kernel and cokernel \(0\) at \(t=1\)
-(the margin at \(j=12\) is \(64\) against \(2\)), and with the computed sector \(0\), regularity at the round metric
-holds in every sector. This is consistent with Austin's description of the round moduli space.
+whenever \(g_j>X\), where \(g_j\) is the smallest \(|\lambda|\) of \(K_j^{\rm free}\) and Weyl's inequality gives
+\(|\lambda(K_j(r))|\ge g_j-X\). The same bound holds for the adjoint \(-\partial_r-K_j\), so \(\mathcal D_j\) is invertible
+wherever \((g_j-X)^2>Y\).
 
-This is numerical evidence that the instanton is regular, with only translation as a deformation, against
-perturbations in sectors up to \(36\) at the squashings tested; it is not a proof of local uniqueness. It is
-computed in floating point on a finite interval, not certified. Above sector \(36\) it is covered only at \(t=1\), by
-the a priori bound; other squashings and global uniqueness are not covered.
+At \(t=1\) the free gap is \(g_j=j\) for every \(j\ge2\) (Section~\ref{sec:floer}; \(g_1=\sqrt3\)), and along the
+instanton \(X=4\), attained at \(\alpha\), and \(Y=2\). So every sector \(j\ge6\) is invertible; at \(j=12\) the margin
+is \(64\) against \(2\).
+
+On the Berger metric the free gap is not exactly \(j\), but it grows like \(j\). With \(s=(\sqrt t,1,1)\) and
+\(\rho_i=-2iJ_i\), the free operator is \(K_j^{\rm free}=\sum_iE_i\otimes\rho_i/s_i+C\otimes1\), where the fixed
+\(4\times4\) matrices \(E_i\) satisfy \(E_i^2=-1\) and anticommute and \(C\) is the constant diagonal block. Squaring,
+\[
+(K_j^{\rm free})^2=\Lambda_t\otimes1+\sum_lB_l\otimes\rho_l+C^2,\qquad
+\Lambda_t=4\Big(\frac{J_1^2}t+J_2^2+J_3^2\Big)\ \ge\ \min(1,1/t)\,j(j+2),
+\]
+with fixed \(4\times4\) matrices \(B_l(t)\). Since \(\|\rho_l\|=j\) and \(C^2\ge0\),
+\(g_j^2\ge\min(1,1/t)\,j(j+2)-\beta j\) with \(\beta=\sum_l\|B_l\|\). The constants, computed along the instanton, are
+\[
+\begin{array}{cccccc}
+t & \beta & X & Y & \text{closed from}\\\hline
+0.4 & 10.53 & 4.82 & 2.60 & j\ge12\\
+3 & 7.59 & 3.46 & 1.31 & j\ge24
+\end{array}
+\]
+so the analytic bound alone closes every sector above \(36\) at both squashings, with no computed gap needed in
+between. This was registered as REG-2 before its code was written. Its first run failed one control I had
+misstated: the round gap is \(j\) for \(j\ge2\), not at \(j=1\). With that control restricted, it passes.
+
+Together with the computed sectors up to \(36\), this is numerical evidence that the instanton is regular, with
+only translation as a deformation, in every sector at \(t=0.4\), \(1\) and \(3\). At \(t=1\) it is consistent with
+Austin's description of the round moduli space. It is not a proof of local uniqueness. The low sectors are computed in
+floating point on a finite interval, and the constants \(X\), \(Y\) and \(\beta\) in floating point along a numerically
+integrated instanton; nothing here is certified. Other squashings and global uniqueness are not covered.
 
 \begin{thebibliography}{99}
 \bibitem{bergerA} B.~R.~Davis, \emph{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere},

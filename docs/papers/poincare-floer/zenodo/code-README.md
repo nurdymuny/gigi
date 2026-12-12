@@ -19,6 +19,7 @@ seconds stored in the recorded receipts; blank means not recorded.
 | One unstable direction at alpha, every t | `reg0_unstable.py` | `reg0_unstable.json` | |
 | Kernel and cokernel, sectors <= 36, three squashings | `reg1_regularity.py` | `reg1_regularity.json` | 65 min |
 | A priori bound at t = 1 (added after review, not registered) | `reg1_apriori.py` | `reg1_apriori.json` | 20 s |
+| REG-2: every sector above 36 at t = 0.4 and 3 | `reg2_apriori.py` | `reg2_apriori.json` | 16 s |
 
 Registrations and results, including every failed check, are in
 `docs/research/poincare-floer-*.md` and `poincare-instanton-*.md`. The

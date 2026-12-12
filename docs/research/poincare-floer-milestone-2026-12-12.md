@@ -94,7 +94,8 @@ glad to know that clearly, even though it isn't the result I hoped for.
 
 ## What's open
 
-- Regularity in rooms above 36, at other squashings, and global uniqueness.
+- Regularity at other squashings, a certified version, and global uniqueness. (Later on 12 December, REG-2
+  closed every room above 36 at all three squashings tested; see the [REG-2 results](poincare-instanton-regularity-R2-apriori-results-2026-12-12.md).)
 - An explicit closed form for β. My conjecture: the normalised degree-7 polynomial intertwiner $\mathbf 2\to\mathbf 2'$,
   whose degree 49 matches 120·CS.
 - A bridge to higher-dimensional gauge theory: the same exact room machinery applied to deformations of

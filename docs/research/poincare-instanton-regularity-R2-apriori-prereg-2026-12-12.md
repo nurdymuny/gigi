@@ -48,3 +48,10 @@ every sector at all three squashings tested.
 Floating point; the analytic free-gap bound is exact algebra, but the constants sup ‖V‖ and sup ‖K′‖ are computed along
 a numerically integrated instanton and the in-between gaps by diagonalisation. Not a certificate. Other squashings are
 not covered.
+
+## Amendment 1 (12 December 2026, after run 1)
+
+Run 1 failed control C-t1. I had registered that the round free gap is exactly j for every j ≤ 40; it is j for
+2 ≤ j ≤ 40 (to 3e-13) but √3 at j = 1. My statement was wrong, not the code. C-t1 is now checked for 2 ≤ j ≤ 40, and
+sector 1's gap is recorded separately. This amendment was made after seeing run 1, which had already shown every
+sector above 36 closed; I keep run 1's receipt as `reg2-run1-control-misspecified.json`.

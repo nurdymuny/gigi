@@ -400,6 +400,16 @@ so that \(2I\) acts by \(v\mapsto Q(\gamma)v\), the representation \(\mathbf 2\)
 conjugate, \(Q'(\gamma)=Q(\sigma\gamma)\) with \(\sigma:\sqrt5\mapsto-\sqrt5\) on the quaternion entries.
 
 \begin{proposition}\label{prop:closedform}
+Use the quaternion-to-matrix identification
+\((\mathbf i,\mathbf j,\mathbf k)\mapsto(-i\sigma_1,-i\sigma_2,-i\sigma_3)\)
+with the standard Pauli matrices. Thus
+\[
+ Q(q_0,q_1,q_2,q_3)=
+ \begin{pmatrix}
+ q_0-iq_3&-iq_1-q_2\\
+ -iq_1+q_2&q_0+iq_3
+ \end{pmatrix}.
+\]
 Let \(p(v_1,v_2)=v_2^7+\tfrac{7}{\sqrt5}\,v_1^6v_2+7\,v_1^4v_2^3-\tfrac{7}{\sqrt5}\,v_1^2v_2^5\) and
 \(P(v)=\big(p(v_1,v_2),\,-p(v_2,v_1)\big)\). Then:
 \begin{enumerate}[nosep]
@@ -444,9 +454,9 @@ the constant directions are excluded, the convention that counts \(\theta\)'s ke
 index is \(1\): the instanton runs from \(\alpha\) at \(r\to-\infty\) to \(\theta\) at \(r\to+\infty\), and with
 Floer's sign conventions \cite{floer,aps} the index of \(\mathcal D\) equals the spectral flow
 \(\mathrm{SF}(\theta\to\alpha)\) of Section~\ref{sec:floer}. The index gives the expected dimension of the moduli space; it does not count
-solutions. For the round metric the moduli space itself is known: Austin showed that the translates of the
-instanton obtained from the standard instanton on \(\mathbb R\times S^3\) are all of it \cite{austin,auckly}. What
-follows tests the Berger family, numerically.
+solutions. For the round metric, Austin proved that the minimal-action component from \(\alpha\) to \(\theta\)
+consists of translates of one instanton up to gauge \cite[Proposition 4.1]{austin}; see also \cite{auckly}.
+What follows tests the Berger family numerically.
 
 The instanton of \cite{bergerA} is homogeneous at every time, so \(K_{A(r)}\) preserves every Peter--Weyl sector, and
 \(\mathcal D\) splits into finite ODE operators \(\mathcal D_j=\partial_r-K_j(r)\). In each sector the kernel is the
@@ -489,14 +499,16 @@ On the Berger metric the free gap is not exactly \(j\), but it grows like \(j\).
 with fixed \(4\times4\) matrices \(B_l(t)\). Since \(\|\rho_l\|=j\) and \(C^2\ge0\),
 \(g_j^2\ge\min(1,1/t)\,j(j+2)-\beta j\) with \(\beta=\sum_l\|B_l\|\). The constants, computed along the instanton, are
 \[
-\begin{array}{cccccc}
+\begin{array}{ccccc}
 t & \beta & X & Y & \text{closed from}\\\hline
-0.4 & 10.53 & 4.82 & 2.60 & j\ge12\\
-3 & 7.59 & 3.46 & 1.31 & j\ge24
+ 0.4 & 10.52982213 & 4.82150918 & 2.60307792 & j\ge12\\
+ 3 & 7.59486990 & 3.46410162 & 1.30622309 & j\ge24
 \end{array}
 \]
-so the analytic bound alone closes every sector above \(36\) at both squashings, with no computed gap needed in
-between. This was registered as REG-2 before its code was written. Its first run failed one control I had
+At \(t=0.4,\ j=12\), the free-gap lower bound and the recorded connection terms give
+\((g_j-X)^2\ge 2.661996\) against \(Y\simeq2.603078\) in this numerical check.
+For sectors above \(36\), the free-gap bound suffices at both squashings without computing
+any intermediate gaps. This was registered as REG-2 before its code was written. Its first run failed one control I had
 misstated: the round gap is \(j\) for \(j\ge2\), not at \(j=1\). With that control restricted, it passes.
 
 Together with the computed sectors up to \(36\), this is numerical evidence that the instanton is regular, with

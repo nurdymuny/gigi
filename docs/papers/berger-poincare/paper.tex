@@ -518,7 +518,7 @@ the rates are the edge branches \(2\sqrt t\), in the direction \(E_{00}\), and
 \(a=C\,e^{-2\sqrt t\,\tau}+\tfrac{t}{t-2}\,b^2+\dots\). For \(t>1\) it arrives tangent to the
 \(b\)-axis: for \(t>2\) with \(a\approx\tfrac{t}{t-2}b^2\), and for \(1<t<2\), where the first
 term decays more slowly and \(t/(t-2)<0\) while \(a>0\) forces \(C>0\), with
-\(a\sim C\,b^{t}\). For \(t<1\) it arrives tangent to the \(a\)-axis: the only curve
+\(a\sim C\,b^{t}\); at \(t=2\) the two terms resonate and \(a\sim b^2\log(1/b)\). For \(t<1\) it arrives tangent to the \(a\)-axis: the only curve
 entering \(\theta\) along the faster direction is the strong-stable curve
 \(a\approx\tfrac{t}{t-2}b^2\), which has \(a<0\) for \(t<2\) and so lies outside the
 square that contains the instanton. Only at \(t=1\), where the rates coincide,
@@ -688,8 +688,8 @@ sectors & coordinates & energy at the end & Hessian there\\
 Energies are in the builder normalisation, in which the homogeneous sphaleron
 has energy \(1.5\). Each local minimum of a truncation is drained by the next
 sectors. The last point is not yet a minimum: the descent along its negative
-directions continues. The energy is falling to zero, so the field is approaching
-a flat connection (Figure~\ref{fig:enlarged}).
+directions continues. The energy is still falling at the last truncation (\(0.0101\), not a minimum),
+consistent with an approach to a flat connection (Figure~\ref{fig:enlarged}).
 
 \paragraph{Which flat connection.}
 In the left-invariant frame we evaluate the Chern--Simons form
@@ -864,10 +864,12 @@ repository's quadratic operator checked the two \(\alpha\) routes on
 thirteen parameter values; the database round trip retrieved saved
 rows and did not calculate spectra. The supplied replay and the
 standalone sign certificate serve different purposes.
-Determining the total number of crossings is left open. An independent reviewer's
-double-precision scan over \(0.03\le t\le12\) finds exactly the two sign changes, with
-\(\EA_\alpha\) negative and monotone outside them (\(-3.16\) at \(t=0.03\), \(-0.38\) at
-\(t=12\)); this is computed, not certified.
+Determining the total number of crossings is left open. A separate double-precision
+recomputation, made with AI assistance rather than with this paper's code, with the mode cutoff
+scaled to \(t\) on \(535\) points (step \(0.005\) for \(t<0.15\), \(0.01\) up to \(4.5\), \(0.1\) up to
+\(12\)), finds exactly the two sign changes on those points: \(\EA_\alpha\) increases to a maximum
+near \(t=0.96\) and decreases after it, from \(-3.16\) at \(t=0.03\) to \(-0.38\) at \(t=12\). This is
+computed on that grid, not certified.
 
 \begin{thebibliography}{99}
 \bibitem{baer} C.~B\"ar, \emph{The curl operator on odd-dimensional

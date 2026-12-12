@@ -25,17 +25,19 @@ This note is a celebration and a map. The results are now two papers:
    one observation: every flat connection is a gauge transform of the empty one on the cover, so β's whole spectrum is
    the round spectrum, recounted with Galois-twisted multiplicities.
 3. **The field I found by descent is β, by four independent tests.**
-   - its Chern–Simons value: $120\,\mathrm{CS}=-70.9999975$;
+   - its Chern–Simons value: $120\,\mathrm{CS}\approx-71\equiv49\pmod{120}$ (−70.9999975 and −71.0000142 at two descent
+     snapshots, neither exactly flat);
    - its spectral flow from α: −4 at three truncations;
    - its low spectrum, level by level with exact multiplicities, to $1.9\times10^{-7}$;
    - its holonomy around all 120 loops of $2I$: the Galois-conjugate representation, to 0.0023.
-4. **The instanton from α to θ is unique.**
+4. **The instanton from α to θ is unique in the homogeneous family, and numerically regular beyond it.**
    - **In the homogeneous family, exactly.** The flow at α has one unstable direction for every squashing. The
      characteristic polynomial factors completely, and its only positive root is $\sqrt{t+8}-\sqrt t$.
-   - **Against every perturbation in rooms up to 36, at three squashings, regular.** Kernel 1 (time translation),
+   - **Against every perturbation in rooms up to 36, at three squashings, numerically regular.** Kernel 1 (time translation),
      cokernel 0, index 1.
-   - **This is the Floer picture made concrete.** The spectral flow I proved in (1) is the size of the instanton family,
-     and that family is a single instanton moving in time.
+   - **This is the Floer picture made concrete.** The spectral flow I proved in (1) is the expected dimension of the
+     instanton family. For the round metric, Austin proved long ago that the family really is one instanton moving in
+     time; the Berger extension is new here, exact in the homogeneous family and numerical beyond it.
 
 **None of these values is new topology.** Fintushel and Stern, Saveliev, Auckly and Daemi have known them for over
 thirty years. What is new is the route: reading them off the spectrum, room by room, with exact arithmetic, the
@@ -69,9 +71,9 @@ goalposts after seeing a number.
   and a spectral window that cut a degenerate level. I re-registered, said openly that the rerun came after seeing the
   first, and it passed.
 - **H1-hol.** β's holonomy. It was the cleanest identification of all.
-- **Alex's email, and my instanton note.** A reply from Alex Pawelko, a first-year student at the LSGNT, described
-  gauge theory as the study of moduli spaces: the space of solutions, its dimension given by an index, its deformations
-  by a linear operator. That made me ask whether my instanton needed the plane. I freed all nine coordinates and
+- **A conversation, and my instanton note.** A conversation with a graduate student in gauge theory reminded me
+  how that field thinks: study the space of solutions, whose dimension an index predicts and whose deformations a
+  linear operator governs. That made me ask whether my instanton needed the plane. I freed all nine coordinates and
   minimised the action, and it came back. My t = 3 action-Hessian check found a single zero mode, the time translation.
 - **REG-0 and REG-1.** The same question, answered exactly in the homogeneous family and computed room by room
   everywhere else:
@@ -95,15 +97,15 @@ glad to know that clearly, even though it isn't the result I hoped for.
 - Regularity in rooms above 36, at other squashings, and global uniqueness.
 - An explicit closed form for β. My conjecture: the normalised degree-7 polynomial intertwiner $\mathbf 2\to\mathbf 2'$,
   whose degree 49 matches 120·CS.
-- The bridge Alex's work suggests: the same exact room machinery applied to deformations of $G_2$-instantons on
-  homogeneous spaces.
+- A bridge to higher-dimensional gauge theory: the same exact room machinery applied to deformations of
+  $G_2$-instantons on homogeneous spaces.
 
 ## Gratitude
 
-To Alex, for answering a stranger's email with a real explanation, and for asking, without meaning to, the question that
-led to the last two results. To the mathematicians whose values I was checking myself against: Fintushel, Stern,
-Saveliev, Auckly and Daemi. Their numbers held up every time. And to the reviewer who read the paper twice and found
-every place where I had said more than I'd shown.
+To the people who answered my questions this week, and asked better ones back. To the mathematicians whose values I
+was checking myself against: Fintushel, Stern, Saveliev, Auckly, Daemi, and Austin, whose round-metric moduli theorem
+my homogeneous result extends. Their numbers held up every time. And to the reviewers who read the papers closely and
+found every place where I had said more than I'd shown.
 
 ## Receipts
 

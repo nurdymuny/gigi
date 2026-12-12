@@ -32,8 +32,8 @@ A field reached by energy descent in an enlarged truncation is identified as \(\
 Chern--Simons value, by the spectral flow \(\alpha\to\beta=-4\) at three truncations, by its low spectrum level by
 level, and by the holonomy of all \(120\) loops of \(2I\). Finally, the deformation operator of the
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; in every surviving sector up
-to \(36\), at three squashings, its only kernel is time translation and its cokernel vanishes, as the index \(1\)
-predicts. None of the values is new topology; the route is. Computations in truncation are labelled as such, and
+to \(36\), at three squashings, its computed kernel is only time translation and its cokernel vanishes, numerical
+evidence of regularity consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
 two registered checks that failed are reported with their corrections.
 \end{abstract}
 
@@ -102,9 +102,12 @@ is \(\alpha\) with \(\mathrm{CS}=1/120\). The sphaleron then has
 \(\mathrm{CS}=1/240\), half of \(\alpha\)'s, as it must. The relaxed fields give
 \[
 120\,\mathrm{CS}=-71.00040\ (540\text{ coordinates}),\qquad
-120\,\mathrm{CS}=-70.9999975\ (819\text{ coordinates}),
+120\,\mathrm{CS}=-70.9999975\ (819\text{ coordinates}, \text{energy } 0.0101),
 \]
-and \(-71\equiv49\pmod{120}\). This is \(\beta\), with \(\mathrm{CS}=49/120\).
+and \(-71\equiv49\pmod{120}\). This is \(\beta\), with \(\mathrm{CS}=49/120\). A further descent round lowered the
+energy to \(0.0076\), with \(120\,\mathrm{CS}=-71.0000142\); that later snapshot is the field used for the spectral
+and holonomy checks of Section~\ref{sec:floer}. Neither snapshot is exactly flat; both support the same
+identification.
 The distance to it falls from \(3.3\times10^{-6}\) to \(2.1\times10^{-8}\) as the
 energy falls by a factor of \(15\). So, in the enlarged space, the soft multiplet
 is the start of a downhill road from the region of the valley into \(\beta\),
@@ -145,8 +148,10 @@ at energy
 \[
 E_{\rm pass}=453.38\quad\text{(builder units)},
 \]
-about \(300\) times the homogeneous sphaleron. It is an upper bound. More sectors can
-only lower it. And the copy of \(\beta\) reached here is \(72/120\) of a
+about \(300\) times the homogeneous sphaleron. This is the highest energy among the eleven band
+images; it is not a proved bound on the barrier. To bound a path to the exact flat connection one
+would have to control the energy between images and along a final connection from the approximate
+\(\beta\) field to \(\beta\) itself. And the copy of \(\beta\) reached here is \(72/120\) of a
 Chern--Simons unit from \(\alpha\). The copy at \(49/120\) needs a large gauge
 transformation the truncation cannot express, so a lower pass to it is not excluded.
 
@@ -181,8 +186,8 @@ It found no error in any reported value.
 \begin{itemize}
 \item The minima and energies are those of a truncation. More sectors can only
   lower them, and the approach to \(\beta\) is computed, not proved.
-\item The pass height is an upper bound, from one truncation and one copy of
-  \(\beta\). The lowest pass between the two classes, and whether it runs to the
+\item The pass height is the highest recorded band image, from one truncation and one copy of
+  \(\beta\); it is not a proved bound. The lowest pass between the two classes, and whether it runs to the
   nearer copy, are open.
 \item Nothing here is claimed for \(t\neq1\), and nothing is claimed about the
   quantum spectrum. What follows for the energy reversal of \cite{bergerA} is only that a classical route to
@@ -255,7 +260,10 @@ N^-_j(\theta)=3\big[(j+1)+(j+3)\big]=6j+12,
 \[
 N^-_j(\alpha)=\big[(j+3)+(j+5)\big]+\big[(j+1)+(j+3)\big]+\big[(j-1)+(j+1)\big]=6j+12,
 \]
-so no sector \(j\ge3\) contributes. In sector \(0\), \(N^-_0(\theta)=9\) with the
+so no sector \(j\ge3\) contributes net flow. No eigenvalue crosses zero there either: along the path
+\(K_{a_s}=K_\theta+sV\), where \(V\) does not act on the spin factor and has operator norm \(4\) in every sector, while
+in every surviving sector \(j\ge12\) the smallest \(|\lambda|\) of \(K_\theta\) is \(j\ge12\). By Weyl's inequality no
+eigenvalue there reaches zero for \(0\le s\le1\). In sector \(0\), \(N^-_0(\theta)=9\) with the
 kernel counted as positive, and \(N^-_0(\alpha)=8\). Sectors \(1\) and \(2\) carry
 no \(2I\) invariant, \(m_1=m_2=0\). (In sector \(2\) the equality of negative counts fails, \(24\) at \(\theta\) against \(23\) at \(\alpha\): the copy of
 \(S(0)\) at \(\alpha\) has three negative eigenvalues and a zero, since on the
@@ -346,8 +354,9 @@ trivial lines for \(\theta\), the icosahedral \(\mathbf 3\) for \(\alpha\), and 
 \]
 exactly. The same machinery reproduces \(\eta(K_\theta)\) and \(\eta(K_\alpha)\). Through Auckly's identity
 \cite{auckly} and \(\mathrm{CS}(\beta)\equiv49/120\), this gives \(\mathrm{SF}(\theta\to\beta)\equiv5\pmod 8\) independently
-of the truncation in Table~\ref{tab:floer}, and it selects the lift \(\mathrm{CS}=-71/120\), the value measured for the
-descended field in Section~\ref{sec:beta}. The value \(97/15\) is implicit in \cite{fintushelstern,auckly}; the
+of the truncation in Table~\ref{tab:floer}. The identity does not select a lift of the Chern--Simons
+value: the lift \(49/120\) gives \(+5\) and \(-71/120\) gives \(-3\), both \(\equiv5\pmod 8\). The integer \(-3\) of
+Table~\ref{tab:floer} corresponds to the lift \(-71/120\), consistent with the descended field's measured value. The value \(97/15\) is implicit in \cite{fintushelstern,auckly}; the
 computation here is independent of it. Finally, the coupled operator at the descended field reproduces every predicted
 level with \(|\lambda|\le12.5\), values and multiplicities, to \(1.9\times10^{-7}\) at the largest truncation. That
 identifies the field with the \(\mathbf 3'\) connection by its spectrum as well. Its holonomy agrees as well: transporting the descended field around the \(120\) loops of
@@ -360,7 +369,7 @@ the corrected rerun passes.
 
 The four crossings are single and non-degenerate, at
 \(s=0.4994275\), \(0.5388906\), \(0.5411749\) and \(0.5434476\) (highest sector
-\(36\)), each from negative to positive. A coarser first locator reported the last
+\(36\)), each from positive to negative; their four contributions of \(-1\) give the total \(-4\). A coarser first locator reported the last
 three as one crossing of multiplicity three, which we read as a symmetric
 family. A registered test of that reading failed: the three eigenvalues at the
 first of them are \(0\), \(0.038\) and \(0.075\), and no rotation of the sphere
@@ -381,36 +390,42 @@ descended field remains open. A natural conjecture is \(g=P/|P|\) for the degree
 \(49\) matches \(120\,\mathrm{CS}\equiv49\pmod{120}\).
 
 
-\section{The instanton is regular}\label{sec:regular}
-The deformation operator of an anti-self-dual instanton on the cylinder, with Coulomb gauge fixing, is
-\(\mathcal D=\partial_r-K_{A(r)}\), with \(K\) the operator of Section~\ref{sec:floer} on the Berger metric. Its index
-is the spectral flow, which is \(1\) from \(\theta\) to \(\alpha\). The instanton of \cite{bergerA} is homogeneous at
-every time, so \(K_{A(r)}\) preserves every Peter--Weyl sector and \(\mathcal D\) splits into finite ODE operators
-\(\mathcal D_j=\partial_r-K_j(r)\) on \(L^2(\mathbb R,\mathbb C^{12(j+1)})\). In each sector the kernel is the
-intersection of the solutions decaying at the \(\alpha\) end with those decaying at the \(\theta\) end, and the
-cokernel is the defect of their span; in sector \(0\), \(\theta\)'s three zero modes are assigned by Floer's rule.
+\section{Regularity of the instanton, numerically}\label{sec:regular}
+The deformation operator of an anti-self-dual instanton on the cylinder, in Coulomb gauge, is
+\(\mathcal D=\partial_r-K_{A(r)}\), with \(K\) the operator of Section~\ref{sec:floer} on the Berger metric. Because the
+trivial connection \(\theta\) is reducible, \(K_\theta\) has three zero modes, and \(\mathcal D\) is Fredholm only on a
+weighted space. We use \(L^2_\delta\), with weight \(e^{\delta r}\) at the \(\theta\) end for small \(\delta>0\), so that
+the constant directions are excluded, the convention that counts \(\theta\)'s kernel as positive. On that space the
+index is the spectral flow, \(1\). The index gives the expected dimension of the moduli space; it does not count
+solutions. For the round metric the moduli space itself is known: Austin showed that the translates of the
+instanton obtained from the standard instanton on \(\mathbb R\times S^3\) are all of it \cite{austin,auckly}. What
+follows tests the Berger family, numerically.
 
-We propagated both families to \(r=0\) with fourth-order Magnus steps and QR re-orthonormalisation and computed the
-singular values of their joint span, in every surviving sector \(j\le36\) at \(t=0.4\), \(1\) and \(3\). In all
-\(21\) cases the result is the registered prediction: sector \(0\) has kernel \(1\) --- the time translation --- and
-cokernel \(0\), and every other sector has kernel and cokernel \(0\). The index is \(1\) in sector \(0\) and \(0\)
-elsewhere, reproducing the spectral flow sector by sector. The two families meet at nearly right angles: the
-smallest singular value of their span is at least \(0.81\) in sector \(0\) and at least \(0.996\) elsewhere, against
-a kernel threshold of \(10^{-6}\). The controls: the Berger operator equals that of Section~\ref{sec:floer} at
-\(t=1\) exactly; the translation mode satisfies the linearised equation to \(8\times10^{-10}\), which also fixes the
-sign of \(\mathcal D\); and the Magnus run reproduces an earlier adaptive integration of four sectors to
-\(10^{-6}\). An independent computation of the second variation of the action along the instanton at \(t=3\) finds a
-single zero mode, the time translation, and positive values otherwise.
+The instanton of \cite{bergerA} is homogeneous at every time, so \(K_{A(r)}\) preserves every Peter--Weyl sector, and
+\(\mathcal D\) splits into finite ODE operators \(\mathcal D_j=\partial_r-K_j(r)\). In each sector the kernel is the
+intersection of the solutions decaying at the \(\alpha\) end with those decaying, in the weighted sense, at the
+\(\theta\) end, and the cokernel is the defect of their span. We propagated both families to \(r=0\) with
+fourth-order Magnus steps and QR re-orthonormalisation, on the finite interval \(|r|\le20\) with end data from the
+asymptotic eigenspaces, and computed the singular values of their joint span in every surviving sector \(j\le36\) at
+\(t=0.4\), \(1\) and \(3\). In all \(21\) cases the result is the registered prediction: sector \(0\) has kernel \(1\),
+the time translation, and cokernel \(0\); every other sector has kernel and cokernel \(0\); the index is \(1\) in
+sector \(0\) and \(0\) elsewhere. The smallest singular value of the joint span is at least \(0.81\) in sector \(0\)
+and at least \(0.996\) elsewhere, against a kernel threshold of \(10^{-6}\). The controls: the Berger operator
+equals that of Section~\ref{sec:floer} at \(t=1\) exactly; the translation mode satisfies the linearised equation to
+\(8\times10^{-10}\), which fixes the sign of \(\mathcal D\); and the Magnus run reproduces an earlier adaptive
+integration of four sectors to \(10^{-6}\). An independent computation of the second variation of the action at
+\(t=3\) finds a single zero mode, the time translation.
 
-Together with the homogeneous count of \cite{bergerA}, this is the Floer picture made concrete: index \(1\),
-kernel \(1\), cokernel \(0\). The instanton is regular and locally unique up to translation against every
-perturbation in sectors up to \(36\) at the squashings tested. Sectors above \(36\), other squashings and global
-uniqueness are not covered, and these are floating-point computations with large margins, not enclosures.
-
+This is numerical evidence that the instanton is regular, with only translation as a deformation, against
+perturbations in sectors up to \(36\) at the squashings tested; it is not a proof of local uniqueness. It is
+computed in floating point on a finite interval, not certified, and it covers neither sectors above \(36\), nor other
+squashings, nor global uniqueness.
 
 \begin{thebibliography}{99}
 \bibitem{bergerA} B.~R.~Davis, \emph{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere},
 working manuscript, December 2026 (\texttt{docs/papers/berger-poincare}).
+\bibitem{austin} D.~Austin, \emph{Equivariant Floer groups for binary polyhedral spaces}, Math.\ Ann.\ 302 (1995),
+295--322.
 \bibitem{auckly} D.~Auckly, \emph{A topological method to compute spectral flow},
 \href{https://arxiv.org/abs/math/9712222}{arXiv:math/9712222}.
 \bibitem{baer} C.~B\"ar, \emph{The curl operator on odd-dimensional manifolds},

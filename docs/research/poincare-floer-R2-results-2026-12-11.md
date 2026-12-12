@@ -14,8 +14,11 @@ $$\eta(K_\beta)=\tfrac{9}{20},\qquad \rho(\beta)=\eta_\beta-\eta_\theta=\tfrac{9
   R1's Hurwitz continuation. No $\beta$ field was used.
 - **It is in the predicted class.** Auckly's Lemma 1 with F3's $\mathrm{SF}(\theta\to\beta)=-3$ predicted
   $\rho(\beta)\equiv97/15\pmod{16}$. The exact value is $97/15$ itself.
-- **It selects the Chern–Simons lift $-71/120$.** The energy descent of 7 December measured $120\,\mathrm{CS}=-70.9999975$
-  for this field. Spectral data and the descended field's Chern–Simons value now agree through an exact identity.
+- ~~**It selects the Chern–Simons lift $-71/120$.**~~ **Correction (12 December, from review):** the identity cannot
+  select a lift. With $\rho(\beta)=97/15$, the lift $49/120$ gives $\mathrm{SF}=+5$ and $-71/120$ gives $-3$; both are
+  $\equiv5\pmod8$. F3's path count, $-3$, is what corresponds to the lift $-71/120$, consistent with the descent's
+  measured value. The descent snapshot at energy $0.0101$ had $120\,\mathrm{CS}=-70.9999975$. The later snapshot used for
+  the spectral and holonomy checks had energy $0.0076$ and $120\,\mathrm{CS}=-71.0000142$.
 - **The twisted multiplicities** begin $n_k=0$ for $k\le5$, then $n_6=1$, $n_{10}=1$, $n_{14}=1$, and so on. So
   $\beta$'s smallest $|\lambda|$ is exactly $6$: it is the $+6$ of $S(6)$. F3 measured $5.99997$.
 

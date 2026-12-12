@@ -52,3 +52,16 @@ $(*d\,b)_k=\sum\varepsilon_{ijk}D_ib_j-2\frac{s_k}{s_is_j}b_k$ for cyclic $(i,j,
 - **Not shown.** Sectors above 36 are not computed. For large $j$, $K_j(\tau)$ is dominated by $\rho_j$, with a gap
   growing like $j$, which suggests no obstruction, but that is not proved here. There is also no global uniqueness
   statement.
+
+## Amendment 1 (11 December 2026, after a pre-run smoke test of the controls only, before any sector count)
+
+**C-trans was ambiguous.** "To $10^{-6}$" did not say relative to what. The smoke test computed the per-point residual
+relative to $\|\dot y(\tau)\|$. That ratio reached $3\times10^{-6}$ at $t=1$ and $7\times10^{-6}$ at $t=0.4$, but only at
+early times ($\tau\approx-6$), where $\|\dot y\|$ is $10^{-4}$ to $10^{-5}$. The absolute residual is at most
+$8.2\times10^{-10}$ at all three values of $t$, against a peak $\|\dot y\|$ of about 1.
+
+**The gate is now the absolute residual, at most $10^{-6}$** (equivalently, relative to $\max_\tau\|\dot y\|$). Both
+derivatives come from the flow itself ($A'=B(M)$, $A''=DB(M)[B(M)]$), not from differencing the interpolant. In an
+earlier smoke test, double differencing of the interpolant produced 0.6% noise.
+
+Nothing else changes. The sign it selects is unambiguous at every $t$: $+1$ (about $10^{-9}$) against $-1$ (about 2).

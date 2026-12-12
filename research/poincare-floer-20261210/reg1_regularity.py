@@ -128,7 +128,7 @@ def main():
                 Mdd = (Bflow(Mt + e * Md, t) - Bflow(Mt - e * Md, t)) / (2 * e)   # A'' = DB(M)[B(M)]
                 y = np.concatenate([np.zeros(3)] + [2 * Md[i] / s[i] for i in range(3)])
                 yd = np.concatenate([np.zeros(3)] + [2 * Mdd[i] / s[i] for i in range(3)])
-                r = np.linalg.norm(yd - sigma * Kop(0, M(tau), t) @ y) / max(1e-12, np.linalg.norm(yd))
+                r = np.linalg.norm(yd - sigma * Kop(0, M(tau), t) @ y)    # absolute residual (Amendment 1)
                 worst = max(worst, float(r))
             res[sigma] = worst
         sigma = 1 if res[1] < res[-1] else -1

@@ -15,7 +15,7 @@
 \newcommand{\EA}{\mathcal E}
 \title{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere}
 \author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
-\date{12 December 2026 \\ \small Working manuscript for review}
+\date{12 December 2026 \\ \small Preprint, version 1}
 
 \begin{document}
 \maketitle
@@ -41,16 +41,17 @@ It leaves the inclusion along the softest mode of the band and arrives
 at the trivial connection along its softest homogeneous mode. Along it,
 the one-loop contribution of the remaining modes favours the
 inclusion at every sampled point, while elsewhere on the plane it
-changes sign. The reversal itself is a balance: the band's zero-point
-cost and the remaining modes' reward are each about \(2/R\), and between
-the crossings they differ by at most about \(7/180\) of the cost: their ratio
-is exactly stationary at the round metric, and its maximum there is computed. Its local transverse curvatures distinguish the two wells,
+changes sign. The reversal itself is a balance: near the crossings, the
+band's zero-point cost and the remaining modes' reward are each about \(2/R\).
+In the comparison grid between the brackets, their relative difference is
+largest at the round metric, where it is \(7/180\) of the cost and is
+exactly stationary. The local transverse curvatures distinguish the two wells,
 and separation bounds extend from the plane into a small neighbourhood.
 Within the homogeneous family the instanton is unique up to translation and gauge: the
 flow at the inclusion has exactly one unstable direction for every \(t\).
 None of this establishes a controlled two-well quantum spectrum; these are relative
 Gaussian and classical results, not a comparison of interacting vacua. A companion paper
-\cite{companion} follows the field off the homogeneous family to \(\beta\), reads the
+\cite{companion} follows a field off the homogeneous family toward \(\beta\), reads the
 Floer gradings from the same sectors, and tests the instanton's regularity.
 \end{abstract}
 
@@ -530,9 +531,10 @@ rotations. So the unstable manifold of \(\alpha\) is one-dimensional modulo gaug
 \(\lambda\,\delta b=(2/\sqrt t)\,\delta a\) with \(\lambda>0\). One half-branch enters \(a,b>1\); there the plane flow
 \(\dot a=2\sqrt t\,(b^2-a)\), \(\dot b=(2b/\sqrt t)(a-1)\) keeps \(a,b\ge1\) forward invariant, so that branch never
 reaches \(\theta\), for any \(t>0\). The other half-branch is the instanton. Up to time translation and gauge, the
-planar instanton is therefore the only one in the homogeneous family. For the round metric the full moduli space is
-known to consist of translates of one instanton (Austin, as described in \cite{auckly}); the homogeneous statement
-here holds for every squashing. It matches the one-dimensional expected dimension from
+planar instanton is therefore the only one in the homogeneous family. For the round metric, Austin proved that
+the minimal-action component from \(\alpha\) to \(\theta\) consists of translates of one instanton up to gauge
+\cite[Proposition 4.1]{austin}; see also \cite{auckly}. The homogeneous statement here holds for every squashing
+and matches the one-dimensional expected dimension from
 \(\mathrm{SF}(\theta\to\alpha)=1\) \cite{companion}. Its regularity against non-homogeneous perturbations is examined in
 \cite{companion}.
 
@@ -673,12 +675,11 @@ as Figure~\ref{fig:balance} shows:
  \EA_\alpha(t)=\big(\sqrt{t+8}-\sqrt t\big)+V_1(\alpha;t).
 \]
 The first term is the band's zero-point cost, which always favours
-\(\theta\). The second is the reward from every other mode, which always
-favours \(\alpha\). Both decrease with \(t\). The cost falls faster at large
-\(t\), the reward falls faster at small \(t\), and the curves cross twice;
-those crossings are the two zeros of Theorem~\ref{thm:zeros}. Between them the
-difference never exceeds a few percent of either term. On a grid of step
-\(0.05\) its largest relative value is at \(t=1\), where it is exactly
+\(\theta\). On the comparison grid the second term favours \(\alpha\).
+Figure~\ref{fig:balance} shows how the balance changes, and
+Theorem~\ref{thm:zeros} certifies one crossing in each of two brackets.
+On the grid of step \(0.05\) between the brackets, the energy excess as a
+fraction of the cost is largest at \(t=1\), where it is exactly
 \[
  \frac{7/90}{2}=\frac{7}{180}\approx3.9\%.
 \]
@@ -688,9 +689,10 @@ equivalent directions is, to first order, a third of a uniform rescaling, so
 \(\partial_t(\sqrt{t+8}-\sqrt t)|_{t=1}=-\tfrac13=-\tfrac16\cdot2\). The ratio therefore has zero
 derivative at \(t=1\). That it is the largest value between the crossings is computed,
 on the grid, not proved.
-Outside the window the reward wins by up to about \(12\%\) of the cost over
-\(0.3\le t\le4.5\). So the window in which \(\theta\) lies lower is a
-cancellation to a few percent between quantities of order one. Any
+On the sampled sides of the reversal region, over \(0.3\le t\le4.5\), the
+reward wins by up to about \(12\%\) of the cost. The energy comparison
+near the two crossings is therefore a cancellation between quantities of
+order one. Any
 correction that shifts either term by more than that can move the
 crossings or close the window. This is the relevant scale for two-loop
 and non-perturbative corrections, and part of why we make no claim about
@@ -701,9 +703,10 @@ the interacting vacuum.
  \includegraphics[width=\linewidth]{figures/balance.pdf}
  \caption{Left: the six-mode band's zero-point cost
  \(\sqrt{t+8}-\sqrt t\) and the reward \(-V_1(\alpha)\) from all other modes,
- relative to \(\theta\). Their crossings, the diamonds, are the two zeros
+ relative to \(\theta\). The diamonds mark the two bracketed zeros
  of \(\EA_\alpha\). Right: their difference as a fraction of the cost. The
- shaded window is where \(\theta\) lies lower. The curves are the paper's
+ shading marks the region where the plotted comparison puts \(\theta\) lower.
+ The curves are the paper's
  finite sum evaluated in double precision, computed rather than
  certified; the certified values are the bracket endpoints in
  Section~4. Data: \texttt{figures/balance.csv}.}
@@ -758,6 +761,9 @@ Soc.\ (3) 61 (1990), 109--137,
 \href{https://doi.org/10.1112/plms/s3-61.1.109}{doi:10.1112/plms/s3-61.1.109}.
 \bibitem{auckly} D.~Auckly, \emph{A topological method to compute spectral
 flow}, \href{https://arxiv.org/abs/math/9712222}{arXiv:math/9712222}.
+\bibitem{austin} D.~M.~Austin, \emph{Equivariant Floer groups for binary polyhedral spaces},
+Math.\ Ann.\ 302 (1995), 295--322,
+\href{https://doi.org/10.1007/BF01444497}{doi:10.1007/BF01444497}.
 \bibitem{saveliev} N.~Saveliev, \emph{Floer homology of Brieskorn homology
 spheres: solution to Atiyah's problem},
 \href{https://arxiv.org/abs/math/9701211}{arXiv:math/9701211}.

@@ -13,6 +13,9 @@ checks, and `bracket-receipt.json` is the recorded run. Elapsed seconds in
 a new receipt will differ. The figure and table generators
 (`make_figures.py`, `make_valley_figure.py`, `make_transverse_table.py`,
 `make_balance_figure.py`) read saved receipts and do not rerun the sweeps.
+Both the replay verifier and the figure generator accept the pinned
+`replay-public.json`; the packaging step removes only the 13 machine-specific
+command arrays from the original receipt.
 
 `research/poincare-small-volume-20261206/` holds the Stage 1 computations
 and receipts the paper cites: the plane sweep, off-plane curvatures, tube

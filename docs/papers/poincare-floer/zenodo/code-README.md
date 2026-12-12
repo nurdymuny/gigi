@@ -31,3 +31,8 @@ descent that found beta, the enlarged truncation and the band are in
 with all nine coordinates free and the t = 3 transverse check. Figures are
 made by `docs/papers/berger-poincare/make_enlarged_figure.py` and
 `make_pass_figure.py`. See `RIGHTS.md` for licensing.
+
+The shared public 2I model is included at
+`docs/papers/berger-poincare/model-2i.json`. Four earlier Stage 0/1 inputs
+in this archive use the CRLF line endings pinned by the saved time-path
+receipts; the hashes refer to those exact bytes.

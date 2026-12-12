@@ -1,7 +1,6 @@
 """Rebuild the paper figures and their plotted data from the pinned inputs."""
 
 import csv
-import hashlib
 from itertools import combinations
 import json
 from pathlib import Path
@@ -14,11 +13,11 @@ import numpy as np
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from public_model import model_data
+from verify_replay import load_pinned_rows
 
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "figures"
-REPLAY_HASH = "f59b3ac065400b3f82006c6f069fec785633ed284bc912920249f74993f2196d"
 BLUE, RUST, INK, MUTE = "#216776", "#a6412c", "#202932", "#61707c"
 BAND = (1/7, 9/2)
 XLIM = (0.1, 5.0)
@@ -37,10 +36,7 @@ def emit(name, labels, values):
 
 
 def load_replay():
-    source = (ROOT / "replay-source.json").read_bytes()
-    if hashlib.sha256(source).hexdigest() != REPLAY_HASH:
-        raise ValueError("solver receipt is not the reviewed original")
-    rows = sorted(json.loads(source)["table"], key=lambda row: row["t"])
+    rows = sorted(load_pinned_rows(), key=lambda row: row["t"])
     if len(rows) != 13 or len({r["t"] for r in rows}) != 13:
         raise ValueError("expected 13 distinct replay rows")
     keys = ("t", "alpha_route_A", "alpha_route_B", "beta", "sector12_floor_alpha")

@@ -15,7 +15,7 @@
 \newcommand{\EA}{\mathcal E}
 \title{The Floer Grading of the Poincar\'e Sphere, Read from Its Spectrum}
 \author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
-\date{12 December 2026 \\ \small Working manuscript for review; companion to \cite{bergerA}}
+\date{12 December 2026 \\ \small Preprint, version 1; companion to \cite{bergerA}}
 
 \begin{document}
 \maketitle
@@ -23,14 +23,16 @@
 The Poincar\'e homology sphere \(\Sigma=2I\backslash SU(2)\) carries three flat \(SU(2)\) connections: the
 trivial \(\theta\), the inclusion \(\alpha\) and its Galois conjugate \(\beta\). We read their instanton Floer
 data from the Peter--Weyl sectors of the odd signature operator \(K_a\). The spectral flow from \(\theta\) to
-\(\alpha\) is \(1\): proved for every sector by Clebsch--Gordan, and verified independently by exact characteristic
-polynomials of charge blocks; its single crossing is the simple root \(s=\tfrac12\) of
+\(\alpha\) is \(1\) in total, entirely from sector \(0\). The sector counts follow from Clebsch--Gordan and
+are checked independently through sector \(60\) by exact characteristic polynomials of charge blocks.
+The single crossing is the simple root \(s=\tfrac12\) of
 \(2^{15}s^6(s+1)^5(2s-1)\). The rho invariant is \(\rho(\alpha)=73/15\) exactly. Every flat connection is a
 gauge transform of the trivial one on the cover, so \(\beta\)'s spectrum is the round spectrum with Galois-twisted
 multiplicities; this gives \(\rho(\beta)=97/15\) and, through Auckly's identity, the grade of \(\beta\) mod \(8\).
-A field reached by energy descent in an enlarged truncation is identified as \(\beta\) four ways: by its
-Chern--Simons value, by the spectral flow \(\alpha\to\beta=-4\) at three truncations, by its low spectrum level by
-level, and by the holonomy of all \(120\) loops of \(2I\). We also give \(\beta\) in closed form, as \(G^{-1}dG\) for a
+A field reached by energy descent in an enlarged truncation approximates \(\beta\), as indicated by its
+Chern--Simons value, spectral flow \(-4\) from \(\alpha\) at three truncations, low spectrum level by
+level, and holonomy along representatives of all \(120\) loop classes. We also give the flat class
+\(\beta\) in closed form, as \(G^{-1}dG\) for a
 degree-\(49\) map \(G\) built from the unique lowest-degree polynomial intertwiner of \(\mathbf 2\) and \(\mathbf 2'\). Finally, the deformation operator of the
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; at three squashings, its computed
 kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and an a priori
@@ -42,8 +44,8 @@ the five registered checks that failed are reported with their corrections.
 The companion paper \cite{bergerA} studies the three flat connections of \(\Sigma\) through their one-loop energies
 on the Berger family and constructs, for every squashing, an anti-self-dual instanton from \(\alpha\) to \(\theta\)
 inside the nine-dimensional homogeneous family, unique there up to translation and gauge. This paper does two further
-things with the same sector machinery. First, it follows a field off the homogeneous family, down to \(\beta\), and
-identifies it. Second, it reads the instanton Floer data --- gradings, rho invariants, and the deformation theory of
+things with the same sector machinery. First, it follows a field off the homogeneous family toward \(\beta\),
+checks that identification numerically, and constructs a flat representative exactly. Second, it reads the instanton Floer data --- gradings, rho invariants, and the deformation theory of
 the instanton --- directly from the spectrum of the operator whose spectral flow defines them. The values obtained are
 known \cite{fintushelstern,saveliev,auckly,daemi}; what is new is the route, the exact crossing point, the twisted
 reading of \(\beta\), and the regularity computation. Each computation was registered, with its gates, before its
@@ -104,10 +106,11 @@ is \(\alpha\) with \(\mathrm{CS}=1/120\). The sphaleron then has
 \(\mathrm{CS}=1/240\), half of \(\alpha\)'s, as it must. The relaxed fields give
 \[
 120\,\mathrm{CS}=-71.00040\ (540\text{ coordinates}),\qquad
-120\,\mathrm{CS}=-70.9999975\ (819\text{ coordinates}, \text{energy } 0.0101),
+120\,\mathrm{CS}=-70.9999975\ (819\text{ coordinates}),
 \]
-and \(-71\equiv49\pmod{120}\). This is \(\beta\), with \(\mathrm{CS}=49/120\). A further descent round lowered the
-energy to \(0.0076\), with \(120\,\mathrm{CS}=-71.0000142\); that later snapshot is the field used for the spectral
+and \(-71\equiv49\pmod{120}\), the class of \(\mathrm{CS}(\beta)\). A further descent round lowered the
+819-coordinate energy from \(0.0101\) to \(0.0076\), with \(120\,\mathrm{CS}=-71.0000142\).
+That later snapshot is the field used for the spectral
 and holonomy checks of Section~\ref{sec:floer}. Neither snapshot is exactly flat; both support the same
 identification.
 The distance to it falls from \(3.3\times10^{-6}\) to \(2.1\times10^{-8}\) as the
@@ -458,18 +461,19 @@ and at least \(0.996\) elsewhere, against a kernel threshold of \(10^{-6}\). The
 equals that of Section~\ref{sec:floer} at \(t=1\) exactly; the translation mode satisfies the linearised equation to
 \(8\times10^{-10}\), which fixes the sign of \(\mathcal D\); and the Magnus run reproduces an earlier adaptive
 integration of four sectors to \(10^{-6}\). An independent computation of the second variation of the action at
-\(t=3\) finds a single zero mode, the time translation.
+\(t=3\) finds one numerical near-zero mode aligned with time translation.
 
 \paragraph{All sectors, a priori.} The high sectors close by an a priori bound, added after review and
 outside the registered REG-1 test. Write \(K_j(r)=K_j^{\rm free}+V(M(r))\), where the connection term \(V\) is linear in
 \(M\) and does not act on the spin factor, so its norm is the same in every sector. Integrating by parts,
 \[
-\|\mathcal D_ju\|^2=\|u'\|^2+\|K_ju\|^2+\langle u,K_j'u\rangle\ \ge\ \big((g_j-X)^2-Y\big)\|u\|^2 ,
-\qquad X=\sup_r\|V(M(r))\|,\quad Y=\sup_r\|V(\dot M(r))\|,
+\|\mathcal D_ju\|^2=\|u'\|^2+\|K_ju\|^2+\langle u,K_j'u\rangle
+\ \ge\ \big((g_j-X)^2-Y\big)\|u\|^2 ,
 \]
-whenever \(g_j>X\), where \(g_j\) is the smallest \(|\lambda|\) of \(K_j^{\rm free}\) and Weyl's inequality gives
+where \(X=\sup_r\|V(M(r))\|\), \(Y=\sup_r\|V(\dot M(r))\|\), and \(g_j\) is the smallest \(|\lambda|\)
+of \(K_j^{\rm free}\). The lower bound holds when \(g_j>X\), since Weyl's inequality gives
 \(|\lambda(K_j(r))|\ge g_j-X\). The same bound holds for the adjoint \(-\partial_r-K_j\), so \(\mathcal D_j\) is invertible
-wherever \((g_j-X)^2>Y\).
+wherever \(g_j>X\) and \((g_j-X)^2>Y\).
 
 At \(t=1\) the free gap is \(g_j=j\) for every \(j\ge2\) (Section~\ref{sec:floer}; \(g_1=\sqrt3\)), and along the
 instanton \(X=4\), attained at \(\alpha\), and \(Y=2\). So every sector \(j\ge6\) is invertible; at \(j=12\) the margin

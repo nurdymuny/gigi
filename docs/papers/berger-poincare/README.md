@@ -55,8 +55,10 @@ from the new endpoint certificate. The files below were supplied by the
 author; names and SHA-256 values identify the reviewed originals. The
 replay ZIP does not contain the thirteen raw solver exports; its README
 contains the rerun instructions. The GIGI receipt tests retrieval only.
-The original solver summary is included byte-for-byte as
-`replay-source.json`. The plotted rows and the analytic and certified
+The repository preserves the byte-for-byte solver summary as
+`replay-source.json`. The public archive instead includes a pinned
+`replay-public.json` with the 13 machine-specific command arrays removed;
+all other fields, including the numerical data, are unchanged. The plotted rows and the analytic and certified
 series are exported as CSV in `figures/`. The `upstream-replay.zip`
 file is the unchanged supplied code bundle. `verify_replay.py` tests
 all 26 stored offsets against its explicit-spectrum calculation,
@@ -72,10 +74,11 @@ it stores the upper `m=0` branch, which is not the band top for
 | `poincare_offsets_receipt.json` | `f59b3ac065400b3f82006c6f069fec785633ed284bc912920249f74993f2196d` |
 | `poincare_gigi_demo.json` | `95e46343e61bc180716d74868cb7cb35165fd425b55ef066b7b7c6f1c9289504` |
 
-Before public release: finish the priority check for the exact offsets
-and sharp interval, and keep the raw replay outputs or provide a
-rerunnable bundle. A census of all crossings is a separate question.
-The 600-cell quotient is not part of this draft.
+The release archive supplies the rerunnable bundle and the public receipt
+projection. The paper credits the prior round and Berger spectra and
+states the offsets and interval without a claim of priority. A census
+of all crossings is a separate question. The 600-cell quotient is not
+part of this paper.
 
 ## Public model, not a private mesh
 

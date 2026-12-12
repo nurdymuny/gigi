@@ -83,27 +83,31 @@ def instanton(t, T=20.0):
     return M, lam, tc
 
 
-def subspace(j, t, M, sigma, end, T=20.0, seg=0.5):
-    """Orthonormal basis at tau = 0 of the solutions of y' = sigma K y decaying at the given end."""
+def subspace(j, t, M, sigma, end, T=20.0, h=0.02):
+    """Orthonormal basis at tau = 0 of the solutions of y' = sigma K y decaying at the given end (Amendment 2:
+    fourth-order Magnus steps with QR re-orthonormalisation)."""
+    from scipy.linalg import expm
     K0 = Kop(j, M(-T if end == "minus" else T), t)
     ev, V = np.linalg.eigh(K0)
     tol = 1e-8 * max(1.0, np.abs(ev).max())
-    if end == "minus":                       # decaying as tau -> -inf: grows forward: sigma*ev > 0
+    if end == "minus":
         pick = sigma * ev > tol
-    else:                                    # decaying as tau -> +inf: sigma*ev < 0; zero modes count as positive in K
+    else:
         eff = np.where(np.abs(ev) <= tol, 1.0, ev)
         pick = sigma * eff < 0
     Y = V[:, pick]
     if Y.shape[1] == 0:
         return Y
-    grid = np.arange(-T, 0 + 1e-12, seg) if end == "minus" else np.arange(T, 0 - 1e-12, -seg)
-    for a, b in zip(grid[:-1], grid[1:]):
-        n, d = Y.shape
-
-        def rhs(tau, y):
-            return (sigma * Kop(j, M(tau), t) @ y.reshape(n, d)).ravel()
-        sol = solve_ivp(rhs, (a, b), Y.ravel(), method="DOP853", rtol=1e-11, atol=1e-13)
-        Y, _ = np.linalg.qr(sol.y[:, -1].reshape(n, d))
+    nstep = int(round(T / h))
+    hs = h if end == "minus" else -h
+    tau = -T if end == "minus" else T
+    c1, c2 = 0.5 - np.sqrt(3) / 6, 0.5 + np.sqrt(3) / 6
+    for _ in range(nstep):
+        K1 = sigma * Kop(j, M(tau + c1 * hs), t)
+        K2 = sigma * Kop(j, M(tau + c2 * hs), t)
+        Om = hs / 2 * (K1 + K2) + np.sqrt(3) * hs ** 2 / 12 * (K2 @ K1 - K1 @ K2)
+        Y, _ = np.linalg.qr(expm(Om) @ Y)
+        tau += hs
     return Y
 
 

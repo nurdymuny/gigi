@@ -65,3 +65,18 @@ derivatives come from the flow itself ($A'=B(M)$, $A''=DB(M)[B(M)]$), not from d
 earlier smoke test, double differencing of the interpolant produced 0.6% noise.
 
 Nothing else changes. The sign it selects is unambiguous at every $t$: $+1$ (about $10^{-9}$) against $-1$ (about 2).
+
+## Amendment 2 (12 December 2026): a faster integrator, with partial results already seen
+
+**Run 2** (DOP853, adaptive; log `reg1-run2-dop853-partial.txt`) was stopped after about 30 CPU-hours. Sector 24 alone
+took about 8 hours, because the explicit adaptive integrator is very slow on the stiff, larger sectors. Before
+stopping it had completed $t=0.4$, sectors 0, 12, 20 and 24, all as predicted: sector 0 has kernel 1 and cokernel 0;
+the others have kernel 0 and cokernel 0, with the smallest singular value of $[U\,S]$ at least 0.815, against the
+$10^{-6}$ threshold. **I have seen these four results.**
+
+**The change, numerics only.** The subspaces are propagated with fourth-order Magnus steps,
+$Y\leftarrow\exp\!\big(\tfrac h2(K_1+K_2)+\tfrac{\sqrt3h^2}{12}[K_2,K_1]\big)Y$ at the two Gauss points, with $h=0.02$ and
+QR re-orthonormalisation after each step. The quantities, gates, sectors, values of $t$ and prediction are unchanged.
+
+**The control (new, gated):** the Magnus run must reproduce run 2's four completed results, with identical kernel,
+cokernel and index, and smallest singular values within $10^{-4}$. Only then are its other results read.

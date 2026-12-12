@@ -1,0 +1,4 @@
+0.4 0 {'n': 12, 'dimU': 4, 'dimS': 9, 'index': 1, 'kernel': 1, 'cokernel': 0, 'smallest_sv': 0.8153906659162067, 'next_sv': 0.9163425217797635} 4s
+0.4 12 {'n': 156, 'dimU': 72, 'dimS': 84, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.996933006718109, 'next_sv': 0.9970432675561354} 48s
+0.4 20 {'n': 252, 'dimU': 120, 'dimS': 132, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9988725238310239, 'next_sv': 0.9988893561290515} 226s
+0.4 24 {'n': 300, 'dimU': 144, 'dimS': 156, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9992125376182276, 'next_sv': 0.999221016421118} 29550s

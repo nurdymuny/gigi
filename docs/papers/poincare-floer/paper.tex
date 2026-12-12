@@ -34,7 +34,7 @@ level, and by the holonomy of all \(120\) loops of \(2I\). Finally, the deformat
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; in every surviving sector up
 to \(36\), at three squashings, its computed kernel is only time translation and its cokernel vanishes, numerical
 evidence of regularity consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
-two registered checks that failed are reported with their corrections.
+the four registered checks that failed are reported with their corrections.
 \end{abstract}
 
 \section{Introduction}
@@ -52,8 +52,9 @@ code was written; where a registered check failed, that is stated.
 \label{sec:beta}
 Proposition~1 of \cite{bergerA} places \(\theta\) and \(\alpha\) in the homogeneous family and
 \(\beta\) outside it. This section records what happens when the field is allowed
-to leave the family. All of it is at the round metric \(t=1\). The first statement
-is proved; the rest is computed in truncation and is not certified.
+to leave the family. The relaxation, the identification and the band are at the round metric \(t=1\);
+the instability distances below are quoted over \(0.4\le t\le3\). The first statement is proved; the rest is
+computed in truncation and is not certified.
 
 \paragraph{The soft multiplet.}
 At the homogeneous background \(M=\lambda\mathbb 1\), the background Feynman
@@ -115,19 +116,19 @@ the flat class that no homogeneous field reaches.
 
 \begin{figure}[tbp]
  \centering
- \includegraphics[width=0.66\linewidth]{../berger-poincare/figures/enlarged.pdf}
+ \includegraphics[width=0.66\linewidth]{figures/enlarged.pdf}
  \caption{Relaxing the condensed soft multiplet with more sectors free. The
  energy (circles) falls from \(377.6\) to \(0.0101\), and the Chern--Simons value
  approaches \(49/120\) (squares, distance mod 1). The dotted line is the homogeneous
  sphaleron. Computed at \(t=1\) in truncation; data in
- \texttt{../berger-poincare/figures/enlarged.csv}, read from the receipts by
+ \texttt{figures/enlarged.csv}, read from the receipts by
  \texttt{make\_enlarged\_figure.py}.}
  \label{fig:enlarged}
 \end{figure}
 
 \paragraph{The pass to \(\beta\).}
 How high is the climb from \(\alpha\) to \(\beta\) along this road? We measured it with
-a climbing-image nudged elastic band of eleven fields between \(\alpha\) (\(M=\mathbb 1\))
+a climbing-image nudged elastic band \cite{neb} of eleven fields between \(\alpha\) (\(M=\mathbb 1\))
 and the relaxed \(\beta\) field, in the 540-coordinate truncation. The method and its
 three pass/fail lines were registered before it ran. The first run, with the FIRE
 optimiser, hit its iteration cap with the largest force at \(3.6\times10^{-3}\),
@@ -157,12 +158,12 @@ transformation the truncation cannot express, so a lower pass to it is not exclu
 
 \begin{figure}[tbp]
  \centering
- \includegraphics[width=\linewidth]{../berger-poincare/figures/pass.pdf}
+ \includegraphics[width=\linewidth]{figures/pass.pdf}
  \caption{The converged band from \(\alpha\) to \(\beta\) at \(t=1\), in the
  540-coordinate truncation. Left: energy, with the index-one saddle (diamond) at
  \(453.4\) and the homogeneous sphaleron (dotted). Right: \(120\,\mathrm{CS}\) along
  the band, from \(1\) at \(\alpha\) to \(-71\equiv49\pmod{120}\) at \(\beta\). Data in
- \texttt{../berger-poincare/figures/pass.csv}, read from the receipts by
+ \texttt{figures/pass.csv}, read from the receipts by
  \texttt{make\_pass\_figure.py}.}
  \label{fig:pass}
 \end{figure}
@@ -203,8 +204,10 @@ round metric. The values obtained are known
 \cite{fintushelstern,saveliev,auckly,daemi}; what is new is the route. The
 grading of \(\alpha\) and its rho invariant are exact. The gap to \(\beta\) is
 computed in truncation for the field of Section~\ref{sec:beta}. Each
-computation was registered, with its gates, before its code was written, and
-one registered check failed; we report it below.
+computation was registered, with its gates, before its code was written. Four registered checks failed and
+are reported where they occur: the first optimiser run of the elastic band (Section~\ref{sec:beta}), the
+smoothed-cutoff cross-check of \(\rho(\alpha)\), the symmetric-family reading of three crossings, and the first
+run of the spectral comparison for \(\beta\).
 
 \paragraph{The operator and conventions.}
 For a connection \(a\) on the trivial bundle, let
@@ -282,7 +285,7 @@ determinant along the path is exactly
 \]
 so the single crossing is the simple root \(s=\tfrac12\), where one eigenvalue moves from negative to positive. The
 factor \(s^6\) records Floer's rule at \(\theta\) as the path itself enforces it: the three zero modes leave zero like
-\(s^2\), and upward. A direct numerical spectral flow over every surviving sector to \(120\) agrees (F2).
+\(s^2\), and upward. A direct numerical spectral flow along the path, over every surviving sector to \(120\), agrees.
 The count \(1\) agrees with Auckly's
 \(\mathrm{SF}(\theta,\alpha)=1\) \cite{auckly} and with Daemi's grading of
 \(\alpha\) \cite{daemi}. Our orientation is therefore opposite to that of
@@ -348,7 +351,7 @@ round operator on forms with the twisted invariance \(f(\gamma x)=\mathrm{Ad}\,h
 \(K_a\) on \(\Sigma\) is \(\bigoplus_kS(k)^{\oplus n_k}\) with \(n_k=\dim(V_k\otimes\mathrm{Ad}\,h)^{2I}\): three
 trivial lines for \(\theta\), the icosahedral \(\mathbf 3\) for \(\alpha\), and its Galois conjugate \(\mathbf 3'\) for
 \(\beta\). The multiplicities follow from the characters of \(2I\) in \(\mathbb Q(\sqrt5)\). For \(\beta\) they begin
-\(n_k=0\) for \(k\le5\) and \(n_6=n_{10}=n_{14}=1\), so the smallest \(|\lambda|\) is exactly \(6\). With R1's continuation,
+\(n_k=0\) for \(k\le5\) and \(n_6=n_{10}=n_{14}=1\), so the smallest \(|\lambda|\) is exactly \(6\). With the Hurwitz-zeta continuation used for \(\rho(\alpha)\),
 \[
 \eta(K_\beta)=\tfrac{9}{20},\qquad \rho(\beta)=\tfrac{97}{15},
 \]
@@ -386,8 +389,8 @@ checks, on independent invariants, that the operator, the conventions and the
 field of Section~\ref{sec:beta} are the ones topologists use. The \(\beta\)
 grading mod \(8\) and \(\rho(\beta)\) are now exact through the twisted sectors; an explicit closed form of the
 descended field remains open. A natural conjecture is \(g=P/|P|\) for the degree-\(7\) polynomial intertwiner
-\(\mathbb C^2\to\mathbb C^2\) carrying \(\mathbf 2\) to the Galois-conjugate \(\mathbf 2'\): its topological degree
-\(49\) matches \(120\,\mathrm{CS}\equiv49\pmod{120}\).
+\(\mathbb C^2\to\mathbb C^2\) carrying \(\mathbf 2\) to the Galois-conjugate \(\mathbf 2'\): provided \(P\) vanishes only at the
+origin, its topological degree is \(49\), matching \(120\,\mathrm{CS}\equiv49\pmod{120}\).
 
 
 \section{Regularity of the instanton, numerically}\label{sec:regular}
@@ -396,7 +399,9 @@ The deformation operator of an anti-self-dual instanton on the cylinder, in Coul
 trivial connection \(\theta\) is reducible, \(K_\theta\) has three zero modes, and \(\mathcal D\) is Fredholm only on a
 weighted space. We use \(L^2_\delta\), with weight \(e^{\delta r}\) at the \(\theta\) end for small \(\delta>0\), so that
 the constant directions are excluded, the convention that counts \(\theta\)'s kernel as positive. On that space the
-index is the spectral flow, \(1\). The index gives the expected dimension of the moduli space; it does not count
+index is \(1\): the instanton runs from \(\alpha\) at \(r\to-\infty\) to \(\theta\) at \(r\to+\infty\), and with
+Floer's sign conventions \cite{floer,aps} the index of \(\mathcal D\) equals the spectral flow
+\(\mathrm{SF}(\theta\to\alpha)\) of Section~\ref{sec:floer}. The index gives the expected dimension of the moduli space; it does not count
 solutions. For the round metric the moduli space itself is known: Austin showed that the translates of the
 instanton obtained from the standard instanton on \(\mathbb R\times S^3\) are all of it \cite{austin,auckly}. What
 follows tests the Berger family, numerically.
@@ -405,7 +410,7 @@ The instanton of \cite{bergerA} is homogeneous at every time, so \(K_{A(r)}\) pr
 \(\mathcal D\) splits into finite ODE operators \(\mathcal D_j=\partial_r-K_j(r)\). In each sector the kernel is the
 intersection of the solutions decaying at the \(\alpha\) end with those decaying, in the weighted sense, at the
 \(\theta\) end, and the cokernel is the defect of their span. We propagated both families to \(r=0\) with
-fourth-order Magnus steps and QR re-orthonormalisation, on the finite interval \(|r|\le20\) with end data from the
+fourth-order Magnus steps \cite{magnus} and QR re-orthonormalisation, on the finite interval \(|r|\le20\) with end data from the
 asymptotic eigenspaces, and computed the singular values of their joint span in every surviving sector \(j\le36\) at
 \(t=0.4\), \(1\) and \(3\). In all \(21\) cases the result is the registered prediction: sector \(0\) has kernel \(1\),
 the time translation, and cokernel \(0\); every other sector has kernel and cokernel \(0\); the index is \(1\) in
@@ -416,16 +421,32 @@ equals that of Section~\ref{sec:floer} at \(t=1\) exactly; the translation mode 
 integration of four sectors to \(10^{-6}\). An independent computation of the second variation of the action at
 \(t=3\) finds a single zero mode, the time translation.
 
+\paragraph{All sectors at the round metric.} At \(t=1\) the high sectors close a priori; this bound was added
+after review and is not part of the registered test. Write \(K_j(r)=K_j^{\rm free}+V(M(r))\), where the connection
+term \(V\) is linear in \(M\) and does not act on the spin factor, so its norm is the same in every sector. Along the
+instanton \(\sup_r\|V(M(r))\|=4\), attained at \(\alpha\), and \(\sup_r\|K_j'(r)\|=\sup_r\|V(\dot M(r))\|=2\); both
+were computed along the path. The free operator has smallest \(|\lambda|\) exactly \(j\) in sector \(j\)
+(Section~\ref{sec:floer}), so by Weyl's inequality \(|\lambda(K_j(r))|\ge j-4\) for all \(r\). Integrating by parts,
+\[
+\|\mathcal D_ju\|^2=\|u'\|^2+\|K_ju\|^2+\langle u,K_j'u\rangle\ \ge\ \big((j-4)^2-2\big)\|u\|^2 ,
+\]
+and the same bound holds for the adjoint \(-\partial_r-K_j\). For \(j\ge6\) both are injective with closed range, so
+\(\mathcal D_j\) is invertible. Every surviving sector \(j\ge12\) therefore has kernel and cokernel \(0\) at \(t=1\)
+(the margin at \(j=12\) is \(64\) against \(2\)), and with the computed sector \(0\), regularity at the round metric
+holds in every sector. This is consistent with Austin's description of the round moduli space.
+
 This is numerical evidence that the instanton is regular, with only translation as a deformation, against
 perturbations in sectors up to \(36\) at the squashings tested; it is not a proof of local uniqueness. It is
-computed in floating point on a finite interval, not certified, and it covers neither sectors above \(36\), nor other
-squashings, nor global uniqueness.
+computed in floating point on a finite interval, not certified. Above sector \(36\) it is covered only at \(t=1\), by
+the a priori bound; other squashings and global uniqueness are not covered.
 
 \begin{thebibliography}{99}
 \bibitem{bergerA} B.~R.~Davis, \emph{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere},
 working manuscript, December 2026 (\texttt{docs/papers/berger-poincare}).
 \bibitem{austin} D.~Austin, \emph{Equivariant Floer groups for binary polyhedral spaces}, Math.\ Ann.\ 302 (1995),
 295--322.
+\bibitem{aps} M.~F.~Atiyah, V.~K.~Patodi and I.~M.~Singer, \emph{Spectral asymmetry and Riemannian geometry.\ III},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ 79 (1976), 71--99.
 \bibitem{auckly} D.~Auckly, \emph{A topological method to compute spectral flow},
 \href{https://arxiv.org/abs/math/9712222}{arXiv:math/9712222}.
 \bibitem{baer} C.~B\"ar, \emph{The curl operator on odd-dimensional manifolds},
@@ -434,9 +455,14 @@ working manuscript, December 2026 (\texttt{docs/papers/berger-poincare}).
 projections}, Appendix D, \href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/jlms.70431}.
 \bibitem{daemi} A.~Daemi, \emph{Chern--Simons functional and the homology cobordism group}, Example 3.21,
 \href{https://arxiv.org/abs/1810.08176}{arXiv:1810.08176}.
+\bibitem{floer} A.~Floer, \emph{An instanton-invariant for 3-manifolds}, Comm.\ Math.\ Phys.\ 118 (1988), 215--240.
 \bibitem{fintushelstern} R.~Fintushel and R.~J.~Stern, \emph{Instanton homology of Seifert fibred homology three
 spheres}, Proc.\ London Math.\ Soc.\ (3) 61 (1990), 109--137,
 \href{https://doi.org/10.1112/plms/s3-61.1.109}{doi:10.1112/plms/s3-61.1.109}.
+\bibitem{magnus} S.~Blanes, F.~Casas, J.~A.~Oteo and J.~Ros, \emph{The Magnus expansion and some of its
+applications}, Phys.\ Rep.\ 470 (2009), 151--238.
+\bibitem{neb} G.~Henkelman, B.~P.~Uberuaga and H.~J\'onsson, \emph{A climbing image nudged elastic band method
+for finding saddle points and minimum energy paths}, J.\ Chem.\ Phys.\ 113 (2000), 9901--9904.
 \bibitem{saveliev} N.~Saveliev, \emph{Floer homology of Brieskorn homology spheres: solution to Atiyah's problem},
 \href{https://arxiv.org/abs/math/9701211}{arXiv:math/9701211}.
 \end{thebibliography}

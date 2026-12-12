@@ -35,7 +35,7 @@ def main():
         r" & \multicolumn{2}{c}{Trivial well \(\theta\)}"
         r" & \multicolumn{2}{c}{Inclusion well \(\alpha\)} & \\",
         r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
-        r"\(t\) & \(\kappa_1\) & \(\kappa_2\) & \(\kappa_1\) & \(\kappa_2\) & \(r\) \\",
+        r"\(t\) & \(\kappa_1\) & \(\kappa_2\) & \(\kappa_1\) & \(\kappa_2\) & \(\epsilon\) \\",
         r"\midrule",
     ]
     for t, record in zip(ts, tube["results"]):

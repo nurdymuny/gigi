@@ -168,11 +168,11 @@ equivariant description a homogeneous coloured one-form transforms
 by the adjoint matrix of \(x\), with constant coefficients in the
 left-invariant form frame before the gauge change. Its entries are
 matrix coefficients of \(V_2\). The nine homogeneous coefficients
-fill that block, because \(m_\alpha(2)=1\); three are exact gauge
+fill that block, because \(\nu_\alpha(2)=1\); three are exact gauge
 directions and the other six yield \eqref{eq:interior}--\eqref{eq:edges}.
 Using \eqref{eq:weights} (the integer recurrence is given below),
-\(m_\alpha(0)=m_\alpha(4)=m_\alpha(6)=m_\alpha(8)=0\) and
-\(m_\alpha(10)=1\).
+\(\nu_\alpha(0)=\nu_\alpha(4)=\nu_\alpha(6)=\nu_\alpha(8)=0\) and
+\(\nu_\alpha(10)=1\).
 
 For \(t\le1\) the top of the band is \(4/\sqrt t\). Among higher
 interior branches the smallest is \(\sqrt{t+120}-\sqrt t\) at
@@ -272,10 +272,10 @@ The two central terms cancel and the periods of all other
 \(\chi_j\)'s divide 60. Thus \(w=w_\rho\) is 60-periodic.
 Using the Hurwitz zeta function on each residue class gives
 \[
- \frac12\sum_{\substack{2\le r\le60\\r\ {\rm even}}}
+ \frac12\sum_{\substack{2\le \ell\le60\\\ell\ {\rm even}}}
  \left[
- 60^2(w(r-2)+w(r))\,\zeta(-2,r/60)
- +60(w(r-2)-w(r))\,\zeta(-1,r/60)
+ 60^2(w(\ell-2)+w(\ell))\,\zeta(-2,\ell/60)
+ +60(w(\ell-2)-w(\ell))\,\zeta(-1,\ell/60)
  \right].
 \]
 Here \(\zeta(-k,a)=-B_{k+1}(a)/(k+1)\). Substituting the nine
@@ -349,7 +349,7 @@ absolute value at most
  \label{eq:high}
 \end{equation}
 This uses the integral bound
-\(\int_T^\infty \tau^{-3/2}e^{-\tau\lambda^2}d\tau
+\(\int_{\tau_0}^\infty \tau^{-3/2}e^{-\tau\lambda^2}d\tau
 \le 2e^{-\tau_0\lambda^2}/\sqrt{\tau_0}\) and a decreasing geometric ratio.
 
 For the integral below \(\tau_0\), the round deck displacement is at least
@@ -406,8 +406,8 @@ and \(R_{\rm small}\) the integral below \(\tau_0\). For \(S'\) we use a Taylor
 model at the bracket midpoint to fourth order, computed with power-series
 ball arithmetic so that the cancellation between sectors is kept, and
 enclose the fifth coefficient over the whole bracket. Since
-\(f(x)=x\Gamma(-\tfrac12,Tx^2)\) has \(f'(x)=-2\sqrt\pi\operatorname{erfc}
-(\sqrt Tx)\), the same frequency floor as above gives
+\(f(x)=x\Gamma(-\tfrac12,\tau_0x^2)\) has \(f'(x)=-2\sqrt\pi\operatorname{erfc}
+(\sqrt{\tau_0}\,x)\), the same frequency floor as above gives
 \(|R_{\rm high}'|<7.31\times10^{-11}\).
 
 For \(R_{\rm small}\) we differentiate the deck traces in \eqref{eq:deck}
@@ -422,7 +422,7 @@ so by finite propagation \cite{cgt} the product of the two near parts has
 zero trace against every \(U_\gamma\). The far parts are controlled as
 before, now with six integrations by parts. The derivative of the metric
 enters through a quadratic-form bound
-\(|\langle u,(\partial_tK)u\rangle|\le C_P\langle u,(1+K)u\rangle\): on
+\(|\langle u,(\partial_tL_t)u\rangle|\le C_P\langle u,(1+L_t)u\rangle\): on
 functions \(C_P=1/t\); on one-forms we use the Weitzenb\"ock formula
 \(\Delta_1=-\sum_i(E_i+\Gamma_i)^2+\mathrm{Ric}\) in the orthonormal
 left-invariant frame, valid because \(\sum_i\nabla_{E_i}E_i=0\), with
@@ -549,7 +549,7 @@ sampled ratio is not at \(\alpha\): the ratio at the corner \((a,b)=(1,0)\) is a
 The tube test adds \(D\) to each matrix in that region, with
 \[
  D\in\operatorname{span}\{E_{01},E_{10},E_{11}-E_{22},E_{12}+E_{21}\},
- \qquad \|D\|_{\mathrm F}\le r,
+ \qquad \|D\|_{\mathrm F}\le \epsilon,
 \]
 where \(E_{ij}\) has a single unit entry, with indices starting at zero.
 Colour and Berger-circle images of the tube are included by symmetry.
@@ -708,7 +708,8 @@ the interacting vacuum.
  certified; the certified values are the bracket endpoints in
  Section~4. Data: \texttt{figures/balance.csv}.}
  \label{fig:balance}
-\end{figure} It does not prove a change in the ground state of
+\end{figure}
+The reversal does not prove a change in the ground state of
 interacting Yang--Mills theory, and the isolated band is a statement
 about the \(\alpha\) operator, not a common six-mode truncation of
 the three sectors.

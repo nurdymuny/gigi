@@ -138,7 +138,8 @@ def main():
             U = subspace(j, t, M, sigma, "minus")
             S = subspace(j, t, M, sigma, "plus")
             sv = np.linalg.svd(np.hstack([U, S]), compute_uv=False) if U.shape[1] + S.shape[1] else np.array([1.0])
-            ker = int(np.sum(sv <= 1e-6 * sv.max()))
+            rank = int(np.sum(sv > 1e-6 * sv.max()))
+            ker = U.shape[1] + S.shape[1] - rank            # nullity of [U S], including any column excess
             idx = U.shape[1] + S.shape[1] - n
             rec["sectors"][str(j)] = dict(n=n, dimU=U.shape[1], dimS=S.shape[1], index=idx, kernel=ker,
                                           cokernel=n - U.shape[1] - S.shape[1] + ker,

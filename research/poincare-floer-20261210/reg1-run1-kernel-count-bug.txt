@@ -1,0 +1,1 @@
+0.4 0 {'n': 12, 'dimU': 4, 'dimS': 9, 'index': 1, 'kernel': 0, 'cokernel': -1, 'smallest_sv': 0.8153906659162067, 'next_sv': 0.9163425217797635} 4s

@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "The Floer Grading of the Poincaré Sphere, Read from Its Spectrum",
+    "creators": [
+      {"name": "Davis, Bee Rosa", "affiliation": "Davis Geometric", "orcid": "0009-0009-8034-4308"}
+    ],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": [
+      "instanton Floer homology", "Poincaré homology sphere", "spectral flow", "rho invariant",
+      "odd signature operator", "Chern–Simons invariant", "holonomy", "Galois conjugation",
+      "Peter–Weyl decomposition", "anti-self-dual instanton", "Fredholm index", "pre-registration"
+    ],
+    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v3. This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v1", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+    ],
+    "custom": {
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v1",
+      "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
+    }
+  }
+}

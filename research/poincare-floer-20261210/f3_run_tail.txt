@@ -1,0 +1,15 @@
+exit 0
+{"JK": 50, "rule": [132, 34], "basis_functions": 390, "K_size": 4680, "K3_orthonormality": 1.5654144647214707e-14, "derivative_antisymmetry": 1.0658141036401503e-13, "K1_vs_F2_max_dev": 1.2008172234345693e-12, "K2_hermitian": 1.0658141036401503e-13, "K4_beta_min_abs_eig": 5.999961570841081, "alpha_min_abs_eig": 2.0000000000000244, "N_neg": {"theta": 2409, "alpha": 2408, "beta": 2412}, "SF_alpha_to_beta": -4, "SF_theta_to_beta": -3, "SF_theta_to_alpha": 1, "crossings": [{"s_interval": [0.4994270324707031, 0.49942779541015625], "net_neg_to_pos": -1}, {"s_interval": [0.5388900756835939, 0.5388908
+{
+ "controls_pass": true,
+ "stable_across_JK": true,
+ "SF_alpha_to_beta": [
+  -4
+ ],
+ "SF_mod8": [
+  4
+ ],
+ "pass_": true
+}
+
+[exited with code 0]

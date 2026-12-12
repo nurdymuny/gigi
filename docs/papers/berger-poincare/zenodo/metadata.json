@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Flat Holonomy and the Six-Mode Band on the Berger–Poincaré Sphere",
+    "creators": [
+      {"name": "Davis, Bee Rosa", "affiliation": "Davis Geometric", "orcid": "0009-0009-8034-4308"}
+    ],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": [
+      "Poincaré homology sphere", "Berger sphere", "flat connections", "Yang–Mills", "one-loop energy",
+      "heat trace", "Peter–Weyl decomposition", "anti-self-dual instanton", "computer-assisted proof",
+      "ball arithmetic", "pre-registration"
+    ],
+    "notes": "MSC 2020: 81T13, 58J50, 53C07, 57K31, 65G30. Manuscript identical to git tag flat-holonomy-v5. This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {"identifier": "10.5281/zenodo.24658553", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v1", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+    ],
+    "custom": {
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v1",
+      "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
+    }
+  }
+}

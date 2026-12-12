@@ -1,9 +1,10 @@
 # Flat Holonomy and the Six-Mode Band on the Berger-Poincare Sphere
 
-Private review draft, 7 December 2026. The paper gives the explicit
+Working manuscript, 12 December 2026 (tag `flat-holonomy-v5`). The paper gives the explicit
 round relative one-loop energies, the sharp six-mode interval, two
 simple crossing brackets, and the classical instanton in the
-homogeneous family. The Stage 1 supplement adds computed local
+homogeneous family, unique there for every squashing. The companion paper is in
+`../poincare-floer`. Zenodo packaging is in `zenodo/`. The Stage 1 supplement adds computed local
 curvatures of the fast-mode potential and separation checks in a
 tube. The flat-connection classification is prior work. The paper
 does not count all crossings or give a Stage 2 quantum spectrum.

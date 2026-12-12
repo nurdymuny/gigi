@@ -1,0 +1,51 @@
+{
+ "char_poly": "lam**3*(lam*s + 4)**2*(lam**2 + 2*lam*s - 8)*(lam*s + 2*s**2 + 2)**2/s**4",
+ "eigenvalues": [
+  [
+   "-s - sqrt(s**2 + 8)",
+   1
+  ],
+  [
+   "-s + sqrt(s**2 + 8)",
+   1
+  ],
+  [
+   "-4/s",
+   2
+  ],
+  [
+   "-2*s - 2/s",
+   2
+  ],
+  [
+   "0",
+   3
+  ]
+ ],
+ "gauge_kernel_ok": true,
+ "critical_t": [],
+ "counts": {
+  "1": {
+   "unstable": 1,
+   "zero": 3
+  },
+  "1/10": {
+   "unstable": 1,
+   "zero": 3
+  },
+  "3": {
+   "unstable": 1,
+   "zero": 3
+  },
+  "9/2": {
+   "unstable": 1,
+   "zero": 3
+  },
+  "20": {
+   "unstable": 1,
+   "zero": 3
+  }
+ },
+ "control_exit_rate_present": true,
+ "u_constant_1": true
+}

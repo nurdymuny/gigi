@@ -36,8 +36,10 @@ level, and holonomy along representatives of all \(120\) loop classes. We also g
 degree-\(49\) map \(G\) built from the unique lowest-degree polynomial intertwiner of \(\mathbf 2\) and \(\mathbf 2'\), the classical rational map of the charge-\(7\)
 icosahedral Skyrmion. Finally, the deformation operator of the
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; at three squashings, its computed
-kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and an a priori
-bound closes every higher sector: numerical evidence of regularity in every sector, consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
+kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and a bound
+proved for every squashing \(t\) closes every sector from an explicit \(j_0(t)\) upward (\(j_0\le36\) for
+\(0.12\le t\le3.86\)): evidence of regularity in every sector, consistent with the index \(1\), and at the round metric a
+proof in every sector but \(0\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
 the five registered checks that failed are reported with their corrections.
 \end{abstract}
 
@@ -504,7 +506,7 @@ On the Berger metric the free gap is not exactly \(j\), but it grows like \(j\).
 \Lambda_t=4\Big(\frac{J_1^2}t+J_2^2+J_3^2\Big)\ \ge\ \min(1,1/t)\,j(j+2),
 \]
 with fixed \(4\times4\) matrices \(B_l(t)\). Since \(\|\rho_l\|=j\) and \(C^2\ge0\),
-\(g_j^2\ge\min(1,1/t)\,j(j+2)-\beta j\) with \(\beta=\sum_l\|B_l\|\). The constants, computed along the instanton, are
+\(g_j^2\ge\min(1,1/t)\,j(j+2)-\beta j\) with \(\beta=\sum_l\|B_l\|\). The numerical constants along the instanton (REG-2) are
 \[
 \begin{array}{ccccc}
 t & \beta & X & Y & \text{closed from}\\\hline
@@ -518,11 +520,38 @@ For sectors above \(36\), the free-gap bound suffices at both squashings without
 any intermediate gaps. This was registered as REG-2 before its code was written. Its first run failed one control I had
 misstated: the round gap is \(j\) for \(j\ge2\), not at \(j=1\). With that control restricted, it passes.
 
-Together with the computed sectors up to \(36\), this is numerical evidence that the instanton is regular, with
-only translation as a deformation, in every sector at \(t=0.4\), \(1\) and \(3\). At \(t=1\) it is consistent with
-Austin's description of the round moduli space. It is not a proof of local uniqueness. The low sectors are computed in
-floating point on a finite interval, and the constants \(X\), \(Y\) and \(\beta\) in floating point along a numerically
-integrated instanton; nothing here is certified. Other squashings and global uniqueness are not covered.
+\paragraph{A rigorous version for every squashing.} The constants need no integration. On the plane
+\(M=\operatorname{diag}(a,b,b)\) the box \(0\le a,b\le1\) is forward invariant (on it \(\dot b\le0\); \(\dot a\le0\) at
+\(a=1\) and \(\dot a\ge0\) at \(a=0\)), and the instanton leaves \(\alpha=(1,1)\) into it, so it lies in the box for all
+time. The connection term is \(V(M)=W(M)\otimes1\) for a fixed \(12\times12\) matrix \(W\), linear in \(M\), so by
+convexity \(X\) is at most the largest \(\|W\|\) at the four corners. Computing those norms and the \(4\times4\) norms
+\(\|B_l\|\) exactly gives, with \(s=\sqrt t\),
+\[
+X\le\frac{1+\sqrt{1+8t}}{\sqrt t},\qquad
+Y\le 4+\frac{4\sqrt2}{\sqrt t},\qquad
+\beta=4\sqrt t+\frac{2|t-2|}{t}.
+\]
+The bound on \(X\) is attained at \(\alpha\), so it is sharp; \(Y\) uses \(|\dot a|\le2\sqrt t\) and \(|\dot b|\le2/\sqrt t\)
+on the box. Hence, for every \(t>0\), \(\mathcal D_j\) is invertible in every sector \(j\ge j_0(t)\), where \(j_0(t)\) is the
+least integer from which
+\(\min(1,1/t)\,j(j+2)-\beta j>X^2\) and \(\big(\sqrt{\min(1,1/t)\,j(j+2)-\beta j}-X\big)^2>Y\). Some values:
+\[
+\begin{array}{c|ccccccccc}
+t & 0.1 & 0.2 & 0.4 & 0.5 & 1 & 2 & 3 & 5 & 10\\\hline
+j_0(t) & 41 & 23 & 14 & 13 & 10 & 15 & 26 & 53 & 143
+\end{array}
+\]
+On a scan of step \(0.01\), \(j_0(t)\le36\) for \(0.12\le t\le3.86\). This step (REG-3) was registered before its code was
+written and passed: the numerical instantons stay in the box to \(10^{-14}\), and the rigorous constants bound
+REG-2's computed ones from above.
+
+So the high sectors are closed by proof, for every squashing. At \(t=0.4\), \(1\) and \(3\), only the surviving sectors
+below \(14\), \(10\) and \(26\) respectively, namely sectors \(0\) and \(12\), sector \(0\) alone, and sectors
+\(0,12,20,24\), rest on the floating-point computation of REG-1. Together, this is evidence that the instanton is
+regular, with only translation as a deformation, in every sector at those squashings, and at \(t=1\) every sector but
+\(0\) is proved. At \(t=1\) it is consistent with Austin's description of the round moduli space. It is not a proof of
+local uniqueness: the low sectors are computed in floating point on a finite interval and are not certified. Other
+squashings, in their low sectors, and global uniqueness are not covered.
 
 \begin{thebibliography}{99}
 \bibitem{bergerA} B.~R.~Davis, \emph{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere},

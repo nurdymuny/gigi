@@ -1,0 +1,92 @@
+{
+  "inputs_sha256": {
+    "T3-TRANSVERSE-SPEC.md": "c9fd88e75b7f4216d0b26634e2d94880f858b415e39feb125bbe19dad9288cd1",
+    "action-t3-full/action-path.json": "a0ca7a4fc879d02c689e3489bc05d03c5939b7167f077cef238af6c29e3e7d8e",
+    "action-t3-full/receipt.json": "7457c02eb84e2da6bfae83cea81a06e6f68ef48ed0234bb0f0ccd27350544ae8",
+    "asd_action_t3_full.py": "a5f3253f5db37cbcc4925640515d0fb998fb0d959a25bfb641e8b039383a2170",
+    "asd_action_t3.py": "ed29c50755dfdfc838ab99382b1bd06b33b6dc18001ad97a3936620c71c39d1c"
+  },
+  "driver_sha256": "f9908b25817394e2d8cc29dfa46f09b9b3d4fde6986f88984ebe1890364f2f33",
+  "tests_sha256": "1e96dea1f8f513213c0dce2b496815502741ea07e3405ba3c9d5f1af61b31099",
+  "t": 3,
+  "interval": [
+    -20,
+    20
+  ],
+  "elements": 40,
+  "degree": 14,
+  "quadrature_nodes": 1160,
+  "transverse_dofs": 2236,
+  "released_dofs": 3354,
+  "clock_deflated_dofs": 3353,
+  "path_preflight": {
+    "endpoint_and_clock_error": 1.1102230246251565e-16,
+    "max_value_jump": 4.440892098500626e-16,
+    "action": 1.154700538379251,
+    "temporal_free_gradient_inf": 6.901202699582942e-13,
+    "saved_action_error": 4.440892098500626e-16
+  },
+  "frame_guards": {
+    "min_singular": 0.7071067811861114,
+    "basis_min_gram": 0.7499999999999994,
+    "orthogonality": 2.220446049250313e-16
+  },
+  "relative_symmetry": [
+    5.877923414842102e-17,
+    5.1995671784981514e-17
+  ],
+  "clock": {
+    "projection_error": 2.5556125685640412e-11,
+    "rayleigh": 2.005931753778348e-12,
+    "residual": 4.0466109410480193e-07,
+    "overlap": 1.0
+  },
+  "transverse": {
+    "lowest_three": [
+      2.7195167029922658,
+      2.7195167029922658,
+      2.8773411545858183
+    ],
+    "mass_whitened_residuals": [
+      1.8214982444284067e-12,
+      2.973070536431665e-12,
+      1.5094250280715423e-12
+    ],
+    "lowest_sign": "positive"
+  },
+  "released": {
+    "lowest_three": [
+      -8.197314427709772e-13,
+      2.705948625384356,
+      2.7195167029888
+    ],
+    "mass_whitened_residuals": [
+      1.3294780533141316e-11,
+      2.6230997143435964e-12,
+      1.9118862940454585e-12
+    ],
+    "lowest_sign": "unresolved"
+  },
+  "deflated": {
+    "lowest_three": [
+      2.705948625379974,
+      2.719516702993758,
+      2.719516702993758
+    ],
+    "mass_whitened_residuals": [
+      2.001533977671127e-12,
+      1.3297765355076875e-12,
+      1.6156958664621958e-12
+    ],
+    "lowest_sign": "positive"
+  },
+  "deflated_lowest_normal_weight": 3.9690104345007647e-23,
+  "no_path_solves": true,
+  "gates": {
+    "path": true,
+    "frame": true,
+    "symmetry": true,
+    "clock": true,
+    "eigensolve": true
+  }
+}

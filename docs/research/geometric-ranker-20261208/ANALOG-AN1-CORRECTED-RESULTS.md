@@ -52,3 +52,19 @@ The run processed 400 molecules and 1,710 views, generated 18,916 analogs (media
 - [One-probe submission receipt](../../../research/geometric_ranker_20261208/an1-kaggle-submission.json)
 
 The submitted notebook SHA-256 is `40b0e2087bf1af4638f1ae0a9e44bfda6aea1c2e6292ea7efb2d9d1946b847d9`. No private identities, spectra, per-query evidence or CSV predictions were committed. The reserved holdout remained closed.
+
+## Reproduction entry points
+
+From `research/geometric_ranker_20261208`, use Python 3.12 with the existing verified baseline environment (including NumPy, SciPy, pandas, pyarrow, PyTorch, numba and RDKit 2026.03.3). The development replay uses no GPU or new encoder inference. Supply the already authenticated private Tier 0 package and original baseline asset roots. A private JSON config has `baseline` (the nine-file B0 package directory), `package` (the Tier 0 directory containing the pinned rows, lists, encoder export and B0 scores), and `roots` mapping `pool`, `models`, and `folds` to their existing asset directories.
+
+```text
+python -m unittest test_an1_corrected -v
+python check_an1_mutations.py /private/new-controls.json
+python an1_analogs.py gate --config /private/config.json --out /private/new-replay --workers 8
+# Only after the recorded gate passes:
+python an1_analogs.py parity --config /private/config.json --out /private/new-replay --workers 8
+```
+
+Each new replay requires a new output directory. The evaluator refuses dirty tracked source, incorrect input hashes, mismatched cache/view/candidate bindings, or C0 ranking differences. Parity additionally verifies the saved output freeze before comparison. These commands describe reproduction; the reported result above comes from the single corrected replay, not repeated attempts to obtain a favorable result.
+
+The notebook builder takes `--original` (the authenticated original private AN1 notebook folder), `--keys` (its private exclusion file), `--gate` (the successful replay folder with parity receipt) and `--out` (a new private folder). It refuses to build without successful gate/parity receipts or if scoring source changed after the freeze. Do not commit that notebook or its private keys. Uploading and submission are separate actions, not side effects of the replay or builder.

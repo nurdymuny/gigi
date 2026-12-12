@@ -1,0 +1,32 @@
+0.4 0 {'n': 12, 'dimU': 4, 'dimS': 9, 'index': 1, 'kernel': 1, 'cokernel': 0, 'smallest_sv': 0.8153906667811588, 'next_sv': 0.9163425253727706} 4s
+0.4 12 {'n': 156, 'dimU': 72, 'dimS': 84, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9969332518402644, 'next_sv': 0.9970435219964723} 24s
+0.4 20 {'n': 252, 'dimU': 120, 'dimS': 132, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9988731938575053, 'next_sv': 0.9988900348349508} 103s
+0.4 24 {'n': 300, 'dimU': 144, 'dimS': 156, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9992134935173407, 'next_sv': 0.9992219806949898} 244s
+0.4 30 {'n': 372, 'dimU': 180, 'dimS': 192, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9994945056366548, 'next_sv': 0.9994981439324052} 487s
+0.4 32 {'n': 396, 'dimU': 192, 'dimS': 204, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9995554169584585, 'next_sv': 0.9995582606596195} 770s
+0.4 36 {'n': 444, 'dimU': 216, 'dimS': 228, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9996485952144938, 'next_sv': 0.9996504066174572} 1166s
+1.0 0 {'n': 12, 'dimU': 4, 'dimS': 9, 'index': 1, 'kernel': 1, 'cokernel': 0, 'smallest_sv': 0.8804980122771217, 'next_sv': 0.8804980122771218} 1171s
+1.0 12 {'n': 156, 'dimU': 72, 'dimS': 84, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9975115957139488, 'next_sv': 0.9975115957139488} 1211s
+1.0 20 {'n': 252, 'dimU': 120, 'dimS': 132, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9991123242003456, 'next_sv': 0.9991123242003458} 1315s
+1.0 24 {'n': 300, 'dimU': 144, 'dimS': 156, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.999384833778423, 'next_sv': 0.9993848337784232} 1474s
+1.0 30 {'n': 372, 'dimU': 180, 'dimS': 192, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9996074089188396, 'next_sv': 0.9996074089188397} 1729s
+1.0 32 {'n': 396, 'dimU': 192, 'dimS': 204, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9996553163169396, 'next_sv': 0.9996553163169398} 2019s
+1.0 36 {'n': 444, 'dimU': 216, 'dimS': 228, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9997283385258874, 'next_sv': 0.9997283385258874} 2409s
+3.0 0 {'n': 12, 'dimU': 4, 'dimS': 9, 'index': 1, 'kernel': 1, 'cokernel': 0, 'smallest_sv': 0.9241809796814361, 'next_sv': 0.9241809796814364} 2413s
+3.0 12 {'n': 156, 'dimU': 72, 'dimS': 84, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9962109396909654, 'next_sv': 0.9962109396909661} 2468s
+3.0 20 {'n': 252, 'dimU': 120, 'dimS': 132, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9984719746050964, 'next_sv': 0.9984719746050966} 2595s
+3.0 24 {'n': 300, 'dimU': 144, 'dimS': 156, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9989054526475452, 'next_sv': 0.9989054526475457} 2764s
+3.0 30 {'n': 372, 'dimU': 180, 'dimS': 192, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9992766470233724, 'next_sv': 0.9992766470233727} 3041s
+3.0 32 {'n': 396, 'dimU': 192, 'dimS': 204, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9993590249216638, 'next_sv': 0.9993590249216644} 3359s
+3.0 36 {'n': 444, 'dimU': 216, 'dimS': 228, 'index': 0, 'kernel': 0, 'cokernel': 0, 'smallest_sv': 0.9994865633325035, 'next_sv': 0.9994865633325037} 3755s
+{
+ "controls": {
+  "C0_vs_F2": 0.0,
+  "hermitian": 0.0
+ },
+ "controls_pass": true,
+ "C_index": true,
+ "prediction": true,
+ "REG1": "pass",
+ "seconds": 3755.1162519454956
+}

@@ -19,10 +19,10 @@
     "notes": "MSC 2020: 81T13, 58J50, 53C07, 57K31, 65G30. Manuscript identical to git tag flat-holonomy-v5. This work received no funding. The author declares no competing interests.",
     "related_identifiers": [
       {"identifier": "10.5281/zenodo.24658553", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
-      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v2", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v3", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
     ],
     "custom": {
-      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v2",
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v3",
       "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
     }
   }

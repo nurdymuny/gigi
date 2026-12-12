@@ -30,7 +30,8 @@ gauge transform of the trivial one on the cover, so \(\beta\)'s spectrum is the 
 multiplicities; this gives \(\rho(\beta)=97/15\) and, through Auckly's identity, the grade of \(\beta\) mod \(8\).
 A field reached by energy descent in an enlarged truncation is identified as \(\beta\) four ways: by its
 Chern--Simons value, by the spectral flow \(\alpha\to\beta=-4\) at three truncations, by its low spectrum level by
-level, and by the holonomy of all \(120\) loops of \(2I\). Finally, the deformation operator of the
+level, and by the holonomy of all \(120\) loops of \(2I\). We also give \(\beta\) in closed form, as \(G^{-1}dG\) for a
+degree-\(49\) map \(G\) built from the unique lowest-degree polynomial intertwiner of \(\mathbf 2\) and \(\mathbf 2'\). Finally, the deformation operator of the
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; at three squashings, its computed
 kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and an a priori
 bound closes every higher sector: numerical evidence of regularity in every sector, consistent with the index \(1\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
@@ -388,10 +389,47 @@ computation adds is the anatomy: the whole grade of \(\alpha\) is one vibration
 in sector \(0\), and the gap to \(\beta\) is four single vibrations. It also
 checks, on independent invariants, that the operator, the conventions and the
 field of Section~\ref{sec:beta} are the ones topologists use. The \(\beta\)
-grading mod \(8\) and \(\rho(\beta)\) are now exact through the twisted sectors; an explicit closed form of the
-descended field remains open. A natural conjecture is \(g=P/|P|\) for the degree-\(7\) polynomial intertwiner
-\(\mathbb C^2\to\mathbb C^2\) carrying \(\mathbf 2\) to the Galois-conjugate \(\mathbf 2'\): provided \(P\) vanishes only at the
-origin, its topological degree is \(49\), matching \(120\,\mathrm{CS}\equiv49\pmod{120}\).
+grading mod \(8\) and \(\rho(\beta)\) are now exact through the twisted sectors, and \(\beta\) itself has a
+closed form.
+
+\paragraph{A closed form for \(\beta\).} Identify \(X\in SU(2)\) with its first column \(v=Xe_1\in S^3\subset\mathbb C^2\),
+so that \(2I\) acts by \(v\mapsto Q(\gamma)v\), the representation \(\mathbf 2\). Let \(\mathbf 2'\) be its Galois
+conjugate, \(Q'(\gamma)=Q(\sigma\gamma)\) with \(\sigma:\sqrt5\mapsto-\sqrt5\) on the quaternion entries.
+
+\begin{proposition}\label{prop:closedform}
+Let \(p(v_1,v_2)=v_2^7+\tfrac{7}{\sqrt5}\,v_1^6v_2+7\,v_1^4v_2^3-\tfrac{7}{\sqrt5}\,v_1^2v_2^5\) and
+\(P(v)=\big(p(v_1,v_2),\,-p(v_2,v_1)\big)\). Then:
+\begin{enumerate}[nosep]
+\item \(P(Q(\gamma)v)=Q'(\gamma)P(v)\) for every \(\gamma\in2I\); up to scale, \(P\) is the only holomorphic
+homogeneous map with this property in degree \(7\), and there is none in lower degree;
+\item \(P\) vanishes only at \(v=0\);
+\item the map \(G:SU(2)\to SU(2)\) whose first column is \(P(v)/|P(v)|\) has degree \(49\), satisfies
+\(G(Q(\gamma)X)=Q'(\gamma)G(X)\), and so \(A_P=G^{-1}dG\) is invariant under \(2I\). It descends to a flat connection on
+\(\Sigma\) with holonomy \(\mathbf 2'\), which is \(\beta\), and \(\mathrm{CS}(A_P)=49/120\) in the convention with
+\(\mathrm{CS}(\alpha)=1/120\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Equivariance is a polynomial identity over \(\mathbb Q(\sqrt5,i)\), checked exactly for all \(120\) elements; the
+space of solutions in degree \(7\) was computed exactly to be one-dimensional, and in degrees \(1\) to \(6\) it is zero.
+(2) The resultant of the two components, as binary forms of degree \(7\), is exactly \(2^{40}/5^4\neq0\), so they have
+no common zero on \(\mathbb{CP}^1\). (3) A holomorphic homogeneous map of bidegree \((7,7)\) with an isolated zero has
+local degree \(7\cdot7=49\), so \(P/|P|:S^3\to S^3\) has degree \(49\); the first column determines an \(SU(2)\) matrix,
+and \(Q'(\gamma)\in SU(2)\) commutes with that completion, which gives the equivariance of \(G\). Then
+\((Q'G)^{-1}d(Q'G)=G^{-1}dG\), so \(A_P\) is invariant; transport from \(x\) to \(\gamma x\) is conjugate to
+\(Q'(\gamma)\), and a flat connection with holonomy \(\mathbf 2'\) is \(\beta\). For pure gauge, the Chern--Simons
+value on \(S^3\) is proportional to the degree, and \(\alpha=X^{-1}dX\) is the identity map, of degree \(1\). So
+\(\mathrm{CS}(A_P)=49\,\mathrm{CS}(\alpha)=49/120\).
+\end{proof}
+
+As numerical checks, three random regular values each have exactly \(49\) preimages; the integrated Jacobian of \(G\)
+is \(49\) to \(2\times10^{-14}\), against \(1\) for the identity; and the equivariance of \(G\) holds to
+\(9\times10^{-16}\) for all \(120\) elements. The sign is a genuine check: an antiholomorphic intertwiner would give
+degree \(-49\) and \(\mathrm{CS}=71/120\), which is not \(\beta\). The computation was registered before its code was
+written. The construction may well be classical, close to Klein's icosahedral forms; I have not found it stated, and
+claim only the explicit form and its checks. It describes the gauge class of \(\beta\); it does not say which
+representative the energy descent of Section~\ref{sec:beta} reached.
 
 
 \section{Regularity of the instanton, numerically}\label{sec:regular}

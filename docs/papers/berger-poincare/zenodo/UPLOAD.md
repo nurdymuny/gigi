@@ -6,7 +6,7 @@ This is a new record, not a new version of an earlier one. Its companion paper i
 
 1. Build the folder from the packaging tag (the output directory must not exist):
 
-       git checkout poincare-zenodo-v2
+       git checkout poincare-zenodo-v3
        python docs/papers/berger-poincare/zenodo/build_package.py A OUTPUT_DIRECTORY
 
 2. On Zenodo choose **New upload**, then **Reserve DOI**. Do the same for the companion paper, so both DOIs exist before either is published.

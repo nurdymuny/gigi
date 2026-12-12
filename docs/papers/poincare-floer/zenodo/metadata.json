@@ -14,14 +14,14 @@
     "keywords": [
       "instanton Floer homology", "Poincaré homology sphere", "spectral flow", "rho invariant",
       "odd signature operator", "Chern–Simons invariant", "holonomy", "Galois conjugation",
-      "Peter–Weyl decomposition", "anti-self-dual instanton", "Fredholm index", "pre-registration"
+      "Peter–Weyl decomposition", "anti-self-dual instanton", "Fredholm index", "Klein forms", "pre-registration"
     ],
-    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v4. This work received no funding. The author declares no competing interests.",
+    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v5. This work received no funding. The author declares no competing interests.",
     "related_identifiers": [
-      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v2", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v3", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
     ],
     "custom": {
-      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v2",
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v3",
       "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
     }
   }

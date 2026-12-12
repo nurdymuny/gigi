@@ -7,7 +7,8 @@ from pathlib import Path
 import sympy as sp
 
 HERE = Path(__file__).resolve().parent
-t = sp.symbols("t", positive=True)
+s_ = sp.symbols("s", positive=True)        # s = sqrt(t), so every entry is polynomial in s
+t = s_ ** 2
 g = [t, 1, 1]
 CYC = [(0, 1, 2), (1, 2, 0), (2, 0, 1)]          # (k, i, j)
 
@@ -15,7 +16,7 @@ CYC = [(0, 1, 2), (1, 2, 0), (2, 0, 1)]          # (k, i, j)
 def B(M):
     rows = [None] * 3
     for k, i, j in CYC:
-        rows[k] = (2 * g[k] / sp.sqrt(t)) * (M.row(i).cross(M.row(j)) - M.row(k))
+        rows[k] = (2 * g[k] / s_) * (M.row(i).cross(M.row(j)) - M.row(k))
     return sp.Matrix.vstack(*rows)
 
 
@@ -33,16 +34,17 @@ def main():
         gauge.append(sp.simplify(J * dM))
     gauge_ok = all(v == sp.zeros(9, 1) for v in gauge)
     lam = sp.symbols("lam")
-    cp = sp.factor(sp.simplify((J - lam * sp.eye(9)).det()))
+    cpoly = J.charpoly(lam)
+    cp = sp.factor(cpoly.as_expr())
     # exact eigenvalues
-    ev = sp.roots(sp.Poly(sp.expand(cp), lam))
+    ev = sp.roots(cpoly)
     evl = [(sp.simplify(e), m) for e, m in ev.items()]
     # count positive real parts on intervals of t > 0: evaluate exactly at sample rationals and find sign-change points
     crit = set()
     for e, _ in evl:
-        for sol in sp.solve(sp.Eq(e, 0), t):
+        for sol in sp.solve(sp.Eq(e, 0), s_):
             if sol.is_real and sol > 0:
-                crit.add(sol)
+                crit.add(sol ** 2)
     pts = sorted(crit)
     samples = []
     edges = [sp.Rational(0)] + pts + [None]
@@ -53,10 +55,10 @@ def main():
         samples.append(s)
     count = {}
     for s in samples + [sp.Rational(1, 10), sp.Rational(1), sp.Rational(3), sp.Rational(9, 2), sp.Rational(20)]:
-        u = sum(m for e, m in evl if sp.re(sp.N(e.subs(t, s), 30)) > 0)
-        z = sum(m for e, m in evl if abs(sp.N(e.subs(t, s), 30)) < 1e-25)
+        u = sum(m for e, m in evl if sp.re(sp.N(e.subs(s_, sp.sqrt(s)), 30)) > 0)
+        z = sum(m for e, m in evl if abs(sp.N(e.subs(s_, sp.sqrt(s)), 30)) < 1e-25)
         count[str(s)] = dict(unstable=int(u), zero=int(z))
-    exit_rate = sp.sqrt(t + 8) - sp.sqrt(t)
+    exit_rate = sp.sqrt(t + 8) - s_
     control = any(sp.simplify(e - exit_rate) == 0 for e, _ in evl)
     out = dict(char_poly=str(cp), eigenvalues=[[str(e), int(m)] for e, m in evl], gauge_kernel_ok=bool(gauge_ok),
                critical_t=[str(c) for c in pts], counts=count, control_exit_rate_present=bool(control))

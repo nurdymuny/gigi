@@ -1,0 +1,57 @@
+{
+ "registered": true,
+ "G1_cross_term_zero": false,
+ "G1_ff_equals_sum_DtD": true,
+ "G1_cross_term_sample": "Matrix([[0, -8*m2 + 8*m3*m7 - 8*m4*m6, 8*m1 + 8*m3*m8 - 8*m5*m6]])",
+ "G2_Kbb_is_linearized_flow": true,
+ "G3_charpoly": "lam**3*(lam*u + 4)**2*(lam**2 + 2*lam*u - 8)*(lam*u + 2*u**2 + 2)**2/u**4",
+ "G3_eigenvalues": {
+  "-u - sqrt(u**2 + 8)": 1,
+  "-u + sqrt(u**2 + 8)": 1,
+  "-4/u": 2,
+  "-2*u - 2/u": 2,
+  "0": 3
+ },
+ "G3_positive": [],
+ "G3_positive_count": 0,
+ "G3_zero_multiplicity": 3,
+ "G3_rank": 6,
+ "G3_all_others_negative": false,
+ "G4_translation_solves": true,
+ "G5": {
+  "alpha": {
+   "-2*sqrt(2)": 1,
+   "2*sqrt(2)": 1,
+   "-u - sqrt(u**2 + 8)": 1,
+   "-u + sqrt(u**2 + 8)": 1,
+   "-4/u": 2,
+   "-2*sqrt(u**2 + 1)/u": 2,
+   "2*sqrt(u**2 + 1)/u": 2,
+   "-2*u - 2/u": 2
+  },
+  "alpha_pos": 3,
+  "alpha_neg": 8,
+  "alpha_zero": 0,
+  "alpha_undecided": 1,
+  "theta": {
+   "-2*u": 3,
+   "-2/u": 6,
+   "0": 3
+  },
+  "theta_pos": 0,
+  "theta_neg": 9,
+  "theta_zero": 3,
+  "theta_undecided": 0
+ },
+ "C_float_vs_exact": 4.440892098500626e-16,
+ "gates": {
+  "G1": false,
+  "G2": true,
+  "G3": false,
+  "G4": true,
+  "G5": false,
+  "C": true
+ },
+ "REG4": "fail",
+ "seconds": 1.5349717140197754
+}

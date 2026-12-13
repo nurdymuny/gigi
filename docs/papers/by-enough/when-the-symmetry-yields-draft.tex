@@ -28,7 +28,12 @@ after the split and makes the two rival-to-twist coupling moduli equal.
 Using that equality and outward ball arithmetic on the pinned root
 bracket, I enclose the second-order coupling norm in
 $[0.167238233215,\,0.167238233238]$. This proves a nonzero quadratic
-coefficient; it does not bound a gap at a finite perturbation.
+coefficient; it does not bound a gap at a finite perturbation. A quarter-turn
+makes the problem even in the split. The rival has half-turn parity $+1$, so one
+twist combination couples to it and the other never does. With certified
+diagonal shifts, the leading-order picture is an avoided crossing of width
+$2|\kappa|e^2$, with the decoupled combination at its centre. A floating-point
+scan confirms it, with an $e^4$ correction.
 \end{abstract}
 
 \section{The tie and the split}
@@ -124,12 +129,66 @@ certified modulus intervals, then multiply by $\sqrt2$ with outward
 rounding. This gives the displayed bound \cite{symmetry}.
 \end{proof}
 
+The same half-turn fixes the twist block of $C_2$. The two twist lines do not
+couple to each other at second order: they differ in charge by $8$, and two
+insertions of the split move charge by at most $4$. Their diagonal entries are
+equal by $S$. So in the basis $t_\pm=(t_{-4}\pm t_{+4})/\sqrt2$ of half-turn
+parity $\pm1$,
+\[
+ C_2 \;\cong\; (d_t)\;\oplus\;\begin{pmatrix} d_t & \kappa\\ \bar\kappa & d_r\end{pmatrix},
+ \qquad |\kappa|=\sqrt2\,|c_+| ,
+\]
+where the $2\times2$ block acts on the rival and the twist combination of the
+rival's parity. The certified pair norm is exactly the off-diagonal entry of
+the block that decides the avoided crossing.
+
+\section{What the split does to the handoff}
+Three further facts make that block explicit \cite{crossing}.
+
+\begin{proposition}[Parity, diagonal shifts and the shift of the crossing]
+\leavevmode
+\begin{enumerate}
+\item The quarter-turn about axis~$0$ is the charge phase $i^q$. It fixes $B_0$
+  and $B_2$, reverses $B_1$, and is the identity on the three tied modes. So the
+  effective matrix of the cluster is even in $e$.
+\item The rival has half-turn parity $+1$. Hence $t_+$ couples to it through
+  $\kappa$, and $t_-$ is decoupled from it at every order in $e$, because $S$ is
+  exact for every $e$.
+\item On the pinned bracket, with 160-bit outward balls,
+  \[
+   d_t\in[0.223268703788,\,0.223268703790],\qquad
+   d_r\in[1.734082745448,\,1.734082745472],
+  \]
+  equal $d_t$ for both lines, and the rival slope
+  $\mu'(x_S)=r^*B_0'(x_S)\,r\in[-11.387780551936,\,-11.387780551899]$. So
+  $(d_t-d_r)/\mu'(x_S)\in[0.132669753756,\,0.132669753760]$.
+\end{enumerate}
+\end{proposition}
+
+To leading order, the rival and $t_+$ therefore avoid each other: as $x$ varies, their
+gap has minimum $2|\kappa|e^2$, centred at $x_S+0.13266975376\,e^2$, with no
+$e^3$ correction. The decoupled $t_-$ sits at the centre of that gap, so it never
+meets either branch. The floor's distance to the next level at the closest
+approach is $|\kappa|e^2$, and the floor passes smoothly from the rival to $t_+$.
+
+These are leading-order statements, not bounds. A floating-point scan of the
+compressed Hessian confirms them. At $e=0.02,0.01,0.005$ the minimum gap divided
+by $2|\kappa|e^2$ is $1.00028$, $1.000070$ and $1.0000175$, so the deviation falls
+by $4.000$ each time $e$ halves. The centre of the gap matches the certified
+shift to $2\times10^{-5}$ relative, and $t_-$ sits at the midpoint to within
+$7\times10^{-5}$ of the gap. The step was registered before its code. Its first
+registered claim, a protected eigenvalue crossing, was corrected before any code
+was run: $t_-$ sits mid-gap, so it crosses nothing. Its first run failed on a
+checker tolerance stricter than the registered gate.
+
 \section{What remains}
-Only the twist combination with the rival's half-turn parity couples
-to it. The other combination need not be an exact mode of the
-perturbed operator. A finite-$e$ gap bound still needs a remainder
-enclosure and a prescribed detuning in $x$; the earlier eigensolves
-do not give that enclosure. The deposited paper is unchanged.
+The other twist combination has the opposite half-turn parity, so it never
+couples to the rival at any order in $e$. Its perturbed eigenvector stays in
+that parity sector, though it is not the combination itself. A finite-$e$ gap
+bound still needs an enclosure of the remainder beyond $e^2$, together with
+the detuning in $x$. The leading-order picture above is certified in its
+coefficients and confirmed in floating point, but it is not that bound. The
+deposited paper is unchanged.
 
 \begin{thebibliography}{9}
 \bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
@@ -143,6 +202,9 @@ transverse-split certificates}, GIGI research record (2026).
 \bibitem{symmetry} B. R. Davis, \emph{Equal moduli by symmetry},
 \href{https://github.com/nurdymuny/gigi/blob/f710283f99bf4215254a3f11fafc41a31bee42b5/research/by-enough-transverse-certificate-20261212/SYMMETRY-RESULTS.md}
 {registered exact check and tightened enclosures}, GIGI (2026).
+\bibitem{crossing} B. R. Davis, \emph{What the split does to the handoff},
+\href{https://github.com/nurdymuny/gigi/blob/983d66d0/research/by-enough-transverse-certificate-20261212/CROSSING-RESULTS.md}
+{registered parity, diagonal-shift certificates and scan}, GIGI (2026).
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

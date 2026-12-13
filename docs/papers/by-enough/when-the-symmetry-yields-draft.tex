@@ -8,6 +8,7 @@
 \hypersetup{pdftitle={When the Symmetry Yields (draft)},pdfauthor={Bee Rosa Davis}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{proposition}{Proposition}
+\allowdisplaybreaks
 
 \title{When the Symmetry Yields\\[4pt]
   \large Quadratic coupling and finite gaps at the physical sector-four tie}
@@ -20,7 +21,10 @@
 \maketitle
 
 \begin{abstract}
-I split the equal transverse field coefficients at the sector-four
+On Berger spheres an exact twisting mode, the twist, is the lowest mode of the Yang--Mills
+Hessian over a region of fields. At one edge of that region, in sector four, she hands the floor
+to a rival of different charge, and the two levels cross. Here I ask what that crossing becomes
+when the symmetry protecting it is broken. I split the equal transverse field coefficients at the sector-four
 handoff of the Yang--Mills Hessian studied in \emph{By Enough, But Not
 Too Much}, compressing to the gauge-orthogonal slice as it moves with
 the split. Charge rules out a first-order shift. An exact half-turn
@@ -34,14 +38,108 @@ even--odd model offset lets me certify both gaps across a separate
 slab of width $2\times10^{-6}$ in the detuning parameter.
 \end{abstract}
 
-\section{The tie and the split}
-At the handoff in \cite{davis}, twist and rival tie in different charge
-blocks. I split the transverse field at fixed stretch $t=3$ and sector
+\section{Introduction}
+Take a field and ask which small disturbance lowers its energy fastest. For the Yang--Mills
+energy that disturbance is the lowest mode of the second variation, the Hessian, and its
+eigenvalue says how stable the field is in that direction. On a squashed three-sphere (a Berger
+sphere, stretched along one circle by a factor $t$) the question stays tractable for the fields I
+study: they keep enough symmetry to split the Hessian into finite blocks, one for each
+Peter--Weyl sector, which I think of as the rooms of the spectrum.
+
+In earlier work one disturbance turned out to be special. The twist, which I call Helike, ``she
+who turns'', rotates space and the internal symmetry together around the long circle. At every
+field in a broad family she is an exact eigenvector of the Hessian in every room, with a
+closed-form eigenvalue \cite{floor,davis}. The Floor Theorem shows that she is the lowest mode
+of every room at the Levi-Civita connection of the Berger metric for $2.75\le t\le10$
+\cite{floor}. \emph{By Enough, But Not Too Much} asks where that stays true as the field
+changes, and finds a region bounded on both sides: the field has to turn against her by enough,
+but not too much \cite{davis}.
+
+At one edge of that region, in the room of spin $2$ (sector $j=4$), she loses the floor to a
+rival: a different mode, of charge zero under the rotation about the long circle, whose
+eigenvalue crosses hers at a point $x_S$. The two modes carry different charges, so nothing in
+the Hessian connects them, and the handoff is an exact crossing
+(Figure~\ref{fig:schematic}a).
+
+This paper asks what happens to that crossing when the symmetry protecting it is broken. I make
+the two field strengths across the long circle slightly unequal, $\tfrac32+e$ and $\tfrac32-e$.
+The rotation that kept twist and rival apart is gone; only a few half-turns survive. How do the
+modes mix now, and how wide a gap opens between them?
+
+The answer comes in four parts.
+\begin{itemize}
+\item \emph{Nothing happens at first order in $e$.} The split carries charge $\pm2$, and one
+  insertion cannot connect the charges $-4$, $0$ and $+4$ of the three tied modes.
+\item \emph{At second order they mix, but selectively.} A half-turn about a transverse axis
+  remains an exact symmetry. It splits the twist pair into an even and an odd combination. Only
+  the even one, $t_+$, mixes with the rival; the odd one, $t_-$, never does, at any order.
+\item \emph{The crossing becomes an avoided crossing} (Figure~\ref{fig:schematic}b). The
+  rival and $t_+$ repel, with a gap of $2|\kappa|e^2$ at their closest approach, where $|\kappa|$
+  is a coupling I enclose with certified interval arithmetic. The odd level $t_-$ sits exactly
+  in the middle.
+\item \emph{These leading-order statements become proofs at finite $e$}: for
+  $0<|e|\le3\times10^{-4}$ near the crossing, and at the single amplitude $e=0.005$ on two windows
+  of detuning.
+\end{itemize}
+Everything is computed in one room ($j=4$), at one stretch ($t=3$) and one transverse strength
+($\tfrac32$). The paper makes no claim about other rooms or about a quantum gap.
+
+\begin{figure}[tbp]
+\centering
+% Regenerate with python -B figures/make_fig_avoided_crossing.py.
+\includegraphics[width=\linewidth]{figures/fig_avoided_crossing.pdf}
+\caption{The sector-four handoff, schematically. (a) With equal transverse strengths
+the twist pair (charges $\pm4$, tied) and the charge-zero rival simply cross at $x_S$. (b) With
+the split, the rival and the even combination $t_+$ avoid each other, with gap $2|\kappa|e^2$ at
+the closest approach, while the odd combination $t_-$ runs straight through the middle. Drawn from
+the leading-order model in units of $|\kappa|e^2$; no axis values are claimed.}
+\label{fig:schematic}
+\end{figure}
+
+\paragraph{How to read the claims.} Each statement in this paper is one of three kinds.
+\emph{Exact} statements follow from symmetry or from exact polynomial arithmetic: the charge rules,
+the half-turn and quarter-turn identities, and the rival's parity. \emph{Certified} statements are
+proved with outward-rounded ball arithmetic on a stated interval: the coupling, the diagonal shifts,
+and Propositions~\ref{prop:finite-e} to~\ref{prop:wider-slab}. \emph{Computed} statements are floating point, and serve as checks rather
+than proofs; the scan quoted in Section~\ref{sec:split} is one. Each certified number has a registered
+specification, a receipt and replay instructions in the research record
+\cite{record,symmetry,crossing,gap,bothgaps,widergaps}. Runs that failed are kept there too.
+
+\section{The twist, the rival and the handoff}
+\paragraph{The sphere and the field.} The Berger sphere is the three-sphere $SU(2)$ with the
+metric stretched by $t$ along one circle; in an orthonormal coframe $\hat\theta^0,\hat\theta^1,
+\hat\theta^2$, the first direction runs along the long circle. A left-invariant $SU(2)$ field is
+three Lie-algebra elements $M_0,M_1,M_2$. The family of \cite{davis} is
+$M_0=x\,\tau_0$, $M_1=y\,\tau_1$, $M_2=y\,\tau_2$: a strength $x$ along the long circle and $y$
+across it. Here $t=3$ and $y=\tfrac32$, and $x$ is the parameter I move.
+
+\paragraph{Rooms and charge.} Disturbances of the field decompose into Peter--Weyl sectors,
+labelled by spin $j/2$, each finite-dimensional. Rotation about the long circle, acting on frame
+and colour together, is a symmetry of every field in the family. Its charge $q$ splits each room
+further, and modes of different charge do not interact.
+
+\paragraph{The twist.} The twist $f\,(\hat\theta^1+i\hat\theta^2)\otimes(\tau_1+i\tau_2)$ and
+its conjugate have charges $\pm4$ in sector $4$. Both are exact eigenvectors, with
+eigenvalue $(x+(j+2)/\sqrt t)^2+2\sqrt t\,x-y^2$ \cite{davis}; the formula for sector $4$ is given
+below.
+
+\paragraph{The slice.} A disturbance that is an infinitesimal gauge transformation changes
+nothing physical. The physical Hessian is therefore its compression to the gauge-orthogonal slice
+$\ker G^*$, where $G$ is the infinitesimal gauge map. Adding a gauge penalty instead can move
+eigenvalues that have nothing to do with the field \cite{gauge}, so I do not.
+
+\paragraph{The rival and the handoff.} Sector $4$ also contains a charge-zero mode whose
+eigenvalue crosses the twist's at a point $x_S$. For $x$ just above $x_S$ the rival is lower;
+just below, the twist is. The point $x_S$ is pinned by a certified root bracket \cite{record}.
+
+\paragraph{The split.} I split the transverse field at fixed stretch $t=3$ and sector
 $j=4$. In the orthonormal coframe the coefficients are
 \[
  (M_0,M_1,M_2)
  =\bigl(x\tau_0,\;(\tfrac32+e)\tau_1,\;(\tfrac32-e)\tau_2\bigr).
 \]
+For $e\ne0$ the rotation about the long circle is no longer a symmetry. What survives includes
+the half-turns about the three axes, while the quarter-turn about the long circle maps $e$ to $-e$.
 Let $H(x,e)$ be the classical Hessian and $G(x,e)$ the infinitesimal
 gauge map. The physical operator is the compression of $H(x,e)$ to
 $\ker G(x,e)^*$, not the gauge-penalized Hessian. The slice moves
@@ -77,7 +175,6 @@ relative to the unsplit twist value multiplies $D$, so I normalize
 the field component only. The constraint derivative is retained
 as $G_1$ in $B_1$, not dropped by keeping the old slice fixed.
 
-\pagebreak
 At $x_S$ let $Z$ contain the three bordered nullvectors with
 $Z^*DZ=I$. The split has charges $\pm2$. The exact support of $B_1$
 therefore gives $Z^*B_1 Z=0$: one insertion cannot connect any two
@@ -145,8 +242,7 @@ it identifies the mixing direction. The orthogonal twist combination has
 the opposite exact parity and cannot mix with the rival. The certified
 pair norm is the modulus of the off-diagonal entry in the mixing block.
 
-\pagebreak
-\section{What the split does to the handoff}
+\section{What the split does to the handoff}\label{sec:split}
 Three further facts make that block explicit \cite{crossing}.
 
 \begin{proposition}[Parity, diagonal shifts and the shift of the crossing]
@@ -201,7 +297,7 @@ The first certificate covers the even pair in a small amplitude range
 \cite{gap}. Here even charge means even under the square of the
 quarter-turn, which remains a symmetry after the split.
 
-\begin{proposition}[Finite-$e$ gap]
+\begin{proposition}[Finite-$e$ gap]\label{prop:finite-e}
 Let $x_c$ be the midpoint of the pinned bracket. For every $0<|e|\le 3\times10^{-4}$
 and every $x$ with $|x-x_c|\le10^{-5}$, the joint even-charge,
 half-turn-even part of the compressed Hessian has exactly two
@@ -263,20 +359,18 @@ is used.
 \end{proof}
 
 
-\begin{center}
-\begin{minipage}{0.98\linewidth}
+\begin{figure}[tbp]
 \centering
 % Regenerate with python -B figures/plot_sector_four_gaps.py.
 \includegraphics[width=\linewidth]{figures/fig_sector_four_gaps.pdf}
-\captionof{figure}{Half-turn selection (left, schematic) and the
+\caption{Half-turn selection (left, schematic) and the
 certified relative levels and both adjacent gaps (right) at $e=0.005$,
 throughout the recentered slab of Proposition~\ref{prop:both-adjacent}.
 The common shift $\lambda_H(x)$ cancels from both gaps. Printed
 endpoints resolve intervals narrower than a line stroke. No sweep or
 minimizer is shown.}
 \label{fig:sector-four-gaps}
-\end{minipage}
-\end{center}
+\end{figure}
 
 The amplitude $e=0.005$ is about seventeen times beyond the range of
 Proposition~3. Both enclosures contain $|\kappa|e^2=4.18096\times10^{-6}$
@@ -362,6 +456,22 @@ The retry keeps the same interval and gates. It proves the
 cancellation before taking bounds, rather than changing the limit
 or shrinking the interval \cite{widergaps}.
 
+\section{What this tells us}
+The twist's hold on the floor is robust in a precise sense. Breaking the rotation that protected
+the handoff does nothing at first order. At second order the symmetry yields, but only partly,
+and only through one channel, chosen by a half-turn that survives the break. The gap that opens is
+set by a single certified number, $|\kappa|\approx0.16724$. At $e=0.005$, well outside the range
+of the general bound, the certified levels still sit where that number puts them, to within the
+width of their enclosures.
+
+Two things carry forward. The first is the method. Symmetry decides which modes can talk to each
+other: charge forbids the first order, the half-turn chooses the partner, and the quarter-turn
+removes the odd orders. Certified arithmetic then measures only what symmetry leaves open. The
+second is the shape. An exact crossing protected by a continuous symmetry becomes an avoided
+crossing when that symmetry breaks to a finite group, with a spectator level pinned in between.
+I expect the same pattern at other handoffs along the edge in \cite{davis} where a rival of
+different charge takes the floor. That is a conjecture; this paper shows it only here.
+
 \section{What remains}
 The two fixed-amplitude certificates answer different questions:
 Figure~\ref{fig:sector-four-gaps} resolves the levels near the
@@ -375,6 +485,10 @@ But Not Too Much}, v2 \cite{davis}, is unchanged.
 \begin{thebibliography}{9}
 \bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
 v2 (2026), \href{https://doi.org/10.5281/zenodo.25068826}{Zenodo 25068826}.
+\bibitem{floor} B. R. Davis, \emph{The Floor Theorem for the Yang--Mills Hessian at the
+Berger Field}, v4 (2026), \href{https://doi.org/10.5281/zenodo.25068716}{Zenodo 25068716}.
+\bibitem{gauge} B. R. Davis, \emph{What the Gauge Cannot Reach: A Selection Rule and an Edge Law
+for Gauge-Fixed Spectra} (2026), \href{https://doi.org/10.5281/zenodo.24785729}{Zenodo 24785729}.
 \bibitem{record} B. R. Davis, \emph{Sector-4 physical slice and
 transverse-split certificates}, GIGI research record (2026).
 \href{https://github.com/nurdymuny/gigi/blob/bbfd5b927a54cf25d2f4173ec23c38b50bb9535c/research/by-enough-slice-incidence-20261210/RESULTS.md}

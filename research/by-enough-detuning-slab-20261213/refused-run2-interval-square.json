@@ -1,0 +1,107 @@
+{
+  "inputs": {
+    "source_sha": {
+      "SPEC.md": "ac58b2aa3f9e1abea6f7688e57470e264976010cd7e66c2705264bcc41339ce7",
+      "detuning_slab.py": "7ac8501cb97a06e645094ecb8c5ddc044618d0246d7e8e5a04bd600f9f5770dd",
+      "test_detuning_slab.py": "369af96b93f300616b8c4b9bc42803d437f7dbedd9badbf0ee01b0e48f0d3bae",
+      "verify_wide_controls.py": "b240d019e48eeec8e09ee212f25cebb391488584a5dca1f8342ccb6fdb0995c1",
+      "run_detuning_slab.py": "8c0b4128af8d59cbceb8efd0c25a0af33748b2fe5b45e7c7d27631c9b466c169"
+    },
+    "controls_sha": "6bec044db8c53fb00ea49ddb9934b5a82888d29eecf730e8be7d92743299f04a",
+    "prior_sha": {
+      "by-enough-finite-gaps-20261213/finite_gaps.py": "ab84a79ea089e4236afa8e493fe82059bccd8ee71391a8e4814838581c313e49",
+      "by-enough-finite-gaps-20261213/run_finite_gaps.py": "9808d55dd31815f66d8694f065a4242c5bdb833bb182df8cb11e149f39bcc4bb",
+      "by-enough-finite-gaps-20261213/receipt.json": "09af27c99a4993f5bfa616389e751c9007852892d162dbf283a01a70fe7970d4",
+      "by-enough-transverse-certificate-20261212/model.py": "64b722f83ead7c378096d70fe8e190d9cedb234ce1edf58264194c7f9cda4372",
+      "by-enough-transverse-certificate-20261212/coupling.py": "df3ee00771e5dffb92ee7aca6191e1d355acf78f3bbca73495c55b6a46e60765",
+      "by-enough-transverse-certificate-20261212/run_certificate.py": "db5f1d1909d6a2ba9eba95bec81fa944e2070f1190b55f11cb8c7e0be6a20da8",
+      "by-enough-transverse-certificate-20261212/crossing_check.py": "49d145215c1dc2140c0ac8b61d4a58ee7ac9e1596d6d6ce119c6061de5489e33",
+      "by-enough-transverse-certificate-20261212/crossing-receipt.json": "035ae65f578013b9e8acae077da8ae24b8a9a69c0559ddb5d96f2f5e4638f674",
+      "by-enough-transverse-certificate-20261212/certificate-final.json": "2c965a547ef303087747a07cfbb6df8daa41c9f2868f68a433b153ce039a6475"
+    },
+    "epsilon": "1/200",
+    "t": 3,
+    "sector": 4,
+    "y": "3/2",
+    "root_bracket": [
+      "-1001332/2848089",
+      "-748955/2130253"
+    ],
+    "recenter_shift_per_e2": [
+      "0.132669753756",
+      "0.132669753760"
+    ],
+    "relative_spectral_box": [
+      "-3/100000",
+      "1/25000"
+    ],
+    "flint": "0.9.0",
+    "numpy": "2.4.0",
+    "sympy": "1.14.0",
+    "precision_bits": 160
+  },
+  "domain": {
+    "x": {
+      "rational": [
+        "-42661528819255418076763109557/121343002730340000000000000000",
+        "-42661286133249957396763109557/121343002730340000000000000000"
+      ],
+      "outward_decimal": [
+        "-0.351577988506366029",
+        "-0.351575988506366028"
+      ]
+    },
+    "center": "-42661407476252687736763109557/121343002730340000000000000000",
+    "width": "1/500000",
+    "x_minus_center": {
+      "rational": [
+        "-1/1000000",
+        "1/1000000"
+      ],
+      "outward_decimal": [
+        "-0.000001000000000000",
+        "0.000001000000000000"
+      ]
+    },
+    "x_minus_unsplit_root": {
+      "rational": [
+        "281120644581923236890443/121343002730340000000000000000",
+        "523806670042603236890443/121343002730340000000000000000"
+      ],
+      "outward_decimal": [
+        "0.000002316743761538",
+        "0.000004316743926362"
+      ]
+    },
+    "slabs": 1
+  },
+  "exact_structure": {
+    "field_dimension": 45,
+    "physical_dimension": 30,
+    "gauge_rank": 15,
+    "gram_contraction": {
+      "dyadic": [
+        "1187872588609488977771453034864482338677015965245/3064991081731777716716694054300618367237478244367204352",
+        "1187872588609488977771453034864482338677015965245/3064991081731777716716694054300618367237478244367204352"
+      ],
+      "outward_decimal": [
+        "0.00000038756151549332",
+        "0.00000038756151549333"
+      ]
+    },
+    "hermitian": true,
+    "both_symmetries": true,
+    "complete_basis": true
+  },
+  "blocks": {
+    "charge_even_halfturn_minus": {
+      "ambient_dimension": 15,
+      "gauge_dimension": 4,
+      "centered_polynomial_exact": true,
+      "center_residual_consistent": true,
+      "field_gram_consistent": true
+    }
+  },
+  "status": "REFUSED",
+  "error": "ValueError: man_exp requires an exact, finite value"
+}

@@ -1,0 +1,23 @@
+{
+  "hashes": {
+    "SPEC.md": "ac58b2aa3f9e1abea6f7688e57470e264976010cd7e66c2705264bcc41339ce7",
+    "detuning_slab.py": "0cd01a4dc9577b5f4d042d0527092a3720e6a616d9173ef6579e8ff8c38971e1",
+    "test_detuning_slab.py": "3850fe6099c59180452260eb4d58080cc1a54174b914231260f0fd1679c49211",
+    "verify_wide_controls.py": "b240d019e48eeec8e09ee212f25cebb391488584a5dca1f8342ccb6fdb0995c1",
+    "run_detuning_slab.py": "8c0b4128af8d59cbceb8efd0c25a0af33748b2fe5b45e7c7d27631c9b466c169"
+  },
+  "initial_green": 6,
+  "mutations": {
+    "off_center_response": {
+      "test": "test_centered_contraction_and_off_center_response",
+      "killed": true,
+      "assertion": "AssertionError: 0 != 0.59375000000000000000000000000000000000000000000"
+    },
+    "signed_endpoint": {
+      "test": "test_signed_gap_endpoints",
+      "killed": true,
+      "assertion": "AssertionError: Fraction(1361594299930388570088048509242835816281096856127, 730750818665451459101842416358141509827966271488) not less than or equal to Fraction(363281249999999, 1000000000000000)"
+    }
+  },
+  "restored_green": 6
+}

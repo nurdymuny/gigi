@@ -27,11 +27,11 @@ the split. Charge rules out a first-order shift. An exact half-turn
 selects the twist combination that mixes with the rival. The certified
 second-order coupling norm is $[0.167238233215,\,0.167238233238]$ and
 the three quadratic coefficients at the unsplit tie are distinct.
-This alone does not bound a finite-perturbation gap. I give two
-separate finite-split results: bounds for the even pair in a small
-range of $e$, and both adjacent gaps on one recentered slab at
-$e=0.005$. That amplitude is well beyond the first range, and there both
-gaps still contain $|\kappa|e^2$.
+This alone does not bound a finite-perturbation gap. I bound the even
+pair for small $e$ and both adjacent gaps at $e=0.005$ on a narrow
+recentered slab. At the same amplitude, exact cancellation of the
+even--odd model offset lets me certify both gaps across a separate
+slab of width $2\times10^{-6}$ in the detuning parameter.
 \end{abstract}
 
 \section{The tie and the split}
@@ -232,7 +232,7 @@ enclosure of $|\kappa|$ was wider than the registered gate.
 Figure~\ref{fig:sector-four-gaps} shows the separate fixed-amplitude
 certificate, including the middle odd level.
 
-\begin{proposition}[Both adjacent gaps at $e=0.005$]
+\begin{proposition}[Both adjacent gaps on the recentered slab]
 \label{prop:both-adjacent}
 Take $e=1/200$ and let $a,b$ be the pinned rational endpoints in
 Section~1. On the single slab
@@ -286,10 +286,89 @@ levels lie above $\lambda_H(x)$, with $\lambda_1-\lambda_H(x)\in
 [1.3994775414,\,1.4017152439]\times10^{-6}$. There, the split lifts the
 floor slightly above the unsplit twist value.
 
+\section{Both gaps across a wider detuning interval}
+The recentered result tells me how large the gaps are near one chosen
+detuning. Here I ask whether either can close when I move $x$ away from
+that point, keeping $e$ fixed.
+
+\begin{proposition}[Both adjacent gaps on the wider slab]
+\label{prop:wider-slab}
+Take $e=1/200$, let $a,b$ be the pinned endpoints in Section~1, and set
+\[
+ x_d=\frac{a+b}{2}
+       +\frac{0.132669753756+0.132669753760}{2}e^2,
+ \qquad X=[x_d-10^{-6},\,x_d+10^{-6}].
+\]
+At every $x\in X$, the lowest three physical eigenvalues in the
+reduced sector-$4$ block are simple with half-turn parities $(+,-,+)$.
+Their adjacent gaps obey
+\[
+ \begin{aligned}
+  \lambda_2-\lambda_1&\in[1.363804265620,\,12.770390898987]\times10^{-6},\\
+  \lambda_3-\lambda_2&\in[1.363834806131,\,12.770675889164]\times10^{-6}.
+ \end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+Work first in the signed charge basis. Let $T$ select the two normalized
+twist lines at charges $-4,+4$, and $J$ the two full complementary
+channels of charges $-2,+2$. With $A=J^*B_0J$, $W=J^*B_1T$ and
+$C=T^*B_2T$, the twist restriction of the second-order model is
+$e^2(C-W^*A^{-1}W)$, since $B_0T=0$. The direct term $C$ has no
+off-diagonal entry by charge and has equal diagonals by the half-turn.
+
+The indirect term is diagonal too: $B_1$ sends each twist into its own
+signed channel and $A^{-1}$ preserves those channels. Write $S_T$ and
+$S_J$ for the restrictions of the half-turn. The exact identities
+$AS_J=S_JA$ and $WS_T=S_JW$ make $W^*A^{-1}W$ commute with $S_T$.
+A diagonal matrix commuting with the exchange of its two lines has
+equal diagonal entries. Thus the model twist block is scalar, and its
+even and odd twist diagonals agree at each $x$. The verifier checks
+these identities and the actual folded bases in exact arithmetic, and
+certifies both complementary inverses over $X$ \cite{widergaps}.
+
+For the finite result, I keep the full gauge border and fix the
+normalized rival chart at $x_d$. The off-center $B_0$ response goes
+into the Schur remainder. In the even model block write $p_t,p_r$ for
+the twist and rival diagonal entries, and $k$ for the off-diagonal
+entry. The odd model entry is exactly $p_t$. With $d=p_r-p_t$, the two
+model gaps at the same $x$ are
+\[
+ \sqrt{(d/2)^2+|k|^2}-d/2,\qquad
+ \sqrt{(d/2)^2+|k|^2}+d/2 .
+\]
+I bound these using monotonicity in signed $d/2$ and in $|k|$, not by
+subtracting level ranges over the whole interval. The even and odd
+Schur remainder norms are bounded by $3.244081442\times10^{-9}$ and
+$3.01770577\times10^{-10}$ on
+$X\times[-3\times10^{-5},4\times10^{-5}]$, in eigenvalue coordinates
+relative to $\lambda_H(x)$. Both norm bounds and the outward padding
+$10^{-15}$ enter each adjacent gap bound. The model cancellation
+does not set either finite remainder to zero.
+
+At each $x$ the local Weyl windows are disjoint and inside the
+relative spectral box. The four complementary negative counts
+sum to $15$, the verified gauge rank. Bordered inertia then gives
+physical negative counts $0/1$, $1/2$ and $2/3$ at the left and right
+ends of the three windows, respectively. This isolates the lowest three levels
+and gives the stated gaps on one slab, without a sweep \cite{widergaps}.
+\end{proof}
+
+The first wider run refused because subtracting the two twist
+diagonal enclosures independently gave an offset bound of
+$1.26\times10^{-8}$, above the registered $5\times10^{-9}$ limit.
+The retry keeps the same interval and gates. It proves the
+cancellation before taking bounds, rather than changing the limit
+or shrinking the interval \cite{widergaps}.
+
 \section{What remains}
-The fixed-amplitude bounds do not locate the true minimizing detuning,
-certify an intervening range of amplitudes, or extend to other
-sectors. The statement about the quadratic coefficients alone still
+The two fixed-amplitude certificates answer different questions:
+Figure~\ref{fig:sector-four-gaps} resolves the levels near the
+recentered detuning, and Proposition~\ref{prop:wider-slab} certifies
+separation across the wider slab. Neither locates the true minimizing
+detuning, certifies an intervening range of amplitudes, or extends to
+other sectors. The statement about the quadratic coefficients alone still
 does not bound a finite-split gap. The deposited \emph{By Enough,
 But Not Too Much}, v2 \cite{davis}, is unchanged.
 
@@ -318,6 +397,13 @@ GIGI draft research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/213e04dfc8b24302308b1e4fd6c410853ea0acd0/research/by-enough-finite-gaps-20261213/receipt.json}
 {\texttt{receipt.json}} at \texttt{213e04df}
 (SHA-256 prefix \texttt{09af27c99a4993f5}).
+\bibitem{widergaps} B. R. Davis, \emph{Both adjacent gaps on the wider
+detuning slab}, GIGI local draft research record (2026).
+\path{research/by-enough-detuning-symmetry-20261213/}:
+\texttt{SPEC.md}, \texttt{RESULTS.md} and \texttt{receipt.json}
+(SHA-256 prefix \texttt{48154768e655fd0a}).
+The earlier refusal is recorded separately in the neighboring
+\path{by-enough-detuning-slab-20261213/receipt.json}.
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

@@ -1,0 +1,55 @@
+{
+  "hashes": {
+    "SPEC.md": "0ab3b0df465c7bba3299d6d7e4c894170d0e00cf6ffd9a33f3581447c582fc3d",
+    "symmetry_offset.py": "9b0893595e0190180751e3af824d97d3042718b7d9a65c3c5c7e4e7577d59c05",
+    "test_symmetry_offset.py": "d4e8b58e780f78b61856bc5a285cecef904945e9d02e387475c6cdcde9cce431",
+    "verify_symmetry_controls.py": "be0e212e8c8f4bffb1f1d36aaff0f419123dd84f639f66cb84256a4d8f8fd76a",
+    "run_symmetry_slab.py": "5668104f8a7a7249e5a0cc5befe3ea5fe3a47b247b7910093eaceaf4d09c384d"
+  },
+  "base_pins": {
+    "SPEC.md": "ac58b2aa3f9e1abea6f7688e57470e264976010cd7e66c2705264bcc41339ce7",
+    "receipt.json": "09b8146b74b0dc3c2fa326f2ccdd4aef292861b07e6156cb9b01a69dfa860a6d",
+    "run_detuning_slab.py": "8c0b4128af8d59cbceb8efd0c25a0af33748b2fe5b45e7c7d27631c9b466c169",
+    "detuning_slab.py": "0cd01a4dc9577b5f4d042d0527092a3720e6a616d9173ef6579e8ff8c38971e1",
+    "test_detuning_slab.py": "3850fe6099c59180452260eb4d58080cc1a54174b914231260f0fd1679c49211",
+    "verify_wide_controls.py": "b240d019e48eeec8e09ee212f25cebb391488584a5dca1f8342ccb6fdb0995c1",
+    "controls.json": "a7daf449f0c7f95a263f73089caaec771df69644a7e5a6b5732ff2f165d61e77"
+  },
+  "inherited": {
+    "hashes": {
+      "SPEC.md": "ac58b2aa3f9e1abea6f7688e57470e264976010cd7e66c2705264bcc41339ce7",
+      "detuning_slab.py": "0cd01a4dc9577b5f4d042d0527092a3720e6a616d9173ef6579e8ff8c38971e1",
+      "test_detuning_slab.py": "3850fe6099c59180452260eb4d58080cc1a54174b914231260f0fd1679c49211",
+      "verify_wide_controls.py": "b240d019e48eeec8e09ee212f25cebb391488584a5dca1f8342ccb6fdb0995c1",
+      "run_detuning_slab.py": "8c0b4128af8d59cbceb8efd0c25a0af33748b2fe5b45e7c7d27631c9b466c169"
+    },
+    "initial_green": 6,
+    "mutations": {
+      "off_center_response": {
+        "test": "test_centered_contraction_and_off_center_response",
+        "killed": true,
+        "assertion": "AssertionError: 0 != 0.59375000000000000000000000000000000000000000000"
+      },
+      "signed_endpoint": {
+        "test": "test_signed_gap_endpoints",
+        "killed": true,
+        "assertion": "AssertionError: Fraction(1361594299930388570088048509242835816281096856127, 730750818665451459101842416358141509827966271488) not less than or equal to Fraction(363281249999999, 1000000000000000)"
+      }
+    },
+    "restored_green": 6
+  },
+  "initial_green": 5,
+  "mutations": {
+    "signed_virtual_support": {
+      "test": "test_refuses_cross_sign_response",
+      "killed": true,
+      "assertion": "AssertionError: ValueError not raised"
+    },
+    "virtual_equivariance": {
+      "test": "test_refuses_unequal_virtual_response",
+      "killed": true,
+      "assertion": "AssertionError: ValueError not raised"
+    }
+  },
+  "restored_green": 5
+}

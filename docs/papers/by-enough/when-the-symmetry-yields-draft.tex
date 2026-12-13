@@ -113,8 +113,9 @@ the half-turn and quarter-turn identities, and the rival's parity. \emph{Certifi
 proved with outward-rounded ball arithmetic on a stated interval, in the tradition of
 verified spectral computation \cite{nakaoplumwatanabe,rump}: the coupling, the diagonal shifts,
 and Propositions~\ref{prop:finite-e} to~\ref{prop:even-minimum}. \emph{Computed} statements are floating point, and serve as checks rather
-than proofs; the scan quoted in Section~\ref{sec:split} is one. Each certified number has a registered
-specification, a receipt and replay instructions in the research record
+than proofs; the scan quoted in Section~\ref{sec:split} is one. The certificates have
+specifications and receipts, including amendments. The code archive's replay guide names
+the checks that also need the public Git history or the earlier Code/Data archive
 \cite{record,symmetry,crossing,gap,bothgaps,widergaps,evenminimum}. Runs that failed are kept there too.
 
 \section{The twist, the rival and the handoff}\label{sec:setting}
@@ -340,8 +341,10 @@ the upper bound on the minimum \cite{gap}.
 The constant $24627.3$ is a conservative remainder bound, not a
 measured coefficient. The leading constant $0.334476365696$ is $2|\kappa|$
 enclosed over the near region of the window rather than at $x_S$, so it
-lies just below the pinned value $0.334476466430$ of Section~3. The first run was not counted because its
-enclosure of $|\kappa|$ was wider than the registered gate.
+lies just below the pinned value $0.334476466430$ in Section~\ref{sec:split}.
+The first run passed the coded gates, but its window-wide enclosure of
+$|\kappa|$ was too broad to support the registered claim. I did not count it;
+I amended the specification, tightened the check and reran it \cite{gap}.
 Figure~\ref{fig:sector-four-gaps} shows the separate fixed-amplitude
 certificate, including the middle odd level.
 
@@ -390,7 +393,7 @@ minimizer is shown.}
 \end{figure}
 
 The amplitude $e=0.005$ is about seventeen times beyond the range of
-Proposition~3. Both enclosures contain $|\kappa|e^2=4.18096\times10^{-6}$
+Proposition~\ref{prop:finite-e}. Both enclosures contain $|\kappa|e^2=4.18096\times10^{-6}$
 and are each about $0.06\%$ wide, so the leading-order picture still holds
 well outside the region where the general bound reaches. On the slab all three
 levels lie above $\lambda_H(x)$, with $\lambda_1-\lambda_H(x)\in
@@ -466,7 +469,8 @@ ends of the three windows, respectively. This isolates the lowest three levels
 and gives the stated gaps on one slab, without a sweep \cite{widergaps}.
 \end{proof}
 
-The first wider run refused because subtracting the two twist
+The first wider-slab attempt to reach the offset gate, after two
+implementation stops kept in the archive, refused because subtracting the two twist
 diagonal enclosures independently gave an offset bound of
 $1.26\times10^{-8}$, above the registered $5\times10^{-9}$ limit.
 I registered the retry after that refusal, with the same interval and gates. It proves the
@@ -598,7 +602,7 @@ GIGI research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/213e04dfc8b24302308b1e4fd6c410853ea0acd0/research/by-enough-finite-gaps-20261213/receipt.json}
 {\texttt{receipt.json}} at \texttt{213e04df}
 (archived SHA-256 prefix \texttt{09af27c99a4993f5}).
-\href{https://github.com/nurdymuny/gigi/blob/6296c10d3cdb1b920b1bd50d95866d1ea4cae09/research/by-enough-finite-gaps-20261213/PORTABLE-REPLAY.md}
+\href{https://github.com/nurdymuny/gigi/blob/6296c10d3cdbb1b920b1bd50d95866d1ea4cae09/research/by-enough-finite-gaps-20261213/PORTABLE-REPLAY.md}
 {Portable replay and fingerprint} at \texttt{6296c10d}.
 \bibitem{widergaps} B. R. Davis, \emph{Both adjacent gaps on the wider
 detuning slab}, GIGI research record (2026).

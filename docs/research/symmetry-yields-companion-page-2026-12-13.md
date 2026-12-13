@@ -2,8 +2,8 @@
 
 Bee Rosa Davis · 13 December 2026 · research note (a proposal, not a result)
 
-The paper is careful and dense. Every number in it is certified, every certificate has a receipt, and two runs
-that failed are part of the record. A reader who opens the PDF sees all of that as text. A companion page could let
+The paper separates exact identities, certified bounds and floating-point checks. The archive includes the
+receipts, amendments and runs that did not count. A reader who opens the PDF sees all of that as text. A companion page could let
 the same reader **see the crossing yield**, and **check any number in two clicks**. This note sets out what I think
 that page should be, and the rules it must keep so that it never says more than the paper does.
 
@@ -20,11 +20,12 @@ that page should be, and the rules it must keep so that it never says more than 
 A plot of the three tied levels against the detuning x, with a slider for the split e.
 - **The model layer:** curves from the leading-order model, the twist pair, the rival and, for e ≠ 0, the avoided
   pair with the odd level between them, in the same colours as the paper's schematic. At e = 0 they cross; as e
-  grows the gap opens like 2|κ|e².
+  grows the leading-order minimum gap of the even pair opens like 2|κ|e² after recentering.
 - **The certified layer:** drawn as boxes, never as curves, and only where a certificate exists. These are the three
   level enclosures and both gaps at e = 0.005 on the recentered slab; the gap bands across the wider slab; the
-  even-pair minimum bracket and the location bracket of its minimizers; and, for small e, the band
-  (0.334476365696 ± 24627.3 e²) e² from Proposition 3.
+  even-pair minimum bracket and the location bracket of its minimizers. For the small-e window in
+  Proposition 3, show (0.334476365696 - 24627.3 e²) e² as a lower bound throughout the window.
+  Show (0.334476567206 + 24627.3 e²) e² separately as an upper bound on the minimum, not on the curve.
 - **The rule:** the two layers have separate toggles and separate legends, and they never blend. Between certified
   points the page shows the plain words *not certified here*. The slider runs past e = 0.005 only with the model
   layer, which is labelled *leading-order model, not a bound*.
@@ -37,27 +38,27 @@ An interactive version of the selection rules.
 - **What a click shows:**
   - why one insertion of the split cannot connect the cluster, so nothing happens at first order;
   - which two-step paths exist at second order;
-  - why the −4 and +4 lines cannot couple to each other (that would take a change of 8);
+  - why the −4 and +4 lines cannot couple to each other through second order (that would take a change of 8);
   - how the half-turn sorts the twist pair into t₊ and t₋, and why only t₊ reaches the rival.
 - **The quarter-turn:** a toggle colours each channel by its phase i^q, which shows directly why the odd powers of e
   vanish.
 
-### 3. Every number has a receipt
+### 3. Claim grades and evidence
 
-A table with one row per number in the paper.
+A table with one row per checkable result in the paper.
 
 | Number | Grade | Statement | Receipt file | SHA-256 (prefix) | Commit | Replay |
 | --- | --- | --- | --- | --- | --- | --- |
 | … | exact / certified / computed | Proposition n | `research/.../receipt.json` | `…` | `…` | command |
 
-- **The refusals have their own rows,** the implementation refusal and the first wider-slab run, marked *refused, kept*,
-  with one line each on why. They are part of how the result was earned.
+- **The misses have their own rows.** Distinguish refused or failed runs, implementation stops, and the
+  uncounted pass of the small-amplitude check. Explain what changed before the accepted result.
 - **Filters:** a filter by grade lets a skeptical reader see only the certified rows, or only the computed checks.
 
 ### 4. Replay it yourself
 
-The commands from each directory's `RESULTS.md`, copyable. Beside them: the expected verdict, a rough time, and
-the one external input some replays need, the *By Enough* v2 code-and-data archive, with its DOI and SHA-256.
+Use the deposit's replay helper and guide. Beside each command: the expected verdict, a rough time,
+and any inputs it needs (the public Git history and the *By Enough* v2 Code/Data archive, with pinned identifiers).
 
 A short **"In plain words"** box sits at the top of the page, for readers new to the programme:
 - rooms (sectors), the twist, the rival and the handoff;
@@ -74,7 +75,7 @@ A short **"In plain words"** box sits at the top of the page, for readers new to
 3. **Coverage is visible.** Regions without a certificate are marked, not left to look continuous.
 4. **Static and self-contained.** No server is needed. It works from the published files, renders on a phone, and
    has a text-only view for screen readers.
-5. **Pinned.** The page states the release tag it reads (`symmetry-yields-v1`) and, once minted, the Zenodo DOI.
+5. **Pinned.** The page states the exact released source revision and, once minted, the Zenodo DOI.
 
 ## Where it lives
 

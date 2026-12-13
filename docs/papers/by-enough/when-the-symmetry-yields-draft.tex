@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,top=.9in,bottom=.95in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\newcommand{\dgshorttitle}{When the Symmetry Yields (draft)}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When the Symmetry Yields (draft)},pdfauthor={Bee Rosa Davis}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+
+\title{When the Symmetry Yields\\[4pt]
+  \large A certified coupling at the physical sector-four tie}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+  {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}
+    {0009-0009-8034-4308}}}
+\date{12 December 2026 \quad Draft follow-on to \emph{By Enough, But Not Too Much}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I split the equal transverse field coefficients at the gauge-orthogonal
+sector-four handoff of the Yang--Mills Hessian studied in \emph{By Enough,
+But Not Too Much}. The first-order matrix on the three tied modes
+vanishes by charge. A half-turn about axis~1 remains an exact symmetry
+after the split and makes the two rival-to-twist coupling moduli equal.
+Using that equality and outward ball arithmetic on the pinned root
+bracket, I enclose the second-order coupling norm in
+$[0.167238233215,\,0.167238233238]$. This proves a nonzero quadratic
+coefficient; it does not bound a gap at a finite perturbation.
+\end{abstract}
+
+\section{The tie and the split}
+At the handoff in \cite{davis}, twist and rival tie in different charge
+blocks. I split the transverse field at fixed stretch $t=3$ and sector
+$j=4$. In the orthonormal coframe the coefficients are
+\[
+ (M_0,M_1,M_2)
+ =\bigl(x\tau_0,\;(\tfrac32+e)\tau_1,\;(\tfrac32-e)\tau_2\bigr).
+\]
+Let $H$ be the classical Hessian and $G$ the infinitesimal gauge map.
+The operator is the compression of $H$ to the moving slice $\ker G^*$,
+not the gauge-penalized Hessian.
+
+At $e=0$ the twist eigenvalue is
+\[
+ \lambda_H(x)=\bigl(x+6/\sqrt3\bigr)^2+2\sqrt3\,x-\tfrac94.
+\]
+For the charge-zero rival I use the pinned physical root $x_S$ from the
+gauge-slice certificate \cite{record}:
+\[
+ -\frac{1001332}{2848089}<x_S<-\frac{748955}{2130253},
+ \qquad x_S\simeq -0.351580305250 .
+\]
+The bracket is used in full, without subdividing or refining it.
+
+\section{The quadratic matrix on the three modes}
+Keep both twist lines (charges $-4,+4$) and the charge-zero rival.
+Use the bordered pencil and its field mass
+\[
+ B(x,e)=
+ \begin{pmatrix}
+ H(x,e)-\lambda_H(x)I & G(x,e)\\
+ G(x,e)^* & 0
+ \end{pmatrix}
+ =B_0+eB_1+e^2B_2,\qquad
+ D=\begin{pmatrix}I&0\\0&0\end{pmatrix}.
+\]
+An eigenvector of the physical compression is represented by a
+bordered vector with a gauge multiplier. The eigenvalue measured
+relative to the unsplit twist value multiplies $D$, so I normalize
+the field component only. The constraint derivative is retained
+as $G_1$ in $B_1$, not dropped by keeping the old slice fixed.
+
+\pagebreak
+At $x_S$ let $Z$ contain the three bordered nullvectors with
+$Z^*DZ=I$. The split has charges $\pm2$. The exact support of $B_1$
+therefore gives $Z^*B_1 Z=0$: one insertion cannot connect any two
+members of this cluster, even on the diagonal. At the next order,
+eliminating the first-order response gives the matrix of quadratic
+coefficients
+\[
+ C_2=Z^*\bigl(B_2-B_1 B_{0,\mathrm{int}}^{-1}B_1\bigr)Z .
+\]
+Here the inverse is applied only on intermediate charge blocks reached
+by $B_1 Z$; the singular cluster is not inverted. A kernel contribution
+to the first-order response drops out under $Z^*B_1$. For the two
+rival-to-twist entries the only intermediate charges are respectively
+$-2$ and $+2$.
+
+\begin{proposition}[Certified coupling]
+Let $c_\pm$ be the entries of $C_2$ at $(x_S,0)$ from the normalized
+rival to the two orthonormal twist lines. Their moduli are equal and
+each lies in $[0.118255288780,\,0.118255288796]$. In particular,
+\[
+ 0.167238233215 \ \leq\ \sqrt2\,|c_+|
+ = \bigl(|c_-|^2+|c_+|^2\bigr)^{1/2}
+ \ \leq\ 0.167238233238 .
+\]
+\end{proposition}
+
+\begin{proof}
+The degree-$13$ charge-zero determinant has opposite endpoint signs
+and positive derivative on the pinned bracket. The gauge rank, the
+twist identities, and the verified minors and other charge blocks
+give exactly three tied modes. The determinant minor gives the rival
+vector, normalized in its field norm \cite{record}.
+
+Let $S$ be the rotation by $\pi$ about axis~1 acting simultaneously
+on frame, colour and spin~2. The frame and colour sign changes on
+axes~0 and~2 cancel, preserving the split field. The spin is integer,
+so $S^2=I$. The exact check verifies that $S$ is unitary, commutes
+with $B_0,B_1,B_2$, and reverses charge \cite{symmetry}.
+It preserves $D$ and swaps the two twist lines
+and acts on the unique charge-zero rival by a sign. The intermediate
+inverse in the formula for $C_2$ respects this symmetry because the
+$-2$ and $+2$ blocks are exchanged. Thus the two coupling entries
+agree up to phase, and their moduli are exactly equal.
+
+The 160-bit outward-ball solves \cite{flint,record} enclose the two
+entries on the full bracket. Equality lets me intersect their
+certified modulus intervals, then multiply by $\sqrt2$ with outward
+rounding. This gives the displayed bound \cite{symmetry}.
+\end{proof}
+
+\section{What remains}
+Only the twist combination with the rival's half-turn parity couples
+to it. The other combination need not be an exact mode of the
+perturbed operator. A finite-$e$ gap bound still needs a remainder
+enclosure and a prescribed detuning in $x$; the earlier eigensolves
+do not give that enclosure. The deposited paper is unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
+v2 (2026), \href{https://doi.org/10.5281/zenodo.25068826}{Zenodo 25068826}.
+\bibitem{record} B. R. Davis, \emph{Sector-4 physical slice and
+transverse-split certificates}, GIGI research record (2026).
+\href{https://github.com/nurdymuny/gigi/tree/research/gauge-slice-incidence/research/by-enough-slice-incidence-20261210}
+{Pinned root and signed counts};
+\href{https://github.com/nurdymuny/gigi/tree/research/gauge-slice-incidence/research/by-enough-transverse-certificate-20261212}
+{frozen specification, controls, and dyadic enclosures}.
+\bibitem{symmetry} B. R. Davis, \emph{Equal moduli by symmetry},
+\href{https://github.com/nurdymuny/gigi/blob/f710283f99bf4215254a3f11fafc41a31bee42b5/research/by-enough-transverse-certificate-20261212/SYMMETRY-RESULTS.md}
+{registered exact check and tightened enclosures}, GIGI (2026).
+\bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
+1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}
+{doi:10.1109/TC.2017.2690633}.
+\end{thebibliography}
+\end{document}

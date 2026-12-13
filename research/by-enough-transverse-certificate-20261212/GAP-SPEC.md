@@ -59,3 +59,25 @@ I predict every gate passes, with e₀ somewhere between 1e-3 and 1e-2. **The st
 avoided gap is proved to be 2|κ|e² + O(e⁴) for 0 < |e| ≤ e₀, with explicit constants. This is a proof modulo
 interval-arithmetic correctness and the stated linear algebra (Schur complement, Weyl, monotonicity). If G4 fails
 only for e₀ ≥ 1e-4, I report the largest e₀ the bounds support.
+
+## Amendment 1 (after run 1)
+
+**What happened in run 1.** It reported every coded gate as passing, with e₀ = 1e-4 (receipt kept:
+`gap-run1-kappa-too-wide.json`). But it enclosed the e² matrix on the whole window W, and the interval dependency of
+the chart vector made |κ| ∈ [0.152, 0.182]. That supports a gap ≥ (2·0.152 − ηe²)e², not the claim as registered,
+which uses the pinned |κ|. The coded G2 checked only overlap with the certified values, which is too weak to catch
+this. I do not count run 1 as a pass.
+
+**Changes:**
+- (a) **κ near the root.** The near-region bound uses the e² matrix only where |p(x)| ≤ S₀e₀². That set is enclosed by
+  subdividing W into pieces of width 10⁻⁹ around the pinned bracket, keeping each piece whose p-enclosure meets
+  [−S₀e₀², S₀e₀²]. The near-region d_t, d_r and κ are the union of the enclosures over the kept pieces. The far region
+  and the count still use the constants enclosed on the whole of W, and the far region needs only an upper bound on
+  |κ|.
+- (b) **G2 tightened.** The near-region |κ| enclosure must lie within 10⁻⁶ of the certified [0.167238233215,
+  0.167238233238]; likewise for d_t and d_r.
+- (c) **Smaller windows.** W may also be taken with half-width 10⁻⁵, 10⁻⁶ or 10⁻⁷, and the e₀ search uses a finer list.
+  The claim's form is unchanged: (ii) holds on the chosen W, and (iii) holds because W contains the closest approach for
+  every e ≤ e₀.
+
+Gates G1, G3 and G4, and the thresholds e₀ ≥ 1e-4 and η e₀² ≤ 0.01·2|κ|, are unchanged.

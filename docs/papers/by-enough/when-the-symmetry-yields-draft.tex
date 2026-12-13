@@ -22,8 +22,8 @@
 
 \begin{abstract}
 On Berger spheres an exact twisting mode, the twist, is the lowest mode of the Yang--Mills
-Hessian over a region of fields. At one edge of that region, in sector four, she hands the floor
-to a rival of different charge, and the two levels cross. Here I ask what that crossing becomes
+Hessian over a region of fields. At one edge of that region, in sector four, the twofold twist
+hands the floor to a rival of different charge. Here I ask what that crossing becomes
 when the symmetry protecting it is broken. I split the equal transverse field coefficients at the sector-four
 handoff of the Yang--Mills Hessian studied in \emph{By Enough, But Not
 Too Much}, compressing to the gauge-orthogonal slice as it moves with
@@ -117,7 +117,7 @@ $M_0,M_1,M_2$ in this coframe. The family of \cite{davis} is
 $M_0=x\,\tau_0$, $M_1=y\,\tau_1$, $M_2=y\,\tau_2$: a strength $x$ along the long circle and $y$
 across it. Here $t=3$ and $y=\tfrac32$, and $x$ is the parameter I move.
 
-\paragraph{Rooms and charge.} Disturbances of the field decompose into Peter--Weyl sectors,
+\paragraph{Sectors and charge.} Disturbances of the field decompose into Peter--Weyl sectors,
 labelled by spin $j/2$, each finite-dimensional. Rotation about the long circle, acting on frame
 and colour together, is a symmetry of every field in the family. Its charge $q$ splits each room
 further, and modes of different charge do not interact.
@@ -511,8 +511,11 @@ so a minimum is attained inside the bracket.
 
 Within the bracket, the bound on $|k'|$ limits how far $|k|$ can
 fall below its center value. Dropping $d^2$ in the model gap and
-subtracting the same Weyl error yields the stated lower bound on
-the minimum; the center witness supplies the upper bound.
+subtracting the same Weyl error gives the lower endpoint. The
+Weyl allowance is about $6.49\times10^{-9}$; varying $x$ within
+the location bracket costs at most $3.03\times10^{-13}$ in
+$2|k|$ \cite{evenminimum}. The upper endpoint is the certified
+upper value at $x_d$.
 This uses one interval in $x$ and one fixed $x$ witness, not a sweep.
 \end{proof}
 
@@ -546,6 +549,13 @@ extend to other sectors. The statement about the quadratic coefficients alone st
 does not bound a finite-split gap. The deposited \emph{By Enough,
 But Not Too Much}, v2 \cite{davis}, is unchanged.
 
+\paragraph{Replay.} The receipt hashes in \cite{bothgaps,widergaps,evenminimum}
+identify the archived files. A different numerical library build can
+propose a different basis and change the verified margins without
+changing the pass verdict. Compare the certified enclosures and gates,
+not whole-file byte equality. The recentered result also has a portable
+fingerprint of its certified outputs \cite{bothgaps}.
+
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
@@ -575,14 +585,21 @@ GIGI draft research record (2026),
 {\texttt{RESULTS.md}} and
 \href{https://github.com/nurdymuny/gigi/blob/213e04dfc8b24302308b1e4fd6c410853ea0acd0/research/by-enough-finite-gaps-20261213/receipt.json}
 {\texttt{receipt.json}} at \texttt{213e04df}
-(SHA-256 prefix \texttt{09af27c99a4993f5}).
+(archived SHA-256 prefix \texttt{09af27c99a4993f5}).
+\href{https://github.com/nurdymuny/gigi/blob/6296c10d3cdb1b920b1bd50d95866d1ea4cae09/research/by-enough-finite-gaps-20261213/PORTABLE-REPLAY.md}
+{Portable replay and fingerprint} at \texttt{6296c10d}.
 \bibitem{widergaps} B. R. Davis, \emph{Both adjacent gaps on the wider
-detuning slab}, GIGI local draft research record (2026).
-\path{research/by-enough-detuning-symmetry-20261213/}:
-\texttt{SPEC.md}, \texttt{RESULTS.md} and \texttt{receipt.json}
-(SHA-256 prefix \texttt{48154768e655fd0a}).
-The earlier refusal is recorded separately in the neighboring
-\path{by-enough-detuning-slab-20261213/receipt.json}.
+detuning slab}, GIGI draft research record (2026).
+\href{https://github.com/nurdymuny/gigi/blob/0b963191df069b93bdf6f65de9da5cb706c648c5/research/by-enough-detuning-symmetry-20261213/SPEC.md}
+{\texttt{SPEC.md}},
+\href{https://github.com/nurdymuny/gigi/blob/0b963191df069b93bdf6f65de9da5cb706c648c5/research/by-enough-detuning-symmetry-20261213/RESULTS.md}
+{\texttt{RESULTS.md}} and
+\href{https://github.com/nurdymuny/gigi/blob/0b963191df069b93bdf6f65de9da5cb706c648c5/research/by-enough-detuning-symmetry-20261213/receipt.json}
+{\texttt{receipt.json}} at \texttt{0b963191}
+(archived SHA-256 prefix \texttt{48154768e655fd0a}).
+The
+\href{https://github.com/nurdymuny/gigi/blob/0b963191df069b93bdf6f65de9da5cb706c648c5/research/by-enough-detuning-slab-20261213/receipt.json}
+{earlier refusal} is archived separately at the same commit.
 \bibitem{evenminimum} B. R. Davis, \emph{Where the even-pair gap is
 smallest}, GIGI draft research record (2026).
 \href{https://github.com/nurdymuny/gigi/blob/dec836fadc23eb4376310e0e7cf225a3486ce283/research/by-enough-even-gap-minimum-20261213/SPEC.md}
@@ -591,7 +608,7 @@ smallest}, GIGI draft research record (2026).
 {\texttt{RESULTS.md}} and
 \href{https://github.com/nurdymuny/gigi/blob/e382732013ae419bdf45b98d40c2b617c2cb3fc1/research/by-enough-even-gap-minimum-20261213/receipt.json}
 {\texttt{receipt.json}} at \texttt{e3827320}
-(SHA-256 prefix \texttt{3ed3fc4f7a86333b}).
+(archived SHA-256 prefix \texttt{3ed3fc4f7a86333b}).
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

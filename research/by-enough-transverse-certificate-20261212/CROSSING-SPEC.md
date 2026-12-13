@@ -40,3 +40,22 @@ I predict every gate passes. **The step passes** if Q1–Q3 pass and Q4(a)–(c)
 Q4 is floating point, and the leading-order statements 2 and 4 remain asymptotic. A rigorous bound at finite e still
 needs remainder control. Claim 1 (the protected crossing) is a symmetry argument plus transversality at e = 0, and is
 stated for small e only.
+
+## Amendment 1 (before any code; no result seen)
+
+**Claim 1 was wrong as an eigenvalue statement.** At second order the opposite-parity twist combination has
+eigenvalue d_t e². That is exactly the centre of the avoided crossing between the rival and the same-parity
+combination, whose two levels are (d_t e² + μ_r + d_r e²)/2 ± [((μ_r + d_r e² − d_t e²)/2)² + |κ|²e⁴]^{1/2}.
+
+So the opposite-parity level never meets either branch. The three eigenvalues stay ordered: lowest (rival, turning
+into the same-parity twist), middle (the opposite-parity twist), highest (twist, turning into rival). The decoupling to
+all orders is real, but it does not produce an eigenvalue crossing. "The rival branch crosses it" holds only if the
+rival is tracked by overlap. Gate Q4(a) would then pass trivially, so I replace it.
+
+**Claim 1, corrected.** The opposite-parity twist combination is decoupled from the rival at every order in e (by S).
+At the closest approach it lies midway between the avoided pair, so the floor's gap to the next level there is
+|κ|e², half the avoided gap, at leading order. The floor is smooth through the handoff.
+
+**Q4(a), replaced.** In the scan, no two of the three tracked eigenvalues cross, where eigenvalues are ordered and
+crossing means a sign change of their difference. At the σ-pair's closest approach, the −σ level sits within 10% of
+the midpoint, measured relative to the gap. Q4(b) and Q4(c) are unchanged.

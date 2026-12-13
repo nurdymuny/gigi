@@ -1,0 +1,30 @@
+{
+ "registered": true,
+ "conventions": {
+  "exp(+pi rho1/2)": {
+   "unitary": true,
+   "commutes": [
+    true,
+    true,
+    true
+   ],
+   "charge_reversing": true
+  },
+  "exp(-pi rho1/2)": {
+   "unitary": true,
+   "commutes": [
+    true,
+    true,
+    true
+   ],
+   "charge_reversing": true
+  }
+ },
+ "used_convention": "exp(+pi rho1/2)",
+ "S3_twist_map_entry_(+4,-4)": "1",
+ "S3_twist_unimodular": true,
+ "S3_charge0_block_closed": true,
+ "S3_charge0_block_unitary": true,
+ "verdict": "pass",
+ "seconds": 6.450464963912964
+}

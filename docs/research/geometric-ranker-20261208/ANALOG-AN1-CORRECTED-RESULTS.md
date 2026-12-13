@@ -78,3 +78,5 @@ Kaggle reports submission **59728044**, private notebook version **1**, as `Subm
 The fixed rule requires a score strictly above **0.295**. AN1 is **0.013 MRR lower**, so it does not replace B0. This closes the one registered probe; no additional submission, parameter change or experiment was made to recover a favorable outcome. All earlier receipts remain unchanged, and the reserved holdout remains sealed.
 
 This is a public leaderboard comparison, not a paired statistical significance test. The previously recorded GPU float16 versus original B0 CPU float32 difference also remains a limitation on attributing the score change solely to analog generation.
+
+The [12 December postmortem](AN1-POSTMORTEM-20261212.md) audits only these saved results. It separates the gate's assumed missingness mixture from measured proxy dilution, provides a paired sensitivity interval, and accounts for rank changes without running another model or opening the reserved holdout.

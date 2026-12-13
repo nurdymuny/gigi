@@ -1,0 +1,100 @@
+{
+  "kind": "post_hoc_saved_an1_audit",
+  "queries": 250,
+  "no_inference_generation_fitting_or_holdout": true,
+  "freeze_sha256": "d75280d995ba02ecf2a33ff690c76a48807e948c200c5f4404e851c56499fdf7",
+  "package_pins": {
+    "np_lists.json": "d6bbb34ce974f23d14523572e7dfa226c1809ce91f3159b92b8d35b6e38b5d10",
+    "np_b0.npz": "d1d6e651175988a29542f3ec8192c9f47c491a62136702acd0180e464616abca"
+  },
+  "query_counts": {
+    "base_order_changed": 214,
+    "truth_rank_among_base_changed": 29,
+    "new_candidates_above_truth": 53,
+    "new_candidate_top1": 22,
+    "truth_top1_before": 95,
+    "truth_top1_after": 88,
+    "truth_top25_before": 241,
+    "truth_top25_after": 238,
+    "arm_ii_at_cap": 123,
+    "arm_ii_zero_products": 19,
+    "generation_hits_on_baseline_top1": 15
+  },
+  "arm_ii_product_counts": {
+    "total": 8476,
+    "mean": 33.904,
+    "median": 48.5,
+    "quantiles": [
+      0.0,
+      14.0,
+      48.5,
+      50.0,
+      50.0
+    ]
+  },
+  "arm_ii_operation_counts": {
+    "methylation": 632,
+    "reduction": 708,
+    "acetylation": 483,
+    "hydroxylation": 6087,
+    "dehydroxylation": 406,
+    "demethylation": 151,
+    "deacetylation": 9
+  },
+  "arm_i_hit_operations": {
+    "demethylation": 3,
+    "dehydroxylation": 4,
+    "hydroxylation": 3,
+    "methylation": 7,
+    "reduction": 7,
+    "deacetylation": 1
+  },
+  "mean_new_candidates_top25": 8.668,
+  "arm_ii_rank_decomposition": {
+    "base_only_under_saved_union_scores_mrr": 0.5586481611276954,
+    "base_reordering_contribution": 0.0036425439997253162,
+    "new_candidate_insertion_contribution": -0.03834824578586189,
+    "total": -0.03470570178613657,
+    "note": "Descriptive telescoping identity from stored orders, not a new scored intervention."
+  },
+  "mixture_sensitivity": {
+    "0.0": {
+      "mean": -0.03470570178613657,
+      "paired_ci95": [
+        -0.05318130788819025,
+        -0.017827533054754284
+      ]
+    },
+    "0.25": {
+      "mean": -0.012317847768173854,
+      "paired_ci95": [
+        -0.02689455071228856,
+        0.001429586528507714
+      ]
+    },
+    "0.5": {
+      "mean": 0.010070006249788857,
+      "paired_ci95": [
+        -0.004579732740831207,
+        0.025442321506392158
+      ]
+    },
+    "0.75": {
+      "mean": 0.03245786026775157,
+      "paired_ci95": [
+        0.014401407929027494,
+        0.0528060195496284
+      ]
+    },
+    "1.0": {
+      "mean": 0.05484571428571429,
+      "paired_ci95": [
+        0.03114261904761905,
+        0.08188571428571428
+      ]
+    }
+  },
+  "proxy_break_even_missing_fraction": 0.38755056378215985,
+  "conditional_mean_rr_when_generated": 0.5484571428571429,
+  "mixture_note": "Assumes hidden missing/present strata transport these proxy averages. Missing fraction is unknown. Intervals condition on f and this proxy; no hidden-set interval."
+}

@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "pinned_commit": "bbfd5b927a54cf25d2f4173ec23c38b50bb9535c",
+    "prior_sha256": "1da1db485cbcef70c989fbd531a6de3368aed6352fa6a0fd9b2bd0fe2c3ac75f",
+    "bracket": [
+      "-1001332/2848089",
+      "-748955/2130253"
+    ],
+    "spec_sha256": "09cca5f6d7337afaf380b2eca0b709a75f8e55544fa114d0c61235de81b22c3e",
+    "controls_sha256": "4a768a490ac160decb8542a3c98fe9aa19a0d794d9f8e45b036e21d235a62967",
+    "archive_sha256": "d860f8841cbd275c9ad5e961cdb994ade0362202d35592e28beb7d7a59da2bec",
+    "runner_sha256": "e3a225f42332c53a9206dec23e4fc1d8d43a27a984f54db39f57035a30f9700e",
+    "float_comparison_sha256": "c0c65b70db23f657d511330b8c64c938fb383dcc475db8cefe628b3321864489",
+    "flint": "0.9.0",
+    "sympy": "1.14.0",
+    "precision_bits": 160,
+    "sector": 4,
+    "t": 3,
+    "y": "3/2"
+  },
+  "status": "REFUSED",
+  "error": "TypeError: Cannot set values of <class 'sympy.matrices.immutable.ImmutableDenseMatrix'>"
+}

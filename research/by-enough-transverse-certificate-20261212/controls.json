@@ -1,0 +1,21 @@
+{
+  "hashes": {
+    "SPEC.md": "09cca5f6d7337afaf380b2eca0b709a75f8e55544fa114d0c61235de81b22c3e",
+    "coupling.py": "df3ee00771e5dffb92ee7aca6191e1d355acf78f3bbca73495c55b6a46e60765",
+    "model.py": "769d2c71b1134a428bc877303e2c0df3c3efefc2147f2a7504a34dcbfca437ce",
+    "test_coupling.py": "21a0dbeb488180b2922a027b5c699d5b2326fca76551aa8fbf8b5b4d481b196c",
+    "verify_controls.py": "bef7bfb24cd443c06d9df58fda637def4f18cff2f42a828f4fb62047a2c38542"
+  },
+  "initial_green": 6,
+  "mutations": {
+    "virtual": {
+      "test": "test_cancellation_is_not_a_certified_opening",
+      "killed": true
+    },
+    "gauge_derivative": {
+      "test": "test_both_moving_gauge_couplings",
+      "killed": true
+    }
+  },
+  "restored_green": 6
+}

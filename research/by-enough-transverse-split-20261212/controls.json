@@ -1,0 +1,20 @@
+{
+  "hashes": {
+    "SPEC.md": "296f1925b290be85e4cec386894274eb85fb22012d860c23b82fe22ddf1f23df",
+    "transverse.py": "82607f2a4877f370440d24ec0f47631b5c97f667f8b8befeec66f6772805abdc",
+    "test_transverse.py": "19fd478d4e9c1c6477cc267be2cfd8e2c7dbb313a31edb4400effdc2249473a0",
+    "verify_controls.py": "3bc15190564b6343c3cb93fb959554203f1e183bce076a0c1a91fe5a6e278c66"
+  },
+  "green_before": 6,
+  "mutations": {
+    "slice_motion": {
+      "test": "test_moving_slice_coefficients",
+      "killed": true
+    },
+    "virtual_correction": {
+      "test": "test_virtual_correction_is_not_optional",
+      "killed": true
+    }
+  },
+  "green_after": 6
+}

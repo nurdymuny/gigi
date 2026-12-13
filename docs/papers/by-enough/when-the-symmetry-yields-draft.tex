@@ -45,7 +45,10 @@ Yang--Mills energy. The lowest Hessian eigenvalue answers that quadratic questio
 field is not stationary, it does not tell us the first-order change in energy. On a Berger
 three-sphere, where the metric weights the long direction by $t$, the fields I study keep
 enough symmetry to split the Hessian into finite blocks, one for each Peter--Weyl sector.
-I think of these as the rooms of the spectrum.
+I think of these as the rooms of the spectrum. The second variation of Yang--Mills
+energy and its stability theory go back to Bourguignon and Lawson \cite{bourguignonlawson}.
+For $SU(2)$ on the round three-sphere, the low homogeneous modes are the setting of van Baal
+and van den Heuvel's analysis \cite{vanbaal}.
 
 In earlier work one disturbance turned out to be special. The twist, which I call Helike, ``she
 who turns'', rotates space and the internal symmetry together around the long circle. At every
@@ -60,7 +63,13 @@ At one edge of that region, in the room of spin $2$ (sector $j=4$), she loses th
 rival: a different mode, of charge zero under the rotation about the long circle, whose
 eigenvalue crosses hers at a point $x_S$. The two modes carry different charges, so nothing in
 the Hessian connects them, and the handoff is an exact crossing
-(Figure~\ref{fig:schematic}a).
+(Figure~\ref{fig:schematic}a). This is the situation of the von Neumann--Wigner rule: in a
+one-parameter family, levels of different symmetry may cross, while levels of the same symmetry
+generically repel \cite{neumannwigner}. Arnold gave the mathematical form of how symmetry changes
+that count \cite{arnold}. Symmetry-protected crossings of the lowest mode already occur on Berger
+spheres for the scalar Laplacian, where two branches from different representations exchange
+\cite{lauret}. The $1$-form Laplacian of Berger spheres, to which the Hessian reduces at a flat
+connection, has recently been computed in full \cite{henkellauret}.
 
 This paper asks what happens to that crossing when the symmetry protecting it is broken. I make
 the two field strengths across the long circle slightly unequal, $\tfrac32+e$ and $\tfrac32-e$.
@@ -102,7 +111,8 @@ Neither panel shows certified finite-split data.}
 \paragraph{How to read the claims.} Each statement in this paper is one of three kinds.
 \emph{Exact} statements follow from symmetry or from exact polynomial arithmetic: the charge rules,
 the half-turn and quarter-turn identities, and the rival's parity. \emph{Certified} statements are
-proved with outward-rounded ball arithmetic on a stated interval: the coupling, the diagonal shifts,
+proved with outward-rounded ball arithmetic on a stated interval, in the tradition of
+verified spectral computation \cite{nakaoplumwatanabe,rump}: the coupling, the diagonal shifts,
 and Propositions~\ref{prop:finite-e} to~\ref{prop:even-minimum}. \emph{Computed} statements are floating point, and serve as checks rather
 than proofs; the scan quoted in Section~\ref{sec:split} is one. Each certified number has a registered
 specification, a receipt and replay instructions in the research record
@@ -145,6 +155,8 @@ $j=4$. In the orthonormal coframe the coefficients are
 \]
 For $e\ne0$ the rotation about the long circle is no longer a symmetry. What survives includes
 the half-turns about the three axes, while the quarter-turn about the long circle maps $e$ to $-e$.
+This is the pattern of crystal-field splitting: a continuous symmetry breaks to a finite group,
+and the surviving group decides which levels split and which mix \cite{bethe,tinkham}.
 Let $H(x,e)$ be the classical Hessian and $G(x,e)$ the infinitesimal
 gauge map. The physical operator is the compression of $H(x,e)$ to
 $\ker G(x,e)^*$, not the gauge-penalized Hessian. The slice moves
@@ -184,8 +196,8 @@ At $x_S$ let $Z$ contain the three bordered nullvectors with
 $Z^*DZ=I$. The split has charges $\pm2$. The exact support of $B_1$
 therefore gives $Z^*B_1 Z=0$: one insertion cannot connect any two
 members of this cluster, even on the diagonal. At the next order,
-eliminating the first-order response gives the matrix of quadratic
-coefficients
+eliminating the first-order response, as in degenerate perturbation theory \cite{kato}, gives
+the matrix of quadratic coefficients
 \[
  C_2=Z^*\bigl(B_2-B_1 B_{0,\mathrm{int}}^{-1}B_1\bigr)Z .
 \]
@@ -315,7 +327,8 @@ $(0.334476567206+24627.3\,e^2)\,e^2$.
 \end{proposition}
 
 \begin{proof}[Certificate outline]
-The exact Schur reduction onto $\{t_+,r(x)\}$ uses the moving rival
+The exact Schur (Feshbach) reduction \cite{bachfrohlichsigal,dussonsigalstamm} onto
+$\{t_+,r(x)\}$ uses the moving rival
 chart $r(x)$. Charge selection removes the odd powers of $e$;
 certified inverse norms bound the remainder by
 $c_1e^4+c_2e^2|\mu|+c_3\mu^2$. Monotonicity in $\mu$ and Weyl
@@ -358,7 +371,7 @@ relative spectral box $[-10^{-5},2\times10^{-5}]$, the even and odd
 Schur remainder norms are at most $1.1143610\times10^{-9}$ and
 $1.410319\times10^{-10}$; the absolute even diagonal detuning including
 the remainder is at most $2.3957165\times10^{-9}$. Weyl bounds and
-bordered inertia isolate the three ordered levels. Subtracting their
+bordered inertia \cite{haynsworth,maddocks} isolate the three ordered levels. Subtracting their
 outward endpoints gives the two intervals. No minimization or sweep
 is used.
 \end{proof}
@@ -609,6 +622,47 @@ smallest}, GIGI draft research record (2026).
 \href{https://github.com/nurdymuny/gigi/blob/e382732013ae419bdf45b98d40c2b617c2cb3fc1/research/by-enough-even-gap-minimum-20261213/receipt.json}
 {\texttt{receipt.json}} at \texttt{e3827320}
 (archived SHA-256 prefix \texttt{3ed3fc4f7a86333b}).
+\bibitem{neumannwigner} J. von Neumann, E. Wigner, \emph{\"Uber das Verhalten von Eigenwerten bei
+adiabatischen Prozessen}, Phys. Z. 30 (1929), 467--470.
+\bibitem{arnold} V. I. Arnold, \emph{Modes and quasimodes}, Funct. Anal. Appl. 6 (1972), 94--101,
+\href{https://doi.org/10.1007/BF01077511}{doi:10.1007/BF01077511}.
+\bibitem{bethe} H. Bethe, \emph{Termaufspaltung in Kristallen}, Ann. Physik 395 (1929), 133--208,
+\href{https://doi.org/10.1002/andp.19293950202}{doi:10.1002/andp.19293950202}.
+\bibitem{tinkham} M. Tinkham, \emph{Group Theory and Quantum Mechanics}, McGraw-Hill (1964); Dover
+reprint (2003).
+\bibitem{kato} T. Kato, \emph{Perturbation Theory for Linear Operators}, 2nd ed., Springer (1976);
+Classics in Mathematics reprint (1995),
+\href{https://doi.org/10.1007/978-3-642-66282-9}{doi:10.1007/978-3-642-66282-9}.
+\bibitem{bachfrohlichsigal} V. Bach, J. Fr\"ohlich, I. M. Sigal, \emph{Renormalization group analysis
+of spectral problems in quantum field theory}, Adv. Math. 137 (1998), 205--298,
+\href{https://doi.org/10.1006/aima.1998.1733}{doi:10.1006/aima.1998.1733}.
+\bibitem{dussonsigalstamm} G. Dusson, I. M. Sigal, B. Stamm, \emph{The Feshbach--Schur map and
+perturbation theory}, in \emph{Partial Differential Equations, Spectral Theory, and Mathematical
+Physics}, EMS Series of Congress Reports (2021), 65--88,
+\href{https://doi.org/10.4171/ECR/18-1/5}{doi:10.4171/ECR/18-1/5}.
+\bibitem{haynsworth} E. V. Haynsworth, \emph{Determination of the inertia of a partitioned Hermitian
+matrix}, Linear Algebra Appl. 1 (1968), 73--81,
+\href{https://doi.org/10.1016/0024-3795(68)90050-5}{doi:10.1016/0024-3795(68)90050-5}.
+\bibitem{maddocks} J. H. Maddocks, \emph{Restricted quadratic forms and their application to
+bifurcation and stability in constrained variational principles}, SIAM J. Math. Anal. 16 (1985),
+47--68, \href{https://doi.org/10.1137/0516004}{doi:10.1137/0516004}.
+\bibitem{nakaoplumwatanabe} M. T. Nakao, M. Plum, Y. Watanabe, \emph{Numerical Verification Methods and
+Computer-Assisted Proofs for Partial Differential Equations}, Springer (2019),
+\href{https://doi.org/10.1007/978-981-13-7669-6}{doi:10.1007/978-981-13-7669-6}.
+\bibitem{rump} S. M. Rump, \emph{Computational error bounds for multiple or nearly multiple
+eigenvalues}, Linear Algebra Appl. 324 (2001), 209--226,
+\href{https://doi.org/10.1016/S0024-3795(00)00279-2}{doi:10.1016/S0024-3795(00)00279-2}.
+\bibitem{bourguignonlawson} J.-P. Bourguignon, H. B. Lawson, \emph{Stability and isolation phenomena
+for Yang--Mills fields}, Comm. Math. Phys. 79 (1981), 189--230,
+\href{https://doi.org/10.1007/BF01942061}{doi:10.1007/BF01942061}.
+\bibitem{vanbaal} P. van Baal, B. van den Heuvel, \emph{Zooming-in on the SU(2) fundamental domain},
+Nucl. Phys. B 417 (1994), 215--237,
+\href{https://doi.org/10.1016/0550-3213(94)90544-4}{doi:10.1016/0550-3213(94)90544-4}.
+\bibitem{lauret} E. A. Lauret, \emph{The smallest Laplace eigenvalue of homogeneous 3-spheres}, Bull.
+London Math. Soc. 51 (2019), 49--69,
+\href{https://doi.org/10.1112/blms.12213}{doi:10.1112/blms.12213}.
+\bibitem{henkellauret} J. Henkel, E. A. Lauret, \emph{Hodge Laplacian on 1-forms of homogeneous
+3-spheres}, preprint (2026), \href{https://arxiv.org/abs/2605.05406}{arXiv:2605.05406}.
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

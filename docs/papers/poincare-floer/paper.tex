@@ -15,7 +15,7 @@
 \newcommand{\EA}{\mathcal E}
 \title{The Floer Grading of the Poincar\'e Sphere, Read from Its Spectrum}
 \author{Bee Rosa Davis\\[2pt]\normalsize\itshape Davis Geometric}
-\date{12 December 2026 \\ \small Preprint, version 1; companion to \cite{bergerA}}
+\date{12 December 2026 \\ \small Preprint, version 2; companion to \cite{bergerA}}
 
 \begin{document}
 \maketitle
@@ -36,10 +36,10 @@ level, and holonomy along representatives of all \(120\) loop classes. We also g
 degree-\(49\) map \(G\) built from the unique lowest-degree polynomial intertwiner of \(\mathbf 2\) and \(\mathbf 2'\), the classical rational map of the charge-\(7\)
 icosahedral Skyrmion. Finally, the deformation operator of the
 \(\alpha\)-to-\(\theta\) instanton of \cite{bergerA} splits into finite sector problems; at three squashings, its computed
-kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and a bound
-proved for every squashing \(t\) closes every sector from an explicit \(j_0(t)\) upward (\(j_0\le36\) for
-\(0.12\le t\le3.86\)): evidence of regularity in every sector, consistent with the index \(1\), and at the round metric a
-proof in every sector. None of the values is new topology; the route is. Computations in truncation are labelled as such, and
+kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\).
+An explicit bound closes the high sectors for each \(t>0\). At the round metric an exact analysis of sector zero
+completes the proof of regularity. At \(t=0.4\) and \(t=3\), regularity of the remaining low sectors is supported
+numerically. None of the values is new topology; the route is. Computations in truncation are labelled as such, and
 the eight registered checks that failed are reported with their corrections.
 \end{abstract}
 
@@ -443,18 +443,18 @@ As numerical checks, three random regular values each have exactly \(49\) preima
 is \(49\) to \(2\times10^{-14}\), against \(1\) for the identity; and the equivariance of \(G\) holds to
 \(9\times10^{-16}\) for all \(120\) elements. The sign is a genuine check: an antiholomorphic intertwiner would give
 degree \(-49\) and \(\mathrm{CS}=71/120\), which is not \(\beta\). The computation was registered before its code was
-written. The polynomial itself is classical. Up to rotations of source and target it is the degree-\(7\) map with
-icosahedral symmetry of Houghton, Manton and Sutcliffe \cite{hms}, the rational map of the charge-\(7\) Skyrmion,
-whose two components transform in the second two-dimensional representation of the binary icosahedral group
-\cite{bhs}; written with a five-fold axis along \(v_1\), its components are
-\(v_1^7\mp7v_1^5v_2^2-7v_1^2v_2^5\mp v_2^7\). The distribution of \(|P|\) on \(S^3\), which rotations of source and
-target preserve, agrees for the two forms (minimum over maximum \(0.86066\)). What is added here is the gauge-theoretic
-reading: the homogeneous lift of that rational map is a gauge transformation whose Maurer--Cartan form descends to
-\(\beta\), and its degree \(7^2=49\) is \(120\,\mathrm{CS}(\beta)\). I have not found this use of it stated. It describes the gauge class of \(\beta\); it does not say which
+written. The polynomial itself is classical. In the chart \(v=(z,1)\), the numerator and denominator in
+Houghton, Manton and Sutcliffe's equation (3.19), at \(b=-7/\sqrt5\), are respectively \(-p(z,1)\) and \(p(1,z)\).
+Thus \([P]\) is exactly their degree-\(7\) rational map of the icosahedral Skyrmion \cite{hms}; the representation
+\(\mathbf 2'\) also appears in Battye, Houghton and Sutcliffe's equation (3.12), in a different orientation \cite{bhs}.
+What is added here is the gauge-theoretic reading: the normalized lift \(G\) is a gauge transformation on the
+cover, and \(A_P=G^{-1}dG\) descends to a representative of \(\beta\) with
+\(\mathrm{CS}(A_P)=\deg(G)/120=49/120\). I have not found this use of the map stated.
+It describes the gauge class of \(\beta\); it does not say which
 representative the energy descent of Section~\ref{sec:beta} reached.
 
 
-\section{Regularity of the instanton, numerically}\label{sec:regular}
+\section{Regularity of the instanton}\label{sec:regular}
 The deformation operator of an anti-self-dual instanton on the cylinder, in Coulomb gauge, is
 \(\mathcal D=\partial_r-K_{A(r)}\), with \(K\) the operator of Section~\ref{sec:floer} on the Berger metric. Because the
 trivial connection \(\theta\) is reducible, \(K_\theta\) has three zero modes, and \(\mathcal D\) is Fredholm only on a
@@ -465,7 +465,8 @@ Floer's sign conventions \cite{floer,aps} the index of \(\mathcal D\) equals the
 \(\mathrm{SF}(\theta\to\alpha)\) of Section~\ref{sec:floer}. The index gives the expected dimension of the moduli space; it does not count
 solutions. For the round metric, Austin proved that the minimal-action component from \(\alpha\) to \(\theta\)
 consists of translates of one instanton up to gauge \cite[Proposition 4.1]{austin}; see also \cite{auckly}.
-What follows tests the Berger family numerically.
+We first test the Berger family numerically, then prove the high-sector estimate for every squashing and
+close the round case in sector zero.
 
 The instanton of \cite{bergerA} is homogeneous at every time, so \(K_{A(r)}\) preserves every Peter--Weyl sector, and
 \(\mathcal D\) splits into finite ODE operators \(\mathcal D_j=\partial_r-K_j(r)\). In each sector the kernel is the
@@ -492,7 +493,13 @@ outside the registered REG-1 test. Write \(K_j(r)=K_j^{\rm free}+V(M(r))\), wher
 where \(X=\sup_r\|V(M(r))\|\), \(Y=\sup_r\|V(\dot M(r))\|\), and \(g_j\) is the smallest \(|\lambda|\)
 of \(K_j^{\rm free}\). The lower bound holds when \(g_j>X\), since Weyl's inequality gives
 \(|\lambda(K_j(r))|\ge g_j-X\). The same bound holds for the adjoint \(-\partial_r-K_j\), so \(\mathcal D_j\) is invertible
-wherever \(g_j>X\) and \((g_j-X)^2>Y\).
+wherever \(g_j>X\) and \((g_j-X)^2>Y\). For the weighted domain, conjugate by a smooth weight equal to
+\(1\) near the \(\alpha\) end and to a constant times \(e^{\delta r}\) near the \(\theta\) end, with logarithmic
+derivative between \(0\) and \(\delta\). This adds a multiplication term of norm at most \(\delta\).
+For fixed \(t\) the positive high-sector lower bounds on \(\|\mathcal D_j u\|/\|u\|\) have a positive
+infimum, since they grow with \(j\) in the tail. Taking \(\delta\) smaller than this infimum preserves the
+uniform estimate for the conjugated operators and their adjoints, hence invertibility on the weighted
+high-sector sum.
 
 At \(t=1\) the free gap is \(g_j=j\) for every \(j\ge2\) (Section~\ref{sec:floer}; \(g_1=\sqrt3\)), and along the
 instanton \(X=4\), attained at \(\alpha\), and \(Y=2\). So every sector \(j\ge6\) is invertible; at \(j=12\) the margin
@@ -541,7 +548,8 @@ t & 0.1 & 0.2 & 0.4 & 0.5 & 1 & 2 & 3 & 5 & 10\\\hline
 j_0(t) & 41 & 23 & 14 & 13 & 10 & 15 & 26 & 53 & 143
 \end{array}
 \]
-On a scan of step \(0.01\), \(j_0(t)\le36\) for \(0.12\le t\le3.86\). This step (REG-3) was registered before its code was
+At the sampled points from \(0.12\) to \(3.86\) in the step-\(0.01\) scan, \(j_0(t)\le36\).
+This step (REG-3) was registered before its code was
 written and passed: the numerical instantons stay in the box to \(10^{-14}\), and the rigorous constants bound
 REG-2's computed ones from above.
 
@@ -556,16 +564,20 @@ y'=(4\lambda-2)\,y,\qquad
 \begin{pmatrix}p\\q\end{pmatrix}'=\begin{pmatrix}0&-2\sqrt2\,\lambda\\-2\sqrt2\,\lambda&2\lambda-2\end{pmatrix}
 \begin{pmatrix}p\\q\end{pmatrix},\qquad y'=-(2\lambda+2)\,y .
 \]
-Spin \(0\) decays at both ends, along \(\lambda(1-\lambda)\): it is the time translation, so kernel \(1\) and cokernel
-\(0\). Spin \(2\) grows backwards from \(\alpha\) and has index \(0\), so kernel and cokernel \(0\). Spin \(1\) has index \(0\),
-with one solution decaying at \(\alpha\). In the variable \(\lambda\) it becomes
-\(\lambda(\lambda-1)^2p''+(\lambda-1)p'-2\lambda p=0\), and \(p=(1-\lambda)^{\sqrt2}h\) turns this into Gauss's equation
-with parameters \(1+\sqrt2,\ \sqrt2-2;\ -1\). The solution decaying at \(\alpha\) is
-\(p_U=(1-\lambda)^{\sqrt2}\,{}_2F_1(1+\sqrt2,\sqrt2-2;1+2\sqrt2;1-\lambda)\). At \(\theta\) the exponents of \(p\) are
-\(0\) and \(2\), and the weight admits only the second, so \(p_U\) is a kernel element only if \(p_U(0)=0\). By Gauss's
-summation theorem,
+For \(0<\delta<2\), the dimensions of the admissible end spaces (past, future) are \((1,1)\) in spin \(0\),
+\((1,1)\) in each spin \(1\) block, and \((0,1)\) in each spin \(2\) block. At the future end, the spin \(1\)
+block has eigenvalues \(0,-2\), and the weight excludes the constant mode. The block index is the sum
+of the two end dimensions minus the block size. Spin \(0\) decays at both ends along \(\lambda(1-\lambda)\):
+it is time translation, so the kernel has dimension \(1\) and the cokernel vanishes. Spin \(2\) has no
+admissible past solution and has index zero, so both vanish. In spin \(1\), eliminating \(q\) in the variable
+\(\lambda\) gives \(\lambda(\lambda-1)^2p''+(\lambda-1)p'-2\lambda p=0\). With \(z=1-\lambda\),
+\(p=z^{\sqrt2}h(z)\) gives Gauss's equation with parameters \(1+\sqrt2,\ \sqrt2-2;\ 1+2\sqrt2\).
+The solution decaying at \(\alpha\) has
+\(p_U=z^{\sqrt2}\,{}_2F_1(1+\sqrt2,\sqrt2-2;1+2\sqrt2;z)\).
+At \(\theta\), admissibility requires \(p_U\to0\) (the indicial exponents in \(\lambda\) are \(0,2\)).
+Gauss's summation theorem applies at \(z=1\) since \(c-a-b=2>0\), giving
 \[
-p_U(0)=\frac{\Gamma(1+2\sqrt2)\,\Gamma(2)}{\Gamma(\sqrt2)\,\Gamma(3+\sqrt2)}\approx0.5301\neq0 .
+\left.p_U\right|_{z=1}=\frac{\Gamma(1+2\sqrt2)\,\Gamma(2)}{\Gamma(\sqrt2)\,\Gamma(3+\sqrt2)}\approx0.5301\neq0 .
 \]
 So spin \(1\) has kernel and cokernel \(0\), and sector \(0\) has kernel \(1\) and cokernel \(0\). This was registered as
 REG-5, after two registered attempts at a convexity argument failed (REG-4, REG-4b: the needed cross term is the
@@ -582,7 +594,7 @@ uniqueness at those squashings, other squashings in their low sectors, and globa
 
 \begin{thebibliography}{99}
 \bibitem{bergerA} B.~R.~Davis, \emph{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere},
-working manuscript, December 2026 (\texttt{docs/papers/berger-poincare}).
+Zenodo, version 1 (2026), \href{https://doi.org/10.5281/zenodo.25133257}{doi:10.5281/zenodo.25133257}.
 \bibitem{austin} D.~Austin, \emph{Equivariant Floer groups for binary polyhedral spaces}, Math.\ Ann.\ 302 (1995),
 295--322.
 \bibitem{aps} M.~F.~Atiyah, V.~K.~Patodi and I.~M.~Singer, \emph{Spectral asymmetry and Riemannian geometry.\ III},
@@ -597,12 +609,12 @@ projections}, Appendix D, \href{https://doi.org/10.1112/jlms.70431}{doi:10.1112/
 \href{https://arxiv.org/abs/1810.08176}{arXiv:1810.08176}.
 \bibitem{floer} A.~Floer, \emph{An instanton-invariant for 3-manifolds}, Comm.\ Math.\ Phys.\ 118 (1988), 215--240.
 \bibitem{bhs} R.~A.~Battye, C.~J.~Houghton and P.~M.~Sutcliffe, \emph{Icosahedral Skyrmions}, J.\ Math.\ Phys.\ 44
-(2003), 3543--3554.
+(2003), 3543--3554, \href{https://doi.org/10.1063/1.1584209}{doi:10.1063/1.1584209}.
 \bibitem{fintushelstern} R.~Fintushel and R.~J.~Stern, \emph{Instanton homology of Seifert fibred homology three
 spheres}, Proc.\ London Math.\ Soc.\ (3) 61 (1990), 109--137,
 \href{https://doi.org/10.1112/plms/s3-61.1.109}{doi:10.1112/plms/s3-61.1.109}.
 \bibitem{hms} C.~J.~Houghton, N.~S.~Manton and P.~M.~Sutcliffe, \emph{Rational maps, monopoles and Skyrmions},
-Nucl.\ Phys.\ B 510 (1998), 507--537.
+Nucl.\ Phys.\ B 510 (1998), 507--537, \href{https://arxiv.org/abs/hep-th/9705151}{arXiv:hep-th/9705151}.
 \bibitem{magnus} S.~Blanes, F.~Casas, J.~A.~Oteo and J.~Ros, \emph{The Magnus expansion and some of its
 applications}, Phys.\ Rep.\ 470 (2009), 151--238.
 \bibitem{neb} G.~Henkelman, B.~P.~Uberuaga and H.~J\'onsson, \emph{A climbing image nudged elastic band method

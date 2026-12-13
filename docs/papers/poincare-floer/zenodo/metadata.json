@@ -12,19 +12,20 @@
       {"id": "cc-by-4.0"},
       {"id": "PolyForm-Noncommercial-1.0.0", "title": "PolyForm Noncommercial License 1.0.0", "link": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "description": "Applies to the GIGI programs, shared LaTeX style and research evidence. CC BY 4.0 applies to the manuscript and publication figures."}
     ],
-    "version": "1",
+    "version": "2",
     "language": "eng",
     "keywords": [
       "instanton Floer homology", "Poincaré homology sphere", "spectral flow", "rho invariant",
       "odd signature operator", "Chern–Simons invariant", "holonomy", "Galois conjugation",
       "Peter–Weyl decomposition", "anti-self-dual instanton", "Fredholm index", "Skyrmion rational map", "Klein forms", "pre-registration"
     ],
-    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v10. This work received no funding. The author declares no competing interests.",
+    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v11. This work received no funding. The author declares no competing interests.",
     "related_identifiers": [
-      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v8", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v9", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"},
+      {"identifier": "10.5281/zenodo.25133257", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"}
     ],
     "custom": {
-      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v8",
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v9",
       "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
     }
   }

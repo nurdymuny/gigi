@@ -42,7 +42,7 @@ PAPERS = {
     "A": dict(
         title="Flat Holonomy and the Six-Mode Band on the Berger–Poincaré Sphere",
         tag="flat-holonomy-v6", folder=A, pdf="flat-holonomy-berger-poincare.pdf",
-        prefix="flat-holonomy-berger-poincare-v1", zenodo="docs/papers/berger-poincare/zenodo",
+        version="1", prefix="flat-holonomy-berger-poincare-v1", zenodo="docs/papers/berger-poincare/zenodo",
         trees=[SV],
         notes=r"docs/research/poincare-small-volume-.*\.md",
         extra=SPIN_HELPERS,
@@ -51,8 +51,8 @@ PAPERS = {
     ),
     "B": dict(
         title="The Floer Grading of the Poincaré Sphere, Read from Its Spectrum",
-        tag="floer-grading-v10", folder="docs/papers/poincare-floer", pdf="floer-grading-poincare.pdf",
-        prefix="floer-grading-poincare-v1", zenodo="docs/papers/poincare-floer/zenodo",
+        tag="floer-grading-v11", folder="docs/papers/poincare-floer", pdf="floer-grading-poincare.pdf",
+        version="2", prefix="floer-grading-poincare-v2", zenodo="docs/papers/poincare-floer/zenodo",
         trees=[PF, CYL, SV, "research/poincare-beta-closed-form-20261212"],
         notes=r"docs/research/poincare-(floer-(?!milestone).*|instanton-.*|beta-.*|e0[123]-.*|enlarged-.*|pass-to-beta-.*)\.md",
         extra=SPIN_HELPERS + [f"{A}/{name}" for name in (
@@ -208,6 +208,8 @@ def emit(key, output, rev):
     check_private({**latex, **code, cfg["pdf"]: pdf})
     description = show(rev, f"{cfg['zenodo']}/description.html")
     metadata = json.loads(show(rev, f"{cfg['zenodo']}/metadata.json"))
+    if metadata["metadata"]["version"] != cfg["version"]:
+        raise ValueError("manuscript package and deposit metadata versions disagree")
     if metadata["metadata"]["description"] != "@description.html":
         raise ValueError("metadata must point at description.html")
     metadata["metadata"]["description"] = description.decode()
@@ -217,7 +219,7 @@ def emit(key, output, rev):
              "metadata.json": (json.dumps(metadata, indent=2, ensure_ascii=False) + "\n").encode(),
              "UPLOAD.md": show(rev, f"{cfg['zenodo']}/UPLOAD.md")}
     manifest = (
-        f"# {cfg['title']} | Zenodo version 1\n# GIGI source: {rev}\n"
+        f"# {cfg['title']} | Zenodo version {cfg['version']}\n# GIGI source: {rev}\n"
         f"# Manuscript and PDF identical to tag {cfg['tag']} ({git('rev-parse', cfg['tag'] + '^{commit}').decode().strip()})\n"
         "# The manuscript and publication figures are CC BY 4.0.\n"
         "# Repository code, shared LaTeX style, and research evidence retain PolyForm Noncommercial 1.0.0.\n"

@@ -96,7 +96,8 @@ glad to know that clearly, even though it isn't the result I hoped for.
 
 - Regularity at other squashings, a certified version, and global uniqueness. (Later on 12 December, REG-2
   closed every room above 36 at all three squashings tested; see the [REG-2 results](poincare-instanton-regularity-R2-apriori-results-2026-12-12.md). REG-3 then proved the
-  high-room bound for every squashing, with exact constants; see the [REG-3 results](poincare-instanton-regularity-R3-rigorous-results-2026-12-12.md).)
+  high-room bound for every squashing, with exact constants; see the [REG-3 results](poincare-instanton-regularity-R3-rigorous-results-2026-12-12.md). REG-5 solved sector 0 at the
+  round metric in closed form, so the round instanton is regular in every room, by proof; see the [REG-5 results](poincare-instanton-regularity-R5-round-sector0-results-2026-12-12.md).)
 - ~~An explicit closed form for β.~~ Found later on 12 December: β = G⁻¹dG, with G built from the unique degree-7
   intertwiner **2** → **2′**, of degree 49 ([B7 results](poincare-beta-closed-form-results-2026-12-12.md)).
 - A bridge to higher-dimensional gauge theory: the same exact room machinery applied to deformations of

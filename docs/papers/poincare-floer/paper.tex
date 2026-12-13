@@ -39,8 +39,8 @@ icosahedral Skyrmion. Finally, the deformation operator of the
 kernel is only time translation and its cokernel vanishes in every surviving sector up to \(36\), and a bound
 proved for every squashing \(t\) closes every sector from an explicit \(j_0(t)\) upward (\(j_0\le36\) for
 \(0.12\le t\le3.86\)): evidence of regularity in every sector, consistent with the index \(1\), and at the round metric a
-proof in every sector but \(0\). None of the values is new topology; the route is. Computations in truncation are labelled as such, and
-the five registered checks that failed are reported with their corrections.
+proof in every sector. None of the values is new topology; the route is. Computations in truncation are labelled as such, and
+the eight registered checks that failed are reported with their corrections.
 \end{abstract}
 
 \section{Introduction}
@@ -211,11 +211,11 @@ round metric. The values obtained are known
 \cite{fintushelstern,saveliev,auckly,daemi}; what is new is the route. The
 grading of \(\alpha\) and its rho invariant are exact. The gap to \(\beta\) is
 computed in truncation for the field of Section~\ref{sec:beta}. Each
-computation was registered, with its gates, before its code was written. Five registered checks failed and
+computation was registered, with its gates, before its code was written. Eight registered checks failed and
 are reported where they occur: the first optimiser run of the elastic band (Section~\ref{sec:beta}), the
 smoothed-cutoff cross-check of \(\rho(\alpha)\), the symmetric-family reading of three crossings, the first
-run of the spectral comparison for \(\beta\), and the first run of the high-sector bound
-(Section~\ref{sec:regular}).
+run of the spectral comparison for \(\beta\), the first run of the high-sector bound, two attempts at a
+convexity argument for sector \(0\), and the first run of its round-metric check (Section~\ref{sec:regular}).
 
 \paragraph{The operator and conventions.}
 For a connection \(a\) on the trivial bundle, let
@@ -545,13 +545,40 @@ On a scan of step \(0.01\), \(j_0(t)\le36\) for \(0.12\le t\le3.86\). This step 
 written and passed: the numerical instantons stay in the box to \(10^{-14}\), and the rigorous constants bound
 REG-2's computed ones from above.
 
-So the high sectors are closed by proof, for every squashing. At \(t=0.4\), \(1\) and \(3\), only the surviving sectors
-below \(14\), \(10\) and \(26\) respectively, namely sectors \(0\) and \(12\), sector \(0\) alone, and sectors
-\(0,12,20,24\), rest on the floating-point computation of REG-1. Together, this is evidence that the instanton is
-regular, with only translation as a deformation, in every sector at those squashings, and at \(t=1\) every sector but
-\(0\) is proved. At \(t=1\) it is consistent with Austin's description of the round moduli space. It is not a proof of
-local uniqueness: the low sectors are computed in floating point on a finite interval and are not certified. Other
-squashings, in their low sectors, and global uniqueness are not covered.
+So the high sectors are closed by proof, for every squashing.
+
+\paragraph{Sector \(0\) at the round metric.} At \(t=1\) the instanton is explicit: it stays on the diagonal
+\(M=\lambda\,1\), where the flow is \(\dot\lambda=2(\lambda^2-\lambda)\), so \(\lambda(r)=1/(1+e^{2r})\). The diagonal
+rotations, acting on frame and colour together, commute with \(K_0(\lambda\,1)\), and sector \(0\) splits into spin \(0\)
+(one dimension), spin \(1\) (two dimensions, three copies) and spin \(2\) (one dimension, five copies):
+\[
+y'=(4\lambda-2)\,y,\qquad
+\begin{pmatrix}p\\q\end{pmatrix}'=\begin{pmatrix}0&-2\sqrt2\,\lambda\\-2\sqrt2\,\lambda&2\lambda-2\end{pmatrix}
+\begin{pmatrix}p\\q\end{pmatrix},\qquad y'=-(2\lambda+2)\,y .
+\]
+Spin \(0\) decays at both ends, along \(\lambda(1-\lambda)\): it is the time translation, so kernel \(1\) and cokernel
+\(0\). Spin \(2\) grows backwards from \(\alpha\) and has index \(0\), so kernel and cokernel \(0\). Spin \(1\) has index \(0\),
+with one solution decaying at \(\alpha\). In the variable \(\lambda\) it becomes
+\(\lambda(\lambda-1)^2p''+(\lambda-1)p'-2\lambda p=0\), and \(p=(1-\lambda)^{\sqrt2}h\) turns this into Gauss's equation
+with parameters \(1+\sqrt2,\ \sqrt2-2;\ -1\). The solution decaying at \(\alpha\) is
+\(p_U=(1-\lambda)^{\sqrt2}\,{}_2F_1(1+\sqrt2,\sqrt2-2;1+2\sqrt2;1-\lambda)\). At \(\theta\) the exponents of \(p\) are
+\(0\) and \(2\), and the weight admits only the second, so \(p_U\) is a kernel element only if \(p_U(0)=0\). By Gauss's
+summation theorem,
+\[
+p_U(0)=\frac{\Gamma(1+2\sqrt2)\,\Gamma(2)}{\Gamma(\sqrt2)\,\Gamma(3+\sqrt2)}\approx0.5301\neq0 .
+\]
+So spin \(1\) has kernel and cokernel \(0\), and sector \(0\) has kernel \(1\) and cokernel \(0\). This was registered as
+REG-5, after two registered attempts at a convexity argument failed (REG-4, REG-4b: the needed cross term is the
+coupling to the electric field \(\dot A\), which does not vanish). The run integrating the spin-\(1\) system as a check
+first failed on my integrator tolerance; with that fixed it matches the Gamma value to \(2\times10^{-12}\).
+
+With REG-3, which closes every sector \(j\ge10\) at \(t=1\), and since no sector between \(1\) and \(11\) survives, the
+round-metric instanton is regular in every sector, with only time translation as a deformation. This is a proof,
+modulo standard facts: Fredholm theory on weighted spaces, the sector splitting, and the ODE asymptotics at the ends.
+It is consistent with Austin's description of the round moduli space; I have not checked whether regularity is stated
+there, and this is an independent spectral proof. At \(t=0.4\) and \(3\), only the surviving sectors below \(14\) and \(26\),
+namely sectors \(0\) and \(12\), and sectors \(0,12,20,24\), rest on the floating-point computation of REG-1. Local
+uniqueness at those squashings, other squashings in their low sectors, and global uniqueness are not covered.
 
 \begin{thebibliography}{99}
 \bibitem{bergerA} B.~R.~Davis, \emph{Flat Holonomy and the Six-Mode Band on the Berger--Poincar\'e Sphere},

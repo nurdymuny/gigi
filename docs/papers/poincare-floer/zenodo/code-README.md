@@ -21,6 +21,8 @@ seconds stored in the recorded receipts; blank means not recorded.
 | A priori bound at t = 1 (added after review, not registered) | `reg1_apriori.py` | `reg1_apriori.json` | 20 s |
 | REG-2: every sector above 36 at t = 0.4 and 3 | `reg2_apriori.py` | `reg2_apriori.json` | 16 s |
 | REG-3: rigorous high-sector bound for every t | `reg3_rigorous.py` | `reg3_rigorous.json` | 12 s |
+| REG-4, REG-4b: sector-0 convexity argument (both FAIL, kept) | `reg4_sector0.py`, `reg4b_sector0_planar.py` | `reg4-run1-fail.json`, `reg4b_sector0_planar.json` | 2 s |
+| REG-5: round sector 0 in closed form | `reg5_round_sector0.py` | `reg5_round_sector0.json` | 1 s |
 | B7: beta in closed form (in `research/poincare-beta-closed-form-20261212/`) | `b7_closed_form.py` | `b7_closed_form.json` | 73 s |
 
 Registrations and results, including every failed check, are in

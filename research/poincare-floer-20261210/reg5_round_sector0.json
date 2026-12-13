@@ -1,0 +1,52 @@
+{
+ "registered": true,
+ "V1_flow": true,
+ "V1_limits": [
+  "1",
+  "0"
+ ],
+ "V2_invariant": true,
+ "V2_rank": 12,
+ "V2_spin0": "4*lam - 2",
+ "V2_spin2": "-2*lam - 2",
+ "V2_spin1_A": "[[0, -2*sqrt(2)*lam], [-2*sqrt(2)*lam, 2*lam - 2]]",
+ "V3_scalar_equation": true,
+ "V3_gauss_form": true,
+ "V4_indicial_at_0": "rho*(rho - 2)",
+ "V4_exponents": [
+  "0",
+  "2"
+ ],
+ "V5_pU0_gamma": 0.5301265796854473,
+ "V5_pU0_integrated": 0.5301265796845379,
+ "V5_rel_diff": 1.7154085728168018e-12,
+ "V5_q_at_end": -6.858376312348042e-10,
+ "V5_spin0_is_translation": true,
+ "counts": {
+  "spin0": [
+   2.0,
+   -2.0
+  ],
+  "spin2": [
+   -4.0,
+   -2.0
+  ],
+  "spin1_alpha": [
+   -2.8284271247461903,
+   2.8284271247461903
+  ],
+  "spin1_theta": [
+   -2.0,
+   0.0
+  ]
+ },
+ "gates": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true
+ },
+ "REG5": "pass",
+ "seconds": 0.7886319160461426
+}

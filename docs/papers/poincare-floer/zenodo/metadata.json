@@ -19,12 +19,12 @@
       "odd signature operator", "Chern–Simons invariant", "holonomy", "Galois conjugation",
       "Peter–Weyl decomposition", "anti-self-dual instanton", "Fredholm index", "Skyrmion rational map", "Klein forms", "pre-registration"
     ],
-    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v9. This work received no funding. The author declares no competing interests.",
+    "notes": "MSC 2020: 57R58, 58J30, 58J28, 81T13, 53C07. Manuscript identical to git tag floer-grading-v10. This work received no funding. The author declares no competing interests.",
     "related_identifiers": [
-      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v6", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v7", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
     ],
     "custom": {
-      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v6",
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/poincare-zenodo-v7",
       "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
     }
   }

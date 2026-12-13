@@ -39,3 +39,11 @@ I predict every gate passes. **REG-5 passes** if V1–V5 and the counts hold. Th
 translation) and cokernel 0, by proof. With REG-3 (every sector j ≥ 10 at t = 1; the next surviving sector is 12),
 the round-metric instanton is regular in every sector, modulo the standard facts: Fredholm theory on weighted spaces,
 and the sector splitting.
+
+## Amendment 1 (after run 1)
+
+Run 1 failed V5. The integrated value differed from the Gamma value by 3.3e-3. The cause was my checker: it started at
+r₀ = −12, where the solution is about 2e-15, with an absolute tolerance of 1e-16, which the integrator could not
+resolve. A direct check showed the closed form satisfies the ODE to 1e-17. I moved the start to r₀ = −6 and set the
+tolerances to rtol 1e-14 and atol 1e-30, leaving the 1e-8 threshold unchanged. Run 1's receipt is kept as
+`reg5-run1-checker-tolerance.json`.

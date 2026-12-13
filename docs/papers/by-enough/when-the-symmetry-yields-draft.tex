@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.1in,top=.9in,bottom=.95in,headsep=18pt]{geometry}
-\usepackage{amsmath,amsthm,booktabs}
+\usepackage{amsmath,amsthm,booktabs,graphicx}
 \newcommand{\dgshorttitle}{When the Symmetry Yields (draft)}
 \newcommand{\dgauthorshort}{B. R. Davis}
 \input{../dgstyle}
@@ -163,6 +163,7 @@ Three further facts make that block explicit \cite{crossing}.
    d_r\in[1.734082745448,\,1.734082745472],
   \]
   and $d_r-d_t\in[1.510814041658,\,1.510814041684]$. The rival slope
+  relative to the unsplit twist
   $\mu'(x_S)=r^*B_0'(x_S)\,r$ lies in
   $[-11.387780551936,\,-11.387780551899]$, giving the shift coefficient
   $(d_t-d_r)/\mu'(x_S)\in[0.132669753756,\,0.132669753760]$.
@@ -179,6 +180,12 @@ lifted at order $e^2$. The leading outer separation
 $(\gamma_+-\gamma_-)e^2$ is at least
 $2|\kappa|e^2\ge 0.334476466430\,e^2$; this is not a bound on either
 adjacent gap at finite $e$.
+
+Numerically, $\gamma_-\simeq0.20498$, $d_t\simeq0.22327$, and
+$\gamma_+\simeq1.75237$. At fixed $x_S$ the lower adjacent coefficient
+is only $d_t-\gamma_-\simeq0.01829$, about eighteen times smaller than
+$2|\kappa|$. It is the detuning in $x$, not an increase in coupling,
+that makes the two leading adjacent gaps comparable after recentering.
 
 With $x$ allowed to shift, the leading even-pair gap has minimum
 $2|\kappa|e^2$ at $x_S+[(d_t-d_r)/\mu'(x_S)]e^2$. There the odd level
@@ -219,11 +226,15 @@ the upper bound on the minimum \cite{gap}.
 The constant $24627.3$ is a conservative remainder bound, not a
 measured coefficient. The first run was not counted because its
 enclosure of $|\kappa|$ was wider than the registered gate.
+Figure~\ref{fig:sector-four-gaps} shows the separate fixed-amplitude
+certificate, including the middle odd level.
 
 \begin{proposition}[Both adjacent gaps at $e=0.005$]
+\label{prop:both-adjacent}
 Take $e=1/200$ and let $a,b$ be the pinned rational endpoints in
 Section~1. On the single slab
-$[a+0.132669753756e^2,\,b+0.132669753760e^2]$, the lowest three physical
+$[a+0.132669753756e^2,\,b+0.132669753760e^2]$ (about
+$1.65\times10^{-13}$ wide in $x$, effectively one detuning), the lowest three physical
 sector-$4$ eigenvalues $\lambda_1<\lambda_2<\lambda_3$ have half-turn
 parities $(+,-,+)$ and outward enclosures
 \[
@@ -248,6 +259,22 @@ outward endpoints gives the two intervals. No minimization or sweep
 is used.
 \end{proof}
 
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\centering
+% Regenerate with python -B figures/plot_sector_four_gaps.py.
+\includegraphics[width=\linewidth]{figures/fig_sector_four_gaps.pdf}
+\captionof{figure}{Half-turn selection (left, schematic) and the
+certified relative levels and both adjacent gaps (right) at $e=0.005$,
+throughout the recentered slab of Proposition~\ref{prop:both-adjacent}.
+The common shift $\lambda_H(x)$ cancels from both gaps. Printed
+endpoints resolve intervals narrower than a line stroke. No sweep or
+minimizer is shown.}
+\label{fig:sector-four-gaps}
+\end{minipage}
+\end{center}
+
+\pagebreak
 \section{What remains}
 The fixed-amplitude bounds do not locate the true minimizing detuning,
 certify an intervening range of amplitudes, or extend to other
@@ -268,15 +295,18 @@ transverse-split certificates}, GIGI research record (2026).
 \href{https://github.com/nurdymuny/gigi/blob/f710283f99bf4215254a3f11fafc41a31bee42b5/research/by-enough-transverse-certificate-20261212/SYMMETRY-RESULTS.md}
 {\texttt{SYMMETRY-RESULTS.md} at \texttt{f710283f}}, GIGI (2026).
 \bibitem{crossing} B. R. Davis, \emph{What the split does to the handoff},
-\href{https://github.com/nurdymuny/gigi/blob/983d66d0/research/by-enough-transverse-certificate-20261212/CROSSING-RESULTS.md}
-{registered parity, diagonal-shift certificates and scan}, GIGI (2026).
+\href{https://github.com/nurdymuny/gigi/blob/983d66d036e0d89a2d11e6dc2ba1e4258800b034/research/by-enough-transverse-certificate-20261212/CROSSING-RESULTS.md}
+{\texttt{CROSSING-RESULTS.md} at \texttt{983d66d0}}, GIGI (2026).
 \bibitem{gap} B. R. Davis, \emph{The avoided gap at finite $e$},
-\href{https://github.com/nurdymuny/gigi/blob/f81d816d/research/by-enough-transverse-certificate-20261212/GAP-RESULTS.md}
-{registered certificate and receipt}, GIGI (2026).
+\href{https://github.com/nurdymuny/gigi/blob/f81d816df217ed107cb79d7d1759a4960aaf4636/research/by-enough-transverse-certificate-20261212/GAP-RESULTS.md}
+{\texttt{GAP-RESULTS.md} at \texttt{f81d816d}}, GIGI (2026).
 \bibitem{bothgaps} B. R. Davis, \emph{Both finite sector-4 gaps at $e=0.005$},
-GIGI local draft record (2026), based on \texttt{43b967ee}.
-\path{research/by-enough-finite-gaps-20261213/RESULTS.md} and
-\path{receipt.json} (SHA-256 prefix \texttt{09af27c99a4993f5}).
+GIGI draft research record (2026),
+\href{https://github.com/nurdymuny/gigi/blob/213e04dfc8b24302308b1e4fd6c410853ea0acd0/research/by-enough-finite-gaps-20261213/RESULTS.md}
+{\texttt{RESULTS.md}} and
+\href{https://github.com/nurdymuny/gigi/blob/213e04dfc8b24302308b1e4fd6c410853ea0acd0/research/by-enough-finite-gaps-20261213/receipt.json}
+{\texttt{receipt.json}} at \texttt{213e04df}
+(SHA-256 prefix \texttt{09af27c99a4993f5}).
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

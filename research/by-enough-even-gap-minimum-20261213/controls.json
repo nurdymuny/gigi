@@ -1,0 +1,24 @@
+{
+  "hashes": {
+    "SPEC.md": "c06a4218963b228e808e0aa0187dce3cbaeb995cd24c1417d670cbe34c1a20c6",
+    "minimum_bounds.py": "474522c35955d327cf2dc32afb5078df44dddadd98a798558b3300dab398e8b7",
+    "test_minimum_bounds.py": "12828dd0a8acec87b60fbafc9cdc80fef8862a6669c401d9eb8cd2676ebe914b",
+    "verify_minimum_controls.py": "3c0da22fc5c81d17d5637eaaee2b7bea2909e480d48359cea6bf1003966a4920",
+    "run_minimum.py": "a9bf26ccc40dbb15cda601d6e37d236e97c1e9e1c01cb74ac313700688aa4a52"
+  },
+  "registration_commit": "dec836fadc23eb4376310e0e7cf225a3486ce283",
+  "initial_green": 6,
+  "mutations": {
+    "inverse_derivative": {
+      "test": "test_exact_derivative_includes_moving_inverse",
+      "killed": true,
+      "assertion": "AssertionError: [    [47 chars]   4.00000000000000000000000000000000000000000[314 chars]0000] != [    [47 chars]   4.25000000000000000000000000000000000000000[314 chars]0000]"
+    },
+    "center_offset": {
+      "test": "test_signed_fence_includes_center_offset",
+      "killed": true,
+      "assertion": "AssertionError: 0.50000000000000000000000000000000000000000000000 != 0.37500000000000000000000000000000000000000000000"
+    }
+  },
+  "restored_green": 6
+}

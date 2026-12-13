@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "When the Symmetry Yields: Quadratic Coupling and Finite Gaps at the Physical Sector-Four Tie",
+    "creators": [
+      {"name": "Davis, Bee Rosa", "affiliation": "Davis Geometric", "orcid": "0009-0009-8034-4308"}
+    ],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": [
+      "Yang–Mills Hessian", "Berger sphere", "avoided crossing", "symmetry breaking", "selection rule",
+      "gauge-orthogonal slice", "Feshbach–Schur reduction", "degenerate perturbation theory",
+      "computer-assisted proof", "interval arithmetic", "pre-registration"
+    ],
+    "notes": "MSC 2020: 58J50, 81T13, 47A55, 53C30, 65G30. Manuscript identical to git tag symmetry-yields-v1. Follow-on to By Enough, But Not Too Much (concept DOI 10.5281/zenodo.24472820). This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {"identifier": "10.5281/zenodo.24472820", "relation": "isSupplementTo", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "10.5281/zenodo.25068826", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "10.5281/zenodo.25068716", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "10.5281/zenodo.24785729", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/symmetry-yields-v1", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"}
+    ],
+    "custom": {
+      "code:codeRepository": "https://github.com/nurdymuny/gigi/tree/symmetry-yields-v1",
+      "code:programmingLanguage": [{"id": "python", "title": {"en": "Python"}}]
+    }
+  }
+}

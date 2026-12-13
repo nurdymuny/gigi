@@ -33,7 +33,8 @@ makes the problem even in the split. The rival has half-turn parity $+1$, so one
 twist combination couples to it and the other never does. With certified
 diagonal shifts, the leading-order picture is an avoided crossing of width
 $2|\kappa|e^2$, with the decoupled combination at its centre. A floating-point
-scan confirms it, with an $e^4$ correction.
+scan confirms it, with an $e^4$ correction. For $0<|e|\le3\times10^{-4}$ the gap is
+proved to be $2|\kappa|e^2$ up to an explicit $e^4$ term.
 \end{abstract}
 
 \section{The tie and the split}
@@ -181,14 +182,56 @@ registered claim, a protected eigenvalue crossing, was corrected before any code
 was run: $t_-$ sits mid-gap, so it crosses nothing. Its first run failed on a
 checker tolerance stricter than the registered gate.
 
+\section{The gap at finite $e$}
+The leading-order picture becomes a bound \cite{gap}.
+
+\begin{proposition}[Finite-$e$ gap]
+Let $x_c$ be the midpoint of the pinned bracket. For every $0<|e|\le 3\times10^{-4}$
+and every $x$ with $|x-x_c|\le10^{-5}$, the half-turn-even part of the compressed
+Hessian has exactly two eigenvalues $\mu_1<\mu_2$ within $0.002$ of $\lambda_H(x)$, and
+\[
+ \mu_2-\mu_1\ \ge\ \bigl(0.334476365696-24627.3\,e^2\bigr)\,e^2 .
+\]
+The minimum of $\mu_2-\mu_1$ over that window is at most
+$(0.334476567206+24627.3\,e^2)\,e^2$.
+\end{proposition}
+
+\begin{proof}[Outline]
+\begin{enumerate}
+\item \emph{The even sector.} The half-turn is a signed permutation in the charge
+  basis, so the even sector has an exact basis.
+\item \emph{A frame that moves with $x$.} In the frame $\{t_+,r(x)\}$, with $r(x)$ the
+  chart vector, the coupling block vanishes identically at $e=\mu=0$.
+\item \emph{An exact $2\times2$ reduction.} The Schur complement onto the frame is
+  $G_0-\mu I-\mathrm{Rem}$, with $G_0=\bigl(\begin{smallmatrix}d_te^2&\kappa e^2\\
+  \bar\kappa e^2&p(x)+d_re^2\end{smallmatrix}\bigr)$. Because the split couples
+  $|q|\in\{0,4\}$ only to $|q|=2$, the terms in $e$ and $e^3$ vanish, and
+  \[
+   \|\mathrm{Rem}\|\le c_1e^4+c_2e^2|\mu|+c_3\mu^2 ,
+  \]
+  with constants from certified inverse norms on the window.
+\item \emph{Counting and location.} The eigenvalues of the reduced matrix decrease in
+  $\mu$ with slope at most $-(1-0.0073)$. Together with Weyl's inequality, this gives
+  exactly two roots, each near an eigenvalue of $G_0$.
+\item \emph{The gap.} Near the crossing the gap is at least $2|\kappa|e^2-\eta e^4$.
+  Away from it the detuning dominates, and the intermediate value theorem places the
+  closest approach in the window.
+\end{enumerate}
+Over the near region, $|\kappa|$ is enclosed in $[0.167238182848,0.167238283603]$,
+using 164 pieces of width $10^{-9}$.
+\end{proof}
+
+The constant $24627.3$ is conservative: the floating-point scan puts the true
+$e^4$ coefficient near $0.23$. The bound therefore holds on a small range of $e$,
+but it is a proof there. The first run was not counted, because $|\kappa|$
+enclosed on the whole window was too wide for the claim as registered.
+
 \section{What remains}
 The other twist combination has the opposite half-turn parity, so it never
 couples to the rival at any order in $e$. Its perturbed eigenvector stays in
-that parity sector, though it is not the combination itself. A finite-$e$ gap
-bound still needs an enclosure of the remainder beyond $e^2$, together with
-the detuning in $x$. The leading-order picture above is certified in its
-coefficients and confirmed in floating point, but it is not that bound. The
-deposited paper is unchanged.
+that parity sector, though it is not the combination itself. Sharper constants
+(spectral norms in place of Frobenius norms, and a tighter remainder) would extend
+the range of $e$. The deposited paper is unchanged.
 
 \begin{thebibliography}{9}
 \bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
@@ -205,6 +248,9 @@ transverse-split certificates}, GIGI research record (2026).
 \bibitem{crossing} B. R. Davis, \emph{What the split does to the handoff},
 \href{https://github.com/nurdymuny/gigi/blob/983d66d0/research/by-enough-transverse-certificate-20261212/CROSSING-RESULTS.md}
 {registered parity, diagonal-shift certificates and scan}, GIGI (2026).
+\bibitem{gap} B. R. Davis, \emph{The avoided gap at finite $e$},
+\href{https://github.com/nurdymuny/gigi/blob/f81d816d/research/by-enough-transverse-certificate-20261212/GAP-RESULTS.md}
+{registered certificate and receipt}, GIGI (2026).
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

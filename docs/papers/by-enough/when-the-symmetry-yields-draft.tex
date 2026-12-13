@@ -34,17 +34,18 @@ the three quadratic coefficients at the unsplit tie are distinct.
 This alone does not bound a finite-perturbation gap. I bound the even
 pair for small $e$ and both adjacent gaps at $e=0.005$ on a narrow
 recentered slab. At the same amplitude, exact cancellation of the
-even--odd model offset lets me certify both gaps across a separate
-slab of width $2\times10^{-6}$ in the detuning parameter.
+even--odd model offset lets me certify both gaps across a slab of
+width $2\times10^{-6}$. On that slab I also bracket the even-pair
+minimum and every point where it is attained, without proving uniqueness.
 \end{abstract}
 
 \section{Introduction}
-Take a field and ask which small disturbance lowers its energy fastest. For the Yang--Mills
-energy that disturbance is the lowest mode of the second variation, the Hessian, and its
-eigenvalue says how stable the field is in that direction. On a squashed three-sphere (a Berger
-sphere, stretched along one circle by a factor $t$) the question stays tractable for the fields I
-study: they keep enough symmetry to split the Hessian into finite blocks, one for each
-Peter--Weyl sector, which I think of as the rooms of the spectrum.
+Take a field and ask which unit-sized disturbance gives the smallest second variation of
+Yang--Mills energy. The lowest Hessian eigenvalue answers that quadratic question. If the
+field is not stationary, it does not tell us the first-order change in energy. On a Berger
+three-sphere, where the metric weights the long direction by $t$, the fields I study keep
+enough symmetry to split the Hessian into finite blocks, one for each Peter--Weyl sector.
+I think of these as the rooms of the spectrum.
 
 In earlier work one disturbance turned out to be special. The twist, which I call Helike, ``she
 who turns'', rotates space and the internal symmetry together around the long circle. At every
@@ -68,18 +69,19 @@ modes mix now, and how wide a gap opens between them?
 
 The answer comes in four parts.
 \begin{itemize}
-\item \emph{Nothing happens at first order in $e$.} The split carries charge $\pm2$, and one
+\item \emph{The tie does not split at first order in $e$.} The split carries charge $\pm2$, and one
   insertion cannot connect the charges $-4$, $0$ and $+4$ of the three tied modes.
 \item \emph{At second order they mix, but selectively.} A half-turn about a transverse axis
   remains an exact symmetry. It splits the twist pair into an even and an odd combination. Only
   the even one, $t_+$, mixes with the rival; the odd one, $t_-$, never does, at any order.
-\item \emph{The crossing becomes an avoided crossing} (Figure~\ref{fig:schematic}b). The
-  rival and $t_+$ repel, with a gap of $2|\kappa|e^2$ at their closest approach, where $|\kappa|$
-  is a coupling I enclose with certified interval arithmetic. The odd level $t_-$ sits exactly
-  in the middle.
-\item \emph{These leading-order statements become proofs at finite $e$}: for
-  $0<|e|\le3\times10^{-4}$ near the crossing, and at the single amplitude $e=0.005$ on two windows
-  of detuning.
+\item \emph{The crossing becomes an avoided crossing} (Figure~\ref{fig:schematic}b). In the
+  leading-order model the rival and $t_+$ repel, with a minimum gap of $2|\kappa|e^2$,
+  where $|\kappa|$ is a coupling I enclose with certified interval arithmetic. The odd
+  level $t_-$ sits at the midpoint at that leading-order detuning.
+\item \emph{Separate estimates bound the finite gaps.} For $0<|e|\le3\times10^{-4}$ I
+  bound the even pair near the crossing. At $e=0.005$ I certify both adjacent gaps
+  on two windows of detuning. On the wider window I also bound the minimum of the
+  even-pair gap and bracket every minimizing detuning.
 \end{itemize}
 Everything is computed in one room ($j=4$), at one stretch ($t=3$) and one transverse strength
 ($\tfrac32$). The paper makes no claim about other rooms or about a quantum gap.
@@ -89,10 +91,11 @@ Everything is computed in one room ($j=4$), at one stretch ($t=3$) and one trans
 % Regenerate with python -B figures/make_fig_avoided_crossing.py.
 \includegraphics[width=\linewidth]{figures/fig_avoided_crossing.pdf}
 \caption{The sector-four handoff, schematically. (a) With equal transverse strengths
-the twist pair (charges $\pm4$, tied) and the charge-zero rival simply cross at $x_S$. (b) With
-the split, the rival and the even combination $t_+$ avoid each other, with gap $2|\kappa|e^2$ at
-the closest approach, while the odd combination $t_-$ runs straight through the middle. Drawn from
-the leading-order model in units of $|\kappa|e^2$; no axis values are claimed.}
+the twist pair (charges $\pm4$, tied) and the charge-zero rival cross at $x_S$. (b) In
+the leading-order split model, the even pair has a minimum gap $2|\kappa|e^2$; the
+odd level lies halfway between them at that detuning. Energies in the right panel
+are measured relative to the odd model level, in units of $|\kappa|e^2$.
+Neither panel shows certified finite-split data.}
 \label{fig:schematic}
 \end{figure}
 
@@ -100,16 +103,17 @@ the leading-order model in units of $|\kappa|e^2$; no axis values are claimed.}
 \emph{Exact} statements follow from symmetry or from exact polynomial arithmetic: the charge rules,
 the half-turn and quarter-turn identities, and the rival's parity. \emph{Certified} statements are
 proved with outward-rounded ball arithmetic on a stated interval: the coupling, the diagonal shifts,
-and Propositions~\ref{prop:finite-e} to~\ref{prop:wider-slab}. \emph{Computed} statements are floating point, and serve as checks rather
+and Propositions~\ref{prop:finite-e} to~\ref{prop:even-minimum}. \emph{Computed} statements are floating point, and serve as checks rather
 than proofs; the scan quoted in Section~\ref{sec:split} is one. Each certified number has a registered
 specification, a receipt and replay instructions in the research record
-\cite{record,symmetry,crossing,gap,bothgaps,widergaps}. Runs that failed are kept there too.
+\cite{record,symmetry,crossing,gap,bothgaps,widergaps,evenminimum}. Runs that failed are kept there too.
 
-\section{The twist, the rival and the handoff}
-\paragraph{The sphere and the field.} The Berger sphere is the three-sphere $SU(2)$ with the
-metric stretched by $t$ along one circle; in an orthonormal coframe $\hat\theta^0,\hat\theta^1,
-\hat\theta^2$, the first direction runs along the long circle. A left-invariant $SU(2)$ field is
-three Lie-algebra elements $M_0,M_1,M_2$. The family of \cite{davis} is
+\section{The twist, the rival and the handoff}\label{sec:setting}
+\paragraph{The sphere and the field.} The Berger sphere is the three-sphere $SU(2)$ with metric
+coefficients $(t,1,1)$, so lengths in the first direction are scaled by $\sqrt{t}$. In the
+orthonormal coframe $\hat\theta^0,\hat\theta^1,\hat\theta^2$, the first direction runs along the
+long circle. A left-invariant $SU(2)$ connection has three Lie-algebra coefficients
+$M_0,M_1,M_2$ in this coframe. The family of \cite{davis} is
 $M_0=x\,\tau_0$, $M_1=y\,\tau_1$, $M_2=y\,\tau_2$: a strength $x$ along the long circle and $y$
 across it. Here $t=3$ and $y=\tfrac32$, and $x$ is the parameter I move.
 
@@ -118,15 +122,16 @@ labelled by spin $j/2$, each finite-dimensional. Rotation about the long circle,
 and colour together, is a symmetry of every field in the family. Its charge $q$ splits each room
 further, and modes of different charge do not interact.
 
-\paragraph{The twist.} The twist $f\,(\hat\theta^1+i\hat\theta^2)\otimes(\tau_1+i\tau_2)$ and
-its conjugate have charges $\pm4$ in sector $4$. Both are exact eigenvectors, with
+\paragraph{The twist.} Take $f$ to be a highest-weight state in sector $j$.
+The twist $f\,(\hat\theta^1+i\hat\theta^2)\otimes(\tau_1+i\tau_2)$ and
+its conjugate have charges $\pm4$ for $j=4$. Both are exact gauge-orthogonal eigenvectors, with
 eigenvalue $(x+(j+2)/\sqrt t)^2+2\sqrt t\,x-y^2$ \cite{davis}; the formula for sector $4$ is given
 below.
 
-\paragraph{The slice.} A disturbance that is an infinitesimal gauge transformation changes
-nothing physical. The physical Hessian is therefore its compression to the gauge-orthogonal slice
-$\ker G^*$, where $G$ is the infinitesimal gauge map. Adding a gauge penalty instead can move
-eigenvalues that have nothing to do with the field \cite{gauge}, so I do not.
+\paragraph{The slice.} Infinitesimal gauge transformations are directions in $\operatorname{im}G$,
+where $G$ is the infinitesimal gauge map. I compare the Hessian's quadratic form on the
+orthogonal slice $\ker G^*$. This compression need not have the same eigenvalue ordering
+as the full operator with a gauge penalty, $H+GG^*$ \cite{gauge}.
 
 \paragraph{The rival and the handoff.} Sector $4$ also contains a charge-zero mode whose
 eigenvalue crosses the twist's at a point $x_S$. For $x$ just above $x_S$ the rival is lower;
@@ -331,7 +336,7 @@ certificate, including the middle odd level.
 \begin{proposition}[Both adjacent gaps on the recentered slab]
 \label{prop:both-adjacent}
 Take $e=1/200$ and let $a,b$ be the pinned rational endpoints in
-Section~1. On the single slab
+Section~\ref{sec:setting}. On the single slab
 $[a+0.132669753756e^2,\,b+0.132669753760e^2]$ (about
 $1.65\times10^{-13}$ wide in $x$, effectively one detuning), the lowest three physical
 sector-$4$ eigenvalues $\lambda_1<\lambda_2<\lambda_3$ have half-turn
@@ -387,7 +392,7 @@ that point, keeping $e$ fixed.
 
 \begin{proposition}[Both adjacent gaps on the wider slab]
 \label{prop:wider-slab}
-Take $e=1/200$, let $a,b$ be the pinned endpoints in Section~1, and set
+Take $e=1/200$, let $a,b$ be the pinned endpoints in Section~\ref{sec:setting}, and set
 \[
  x_d=\frac{a+b}{2}
        +\frac{0.132669753756+0.132669753760}{2}e^2,
@@ -452,37 +457,97 @@ and gives the stated gaps on one slab, without a sweep \cite{widergaps}.
 The first wider run refused because subtracting the two twist
 diagonal enclosures independently gave an offset bound of
 $1.26\times10^{-8}$, above the registered $5\times10^{-9}$ limit.
-The retry keeps the same interval and gates. It proves the
+I registered the retry after that refusal, with the same interval and gates. It proves the
 cancellation before taking bounds, rather than changing the limit
 or shrinking the interval \cite{widergaps}.
 
+\section{Where the even-pair gap is smallest}
+The two adjacent gaps cannot close on $X$. A different question is how
+close the two even levels, $\lambda_1$ and $\lambda_3$, get to each other
+there. I bound that minimum without following a sampled curve.
+
+\begin{proposition}[Even-pair minimum on the wider slab]
+\label{prop:even-minimum}
+At $e=1/200$, on the same $X$ and with the same center $x_d$ as in
+Proposition~\ref{prop:wider-slab}, let $g(x)=\lambda_3(x)-\lambda_1(x)$.
+Every global minimizer on $X$ satisfies $|x-x_d|<5\times10^{-8}$.
+The certified minimum value obeys
+\[
+ \min_{x\in X} g(x)
+ \in[8.35541005498685,\,8.36210000000000]\times10^{-6}.
+\]
+The location bracket is twenty times narrower than $X$.
+The certificate does not prove the minimizer is unique.
+\end{proposition}
+
+\begin{proof}
+Use the even model from Proposition~\ref{prop:wider-slab}, with the
+same chart fixed at $x_d$. Write it as $P=F-V^*KV$, where
+$F=Z^*(B_0+e^2B_2)Z$, $V$ is the response $eB_1Z$ projected to the
+complement at absolute charge two, and $K=A_+^{-1}$ is the inverse of
+$B_0$ on that half-turn-even complement. The derivative includes the
+motion of this inverse:
+\[
+ P'=F'-V'^*KV-V^*KV'+V^*KA_+'KV .
+\]
+With $d=p_r-p_t$ and $k$ the off-diagonal entry of $P$, the model even
+gap is $\sqrt{d^2+4|k|^2}$. The two even Weyl windows give a pointwise
+error of at most $6.48816488276\times10^{-9}$ between this quantity and
+$g$, including outward padding \cite{evenminimum}.
+
+The certified derivative of $d$ is strictly negative on $X$.
+Combining that derivative with $d(x_d)$ gives
+$|d|\ge 5.6922950779783\times10^{-7}$ whenever
+$|x-x_d|\ge5\times10^{-8}$ in $X$. The slab-wide coupling lower bound
+and the Weyl error then give $g\ge8.36789516386811\times10^{-6}$
+on both outer portions, including their inner endpoints.
+At $x_d$ alone, the full bordered inertia gives physical negative
+counts $0,1,1,2$ at the four preselected spectral endpoints for the
+even pair. These counts enclose $g(x_d)$ in
+$[8.362020,\,8.362100]\times10^{-6}$ \cite{evenminimum}.
+Thus neither outer portion can contain a global minimizer. The
+gap is continuous on $X$ because the gauge rank stays constant,
+so a minimum is attained inside the bracket.
+
+Within the bracket, the bound on $|k'|$ limits how far $|k|$ can
+fall below its center value. Dropping $d^2$ in the model gap and
+subtracting the same Weyl error yields the stated lower bound on
+the minimum; the center witness supplies the upper bound.
+This uses one interval in $x$ and one fixed $x$ witness, not a sweep.
+\end{proof}
+
 \section{What this tells us}
-The twist's hold on the floor is robust in a precise sense. Breaking the rotation that protected
-the handoff does nothing at first order. At second order the symmetry yields, but only partly,
-and only through one channel, chosen by a half-turn that survives the break. The gap that opens is
-set by a single certified number, $|\kappa|\approx0.16724$. At $e=0.005$, well outside the range
-of the general bound, the certified levels still sit where that number puts them, to within the
-width of their enclosures.
+Breaking the rotation that protected the handoff leaves the tie intact at first order.
+At second order, one twist combination mixes with the rival and the other is kept
+apart by the surviving half-turn. The coupling $|\kappa|\approx0.16724$ sets the
+leading gap at recentering. At the finite split $e=0.005$, both adjacent gap
+enclosures near that detuning contain $|\kappa|e^2$. The wider-slab certificate
+keeps both gaps positive and brackets where the even pair gets closest.
 
 Two things carry forward. The first is the method. Symmetry decides which modes can talk to each
 other: charge forbids the first order, the half-turn chooses the partner, and the quarter-turn
-removes the odd orders. Certified arithmetic then measures only what symmetry leaves open. The
-second is the shape. An exact crossing protected by a continuous symmetry becomes an avoided
-crossing when that symmetry breaks to a finite group, with a spectator level pinned in between.
-I expect the same pattern at other handoffs along the edge in \cite{davis} where a rival of
-different charge takes the floor. That is a conjecture; this paper shows it only here.
+removes the odd orders. Certified arithmetic then measures only what symmetry leaves open.
+The second is the shape. In this example breaking the circle symmetry produces an avoided
+crossing in the even block. The odd level remains between the two even levels on the
+certified wider slab, but is not certified to be their midpoint. I expect a similar
+pattern at other handoffs along the edge in \cite{davis} where a rival of different
+charge takes the floor. That is a conjecture: the surviving symmetry and the coupling
+would have to be checked at each handoff.
 
 \section{What remains}
-The two fixed-amplitude certificates answer different questions:
+The fixed-amplitude certificates answer different questions:
 Figure~\ref{fig:sector-four-gaps} resolves the levels near the
-recentered detuning, and Proposition~\ref{prop:wider-slab} certifies
-separation across the wider slab. Neither locates the true minimizing
-detuning, certifies an intervening range of amplitudes, or extends to
-other sectors. The statement about the quadratic coefficients alone still
+recentered detuning, Proposition~\ref{prop:wider-slab} certifies
+separation across the wider slab, and Proposition~\ref{prop:even-minimum}
+brackets the minimum of the even-pair gap on that slab. It does not give
+a unique minimizing detuning or establish a minimum outside the slab.
+The certificates do not cover an intervening range of amplitudes or
+extend to other sectors. The statement about the quadratic coefficients alone still
 does not bound a finite-split gap. The deposited \emph{By Enough,
 But Not Too Much}, v2 \cite{davis}, is unchanged.
 
-\begin{thebibliography}{9}
+\clearpage
+\begin{thebibliography}{99}
 \bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
 v2 (2026), \href{https://doi.org/10.5281/zenodo.25068826}{Zenodo 25068826}.
 \bibitem{floor} B. R. Davis, \emph{The Floor Theorem for the Yang--Mills Hessian at the
@@ -518,6 +583,15 @@ detuning slab}, GIGI local draft research record (2026).
 (SHA-256 prefix \texttt{48154768e655fd0a}).
 The earlier refusal is recorded separately in the neighboring
 \path{by-enough-detuning-slab-20261213/receipt.json}.
+\bibitem{evenminimum} B. R. Davis, \emph{Where the even-pair gap is
+smallest}, GIGI draft research record (2026).
+\href{https://github.com/nurdymuny/gigi/blob/dec836fadc23eb4376310e0e7cf225a3486ce283/research/by-enough-even-gap-minimum-20261213/SPEC.md}
+{\texttt{SPEC.md} at \texttt{dec836fa}};
+\href{https://github.com/nurdymuny/gigi/blob/e382732013ae419bdf45b98d40c2b617c2cb3fc1/research/by-enough-even-gap-minimum-20261213/RESULTS.md}
+{\texttt{RESULTS.md}} and
+\href{https://github.com/nurdymuny/gigi/blob/e382732013ae419bdf45b98d40c2b617c2cb3fc1/research/by-enough-even-gap-minimum-20261213/receipt.json}
+{\texttt{receipt.json}} at \texttt{e3827320}
+(SHA-256 prefix \texttt{3ed3fc4f7a86333b}).
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

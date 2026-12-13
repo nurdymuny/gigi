@@ -1,0 +1,20 @@
+{
+  "hashes": {
+    "SPEC.md": "f8c5c3df4d9b3cd7ca7ad00c16409e22d69abfc2d1a0fb7b7849ca70930c92a6",
+    "finite_gaps.py": "ab84a79ea089e4236afa8e493fe82059bccd8ee71391a8e4814838581c313e49",
+    "test_finite_gaps.py": "2f28f370fc928a77e91f96f2891189ccc152049ece5ed3ffbdde907e0f691cde",
+    "verify_controls.py": "20dca89c4df2fab0915b1c2f845c4e9a49b1a5610bacbfc225ac94d0871eed3d"
+  },
+  "initial_green": 6,
+  "mutations": {
+    "cross_response": {
+      "test": "test_remainder_against_exact_schur_oracle",
+      "killed": true
+    },
+    "lower_mode_exclusion": {
+      "test": "test_refuses_hidden_lower_mode",
+      "killed": true
+    }
+  },
+  "restored_green": 6
+}

@@ -10,31 +10,27 @@
 \newtheorem{proposition}{Proposition}
 
 \title{When the Symmetry Yields\\[4pt]
-  \large A certified coupling at the physical sector-four tie}
+  \large Quadratic coupling and finite gaps at the physical sector-four tie}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
   {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}
     {0009-0009-8034-4308}}}
-\date{12 December 2026 \quad Draft follow-on to \emph{By Enough, But Not Too Much}}
+\date{13 December 2026 \quad Draft follow-on to \emph{By Enough, But Not Too Much}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-I split the equal transverse field coefficients at the gauge-orthogonal
-sector-four handoff of the Yang--Mills Hessian studied in \emph{By Enough,
-But Not Too Much}. The first-order matrix on the three tied modes
-vanishes by charge. A half-turn about axis~1 remains an exact symmetry
-after the split and makes the two rival-to-twist coupling moduli equal.
-Using that equality and outward ball arithmetic on the pinned root
-bracket, I enclose the second-order coupling norm in
-$[0.167238233215,\,0.167238233238]$. This proves a nonzero quadratic
-coefficient; it does not bound a gap at a finite perturbation. A quarter-turn
-makes the problem even in the split. The rival has half-turn parity $+1$, so one
-twist combination couples to it and the other never does. With certified
-diagonal shifts, the leading-order picture is an avoided crossing of width
-$2|\kappa|e^2$, with the decoupled combination at its centre. A floating-point
-scan confirms it, with an $e^4$ correction. For $0<|e|\le3\times10^{-4}$ the gap is
-proved to be $2|\kappa|e^2$ up to an explicit $e^4$ term.
+I split the equal transverse field coefficients at the sector-four
+handoff of the Yang--Mills Hessian studied in \emph{By Enough, But Not
+Too Much}, compressing to the gauge-orthogonal slice as it moves with
+the split. Charge rules out a first-order shift. An exact half-turn
+selects the twist combination that mixes with the rival. The certified
+second-order coupling norm is $[0.167238233215,\,0.167238233238]$ and
+the three quadratic coefficients at the unsplit tie are distinct.
+This alone does not bound a finite-perturbation gap. I give two
+separate finite-split results: bounds for the even pair in a small
+range of $e$, and both adjacent gaps on one recentered slab at
+$e=0.005$.
 \end{abstract}
 
 \section{The tie and the split}
@@ -45,9 +41,10 @@ $j=4$. In the orthonormal coframe the coefficients are
  (M_0,M_1,M_2)
  =\bigl(x\tau_0,\;(\tfrac32+e)\tau_1,\;(\tfrac32-e)\tau_2\bigr).
 \]
-Let $H$ be the classical Hessian and $G$ the infinitesimal gauge map.
-The operator is the compression of $H$ to the moving slice $\ker G^*$,
-not the gauge-penalized Hessian.
+Let $H(x,e)$ be the classical Hessian and $G(x,e)$ the infinitesimal
+gauge map. The physical operator is the compression of $H(x,e)$ to
+$\ker G(x,e)^*$, not the gauge-penalized Hessian. The slice moves
+because $G(x,e)$ varies with the split $e$.
 
 At $e=0$ the twist eigenvalue is
 \[
@@ -93,7 +90,9 @@ Here the inverse is applied only on intermediate charge blocks reached
 by $B_1 Z$; the singular cluster is not inverted. A kernel contribution
 to the first-order response drops out under $Z^*B_1$. For the two
 rival-to-twist entries the only intermediate charges are respectively
-$-2$ and $+2$.
+$-2$ and $+2$. The rank and inverse checks in the outward-ball
+certificate verify that the two $B_0$ blocks at charges $-2$ and $+2$
+are invertible on the entire pinned bracket \cite{record}.
 
 \begin{proposition}[Certified coupling]
 Let $c_\pm$ be the entries of $C_2$ at $(x_S,0)$ from the normalized
@@ -139,10 +138,13 @@ parity $\pm1$,
  C_2 \;\cong\; (d_t)\;\oplus\;\begin{pmatrix} d_t & \kappa\\ \bar\kappa & d_r\end{pmatrix},
  \qquad |\kappa|=\sqrt2\,|c_+| ,
 \]
-where the $2\times2$ block acts on the rival and the twist combination of the
-rival's parity. The certified pair norm is exactly the off-diagonal entry of
-the block that decides the avoided crossing.
+where the $2\times2$ block acts on the rival and the twist combination of its
+parity. The half-turn thus does more than let me intersect two enclosures:
+it identifies the mixing direction. The orthogonal twist combination has
+the opposite exact parity and cannot mix with the rival. The certified
+pair norm is the modulus of the off-diagonal entry in the mixing block.
 
+\pagebreak
 \section{What the split does to the handoff}
 Three further facts make that block explicit \cite{crossing}.
 
@@ -160,35 +162,42 @@ Three further facts make that block explicit \cite{crossing}.
    d_t\in[0.223268703788,\,0.223268703790],\qquad
    d_r\in[1.734082745448,\,1.734082745472],
   \]
-  equal $d_t$ for both lines, and the rival slope
-  $\mu'(x_S)=r^*B_0'(x_S)\,r\in[-11.387780551936,\,-11.387780551899]$. So
+  and $d_r-d_t\in[1.510814041658,\,1.510814041684]$. The rival slope
+  $\mu'(x_S)=r^*B_0'(x_S)\,r$ lies in
+  $[-11.387780551936,\,-11.387780551899]$, giving the shift coefficient
   $(d_t-d_r)/\mu'(x_S)\in[0.132669753756,\,0.132669753760]$.
 \end{enumerate}
 \end{proposition}
 
-To leading order, the rival and $t_+$ therefore avoid each other: as $x$ varies, their
-gap has minimum $2|\kappa|e^2$, centred at $x_S+0.13266975376\,e^2$, with no
-$e^3$ correction. The decoupled $t_-$ sits at the centre of that gap, so it never
-meets either branch. The floor's distance to the next level at the closest
-approach is $|\kappa|e^2$, and the floor passes smoothly from the rival to $t_+$.
+At the fixed unsplit tie $x=x_S$, write $\Delta=d_r-d_t$. The three
+quadratic coefficients are $d_t$ and
+\[
+ \gamma_\pm=\frac{d_t+d_r\pm\sqrt{\Delta^2+4|\kappa|^2}}{2}.
+\]
+Since $|\kappa|>0$, $\gamma_-<d_t<\gamma_+$. The tie is completely
+lifted at order $e^2$. The leading outer separation
+$(\gamma_+-\gamma_-)e^2$ is at least
+$2|\kappa|e^2\ge 0.334476466430\,e^2$; this is not a bound on either
+adjacent gap at finite $e$.
 
-These are leading-order statements, not bounds. A floating-point scan of the
-compressed Hessian confirms them. At $e=0.02,0.01,0.005$ the minimum gap divided
-by $2|\kappa|e^2$ is $1.00028$, $1.000070$ and $1.0000175$, so the deviation falls
-by $4.000$ each time $e$ halves. The centre of the gap matches the certified
-shift to $2\times10^{-5}$ relative, and $t_-$ sits at the midpoint to within
-$7\times10^{-5}$ of the gap. The step was registered before its code. Its first
-registered claim, a protected eigenvalue crossing, was corrected before any code
-was run: $t_-$ sits mid-gap, so it crosses nothing. Its first run failed on a
-checker tolerance stricter than the registered gate.
+With $x$ allowed to shift, the leading even-pair gap has minimum
+$2|\kappa|e^2$ at $x_S+[(d_t-d_r)/\mu'(x_S)]e^2$. There the odd level
+sits at the midpoint to this order. Exact parity protects against
+mixing, not against equality of eigenvalues. The earlier floating-point
+scan is a check, not a proof: at $e=0.005$ its even-pair minimum is
+$1.0000175$ times $2|\kappa|e^2$, with a relative shift discrepancy
+of about $2.2\times10^{-5}$ \cite{crossing}.
 
-\section{The gap at finite $e$}
-The leading-order picture becomes a bound \cite{gap}.
+\section{Gap bounds at finite $e$}
+The first certificate covers the even pair in a small amplitude range
+\cite{gap}. Here even charge means even under the square of the
+quarter-turn, which remains a symmetry after the split.
 
 \begin{proposition}[Finite-$e$ gap]
 Let $x_c$ be the midpoint of the pinned bracket. For every $0<|e|\le 3\times10^{-4}$
-and every $x$ with $|x-x_c|\le10^{-5}$, the half-turn-even part of the compressed
-Hessian has exactly two eigenvalues $\mu_1<\mu_2$ within $0.002$ of $\lambda_H(x)$, and
+and every $x$ with $|x-x_c|\le10^{-5}$, the joint even-charge,
+half-turn-even part of the compressed Hessian has exactly two
+eigenvalues $\mu_1<\mu_2$ within $0.002$ of $\lambda_H(x)$, and
 \[
  \mu_2-\mu_1\ \ge\ \bigl(0.334476365696-24627.3\,e^2\bigr)\,e^2 .
 \]
@@ -196,61 +205,78 @@ The minimum of $\mu_2-\mu_1$ over that window is at most
 $(0.334476567206+24627.3\,e^2)\,e^2$.
 \end{proposition}
 
-\begin{proof}[Outline]
-\begin{enumerate}
-\item \emph{The even sector.} The half-turn is a signed permutation in the charge
-  basis, so the even sector has an exact basis.
-\item \emph{A frame that moves with $x$.} In the frame $\{t_+,r(x)\}$, with $r(x)$ the
-  chart vector, the coupling block vanishes identically at $e=\mu=0$.
-\item \emph{An exact $2\times2$ reduction.} The Schur complement onto the frame is
-  $G_0-\mu I-\mathrm{Rem}$, with $G_0=\bigl(\begin{smallmatrix}d_te^2&\kappa e^2\\
-  \bar\kappa e^2&p(x)+d_re^2\end{smallmatrix}\bigr)$. Because the split couples
-  $|q|\in\{0,4\}$ only to $|q|=2$, the terms in $e$ and $e^3$ vanish, and
-  \[
-   \|\mathrm{Rem}\|\le c_1e^4+c_2e^2|\mu|+c_3\mu^2 ,
-  \]
-  with constants from certified inverse norms on the window.
-\item \emph{Counting and location.} The eigenvalues of the reduced matrix decrease in
-  $\mu$ with slope at most $-(1-0.0073)$. Together with Weyl's inequality, this gives
-  exactly two roots, each near an eigenvalue of $G_0$.
-\item \emph{The gap.} Near the crossing the gap is at least $2|\kappa|e^2-\eta e^4$.
-  Away from it the detuning dominates, and the intermediate value theorem places the
-  closest approach in the window.
-\end{enumerate}
-Over the near region, $|\kappa|$ is enclosed in $[0.167238182848,0.167238283603]$,
-using 164 pieces of width $10^{-9}$.
+\begin{proof}[Certificate outline]
+The exact Schur reduction onto $\{t_+,r(x)\}$ uses the moving rival
+chart $r(x)$. Charge selection removes the odd powers of $e$;
+certified inverse norms bound the remainder by
+$c_1e^4+c_2e^2|\mu|+c_3\mu^2$. Monotonicity in $\mu$ and Weyl
+isolate the two roots. The near-region coupling bound uses 164
+intervals; outside it detuning gives the lower bound instead.
+A zero of the leading diagonal detuning lies in the window, giving
+the upper bound on the minimum \cite{gap}.
 \end{proof}
 
-The constant $24627.3$ is conservative: the floating-point scan puts the true
-$e^4$ coefficient near $0.23$. The bound therefore holds on a small range of $e$,
-but it is a proof there. The first run was not counted, because $|\kappa|$
-enclosed on the whole window was too wide for the claim as registered.
+The constant $24627.3$ is a conservative remainder bound, not a
+measured coefficient. The first run was not counted because its
+enclosure of $|\kappa|$ was wider than the registered gate.
+
+\begin{proposition}[Both adjacent gaps at $e=0.005$]
+Take $e=1/200$ and let $a,b$ be the pinned rational endpoints in
+Section~1. On the single slab
+$[a+0.132669753756e^2,\,b+0.132669753760e^2]$, the lowest three physical
+sector-$4$ eigenvalues $\lambda_1<\lambda_2<\lambda_3$ have half-turn
+parities $(+,-,+)$ and outward enclosures
+\[
+ \begin{aligned}
+  \lambda_2-\lambda_1&\in[4.1796103690,\,4.1821301382]\times10^{-6},\\
+  \lambda_3-\lambda_2&\in[4.1797683859,\,4.1822881551]\times10^{-6}.
+ \end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}[Certificate outline]
+The fixed-amplitude certificate \cite{bothgaps} counts all four
+half-turn and charge-parity blocks. After the two active Schur
+reductions, the complementary negative count equals the gauge
+dimension, so there is no lower physical mode. On the whole slab and
+relative spectral box $[-10^{-5},2\times10^{-5}]$, the even and odd
+Schur remainder norms are at most $1.1143610\times10^{-9}$ and
+$1.410319\times10^{-10}$; the absolute even diagonal detuning including
+the remainder is at most $2.3957165\times10^{-9}$. Weyl bounds and
+bordered inertia isolate the three ordered levels. Subtracting their
+outward endpoints gives the two intervals. No minimization or sweep
+is used.
+\end{proof}
 
 \section{What remains}
-The other twist combination has the opposite half-turn parity, so it never
-couples to the rival at any order in $e$. Its perturbed eigenvector stays in
-that parity sector, though it is not the combination itself. Sharper constants
-(spectral norms in place of Frobenius norms, and a tighter remainder) would extend
-the range of $e$. The deposited paper is unchanged.
+The fixed-amplitude bounds do not locate the true minimizing detuning,
+certify an intervening range of amplitudes, or extend to other
+sectors. The statement about the quadratic coefficients alone still
+does not bound a finite-split gap. The deposited \emph{By Enough,
+But Not Too Much}, v2 \cite{davis}, is unchanged.
 
 \begin{thebibliography}{9}
 \bibitem{davis} B. R. Davis, \emph{By Enough, But Not Too Much},
 v2 (2026), \href{https://doi.org/10.5281/zenodo.25068826}{Zenodo 25068826}.
 \bibitem{record} B. R. Davis, \emph{Sector-4 physical slice and
 transverse-split certificates}, GIGI research record (2026).
-\href{https://github.com/nurdymuny/gigi/tree/research/gauge-slice-incidence/research/by-enough-slice-incidence-20261210}
-{Pinned root and signed counts};
-\href{https://github.com/nurdymuny/gigi/tree/research/gauge-slice-incidence/research/by-enough-transverse-certificate-20261212}
-{frozen specification, controls, and dyadic enclosures}.
+\href{https://github.com/nurdymuny/gigi/blob/bbfd5b927a54cf25d2f4173ec23c38b50bb9535c/research/by-enough-slice-incidence-20261210/RESULTS.md}
+{Root and signed counts: \texttt{RESULTS.md} at \texttt{bbfd5b92}};
+\href{https://github.com/nurdymuny/gigi/blob/a097b5475e9f9f76c1258be14389a4b9ac76e8ee/research/by-enough-transverse-certificate-20261212/certificate-final.json}
+{inverse and coupling bounds: \texttt{certificate-final.json} at \texttt{a097b547}}.
 \bibitem{symmetry} B. R. Davis, \emph{Equal moduli by symmetry},
 \href{https://github.com/nurdymuny/gigi/blob/f710283f99bf4215254a3f11fafc41a31bee42b5/research/by-enough-transverse-certificate-20261212/SYMMETRY-RESULTS.md}
-{registered exact check and tightened enclosures}, GIGI (2026).
+{\texttt{SYMMETRY-RESULTS.md} at \texttt{f710283f}}, GIGI (2026).
 \bibitem{crossing} B. R. Davis, \emph{What the split does to the handoff},
 \href{https://github.com/nurdymuny/gigi/blob/983d66d0/research/by-enough-transverse-certificate-20261212/CROSSING-RESULTS.md}
 {registered parity, diagonal-shift certificates and scan}, GIGI (2026).
 \bibitem{gap} B. R. Davis, \emph{The avoided gap at finite $e$},
 \href{https://github.com/nurdymuny/gigi/blob/f81d816d/research/by-enough-transverse-certificate-20261212/GAP-RESULTS.md}
 {registered certificate and receipt}, GIGI (2026).
+\bibitem{bothgaps} B. R. Davis, \emph{Both finite sector-4 gaps at $e=0.005$},
+GIGI local draft record (2026), based on \texttt{43b967ee}.
+\path{research/by-enough-finite-gaps-20261213/RESULTS.md} and
+\path{receipt.json} (SHA-256 prefix \texttt{09af27c99a4993f5}).
 \bibitem{flint} F. Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017),
 1281--1292, \href{https://doi.org/10.1109/TC.2017.2690633}

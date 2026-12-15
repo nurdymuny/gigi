@@ -495,10 +495,15 @@ def score(R):
     h_ratio_max = r0["h_max"] / r1["h_max"]; h_ratio_mean = r0["h_mean"] / r1["h_mean"]
     comps = []
     for s in ("0.20", "0.35", "0.50"):
-        g0 = [g for g in r0["per_s"][s]["groups"] if g["in_eight"]]
-        g1 = {(g["j"], g["r"]): g for g in r1["per_s"][s]["groups"] if g["in_eight"]}
+        g0 = sorted((g for g in r0["per_s"][s]["groups"] if g["in_eight"]), key=lambda g: g["smooth"])
+        g1 = {}
+        for g in sorted((g for g in r1["per_s"][s]["groups"] if g["in_eight"]), key=lambda g: g["smooth"]):
+            g1.setdefault((g["j"], g["r"]), []).append(g)          # clusters sharing (j, r) are matched in smooth order
+        seen = {}
         for g in g0:
-            h1 = g1.get((g["j"], g["r"]))
+            kk = (g["j"], g["r"]); seen[kk] = seen.get(kk, -1) + 1
+            lst = g1.get(kk, [])
+            h1 = lst[seen[kk]] if seen[kk] < len(lst) else None
             e0 = max(abs(x - g["smooth"]) for x in g["lattice"])
             if h1 is None or h1["named_lines"] is None:
                 comps.append(dict(s=s, j=g["j"], r=g["r"], content=g["content"], e0=e0, e1=None, ratio=None, passed=False))

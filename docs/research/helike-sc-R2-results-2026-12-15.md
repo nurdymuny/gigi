@@ -13,24 +13,27 @@ Bee Rosa Davis · 15 December 2026 · Results of the registered R2 stage
 
 **What that settles.**
 - Theorem (A) was proved on 25 November, so S_C was the last hypothesis under the Helike ordering.
-- The three ORDERED certificates are now unconditional. Helike's level lies strictly below the second charge-0 level
-  (the competitor), with certified margins:
+- The Helike ordering is now unconditional at both couplings, in the reduced model, supported by three certificates.
+  Helike's level lies strictly below the second charge-0 level (the competitor), with certified margins:
   - +0.00718 at (0.004, Mq 8);
   - +0.01004 at (0.002, Mq 6);
   - +0.01206 at (0.002, Mq 8).
-- The fourth certificate, (0.004, Mq 6), is still UNRESOLVED as an ordering, because its residual is too wide. S_C
-  itself is proved there too.
+- The fourth certificate, (0.004, Mq 6), cannot resolve the ordering on its own, because its residual is too wide.
+  The Mq 8 certificate proves it at that same coupling. S_C itself is proved at all four.
 - These are statements about the exact quantum operator of the reduced model at the controls, with every rounding
   error counted.
 
-**How wide the margins are.**
+**How wide the inside margins are.**
 
-| | the fifth level of the full operator is at least | threshold τ | margin |
+| | inside interval Lehmann bound ℓ₅ (shifted scale, E − V_bg) | threshold τ = ρ_C − V_bg | inside margin |
 |---|---|---|---|
 | g² = 0.002 | 7.547907 | 7.316862 | 0.23 |
 | g² = 0.004 | 7.503461 | 7.314045 | 0.19 |
 
-The rigorous error budget of the last step is 3·10⁻⁶ or less. This was not close.
+- These bound the fifth level of the inside homotopy operator, not of the full operator.
+- The outside bound clears the frozen threshold ρ_C, not these larger numbers.
+- Together they give λ₅(H) ≥ ρ_C for the full reduced operator, which is exactly what H1 needs.
+- The rigorous error budget of the last inside step is 3·10⁻⁶ or less. The inside margin was not close.
 
 **What had to be fixed first**, all found and registered before the scored runs:
 1. A NaN bug in the verified pencil (amendment 2).
@@ -94,6 +97,14 @@ against an independent 40-digit quadrature.
 
 ## Disclosures
 
+0. **Correction after review.** The first version of this note headed the margin table "the fifth level of the full
+   operator is at least" 7.547907 and 7.503461. That overstated it:
+   - those are inside Lehmann bounds, on the shifted scale;
+   - the outside bound clears only ρ_C;
+   - so what is proved for the full operator is λ₅(H) ≥ ρ_C, and 0.23 and 0.19 are inside margins.
+
+   The table is relabelled. The ordering sentence now says that at g² = 0.004 the Mq 8 certificate proves the
+   ordering, and Mq 6 cannot resolve it on its own. The theorem is unchanged.
 1. **The base constants (amendment 3).**
    - The R1.3 receipts printed v_J and β rounded to nearest, and those prints were passed to the runs.
    - At g² = 0.002, v_J and both β were on the unsafe side; at g² = 0.004, v_J was (by up to 4.5·10⁻⁷).
@@ -118,9 +129,11 @@ against an independent 40-digit quadrature.
 ## What it means
 
 **For the Helike ordering.**
-- At (0.002, Mq 6), (0.002, Mq 8) and (0.004, Mq 8), "Helike lies below the charge-0 competitor" is now proved, with
-  no hypothesis left.
-- It is a reduced-model statement, at the controls.
+- "Helike lies below the charge-0 competitor" is now proved, with no hypothesis left, at both couplings, in the reduced
+  model.
+- It is supported by three certificates: (0.002, Mq 6), (0.002, Mq 8) and (0.004, Mq 8). At g² = 0.004 the Mq 8
+  certificate proves it; Mq 6 cannot resolve it on its own.
+- The switch still depends on H8.
 
 **For The Lowest Note**, as proposed edits for the next version; posting is my decision:
 - register line 11, H1 (S_C): CONJECTURE → **PROVED** at the controls (this note);

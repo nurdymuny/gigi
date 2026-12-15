@@ -187,10 +187,20 @@ The sign of the curl names the branch throughout.
 reduced and Step 5's blocks change. Whether a curl still commutes there is open, and it is the natural question for
 stage C.
 
-**Not yet checked against the literature.** I have not checked the literature on Yang–Mills on $S^3$. The midpoint
-$s=\tfrac12$ is a Yang–Mills critical point (the gradient is $4\mu(s-\tfrac12)\theta$), and its fluctuation spectrum has
-been studied in finite-volume work. The commutation may be known there. Until I have looked, I claim the proof, not the
-priority.
+**Not yet checked against the literature.** The midpoint $s=\tfrac12$ is a Yang–Mills critical point (the gradient is
+$4\mu(s-\tfrac12)\theta$). It is the sphaleron of the finite-volume work on $S^3$, where the family $A=s\theta$ is the path
+through it, and its fluctuation spectrum has been studied there.
+
+A first search found where to look, but I have not yet read any of these:
+- Koller and van Baal's sphaleron work, the classic;
+- van den Heuvel's 1996 Leiden thesis on SU(2) Yang–Mills on $S^3$ (its chapters include the quadratic fluctuation
+  operator);
+- the glueball paper hep-lat/9608101;
+- *Sphaleron on $S^3$*, hep-th/9609200. It writes the fluctuation operators entirely through angular-momentum, spin and
+  isospin operators and solves their spectra algebraically, the same route as Step 5 here.
+
+The commutation, or the curl labelling of the modes, may well be implicit in that work. Until I have read it, I claim the
+proof, not the priority.
 
 ## Next
 

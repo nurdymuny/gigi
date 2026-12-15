@@ -1,0 +1,11 @@
+[    1.1s] level 0: 120 points, 720 links; s = 0.5; mirror in K
+[    1.8s] inputs: points 4.7e-16, *1 2.5e-16, *2 2.0e-15, U0 5.9e-16
+[    2.1s] gate 1a: Gamma-invariant link fields 1 (orbits: 720x stab 20 -> 1); mirror trace -1.000000000000 -> K-invariant 0
+[    2.1s] gate 1: the fixed space is a point; the control is critical by symmetric criticality (t* = 0)
+[    2.6s] [control] dev_U 5.95e-16; ||dH|| 6.58e-13 (square 1's formula 3.00e-12); ||dG|| 7.09e-14 (square 1's 2.44e-14); dP 8.97e-13 (square 1's 2.61e-13); dV 1.8e-12; eA 1.78e-10, eB 1.0e-12, eC 9.0e-12; lines 6.374139609300, 6.414345147796
+[    2.6s] [control] counts: 6.000000 -> 0 (ok, min|eig| 6.8e-02 vs 2.1e-10); 40.000000 -> 18 (ok, min|eig| 1.9e-02 vs 2.4e-10); 79.000000 -> 27 (ok, min|eig| 9.9e-03 vs 2.8e-10); 6.394242 -> 9 (ok, min|eig| 3.7e-03 vs 2.1e-10)
+[    2.6s] [control] enclosures: eta 1.78e-09, 1.78e-09; c in [0.3942423768, 0.3942423803], d in [0.0402055349, 0.0402055421]
+[    2.7s] [control] parities: even part 15 dims (gauge 3), counts below mid / 40: 6 / 9; odd part 21 dims: 3 / 9; lower 1, upper -1; opposite certified True (mirror split errors 7.2e-12, 1.2e-12; |M G - G M_site| 4.4e-16)
+[    3.2s] image error: quadrature 2.1e-69/field (rho = 80), exp(tau Y) 1.1e-12/field (max eig residual 4.6e-15, pi_j unitarity 1.0e-15), smooth vectors 1.3e-11/field (sin 7.5e-13), arithmetic 8.5e-12; ||dM||_F <= 9.02e-11
+[    3.9s] angle: sin_max directly 0.003125859 (+- 2.0e-11); from cosines 0.003125859; pair vs exact 2.04e-11; image (Wedin, M1, projection) 1.63e-11; block/slice 5.15e-11; metric 2.7e-15; certified bound 0.003126
+[    3.9s] image: sigma_18 5.5279e+00, sigma_19 5.98e-15; M1 cond 1.0; slice cosine min 0.999570262; cross-check (48 nodes, Hermitian route) sin 2.1e-15; same span as SB.image: sin 2.0e-15

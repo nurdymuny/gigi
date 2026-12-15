@@ -1,0 +1,34 @@
+gate 1a: the fixed space (prediction: 6 Gamma-invariant, 1 K-invariant)
+    orbit of 1440 links: stabilizer 10, fixed vectors 1 (trace 1.000000000000); mirror maps it to itself: True, trace -1.000000000000
+    orbit of 2400 links: stabilizer 6, fixed vectors 1 (trace 1.000000000000); mirror maps it to itself: True, trace -1.000000000000
+    orbit of 3600 links: stabilizer 4, fixed vectors 2 (trace 2.000000000000); mirror maps it to itself: True, trace -0.000000000000
+    orbit of 3600 links: stabilizer 4, fixed vectors 1 (trace 1.000000000000); mirror maps it to itself: True, trace -1.000000000000
+    orbit of 1200 links: stabilizer 12, fixed vectors 1 (trace 1.000000000000); mirror maps it to itself: True, trace -1.000000000000
+    Gamma-invariant 6 (rounding <= 1.7e-12); mirror trace -4.000000000000 -> -4 (rounding <= 1.4e-11); K-invariant 1
+    verdict: as predicted
+gate 1c: a unique root, bracketed (prediction: t* > 0, between 3.6e-5 and 2.7e-3)
+    f'(0) = -2.218357e-01, f''(0) = 653.236305; Newton steps 3
+    t* in [3.395949038426695e-04, 3.395949083210862e-04] (t~ 3.395949060818779e-04, r 2.24e-12); |f''| >= 653.221947 on J = [-1.000e-09, +3.396e-04] (L3 4.228e+01); f'(t~) = +5.08e-15 +- 7.3e-10
+    f''(0) matches the pilot's invariant-block line 653.236305 (difference -5.68e-13); first-order estimate 0.2218 / f''(0) = 3.3954e-04
+    verdict: certified; prediction met
+    background error carried into gate 2: 2.12e-13 per entry (control 6.82e-16)
+gate 2: the same doublet (prediction: parities +1 below and -1 above; counts 0, 18, 18; sin <= 0.02)
+    control: lines 6.051396143456, 6.058783639532
+      counts: 6.000000 -> 0; 40.000000 -> 18; 79.000000 -> 18; 6.055090 -> 9
+      parities: even part 201 dims, counts below mid / 40 = 6 / 9; odd part 231 dims: 3 / 9 -> lower 1, upper -1
+      overlap: sin <= 0.009462 (computed 0.009454319; pair term 7.9e-06)
+      enclosures: c in [0.0550898353, 0.0550899477], d in [0.0073873836, 0.0073876085] (eta 5.62e-08, 5.62e-08)
+      checks: {'parities': True, 'counts': True, 'overlap': True, 'enclosed': True}
+    relaxed: lines 6.051396821505, 6.058786786947
+      counts: 6.000000 -> 0; 40.000000 -> 18; 79.000000 -> 18; 6.055092 -> 9
+      parities: even part 201 dims, counts below mid / 40 = 6 / 9; odd part 231 dims: 3 / 9 -> lower 1, upper -1
+      overlap: sin <= 0.009722 (computed 0.009457345; pair term 2.6e-04)
+      enclosures: c in [0.0550908042, 0.0550928042], d in [0.0073879654, 0.0073919654] (eta 1.00e-06, 1.00e-06)
+      checks: {'parities': True, 'counts': True, 'overlap': True, 'enclosed': True}
+    control vs square 1: c [0.0550898353, 0.0550899477], d [0.0073873836, 0.0073876085] -> overlap True
+    re-derived constants at the control: ||dH|| 2.79e-12 (square 1's formula 9.97e-12); ||dG|| 8.05e-14 (square 1's 2.44e-14); dP 9.52e-13 (square 1's 2.61e-13)
+gate 3: the changes against the thresholds (0.0055 centre, 0.00074 split)
+    delta c in [+0.0000008565, +0.0000029690] (below); |delta c| / threshold <= 0.0005
+    delta d in [+0.0000003569, +0.0000045818] (below); |delta d| / threshold <= 0.0062
+    relative to the control's errors: delta c / c in [+0.00002, +0.00005]; delta d / d in [+0.00005, +0.00062]
+verdict: restricted remains a benchmark: both changes certified below their thresholds

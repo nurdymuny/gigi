@@ -1,0 +1,20 @@
+[   18.3s] level 1: 1440 points, 12240 links; s = 0.5; mirror in K
+[   32.4s] inputs: points 6.3e-16, *1 2.7e-16, *2 1.5e-14, U0 6.8e-16
+[   37.0s] gate 1a: Gamma-invariant link fields 6 (orbits: 1440x stab 10 -> 1, 2400x stab 6 -> 1, 3600x stab 4 -> 2, 3600x stab 4 -> 1, 1200x stab 12 -> 1); mirror trace -4.000000000000 -> K-invariant 1
+[   40.6s] gate 1c: f'(0) = -2.218357e-01, f''(0) = 6.532363e+02; Newton -> t~ = +3.395949060818779e-04 in 3 steps; |x - P_K x| + |dP_K| |x| <= 3.8e-12, dx <= 1.6e-11
+[   48.1s] gate 1c: f'(t~) = +5.078e-15 +- 7.3e-10; f''(t~) = 6.532363055e+02 +- 6.1e-09; L3 = 4.228e+01; |f''| >= 6.532219e+02 on J = [-1.000e-09, +3.396e-04] (1 piece); bracket t* in t~ +- 2.24e-12; certified True
+[  126.7s] [control] dev_U 6.82e-16; ||dH|| 2.79e-12 (square 1's formula 9.97e-12); ||dG|| 8.05e-14 (square 1's 2.44e-14); dP 9.52e-13 (square 1's 2.61e-13); dV 1.9e-12; eA 1.30e-09, eB 1.9e-12, eC 1.3e-11; lines 6.051396143456, 6.058783639532
+[  126.8s] [control] counts: 6.000000 -> 0 (ok, min|eig| 2.6e-03 vs 2.1e-09); 40.000000 -> 18 (ok, min|eig| 2.0e-03 vs 2.1e-09); 79.000000 -> 18 (ok, min|eig| 9.9e-04 vs 2.1e-09); 6.055090 -> 9 (ok, min|eig| 1.9e-04 vs 2.0e-09)
+[  131.5s] [control] enclosures: eta 5.62e-08, 5.62e-08; c in [0.0550898353, 0.0550899477], d in [0.0073873836, 0.0073876085]
+[  133.1s] [control] parities: even part 201 dims (gauge 21), counts below mid / 40: 6 / 9; odd part 231 dims: 3 / 9; lower 1, upper -1; opposite certified True (mirror split errors 8.9e-10, 1.4e-11; |M G - G M_site| 6.7e-16)
+[  139.6s] image error: quadrature 2.4e-79/field (rho = 120), exp(tau Y) 1.5e-12/field (max eig residual 2.9e-15, pi_j unitarity 1.3e-15), smooth vectors 2.5e-11/field (sin 7.5e-13), arithmetic 1.7e-11; ||dM||_F <= 1.79e-10
+[  156.6s] angle: sin_max directly 0.009454319 (+- 3.5e-10); from cosines 0.009454319; pair vs exact 7.91e-06; image (Wedin, M1, projection) 5.09e-10; block/slice 8.21e-09; metric 3.3e-12; certified bound 0.009462
+[  156.6s] image: sigma_18 1.1344e+01, sigma_19 1.32e-14; M1 cond 1037.0; slice cosine min 0.999962369; cross-check (48 nodes, Hermitian route) sin 1.9e-15; same span as SB.image: sin 1.4e-15
+[  234.7s] [relaxed] dev_U 2.12e-13; ||dH|| 2.60e-10 (square 1's formula 9.97e-12); ||dG|| 9.56e-12 (square 1's 2.44e-14); dP 6.91e-11 (square 1's 2.61e-13); dV 1.4e-10; eA 4.08e-08, eB 6.8e-11, eC 6.0e-10; lines 6.051396821505, 6.058786786947
+[  234.8s] [relaxed] counts: 6.000000 -> 0 (ok, min|eig| 2.6e-03 vs 4.3e-08); 40.000000 -> 18 (ok, min|eig| 2.0e-03 vs 4.5e-08); 79.000000 -> 18 (ok, min|eig| 9.9e-04 vs 4.8e-08); 6.055092 -> 9 (ok, min|eig| 1.9e-04 vs 4.3e-08)
+[  239.7s] [relaxed] enclosures: eta 1.00e-06, 1.00e-06; c in [0.0550908042, 0.0550928042], d in [0.0073879654, 0.0073919654]
+[  241.3s] [relaxed] parities: even part 201 dims (gauge 21), counts below mid / 40: 6 / 9; odd part 231 dims: 3 / 9; lower 1, upper -1; opposite certified True (mirror split errors 1.1e-09, 1.4e-11; |M G - G M_site| 5.6e-16)
+[  247.8s] image error: quadrature 2.4e-79/field (rho = 120), exp(tau Y) 1.5e-12/field (max eig residual 2.9e-15, pi_j unitarity 1.3e-15), smooth vectors 2.5e-11/field (sin 7.5e-13), arithmetic 1.7e-11; ||dM||_F <= 1.79e-10
+[  264.6s] angle: sin_max directly 0.009457345 (+- 3.5e-10); from cosines 0.009457345; pair vs exact 2.64e-04; image (Wedin, M1, projection) 5.09e-10; block/slice 3.92e-07; metric 3.3e-12; certified bound 0.009722
+[  264.6s] image: sigma_18 1.1344e+01, sigma_19 1.32e-14; M1 cond 1037.0; slice cosine min 0.999962371; cross-check (48 nodes, Hermitian route) sin 1.9e-15; same span as SB.image: sin 1.4e-15
+[  264.7s] gate 3: delta c in [+0.0000008565, +0.0000029690] (below 0.0055); delta d in [+0.0000003569, +0.0000045818] (below 0.00074) -> restricted remains a benchmark: both changes certified below their thresholds

@@ -1,0 +1,9 @@
+rebuilt x: f'(0) = -2.218357e-01 (receipt -2.218357e-01); t~ = 3.395949060818779e-04
+eA = 9.10e-10: reduced_product_rounding 7.38e-10, operator 9.97e-12, block_basis 1.62e-10
+eB = 1.19e-12: reduced_product_rounding 9.16e-13, operator 2.70e-16, block_basis 2.74e-13
+eC = 4.60e-12: reduced_product_rounding 1.15e-12, operator 6.52e-15, block_basis 3.44e-12
+inputs: |*1| dev 2.7e-16, |*2| dev 1.5e-14; ||dH|| 1.0e-11, ||dG|| 2.4e-14; dV 5.6e-13, dW 2.4e-13; ||H|| <= 100.76, ||AbsA|| <= 1.509e+04, gA 4.31e-14
+gradient at s = 1/2: ||g||_M1^-1 = 6.642e-13 (at s = 0.35: 5.192e+00; ratio 1.28e-13); dS/ds = -1.1e-14 (at 0.35: 6.466e+01)
+  invariant (1x1) link block: 6 dims, mirror-even 1, odd 5; share of g in 1x1 0.412598, in 3x3 7.7e-02, mirror-odd part 8.3e-01
+  finite differences: analytic +1.3340815281e-14 vs Richardson +7.2072718164e-09; analytic -2.0833015350e-17 vs Richardson +4.2218080883e-10
+  doublet-gauge coupling 3.504e-14 (slice residual 6.6e-12); coupling / split = 0.0000

@@ -1,0 +1,3 @@
+g2 = 0.004: worst soft entry over all monomials: alpha (0, 0, 8), entry (256,256), exact 30679.70877, |exact - floating| 0.3 (relative 9.79e-06); largest relative difference over entries >= 1e-3 x max: 1.71e-04
+  pair (l=8, E~9.612609) and (l=8, E~9.612609), k = 8: exact Kummer moment [110566.203329 +/- 2.91e-7]
+  mpmath quadrature (40 digits, at the enclosure midpoints): 110566.20332898159769; |exact - quadrature| 1.34e-11 (radius 2.7e-07) -> R2.1c PASS

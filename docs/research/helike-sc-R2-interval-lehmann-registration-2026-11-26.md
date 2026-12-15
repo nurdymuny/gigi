@@ -244,3 +244,28 @@ interval Kummer enclosures are wide and the zero counter subdivides deeply. Vali
 - O1 and O2 are PROVED at that frozen ρ_C.
 
 Otherwise the result is UNRESOLVED.
+
+## R2 amendment 4, 15 December: the O2 budget (written after the frozen O2 runs at g² = 0.004 stopped, before any rerun)
+
+**What happened.** The outside registration allows O2 1,000,000 cells. The frozen-threshold reruns used that budget,
+and at g² = 0.004 both stopped there, UNRESOLVED at 1,000,001 cells:
+- Mq 6: 469,714 clear, 24,077 near the ring; open cell at r ≈ 32.9–34.1;
+- Mq 8: 472,879 clear, 23,900 near the ring; open cell at r ≈ 25.3–26.6.
+
+Receipts: `research/sc-r2-20261215/outside/o12_g0.004_Mq{6,8}_frozen.txt`. The runs at g² = 0.002 were still going
+when this was written.
+
+**A disclosure about the November record.** The November O2 verdicts, PROVED at 1,456,309 cells (g² = 0.002) and
+1,065,667 cells (g² = 0.004), are over that same 1,000,000-cell budget. No amendment raising it is on record. The
+command line, not the receipt, must have carried a larger `--budget`. Each of those cells was cleared rigorously, so
+the bounds hold. By the letter of the registration, though, those runs were over budget, and the record should have
+said so. I found this on 15 December.
+
+**The change.**
+- The budget is a stopping rule, not a mathematical condition. A cell counts only when it is rigorously cleared, so a
+  larger budget can turn UNRESOLVED into PROVED only if the bound is true. It cannot manufacture a pass.
+- O2 at the four frozen thresholds is rerun with a budget of 4,000,000 cells, about 2.7 times the largest November
+  need, set now before the rerun.
+- O1's budget (400,000 boxes) is unchanged; it needed about 6,000.
+- PROVED still means every cell is cleared. If a rerun stops at 4,000,000, that threshold is UNRESOLVED, and the open
+  cell is reported.

@@ -1,0 +1,4 @@
+=== g2 = 0.004: tau = rho_C - V_bg = 7.31405; V_bg = -47.5273; R_n = 12
+  frozen rho_C = -40.213298650921786 (Temple receipt); tau = [7.314045099078214000000000 +/- 3e-29]
+  O1: PROVED; min margin over closed boxes 0.0001; 6131 boxes; 14 s
+  O2: UNRESOLVED; 1000001 cells (469714 clear, 24077 near the ring); 4245 s; open cell ([-0.34375, 1.0, -0.25, 0.3125, 0.0625], [-0.3125, 1.0, -0.1875, 0.375, 0.125], (32.88372400269396, 34.148482618182186))

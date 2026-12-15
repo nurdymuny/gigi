@@ -1,0 +1,27 @@
+g2 = 0.002: R2 receipt missing
+  Mq 6 (Temple: ORDERED): frozen rho_C -87.73782566196785, tau n/a
+      (1) windows below rho_C and Lemma 3: True  (Helike windows end at -88.532426)
+      (2) best interval l_5 None >= tau: False
+      (3) outside at the frozen rho_C: O1 PROVED, O2 PROVED (amendment 4 budget; the first O2 run: UNRESOLVED at 1000001 cells)
+      -> S_C UNRESOLVED
+  Mq 8 (Temple: ORDERED): frozen rho_C -87.73782787447246, tau n/a
+      (1) windows below rho_C and Lemma 3: True  (Helike windows end at -88.553661)
+      (2) best interval l_5 None >= tau: False
+      (3) outside at the frozen rho_C: O1 PROVED, O2 PROVED (amendment 4 budget; the first O2 run: UNRESOLVED at 1000001 cells)
+      -> S_C UNRESOLVED
+g2 = 0.004: R2 chain (constants vJ -0.0016164513, beta_u 0.0718755571, beta_v 0.0054565308; w2s 0.7383333333333333, w2t 5.653333333333333)
+    base list complete below B = 13.826884520515213; first rho = 10.577177198406293
+    step 1: s = 0.22875, N = 168, rho = 10.577177198406293: interval l_5 = 6.811046622576721, l_11 = 7.295144884215764; eta 3.6e-06, Weyl shift 4.1e-05
+    step 2: s = 0.5075000000000001, N = 47, rho = 9.12810682229761: interval l_5 = 7.095972964721392, l_11 = 7.469136665429189; eta 1.0e-06, Weyl shift 9.6e-06
+    step 3: s = 0.99375, N = 13, rho = 8.070014637332529: interval l_5 = 7.503461459625182, l_11 = 7.662401742249561; eta 1.3e-07, Weyl shift 4.3e-07
+  Mq 6 (Temple: UNRESOLVED): frozen rho_C -40.213298650921786, tau [7.31404509907821 +/- 4.42e-15]
+      (1) windows below rho_C and Lemma 3: True  (Helike windows end at -40.983657)
+      (2) best interval l_5 7.503461459625182 >= tau: True
+      (3) outside at the frozen rho_C: O1 PROVED, O2 PROVED (amendment 4 budget; the first O2 run: UNRESOLVED at 1000001 cells)
+      -> S_C PROVED
+  Mq 8 (Temple: ORDERED): frozen rho_C -40.21331603731337, tau [7.31402771268663 +/- 1.76e-15]
+      (1) windows below rho_C and Lemma 3: True  (Helike windows end at -41.024199)
+      (2) best interval l_5 7.503461459625182 >= tau: True
+      (3) outside at the frozen rho_C: O1 PROVED, O2 PROVED (amendment 4 budget; the first O2 run: UNRESOLVED at 1000001 cells)
+      -> S_C PROVED
+summary: g2 0.002 Mq 6 (ORDERED) S_C UNRESOLVED; g2 0.002 Mq 8 (ORDERED) S_C UNRESOLVED; g2 0.004 Mq 6 (UNRESOLVED) S_C PROVED; g2 0.004 Mq 8 (ORDERED) S_C PROVED

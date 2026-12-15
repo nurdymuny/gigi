@@ -18,13 +18,16 @@ T = json.load(open(HERE.parent / "temple-20261125" / "cone_temple_c31aab8e.json"
 
 
 def outside(g2, mq):
-    f = HERE / "outside" / f"o12_g{g2}_Mq{mq}_frozen.txt"
-    if not f.exists():
-        return None, None, "missing"
-    txt = f.read_text()
-    o1 = re.search(r"O1: (\w+)", txt)
-    o2 = re.search(r"O2: (\w+)", txt)
-    return (o1.group(1) if o1 else None), (o2.group(1) if o2 else None), txt
+    """O1 from the first frozen run; O2 from the rerun under amendment 4's 4,000,000-cell budget (the first frozen O2 runs
+    stopped at the registered 1,000,000 cells and are reported, not scored)."""
+    f1 = HERE / "outside" / f"o12_g{g2}_Mq{mq}_frozen.txt"
+    f2 = HERE / "outside" / f"o2_g{g2}_Mq{mq}_frozen_budget4M.txt"
+    t1 = f1.read_text() if f1.exists() else ""
+    t2 = f2.read_text() if f2.exists() else ""
+    o1 = re.search(r"O1: (\w+)", t1)
+    o2 = re.search(r"O2: (\w+)", t2)
+    o2first = re.search(r"O2: (\w+); (\d+) cells", t1)
+    return (o1.group(1) if o1 else None), (o2.group(1) if o2 else None), (o2first.groups() if o2first else None)
 
 
 rows = []
@@ -61,12 +64,12 @@ for g2 in ("0.002", "0.004"):
             tau_s = tau.str(15)
         else:
             l5ok, tau_s = False, "n/a"
-        o1, o2, _ = outside(g2, mq)
+        o1, o2, first = outside(g2, mq)
         proved = win and l5ok and o1 == "PROVED" and o2 == "PROVED"
         rows.append((g2, mq, d["verdict"], proved))
         print(f"  Mq {mq} (Temple: {d['verdict']}): frozen rho_C {hi!r}, tau {tau_s}")
         print(f"      (1) windows below rho_C and Lemma 3: {win}  (Helike windows end at {max(up['helike_plus'], up['helike_minus']):.6f})")
         print(f"      (2) best interval l_5 {best!r} >= tau: {l5ok}")
-        print(f"      (3) outside at the frozen rho_C: O1 {o1}, O2 {o2}")
+        print(f"      (3) outside at the frozen rho_C: O1 {o1}, O2 {o2} (amendment 4 budget; the first O2 run: {first[0] + ' at ' + first[1] + ' cells' if first else 'n/a'})")
         print(f"      -> S_C {'PROVED' if proved else 'UNRESOLVED'}")
 print("summary: " + "; ".join(f"g2 {g} Mq {m} ({v}) S_C {'PROVED' if p else 'UNRESOLVED'}" for g, m, v, p in rows))

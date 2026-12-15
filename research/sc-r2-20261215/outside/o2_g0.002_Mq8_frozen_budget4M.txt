@@ -1,0 +1,3 @@
+=== g2 = 0.002: tau = rho_C - V_bg = 7.31686; V_bg = -95.0547; R_n = 12
+  frozen rho_C = -87.73782787447246 (Temple receipt); tau = [7.316859625527540000000000 +/- 3e-29]
+  O2: PROVED; 1482613 cells (719716 clear, 21594 near the ring); 3636 s

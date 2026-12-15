@@ -21,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 from mpmath import iv
+from flint import acb, acb_mat, arb
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -177,6 +178,69 @@ def curve_intervals_multi(U0iv, xs, dx, T_lo, T_hi):
     return out
 
 
+# ------------------------------------------------------------------ Amendment 1: F(t~) in Arb balls
+def _ball(x):
+    """mpmath interval -> arb ball containing it."""
+    return arb(D.mid(x), D.rad(x))
+
+
+def F_ball(C, U_t_iv, xs, dx, tt, dev_s2, log):
+    """F_i(t~) = sum_e grad S(U*(t~))_e . dexp_{X*_e}(x*_i(e)) as Arb balls, for every x* within dx of x and every
+    exact weight; U*(t~) is enclosed by U_t_iv (built from the exact points and x within dx)."""
+    t0 = time.time()
+    n = xs.shape[1]
+    Ub = [acb_mat([[acb(_ball(P[r][c][0]), _ball(P[r][c][1])) for c in range(2)] for r in range(2)]) for P in U_t_iv]
+    half = arb(1) / 2
+    TAUb = [acb_mat([[acb(0), acb(0, -half)], [acb(0, -half), acb(0)]]),
+            acb_mat([[acb(0), acb(-half)], [acb(half), acb(0)]]),
+            acb_mat([[acb(0, -half), acb(0)], [acb(0), acb(0, half)]])]
+    g = [arb(0)] * (3 * C.nE)
+    for ti, f in enumerate(C.tris):
+        w = arb(float(C.w[ti]), 4 * dev_s2 + abs(float(C.w[ti])) * 4 * UR)
+        ed, V, Dk = [], [], []
+        for (a_, b_) in ((0, 1), (1, 2), (2, 0)):
+            x, y = f[a_], f[b_]
+            fwd = x < y
+            e = C.eid[(x, y) if fwd else (y, x)]
+            U = Ub[e]
+            Ud = U.transpose().conjugate()
+            ed.append(e)
+            V.append(U if fwd else Ud)
+            Dk.append([(TAUb[i] * U) if fwd else -(Ud * TAUb[i]) for i in range(3)])
+        P = [V[1] * V[2], V[2] * V[0], V[0] * V[1]]                    # slot k pairs with the product of the other two
+        for k in range(3):
+            for i in range(3):
+                A, B = Dk[k][i], P[k]
+                trv = A[0, 0] * B[0, 0] + A[0, 1] * B[1, 0] + A[1, 0] * B[0, 1] + A[1, 1] * B[1, 1]
+                g[3 * ed[k] + i] = g[3 * ed[k] + i] - w * trv.real / 2
+    log(f"    gradient at U*(t~) as balls: {time.time() - t0:.0f}s")
+    X = xs.reshape(C.nE, 3, n)
+    pre = []                                                            # per link: X*, c1, c2 (independent of i)
+    ttb = [arb(float(v)) for v in tt]
+    for e in range(C.nE):
+        a = [sum((ttb[j] * arb(float(X[e, c, j]), dx) for j in range(n)), arb(0)) for c in range(3)]
+        th2 = a[0] * a[0] + a[1] * a[1] + a[2] * a[2]
+        q = th2.upper()
+        assert q < 1
+        c1 = half - th2 / 24 + arb(0, float(q * q) / 720)
+        c2 = arb(1) / 6 - th2 / 120 + arb(0, float(q * q) / 5040)
+        pre.append((a, c1, c2))
+    F = []
+    for i in range(n):
+        acc = arb(0)
+        for e in range(C.nE):
+            a, c1, c2 = pre[e]
+            bv = [arb(float(X[e, c, i]), dx) for c in range(3)]
+            ab = [a[1] * bv[2] - a[2] * bv[1], a[2] * bv[0] - a[0] * bv[2], a[0] * bv[1] - a[1] * bv[0]]
+            aab = [a[1] * ab[2] - a[2] * ab[1], a[2] * ab[0] - a[0] * ab[2], a[0] * ab[1] - a[1] * ab[0]]
+            for c in range(3):
+                acc += g[3 * e + c] * (bv[c] + c1 * ab[c] + c2 * aab[c])
+        F.append(acc)
+    rad = max(float(v.rad()) for v in F)
+    log(f"    F(t~) as balls: {time.time() - t0:.0f}s; mid {[float(v.mid()) for v in F][:3]}...")
+    return F, rad
+
+
 # ------------------------------------------------------------------ gates 1 and 2
 def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
     dev_s1, dev_s2 = devs[0], devs[1]
@@ -257,7 +321,8 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
         f"DF eigenvalues in [{ev.min():.4f}, {ev.max():.4f}] ({int((ev < 0).sum())} negative)")
     # ---- rigorous F and DF at t~
     b, X = chart_background(C, bg0, xs, tt)
-    dev_t = Q.dev_from_intervals(b["U"], curve_intervals_multi(U0iv, xs, dx, tt, tt))
+    U_t_iv = curve_intervals_multi(U0iv, xs, dx, tt, tt)
+    dev_t = Q.dev_from_intervals(b["U"], U_t_iv)
     g = SUP.gradient(C, b); H = C.hessian(b)
     tau = tangents(C, xs, X)
     F = tau.T @ g
@@ -286,7 +351,12 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
     # contraction certificate in the max norm
     Y = np.linalg.inv(J)
     nY = float(np.abs(Y).sum(1).max())
-    a0 = float(np.abs(Y @ F).max()) + nY * float(eF.max()) + gam(n + 2) * float((np.abs(Y) @ np.abs(F)).max())
+    a0_prior = float(np.abs(Y @ F).max()) + nY * float(eF.max()) + gam(n + 2) * float((np.abs(Y) @ np.abs(F)).max())
+    # Amendment 1: F(t~) as Arb balls over every triangle, with the background enclosed for every x* within dx
+    Fb, Fb_rad = F_ball(C, U_t_iv, xs, dx, tt, dev_s2, log)
+    a0 = max(float(abs(sum((arb(float(Y[i, j])) * Fb[j] for j in range(n)), arb(0))).upper()) for i in range(n))
+    log(f"gate 2: F(t~) in Arb balls: max radius {Fb_rad:.1e} (the a priori bound was {eF.max():.1e}); |Y F| <= {a0:.2e} "
+        f"(a priori route: {a0_prior:.2e})")
     b0 = float(np.abs(np.eye(n) - Y @ J).sum(1).max()) + nY * float(eJ.sum(1).max()) + gam(n + 2) * n
     Lc = nY * n * L3                                                    # ||DF(t) - DF(t~)||_inf <= n L3 ||t - t~||_inf
     disc = (1 - b0) ** 2 - 4 * Lc * a0
@@ -299,6 +369,7 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
     log(f"gate 2: |F(t~)| {np.abs(F).max():.2e} (+- {eF.max():.1e}); |I - Y DF| {b0:.2e}; ||Y|| {nY:.3e}; L3 {L3:.3e}; "
         f"certified: one root in the box of radius {r_lo:.2e}, unique up to {r_hi:.2e} -> {ok}")
     out["gate2"] = dict(n=n, dx=dx, newton=hist, t_tilde=[float(v) for v in tt], F=[float(v) for v in F], eF=[float(v) for v in eF],
+                        F_ball_max_radius=Fb_rad, a0_prior=a0_prior,
                         DF_eigs=[float(v) for v in ev], a0=a0, b0=b0, Y_norm=nY, L3=L3, r_root=r_lo, r_unique=r_hi,
                         certified=ok, dev_U_at_t=dev_t)
     if not ok:
@@ -348,7 +419,7 @@ def main(out, level):
         R["relaxed"] = X
         ident = X["identification"]["all"]
         ctrl = (json.load(open(HERE / "stageD_level2.json")) if level == 2 else None)
-        if level == 1:
+        if level == 1 and X["centre_error"] is not None:
             c, d = X["centre_error"], X["split"]
             R["validation"] = dict(n=R["gate1"]["n"], t_box=R["gate2"]["t_box"],
                                    contains_square1b_t=bool(R["gate2"]["t_box"][0][0] <= 3.395949060818779e-04 <= R["gate2"]["t_box"][0][1]),

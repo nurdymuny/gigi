@@ -304,20 +304,28 @@ def certify(C, pts, dev_P, mL, mG, level, log, bg=None, dev_U=None, devs=None):
             cl, ch = SUP.count_detail(P, rho[0] - eta), SUP.count_detail(P, rho[1] + eta)
             if cl["certified"] and ch["certified"] and cl["count"] == 0 and ch["count"] == 2:
                 best = eta
-        lo_, hi_ = rho[0] - best, rho[1] + best
-        cen = [lo_ - 6.0, hi_ - 6.0]; spl = [0.0, hi_ - lo_]; joint = True
-    abs_c = [0.0 if cen[0] <= 0 <= cen[1] else min(abs(cen[0]), abs(cen[1])), max(abs(cen[0]), abs(cen[1]))]
-    log(f"enclosures ({'joint' if joint else 'per line'}): eta {[e_['eta'] for e_ in encl]}; c in [{cen[0]:.10f}, {cen[1]:.10f}], "
-        f"|c| <= {abs_c[1]:.10f}; d in [{spl[0]:.10f}, {spl[1]:.10f}]")
+        if best is None:
+            cen = spl = None; joint = None
+        else:
+            lo_, hi_ = rho[0] - best, rho[1] + best
+            cen = [lo_ - 6.0, hi_ - 6.0]; spl = [0.0, hi_ - lo_]; joint = True
+    if cen is None:
+        abs_c = None
+        log("enclosures NOT certified (neither per line nor jointly)")
+    else:
+        abs_c = [0.0 if cen[0] <= 0 <= cen[1] else min(abs(cen[0]), abs(cen[1])), max(abs(cen[0]), abs(cen[1]))]
+        log(f"enclosures ({'joint' if joint else 'per line'}): eta {[e_['eta'] for e_ in encl]}; c in [{cen[0]:.10f}, {cen[1]:.10f}], "
+            f"|c| <= {abs_c[1]:.10f}; d in [{spl[0]:.10f}, {spl[1]:.10f}]")
     out.update(lines=rho, enclosures=encl, joint=joint, centre_error=cen, abs_centre_error=abs_c, split=spl)
     # ---- I1: the overlap, in reduced coordinates
     n40_ok = bool(counts[3]["certified"] and counts[3]["count"] == 2)
     ang = reduced_angle(C, bg, V, dV, Z, Uv, lam, A, Bm, Cr, eA, eB, eC, sC, dPw, dM, n40_ok, log)
     out["angle"] = ang
     I1 = bool(ang["bound"] <= 0.02)
-    out["identification"] = dict(I1_overlap=I1, I2_parities=I2, I3_counts=I3, all=bool(I1 and I2 and I3 and ctrl["pass"]))
+    out["identification"] = dict(I1_overlap=I1, I2_parities=I2, I3_counts=I3,
+                                 all=bool(I1 and I2 and I3 and ctrl["pass"] and cen is not None))
     # ---- reported: gradient and coupling, unrelaxed
-    out["offshell"] = offshell(C, bg, V, Z, Uv, lam, H, G, M1, Mir, rho, spl, log)
+    out["offshell"] = offshell(C, bg, V, Z, Uv, lam, H, G, M1, Mir, rho, spl if spl else [rho[1] - rho[0]] * 2, log)
     return out
 
 

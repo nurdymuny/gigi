@@ -1,0 +1,26 @@
+validation on level 1 (before the run): n = 1; root box [0.0003395949060767264, 0.0003395949060870183] contains square 1b's t*: True; relaxed enclosures intersect square 1b's: True
+gate 1, the count:
+    link orbits: 21; Gamma-invariant link fields 44; mirror trace on them -14.000000000 -> mirror-even n_link = 15
+      per orbit (size, stabilizer, fixed vectors, mirror trace): 1440/10/1/-1.000; 2400/6/1/-1.000; 1440/10/1/-1.000; 7200/2/3/-1.000; 3600/4/1/-1.000; 2400/6/1/-1.000; 3600/4/1/-1.000; 2400/6/1/-1.000; 3600/4/2/-0.000; 7200/2/3/-1.000; 7200/2/3/-1.000; 7200/2/3/-1.000; 3600/4/2/-0.000; 7200/2/3/-1.000; 7200/2/3/-1.000; 7200/2/3/+0.000; 7200/2/3/+0.000; 3600/4/1/-1.000; 3600/4/2/-0.000; 7200/2/3/+1.000; 7200/2/3/-1.000
+    site orbits: 8; Gamma-invariant gauge fields 4; mirror trace -4.000000000 -> mirror-even n_gauge = 0
+    rank of the gauge map on them: 0 (singular values [] against radius 0.0e+00; certified True)
+    directions that can move: n = 15 - 0 = 15
+    prediction (n_link >= 2, n_gauge <= 4, rank = n_gauge, 4 <= n <= 22): met
+gate 2, one nearby stationary point:
+    chart of 15 directions (dx 2.5e-09); Newton 3 steps; |t*|_max ~ 9.705257e-05
+    DF eigenvalues in [147.2078, 30454.0346]; negative: 0 (a saddle if any)
+    certificate: |Y F| + errors 1.61e-12; |I - Y DF| + errors 2.56e-05; ||Y|| 1.150e-02; L3 4.076e+04
+    -> one root in the box of radius 1.61e-12, unique up to 1.42e-04: True
+    coverage: chart tangents + gauge directions, smallest singular value 3.144e+00 against radius 1.6e-08: True -> full stationarity by symmetric criticality
+    background carried over the box: 1.86e-12 per entry
+gate 3, the same pair at the stationary point:
+    reduction controls pass (residuals <= 1.0e-14; constraints independent True)
+    N(5) = 0, N(7) = 2 (certified True); one line of each parity: True (lower: even); overlap sin <= 0.013622
+    re-identified: True
+    relaxed lines 6.0088715313, 6.0106415888; c in [0.0097249373, 0.0097881828], d in [0.0017068119, 0.0018333030]
+    control (saved level-2 midpoint): c in [0.0097566492, 0.0097577739], d in [0.0017690945, 0.0017713439]
+    delta c in [-3.2837e-05, +3.1534e-05] against 9.75e-4: below; |delta c| / threshold <= 0.0337
+    delta d in [-6.4532e-05, +6.4208e-05] against 1.77e-4: below; |delta d| / threshold <= 0.3646
+    reported: relaxed-to-relaxed, level 1's relaxed lower bound / level 2's relaxed upper bound: |c| 5.628, d 4.030
+    reported: at the relaxed point, ||grad S|| 6.09e-12 (restricted: 1.3582e-01); coupling 7.43e-14 (restricted: 2.4382e-04)
+verdict: the improvement holds at the lattice's own stationary point, within materiality

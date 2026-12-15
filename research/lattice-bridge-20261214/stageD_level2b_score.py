@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 R = json.load(open(HERE / "stageD_level2b.json"))
-V = json.load(open(HERE / "stageD_level2b_level1_validation.json"))
+V = json.load(open(HERE / "stageD_level2b_level1_validation_a2.json"))   # the scored run (3) ran under Amendment 2
 C0 = json.load(open(HERE / "stageD_level2.json"))
 
 v = V["validation"]

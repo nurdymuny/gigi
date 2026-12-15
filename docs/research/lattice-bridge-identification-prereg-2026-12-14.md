@@ -77,3 +77,42 @@ with $j\le4$ and $2r\le5$, so every content is a single irreducible pair). The s
 
 `research/lattice-bridge-20261214/identify.py` → `identify.json`, committed before the run. This registration will not
 change; amendments are numbered.
+
+## Amendment 1 (before any image is computed)
+
+**What I missed.** I registered I1 and I2 for both $(2,1)$ clusters at $s=0.5$ without noticing that they are exactly
+degenerate there. Table 1 of gauntlet A lists $6$ twice. Their values along the grid are:
+
+| $s$ | lower $(2,1)$ cluster | upper $(2,1)$ cluster |
+|---|---|---|
+| 0.2 | 4.21506 | 10.80208 |
+| 0.35 | 4.81187 | 7.96114 |
+| 0.5 | 6 | 6 |
+
+The values at 0.65 and 0.8 mirror these, so the two branches meet at $s=\tfrac12$. A degenerate pair has no individual
+eigenvectors: the builder returns an arbitrary basis of the joint eigenspace. So naming each cluster, and ordering the
+two, is undefined at $s=0.5$.
+
+**A1. Degenerate clusters form one group.**
+- Smooth clusters with the same $(j,r)$ and the same value (to $10^{-9}$ relative) are one group of $m$ clusters. Its image
+  is an $m$-dimensional subspace of the multiplicity space.
+- The group is named by the $m$ eigenlines with the largest overlaps, when their mean overlap
+  $\Omega=\frac1m\sum_{k\in\text{top }m}\omega_k$ is at least 0.75.
+  - Here $\omega_k=\mathrm{tr}(T^\top P_kT)/(m\dim)$, with $T$ an orthonormal basis of the projected image and $P_k$ the
+    projector onto eigenline $k$.
+- For $m=1$ this is the registered rule. On this grid only the $(2,1)$ pair at $s=0.5$ has $m=2$.
+
+**A2. I2 is not scored at $s=0.5$.** There is no order to compare.
+- It is scored for $3\boxtimes3$ at $s=0.2$, $0.35$, $0.65$ and $0.8$.
+- $4s\boxtimes4s$ never has both $(3,\tfrac32)$ clusters among the eight, so I2 has four scored points in all.
+
+**A3. I0's sector-0 control, made explicit.** At every $s$, the overlaps of the $(0,2)$ cluster with the two
+$1\boxtimes5$ eigenlines must match gauntlet A's $\omega_{\rm low}$ and $\omega_{\rm high}$ (`lattice_measure.json`) to
+$10^{-9}$.
+
+**A4. Which cases carry information.**
+- $1\boxtimes1$ and $2\boxtimes2$ hold a single lattice slice copy, so naming there is automatic; their gauge leakage is
+  the information.
+- The $(0,2)$ cluster repeats gauntlet A.
+- The new tests of the map are the clusters with $j\ge1$ in contents with several copies: $3\boxtimes3$ (3 copies),
+  $4s\boxtimes4s$ (4), and $2\boxtimes4s$, $4s\boxtimes2$, $5\boxtimes1$ (2 each). The results will count them separately.

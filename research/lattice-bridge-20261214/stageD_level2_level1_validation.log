@@ -1,0 +1,12 @@
+[   17.9s] level 1: 1440 points, 12240 links, 21600 triangles; 3x3 block: 48 link copies, 6 gauge copies
+[   21.4s] inputs: points 6.3e-16, *1 2.7e-16 (5 link orbits), *2 1.5e-14 (4 triangle orbits), U0 6.8e-16
+[   33.9s] weight bases: links 48 (sigma_m 8.894e-01, next 4.0e-15; dV 1.4e-12 = min(Wedin 4.0e-10, residual 1.4e-12)), gauge 6 (next 5.2e-15; dW 4.9e-13); ||dH|| 2.79e-12, ||dG|| 8.05e-14
+[   35.4s] reduction controls: residuals H 2.3e-15, M1 2.7e-15, G 4.1e-15, G^T M1 2.9e-15, mirror 5.0e-15 / 5.8e-15 (|M G - G M| 6.7e-16); constraint 6 x 48: smallest singular value 1.003e-01 vs 10 x radius 8.2e-11 -> pass True
+[   35.4s] reduced block: 48 copies, 6 constraints, 42 in the slice; lowest lines [6.051396143, 6.05878364, 80.023839351, 80.504635812]; eA 4.91e-10, eB 7.9e-13, eC 8.2e-12
+[   35.4s] counts: N(5.000000) = 0 (min|eig| 1.5e-02 vs 5.2e-10); N(7.000000) = 2 (min|eig| 1.1e-02 vs 5.3e-10); N(6.000000) = 0 (min|eig| 2.6e-03 vs 5.3e-10); N(40.000000) = 2 (min|eig| 2.0e-03 vs 5.5e-10); N(79.000000) = 2 (min|eig| 9.9e-04 vs 5.8e-10); N(6.055090) = 1 (min|eig| 1.9e-04 vs 5.3e-10)
+[   35.4s] parities: even part 19 copies (1 constraints): N(5), N(7), N(mid) = 0, 1, 1; odd part 29 (5): 0, 1, 0; one of each in [5, 7]: True; lower line even (mirror split errors 1.0e-10, 2.2e-12)
+[   35.5s] enclosures (per line): eta [1.7782794100389228e-08, 1.7782794100389228e-08]; c in [0.0550898737, 0.0550899093], |c| <= 0.0550899093; d in [0.0073874605, 0.0073875316]
+[   42.1s] image error: quadrature 2.4e-79/field (rho = 120), exp(tau Y) 1.5e-12/field (max eig residual 2.9e-15, pi_j unitarity 1.3e-15), smooth vectors 2.5e-11/field (sin 7.5e-13), arithmetic 1.7e-11; ||dM||_F <= 1.79e-10
+[   45.1s] overlap: sin_max 0.009454319 (+- 2.6e-13); pair vs exact 4.0e-07; image (Wedin sigma_2 1.134e+01, sigma_3 4.1e-15, M1, outside the basis 2.4e-15, projection) 5.96e-10; basis/slice 5.3e-09; metric 9.7e-09; certified bound 0.009455
+[   46.7s] off-shell (unrelaxed): ||grad S|| 2.2184e-01 (share in 1x1 1.000000, mirror-odd part 2.3e-12, dS/ds -1.6e-13); doublet-gauge coupling 2.383e-04 (slice residual 2.7e-12); coupling / split 0.0323
+[   46.7s] validation against square 1: counts [0, 2, 0, 2, 2, 1] (expected 0, 2, 0, 2, 2, 1); enclosures overlap square 1's: True; lower line even: True; overlap bound 0.009455

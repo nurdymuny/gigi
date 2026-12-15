@@ -1,0 +1,11 @@
+[    1.1s] level 0: 120 points, 720 links, 1200 triangles; 3x3 block: 4 link copies, 1 gauge copies
+[    1.3s] inputs: points 4.7e-16, *1 2.5e-16 (1 link orbits), *2 2.0e-15 (1 triangle orbits), U0 5.9e-16
+[    1.6s] weight bases: links 4 (sigma_m 1.837e+00, next 3.1e-15; dV 1.2e-12 = min(Wedin 1.8e-11, residual 1.2e-12)), gauge 1 (next 2.1e-15; dW 4.5e-13); ||dH|| 6.58e-13, ||dG|| 7.09e-14
+[    1.6s] reduction controls: residuals H 6.5e-16, M1 5.8e-16, G 9.9e-16, G^T M1 7.7e-16, mirror 1.1e-15 / 8.5e-16 (|M G - G M| 4.4e-16); constraint 1 x 4: smallest singular value 3.772e-01 vs 10 x radius 5.9e-11 -> pass True
+[    1.6s] reduced block: 4 copies, 1 constraints, 3 in the slice; lowest lines [6.374139609, 6.414345148, 75.984482555]; eA 1.08e-10, eB 6.4e-13, eC 5.9e-12
+[    1.6s] counts: N(5.000000) = 0 (min|eig| 1.4e-01 vs 1.2e-10); N(7.000000) = 2 (min|eig| 1.0e-01 vs 1.2e-10); N(6.000000) = 0 (min|eig| 6.8e-02 vs 1.2e-10); N(40.000000) = 2 (min|eig| 1.9e-02 vs 1.5e-10); N(79.000000) = 3 (min|eig| 9.9e-03 vs 1.7e-10); N(6.394242) = 1 (min|eig| 3.7e-03 vs 1.2e-10)
+[    1.6s] parities: even part 1 copies (0 constraints): N(5), N(7), N(mid) = 0, 1, 1; odd part 3 (1): 0, 1, 0; one of each in [5, 7]: True; lower line even (mirror split errors 2.4e-12, 7.2e-13)
+[    1.7s] enclosures (per line): eta [1e-09, 1e-09]; c in [0.3942423775, 0.3942423795], |c| <= 0.3942423795; d in [0.0402055365, 0.0402055405]
+[    2.1s] image error: quadrature 2.1e-69/field (rho = 80), exp(tau Y) 1.1e-12/field (max eig residual 4.6e-15, pi_j unitarity 1.0e-15), smooth vectors 1.3e-11/field (sin 7.5e-13), arithmetic 8.5e-12; ||dM||_F <= 9.02e-11
+[    2.3s] overlap: sin_max 0.003125859 (+- 7.9e-15); pair vs exact 2.2e-10; image (Wedin sigma_2 5.528e+00, sigma_3 4.1e-15, M1, outside the basis 1.0e-15, projection) 1.89e-11; basis/slice 3.3e-11; metric 7.0e-12; certified bound 0.003126
+[    2.3s] off-shell (unrelaxed): ||grad S|| 4.0429e-14 (share in 1x1 0.001186, mirror-odd part 8.5e-01, dS/ds -6.9e-16); doublet-gauge coupling 3.361e-15 (slice residual 3.0e-14); coupling / split 0.0000

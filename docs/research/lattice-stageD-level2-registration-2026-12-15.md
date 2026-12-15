@@ -1,6 +1,6 @@
 # Stage D, level 2: the midpoint doublet on a finer mesh, restricted to restricted (registration)
 
-Bee Rosa Davis · 15 December 2026 · **Approved with Amendment 1 (§9).**
+Bee Rosa Davis · 15 December 2026 · **Approved with Amendment 1 (§9); Amendment 2 is a wording fix (§10).**
 - The level-2 mesh was approved as a geometry-only amendment, made before any spectrum was computed.
 - Nothing on level 2 has been computed beyond its geometry.
 - The code will be validated on levels 0 and 1 and committed before the level-2 run.
@@ -152,7 +152,7 @@ block.
 1. **Reproduce level 1 first.** On level 1 the reduced code must reproduce square 1:
    - $N(5)=0$, $N(7)=2$, and two lines below 40 and below 79;
    - one line of each parity, $+1$ below and $-1$ above;
-   - enclosures containing square 1's;
+   - enclosures consistent with square 1's, meaning they intersect them (Amendment 2);
    - an overlap bound within 0.02.
 2. **Verify on V2 that the weighted maps respect the reduction.** The Hessian, the mass $M_1$, the gauge map $G$ and
    $G^\top M_1$ each carry the weight subspaces into the weight subspaces, checked with their residuals reported.
@@ -192,3 +192,10 @@ mpmath 1.3.0), as for square 1b, because Docker's engine still cannot start cont
 | c | The 392-to-340 reduction is a level-2 control (§6). | That is what makes a count in the small problem a count for the original block. |
 | d | The ratio trigger in §5 (coupling above 3.2% of the split) is dropped. The absolute gradient and coupling are reported alongside the ratio. | The ratio can double while the coupling is unchanged, just because the split halved. |
 | e | Bookkeeping: link lengths on stage B's arc convention (1.991×). | The draft's 1.98× was a chord ratio. |
+
+## 10. Amendment 2 (wording only; after the level-1 validation, before any level-2 computation)
+
+The validation criterion in §6 said the reduced code's level-1 enclosures must contain square 1's. The reduced problem
+is smaller, so its certificate is sharper; on level 1 its intervals lie inside square 1's. The criterion that tests
+correctness is consistency: two correct enclosures of the same exact quantity must intersect. §6 now says so. Nothing
+else changes, and no level-2 spectrum had been computed.

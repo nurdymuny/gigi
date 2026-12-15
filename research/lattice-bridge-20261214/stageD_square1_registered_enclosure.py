@@ -102,12 +102,10 @@ def main(out, level):
     encl = []
     for (r, below, above) in want:
         best = None
-        for eta in [10.0 ** (-k / 4) for k in range(8, 52)]:
+        for eta in [10.0 ** (-k / 4) for k in range(8, 52)]:            # scan the whole grid; keep the smallest certified
             cl, okl, _, _ = count(r - eta); ch, okh, _, _ = count(r + eta)
             if okl and okh and cl == below and ch == above:
                 best = eta
-            else:
-                break
         encl.append(dict(rho=r, eta=best, interval=[r - best, r + best] if best else None))
         log(f"line at {r:.12f}: endpoints certified down to eta = {best:.2e}" if best else f"line at {r:.12f}: not certified")
     l1, l2 = encl[0]["interval"], encl[1]["interval"]

@@ -146,3 +146,34 @@ The code is committed after that validation and before the level-2 run. The envi
   relaxed-to-relaxed.
 - **Unresolved:** tighten the enclosures before deciding.
 - **Gate 1 or 2 fails:** the stationary point is not certified, and no claim about it is made.
+
+## 7. Amendment 1 (after the first level-2 run, before the second)
+
+**What the first run showed** (`stageD_level2b_run1.log`).
+- **Gate 1 passed.**
+  - There are 15 mirror-even invariant link directions (44 invariant, mirror trace −14, 21 orbits).
+  - All four invariant gauge copies are mirror-odd, so the rank subtracted is 0, and n = 15. Subtracting all four by
+    default would have given the wrong count, 11.
+- **Gate 2 passed.**
+  - One stationary point, in a box of radius $3.7\times10^{-10}$, unique up to $1.6\times10^{-4}$.
+  - Coverage is certified (rank 15), so the point is stationary in every direction.
+  - It is a minimum along all 15 symmetric directions; the breathing mode, the only unstable one, is mirror-odd.
+- **Gate 3 was not certified.**
+  - The background carried over that box ($1.3\times10^{-9}$ per entry) inflated the level-2 certificate's radius to
+    $3.4\times10^{-4}$.
+  - $N(5)=0$ and $N(7)=2$ certified; the parity split and the line enclosures did not.
+  - The code then crashed in the joint-enclosure fallback (a bug), so no changes were scored.
+
+**Why the box was wide.** The error on $F(\tilde t)$ came from an a priori rounding bound on the gradient,
+$3.7\times10^{-8}$, against an actual residual of $6\times10^{-14}$.
+
+**The change.**
+- $F(\tilde t)$ is evaluated in Arb ball arithmetic. Every triangle's contribution, the weights, the background
+  $U^\ast(\tilde t)$ (enclosed for every chart direction within its distance bound) and the chart tangents are computed
+  as balls.
+- Nothing else changes: the gates, the thresholds, the certificate's other terms, the control, and the numpy and scipy
+  versions.
+- The crash is fixed: an uncertified enclosure is now reported as such.
+- The library: `python-flint` 0.9.0, already present from the 25–26 November S_C work; nothing was downloaded.
+
+**What I will report:** both runs.

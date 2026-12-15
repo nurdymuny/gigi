@@ -1,0 +1,23 @@
+[   27.7s] level 2: 13680 points, 103680 links; 3x3 block 392/52
+[   59.0s] inputs: points 6.3e-16, *1 4.1e-16, *2 8.2e-14, U0 7.1e-16
+[  103.1s] gate 1: mirror-even invariant link fields 15 (Gamma-invariant 44, mirror trace -14.000000000; 21 orbits); gauge fields 0 (Gamma-invariant 4, mirror trace -4.000000000); rank of G on them 0 (singular values [] vs radius 0.0e+00; certified True); directions that can move: n = 15
+[  147.2s] gate 2: chart of 15 direction(s); dx 4.1e-11; Newton 3 steps, |t~|_max 6.581062e-05; DF eigenvalues in [147.2078, 30454.0346] (0 negative)
+[  244.5s] gate 2: |F(t~)| 6.27e-14 (+- 3.7e-08); |I - Y DF| 2.84e-07; ||Y|| 1.001e-02; L3 4.076e+04; certified: one root in the box of radius 3.69e-10, unique up to 1.63e-04 -> True
+[  245.5s] gate 2: chart tangents + gauge directions at the root: rank 15 of 15, smallest singular value 3.144e+00 vs radius 1.0e-06 -> they span the fixed tangent space: True
+[  328.3s] gate 2: background over the box carried as 1.27e-09 per entry (control 7.11e-16)
+[  328.4s] inputs: points 6.3e-16, *1 4.1e-16 (21 link orbits), *2 8.2e-14 (27 triangle orbits), U0 1.3e-09
+[ 1050.3s] weight bases: links 392 (sigma_m 2.234e+00, next 3.3e-14; dV 5.5e-07 = min(Wedin 7.1e-05, residual 5.5e-07)), gauge 52 (next 6.6e-15; dW 5.7e-13); ||dH|| 3.63e-06, ||dG|| 6.08e-08
+[ 1126.1s] reduction controls: residuals H 4.1e-15, M1 4.9e-15, G 4.4e-15, G^T M1 3.3e-15, mirror 1.0e-14 / 5.4e-15 (|M G - G M| 7.8e-16); constraint 52 x 392: smallest singular value 2.415e-02 vs 10 x radius 1.3e-05 -> pass True
+[ 1126.1s] reduced block: 392 copies, 52 constraints, 340 in the slice; lowest lines [6.008871531, 6.010641589, 111.189260595, 111.216505707]; eA 3.38e-04, eB 1.6e-07, eC 1.3e-06
+[ 1126.3s] counts: N(5.000000) = 0 (min|eig| 1.7e-03 vs 3.4e-04); N(7.000000) = 2 (min|eig| 1.2e-03 vs 3.4e-04); N(6.000000) = 0 (NOT certified) (min|eig| 2.4e-04 vs 3.4e-04); N(40.000000) = 2 (NOT certified) (min|eig| 2.1e-04 vs 3.5e-04); N(79.000000) = 2 (NOT certified) (min|eig| 1.1e-04 vs 3.5e-04); N(6.009757) = 1 (NOT certified) (min|eig| 2.4e-05 vs 3.4e-04)
+[ 1130.7s] parities: even part 175 copies (17 constraints): N(5), N(7), N(mid) = 0, 1, 1; odd part 217 (35): 0, 1, 0; one of each in [5, 7]: False; lower line None (mirror split errors 8.4e-07, 1.2e-10)
+Traceback (most recent call last):
+  File "/Users/bdavis/gigi-lattice-bridge/research/lattice-bridge-20261214/stageD_level2b.py", line 386, in <module>
+    main(sys.argv[1], int(sys.argv[2]))
+  File "/Users/bdavis/gigi-lattice-bridge/research/lattice-bridge-20261214/stageD_level2b.py", line 347, in main
+    X = L2.certify(C, pts, dev_P, mL, mG, level, log, bg=b, dev_U=dev_box, devs=devs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bdavis/gigi-lattice-bridge/research/lattice-bridge-20261214/stageD_level2.py", line 307, in certify
+    lo_, hi_ = rho[0] - best, rho[1] + best
+               ~~~~~~~^~~~~~
+TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'

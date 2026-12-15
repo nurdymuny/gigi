@@ -1,0 +1,41 @@
+{
+ "gate1": {
+  "links": {
+   "orbits": [
+    {
+     "size": 720,
+     "stabilizer": 20,
+     "fixed": 1,
+     "mirror_same_orbit": true,
+     "mirror_trace": -0.9999999999999997
+    }
+   ],
+   "dim_gamma": 1,
+   "mirror_trace": -0.9999999999999997,
+   "dim_K": 0,
+   "err": 2.8954362857234906e-12
+  },
+  "sites": {
+   "orbits": [
+    {
+     "size": 120,
+     "stabilizer": 120,
+     "fixed": 0,
+     "mirror_same_orbit": true,
+     "mirror_trace": -1.4802973661668757e-17
+    }
+   ],
+   "dim_gamma": 0,
+   "mirror_trace": -1.4802973661668757e-17,
+   "dim_K": 0,
+   "err": 3.570567769469861e-13
+  },
+  "n_link": 0,
+  "n_gauge": 0,
+  "rank": 0,
+  "n": 0
+ },
+ "stop": "gate 1: no mirror-even invariant link fields; the midpoint is critical by symmetric criticality",
+ "level": 0,
+ "seconds": 1.3898239135742188
+}

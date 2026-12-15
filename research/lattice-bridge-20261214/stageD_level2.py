@@ -181,12 +181,15 @@ def weight_basis(C, Pfun, N, m, dP, seed):
 
 
 # ------------------------------------------------------------------ the certificate on one level
-def certify(C, pts, dev_P, mL, mG, level, log):
+def certify(C, pts, dev_P, mL, mG, level, log, bg=None, dev_U=None, devs=None):
+    """With bg and dev_U given (a relaxed background and its certified distance to the exact one), the same certificate
+    runs at that background; with neither, at the restricted midpoint as registered for level 2."""
     out = {}
-    dev_s1, dev_s2, n_lo, n_to = weight_devs(C, pts)
-    bg = C.background(S)
-    U0iv = Q.u0_intervals(C, pts)
-    dev_U = Q.dev_from_intervals(bg["U"], U0iv)
+    dev_s1, dev_s2, n_lo, n_to = devs if devs is not None else weight_devs(C, pts)
+    if bg is None:
+        bg = C.background(S)
+        U0iv = Q.u0_intervals(C, pts)
+        dev_U = Q.dev_from_intervals(bg["U"], U0iv)
     out["inputs"] = dict(points=dev_P, star1=dev_s1, star2=dev_s2, U0=dev_U, link_orbits=n_lo, triangle_orbits=n_to)
     log(f"inputs: points {dev_P:.1e}, *1 {dev_s1:.1e} ({n_lo} link orbits), *2 {dev_s2:.1e} ({n_to} triangle orbits), U0 {dev_U:.1e}")
     H = C.hessian(bg); G = C.gauge_map(bg); M1 = C.M1

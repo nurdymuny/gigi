@@ -1,0 +1,4 @@
+Every block j <= 6, s in {0.2, 0.35, 0.5, 0.7, 1.3, -0.4}; residuals relative to the operator scale:
+   [M, C]                 7.2e-17
+   M - formula            5.5e-16
+   PHP - slice formula    6.9e-16

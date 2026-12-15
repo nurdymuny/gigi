@@ -5,7 +5,13 @@ $(2,1)$ modes cross at $s=\tfrac12$ ([bridge results](lattice-bridge-identificat
 an exact identity. Receipts are in `research/lattice-bridge-20261214/`:
 - `curl_commutes.py` → `curl_commutes.txt`: numerical checks of every identity the proof uses, and of the conclusion, from
   the builder;
-- `curl_identity.py` → `curl_identity.txt`: the symbolic last step, done in sympy.
+- `curl_identity.py` → `curl_identity.txt`: the symbolic last step, done in sympy;
+- `curl_affine_identity.py` → `curl_affine_identity.txt`: the short proof found on the second literature read.
+
+**Update after the second literature read (same day).** The commutation is not new. It follows in one line from the
+classical background-gauge operator along this path: van Baal and Hari Dass (1992, eq. 24), after 't Hooft (1976). The
+step is to recognise its non-Casimir part as the curl; see *The short proof*. I keep the longer proof below as written,
+but I claim no priority for the theorem.
 
 ## In plain words
 
@@ -20,13 +26,18 @@ besides its energy: its curl, a handedness.
 - At $s=\tfrac12$ the mirror is a symmetry, so the two modes must have the same energy there.
 - The same holds for every such pair in a class that the mirror maps to itself; the $(3,\tfrac32)$ pair at 13 is the next.
 
-**What is already known (literature read on 14 December, below).**
-- *The tie itself is old.* Volkov (1996) wrote the sphaleron's fluctuation operator through the two spins alone. That
-  makes every copy of a class tie at $s=\tfrac12$, and van den Heuvel (1996) notes the degeneracy.
-- *The operator along the path is old too.* van den Heuvel's thesis gives the gauge-fixed operator along the whole path
-  in closed form. It computes its spectrum only by expansion and never mentions a conserved curl or a crossing.
-- *What this note adds.* The commutation along the whole path, and with it the curl label. That label says the tied modes
-  are two branches that never mix anywhere on the path, which is why they cross rather than repel.
+**What is already known (two literature reads on 14 December, below).**
+- *The operator along the path is classical.* van Baal and Hari Dass (1992) write the gauge-fixed operator along the
+  whole path through the spins, after 't Hooft's 1976 instanton computation. Rewritten, it is the Casimirs plus
+  $2(2s-1)$ times the curl. That makes the commutation and the curl label immediate.
+- *The tie is classical too.* At $s=\tfrac12$ the curl's coefficient vanishes, so the operator is pure Casimirs and every
+  copy of a class ties (van Baal and Hari Dass 1992; Volkov 1996).
+- *What this note adds.*
+  - The recognition that the non-Casimir part is exactly the Chern–Simons Hessian $\ast D_A$. I did not find it stated in
+    what I read.
+  - Its consequences for the lattice.
+
+  That is a remark on a 1992 formula, not a new theorem.
 
 **The 600-cell keeps the mirror but not the curl.**
 - With no second number to keep them apart, the two lattice modes mix and repel. That is the gap of 0.036.
@@ -51,6 +62,40 @@ smaller structure does not keep.
 | $P$ | the orthogonal projector onto the Coulomb slice $\ker G^\ast$ (the builder's slice) |
 | $\mu$ | $2s(s-1)$ |
 
+## The short proof (after van Baal and Hari Dass)
+
+**The identity.** Let $M(s)=H(s)+D_AD_A^\ast$ be the Feynman background-gauge operator. Let $\vec L^2$ be the left
+Casimir and $\vec R^{\,2}$ the right Casimir (right translation together with colour). Then, on the whole space of
+fields,
+$$M(s)=4s\,\vec R^{\,2}+4(1-s)\,\vec L^2-8s(1-s)+2(2s-1)\,\ast D_{A_s}.$$
+
+*Where it comes from.*
+- van Baal and Hari Dass (1992, eq. 24) write, with $u=2s$,
+  $$M=2u(\vec L_1+\vec S+\vec T)^2-2(u-1)(\vec L_1+\vec S)^2+2\vec L_1^2-2u(u-1)\,\vec T\cdot\vec S-2u(2-u).$$
+- Their $\vec L_1+\vec S+\vec T$ is our $\vec R$; $\vec L_1$ is the left spin, $\vec S$ the frame spin and $\vec T$ the
+  colour spin.
+- In the same operators the curl is $\ast D_{A_s}=-2\vec S\cdot(\vec L_1+s\vec T)-2$. So
+  $(\vec L_1+\vec S)^2+u\,\vec T\cdot\vec S=\vec L_1^2-\ast D_{A_s}$, and the identity follows.
+
+*Checked* on every block $j\le6$ at six values of $s$ (`curl_affine_identity.txt`): the residual is
+$5.5\times10^{-16}$, and $[M,\ast D_A]$ vanishes to $7\times10^{-17}$.
+
+**The theorem in one line.** On the slice $PD_A=0$, so $PHP=PMP$. On every block
+$$PHP=4s\,r(r+1)+4(1-s)\,\ell(\ell+1)-8s(1-s)+2(2s-1)\,P(\ast D_A)P,\qquad \ell=j/2.$$
+The gauge-fixed Hessian is an affine function of the compressed curl, so the two commute (residual
+$6.9\times10^{-16}$).
+
+*Example.* At $s=0.2$ in block $(2,1)$ the constant is $6.72$ and the slope $-1.2$. The curls $+2.087450$ and $-3.401736$
+give $4.21506$ and $10.80208$, the two Hessian values.
+
+**What it explains.**
+- *Every gauge-fixed eigenvalue along the path:* read it off the compressed curl's eigenvalue through the formula above,
+  with $r$ and $\ell$ the block's spins.
+- *The tie at $\tfrac12$.* The curl's coefficient $2(2s-1)$ vanishes there, so the operator is pure Casimirs,
+  $2(\ell(\ell+1)+r(r+1)-1)$: Volkov's formula.
+- *The lattice gap.* At $\tfrac12$ the smooth operator collapses to Casimirs of the continuous $SU(2)\times SU(2)$. The
+  600-cell's symmetry is a finite group with no Casimirs, so nothing makes its copies tie.
+
 ## Theorem
 
 For every real $s$, $[PHP,\,PCP]=0$.
@@ -58,7 +103,9 @@ For every real $s$, $[PHP,\,PCP]=0$.
 Checked directly (`curl_commutes.txt`, §2): in every sector $j\le6$, at nine values of $s$ from $-0.4$ to $1.7$, the
 relative commutator is at most $1.5\times10^{-15}$.
 
-## Proof
+## A longer, independent proof
+
+I wrote this before I found the identity above. It is correct, and I keep it, but it is no longer needed.
 
 **Step 1 (linearity).** $D_{A_s}=d+s[\theta,\cdot\,]$ in every form degree, so $C=C_0+sT$ and $G=G_0+sJ$, with $C_0=\ast d$
 and $G_0=d$.
@@ -206,37 +253,41 @@ $4\mu(s-\tfrac12)\theta$): the sphaleron of the finite-volume work on $S^3$. The
 path through it, written $c=-u\,\delta$ with $u=2s$ in van Baal's school.
 
 **Known.**
-- **M. S. Volkov, Phys. Rev. D 54 (1996) 5014 (hep-th/9604054), §5; and *Sphaleron on $S^3$* (hep-th/9609200).**
-  - Background gauge, full space of fluctuations, spectra only at the vacuum and the sphaleron.
-  - Eq. (5.14) gives the sphaleron operator as $2(\vec L^2+(\vec L+\vec S+\vec T)^2-1)$, a function of the two spins only.
-  - Eqs. (5.15)–(5.17) give the spectrum in closed form, which contains our sphaleron ties.
-  - No path, no curl, no crossings.
-- **B. M. van den Heuvel, *Non-perturbative phenomena in gauge theory on $S^3$* (Leiden thesis, 1996, with van Baal),
-  §4.3.**
-  - Eq. (4.3.18) gives the background-gauge vector operator along the whole path in closed form, built from $\vec L^2$,
-    $\vec K^2$, $\vec L\cdot\vec T$ and $\vec S\cdot\vec T$.
-  - §4.3.4 says its eigenvalues could be had exactly but are tedious. It expands in $u$ about the vacuum (Bloch
-    perturbation theory, tenth order; the potential's expansion converges out to about $u\approx0.6$) and about the
-    sphaleron, where it notes that the level is degenerate.
-  - It expects the $u\leftrightarrow2-u$ symmetry.
-  - No operator beyond the spins is said to commute, and no crossing is discussed.
-- **van den Heuvel's letter (hep-lat/9604017) and proceedings (hep-lat/9608018):** the same setting, with nothing more on
-  these points.
+- **P. van Baal and N. D. Hari Dass, Nucl. Phys. B385 (1992) 185, §2.**
+  - Eq. (19) gives the background-gauge operator along the whole path,
+    $\big((2\vec L_1+u\vec T)^2+1\big)\delta_{ij}+2u(2-u)\,\vec T\cdot\vec S_{ij}$, identified with 't Hooft's 1976 instanton
+    operator.
+  - Eqs. (23)–(24) rewrite it through the spins. Eq. (24) is our identity, once its bracket is read as the curl.
+  - At $u=1$ they get the spectrum in closed form with one negative mode ($-2$), and conclude that the midpoint is the
+    sphaleron.
+  - No curl, commutation or crossing is mentioned.
+- **M. S. Volkov, Phys. Rev. D 54 (1996) 5014, §5, and *Sphaleron on $S^3$*:** the sphaleron operator
+  $2(\vec L^2+(\vec L+\vec S+\vec T)^2-1)$ and its spectrum in closed form (eqs. 5.14–5.17).
+- **B. M. van den Heuvel, Leiden thesis (1996), §4.3:** the operator along the path (eq. 4.3.18) and its spectrum by
+  expansion in $u$. It notes the degeneracy at the sphaleron.
+- **van den Heuvel's letter and proceedings (hep-lat/9604017, hep-lat/9608018):** nothing more on these points.
 
-**Not found in anything read.**
-- The commutation of the Coulomb-slice Hessian with the compressed curl along the path.
-- The curl label.
-- The crossings along the path.
-
-The closest object is van den Heuvel's full-space operator. Our statement is about its slice compression, which that work
-never forms.
+**Read, and not relevant.**
+- Koller and van Baal, Nucl. Phys. B302 (1988) 1 and Nucl. Phys. B (Proc. Suppl.) 4 (1988) 47. Both are about the
+  three-torus, not the sphere.
+- The Floer-theory literature on the curl-type (odd signature) operator: Kirk and Klassen (1994);
+  Boden–Herald–Kirk–Klassen on Dehn surgeries; the Boden–Herald–Kirk survey; Himpel's lecture notes.
+  - All work with flat connections (Brieskorn spheres, Dehn surgeries, cut-and-paste).
+  - None computes the operator along the non-flat path $s\theta$, or mentions the Yang–Mills Hessian.
+  - Parts of the last two were read only in summary.
 
 **Not read.**
-- Koller and van Baal's 1988 paper. It predates arXiv, and the thesis builds on it.
-- The mathematical literature on the Chern–Simons Hessian along this path (spectral flow, Floer gradings).
+- 't Hooft, Phys. Rev. D 14 (1976) 3432, where van Baal and Hari Dass say the operator comes from. The recognition of the
+  curl may be there, or in the four-dimensional instanton literature that followed.
+- Bourguignon and Lawson (1981) and Laquer (1984), on Yang–Mills stability at the canonical connection. The open copies
+  did not load. They may hold the sphaleron's Casimir form in mathematical language.
 
-**What I claim.** The theorem along the whole path, with its proof, as new as far as these sources go. The tie at the
-sphaleron itself is not mine; it is Volkov's closed form.
+**What I claim.** Nothing new about the operator. The commutation is a one-line consequence of van Baal and Hari Dass's
+eq. (24). What this note adds:
+- the remark that the non-Casimir part is exactly $\ast D_A$;
+- what that says about the lattice.
+
+I did not find the remark stated, but it may well be in 't Hooft's paper or the instanton literature after it.
 
 ## Next
 

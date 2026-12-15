@@ -1,0 +1,239 @@
+{
+ "level1": {
+  "points": 1440,
+  "links": 12240,
+  "triangles": 21600,
+  "tets": 10800,
+  "link_chord": {
+   "min": 0.23130503899513222,
+   "max": 0.3857076784017709,
+   "mean": 0.30251206228646454
+  },
+  "star1": {
+   "min": 0.00016405385725016188,
+   "max": 0.17012475802027135,
+   "nonpositive": 0
+  },
+  "star2": {
+   "min": 0.3341335674483306,
+   "max": 6.1670348339221635,
+   "nonpositive": 0
+  },
+  "M1_condition": 1037.0055350838359,
+  "content_3x3": {
+   "link": 48.0,
+   "gauge": 6.0,
+   "link_orbits": 5,
+   "site_orbits": 3
+  },
+  "link_orbit_table": [
+   {
+    "size": 1440,
+    "stabilizer": 10,
+    "mult": 7.0
+   },
+   {
+    "size": 2400,
+    "stabilizer": 6,
+    "mult": 9.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 14.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 13.0
+   },
+   {
+    "size": 1200,
+    "stabilizer": 12,
+    "mult": 4.999999999999999
+   }
+  ],
+  "content_1x1": {
+   "link": 6.0,
+   "gauge": 1.924386576016938e-16,
+   "link_orbits": 5,
+   "site_orbits": 3
+  }
+ },
+ "level2": {
+  "points": 13680,
+  "links": 103680,
+  "triangles": 180000,
+  "tets": 90000,
+  "link_chord": {
+   "min": 0.09516688089304536,
+   "max": 0.19462431174279415,
+   "mean": 0.14138622028663442
+  },
+  "star1": {
+   "min": 5.5086348043991225e-05,
+   "max": 0.10116434793886703,
+   "nonpositive": 0
+  },
+  "star2": {
+   "min": 0.17967019710594817,
+   "max": 17.199748573103435,
+   "nonpositive": 0
+  },
+  "M1_condition": 1836.4685903316467,
+  "content_3x3": {
+   "link": 392.0,
+   "gauge": 52.0,
+   "link_orbits": 21,
+   "site_orbits": 8
+  },
+  "link_orbit_table": [
+   {
+    "size": 1440,
+    "stabilizer": 10,
+    "mult": 7.0
+   },
+   {
+    "size": 2400,
+    "stabilizer": 6,
+    "mult": 9.0
+   },
+   {
+    "size": 1440,
+    "stabilizer": 10,
+    "mult": 7.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 13.0
+   },
+   {
+    "size": 2400,
+    "stabilizer": 6,
+    "mult": 9.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 13.0
+   },
+   {
+    "size": 2400,
+    "stabilizer": 6,
+    "mult": 9.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 14.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 14.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 13.0
+   },
+   {
+    "size": 3600,
+    "stabilizer": 4,
+    "mult": 14.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   },
+   {
+    "size": 7200,
+    "stabilizer": 2,
+    "mult": 27.0
+   }
+  ],
+  "content_1x1": {
+   "link": 44.0,
+   "gauge": 4.0,
+   "link_orbits": 21,
+   "site_orbits": 8
+  },
+  "gamma_invariant": true,
+  "min_tet_volume": 0.00016607543653237122,
+  "euler": 0,
+  "link_orbit_sizes": [
+   1440,
+   1440,
+   2400,
+   2400,
+   2400,
+   3600,
+   3600,
+   3600,
+   3600,
+   3600,
+   3600,
+   7200,
+   7200,
+   7200,
+   7200,
+   7200,
+   7200,
+   7200,
+   7200,
+   7200,
+   7200
+  ]
+ },
+ "check_level1": {
+  "star1": 2.220446049250313e-16,
+  "star2": 1.2823075934420558e-14
+ },
+ "chord_ratio": {
+  "max": 1.9818062550762057,
+  "mean": 2.1396148908512957
+ },
+ "seconds": 51.723259925842285
+}

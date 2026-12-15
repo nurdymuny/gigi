@@ -1,0 +1,2 @@
+level 0: |tr Ad - chi_3| 4.4e-16; |Ad(a)Ad(b) - Ad(ab)| 1.7e-16; weight projector rank 4 (sigma_r 5.75e+00, sigma_r+1 1.2e-14); |P_w^2 - P_w| 1.5e-16; inside 3x3 block 2.5e-16; |M P_w - P_w M| 1.5e-16
+level 1: |tr Ad - chi_3| 4.4e-16; |Ad(a)Ad(b) - Ad(ab)| 1.7e-16; weight projector rank 48 (sigma_r 1.03e+00, sigma_r+1 4.5e-15); |P_w^2 - P_w| 1.8e-16; inside 3x3 block 2.2e-16; |M P_w - P_w M| 1.4e-16

@@ -1,0 +1,105 @@
+{"s": 0.2, "j": 0, "r": 0.0, "m": 1, "content": "1x1", "smooth": 0.16, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [0.21294], "gauge_leak": 0.0, "leak": 1.4e-13, "dim": "1/1"}
+{"s": 0.2, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 4.21506, "Omega": 0.999997, "named": [0], "n_lines": 3, "lattice": [4.14303], "gauge_leak": 0.000177, "leak": 3.88e-13, "dim": "9/9"}
+{"s": 0.2, "j": 1, "r": 0.5, "m": 1, "content": "2x2", "smooth": 4.41581, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [4.43526], "gauge_leak": 0.000109, "leak": 2.52e-13, "dim": "4/4"}
+{"s": 0.2, "j": 0, "r": 2.0, "m": 1, "content": "1x5", "smooth": 6.4, "Omega": 1.0, "named": [0], "n_lines": 2, "lattice": [6.23286], "gauge_leak": 0.0, "leak": 8.75e-14, "dim": "5/5"}
+{"s": 0.2, "j": 1, "r": 1.5, "m": 1, "content": "2x4s", "smooth": 7.38447, "Omega": 1.0, "named": [0], "n_lines": 2, "lattice": [7.19803], "gauge_leak": 0.00023, "leak": 2.48e-13, "dim": "8/8"}
+{"s": 0.2, "j": 3, "r": 0.5, "m": 1, "content": "4sx2", "smooth": 8.00495, "Omega": 0.999999, "named": [0], "n_lines": 2, "lattice": [7.82072], "gauge_leak": 8.8e-05, "leak": 5.17e-13, "dim": "8/8"}
+{"s": 0.2, "j": 3, "r": 1.5, "m": 1, "content": "4sx4s", "smooth": 9.88408, "Omega": 0.999988, "named": [0], "n_lines": 4, "lattice": [9.34593], "gauge_leak": 0.000165, "leak": 5.13e-13, "dim": "16/16"}
+{"s": 0.2, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 10.80208, "Omega": 0.999947, "named": [1], "n_lines": 3, "lattice": [10.27863], "gauge_leak": 0.000138, "leak": 3.76e-13, "dim": "9/9"}
+{"s": 0.35, "j": 0, "r": 0.0, "m": 1, "content": "1x1", "smooth": -1.46, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [-1.51108], "gauge_leak": 0.0, "leak": 1.57e-13, "dim": "1/1"}
+{"s": 0.35, "j": 1, "r": 0.5, "m": 1, "content": "2x2", "smooth": 1.99763, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [1.98966], "gauge_leak": 0.000117, "leak": 2.63e-13, "dim": "4/4"}
+{"s": 0.35, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 4.81187, "Omega": 0.999959, "named": [0], "n_lines": 3, "lattice": [4.65953], "gauge_leak": 0.000371, "leak": 3.93e-13, "dim": "9/9"}
+{"s": 0.35, "j": 1, "r": 1.5, "m": 1, "content": "2x4s", "smooth": 6.93643, "Omega": 0.999999, "named": [0], "n_lines": 2, "lattice": [6.74518], "gauge_leak": 0.000379, "leak": 2.58e-13, "dim": "8/8"}
+{"s": 0.35, "j": 3, "r": 0.5, "m": 1, "content": "4sx2", "smooth": 7.39889, "Omega": 0.999998, "named": [0], "n_lines": 2, "lattice": [7.21321], "gauge_leak": 0.000229, "leak": 5.21e-13, "dim": "8/8"}
+{"s": 0.35, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 7.96114, "Omega": 0.999967, "named": [1], "n_lines": 3, "lattice": [7.65901], "gauge_leak": 0.000322, "leak": 3.82e-13, "dim": "9/9"}
+{"s": 0.35, "j": 0, "r": 2.0, "m": 1, "content": "1x5", "smooth": 8.2, "Omega": 1.0, "named": [0], "n_lines": 2, "lattice": [7.91662], "gauge_leak": -0.0, "leak": 1.02e-13, "dim": "5/5"}
+{"s": 0.35, "j": 3, "r": 1.5, "m": 1, "content": "4sx4s", "smooth": 11.12404, "Omega": 0.999922, "named": [0], "n_lines": 4, "lattice": [10.35415], "gauge_leak": 0.000329, "leak": 5.17e-13, "dim": "16/16"}
+{"s": 0.5, "j": 0, "r": 0.0, "m": 1, "content": "1x1", "smooth": -2.0, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [-2.10292], "gauge_leak": 0.0, "leak": 1.73e-13, "dim": "1/1"}
+{"s": 0.5, "j": 1, "r": 0.5, "m": 1, "content": "2x2", "smooth": 1.0, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [0.94046], "gauge_leak": 0.0, "leak": 2.74e-13, "dim": "4/4"}
+{"s": 0.5, "j": 2, "r": 1.0, "m": 2, "content": "3x3", "smooth": 6.0, "Omega": 0.999995, "named": [0, 1], "n_lines": 3, "lattice": [5.76546, 5.80183], "gauge_leak": 0.00043, "leak": 3.94e-13, "dim": "18/18"}
+{"s": 0.5, "j": 3, "r": 0.5, "m": 1, "content": "4sx2", "smooth": 7.0, "Omega": 0.999998, "named": [0], "n_lines": 2, "lattice": [6.80226], "gauge_leak": 0.000358, "leak": 5.26e-13, "dim": "8/8"}
+{"s": 0.5, "j": 1, "r": 1.5, "m": 1, "content": "2x4s", "smooth": 7.0, "Omega": 0.999998, "named": [0], "n_lines": 2, "lattice": [6.80226], "gauge_leak": 0.000358, "leak": 2.69e-13, "dim": "8/8"}
+{"s": 0.5, "j": 0, "r": 2.0, "m": 1, "content": "1x5", "smooth": 10.0, "Omega": 0.999999, "named": [0], "n_lines": 2, "lattice": [9.60534], "gauge_leak": -0.0, "leak": 1.17e-13, "dim": "5/5"}
+{"s": 0.5, "j": 4, "r": 0.0, "m": 1, "content": "5x1", "smooth": 10.0, "Omega": 0.999999, "named": [0], "n_lines": 2, "lattice": [9.60534], "gauge_leak": 0.0, "leak": 6.53e-13, "dim": "5/5"}
+{"s": 0.65, "j": 0, "r": 0.0, "m": 1, "content": "1x1", "smooth": -1.46, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [-1.51108], "gauge_leak": -0.0, "leak": 1.83e-13, "dim": "1/1"}
+{"s": 0.65, "j": 1, "r": 0.5, "m": 1, "content": "2x2", "smooth": 1.99763, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [1.98966], "gauge_leak": 0.000117, "leak": 2.84e-13, "dim": "4/4"}
+{"s": 0.65, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 4.81187, "Omega": 0.999959, "named": [0], "n_lines": 3, "lattice": [4.65953], "gauge_leak": 0.000371, "leak": 3.97e-13, "dim": "9/9"}
+{"s": 0.65, "j": 3, "r": 0.5, "m": 1, "content": "4sx2", "smooth": 6.93643, "Omega": 0.999999, "named": [0], "n_lines": 2, "lattice": [6.74518], "gauge_leak": 0.000379, "leak": 5.3e-13, "dim": "8/8"}
+{"s": 0.65, "j": 1, "r": 1.5, "m": 1, "content": "2x4s", "smooth": 7.39889, "Omega": 0.999998, "named": [0], "n_lines": 2, "lattice": [7.21321], "gauge_leak": 0.000229, "leak": 2.81e-13, "dim": "8/8"}
+{"s": 0.65, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 7.96114, "Omega": 0.999967, "named": [1], "n_lines": 3, "lattice": [7.65901], "gauge_leak": 0.000322, "leak": 4.03e-13, "dim": "9/9"}
+{"s": 0.65, "j": 4, "r": 0.0, "m": 1, "content": "5x1", "smooth": 8.2, "Omega": 1.0, "named": [0], "n_lines": 2, "lattice": [7.91662], "gauge_leak": 0.0, "leak": 6.57e-13, "dim": "5/5"}
+{"s": 0.65, "j": 3, "r": 1.5, "m": 1, "content": "4sx4s", "smooth": 11.12404, "Omega": 0.999922, "named": [0], "n_lines": 4, "lattice": [10.35415], "gauge_leak": 0.000329, "leak": 5.09e-13, "dim": "16/16"}
+{"s": 0.65, "j": 0, "r": 2.0, "m": 1, "content": "1x5", "smooth": 11.8, "Omega": 0.999991, "named": [0], "n_lines": 2, "lattice": [11.26646], "gauge_leak": 0.0, "leak": 1.34e-13, "dim": "5/5"}
+{"s": 0.8, "j": 0, "r": 0.0, "m": 1, "content": "1x1", "smooth": 0.16, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [0.21294], "gauge_leak": -0.0, "leak": 2.08e-13, "dim": "1/1"}
+{"s": 0.8, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 4.21506, "Omega": 0.999997, "named": [0], "n_lines": 3, "lattice": [4.14303], "gauge_leak": 0.000177, "leak": 4.05e-13, "dim": "9/9"}
+{"s": 0.8, "j": 1, "r": 0.5, "m": 1, "content": "2x2", "smooth": 4.41581, "Omega": 1.0, "named": [0], "n_lines": 1, "lattice": [4.43526], "gauge_leak": 0.000109, "leak": 2.92e-13, "dim": "4/4"}
+{"s": 0.8, "j": 4, "r": 0.0, "m": 1, "content": "5x1", "smooth": 6.4, "Omega": 1.0, "named": [0], "n_lines": 2, "lattice": [6.23286], "gauge_leak": 0.0, "leak": 6.62e-13, "dim": "5/5"}
+{"s": 0.8, "j": 3, "r": 0.5, "m": 1, "content": "4sx2", "smooth": 7.38447, "Omega": 1.0, "named": [0], "n_lines": 2, "lattice": [7.19803], "gauge_leak": 0.00023, "leak": 5.33e-13, "dim": "8/8"}
+{"s": 0.8, "j": 1, "r": 1.5, "m": 1, "content": "2x4s", "smooth": 8.00495, "Omega": 0.999999, "named": [0], "n_lines": 2, "lattice": [7.82072], "gauge_leak": 8.8e-05, "leak": 2.92e-13, "dim": "8/8"}
+{"s": 0.8, "j": 3, "r": 1.5, "m": 1, "content": "4sx4s", "smooth": 9.88408, "Omega": 0.999988, "named": [0], "n_lines": 4, "lattice": [9.34593], "gauge_leak": 0.000165, "leak": 5.15e-13, "dim": "16/16"}
+{"s": 0.8, "j": 2, "r": 1.0, "m": 1, "content": "3x3", "smooth": 10.80208, "Omega": 0.999947, "named": [1], "n_lines": 3, "lattice": [10.27863], "gauge_leak": 0.000138, "leak": 4.08e-13, "dim": "9/9"}
+{"s": 0.8, "j": 0, "r": 2.0, "m": 1, "content": "1x5", "smooth": 13.6, "Omega": 0.999961, "named": [0], "n_lines": 2, "lattice": [12.83953], "gauge_leak": -0.0, "leak": 1.5e-13, "dim": "5/5"}
+{
+ "I0": {
+  "content_leak_max": 6.621381310251739e-13,
+  "dims_ok": true,
+  "pi_hom_max": 2.1090228955465633e-12,
+  "sector0_vs_gauntletA": 1.3322676295501878e-15,
+  "PASS": true
+ },
+ "I1": {
+  "points": {
+   "0.20": {
+    "all_named": true,
+    "distinct": true,
+    "informative": 5,
+    "informative_named": 5
+   },
+   "0.35": {
+    "all_named": true,
+    "distinct": true,
+    "informative": 5,
+    "informative_named": 5
+   },
+   "0.50": {
+    "all_named": true,
+    "distinct": true,
+    "informative": 4,
+    "informative_named": 4
+   },
+   "0.65": {
+    "all_named": true,
+    "distinct": true,
+    "informative": 6,
+    "informative_named": 6
+   },
+   "0.80": {
+    "all_named": true,
+    "distinct": true,
+    "informative": 6,
+    "informative_named": 6
+   }
+  },
+  "PASS": true
+ },
+ "I2": {
+  "points": {
+   "0.20": {
+    "3x3": true
+   },
+   "0.35": {
+    "3x3": true
+   },
+   "0.50": {},
+   "0.65": {
+    "3x3": true
+   },
+   "0.80": {
+    "3x3": true
+   }
+  },
+  "scored": 4,
+  "agreeing": 4,
+  "PASS": true
+ }
+}

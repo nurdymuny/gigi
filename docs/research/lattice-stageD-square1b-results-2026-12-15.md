@@ -10,7 +10,9 @@ Bee Rosa Davis · 15 December 2026 · Results of the registered square
 ## In plain words
 
 **Finding the true critical point barely moves either error.** Relaxing from the restricted midpoint to the lattice's
-own critical point raises both lines slightly. Both changes are certified positive:
+own critical point raises the centre and the split slightly, and both increases are certified. Of the individual lines,
+only the upper one's rise is certified ($+2.1$ to $+4.2\times10^{-6}$). The lower line moves up in the point estimates
+($+6.8\times10^{-7}$), but its two enclosures overlap (`stageD_square1b_lines.py` → `stageD_square1b_lines.txt`).
 
 | | change | as a fraction of the error | as a fraction of the threshold |
 |---|---|---|---|
@@ -153,6 +155,9 @@ example Krawczyk), not this one-variable bracket. This matters only if level 2 u
    - at $s=\tfrac12$ the fixed space is a point, so the midpoint is critical by symmetry;
    - at $s=0.35$ the certified root lands at $s^\ast\in[0.49999997,\ 0.50000003]$, which contains $\tfrac12$.
 4. **The diagnostic** is post hoc and not scored.
+5. **Correction after review.** The first version of this note said that relaxing raises both lines. That holds only in
+   the point estimates. The certified increases are in the centre, the split and the upper line; the decision is
+   unchanged.
 
 ## Receipts
 

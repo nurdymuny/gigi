@@ -1,0 +1,2 @@
+lower line: control [6.0513960872, 6.0513961997], relaxed [6.0513958215, 6.0513978215]; change in [-3.782e-07, +1.734e-06]; point estimate +6.780e-07; not certified (enclosures overlap)
+upper line: control [6.0587835833, 6.0587836958], relaxed [6.0587857869, 6.0587877869]; change in [+2.091e-06, +4.204e-06]; point estimate +3.147e-06; certified increase

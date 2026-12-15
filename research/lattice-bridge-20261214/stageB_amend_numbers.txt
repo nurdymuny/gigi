@@ -1,0 +1,30 @@
+link arc length: level 0 mean 0.628319 max 0.628319; level 1 mean 0.303800 max 0.388140
+ratios: mean 2.0682, max 1.6188; target factor for observed order 1.5 by the max: 2.0596
+full-precision 600-cell weight ratio 4*2/*1 = 33.5108350559955
+
+23 B2 comparisons (level 0, geometric scheme):
+   s=0.20 (0,0) 1x1    smooth   0.16000  level0 0.23542              error 0.07542
+   s=0.20 (2,1) 3x3    smooth   4.21506  level0 4.58042              error 0.36536
+   s=0.20 (1,0.5) 2x2    smooth   4.41581  level0 4.90350              error 0.48769
+   s=0.20 (0,2) 1x5    smooth   6.40000  level0 6.89088              error 0.49088
+   s=0.20 (1,1.5) 2x4s   smooth   7.38447  level0 7.95794              error 0.57348
+   s=0.20 (3,0.5) 4sx2   smooth   8.00495  level0 8.64638              error 0.64143
+   s=0.20 (3,1.5) 4sx4s  smooth   9.88408  level0 10.33260             error 0.44852
+   s=0.20 (2,1) 3x3    smooth  10.80208  level0 11.36377             error 0.56169
+   s=0.35 (0,0) 1x1    smooth  -1.46000  level0 -1.67061             error 0.21061
+   s=0.35 (1,0.5) 2x2    smooth   1.99763  level0 2.19972              error 0.20209
+   s=0.35 (2,1) 3x3    smooth   4.81187  level0 5.15145              error 0.33958
+   s=0.35 (1,1.5) 2x4s   smooth   6.93643  level0 7.45729              error 0.52085
+   s=0.35 (3,0.5) 4sx2   smooth   7.39889  level0 7.97473              error 0.57585
+   s=0.35 (2,1) 3x3    smooth   7.96114  level0 8.46759              error 0.50645
+   s=0.35 (0,2) 1x5    smooth   8.20000  level0 8.75240              error 0.55240
+   s=0.35 (3,1.5) 4sx4s  smooth  11.12404  level0 11.44727             error 0.32323
+   s=0.50 (0,0) 1x1    smooth  -2.00000  level0 -2.32494             error 0.32494
+   s=0.50 (1,0.5) 2x2    smooth   1.00000  level0 1.03974              error 0.03974
+   s=0.50 (2,1) x2 3x3    smooth   6.00000  level0 6.37414, 6.41435     error 0.41435
+   s=0.50 (3,0.5) 4sx2   smooth   7.00000  level0 7.52039              error 0.52039
+   s=0.50 (1,1.5) 2x4s   smooth   7.00000  level0 7.52039              error 0.52039
+   s=0.50 (0,2) 1x5    smooth  10.00000  level0 10.61940             error 0.61940
+   s=0.50 (4,0) 5x1    smooth  10.00000  level0 10.61940             error 0.61940
+smallest level-0 error: 0.03974
+level-0 doublet split at s = 1/2 (geometric): 0.040206

@@ -1,6 +1,10 @@
 # Stage B: does the lattice converge? (draft registration)
 
-Bee Rosa Davis · 14 December 2026 · **Draft for my review: no stage B spectrum has been computed.**
+Bee Rosa Davis · 14 December 2026 · **Approved on 15 December as a two-level pilot, with Amendment 1 (at the end). The
+registration is the draft below as amended; where they differ, the amendment rules. No stage B spectrum was computed
+before approval.**
+
+*(Original status line: draft for my review; no stage B spectrum has been computed.)*
 - The predictions below become the registration once I approve them. Changes after that are numbered amendments.
 - Built so far, with receipts in `research/lattice-bridge-20261214/`:
   - the refined lattice, `stageB_complex.py` → `stageB_complex.json`;
@@ -124,3 +128,72 @@ with no fitted scale.
 2. Is the geometric (circumcentric) scheme the right action and inner product? The alternative is the Whitney-form
    simplicial gauge theory of Christiansen and Halvorsen, which has a convergence theory but a heavier action.
 3. Are the thresholds right: a factor of 2.5, at 30 of 40 points, and the same for the gap?
+
+## Amendment 1 (my review, 15 December 2026, before any stage B spectrum)
+
+I read the pushed draft and reproduced the mesh counts and link lengths; I did not compute a spectrum. Stage B is
+approved as a **two-level pilot**, with these changes. Receipts: `stageB_amend_numbers.py` → `stageB_amend_numbers.txt`,
+from geometry and from level-0 data already published.
+
+**A1. Keep the mesh; the weak link becomes a control.**
+- The link weights span about 1,037× ($0.000164$ to $0.170$). That warrants checking, but it is not a reason to discard
+  the mesh before learning anything from it.
+- **B0(h):** the weights respect the symmetry: $\star_1$ is constant on each $\Gamma$-orbit of links and $\star_2$ on
+  each orbit of triangles, to $10^{-12}$.
+- **B0(i):** the low eigenpairs are numerically resolved in the weighted inner product. For every eigenpair used in
+  scoring:
+  - $M_1$-orthonormality to $10^{-10}$;
+  - a relative residual $\lVert(Z^\top HZ-\lambda Z^\top M_1Z)u\rVert/(\lVert Z^\top HZ\rVert\,\lVert u\rVert)\le10^{-10}$;
+  - the residual bound on the eigenvalue at most $10^{-8}$ absolute.
+
+  $\mathrm{cond}(Z^\top M_1Z)$ is reported.
+- **If B0(h) or B0(i) fails, I stop before scoring.**
+- **The mesh will not be changed after seeing a spectrum.** The draft's remark that a different point set could replace
+  it as an amendment is withdrawn.
+
+**A2. Keep the weighted Wilson action at both levels.** It gives the cleanest comparison with gauntlet A.
+Christiansen–Halvorsen remains the fallback, but their consistency result is not a convergence theorem for gauge-slice
+Hessian eigenvalues.
+- **The eigenproblem, stated unambiguously.** For a basis $Z$ of $\ker(G^\top M_1)$ (within each content), solve
+  $$Z^\top HZ\,u=\lambda\,Z^\top M_1Z\,u .$$
+  The eigenlines are $Zu$, normalised in $M_1$.
+- **Overlaps use the same $M_1$ inner product.** A mapped smooth field is projected onto $\mathrm{span}\,Z$
+  $M_1$-orthogonally and $M_1$-orthonormalised. Then $\omega_k=\mathrm{tr}(T_q^\top M_1L_kL_k^\top M_1T_q)/(m\dim)$.
+- **B0(f), at full precision.** The level-0 eigenvalues in the weighted scheme equal gauntlet A's raw eigenvalues times
+  the full-precision weight ratio $4\star_2/\star_1=33.5108350559955$, to $10^{-10}$ relative. The rounded 33.51 is not
+  used.
+- **Wording.** The 10.6% between 33.51 and gauntlet A's fitted 30.31 is an *observed scale mismatch*. It is not yet
+  proof that the 600-cell's coarseness alone caused it.
+
+**A3. B2 is replaced.**
+- **The mesh size $h$ is frozen as the maximum link arc length:** $h_0/h_1=0.628319/0.388140=1.6188$. (The mean shrinks
+  by 2.0682; a 2.5× drop would read as order 1.26 by the mean and 1.90 by the maximum.)
+- **Pilot target.** The level-0 error over the level-1 error is at least **2.06**: observed order 1.5 by the maximum,
+  since $1.6188^{1.5}=2.0596$.
+- **The comparisons: 23.** These are the eight lowest clusters at $s=0.2$ and $s=0.35$, and seven groups at $s=\tfrac12$
+  with the $(2,1)$ doublet as one group, its error the larger of its two.
+  - $s=0.65$ and $0.8$ are exact mirror copies, counted once.
+  - Their level-0 errors (weighted scheme) are listed in the receipt, from 0.0397 to 0.6194.
+  - A cluster not named on level 1 counts as a miss.
+- **Pass: at least 18 of 23.**
+- **Near zero.** The absolute tolerance is $\tau=0.02$, half the smallest level-0 error. A comparison whose level-0
+  error is at most $\tau$ passes if and only if its level-1 error is at most $\tau$. From the level-0 data, no comparison
+  qualifies now.
+- **Reported, not gated.**
+  - The strict count: at $s=\tfrac12$, $2\boxtimes4s$/$4s\boxtimes2$ and $1\boxtimes5$/$5\boxtimes1$ are mirror
+    partners of each other with identical values, so 21 of the 23 comparisons are independent. The result is also given
+    on those 21.
+  - The observed order $p$ for each comparison, by both $h_{\max}$ and $h_{\rm mean}$.
+
+**A4. B3 gets its own target.**
+- The question: does the identified midpoint split fall from **0.040206** (level 0, weighted scheme) to **0.020 or
+  less**? The split is between the two level-1 lines named, as a group, by the $(2,1)$ doublet with $\Omega\ge0.75$.
+- The solver uncertainty on the split must be at most $10^{-6}$, well below that change.
+- The gap is **not** required to shrink at the rate of the individual eigenvalue errors.
+
+**A5. What the outcome means.**
+- **A miss** means this mesh pair and this scheme did not earn the registered improvement.
+- **A pass** means a third level and a proof are worth the investment.
+- **Neither** establishes a convergence rate, and stage D does not assume one from these measurements.
+
+The draft's sentence that a miss would show the scheme is wrong is withdrawn.

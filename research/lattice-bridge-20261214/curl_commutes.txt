@@ -50,3 +50,8 @@
    s=0.55: Hessian 5.525936  curl -2.470322   Hessian 6.560643  curl +2.703213
    s=0.65: Hessian 4.811867  curl -2.280221   Hessian 7.961142  curl +2.968571
    s=0.80: Hessian 4.215060  curl -2.087450   Hessian 10.802083  curl +3.401736
+
+4. The sphaleron's closed form (Volkov 1996, eq. 5.14): slice eigenvalue = 2(l(l+1) + r(r+1) - 1), l = j/2, on every block:
+   s=0.5: 32 of 32 slice clusters (j <= 6) follow it; max deviation 9.24e-14
+   s=0.2: 0 of 32 slice clusters (j <= 6) follow it; max deviation 1.08e+01
+   s=0.35: 0 of 32 slice clusters (j <= 6) follow it; max deviation 5.40e+00

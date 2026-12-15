@@ -20,6 +20,14 @@ besides its energy: its curl, a handedness.
 - At $s=\tfrac12$ the mirror is a symmetry, so the two modes must have the same energy there.
 - The same holds for every such pair in a class that the mirror maps to itself; the $(3,\tfrac32)$ pair at 13 is the next.
 
+**What is already known (literature read on 14 December, below).**
+- *The tie itself is old.* Volkov (1996) wrote the sphaleron's fluctuation operator through the two spins alone. That
+  makes every copy of a class tie at $s=\tfrac12$, and van den Heuvel (1996) notes the degeneracy.
+- *The operator along the path is old too.* van den Heuvel's thesis gives the gauge-fixed operator along the whole path
+  in closed form. It computes its spectrum only by expansion and never mentions a conserved curl or a crossing.
+- *What this note adds.* The commutation along the whole path, and with it the curl label. That label says the tied modes
+  are two branches that never mix anywhere on the path, which is why they cross rather than repel.
+
 **The 600-cell keeps the mirror but not the curl.**
 - With no second number to keep them apart, the two lattice modes mix and repel. That is the gap of 0.036.
 - As the lattice is refined it should recover the commutation, and the gap should close. That is a prediction for stage
@@ -170,6 +178,12 @@ The sign of the curl names the branch throughout.
 - In a block it maps to itself ($j=2r\ge2$, two slice copies), the curl eigenvalues are therefore $\pm c$. If $c\neq0$,
   the mirror swaps the two eigenlines, so their Hessian eigenvalues are equal.
 - For $(2,1)$, $c=2.581989$, and the two meet at 6. For $(3,\tfrac32)$ Table 1 shows 13 twice.
+- *The tie has a more direct, older proof.* At the sphaleron the slice Hessian equals $2\big(\ell(\ell+1)+r(r+1)-1\big)$,
+  with $\ell=j/2$, on every block. This is Volkov's operator $2(\vec L^2+(\vec L+\vec S+\vec T)^2-1)$.
+  - Checked against our spectrum (`curl_commutes.txt`, §4): all 32 slice clusters with $j\le6$ match at $s=\tfrac12$, to
+    $9\times10^{-14}$; at $s=0.2$ and $0.35$ none do.
+  - So all copies in a block tie at $\tfrac12$ for a reason independent of the curl. What the curl adds is the labelling
+    of the two branches through the tie.
 - Away from $\tfrac12$ the curl labels differ, so nothing couples the branches. They cross with slopes $\pm10.33$
   (`crossing_smooth.txt`: gap $=20.656\,\lvert s-\tfrac12\rvert$).
 
@@ -187,20 +201,42 @@ The sign of the curl names the branch throughout.
 reduced and Step 5's blocks change. Whether a curl still commutes there is open, and it is the natural question for
 stage C.
 
-**Not yet checked against the literature.** The midpoint $s=\tfrac12$ is a Yang–Mills critical point (the gradient is
-$4\mu(s-\tfrac12)\theta$). It is the sphaleron of the finite-volume work on $S^3$, where the family $A=s\theta$ is the path
-through it, and its fluctuation spectrum has been studied there.
+**Literature, read 14 December 2026.** The midpoint $s=\tfrac12$ is a Yang–Mills critical point (the gradient is
+$4\mu(s-\tfrac12)\theta$): the sphaleron of the finite-volume work on $S^3$. The family $A=s\theta$ is the tunnelling
+path through it, written $c=-u\,\delta$ with $u=2s$ in van Baal's school.
 
-A first search found where to look, but I have not yet read any of these:
-- Koller and van Baal's sphaleron work, the classic;
-- van den Heuvel's 1996 Leiden thesis on SU(2) Yang–Mills on $S^3$ (its chapters include the quadratic fluctuation
-  operator);
-- the glueball paper hep-lat/9608101;
-- *Sphaleron on $S^3$*, hep-th/9609200. It writes the fluctuation operators entirely through angular-momentum, spin and
-  isospin operators and solves their spectra algebraically, the same route as Step 5 here.
+**Known.**
+- **M. S. Volkov, Phys. Rev. D 54 (1996) 5014 (hep-th/9604054), §5; and *Sphaleron on $S^3$* (hep-th/9609200).**
+  - Background gauge, full space of fluctuations, spectra only at the vacuum and the sphaleron.
+  - Eq. (5.14) gives the sphaleron operator as $2(\vec L^2+(\vec L+\vec S+\vec T)^2-1)$, a function of the two spins only.
+  - Eqs. (5.15)–(5.17) give the spectrum in closed form, which contains our sphaleron ties.
+  - No path, no curl, no crossings.
+- **B. M. van den Heuvel, *Non-perturbative phenomena in gauge theory on $S^3$* (Leiden thesis, 1996, with van Baal),
+  §4.3.**
+  - Eq. (4.3.18) gives the background-gauge vector operator along the whole path in closed form, built from $\vec L^2$,
+    $\vec K^2$, $\vec L\cdot\vec T$ and $\vec S\cdot\vec T$.
+  - §4.3.4 says its eigenvalues could be had exactly but are tedious. It expands in $u$ about the vacuum (Bloch
+    perturbation theory, tenth order; the potential's expansion converges out to about $u\approx0.6$) and about the
+    sphaleron, where it notes that the level is degenerate.
+  - It expects the $u\leftrightarrow2-u$ symmetry.
+  - No operator beyond the spins is said to commute, and no crossing is discussed.
+- **van den Heuvel's letter (hep-lat/9604017) and proceedings (hep-lat/9608018):** the same setting, with nothing more on
+  these points.
 
-The commutation, or the curl labelling of the modes, may well be implicit in that work. Until I have read it, I claim the
-proof, not the priority.
+**Not found in anything read.**
+- The commutation of the Coulomb-slice Hessian with the compressed curl along the path.
+- The curl label.
+- The crossings along the path.
+
+The closest object is van den Heuvel's full-space operator. Our statement is about its slice compression, which that work
+never forms.
+
+**Not read.**
+- Koller and van Baal's 1988 paper. It predates arXiv, and the thesis builds on it.
+- The mathematical literature on the Chern–Simons Hessian along this path (spectral flow, Floer gradings).
+
+**What I claim.** The theorem along the whole path, with its proof, as new as far as these sources go. The tie at the
+sphaleron itself is not mine; it is Volkov's closed form.
 
 ## Next
 

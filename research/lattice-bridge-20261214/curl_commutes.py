@@ -139,3 +139,15 @@ for s in (0.2, 0.35, 0.45, 0.5, 0.55, 0.65, 0.8):
     pairs = sorted((float(np.real(cv[:, k].conj() @ Hw @ cv[:, k])), float(cw[k])) for k in range(3)
                    if abs(cv[:, k].conj() @ g[:, 0]) < 1e-8)
     print(f"   s={s:.2f}: " + "   ".join(f"Hessian {h:.6f}  curl {c:+.6f}" for h, c in pairs))
+
+print("\n4. The sphaleron's closed form (Volkov 1996, eq. 5.14): slice eigenvalue = 2(l(l+1) + r(r+1) - 1), l = j/2, on every block:")
+for s in (0.5, 0.2, 0.35):
+    worst, follow, total = 0.0, 0, 0
+    for j in range(7):
+        for row in SR.labelled_spectrum(j, s, signs):
+            pred = 2 * ((j / 2) * (j / 2 + 1) + row["r"] * (row["r"] + 1) - 1)
+            for v in row["slice"]:
+                total += 1
+                follow += int(abs(v - pred) < 1e-9)
+                worst = max(worst, abs(v - pred))
+    print(f"   s={s}: {follow} of {total} slice clusters (j <= 6) follow it; max deviation {worst:.2e}")

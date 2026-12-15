@@ -1,0 +1,14 @@
+[   19.2s] level 1: 1440 points, 12240 links
+[   98.4s] eA = 9.10e-10: reduced_product_rounding 7.38e-10, operator 9.97e-12, block_basis 1.63e-10
+[   98.4s] eB = 1.19e-12: reduced_product_rounding 9.16e-13, operator 2.70e-16, block_basis 2.75e-13
+[   98.4s] eC = 4.75e-12: reduced_product_rounding 1.15e-12, operator 6.52e-15, block_basis 3.59e-12
+[   98.4s] inputs: |*1| dev 2.7e-16, |*2| dev 1.5e-14; ||dH|| 1.0e-11, ||dG|| 2.4e-14; dV 5.7e-13, dW 2.8e-13; ||H|| <= 100.76, ||AbsA|| <= 1.509e+04, gA 4.31e-14
+[  102.5s] line at 6.051396143456: eta 5.62e-08; radius at the upper endpoint 1.79e-09 = solver 8.6e-10 + eA 9.10e-10 + sigma eB 7.2e-12 + 2 eC 9.5e-12; min|eig K| there 2.83e-09; slope 5.0303e-02 -> radius/slope 3.56e-08; at eta 3.16e-08: min|eig| 1.59e-09 vs radius 1.73e-09
+[  105.9s] line at 6.058783639531: eta 5.62e-08; radius at the upper endpoint 1.77e-09 = solver 8.5e-10 + eA 9.10e-10 + sigma eB 7.2e-12 + 2 eC 9.5e-12; min|eig K| there 2.83e-09; slope 5.0269e-02 -> radius/slope 3.53e-08; at eta 3.16e-08: min|eig| 1.59e-09 vs radius 1.72e-09
+[  112.4s] image error: quadrature 2.4e-79/field (rho = 120), exp(tau Y) 1.5e-12/field (max eig residual 3.2e-15, pi_j unitarity 1.3e-15), smooth vectors 2.5e-11/field (sin 7.5e-13), arithmetic 1.7e-11; ||dM||_F <= 1.79e-10
+[  131.0s] angle: sin_max directly 0.009454319 (+- 3.5e-10); from cosines 0.009454319; pair vs exact 5.74e-06; image (Wedin, M1, projection) 5.07e-10; block/slice 3.08e-09; metric 3.3e-12; certified bound 0.009460
+[  131.0s] image: sigma_18 1.1344e+01, sigma_19 8.07e-14; M1 cond 1037.0; slice cosine min 0.999962369; cross-check (48 nodes, Hermitian route) sin 1.7e-15; same span as SB.image: sin 1.6e-15
+[  136.2s] gradient at s = 1/2: ||g||_M1^-1 = 2.218e-01 (at s = 0.35: 5.192e+00; ratio 4.27e-02); dS/ds = -1.6e-13 (at 0.35: 6.466e+01)
+[  136.2s]   invariant (1x1) link block: 6 dims, mirror-even 1, odd 5; share of g in 1x1 1.000000, in 3x3 2.4e-13, mirror-odd part 2.2e-12
+[  136.2s]   finite differences: analytic +7.7891765281e-04 vs Richardson +7.7891268665e-04; analytic -1.2971880680e-05 vs Richardson -1.2971678250e-05
+[  137.1s]   doublet-gauge coupling 2.383e-04 (slice residual 7.1e-12); coupling / split = 0.0323

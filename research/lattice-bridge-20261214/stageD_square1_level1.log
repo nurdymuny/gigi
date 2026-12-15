@@ -1,0 +1,62 @@
+[   19.1s] level 1: 1440 points, 12240 links; 3x3 block: 48 link copies, 6 gauge copies
+[   30.6s] weights by orbit: |*1 - exact| <= 2.7e-16, |*2 - exact| <= 1.5e-14, points 6.3e-16
+[   33.0s] background U (s = 1/2): |U - exact| <= 6.8e-16 per entry
+[   34.0s] ||H|| <= 100.76; ||H - H_exact|| <= 7.4e-12; ||G - G_exact|| <= 1.8e-14; ||M1 - M1_exact|| <= 2.7e-16
+[   34.8s] mirror controls: {'involution': 3.552713678800501e-15, 'commutes_H': 6.218508558201352e-16, 'commutes_M1': 4.440892098500626e-16}
+[   98.9s] block basis: 432 dims, sin angle to the exact block <= 6.7e-13; gauge block 54 dims, <= 2.4e-13
+[  100.8s] reduced error radii: A 9.4e-10, B 1.3e-12, C 5.0e-12
+[  101.0s] block lines (computed): [6.051396, 6.058784, 80.023839, 80.504636, 86.44209] ...
+[  101.2s] count(sigma = 6.000000) = 0  certified True  (min |eig| 2.58e-03 vs radius 1.68e-09)
+[  101.2s] count(sigma = 40.000000) = 18  certified True  (min |eig| 1.96e-03 vs radius 1.72e-09)
+[  101.2s] count(sigma = 79.000000) = 18  certified True  (min |eig| 9.91e-04 vs radius 1.77e-09)
+[  101.2s] count(sigma = 6.055090) = 9  certified True  (min |eig| 1.86e-04 vs radius 1.83e-09)
+[  109.3s] line 1: rho 6.051396143456, residual 9.00e-05, certified radius 1.48e-04
+[  109.4s] line 2: rho 6.058783639531, residual 2.38e-04, certified radius 2.98e-04
+[  109.4s] line 1: mirror trace/3 = +1.000000000 (error <= 2.1e-01)
+[  109.4s] line 2: mirror trace/3 = -1.000000000 (error <= 4.6e-01)
+[  113.0s] angle: computed sin(theta_max) = 0.009454; certified bound 0.009460
+{
+ "counts": [
+  [
+   6.0,
+   0,
+   true
+  ],
+  [
+   40.0,
+   18,
+   true
+  ],
+  [
+   79.0,
+   18,
+   true
+  ],
+  [
+   6.055089891493529,
+   9,
+   true
+  ]
+ ],
+ "disjoint": 1.0,
+ "assigned": true,
+ "centre_error": [
+  0.0548666169312515,
+  0.05531316605595471
+ ],
+ "split": [
+  0.006940946950900084,
+  0.007834045200306505
+ ],
+ "parities": [
+  [
+   1,
+   true
+  ],
+  [
+   -1,
+   true
+  ]
+ ],
+ "angle_bound": 0.00946010357350896
+}

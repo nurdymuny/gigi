@@ -1,0 +1,31 @@
+(a) parities: opposite, one +1 and one -1
+    line 1 (at 6.051396): trace/3 = +1.000000000, error <= 0.206, parity +1, certified True
+    line 2 (at 6.058784): trace/3 = -1.000000000, error <= 0.464, parity -1, certified True
+    verdict: PASS
+(b) counts: count(6.0) = 0, count(40) = 18, count(79) = 18
+    count(6.000000) = 0  certified True  (min |eig K| 2.58e-03 vs radius 1.68e-09; registered 0)
+    count(40.000000) = 18  certified True  (min |eig K| 1.96e-03 vs radius 1.72e-09; registered 18)
+    count(79.000000) = 18  certified True  (min |eig K| 9.91e-04 vs radius 1.77e-09; registered 18)
+    count(6.055090) = 9  certified True  (min |eig K| 1.86e-04 vs radius 1.83e-09; between the lines (supporting))
+    verdict: PASS
+(c) angle: sin(theta_max) <= 0.02
+    first script: bound 0.009460; supplement (every term computed): sin 0.009454319 +- 3.5e-10, bound 0.009460
+    terms: pair vs exact pair 5.74e-06; image 5.07e-10; block/slice 3.08e-09; metric 3.3e-12
+    the first script's fixed allowances (1e-12 each) vs computed: image 5.1e-10, angle rounding 3.5e-10
+    verdict: PASS
+(d) enclosures: width <= 1e-8, containing 0.05509 and 0.007387; c > 0 and d > 0
+    c in [0.0550898353, 0.0550899477]: width 1.12e-07 (11.2 x the registered 1e-8); positive: True
+      pilot value unrounded 0.055089891493 (to 4 significant figures 0.05509); inside: True; the literal decimal 0.05509 inside: False
+    d in [0.0073873836, 0.0073876085]: width 2.25e-07 (22.5 x the registered 1e-8); positive: True
+      pilot value unrounded 0.007387496076 (to 4 significant figures 0.007387); inside: True; the literal decimal 0.007387 inside: False
+    verdict: signs PASS; widths MISS; contains the pilot's values yes
+    widths far below c and d: c / width 4.90e+05, d / width 3.28e+04
+budget of the enclosures (supplement, the registered pipeline):
+    line 1: half-width 5.62e-08; radius 1.79e-09 = solver 8.63e-10 + eA 9.10e-10 + sigma eB 7.2e-12 + 2 eC 9.5e-12; slope 0.0503; radius/slope 3.56e-08
+    line 2: half-width 5.62e-08; radius 1.77e-09 = solver 8.47e-10 + eA 9.10e-10 + sigma eB 7.2e-12 + 2 eC 9.5e-12; slope 0.0503; radius/slope 3.53e-08
+    eA terms: reduced_product_rounding 7.38e-10, operator 9.97e-12, block_basis 1.63e-10
+    largest single term: bordered eigensolve (solver) (8.63e-10)
+criticality of the background at s = 1/2 (supplement, unregistered):
+    ||grad S|| = 2.218e-01 (level 1) vs 4.0e-14 (level 0); at s = 0.35: 5.192e+00; ratio 4.272e-02
+    invariant block 6 dims (mirror-even 1); gradient share in 1x1 1.000000, mirror-odd part 2.2e-12; dS/ds -1.6e-13
+    doublet-gauge coupling 2.383e-04 = 0.0323 of the split, 0.0043 of the centre error

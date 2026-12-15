@@ -1,0 +1,25 @@
+h ratios: max 1.6188, mean 2.0682
+   s=0.20 (0,0) 1x1    smooth   0.16000  e0 0.07542  e1 0.01372  ratio   5.50  p_max  3.54  p_mean  2.35  pass
+   s=0.20 (2,1) 3x3    smooth   4.21506  e0 0.36536  e1 0.06105  ratio   5.98  p_max  3.71  p_mean  2.46  pass
+   s=0.20 (1,0.5) 2x2    smooth   4.41581  e0 0.48769  e1 0.08053  ratio   6.06  p_max  3.74  p_mean  2.48  pass
+   s=0.20 (0,2) 1x5    smooth   6.40000  e0 0.49088  e1 0.07828  ratio   6.27  p_max  3.81  p_mean  2.53  pass
+   s=0.20 (1,1.5) 2x4s   smooth   7.38447  e0 0.57348  e1 0.08208  ratio   6.99  p_max  4.04  p_mean  2.68  pass
+   s=0.20 (3,0.5) 4sx2   smooth   8.00495  e0 0.64143  e1 0.09498  ratio   6.75  p_max  3.97  p_mean  2.63  pass
+   s=0.20 (3,1.5) 4sx4s  smooth   9.88408  e0 0.44852  e1 0.03415  ratio  13.13  p_max  5.35  p_mean  3.54  pass
+   s=0.20 (2,1) 3x3    smooth  10.80208  e0 0.56169  e1 0.04386  ratio  12.81  p_max  5.29  p_mean  3.51  pass
+   s=0.35 (0,0) 1x1    smooth  -1.46000  e0 0.21061  e1 0.03980  ratio   5.29  p_max  3.46  p_mean  2.29  pass
+   s=0.35 (1,0.5) 2x2    smooth   1.99763  e0 0.20209  e1 0.03490  ratio   5.79  p_max  3.65  p_mean  2.42  pass
+   s=0.35 (2,1) 3x3    smooth   4.81187  e0 0.33958  e1 0.05264  ratio   6.45  p_max  3.87  p_mean  2.57  pass
+   s=0.35 (1,1.5) 2x4s   smooth   6.93643  e0 0.52085  e1 0.07691  ratio   6.77  p_max  3.97  p_mean  2.63  pass
+   s=0.35 (3,0.5) 4sx2   smooth   7.39889  e0 0.57585  e1 0.08738  ratio   6.59  p_max  3.91  p_mean  2.59  pass
+   s=0.35 (2,1) 3x3    smooth   7.96114  e0 0.50645  e1 0.06095  ratio   8.31  p_max  4.40  p_mean  2.91  pass
+   s=0.35 (0,2) 1x5    smooth   8.20000  e0 0.55240  e1 0.08128  ratio   6.80  p_max  3.98  p_mean  2.64  pass
+   s=0.35 (3,1.5) 4sx4s  smooth  11.12404  e0 0.32323  e1 0.00547  ratio  59.14  p_max  8.47  p_mean  5.61  pass
+   s=0.50 (0,0) 1x1    smooth  -2.00000  e0 0.32494  e1 0.06143  ratio   5.29  p_max  3.46  p_mean  2.29  pass
+   s=0.50 (1,0.5) 2x2    smooth   1.00000  e0 0.03974  e1 0.00688  ratio   5.78  p_max  3.64  p_mean  2.41  pass
+   s=0.50 (2,1) 3x3    smooth   6.00000  e0 0.41435  e1 0.05878  ratio   7.05  p_max  4.05  p_mean  2.69  pass
+   s=0.50 (3,0.5) 4sx2   smooth   7.00000  e0 0.52039  e1 0.07844  ratio   6.63  p_max  3.93  p_mean  2.60  pass
+   s=0.50 (1,1.5) 2x4s   smooth   7.00000  e0 0.52039  e1 0.07844  ratio   6.63  p_max  3.93  p_mean  2.60  pass
+   s=0.50 (0,2) 1x5    smooth  10.00000  e0 0.61940  e1 0.08125  ratio   7.62  p_max  4.22  p_mean  2.80  pass
+   s=0.50 (4,0) 5x1    smooth  10.00000  e0 0.61940  e1 0.08125  ratio   7.62  p_max  4.22  p_mean  2.80  pass
+B2 corrected: 23 of 23 pass (needed 18); strict count 21 of 21; ratio range 5.29 to 59.14, median 6.63

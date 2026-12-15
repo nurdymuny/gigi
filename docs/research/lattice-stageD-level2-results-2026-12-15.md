@@ -18,8 +18,8 @@ Then it was scored:
 
 | | level 1 (certified) | level 2 (certified) | at least this many times smaller |
 |---|---|---|---|
-| centre error | $[0.0550898,\ 0.0550899]$ | $[0.0097566,\ 0.0097578]$ | 5.6 |
-| split | $[0.0073874,\ 0.0073876]$ | $[0.0017691,\ 0.0017713]$ | 4.2 |
+| centre error | $[0.0550898,\ 0.0550899]$ | $[0.0097566,\ 0.0097578]$ | 5.64 |
+| split | $[0.0073874,\ 0.0073876]$ | $[0.0017691,\ 0.0017713]$ | 4.17 |
 
 Both registered gates pass, and both stronger targets (halving, to 0.0275 and 0.0037) are met. Neither of the following
 was required, but both still hold: the two lines (6.00887 and 6.01064) sit above 6, and the even line is still the lower
@@ -143,6 +143,9 @@ any claim about the lattice's own critical point on level 2, the relaxation effe
    I added the residual route after the first level-1 validation showed the Wedin bound alone widened the enclosures
    about 50-fold. Both are in the receipts.
 4. **Run time:** 18 minutes. Most of it is building the 392-copy weight basis.
+5. **Correction after review.** The table first gave the split's factor as "at least 4.2". The certified bounds
+   support at least 4.17 (5.646 and 4.170 are the receipts' ratios). "About 4.2" would be fine; "at least 4.2"
+   rounded a lower bound up. The verdict is unchanged.
 
 ## Receipts
 

@@ -1,0 +1,3 @@
+level 0 (600-cell): *1 in [0.182090, 0.182090], *2 in [1.525497, 1.525497]; 4 *2 / *1 = 33.5108 (gauntlet A's measured scale c = 30.3108)
+level 1 (1,440 points): *1 in [0.000164, 0.170125], 0 non-positive of 12240; *2 in [0.334134, 6.167035], 0 non-positive of 21600
+level 1 distinct *1: [0.000164, 0.016581, 0.039378, 0.103736, 0.170125]

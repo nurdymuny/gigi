@@ -21,7 +21,7 @@ papers cite some of these paths, so files are never renamed or moved.
 
 | note | what it is |
 | --- | --- |
-| [A lattice that has to earn the smooth answer: gauntlet A](lattice-gauntlet-A-2026-12-14.md) | Research note with a draft spec. In plain words, why a lattice has to pass the smooth theory's test before I trust it on Berger spheres, and why I am doing this now. Proved before computing: the left symmetry of the whole family and the right symmetry at t = 1; sectors split by right spin, with the twist at the top and gauge-blind; the breathing mode 4 − 24s(1 − s) is the round-sphere floor, not Helike; the 600-cell's exact symmetry content (298 gauge-blind directions) and its exact breathing curve. Gates G0–G5 registered; the measurement is next |
+| [A lattice that has to earn the smooth answer: gauntlet A](lattice-gauntlet-A-2026-12-14.md) | Research note with a draft spec. In plain words, why a lattice has to pass the smooth theory's test before I trust it on Berger spheres, and why I am doing this now. Proved before computing: the left symmetry of the whole family and the right symmetry at t = 1; sectors split by right spin, with the twist at the top and gauge-blind; the breathing mode 4 − 24s(1 − s) is the round-sphere floor, not Helike; the 600-cell's exact symmetry content (298 gauge-blind directions) and its exact breathing curve. Gates G0–G5 registered; Amendment 1 (after review, before computing): rooms are not modes (the twist is identified by overlap), the flat calibration is a benchmark, the s ↔ 1 − s mirror proved; the measurement is next |
 
 ## 2 December 2026: sameness, motion, and the observer
 

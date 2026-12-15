@@ -1,6 +1,6 @@
 ### Table 1. The smooth slice spectrum at t = 1 on A = sθ (lowest eight clusters at each s)
 
-Generated from `smooth_round.json`. A cluster is one (j, r) eigenvalue of the slice; its L² multiplicity is (j+1)(2r+1). Lattice copies are from `lattice_content.json`: slice copies = link copies − gauge copies.
+Generated from `smooth_round.json`. A cluster is one (j, r) eigenvalue of the slice; its L² multiplicity is (j+1)(2r+1). Lattice slice copies are from `lattice_content.json`: link copies minus gauge copies, except where marked †. † At s = 0 the constant gauge parameters (content 1 ⊠ 3) lie in ker G, so the slice keeps the 1 ⊠ 3 link copy (Amendment 1, item 3).
 
 **s = 0.00**
 
@@ -9,7 +9,7 @@ Generated from `smooth_round.json`. A cluster is one (j, r) eigenvalue of the sl
 | 4.000000 | 0 | 2 | 5 | blind | 1 ⊠ 5 | 2 |
 | 4.000000 | 2 | 1 | 9 | meets | 3 ⊠ 3 | 3 |
 | 4.000000 | 0 | 0 | 1 | blind | 1 ⊠ 1 | 1 |
-| 4.000000 | 0 | 1 | 3 | blind | 1 ⊠ 3 | 0 |
+| 4.000000 | 0 | 1 | 3 | blind | 1 ⊠ 3 | 1 † |
 | 9.000000 | 1 | 1.5 | 8 | meets | 2 ⊠ 4s | 2 |
 | 9.000000 | 3 | 0.5 | 8 | meets | 4s ⊠ 2 | 2 |
 | 9.000000 | 1 | 0.5 | 4 | meets | 2 ⊠ 2 | 1 |

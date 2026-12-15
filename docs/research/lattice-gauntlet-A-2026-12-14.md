@@ -21,11 +21,15 @@ and the results will be a separate note.
 - Symmetry gives the test its teeth. The 600-cell's symmetry group sorts the lattice's modes into 81 labelled rooms, and
   the smooth theory says which room each smooth mode must land in.
 - A lattice mode in the wrong room is exposed on sight, however good its value looks.
+- The right room is not yet the right mode: a room can hold several lattice modes. To name a mode, I map the smooth
+  mode onto the links and measure its overlap with the lattice's eigenspaces (Amendment 1).
 - Near a tie, where the lattice cannot resolve the order, the honest answer is "unresolved", not a winner.
 
 **The first surprise came from the mathematics alone.**
-- On the round sphere, the lowest mode of this family is not Helike. It is the breathing mode: the direction in which the
-  whole field grows or shrinks along the family. I prove it in three lines below.
+- On the round sphere, the breathing mode (the direction in which the whole field grows or shrinks along the family)
+  has eigenvalue $4-24s(1-s)$. That I prove, in three lines below. That it is the lowest mode is computed, not
+  proved: it holds in every sector I computed ($j\le8$, at the sampled $s$), with Helike above it. Excluding the
+  sectors I left out needs a bound I do not have yet.
 - Square 3 found a lowest gauge-blind mode on the 600-cell and called it a lattice Helike. The labels say that mode
   should be the breathing mode, sitting in a different room from Helike's.
 - I have not looked at Square 3's results, so the measurement decides.
@@ -297,9 +301,102 @@ Scored by the measurement; failures are kept.
 
 This registration will not change. Amendments are numbered.
 
+## Amendment 1 (14 December 2026, after review, before any lattice computation)
+
+**Why.** A review of the draft found three problems. Nothing had been computed, so these changes replace the matching
+parts of the spec; the original text stays above for the record. With this amendment, the spec is final for the
+measurement.
+- Some gates can find the right symmetry class but credit the wrong mode.
+- The flat calibration is not an error bound away from the flat field.
+- One copy count was wrong.
+
+### A1. Rooms are not modes
+
+**G2 becomes a symmetry-class check.**
+- $1\boxtimes5$ holds gauge-blind lattice eigenvalues at every $s$ (exact, by the selection rule).
+- Its lower eigenvalue is reported, but it is no longer credited as Helike.
+
+**G5's within-class matching is dropped.**
+- Sorting both lists before matching makes any within-class ordering true by construction, so it cannot detect a swap of
+  identities.
+- G5 now compares only clusters that lie in different classes.
+
+**The identification bridge, exact in sector 0.**
+- Take a field $b=\sum_ib_i\hat\theta^i$ with constant $b_i$ (sector $j=0$). Along the link path $x\exp(\tau Y)$, with
+  $Y=\log h$, the connection has the constant generator $sY+\varepsilon\,b(Y)$, where $b(Y)=\sum_iY^ib_i$.
+- So the link variable is exactly $\exp(sY+\varepsilon b(Y))$. In the coordinates $U\mapsto e^XU$, the image of $b$ is
+  $$X_e=\int_0^1\mathrm{Ad}\big(h_e^{\,s\tau}\big)\,b(Y_e)\,d\tau ,$$
+  with no ordering ambiguity.
+- The breathing direction $b_i=\tau_i$ maps to $v_e=\log h_e$, as in Proposition 7.
+- The twist subspace ($j=0$, $r=2$: $b_i=\sum_aS_{ia}\tau_a$ with $S$ symmetric and traceless, five real dimensions) maps
+  into $1\boxtimes5$, which is gauge-blind, so its slice projection is itself.
+- The $1\boxtimes5$ component is (a two-dimensional multiplicity space) $\otimes$ (the irrep). The mapped twist is a line in
+  that multiplicity space, and so are the two lattice eigenspaces. The fractions
+  $\omega_{\rm low}(s)+\omega_{\rm high}(s)=1$ are the squared cosines between the twist line and the two eigenlines.
+
+**G2′ (registered).**
+- The twist's lattice partner is the eigenspace with the larger fraction, provided that fraction is at least $0.75$.
+  Otherwise the result is reported as mixed and not credited.
+- *Prediction:* at every $s$ in the grid, the partner is the lower eigenspace of $1\boxtimes5$, and its eigenvalue times
+  $c$ increases with $s$, as $4+12s$ does.
+- The fractions are reported.
+
+### A2. The flat calibration is a benchmark, not a bound
+
+- **$\delta$ is a benchmark tolerance only.** It is measured at $s=0$ and used for $s>0$. It does not certify that an
+  unmatched low mode is spurious, nor that a pair is resolved.
+- **G3 and G5 are reported as benchmark outcomes,** with the number of pairs actually scored.
+- **The opening now separates proved from computed.** The breathing eigenvalue is proved exactly. That it is the lowest
+  mode is computed, for sectors $j\le8$ at the sampled $s$. A full low-mode exclusion needs a bound on the omitted
+  sectors; that bound is an open item of stage D.
+
+### A3. Copies and ranks
+
+- **At $s=0$.** The constant gauge parameters ($1\boxtimes3$) lie in $\ker G$, so the slice keeps the $1\boxtimes3$ link
+  copy. Table 1 listed 0 there; it now lists 1, marked †.
+- **At $s=1$.** $G$ is not injective there either. The background $U_{x\to xh}=h=x^{-1}(xh)$ is pure gauge, and
+  $\theta_x=\mathrm{Ad}(x^{-1})c$ is covariantly constant.
+- **G0(d), the rank condition I will verify.** For the interior: $\operatorname{rank}G=360$ at every
+  $s\in\{0.2,0.35,0.5,0.65,0.8\}$, that is, no nonzero gauge parameter satisfies $\theta_x=\mathrm{Ad}(U_{xy})\theta_y$ on
+  every link. At $s=0$: $\operatorname{rank}G=357$. "Slice copies = link copies − gauge copies" is used only where the
+  condition holds.
+
+### A4. The mirror, proved
+
+This proof came from the review.
+
+**Proposition 8 (the mirror; PROVED).** Let $\iota(g)=g^{-1}$ and $\Omega(g)=g$. For every link $x\to y=xh$,
+$$U_s(\iota x,\iota y)=(xh^{-1}x^{-1})^s=xh^{-s}x^{-1}=x\,U_{1-s}(x,y)\,y^{-1}.$$
+
+*Proof.*
+1. $\iota$ sends the link $\{x,xh\}$ to $\{x^{-1},h^{-1}x^{-1}\}=\{x^{-1},x^{-1}(xh^{-1}x^{-1})\}$. Since $N$ is closed
+   under inversion and conjugation, $xh^{-1}x^{-1}\in N$. So $\iota$ permutes the links, and with them the triangles.
+2. The background on the image link is $(xh^{-1}x^{-1})^s=xh^{-s}x^{-1}$, because conjugation commutes with powers along a
+   one-parameter subgroup.
+3. $x\,U_{1-s}(x,xh)\,(xh)^{-1}=xh^{1-s}h^{-1}x^{-1}=xh^{-s}x^{-1}$. So $\iota^*U_s$ is the gauge transform of $U_{1-s}$ by
+   $\Omega$.
+4. Wilson's action is gauge invariant and $\iota$ permutes the triangles, so $S(s)=S(1-s)$. This proves what Table 3
+   shows to $4\times10^{-38}$.
+5. With the uniform link inner product, $\Phi:X\mapsto\mathrm{Ad}(\Omega)\,\iota^*X$ is an isometry of link fields. It
+   carries $H_s$ to $H_{1-s}$ and $G_s$ to $G_{1-s}$, with the matching isometry on gauge parameters. So it carries the
+   slice at $s$ to the slice at $1-s$, and the two slice spectra are equal.
+6. $\iota(agb^{-1})=bg^{-1}a^{-1}$: inversion turns the left action into the right action. So $\Phi$ exchanges
+   $\rho_L\boxtimes\rho_R$ with $\rho_R\boxtimes\rho_L$. $\square$
+
+**G4 becomes control G0(e).** The lattice slice spectra at $s$ and $1-s$ must agree to $10^{-10}$, with the labels
+exchanged. It now tests the implementation of an exact identity; it is no longer a prediction.
+
+### A5. What is scored, after this amendment
+
+- **Gated predictions:**
+  - G1: the floor lies in $1\boxtimes1$, with the registered signs;
+  - G2′: the twist is identified by overlap, its partner is the lower $1\boxtimes5$ eigenspace, and it rises with $s$.
+- **Controls:** G0(a)–(e).
+- **Benchmark outcomes,** reported with counts: G2 (the class check), G3, and G5 (between classes only).
+
 #### Table 1. The smooth slice spectrum at t = 1 on A = sθ (lowest eight clusters at each s)
 
-Generated from `smooth_round.json`. A cluster is one (j, r) eigenvalue of the slice; its L² multiplicity is (j+1)(2r+1). Lattice copies are from `lattice_content.json`: slice copies = link copies − gauge copies.
+Generated from `smooth_round.json`. A cluster is one (j, r) eigenvalue of the slice; its L² multiplicity is (j+1)(2r+1). Lattice slice copies are from `lattice_content.json`: link copies minus gauge copies, except where marked †. † At s = 0 the constant gauge parameters (content 1 ⊠ 3) lie in ker G, so the slice keeps the 1 ⊠ 3 link copy (Amendment 1, item 3).
 
 **s = 0.00**
 
@@ -308,7 +405,7 @@ Generated from `smooth_round.json`. A cluster is one (j, r) eigenvalue of the sl
 | 4.000000 | 0 | 2 | 5 | blind | 1 ⊠ 5 | 2 |
 | 4.000000 | 2 | 1 | 9 | meets | 3 ⊠ 3 | 3 |
 | 4.000000 | 0 | 0 | 1 | blind | 1 ⊠ 1 | 1 |
-| 4.000000 | 0 | 1 | 3 | blind | 1 ⊠ 3 | 0 |
+| 4.000000 | 0 | 1 | 3 | blind | 1 ⊠ 3 | 1 † |
 | 9.000000 | 1 | 1.5 | 8 | meets | 2 ⊠ 4s | 2 |
 | 9.000000 | 3 | 0.5 | 8 | meets | 4s ⊠ 2 | 2 |
 | 9.000000 | 1 | 0.5 | 4 | meets | 2 ⊠ 2 | 1 |

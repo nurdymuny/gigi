@@ -1,0 +1,11 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 77 s
+    radial enclosures from cache r2_radial_spectrum_71bf3e7da83453a8.json
+    exact block: 30 radial functions (lmax 9), enclosures in 0s
+    radial moments in 15s
+    angular matrices in 21s
+    radial enclosures from cache r2_radial_spectrum_a15521cbf95d6e26.json
+    exact block: 14 radial functions (lmax 6), enclosures in 0s
+    radial moments in 3s
+    angular matrices in 6s
+exact moments: rho 8.174558; {'nonfinite': 0, 'B_min_eig': 0.006971763421227401, 'l5': 7.091670677966771, 'l11': 7.466453502691957, 'n_neg': 23}
+floating moments: rho 8.174558; {'nonfinite': 0, 'B_min_eig': 0.006971763381329443, 'l5': 7.091670677971726, 'l11': 7.466453502691972, 'n_neg': 23}

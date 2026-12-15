@@ -1,0 +1,51 @@
+{
+ "g2": 0.002,
+ "fold": "0.36,0.17",
+ "rho_C": 7.316857299672913,
+ "rho_b": 7.72917,
+ "steps": [
+  {
+   "step": 1,
+   "s": 0.385,
+   "N": 23,
+   "rho": 8.17455772600716,
+   "l5": -Infinity,
+   "l11": -Infinity,
+   "lower": [
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity,
+    -Infinity
+   ],
+   "max_radius": {
+    "A0": 3.810729509752452e-12,
+    "A1": 3.29625512458334e-11,
+    "A2": 2.875394126381665e-10
+   },
+   "eta": NaN,
+   "e2": NaN,
+   "weyl_shift": NaN,
+   "seconds": 1988.574364900589
+  }
+ ],
+ "verdict_floating_rhoC": "not shown"
+}

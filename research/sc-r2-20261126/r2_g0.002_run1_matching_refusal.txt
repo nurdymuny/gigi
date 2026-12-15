@@ -1,0 +1,13 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 85 s
+  VSCF built in 85s
+  restricted span: soft 220/674, stiff 78/78 (cuts 10.0, None)
+  exact blocks (soft w2 0.828333333, stiff w2 5.733333333):
+Traceback (most recent call last):
+  File "<worktree>/scripts/helike_sc_r2_lehmann.py", line 309, in <module>
+    main()
+  File "<worktree>/scripts/helike_sc_r2_lehmann.py", line 251, in main
+    Umats, Eu = exact_block_mats(V.ublock, [V.ui[p] for p in Pu], w2s, dr.LU, a.beta_u, a.vj, log=log)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/scripts/helike_sc_r2_lehmann.py", line 72, in exact_block_mats
+    raise ValueError(f"level mismatch l={l}: enclosed {float(Ee.mid())} vs floating {E}")
+ValueError: level mismatch l=5: enclosed 7.716279274200542 vs floating 7.716280295996488

@@ -1,0 +1,16 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 76 s
+    radial enclosures from cache r2_radial_spectrum_71bf3e7da83453a8.json
+    exact block: 30 radial functions (lmax 9), enclosures in 0s
+    radial moments in 15s
+    angular matrices in 20s
+    radial enclosures from cache r2_radial_spectrum_a15521cbf95d6e26.json
+    exact block: 14 radial functions (lmax 6), enclosures in 0s
+    radial moments in 3s
+    angular matrices in 6s
+A0: finite mid True, finite rad True, max rad 3.81e-12, symmetric to 1.1e-16
+A1: finite mid True, finite rad True, max rad 3.30e-11, symmetric to 7.4e-16
+A2: finite mid True, finite rad True, max rad 2.88e-10, symmetric to 2.0e-16
+Km finite True, Bm finite True, B eig min 6.972e-03
+lam finite True, range [-11.6198, -0.3281]; X finite True, |X| max 1.20e+01
+X^T B X: non-finite entries 0 []; diag sample ['[1.000000 +/- 1.56e-7]', '[1.00000 +/- 1.39e-7]', '[1.00000 +/- 1.39e-7]']
+verified_lehmann: l5 7.091662878489934, l11 7.466450167718104, {'eta': 5.694485632960146e-07, 'e2': 3.42581356548735e-08, 'weyl_shift': 6.651138890710726e-06}

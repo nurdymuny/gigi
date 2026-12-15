@@ -116,3 +116,42 @@ The box stays at L_u = 5, L_v = 2. The decision rule is unchanged.
 - R2.1d: trial matrices.
 - R2.2: verified pencil.
 - R2.3: chain the steps.
+
+## R2 amendment 2, 15 December: what the first two runs showed, and the fixes (before any scored run)
+
+**Run 1, 26 November** (`research/sc-r2-20261126/r2_g0.002_run1_matching_refusal.txt`). It refused at its own matching
+check. One enclosed soft level differed from its floating partner by 1.0·10⁻⁶ (7.716279274 against 7.716280296). The
+floating radial solver is only about 10⁻⁶ accurate at higher l.
+
+**Run 2, 28 November** (`r2_g0.002.txt` and `.json`). It used two changes that were never committed until now:
+- **Identity matching.** The enclosed level matched by (l, order) must be the nearest enclosed level of that l to the
+  floating one, within 10⁻⁴ and by a margin of at least 100×.
+- **A disk cache of the radial enclosures.** Enclosing the soft block took 129,209 s.
+
+The run ended with η = NaN and every interval bound −∞, so the chain broke at step 1.
+
+**Diagnosis, 15 December.**
+1. **The trial matrices are right.** Step 1 (s = 0.385, N = 23) was recomputed in floating point twice, once with the exact
+   moment matrices and once with the floating ones. The Lehmann bounds agree to about 5·10⁻¹²: ℓ₅ = 7.09167, ℓ₁₁ = 7.46645,
+   and B is positive definite (smallest eigenvalue 0.0070). The run's check had found a 0.325 difference in the degree-8
+   monomial matrices, but it sits in entries the trial states do not touch. No sign convention is at fault: a fit of
+   one sign per radial function flips none.
+2. **The NaN was a bug in the pencil step.** η = ‖XᵀBX − I‖ was bounded by summing squares of balls centred near 0.
+   Squaring such a ball gives a ball with negative numbers in it, and the square root of the sum is NaN. The NaN passed
+   the η < 0.5 test, because comparisons with NaN are false, and turned every bound into −∞.
+
+**Fixes, registered now.**
+- The norm is bounded from the upper bounds of |entry|.
+- Any bound that is not finite now stops the step.
+- The identity matching and the cache are kept as above.
+
+**With the fix, step 1** gives interval ℓ₅ = 7.0916629 against floating 7.0916707, with η 5.7·10⁻⁷ and Weyl shift
+6.7·10⁻⁶ (`research/sc-r2-20261215/`).
+
+**Unchanged.** The decision rule stands as registered: the frozen ρ_C of the Temple receipt, the outside bound rerun at
+that ρ_C, and the Lemma R windows. A run compared only against a recomputed ρ_C is provisional and not a verdict.
+
+**The steps** are the floating R1.9 paths at planning loss 0.03, as recorded in
+`research/sc-fold-homotopy-20261126/v2_proved_*.json`:
+- g² = 0.002: (0.385, 23), (0.98625, 13);
+- g² = 0.004: its three steps, with the values read from that receipt, not retyped.

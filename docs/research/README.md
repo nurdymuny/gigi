@@ -22,6 +22,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | note | what it is |
 | --- | --- |
 | [A lattice that has to earn the smooth answer: gauntlet A](lattice-gauntlet-A-2026-12-14.md) | Research note with a draft spec. In plain words, why a lattice has to pass the smooth theory's test before I trust it on Berger spheres, and why I am doing this now. Proved before computing: the left symmetry of the whole family and the right symmetry at t = 1; sectors split by right spin, with the twist at the top and gauge-blind; the breathing mode 4 − 24s(1 − s) is the round-sphere floor, not Helike; the 600-cell's exact symmetry content (298 gauge-blind directions) and its exact breathing curve. Gates G0–G5 registered; Amendment 1 (after review, before computing): rooms are not modes (the twist is identified by overlap), the flat calibration is a benchmark, the s ↔ 1 − s mirror proved; the measurement is next |
+| [Gauntlet A: results](lattice-gauntlet-A-results-2026-12-14.md) | The 600-cell earned the smooth answer: every control passes; the floor is the breathing mode in 1 ⊠ 1 with the predicted signs (G1 pass); Helike is identified by overlap (squared cosine ≥ 0.99996) in her own room, rising like 4 + 12s within 3–6% (G2′ pass); 123 of 123 between-class orderings agree (benchmark). Correction: Square 3's "lattice Helike" floor is the breathing mode |
 
 ## 2 December 2026: sameness, motion, and the observer
 

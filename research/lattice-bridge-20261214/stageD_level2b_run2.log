@@ -1,0 +1,19 @@
+[  111.9s] level 2: 13680 points, 103680 links; 3x3 block 392/52
+[  233.1s] inputs: points 6.3e-16, *1 4.1e-16, *2 8.2e-14, U0 7.1e-16
+[  384.6s] gate 1: mirror-even invariant link fields 15 (Gamma-invariant 44, mirror trace -14.000000000; 21 orbits); gauge fields 0 (Gamma-invariant 4, mirror trace -4.000000000); rank of G on them 0 (singular values [] vs radius 0.0e+00; certified True); directions that can move: n = 15
+[  521.0s] gate 2: chart of 15 direction(s); dx 4.1e-11; Newton 3 steps, |t~|_max 6.581062e-05; DF eigenvalues in [147.2078, 30454.0346] (0 negative)
+[ 1006.9s]     gradient at U*(t~) as balls: 60s
+[ 1071.6s]     F(t~) as balls: 124s; mid [1.0366114298955766e-13, -7.657403811823636e-15, 3.464621493017026e-14]...
+[ 1071.8s] gate 2: F(t~) in Arb balls: max radius 8.4e-09 (the a priori bound was 3.7e-08); |Y F| <= 6.62e-11 (a priori route: 3.69e-10)
+[ 1071.8s] gate 2: |F(t~)| 6.14e-14 (+- 3.7e-08); |I - Y DF| 2.84e-07; ||Y|| 1.001e-02; L3 4.076e+04; certified: one root in the box of radius 6.62e-11, unique up to 1.63e-04 -> True
+[ 1075.6s] gate 2: chart tangents + gauge directions at the root: rank 15 of 15, smallest singular value 3.144e+00 vs radius 1.9e-07 -> they span the fixed tangent space: True
+[ 1460.2s] gate 2: background over the box carried as 2.27e-10 per entry (control 7.11e-16)
+[ 1461.0s] inputs: points 6.3e-16, *1 4.1e-16 (21 link orbits), *2 8.2e-14 (27 triangle orbits), U0 2.3e-10
+[ 3340.1s] weight bases: links 392 (sigma_m 2.234e+00, next 3.2e-14; dV 9.8e-08 = min(Wedin 1.3e-05, residual 9.8e-08)), gauge 52 (next 6.6e-15; dW 5.7e-13); ||dH|| 6.52e-07, ||dG|| 1.09e-08
+[ 3522.8s] reduction controls: residuals H 4.2e-15, M1 4.9e-15, G 4.7e-15, G^T M1 3.4e-15, mirror 1.0e-14 / 5.6e-15 (|M G - G M| 7.8e-16); constraint 52 x 392: smallest singular value 2.415e-02 vs 10 x radius 2.4e-06 -> pass True
+[ 3523.0s] reduced block: 392 copies, 52 constraints, 340 in the slice; lowest lines [6.008871531, 6.010641589, 111.189260595, 111.216505707]; eA 6.06e-05, eB 2.8e-08, eC 2.4e-07
+[ 3524.1s] counts: N(5.000000) = 0 (min|eig| 1.7e-03 vs 6.1e-05); N(7.000000) = 2 (min|eig| 1.2e-03 vs 6.1e-05); N(6.000000) = 0 (min|eig| 2.4e-04 vs 6.1e-05); N(40.000000) = 2 (min|eig| 2.1e-04 vs 6.2e-05); N(79.000000) = 2 (min|eig| 1.1e-04 vs 6.3e-05); N(6.009757) = 1 (NOT certified) (min|eig| 2.4e-05 vs 6.1e-05)
+[ 3536.8s] parities: even part 175 copies (17 constraints): N(5), N(7), N(mid) = 0, 1, 1; odd part 217 (35): 0, 1, 0; one of each in [5, 7]: False; lower line None (mirror split errors 1.6e-07, 1.2e-10)
+[ 3671.9s] enclosures (joint): eta [None, None]; c in [0.0057092537, 0.0138038664], |c| <= 0.0138038664; d in [0.0000000000, 0.0080946128]
+[ 4043.6s] image error: quadrature 1.7e-93/field (rho = 300), exp(tau Y) 1.5e-12/field (max eig residual 1.6e-15, pi_j unitarity 2.7e-15), smooth vectors 3.5e-11/field (sin 7.5e-13), arithmetic 2.2e-11; ||dM||_F <= 2.40e-10
+[ 4092.0s] overlap: sin_max 0.002163878 (+- 4.9e-12); pair vs exact -8.7e-03; image (Wedin sigma_2 1.548e+01, sigma_3 6.0e-15, M1, outside the basis 3.6e-15, projection) 8.90e-06; basis/slice 8.6e-04; metric 1.0e-03; certified bound -0.004590

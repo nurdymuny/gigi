@@ -20,8 +20,12 @@ import time
 from pathlib import Path
 
 import numpy as np
+import mpmath
+from mpmath.libmp import to_str
 from mpmath import iv
-from flint import acb, acb_mat, arb
+from flint import acb, acb_mat, arb, ctx
+
+ctx.prec = 128          # Amendment 2: Amendment 1's Arb steps ran at the default 53 bits (rigorous, coarse)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -116,6 +120,80 @@ def k_basis_sites(C, MirS, n, seed=32):
     return U[:, :n], sv
 
 
+# ------------------------------------------------------------------ Amendment 2: the chart from orbit representatives
+def orbit_chart(C, bg, Mir, n_link, M1, eps_B, eps_M, g0):
+    """The mirror-even Gamma-invariant link fields, built from one link per orbit: an orthonormal basis V of the
+    stabilizer-fixed vectors there, carried to the rest of the orbit by ONE 3x3 block per link (no group average).
+    Returns an M1-orthonormal chart basis xs = Z T (Z the mirror-even parts, T a float coefficient matrix) and a
+    rigorous per-entry bound on |xs - xs*|, xs* = Z* T an exact mirror-even invariant field with the same T."""
+    eL, sL, eR, sR = C.emap["L"], C.esgn["L"], C.emap["R"], C.esgn["R"]
+    adU, I3 = bg["adU"], np.eye(3)
+    lab = LC.orbits([eL[k] for k in range(120)] + [eR[k] for k in range(120)], C.nE)
+    cols, dX = [], 0.0
+    for o in np.unique(lab):
+        e0 = int(np.where(lab == o)[0][0])
+        st = Q.gamma_blocks_to(C, bg, e0, e0)
+        P = np.mean(st, axis=0)
+        w, W = np.linalg.eigh(0.5 * (P + P.T))
+        V = W[:, w > 0.5]
+        if V.shape[1] == 0:
+            continue
+        # |B*_s V - V| for the exact stabilizer blocks: the computed residual, the blocks' error, rounding
+        fix = max(float(np.abs(B @ V - V).max()) for B in st) + math.sqrt(3) * eps_B + 3 * gam(3)
+        Xo = np.zeros((3 * C.nE, V.shape[1])); seen = np.zeros(C.nE, bool)
+        for b_ in range(120):
+            e1 = eR[b_, e0]
+            BR = ((-adU[e1]) if sR[b_, e0] < 0 else I3) @ C.adA[b_]
+            for a_ in range(120):
+                e2 = eL[a_, e1]
+                if seen[e2]:
+                    continue
+                BL = (-adU[e2]) if sL[a_, e1] < 0 else I3
+                Xo[3 * e2:3 * e2 + 3] = (BL @ BR) @ V
+                seen[e2] = True
+        assert seen[lab == o].all() and not seen[lab != o].any()
+        cols.append(Xo)
+        # x*(g e0) = B*_g v*, v* = P*_0 V (|v* - V| <= fix); computed fl(B_g V): block error, transported fix, rounding
+        dX = max(dX, math.sqrt(3) * fix + 2 * math.sqrt(3) * eps_B + 9 * gam(3))
+    X = np.hstack(cols)
+    Z = 0.5 * (X + Mir @ X)
+    dZ = 0.5 * (dX + math.sqrt(3) * dX + math.sqrt(3) * eps_M * float(np.abs(X).max())) + 4 * gam(6) * float(np.abs(Z).max())
+    _, s, Vt = np.linalg.svd(Z, full_matrices=False)
+    assert s[n_link - 1] > 1e-6 * s[0] and (len(s) == n_link or s[n_link] < 1e-8 * s[0])
+    T = Vt[:n_link].T / s[:n_link]
+    x0 = Z @ T
+    G = x0.T @ (M1[:, None] * x0)
+    T = T @ np.linalg.inv(np.linalg.cholesky(0.5 * (G + G.T))).T
+    if n_link == 1 and float(g0 @ (Z @ T)[:, 0]) > 0:
+        T = -T                                                           # as square 1b: S decreases at t = 0
+    xs = Z @ T
+    dx_entry = float(np.abs(T).sum(0).max()) * dZ + gam(Z.shape[1] + 2) * float((np.abs(Z) @ np.abs(T)).max())
+    return xs, dx_entry, dict(orbits_used=len(cols), dX=dX, dZ=dZ, T_colsum=float(np.abs(T).sum(0).max()))
+
+
+def triangle_weight_balls(C, pts):
+    """Amendment 2: w_t = 4 star2(t) as an Arb ball from its orbit's 50-digit interval (constant on Gamma-orbits)."""
+    Tr = np.array(C.tris); n = np.int64(C.n)
+    tcode = (Tr[:, 0].astype(np.int64) * n + Tr[:, 1]) * n + Tr[:, 2]
+    tmaps = []
+    for side in ("L", "R"):
+        for k in range(120):
+            s = np.sort(C.vmap[side][k][Tr], axis=1).astype(np.int64)
+            c = (s[:, 0] * n + s[:, 1]) * n + s[:, 2]
+            i = np.searchsorted(tcode, c); assert np.all(tcode[i] == c)
+            tmaps.append(i)
+    lab = LC.orbits(tmaps, C.nT)
+    tets = C.tets
+    ball = {}
+    for o in np.unique(lab):
+        f = C.tris[int(np.where(lab == o)[0][0])]
+        tt = [tuple(int(v) for v in t_) for t_ in tets[(tets == f[0]).any(1) & (tets == f[1]).any(1) & (tets == f[2]).any(1)]]
+        st = D.stars_iv(pts, tt, None, f)["star2"]
+        ball[int(o)] = 4 * _ball50(st)
+    assert np.allclose(C.w, 4 * C.star2)
+    return [ball[int(o)] for o in lab], len(ball)
+
+
 # ------------------------------------------------------------------ the chart
 def expx_batch(X):
     """exp(sum_a X_a tau_a) per link, vectorised (as lattice.expx)."""
@@ -179,24 +257,31 @@ def curve_intervals_multi(U0iv, xs, dx, T_lo, T_hi):
 
 
 # ------------------------------------------------------------------ Amendment 1: F(t~) in Arb balls
+def _ball50(x):
+    """Amendment 2: a 50-digit mpmath interval -> an Arb ball containing it at the full working precision (through
+    50-digit endpoint strings; no double in between)."""
+    return arb(to_str(x._mpi_[0], 50)).union(arb(to_str(x._mpi_[1], 50)))
+
+
 def _ball(x):
     """mpmath interval -> arb ball containing it."""
     return arb(D.mid(x), D.rad(x))
 
 
-def F_ball(C, U_t_iv, xs, dx, tt, dev_s2, log):
+def F_ball(C, U_t_iv, xs, dx, tt, dev_s2, log, wb=None):
     """F_i(t~) = sum_e grad S(U*(t~))_e . dexp_{X*_e}(x*_i(e)) as Arb balls, for every x* within dx of x and every
     exact weight; U*(t~) is enclosed by U_t_iv (built from the exact points and x within dx)."""
     t0 = time.time()
     n = xs.shape[1]
-    Ub = [acb_mat([[acb(_ball(P[r][c][0]), _ball(P[r][c][1])) for c in range(2)] for r in range(2)]) for P in U_t_iv]
+    cv = _ball50 if wb is not None else _ball
+    Ub = [acb_mat([[acb(cv(P[r][c][0]), cv(P[r][c][1])) for c in range(2)] for r in range(2)]) for P in U_t_iv]
     half = arb(1) / 2
     TAUb = [acb_mat([[acb(0), acb(0, -half)], [acb(0, -half), acb(0)]]),
             acb_mat([[acb(0), acb(-half)], [acb(half), acb(0)]]),
             acb_mat([[acb(0, -half), acb(0)], [acb(0), acb(0, half)]])]
     g = [arb(0)] * (3 * C.nE)
     for ti, f in enumerate(C.tris):
-        w = arb(float(C.w[ti]), 4 * dev_s2 + abs(float(C.w[ti])) * 4 * UR)
+        w = wb[ti] if wb is not None else arb(float(C.w[ti]), 4 * dev_s2 + abs(float(C.w[ti])) * 4 * UR)
         ed, V, Dk = [], [], []
         for (a_, b_) in ((0, 1), (1, 2), (2, 0)):
             x, y = f[a_], f[b_]
@@ -303,6 +388,16 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
     Pk = lambda Y: 0.5 * (C.apply_proj("L", "1", C.apply_proj("R", "1", Y, bg0["adU"]), bg0["adU"])           # noqa: E731
                           + Mir @ C.apply_proj("L", "1", C.apply_proj("R", "1", Y, bg0["adU"]), bg0["adU"]))
     dx = float(np.linalg.norm(xs - Pk(xs), axis=0).max()) + dP1 * float(np.linalg.norm(xs, axis=0).max())
+    dx_entry = dx_col = dx                                              # the projection route: a column 2-norm bound
+    if r == 0:
+        # Amendment 2: the chart from orbit representatives, with a per-entry bound (no group average)
+        xs_o, dx_e, oinfo = orbit_chart(C, bg0, Mir, n_link, M1, eps_B, eps_M, g0)
+        sub = float(np.linalg.svd(xs.T @ (M1[:, None] * xs_o), compute_uv=False).min())
+        log(f"gate 2 (amendment 2): orbit chart from {oinfo['orbits_used']} orbits: per-entry bound {dx_e:.1e} (column bound "
+            f"{dx_e * math.sqrt(3 * C.nE):.1e}) against the projection route's {dx:.1e}; same subspace: smallest cosine {sub:.12f}")
+        assert sub > 1 - 1e-9
+        xs, dx_entry, dx_col = xs_o, dx_e, dx_e * math.sqrt(3 * C.nE)
+        dx = dx_col
     # ---- Newton (a saddle: no minimisation)
     t = np.zeros(n); hist = []
     for it in range(30):
@@ -317,11 +412,11 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
             break
     tt = t
     ev = np.linalg.eigvalsh(J)
-    log(f"gate 2: chart of {n} direction(s); dx {dx:.1e}; Newton {len(hist)} steps, |t~|_max {np.abs(tt).max():.6e}; "
+    log(f"gate 2: chart of {n} direction(s); dx {dx_col:.1e} (per entry {dx_entry:.1e}); Newton {len(hist)} steps, |t~|_max {np.abs(tt).max():.6e}; "
         f"DF eigenvalues in [{ev.min():.4f}, {ev.max():.4f}] ({int((ev < 0).sum())} negative)")
     # ---- rigorous F and DF at t~
     b, X = chart_background(C, bg0, xs, tt)
-    U_t_iv = curve_intervals_multi(U0iv, xs, dx, tt, tt)
+    U_t_iv = curve_intervals_multi(U0iv, xs, dx_entry, tt, tt)
     dev_t = Q.dev_from_intervals(b["U"], U_t_iv)
     g = SUP.gradient(C, b); H = C.hessian(b)
     tau = tangents(C, xs, X)
@@ -346,14 +441,17 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
           + gam(len(g) + 50) * (np.abs(tau).T @ (abs(H) @ np.abs(tau))))
     # the global third-derivative bound along the chart (trilinear norm, Euclidean)
     sl = Q.slots_of(C)
-    sop = np.linalg.svd(xs.reshape(C.nE, 3, n), compute_uv=False)[:, 0] * (1 + 1e-12) + math.sqrt(n) * dx   # per-link operator norms
+    sop = np.linalg.svd(xs.reshape(C.nE, 3, n), compute_uv=False)[:, 0] * (1 + 1e-12) + math.sqrt(3 * n) * dx_entry   # per-link operator norms
     L3 = float(np.sum((C.w + 4 * dev_s2) * ((sop[sl[0]] + sop[sl[1]] + sop[sl[2]]) / 2) ** 3)) * (1 + gam(len(C.w) + 8))
     # contraction certificate in the max norm
     Y = np.linalg.inv(J)
     nY = float(np.abs(Y).sum(1).max())
     a0_prior = float(np.abs(Y @ F).max()) + nY * float(eF.max()) + gam(n + 2) * float((np.abs(Y) @ np.abs(F)).max())
     # Amendment 1: F(t~) as Arb balls over every triangle, with the background enclosed for every x* within dx
-    Fb, Fb_rad = F_ball(C, U_t_iv, xs, dx, tt, dev_s2, log)
+    wb, n_tw = triangle_weight_balls(C, pts) if r == 0 else (None, 0)
+    if wb is not None:
+        log(f"gate 2 (amendment 2): triangle weights as Arb balls from {n_tw} orbit intervals")
+    Fb, Fb_rad = F_ball(C, U_t_iv, xs, dx_entry, tt, dev_s2, log, wb)
     a0 = max(float(abs(sum((arb(float(Y[i, j])) * Fb[j] for j in range(n)), arb(0))).upper()) for i in range(n))
     log(f"gate 2: F(t~) in Arb balls: max radius {Fb_rad:.1e} (the a priori bound was {eF.max():.1e}); |Y F| <= {a0:.2e} "
         f"(a priori route: {a0_prior:.2e})")
@@ -395,7 +493,7 @@ def gates_1_2(C, pts, dev_P, devs, bg0, U0iv, dev_U0, log):
         return out, None
     # the relaxed background, carried over the whole box
     lo, hi = tt - r_lo, tt + r_lo
-    dev_box = Q.dev_from_intervals(b["U"], curve_intervals_multi(U0iv, xs, dx, lo, hi))
+    dev_box = Q.dev_from_intervals(b["U"], curve_intervals_multi(U0iv, xs, dx_entry, lo, hi))
     out["gate2"].update(dev_U_relaxed=dev_box, t_box=[[float(a_), float(b_)] for a_, b_ in zip(lo, hi)])
     log(f"gate 2: background over the box carried as {dev_box:.2e} per entry (control {dev_U0:.2e})")
     return out, (b, dev_box)

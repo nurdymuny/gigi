@@ -177,3 +177,47 @@ $3.7\times10^{-8}$, against an actual residual of $6\times10^{-14}$.
 - The library: `python-flint` 0.9.0, already present from the 25–26 November S_C work; nothing was downloaded.
 
 **What I will report:** both runs.
+
+## 8. Amendment 2 (after the second level-2 run, before the third)
+
+**What the second run showed.** Its log is `stageD_level2b_run2.log`, with Amendment 1's Arb route.
+- **Gates 1 and 2 passed again.**
+  - n = 15.
+  - One root, in a box of radius 6.6·10⁻¹¹, unique up to 1.6·10⁻⁴. In run 1 the box was 3.7·10⁻¹⁰.
+  - The background carried over the box is 2.3·10⁻¹⁰ per entry. In run 1 it was 1.3·10⁻⁹.
+- **Gate 3 was not certified.**
+  - The inertia radius was 6.1·10⁻⁵. N(5) = 0 and N(7) = 2 certified, but N at the doublet's midpoint did not:
+    its smallest |eigenvalue| is 2.4·10⁻⁵. So neither the parity split nor the per-line enclosures certified.
+  - Only joint enclosures certified, far too wide to score: c ∈ [0.00571, 0.01380] and d ∈ [0, 0.00809].
+- **A bug appeared in the overlap step.** With the inflated basis error, the Davis–Kahan gap went negative, and a
+  negative "certified bound" (−0.0046) was printed. The restricted level-2 control had a positive gap (its pair term
+  was 2.4·10⁻⁵), so that result is unaffected.
+
+**Diagnosis.**
+1. **The background balls.** F's Arb radius, 8.4·10⁻⁹, is dominated by them. The chart's error bound, 4.1·10⁻¹¹ (a
+   column 2-norm, from the 14,400-term projector), is used as the radius of every component and propagates through
+   about 3·10⁵ gradient components. The triangle weights, carried as doubles with ±4·dev(⋆₂), add to it.
+2. **Precision.** The Arb steps of Amendment 1 ran at Arb's default 53-bit working precision, because nothing set
+   it. That is rigorous but coarse.
+
+**The changes.**
+- **The chart from orbit representatives.** At one link per orbit, take the stabilizer-fixed vectors. Carry them to
+  the rest of the orbit with one 3×3 block per link, with no group average. Take the mirror-even part. The coefficients
+  are M₁-orthonormal. The result has a rigorous per-entry bound on its distance to an exact mirror-even invariant
+  field. The per-entry bound is used where a component radius is needed; the column bound, √(3n_E) times that, is used
+  where a norm is needed (the tangent error, coverage).
+- **The triangle weights** become Arb balls from their 27 orbits' 50-digit intervals.
+- **No doubles in between.** The 50-digit intervals become balls through 50-digit strings.
+- **Arb at 128 bits.**
+- **The Davis–Kahan guard.** A non-positive mass bound or gap means the bound is not certified.
+
+**Unchanged:** the gates, the thresholds, the control, and every other bound.
+
+**Validation on level 1**, before any level-2 computation (`stageD_level2b_level1_validation_a2.*`):
+- the chart's per-entry bound is 3.0·10⁻¹³;
+- F's radius is 3.4·10⁻¹², against 4.8·10⁻¹¹ under Amendment 1;
+- the root box is 5.2·10⁻¹⁵, against 7.4·10⁻¹⁴;
+- the background over the box is 1.0·10⁻¹⁵, with the control at 6.8·10⁻¹⁶;
+- the box contains square 1b's t*, and the relaxed enclosures intersect square 1b's.
+
+All three runs will be reported.

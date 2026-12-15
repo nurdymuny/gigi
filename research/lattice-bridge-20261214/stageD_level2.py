@@ -393,7 +393,9 @@ def reduced_angle(C, bg, V, dV, Z, Uv, lam, A, Bm, Cr, eA, eB, eC, sC, dPw, dM, 
     r = [float(np.linalg.norm(Sm @ u[:, i] - lam[i] * (Mm @ u[:, i]))) + (dAs + abs(lam[i]) * dBs) * float(np.linalg.norm(u[:, i]))
          for i in range(2)]
     gap = (40.0 - float(lam[1]) - max(r) / lmin_M) if n40_ok else float("nan")       # the rest lies above 40 only if N(40) = 2
-    sin_pair = math.sqrt(2) * max(r) / math.sqrt(lmin_M) / gap
+    # a non-positive mass bound or gap means Davis-Kahan does not apply: not certified (found in level 2b run 2, where the
+    # inflated basis error made the gap negative and the printed "bound" negative)
+    sin_pair = (math.sqrt(2) * max(r) / math.sqrt(lmin_M) / gap) if (lmin_M > 0 and gap > 0) else float("inf")
     bound = sin_direct + eps_direct + sin_pair + sin_proj + sin_slice + sin_metric
     log(f"overlap: sin_max {sin_direct:.9f} (+- {eps_direct:.1e}); pair vs exact {sin_pair:.1e}; image (Wedin {sigma_str(sw)}, "
         f"M1, outside the basis {outside:.1e}, projection) {sin_proj:.2e}; basis/slice {sin_slice:.1e}; metric {sin_metric:.1e}; "

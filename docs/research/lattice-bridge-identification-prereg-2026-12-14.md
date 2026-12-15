@@ -116,3 +116,12 @@ $10^{-9}$.
 - The $(0,2)$ cluster repeats gauntlet A.
 - The new tests of the map are the clusters with $j\ge1$ in contents with several copies: $3\boxtimes3$ (3 copies),
   $4s\boxtimes4s$ (4), and $2\boxtimes4s$, $4s\boxtimes2$, $5\boxtimes1$ (2 each). The results will count them separately.
+
+**A1, corrected before any image is computed.** The formula above divides by $m$ twice; with it, a perfect degenerate
+pair would score $\tfrac12$. The intended quantity is the fraction of the group's image that lies in the span of its $m$
+named eigenlines:
+$$\Omega=\sum_{k\in\text{top }m}\frac{\mathrm{tr}(T^\top P_kT)}{m\dim}.$$
+This is 1 when the image lies in their span, and $\omega$ when $m=1$. The threshold stays 0.75.
+
+**A3, as implemented.** At $s=0.65$ and $0.8$ the $(0,2)$ cluster is not among the lowest eight (11.8 and 13.6). It is
+mapped there as a control only and does not enter I1 or I2.

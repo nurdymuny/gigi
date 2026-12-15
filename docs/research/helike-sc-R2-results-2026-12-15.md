@@ -1,0 +1,151 @@
+# S_C (H1) proved at both controls: R2 results
+
+Bee Rosa Davis · 15 December 2026 · Results of the registered R2 stage
+([registration](helike-sc-R2-interval-lehmann-registration-2026-11-26.md), 26 November).
+- **Amendments:** 1 on 26 November; 2 (`be462258`), 3 (`498fa81e`) and 4 (`ac922800`) on 15 December, each before
+  the scored run it governs.
+- **Receipts:** `research/sc-r2-20261215/`. The scoring is `score_sc.py` → `score_sc.txt`.
+
+## In plain words
+
+**S_C is proved.** At both controls (g² = 0.002 and 0.004, t = 3, s = 1.15), and for all four Temple certificates
+(Mq 6 and Mq 8 at each), the charge-0 sector has at most two eigenvalues below the frozen threshold ρ_C.
+
+**What that settles.**
+- Theorem (A) was proved on 25 November, so S_C was the last hypothesis under the Helike ordering.
+- The three ORDERED certificates are now unconditional. Helike's level lies strictly below the second charge-0 level
+  (the competitor), with certified margins:
+  - +0.00718 at (0.004, Mq 8);
+  - +0.01004 at (0.002, Mq 6);
+  - +0.01206 at (0.002, Mq 8).
+- The fourth certificate, (0.004, Mq 6), is still UNRESOLVED as an ordering, because its residual is too wide. S_C
+  itself is proved there too.
+- These are statements about the exact quantum operator of the reduced model at the controls, with every rounding
+  error counted.
+
+**How wide the margins are.**
+
+| | the fifth level of the full operator is at least | threshold τ | margin |
+|---|---|---|---|
+| g² = 0.002 | 7.547907 | 7.316862 | 0.23 |
+| g² = 0.004 | 7.503461 | 7.314045 | 0.19 |
+
+The rigorous error budget of the last step is 3·10⁻⁶ or less. This was not close.
+
+**What had to be fixed first**, all found and registered before the scored runs:
+1. A NaN bug in the verified pencil (amendment 2).
+2. Base constants passed as rounded prints, four of six on the unsafe side by up to 4.5·10⁻⁷ (amendment 3).
+3. Rounding to nearest where a proof needs rounding down (amendment 3).
+4. An O2 budget that the November proofs had quietly exceeded (amendment 4).
+
+**A consistency check.** The scored g² = 0.002 bound sits 3.37·10⁻⁷ below the provisional one, which was run with
+the old constants. That is exactly the amount the corrected v_J lowered the base operator (3.37·10⁻⁷).
+
+## The chain
+
+For each control and each frozen ρ_C:
+1. **Neumann bracketing.** It splits H into the gauge-swept product tube around the background orbit and its
+   complement, so λ₅(H) ≥ min(λ₅(H_in), inf of the outside potential).
+2. **Outside.** inf V ≥ ρ_C off the tube: O1 near the ring, O2 far out, rerun at each frozen threshold.
+3. **Inside.** H_in ≥ H₁ = H₀ + D:
+   - V_J ≥ v_J and the Robin coefficients β, with outward-rounded constants;
+   - D ≥ 0 by the proved fold;
+   - so the homotopy H_s = H₀ + sD increases in s, and λ₅(H₁) ≥ λ₅(H_s).
+4. **Interval Lehmann.** The verified pencil, chained from the enclosed base, gives ℓ₅(H_s) ≤ λ₅(H_s).
+5. **Lemma R.** ℓ₅ ≥ ρ_C gives λ₅(H) ≥ ρ_C. Two Helike levels and two charge-0 levels already lie below ρ_C (the
+   windows check and Lemma 3), so charge 0 has at most two.
+
+## Results
+
+**The interval Lehmann chains.**
+
+| control | step | s | N | ρ | interval ℓ₅ | interval ℓ₁₁ | η | Weyl shift |
+|---|---|---|---|---|---|---|---|---|
+| 0.002 | 1 | 0.385 | 23 | 8.1745573823 | 7.091663617 | 7.466450285 | 4.9·10⁻⁷ | 5.7·10⁻⁶ |
+| 0.002 | 2 | 0.98625 | 13 | 8.0590749201 | **7.547907055** | 7.735955112 | 2.8·10⁻⁷ | 2.5·10⁻⁶ |
+| 0.004 | 1 | 0.22875 | 168 | 10.5771771984 | 6.811046623 | 7.295144884 | 3.6·10⁻⁶ | 4.1·10⁻⁵ |
+| 0.004 | 2 | 0.5075 | 47 | 9.1281068223 | 7.095972965 | 7.469136665 | 1.0·10⁻⁶ | 9.6·10⁻⁶ |
+| 0.004 | 3 | 0.99375 | 13 | 8.0700146373 | **7.503461460** | 7.662401742 | 1.3·10⁻⁷ | 4.3·10⁻⁷ |
+
+**The base.**
+- The first ρ is the (N+1)-th enclosed product level, rounded down.
+- The product list is complete below B: 13.603 at g² = 0.002 and 13.827 at g² = 0.004.
+- Every enclosed radial level below each block's cut is used: 30 soft and 14 stiff at g² = 0.002; 36 soft and 14 stiff
+  at g² = 0.004.
+
+## Scoring, per (g², Mq)
+
+| control | Temple | τ = ρ_C − V_bg | windows and Lemma 3 | best ℓ₅ ≥ τ | O1 | O2 (cells) | S_C |
+|---|---|---|---|---|---|---|---|
+| 0.002, Mq 6 | ORDERED | 7.31686183803 | pass (Helike windows end at −88.5324, ρ_C −87.7378) | yes | PROVED (5,167 boxes) | PROVED (1,463,179) | **PROVED** |
+| 0.002, Mq 8 | ORDERED | 7.31685962553 | pass (−88.5537) | yes | PROVED (5,167) | PROVED (1,482,613) | **PROVED** |
+| 0.004, Mq 6 | UNRESOLVED | 7.31404509908 | pass (−40.9837, ρ_C −40.2133) | yes | PROVED (6,131) | PROVED (1,068,669) | **PROVED** |
+| 0.004, Mq 8 | ORDERED | 7.31402771269 | pass (−41.0242) | yes | PROVED (6,131) | PROVED (1,058,103) | **PROVED** |
+
+**The R2.1c gate**, as amendment 3 replaced it: the worst exact-against-floating entry, with its radial moment checked
+against an independent 40-digit quadrature.
+
+| | worst entry | relative difference | exact Kummer moment | quadrature | difference |
+|---|---|---|---|---|---|
+| g² = 0.002 | the l = 7 pair at E ≈ 9.4521, k = 8 | 1.8·10⁻⁵ | 65654.081533 ± 5.7·10⁻⁷ | 65654.0815326124 | 5.7·10⁻¹¹ |
+| g² = 0.004 | the l = 8 pair at E ≈ 9.6126, k = 8 | 9.8·10⁻⁶ | 110566.203329 ± 2.9·10⁻⁷ | 110566.2033289816 | 1.3·10⁻¹¹ |
+
+**PASS** at both. The floating radial functions are the inaccurate side.
+
+## Disclosures
+
+1. **The base constants (amendment 3).**
+   - The R1.3 receipts printed v_J and β rounded to nearest, and those prints were passed to the runs.
+   - At g² = 0.002, v_J and both β were on the unsafe side; at g² = 0.004, v_J was (by up to 4.5·10⁻⁷).
+   - The scored runs use the proven bounds rounded outward at the 10th decimal place (`const_check.*`).
+2. **The O2 budget (amendment 4).**
+   - The registered budget is 1,000,000 cells. The first frozen O2 runs stopped there, UNRESOLVED, at all four
+     thresholds. Their receipts are kept.
+   - The November O2 proofs had used 1,456,309 and 1,065,667 cells, over that budget, with no amendment on record.
+   - The budget only sets when the search stops: a cell counts only once it is rigorously cleared. Amendment 4 raised
+     it to 4,000,000 before the reruns, and all four closed with at most 1,482,613 cells.
+3. **The O1 margin.**
+   - O1's smallest margin prints as 0.0001 at four decimals.
+   - At g² = 0.004 the frozen thresholds sit 8–10·10⁻⁵ above the recomputed one, and O1 needed one more box there
+     (6,131 against 6,130). It closed.
+4. **The provisional run**, at the old constants (ℓ₅ = 7.5479073922 at g² = 0.002), is kept as a receipt and not scored.
+5. **The steps are the R1.9 floating paths** at planning loss 0.03, with values read from the receipts.
+6. **Environment and speed.**
+   - The host's Python 3.11 with python-flint 0.9.0, mpmath 1.3.0 and scipy.
+   - The radial enclosures ran with the angular momenta side by side. That is a speed change only, validated against
+     the serial code. The soft blocks took 9,005 s and 3,304 s, against 129,209 s serially in November.
+
+## What it means
+
+**For the Helike ordering.**
+- At (0.002, Mq 6), (0.002, Mq 8) and (0.004, Mq 8), "Helike lies below the charge-0 competitor" is now proved, with
+  no hypothesis left.
+- It is a reduced-model statement, at the controls.
+
+**For The Lowest Note**, as proposed edits for the next version; posting is my decision:
+- register line 11, H1 (S_C): CONJECTURE → **PROVED** at the controls (this note);
+- line 12, Helike lowest at 3 of 4 certificates: CONDITIONAL on H1 → **PROVED** (3 of 4; the fourth stays
+  UNRESOLVED);
+- "A switch exists": conditional on H8 and line 12 → conditional on H8 alone;
+- the quantum-probe report (page 15, "S_C is still a hypothesis"), its README and `sc-plot-data.json`
+  ("STATED_HYPOTHESIS") need the same update.
+
+**What it does not settle:**
+- anything at the registered grid couplings;
+- the location of the switch;
+- continuum statements;
+- H8.
+
+## Receipts
+
+| file | what |
+|---|---|
+| `r2_g0.002.{json,txt}`, `r2_g0.004.{json,txt}` | the scored interval Lehmann chains |
+| `cache/r2_radial_spectrum_*.json` | the radial enclosures used (all four blocks) |
+| `outside/o12_*_frozen.txt` | O1 PROVED, and the first O2 runs stopping at the 1,000,000-cell budget |
+| `outside/o2_*_frozen_budget4M.txt` | O2 PROVED at the four frozen thresholds (amendment 4) |
+| `frozen_tau.{py,txt}` | the frozen thresholds, converted, and the windows check |
+| `gate_r21c.py` → `gate_r21c_g0.00{2,4}.txt` | the R2.1c gate |
+| `const_check.{py,log}`, `r2_input_checks*`, `diag_*`, `validate_parallel.*`, `probe_cuts_g0.004.log` | the input checks and diagnostics behind amendments 2 and 3 |
+| `r2_g0.002_provisional_amendment2_constants.*` | the provisional run, not scored |
+| `score_sc.py` → `score_sc.txt` | the scoring above |

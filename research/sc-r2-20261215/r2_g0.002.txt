@@ -1,0 +1,21 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 95 s
+  VSCF built in 95s
+  restricted span: soft 220/674, stiff 78/78 (cuts 10.0, None)
+  exact blocks (soft w2 0.828333333, stiff w2 5.733333333):
+    exact block: 30 radial functions (lmax 9), enclosures in 9005s
+    radial moments in 15s
+    angular matrices in 20s
+    exact block: 14 radial functions (lmax 6), enclosures in 13s
+    radial moments in 3s
+    angular matrices in 6s
+    soft: 30 enclosed radial levels below the cut 10.025554 (every l), 30 used; first unused level >= 10.025554; lowest level >= 1.364253
+    stiff: 14 enclosed radial levels below the cut 18.099024 (every l), 14 used; first unused level >= 18.099024; lowest level >= 3.577437
+    check soft: max |exact - floating| over the monomial matrices = 3.25e-01
+    check stiff: max |exact - floating| over the monomial matrices = 2.04e-08
+  base list complete below B = 13.602991
+    trial norm lost to the restriction: max 5.64e-08
+  step 1: s = 0.385, N = 23, rho = 8.174557: interval l_5 = 7.091663617266895, l_11 = 7.466450284928664; radii A0/A1/A2 3.8e-12/3.3e-11/2.9e-10; congruence eta 4.9e-07, Weyl shift 5.7e-06; 113s
+    trial norm lost to the restriction: max 6.18e-07
+  step 2: s = 0.9862500000000001, N = 13, rho = 8.059075: interval l_5 = 7.547907055045525, l_11 = 7.735955111690798; radii A0/A1/A2 3.8e-12/3.7e-11/3.7e-10; congruence eta 2.8e-07, Weyl shift 2.5e-06; 63s
+  FROZEN: best interval l_5 = 7.547907055045525 vs tau = frozen rho_C - V_bg = [7.3168618380321500000 +/- 3e-24]: l5 >= tau
+  RESULT: last interval l_5 = 7.547907055045525 vs rho_C 7.316857 (recomputed, not frozen): l5 >= rho_C

@@ -1,0 +1,4 @@
+level 1: 12240 links; arc max 0.388140, mean 0.303800, min 0.231824; chord max 0.385708, mean 0.302512
+level 2: 103680 links; arc max 0.194933, mean 0.141519, min 0.095203; chord max 0.194624, mean 0.141386
+level 1 / level 2: arc max 1.9911, arc mean 2.1467; chord max 1.9818, chord mean 2.1396
+level-1 arcs agree with stage B's stored arcs

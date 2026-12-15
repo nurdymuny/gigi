@@ -1,0 +1,148 @@
+# Stage D, level 2b: relaxing the background on level 2 (registration)
+
+Bee Rosa Davis · 15 December 2026 · Registered before the count, the solve, or any spectrum at a relaxed level-2
+background. The design is from my review of the [level-2 results](lattice-stageD-level2-results-2026-12-15.md). The code
+will be validated on level 1, where square 1b already answered every question, and committed before the level-2 run.
+
+## In plain words
+
+**Level 2 answered the fixed-background question.** At the prescribed field, both errors shrink and both halving targets
+pass. The question now is whether that improvement survives when the lattice field moves to its own nearby stationary
+point.
+
+**The 13.8% is not a bound.** It is the gauge coupling's ratio to the split. The coupling barely changed between levels;
+the split got smaller. The ratio says nothing about how far either line moves when the background relaxes, so it is
+reported and nothing more.
+
+**Three gates, in order.**
+1. **Count the directions that can actually move.** This count, not the solve, is the first gate. It decides whether
+   square 1b's one-variable bracket still applies.
+2. **Certify one nearby stationary point.** It is a saddle, not a minimum, and the certificate is a root certificate,
+   not an optimiser.
+3. **Re-identify the same pair there, then measure how far the centre error and the split moved.** The thresholds are
+   fixed now.
+
+The saved level-2 midpoint run is the control.
+
+## 1. Gate 1: the symmetry-and-gauge count
+
+| quantity | definition | method |
+|---|---|---|
+| $n_{\rm link}$ | dimension of the mirror-even, $\Gamma$-invariant link fields at the level-2 midpoint | orbit and stabilizer, as in square 1b: per link orbit, the trace of the stabilizer average; the mirror's trace on those vectors; certified integers |
+| $n_{\rm gauge}$ | dimension of the mirror-even, $\Gamma$-invariant gauge (site) fields | the same count on site orbits, with the mirror acting on sites |
+| $r$ | rank of the gauge map $G$ on those gauge fields | singular values of $G$ between orthonormal bases of the two spaces; rank certified when the smallest counted singular value exceeds its error radius and the rest are bounded below it |
+| $n=n_{\rm link}-r$ | the directions that can actually move | $r$ is subtracted, not all four invariant gauge copies by default |
+
+**Why subtract the rank.** Mirror-even invariant gauge transformations move the background along directions where the
+action is constant. A stationary point is fixed only up to them, so only $n$ directions need solving.
+
+**The branch this decides, registered now:**
+- $n=1$: square 1b's scalar bracket, in the gauge-fixed chart below.
+- $n\ge2$: one local interval root certificate in that chart (§2).
+- $n=0$: cannot happen here. The restricted level-2 background has a nonzero gradient (0.136), lying entirely in the
+  mirror-even invariant block, and gauge directions carry no gradient. If the count gives 0, the count is wrong and I
+  stop.
+
+## 2. Gate 2: one nearby stationary point, certified
+
+**The chart.**
+- $x_1,\dots,x_n$ is an $M_1$-orthonormal basis of the mirror-even invariant link fields that are $M_1$-orthogonal to the
+  gauge image: the gauge-fixed part of the symmetry-fixed tangent space.
+- The chart is $U(t)=\exp\!\big(\sum_i t_ix_i\big)\,U^0$, link by link. Each $U(t)$ stays in the symmetry-fixed set,
+  as in square 1b.
+
+**The equations.**
+- $F(t)=\partial S/\partial t\in\mathbb R^n$, computed with the exact derivative of the exponential.
+- The root is found by Newton's method in double precision. It is a saddle point, and no minimisation is used.
+
+**The certificate.**
+- With $Y$ an approximate inverse of $DF(\tilde t)$, there is exactly one root in the box $\lVert t-\tilde t\rVert_\infty\le r$
+  if
+
+  $$\lVert YF(\tilde t)\rVert+\big(\lVert I-Y\,DF(\tilde t)\rVert+\lVert Y\rVert\,L\,r\big)\,r<r,$$
+
+  because then $t\mapsto t-YF(t)$ maps the box into itself as a contraction.
+- **Error bounds.** $F(\tilde t)$ and $DF(\tilde t)$ carry rigorous errors: the background is enclosed in 50-digit
+  intervals, and the square 1b operator bounds apply. $DF$'s chart term is bounded through the gradient. $L$ is a global
+  bound on the third derivatives along the chart, from the same triangle formula as square 1b's $L_3$.
+- **When $n=1$** this reduces to square 1b's bracket.
+- **Reported:** the smallest box radius certified, and the largest radius on which the root is still unique.
+
+**Full stationarity.**
+- At the root, the chart tangents and the gauge directions must together span the whole symmetry-fixed tangent space.
+  Rank $n_{\rm link}$ is certified by the smallest singular value against its error.
+- Then $dS$ vanishes:
+  - on the chart, because $t^\ast$ is a root;
+  - on the gauge directions, by gauge invariance;
+  - so on the fixed tangent space, and by symmetric criticality in every direction.
+
+**If gate 2 fails**, I stop and report.
+
+## 3. Gate 3: the same pair at the stationary point, and how far it moved
+
+**The control** is the saved level-2 midpoint (`stageD_level2.json`): $c\in[0.0097566492,\ 0.0097577739]$ and
+$d\in[0.0017690945,\ 0.0017713439]$, from the same code in the same environment.
+
+**At the relaxed point:**
+- The background is enclosed over the whole root box, so the box is carried rather than rounded away.
+- Everything is rebuilt: the Hessian, the gauge map and its slice, the weight bases, and the mirror.
+- Before any change is scored, the pair is re-identified:
+  - the reduction controls;
+  - $N(5)=0$ and $N(7)=2$;
+  - one line of each mirror parity in $[5,7]$, with neither order prescribed;
+  - overlap with the transported smooth doublet, $\sin\theta_{\max}\le0.02$.
+- If identification fails, the changes are not scored.
+
+**The changes** are found by interval subtraction from the control:
+
+$$\Delta c=c(U^\ast)-c(U^0),\qquad\Delta d=d(U^\ast)-d(U^0).$$
+
+**Materiality thresholds** are 10% of the current errors:
+- $\tau_c=9.75\times10^{-4}$ for the centre;
+- $\tau_d=1.77\times10^{-4}$ for the split.
+
+| outcome | condition |
+|---|---|
+| below, for one quantity | its whole interval lies inside $(-\tau,\tau)$ |
+| beyond, for one quantity | its whole interval lies outside $[-\tau,\tau]$ |
+| unresolved, for one quantity | its interval straddles a threshold |
+
+| overall | meaning |
+|---|---|
+| both below | the level-2 improvement holds at the lattice's own stationary point, within materiality |
+| either beyond | relaxation is material, and the physical comparison uses the relaxed branch |
+| otherwise | unresolved |
+
+**Reported, not scored:**
+- relaxed-to-relaxed ratios against square 1b's relaxed level-1 enclosures (level 1's relaxed lower bound over level 2's
+  relaxed upper bound, for $\lvert c\rvert$ and $d$);
+- the gradient and the gauge coupling at the relaxed point, which should vanish there;
+- the displacement $t^\ast$.
+
+## 4. Validation before level 2
+
+On level 1 the same code must reproduce square 1b:
+- $n_{\rm link}=1$, $n_{\rm gauge}=0$, $r=0$, $n=1$;
+- a root bracket containing $t^\ast=3.395949\times10^{-4}$;
+- relaxed enclosures that intersect square 1b's.
+
+The code is committed after that validation and before the level-2 run. The environment is the host's Python 3.11
+(numpy 1.26.4, scipy 1.10.1, mpmath 1.3.0), because Docker's engine still cannot start containers.
+
+## 5. Predictions
+
+| | prediction |
+|---|---|
+| gate 1 | $n_{\rm link}\ge2$, since level 2 has 21 link orbits where level 1 had 5. $n_{\rm gauge}\le4$, the invariant gauge copies. $r=n_{\rm gauge}$, because the gauge map is injective at an irreducible background. So $n\ge2$: my guess is between 4 and 22, most likely around 10, with low confidence. The scalar bracket will not suffice. |
+| gate 2 | one stationary point, certified, close to the midpoint. The displacement's size is comparable to level 1's ($3.4\times10^{-4}$ in $M_1$ units); low confidence. |
+| gate 3 | the same pair. Both changes fall below materiality: on level 1 relaxation moved the centre by at most $3.0\times10^{-6}$ and the split by at most $4.6\times10^{-6}$, far below these thresholds. My lean is that the centre clears its threshold more comfortably than the split. |
+
+## 6. What the outcome means
+
+- **Both below:** the level-2 improvement survives at the lattice's own nearby stationary point, within materiality. The
+  claim widens from the prescribed field to the lattice's own critical point for this block, on these two meshes. It is
+  still not a rate.
+- **Either beyond:** the fixed-background improvement does not carry over unchanged. The physical comparison is
+  relaxed-to-relaxed.
+- **Unresolved:** tighten the enclosures before deciding.
+- **Gate 1 or 2 fails:** the stationary point is not certified, and no claim about it is made.

@@ -1,0 +1,11 @@
+[   28.0s] level 2: 13680 points, 103680 links, 180000 triangles; 3x3 block: 392 link copies, 52 gauge copies
+[   59.5s] inputs: points 6.3e-16, *1 4.1e-16 (21 link orbits), *2 8.2e-14 (27 triangle orbits), U0 7.1e-16
+[  797.3s] weight bases: links 392 (sigma_m 2.234e+00, next 3.4e-14; dV 2.6e-12 = min(Wedin 2.7e-09, residual 2.6e-12)), gauge 52 (next 6.6e-15; dW 5.7e-13); ||dH|| 7.65e-12, ||dG|| 8.74e-14
+[  873.7s] reduction controls: residuals H 3.9e-15, M1 4.8e-15, G 4.4e-15, G^T M1 3.3e-15, mirror 9.6e-15 / 5.4e-15 (|M G - G M| 6.7e-16); constraint 52 x 392: smallest singular value 2.415e-02 vs 10 x radius 8.7e-11 -> pass True
+[  873.7s] reduced block: 392 copies, 52 constraints, 340 in the slice; lowest lines [6.008872102, 6.010642321, 111.189320439, 111.216521089]; eA 8.21e-09, eB 2.9e-12, eC 8.7e-12
+[  873.9s] counts: N(5.000000) = 0 (min|eig| 1.7e-03 vs 9.8e-09); N(7.000000) = 2 (min|eig| 1.2e-03 vs 9.5e-09); N(6.000000) = 0 (min|eig| 2.4e-04 vs 9.8e-09); N(40.000000) = 2 (min|eig| 2.1e-04 vs 9.7e-09); N(79.000000) = 2 (min|eig| 1.1e-04 vs 9.7e-09); N(6.009757) = 1 (min|eig| 2.4e-05 vs 9.8e-09)
+[  877.9s] parities: even part 175 copies (17 constraints): N(5), N(7), N(mid) = 0, 1, 1; odd part 217 (35): 0, 1, 0; one of each in [5, 7]: True; lower line even (mirror split errors 6.9e-09, 1.2e-10)
+[  883.0s] enclosures (per line): eta [5.62341325190349e-07, 5.62341325190349e-07]; c in [0.0097566492, 0.0097577739], |c| <= 0.0097577739; d in [0.0017690945, 0.0017713439]
+[  938.4s] image error: quadrature 1.7e-93/field (rho = 300), exp(tau Y) 1.5e-12/field (max eig residual 1.6e-15, pi_j unitarity 2.7e-15), smooth vectors 3.5e-11/field (sin 7.5e-13), arithmetic 2.2e-11; ||dM||_F <= 2.40e-10
+[  968.5s] overlap: sin_max 0.002163624 (+- 4.9e-12); pair vs exact 2.4e-05; image (Wedin sigma_2 1.548e+01, sigma_3 5.5e-15, M1, outside the basis 3.5e-15, projection) 7.80e-10; basis/slice 3.1e-08; metric 1.1e-07; certified bound 0.002188
+[ 1084.3s] off-shell (unrelaxed): ||grad S|| 1.3582e-01 (share in 1x1 1.000000, mirror-odd part 3.5e-11, dS/ds 1.7e-13); doublet-gauge coupling 2.438e-04 (slice residual 2.4e-11); coupling / split 0.1377

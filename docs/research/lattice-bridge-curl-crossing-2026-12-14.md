@@ -276,18 +276,31 @@ path through it, written $c=-u\,\delta$ with $u=2s$ in van Baal's school.
   - None computes the operator along the non-flat path $s\theta$, or mentions the Yang–Mills Hessian.
   - Parts of the last two were read only in summary.
 
+**Read in full (third read, the author's scanned copy, all 19 pages).** G. 't Hooft, Phys. Rev. D 14 (1976) 3432.
+- Eq. (2.22) is the universal radial operator in the background gauge, written in four-dimensional Cartesian components
+  through $\vec L_1$, $\vec T$ and $\vec S_1$. The commuting set he names is $\vec L^2$,
+  $\vec J_1=\vec L_1+\vec S_1+\vec T$, $\vec L_2$ and $\vec S_2$.
+- §IV observes that $\vec T\cdot\vec L_1$ and $\vec T\cdot\vec S_1$ do not commute, so the radial equations couple in
+  exactly our two-copy blocks. He solves that pair with the four-dimensional Dirac operator $\gamma\cdot D$, which maps
+  scalar solutions to them; so vectors, spinors and scalars share their nonzero eigenvalues.
+- §V: after the conformal rescaling the scalar problem depends only on Casimirs, with closed-form eigenvalues (eq. 5.10).
+- No slice of $S^3$ is treated as a three-dimensional operator, and no curl, Chern–Simons Hessian or crossing appears.
+- His Dirac-operator step is plausibly the four-dimensional face of what our identity does on the slices; he does not say
+  so, and neither do I, beyond this remark.
+
 **Not read.**
-- 't Hooft, Phys. Rev. D 14 (1976) 3432, where van Baal and Hari Dass say the operator comes from. The recognition of the
-  curl may be there, or in the four-dimensional instanton literature that followed.
 - Bourguignon and Lawson (1981) and Laquer (1984), on Yang–Mills stability at the canonical connection. The open copies
   did not load. They may hold the sphaleron's Casimir form in mathematical language.
+- The four-dimensional literature that followed 't Hooft on fluctuations in self-dual backgrounds, and the papers on the
+  minimal-energy path on $S^3$ (Bitar and Chang, 1978; Manton's sphaleron work).
 
 **What I claim.** Nothing new about the operator. The commutation is a one-line consequence of van Baal and Hari Dass's
 eq. (24). What this note adds:
 - the remark that the non-Casimir part is exactly $\ast D_A$;
 - what that says about the lattice.
 
-I did not find the remark stated, but it may well be in 't Hooft's paper or the instanton literature after it.
+I did not find the remark stated in any of the five sources above, including 't Hooft's. It may still be in the
+instanton literature after him.
 
 ## Next
 

@@ -49,6 +49,39 @@ def to_mr(x):
     return m, float(x.rad()) + abs(m) * 2 * EPS + 1e-300
 
 
+def down(x):
+    """A double at or below the lower end of the arb x (amendment 3: float() alone rounds to nearest)."""
+    lo = arb(x).lower()
+    f = float(lo)
+    if arb(f) > lo:
+        f = math.nextafter(f, -math.inf)
+    return f
+
+
+def _levels_worker(job):
+    w2, L, beta, c, l, Elo, Ecut = job
+    RB = RadialBlock(arb(w2), arb(L), arb(beta), arb(c))
+    roots, n = RB.levels(l, Elo, Ecut)
+    return l, n, [r.str(radius=True, more=True) for r in roots]
+
+
+def spectrum_parallel(w2, L, beta, c, ecut, workers):
+    """RadialBlock.spectrum(ecut) with the angular momenta run side by side (amendment 3; a speed change only). Each l
+    runs the same R1.4 computation; the scan ends at the first l with no level below the cut, because the forms
+    increase with l."""
+    from multiprocessing import get_context
+    Elo = float(arb(c).mid()) - 2.0
+    out, l0 = [], 0
+    with get_context("spawn").Pool(workers) as pool:
+        while True:
+            res = pool.map(_levels_worker, [(w2, L, beta, c, l, Elo, ecut) for l in range(l0, l0 + workers)], chunksize=1)
+            for l, n, roots in sorted(res):
+                if n == 0:
+                    return out, l
+                out += [(l, arb(r)) for r in roots]
+            l0 += workers
+
+
 # ------------------------------------------------------------------ exact blocks matched to the floating ones
 def exact_block_mats(fblock, idx, w2, L, beta, c, dmax=8, log=print):
     """(mid, rad) matrices <phi_i, x^alpha phi_j> for the floating block's functions idx, built from the exact
@@ -66,7 +99,8 @@ def exact_block_mats(fblock, idx, w2, L, beta, c, dmax=8, log=print):
         spec = [(l, arb(e)) for l, e in _json.loads(cache.read_text())]
         log(f"    radial enclosures from cache {cache.name}")
     else:
-        spec, _ = RB.spectrum(ecut)
+        workers = int(os.environ.get("R2_WORKERS", "1"))
+        spec, _ = RB.spectrum(ecut) if workers <= 1 else spectrum_parallel(w2, L, beta, c, ecut, workers)
         cache.write_text(_json.dumps([(l, E.str(radius=True, more=True)) for l, E in spec]))
     enc = defaultdict(list)
     for l, E in sorted(spec, key=lambda t: (t[0], float(t[1].mid()))):
@@ -108,6 +142,10 @@ def exact_block_mats(fblock, idx, w2, L, beta, c, dmax=8, log=print):
     sg = np.array([sign[fblock.funcs[i][0]] for i in idx])
     ai = np.array([fblock.funcs[i][1] ** 2 + fblock.funcs[i][1] + fblock.funcs[i][2] for i in idx])
     E = [levels[ri[p]][1] for p in range(len(idx))]
+    matched = {(fblock.rad[r][0], order[fblock.rad[r][0]].index(r)) for r in used}
+    unused = [E for l in enc for k, E in enumerate(enc[l]) if (l, k) not in matched]
+    info = dict(ecut=ecut, n_spec=len(spec), n_used=len(used),
+                X=min([down(E) for E in unused] + [ecut]), emin=min(down(E) for _, E in spec))
     mats = {}
     for a, Mang in ang.items():
         am = np.empty((len(ai), len(ai))); ar = np.empty_like(am)
@@ -118,7 +156,7 @@ def exact_block_mats(fblock, idx, w2, L, beta, c, dmax=8, log=print):
         k = sum(a)
         Rm = radm[k][np.ix_(ri, ri)] * np.outer(sg, sg); Rr = radr[k][np.ix_(ri, ri)]
         mats[a] = (Rm * am, np.abs(Rm) * ar + Rr * (np.abs(am) + ar) + 4 * EPS * np.abs(Rm * am))
-    return mats, E
+    return mats, E, info
 
 
 # ------------------------------------------------------------------ exact D and D^2
@@ -214,7 +252,7 @@ def verified_lehmann(A0, A1, A2, rho):
         tu = arb(float(t)) + shift                                 # upper end of tau_i (Weyl)
         taus.append((float(t), float(shift.upper())))
         if float(tu.upper()) < 0:
-            lo[N - i] = float((rho + 1 / arb(tu.upper())).lower())
+            lo[N - i] = down(rho + 1 / arb(tu.upper()))
     return lo, dict(eta=float(eta.upper()), e2=float(e2.upper()), weyl_shift=float(shift.upper()))
 
 
@@ -227,6 +265,7 @@ def main():
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--steps", required=True)
     ap.add_argument("--rho-C", type=float, default=None)
+    ap.add_argument("--frozen-rho-C", default=None, help="the frozen rho_C of the Temple receipt (absolute; amendment 3)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--soft-cut", type=float, default=None, help="keep soft base functions with E_u below this")
     ap.add_argument("--stiff-cut", type=float, default=None, help="keep stiff base functions with E_v below this")
@@ -239,8 +278,9 @@ def main():
     import vscf_helike_sc_lehmann as vs
     fa, fb = (float(x) for x in a.fold.split(","))
     M = r1.Model(a.g2)
-    w2s = float(arb((min(M.w2[:3], key=lambda x: float(x.mid())) - arb(a.fold.split(",")[0])).lower()))
-    w2t = float(arb((min(M.w2[3:], key=lambda x: float(x.mid())) - arb(a.fold.split(",")[1])).lower()))
+    # amendment 3: rounded DOWN to a double (D = P - W0 only grows as w2 decreases, and the fold proof covers the ball)
+    w2s = down(min(M.w2[:3], key=lambda x: float(x.mid())) - arb(a.fold.split(",")[0]))
+    w2t = down(min(M.w2[3:], key=lambda x: float(x.mid())) - arb(a.fold.split(",")[1]))
     # floating VSCF with the SAME base frequencies as the exact blocks
     vs.FOLD = (fa, fb)                                  # the VSCF operator uses the same folded base
     gb.curvature = lambda m, L, rng, n=0: (float(a.vj), float(a.vj), float(a.beta_u))
@@ -269,8 +309,11 @@ def main():
     Pv = np.arange(len(V.vi)) if a.stiff_cut is None else np.flatnonzero(V.Ev < a.stiff_cut)
     log(f"  restricted span: soft {len(Pu)}/{len(V.ui)}, stiff {len(Pv)}/{len(V.vi)} (cuts {a.soft_cut}, {a.stiff_cut})")
     log(f"  exact blocks (soft w2 {w2s:.9f}, stiff w2 {w2t:.9f}):")
-    Umats, Eu = exact_block_mats(V.ublock, [V.ui[p] for p in Pu], w2s, dr.LU, a.beta_u, a.vj, log=log)
-    Vmats, Ev = exact_block_mats(V.vblock, [V.vi[p] for p in Pv], w2t, dr.LV, a.beta_v, 0, log=log)
+    Umats, Eu, Uinfo = exact_block_mats(V.ublock, [V.ui[p] for p in Pu], w2s, dr.LU, a.beta_u, a.vj, log=log)
+    Vmats, Ev, Vinfo = exact_block_mats(V.vblock, [V.vi[p] for p in Pv], w2t, dr.LV, a.beta_v, 0, log=log)
+    for name, info in (("soft", Uinfo), ("stiff", Vinfo)):
+        log(f"    {name}: {info['n_spec']} enclosed radial levels below the cut {info['ecut']:.6f} (every l), {info['n_used']} used; "
+            f"first unused level >= {info['X']:.6f}; lowest level >= {info['emin']:.6f}")
     for name, mats, fl, P in (("soft", Umats, V.U, Pu), ("stiff", Vmats, V.V, Pv)):
         worst = max(np.abs(mats[k][0] - fl[k][np.ix_(P, P)]).max() for k in fl if k in mats)
         log(f"    check {name}: max |exact - floating| over the monomial matrices = {worst:.2e}")
@@ -280,12 +323,20 @@ def main():
     Em = np.array([[float(x.mid()) for x in row] for row in Esum]); Er = np.array([[float(x.rad()) + abs(float(x.mid())) * 2 * EPS for x in row] for row in Esum])
     # base product levels (enclosed) for the first rho
     base = sorted((x for row in Esum for x in row), key=lambda x: float(x.mid()))
-    record = dict(g2=a.g2, fold=a.fold, rho_C=rho_C, rho_b=rho_b, steps=[])
+    # amendment 3: the product list is complete below B (every radial level below each block's cut is enclosed, for every
+    # l, and the unused ones start at X); the first rho is the (N+1)-th smallest lower end, rounded down, and must be <= B
+    Bcomp = min(Uinfo["X"] + Vinfo["emin"], Uinfo["emin"] + Vinfo["X"])
+    lows = sorted(down(x) for x in base)
+    log(f"  base list complete below B = {Bcomp:.6f}")
+    record = dict(g2=a.g2, fold=a.fold, rho_C=rho_C, rho_b=rho_b, steps=[], w2s=w2s, w2t=w2t, vj=a.vj, beta_u=a.beta_u,
+                  beta_v=a.beta_v, completeness=dict(B=Bcomp, soft=Uinfo, stiff=Vinfo))
     rho = None
     for k, spec in enumerate(a.steps.split(",")):
         s, N = spec.split(":"); s, N = float(s), int(N)
         if rho is None:
-            rho = float(base[N].lower())                                  # lambda_{N+1}(H_0), lower end
+            rho = lows[N]                                                 # lambda_{N+1}(H_0) >= this (amendment 3)
+            if not rho <= Bcomp:
+                log(f"  STOP: the first rho {rho} is not below the completeness bound {Bcomp}"); break
         t0 = time.time()
         Cfull = V.trial(s, N)
         C = Cfull[:, Pu][:, :, Pv]
@@ -316,7 +367,17 @@ def main():
             rho = lo[N2] if N2 < N else -math.inf                        # interval l_{N2+1} of this step
             if not math.isfinite(rho):
                 log("  chain broken: no interval bound for the next step's rho"); break
+    if not record["steps"]:
+        log("  RESULT: no step ran"); return
     last = record["steps"][-1]
+    if a.frozen_rho_C is not None:
+        tau = arb(a.frozen_rho_C) - M.V0                              # the frozen threshold in this convention
+        best = max((st["l5"] for st in record["steps"] if st.get("l5") is not None), default=-math.inf)
+        okf = math.isfinite(best) and bool(arb(best) >= tau)
+        record["frozen"] = dict(rho_C=a.frozen_rho_C, V_bg=M.V0.str(30, radius=True), tau=tau.str(30, radius=True),
+                                best_l5=best, l5_ge_tau=okf)
+        log(f"  FROZEN: best interval l_5 = {best!r} vs tau = frozen rho_C - V_bg = {tau.str(20, radius=True)}: "
+            f"{'l5 >= tau' if okf else 'NOT shown'}")
     ok = last.get("l5") is not None and last["l5"] >= rho_C
     record["verdict_floating_rhoC"] = "l5 >= rho_C" if ok else "not shown"
     log(f"  RESULT: last interval l_5 = {last.get('l5')} vs rho_C {rho_C:.6f} (recomputed, not frozen): "

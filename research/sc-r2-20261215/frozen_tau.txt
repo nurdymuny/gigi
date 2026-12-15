@@ -1,0 +1,10 @@
+g2 = 0.002: V_bg = [-95.05468750000000000000000 +/- 3e-27]; recomputed tau (R1.9.2) = [7.31685729967291 +/- 3.73e-15]
+  Mq 6 (Temple verdict ORDERED): frozen rho_C = -87.73782566196785; tau = [7.3168618380321500000 +/- 3e-24] (minus recomputed +4.538e-06)
+    windows' upper ends: ground -89.640115, helike_plus -88.532426, helike_minus -88.532426, competitor -88.505013; helike_upper (receipt) -88.556320; lemma3 True; all below rho_C: True
+  Mq 8 (Temple verdict ORDERED): frozen rho_C = -87.73782787447246; tau = [7.3168596255275400000 +/- 3e-24] (minus recomputed +2.326e-06)
+    windows' upper ends: ground -89.643322, helike_plus -88.553661, helike_minus -88.553661, competitor -88.538840; helike_upper (receipt) -88.556472; lemma3 True; all below rho_C: True
+g2 = 0.004: V_bg = [-47.52734375000000000000000 +/- 3e-28]; recomputed tau (R1.9.2) = [7.31394729967291 +/- 3.73e-15]
+  Mq 6 (Temple verdict UNRESOLVED): frozen rho_C = -40.213298650921786; tau = [7.3140450990782140000 +/- 3e-24] (minus recomputed +9.780e-05)
+    windows' upper ends: ground -42.105815, helike_plus -40.983657, helike_minus -40.983657, competitor -40.943837; helike_upper (receipt) -41.032384; lemma3 True; all below rho_C: True
+  Mq 8 (Temple verdict ORDERED): frozen rho_C = -40.21331603731337; tau = [7.3140277126866300000 +/- 3e-24] (minus recomputed +8.041e-05)
+    windows' upper ends: ground -42.114531, helike_plus -41.024199, helike_minus -41.024199, competitor -41.007698; helike_upper (receipt) -41.033021; lemma3 True; all below rho_C: True

@@ -1,0 +1,13 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 78 s
+    radial enclosures from cache r2_radial_spectrum_71bf3e7da83453a8.json
+    exact block: 30 radial functions (lmax 9), enclosures in 0s
+    radial moments in 15s
+    angular matrices in 20s
+alpha (0, 0, 8): max |exact| 3.095e+04; worst entry (193,193): exact 18300.19586 +/- 5.0e-08, floating 18300.52038, |diff| 0.325 (relative 1.77e-05); max relative diff over entries >= 1e-3 x max: 1.77e-05
+alpha (8, 0, 0): max |exact| 2.839e+04; worst entry (200,200): exact 14581.94017 +/- 4.0e-08, floating 14582.19876, |diff| 0.259 (relative 1.77e-05); max relative diff over entries >= 1e-3 x max: 1.77e-05
+alpha (0, 1, 7): max |exact| 7090; worst entry (180,192): exact -3759.172759 +/- 3.6e-08, floating -3759.216787, |diff| 0.044 (relative 1.17e-05); max relative diff over entries >= 1e-3 x max: 1.77e-05
+radial pair: (l=7, E~9.452146) and (l=7, E~9.452146)
+exact Kummer moment k=8: [65654.080923 +/- 5.36e-7]
+floating Galerkin moment k=8 (sign-aligned): 65655.2451824609
+mpmath quadrature k=8 (40 digits, enclosure midpoints): 65654.08092264401144
+exact - mpmath: -1.654e-16; floating - mpmath: 1.164e+00

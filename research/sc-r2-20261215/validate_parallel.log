@@ -1,0 +1,7 @@
+stiff ecut recovered from the cache key: 18.099023773290856
+parallel: 14 levels (l < 7) in 12 s; identical to the cached serial spectrum: False
+serial, this environment: 14 levels in 24 s; parallel identical to it, string for string: False
+parallel vs serial, this environment: same count True, same l and overlapping True, largest midpoint difference 0.0e+00, largest radius difference 1.0e-16
+against the 28 Nov cache: same count True, same l and overlapping enclosures True, largest midpoint difference 0.0e+00
+  first difference: [0, '[3.5774366588991559634536088196909986436 +/- 4.56e-14]'] (0, '[3.5774366588991559634536088196909986436 +/- 4.57e-14]')
+down(1/3) = 0.3333333333333333 <= 1/3: True; down(-1/3) = -0.33333333333333337 <= -1/3: True

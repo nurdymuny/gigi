@@ -21,10 +21,14 @@ from helike_sc_r1 import Poly, sq
 RN = 12                                       # amended from 8 (see the registration, O-amendment 1)
 LU, LV = 5, 2
 E0REL = {0.004: "5.40626", 0.002: "5.40917"}
+FROZEN = None                                 # the frozen rho_C of the Temple receipt, absolute (R2 amendment 3)
 
 
 def tau_C(M):
-    """rho_C - V_bg = E0 - V_bg + 2 w_H - w_min/4 with w_H = w_min = sqrt(min w2) (recomputed; R1.9.2)."""
+    """rho_C - V_bg = E0 - V_bg + 2 w_H - w_min/4 with w_H = w_min = sqrt(min w2) (recomputed; R1.9.2), or, with
+    --rho-C=, the frozen receipt value minus V_bg (R2 amendment 3)."""
+    if FROZEN is not None:
+        return arb(FROZEN) - M.V0
     wmin = min(M.w2, key=lambda x: float(x.mid())).sqrt()
     return arb(E0REL[M.g2key]) + 2 * wmin - wmin / 4
 
@@ -296,9 +300,12 @@ def bnb(lb, faces, budget):
 if __name__ == "__main__":
     g2 = float([a.split("=")[1] for a in sys.argv if a.startswith("--g2=")][0])
     budget = [int(a.split("=")[1]) for a in sys.argv if a.startswith("--budget=")]
+    FROZEN = ([a.split("=", 1)[1] for a in sys.argv if a.startswith("--rho-C=")] or [None])[0]
     M = r1.Model(g2)
     print(f"=== g2 = {g2}: tau = rho_C - V_bg = {float(tau_C(M).mid()):.5f}; V_bg = {float(M.V0.mid()):.4f}; R_n = {RN}",
           flush=True)
+    if FROZEN is not None:
+        print(f"  frozen rho_C = {FROZEN} (Temple receipt); tau = {tau_C(M).str(25, radius=True)}", flush=True)
     if "--o1" in sys.argv:
         t0 = time.time(); v, worst, nb, ob = o1(M, *(budget or []))
         print(f"  O1: {v}; min margin over closed boxes {worst:.4f}; {abs(nb)} boxes; {time.time() - t0:.0f} s"

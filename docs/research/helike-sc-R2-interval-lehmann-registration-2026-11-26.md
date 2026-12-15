@@ -155,3 +155,92 @@ that ρ_C, and the Lemma R windows. A run compared only against a recomputed ρ_
 `research/sc-fold-homotopy-20261126/v2_proved_*.json`:
 - g² = 0.002: (0.385, 23), (0.98625, 13);
 - g² = 0.004: its three steps, with the values read from that receipt, not retyped.
+
+## R2 amendment 3, 15 December: input checks before the scored runs, and what changes
+
+Amendment 2's fix was followed by a provisional run at g² = 0.002 (`research/sc-r2-20261215/r2_g0.002.*`). It gave
+interval ℓ₅ = 7.5479 against the recomputed threshold 7.3169. Before scoring anything I checked that run's inputs, and
+four of them need fixing. That run is kept as a receipt, not scored.
+
+**1. The base constants were rounded the wrong way.** The R1.3 receipts printed v_J and β rounded to nearest (6
+decimals), and those printed values were passed to the runs. Recomputed at full precision
+(`research/sc-r2-20261215/const_check.*`):
+
+| | proven bound | value used | safe? |
+|---|---|---|---|
+| g² = 0.002, v_J ≥ | −0.00093933687526… | −0.000939 | no: 3.4·10⁻⁷ too high |
+| g² = 0.002, β_u ≤ | 0.04628502571722… | 0.046285 | no: 2.6·10⁻⁸ too low |
+| g² = 0.002, β_v ≤ | 0.00375612722564… | 0.003756 | no: 1.3·10⁻⁷ too low |
+| g² = 0.004, v_J ≥ | −0.00161645126217… | −0.001616 | no: 4.5·10⁻⁷ too high |
+| g² = 0.004, β_u ≤ | 0.07187555707059… | 0.071876 | yes |
+| g² = 0.004, β_v ≤ | 0.00545653072913… | 0.005457 | yes |
+
+Safe means that the base form lies below the true one: v_J used ≤ min V_J, and β used ≥ max |∂ₙJ|/(2J) on its face.
+- **From now on,** each constant is its proven bound rounded outward at the 10th decimal place:
+  - g² = 0.002: v_J = −0.0009393369, β_u = 0.0462850258, β_v = 0.0037561273;
+  - g² = 0.004: v_J = −0.0016164513, β_u = 0.0718755571, β_v = 0.0054565308.
+- The radial enclosures are therefore recomputed at both controls.
+
+**2. Directed rounding.**
+- **The base frequencies** are now the interval lower end of w²_min − a (and w²_min − b), rounded down to a double. It
+  had been rounded to nearest. The fold proof (R1.8.4) holds with the frequency as an Arb ball, and D = P − W₀ only
+  grows as the base frequency decreases, so any value at or below the ball is covered.
+- **The first ρ** is the (N + 1)-th smallest lower end of the enclosed product list, rounded down.
+- **Every interval Lehmann bound** is rounded down.
+
+**3. Completeness of the base list** is now checked in the driver.
+- The radial caches hold every level below their cut, for every l: the Prüfer count of R1.4.
+- So the product list is complete below B = min(X_u + E_v,min, E_u,min + X_v), with X the first unused enclosed level
+  of a block (or its cut).
+- The run stops if the first ρ exceeds B. At g² = 0.002, with the old constants, B = 13.603 against ρ = 8.1746.
+
+**4. Correction to amendment 2.** It said the degree-8 mismatch "sits in entries the trial states do not touch". The
+accurate statement is that the error is on the floating side.
+- The worst entry is a diagonal one, for the l = 7 soft function at E ≈ 9.452. Its relative difference is 1.8·10⁻⁵.
+- Its radial moment with k = 8 was computed three ways:
+  - exact Kummer series: 65654.080923 ± 5.4·10⁻⁷;
+  - an independent 40-digit mpmath quadrature: 65654.0809226440;
+  - the floating Galerkin functions: 65655.2452.
+- The floating radials are accurate to about 2·10⁻⁵ in the tails, and r⁸ weights the tails.
+- The R2.1c gate ("exact against floating to 10⁻⁷") was absolute, which is wrong for entries of size 10⁴. It is
+  replaced by:
+  - the relative difference, reported;
+  - the independent quadrature of the worst pair, required to agree with the exact moment within its radius.
+
+**5. The frozen ρ_C.** The Temple receipt has one value per (g², Mq). S_C is checked against each of the four, as
+τ = ρ_C − V_bg in Arb (`research/sc-r2-20261215/frozen_tau.txt`).
+
+| control | Temple verdict | frozen ρ_C (upper end) | τ | τ − recomputed |
+|---|---|---|---|---|
+| g² = 0.002, Mq 6 | ORDERED | −87.73782566196785 | 7.316861838 | +4.5·10⁻⁶ |
+| g² = 0.002, Mq 8 | ORDERED | −87.73782787447246 | 7.316859626 | +2.3·10⁻⁶ |
+| g² = 0.004, Mq 6 | UNRESOLVED | −40.213298650921786 | 7.314045099 | +9.8·10⁻⁵ |
+| g² = 0.004, Mq 8 | ORDERED | −40.21331603731337 | 7.314027713 | +8.0·10⁻⁵ |
+
+- **The outside bound (O1 and O2)** is rerun at each of the four values. Its old minimum O1 margin was printed as
+  0.0001, so at g² = 0.004 this is a real test.
+- **The Lemma R windows** use conservative upper ends, centre + s + μ + max(r, residual) of each window. At g² = 0.002
+  the Helike windows end at −88.5324 (Mq 6) and −88.5537 (Mq 8), against −87.7378. Lemma 3 holds in the receipt.
+
+**6. Speed only.** The angular momenta of a radial enclosure run side by side. Each l is the same R1.4 computation, and
+the scan still stops at the first l with no level below the cut. The serial soft block took 36 h, because Arb's
+interval Kummer enclosures are wide and the zero counter subdivides deeply. Validation, stiff block of g² = 0.002 at the 28 November constants (`validate_parallel.*`):
+- **Parallel against serial, in this environment:** the same 14 levels with the same l and identical midpoints. The
+  radii differ by at most 10⁻¹⁶, because Arb's error bounds depend on its internal caches, which a fresh worker
+  process does not share. The enclosures overlap.
+- **Against the 28 November cache:** the same levels and identical midpoints.
+- **The check is therefore** the same levels, the same l and overlapping enclosures, not identical strings.
+
+**The scored runs.**
+- Both controls use the constants of item 1 and soft cut 10.
+  - At g² = 0.004, a floating probe puts the trial norm² lost at that cut at ≤ 3.1·10⁻⁶ (`probe_cuts_g0.004.log`).
+- The steps are the LOSS 0.03 paths with the receipt's values:
+  - g² = 0.002: 0.385:23, 0.9862500000000001:13;
+  - g² = 0.004: 0.22875:168, 0.5075000000000001:47, 0.99375:13.
+
+**Decision, per (g², Mq): S_C PROVED** if all three hold:
+- the windows check passes;
+- the best interval ℓ₅ is at least that τ (as an Arb comparison);
+- O1 and O2 are PROVED at that frozen ρ_C.
+
+Otherwise the result is UNRESOLVED.

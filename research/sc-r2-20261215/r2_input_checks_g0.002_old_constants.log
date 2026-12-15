@@ -1,0 +1,17 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 81 s
+    radial enclosures from cache r2_radial_spectrum_71bf3e7da83453a8.json
+    exact block: 30 radial functions (lmax 9), enclosures in 0s
+    radial moments in 16s
+    angular matrices in 21s
+=== g2 = 0.002, fold (0.36, 0.17), vj -0.000939, beta 0.046285/0.003756, soft cut 10.0
+  Temple receipt Mq 6: rho_C in [-87.73782566196793, -87.73782566196785], verdict ORDERED
+  Temple receipt Mq 8: rho_C in [-87.73782787447254, -87.73782787447246], verdict ORDERED
+  frozen rho_C = -87.73782566196785 (upper end, larger of the Mq values); V_bg = [-95.054687500000000000 +/- 3e-22]
+  frozen tau = rho_C - V_bg = [7.3168618380321500000 +/- 3e-24]; recomputed tau (R1.9.2) = [7.31685729967 +/- 2.92e-12]; frozen - recomputed = +4.538e-06
+  Mq 6: window upper ends (centre + s + mu + r): helike+ -88.532426, helike- -88.532426, competitor -88.505014, ground -89.640115; all below frozen rho_C -87.737826: True; lemma3 True
+  Mq 8: window upper ends (centre + s + mu + r): helike+ -88.553661, helike- -88.553661, competitor -88.538840, ground -89.643322; all below frozen rho_C -87.737826: True; lemma3 True
+  w2s used 0.8283333333333334 <= lower end of w2_min - a: False; w2t used 5.733333333333333 <= w2_min - b: False
+  soft: 30 enclosed radial levels below ecut 10.0256 (all l), 30 used; first unused level >= 10.025554 []; lowest level 1.364253
+  stiff: 14 enclosed radial levels below ecut 18.0990, 14 used; first unused level >= 18.099024 []; lowest level 3.577437
+  the enumerated product list is complete below B = 13.602991; its (N+1) = 24-th smallest lower end is 8.174557726
+  rho used at step 1 = 8.174558: rho <= min(B, that lower end): False

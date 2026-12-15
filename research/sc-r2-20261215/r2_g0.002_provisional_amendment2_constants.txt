@@ -1,0 +1,19 @@
+  VSCF representation: soft 674 (E_u < 14.603), stiff 78; tensor 52572; mixed u-groups 19; D^2 u-groups 165; built in 76 s
+  VSCF built in 76s
+  restricted span: soft 220/674, stiff 78/78 (cuts 10.0, None)
+  exact blocks (soft w2 0.828333333, stiff w2 5.733333333):
+    radial enclosures from cache r2_radial_spectrum_71bf3e7da83453a8.json
+    exact block: 30 radial functions (lmax 9), enclosures in 0s
+    radial moments in 15s
+    angular matrices in 20s
+    radial enclosures from cache r2_radial_spectrum_a15521cbf95d6e26.json
+    exact block: 14 radial functions (lmax 6), enclosures in 0s
+    radial moments in 3s
+    angular matrices in 6s
+    check soft: max |exact - floating| over the monomial matrices = 3.25e-01
+    check stiff: max |exact - floating| over the monomial matrices = 2.04e-08
+    trial norm lost to the restriction: max 5.64e-08
+  step 1: s = 0.385, N = 23, rho = 8.174558: interval l_5 = 7.091662878489934, l_11 = 7.466450167718104; radii A0/A1/A2 3.8e-12/3.3e-11/2.9e-10; congruence eta 5.7e-07, Weyl shift 6.7e-06; 104s
+    trial norm lost to the restriction: max 6.18e-07
+  step 2: s = 0.98625, N = 13, rho = 8.059075: interval l_5 = 7.5479073921958495, l_11 = 7.735955452879981; radii A0/A1/A2 3.8e-12/3.7e-11/3.7e-10; congruence eta 2.8e-07, Weyl shift 2.5e-06; 59s
+  RESULT: last interval l_5 = 7.5479073921958495 vs rho_C 7.316857 (recomputed, not frozen): l5 >= rho_C

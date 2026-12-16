@@ -300,3 +300,7 @@ chart. The error budget then carries:
 Every inertia sign is checked again, at the count cutoffs and at the enclosure endpoints. The old margins are not
 reused. Like the review, this is conditional on the exact group action on the mesh incidence.
 
+**Results in the replacement chart (16 December):** [results](lattice-routeB-newchart-results-2026-12-16.md).
+- All three schemes pass on both meshes: every count is certified and every line enclosed.
+- M2's gate for (c) passes.
+- The registered comparisons are unchanged.

@@ -24,6 +24,10 @@ variants, the gauge slice and the certification plan, all fixed before any s = Â
 > are separate and stand. The review's replacement chart closes the basis contribution on both meshes. The redo
 > reassembles each pencil in that chart and rechecks every sign, at the count cutoffs and at the enclosure endpoints. The
 > old margins are not reused.
+>
+> **Update, later on 16 December:** all three schemes (Wilson, (b), (c)) are now certified on both meshes in the
+> replacement chart, with a stricter sign test. No old margin was reused, and every earlier line lies inside its new
+> enclosure. See [the replacement-chart results](lattice-routeB-newchart-results-2026-12-16.md).
 
 ## In plain words
 

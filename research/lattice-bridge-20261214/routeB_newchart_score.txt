@@ -1,0 +1,29 @@
+Replacement chart, verified bordered inertia (conditional on the exact group action on the mesh incidence)
+   1 wilson: counts equal the smooth counts in all 41 blocks, certified: True; every line below 19.5 enclosed: True; reduced mass positive definite in every block: True; smallest margin 16128x; half-widths [1e-06, 1e-05]; largest chart distance + lift evaluation 5.62e-09; operator bounds ||dH|| 2.79e-12, ||dM|| 2.70e-16; weighted dimensions {'link': 36720, 'site': 4320}
+   1      b: counts equal the smooth counts in all 41 blocks, certified: True; every line below 19.5 enclosed: True; reduced mass positive definite in every block: True; smallest margin 9963x; half-widths [1e-06, 1e-05]; largest chart distance + lift evaluation 5.62e-09; operator bounds ||dH|| 3.79e-08, ||dM|| 1.12e-11; weighted dimensions {'link': 36720, 'site': 4320}
+   1      c: counts equal the smooth counts in all 41 blocks, certified: True; every line below 19.5 enclosed: True; reduced mass positive definite in every block: True; smallest margin 10334x; half-widths [1e-06, 1e-05]; largest chart distance + lift evaluation 5.62e-09; operator bounds ||dH|| 2.14e-09, ||dM|| 3.02e-11; weighted dimensions {'link': 36720, 'site': 4320}
+  2w wilson: counts equal the smooth counts in all 41 blocks, certified: True; every line below 19.5 enclosed: True; reduced mass positive definite in every block: True; smallest margin 584x; half-widths [1e-06, 1e-05, 0.0001]; largest chart distance + lift evaluation 7.95e-09; operator bounds ||dH|| 7.40e-12, ||dM|| 3.71e-16; weighted dimensions {'link': 293040, 'site': 41040}
+  2w      b: counts equal the smooth counts in all 41 blocks, certified: True; every line below 19.5 enclosed: True; reduced mass positive definite in every block: True; smallest margin 458x; half-widths [1e-05, 0.0001]; largest chart distance + lift evaluation 7.95e-09; operator bounds ||dH|| 2.35e-08, ||dM|| 1.84e-12; weighted dimensions {'link': 293040, 'site': 41040}
+  2w      c: counts equal the smooth counts in all 41 blocks, certified: True; every line below 19.5 enclosed: True; reduced mass positive definite in every block: True; smallest margin 462x; half-widths [1e-06, 1e-05, 0.0001]; largest chart distance + lift evaluation 7.95e-09; operator bounds ||dH|| 1.31e-09, ||dM|| 3.48e-12; weighted dimensions {'link': 293040, 'site': 41040}
+
+The 14 lines, certified enclosures [lo, hi] (mirror partners merged; their enclosures are identical)
+      1x1  -2.0 | L1: wilson [-2.061427, -2.061425]  b [-1.988799, -1.988797]  c [-1.943437, -1.943435] | V2w: wilson [-2.014124, -2.014122]  b [-2.000097, -2.000077]  c [-1.989339, -1.989337]
+      2x2   1.0 | L1: wilson [1.006876, 1.006878]  b [1.057797, 1.057817]  c [1.033649, 1.033651] | V2w: wilson [1.001787, 1.001807]  b [1.011295, 1.011315]  c [1.005858, 1.005878]
+      3x3   6.0 | L1: wilson [6.051395, 6.051397]  b [6.137995, 6.138015]  c [5.998197, 5.998217] | V2w: wilson [6.014113, 6.014133]  b [6.041519, 6.041539]  c [6.009056, 6.009076]
+      3x3   6.0 | L1: wilson [6.058783, 6.058785]  b [6.180451, 6.180471]  c [6.039620, 6.039640] | V2w: wilson [6.015534, 6.015554]  b [6.048280, 6.048300]  c [6.015779, 6.015799]
+     2x4s   7.0 | L1: wilson [7.078443, 7.078445]  b [7.196322, 7.196342]  c [7.032301, 7.032321] | V2w: wilson [7.020275, 7.020295]  b [7.049447, 7.049467]  c [7.011567, 7.011587]
+      1x5  10.0 | L1: wilson [10.081246, 10.081248]  b [10.237250, 10.237270]  c [10.004087, 10.004089] | V2w: wilson [10.022808, 10.022828]  b [10.065849, 10.065869]  c [10.011770, 10.011790]
+    4sx4s  13.0 | L1: wilson [12.942656, 12.942676]  b [13.056474, 13.056494]  c [12.759971, 12.759991] | V2w: wilson [12.996162, 12.996362]  b [13.073338, 13.073538]  c [13.003127, 13.003327]
+    4sx4s  13.0 | L1: wilson [12.951257, 12.951277]  b [13.100486, 13.100506]  c [12.802912, 12.802932] | V2w: wilson [12.997695, 12.997895]  b [13.080449, 13.080649]  c [13.010198, 13.010398]
+      3x5  14.0 | L1: wilson [13.966771, 13.966791]  b [14.117985, 14.118005]  c [13.797195, 13.797215] | V2w: wilson [14.001527, 14.001727]  b [14.079904, 14.080104]  c [14.004286, 14.004486]
+      2x6  17.0 | L1: wilson [16.908062, 16.908082]  b [17.098592, 17.098612]  c [16.710277, 16.710297] | V2w: wilson [16.991423, 16.991443]  b [17.091872, 17.092072]  c [17.000182, 17.000202]
+
+Variant (b) against Wilson, from the replacement-chart enclosures
+   1: within a factor of 3 of Wilson (certified ends) on 6 of 10; same side of smooth (M3) 5 of 10 [-2:F 1:P 6:P 6:P 7:P 10:P 13:F 13:F 14:F 17:F]; certifiably closer to smooth than Wilson on 2 of 10
+  2w: within a factor of 3 of Wilson (certified ends) on 3 of 10; same side of smooth (M3) 7 of 10 [-2:P 1:P 6:P 6:P 7:P 10:P 13:F 13:F 14:P 17:F]; certifiably closer to smooth than Wilson on 1 of 10
+
+Variant (c) against Wilson, from the replacement-chart enclosures
+   1: within a factor of 3 of Wilson (certified ends) on 3 of 10; same side of smooth (M3) 8 of 10 [-2:F 1:P 6:F 6:P 7:P 10:P 13:P 13:P 14:P 17:P]; certifiably closer to smooth than Wilson on 5 of 10
+  2w: within a factor of 3 of Wilson (certified ends) on 7 of 10; same side of smooth (M3) 6 of 10 [-2:F 1:P 6:P 6:P 7:P 10:P 13:F 13:F 14:P 17:F]; certifiably closer to smooth than Wilson on 6 of 10
+
+Earlier lines (old chart and floating runs) inside the new enclosures: 84 of 84; outside: []

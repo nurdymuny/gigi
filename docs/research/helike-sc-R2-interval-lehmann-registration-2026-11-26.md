@@ -269,3 +269,45 @@ said so. I found this on 15 December.
 - O1's budget (400,000 boxes) is unchanged; it needed about 6,000.
 - PROVED still means every cell is cleared. If a rerun stops at 4,000,000, that threshold is UNRESOLVED, and the open
   cell is reported.
+
+## R2 amendment 5, 15 December: tests and mutants for the scored code (written after the results, before any test is run)
+
+**Why.** The protocol says that no result is reported from code whose mutants survive. The only mutants this
+registration listed (drop t·t, ℓ or τ; uncut moments) belonged to the cut-Hermite design, which amendment 1 dropped.
+The code that produced the 15 December results (`498fa81e`, scored in `1a19fcea`) was never mutant-tested. I reported
+S_C as PROVED before closing that gap, and I should have flagged it. Until the battery below passes, the register
+update waits.
+
+**Tests**, on the scored code, at g² = 0.002 unless stated:
+
+| test | what it checks | pass |
+|---|---|---|
+| T1 base exactness | trial states = the exact base eigenfunctions of the 23 lowest product levels, s = 0, through the same assembly and verified pencil | every bound finite, ℓ_k ≤ the upper end of λ_k(H₀), and λ_k − ℓ_k ≤ 10⁻⁸ |
+| T2 the first ρ | the scored first ρ against λ_{N+1}(H₀), enumerated independently from the radial caches (every l, every level, multiplicity 2l+1) | ρ ≤ the lower end of the independent λ_{N+1}, at both controls (N = 23 and 168) |
+| T3 radius honesty | T1's matrices with their midpoints pushed up by 10⁻⁶ inside declared radii of 2·10⁻⁶ | ℓ_k ≤ the upper end of λ_k(H₀) |
+| T4 directed rounding | `down()` on ±1/3, ±π and 10⁻³⁰⁰ | the result is ≤ x exactly, and is the largest double ≤ x |
+| T5 completeness | the scored B against B recomputed independently from the caches; and a case with a level removed below ρ | equal to 10⁻¹²; the removed level is flagged (ρ > B) |
+| T6 the frozen threshold | the run's τ against arb(receipt ρ_C, upper end) − V_bg from the model, recomputed independently | equal within the radii, and different from the recomputed threshold |
+| T7 the constants | the scored v_J, β_u, β_v against the full-precision R1.3 bounds | v_J used ≤ bound; β used ≥ bound (all six) |
+| T8 exact against floating | step 1's bounds from the exact moments against the floating route (the diagnostic of amendment 2) | \|Δℓ_k\| ≤ 10⁻⁶ for k ≤ 11 |
+
+**Mutants.** Each is a source edit of a copy of the scored code. **Each must make at least one test fail.**
+
+| mutant | edit | expected to be caught by |
+|---|---|---|
+| M1 | the Weyl shift set to 0 | T3 |
+| M2 | the matrix radii dropped when building Arb matrices | T3 |
+| M3 | the 28 November Frobenius bound (squares of balls, no finiteness guard) | T1 |
+| M4 | the first ρ taken one level too high (index N + 1) | T2 |
+| M5 | `down()` replaced by round-to-nearest | T4 |
+| M6 | the completeness bound B taken as a max instead of a min | T5 |
+| M7 | the verdict compared with the recomputed threshold instead of the frozen one | T6 |
+| M8 | the 6-decimal constants of 26 November | T7 |
+| M9 | the s²·D² term dropped from A₂ | T8 |
+| M10 | the upper end of τ taken without the Weyl shift (midpoint only) | T3 |
+
+**Decision.**
+- **All tests pass on the scored code and all ten mutants are caught:** the S_C result stands as reported, and the
+  register update proceeds.
+- **A test fails on the scored code, or a mutant survives:** that is the finding. S_C returns to UNRESOLVED until it
+  is fixed and the affected runs are redone.

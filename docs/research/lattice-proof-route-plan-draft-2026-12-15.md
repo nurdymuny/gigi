@@ -125,3 +125,16 @@ registration, the companion draft, would supply the finite-mesh version of "no s
 - A1, A2, A4, A5 on well-centred meshes: weeks. This is real research, but on established ground.
 - A3 for meshes that are not well-centred: unknown. It may be open in the literature, and it is the main risk.
 - If D3 finds a well-centred family, A3 disappears and the whole route is weeks.
+
+## Update after D2 and D3 (15 December, later)
+
+- **D2.** The scheme is second-order consistent in the energy norm: the Rayleigh quotients of interpolated smooth modes,
+  orders 1.9 to 2.5. It is not consistent pointwise: the strong residual does not converge. Step A1 is restated as
+  energy-norm consistency, which is what the Babuška–Osborn and Boffi theory needs.
+- **D3.** A well-centred Γ-invariant refinement exists at level 2 (V2w). At level 3, the plain midpoint refinement is
+  degenerate and badly centred, and sliding split points does not repair it. A well-centred family beyond level 2 is
+  open, so risk A3 is open again for the asymptotic theorem. Its options:
+  - another level-3 construction;
+  - DEC theory for non-well-centred meshes with positive stars;
+  - route B (Whitney Galerkin).
+

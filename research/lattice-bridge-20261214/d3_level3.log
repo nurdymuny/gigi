@@ -1,0 +1,5 @@
+[   19.1s] V2w: 13680 points, 97680 links, 84000 tets
+[   24.4s] level 3 (midpoints of V2w): 111360 points, 681101 tets; every point a vertex: True
+[   31.9s] flat tetrahedra (cospherical point sets, volume < 1e-10): 1901 of 681101
+[   32.3s] level 3: manifold (every triangle in two tets) True, Euler 0, smallest tet volume 0.00e+00; smallest barycentric -inf; outside 102701, below 1e-3 105101 of 681101; link ratio 2.804
+[   33.4s] bad tets by vertex kinds (first 12): [(('s3', 's3', 's3', 's3'), 102701)]

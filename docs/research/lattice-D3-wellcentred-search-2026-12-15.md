@@ -86,3 +86,18 @@ mass matrix is 8 times better conditioned than V2's. For reference, level 1's sm
 - **For the computations.** V2's certified results stand: its stars are positive, and its errors fell. Whether the
   sweep and future level-2 work move to V2w is a decision for review. Moving would mean re-certifying the 3⊠3 doublet
   on V2w first.
+
+## Level 3 (15 December, later; geometry only)
+
+**The plain midpoint refinement of V2w fails** (`d3_level3.{py,log}`). It has 111,360 points and 681,101 tetrahedra.
+- 1,901 tetrahedra are flat, because the points are cospherical.
+- 102,701 (15%) have their circumcentre outside.
+- The link ratio is 2.80.
+- Every bad tetrahedron is made only of new level-3 split points.
+
+**Sliding V2w's split points does not fix it** (`d3_level3_search.{py,log}`). V2w has 17 non-reversible link orbits,
+hence 17 free parameters. All 10 trials kept about 1,900 flat tetrahedra: sliding along links preserves the
+symmetry-forced cospherical sets. The search was stopped there.
+
+**Open.** A well-centred level 3, if one exists, needs a different construction, for example extra points at cell or
+face centres. Until one is found, the well-centred proof route covers levels 1 and 2 only.

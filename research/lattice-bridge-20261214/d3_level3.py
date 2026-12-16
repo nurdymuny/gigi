@@ -32,8 +32,11 @@ euler = len(P3) - len(E3) + len(fc) - len(T3)
 p = P3[T3]; A = p[:, 1:] - p[:, :1]
 G = np.einsum("tia,tja->tij", A, A)
 vol = np.sqrt(np.clip(np.linalg.det(G), 0, None)) / 6
-lam = np.linalg.solve(G, 0.5 * np.einsum("tia,tia->ti", A, A)[..., None])[..., 0]
-mn = np.concatenate([1 - lam.sum(1, keepdims=True), lam], axis=1).min(1)
+flat = vol < 1e-10
+log(f"flat tetrahedra (cospherical point sets, volume < 1e-10): {int(flat.sum())} of {len(T3)}")
+mn = np.full(len(T3), -np.inf)
+lam = np.linalg.solve(G[~flat], 0.5 * np.einsum("tia,tia->ti", A[~flat], A[~flat])[..., None])[..., 0]
+mn[~flat] = np.concatenate([1 - lam.sum(1, keepdims=True), lam], axis=1).min(1)
 ch = np.linalg.norm(P3[E3[:, 1]] - P3[E3[:, 0]], axis=1)
 log(f"level 3: manifold (every triangle in two tets) {bool(np.all(fc == 2))}, Euler {euler}, smallest tet volume {vol.min():.2e}; "
     f"smallest barycentric {mn.min():.4f}; outside {int((mn < 0).sum())}, below 1e-3 {int((mn < 1e-3).sum())} of {len(T3)}; "

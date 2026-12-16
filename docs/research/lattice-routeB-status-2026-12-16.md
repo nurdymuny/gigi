@@ -43,7 +43,7 @@ Receipts: `routeB_m2c_cert.py` → `routeB_m2c_cert_level1.{json,log}`.
 |---|---|
 | M2 gate: certified counts equal the smooth counts in all 41 blocks, at all nine σ | PASS, conditional on the old basis bound (smallest margin 948×) |
 | every line below 19.5 enclosed, certified | yes; half-widths 10⁻⁶ to 10⁻⁴ |
-| rigorous operator bounds ‖δM1W‖₂, ‖δH‖₂ (midpoint–radius through the quadrature) | 3.0·10⁻¹¹, 2.1·10⁻⁹ |
+| rigorous operator bounds ‖δM1W‖₂, ‖δH‖₂ (midpoint–radius through the quadrature) | 3.1·10⁻¹¹, 2.2·10⁻⁹ |
 | midpoint build against the floating build | ≤ 1.1·10⁻¹⁴ |
 
 **The enclosed lines** reproduce the floating values in the [variant (c) results](lattice-routeB-variant-c-results-2026-12-16.md):

@@ -72,7 +72,7 @@ partly cancel.
 | item | level 1 | V2w |
 |---|---|---|
 | M2 gate: certified counts of variant (b) equal the smooth counts in all 41 blocks, at all nine registered σ | PASS, conditional on the old basis bound (smallest margin 928×) | PASS, conditional on the old basis bound (smallest margin 15×) |
-| rigorous operator bounds ‖δM1W‖₂, ‖δH_W‖₂ (midpoint–radius arithmetic) | 1.1·10⁻¹¹, 3.8·10⁻⁸ | 1.8·10⁻¹², 2.4·10⁻⁸ |
+| rigorous operator bounds ‖δM1W‖₂, ‖δH_W‖₂ (midpoint–radius arithmetic) | 1.2·10⁻¹¹, 3.8·10⁻⁸ | 1.9·10⁻¹², 2.4·10⁻⁸ |
 | midpoint build vs floating build | ≤ 1.0·10⁻¹⁴ | ≤ 7.4·10⁻¹⁵ |
 | naming, variant (b): every line below 19.5 named by overlap (sin θ ≤ 0.05) | all named; worst 0.0256 | all named; worst 0.0039 |
 | floating counts equal the smooth counts in every block (Wilson, (a), (b)) | yes, yes, yes | yes, yes, yes |
@@ -95,8 +95,8 @@ enclosure is certified, with half-widths at most 0.001. Mirror partners give ide
 | 2⊠6, 6⊠2 | 17 | 16.908072 (−0.0919) | 17.098602 (+0.0986) | 16.991433 (−0.0086) | 17.091972 (+0.0920) | +0.0913 |
 
 **The Wilson pair at 13 on V2w.** Its two lines are 0.0015 apart, too close for the run's one-line enclosures. They were
-enclosed separately by three certified counts (0, 1, 2) at 12.995262, 12.997029 and 12.998795, with margins 3.3, 2.5
-and 3.3 (`routeB_m2_cert_supplement`).
+enclosed separately by three certified counts (0, 1, 2) at 12.9952622, 12.9970286 and 12.9987950, with margins 3.3,
+2.5 and 3.3. That places the lines in [12.995262, 12.997029] and [12.997028, 12.998795], rounded outward (`routeB_m2_cert_supplement`).
 
 **From level 1 to V2w** (error ratios, one pair of meshes; h falls from 0.38814 to 0.18423, a factor of 2.11).
 

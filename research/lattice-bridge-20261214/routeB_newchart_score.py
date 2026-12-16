@@ -5,11 +5,18 @@ Wilson; the same reports for (c)).
 usage: python3.11 routeB_newchart_score.py
 """
 import json
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LEVELS, SCHEMES = ("1", "2w"), ("wilson", "b", "c")
 R = {(lv, s): json.load(open(HERE / f"routeB_newchart_level{lv}_{s}.json")) for lv in LEVELS for s in SCHEMES}
+
+
+def outward(lo, hi, places=6):
+    """Print an enclosure rounded outward: the lower end down, the upper end up, so the printed interval contains it."""
+    q = Decimal(1).scaleb(-places)
+    return f"[{Decimal(lo).quantize(q, rounding=ROUND_FLOOR)}, {Decimal(hi).quantize(q, rounding=ROUND_CEILING)}]"
 
 print("Replacement chart, verified bordered inertia (conditional on the exact group action on the mesh incidence)")
 for lv in LEVELS:
@@ -34,13 +41,13 @@ for lv in LEVELS:
             for k, v in enumerate(sm):
                 e = r["enclosures"][k]
                 rows.setdefault((v, key, k), {}).setdefault(lv, {}).setdefault(s, e)
-print("The 14 lines, certified enclosures [lo, hi] (mirror partners merged; their enclosures are identical)")
+print("The 14 lines, certified enclosures [lo, hi], printed rounded outward (mirror partners merged; their enclosures are identical)")
 for (v, key, k), row in sorted(rows.items()):
     cells = []
     for lv in LEVELS:
         for s in SCHEMES:
             e = row[lv][s]
-            cells.append(f"{s} [{e['lo']:.6f}, {e['hi']:.6f}]")
+            cells.append(f"{s} {outward(e['lo'], e['hi'])}")
     print(f"  {'x'.join(key):>7} {v:5.1f} | L1: " + "  ".join(cells[:3]) + " | V2w: " + "  ".join(cells[3:]))
 print()
 

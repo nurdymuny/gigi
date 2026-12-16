@@ -50,8 +50,8 @@ schemes come out as before:
 2. **The lift in floating point.** Each entry's rounding is bounded by a γ-factor times the product of the absolute values
    of its factors, summed in Frobenius norm over each orbit. Orbits have disjoint supports, so the chart bound is the
    largest orbit bound.
-   - The total distance to the exact lift, the review's distance plus this evaluation bound, is at most 5.6·10⁻⁹ on
-     level 1 and 7.9·10⁻⁹ on V2w.
+   - The total distance to the exact lift, the review's distance plus this evaluation bound, is at most 5.7·10⁻⁹ on
+     level 1 and 8.0·10⁻⁹ on V2w.
 3. **The reduced pencils.** A = VᵀHV, B = VᵀMV and C = WᵀGᵀMV, each with every error term:
    - the rounding of the reduction;
    - the operator error, times ‖V‖²;
@@ -73,26 +73,27 @@ schemes come out as before:
 | mesh | scheme | counts in 41 blocks × 9 thresholds | lines enclosed | smallest margin | half-widths | ‖δH‖₂, ‖δM‖₂ |
 |---|---|---|---|---|---|---|
 | level 1 | Wilson | all equal smooth, certified | 14 of 14 | 16,128× | 10⁻⁶, 10⁻⁵ | 2.8·10⁻¹², 2.7·10⁻¹⁶ |
-| level 1 | (b) | all equal smooth, certified | 14 of 14 | 9,963× | 10⁻⁶, 10⁻⁵ | 3.8·10⁻⁸, 1.1·10⁻¹¹ |
-| level 1 | (c) | all equal smooth, certified | 14 of 14 | 10,334× | 10⁻⁶, 10⁻⁵ | 2.1·10⁻⁹, 3.0·10⁻¹¹ |
-| V2w | Wilson | all equal smooth, certified | 14 of 14 | 584× | 10⁻⁶ to 10⁻⁴ | 7.4·10⁻¹², 3.7·10⁻¹⁶ |
-| V2w | (b) | all equal smooth, certified | 14 of 14 | 458× | 10⁻⁵, 10⁻⁴ | 2.4·10⁻⁸, 1.8·10⁻¹² |
-| V2w | (c) | all equal smooth, certified | 14 of 14 | 462× | 10⁻⁶ to 10⁻⁴ | 1.3·10⁻⁹, 3.5·10⁻¹² |
+| level 1 | (b) | all equal smooth, certified | 14 of 14 | 9,963× | 10⁻⁶, 10⁻⁵ | 3.8·10⁻⁸, 1.2·10⁻¹¹ |
+| level 1 | (c) | all equal smooth, certified | 14 of 14 | 10,334× | 10⁻⁶, 10⁻⁵ | 2.2·10⁻⁹, 3.1·10⁻¹¹ |
+| V2w | Wilson | all equal smooth, certified | 14 of 14 | 584× | 10⁻⁶ to 10⁻⁴ | 7.5·10⁻¹², 3.8·10⁻¹⁶ |
+| V2w | (b) | all equal smooth, certified | 14 of 14 | 458× | 10⁻⁵, 10⁻⁴ | 2.4·10⁻⁸, 1.9·10⁻¹² |
+| V2w | (c) | all equal smooth, certified | 14 of 14 | 462× | 10⁻⁶ to 10⁻⁴ | 1.4·10⁻⁹, 3.5·10⁻¹² |
 
-**The theorem's scheme (c) and the Wilson scheme on V2w,** as certified enclosures:
+**The theorem's scheme (c) and the Wilson scheme on V2w,** as certified enclosures, printed rounded outward (lower ends
+down, upper ends up) so that each printed interval contains the certified one:
 
 | block | smooth | (c) | Wilson |
 |---|---|---|---|
-| 1⊠1 | −2 | [−1.989339, −1.989337] | [−2.014124, −2.014122] |
-| 2⊠2 | 1 | [1.005858, 1.005878] | [1.001787, 1.001807] |
-| 3⊠3 | 6 | [6.009056, 6.009076] | [6.014113, 6.014133] |
-| 3⊠3 | 6 | [6.015779, 6.015799] | [6.015534, 6.015554] |
-| 2⊠4s, 4s⊠2 | 7 | [7.011567, 7.011587] | [7.020275, 7.020295] |
-| 1⊠5, 5⊠1 | 10 | [10.011770, 10.011790] | [10.022808, 10.022828] |
-| 4s⊠4s | 13 | [13.003127, 13.003327] | [12.996162, 12.996362] |
-| 4s⊠4s | 13 | [13.010198, 13.010398] | [12.997695, 12.997895] |
-| 3⊠5, 5⊠3 | 14 | [14.004286, 14.004486] | [14.001527, 14.001727] |
-| 2⊠6, 6⊠2 | 17 | [17.000182, 17.000202] | [16.991423, 16.991443] |
+| 1⊠1 | −2 | [−1.989339, −1.989336] | [−2.014125, −2.014122] |
+| 2⊠2 | 1 | [1.005857, 1.005878] | [1.001786, 1.001807] |
+| 3⊠3 | 6 | [6.009056, 6.009077] | [6.014113, 6.014134] |
+| 3⊠3 | 6 | [6.015778, 6.015799] | [6.015534, 6.015555] |
+| 2⊠4s, 4s⊠2 | 7 | [7.011566, 7.011587] | [7.020274, 7.020295] |
+| 1⊠5, 5⊠1 | 10 | [10.011769, 10.011790] | [10.022807, 10.022828] |
+| 4s⊠4s | 13 | [13.003126, 13.003327] | [12.996162, 12.996363] |
+| 4s⊠4s | 13 | [13.010197, 13.010398] | [12.997694, 12.997895] |
+| 3⊠5, 5⊠3 | 14 | [14.004286, 14.004487] | [14.001527, 14.001728] |
+| 2⊠6, 6⊠2 | 17 | [17.000182, 17.000203] | [16.991422, 16.991443] |
 
 **The comparisons, recomputed from these enclosures,** match the earlier floating and old-chart results.
 
@@ -122,7 +123,12 @@ schemes come out as before:
    - The first run's JSON receipt is complete. The truncated log is not kept.
    - A replay from the cached operators, with a full log, is `routeB_newchart_level2w_c_replay.{json,log}`.
    - It reproduces the first run exactly: the same counts, the same lines (difference 0.0) and the same enclosure ends.
-2. **The verifier was copied into main unchanged** at its path on `docs/lattice-bridge-paper`, so the two branches merge
+2. **Printed bounds are rounded outward.** Upper bounds are rounded up and lower bounds down, and enclosures are printed
+   with the lower end down and the upper end up.
+   - The first version of this note rounded to nearest. Every one of its 84 printed enclosures then failed to contain
+     the certified interval at the printed precision, and several operator bounds were printed slightly too small.
+   - The certificates are computed at full precision and are unaffected. The receipts carry full precision.
+3. **The verifier was copied into main unchanged** at its path on `docs/lattice-bridge-paper`, so the two branches merge
    cleanly.
 
 ## For the lattice-bridge paper (my call to make)

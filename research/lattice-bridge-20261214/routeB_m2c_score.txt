@@ -1,0 +1,34 @@
+Control: the Wilson lines of this run reproduce the certified Wilson lines
+   1: largest difference 1.4e-12; pulled-back volume 19.7392087454 (2 pi^2 = 19.7392088022)
+  2w: largest difference 7.8e-12; pulled-back volume 19.7392088020 (2 pi^2 = 19.7392088022)
+
+(c)1 floating counts equal the smooth counts in all 41 blocks
+   1: True (blocks failing: []); Wilson control: True
+  2w: True (blocks failing: []); Wilson control: True
+
+The 14 lines: variant (c) (floating) against Wilson and variant (b) (certified enclosures' lines), errors against smooth
+   block smooth |     (c) L1    (b) L1 Wilson L1 |    (c) V2w   (b) V2w Wilson V2w
+     1x1   -2.0 |   +0.05656  +0.01120  -0.06143 |   +0.01066  -0.00009  -0.01412
+     2x2    1.0 |   +0.03365  +0.05781  +0.00688 |   +0.00587  +0.01130  +0.00180
+     3x3    6.0 |   -0.00179  +0.13800  +0.05140 |   +0.00907  +0.04153  +0.01412
+     3x3    6.0 |   +0.03963  +0.18046  +0.05878 |   +0.01579  +0.04829  +0.01554
+    2x4s    7.0 |   +0.03231  +0.19633  +0.07844 |   +0.01158  +0.04946  +0.02028
+     1x5   10.0 |   +0.00409  +0.23726  +0.08125 |   +0.01178  +0.06586  +0.02282
+   4sx4s   13.0 |   -0.24002  +0.05648  -0.05733 |   +0.00323  +0.07344  -0.00374
+   4sx4s   13.0 |   -0.19708  +0.10050  -0.04873 |   +0.01030  +0.08055  -0.00221
+     3x5   14.0 |   -0.20280  +0.11799  -0.03322 |   +0.00439  +0.08000  +0.00163
+     2x6   17.0 |   -0.28971  +0.09860  -0.09193 |   +0.00019  +0.09197  -0.00857
+
+(c)2 on V2w, |error (c)| < |error (b)| on all 10 lines: False (9 of 10; not on: [-2.0])
+(c)3 on V2w, the largest |error (c)| over the 14 lines is below 0.03: True (largest 0.01579)
+(c)4 on level 1, the errors at 13, 13, 14 and 17 are negative: True ([-0.24002, -0.19708, -0.2028, -0.28971])
+(c)5 naming: every line below 19.5 named by overlap: 1: True (worst sin 0.0260); 2w: True (worst sin 0.0039)
+
+Reported without a prediction
+   1: |error (c)| / |error Wilson| per line: -2: 0.92, 1: 4.89, 6: 0.03, 6: 0.67, 7: 0.41, 10: 0.05, 13: 4.19, 13: 4.04, 14: 6.10, 17: 3.15; within a factor of 3 on 3 of 10; same side of smooth on 8 of 10
+   1: (c) error as a fraction of the line: 1: +3.37%, 6: -0.03%, 6: +0.66%, 7: +0.46%, 10: +0.04%, 13: -1.85%, 13: -1.52%, 14: -1.45%, 17: -1.70%
+  2w: |error (c)| / |error Wilson| per line: -2: 0.75, 1: 3.27, 6: 0.64, 6: 1.02, 7: 0.57, 10: 0.52, 13: 0.86, 13: 4.67, 14: 2.70, 17: 0.02; within a factor of 3 on 7 of 10; same side of smooth on 6 of 10
+  2w: (c) error as a fraction of the line: 1: +0.59%, 6: +0.15%, 6: +0.26%, 7: +0.17%, 10: +0.12%, 13: +0.02%, 13: +0.08%, 14: +0.03%, 17: +0.00%
+  level 1 -> V2w (h 0.38814 -> 0.18423) error ratios, (c): -2: 5.31, 1: 5.73, 6: -0.20, 6: 2.51, 7: 2.79, 10: 0.35, 13: -74.38, 13: -19.14, 14: -46.24, 17: -1506.27
+   1: (c) closer to smooth than Wilson on 5 of 10 lines; largest |(c) - Wilson| 0.19778; largest |error|: (c) 0.28971, Wilson 0.09193, (b) 0.23726
+  2w: (c) closer to smooth than Wilson on 6 of 10 lines; largest |(c) - Wilson| 0.02479; largest |error|: (c) 0.01579, Wilson 0.02282, (b) 0.09197

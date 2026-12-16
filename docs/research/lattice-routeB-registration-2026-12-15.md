@@ -220,3 +220,6 @@ recorded.
 | (c)5 | naming: every line below 19.5 named by overlap (sin θ ≤ 0.05) on both meshes |
 
 The factor-3 comparison with Wilson and the same-side test are reported without a prediction.
+- **Variant (c), amendment 2:** [results](lattice-routeB-variant-c-results-2026-12-16.md), floating point.
+  - 4 of 5 predictions hold.
+  - On V2w, (c) is as accurate as the Wilson scheme.

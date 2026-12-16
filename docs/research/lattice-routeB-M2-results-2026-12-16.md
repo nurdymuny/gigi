@@ -125,8 +125,8 @@ So the stall at s = ½ is the untwisted scheme's pre-asymptotic behaviour on the
 | registered | outcome |
 |---|---|
 | M2: S1 counts equal the smooth counts on both meshes | **met**, certified (the gate) |
-| M2: Whitney errors within a factor of 3 of the Wilson errors, either sign | **failed**: 6 of 10 lines on level 1, 3 of 10 on V2w |
-| M3: on each line, Wilson and Whitney differ by less than the larger of their two errors against smooth | **failed**: 5 of 10 lines on level 1, 7 of 10 on V2w |
+| M2: Whitney errors within a factor of 3 of the Wilson errors, either sign | **failed**: it holds on 6 of 10 lines on level 1 and 3 of 10 on V2w |
+| M3: on each line, Wilson and Whitney differ by less than the larger of their two errors against smooth | **failed**: it holds on 5 of 10 lines on level 1 and 7 of 10 on V2w |
 | B2 overall: the Whitney lines approach smooth | met on both meshes; the rate is h² on the six lowest lines, and the higher lines are pre-asymptotic on level 1 |
 
 **How M3 is decided.** For real numbers, M3's inequality holds exactly when both errors are nonzero and of the same

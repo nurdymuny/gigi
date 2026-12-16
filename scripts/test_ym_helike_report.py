@@ -222,7 +222,7 @@ class FluxReportTests(unittest.TestCase):
 
 
 class SCReportTests(unittest.TestCase):
-    """Page 15: the S_C status is read faithfully; S_C is never promoted and the floating homotopy is never rigorous."""
+    """The historical plots and the scored R2 proof must not share a verdict."""
 
     @classmethod
     def setUpClass(cls):
@@ -253,3 +253,26 @@ class SCReportTests(unittest.TestCase):
         s = copy.deepcopy(self.status); s["controls"][0]["outside"]["o2"] = "OPEN"
         with self.assertRaisesRegex(ValueError, "must be proved"):
             self.payload(s)
+
+    def test_scored_controls_keep_the_temple_ordering_and_inside_bound_separate(self):
+        p = report.load_sc_evidence()
+        rows = p["ordering_certificates"]
+        self.assertEqual(p["S_C"], "PROVED")
+        self.assertEqual(p["full_operator_bound"], "lambda_5(H) >= rho_C")
+        self.assertEqual(p["planning"]["S_C"], "STATED_HYPOTHESIS")
+        self.assertEqual([(r["g2"], r["Mq"], r["S_C"], r["ordering"]) for r in rows],
+                         [(0.002, 6, "PROVED", "ORDERED"), (0.002, 8, "PROVED", "ORDERED"),
+                          (0.004, 6, "PROVED", "UNRESOLVED"), (0.004, 8, "PROVED", "ORDERED")])
+        self.assertEqual([r["inside_l5_lower_shifted"] for r in p["inside_shifted"]],
+                         [7.547907055045525, 7.503461459625182])
+
+    def test_rejects_incomplete_frozen_score_or_inside_bound(self):
+        flux = report.load_flux_evidence()
+        chains = {g: json.loads((report.SC_R2_DIR/f"r2_g{g}.json").read_text()) for g in (0.002, 0.004)}
+        score = (report.SC_R2_DIR/"score_sc.txt").read_text()
+        incomplete = score.replace("(UNRESOLVED) S_C PROVED", "(UNRESOLVED) S_C UNRESOLVED")
+        with self.assertRaisesRegex(ValueError, "all four frozen"):
+            report.make_sc_r2_payload(self.payload(), flux, chains, incomplete)
+        chains[0.004]["frozen"]["tau"] = "[8.0 +/- 1e-12]"
+        with self.assertRaisesRegex(ValueError, "inside bound"):
+            report.make_sc_r2_payload(self.payload(), flux, chains, score)

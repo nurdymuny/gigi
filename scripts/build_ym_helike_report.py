@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 import hashlib
 import json
 import math
@@ -89,7 +90,7 @@ def load_sector_evidence():
     verification = json.loads((SECTOR_RUN / "verification.json").read_text())
     payload = make_sector_payload(receipt, verification)
     for name, expected in receipt["source_hashes"].items():
-        if digest(SECTOR_RUN / "source" / name) != expected:
+        if not matches_pin(SECTOR_RUN / "source" / name, expected):
             raise ValueError("sector source snapshot changed: " + name)
     for case in receipt["cases"]:
         for group in ("arrays", "high_arrays"):
@@ -229,13 +230,25 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def matches_pin(path, expected):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() == expected:
+        return True
+    # Older text pins predate consistent Git line-ending settings.
+    if path.suffix.lower() not in {".csv", ".json", ".md", ".py", ".svg", ".tex", ".txt"}:
+        return False
+    lf = data.replace(b"\r\n", b"\n")
+    return any(hashlib.sha256(value).hexdigest() == expected
+               for value in (lf, lf.replace(b"\n", b"\r\n")))
+
+
 def load_evidence():
     r = json.loads((RUN / "receipt.json").read_text())
     v = json.loads((RUN / "verification.json").read_text())
     if r["run_id"] != RUN_ID:
         raise ValueError("wrong run")
     for name, expected in r["source_hashes"].items():
-        if digest(RUN / "source" / name) != expected:
+        if not matches_pin(RUN / "source" / name, expected):
             raise ValueError("source snapshot changed")
     for coupling in r["couplings"]:
         for case in coupling["cases"]:
@@ -435,6 +448,12 @@ FLUX_CONTROLS = [(0.004, 6), (0.004, 8), (0.002, 6), (0.002, 8)]
 
 SC_RECEIPT = ("research/sc-status-20261126/sc_status.json",
               "a8ebb0800da0fa4b9cf78e7d9545746c7d5ba28649c28be0ce39c543662248e5")
+SC_R2_DIR = ROOT / "research/sc-r2-20261215"
+SC_R2_PINS = {
+    "score_sc.txt": "2f950ab097d2c46bd99da54b18322c44b2a3cf6c2a029b6cb6261e7904e05595",
+    "r2_g0.002.json": "f7ea71f79d00b5ef8cd6f6aed1584352f123b6237db1824cced9e67c619de736",
+    "r2_g0.004.json": "8669926580c93b097e45283fab066ada76177e678f188d5c0331b66d4a5dadd5",
+}
 
 
 def make_flux_payload(conv, sectors, leak, temple):
@@ -486,7 +505,7 @@ def make_flux_payload(conv, sectors, leak, temple):
 def load_flux_evidence():
     data = {}
     for name, (path, expected) in FLUX_RECEIPTS.items():
-        if digest(ROOT/path) != expected:
+        if not matches_pin(ROOT/path, expected):
             raise ValueError("flux receipt changed: " + name)
         data[name] = json.loads((ROOT/path).read_text())
     return make_flux_payload(data["convergence"], data["sectors"], data["leakage"], data["temple"])
@@ -622,8 +641,7 @@ def write_flux_tables(payload):
 
 
 def make_sc_payload(status):
-    """Rows for the S_C status page. S_C stays a stated hypothesis until the interval Lehmann stage (R2) closes;
-    any receipt that promotes it, or marks a floating homotopy as rigorous, is refused."""
+    """Historical planning plots; this receipt cannot by itself promote S_C."""
     if status.get("schema") != "helike/sc-status/v1":
         raise ValueError("not an S_C status receipt")
     if status.get("S_C") != "STATED_HYPOTHESIS":
@@ -650,11 +668,49 @@ def make_sc_payload(status):
     return {"controls": rows, "S_C": "STATED_HYPOTHESIS", "remaining": status["remaining"]}
 
 
-def load_sc_evidence():
+def make_sc_r2_payload(planning, flux, chains, score):
+    """Join the pinned R2 verdicts to the original, unmodified Temple verdicts."""
+    controls = sorted(flux["controls"], key=lambda r: (r["g2"], r["Mq"]))
+    if [(r["g2"], r["Mq"]) for r in controls] != sorted(FLUX_CONTROLS):
+        raise ValueError("R2 requires all four frozen Temple certificates")
+    summary = "; ".join(f"g2 {r['g2']} Mq {r['Mq']} ({r['verdict']}) S_C PROVED" for r in controls)
+    if f"summary: {summary}" != score.strip().splitlines()[-1]:
+        raise ValueError("R2 has not certified all four frozen thresholds with their Temple verdicts")
+    inside = []
+    for g2 in sorted({r["g2"] for r in controls}):
+        chain = chains[g2]
+        frozen = chain["frozen"]
+        best = max(step["l5"] for step in chain["steps"])
+        with localcontext() as ctx:
+            ctx.prec = 64
+            center, radius = map(Decimal, frozen["tau"].strip("[]").split(" +/- "))
+            tau_upper = center + radius
+            l5 = Decimal.from_float(best)
+            if (chain["g2"] != g2 or frozen["l5_ge_tau"] is not True or best != frozen["best_l5"] or
+                    radius < 0 or l5 < tau_upper):
+                raise ValueError("R2 inside bound does not clear the frozen threshold")
+            inside.append({"g2": g2, "inside_l5_lower_shifted": best,
+                           "largest_frozen_tau_upper": str(tau_upper),
+                           "inside_margin_lower": str(l5 - tau_upper)})
+    return {"S_C": "PROVED", "scope": {"t": 3, "s": 1.15, "model": "reduced"},
+            "ordering_certificates": [{"g2": r["g2"], "Mq": r["Mq"], "S_C": "PROVED",
+                                       "ordering": r["verdict"], "ordering_margin": r["margin"]}
+                                      for r in controls],
+            "inside_shifted": inside, "full_operator_bound": "lambda_5(H) >= rho_C",
+            "planning": planning}
+
+
+def load_sc_evidence(flux=None):
     path, expected = SC_RECEIPT
-    if digest(ROOT/path) != expected:
+    if not matches_pin(ROOT/path, expected):
         raise ValueError("S_C status receipt changed")
-    return make_sc_payload(json.loads((ROOT/path).read_text()))
+    for name, expected in SC_R2_PINS.items():
+        if not matches_pin(SC_R2_DIR/name, expected):
+            raise ValueError("scored R2 receipt changed: " + name)
+    planning = make_sc_payload(json.loads((ROOT/path).read_text()))
+    chains = {g: json.loads((SC_R2_DIR/f"r2_g{g}.json").read_text()) for g in (0.002, 0.004)}
+    score = (SC_R2_DIR/"score_sc.txt").read_text()
+    return make_sc_r2_payload(planning, flux if flux is not None else load_flux_evidence(), chains, score)
 
 
 def sc_fold_figure(payload):
@@ -705,32 +761,48 @@ def sc_homotopy_figure(payload):
 def write_sc_table(payload):
     generated = OUT/"generated"
     generated.mkdir(parents=True, exist_ok=True)
-    header = (r"\begin{tabular}{@{}rrrrrrr@{}}\toprule $g^2$&$C_3\leq$ (old / new)&fold $(a,b)$&levels (uniform / fold)"
-              r"&O2 cells&$\ell_5-\rho_C$&$\ell_{11}-\rho_b$\\\midrule" + "\n")
-    lines = [f"{r['g2']}&{r['c3_old']:.4f} / {r['c3']:.4f}&({r['fold'][0]}, {r['fold'][1]})&"
-             f"{r['base_uniform']['levels_below_rho_b']} / {r['base_folded']['levels_below_rho_b']}&{r['o2_cells']:,}&"
-             f"{r['l5_margin']:+.3f}&{r['l11_margin']:+.4f}\\\\" for r in payload["controls"]]
+    unit = Decimal("0.000001")
+    header = (r"\begin{tabular}{@{}rrrr@{}}\toprule $g^2$&Inside $\ell_5$ (shifted)&"
+              r"Largest frozen $\tau$&Inside margin (approx.)\\\midrule" + "\n")
+    lines = []
+    for row in payload["inside_shifted"]:
+        lower = Decimal.from_float(row["inside_l5_lower_shifted"]).quantize(unit, rounding=ROUND_FLOOR)
+        upper = Decimal(row["largest_frozen_tau_upper"]).quantize(unit, rounding=ROUND_CEILING)
+        lines.append(f"{row['g2']}&{lower}&{upper}&{Decimal(row['inside_margin_lower']):.2f}\\\\")
     (generated/"sc-status.tex").write_text(header+"\n".join(lines)+"\n"+r"\bottomrule\end{tabular}"+"\n", encoding="ascii")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", action="store_true", help="also compile the paper-ready LaTeX report")
+    parser.add_argument("--refresh-sc", action="store_true",
+                        help="reuse hash-checked existing figures and refresh only S_C status and the draft PDF")
     args = parser.parse_args()
+    if args.refresh_sc and not args.pdf:
+        parser.error("--refresh-sc requires --pdf")
     receipt, payload = load_evidence()
     sector_receipt, sectors = load_sector_evidence()
     flux = load_flux_evidence()
+    sc = load_sc_evidence(flux)
     OUT.mkdir(parents=True, exist_ok=True)
-    style()
-    response_figure(payload); geometry_figure(); spectrum_figure(payload)
-    cutoff_figure(payload); gate_figure(payload); write_tables(payload)
-    sector_figures(sectors); write_sector_tables(sectors)
-    flux_figure(flux); flux_bounds_figure(flux); flux_convergence_figure(flux)
-    flux_window_figure(); flux_chain_figure(); write_flux_tables(flux)
-    sc = load_sc_evidence()
-    sc_fold_figure(sc); sc_homotopy_figure(sc); write_sc_table(sc)
+    if args.refresh_sc:
+        prior = json.loads((OUT/"artifact-manifest.json").read_text())["outputs"]
+        rebuilt = {"sc-plot-data.json", "generated/sc-status.tex", "report.pdf"}
+        for name, expected in prior.items():
+            if name not in rebuilt and not matches_pin(OUT/name, expected):
+                raise ValueError("cannot reuse changed artifact: " + name)
+    else:
+        style()
+        response_figure(payload); geometry_figure(); spectrum_figure(payload)
+        cutoff_figure(payload); gate_figure(); write_tables(payload)
+        sector_figures(sectors); write_sector_tables(sectors)
+        flux_figure(flux); flux_bounds_figure(flux); flux_convergence_figure(flux)
+        flux_window_figure(); flux_chain_figure(); write_flux_tables(flux)
+        sc_fold_figure(sc["planning"]); sc_homotopy_figure(sc["planning"])
+    write_sc_table(sc)
     (OUT/"sc-plot-data.json").write_text(json.dumps(sc, indent=2)+"\n", encoding="utf-8")
-    (OUT/"flux-plot-data.json").write_text(json.dumps(flux, indent=2)+"\n", encoding="utf-8")
+    if not args.refresh_sc:
+        (OUT/"flux-plot-data.json").write_text(json.dumps(flux, indent=2)+"\n", encoding="utf-8")
     if args.pdf:
         logs = ROOT/"tmp/pdfs/helike-report"
         logs.mkdir(parents=True, exist_ok=True)
@@ -745,6 +817,11 @@ def main():
               OUT/"sector-plot-data.json", OUT/"sector-summary.csv", OUT/"flux-plot-data.json", OUT/"sc-plot-data.json"]
     if args.pdf:
         paths += [OUT/"report.pdf"]
+    outputs = {p.relative_to(OUT).as_posix(): digest(p) for p in paths}
+    if args.refresh_sc:
+        if outputs.keys() != prior.keys():
+            raise ValueError("report artifact list changed during S_C refresh")
+        outputs = {name: outputs[name] if name in rebuilt else expected for name, expected in prior.items()}
     manifest = {"source_run": RUN_ID, "source_status": receipt["status"],
                 "source_receipt_sha256": digest(RUN/"receipt.json"),
                 "source_verification_sha256": digest(RUN/"verification.json"),
@@ -754,7 +831,8 @@ def main():
                 "sector_verification_sha256": digest(SECTOR_RUN/"verification.json"),
                 "flux_receipts_sha256": {k: v[1] for k, v in FLUX_RECEIPTS.items()},
                 "sc_receipt_sha256": SC_RECEIPT[1],
-                "outputs": {str(p.relative_to(OUT)).replace("\\", "/"): digest(p) for p in paths}}
+                "sc_r2_receipts_sha256": SC_R2_PINS,
+                "outputs": outputs}
     (OUT/"artifact-manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"status": "BUILT", "source_status": receipt["status"], "figures": 15,
                       "cases": len(payload["cases"]), "sector_cases": len(sectors["cases"]), "output": str(OUT)}, indent=2))

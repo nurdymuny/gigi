@@ -17,7 +17,7 @@
 \hypersetup{pdftitle={Helike as a Probe of a Quantum Yang-Mills Model},pdfauthor={},pdfsubject={Geometric probes, invariant-sector construction and verified full-operator residuals}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\scriptsize\color{muted} GIGI / COMPUTATIONAL RESEARCH}
-\fancyhead[R]{\sffamily\scriptsize\color{muted} UPDATED 26 NOVEMBER 2026}
+\fancyhead[R]{\sffamily\scriptsize\color{muted} DRAFT / 15 DECEMBER 2026}
 \fancyfoot[L]{\sffamily\scriptsize\color{muted} HELIKE QUANTUM PROBE / WORKING PAPER}
 \fancyfoot[R]{\sffamily\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -32,7 +32,7 @@
 \newcommand{\runid}{\texttt{20261124T021903Z-c326a3c5}}
 \begin{document}
 \color{ink}
-\eyebrow{WORKING PAPER / GEOMETRIC PROBES AND VERIFIED SECTOR REFINEMENT}
+\eyebrow{DRAFT / GEOMETRIC PROBES AND VERIFIED SECTOR REFINEMENT}
 {\fontsize{28}{31}\selectfont Helike as a Probe of a\\Quantum Yang--Mills Model\par}
 \vspace{6pt}
 {\large From a classical geometric direction to residual-controlled quantum states.}
@@ -678,11 +678,8 @@ trial functions, the identified gaps change by at most $6.7\times10^{-4}$, under
 the registered $0.003$. The two implementations agree on every gap to about
 $10^{-13}$ (Figure~10, lines).
 
-\fig{11-flux-convergence}{Basis refinement and rigorous bounds together. Lines:
-Ritz gaps of Helike (teal) and the competitor (gold) at $M_q=6$ and $8$.
-Bars: rigorous enclosure of Helike's exact gap. Arrows: rigorous lower bound on
-the competitor's exact gap. Bounds are conditional on the stated separation
-hypotheses; the Ritz values lie inside them.}
+\fig{11-flux-convergence}{Ritz gaps at $M_q=6,8$. Bars enclose Helike's gap and arrows bound the
+competitor's from below under the original separation hypotheses. R2 proves the $S_C$ input.}
 
 \newpage
 \pagetitle{13 / RIGOROUS BOUNDS}{Every number an enclosure, every error accounted}
@@ -744,29 +741,29 @@ threshold $\rho$ from below. (3) The ground and competitor Weinstein windows are
 disjoint, so two charge-0 eigenvalues lie below
 $\rho_C=E_0+2\omega_H-\omega_{\min}/4$.
 
-\textbf{One stated hypothesis, $S_C$.} In charge $0$, at most two eigenvalues
-lie below $\rho_C$. The trial spectrum puts the third level more than $0.25$
-above it. Helike's side needs no hypothesis: her level is bounded above by
-min--max.
+\textbf{The counting step, $S_C$.} In charge $0$, at most two eigenvalues
+lie below $\rho_C$. Section 15 proves this at all four frozen thresholds.
+Helike's upper bound comes separately from min--max.
 
-\figw{0.9}{13-flux-chain}{The certificate chain, from a trial state to a verdict about
-the physical operator. Each box is computed in outward-rounded arithmetic or
-proved; the last step is the only one that uses a hypothesis.}
+\figw{0.9}{13-flux-chain}{The original Temple certificate chain, with its
+then-hypothetical $S_C$ input. The R2 proof in Section 15 now supplies that input
+at both couplings.}
 
 \begin{center}\small\input{generated/flux-ordering.tex}\end{center}
 
-\textbf{Result.} At three of the four controls the exact charge-$\pm2$ ground
-level lies strictly below the exact second charge-$0$ level, conditional on
-$S_C$. At $M_q=6$, $g^2=0.004$, the rule is UNRESOLVED: a residual of $0.08$
-cannot separate levels $0.008$ apart. Every verdict and margin matches a
-prediction recorded before computation.
+\textbf{Result.} At both couplings, the exact charge-$\pm2$ ground
+level lies strictly below the exact second charge-$0$ level in this reduced
+model. Three certificates establish the ordering without the former counting
+hypothesis. The $M_q=6$, $g^2=0.004$ certificate remains UNRESOLVED; its
+$M_q=8$ counterpart proves the ordering at the same coupling.
 
-\textbf{Not established.} $S_C$ itself (its status is on the next page); anything at the registered grid
-couplings; the location of the switch; any continuum statement.
+\textbf{Not established.} Ordering at the registered larger couplings or a
+continuum statement. A switch at the controls still depends on H8, the ordering
+at the unsourced endpoint.
 
 \fig{09-flux-ordering}{The ordering, control by control. Shaded: Weinstein
 windows, each containing a true eigenvalue. Ticks: Helike's upper bound and the
-competitor's Kato--Temple lower bound under $S_C$. ORDERED means the gold tick
+competitor's Kato--Temple lower bound, now justified by $S_C$ at the frozen thresholds. ORDERED means the gold tick
 lies right of the teal one.}
 
 \medskip
@@ -796,10 +793,10 @@ The registrations, amendments, receipts and test logs are in the repository
 (\texttt{docs/research/}, \texttt{research/}), each pinned by its hash.
 
 \newpage
-\pagetitle{15 / TOWARD S$_C$}{Fold the base the way the geometry folds}
-{\small\color{teal}\textbf{Update, 26 November 2026.} Page 15 is new.}\par\smallskip
-\textbf{Status, stated plainly.} $S_C$ is still a hypothesis. Everything around it is now proved at both controls
-except one interval computation. This page records what was proved, what is still floating point, and what remains.
+\pagetitle{15 / S$_C$ AT THE CONTROLS}{Fold the base the way the geometry folds}
+{\small\color{teal}\textbf{Draft update, 15 December 2026.}}\par\smallskip
+\textbf{Status, stated plainly.} $S_C$ is proved at both couplings ($g^2=0.002,0.004$;
+$t=3$, $s=1.15$), for all four frozen thresholds of the Temple certificates.
 
 \textbf{The route.} With Neumann bracketing on a tube around the background orbit,
 $\lambda_5(H)\geq\min\bigl(\lambda_5(H_{\mathrm{in}}),\ \inf H_{\mathrm{out}}\bigr)$. Lemma~R turns
@@ -821,23 +818,24 @@ So each ray is folded only by what it pays before it leaves:
 proved by branch and bound in 128-bit ball arithmetic. The charge rotation also tightens $C_3$: it turns circles of
 maxima into isolated points.
 
-\textbf{The outside.} Every point is reached by a ray from the origin, and along a ray $V$ is an explicit quartic.
-Near the orbit the slice coordinates are used; far from it, symmetric matrices. There the determinant's pull is
-bounded by $|\det|\leq(|\mathrm{cof}|^2/3)^{3/4}$, so the quartic always catches it. $\inf V\geq\rho_C$ off the tube
-is proved at both controls.
+\textbf{The outside.} Near the orbit we use slice coordinates; far from it we bound the quartic in symmetric
+matrix coordinates. O1 and O2 prove $\inf V\geq\rho_C$ off the tube at each frozen threshold. The first O2
+attempts stopped at $10^6$ cells. The amended $4\times10^6$ budget let all four reruns close
+(at most $1{,}482{,}613$ cells).
 
 \begin{center}\small\input{generated/sc-status.tex}\end{center}
 
-\textbf{Proved (rigorous):} $C_3$; the fold ($D\geq0$); the outside bound; the enclosed base spectrum (radius
-$\leq10^{-13}$). \textbf{Floating point only:} the homotopy, whose last step gives $\ell_5-\rho_C=+0.21$ to $+0.24$
-and $\ell_{11}-\rho_b=+0.03$. \textbf{Remaining:} interval Lehmann matrices with cut Hermite trial states and a
-verified pencil (stage R2), and the frozen $\rho_C$ of the ordering receipt in place of the recomputed one used here.
+\textbf{Inside bounds, not full-operator margins.} The scored R2 interval chain uses outward-rounded base
+constants. The table is on the shifted scale $E-V_{\rm bg}$, with $\tau=\rho_C-V_{\rm bg}$; it prints the inside
+lower bound rounded down and the largest frozen threshold rounded up for each coupling. The global conclusion is
+$\lambda_5(H)\geq\rho_C$, not a lower bound with the inside margin added.
+\href{https://github.com/nurdymuny/gigi/blob/f3d52ea542572dabdfd2a44504d155649ce20394/docs/research/helike-sc-R2-results-2026-12-15.md}{R2 results and receipts.}
 
 \fig{14-sc-fold}{The ray-aware fold. Left: enclosed base levels below $\rho_b$ (uniform fold against the fold that
 follows each ray to its wall). Right: how far below the target the base starts.}
 
-\fig{15-sc-homotopy}{The folded homotopy at both controls (floating point, every input constant rigorous). Teal:
-Lehmann lower bound on $\lambda_5(H_s)$; it clears $\rho_C$ by $0.24$ at the last step.}
+\fig{15-sc-homotopy}{Floating point only: the historical planning homotopy against the old recomputed
+targets. This diagram is not the scored R2 calculation or the source of the certified table.}
 
 \newpage
 \pagetitle{16 / CONTRIBUTION AND CONTEXT}{What is distinctive, and what is inherited}

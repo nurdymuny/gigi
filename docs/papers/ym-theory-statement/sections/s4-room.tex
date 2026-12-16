@@ -72,18 +72,23 @@ refereed; the reduced formula in~\cite{HelikeReport}.}
 At the controls ($t=3$, $s=1.15$) the two are close, $\omega_H=1.0901$ against $\omega_C=1.1067$. Ordering the true
 quantum levels needs a count: in charge 0, no third level may hide below a threshold $\rho_C$.
 
-\begin{claim}{CONJECTURE}{H1 ($S_C$): at most two charge-0 levels below $\rho_C$}\label{b:sc}
+\begin{claim}{PROVED}{H1 ($S_C$): at most two charge-0 levels below $\rho_C$}\label{b:sc}
 At each control, the natural realization has at most two charge-0 colour-singlet eigenvalues below
-$\rho_C=E_0^c+2\omega_H-\omega_{\min}/4$.
-\evidence{The route is proved in 128-bit ball arithmetic except the last Lehmann step~\cite{Lehmann}, whose margins
-($+0.21$ to $+0.24$) are floating point; the interval version (R2) remains.}
+$\rho_C=E_0^c+2\omega_H-\omega_{\min}/4$, for all four frozen thresholds at $g^2=0.002,0.004$ and $M_q=6,8$.
+\evidence{Neumann bracketing separates the tube around the background orbit from its outside. Relative to $V_{\rm bg}$,
+the interval Lehmann bounds~\cite{Lehmann} for the inside fifth level are at least $7.547907$ and $7.503461$,
+respectively. They exceed the frozen thresholds $\tau=\rho_C-V_{\rm bg}$ by about $0.23$ and $0.19$ \emph{inside}.
+Outside, the potential is certified at $\rho_C$ itself. Thus the full operator satisfies
+$\lambda_5(H)\geq\rho_C$; two Helike levels and two charge-0 levels already lie below $\rho_C$, so a third
+charge-0 level cannot lie there. The first frozen O2 runs stopped at $10^6$ cells. Under the amended $4\times10^6$
+budget all four reruns closed (at most $1{,}482{,}613$ cells). See the pinned R2 record in Data and code availability.}
 \lines{11}
 \end{claim}
 
-\begin{claim}{CONDITIONAL}{Helike below the charge-0 competitor at the controls (on H1)}\label{b:order}
-At $t=3$, $s=1.15$, Helike's level lies strictly below the second charge-0 level for three of four certificates
-$(g^2,M_q)$, covering $g^2=0.002$ and $0.004$, with margins $+0.0072$, $+0.0100$, $+0.0121$; the fourth, $(0.004,6)$, is
-unresolved. A reduced-model statement.
+\begin{claim}{PROVED}{Helike below the charge-0 competitor at the controls}\label{b:order}
+At $t=3$, $s=1.15$, Helike's level lies strictly below the second charge-0 level at both couplings in the reduced
+model. Three certificates $(g^2,M_q)$ establish this, with margins about $+0.01004$ at $(0.002,6)$, $+0.01206$ at
+$(0.002,8)$ and $+0.00718$ at $(0.004,8)$. The $(0.004,6)$ certificate cannot resolve the ordering on its own.
 \evidence{Min--max and Kato--Temple bounds~\cite{Kato49} with outward rounding; every verdict matched a prediction
 registered in advance~\cite{HelikeReport}.}
 \lines{12}
@@ -98,5 +103,5 @@ $\det q=0$ is not itself a winding-number boundary.}
 \lines{9, 11}
 \end{claim}
 
-The sourced controls conditionally order this pair. Section~5 compares that result with the unsourced harmonic
+The sourced controls order this pair in the reduced model. Section~5 compares that result with the unsourced harmonic
 geometry, then asks whether finite-coupling levels trade places and what survives in the physical theory.

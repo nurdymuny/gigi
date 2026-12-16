@@ -119,3 +119,32 @@ The restricted midpoint was a valid benchmark at level 1 (square 1b) and is agai
 | `stageD_level2b_run1.log`, `stageD_level2b_run2.log` | the first two runs |
 | `stageD_level2b_level1_validation*.{json,log}` | level-1 validation before each level-2 run (original, Amendment 1 `_a1`, Amendment 2 `_a2`) |
 | `stageD_level2b_score.py` → `stageD_level2b_score.txt` | the scoring above, read from the receipts |
+
+## V2w (Amendment 3), 15 December: the same check on the well-centred mesh
+
+Receipts: `stageD_level2b_w.{json,log}`. The code is Amendment 2's, unchanged. The control is sweep step 0.
+
+**In plain words.** On V2w the doublet's coupling to the gauge directions was 46% of the split at the prescribed field,
+which is why this was measured. Relaxing to the lattice's own stationary point still moved nothing that matters: the
+centre by about 1% of its threshold, the split by about 15%.
+
+| gate | result | verdict |
+|---|---|---|
+| 1 | 14 mirror-even invariant link directions (41 invariant, mirror trace −13, 19 orbits); the 4 invariant gauge copies are mirror-odd, so the rank subtracted is 0 and n = 14 | pass (predicted 12–15) |
+| 2 | one root in a box of radius 1.46·10⁻¹², unique up to 8.35·10⁻⁴; DF eigenvalues in [150.0, 9882.0], none negative; coverage rank 14; background carried over the box 9.21·10⁻¹³ per entry | pass |
+| 3, identification | N(5) = 0 and N(7) = 2, certified (radius 2.8·10⁻⁷); one line of each parity, even lower; sin θ_max ≤ 0.004062 | pass |
+| 3, the changes | Δc ∈ [−1.291·10⁻⁵, +7.719·10⁻⁶] against 1.48·10⁻³; Δd ∈ [−2.088·10⁻⁵, +2.038·10⁻⁵] against 1.42·10⁻⁴ | **both below** |
+
+**Reported, not scored.**
+- At the relaxed point: ‖∇S‖ = 4.2·10⁻¹² and coupling 7.6·10⁻¹⁴. The displacement is |t*| ≤ 1.9·10⁻⁴.
+- Relaxed-to-relaxed, level 1's relaxed lower bound over V2w's relaxed upper bound: 3.712 for |c| and 5.127 for d.
+
+**Predictions:**
+- gate 1: met;
+- gate 2: met;
+- gate 3: met. I leaned toward "below" for both, with the split the one at risk. It used about 15% of its threshold,
+  against the centre's 1%.
+
+**What it means.** On both level-2 meshes, the improvement over level 1 survives at the lattice's own critical point.
+On V2w it is at least 3.7× (centre) and 5.1× (split). The prescribed-field coupling, even at 46% of the split, did not
+predict a material shift.

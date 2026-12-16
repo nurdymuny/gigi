@@ -1,0 +1,4 @@
+V2w identification: controls True, I1 overlap True (sin <= 0.003064), I2 parities True, I3 counts True -> True
+V2: lines 6.0088721020, 6.0106423212; c in [0.0097566492, 0.0097577739]; d in [0.0017690945, 0.0017713439]; level-1 lower / this upper: |c| 5.646, d 4.170
+V2w: lines 6.0141231180, 6.0155444345; c in [0.0148334600, 0.0148340925]; d in [0.0014206841, 0.0014219490]; level-1 lower / this upper: |c| 3.714, d 5.195
+off-shell (reported): ||grad S|| V2w 8.2932e-02 (V2 1.3582e-01); coupling V2w 6.5270e-04 (V2 2.4382e-04); coupling / split V2w 0.4592 (V2 0.1377)

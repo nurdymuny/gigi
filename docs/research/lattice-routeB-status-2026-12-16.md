@@ -4,6 +4,19 @@ Bee Rosa Davis · 16 December 2026 · What has landed, what is running and what 
 the theorem's scheme ([registration](lattice-routeB-registration-2026-12-15.md), the adoption and amendment 3). This
 is a status note. The results notes come when the runs finish.
 
+> **Correction, 16 December (later): the level-1 certificate below is conditional.** A separate review of the
+> reduced basis (`research/lattice-reduced-basis-20261216/` on `docs/lattice-bridge-paper`, registration `2b8f203d`,
+> results `5c469506`) found that the sweep's basis-error bound is unjustified:
+> - it treated the max-entry intertwining defect as preserved by left multiplication with an orthogonal fibre matrix,
+>   which it is not;
+> - its floating rank checks do not prove that the lifted columns span the exact block.
+>
+> Both route-B certification drivers use that bound, so these certificates stand only as conditional on it: the M2 gate and the line
+> enclosures. Nothing indicates a wrong count, and the midpoint–radius operator bounds
+> are separate and stand. The review's replacement chart closes the basis contribution on both meshes. The redo
+> reassembles each pencil in that chart and rechecks every sign, at the count cutoffs and at the enclosure endpoints. The
+> old margins are not reused.
+
 ## In plain words
 
 **Certifying variant (c).**
@@ -24,7 +37,7 @@ Receipts: `routeB_m2c_cert.py` → `routeB_m2c_cert_level1.{json,log}`.
 
 | item | level 1 |
 |---|---|
-| M2 gate: certified counts equal the smooth counts in all 41 blocks, at all nine σ | PASS (smallest margin 948×) |
+| M2 gate: certified counts equal the smooth counts in all 41 blocks, at all nine σ | PASS, conditional on the old basis bound (smallest margin 948×) |
 | every line below 19.5 enclosed, certified | yes; half-widths 10⁻⁶ to 10⁻⁴ |
 | rigorous operator bounds ‖δM1W‖₂, ‖δH‖₂ (midpoint–radius through the quadrature) | 3.0·10⁻¹¹, 2.1·10⁻⁹ |
 | midpoint build against the floating build | ≤ 1.1·10⁻¹⁴ |
@@ -39,7 +52,7 @@ Receipts: `routeB_m2c_cert.py` → `routeB_m2c_cert_level1.{json,log}`.
 - 13.797205 at 14;
 - 16.710287 at 17.
 
-**V2w:** running, about two more hours.
+**V2w:** stopped on 16 December, after the review; it would only have produced another conditional certificate. The redo in the replacement chart replaces it.
 
 ## R1 on level 1
 

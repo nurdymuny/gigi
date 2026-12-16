@@ -283,3 +283,20 @@ recorded.
   h², unless symmetry is part of its hypotheses.
 - **If R1-a holds:** the second-order behaviour does not come from the mesh symmetry.
 - Either way, the outcome is evidence for the theorem's rate, not a proof of it.
+
+## 16 December, later: certification moves to the replacement chart
+
+The reduced-basis review on `docs/lattice-bridge-paper` (registration `2b8f203d`, results `5c469506`) found that the old
+basis-error bound is unjustified. Every route-B certificate so far used that bound, so each is conditional on it. That
+covers variant (b)'s M2 gate and enclosures, and variant (c)'s level-1 certificate.
+
+**What M2's gate and M3's enclosures now require.** Each variant's reduced pencils are reassembled in the replacement
+chart. The error budget then carries:
+- the review's basis distances;
+- the rounding of the lift's floating evaluation;
+- the operator bounds (midpoint–radius, unchanged);
+- the reduced-assembly rounding.
+
+Every inertia sign is checked again, at the count cutoffs and at the enclosure endpoints. The old margins are not
+reused. Like the review, this is conditional on the exact group action on the mesh incidence.
+

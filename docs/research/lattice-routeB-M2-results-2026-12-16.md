@@ -12,6 +12,19 @@ variants, the gauge slice and the certification plan, all fixed before any s = �
 - `routeB_flat_high.py` (an exploratory diagnostic);
 - the scoring: `routeB_m2_score.py` → `routeB_m2_score.txt`.
 
+> **Correction, 16 December (later): every certificate in this note is conditional.** A separate review of the
+> reduced basis (`research/lattice-reduced-basis-20261216/` on `docs/lattice-bridge-paper`, registration `2b8f203d`,
+> results `5c469506`) found that the sweep's basis-error bound is unjustified:
+> - it treated the max-entry intertwining defect as preserved by left multiplication with an orthogonal fibre matrix,
+>   which it is not;
+> - its floating rank checks do not prove that the lifted columns span the exact block.
+>
+> Both route-B certification drivers use that bound, so these certificates stand only as conditional on it: the M2 gate,
+> the line enclosures, and the Wilson supplement. Nothing indicates a wrong count, and the midpoint–radius operator bounds
+> are separate and stand. The review's replacement chart closes the basis contribution on both meshes. The redo
+> reassembles each pencil in that chart and rechecks every sign, at the count cutoffs and at the enclosure endpoints. The
+> old margins are not reused.
+
 ## In plain words
 
 **The Whitney scheme is spectrally correct on both meshes, and that is certified.**
@@ -54,7 +67,7 @@ partly cancel.
 
 | item | level 1 | V2w |
 |---|---|---|
-| M2 gate: certified counts of variant (b) equal the smooth counts in all 41 blocks, at all nine registered σ | PASS (smallest margin 928×) | PASS (smallest margin 15×) |
+| M2 gate: certified counts of variant (b) equal the smooth counts in all 41 blocks, at all nine registered σ | PASS, conditional on the old basis bound (smallest margin 928×) | PASS, conditional on the old basis bound (smallest margin 15×) |
 | rigorous operator bounds ‖δM1W‖₂, ‖δH_W‖₂ (midpoint–radius arithmetic) | 1.1·10⁻¹¹, 3.8·10⁻⁸ | 1.8·10⁻¹², 2.4·10⁻⁸ |
 | midpoint build vs floating build | ≤ 1.0·10⁻¹⁴ | ≤ 7.4·10⁻¹⁵ |
 | naming, variant (b): every line below 19.5 named by overlap (sin θ ≤ 0.05) | all named; worst 0.0256 | all named; worst 0.0039 |
@@ -124,7 +137,7 @@ So the stall at s = ½ is the untwisted scheme's pre-asymptotic behaviour on the
 
 | registered | outcome |
 |---|---|
-| M2: S1 counts equal the smooth counts on both meshes | **met**, certified (the gate) |
+| M2: S1 counts equal the smooth counts on both meshes | **met**, conditional on the old basis bound (see the correction) |
 | M2: Whitney errors within a factor of 3 of the Wilson errors, either sign | **failed**: it holds on 6 of 10 lines on level 1 and 3 of 10 on V2w |
 | M3: on each line, Wilson and Whitney differ by less than the larger of their two errors against smooth | **failed**: it holds on 5 of 10 lines on level 1 and 7 of 10 on V2w |
 | B2 overall: the Whitney lines approach smooth | met on both meshes; the rate is h² on the six lowest lines, and the higher lines are pre-asymptotic on level 1 |

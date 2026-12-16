@@ -171,3 +171,52 @@ expansion: its coupling is the diagonal-star quadrature of the same integral, Σ
   - The factor-3 prediction fails, and M3 as registered fails.
   - The Whitney scheme carries the inscribed polytope's positive bias.
 - **B1, the literature check:** [results](lattice-routeB-B1-literature-2026-12-16.md).
+
+## Amendment 2, 16 December: variant (c), the sphere's metric (before any s = ½ spectrum of it)
+
+**Why.**
+- **M2** found that variant (b) carries the inscribed polytope's positive bias.
+- **B1** found that the literature (Licht §8; Holst–Stern) handles exactly the sphere's metric pulled back to each
+  tetrahedron.
+- **An exploratory flat check** (the addendum to the [M2 results](lattice-routeB-M2-results-2026-12-16.md)) showed that
+  this metric removes the bias and, on V2w, is the closest of the three schemes to smooth on every flat cluster. That
+  check ran before this amendment, and it informed the predictions below. No s = ½ spectrum of (c) has been computed.
+
+**Variant (c).** It is (b) with every metric quantity taken from the sphere.
+- **Unchanged from (b):** the twist, the lattice coboundary (the linearised holonomies), the face curvatures F_f, and the
+  form of the gauge slice.
+- **Changed:** every Whitney mass, and the curvature coupling's integral, uses the sphere's metric, pulled back by the
+  radial projection x ↦ x/|x|.
+- **The formulas.** In each tetrahedron, write x = x₀ + E y, with E the matrix of edge vectors. The pulled-back metric is
+  G = (EᵀE − c cᵀ)/|x|², with c = Eᵀx/|x|. With the Whitney forms' y-components (covectors c_p for 1-forms, proxies
+  w_f for 2-forms):
+  - 1-form masses: ∫ c_pᵀ G⁻¹ c_q √det G dy;
+  - 2-form masses: ∫ w_fᵀ G w_h / √det G dy;
+  - curvature integrals: ∫ w_fᵀ G (c_p × c_q) / √det G dy.
+- **The integration rule is part of the scheme.** It is Stroud's conical product rule with 4 Gauss–Jacobi points per
+  direction, averaged over the 24 vertex orderings: 1,536 points, exact for polynomials of degree 7 in y.
+  - The averaging makes each tetrahedron's masses independent of vertex labels.
+  - The rule's error against exact integration is O(h⁸) relative and is not counted as an error of the scheme.
+- **The gauge slice:** Gᵀ M1W⁽ᶜ⁾ X = 0.
+
+**Role.** (c) is proposed as the scheme of B1 in place of (b). That choice is open for review. (b)'s results stand as
+recorded.
+
+**Checks before any spectrum.**
+- With the Euclidean metric in place of G, the formulas must reproduce the exact Whitney masses and curvature integrals.
+- The total pulled-back volume must be 2π², to the rule's accuracy.
+- The s = 0 identities.
+- Equivariance and local gauge covariance.
+- M1W⁽ᶜ⁾ must be positive definite.
+
+**Predictions.**
+
+| item | prediction |
+|---|---|
+| (c)1 | floating counts equal the smooth counts in all 41 blocks, on both meshes (the certified M2 gate for (c) is scored only after its operator bounds exist) |
+| (c)2 | on V2w, (c)'s error is smaller than (b)'s on all 10 lines |
+| (c)3 | on V2w, (c)'s largest error over the 14 lines is below 0.03 |
+| (c)4 | on level 1, (c)'s errors on the lines at 13, 14 and 17 are negative (the flat pattern) |
+| (c)5 | naming: every line below 19.5 named by overlap (sin θ ≤ 0.05) on both meshes |
+
+The factor-3 comparison with Wilson and the same-side test are reported without a prediction.

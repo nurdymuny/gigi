@@ -223,3 +223,63 @@ The factor-3 comparison with Wilson and the same-side test are reported without 
 - **Variant (c), amendment 2:** [results](lattice-routeB-variant-c-results-2026-12-16.md), floating point.
   - 4 of 5 predictions hold.
   - On V2w, (c) is as accurate as the Wilson scheme.
+
+## 16 December: variant (c) adopted
+
+**The decision.** I adopted variant (c) as the scheme of B1, the theorem's scheme. Variant (b)'s results stand as
+recorded.
+
+**The certification of (c)** follows amendment 1, item 4, unchanged:
+- the operator bounds come from midpoint–radius arithmetic through the whole quadrature;
+- the rule's binary64 points and weights are exact, as part of the scheme;
+- the Whitney forms' values at the rule's points are computed exactly in rational arithmetic, then rounded with a recorded
+  radius.
+
+**Scoring.** M2's gate (certified counts in all 41 blocks, on both meshes) and M3's enclosures are scored for (c).
+
+## Amendment 3, 16 December: R1, the rate without symmetry (registered before computing)
+
+**The question.**
+- B1 found that, in general, the lattice twist and the Whitney 2-form interpolation are only first-order consistent. Our
+  meshes are highly symmetric, and symmetry can cancel the first-order terms.
+- My own reading is that the 24-ordering average cancels the leading O(h) term of the twisted coboundary locally, in every
+  tetrahedron, with or without symmetry. That is unproven.
+- R1 asks whether variant (c)'s behaviour survives when the symmetry is broken.
+
+**The meshes.** Level 1 and V2w, with the same links, triangles and tetrahedra, but every vertex moved.
+- **The displacement.** Each vertex moves by a random tangent vector:
+  - its direction is uniform in the tangent space;
+  - its length is ε ℓ_v u^{1/3}, where ℓ_v is the vertex's shortest link and u is uniform on [0, 1];
+  - ε = 0.2, and the seed is 2026.
+- **Then:** each vertex is projected back to the sphere.
+- **Check:** every tetrahedron must keep its orientation; the smallest volume ratio is reported.
+
+**The background.** The same prescribed restricted midpoint U_e = exp(½ θ_e u_e), computed from the moved vertices.
+
+**The scheme and the solve.**
+- The scheme is variant (c), exactly as adopted.
+- There are no symmetry blocks, so the full slice problem is solved: shift-invert Lanczos at σ = −3, with a bordered
+  sparse factorisation that imposes Gᵀ M1W X = 0.
+- The lowest 135 eigenvalues are grouped, in order, by the smooth multiplicities below 19.5:
+  - 1 at −2, 4 at 1, 18 at 6, 16 at 7, 10 at 10, 32 at 13, 30 at 14, 24 at 17.
+  - The grouping is checked by the gaps between groups.
+
+**Controls.**
+- The unmoved level 1, through the same full-space solver, must reproduce variant (c)'s block lines with their
+  multiplicities, to 10⁻⁸.
+- At s = 0, the moved meshes' flat errors at 4 and 9 must fall by a factor of at least 3 from level 1 to V2w. That is
+  standard finite element theory, which needs no symmetry.
+
+**Predictions** (on the moved meshes, at s = ½):
+
+| item | prediction | basis |
+|---|---|---|
+| R1-a | the cluster-mean errors at −2 and at 1 fall by a factor of at least 3 from level 1 to V2w (unmoved, (c) fell 5.31 and 5.73 times) | the local cancellation argument above |
+| R1-b | on V2w, the largest cluster-mean error over the eight smooth levels is below 0.05 (unmoved: 0.016) | the same |
+| R1-c | the clusters split on the moved meshes, and their spreads shrink from level 1 to V2w | a broken symmetry |
+
+**What the outcome means.**
+- **If R1-a fails, with ratios near the mesh ratio 2.1:** the first-order term is real, and the theorem's rate is h, not
+  h², unless symmetry is part of its hypotheses.
+- **If R1-a holds:** the second-order behaviour does not come from the mesh symmetry.
+- Either way, the outcome is evidence for the theorem's rate, not a proof of it.

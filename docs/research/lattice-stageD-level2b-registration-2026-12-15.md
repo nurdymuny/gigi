@@ -221,3 +221,26 @@ $3.7\times10^{-8}$, against an actual residual of $6\times10^{-14}$.
 - the box contains square 1b's t*, and the relaxed enclosures intersect square 1b's.
 
 All three runs will be reported.
+
+## 9. Amendment 3: the same check on V2w (registered before any V2w relaxation computation)
+
+**Why.** The sweep moved level-2 work to V2w. At the prescribed field on V2w, the doublet's coupling to the gauge
+directions is 46% of the split, against 14% on V2 (sweep step 0). Before any claim about the lattice's own critical
+point on V2w, the relaxation is measured there.
+
+**What changes:**
+- **The mesh** is V2w.
+- **The control** is sweep step 0's certified V2w doublet: c ∈ [0.0148334600, 0.0148340925] and
+  d ∈ [0.0014206841, 0.0014219490] (`stageD_level2w.json`).
+- **The materiality thresholds** are 10% of V2w's own errors, rounded down: τ_c = 1.48·10⁻³ and τ_d = 1.42·10⁻⁴.
+
+**Unchanged:** everything else. The three gates, the Amendment 2 code (orbit chart, weight balls, Arb at 128 bits)
+and the outcome table.
+
+**Predictions.**
+
+| gate | prediction |
+|---|---|
+| 1 | a count like V2's (n = 15). V2w has 19 link orbits against V2's 21, so I expect n between 12 and 15, with low confidence. |
+| 2 | one certified stationary point, close to the midpoint (the gradient is 0.083, against V2's 0.136) |
+| 3 | the same pair. The centre's change is below its threshold. The split's change is the one at risk because of the larger coupling. Leaning below, with low confidence. |

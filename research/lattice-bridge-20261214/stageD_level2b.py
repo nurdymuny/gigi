@@ -42,6 +42,7 @@ UR = D.UR
 gam = D.gam
 nb = D.norm2_bound
 TAU_C, TAU_D = 9.75e-4, 1.77e-4
+TAU_C_W, TAU_D_W = 1.48e-3, 1.42e-4                  # Amendment 3: V2w, 10% of its own errors
 SQ1B_RELAXED = dict(c=(0.0550908042, 0.0550928042), d=(0.0073879654, 0.0073919654))   # square 1b, level 1, relaxed
 iv.dps = 50
 
@@ -516,7 +517,8 @@ def main(out, level):
         X = L2.certify(C, pts, dev_P, mL, mG, level, log, bg=b, dev_U=dev_box, devs=devs)
         R["relaxed"] = X
         ident = X["identification"]["all"]
-        ctrl = (json.load(open(HERE / "stageD_level2.json")) if level == 2 else None)
+        ctrl = (json.load(open(HERE / ("stageD_level2.json" if level == 2 else "stageD_level2w.json"))) if level in (2, "2w") else None)
+        tau_c, tau_d = (TAU_C_W, TAU_D_W) if level == "2w" else (TAU_C, TAU_D)
         if level == 1 and X["centre_error"] is not None:
             c, d = X["centre_error"], X["split"]
             R["validation"] = dict(n=R["gate1"]["n"], t_box=R["gate2"]["t_box"],
@@ -536,13 +538,13 @@ def main(out, level):
                 if iv_[0] >= tau or iv_[1] <= -tau:
                     return "beyond"
                 return "unresolved"
-            wc, wd = where(dc, TAU_C), where(dd, TAU_D)
+            wc, wd = where(dc, tau_c), where(dd, tau_d)
             verdict = ("the improvement holds at the lattice's own stationary point, within materiality" if (wc, wd) == ("below", "below")
                        else ("relaxation is material: the physical comparison uses the relaxed branch" if "beyond" in (wc, wd) else "unresolved"))
             rr = dict(c=SQ1B_RELAXED["c"][0] / max(abs(c1[0]), abs(c1[1])), d=SQ1B_RELAXED["d"][0] / d1[1])
             R.update(delta_centre=dc, delta_split=dd, delta_centre_vs_threshold=wc, delta_split_vs_threshold=wd, verdict=verdict,
                      relaxed_to_relaxed_ratios=rr)
-            log(f"gate 3: delta c in [{dc[0]:+.3e}, {dc[1]:+.3e}] ({wc} {TAU_C}); delta d in [{dd[0]:+.3e}, {dd[1]:+.3e}] ({wd} {TAU_D}) -> {verdict}; "
+            log(f"gate 3: delta c in [{dc[0]:+.3e}, {dc[1]:+.3e}] ({wc} {tau_c}); delta d in [{dd[0]:+.3e}, {dd[1]:+.3e}] ({wd} {tau_d}) -> {verdict}; "
                 f"relaxed-to-relaxed: level-1 lower / level-2 upper = {rr['c']:.3f} (|c|), {rr['d']:.3f} (d)")
         elif ctrl is not None:
             R["verdict"] = "gate 3: the pair was not re-identified at the relaxed point; changes not scored"
@@ -552,4 +554,4 @@ def main(out, level):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    main(sys.argv[1], sys.argv[2] if sys.argv[2] == "2w" else int(sys.argv[2]))

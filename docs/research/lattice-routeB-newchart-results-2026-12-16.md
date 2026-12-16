@@ -121,6 +121,7 @@ schemes come out as before:
      bytes, and only the last two lines survive.
    - The first run's JSON receipt is complete. The truncated log is not kept.
    - A replay from the cached operators, with a full log, is `routeB_newchart_level2w_c_replay.{json,log}`.
+   - It reproduces the first run exactly: the same counts, the same lines (difference 0.0) and the same enclosure ends.
 2. **The verifier was copied into main unchanged** at its path on `docs/lattice-bridge-paper`, so the two branches merge
    cleanly.
 

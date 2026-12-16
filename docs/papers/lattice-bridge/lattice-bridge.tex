@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in,top=.9in,bottom=.95in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\newcommand{\dgshorttitle}{The Lattice Bridge --- Draft}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Lattice Bridge},pdfauthor={Bee Rosa Davis}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+
+\title{The Lattice Bridge\\[4pt]
+  \large Certified low spectral counts on two round Yang--Mills meshes}
+\author{Bee Rosa Davis\\[1pt]
+  {\normalsize\itshape Davis Geometric}\\[1pt]
+  {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{Research draft \quad 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A discretization can reproduce a low eigenvalue while introducing an extra level in
+another symmetry block. I test for that failure at the round $SU(2)$ Yang--Mills
+sphaleron on the unit three-sphere. On two fixed triangulations, level~1 and
+the well-centred refinement V2w, I form the weighted Wilson Hessian at the
+prescribed link restriction of the smooth midpoint and compress it to the
+weighted gauge-orthogonal slice. Bordered inertia certifies that the lattice
+counts agree with the exact smooth reference in all 41 admissible binary
+icosahedral symmetry blocks at nine thresholds through $19.5$. Each mesh has
+14 reduced spectral lines, or 135 eigenvalues counted with representation
+multiplicity, below the cutoff. A separate subspace-angle certificate identifies
+the smooth level-6 doublet. These are comparisons of two prescribed finite
+operators, not a convergence theorem or a claim about a quantum spectrum.
+\end{abstract}
+
+\section{Count the low levels before comparing their values}
+When a lattice calculation reproduces a familiar low mode, I want to know what else
+it admits below it. A close match in one symmetry block cannot answer that question:
+another block could contain an extra low level, or the mesh could omit a smooth line
+entirely. A count in each block tests both failures without relying on an eigenvector
+plot or on how a numerical eigensolver happens to order nearby levels.
+
+The smooth side here is the round connection $A_s=s\theta$ at $s=1/2$, where $S^3$
+is identified with $SU(2)$ and $\theta$ is its left Maurer--Cartan form. The smooth
+fluctuation spectrum at this sphaleron is known \cite{volkov}. My comparison is
+with a specified weighted lattice action and its gauge-orthogonal compression.
+The discrete background is prescribed, not relaxed. In particular, the word
+\emph{physical} below means that the gauge directions of that background have
+been projected out. It is not a statement of stationarity, stability under
+nonlinear evolution, or gauge-slice independence away from a stationary point.
+
+\section{The two finite operators}
+Level~1 starts from the 600-cell. It adds normalized edge midpoints and cell
+centres. V2w adds one normalized point on each level-1 link: for endpoints $p,q$ it
+uses $((1-a)p+aq)/\lVert(1-a)p+aq\rVert$. Measured from the earlier endpoint
+type (vertex, edge point, cell centre), $a$ is $0.557$, $0.6425$ and $0.523$ for
+vertex--edge, vertex--centre and edge--centre respectively. Reversible links use
+$a=1/2$. The tetrahedra are the simplicial facets of the inscribed convex hull.
+This gives the well-centred V2w, not the all-midpoint V2 used in a separate
+doublet and relaxation comparison \cite{geometry}. No spectral value is fitted
+to set the normalization.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+ & Level 1 & V2w \\
+\midrule
+Vertices & 1,440 & 13,680 \\
+Oriented link variables (one orientation per edge) & 12,240 & 97,680 \\
+Tetrahedra & 10,800 & 84,000 \\
+Link-field dimension before the gauge constraint & 36,720 & 293,040 \\
+Site-field dimension & 4,320 & 41,040 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $h_{pq}=p^{-1}q$ and $U_{pq}=h_{pq}^{1/2}$, the short-geodesic
+holonomy of the prescribed midpoint, with $U_{qp}=U_{pq}^{-1}$.
+Writing $U_f$ for the oriented triangular holonomy and $\star_k$ for the
+circumcentric weight on $k$-simplices, use
+\[
+ S(U)=\sum_f 4(\star_2)_f\left(1-\tfrac12\operatorname{Re}\operatorname{tr} U_f\right),
+ \qquad M_1=\operatorname{diag}\bigl((\star_1)_e I_3\bigr).
+\]
+The weights are positive on both fixed meshes. This is a weighted Wilson action;
+it is not the coupled-face simplicial action in \cite{christiansenhalvorsen}.
+In the link chart $U_e\mapsto \exp(X_e)U_e$, let $H$ be the matrix of the second
+derivative of $S$. The derivative of the gauge action is
+$(G\xi)_{pq}=\xi_p-\operatorname{Ad}(U_{pq})\xi_q$.
+For a basis $Z$ of $\ker(G^*M_1)$ the finite comparison uses
+\[
+ Z^*HZ u=\lambda Z^*M_1Z u .
+\]
+Using the same $M_1$ in the gauge constraint and the eigenproblem matters:
+an unweighted projection, or a gauge penalty, would define a different operator.
+The direct implementations and the assembly bounds are pinned in
+\cite{sweep,registration}.
+
+\section{The smooth target and the count on a mesh}
+\subsection{The complete smooth reference below the cutoff}
+Let $D_\ell$ denote the spin-$\ell$ representation of $SU(2)$. In Volkov's
+unit-radius normalization the midpoint background-gauge operator acts by
+\[
+ \lambda_{\ell r}=2\bigl(\ell(\ell+1)+r(r+1)-1\bigr)
+\]
+on $D_\ell\boxtimes D_r$ \cite[Eq.~(5.14)]{volkov}. On the Coulomb slice the
+added gauge term vanishes. The right spin comes from $D_\ell\otimes D_1\otimes D_1$
+for vector fluctuations on the sphere, with frame and colour spin one, and
+from $D_\ell\otimes D_1$ for infinitesimal gauge transformations. The image of
+the latter is subtracted in the vector multiplicities. The gauge derivative is
+injective here: a covariantly constant adjoint field must commute with the
+midpoint curvature, whose components span $\mathfrak{su}(2)$.
+
+The displayed formula is at least $22$ if either spin is at least $3$.
+Thus the smooth low count does not require assuming that a numerical
+Peter--Weyl truncation found every level. For spins at most $5/2$, restrict
+each $D_\ell$ to the binary icosahedral group $2I$. The restrictions of twice
+the spins $0,1,2,3,4,5$ are respectively $1,2,3,4_s,5,6$.
+Clebsch--Gordan multiplicities, after the scalar gauge subtraction, give
+the block predictions in Table~\ref{tab:bins}. The archived smooth builder
+also supplies a numerical check of this reference.
+
+\subsection{Why 41 blocks suffice}
+Left and right actions of $2I$ preserve the mesh construction and the orbit
+weights. The right action is accompanied by the adjoint colour action.
+On the midpoint link field this is an exact symmetry of the action and the
+weighted slice. The diagonal central element $(-1,-1)$ acts trivially. Hence
+an admissible tensor product $\alpha\boxtimes\beta$ pairs two irreducibles of
+the same central sign. The four spinorial and five nonspinorial irreducibles
+give $4^2+5^2=41$ admissible blocks.
+
+Rather than storing every representation vector, the computation uses a
+single weight from each tensor product. Its multiplicity space is built by
+transporting stabilizer intertwiners over each link or site orbit, using
+Frobenius reciprocity. One eigenvalue there represents
+$d_\alpha d_\beta$ eigenvalues with multiplicity on the full isotypic block.
+The link and gauge copy counts, weighted by these dimensions, account for
+all entries of both field spaces. The small floating invariance residuals are
+controls on the implementation, not the reason for exact block separation.
+
+\subsection{How a threshold becomes an integer}
+In a weight space let $A$ and $B$ be the reduced Hessian and mass matrices,
+and let $C$ be the matrix of the reduced weighted gauge constraint.
+If $C$ has rank $q$ and $B$ is positive on $\ker C$, then the count of slice
+eigenvalues strictly below $\sigma$, with multiplicity, is
+\begin{equation}
+ N(\sigma)=n_-\!\begin{pmatrix}A-\sigma B & C^*\\ C&0\end{pmatrix}-q .
+ \label{eq:inertia}
+\end{equation}
+To see the subtraction, choose coordinates with the first columns in $\ker C$
+and the remaining columns giving an identity gauge map. The complementary
+border then has the form $\bigl(\begin{smallmatrix}D&I\\I&0\end{smallmatrix}\bigr)$,
+which has $q$ negative and $q$ positive directions. Eliminating it by congruence
+leaves the restriction of $A-\sigma B$ on the kernel. Positivity of the
+restricted mass identifies the negative count with the desired eigenvalue count.
+
+The certificate encloses geometric and link-background inputs and allows for
+operator assembly, basis transport and orthonormalization errors. It computes
+candidate eigenvalues of the symmetric border, then budgets the eigensolver
+residual and the error in its candidate basis. If $e_A,e_B,e_C$ are the reduced
+matrix error bounds, a conservative sign radius combines the solver allowance
+with $e_A+|\sigma|e_B+2e_C$. No border eigenvalue can change sign when the
+reported smallest absolute candidate eigenvalue exceeds the radius. Rank
+controls on $C$ are kept separately. In the recorded nonempty-block tests the
+smallest ratio of those two quantities exceeds $1495$ at level~1 and $19$
+at V2w. Empty blocks have zero count without a sign test.
+
+\section{Results at the registered thresholds}
+The registered thresholds are $-3$, $-0.5$, $3.5$, $6.5$, $8.5$, $11.5$,
+$13.5$, $15.5$ and $19.5$. They define bins rather than pointwise equality
+of eigenvalues.
+
+\begin{proposition}[Finite count certificate]
+At each of the nine thresholds, in each of the 41 admissible blocks, the
+weighted Wilson slice at the prescribed round midpoint has the same
+count as the restricted smooth reference, on both level~1 and V2w.
+The reduced count below $19.5$ is $14$ on each mesh. With representation
+multiplicities it is $135$. The count below $-3$ is zero in every block.
+\end{proposition}
+
+\noindent
+The two saved receipts verify the border signs at all registered thresholds
+in the nonempty blocks and account for all admissible blocks \cite{sweep}.
+Taking consecutive differences yields Table~\ref{tab:bins}. Interchanging
+the two labels gives the stated mirror partners, counted separately.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Block or mirror pair & Smooth value & Per block & Full multiplicity \\
+\midrule
+$1\boxtimes1$ & $-2$ & 1 & 1 \\
+$2\boxtimes2$ & 1 & 1 & 4 \\
+$3\boxtimes3$ & 6 & 2 & 18 \\
+$2\boxtimes4_s$ and reverse & 7 & 1 & 16 \\
+$1\boxtimes5$ and reverse & 10 & 1 & 10 \\
+$4_s\boxtimes4_s$ & 13 & 2 & 32 \\
+$3\boxtimes5$ and reverse & 14 & 1 & 30 \\
+$2\boxtimes6$ and reverse & 17 & 1 & 24 \\
+Other 29 blocks & --- & 0 & 0 \\
+\midrule
+Total & & 14 reduced lines & 135 \\
+\bottomrule
+\end{tabular}
+\caption{The occupied smooth bins and their lattice counts below $19.5$.
+The counts in every bin are the same on both fixed meshes. Entries for a mirror
+pair in the last column include both blocks.}
+\label{tab:bins}
+\end{table}
+
+The lattice has no extra or missing levels relative to this reference in
+these bins, including in the 29 blocks with no levels below the cutoff. This
+does not say the eigenvalues inside a bin are equal to the smooth value.
+Unenclosed numerical line readings move closer to the smooth values on V2w;
+those readings are illustrative, not the proof of the count.
+
+\paragraph{A separate test of shape.} Count agreement identifies symmetry
+blocks and spectral bins. It does not, by itself, identify vectors. Only in
+$3\boxtimes3$ did the registered workflow complete the certified overlap
+comparison with the transported smooth subspace. On V2w the upper bound on
+$\sin\theta_{\max}$ is $0.003064$, and the two lines in the level-6 cluster
+have opposite mirror parities. Its centre error lies in
+$[0.0148334600,0.0148340925]$ and its split in
+$[0.0014206841,0.0014219490]$ \cite{stepzero}. Both differ from zero, even
+though the two smooth eigenvalues are equal. Overlap and mirror-parity
+identification are not claimed for the other low blocks.
+
+\section{Scope and replay}
+The result is about two finite meshes, the unit round metric, the prescribed
+midpoint and the stated spectral bins. A different level-2 mesh, V2, was used
+in the relaxation study; its small relaxation shifts do not transfer to V2w.
+The V2w midpoint is off shell in the discrete action and has not been replaced
+by a nearby stationary field here. The finite certificate is not a proof
+about a family of refinements, an error rate, a Berger interval, or the
+limit of quantum Yang--Mills theory.
+
+The registration preceded the scored sweep. The first level-1 pass mistakenly
+put some comparison thresholds inside numerically split copies of a
+degenerate smooth level. The scored receipts use midpoints between distinct
+smooth values, as intended by the registration. An earlier normalization
+error in the spin matrices was caught by the level-1 reduction validation.
+The overlap comparison for the other blocks was not run and is not counted
+as a passing gate.
+
+\paragraph{Reproduction.} The two saved receipts, the scorer and the
+certificate drivers are pinned at \texttt{342ee25f} \cite{sweep}.
+The accompanying \texttt{check\_counts.py} checks all reported threshold
+counts and margins, reconstructs the smooth target by exact spin addition,
+and tests the dimension-weighted coverage. It reads the saved files; it
+does not assemble the operators or re-prove their rounding budgets.
+The numerical driver commands and replay dependencies are listed in the
+accompanying README. This draft has not been deposited.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{volkov}
+M. S. Volkov, \emph{Computation of the winding number diffusion rate due to
+the cosmological sphaleron}, Phys. Rev. D \textbf{54} (1996), 5014.
+\href{https://doi.org/10.1103/PhysRevD.54.5014}{DOI: 10.1103/PhysRevD.54.5014};
+in particular Section V of \href{https://arxiv.org/abs/hep-th/9604054}{hep-th/9604054}.
+\bibitem{christiansenhalvorsen}
+S. H. Christiansen and T. G. Halvorsen, \emph{A simplicial gauge theory},
+J. Math. Phys. \textbf{53} (2012), 033501.
+\href{https://doi.org/10.1063/1.3692167}{DOI: 10.1063/1.3692167}.
+\bibitem{geometry}
+B. R. Davis, \emph{Well-centred symmetric level-2 refinement}, GIGI
+geometry record (2026), \href{https://github.com/nurdymuny/gigi/blob/e9e01031/docs/research/lattice-D3-wellcentred-search-2026-12-15.md}{revision \texttt{e9e01031}}.
+\bibitem{registration}
+B. R. Davis, \emph{All-blocks sweep registration} (2026),
+\href{https://github.com/nurdymuny/gigi/blob/fa455bb1/docs/research/lattice-stageD-sweep-registration-2026-12-15.md}{revision \texttt{fa455bb1}}.
+\bibitem{sweep}
+B. R. Davis, \emph{All-blocks sweep: results and saved certificates} (2026),
+\href{https://github.com/nurdymuny/gigi/blob/342ee25fedc153ba4ddf83dacaa7f0dbc78b65fd/docs/research/lattice-stageD-sweep-results-2026-12-15.md}{results}
+and \href{https://github.com/nurdymuny/gigi/tree/342ee25fedc153ba4ddf83dacaa7f0dbc78b65fd/research/lattice-bridge-20261214}{code and receipts}, revision \texttt{342ee25f}.
+\bibitem{stepzero}
+B. R. Davis, \emph{The midpoint doublet on V2w} (2026),
+\href{https://github.com/nurdymuny/gigi/blob/7ed69539/docs/research/lattice-stageD-sweep-step0-V2w-results-2026-12-15.md}{revision \texttt{7ed69539}}.
+\end{thebibliography}
+
+\end{document}

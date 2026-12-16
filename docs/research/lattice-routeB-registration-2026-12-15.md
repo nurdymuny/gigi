@@ -70,3 +70,40 @@ and their distance. Both must approach the smooth values. The registered claim i
   once B1 is written. That is the strongest statement available without well-centredness.
 - **M1 fails:** the Whitney implementation is wrong, or the geometric crime dominates. Fix it before M2.
 - **M2 or M3 shows a disagreement:** a finding about the Wilson scheme, reported as such.
+
+## M1 results, 15 December (`routeB_m1.{py,log,json}`)
+
+**Validation.**
+- D₁D₀ = 0 exactly on every mesh, and the mass matrices are symmetric to 10⁻¹⁵.
+- Per tetrahedron, D₁ᵀM₂D₁ equals the directly integrated curl·curl of the Whitney 1-forms to 6·10⁻¹⁶.
+- The DEC version of the same code reproduces the Wilson scheme's s = 0 lowest lines to every printed digit:
+  4.422291 on level 0 and 4.073142 on level 1, as in stage B. The convention factor is exactly 1.
+
+**The flat Maxwell spectrum** (smooth: 4, multiplicity 6; next 9):
+
+| mesh | h | Whitney lowest line | DEC (Wilson) lowest line | lines below 8 |
+|---|---|---|---|---|
+| level 0 | 0.62832 | 4.566934 | 4.422291 | 6 and 6 |
+| level 1 | 0.38814 | 4.111907 | 4.073142 | 6 and 6 |
+| V2w | 0.18423 | 4.025896 | 4.017551 | 6 and 6 |
+
+**Orders, from the lowest-line error:**
+
+| | level 0 → 1 | level 1 → V2w |
+|---|---|---|
+| Whitney | 3.37 | **1.96** |
+| DEC | 3.64 | **1.92** |
+
+**Gate:** pass. The Whitney lowest line approaches 4 with the right multiplicity, and nothing spurious appears below 8.
+
+**Predictions:**
+
+| registered | outcome |
+|---|---|
+| within 0.1 of 4 on level 1 | **missed narrowly**: 0.112 |
+| order ≥ 1.7 from level 1 to V2w | met: 1.96 |
+| no spurious mode below 8 | met |
+| errors comparable to Wilson's | met: Whitney's are 1.5× DEC's on both level 1 and V2w, same sign |
+
+**Note.** The V2w assembly took 35 minutes, from a per-tetrahedron Python loop. M2 has 3×3 twisted blocks, so it needs
+a vectorised assembly.

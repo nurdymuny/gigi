@@ -1,0 +1,17 @@
+level 1: blocks 41; S0 invariance residual <= 8.8e-14, constraints independent True; S1 every count certified True and equal to the smooth prediction True; lines below 19.5: 14 (smooth: 14)
+level 2w: blocks 41; S0 invariance residual <= 6.0e-14, constraints independent True; S1 every count certified True and equal to the smooth prediction True; lines below 19.5: 14 (smooth: 14)
+lines below 19.5, by block: lattice (error against smooth) on level 1 and V2w, and the ratio of the errors
+  1x1    smooth  -2.000: level 1  -2.061426 (-0.06143), V2w  -2.014123 (-0.01412), |e1|/|e2|   4.35
+  1x5    smooth  10.000: level 1  10.081247 (+0.08125), V2w  10.022818 (+0.02282), |e1|/|e2|   3.56
+  2x2    smooth   1.000: level 1   1.006877 (+0.00688), V2w   1.001797 (+0.00180), |e1|/|e2|   3.83
+  2x4s   smooth   7.000: level 1   7.078444 (+0.07844), V2w   7.020285 (+0.02028), |e1|/|e2|   3.87
+  2x6    smooth  17.000: level 1  16.908072 (-0.09193), V2w  16.991433 (-0.00857), |e1|/|e2|  10.73
+  3x3    smooth   6.000: level 1   6.051396 (+0.05140), V2w   6.014123 (+0.01412), |e1|/|e2|   3.64
+  3x3    smooth   6.000: level 1   6.058784 (+0.05878), V2w   6.015544 (+0.01554), |e1|/|e2|   3.78
+  3x5    smooth  14.000: level 1  13.966781 (-0.03322), V2w  14.001627 (+0.00163), |e1|/|e2|  20.41
+  4sx2   smooth   7.000: level 1   7.078444 (+0.07844), V2w   7.020285 (+0.02028), |e1|/|e2|   3.87
+  4sx4s  smooth  13.000: level 1  12.942666 (-0.05733), V2w  12.996262 (-0.00374), |e1|/|e2|  15.34
+  4sx4s  smooth  13.000: level 1  12.951267 (-0.04873), V2w  12.997795 (-0.00221), |e1|/|e2|  22.10
+  5x1    smooth  10.000: level 1  10.081247 (+0.08125), V2w  10.022818 (+0.02282), |e1|/|e2|   3.56
+  5x3    smooth  14.000: level 1  13.966781 (-0.03322), V2w  14.001627 (+0.00163), |e1|/|e2|  20.41
+  6x2    smooth  17.000: level 1  16.908072 (-0.09193), V2w  16.991433 (-0.00857), |e1|/|e2|  10.73

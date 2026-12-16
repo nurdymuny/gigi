@@ -321,3 +321,13 @@ for k ≤ 11. M9, which drops the s²·D² term from A₂, moves the bounds by f
 
 T1 and T3 need a real gap between the N-th level and ρ. If the 23rd and 24th product levels are degenerate, the test
 uses the nearest N with a gap of at least 10⁻², and says so.
+
+**Second correction to amendment 5, before any test is run.**
+- **M4 is an equivalent mutant at both controls.** I looked at the cached base levels before running anything. Levels
+  N + 1, N + 2 and N + 3 coincide: 8.174557382 at g² = 0.002 and 10.577177198 at g² = 0.004, degenerate clusters of
+  multiplicity at least 3. So taking index N + 1 gives the same ρ, and no test can catch it.
+- M4 is kept, and is expected to survive as an equivalent mutant.
+- **M4′ is added:** the first ρ taken as the next distinct level above λ_{N+1}. It is caught by T2 if T2 works.
+- The battery passes only if every non-equivalent mutant is caught.
+
+T1 and T3 keep N = 23: the gap from level 23 (7.672048) to ρ is 0.50.

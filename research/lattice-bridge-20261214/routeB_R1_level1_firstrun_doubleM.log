@@ -1,0 +1,28 @@
+unmoved exit 0
+moved exit 0
+[   26.1s] mesh 1 (unmoved): 1440 points, 12240 links, 10800 tetrahedra; {'moved': False}
+[  280.8s] flat (s = 0): 4 -> 4.018113 (+0.018113, spread 5.15e-14), 9 -> 8.941243 (-0.058757, spread 6.39e-14)
+[  446.7s] operators built; pulled-back volume 19.7392087454
+[  684.9s] slice solve: factorisation 81s, LU nnz 115778679; smallest gap between groups 12.5088; first eigenvalue after the 135: 253.39517103351164
+[  684.9s]    -2.0 (x 1): mean 9.334150 (+11.334150), spread 0.00e+00
+[  684.9s]     1.0 (x 4): mean 44.209494 (+43.209494), spread 2.00e-02
+[  684.9s]     6.0 (x18): mean 100.686796 (+94.686796), spread 1.02e+00
+[  684.9s]     7.0 (x16): mean 113.762942 (+106.762942), spread 8.88e-02
+[  684.9s]    10.0 (x10): mean 148.105328 (+138.105328), spread 7.73e-02
+[  684.9s]    13.0 (x32): mean 172.834498 (+159.834498), spread 1.03e+00
+[  684.9s]    14.0 (x30): mean 186.417148 (+172.417148), spread 3.07e-01
+[  684.9s]    17.0 (x24): mean 219.293968 (+202.293968), spread 2.65e-01
+[   20.0s] mesh 1 (moved): 1440 points, 12240 links, 10800 tetrahedra; {'moved': True, 'orientation_kept': True, 'min_volume_ratio': 0.2575650452751983, 'max_volume_ratio': 2.00536274859805, 'largest_move': 0.06235858570764128}
+[  373.0s] flat (s = 0): 4 -> 4.020338 (+0.020338, spread 4.56e-04), 9 -> 8.929995 (-0.070005, spread 1.43e-02)
+[  552.1s] operators built; pulled-back volume 19.7392087190
+[  708.6s] slice solve: factorisation 70s, LU nnz 115778682; smallest gap between groups 8.8357; first eigenvalue after the 135: 224.19861443175097
+[  708.6s]    -2.0 (x 1): mean 9.307353 (+11.307353), spread 0.00e+00
+[  708.6s]     1.0 (x 4): mean 43.805712 (+42.805712), spread 2.48e-01
+[  708.6s]     6.0 (x18): mean 98.852453 (+92.852453), spread 2.42e+00
+[  708.6s]     7.0 (x16): mean 112.014490 (+105.014490), spread 1.59e+00
+[  708.6s]    10.0 (x10): mean 145.232266 (+135.232266), spread 1.96e+00
+[  708.6s]    13.0 (x32): mean 166.532916 (+153.532916), spread 5.46e+00
+[  708.6s]    14.0 (x30): mean 180.207166 (+166.207166), spread 4.75e+00
+[  708.6s]    17.0 (x24): mean 210.181160 (+193.181160), spread 6.05e+00
+
+[exited with code 0]

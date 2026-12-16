@@ -5,6 +5,11 @@ midpoint on level 1 and V2w, not the separate all-midpoint V2 mesh or a
 relaxed V2w background. No convergence rate or quantum spectral result is
 claimed.
 
+**Proof review is still open.** The separate [replacement basis check](../../../research/lattice-reduced-basis-20261216/RESULTS.md)
+closes the basis contribution for its new chart on both meshes, conditional
+on the exact mesh action. It does not revalidate the archived inertia
+signs. The original count receipts are retained without modification.
+
 From the repository root, check both archived receipts against the exact
 spin-addition count reference without assembling a Hessian:
 

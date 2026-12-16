@@ -1,0 +1,247 @@
+% s6: the fast modes dress; they do not erase (point 4 of the theory). ASCII only.
+\section{The fast modes dress; they do not erase}
+
+\spine{4} The fine grain cannot erase the note. A field on the sphere has infinitely many modes finer than the room. My
+answer to what they do to the slow note is that they dress it. The logarithmically divergent part matches the running
+of the coupling~\cite{GrossWilczek73,Politzer73}; finite effects remain, and controlling them is part of my conjecture.
+
+\textbf{The scale fibration.} $S^3_t$ is itself a group, so fields on it sort by how they transform under left
+translations (Peter--Weyl): sectors $j=0,1,2,\dots$, sector $j$ with multiplicity $j+1$. Sector $j=0$ is exactly the
+homogeneous fields. So the configuration space is a fibration: a slow \emph{base} (the nine numbers $q$ modulo colour)
+and over each point a \emph{fibre} of fast modes, $j\ge1$, locally in a chosen gauge chart. This is not a global
+trivialization of the gauge quotient. Here $j$ is twice the representation spin.
+
+\begin{claim}{PROVED}{The slow base is exactly the reduced model}\label{b:pw}
+The classical homogeneous restriction and quadratic fluctuation decomposition recover the unsourced reduced
+model, with $\mu_{\rm YM}=4\omega^2_{\rm red}$ and background coordinates $M=2gq$ (not the curvature $F$).
+The full interacting quantum Hamiltonian also couples slow modes to fast pairs and higher products: it is not a
+direct sum of independent $j$-sector theories. A single fast quantum has nonzero left spin and cannot by itself mix
+into a left-invariant slow state.
+\evidence{Representation theory on $S^3=SU(2)$; the unit map checked to $2\times10^{-8}$~\cite{HelikeReport,ClosedSet}.}
+\lines{13}
+\end{claim}
+
+On the round sphere van Baal and van den Heuvel keep eighteen degenerate slow modes, left- and
+right-invariant~\cite{vanBaalvandenHeuvel94,vanBaal00}; I put the right-invariant ones in the fibre and stretch the
+sphere ($t\ne1$). My split rests not on a frequency gap but on the coupling: every slow--fast coupling carries a factor
+$g$, through $M=2gq$ near the vacuum chart. That is unconventional, and H2 below must justify it.
+
+\textbf{Born--Oppenheimer.} Freeze the slow variables at $q$. The fast modes form a harmonic system with ground state
+$\Omega(q)$ and zero-point energy $E_0(M)=\tfrac12\sum_n\sqrt{\mu_n(M)}$ in the Yang--Mills spectral convention.
+Reduced energies are half these energies. On a simply connected chart with a positive fast spectrum and a
+nondegenerate normalized real $\Omega$, its Berry connection vanishes locally; this does not assert a global
+trivialization across degeneracies. The slow potential receives $\tfrac12E_0(2gq)$ plus further terms of order $g^2$.
+The sum diverges, and the regulator must be a function of the spectrum, never of the sector label. At $t=1$ the
+two endpoint vacua are gauge equivalent, so the full slice spectra agree. The respective slow multisets are
+$\{4^{[9]}\}$ and $\{4,16^{[5]}\}$ (brackets denote multiplicity). Subtracting these from the full multisets leaves
+eight extra fast modes at $\mu=4$ and five fewer at $\mu=16$ at winding one. Thus the fast shift in $E_0$ is
+$\tfrac12(8\sqrt4-5\sqrt{16})=-2$ after removing the common spectral regulator, not at every finite cutoff.
+A sector cutoff gave $-8.67$; the saved heat-trace fit gave $-1.99999997$.
+
+\begin{claim}{COMPUTED}{The dressing's divergence is asymptotic freedom}\label{b:b0}
+$E_0=-\dfrac{b_0}{8\pi^2}\log(\Lambda_{\rm cut}R)\,S_{\rm cl}+E_0^{\rm fin}$ with $b_0=22/3$, the one-loop coefficient
+of $SU(2)$. In the saved round-sphere line comparison, the maximum relative discrepancy across seven non-vacuum
+points rounds to $7.94\times10^{-4}$; across the five central points it is $6.66\times10^{-5}$.
+These are observed discrepancies, not statistical confidence intervals. The proposed subtraction is running $1/g^2$.
+\evidence{A second fit of the same saved spectra, with integer powers and logarithms, found maximum relative
+discrepancies $7.15\times10^{-5}$ and $2.43\times10^{-5}$ over the same seven and five points, respectively.
+This tests the fit, not a regeneration of the spectra or the cutoff limit.
+The heat trace uses the Berger slice spectrum~\cite{HelikeReport}; the reference coefficient is that of~\cite{GrossWilczek73,Politzer73}.
+Computed, not proved; my first pass had the sign wrong, corrected in the register~\cite{ClosedSet}.}
+\lines{14}
+\end{claim}
+
+This is the place I find most beautiful: the computed ultraviolet logarithm recognizes the known coupling law.
+It does not say that the fine grain acts only through that number. Its finite potential and kinetic terms can still
+move the note, and asymptotic freedom alone does not prove that the infrared gap survives.
+
+\textbf{Where the fine grain acts.} The frequency equation of \S5 shows how dressing can work without changing the
+topology. For an isolated positive-frequency mode, the first-order change is
+\begin{equation}\label{eq:dressing}
+ \delta\omega=
+ \frac{v^T(\delta K_{\rm pot}-\omega^2\delta G_{\rm kin})v}
+      {2\omega\,v^TG_{\rm kin}v}.
+\end{equation}
+For a degenerate block, first diagonalize the corresponding perturbation within that block~\cite{Kato}.
+The potential changes the stiffness; the kinetic metric changes the ruler against which that stiffness is measured.
+Both can move the note. At a fixed background in the orthonormal reduced coordinates, the potential correction
+$\tfrac12E_0^{\rm fin}(2gq)$ gives $\delta K_{\rm pot}=2g^2\nabla_M^2E_0^{\rm fin}$ and hence
+$\delta\omega_k=g^2u_k\cdot\nabla_M^2E_0^{\rm fin}\cdot u_k/\omega_k$ for a unit slow mode $u_k$.
+This is the potential contribution below; the formula also shows where a kinetic contribution enters.
+
+\begin{claim}{COMPUTED}{The potential part of the dressing widens Helike's lead}\label{b:widen}
+At the controls and $g^2=0.002$ the harmonic separation $0.0165$ between Helike and the competitor becomes $0.0191$ (range
+$0.0183$--$0.0200$ over regulator windows); at $g^2=0.004$, $0.0216$. This is the potential part of the $O(g^2)$ shift
+only.
+\evidence{At the registered differencing and fit prescription the curvatures were $8.89$ and $10.42$, with
+window spreads $8.65$--$9.08$ and $10.20$--$10.67$. A separate spectral-truncation check at fixed prescription
+does not bound error in the differencing step~\cite{HelikeReport,ClosedSet}.}
+\lines{15}
+\end{claim}
+
+The shape of the change matters more here than the last digit. In a refit of the saved spectra, doubling the
+central-difference step $h$ from $0.05$ to $0.10$ moved the median curvatures from $(8.95,10.30)$ to
+$(9.11,10.18)$ (Helike, competitor; order-four fits across four windows). Extrapolating those medians linearly in
+$h^2$ gives $(8.89,10.34)$ and a potential coefficient about $1.186$. This is a two-step extrapolation, not an
+enclosure. A replay with a different numerical stack gives about $1.179$. In both runs the coefficient is positive
+in all sixteen tested combinations of fit order, window and step; the pre-extrapolation values span about
+$0.77$ to $1.17$ across the two runs.
+
+\begin{claim}{OPEN}{The kinetic correction at the same order}\label{b:kinetic}
+A second $O(g^2)$ correction is not yet known in its finite matched form: the non-adiabatic mass of the fast modes dragged by the slow motion (which
+screens) plus the Coulomb term of the fast Gauss law (which anti-screens), entering as $-m^{\rm ren}_{u_ku_k}\omega_k$.
+Until the full effective Hamiltonian at this order is controlled, the sign of the change in separation is open,
+and so is physical H8 (Statement~\ref{b:h8}). Computing this term is necessary, not alone sufficient to settle both.
+\evidence{Identified by the referee pass; recorded as the correction to line 15~\cite{ClosedSet}.}
+\lines{15, 16}
+\end{claim}
+
+\textbf{The one-loop vacuum kinetic logarithm (COMPUTED).}
+I can now check the divergent part separately from the finite term. In the moving slice the slow Gauss charge doubles.
+Projecting it out subtracts four copies of the quadratic Gauss term, while the slice motion itself adds one, leaving
+$-3$ in the velocity norm. With unit $SU(2)$ generators and a common heat cutoff
+$\epsilon\propto(\Lambda_{\rm cut}R)^{-2}$, the flat symbols give the respective coefficients
+$-(2/3)/(16\pi^2)$ and $-8/(16\pi^2)$ of $\log\epsilon$ in $2m/g_{\rm YM}^2$ and $2c/g_{\rm YM}^2$,
+where $g_{\rm YM}$ denotes the Yang--Mills action coupling.
+The Hamiltonian kinetic matrix is $1-2m+2c$: Coulomb minus pair gives $b_0=8-2/3=22/3$
+in the coefficient of $\log(\Lambda_{\rm cut}R)/(8\pi^2)$ after dividing by $g_{\rm YM}^2$.
+The two separate pieces and their signs agree with the saved vacuum calculation.
+
+At $M=0$, for $t=1,3$ and two slow directions, the broad-window order-three fits of the total divided by its predicted
+value give $1.000038$ for both $t=1$ directions, and $0.999343$, $0.999892$ for $t=3$.
+Over both windows and fit orders three and four, the largest departure from one is about $6.8\times10^{-4}$.
+Refitting the saved samples reproduces the ratios; switching $j_{\max}$ from $50$ to $60$ changes a fitted ratio
+by less than $3.5\times10^{-7}$ across all recorded fits. This checks the one-loop vacuum logarithm at these controls,
+not the kinetic term at a sourced background. In the convention with the same electric and magnetic logarithm,
+no separate logarithmic $c_0$ subtraction is needed at this order, but a finite normalization still is.
+
+\textbf{The two bottom pairs (finite response check).} At the sourced control $t=3$, $s=1.15$, the neutral
+block retains the neutral $j=4$ and $j=2$ pairs; Helike retains the charge-two $j=2$ pair. If the homogeneous
+Yang--Mills kinetic Hamiltonian is $g_{\rm YM}^2|p_M|^2/(2\mathrm{Vol})$, then $M=2gq$ gives $p_q=2g p_M$.
+Halving the Hamiltonian and matching its kinetic coefficient to $1/2$ gives
+\[
+ g_{\rm YM}^2=8\,\mathrm{Vol}\,g^2,\qquad
+ \gamma=g_{\rm YM}^2/\mathrm{Vol}=8g^2.
+\]
+The static shift $g^2H/\omega=\gamma H/(8\omega)$ agrees with the saved value $0.016312$ along Helike,
+using the curvature $H$ of the fast zero-point energy. An earlier solver check used $\gamma=g^2/\mathrm{Vol}$;
+it checked the reduction but was not run at the paper couplings.
+
+At the corrected $\gamma=0.016,0.032$, the energy-dependent Schur reduction reproduces every frequency of
+direct diagonalization in the Gaussian pair model with its static contribution subtracted once. The neutral-minus-Helike
+separation is $-0.02788$ and $-0.05112$ in reduced units, rather than the uncoupled $+0.01655$.
+The $j=4$ pair carries about $42\%$ and $47\%$ of the lower neutral eigenvector's squared norm in
+mass-normalized coordinates. The unsourced slow frequencies, at the same field, lie above the relevant pairs
+instead of below them; they are only a detuning control. The strong mixing is a reason to keep the pairs
+explicitly in the dressed calculation, not evidence that the omitted fast channels, anharmonic terms, and
+equilibrium shift are small. This finite model does not give $\kappa$ or revise the conditional undressed ordering
+in Statement~\ref{b:order}.
+
+\textbf{What the near-null gauge direction reaches (COMPUTED).}
+At the sourced centre, a common proper-time calculation gives
+$\Delta k_{\rm rem}=k_{C,{\rm rem}}-k_{H,{\rm rem}}=9.311449$, where
+$k=P-C$ is pair response minus Coulomb contact and the remainder excludes the terms already
+in the explicit pair block. The smallest scalar Gauss eigenvalue $\nu$ in $j=2$
+accounts for $9.085890$ of this difference, leaving $0.225559$ after its contribution is
+removed. The difference is measured; the common finite kinetic normalization is not.
+In the same sourced geometry, the separately fitted static log slopes are $0.99998$
+and $1.00061$ of the predicted $\beta K_u$, where $K_u$ is the unsourced
+curvature in the \emph{sourced} slow direction. This checks the logarithm, not the
+finite static shift.
+
+I then applied the near-null Gauss charge to each pair before squaring and
+subtracting the vacuum contribution. At the centre the charge-two $j=2$
+pair has squared charge $0.013094$: a one-body value $3.968880$ nearly cancels
+the two-body value $-3.955786$. The Helike quantum, in contrast, gives
+$1.997667$. For the retained $j=2$ pairs the sampled ratio of squared charge
+to $\nu$ stays finite on approach to the flat connection from $s>1$.
+The $j=4$ neutral pair fails the proposed flat-limit value of $1$:
+the one-sided extrapolation gives about $0.0262$. Unlike the $j=2$ cases this
+retains a small nonzero coefficient of $1/\nu$ in the calculation.
+The comparison does not use the rank-changing slice at $s=1$ itself.
+
+At the two prescribed displaced fields, adding these pair terms changes the
+tested reduced gaps by at most $6\times10^{-4}$. In the sensitivity case
+where the regular kinetic mean is set to zero, the lowest neutral-minus-Helike-channel
+gaps are $-0.069839$ and $-0.090486$ at $g^2=0.002$ and $0.004$.
+The Helike-channel root in this comparison is pair-dominated,
+not the continued slow Helike level. These are roots of the projected
+one-loop model at fixed fields, with a supplied static difference and only
+the near-null contribution to pair shifts. The mean normalization, the
+equilibrium, and the ordering for the full dressed operator remain open.
+
+Equation~\eqref{eq:dressing} turns this open term into a threshold. In the second-order effective Hamiltonian the
+kinetic matrix is $\delta_{ik}-2m^{\rm ren}_{ik}$, so $\delta G_{\rm kin}=2m^{\rm ren}$ to first order and the kinetic
+shift of a unit slow mode is $-\omega_k m^{\rm ren}_{u_ku_k}$. At the sourced controls the Helike doublet and the
+competitor are separated; a symmetry-preserving correction is treated in their charge blocks, keeping the doublet
+together. This is a local expansion with a positive kinetic matrix. For a smooth gapped fast chart with bounded
+derivatives, writing the Born--Huang potential as $\Phi(q)=g^2\phi(2gq)$ gives
+$\nabla_q^2\Phi=4g^4\nabla_M^2\phi$. Its leading constant cancels in same-well excitation gaps. That local power
+counting does not control offsets between different wells or the uniform removal of the fast cutoff.
+Near a coupled pair pole, the local mass approximation must give way to the frequency-dependent response.
+
+\begin{claim}{COMPUTED}{How large the kinetic term must be to reverse the order}\label{b:threshold}
+Write $m^{\rm ren}=g^2\tilde m$ in the scheme of line~14 ($\zeta$, $\mu R=1$) and
+$\kappa=\omega_C\tilde m_{CC}-\omega_H\tilde m_{HH}$ for the competitor and Helike modes. Here $\kappa$ names the
+kinetic difference, not the finite-counterterm parameter used elsewhere. At $t=3$, $s=1.15$, combining the recorded
+anharmonic coefficient and local quadratic dressing at the same held background gives the linear estimate
+\begin{equation}\label{eq:threshold}
+ D_{\rm lin}(g^2)=0.01655+g^2\bigl(-2.208+1.258-\kappa\bigr).
+\end{equation}
+The coefficient $-2.208$ is the reduced model's own anharmonic shift, consistent with the converged separation
+$0.01210$ at $g^2=0.002$; $+1.258$ is the fast potential dressing of Statement~\ref{b:widen}.
+Within this estimate and for $g^2>0$, Helike lies below this competitor when
+$\kappa<0.01655/g^2-0.950$; equality is a tie, and the opposite inequality reverses the order.
+The rounded thresholds are $7.33$ at $g^2=0.002$ and $3.19$ at $g^2=0.004$.
+Those replay the registered finite-step estimate. Using the extrapolated coefficient instead, with the other inputs
+held fixed, gives about $7.25$ and $3.11$ in both replays to the precision relevant here. Neither pair is a remainder bound.
+This form also handles $0.950+\kappa\le0$, where division by that quantity would mislead.
+There is no remainder bound here: these are thresholds for the local linear estimate, not certified finite-coupling
+orderings. In particular a constant kinetic coefficient does not reproduce the strongly mixed finite response above
+at the registered couplings.
+
+I can also ask how the switch responds. Write $D_0(s)=\omega_C(s)-\omega_H(s)$, and let $a(s)$, $p(s)$ and
+$\kappa(s)$ be the anharmonic, potential and kinetic coefficients of this local estimate. If it extends smoothly
+to a simple switch, implicit differentiation gives
+\begin{equation}\label{eq:dressedswitch}
+ \left.\frac{ds^*}{d(g^2)}\right|_{0}
+ =-\frac{a(s_0^*)+p(s_0^*)-\kappa(s_0^*)}{D_0'(s_0^*)},\qquad
+ D_0'(s_0^*)\simeq2.569 .
+\end{equation}
+The coefficients belong at the harmonic root $s_0^*=1.14357$, not at $s=1.15$. Freezing them at that nearby control
+instead gives $s^*\approx1.1436+(0.950+\kappa)g^2/2.569$, a useful estimate, not the root's evaluated derivative.
+Without the fast terms its slope is about $0.86$: at $g^2=0.03,0.05,0.07$ it predicts $1.1693,1.1865,1.2037$,
+compared with the registered reduced-model values $1.1674,1.1809,1.1931$ obtained with varying coefficients.
+It captures the direction and leading scale, not those values exactly. In the frozen-coefficient estimate the
+dressed switch is lower only if $\kappa<1.258$, by $(1.258-\kappa)g^2/2.569$.
+\evidence{The saved harmonic frequencies are $1.106657$ and $1.090107$; the potential coefficient is the central
+value of the calculation in Statement~\ref{b:widen}, not an uncertainty bound. I have not included displacement
+of the equilibrium by the fast force; at fixed sources that can also change the stiffness at $O(g^2)$.
+The full matched effective Hamiltonian, a source prescription and remainder control are needed for a physical
+switch. The kinetic term remains open.}
+\lines{15, 16, 18}
+\end{claim}
+
+A script in the repository recomputes every number of this linear estimate from committed receipts
+(\texttt{lowest\_note\_threshold.py}).
+
+\begin{claim}{CONJECTURE}{H2 (M3): uniform dressing at small $R$}\label{b:m3}
+At $s=1$, on a chart around $q=0$, for $t\ne1$ and small $g(R)$: the levels of the full Hamiltonian (gauge-invariant
+spectral cutoff $\Lambda_{\rm cut}$, bare coupling run as above) in a low window converge as $\Lambda_{\rm cut}\to\infty$
+and lie within $C\,g^2(R)/R$ of the vacuum-chart reduced levels, uniformly in $\Lambda_{\rm cut}$.
+The comparison includes multiplicities and exclusion of extra low states outside the retained sector.
+\evidence{Proved pieces: the split, the flat Berry connection, the selection rule. Computed: $b_0$. Templates:
+L\"uscher~\cite{Luscher83}, Koller--van Baal~\cite{KollerVanBaal88}, van Baal on $S^3$~\cite{vanBaal00}; rigorous
+Born--Oppenheimer for finitely many fast modes with a gap~\cite{Teufel03}.}
+\lines{16}
+\end{claim}
+
+The route I see is Ba{\l}aban's multiscale method~\cite{Balaban} in Hamiltonian form: integrate the fast modes in
+spectral shells; by asymptotic freedom shell $m$ has coupling $g_m=g(2^{-m}R)\le g(R)$, and if each contributes at most
+$Kg_m^22^{-m}/R$ after the running of $1/g^2$ (and of a speed of light $c_0$) is subtracted, the sum is geometric and at
+most a constant multiple of $g^2(R)/R$. The vacuum check of kinetic consistency has the Coulomb-gauge split
+of $b_0$~\cite{Khriplovich69}; it does not give the single-shell operator bound, its off-diagonal control, or the
+large-field induction. Granting
+H2, well-separated low levels can be compared. An $O(g^2)$ error cannot order channels split only at $O(g^2)$;
+that needs H2b's stronger remainder and the physical vacuum chart, not the sourced two-well identification.
+But a small room is not the world; the room must now grow.

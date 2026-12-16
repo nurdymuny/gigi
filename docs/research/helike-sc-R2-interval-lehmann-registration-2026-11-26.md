@@ -311,3 +311,13 @@ update waits.
   register update proceeds.
 - **A test fails on the scored code, or a mutant survives:** that is the finding. S_C returns to UNRESOLVED until it
   is fixed and the affected runs are redone.
+
+**Correction to amendment 5, before any test is run.** T8's pass rule ignored the certified widening. The interval bound
+sits below the floating one by design, by about the Weyl shift (5.7·10⁻⁶ at step 1). T8 now passes if:
+- ℓ_k(interval) ≤ ℓ_k(floating) + 10⁻⁹, so the rigorous bound is never above the floating one; and
+- ℓ_k(floating) − ℓ_k(interval) ≤ 10 × (the step's Weyl shift) + 10⁻⁶,
+
+for k ≤ 11. M9, which drops the s²·D² term from A₂, moves the bounds by far more than either margin.
+
+T1 and T3 need a real gap between the N-th level and ρ. If the 23rd and 24th product levels are degenerate, the test
+uses the nearest N with a gap of at least 10⁻², and says so.

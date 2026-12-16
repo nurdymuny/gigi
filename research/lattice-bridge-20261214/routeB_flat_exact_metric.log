@@ -1,0 +1,12 @@
+[    0.0s] conical rule, 125 points: weights sum 1.000000000000000; worst relative error on degree-3 to degree-8 monomials 1.4e-15
+[    2.0s] mesh 0: quadrature with the Euclidean metric vs the exact Whitney masses: 8.1e-16; volumes: pulled-back metric 19.7392091020, polytope 16.69252677, 2 pi^2 19.7392088022
+[    2.0s]   exact metric: 4 -> 4.08916 (+0.08916) [4.0892, 4.0892], 9 -> 9.23706 (+0.23706) [9.2371, 9.2371], 16 -> 16.43288 (+0.43288) [16.4329, 16.4329], 25 -> 25.40175 (+0.40175) [25.4018, 25.4018]
+[    2.0s]   polytope    : 4 -> 4.56693 (+0.56693), 9 -> 10.30877 (+1.30877), 16 -> 18.32075 (+2.32075)
+[   66.9s] mesh 1: quadrature with the Euclidean metric vs the exact Whitney masses: 6.8e-16; volumes: pulled-back metric 19.7392088027, polytope 19.06575397, 2 pi^2 19.7392088022
+[   66.9s]   exact metric: 4 -> 4.01811 (+0.01811) [4.0181, 4.0181], 9 -> 8.94124 (-0.05876) [8.9412, 8.9412], 16 -> 15.64398 (-0.35602) [15.6440, 15.6440], 25 -> 23.92224 (-1.07776) [23.9222, 23.9222]
+[   66.9s]   polytope    : 4 -> 4.11191 (+0.11191), 9 -> 9.14952 (+0.14952), 16 -> 16.00732 (+0.00732), 25 -> 24.47583 (-0.52417)
+[ 1694.7s] mesh 2w: quadrature with the Euclidean metric vs the exact Whitney masses: 1.3e-15; volumes: pulled-back metric 19.7392088022, polytope 19.58020978, 2 pi^2 19.7392088022
+[ 1694.7s]   exact metric: 4 -> 4.00426 (+0.00426) [4.0043, 4.0043], 9 -> 9.00421 (+0.00421) [9.0042, 9.0042], 16 -> 15.99374 (-0.00626) [15.9937, 15.9937], 25 -> 24.96155 (-0.03845) [24.9615, 24.9615]
+[ 1694.7s]   polytope    : 4 -> 4.02590 (+0.02590), 9 -> 9.05285 (+0.05285), 16 -> 16.08009 (+0.08009), 25 -> 25.09622 (+0.09622)
+[ 1694.7s] 0 -> 1, exact metric: 4: ratio 4.92 (p 3.31); 9: ratio -4.03 (p nan); 16: ratio -1.22 (p nan); 25: ratio -0.37 (p nan)
+[ 1694.7s] 1 -> 2w, exact metric: 4: ratio 4.25 (p 1.94); 9: ratio -13.95 (p nan); 16: ratio 56.90 (p 5.42); 25: ratio 28.03 (p 4.47)

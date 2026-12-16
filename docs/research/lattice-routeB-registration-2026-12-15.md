@@ -107,3 +107,59 @@ and their distance. Both must approach the smooth values. The registered claim i
 
 **Note.** The V2w assembly took 35 minutes, from a per-tetrahedron Python loop. M2 has 3×3 twisted blocks, so it needs
 a vectorised assembly.
+
+## Amendment 1, 16 December: the twist and the curvature term (before any s = ½ spectrum)
+
+Made before any eigenvalue of the Whitney scheme at s = ½ was computed.
+
+**1. The twist.** The registration did not fix how su(2)-valued fields at different vertices are compared inside a
+tetrahedron.
+- **What failed.** A first construction carried every field to the tetrahedron's lowest-index vertex. It failed the
+  equivariance check (7.7·10⁻⁵): with curvature present, carrying a field along different links differs at O(F h²), so a
+  rule based on vertex labels breaks the symmetry. It was never used for a spectrum.
+- **The rule now.** For each of the 24 orderings of a tetrahedron's vertices:
+  - read each edge field at the edge's first vertex in that ordering;
+  - read each face field (the linearised holonomy, with its loop in that order) at the face's first vertex;
+  - carry all of them along one link to the ordering's first vertex;
+  - pair them with the scalar Whitney masses.
+
+  The 24 results are averaged.
+- **Consequence.** Every term is an exact L² pairing in a star gauge of the tetrahedron, so the twisted 1-form mass M1W
+  is positive definite.
+- **The Wilson curl·curl part.** It is made canonical the same way: K_DEC is the average of |L X|² over each triangle's
+  three base points. The Wilson remainder R = H − K_DEC is then canonical too. R holds the curvature coupling and the
+  cos φ corrections.
+
+**2. Two variants.**
+
+| variant | Hessian | role |
+|---|---|---|
+| (a) | K_W + R: Whitney curl·curl, Wilson curvature coupling (diagonal-star quadrature) | a diagnostic that isolates the mass matrices; reported without a gate |
+| (b) | K_W + C_W: every star a consistent Whitney mass | **the Whitney–Wilson scheme of B1**; M2's gate and M3 apply to it |
+
+**The Whitney curvature coupling in (b).** C_W = Σ_T ∫_T ⟨F_W, [a_W ∧ a_W]⟩, averaged over the 24 orderings, where:
+- a_W is the twisted Whitney interpolant of the link fields;
+- F_W is the Whitney 2-form interpolant of the face curvatures F_f, where F_f is the log of the face holonomy, taken in
+  the face's orientation at its first vertex and carried as above;
+- the integrals are exact: they are cubic in the barycentric coordinates.
+
+With (b), the theorem needs no separate quadrature lemma for the curvature term. The normalisation follows the Wilson
+expansion: its coupling is the diagonal-star quadrature of the same integral, Σ_t ⋆₂(t) F_t · ∫_t [a ∧ a].
+
+**3. The gauge slice.** Gᵀ M1W X = 0. This is the same mixed formulation as the Wilson scheme, with ⋆₁ replaced by M1W.
+
+**4. Certification.**
+- Counts are certified as in the sweep: bordered inertia, rounding and basis error.
+- They also need operator bounds for M1W, K_W, C_W and K_DEC, from midpoint–radius arithmetic over the inputs' error
+  bounds.
+- Until those bounds exist, counts are reported as floating, and M2's gate is scored only on certified counts.
+
+**5. Checks passed before any spectrum** (level 1, `routeB_m2.py`):
+
+| check | result |
+|---|---|
+| s = 0 identities: M1W = M1⊗I₃, K_W = D₁ᵀM₂D₁⊗I₃, K_DEC = H, R = 0 | all ≤ 9·10⁻¹⁶ |
+| single-tetrahedron brute force, from SU(2) matrices and central differences of real holonomies | 2.4·10⁻¹¹ (the differencing error) |
+| equivariance under six group elements | ≤ 4.2·10⁻¹⁴ |
+| local gauge covariance under a random transformation at every vertex | ≤ 6·10⁻¹⁶ |
+| M1W symmetric and positive definite | yes; smallest eigenvalue 0.0256 |

@@ -1,0 +1,46 @@
+{
+ "1": {
+  "info": {
+   "moved": false
+  },
+  "kappa": -0.3336068530572089,
+  "E_over_h3_rms": 0.3273684897910153,
+  "R_over_h4_rms": 0.18468703877426698,
+  "R_over_E_rms": 0.42663259076531124
+ },
+ "2w": {
+  "info": {
+   "moved": false
+  },
+  "kappa": -0.33305425218319096,
+  "E_over_h3_rms": 0.343504156023561,
+  "R_over_h4_rms": 0.18878927303332838,
+  "R_over_E_rms": 0.36094620290840607
+ },
+ "1m": {
+  "info": {
+   "moved": true,
+   "orientation_kept": true,
+   "min_volume_ratio": 0.2575650452751983,
+   "max_volume_ratio": 2.00536274859805,
+   "largest_move": 0.06235858570764128
+  },
+  "kappa": -0.33329436548223296,
+  "E_over_h3_rms": 0.3138306712315656,
+  "R_over_h4_rms": 0.1714685552796114,
+  "R_over_E_rms": 0.4493437813082863
+ },
+ "2wm": {
+  "info": {
+   "moved": true,
+   "orientation_kept": true,
+   "min_volume_ratio": 0.24717111215691623,
+   "max_volume_ratio": 2.0619689282660105,
+   "largest_move": 0.03484329810845074
+  },
+  "kappa": -0.33252532227844483,
+  "E_over_h3_rms": 0.3342307426413736,
+  "R_over_h4_rms": 0.18050130278329718,
+  "R_over_E_rms": 0.23602628630806066
+ }
+}

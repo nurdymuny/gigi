@@ -95,6 +95,44 @@ against an independent 40-digit quadrature.
 
 **PASS** at both. The floating radial functions are the inaccurate side.
 
+## Amendment 5: tests and mutants (PASS)
+
+The scored code was mutant-tested after the results were first reported. This was registered as amendment 5, with
+two corrections written before any test ran. Harness: `tests_r2.py` → `tests_r2.log`.
+
+| test | result on the scored code |
+|---|---|
+| T1 base exactness (exact base eigenfunctions, N = 23, gap 0.503) | PASS: every bound finite and at most its level; the bounds are within 8.1·10⁻¹⁰ of the levels |
+| T2 the first ρ against λ_{N+1}(H₀), enumerated independently | PASS at both controls: 8.1745573823 = λ₂₄ and 10.5771771984 ≤ λ₁₆₉ |
+| T3 radius honesty (midpoints pushed up by 10⁻⁶ inside the radii) | PASS: the bounds stay below the levels, by at least 6.7·10⁻⁴ |
+| T4 directed rounding | PASS |
+| T5 completeness bound B, recomputed independently | PASS (13.602990663 both ways), and a missing low level is flagged |
+| T6 the frozen threshold, recomputed independently | PASS (7.31686183803215), distinct from the recomputed 7.3168573 |
+| T7 the constants against the full-precision bounds | PASS |
+| T8 exact against the floating route at step 1 | PASS: the interval bounds are never above the floating ones, and are at most 5.33·10⁻⁵ below (allowance 5.83·10⁻⁵) |
+
+| mutant | caught by |
+|---|---|
+| M1 no Weyl shift | T3 |
+| M2 radii dropped | T3 |
+| M3 the 28 November Frobenius bound | T1, T3 |
+| M4 first ρ one index higher | equivalent, declared before the run: levels N + 1 to N + 3 coincide, so ρ is unchanged |
+| M4′ first ρ at the next distinct level (8.58) | T2, T8 |
+| M5 round-to-nearest in `down()` | T4 |
+| M6 completeness bound as a max | T5 |
+| M7 the recomputed threshold in the verdict | T6 |
+| M8 the 26 November 6-decimal constants | T7 |
+| M9 no s²·D² in A₂ | killed: B is no longer positive definite, and the pencil step refuses |
+| M10 τ's upper end without the shift | T3 |
+
+**Two harness bugs**, fixed between runs; no test or mutant outcome changed:
+- M8 first read its constants from the provisional receipt, which does not record them. It now uses the 28 November
+  command-line values.
+- The first summary line did not apply the registered exception for a declared-equivalent mutant. It now does, and it
+  counts a run refused by the code's own checks as a kill.
+
+All three logs gave the same per-test and per-mutant results; the last is kept.
+
 ## Disclosures
 
 0. **Correction after review.** The first version of this note headed the margin table "the fifth level of the full

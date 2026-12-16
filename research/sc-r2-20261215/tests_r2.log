@@ -1,0 +1,49 @@
+mutant copies in /var/folders/3p/rwgslj6x6rz6cd3lzct0x4xr0000gp/T/r2mut_x87ftmel
+== the scored code
+PASS T1: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -1.96e-11; largest (level - bound) 8.07e-10
+PASS T2: 0.002: first rho 8.1745573822774 <= independent lambda_24 lower end 8.1745573822774 (complete below 13.602991): True; 0.004: first rho 10.577177198406293 <= independent lambda_169 lower end 10.577177198406295 (complete below 13.826885): True
+PASS T3: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -6.70e-04; largest (level - bound) 2.80e-02
+PASS T4: down() is the largest double <= the lower end on +-1/3, +-pi, 1e-300: [True, True, True, True, True]
+PASS T5: B in the run 13.602990663354795 against independent 13.602990663354795: equal True; a missing low level is flagged: True
+PASS T6: run tau [7.31686183803215 +/- 1e-19] against independent [7.31686183803215 +/- 3e-19]: equal True (recomputed [7.316857300 +/- 3.28e-10])
+PASS T7: constants vJ -0.0009393369, beta_u 0.0462850258, beta_v 0.0037561273 on the safe side of the R1.3 bounds: True
+PASS T8: interval minus floating, k <= 11: largest -2.87e-06 (must be <= 1e-9); floating minus interval up to 5.33e-05 (must be <= 5.83e-05)
+== the mutants (each must fail at least one test)
+  M1 pass T1: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -9.06e-14; largest (level - bound) 9.86e-14
+  M1 FAIL T3: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: False; largest (bound - level) 1.00e-06; largest (level - bound) -1.00e-06
+  M1 pass T4: down() is the largest double <= the lower end on +-1/3, +-pi, 1e-300: [True, True, True, True, True]
+  M2 pass T1: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -9.06e-14; largest (level - bound) 1.12e-13
+  M2 FAIL T3: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: False; largest (bound - level) 1.00e-06; largest (level - bound) -1.00e-06
+  M2 pass T4: down() is the largest double <= the lower end on +-1/3, +-pi, 1e-300: [True, True, True, True, True]
+  M3 FAIL T1: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: False; largest (bound - level) nan; largest (level - bound) inf
+  M3 FAIL T3: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: False; largest (bound - level) nan; largest (level - bound) inf
+  M3 pass T4: down() is the largest double <= the lower end on +-1/3, +-pi, 1e-300: [True, True, True, True, True]
+  M5 pass T1: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -1.96e-11; largest (level - bound) 8.07e-10
+  M5 pass T3: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -6.70e-04; largest (level - bound) 2.80e-02
+  M5 FAIL T4: down() is the largest double <= the lower end on +-1/3, +-pi, 1e-300: [True, False, True, False, False]
+  M10 pass T1: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: True; largest (bound - level) -9.06e-14; largest (level - bound) 9.86e-14
+  M10 FAIL T3: N 23 (gap 0.503), rho 8.1745573822774; every bound finite and <= its level: False; largest (bound - level) 1.00e-06; largest (level - bound) -1.00e-06
+  M10 pass T4: down() is the largest double <= the lower end on +-1/3, +-pi, 1e-300: [True, True, True, True, True]
+  M8 FAIL T7: constants vJ -0.000939, beta_u 0.046285, beta_v 0.003756 on the safe side of the R1.3 bounds: False
+  M4 pass T2: 0.002: first rho 8.1745573822774 <= independent lambda_24 lower end 8.1745573822774 (complete below 13.602991): True
+  M4 pass T5: B in the run 13.602990663354795 against independent 13.602990663354795: equal True; a missing low level is flagged: True
+  M4 pass T6: run tau [7.31686183803215 +/- 1e-19] against independent [7.31686183803215 +/- 3e-19]: equal True (recomputed [7.316857300 +/- 3.28e-10])
+  M4 pass T8: interval minus floating, k <= 11: largest -2.87e-06 (must be <= 1e-9); floating minus interval up to 5.33e-05 (must be <= 5.83e-05)
+  M4p FAIL T2: 0.002: first rho 8.58159191353337 <= independent lambda_24 lower end 8.1745573822774 (complete below 13.602991): False
+  M4p pass T5: B in the run 13.602990663354795 against independent 13.602990663354795: equal True; a missing low level is flagged: True
+  M4p pass T6: run tau [7.31686183803215 +/- 1e-19] against independent [7.31686183803215 +/- 3e-19]: equal True (recomputed [7.316857300 +/- 3.28e-10])
+  M4p FAIL T8: interval minus floating, k <= 11: largest 7.08e-04 (must be <= 1e-9); floating minus interval up to 0.00e+00 (must be <= 1.41e-06)
+  M6 pass T2: 0.002: first rho 8.1745573822774 <= independent lambda_24 lower end 8.1745573822774 (complete below 13.602991): True
+  M6 FAIL T5: B in the run 19.463276592228148 against independent 13.602990663354795: equal False; a missing low level is flagged: True
+  M6 pass T6: run tau [7.31686183803215 +/- 1e-19] against independent [7.31686183803215 +/- 3e-19]: equal True (recomputed [7.316857300 +/- 3.28e-10])
+  M6 pass T8: interval minus floating, k <= 11: largest -2.87e-06 (must be <= 1e-9); floating minus interval up to 5.33e-05 (must be <= 5.83e-05)
+  M7 pass T2: 0.002: first rho 8.1745573822774 <= independent lambda_24 lower end 8.1745573822774 (complete below 13.602991): True
+  M7 pass T5: B in the run 13.602990663354795 against independent 13.602990663354795: equal True; a missing low level is flagged: True
+  M7 FAIL T6: run tau [7.31685729967291 +/- 2.88e-15] against independent [7.31686183803215 +/- 3e-19]: equal False (recomputed [7.316857300 +/- 3.28e-10])
+  M7 pass T8: interval minus floating, k <= 11: largest -2.87e-06 (must be <= 1e-9); floating minus interval up to 5.33e-05 (must be <= 5.83e-05)
+  M9: the mutant run produced no receipt (killed: the code refused): numpy.linalg.LinAlgError: The leading minor of order 14 of B is not positive definite. The factorization of B could not be completed and no eigenvalues or eigenvectors were computed.
+  M4: equivalent, as declared before the run (first rho 8.1745573822774 = the scored one)
+== summary
+tests on the scored code: 8 of 8 pass: {'T1': True, 'T2': True, 'T3': True, 'T4': True, 'T5': True, 'T6': True, 'T7': True, 'T8': True}
+mutants caught: 10 of 10 non-equivalent (equivalent, declared before the run: ['M4']): {'M1': ['T3'], 'M2': ['T3'], 'M3': ['T1', 'T3'], 'M5': ['T4'], 'M10': ['T3'], 'M8': ['T7'], 'M4': [], 'M4p': ['T2', 'T8'], 'M6': ['T5'], 'M7': ['T6'], 'M9': ["aborted by the code's own checks"]}
+verdict: the battery passes: S_C stands as reported

@@ -18,6 +18,12 @@ def outward(lo, hi, places=6):
     q = Decimal(1).scaleb(-places)
     return f"[{Decimal(lo).quantize(q, rounding=ROUND_FLOOR)}, {Decimal(hi).quantize(q, rounding=ROUND_CEILING)}]"
 
+def up(x, sig=3):
+    """An upper bound printed rounded up to sig significant figures."""
+    e = Decimal(x).adjusted()
+    return f"{Decimal(x).quantize(Decimal(1).scaleb(e - sig + 1), rounding=ROUND_CEILING):.{sig - 1}e}"
+
+
 print("Replacement chart, verified bordered inertia (conditional on the exact group action on the mesh incidence)")
 for lv in LEVELS:
     for s in SCHEMES:
@@ -27,9 +33,9 @@ for lv in LEVELS:
         dist = max(r["chart"]["deltaV"] + r["chart"]["epsV"] for r in bl)
         print(f"  {lv:>2} {s:>6}: counts equal the smooth counts in all {len(bl)} blocks, certified: {d['gate']}; every line "
               f"below 19.5 enclosed: {d['enclosures_certified']}; reduced mass positive definite in every block: "
-              f"{all(r.get('mass_positive', True) for r in bl)}; smallest margin {mm:.0f}x; half-widths {hw}; largest chart "
-              f"distance + lift evaluation {dist:.2e}; operator bounds ||dH|| {d['operators']['dH']:.2e}, ||dM|| "
-              f"{d['operators']['dM']:.2e}; weighted dimensions {d['weighted_dimensions']}")
+              f"{all(r.get('mass_positive', True) for r in bl)}; smallest margin {int(mm)}x (rounded down); half-widths {hw}; "
+              f"largest chart distance + lift evaluation {up(dist)}; operator bounds ||dH|| {up(d['operators']['dH'])}, ||dM|| "
+              f"{up(d['operators']['dM'])} (bounds rounded up); weighted dimensions {d['weighted_dimensions']}")
 print()
 
 rows = {}

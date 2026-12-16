@@ -74,9 +74,9 @@ schemes come out as before:
 |---|---|---|---|---|---|---|
 | level 1 | Wilson | all equal smooth, certified | 14 of 14 | 16,128× | 10⁻⁶, 10⁻⁵ | 2.8·10⁻¹², 2.7·10⁻¹⁶ |
 | level 1 | (b) | all equal smooth, certified | 14 of 14 | 9,963× | 10⁻⁶, 10⁻⁵ | 3.8·10⁻⁸, 1.2·10⁻¹¹ |
-| level 1 | (c) | all equal smooth, certified | 14 of 14 | 10,334× | 10⁻⁶, 10⁻⁵ | 2.2·10⁻⁹, 3.1·10⁻¹¹ |
-| V2w | Wilson | all equal smooth, certified | 14 of 14 | 584× | 10⁻⁶ to 10⁻⁴ | 7.5·10⁻¹², 3.8·10⁻¹⁶ |
-| V2w | (b) | all equal smooth, certified | 14 of 14 | 458× | 10⁻⁵, 10⁻⁴ | 2.4·10⁻⁸, 1.9·10⁻¹² |
+| level 1 | (c) | all equal smooth, certified | 14 of 14 | 10,333× | 10⁻⁶, 10⁻⁵ | 2.2·10⁻⁹, 3.1·10⁻¹¹ |
+| V2w | Wilson | all equal smooth, certified | 14 of 14 | 583× | 10⁻⁶ to 10⁻⁴ | 7.5·10⁻¹², 3.8·10⁻¹⁶ |
+| V2w | (b) | all equal smooth, certified | 14 of 14 | 457× | 10⁻⁵, 10⁻⁴ | 2.4·10⁻⁸, 1.9·10⁻¹² |
 | V2w | (c) | all equal smooth, certified | 14 of 14 | 462× | 10⁻⁶ to 10⁻⁴ | 1.4·10⁻⁹, 3.5·10⁻¹² |
 
 **The theorem's scheme (c) and the Wilson scheme on V2w,** as certified enclosures, printed rounded outward (lower ends
@@ -127,6 +127,8 @@ down, upper ends up) so that each printed interval contains the certified one:
    with the lower end down and the upper end up.
    - The first version of this note rounded to nearest. Every one of its 84 printed enclosures then failed to contain
      the certified interval at the printed precision, and several operator bounds were printed slightly too small.
+   - Smallest margins are lower bounds, so they are rounded down. Three were first printed rounded up (10,334, 584
+     and 458 for 10,333.6, 583.7 and 457.7).
    - The certificates are computed at full precision and are unaffected. The receipts carry full precision.
 3. **The verifier was copied into main unchanged** at its path on `docs/lattice-bridge-paper`, so the two branches merge
    cleanly.

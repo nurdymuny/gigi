@@ -1,0 +1,78 @@
+M2 gate (variant (b)): certified counts equal the smooth counts in every block
+   1: True (blocks failing: []); operator bounds ||dM1W|| 1.12e-11, ||dHWb|| 3.79e-08; inputs points 6.3e-16, U 6.8e-16
+  2w: True (blocks failing: []); operator bounds ||dM1W|| 1.84e-12, ||dHWb|| 2.35e-08; inputs points 6.3e-16, U 7.1e-16
+
+The 14 lines (s = 1/2, below 19.5): certified enclosures as line (error against smooth); all certified: True; half-widths <= 0.001
+        blocks smooth |           Wilson L1       Whitney(b) L1    (a) L1 |          Wilson V2w      Whitney(b) V2w   (a) V2w
+           1x1   -2.0 |  -2.061426 (-0.0614)  -1.988798 (+0.0112)   -0.0425 |  -2.014123 (-0.0141)  -2.000087 (-0.0001)   -0.0125
+           2x2    1.0 |   1.006877 (+0.0069)   1.057807 (+0.0578)   +0.0273 |   1.001797 (+0.0018)   1.011305 (+0.0113)   +0.0044
+           3x3    6.0 |   6.051396 (+0.0514)   6.138005 (+0.1380)   +0.0948 |   6.014123 (+0.0141)   6.041529 (+0.0415)   +0.0318
+           3x3    6.0 |   6.058784 (+0.0588)   6.180461 (+0.1805)   +0.1168 |   6.015544 (+0.0155)   6.048290 (+0.0483)   +0.0336
+     2x4s 4sx2    7.0 |   7.078444 (+0.0784)   7.196332 (+0.1963)   +0.1637 |   7.020285 (+0.0203)   7.049457 (+0.0495)   +0.0419
+       1x5 5x1   10.0 |  10.081247 (+0.0812)  10.237260 (+0.2373)   +0.2183 |  10.022818 (+0.0228)  10.065859 (+0.0659)   +0.0613
+         4sx4s   13.0 |  12.942666 (-0.0573)  13.056484 (+0.0565)   -0.0040 |  12.996262 (-0.0037)  13.073438 (+0.0734)   +0.0598
+         4sx4s   13.0 |  12.951267 (-0.0487)  13.100496 (+0.1005)   +0.0202 |  12.997795 (-0.0022)  13.080549 (+0.0805)   +0.0617
+       3x5 5x3   14.0 |  13.966781 (-0.0332)  14.117995 (+0.1180)   +0.0876 |  14.001627 (+0.0016)  14.080004 (+0.0800)   +0.0727
+       2x6 6x2   17.0 |  16.908072 (-0.0919)  17.098602 (+0.0986)   +0.0972 |  16.991433 (-0.0086)  17.091972 (+0.0920)   +0.0913
+
+Level 1 -> V2w (h 0.38814 -> 0.18423): error ratios (and the implied order, one pair of meshes)
+             1x1  -2.0: Wilson   4.35 (p 1.97), Whitney (b) -128.78 (sign change), Whitney - Wilson distance   5.17 (p 2.21)
+             2x2   1.0: Wilson   3.83 (p 1.80), Whitney (b)   5.11 (p 2.19), Whitney - Wilson distance   5.36 (p 2.25)
+             3x3   6.0: Wilson   3.64 (p 1.73), Whitney (b)   3.32 (p 1.61), Whitney - Wilson distance   3.16 (p 1.54)
+             3x3   6.0: Wilson   3.78 (p 1.78), Whitney (b)   3.74 (p 1.77), Whitney - Wilson distance   3.72 (p 1.76)
+       2x4s 4sx2   7.0: Wilson   3.87 (p 1.81), Whitney (b)   3.97 (p 1.85), Whitney - Wilson distance   4.04 (p 1.87)
+         1x5 5x1  10.0: Wilson   3.56 (p 1.70), Whitney (b)   3.60 (p 1.72), Whitney - Wilson distance   3.62 (p 1.73)
+           4sx4s  13.0: Wilson  15.34 (p 3.66), Whitney (b)   0.77 (p -0.35), Whitney - Wilson distance   1.47 (p 0.52)
+           4sx4s  13.0: Wilson  22.10 (p 4.15), Whitney (b)   1.25 (p 0.30), Whitney - Wilson distance   1.80 (p 0.79)
+         3x5 5x3  14.0: Wilson -20.41 (sign change), Whitney (b)   1.47 (p 0.52), Whitney - Wilson distance   1.93 (p 0.88)
+         2x6 6x2  17.0: Wilson  10.73 (p 3.18), Whitney (b)   1.07 (p 0.09), Whitney - Wilson distance   1.90 (p 0.86)
+
+Registered M2 prediction: Whitney errors within a factor of 3 of the Wilson errors, either sign (certified ends)
+   1: 6 of 10 lines; outside: -2 (1x1: ratio -0.18), 1 (2x2: ratio +8.41), 6 (3x3: ratio +3.07), 14 (3x5 5x3: ratio -3.55)
+  2w: 3 of 10 lines; outside: -2 (1x1: ratio +0.01), 1 (2x2: ratio +6.29), 6 (3x3: ratio +3.11), 13 (4sx4s: ratio -19.65), 13 (4sx4s: ratio -36.53), 14 (3x5 5x3: ratio +49.17), 17 (2x6 6x2: ratio -10.74)
+
+Registered M3 prediction: on each line, |Wilson - Whitney| < the larger of their two errors against smooth
+  (exactly: both errors nonzero and of the same sign; verdicts from the sides of the certified enclosures)
+   1  -2.0            1x1: distance in [0.07263, 0.07263] vs larger error >= 0.06142 -> FAIL (signed errors: Wilson -0.06143, Whitney +0.01120)
+   1   1.0            2x2: distance in [0.05092, 0.05094] vs larger error >= 0.05780 -> PASS (signed errors: Wilson +0.00688, Whitney +0.05781)
+   1   6.0            3x3: distance in [0.08659, 0.08663] vs larger error >= 0.13799 -> PASS (signed errors: Wilson +0.05140, Whitney +0.13800)
+   1   6.0            3x3: distance in [0.12166, 0.12170] vs larger error >= 0.18045 -> PASS (signed errors: Wilson +0.05878, Whitney +0.18046)
+   1   7.0      2x4s 4sx2: distance in [0.11787, 0.11791] vs larger error >= 0.19632 -> PASS (signed errors: Wilson +0.07844, Whitney +0.19633)
+   1  10.0        1x5 5x1: distance in [0.15599, 0.15603] vs larger error >= 0.23725 -> PASS (signed errors: Wilson +0.08125, Whitney +0.23726)
+   1  13.0          4sx4s: distance in [0.11362, 0.11402] vs larger error >= 0.05723 -> FAIL (signed errors: Wilson -0.05733, Whitney +0.05648)
+   1  13.0          4sx4s: distance in [0.14903, 0.14943] vs larger error >= 0.10040 -> FAIL (signed errors: Wilson -0.04873, Whitney +0.10050)
+   1  14.0        3x5 5x3: distance in [0.15101, 0.15141] vs larger error >= 0.11789 -> FAIL (signed errors: Wilson -0.03322, Whitney +0.11799)
+   1  17.0        2x6 6x2: distance in [0.19033, 0.19073] vs larger error >= 0.09850 -> FAIL (signed errors: Wilson -0.09193, Whitney +0.09860)
+   1: PASS 5, FAIL 5, UNDECIDED 0 of 10
+  2w  -2.0            1x1: distance in [0.01403, 0.01405] vs larger error >= 0.01412 -> PASS (signed errors: Wilson -0.01412, Whitney -0.00009)
+  2w   1.0            2x2: distance in [0.00931, 0.00971] vs larger error >= 0.01120 -> PASS (signed errors: Wilson +0.00180, Whitney +0.01130)
+  2w   6.0            3x3: distance in [0.02721, 0.02761] vs larger error >= 0.04143 -> PASS (signed errors: Wilson +0.01412, Whitney +0.04153)
+  2w   6.0            3x3: distance in [0.03255, 0.03295] vs larger error >= 0.04819 -> PASS (signed errors: Wilson +0.01554, Whitney +0.04829)
+  2w   7.0      2x4s 4sx2: distance in [0.02897, 0.02937] vs larger error >= 0.04936 -> PASS (signed errors: Wilson +0.02028, Whitney +0.04946)
+  2w  10.0        1x5 5x1: distance in [0.04284, 0.04324] vs larger error >= 0.06576 -> PASS (signed errors: Wilson +0.02282, Whitney +0.06586)
+  2w  13.0          4sx4s: distance in [0.07541, 0.07918] vs larger error >= 0.07244 -> FAIL (signed errors: Wilson -0.00374, Whitney +0.07344)
+  2w  13.0          4sx4s: distance in [0.08075, 0.08452] vs larger error >= 0.07955 -> FAIL (signed errors: Wilson -0.00221, Whitney +0.08055)
+  2w  14.0        3x5 5x3: distance in [0.07638, 0.08038] vs larger error >= 0.07900 -> PASS (signed errors: Wilson +0.00163, Whitney +0.08000)
+  2w  17.0        2x6 6x2: distance in [0.09854, 0.10254] vs larger error >= 0.09097 -> FAIL (signed errors: Wilson -0.00857, Whitney +0.09197)
+  2w: PASS 7, FAIL 3, UNDECIDED 0 of 10
+
+M2 naming (variant (b), floating): sin theta_max per block
+   1: all named True; worst 0.0256; 1x1 0.0001, 2x2 0.0032, 3x3 0.0108, 2x4s 0.0108, 4sx2 0.0108, 1x5 0.0146, 5x1 0.0146, 4sx4s 0.0213, 3x5 0.0218, 5x3 0.0218, 6x2 0.0256, 2x6 0.0256
+  2w: all named True; worst 0.0039; 1x1 0.0000, 2x2 0.0005, 3x3 0.0017, 2x4s 0.0016, 4sx2 0.0016, 1x5 0.0021, 5x1 0.0021, 4sx4s 0.0034, 3x5 0.0034, 5x3 0.0034, 6x2 0.0039, 2x6 0.0039
+
+Derived quantities quoted in the results note
+   1: |Whitney error| / |Wilson error| per line: -2: 0.18, 1: 8.41, 6: 2.69, 6: 3.07, 7: 2.50, 10: 2.92, 13: 0.99, 13: 2.06, 14: 3.55, 17: 1.07
+  2w: |Whitney error| / |Wilson error| per line: -2: 0.01, 1: 6.29, 6: 2.94, 6: 3.11, 7: 2.44, 10: 2.89, 13: 19.65, 13: 36.53, 14: 49.17, 17: 10.74
+   1: largest |error| over the certified enclosure ends, Wilson: 0.09203
+   1: largest |error| over the certified enclosure ends, Whitney (b): 0.23727
+   1: largest certified distance between the schemes: 0.19073
+  2w: largest |error| over the certified enclosure ends, Wilson: 0.02292
+  2w: largest |error| over the certified enclosure ends, Whitney (b): 0.09297
+  2w: largest certified distance between the schemes: 0.10254
+  2w: Whitney (b) error as a fraction of the smooth line (smooth != 0, -2 excluded as negative): 1: +1.13%, 6: +0.69%, 6: +0.80%, 7: +0.71%, 10: +0.66%, 13: +0.56%, 13: +0.62%, 14: +0.57%, 17: +0.54%
+  flat  1 whitney: error as a fraction of the cluster: 4: +2.80%, 9: +1.66%, 16: +0.05%, 25: -2.10%
+  flat  1 dec: error as a fraction of the cluster: 4: +1.83%, 9: +0.83%, 16: -0.59%, 25: -2.48%
+  flat 2w whitney: error as a fraction of the cluster: 4: +0.65%, 9: +0.59%, 16: +0.50%, 25: +0.38%
+  flat 2w dec: error as a fraction of the cluster: 4: +0.44%, 9: +0.23%, 16: -0.06%, 25: -0.45%
+   1: curvature couplings on variant (b)'s lowest mode per block: 1x1 CW -2.03448 R -2.08666 (ratio 0.975, difference +0.05219); 1x5 CW +0.99937 R +0.98114 (ratio 1.019, difference +0.01823); 2x2 CW -1.01726 R -1.04720 (ratio 0.971, difference +0.02994); 2x4s CW +0.30601 R +0.27395 (ratio 1.117, difference +0.03206); 2x6 CW +0.95847 R +0.95788 (ratio 1.001, difference +0.00059); 3x3 CW -0.98787 R -1.03045 (ratio 0.959, difference +0.04259); 3x5 CW +0.15703 R +0.12719 (ratio 1.235, difference +0.02984); 4sx2 CW +0.30601 R +0.27395 (ratio 1.117, difference +0.03206); 4sx4s CW -0.94741 R -1.00728 (ratio 0.941, difference +0.05987); 5x1 CW +0.99937 R +0.98114 (ratio 1.019, difference +0.01823); 5x3 CW +0.15703 R +0.12719 (ratio 1.235, difference +0.02984); 6x2 CW +0.95847 R +0.95788 (ratio 1.001, difference +0.00059)
+  2w: curvature couplings on variant (b)'s lowest mode per block: 1x1 CW -2.00807 R -2.02013 (ratio 0.994, difference +0.01206); 1x5 CW +1.00146 R +0.99710 (ratio 1.004, difference +0.00436); 2x2 CW -1.00403 R -1.01085 (ratio 0.993, difference +0.00681); 2x4s CW +0.28803 R +0.28060 (ratio 1.026, difference +0.00743); 2x6 CW +0.99544 R +0.99489 (ratio 1.001, difference +0.00055); 3x3 CW -0.99974 R -1.00933 (ratio 0.991, difference +0.00959); 3x5 CW +0.14408 R +0.13692 (ratio 1.052, difference +0.00716); 4sx2 CW +0.28803 R +0.28060 (ratio 1.026, difference +0.00743); 4sx4s CW -0.99372 R -1.00718 (ratio 0.987, difference +0.01346); 5x1 CW +1.00146 R +0.99710 (ratio 1.004, difference +0.00436); 5x3 CW +0.14408 R +0.13692 (ratio 1.052, difference +0.00716); 6x2 CW +0.99544 R +0.99489 (ratio 1.001, difference +0.00055)

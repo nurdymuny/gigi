@@ -1,0 +1,46 @@
+[   25.4s] level 1: inputs: points 6.3e-16, U 6.8e-16, *1 2.7e-16, *2 1.5e-14
+[  153.5s]   midpoint-radius build: tetrahedra 6000 of 10800
+[  254.0s]   midpoint-radius build: tetrahedra 10800 of 10800
+[  280.6s] operators: midpoint vs floating build {'M1W': 1.3811461817945695e-15, 'KW': 1.980418999150079e-15, 'CW': 1.015176576307866e-14}; |M1W| <= 5.992e-01, ||dM1W|| <= 1.12e-11; |HWb| <= 1.708e+02, ||dHWb|| <= 3.79e-08; Ad radius 7.2e-15; min 1/2 tr W0 0.999754
+[  282.5s] 1x1: copies 6/0; (b) counts [0, 1, 1, 1, 1, 1, 1, 1, 1] vs [0, 1, 1, 1, 1, 1, 1, 1, 1], certified True, min margin 1.2e+06; enclosures (b) [(-1.988798, 1e-06, True)] Wilson [(-2.061426, 1e-06, True)]; 0s
+[  283.2s] 1x3: copies 16/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.7e+04; enclosures (b) [] Wilson []; 1s
+[  283.9s] 1x3': copies 14/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.0e+06; enclosures (b) [] Wilson []; 1s
+[  284.8s] 1x4: copies 20/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 7.5e+05; enclosures (b) [] Wilson []; 1s
+[  285.9s] 1x5: copies 26/2; (b) counts [0, 0, 0, 0, 0, 1, 1, 1, 1] vs [0, 0, 0, 0, 0, 1, 1, 1, 1], certified True, min margin 4.2e+05; enclosures (b) [(10.23726, 1e-05, True)] Wilson [(10.081247, 1e-05, True)]; 1s
+[  286.8s] 2x2: copies 22/4; (b) counts [0, 0, 1, 1, 1, 1, 1, 1, 1] vs [0, 0, 1, 1, 1, 1, 1, 1, 1], certified True, min margin 6.3e+03; enclosures (b) [(1.057807, 1e-05, True)] Wilson [(1.006877, 1e-06, True)]; 1s
+[  287.6s] 2x2': copies 20/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 8.3e+05; enclosures (b) [] Wilson []; 1s
+[  289.5s] 2x4s: copies 42/6; (b) counts [0, 0, 0, 0, 1, 1, 1, 1, 1] vs [0, 0, 0, 0, 1, 1, 1, 1, 1], certified True, min margin 1.2e+04; enclosures (b) [(7.196332, 1e-05, True)] Wilson [(7.078444, 1e-05, True)]; 2s
+[  293.3s] 2x6: copies 60/6; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 1] vs [0, 0, 0, 0, 0, 0, 0, 0, 1], certified True, min margin 5.5e+04; enclosures (b) [(17.098602, 0.0001, True)] Wilson [(16.908072, 0.0001, True)]; 4s
+[  294.2s] 2'x2: copies 20/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 7.9e+05; enclosures (b) [] Wilson []; 1s
+[  295.0s] 2'x2': copies 20/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 3.8e+05; enclosures (b) [] Wilson []; 1s
+[  296.8s] 2'x4s: copies 40/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.3e+05; enclosures (b) [] Wilson []; 2s
+[  300.4s] 2'x6: copies 62/8; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.6e+04; enclosures (b) [] Wilson []; 4s
+[  301.1s] 3x1: copies 16/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.7e+04; enclosures (b) [] Wilson []; 1s
+[  303.3s] 3x3: copies 48/6; (b) counts [0, 0, 0, 2, 2, 2, 2, 2, 2] vs [0, 0, 0, 2, 2, 2, 2, 2, 2], certified True, min margin 7.9e+03; enclosures (b) [(6.138005, 1e-05, True), (6.180461, 1e-05, True)] Wilson [(6.051396, 1e-05, True), (6.058784, 1e-05, True)]; 2s
+[  305.5s] 3x3': copies 46/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.5e+05; enclosures (b) [] Wilson []; 2s
+[  309.0s] 3x4: copies 60/6; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 5.2e+04; enclosures (b) [] Wilson []; 3s
+[  315.1s] 3x5: copies 76/10; (b) counts [0, 0, 0, 0, 0, 0, 0, 1, 1] vs [0, 0, 0, 0, 0, 0, 0, 1, 1], certified True, min margin 5.2e+03; enclosures (b) [(14.117995, 0.0001, True)] Wilson [(13.966781, 0.0001, True)]; 6s
+[  315.9s] 3'x1: copies 14/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.1e+06; enclosures (b) [] Wilson []; 1s
+[  318.0s] 3'x3: copies 46/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.5e+05; enclosures (b) [] Wilson []; 2s
+[  320.2s] 3'x3': copies 46/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 6.6e+04; enclosures (b) [] Wilson []; 2s
+[  323.7s] 3'x4: copies 62/8; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.8e+04; enclosures (b) [] Wilson []; 3s
+[  329.1s] 3'x5: copies 76/10; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.2e+04; enclosures (b) [] Wilson []; 5s
+[  330.0s] 4x1: copies 20/2; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 7.8e+05; enclosures (b) [] Wilson []; 1s
+[  333.4s] 4x3: copies 60/6; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 5.3e+04; enclosures (b) [] Wilson []; 3s
+[  336.8s] 4x3': copies 62/8; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.9e+04; enclosures (b) [] Wilson []; 3s
+[  344.6s] 4x4: copies 82/10; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.3e+04; enclosures (b) [] Wilson []; 8s
+[  356.4s] 4x5: copies 102/12; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 5.6e+03; enclosures (b) [] Wilson []; 12s
+[  358.2s] 4sx2: copies 42/6; (b) counts [0, 0, 0, 0, 1, 1, 1, 1, 1] vs [0, 0, 0, 0, 1, 1, 1, 1, 1], certified True, min margin 1.2e+04; enclosures (b) [(7.196332, 1e-05, True)] Wilson [(7.078444, 1e-05, True)]; 2s
+[  359.9s] 4sx2': copies 40/4; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.2e+05; enclosures (b) [] Wilson []; 2s
+[  366.6s] 4sx4s: copies 82/10; (b) counts [0, 0, 0, 0, 0, 0, 2, 2, 2] vs [0, 0, 0, 0, 0, 0, 2, 2, 2], certified True, min margin 4.6e+03; enclosures (b) [(13.056484, 0.0001, True), (13.100496, 0.0001, True)] Wilson [(12.942666, 0.0001, True), (12.951267, 0.0001, True)]; 7s
+[  384.9s] 4sx6: copies 122/14; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.1e+03; enclosures (b) [] Wilson []; 18s
+[  386.0s] 5x1: copies 26/2; (b) counts [0, 0, 0, 0, 0, 1, 1, 1, 1] vs [0, 0, 0, 0, 0, 1, 1, 1, 1], certified True, min margin 3.8e+05; enclosures (b) [(10.23726, 1e-05, True)] Wilson [(10.081247, 1e-05, True)]; 1s
+[  391.6s] 5x3: copies 76/10; (b) counts [0, 0, 0, 0, 0, 0, 0, 1, 1] vs [0, 0, 0, 0, 0, 0, 0, 1, 1], certified True, min margin 5.0e+03; enclosures (b) [(14.117995, 0.0001, True)] Wilson [(13.966781, 0.0001, True)]; 6s
+[  397.2s] 5x3': copies 76/10; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 1.2e+04; enclosures (b) [] Wilson []; 6s
+[  409.0s] 5x4: copies 102/12; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 5.7e+03; enclosures (b) [] Wilson []; 12s
+[  429.6s] 5x5: copies 128/14; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.0e+03; enclosures (b) [] Wilson []; 21s
+[  433.1s] 6x2: copies 60/6; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 1] vs [0, 0, 0, 0, 0, 0, 0, 0, 1], certified True, min margin 5.7e+04; enclosures (b) [(17.098602, 0.0001, True)] Wilson [(16.908072, 0.0001, True)]; 4s
+[  436.7s] 6x2': copies 62/8; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.5e+04; enclosures (b) [] Wilson []; 4s
+[  454.9s] 6x4s: copies 122/14; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 2.1e+03; enclosures (b) [] Wilson []; 18s
+[  507.6s] 6x6: copies 184/22; (b) counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True, min margin 9.3e+02; enclosures (b) [] Wilson []; 53s
+[  507.6s] M2 gate (variant (b)): certified counts equal the smooth prediction in every block: True; every line below 19.5 enclosed in both schemes: True (widest half-width 0.0001)

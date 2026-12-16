@@ -163,3 +163,11 @@ expansion: its coupling is the diagonal-star quadrature of the same integral, Σ
 | equivariance under six group elements | ≤ 4.2·10⁻¹⁴ |
 | local gauge covariance under a random transformation at every vertex | ≤ 6·10⁻¹⁶ |
 | M1W symmetric and positive definite | yes; smallest eigenvalue 0.0256 |
+
+## Results so far (16 December)
+
+- **M2 and M3:** [results](lattice-routeB-M2-results-2026-12-16.md).
+  - The certified M2 gate and the naming pass on both meshes.
+  - The factor-3 prediction fails, and M3 as registered fails.
+  - The Whitney scheme carries the inscribed polytope's positive bias.
+- **B1, the literature check:** [results](lattice-routeB-B1-literature-2026-12-16.md).

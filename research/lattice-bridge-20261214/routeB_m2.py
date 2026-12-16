@@ -19,6 +19,7 @@ usage: python3.11 routeB_m2.py LEVEL       (runs the checks: s = 0 identities, b
                                             equivariance, local gauge covariance, positivity of M1W)
 """
 import itertools
+import math
 import sys
 import time
 from pathlib import Path
@@ -47,8 +48,8 @@ def perm_sign(seq):
     return s
 
 
-def whitney_batch(P, T):
-    """Scalar Whitney 1- and 2-form mass matrices for a batch of flat tetrahedra: (nT, 6, 6) and (nT, 4, 4)."""
+def tet_geometry(P, T):
+    """Barycentric gradients (nT, 4, 3) in an orthonormal frame of each flat tetrahedron's affine hull, and volumes."""
     X = P[T]
     A = X[:, 1:] - X[:, :1]
     Q, _ = np.linalg.qr(np.transpose(A, (0, 2, 1)))
@@ -57,6 +58,12 @@ def whitney_batch(P, T):
     coef = np.linalg.inv(Mx)
     g = np.transpose(coef[:, :3, :], (0, 2, 1))
     vol = np.abs(np.linalg.det(Y[:, 1:] - Y[:, :1])) / 6
+    return g, vol
+
+
+def whitney_batch(P, T):
+    """Scalar Whitney 1- and 2-form mass matrices for a batch of flat tetrahedra: (nT, 6, 6) and (nT, 4, 4)."""
+    g, vol = tet_geometry(P, T)
     Lm = vol[:, None, None] * (np.ones((4, 4)) + np.eye(4))[None] / 20
     G = np.einsum("tak,tbk->tab", g, g)
     M1 = np.zeros((len(T), 6, 6))
@@ -131,6 +138,77 @@ def k_average(M2t, A):
     return acc / 24
 
 
+C3 = np.zeros((4, 4, 4))                          # int_T l_a l_b l_c dV / vol = (multiplicity factorials) / 120
+for _a, _b, _c in itertools.product(range(4), repeat=3):
+    C3[_a, _b, _c] = np.prod([math.factorial(int(k)) for k in np.bincount([_a, _b, _c], minlength=4)]) / 120.0
+
+
+def curvature_integrals(g, vol):
+    """I[t, f, p, q] = int_T W_f . (W_p x W_q) dV, exact (the integrand is cubic in the barycentric coordinates)."""
+    G = np.einsum("tak,tbk->tab", g, g)
+
+    def bc(x, y, z, w):                           # (g_x x g_y) . (g_z x g_w), Binet-Cauchy
+        return G[:, x, z] * G[:, y, w] - G[:, x, w] * G[:, y, z]
+    I = np.zeros((len(g), 4, 6, 6))
+    for f, (i, j, k) in enumerate(TRIPLES):
+        for p, (a1, a2) in enumerate(PAIRS):
+            for q, (b1, b2) in enumerate(PAIRS):
+                terms = [(a1, b1, a2, b2, 1.0), (a1, b2, a2, b1, -1.0), (a2, b1, a1, b2, -1.0), (a2, b2, a1, b1, 1.0)]
+                tot = 0.0
+                for a, b, c in ((i, j, k), (j, k, i), (k, i, j)):
+                    for m, n, y, z, sg in terms:
+                        tot = tot + sg * C3[a, m, n] * bc(b, c, y, z)
+                I[:, f, p, q] = 2 * vol * tot
+    return I
+
+
+def su2_log_coords(W):
+    """TAU-basis coordinates of log W for a batch of SU(2) matrices (rotation angle below pi)."""
+    P = 0.5 * (W - np.conj(np.transpose(W, (0, 2, 1))))
+    c = np.stack([(-2 * np.einsum("ab,tba->t", SB.TAU[i], P)).real for i in range(3)], 1)
+    sin_phi = 0.5 * np.linalg.norm(c, axis=1)
+    cos_phi = 0.5 * np.einsum("taa->t", W).real
+    phi = np.arctan2(sin_phi, cos_phi)
+    safe = np.where(sin_phi > 0, sin_phi, 1.0)
+    return c * np.where(sin_phi > 0, phi / safe, 1.0)[:, None]
+
+
+def cross_mat(v):
+    O = np.zeros(v.shape[:-1] + (3, 3))
+    O[..., 0, 1] = -v[..., 2]; O[..., 0, 2] = v[..., 1]; O[..., 1, 0] = v[..., 2]
+    O[..., 1, 2] = -v[..., 0]; O[..., 2, 0] = -v[..., 1]; O[..., 2, 1] = v[..., 0]
+    return O
+
+
+def local_U(U, eidx):
+    Ul = np.zeros((len(eidx), 4, 4, 2, 2), complex)
+    for x in range(4):
+        Ul[:, x, x] = np.eye(2)
+    for p, (i, j) in enumerate(PAIRS):
+        Ul[:, i, j] = U[eidx[:, p]]
+        Ul[:, j, i] = np.conj(np.transpose(U[eidx[:, p]], (0, 2, 1)))
+    return Ul
+
+
+def cw_average(I, A, Ul):
+    """The Whitney curvature coupling sum_{f,p,q} I_fpq F_f . (X_p x X_q), every quantity read and carried per ordering
+    as in m1_average and k_average (F_f = log of the face holonomy at its first vertex), averaged over the 24 orderings."""
+    acc = np.zeros((len(I), 6, 6, 3, 3))
+    for sig in PERMS:
+        base = sig[0]; r = {v: k for k, v in enumerate(sig)}
+        R = np.empty((len(I), 6, 3, 3))
+        for p, (i, j) in enumerate(PAIRS):
+            R[:, p] = A[:, base, i] if r[i] < r[j] else A[:, base, j] @ A[:, j, i]
+        Fx = np.zeros((len(I), 4, 3, 3))
+        for f, tri in enumerate(TRIPLES):
+            a, b, c = sorted(tri, key=lambda v: r[v])
+            W0 = Ul[:, a, b] @ Ul[:, b, c] @ Ul[:, c, a]
+            Fx[:, f] = cross_mat(perm_sign((a, b, c)) * np.einsum("tij,tj->ti", A[:, base, a], su2_log_coords(W0)))
+        S = -np.einsum("tfpq,tfij->tpqij", I, Fx)                 # F . (u x v) = -u^T [F]_x v
+        acc += np.einsum("tpai,tpqab,tqbj->tpqij", R, S, R, optimize=True)
+    return acc / 24
+
+
 def kdec_blocks(C, adU):
     """Per triangle: *2(t) times the mean over the three base points of L^(a)T L^(a), on the stored fields of its edges."""
     tri = np.array(C.tris)
@@ -160,18 +238,21 @@ def assemble(blocks, idx, n):
 def build(C, bg, chunk=12000):
     T = tets_of(C)
     n3 = 3 * C.nE
-    M1W = sp.csr_matrix((n3, n3)); KW = sp.csr_matrix((n3, n3))
+    M1W = sp.csr_matrix((n3, n3)); KW = sp.csr_matrix((n3, n3)); CW = sp.csr_matrix((n3, n3))
     for c0 in range(0, len(T), chunk):
         Tc = T[c0:c0 + chunk]
         M1t, M2t = whitney_batch(C.P, Tc)
         eidx, A = local_frames(C, bg["adU"], Tc)
         M1W = M1W + assemble(m1_average(M1t, A), eidx, C.nE)
         KW = KW + assemble(k_average(M2t, A), eidx, C.nE)
+        g, vol = tet_geometry(C.P, Tc)
+        CW = CW + assemble(cw_average(curvature_integrals(g, vol), A, local_U(bg["U"], eidx)), eidx, C.nE)
     e3, kb = kdec_blocks(C, bg["adU"])
     KDEC = assemble(kb, e3, C.nE)
     H = C.hessian(bg)
     R = (H - KDEC).tocsr()
-    return dict(M1W=M1W.tocsr(), KW=KW.tocsr(), KDEC=KDEC.tocsr(), H=H, R=R, HW=(KW + R).tocsr(), T=T)
+    return dict(M1W=M1W.tocsr(), KW=KW.tocsr(), CW=CW.tocsr(), KDEC=KDEC.tocsr(), H=H, R=R, HW=(KW + R).tocsr(),
+                HWb=(KW + CW).tocsr(), T=T)
 
 
 # ------------------------------------------------------------------ checks
@@ -221,6 +302,49 @@ def brute_tet(C, bg, t, X6):
     return q1 / 24, q2 / 24
 
 
+def brute_cw(C, bg, t, X6):
+    """Independent single-tetrahedron evaluation of the averaged curvature coupling: explicit Whitney forms at the
+    five points of the degree-3 rule (-4/5 at the centroid, 9/20 at (1/2, 1/6, 1/6, 1/6)), SU(2) matrices, logm."""
+    U = bg["U"]
+    g, vol = tet_geometry(C.P, t[None]); g, vol = g[0], vol[0]
+    pts = [np.full(4, 0.25)] + [np.where(np.arange(4) == k, 0.5, 1 / 6) for k in range(4)]
+    wts = [-0.8] + [0.45] * 4
+
+    def link(x, y):
+        lo, hi = min(x, y), max(x, y)
+        Ue = U[C.eid[(int(t[lo]), int(t[hi]))]]
+        return Ue if x < y else Ue.conj().T
+
+    def adm(Um, xi):
+        return coords(Um @ mat(xi) @ Um.conj().T)
+    total = 0.0
+    for sig in PERMS:
+        base = sig[0]; r = {v: k for k, v in enumerate(sig)}
+        Xs = []
+        for (i, j) in PAIRS:
+            x0 = X6[PAIRS.index((i, j))]
+            n = i if r[i] < r[j] else j
+            fld = x0 if n == i else -adm(link(j, i), x0)
+            Cb = np.eye(2) if base == n else link(base, n)
+            Xs.append((1.0 if n == i else -1.0) * adm(Cb, fld))
+        Fs = []
+        for tri in TRIPLES:
+            a, b, c = sorted(tri, key=lambda v: r[v])
+            xi = coords(sla.logm(link(a, b) @ link(b, c) @ link(c, a)))
+            Cb = np.eye(2) if base == a else link(base, a)
+            Fs.append(perm_sign((a, b, c)) * adm(Cb, xi))
+        val = 0.0
+        for lam, wq in zip(pts, wts):
+            Wp = [lam[i] * g[j] - lam[j] * g[i] for (i, j) in PAIRS]
+            Wf = [2 * (lam[i] * np.cross(g[j], g[k]) + lam[j] * np.cross(g[k], g[i]) + lam[k] * np.cross(g[i], g[j]))
+                  for (i, j, k) in TRIPLES]
+            FW = sum(np.outer(Fs[f], Wf[f]) for f in range(4))
+            aa = sum(np.outer(np.cross(Xs[p], Xs[q]), np.cross(Wp[p], Wp[q])) for p in range(6) for q in range(6))
+            val += wq * float(np.sum(FW * aa))
+        total += val * vol
+    return total / 24
+
+
 def random_su2(rng, n):
     q = rng.standard_normal((n, 4)); q /= np.linalg.norm(q, axis=1)[:, None]
     a, b = q[:, 0] + 1j * q[:, 1], q[:, 2] + 1j * q[:, 3]
@@ -248,13 +372,13 @@ if __name__ == "__main__":
     D0, D1, M1s, M2s, _ = B1.assemble(C)
     I3 = sp.eye(3)
     r = lambda X, Y: abs(X - Y).max() / abs(Y).max()                           # noqa: E731
-    log(f"s = 0: |M1W - M1 (x) I3| {r(O0['M1W'], sp.kron(M1s, I3)):.1e}; |KW - D1^T M2 D1 (x) I3| "
+    log(f"s = 0: |CW| {abs(O0['CW']).max():.1e}; |M1W - M1 (x) I3| {r(O0['M1W'], sp.kron(M1s, I3)):.1e}; |KW - D1^T M2 D1 (x) I3| "
         f"{r(O0['KW'], sp.kron(D1.T @ M2s @ D1, I3)):.1e}; |KDEC - H| {r(O0['KDEC'], O0['H']):.1e}; |R| / |H| "
         f"{abs(O0['R']).max() / abs(O0['H']).max():.1e}")
     # (2) s = 1/2: brute force on single tetrahedra
     bg = C.background(0.5)
     O = build(C, bg)
-    worst = 0.0
+    worst = worst_c = 0.0
     for ti in rng.choice(len(T), 6, replace=False):
         t = T[ti]
         X6 = rng.standard_normal((6, 3))
@@ -264,11 +388,16 @@ if __name__ == "__main__":
         v1 = float(np.einsum("pqij,pi,qj->", b1, X6, X6)); v2 = float(np.einsum("pqij,pi,qj->", b2, X6, X6))
         w1, w2 = brute_tet(C, bg, t, X6)
         worst = max(worst, abs(v1 - w1) / abs(w1), abs(v2 - w2) / abs(w2))
-    log(f"s = 1/2: vectorised vs brute force (matrices, central differences of holonomies) on 6 tetrahedra: {worst:.1e}")
+        g_, vol_ = tet_geometry(C.P, t[None])
+        b3 = cw_average(curvature_integrals(g_, vol_), A, local_U(bg["U"], eidx))[0]
+        v3 = float(np.einsum("pqij,pi,qj->", b3, X6, X6)); w3 = brute_cw(C, bg, t, X6)
+        worst_c = max(worst_c, abs(v3 - w3) / abs(w3))
+    log(f"s = 1/2: vectorised vs brute force (matrices, central differences of holonomies) on 6 tetrahedra: {worst:.1e}; "
+        f"curvature coupling vs quadrature (explicit Whitney forms, logm): {worst_c:.1e}")
     # (3) equivariance under the left and right actions
     X = rng.standard_normal((3 * C.nE, 2))
     eq = {}
-    for name in ("M1W", "KW", "KDEC", "R", "HW"):
+    for name in ("M1W", "KW", "CW", "KDEC", "R", "HW", "HWb"):
         Mx = O[name]; ref = X.T @ (Mx @ X); w_ = 0.0
         for side in ("L", "R"):
             for k in (7, 33, 91):
@@ -285,7 +414,7 @@ if __name__ == "__main__":
     adg = SB.ad_batch(g)
     Xg = np.einsum("eij,ejm->eim", adg[E[:, 0]], X.reshape(C.nE, 3, -1)).reshape(X.shape)
     gc = {name: float(abs(Xg.T @ (Og[name] @ Xg) - X.T @ (O[name] @ X)).max() / abs(X.T @ (O[name] @ X)).max())
-          for name in ("M1W", "KW", "KDEC", "H", "HW")}
+          for name in ("M1W", "KW", "CW", "KDEC", "H", "HW", "HWb")}
     log("s = 1/2: gauge covariance (random g at every vertex) " + ", ".join(f"{k} {v:.1e}" for k, v in gc.items()))
     # (5) symmetry and positivity of M1W; sizes
     sym = max(float(abs(O[k] - O[k].T).max()) for k in ("M1W", "KW", "HW"))

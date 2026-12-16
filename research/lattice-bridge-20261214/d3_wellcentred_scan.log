@@ -1,0 +1,38 @@
+level 1: 1440 points (V:120, E:720, C:600), 12240 links in 5 orbits
+  link orbit 0: size 1440, endpoints V-E, reversible: False (alpha free)
+  link orbit 24: size 2400, endpoints V-C, reversible: False (alpha free)
+  link orbit 7680: size 3600, endpoints E-E, reversible: True (alpha fixed at 1/2)
+  link orbit 7700: size 3600, endpoints E-C, reversible: False (alpha free)
+  link orbit 22080: size 1200, endpoints C-C, reversible: True (alpha fixed at 1/2)
+V2 (all alpha = 1/2): 90000 tets, manifold True, min barycentric -0.4041, outside 7200, below 1e-3 7200, link ratio 2.045, 2 s
+  bad tets by vertex kinds: {('new:24', 'new:7680', 'new:7700', 'new:7700'): 7200}
+level 1: 1440 points (V:120, E:720, C:600), 12240 links in 5 orbits
+  link orbit 0: size 1440, endpoints V-E, reversible: False (alpha free)
+  link orbit 24: size 2400, endpoints V-C, reversible: False (alpha free)
+  link orbit 7680: size 3600, endpoints E-E, reversible: True (alpha fixed at 1/2)
+  link orbit 7700: size 3600, endpoints E-C, reversible: False (alpha free)
+  link orbit 22080: size 1200, endpoints C-C, reversible: True (alpha fixed at 1/2)
+  orbit 0 alpha 0.3: manifold True, min barycentric -0.4041, outside 28800, tets 80400, link ratio 2.345
+  orbit 0 alpha 0.35: manifold True, min barycentric -0.9975, outside 28800, tets 87600, link ratio 2.146
+  orbit 0 alpha 0.4: manifold True, min barycentric -0.4152, outside 28800, tets 87600, link ratio 2.072
+  orbit 0 alpha 0.45: manifold True, min barycentric -0.4041, outside 31200, tets 87600, link ratio 2.072
+  orbit 0 alpha 0.55: manifold True, min barycentric -0.4946, outside 10800, tets 90000, link ratio 2.036
+  orbit 0 alpha 0.6: manifold True, min barycentric -0.4041, outside 7200, tets 86400, link ratio 2.036
+  orbit 0 alpha 0.65: manifold True, min barycentric -0.4041, outside 7200, tets 86400, link ratio 2.146
+  orbit 0 alpha 0.7: manifold True, min barycentric -0.4041, outside 7200, tets 86400, link ratio 2.345
+  orbit 24 alpha 0.3: manifold False, min barycentric nan, outside None, tets 89064, link ratio nan (1224 flat tets (cospherical points))
+  orbit 24 alpha 0.35: manifold True, min barycentric -0.4900, outside 9600, tets 86400, link ratio 2.116
+  orbit 24 alpha 0.4: manifold True, min barycentric -0.4900, outside 16800, tets 86400, link ratio 2.116
+  orbit 24 alpha 0.45: manifold True, min barycentric -0.6101, outside 22800, tets 90000, link ratio 2.116
+  orbit 24 alpha 0.55: manifold True, min barycentric -0.2310, outside 24000, tets 87600, link ratio 2.021
+  orbit 24 alpha 0.6: manifold True, min barycentric -0.7799, outside 28800, tets 87600, link ratio 1.990
+  orbit 24 alpha 0.65: manifold True, min barycentric 0.0076, outside 0, tets 84000, link ratio 2.045
+  orbit 24 alpha 0.7: manifold True, min barycentric -0.8020, outside 36000, tets 91200, link ratio 2.045
+  orbit 7700 alpha 0.3: manifold True, min barycentric -0.2578, outside 7200, tets 90000, link ratio 2.794
+  orbit 7700 alpha 0.35: manifold True, min barycentric -0.6022, outside 21600, tets 97200, link ratio 2.393
+  orbit 7700 alpha 0.4: manifold True, min barycentric -1.4345, outside 21600, tets 97200, link ratio 2.093
+  orbit 7700 alpha 0.45: manifold True, min barycentric -0.1377, outside 7200, tets 90000, link ratio 2.036
+  orbit 7700 alpha 0.55: manifold True, min barycentric -1.6652, outside 31200, tets 87600, link ratio 2.036
+  orbit 7700 alpha 0.6: manifold True, min barycentric -0.5067, outside 38400, tets 87600, link ratio 2.093
+  orbit 7700 alpha 0.65: manifold True, min barycentric -0.5067, outside 38400, tets 87600, link ratio 2.393
+  orbit 7700 alpha 0.7: manifold True, min barycentric -0.5067, outside 19200, tets 85200, link ratio 2.794

@@ -1,0 +1,2 @@
+V2 (all 1/2): manifold True, 13680 points, 103680 links, 90000 tets; min barycentric -0.4041 (outside 7200, below 1e-3 7200); link ratio 2.045; star1 [5.509e-05, 1.012e-01] (nonpositive 0), M1 condition 1836; star2 [1.797e-01, 1.720e+01] (nonpositive 0)
+best (rounded): manifold True, 13680 points, 97680 links, 84000 tets; min barycentric 0.0386 (outside 0, below 1e-3 0); link ratio 1.933; star1 [5.130e-04, 1.173e-01] (nonpositive 0), M1 condition 229; star2 [7.201e-01, 2.218e+01] (nonpositive 0)

@@ -1,0 +1,76 @@
+orbit 0: alpha is measured from V toward E
+orbit 24: alpha is measured from V toward C
+orbit 7700: alpha is measured from E toward C
+alpha_VC 0.6: manifold True, min barycentric -0.7799, outside 28800, tets 87600
+alpha_VC 0.61: manifold True, min barycentric -0.2876, outside 21600, tets 84000
+alpha_VC 0.62: manifold True, min barycentric -0.3244, outside 21600, tets 84000
+alpha_VC 0.63: manifold True, min barycentric -0.0205, outside 21600, tets 84000
+alpha_VC 0.64: manifold True, min barycentric -0.0022, outside 7200, tets 84000
+alpha_VC 0.65: manifold True, min barycentric 0.0076, outside 0, tets 84000
+alpha_VC 0.66: manifold True, min barycentric -0.4225, outside 14400, tets 84000
+alpha_VC 0.67: manifold True, min barycentric -1.1464, outside 28800, tets 91200
+alpha_VC 0.68: manifold True, min barycentric -1.0208, outside 28800, tets 91200
+alpha_VC 0.69: manifold True, min barycentric -0.9065, outside 28800, tets 91200
+alpha_VC 0.7: manifold True, min barycentric -0.8020, outside 36000, tets 91200
+best 1D: (0.65, 0.007646140067719687)
+  alpha VE 0.5000 VC 0.6500 EC 0.5000: min barycentric 0.0076, tets 84000
+  alpha VE 0.5200 VC 0.6500 EC 0.5000: min barycentric 0.0076, tets 84000
+  alpha VE 0.5000 VC 0.6600 EC 0.5000: min barycentric -0.4225, tets 84000
+  alpha VE 0.5000 VC 0.6500 EC 0.5200: min barycentric -0.3898, tets 84000
+  alpha VE 0.5133 VC 0.6400 EC 0.5133: min barycentric 0.0046, tets 84000
+  alpha VE 0.5222 VC 0.6433 EC 0.4889: min barycentric -0.0081, tets 84000
+  alpha VE 0.5167 VC 0.6450 EC 0.4967: min barycentric -0.0052, tets 84000
+  alpha VE 0.5056 VC 0.6483 EC 0.5122: min barycentric 0.0057, tets 84000
+  alpha VE 0.5037 VC 0.6589 EC 0.4948: min barycentric -0.4285, tets 84000
+  alpha VE 0.5109 VC 0.6447 EC 0.5087: min barycentric 0.0146, tets 84000
+  alpha VE 0.5151 VC 0.6481 EC 0.4936: min barycentric 0.0027, tets 84000
+  alpha VE 0.5079 VC 0.6483 EC 0.5076: min barycentric 0.0153, tets 84000
+  alpha VE 0.4926 VC 0.6453 EC 0.5108: min barycentric -0.3991, tets 84000
+  alpha VE 0.5131 VC 0.6488 EC 0.5027: min barycentric 0.0127, tets 84000
+  alpha VE 0.5213 VC 0.6446 EC 0.5127: min barycentric 0.0231, tets 84000
+  alpha VE 0.5320 VC 0.6418 EC 0.5190: min barycentric 0.0273, tets 84000
+  alpha VE 0.5208 VC 0.6411 EC 0.5208: min barycentric 0.0068, tets 84000
+  alpha VE 0.5150 VC 0.6469 EC 0.5072: min barycentric 0.0180, tets 84000
+  alpha VE 0.5257 VC 0.6466 EC 0.5138: min barycentric 0.0236, tets 84000
+  alpha VE 0.5406 VC 0.6420 EC 0.5191: min barycentric 0.0322, tets 84000
+  alpha VE 0.5569 VC 0.6388 EC 0.5249: min barycentric 0.0266, tets 84000
+  alpha VE 0.5505 VC 0.6401 EC 0.5274: min barycentric 0.0339, tets 84000
+  alpha VE 0.5682 VC 0.6366 EC 0.5374: min barycentric -0.0281, tets 84000
+  alpha VE 0.5563 VC 0.6359 EC 0.5298: min barycentric 0.0191, tets 84000
+  alpha VE 0.5334 VC 0.6440 EC 0.5178: min barycentric 0.0275, tets 84000
+  alpha VE 0.5510 VC 0.6421 EC 0.5239: min barycentric 0.0351, tets 84000
+  alpha VE 0.5605 VC 0.6423 EC 0.5263: min barycentric 0.0246, tets 84000
+  alpha VE 0.5613 VC 0.6388 EC 0.5291: min barycentric 0.0091, tets 84000
+  alpha VE 0.5404 VC 0.6427 EC 0.5206: min barycentric 0.0307, tets 84000
+  alpha VE 0.5543 VC 0.6401 EC 0.5263: min barycentric 0.0367, tets 84000
+  alpha VE 0.5613 VC 0.6388 EC 0.5291: min barycentric 0.0091, tets 84000
+  alpha VE 0.5633 VC 0.6396 EC 0.5326: min barycentric 0.0038, tets 84000
+  alpha VE 0.5463 VC 0.6414 EC 0.5225: min barycentric 0.0337, tets 84000
+  alpha VE 0.5576 VC 0.6402 EC 0.5292: min barycentric 0.0285, tets 84000
+  alpha VE 0.5491 VC 0.6411 EC 0.5242: min barycentric 0.0345, tets 84000
+  alpha VE 0.5524 VC 0.6421 EC 0.5222: min barycentric 0.0369, tets 84000
+  alpha VE 0.5534 VC 0.6432 EC 0.5196: min barycentric 0.0341, tets 84000
+  alpha VE 0.5561 VC 0.6419 EC 0.5241: min barycentric 0.0380, tets 84000
+  alpha VE 0.5596 VC 0.6422 EC 0.5240: min barycentric 0.0280, tets 84000
+  alpha VE 0.5576 VC 0.6406 EC 0.5245: min barycentric 0.0300, tets 84000
+  alpha VE 0.5526 VC 0.6417 EC 0.5240: min barycentric 0.0362, tets 84000
+  alpha VE 0.5559 VC 0.6410 EC 0.5243: min barycentric 0.0376, tets 84000
+  alpha VE 0.5553 VC 0.6432 EC 0.5208: min barycentric 0.0358, tets 84000
+  alpha VE 0.5546 VC 0.6409 EC 0.5249: min barycentric 0.0372, tets 84000
+  alpha VE 0.5586 VC 0.6403 EC 0.5267: min barycentric 0.0252, tets 84000
+  alpha VE 0.5540 VC 0.6417 EC 0.5233: min barycentric 0.0374, tets 84000
+  alpha VE 0.5561 VC 0.6421 EC 0.5229: min barycentric 0.0385, tets 84000
+  alpha VE 0.5568 VC 0.6428 EC 0.5219: min barycentric 0.0374, tets 84000
+  alpha VE 0.5581 VC 0.6416 EC 0.5242: min barycentric 0.0316, tets 84000
+  alpha VE 0.5550 VC 0.6417 EC 0.5235: min barycentric 0.0378, tets 84000
+  alpha VE 0.5555 VC 0.6428 EC 0.5227: min barycentric 0.0380, tets 84000
+  alpha VE 0.5568 VC 0.6429 EC 0.5229: min barycentric 0.0385, tets 84000
+  alpha VE 0.5571 VC 0.6418 EC 0.5239: min barycentric 0.0358, tets 84000
+  alpha VE 0.5559 VC 0.6425 EC 0.5230: min barycentric 0.0382, tets 84000
+  alpha VE 0.5564 VC 0.6432 EC 0.5218: min barycentric 0.0373, tets 84000
+  alpha VE 0.5562 VC 0.6422 EC 0.5235: min barycentric 0.0382, tets 84000
+  alpha VE 0.5568 VC 0.6422 EC 0.5232: min barycentric 0.0386, tets 84000
+  alpha VE 0.5572 VC 0.6421 EC 0.5233: min barycentric 0.0365, tets 84000
+  alpha VE 0.5569 VC 0.6426 EC 0.5225: min barycentric 0.0383, tets 84000
+  alpha VE 0.5567 VC 0.6425 EC 0.5228: min barycentric 0.0387, tets 84000
+best 3D: alpha VE 0.5567, VC 0.6425, EC 0.5228: min barycentric 0.0387

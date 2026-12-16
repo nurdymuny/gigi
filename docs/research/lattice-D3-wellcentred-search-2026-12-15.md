@@ -1,0 +1,88 @@
+# D3: is there a symmetric level-2 refinement that stays well-centred? (geometry only)
+
+Bee Rosa Davis · 15 December 2026 · Written before the search. This is decision point D3 of the
+[proof-route plan draft](lattice-proof-route-plan-draft-2026-12-15.md). It computes geometry only: no spectrum, no
+Hessian, no scored claim.
+
+## Why
+
+- **Where the convergence theory stands.** The newest DEC convergence theory for the Hodge–Laplacian (Guzmán and Potu,
+  2025) assumes a well-centred triangulation: every tetrahedron contains its circumcentre.
+- **Our meshes.**
+  - Level 1 is well-centred: all 10,800 tetrahedra, with smallest barycentric coordinate 0.0202.
+  - V2, the level-1 points plus their link midpoints, is not. 7,200 of its 90,000 tetrahedra have their circumcentre
+    outside, the worst at −0.40.
+- **What a well-centred family would do.** If a Γ-invariant refinement family stays well-centred, the main risk in the
+  proof plan disappears.
+
+## The search
+
+**The family.**
+- **Split points.** Each new point splits one level-1 link (p, q): normalize((1 − α)p + αq).
+- **When α is free.** Γ-invariance fixes α on each link orbit. Where some element of Γ reverses a link of the orbit, α
+  must be ½. Otherwise α is a free parameter of that orbit. A link whose endpoints lie in different point orbits (the
+  600-cell vertices, the edge points, the cell centres) cannot be reversed.
+- **The mesh** is the convex hull, as for V2.
+
+**Steps.**
+1. **Diagnose V2.** Which point and link orbits the 7,200 bad tetrahedra involve.
+2. **Search.** Over the free α's, first on a grid and then refined: maximize the smallest barycentric coordinate over
+   all tetrahedra.
+3. **If no α works,** try adding Γ-invariant points at level-1 tetrahedron or triangle centres, and report.
+
+**Success.** A Γ-invariant level-2 point set whose hull is a simplicial 3-manifold (every triangle in two tetrahedra,
+Euler characteristic 0, every point a vertex), with every tetrahedron well-centred. "Well-centred" means every
+barycentric coordinate of every circumcentre is at least 10⁻³.
+
+**Reported either way:**
+- the best smallest barycentric coordinate found, and its parameters;
+- the shortest-to-longest link ratio, and the range of the Hodge stars of the best mesh, because conditioning matters
+  too.
+
+**What success would and would not mean.**
+- **Would:** the proof route can use the well-centred theory on a mesh family we actually compute on.
+- **Would not:** that V2's results are wrong. V2's stars are all positive, and its certified errors fell.
+- **Would not:** that the family stays well-centred at level 3. That needs the same check one level up.
+
+## Results (15 December)
+
+**Diagnosis of V2** (`d3_wellcentred_scan.log`).
+- Level 1 has 5 link orbits. Three cannot be reversed by Γ, so their split points are free:
+  - V–E (1,440 links);
+  - V–C (2,400);
+  - E–C (3,600).
+- Two are reversible, so their split points are pinned at the midpoint: E–E (3,600) and C–C (1,200).
+- (V is a 600-cell vertex, E a level-1 edge point, C a level-1 cell centre.)
+- All 7,200 bad tetrahedra of V2 have the same shape. Their vertices are the split points of one V–C link, one E–E link
+  and two E–C links.
+
+**One parameter at a time.**
+- Sliding V–E alone never helps.
+- Sliding V–C works in one narrow window:
+  - at 0.65 from V, every tetrahedron is well-centred (smallest barycentric coordinate 0.0076);
+  - at 0.64 and 0.66 the mesh is not well-centred.
+- Sliding E–C alone does not reach it.
+
+**All three together** (Nelder–Mead, `d3_fine.*`): the best found is V–E at 0.557 from V, V–C at 0.6425 from V and E–C
+at 0.523 from E. Checked with exactly these rounded values (`d3_best.*`):
+
+| | V2 (all midpoints) | V2w (these splits) |
+|---|---|---|
+| points / links / tetrahedra | 13,680 / 103,680 / 90,000 | 13,680 / 97,680 / 84,000 |
+| manifold (every triangle in two tetrahedra, Euler 0) | yes | yes |
+| smallest barycentric coordinate | −0.4041 (7,200 outside) | **+0.0386** (none below 10⁻³) |
+| longest / shortest link | 2.045 | 1.933 |
+| ⋆₁ range, M₁ condition | 5.5·10⁻⁵ to 0.101, 1,836 | 5.1·10⁻⁴ to 0.117, **229** |
+| ⋆₂ range | 0.180 to 17.2 | 0.720 to 22.2 |
+
+**Verdict:** success. A Γ-invariant level-2 refinement that is well-centred exists. It is also more uniform, and its
+mass matrix is 8 times better conditioned than V2's. For reference, level 1's smallest barycentric coordinate is
+0.0202.
+
+**What it means.**
+- **For the proof plan.** The well-centred DEC theory can cover levels 1 and 2 on the family 1 → V2w. Risk A3 shrinks
+  to one question: does the same construction stay well-centred at level 3? That is the next geometry check. It is
+  bigger (about 10⁵ points) but of the same kind.
+- **For the computations.** V2's certified results stand: its stars are positive, and its errors fell. Whether the
+  sweep and future level-2 work move to V2w is a decision for review. Moving would mean re-certifying the 3⊠3 doublet
+  on V2w first.

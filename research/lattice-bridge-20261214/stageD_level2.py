@@ -48,12 +48,38 @@ iv.dps = 50
 
 
 # ------------------------------------------------------------------ the complexes
-class ComplexV2(SB.Complex):
-    """Level 2: the convex hull of level 1's points and the normalised midpoints of its links (Amendment 1a)."""
+# V2w (D3, e9e01031): split points slid along the three non-reversible level-1 link types, measured from the lower
+# point type (V: 600-cell vertices 0-119, E: edge points 120-839, C: cell centres 840-1439); E-E and C-C stay at 1/2.
+ALPHA_V2W = {("V", "E"): "0.557", ("V", "C"): "0.6425", ("E", "C"): "0.523"}
 
-    def __init__(self):
+
+def ptype(i):
+    return "V" if i < 120 else ("E" if i < 840 else "C")
+
+
+def split_points(P, edges, alpha):
+    """normalize((1 - a) p + a q) per link, with a by endpoint types (from the lower type); 1/2 for same-type links."""
+    out = []
+    for i, j in edges:
+        ti, tj = ptype(i), ptype(j)
+        if alpha is None or ti == tj:
+            a_, b_, al = i, j, 0.5
+        else:
+            (a_, ta), (b_, tb) = sorted(((i, ti), (j, tj)), key=lambda z: "VEC".index(z[1]))
+            al = float(alpha[(ta, tb)])
+        v = (1 - al) * P[a_] + al * P[b_]
+        out.append(v / np.linalg.norm(v))
+    return np.vstack([P, np.array(out)])
+
+
+class ComplexV2(SB.Complex):
+    """Level 2: the convex hull of level 1's points and the normalised midpoints of its links (Amendment 1a), or with
+    alpha = ALPHA_V2W the well-centred V2w of D3."""
+
+    def __init__(self, alpha=None):
         C1 = SB.Complex(1)
-        P2 = L.midpoint_refine(C1.P, np.array(C1.edges))
+        assert all(ptype(i) == t_ for i, t_ in ((0, "V"), (119, "V"), (120, "E"), (839, "E"), (840, "C"), (1439, "C")))
+        P2 = split_points(C1.P, np.array(C1.edges), alpha) if alpha is not None else L.midpoint_refine(C1.P, np.array(C1.edges))
         els = [tuple(q) for q in C1.P[:120]]
         M = L.Mesh(P2, els)
         M.stars(); M.group_maps()
@@ -75,16 +101,27 @@ class ComplexV2(SB.Complex):
 
 
 def build(level):
-    if level == 2:
-        C = ComplexV2()
+    if level in (2, "2w"):
+        alpha = ALPHA_V2W if level == "2w" else None
+        C = ComplexV2(alpha)
         pts1, _ = D.exact_points(C.C1)
         pts = list(pts1)
         for (i, j) in C.C1.edges:
-            v = [pts1[i][k] + pts1[j][k] for k in range(4)]
+            ti, tj = ptype(i), ptype(j)
+            if alpha is None or ti == tj:
+                v = [pts1[i][k] + pts1[j][k] for k in range(4)]
+            else:
+                (a_, ta), (b_, tb) = sorted(((i, ti), (j, tj)), key=lambda z: "VEC".index(z[1]))
+                al = iv.mpf(alpha[(ta, tb)])
+                v = [(1 - al) * pts1[a_][k] + al * pts1[b_][k] for k in range(4)]
             n_ = iv.sqrt(sum(x * x for x in v))
             pts.append([x / n_ for x in v])
         dev = max(abs(C.P[i, k] - D.mid(pts[i][k])) + D.rad(pts[i][k]) for i in range(C.n) for k in range(4))
-        content = json.load(open(HERE / "level2_complex.json"))["level2"]["content_3x3"]
+        if alpha is None:
+            content = json.load(open(HERE / "level2_complex.json"))["level2"]["content_3x3"]
+        else:
+            Mw = L.Mesh(C.P, C.els); Mw.tets = C.tets
+            content = L.facts(Mw, "V2w", lambda m: None)["content_3x3"]
         mL, mG = int(round(content["link"])), int(round(content["gauge"]))
     else:
         C = SB.Complex(level)
@@ -451,4 +488,4 @@ def main(out, level):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    main(sys.argv[1], sys.argv[2] if sys.argv[2] == "2w" else int(sys.argv[2]))

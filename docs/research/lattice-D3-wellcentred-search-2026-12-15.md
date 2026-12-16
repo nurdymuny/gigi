@@ -101,3 +101,33 @@ symmetry-forced cospherical sets. The search was stopped there.
 
 **Open.** A well-centred level 3, if one exists, needs a different construction, for example extra points at cell or
 face centres. Until one is found, the well-centred proof route covers levels 1 and 2 only.
+
+**With added points** (`d3_level3_added.{py,log}`). These are six canonical Γ-invariant constructions on V2w, adding
+points at its link midpoints, face centres and tetrahedron centres (spherical circumcentres or normalised centroids):
+
+| construction | points | tets | flat | circumcentre outside | link ratio |
+|---|---|---|---|---|---|
+| A: midpoints + tet circumcentres | 195,360 | 1,440,000 | 0 | 302,400 (21%) | 17.1 |
+| B: midpoints + tet centroids | 195,360 | 1,268,875 | 1,675 | 594,000 (47%) | 4.6 |
+| C: midpoints + face circumcentres | 279,360 | 1,572,000 | 0 | 1,140,000 | 443 |
+| D: tet circumcentres only | 97,680 | 641,907 | 24,627 | 378,299 | 19.8 |
+| E: tet centroids only | 97,680 | 651,274 | 33,994 | 394,684 | 3.5 |
+| F: midpoints + face and tet circumcentres | 363,360 | 2,016,000 | 0 | 0, but every tet has smallest barycentric exactly 0 | 460 |
+
+**Readings.**
+- **F** is the circumcentric subdivision. Every new tetrahedron is an orthoscheme, whose circumcentre lies on its
+  boundary. That is the borderline of well-centredness, not inside it, and its link ratio of 460 rules it out
+  numerically.
+- **The others** leave 21% to 61% of their tetrahedra badly centred. At level 2 there was a single bad orbit of 7,200,
+  which a few sliding parameters could fix; at this scale that is not plausible.
+
+**Verdict for level 3:** not found. Neither sliding split points nor the canonical added-point constructions give a
+well-centred, Γ-invariant level 3.
+
+**What it means for the proof plan.**
+- A symmetric, well-centred refinement family is available at levels 1 and 2 (V2w), not beyond.
+- The asymptotic theorem should therefore not depend on well-centredness. Its options:
+  - **route B,** Whitney finite elements with a consistent mass matrix, whose eigenvalue theory needs no
+    well-centredness, with the weighted Wilson spectrum certified against it on the meshes we compute;
+  - **DEC theory for positive-star meshes** that are not well-centred, which may be open in the literature.
+- V2w stays the computational mesh at level 2.

@@ -137,4 +137,8 @@ registration, the companion draft, would supply the finite-mesh version of "no s
   - another level-3 construction;
   - DEC theory for non-well-centred meshes with positive stars;
   - route B (Whitney Galerkin).
+- **D3 at level 3, with added points.** Six canonical Γ-invariant constructions, and none is well-centred. The best,
+  the circumcentric subdivision, is exactly on the borderline: orthoschemes with link ratio 460. **Recommendation:** base
+  the asymptotic theorem on route B (Whitney Galerkin, consistent mass), which needs no well-centredness. Certify the
+  agreement between the weighted Wilson scheme and Whitney Galerkin on the meshes we compute (level 1 and V2w).
 

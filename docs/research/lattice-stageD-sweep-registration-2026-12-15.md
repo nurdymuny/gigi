@@ -91,7 +91,7 @@ That is 14 lines in all.
 - **S1** passes on level 1 and V2w. This is low confidence for blocks never examined before, but stage B named every low
   mode on level 1 across the scored contents, and the errors are a few percent.
 - **The 4s⊠4s pair at 13** is the closest analogue of the 3⊠3 doublet. I expect it to be split at level 1 by an amount
-  similar to the doublet's (about 10⁻²), and less at V2.
+  similar to the doublet's (about 10⁻²), and less at V2w.
 - **Run time:** under an hour for level 1 and a few hours for V2w, dominated by building the weight bases.
 - **Block sizes.** The link space is about 40.7 copies of the regular representation of Γ/±1 at V2w (293,040 / 7,200),
   and 5.1 at level 1. So a block α⊠β has about 40.7·d_α·d_β copies at V2w: about 366 for 3⊠3 and about 1,470 for 6⊠6.

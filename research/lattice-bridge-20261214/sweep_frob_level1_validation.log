@@ -1,0 +1,9 @@
+irreps: largest a priori entry error 2.1e-14; unitarity defect 4.4e-16
+5 link orbits, 3 site orbits; setup 28s
+3x3: J signs +1/+1; link copies 48 (per orbit [7, 9, 14, 13, 5]), gauge copies 6; lowest slice lines [6.051396, 6.058784, 80.023839, 80.504636]; 30s
+2x2: J signs -1/-1; link copies 22 (per orbit [4, 4, 6, 6, 2]), gauge copies 4; lowest slice lines [1.006877, 82.074138, 82.855239, 112.035345]; 30s
+1x1: J signs +1/+1; link copies 6 (per orbit [1, 1, 2, 1, 1]), gauge copies 0; lowest slice lines [-2.061426, 82.629675, 507.706645, 653.236305]; 31s
+2x4s: J signs -1/-1; link copies 42 (per orbit [6, 8, 12, 12, 4]), gauge copies 6; lowest slice lines [7.078444, 81.717024, 86.269704, 102.473311]; 32s
+1x5: J signs +1/+1; link copies 26 (per orbit [3, 5, 8, 7, 3]), gauge copies 2; lowest slice lines [10.081247, 82.399901, 106.932238, 137.134133]; 33s
+3x5: J signs +1/+1; link copies 76 (per orbit [9, 15, 22, 23, 7]), gauge copies 10; lowest slice lines [13.966781, 77.237019, 86.454708, 88.703724]; 39s
+6x6: J signs -1/-1; link copies 184 (per orbit [22, 36, 54, 54, 18]), gauge copies 22; lowest slice lines [31.402308, 31.4211, 41.421146, 46.004579]; 89s

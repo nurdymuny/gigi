@@ -1,0 +1,10 @@
+1   d=1: homomorphism 0.0e+00, unitarity 0.0e+00, characters vs stage B 0.0e+00, J^2 +1 0.0e+00, J commutes 0.0e+00 -> ok
+2   d=2: homomorphism 1.9e-15, unitarity 8.9e-16, characters vs stage B 1.7e-15, J^2 -1 0.0e+00, J commutes 8.9e-16 -> ok
+2'  d=2: homomorphism 1.6e-15, unitarity 8.9e-16, characters vs stage B 1.7e-15, J^2 -1 0.0e+00, J commutes 7.7e-16 -> ok
+3   d=3: homomorphism 2.8e-15, unitarity 1.1e-15, characters vs stage B 2.8e-15, J^2 +1 0.0e+00, J commutes 9.0e-16 -> ok
+3'  d=3: homomorphism 2.4e-15, unitarity 2.2e-15, characters vs stage B 3.7e-15, J^2 +1 0.0e+00, J commutes 1.7e-15 -> ok
+4   d=4: homomorphism 2.2e-15, unitarity 1.6e-15, characters vs stage B 4.3e-15, J^2 +1 0.0e+00, J commutes 1.0e-15 -> ok
+4s  d=4: homomorphism 3.6e-15, unitarity 1.8e-15, characters vs stage B 2.7e-15, J^2 -1 0.0e+00, J commutes 1.3e-15 -> ok
+5   d=5: homomorphism 5.4e-15, unitarity 2.2e-15, characters vs stage B 4.3e-15, J^2 +1 0.0e+00, J commutes 1.5e-15 -> ok
+6   d=6: homomorphism 6.2e-15, unitarity 2.8e-15, characters vs stage B 6.7e-15, J^2 -1 0.0e+00, J commutes 2.3e-15 -> ok
+sum over irreps of |chi|^2 at the identity = 120.000000 (120 expected); all ok: True

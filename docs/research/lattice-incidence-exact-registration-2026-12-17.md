@@ -60,3 +60,34 @@ Meshes: level 0 (a control), level 1 and V2w.
     Those belong to the background's covariance and to the operator bounds;
   - show that the pinned tetrahedra are exactly the facets of the exact convex hull. The prescribed incidence is the
     pinned list, and that list is what the counts used.
+
+## Results (17 December)
+
+**Receipts:** `research/lattice-bridge-20261214/incidence_exact.py` → `incidence_exact.{json,log}`.
+
+**Every check passes on all three meshes.**
+
+| check | outcome |
+|---|---|
+| I0, the construction | 120 distinct exact elements, all unit, closed under all 14,400 products. The exact 600-cell edges (720) equal the code's tolerance-built list. 600 cells. The code's V's are exactly the snapped floats. |
+| I1, the vertex maps | the exact permutation equals the receipts' `vmap` in all 240 maps (120 elements × 2 sides) on each mesh |
+| I2, the incidence | every image of a pinned edge, face and tetrahedron is pinned: level 0 (720, 1,200, 600), level 1 (12,240, 21,600, 10,800), V2w (97,680, 168,000, 84,000) |
+| I3, the signed maps | the signed edge maps equal `emap`/`esgn`, and P_{k−1}∂_k = ∂_k P_k for k = 1, 2, 3 as integer matrices, for all 240 maps |
+| I4, the group | the homomorphism holds on all 14,400 pairs per side; the sides commute; (−1, −1) acts trivially |
+
+The labelled float sanity checks also hold:
+- the exact V's lie within 5.6·10⁻¹⁷ of the code's floats;
+- the level-1 and V2w recipes, re-evaluated in floating point, reproduce the code's coordinates exactly (difference
+  0.0). This confirms the labelling order of the construction.
+
+**What this changes.** The incidence assumption is no longer needed. The 2I × 2I action on the prescribed complexes,
+level 1 and V2w, is an exact fact, witnessed by the construction, and it is the action the count receipts used. The
+certified counts of the Lattice Bridge draft and of the replacement-chart route-B certificates rest on it.
+
+**What it does not change.**
+- The operator bounds are as before, carried over and not re-verified.
+- The field-level factors of the action (the colour rotation and the background's link transports) are not checked
+  here.
+- The pinned tetrahedra are not shown to be exactly the facets of the exact convex hull. The certified statement is
+  about the pinned complex.
+

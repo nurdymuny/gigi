@@ -1,0 +1,63 @@
+{
+ "registration": "f1465adb",
+ "I0_distinct": true,
+ "I0_unit": true,
+ "I0_closed": true,
+ "I0_edges_exact_equals_code": true,
+ "edges600": 720,
+ "cells600": 600,
+ "meshes": {
+  "0": {
+   "level": "0",
+   "vertices": 120,
+   "edges": 720,
+   "faces": 1200,
+   "tets": 600,
+   "I0_code_vertices_are_the_snapped_floats": true,
+   "I0_exact_vs_float_max": 5.551115123125783e-17,
+   "I1_vmap_equals_exact": true,
+   "I2_incidence_invariant": true,
+   "I3_signed_maps_and_chain_maps": true,
+   "I4_homomorphism": true,
+   "I4_sides_commute": true,
+   "I4_central_pair_trivial": true,
+   "pass": true
+  },
+  "1": {
+   "level": "1",
+   "vertices": 1440,
+   "edges": 12240,
+   "faces": 21600,
+   "tets": 10800,
+   "I0_code_vertices_are_the_snapped_floats": true,
+   "I0_exact_vs_float_max": 5.551115123125783e-17,
+   "I0_level1_labelling_float_max": 0.0,
+   "I1_vmap_equals_exact": true,
+   "I2_incidence_invariant": true,
+   "I3_signed_maps_and_chain_maps": true,
+   "I4_homomorphism": true,
+   "I4_sides_commute": true,
+   "I4_central_pair_trivial": true,
+   "pass": true
+  },
+  "2w": {
+   "level": "2w",
+   "vertices": 13680,
+   "edges": 97680,
+   "faces": 168000,
+   "tets": 84000,
+   "I0_code_vertices_are_the_snapped_floats": true,
+   "I0_exact_vs_float_max": 5.551115123125783e-17,
+   "I0_level1_labelling_float_max": 0.0,
+   "I0_v2w_labelling_float_max": 0.0,
+   "I1_vmap_equals_exact": true,
+   "I2_incidence_invariant": true,
+   "I3_signed_maps_and_chain_maps": true,
+   "I4_homomorphism": true,
+   "I4_sides_commute": true,
+   "I4_central_pair_trivial": true,
+   "pass": true
+  }
+ },
+ "all_pass": true
+}

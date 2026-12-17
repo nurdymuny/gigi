@@ -168,3 +168,73 @@ The second field's curvature error changes sign between the levels (−0.000791 
     meshes;
   - the ordering-average test for the curvature cancellation.
 - A third mesh level would also separate a cancellation from a stall, but no such mesh exists yet.
+- The split is now done; see the next section.
+
+## The curl-energy split (registered `414ef811`)
+
+**Receipts:**
+- `routeB_L1_split.py` → `routeB_L1_split_{a,2w,2wm}.{json,log}`, from three parallel processes: levels 0 and 1 and
+  moved level 1 with the global gates G1 and G2, then V2w, then moved V2w;
+- the scoring, `routeB_L1_split_score.py` → `routeB_L1_split_score.txt`.
+
+**In plain words.**
+- **The stall is a cancellation.** The twisted curl energy's error is two parts of opposite sign, both measured against
+  the same continuum energy.
+  - The interpolation part is negative; the face-error part is positive.
+  - At level 1 they nearly cancel: −1.75% to −1.80% against +1.01% to +1.25%, leaving −0.50% to −0.77%.
+- **The face errors are second order at the energy level,** on the scrambled meshes too. The face-error part falls
+  5.1–5.5× per step, an effective order of 2.19–2.35 over the step. This is the energy-level counterpart of the
+  face-level cancellation, delivered by variant (c)'s ordering average.
+- **The slow part is the 2-form interpolation.** It falls 2.56–2.82× per step, an effective order of 1.29–1.39. At
+  s = 0 this part is exactly the untwisted control, so it is the ordinary Whitney interpolation, not the twist.
+- **The split itself is checked.**
+  - The rebuilt form reproduces the scheme's energy to 1.9·10⁻¹⁴.
+  - At s = 0 the face-error part vanishes to 1.9·10⁻¹².
+
+| gate | measured (rounded up) | tolerance | verdict |
+|---|---|---|---|
+| G1, the closed-form density against the tiny loops | 6.9·10⁻⁸ | 10⁻⁷ | pass |
+| G2, the continuum recomputed against the recorded values | 1.6·10⁻¹¹ | 10⁻⁸ | pass |
+| G3, the rebuild against X·K_W·X | 1.9·10⁻¹⁴ | 10⁻¹⁰ | pass |
+| G4, the 64-point face rule against 144 points | 3.3·10⁻¹² | 10⁻⁹ | pass |
+| G5, the face-error part at s = 0 | 1.9·10⁻¹² | 10⁻⁹ | pass |
+
+The parts' sum reproduces the global checks' N4 numbers to 6.1·10⁻¹⁶.
+
+**The signed parts at s = 1/2,** per field:
+
+| mesh | h | r_int | r_face | total |
+|---|---|---|---|---|
+| level 0 (not scored) | 0.6283 | −0.144391, −0.138149, −0.140795 | 0.033933, 0.034131, 0.025225 | −0.110458, −0.104018, −0.11557 |
+| level 1 | 0.3881 | −0.017999, −0.017502, −0.017717 | 0.012486, 0.012482, 0.010057 | −0.005512, −0.00502, −0.007661 |
+| V2w | 0.1842 | −0.006476, −0.006196, −0.006317 | 0.002446, 0.002421, 0.001868 | −0.00403, −0.003775, −0.004449 |
+| moved level 1 | 0.4856 | −0.016779, −0.016352, −0.0165 | 0.013958, 0.013871, 0.011275 | −0.002821, −0.002481, −0.005225 |
+| moved V2w | 0.2347 | −0.006566, −0.006286, −0.006406 | 0.002657, 0.002631, 0.002047 | −0.003909, −0.003655, −0.004358 |
+
+**The rates and the predictions.**
+
+| step (h ratio; second order) | \|r_int\| falls by | \|r_face\| falls by | effective orders, interpolation / face |
+|---|---|---|---|
+| level 1 → V2w (2.107; 4.44×) | 2.78, 2.82, 2.8 | 5.11, 5.16, 5.38 | 1.37–1.39 / 2.19–2.26 |
+| moved level 1 → moved V2w (2.069; 4.28×) | 2.56, 2.6, 2.58 | 5.25, 5.27, 5.51 | 1.29–1.31 / 2.28–2.35 |
+
+| registered | outcome |
+|---|---|
+| S1: at the coarse mesh, r_int < 0 and r_face > 0 for every field | **met** on both steps |
+| S2: \|r_face\| falls by at least 3× | **met** on both steps (5.11× at the least) |
+| S3: \|r_int\| falls by at least 2.5× | **met** on both steps, narrowly on the moved one (2.56× at the least) |
+
+**What this means for the lemmas.**
+- **The twist-specific obligation behaves at second order.** At the energy level, the face-error part is second order
+  on both mesh families. The concrete lemma is to write out L1b's remainder and carry L1c's cancellation through the
+  ordering average into the assembled energy.
+- **The interpolation part is the untwisted Whitney mechanism,** and the interpolant energy is not the yardstick for
+  the spectral theorem.
+  - For the untwisted Whitney complex, eigenvalue convergence comes from bounded commuting projections and the
+    Galerkin structure, not from interpolant energies ([B1](lattice-routeB-B1-literature-2026-12-16.md)).
+  - The same slow interpolation part appears here, unchanged in character.
+- **Still open:**
+  - the ordering-average test for the curvature term's cancellation (N2);
+  - the twisted mass;
+  - the gauge-slice lemma;
+  - the spectral comparison.

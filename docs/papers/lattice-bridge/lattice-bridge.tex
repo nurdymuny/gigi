@@ -155,16 +155,33 @@ which has $q$ negative and $q$ positive directions. Eliminating it by congruence
 leaves the restriction of $A-\sigma B$ on the kernel. Positivity of the
 restricted mass identifies the negative count with the desired eigenvalue count.
 
-The certificate encloses geometric and link-background inputs and allows for
-operator assembly, basis transport and orthonormalization errors. It computes
-candidate eigenvalues of the symmetric border, then budgets the eigensolver
-residual and the error in its candidate basis. If $e_A,e_B,e_C$ are the reduced
-matrix error bounds, a conservative sign radius combines the solver allowance
-with $e_A+|\sigma|e_B+2e_C$. No border eigenvalue can change sign when the
-reported smallest absolute candidate eigenvalue exceeds the radius. Rank
-controls on $C$ are kept separately. In the recorded nonempty-block tests the
-smallest ratio of those two quantities exceeds $1495$ at level~1 and $19$
-at V2w. Empty blocks have zero count without a sign test.
+The certificate has three layers, and each passes its error to the next
+\cite{basisreview,newchart}. First, the chart. In each block the copy counts
+are integer character ranks, isolated from interval enclosures of the
+character traces. The computed basis is compared with an exact one orbit by
+orbit, through a Frobenius-norm bound on the stabilizer projection, a Gram
+bound and a bound on the rounding of the lift itself. Orbits have disjoint
+supports, so the largest orbit bound controls the whole chart. Second, the
+reduced matrices. If the exact chart has norm at most $v$ and lies within
+$\Delta$ of the computed one, the change of basis alone moves the compressed
+Hessian by at most $\lVert H\rVert(2v+\Delta)\Delta$, with analogous terms for
+the mass and the constraint. These terms, the operator assembly bounds and the
+rounding of the reductions give the reduced error bounds $e_A,e_B,e_C$.
+Third, the signs. Let $Q$ hold computed eigenvectors of the border $K$, with
+computed eigenvalues $\mu_i$. The defect $\lVert Q^*Q-I\rVert$ and the
+distance from $Q^*KQ$ to $\operatorname{diag}(\mu)$ are bounded with every
+rounding included. Once the defect is below $1/2$, $Q$ is nonsingular, so
+$Q^*KQ$ has the inertia of $K$ by Sylvester's law. Weyl's inequality then
+gives every exact border within $e_K$ of $K$ the computed signs whenever each
+$|\mu_i|$ exceeds the resulting radius; here $e_K$ is $e_A+|\sigma|e_B+2e_C$
+plus the rounding of forming $A-\sigma B$. A certified nonsingular border also
+proves that $C$ has full rank, so $q$ in \eqref{eq:inertia} is the number of
+constraints. The reduced mass is certified positive definite in every block in
+the same way. No block is empty on either mesh, so all $738$ counts pass this
+test. The smallest ratio of $\min_i|\mu_i|$ to its radius exceeds $16{,}128$ on
+level~1 and $583$ on V2w. The certificate assumes the exact action of the
+symmetry group on the prescribed mesh incidence, and the stated operator
+bounds; the Wilson Hessian bound is carried over from the sweep \cite{sweep}.
 
 \section{Results at the registered thresholds}
 The registered thresholds are $-3$, $-0.5$, $3.5$, $6.5$, $8.5$, $11.5$,
@@ -180,8 +197,8 @@ multiplicities it is $135$. The count below $-3$ is zero in every block.
 \end{proposition}
 
 \noindent
-The two saved receipts verify the border signs at all registered thresholds
-in the nonempty blocks and account for all admissible blocks \cite{sweep}.
+The two replacement-chart receipts verify the border signs at all nine
+thresholds in all 41 blocks and account for both field spaces \cite{newchart}.
 Taking consecutive differences yields Table~\ref{tab:bins}. Interchanging
 the two labels gives the stated mirror partners, counted separately.
 
@@ -213,19 +230,25 @@ pair in the last column include both blocks.}
 The lattice has no extra or missing levels relative to this reference in
 these bins, including in the 29 blocks with no levels below the cutoff. This
 does not say the eigenvalues inside a bin are equal to the smooth value.
-Unenclosed numerical line readings move closer to the smooth values on V2w;
-those readings are illustrative, not the proof of the count.
+Each of the 14 low lines is also enclosed on both meshes, with half-width at
+most $10^{-4}$. Every V2w line is closer to its smooth value than the
+corresponding level-1 line: the largest error its V2w enclosure allows is
+smaller than the smallest error its level-1 enclosure allows. That compares
+two meshes; it is not a convergence rate.
 
 \paragraph{A separate test of shape.} Count agreement identifies symmetry
 blocks and spectral bins. It does not, by itself, identify vectors. Only in
 $3\boxtimes3$ did the registered workflow complete the certified overlap
 comparison with the transported smooth subspace. On V2w the upper bound on
-$\sin\theta_{\max}$ is $0.003064$, and the two lines in the level-6 cluster
-have opposite mirror parities. Its centre error lies in
-$[0.0148334599,0.0148340925]$ and its split in
-$[0.0014206840,0.0014219490]$ \cite{stepzero}. Both differ from zero, even
-though the two smooth eigenvalues are equal. Overlap and mirror-parity
-identification are not claimed for the other low blocks.
+$\sin\theta_{\max}$ is $0.003207$, and the two lines in the level-6 cluster
+have opposite mirror parities, the even one lower. Its centre error lies in
+$[0.0148306139,0.0148369386]$ and its split in
+$[0.0014149919,0.0014276411]$. Both differ from zero, even though the two
+smooth eigenvalues are equal. These bounds come from a replay
+\cite{stepzeroreplay} of the original certificate \cite{stepzero}, with the
+sign test above and a basis distance that includes all of its rounding. The
+replay inherits the original operator and overlap error bounds. Overlap and
+mirror-parity identification are not claimed for the other low blocks.
 
 \section{Scope and replay}
 The result is about two finite meshes, the unit round metric, the prescribed
@@ -244,12 +267,26 @@ error in the spin matrices was caught by the level-1 reduction validation.
 The overlap comparison for the other blocks was not run and is not counted
 as a passing gate.
 
-\paragraph{Reproduction.} The two saved receipts, the scorer and the
-certificate drivers are pinned at \texttt{342ee25f} \cite{sweep}.
-The accompanying \texttt{check\_counts.py} checks all reported threshold
-counts and margins, reconstructs the smooth target by exact spin addition,
-and tests the dimension-weighted coverage. It reads the saved files; it
-does not assemble the operators or re-prove their rounding budgets.
+The first count certificate bounded its reduced basis by a maximum-entry
+intertwining defect, as if an orthogonal fibre rotation preserved it; it does
+not. Its sign test also left out part of its own rounding. After review found
+the basis bound unjustified, the counts were certified again in the
+replacement chart with the outward-rounded sign test above, and no count
+changed \cite{basisreview,newchart}. The doublet certificate used the same
+sign test and computed its basis distance without all of its rounding. Its
+replay widened the enclosures quoted above tenfold \cite{stepzeroreplay}.
+
+\paragraph{Reproduction.} The replacement-chart receipts, their driver and
+the doublet replay are pinned at \texttt{3e659656}
+\cite{newchart,stepzeroreplay}. The review's verifier is pinned at
+\texttt{5c469506} \cite{basisreview}, and the original sweep at
+\texttt{342ee25f} \cite{sweep}. The accompanying \texttt{check\_counts.py}
+reconstructs the smooth target by exact spin addition and checks all 738
+threshold counts against it. It also checks the certification flags, the
+stated margins, the dimension-weighted coverage, the line enclosures, the
+two-mesh comparison, and that the printed doublet intervals contain the
+replay's. It reads the saved files; it does not assemble the operators or
+re-prove their rounding budgets.
 The numerical driver commands and replay dependencies are listed in the
 accompanying README. This draft has not been deposited.
 
@@ -277,6 +314,18 @@ and \href{https://github.com/nurdymuny/gigi/tree/342ee25fedc153ba4ddf83dacaa7f0d
 \bibitem{stepzero}
 B. R. Davis, \emph{The midpoint doublet on V2w} (2026),
 \href{https://github.com/nurdymuny/gigi/blob/7ed69539/docs/research/lattice-stageD-sweep-step0-V2w-results-2026-12-15.md}{revision \texttt{7ed69539}}.
+\bibitem{basisreview}
+B. R. Davis, \emph{Replacement reduced-basis budget} (2026),
+\href{https://github.com/nurdymuny/gigi/blob/5c469506d77718cad8811735ba939e032d8cd604/research/lattice-reduced-basis-20261216/RESULTS.md}{revision \texttt{5c469506}}.
+\bibitem{newchart}
+B. R. Davis, \emph{Route B and the sweep, certified in the replacement chart}
+(2026), weighted Wilson rows:
+\href{https://github.com/nurdymuny/gigi/blob/3e6596567e4278a4db82a1e268baec7519632ec6/docs/research/lattice-routeB-newchart-results-2026-12-16.md}{results}
+and \href{https://github.com/nurdymuny/gigi/tree/3e6596567e4278a4db82a1e268baec7519632ec6/research/lattice-bridge-20261214}{code and receipts}, revision \texttt{3e659656}.
+\bibitem{stepzeroreplay}
+B. R. Davis, \emph{Sweep step 0 and the V2w relaxation check, replayed
+rigorously} (2026),
+\href{https://github.com/nurdymuny/gigi/blob/3e6596567e4278a4db82a1e268baec7519632ec6/docs/research/lattice-stageD-step0-rigorous-replay-2026-12-16.md}{revision \texttt{3e659656}}.
 \end{thebibliography}
 
 \end{document}

@@ -238,3 +238,78 @@ The parts' sum reproduces the global checks' N4 numbers to 6.1·10⁻¹⁶.
   - the twisted mass;
   - the gauge-slice lemma;
   - the spectral comparison.
+
+## Local versus global errors, and the ordering average (registered `e29608dd`)
+
+**Receipts:**
+- `routeB_L1_local.py` → `routeB_L1_local_{a,2w,2wm}.{json,log}`;
+- the scoring, `routeB_L1_local_score.py` → `routeB_L1_local_score.txt`.
+
+**Why this check.** The moved meshes come from independent random moves of each vertex. A first-order local error
+whose sign varies at random would largely cancel in a global sum and could pass for second order. So the same errors
+were measured per tetrahedron and per vertex star.
+
+**In plain words.**
+- **The twist part is second order locally.** The face-error part of the curl energy falls 5.2–5.9× per step in
+  every tetrahedron's error density, and 5.1–5.4× per vertex star, on both mesh families.
+  - So the split's second order on the moved meshes was not a statistical accident; it holds tetrahedron by
+    tetrahedron.
+  - The energy lemma for the twist can therefore be local.
+- **The curvature term is not second order locally, and its global second order is a global cancellation.**
+  - Its local error densities fall 2.6–2.85× per tetrahedron and 2.4–3.1× per star, on the symmetric and the moved
+    family alike. That is between first and second order, like the interpolation part.
+  - Yet its global error falls 4.2–4.6×.
+  - So the cancellation happens at scales larger than a vertex star. It occurs on the symmetric family, where nothing
+    is random, as much as on the moved one.
+- **The ordering average matters globally, not locally.**
+  - With a single ordering, the local densities are unchanged (ratio 1.000–1.001).
+  - But the global error then falls only 2.84× and 0.75× for two of the three fields (3.03× and 1.48× on the moved
+    step), against 4.5× and a sign change with the average.
+  - So the average removes a coherent piece that is invisible beside the larger oscillating local errors, and that
+    decides the global rate.
+
+| gate | measured (rounded up) | tolerance | verdict |
+|---|---|---|---|
+| GA, the closed-form curvature against the tiny loops | 1.4·10⁻⁸ | 10⁻⁷ | pass |
+| GB, per-tetrahedron continuum summed against the recorded values | 4.1·10⁻¹⁰ | 10⁻⁸ | pass |
+| GC, per-tetrahedron scheme values summed against X·K_W·X and X·C_W·X | 2.5·10⁻¹⁵ | 10⁻¹⁰ | pass |
+| GD, the summed face-error part against the split | 5.6·10⁻¹⁵ | 10⁻¹⁰ of C | pass |
+
+**How much each error falls per step,** for the three fields:
+
+| quantity | level 1 → V2w: tetrahedra / stars / global | moved level 1 → moved V2w: tetrahedra / stars / global |
+|---|---|---|
+| curvature term, 24-ordering average | 2.61, 2.8, 2.72 / 2.49, 2.69, 3.07 / 4.5, sign change, 4.17 | 2.67, 2.85, 2.81 / 2.42, 2.63, 3.03 / 4.62, sign change, 4.17 |
+| curvature term, single ordering | 2.62, 2.8, 2.74 / 2.47, 2.65, 3.09 / 2.84, 0.75, 4.47 | 2.68, 2.86, 2.82 / 2.4, 2.59, 3.04 / 3.03, 1.48, 4.46 |
+| face-error part | 5.17, 5.25, 5.35 / 5.11, 5.18, 5.3 / 5.11, 5.16, 5.38 | 5.6, 5.67, 5.9 / 5.25, 5.3, 5.42 / 5.25, 5.27, 5.51 |
+| interpolation part | 2.91, 2.92, 2.95 / 2.71, 2.78, 2.81 / 2.78, 2.82, 2.8 | 3.01, 3.02, 3.04 / 2.52, 2.58, 2.61 / 2.56, 2.6, 2.58 |
+
+The reference factors are 2.11× (first order) and 4.44× (second order) on the unmoved step, and 2.07× and 4.28× on
+the moved one.
+
+| registered | outcome |
+|---|---|
+| P1: the face-error part falls at least 3× per tetrahedron on both steps | **met** (5.17× at the least) |
+| P2: the curvature term (average) falls at most 2.5× per tetrahedron on both steps | **not met**: 2.61–2.85×, between first and second order |
+| P3: for the curvature term, stars fall at least 3× unmoved and at most 2.5× moved | **not met** on either step: 2.42–3.07× on both, so symmetry makes no difference |
+| P4: the single ordering's density is at least 1.2× the average's on V2w and moved V2w | **not met**: 1.000–1.001 |
+
+**What this means.**
+- **The face-error part.** The second order of the twist part is a local, structural property. The energy lemma can be
+  proved tetrahedron by tetrahedron: L1c's cancellation, carried through the ordering average.
+- **The curvature term.** Its second order is not local, and it does not come from symmetry. None of my registered
+  outcome rows fits; this is the case where the cancellation is global, on both families. It has two ingredients:
+  - an oscillating local error that cancels in the global sum;
+  - a coherent reading-vertex error that the ordering average removes.
+- **Proving it.** A local argument cannot give the curvature term a second-order rate. That would need a global
+  argument (a duality or integration-by-parts identity), or the exact F with quadrature, variant (c′). With the exact
+  F, the curvature coupling has no variational crime. For convergence without a rate, the local first-order bound is
+  enough.
+- **A conjecture, unexamined.** The discrete Bianchi identity, under which the lattice curvature cochain is
+  covariantly closed, may be what makes its interpolation error pair to second order with smooth fields. The
+  interpolation part's 2-form d_A a is not covariantly closed (D_A d_A a = [F ∧ a]), and it shows no extra global
+  cancellation. A test would perturb the curvature cochain by a non-closed one and see whether the global second order
+  disappears.
+- **A caveat on every rate here.** Level 1 and V2w are different constructions, not one refinement family, so a single
+  step's "order" mixes the h-scaling with the two meshes' constants. Comparisons between quantities on the same pair of
+  meshes are more robust than the orders themselves.

@@ -116,3 +116,38 @@ different vertices are rotated relative to each other by a link transport.
 in the returned pairs. Its values are Rayleigh quotients, which can only underestimate the extreme deviation; the
 lemma's bound is at least 10× larger on every mesh, so N1 does not depend on that accuracy.
 
+## Check 2: the certified local constant (registered 17 December, before computing)
+
+**Why.** The first check's deviations came from LOBPCG, a Ritz method. A Ritz estimate suggests the true deviation but
+does not certify it, because it can miss the extreme that has to be bounded. This check certifies both sides of the
+local inequality directly on the small matrices.
+
+**What is certified.** For every tetrahedron t of the five meshes, at s = 1/2, take the scheme's local 18×18 matrices
+as computed: M1_t = (scalar sphere-metric Whitney mass) ⊗ I₃, and M1W_t, the 24-ordering average of the carried form.
+A two-sided bound
+
+(1 − ρ_t⁻) M1_t ≤ M1W_t ≤ (1 + ρ_t⁺) M1_t
+
+is certified by proving two 18×18 matrices positive definite: (1 + ρ_t⁺)M1_t − M1W_t and M1W_t − (1 − ρ_t⁻)M1_t. The
+proof uses `routeB_newchart.verified_inertia`, which includes the rounding of forming each matrix. The values ρ_t^± are
+the floating extremes of the local pencil, pushed out by a relative 10⁻⁶. Write ρ_t = max(ρ_t⁺, ρ_t⁻).
+
+The certificate is for the local matrices as the scheme computes them. Their distance from exact-arithmetic
+quadrature is the separate operator bound already in the replacement-chart receipts (‖δM‖ at most about 3·10⁻¹¹),
+far below any margin here.
+
+**The two targets, reported separately.**
+- **Target 1, a check on the tested meshes.** If ρ = max_t ρ_t < 1, summing the local inequalities gives a certified
+  positive lower bound XᵀM1W X ≥ (1 − ρ) XᵀM1 X on that mesh.
+- **Target 2, what the theorem needs.** The bound must tend to zero along a refinement family. The lemma proves
+  ρ_t ≤ κ_t ε_t ≤ 4 κ_t h_t + O(h_t²), which tends to zero for a shape-regular family (κ bounded). The check reports
+  max_t ρ_t / h_t per mesh as evidence about the sharp constant. Evidence on four meshes is not the proof.
+
+| item | prediction |
+|---|---|
+| C1 | both sides are certified in every tetrahedron of all five meshes |
+| C2 | ρ < 1 on level 1 and V2w (target 1 met on the symmetric family) |
+| C3 | on the moved meshes, ρ ≥ 1: a few badly shaped tetrahedra keep the certified local bound above 1, even though the global deviation is small |
+| C4 | max_t ρ_t / h_t on V2w is at most 1.2× its value on level 1 (a bounded sharp constant along the unmoved step) |
+| consistency | the certified ρ is at least the first check's Ritz deviation on every mesh (local bounds imply the global one) |
+

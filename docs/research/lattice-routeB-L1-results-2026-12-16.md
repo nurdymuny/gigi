@@ -254,7 +254,9 @@ were measured per tetrahedron and per vertex star.
   every tetrahedron's error density, and 5.1–5.4× per vertex star, on both mesh families.
   - So the split's second order on the moved meshes was not a statistical accident; it holds tetrahedron by
     tetrahedron.
-  - The energy lemma for the twist can therefore be local.
+  - So the energy lemma for the twist can start from a local bound. A local bound is an ingredient, not the lemma: the
+    error still has to tend to zero in the spectral argument's global norm, for discrete fields as well as
+    interpolants, as the number of cells grows.
 - **The curvature term is not second order locally, and its global second order is a global cancellation.**
   - Its local error densities fall 2.6–2.85× per tetrahedron and 2.4–3.1× per star, on the symmetric and the moved
     family alike. That is between first and second order, like the interpolation part.
@@ -295,8 +297,10 @@ the moved one.
 | P4: the single ordering's density is at least 1.2× the average's on V2w and moved V2w | **not met**: 1.000–1.001 |
 
 **What this means.**
-- **The face-error part.** The second order of the twist part is a local, structural property. The energy lemma can be
-  proved tetrahedron by tetrahedron: L1c's cancellation, carried through the ordering average.
+- **The face-error part.** The second order of the twist part is a local, structural property: L1c's cancellation,
+  carried through the ordering average, holds tetrahedron by tetrahedron. That is an ingredient of the energy lemma,
+  not the lemma. The spectral argument needs the consistency error to tend to zero in its global norm, for discrete
+  fields, as the number of cells grows.
 - **The curvature term.** Its second order is not local, and it does not come from symmetry. None of my registered
   outcome rows fits; this is the case where the cancellation is global, on both families. It has two ingredients:
   - an oscillating local error that cancels in the global sum;

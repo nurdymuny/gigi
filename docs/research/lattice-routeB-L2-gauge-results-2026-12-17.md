@@ -9,9 +9,10 @@ Bee Rosa Davis · 17 December 2026 · Results of the check registered in
 
 ## In plain words
 
-**The gauge constraint stays uniformly well conditioned.** The lowest eigenvalue of the twisted gauge operator sits at
+**The gauge constraint stays well conditioned on every tested mesh.** The lowest eigenvalue of the twisted gauge operator sits at
 the smooth value 1 on every mesh: 1.009 on level 1, 1.0005 on V2w, and the same on the moved meshes. It approaches
-1 from above as the mesh refines and never drifts towards zero. That is the numerical side of the gauge-slice lemma.
+1 from above as the mesh refines and never drifts towards zero. That supports the gauge-slice lemma on the tested
+meshes. It does not replace mesh-uniform mass estimates and discrete compactness.
 
 **Its low spectrum converges, quickly, with no extra levels.**
 - The lowest four-fold cluster's error falls 17–19× per step.
@@ -63,14 +64,16 @@ meshes it splits slightly.
 
 ## What this means for the lemma
 
-- **Uniform stability.** The discrete gauge operator is uniformly invertible on these meshes, with its lowest
-  eigenvalue converging to the smooth 1 from above. The slice's constraint is therefore uniformly stable, the
-  ingredient a convergence argument needs from L2.
+- **Stability on the tested meshes.** The discrete gauge operator stays well conditioned on all five meshes, with its
+  lowest eigenvalue converging to the smooth 1 from above. That supports the slice lemma. It is not the mesh-uniform
+  bound the lemma states, which needs the mass estimates and discrete compactness for a whole family of meshes.
 - **What the proof rests on.** The gauge map is exact (H0), and the masses approximate the L² products. Writing out the
   mass estimates and the discrete compactness of the slice is what remains of L2. Compactness is supported, for
   the full Hessian on two meshes, by the certified counts with no extra modes.
-- **Q2 is a threshold miss, not an instability.** The coarse meshes push part of the 7-cluster above 7.5, as level 0
-  does at 6.5. No mesh shows an extra low level.
+- **Q2 stays in the record as missed.**
+  - On the coarse meshes, some of the expected modes sit above the cutoff: 8 of the 16 near 7 lie above 7.5 on
+    level 1, and level 0 does the same at 6.5.
+  - That is different from finding spurious modes below the cutoff, and no mesh shows one.
 - **Two caveats.**
   - These are floating eigenvalues with small residuals. This is numerical evidence for a lemma, not a certificate.
   - As in L1, level 1 and V2w are different constructions, so the orders are single-step readings.

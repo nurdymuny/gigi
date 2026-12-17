@@ -321,3 +321,14 @@ Recorded after the [L1 results](lattice-routeB-L1-results-2026-12-16.md), includ
 curvature term. Before any change of scheme, the discrete Bianchi identity is to be tested as the source of the global
 cancellation. Variant (c′), with the exact F, is deferred until a rate theorem is attempted. Nothing certified changes.
 
+**Review, 17 December.** I keep variant (c) and aim for convergence without a rate. Two points of discipline for the
+proof:
+- **The global norm.** Local consistency errors getting smaller is encouraging, but they must tend to zero in the global
+  norm used for the spectral argument, as the number of cells grows.
+- **The tested meshes.** The gauge results support the slice lemma on those meshes. They do not replace mesh-uniform
+  mass estimates and discrete compactness.
+
+That is a reason to keep the next proof step narrow, not to change schemes or chase a rate. The missed count in L2 stays
+in the record: on the coarse meshes some of the expected modes sit above the cutoff, which is different from finding
+spurious modes below it.
+

@@ -5,6 +5,18 @@ the 3⊠3 midpoint doublet certified on V2w, the well-centred level-2 mesh of
 [D3](lattice-D3-wellcentred-search-2026-12-15.md). The level-2 code is unchanged except for the mesh. Receipts:
 `stageD_level2w.{json,log}`; the comparison is `stageD_level2w_score.py` → `stageD_level2w_score.txt`.
 
+> **Update, 16 December 2026.** This certificate's sign test and basis distance left out some rounding. The
+> [rigorous replay](lattice-stageD-step0-rigorous-replay-2026-12-16.md) closes both. It changes nothing qualitative:
+> the counts, the parities and the identification all pass again. It widens the enclosures:
+>
+> | quantity | this note | rigorous replay |
+> |---|---|---|
+> | centre error | [0.0148334599, 0.0148340925] | [0.0148306139, 0.0148369386] |
+> | split | [0.0014206840, 0.0014219490] | [0.0014149919, 0.0014276411] |
+> | sin θ_max | ≤ 0.003064 | ≤ 0.003207 |
+>
+> The digits below are this note's original ones.
+
 ## In plain words
 
 **Identification passes on V2w, so the sweep proceeds there.**

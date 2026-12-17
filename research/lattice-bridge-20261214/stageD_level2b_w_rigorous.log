@@ -1,0 +1,24 @@
+[   49.2s] level 2w: 13680 points, 97680 links; 3x3 block 369/52
+[   81.4s] inputs: points 6.3e-16, *1 3.7e-16, *2 8.4e-14, U0 7.1e-16
+[  127.1s] gate 1: mirror-even invariant link fields 14 (Gamma-invariant 41, mirror trace -13.000000000; 19 orbits); gauge fields 0 (Gamma-invariant 4, mirror trace -4.000000000); rank of G on them 0 (singular values [] vs radius 0.0e+00; certified True); directions that can move: n = 14
+[  159.0s] gate 2 (amendment 2): orbit chart from 19 orbits: per-entry bound 1.5e-12 (column bound 8.0e-10) against the projection route's 1.4e-11; same subspace: smallest cosine 1.000000000000
+[  172.6s] gate 2: chart of 14 direction(s); dx 8.0e-10 (per entry 1.5e-12); Newton 3 steps, |t~|_max 1.917501e-04; DF eigenvalues in [150.0123, 9882.0173] (0 negative)
+[  280.2s] gate 2 (amendment 2): triangle weights as Arb balls from 26 orbit intervals
+[  302.7s]     gradient at U*(t~) as balls: 22s
+[  315.9s]     F(t~) as balls: 36s; mid [-8.38129089902609e-14, -2.9656985266971176e-14, -1.767915843368496e-13]...
+[  316.0s] gate 2: F(t~) in Arb balls: max radius 2.3e-10 (the a priori bound was 4.6e-09); |Y F| <= 1.46e-12 (a priori route: 4.30e-11)
+[  316.0s] gate 2: |F(t~)| 3.60e-14 (+- 4.6e-09); |I - Y DF| 2.21e-06; ||Y|| 9.435e-03; L3 9.064e+03; certified: one root in the box of radius 1.46e-12, unique up to 8.35e-04 -> True
+[  317.1s] gate 2: chart tangents + gauge directions at the root: rank 14 of 14, smallest singular value 2.920e+00 vs radius 4.8e-09 -> they span the fixed tangent space: True
+[  402.7s] gate 2: background over the box carried as 9.21e-13 per entry (control 7.05e-16)
+[  403.0s] inputs: points 6.3e-16, *1 3.7e-16 (19 link orbits), *2 8.4e-14 (26 triangle orbits), U0 9.2e-13
+[ 1028.4s] weight bases: links 369 (sigma_m 2.451e+00, next 2.9e-14; dV 2.6e-10 = min(Wedin inf, residual 2.6e-10)), gauge 52 (next 6.6e-15; dW 3.3e-12); ||dH|| 2.84e-09, ||dG|| 4.43e-11
+[ 1105.8s] reduction controls: residuals H 3.6e-15, M1 3.9e-15, G 4.6e-15, G^T M1 3.4e-15, mirror 9.2e-15 / 5.4e-15 (|M G - G M| 1.0e-15); constraint 52 x 369: smallest singular value 2.183e-02 vs 10 x radius 6.3e-09 -> pass True
+[ 1105.9s] reduced block: 369 copies, 52 constraints, 317 in the slice; lowest lines [6.014120647, 6.015541711, 111.37195471, 113.059033722]; eA 1.80e-07, eB 8.8e-11, eC 6.3e-10
+[ 1106.3s] counts: N(5.000000) = 0 (min|eig| 1.7e-03 vs 2.0e-07); N(7.000000) = 2 (min|eig| 1.2e-03 vs 2.0e-07); N(6.000000) = 0 (min|eig| 4.4e-04 vs 2.0e-07); N(40.000000) = 2 (min|eig| 2.1e-04 vs 2.0e-07); N(79.000000) = 2 (min|eig| 1.1e-04 vs 2.0e-07); N(6.014831) = 1 (min|eig| 2.2e-05 vs 2.0e-07)
+[ 1111.7s] parities: even part 165 copies (17 constraints): N(5), N(7), N(mid) = 0, 1, 1; odd part 204 (35): 0, 1, 0; one of each in [5, 7]: True; lower line even (mirror split errors 6.5e-09, 1.2e-10)
+[ 1120.2s] enclosures (per line): eta [1e-05, 1e-05]; c in [0.0148211793, 0.0148411793], |c| <= 0.0148411793; d in [0.0014010643, 0.0014410643]
+[ 1190.4s] image error: quadrature 7.4e-95/field (rho = 300), exp(tau Y) 1.4e-12/field (max eig residual 1.5e-15, pi_j unitarity 1.8e-15), smooth vectors 3.2e-11/field (sin 7.5e-13), arithmetic 2.1e-11; ||dM||_F <= 2.24e-10
+[ 1219.6s] overlap: sin_max 0.003056959 (+- 3.5e-12); pair vs exact 6.5e-04; image (Wedin sigma_2 1.446e+01, sigma_3 4.5e-15, M1, outside the basis 3.5e-15, projection) 1.30e-08; basis/slice 8.8e-07; metric 3.4e-07; certified bound 0.003705
+[ 1409.5s] off-shell (unrelaxed): ||grad S|| 4.1780e-12 (share in 1x1 0.155769, mirror-odd part 7.8e-01, dS/ds -1.1e-13); doublet-gauge coupling 7.491e-14 (slice residual 1.0e-11); coupling / split 0.0000
+[ 1409.9s] gate 3: delta c in [-1.576e-05, +1.057e-05] (below 0.00148); delta d in [-2.658e-05, +2.607e-05] (below 0.000142) -> the improvement holds at the lattice's own stationary point, within materiality; relaxed-to-relaxed: level-1 lower / level-2 upper = 3.712 (|c|), 5.127 (d)
+replay: masses positive definite: True (3 pencils); delta c [-1.5759203561671598e-05, 1.0565351757918506e-05] (before: [-1.291315334572829e-05, 7.719302185016375e-06]); delta d [-2.6576775708164746e-05, 2.6072334931015462e-05] (before: [-2.0884678211707808e-05, 2.038023284978152e-05]); verdict: the improvement holds at the lattice's own stationary point, within materiality

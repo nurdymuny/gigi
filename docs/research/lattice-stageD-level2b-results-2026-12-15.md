@@ -124,6 +124,11 @@ The restricted midpoint was a valid benchmark at level 1 (square 1b) and is agai
 
 Receipts: `stageD_level2b_w.{json,log}`. The code is Amendment 2's, unchanged. The control is sweep step 0.
 
+> **Update, 16 December 2026.** The [rigorous replay](lattice-stageD-step0-rigorous-replay-2026-12-16.md) of this
+> check uses a corrected sign test and basis bound, on the rigorously replayed step 0.
+> - The changes become Δc ∈ [−1.576·10⁻⁵, +1.057·10⁻⁵] and Δd ∈ [−2.658·10⁻⁵, +2.608·10⁻⁵], still both below.
+> - The box radius in gate 2 is 1.46209983·10⁻¹². It is an upper bound, so it should read 1.47·10⁻¹², not 1.46·10⁻¹².
+
 **In plain words.** On V2w the doublet's coupling to the gauge directions was 46% of the split at the prescribed field,
 which is why this was measured. Relaxing to the lattice's own stationary point still moved nothing that matters: the
 centre by about 1% of its threshold, the split by about 15%.

@@ -1,0 +1,39 @@
+step 0 (old sign test, old basis bound) (stageD_level2w.json)
+  counts N(5, 7, 6, 40, 79, mid) = [0, 2, 0, 2, 2, 1], all certified: True; smallest margin 2416 (rounded down); sign radius at sigma = 5: 9.5e-9
+  dV 2.4e-12, dW 5.7e-13, eA 7.8e-9
+  parities: one of each in [5, 7]: True, lower line even, sectors certified: True
+  line half-widths (eta): [3.162277660168379e-07, 3.162277660168379e-07]
+  centre error in [0.0148334599, 0.0148340925]; split in [0.0014206840, 0.0014219490]; both away from zero: True
+  overlap bound sin(theta_max) <= 0.003064; identification: {'I1_overlap': True, 'I2_parities': True, 'I3_counts': True, 'all': True}
+
+replay: verified sign test only (stageD_level2w_verified.json)
+  counts N(5, 7, 6, 40, 79, mid) = [0, 2, 0, 2, 2, 1], all certified: True; smallest margin 972 (rounded down); sign radius at sigma = 5: 2.3e-8
+  dV 2.4e-12, dW 5.7e-13, eA 7.8e-9
+  parities: one of each in [5, 7]: True, lower line even, sectors certified: True
+  line half-widths (eta): [1e-06, 1e-06]
+  centre error in [0.0148327762, 0.0148347763]; split in [0.0014193165, 0.0014233166]; both away from zero: True
+  overlap bound sin(theta_max) <= 0.003064; identification: {'I1_overlap': True, 'I2_parities': True, 'I3_counts': True, 'all': True}
+  reduced masses positive definite: True (3 pencils)
+
+replay: verified sign test + rigorous basis bound (stageD_level2w_rigorous.json)
+  counts N(5, 7, 6, 40, 79, mid) = [0, 2, 0, 2, 2, 1], all certified: True; smallest margin 367 (rounded down); sign radius at sigma = 5: 6.1e-8
+  dV 5.8e-11, dW 3.4e-12, eA 4.5e-8
+  parities: one of each in [5, 7]: True, lower line even, sectors certified: True
+  line half-widths (eta): [3.162277660168379e-06, 3.162277660168379e-06]
+  centre error in [0.0148306139, 0.0148369386]; split in [0.0014149919, 0.0014276411]; both away from zero: True
+  overlap bound sin(theta_max) <= 0.003207; identification: {'I1_overlap': True, 'I2_parities': True, 'I3_counts': True, 'all': True}
+  reduced masses positive definite: True (3 pencils)
+  rigorous basis (links, 369 of 293040): ||V^T V - I|| <= 4.6e-11, evaluation rounding <= 1.2e-11, residual <= 1.2e-11, projector error 6.4e-13, distance <= 5.8e-11
+  rigorous basis (sites, 52 of 41040): ||V^T V - I|| <= 1.7e-12, evaluation rounding <= 1.4e-12, residual <= 1.5e-12, projector error 2.5e-13, distance <= 3.4e-12
+
+floating lines of stageD_level2w_verified.json differ from step 0's by ['9.3e-13', '6.1e-14'] (the pipeline reran; threaded sums are not bit-reproducible)
+floating lines of stageD_level2w_rigorous.json differ from step 0's by ['9.3e-13', '6.1e-14'] (the pipeline reran; threaded sums are not bit-reproducible)
+
+relaxation check (old) (stageD_level2b_w.json): verdict: the improvement holds at the lattice's own stationary point, within materiality
+  at the relaxed point: identification {'I1_overlap': True, 'I2_parities': True, 'I3_counts': True, 'all': True}; line half-widths [1e-05, 1e-05]; centre error in [0.0148211793, 0.0148411794]; split in [0.0014010643, 0.0014410644]; sin(theta_max) <= 0.004062
+  change in the centre error in [-0.000012914, 0.000007720] (below the threshold 1.48e-3); change in the split in [-0.000020885, 0.000020381] (below the threshold 1.42e-4)
+  largest |change|: centre 1.3e-5, split 2.1e-5
+relaxation check, rigorous replay (stageD_level2b_w_rigorous.json): verdict: the improvement holds at the lattice's own stationary point, within materiality
+  at the relaxed point: identification {'I1_overlap': True, 'I2_parities': True, 'I3_counts': True, 'all': True}; line half-widths [1e-05, 1e-05]; centre error in [0.0148211793, 0.0148411794]; split in [0.0014010643, 0.0014410644]; sin(theta_max) <= 0.003706
+  change in the centre error in [-0.000015760, 0.000010566] (below the threshold 1.48e-3); change in the split in [-0.000026577, 0.000026073] (below the threshold 1.42e-4)
+  largest |change|: centre 1.6e-5, split 2.7e-5

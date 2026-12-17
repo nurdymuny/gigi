@@ -1,0 +1,23 @@
+relative errors of the interpolant energies against the continuum, per field (seeds 7, 8, 9)
+  mesh   0 (h 0.6283): twisted mass [-0.176745, -0.163658, -0.162956], curl [-0.110458, -0.104018, -0.11557], curvature [-0.212326, -0.027639, -0.336804]; untwisted mass [-0.149353, -0.134733, -0.134829], curl [-0.106242, -0.109794, -0.108879]
+  mesh   1 (h 0.3881): twisted mass [-0.0217, -0.022244, -0.02122], curl [-0.005512, -0.00502, -0.007661], curvature [-0.039978, -0.000791, -0.080613]; untwisted mass [-0.022081, -0.02235, -0.022345], curl [-0.015169, -0.015424, -0.015358]
+  mesh  2w (h 0.1842): twisted mass [-0.008001, -0.007504, -0.007405], curl [-0.00403, -0.003775, -0.004449], curvature [-0.008892, 9.9e-05, -0.019332]; untwisted mass [-0.006951, -0.006423, -0.006425], curl [-0.004846, -0.004995, -0.004956]
+  mesh  1m (h 0.4856): twisted mass [-0.019151, -0.020805, -0.019522], curl [-0.002821, -0.002481, -0.005225], curvature [-0.045298, -0.001873, -0.08461]; untwisted mass [-0.020673, -0.021823, -0.0217], curl [-0.014712, -0.014792, -0.014821]
+  mesh 2wm (h 0.2347): twisted mass [-0.007979, -0.00754, -0.007442], curl [-0.003909, -0.003655, -0.004358], curvature [-0.0098, 0.000172, -0.020286]; untwisted mass [-0.007009, -0.006529, -0.006526], curl [-0.004957, -0.005101, -0.005065]
+
+unmoved, 1 -> 2w: h ratio 2.107 (first order 2.11x, second order 4.44x)
+  twisted mass: error falls by [2.71, 2.96, 2.87]
+  twisted curl: error falls by [1.37, 1.33, 1.72]
+  twisted curv: error falls by [4.5, 7.96, 4.17]
+  untwisted mass: error falls by [3.18, 3.48, 3.48]
+  untwisted curl: error falls by [3.13, 3.09, 3.1]
+moved, 1m -> 2wm: h ratio 2.069 (first order 2.07x, second order 4.28x)
+  twisted mass: error falls by [2.4, 2.76, 2.62]
+  twisted curl: error falls by [0.72, 0.68, 1.2]
+  twisted curv: error falls by [4.62, 10.87, 4.17]
+  untwisted mass: error falls by [2.95, 3.34, 3.32]
+  untwisted curl: error falls by [2.97, 2.9, 2.93]
+
+N2, unmoved half (falls by at least 3x): met (smallest 4.17x)
+N2, moved half (falls by at most 2.5x, the registered prediction of first order): not met (smallest 4.17x)
+N2 as registered: not met

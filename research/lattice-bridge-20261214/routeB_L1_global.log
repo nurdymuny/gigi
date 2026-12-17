@@ -1,0 +1,18 @@
+[    2.8s] continuum rule: 307200 points, volume 19.739208802176 (2 pi^2 = 19.739208802179); check rule 600000 points, volume 19.739208802179
+[ 3638.5s] s = 0.5: continuum integrals per field [{'mass': 265.65920092, 'curl': 765.31132307, 'curv': 5.22117257}, {'mass': 488.8128952, 'curl': 1390.29494089, 'curv': 61.34050108}, {'mass': 374.76805158, 'curl': 1146.92742247, 'curv': -63.00809163}]; rule check (field 0, finer rule) {mass: 1.6e-13, curl: 1.5e-12, curv: 2.8e-10}
+[ 7222.5s] s = 0.0: continuum integrals per field [{'mass': 265.65920092, 'curl': 401.27070846, 'curv': 0.0}, {'mass': 488.8128952, 'curl': 707.22002189, 'curv': 0.0}, {'mass': 374.76805158, 'curl': 472.0755986, 'curv': 0.0}]; rule check (field 0, finer rule) {mass: 1.6e-13, curl: 7.9e-12, curv: 0.0e+00}
+[ 7239.6s] mesh 0 (h 0.6283): twisted rel errors mass [-0.176745, -0.163658, -0.162956], curl [-0.110458, -0.104018, -0.11557], curvature [-0.212326, -0.027639, -0.336804]; untwisted mass [-0.149353, -0.134733, -0.134829], curl [-0.106242, -0.109794, -0.108879]
+[ 7505.3s] mesh 1 (h 0.3881): twisted rel errors mass [-0.0217, -0.022244, -0.02122], curl [-0.005512, -0.00502, -0.007661], curvature [-0.039978, -0.000791, -0.080613]; untwisted mass [-0.022081, -0.02235, -0.022345], curl [-0.015169, -0.015424, -0.015358]
+[ 9596.6s] mesh 2w (h 0.1842): twisted rel errors mass [-0.008001, -0.007504, -0.007405], curl [-0.00403, -0.003775, -0.004449], curvature [-0.008892, 9.9e-05, -0.019332]; untwisted mass [-0.006951, -0.006423, -0.006425], curl [-0.004846, -0.004995, -0.004956]
+[ 9888.7s] mesh 1m (h 0.4856): twisted rel errors mass [-0.019151, -0.020805, -0.019522], curl [-0.002821, -0.002481, -0.005225], curvature [-0.045298, -0.001873, -0.08461]; untwisted mass [-0.020673, -0.021823, -0.0217], curl [-0.014712, -0.014792, -0.014821]
+[12221.6s] mesh 2wm (h 0.2347): twisted rel errors mass [-0.007979, -0.00754, -0.007442], curl [-0.003909, -0.003655, -0.004358], curvature [-0.0098, 0.000172, -0.020286]; untwisted mass [-0.007009, -0.006529, -0.006526], curl [-0.004957, -0.005101, -0.005065]
+[12221.6s] 1 -> 2w: twisted rel_mass error ratios [2.71, 2.96, 2.87]
+[12221.6s] 1 -> 2w: twisted rel_curl error ratios [1.37, 1.33, 1.72]
+[12221.6s] 1 -> 2w: twisted rel_curv error ratios [4.5, 7.96, 4.17]
+[12221.6s] 1 -> 2w: untwisted rel_mass error ratios [3.18, 3.48, 3.48]
+[12221.6s] 1 -> 2w: untwisted rel_curl error ratios [3.13, 3.09, 3.1]
+[12221.6s] 1m -> 2wm: twisted rel_mass error ratios [2.4, 2.76, 2.62]
+[12221.6s] 1m -> 2wm: twisted rel_curl error ratios [0.72, 0.68, 1.2]
+[12221.6s] 1m -> 2wm: twisted rel_curv error ratios [4.62, 10.87, 4.17]
+[12221.6s] 1m -> 2wm: untwisted rel_mass error ratios [2.95, 3.34, 3.32]
+[12221.6s] 1m -> 2wm: untwisted rel_curl error ratios [2.97, 2.9, 2.93]

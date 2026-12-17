@@ -2,8 +2,7 @@
 
 Bee Rosa Davis · 16 December 2026 · Results of the checks registered in
 [the L1 registration](lattice-routeB-L1-twisted-consistency-registration-2026-12-16.md), with the proofs they support.
-This note covers the face-level part: N0, N1 and one exploratory fit. The global checks N2–N4 get their own section when
-they finish.
+This note covers the face-level part (N0, N1 and one exploratory fit) and, in its last section, the global checks N2–N4.
 
 **Receipts** (in `research/lattice-bridge-20261214/`):
 - `routeB_L1.py` → `routeB_L1_N1.{json,log}`;
@@ -118,5 +117,54 @@ errors through Ē (carried to the tetrahedron's base), up to O(F h²) frame corr
   - The Whitney 2-form interpolation itself is not mean-preserving.
   - That affects interpolant-based energies even without any twist. A conforming eigenvalue argument handles it through
     the Galerkin structure, not through interpolant consistency.
-- **The curvature term and the twisted mass** are the global checks still running (N2–N4).
+- **The energy-level checks** are in the last section. The curvature term passes at second order; the twisted curl
+  energy does not yet show its order.
 - **The remainder in L1b** still needs to be written out with explicit constants.
+
+## The global checks (N2–N4)
+
+**Receipts:** `routeB_L1_global.py` → `routeB_L1_global.{json,log}`; the scoring is `routeB_L1_global_score.py` →
+`routeB_L1_global_score.txt`.
+- The continuum integrals agree between two quadrature rules to 3·10⁻¹⁰ or better, relatively, far below the errors
+  measured.
+- The tiny-loop extrapolation inside the continuum densities is not separately bounded.
+
+**In plain words.**
+- **The curvature term converges at second order on every mesh, the moved ones included.**
+  - I had registered the opposite for the moved meshes: first order, because the 2-form interpolant is not
+    mean-preserving. That prediction failed, so N2 as registered is not met, in the good direction.
+  - Per the registration, this means a cancellation I have not identified. A candidate is variant (c)'s average over
+    the 24 vertex orderings, the averaging that turned out to be the curl's mechanism at face level. That is a
+    conjecture, with a cheap test: the same term with one fixed ordering per tetrahedron, on the moved meshes.
+- **The mass converges between first and second order,** twisted and untwisted alike. So that comes from the Whitney
+  mass on these meshes, not from the twist.
+- **The twisted curl energy did not converge over this step.** This is the important open item.
+  - The untwisted control's error falls about 3× per step.
+  - The twisted one fell 1.3–1.7× on the unmoved meshes and not at all on the moved ones, to 0.37–0.45% at the finer
+    level.
+  - At level 1 its relative error (0.50–0.77%) is well below the untwisted one (1.5%). That suggests two error sources
+    of opposite sign partly cancelling there. With two levels I cannot separate a cancellation from a stall.
+
+**Results.** Each entry is the factor by which the error falls from the coarse mesh to the fine one, for the three
+fields. The reference factors are h_coarse/h_fine and its square.
+
+| check | unmoved: level 1 → V2w (h ratio 2.107; second order 4.44×) | moved: 1m → 2wm (2.069; 4.28×) | verdict |
+|---|---|---|---|
+| N2, curvature term | 4.5, 7.96, 4.17 | 4.62, 10.87, 4.17 | unmoved half met; moved half (registered first order) **not met**: second order there too |
+| N3, mass, twisted | 2.71, 2.96, 2.87 | 2.4, 2.76, 2.62 | diagnostic |
+| N3, mass, untwisted | 3.18, 3.48, 3.48 | 2.95, 3.34, 3.32 | diagnostic |
+| N4, curl, twisted | 1.37, 1.33, 1.72 | 0.72, 0.68, 1.2 | diagnostic: no convergence shown over this step |
+| N4, curl, untwisted | 3.13, 3.09, 3.1 | 2.97, 2.9, 2.93 | diagnostic |
+
+The second field's curvature error changes sign between the levels (−0.000791 to +0.000099 unmoved, −0.001873 to
++0.000172 moved), so its factor is not a rate.
+
+**What this means for the lemmas.**
+- The face-level lemmas L1a–c stand.
+- The energy-level statement is now the real question. The interpolant's curl energy is the quantity a consistency
+  lemma bounds, and it does not yet show its order.
+- Two checks, to register before running, would settle the next step:
+  - split the twisted curl-energy error into its 2-form interpolation part and its face-error part, on the existing
+    meshes;
+  - the ordering-average test for the curvature cancellation.
+- A third mesh level would also separate a cancellation from a stall, but no such mesh exists yet.

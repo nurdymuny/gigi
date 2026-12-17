@@ -809,6 +809,341 @@ def merge_gates(out_path, base_path, *part_paths):
     print(json.dumps(res["provenance"], indent=1))
 
 
+# ------------------------------------------------------------------ step 2b: the midpoint-read lift
+# Registration docs/research/lattice-routeB-L1-crime2b-registration-2026-12-17.md (f4a4a290). Y_e = Ad(V_e)^T X_e with
+# V_e the background at s/2 (the transport along the arc to its midpoint); exact blocks T^T A T, T^T N T, T^T L T.
+def half_intervals(C, pts):
+    """V_e = exp((1/4) log(x^-1 y)) per link, for s = 1/2: the half-angle formula (1 + q)/|1 + q| applied twice to
+    h = x^-1 y, as 2x2 complex intervals in the layout of stageD_square1b.u0_intervals."""
+    out = []
+    for (x, y) in C.edges:
+        px, py = pts[x], pts[y]
+        a0, b0, c0, d0 = px[0], -px[1], -px[2], -px[3]
+        a1, b1, c1, d1 = py
+        h = [a0 * a1 - b0 * b1 - c0 * c1 - d0 * d1, a0 * b1 + b0 * a1 + c0 * d1 - d0 * c1,
+             a0 * c1 - b0 * d1 + c0 * a1 + d0 * b1, a0 * d1 + b0 * c1 - c0 * b1 + d0 * a1]
+        q = [h[0] + 1, h[1], h[2], h[3]]
+        n_ = L2.iv.sqrt(sum(t * t for t in q)); q = [t / n_ for t in q]
+        v = [q[0] + 1, q[1], q[2], q[3]]
+        n2 = L2.iv.sqrt(sum(t * t for t in v)); v = [t / n2 for t in v]
+        out.append([[(v[0], v[1]), (v[2], v[3])], [(-v[2], v[3]), (v[0], -v[1])]])
+    return out
+
+
+def prep2b(out_path, step2_prep):
+    """dev_V (the floating half transports against their exact enclosures) for every mesh, with step 2's inputs."""
+    base = json.load(open(step2_prep))
+    t0 = time.time()
+    for name in MESHES:
+        C, T = mesh_for(name)
+        pts, dev_P = exact_points(name, C)
+        assert abs(dev_P - base[name]["dev_P"]) <= 1e-30
+        bgV = C.background(0.25)
+        base[name]["dev_V"] = float(Q.dev_from_intervals(bgV["U"], half_intervals(C, pts)))
+        print(f"[{time.time() - t0:7.1f}s] {name}: dev_V {base[name]['dev_V']:.3e}", flush=True)
+        json.dump(base, open(out_path, "w"), indent=1)
+
+
+def ad_radius(dev):
+    """The certified builder's entrywise bound on |Ad(V_exact) - ad_batch(V_float)| for |V_exact - V_float| <= dev."""
+    return (4 * dev + 2 * dev ** 2 + 2 * CE.gam(20) * (1 + 4 * dev)) * SAFE
+
+
+def lift_blocks(adV, eidx, rV):
+    """Tb[t, p] = Ad(V_e)^T for the cell's six edges (MR, radius rV): Y_p = Tb[t, p] X_p."""
+    m = np.transpose(adV[eidx], (0, 1, 3, 2))
+    return MR(m, np.full(m.shape, rV))
+
+
+def transform(Tb, B):
+    """T^T B T for block-diagonal T (blocks Tb), on (n, 18, 18) MR matrices, symmetrised."""
+    n = B.m.shape[0]
+    B5 = MR(B.m.reshape(n, 6, 3, 6, 3), B.r.reshape(n, 6, 3, 6, 3))
+    O = ein("tpki,tpkql,tqlj->tpiqj", Tb, B5, Tb)
+    return sym(MR(O.m.reshape(n, 18, 18), O.r.reshape(n, 18, 18)))
+
+
+def run_part2b(name, lo, hi, out_path, prep_path, chunk=1000):
+    """Step 2b: the pinned and the midpoint-read lift, certified in the same run, at s = 1/2."""
+    t0 = time.time()
+    log = lambda m: print(f"[{time.time() - t0:7.1f}s] {m}", flush=True)       # noqa: E731
+    s = 0.5
+    C, T = mesh_for(name)
+    pr = json.load(open(prep_path))[name]
+    dev_P, dev_U, dev_V = pr["dev_P"], pr["dev_U"], pr["dev_V"]
+    bg = C.background(s)
+    adV = C.background(s / 2)["adU"]
+    rV = ad_radius(dev_V)
+    hi = min(hi, len(T))
+    N = N_RULE[name]
+    pts = rule_points(N, gauss_rule(N))
+    forms = CC.exact_forms()
+    log(f"2b mesh {name}: tets {lo}..{hi - 1} of {len(T)}; dev_P {dev_P:.1e}, dev_U {dev_U:.1e}, dev_V {dev_V:.1e}; N = {N}")
+    rng = np.random.default_rng(W3_SEED + MESHES.index(name))
+    Xg = rng.standard_normal(3 * C.nE)
+    E_ = np.array(C.edges)
+    harc = np.arccos(np.clip(np.einsum("ea,ea->e", C.P[E_[:, 0]], C.P[E_[:, 1]]), -1, 1))
+    keys = ("eps", "eps_f", "push_E", "mu", "mu_f", "push_M", "w2_A", "w2_N", "w2_L", "w2_S", "w2_M")
+    acc = {f"{lift}_{k}": [] for lift in ("pin", "mid") for k in keys}
+    acc.update(h=[], D4m=[], D4r=[], sign_ok=[], vol_m=[], vol_r=[])
+    lows = {f"{lift}_{k}": [] for lift in ("pin", "mid") for k in ("E", "M")}
+    sums = dict(S=0.0, M=0.0)
+    for c0 in range(lo, hi, chunk):
+        Tc = T[c0:min(c0 + chunk, hi)]
+        S, M, eidx = scheme_blocks(C, bg, C.P, dev_P, dev_U, Tc, forms)
+        ref = reference_blocks(C.P, dev_P, Tc, s, N, pts)
+        Tb = lift_blocks(adV, eidx, rV)
+        ref_mid = dict(A=transform(Tb, ref["A"]), N=transform(Tb, ref["N"]), L=transform(Tb, ref["L"]))
+        for lift, R_ in (("pin", ref), ("mid", ref_mid)):
+            cert = certify_chunk(S, M, R_)
+            for k in keys:
+                acc[f"{lift}_{k}"].append(cert[k])
+            lows[f"{lift}_E"].append((cert["lowE"], c0 + cert["lowE_t"])); lows[f"{lift}_M"].append((cert["lowM"], c0 + cert["lowM_t"]))
+        acc["h"].append(harc[eidx].max(1))
+        g = ref["geo"]
+        acc["D4m"].append(g["D4"].m); acc["D4r"].append(g["D4"].r); acc["sign_ok"].append(g["sign_ok"])
+        acc["vol_m"].append(ref["vol"].m); acc["vol_r"].append(ref["vol"].r)
+        Xt = Xg.reshape(-1, 3)[eidx].reshape(len(Tc), 18)
+        sums["S"] += float(np.einsum("ta,tab,tb->", Xt, S.m, Xt)); sums["M"] += float(np.einsum("ta,tab,tb->", Xt, M.m, Xt))
+        log(f"  tets {c0 + len(Tc)}/{hi}: pinned eps max {np.max(acc['pin_eps'][-1]):.4e}, mu max {np.max(acc['pin_mu'][-1]):.4e}; "
+            f"midpoint eps max {np.max(acc['mid_eps'][-1]):.4e}, mu max {np.max(acc['mid_mu'][-1]):.4e}")
+    out = {k: np.concatenate(v) for k, v in acc.items()}
+    for k, v in lows.items():
+        out[f"low_{k}"] = np.array(max(v))
+    out["sumS"] = np.array(sums["S"]); out["sumM"] = np.array(sums["M"])
+    out["meta"] = np.array(json.dumps(dict(mesh=name, s=s, lo=lo, hi=hi, N=N, dev_P=dev_P, dev_U=dev_U, dev_V=dev_V, rV=rV,
+                                           seconds=time.time() - t0)))
+    np.savez(out_path, **out)
+    log(f"done: {out_path}")
+
+
+def launch2b(out_dir, jobs):
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    ntet = {"0": 600, "1": 10800, "1m": 10800, "2w": 84000, "2wm": 84000}
+    tasks = []
+    for name, s, parts in PLAN:
+        if s == 0:
+            continue
+        step = -(-ntet[name] // parts)
+        for p in range(parts):
+            lo_, hi_ = p * step, min((p + 1) * step, ntet[name])
+            tag = f"{name}_2b_{p:03d}"
+            if (out_dir / f"{tag}.npz").exists():
+                continue
+            tasks.append((tag, [sys.executable, "-s", "-B", str(Path(__file__)), "part2b", name, str(lo_), str(hi_),
+                                str(out_dir / f"{tag}.npz"), str(out_dir / "prep2b.json")]))
+    running = []
+    t0 = time.time()
+    while tasks or running:
+        while tasks and len(running) < jobs:
+            tag, cmd = tasks.pop(0)
+            fh = open(out_dir / f"{tag}.log", "w")
+            running.append((tag, subprocess.Popen(cmd, stdout=fh, stderr=subprocess.STDOUT), fh))
+        time.sleep(5)
+        still = []
+        for tag, pr, fh in running:
+            if pr.poll() is None:
+                still.append((tag, pr, fh))
+            else:
+                fh.close()
+                print(f"[{time.time() - t0:7.1f}s] {tag} exit {pr.returncode}; {len(tasks)} queued", flush=True)
+        running = still
+
+
+# ------------------------------------------------------------------ step 2b: lift gates and the defect diagnostic
+def gate_L1(C, rng, n=200):
+    """L1: RK4 transport of A = s theta along the arc from x_e to its midpoint against V_e (background at s/2)."""
+    V = C.background(0.25)["U"]
+    E_ = np.array(C.edges)
+    worst = 0.0
+    for e in rng.choice(len(E_), size=min(n, len(E_)), replace=False):
+        x, y = C.P[E_[e, 0]], C.P[E_[e, 1]]
+        x = x / np.linalg.norm(x); y = y / np.linalg.norm(y)
+        m = (x + y) / np.linalg.norm(x + y)
+        T_ = rk4_transport(x, m, None, 0.0, steps=64)
+        worst = max(worst, float(np.abs(T_ - V[e]).max() / np.abs(V[e]).max()))
+    return worst
+
+
+def gate_L2(C):
+    """L2: on every edge, the reversed reading carried to the midpoint (half transport computed independently for the
+    reversed arc) equals minus the midpoint coefficient."""
+    rng = np.random.default_rng(11)
+    E_ = np.array(C.edges)
+    adU = C.background(0.5)["adU"]; adV = C.background(0.25)["adU"]
+    X = rng.standard_normal((len(E_), 3))
+    Y = np.einsum("eki,ek->ei", adV, X)                                     # Ad(V)^T X
+    Pn = C.P / np.linalg.norm(C.P, axis=1)[:, None]
+    th, u = L.geodesic(L.qm(Pn[E_[:, 1]]), L.qm(Pn[E_[:, 0]]))              # the reversed arc y -> x
+    Vr = L.expu(th, u, 0.25)
+    adVr = L.ad(Vr)
+    Xrev = -np.einsum("eki,ek->ei", adU, X)                                 # -Ad(U_xy)^T X: the reading at y
+    Yrev = np.einsum("eki,ek->ei", adVr, Xrev)                              # Ad(V_rev)^T X_rev
+    return float(np.abs(Yrev + Y).max() / np.abs(Y).max())
+
+
+def gate_L3(C, T, rng, nfaces=3000):
+    """L3: tangential traces of the midpoint-lifted field on sampled shared faces, each cell with its own T_t."""
+    adV = C.background(0.25)["adU"]
+    faces = {}
+    for ti, tet in enumerate(T):
+        for o in range(4):
+            faces.setdefault(tuple(int(v) for v in np.delete(tet, o)), []).append(ti)
+    keys = list(faces)
+    pick = rng.choice(len(keys), size=min(nfaces, len(keys)), replace=False)
+    Xg = rng.standard_normal((C.nE, 3))
+    worst = scale = tie = 0.0
+    for kf in pick:
+        f = keys[kf]
+        mu = rng.dirichlet(np.ones(3))
+        vals = []
+        for ti in faces[f]:
+            tet = [int(v) for v in T[ti]]
+            X, E, Gi, _ = tet_float(C, tet)
+            eidx = np.array([[C.eid[(tet[i], tet[j])] for i, j in PAIRS]])
+            Tb = lift_blocks(adV, eidx, 0.0).m[0]                            # the runner's construction
+            Bq = rng.standard_normal((18, 18)); Bq = Bq + Bq.T
+            Xq = rng.standard_normal(18); Yq = np.einsum("pki,pi->pk", Tb, Xq.reshape(6, 3)).ravel()
+            Tq = transform(lift_blocks(adV, eidx, 0.0), MR(Bq[None])).m[0]
+            tie = max(tie, abs(float(Yq @ Bq @ Yq) - float(Xq @ Tq @ Xq)) / abs(float(Yq @ Bq @ Yq)))
+            assert np.allclose(np.einsum("pki,pi->pk", Tb, Xq.reshape(6, 3)), np.einsum("pki,pk->pi", adV[eidx[0]], Xq.reshape(6, 3)))
+            X6 = Xg[eidx[0]]
+            Y6 = np.einsum("pki,pi->pk", Tb, X6)
+            lam = np.zeros(4)
+            for k_, v in enumerate(f):
+                lam[tet.index(v)] = mu[k_]
+            w = whitney_xi(Y6, lam)
+            out = []
+            for a, b in ((0, 1), (0, 2)):
+                vx = Gi @ E @ (C.P[f[b]] - C.P[f[a]])
+                out.append(vx @ w)
+            vals.append(np.array(out))
+        worst = max(worst, float(np.abs(vals[0] - vals[1]).max())); scale = max(scale, float(np.abs(vals[0]).max()))
+    return worst / scale, len(pick), tie
+
+
+def diag_D1(C, T, rng, n=2000):
+    """D1 (not scored): |I_h(w(X))_e - X_e| / |X_e| on sampled edges for both lifts, by Duhamel quadrature along the edge."""
+    L.S = 0.5
+    adV = C.background(0.25)["adU"]
+    cell_of = {}
+    for ti, tet in enumerate(T):
+        for i, j in PAIRS:
+            cell_of.setdefault((int(tet[i]), int(tet[j])), (ti, PAIRS.index((i, j))))
+    E_ = np.array(C.edges)
+    pick = rng.choice(len(E_), size=min(n, len(E_)), replace=False)
+    out = dict(pinned=[], midpoint=[], h=[])
+    for e in pick:
+        a, b = int(E_[e, 0]), int(E_[e, 1])
+        ti, p = cell_of[(a, b)]
+        tet = [int(v) for v in T[ti]]
+        eidx = np.array([[C.eid[(tet[i], tet[j])] for i, j in PAIRS]])
+        X6 = rng.standard_normal((6, 3))
+        Tb = lift_blocks(adV, eidx, 0.0).m[0]
+        x, y = C.P[a] / np.linalg.norm(C.P[a]), C.P[b] / np.linalg.norm(C.P[b])
+        for lift, Y6 in (("pinned", X6), ("midpoint", np.einsum("pki,pi->pk", Tb, X6))):
+            fld = tet_field(C, tet, Y6)
+            I_ = L.duhamel(fld, x[None], y[None])[0]
+            out[lift].append(float(np.linalg.norm(I_ - X6[p]) / np.linalg.norm(X6[p])))
+        out["h"].append(float(np.arccos(np.clip(x @ y, -1, 1))))
+    return {k: dict(max=float(np.max(v)), median=float(np.median(v)), max_over_h=float(np.max(np.array(v) / np.array(out["h"]))),
+                    max_over_h2=float(np.max(np.array(v) / np.array(out["h"]) ** 2))) for k, v in out.items() if k != "h"} | dict(h_max=float(np.max(out["h"])))
+
+
+def gates2b(out_path):
+    t0 = time.time()
+    log = lambda m: print(f"[{time.time() - t0:7.1f}s] {m}", flush=True)       # noqa: E731
+    res = dict(L1={}, L2={}, L3={}, D1={})
+    rng = np.random.default_rng(20261221)
+    for name in MESHES:
+        C, T = mesh_for(name)
+        res["L1"][name] = gate_L1(C, rng)
+        res["L2"][name] = gate_L2(C)
+        l3, nf, tie = gate_L3(C, T, rng)
+        res["L3"][name] = dict(rel=l3, faces=nf, transform_tie=tie)
+        log(f"{name}: L1 {res['L1'][name]:.2e}, L2 {res['L2'][name]:.2e}, L3 {l3:.2e} over {nf} faces (transform tie {tie:.1e})")
+        json.dump(res, open(out_path, "w"), indent=1)
+        res["D1"][name] = diag_D1(C, T, rng)
+        log(f"{name}: D1 {res['D1'][name]}")
+        json.dump(res, open(out_path, "w"), indent=1)
+
+
+def combine2b(out_dir, gates2b_path, step2_path, step2_gates_path, out_path):
+    out_dir = Path(out_dir)
+    G = json.load(open(gates2b_path)); S2 = json.load(open(step2_path))["runs"]; G2 = json.load(open(step2_gates_path))
+    res = dict(registration="f4a4a290", runs={})
+    sig12 = lambda x: f"{float(x):.11e}"                                     # noqa: E731
+    for name in MESHES:
+        files = sorted(out_dir.glob(f"{name}_2b_*.npz"))
+        Z = [np.load(f) for f in files]
+        metas = [json.loads(str(z["meta"])) for z in Z]
+        order = np.argsort([m["lo"] for m in metas])
+        Z = [Z[i] for i in order]; metas = [metas[i] for i in order]
+        C, T = mesh_for(name)
+        cover = [(m["lo"], m["hi"]) for m in metas]
+        assert cover[0][0] == 0 and cover[-1][1] == len(T) and all(cover[i][1] == cover[i + 1][0] for i in range(len(cover) - 1)), cover
+        cat = lambda k: np.concatenate([z[k] for z in Z])                    # noqa: E731
+        h = cat("h")
+        run = dict(mesh=name, N=metas[0]["N"], tets=int(len(T)), parts=len(Z), seconds=sum(m["seconds"] for m in metas),
+                   dev_V=metas[0]["dev_V"], rV=metas[0]["rV"], h_max=float(h.max()))
+        q = lambda a: [float(np.quantile(a, x)) for x in (0.5, 0.9, 0.99, 0.999)]   # noqa: E731
+        for lift in ("pin", "mid"):
+            eps, mu = cat(f"{lift}_eps"), cat(f"{lift}_mu")
+            rE, rM = np.isfinite(eps), np.isfinite(mu)
+            lowE = max((float(z[f"low_{lift}_E"][0]), int(z[f"low_{lift}_E"][1])) for z in Z)
+            lowM = max((float(z[f"low_{lift}_M"][0]), int(z[f"low_{lift}_M"][1])) for z in Z)
+            run[lift] = dict(unresolved_E=int((~rE).sum()), unresolved_M=int((~rM).sum()),
+                             eps_upper=float(eps[rE].max()), eps_lower=lowE[0], eps_lower_cell=lowE[1], argmax_eps=int(np.argmax(np.where(rE, eps, -1))),
+                             mu_upper=float(mu[rM].max()), mu_lower=lowM[0], mu_lower_cell=lowM[1],
+                             eps_float_max=float(cat(f"{lift}_eps_f").max()), mu_float_max=float(cat(f"{lift}_mu_f").max()),
+                             eps_quantiles=q(eps[rE]), mu_quantiles=q(mu[rM]),
+                             eps_over_h=float((eps[rE] / h[rE]).max()), mu_over_h=float((mu[rM] / h[rM]).max()),
+                             rungs_E=dict(zip(*[x.tolist() for x in np.unique(cat(f"{lift}_push_E")[rE], return_counts=True)])),
+                             rungs_M=dict(zip(*[x.tolist() for x in np.unique(cat(f"{lift}_push_M")[rM], return_counts=True)])),
+                             W2=dict(A=float(cat(f"{lift}_w2_A").max()), N=float(cat(f"{lift}_w2_N").max()), L=float(cat(f"{lift}_w2_L").max())))
+        s2 = S2[f"{name}_sh"]
+        run["L4"] = {k: dict(step2=s2[k], step2b=run["pin"][k], equal_12=sig12(s2[k]) == sig12(run["pin"][k]))
+                     for k in ("eps_lower", "eps_upper", "mu_lower", "mu_upper")}
+        sign_ok = cat("sign_ok").astype(bool)
+        osign = coherent_orientation(T) * np.sign(cat("D4m"))
+        vm, vr = cat("vol_m"), cat("vol_r")
+        vol_mid = float(vm.sum()); vol_rad = float(vr.sum()) + len(vm) * UR * float(np.abs(vm).sum()) * 1.01
+        run["W0a"] = dict(cone_signs_certified=bool(sign_ok.all()), same_oriented_sign=bool(np.all(osign == osign[0])),
+                          volume=[vol_mid - vol_rad, vol_mid + vol_rad], contains_2pi2=bool(vol_mid - vol_rad <= 2 * math.pi ** 2 <= vol_mid + vol_rad))
+        w3 = G2["W3"][f"{name}_sh"]
+        sumS = sum(float(z["sumS"]) for z in Z); sumM = sum(float(z["sumM"]) for z in Z)
+        run["W3"] = dict(rel_S=abs(sumS - w3["S"]) / abs(w3["S"]), rel_M=abs(sumM - w3["M"]) / abs(w3["M"]))
+        run["A"] = dict(midpoint_upper=run["mid"]["eps_upper"], half_pinned_lower=0.5 * run["pin"]["eps_lower"],
+                        met=run["mid"]["eps_upper"] <= 0.5 * run["pin"]["eps_lower"],
+                        ratio_upper_to_pinned_lower=run["mid"]["eps_upper"] / run["pin"]["eps_lower"])
+        res["runs"][name] = run
+        print(f"{name}: pinned eps [{run['pin']['eps_lower']:.6g}, {run['pin']['eps_upper']:.6g}] mu [{run['pin']['mu_lower']:.6g}, "
+              f"{run['pin']['mu_upper']:.6g}]; midpoint eps [{run['mid']['eps_lower']:.6g}, {run['mid']['eps_upper']:.6g}] mu "
+              f"[{run['mid']['mu_lower']:.6g}, {run['mid']['mu_upper']:.6g}]; A {run['A']['met']} (ratio {run['A']['ratio_upper_to_pinned_lower']:.4g}); "
+              f"L4 {all(v['equal_12'] for v in run['L4'].values())}; W2 mid {run['mid']['W2']}; W0a {run['W0a']['contains_2pi2']}; W3 {run['W3']}", flush=True)
+    R = res["runs"]
+    L1_ok = all(v <= 1e-10 for v in G["L1"].values())
+    L2_ok = all(v <= 1e-13 for v in G["L2"].values())
+    L3_ok = all(v["rel"] <= 1e-12 for v in G["L3"].values())
+    L4_ok = all(all(v["equal_12"] for v in r["L4"].values()) for r in R.values())
+    W0a_ok = all(r["W0a"]["cone_signs_certified"] and r["W0a"]["same_oriented_sign"] and r["W0a"]["contains_2pi2"] for r in R.values())
+    W2_ok = all(max(r[l]["W2"].values()) <= 1e-4 for r in R.values() for l in ("pin", "mid"))
+    W3_ok = all(r["W3"]["rel_S"] <= 1e-10 and r["W3"]["rel_M"] <= 1e-10 for r in R.values())
+    A_ok = all(r["A"]["met"] for r in R.values())
+    BE = 1.6 * R["2w"]["mid"]["eps_upper"] <= R["1"]["mid"]["eps_lower"]
+    BM = 1.6 * R["2w"]["mid"]["mu_upper"] <= R["1"]["mid"]["mu_lower"]
+    Cok = all(r[l]["unresolved_E"] == 0 and r[l]["unresolved_M"] == 0 for r in R.values() for l in ("pin", "mid"))
+    res["gates"] = dict(L1=L1_ok, L2=L2_ok, L3=L3_ok, L4=L4_ok, W0a=W0a_ok, W2=W2_ok, W3=W3_ok, lift_gates_pass=L1_ok and L2_ok and L3_ok)
+    res["tests"] = dict(A=A_ok, A_by_mesh={m: R[m]["A"]["met"] for m in MESHES}, B_energy=BE, B_mass=BM, B=BE and BM, C=Cok)
+    res["reported"] = dict(moved_refinement_energy=dict(ratio=R["1m"]["mid"]["eps_lower"] / R["2wm"]["mid"]["eps_upper"]),
+                           moved_refinement_mass=dict(ratio=R["1m"]["mid"]["mu_lower"] / R["2wm"]["mid"]["mu_upper"]),
+                           symmetric_refinement_energy=dict(ratio=R["1"]["mid"]["eps_lower"] / R["2w"]["mid"]["eps_upper"]),
+                           symmetric_refinement_mass=dict(ratio=R["1"]["mid"]["mu_lower"] / R["2w"]["mid"]["mu_upper"]))
+    res["gate_values"] = G
+    json.dump(res, open(out_path, "w"), indent=1)
+    print(json.dumps(dict(gates=res["gates"], tests=res["tests"], reported=res["reported"]), indent=1))
+
+
 # ------------------------------------------------------------------ Amendment 1: rule sizes from the a-priori remainder
 def plan(out_path, cands=(5, 6, 7, 8, 10, 12, 14)):
     """For every tetrahedron of every mesh, the remainder bound of each integrand at each candidate N, relative to a
@@ -981,6 +1316,16 @@ if __name__ == "__main__":
         combine(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "plan":
         plan(sys.argv[2])
+    elif cmd == "prep2b":
+        prep2b(sys.argv[2], sys.argv[3])
+    elif cmd == "part2b":
+        run_part2b(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])
+    elif cmd == "launch2b":
+        launch2b(sys.argv[2], int(sys.argv[3]))
+    elif cmd == "combine2b":
+        combine2b(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6])
+    elif cmd == "gates2b":
+        gates2b(sys.argv[2])
     elif cmd == "merge_gates":
         merge_gates(sys.argv[2], sys.argv[3], *sys.argv[4:])
     elif cmd == "gates_part":

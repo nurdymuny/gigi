@@ -1,0 +1,47 @@
+Worst local relative errors, certified [lower, upper], s = 1/2, both lifts in the same run
+        level 0 (600 cells, N = 12, h max 0.6284):
+                  pinned   energy [5.789, 5.790], mass [0.4035, 0.4036]; unresolved 0 / 0
+                  midpoint energy [0.3033, 0.3034], mass [0.2513, 0.2514]; unresolved 0 / 0; max eps_t/h_t 0.4829, max mu_t/h_t 0.4001
+                  midpoint quantiles (50, 90, 99, 99.9%) of eps_t ['0.304', '0.304', '0.304', '0.304'], of mu_t ['0.252', '0.252', '0.252', '0.252']
+        level 1 (10800 cells, N = 8, h max 0.3882):
+                  pinned   energy [22.09, 22.14], mass [0.5747, 0.5748]; unresolved 0 / 0
+                  midpoint energy [0.4606, 0.4653], mass [0.2817, 0.2818]; unresolved 0 / 0; max eps_t/h_t 1.199, max mu_t/h_t 0.7261
+                  midpoint quantiles (50, 90, 99, 99.9%) of eps_t ['0.466', '0.466', '0.466', '0.466'], of mu_t ['0.282', '0.282', '0.282', '0.282']
+            V2w (84000 cells, N = 6, h max 0.1843):
+                  pinned   energy [21.29, 21.39], mass [0.2355, 0.2357]; unresolved 0 / 0
+                  midpoint energy [0.2068, 0.2546], mass [0.1281, 0.1283]; unresolved 0 / 0; max eps_t/h_t 1.382, max mu_t/h_t 0.6963
+                  midpoint quantiles (50, 90, 99, 99.9%) of eps_t ['0.109', '0.253', '0.255', '0.255'], of mu_t ['0.0651', '0.128', '0.129', '0.129']
+  moved level 1 (10800 cells, N = 8, h max 0.4857):
+                  pinned   energy [494.6, 533.9], mass [5.097, 5.099]; unresolved 0 / 0
+                  midpoint energy [3.570, 4.139], mass [1.716, 1.718]; unresolved 0 / 0; max eps_t/h_t 10.63, max mu_t/h_t 4.411
+                  midpoint quantiles (50, 90, 99, 99.9%) of eps_t ['0.433', '0.756', '1.33', '2.24'], of mu_t ['0.263', '0.409', '0.645', '1.01']
+      moved V2w (84000 cells, N = 7, h max 0.2347):
+                  pinned   energy [287.5, 288.4], mass [1.472, 1.473]; unresolved 0 / 0
+                  midpoint energy [1.318, 1.328], mass [0.6500, 0.6501]; unresolved 0 / 0; max eps_t/h_t 6.796, max mu_t/h_t 3.327
+                  midpoint quantiles (50, 90, 99, 99.9%) of eps_t ['0.103', '0.234', '0.400', '0.594'], of mu_t ['0.0726', '0.138', '0.217', '0.309']
+
+Lift gates and kept gates
+        level 0: L1 4.76E-14, L2 3.65E-16, L3 5.31E-16 over 1200 faces (transform tie 2.5E-12); L4 True; W2 midpoint 1.23E-8; W3 2.50E-15; W0a True
+        level 1: L1 4.36E-15, L2 3.63E-16, L3 2.67E-15 over 3000 faces (transform tie 4.5E-12); L4 True; W2 midpoint 6.78E-8; W3 2.91E-16; W0a True
+            V2w: L1 5.56E-16, L2 3.60E-16, L3 1.03E-15 over 3000 faces (transform tie 3.5E-12); L4 True; W2 midpoint 5.61E-7; W3 3.98E-16; W0a True
+  moved level 1: L1 1.07E-14, L2 3.63E-16, L3 9.69E-15 over 3000 faces (transform tie 1.5E-12); L4 True; W2 midpoint 1.99E-6; W3 1.37E-16; W0a True
+      moved V2w: L1 7.79E-16, L2 3.60E-16, L3 3.44E-15 over 3000 faces (transform tie 3.2E-12); L4 True; W2 midpoint 3.30E-8; W3 3.74E-16; W0a True
+  gates: {'L1': True, 'L2': True, 'L3': True, 'L4': True, 'W0a': True, 'W2': True, 'W3': True, 'lift_gates_pass': True}
+
+D1, the interpolant defect (diagnostic, not scored): max |I_h(w(X))_e - X_e| / |X_e| over the sampled edges
+        level 0 (h max 0.6283): pinned max 0.3107 (max/h 0.4945); midpoint max 0.01681 (max/h^2 0.04258)
+        level 1 (h max 0.3881): pinned max 0.1932 (max/h 0.4993); midpoint max 0.006329 (max/h^2 0.04201)
+            V2w (h max 0.1842): pinned max 0.09202 (max/h 0.4999); midpoint max 0.001417 (max/h^2 0.04174)
+  moved level 1 (h max 0.4779): pinned max 0.2301 (max/h 0.4996); midpoint max 0.009099 (max/h^2 0.04215)
+      moved V2w (h max 0.2226): pinned max 0.1064 (max/h 0.4999); midpoint max 0.001952 (max/h^2 0.04175)
+
+A, level 0: midpoint upper 0.3034 <= half the pinned lower 2.894: met (midpoint upper / pinned lower <= 0.0524)
+A, level 1: midpoint upper 0.4653 <= half the pinned lower 11.04: met (midpoint upper / pinned lower <= 0.0211)
+A, V2w: midpoint upper 0.2546 <= half the pinned lower 10.64: met (midpoint upper / pinned lower <= 0.0120)
+A, moved level 1: midpoint upper 4.139 <= half the pinned lower 247.3: met (midpoint upper / pinned lower <= 0.00837)
+A, moved V2w: midpoint upper 1.328 <= half the pinned lower 143.7: met (midpoint upper / pinned lower <= 0.00462)
+A (every mesh): met
+B energy (1.6 x V2w midpoint upper <= level-1 midpoint lower): met (1.6 x 0.2546 against 0.4606)
+B mass: met (1.6 x 0.1283 against 0.2817)
+C (every cell resolved, both lifts, all five meshes): met
+reported, not scored: certified reduction factors (coarse lower / fine upper), midpoint lift: symmetric energy >= 1.80, mass >= 2.19; moved energy >= 2.68, mass >= 2.64

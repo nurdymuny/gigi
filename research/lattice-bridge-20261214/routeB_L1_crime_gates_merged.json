@@ -1,0 +1,77 @@
+{
+ "W0": {
+  "0": {
+   "rel": 5.969918425370962e-16,
+   "faces": 1200
+  },
+  "1": {
+   "rel": 2.063470988988511e-15,
+   "faces": 3000
+  },
+  "2w": {
+   "rel": 1.442478851657068e-15,
+   "faces": 3000
+  },
+  "1m": {
+   "rel": 4.65887232870297e-15,
+   "faces": 3000
+  },
+  "2wm": {
+   "rel": 3.0838436395797274e-15,
+   "faces": 3000
+  }
+ },
+ "W3": {
+  "0_sh": {
+   "S": 15292.641630129241,
+   "M": 300.05034275356024
+  },
+  "0_s0": {
+   "S": 15361.882475201332,
+   "M": 299.5434800369282
+  },
+  "1_sh": {
+   "S": 1018846.2934730521,
+   "M": 3133.1537977866446
+  },
+  "1_s0": {
+   "S": 1018820.780126157,
+   "M": 3132.229216741095
+  },
+  "2w_sh": {
+   "S": 14040353.725036638,
+   "M": 9712.023133136341
+  },
+  "1m_sh": {
+   "S": 1100735.1804134499,
+   "M": 3322.867890069928
+  },
+  "2wm_sh": {
+   "S": 14968121.748106059,
+   "M": 10267.40492467343
+  }
+ },
+ "provenance": {
+  "W0 0": "routeB_L1_crime_gates.json, seed 20261217",
+  "W0 1": "routeB_L1_crime_gates.json, seed 20261217",
+  "W0 2w": "routeB_L1_crime_gates.json, seed 20261217",
+  "W3 0_sh": "routeB_L1_crime_gates.json",
+  "W3 0_s0": "routeB_L1_crime_gates.json",
+  "W3 1_sh": "routeB_L1_crime_gates.json",
+  "W3 1_s0": "routeB_L1_crime_gates.json",
+  "W3 2w_sh": "routeB_L1_crime_gates.json",
+  "W0 1m": "routeB_L1_crime_gates_1m.json, seed 20261218",
+  "W3 1m_sh": "routeB_L1_crime_gates_1m.json",
+  "W0 2wm": "routeB_L1_crime_gates_2wm.json, seed 20261219",
+  "W3 2wm_sh": "routeB_L1_crime_gates_2wm.json",
+  "W1": "routeB_L1_crime_gates_w1w5.json, seed 20261220",
+  "W5": "routeB_L1_crime_gates_w1w5.json, seed 20261220"
+ },
+ "W1": 5.073042006609728e-08,
+ "W5": {
+  "second_difference": 1.5464565152080059e-09,
+  "hessian_density": 1.0936960653430368e-08,
+  "curvature_density": 6.223825751069014e-09,
+  "block_consistency": 1.5515890495288438e-14
+ }
+}

@@ -760,6 +760,55 @@ def gates(out_path):
     json.dump(res, open(out_path, "w"), indent=1)
 
 
+def gates_part(out_path, names, w1w5, seed):
+    """The same gates as `gates`, for some meshes only (W0, W3) and optionally W1 and W5, with a recorded seed; used to
+    finish the gates in parallel once the parts had freed the machine."""
+    t0 = time.time()
+    log = lambda m: print(f"[{time.time() - t0:7.1f}s] {m}", flush=True)       # noqa: E731
+    res = dict(seed=seed, W0={}, W3={})
+    rng = np.random.default_rng(seed)
+    for name in names:
+        C, T = mesh_for(name)
+        w0, nf = gate_w0(C, T, rng)
+        res["W0"][name] = dict(rel=w0, faces=nf)
+        log(f"W0 {name}: {nf} faces, worst relative trace difference {w0:.2e}")
+        bg = C.background(0.5)
+        O = MC.build_c(C, bg)
+        Xg = np.random.default_rng(W3_SEED + MESHES.index(name)).standard_normal(3 * C.nE)
+        res["W3"][f"{name}_sh"] = dict(S=float(Xg @ (O["KW"] @ Xg + O["CW"] @ Xg)), M=float(Xg @ (O["M1W"] @ Xg)))
+        log(f"W3 global sums {name} s=0.5: {res['W3'][f'{name}_sh']}")
+        json.dump(res, open(out_path, "w"), indent=1)
+    if w1w5:
+        C, T = mesh_for("1")
+        res["W1"] = gate_w1(C, T, rng)
+        log(f"W1: worst relative difference {res['W1']:.2e}")
+        res["W5"] = gate_w5(C, T, rng)
+        log(f"W5: {res['W5']}")
+    json.dump(res, open(out_path, "w"), indent=1)
+
+
+def merge_gates(out_path, base_path, *part_paths):
+    """One gates file from the sequential run (seed 20261217; W0 and W3 for the meshes it reached) and the parallel
+    parts (their own seeds), with the provenance of every item."""
+    base = json.load(open(base_path))
+    res = dict(W0=dict(base["W0"]), W3=dict(base["W3"]), provenance={})
+    for k in base["W0"]:
+        res["provenance"][f"W0 {k}"] = f"{Path(base_path).name}, seed 20261217"
+    for k in base["W3"]:
+        res["provenance"][f"W3 {k}"] = Path(base_path).name
+    for pp in part_paths:
+        part = json.load(open(pp))
+        for k, v in part["W0"].items():
+            res["W0"][k] = v; res["provenance"][f"W0 {k}"] = f"{Path(pp).name}, seed {part['seed']}"
+        for k, v in part["W3"].items():
+            res["W3"][k] = v; res["provenance"][f"W3 {k}"] = Path(pp).name
+        for k in ("W1", "W5"):
+            if k in part:
+                res[k] = part[k]; res["provenance"][k] = f"{Path(pp).name}, seed {part['seed']}"
+    json.dump(res, open(out_path, "w"), indent=1)
+    print(json.dumps(res["provenance"], indent=1))
+
+
 # ------------------------------------------------------------------ Amendment 1: rule sizes from the a-priori remainder
 def plan(out_path, cands=(5, 6, 7, 8, 10, 12, 14)):
     """For every tetrahedron of every mesh, the remainder bound of each integrand at each candidate N, relative to a
@@ -786,6 +835,107 @@ def plan(out_path, cands=(5, 6, 7, 8, 10, 12, 14)):
         res[name] = dict(registered=registered[name], worst_ratio={str(N): worst[N] for N in cands}, chosen=min(ok) if ok else None)
         print(name, res[name], flush=True)
     json.dump(res, open(out_path, "w"), indent=1)
+
+
+# ------------------------------------------------------------------ combine the parts
+def coherent_orientation(T):
+    """sigma_t in {+1, -1} with sigma_t (-1)^i opposite on the two sides of every face (the face opposite local vertex
+    i of the sorted tuple); raises if the complex is not orientable this way."""
+    faces = {}
+    for ti, tet in enumerate(T):
+        for o in range(4):
+            faces.setdefault(tuple(int(v) for v in np.delete(tet, o)), []).append((ti, o))
+    nbr = [[] for _ in range(len(T))]
+    for f, lst in faces.items():
+        assert len(lst) == 2
+        (a, ia), (b, ib) = lst
+        nbr[a].append((b, ia, ib)); nbr[b].append((a, ib, ia))
+    sig = np.zeros(len(T), int)
+    sig[0] = 1
+    stack = [0]
+    while stack:
+        a = stack.pop()
+        for b, ia, ib in nbr[a]:
+            want = -sig[a] * (-1) ** (ia + ib)
+            if sig[b] == 0:
+                sig[b] = want; stack.append(b)
+            else:
+                assert sig[b] == want, "not coherently orientable"
+    assert np.all(sig != 0)
+    return sig
+
+
+def combine(out_dir, gates_path, out_path):
+    out_dir = Path(out_dir)
+    G = json.load(open(gates_path))
+    res = dict(registration="a50a9ac0", amendment1="c417e805", runs={})
+    for name, s, parts in PLAN:
+        tag = f"{name}_s{'0' if s == 0 else 'h'}"
+        files = sorted(out_dir.glob(f"{tag}_*.npz"))
+        Z = [np.load(f) for f in files]
+        metas = [json.loads(str(z["meta"])) for z in Z]
+        order = np.argsort([m["lo"] for m in metas])
+        Z = [Z[i] for i in order]; metas = [metas[i] for i in order]
+        C, T = mesh_for(name)
+        cover = [(m["lo"], m["hi"]) for m in metas]
+        assert cover[0][0] == 0 and cover[-1][1] == len(T) and all(cover[i][1] == cover[i + 1][0] for i in range(len(cover) - 1)), cover
+        cat = lambda k: np.concatenate([z[k] for z in Z])                    # noqa: E731
+        eps, mu, h = cat("eps"), cat("mu"), cat("h")
+        resolved_E, resolved_M = np.isfinite(eps), np.isfinite(mu)
+        lowE = max((float(z["lowE"][0]), int(z["lowE"][1])) for z in Z)
+        lowM = max((float(z["lowM"][0]), int(z["lowM"][1])) for z in Z)
+        sign_ok = cat("sign_ok").astype(bool)
+        sig = coherent_orientation(T)
+        osign = sig * np.sign(cat("D4m"))
+        vm, vr = cat("vol_m"), cat("vol_r")
+        vol_mid = float(vm.sum()); vol_rad = float(vr.sum()) + len(vm) * UR * float(np.abs(vm).sum()) * 1.01
+        two_pi2 = 2 * math.pi ** 2
+        w3 = G["W3"].get(tag)
+        sumS = sum(float(z["sumS"]) for z in Z); sumM = sum(float(z["sumM"]) for z in Z)
+        q = lambda a: [float(np.quantile(a, x)) for x in (0.5, 0.9, 0.99, 0.999)]   # noqa: E731
+        run = dict(mesh=name, s=s, N=metas[0]["N"], tets=int(len(T)), parts=len(Z), seconds=sum(m["seconds"] for m in metas),
+                   dev_P=metas[0]["dev_P"], dev_U=metas[0]["dev_U"],
+                   unresolved_E=int((~resolved_E).sum()), unresolved_M=int((~resolved_M).sum()),
+                   eps_upper=float(eps[resolved_E].max()), eps_lower=lowE[0], eps_lower_cell=lowE[1],
+                   mu_upper=float(mu[resolved_M].max()), mu_lower=lowM[0], mu_lower_cell=lowM[1],
+                   eps_float_max=float(cat("eps_f").max()), mu_float_max=float(cat("mu_f").max()),
+                   eps_quantiles=q(eps[resolved_E]), mu_quantiles=q(mu[resolved_M]),
+                   eps_over_h=float((eps[resolved_E] / h[resolved_E]).max()), mu_over_h=float((mu[resolved_M] / h[resolved_M]).max()),
+                   h_max=float(h.max()), argmax_eps=int(np.argmax(np.where(resolved_E, eps, -1))),
+                   push_E=dict(zip(*[x.tolist() for x in np.unique(cat("push_E")[resolved_E], return_counts=True)])),
+                   push_M=dict(zip(*[x.tolist() for x in np.unique(cat("push_M")[resolved_M], return_counts=True)])),
+                   W2=dict(A=float(cat("w2_A").max()), N=float(cat("w2_N").max()), L=float(cat("w2_L").max()),
+                           scheme_S=float(cat("w2_S").max()), scheme_M=float(cat("w2_M").max()),
+                           remainder_K=float(cat("rem_K").max()), remainder_L=float(cat("rem_L").max())),
+                   rho_min=float(cat("rho_min").min()),
+                   W0a=dict(cone_signs_certified=bool(sign_ok.all()), same_oriented_sign=bool(np.all(osign == osign[0])),
+                            volume=[vol_mid - vol_rad, vol_mid + vol_rad], contains_2pi2=bool(vol_mid - vol_rad <= two_pi2 <= vol_mid + vol_rad)),
+                   W3=dict(parts_S=sumS, global_S=w3["S"], rel_S=abs(sumS - w3["S"]) / abs(w3["S"]),
+                           parts_M=sumM, global_M=w3["M"], rel_M=abs(sumM - w3["M"]) / abs(w3["M"])) if w3 else None)
+        res["runs"][tag] = run
+        print(f"{tag}: {run['tets']} tets, unresolved {run['unresolved_E']}/{run['unresolved_M']}; eps [{run['eps_lower']:.6g}, "
+              f"{run['eps_upper']:.6g}], mu [{run['mu_lower']:.6g}, {run['mu_upper']:.6g}]; W2 {run['W2']}; W0a {run['W0a']}; "
+              f"W3 {run['W3']}", flush=True)
+    R = res["runs"]
+    sh = {m: R[f"{m}_sh"] for m in MESHES}
+    W2_ok = all(max(r["W2"]["A"], r["W2"]["N"], r["W2"]["L"]) <= 1e-4 for r in R.values())
+    W0a_ok = all(r["W0a"]["cone_signs_certified"] and r["W0a"]["same_oriented_sign"] and r["W0a"]["contains_2pi2"] for r in R.values())
+    W3_ok = all(r["W3"] is not None and r["W3"]["rel_S"] <= 1e-10 and r["W3"]["rel_M"] <= 1e-10 for r in R.values())
+    W4_ok = all(R[f"{m}_s0"]["eps_upper"] <= 1e-6 and R[f"{m}_s0"]["mu_upper"] <= 1e-6 for m in ("0", "1"))
+    W0_ok = all(v["rel"] <= 1e-12 for v in G["W0"].values())
+    W1_ok = G["W1"] <= 1e-7
+    W5_ok = all(v <= 1e-4 for k, v in G["W5"].items() if k != "block_consistency")
+    resolved = all(r["unresolved_E"] == 0 and r["unresolved_M"] == 0 for r in sh.values())
+    R1 = W0_ok and W0a_ok and W5_ok and resolved
+    R2E = 1.6 * sh["2w"]["eps_upper"] <= sh["1"]["eps_lower"]
+    R2M = 1.6 * sh["2w"]["mu_upper"] <= sh["1"]["mu_lower"]
+    R3 = all(sh[mv][k + "_lower"] > sh[m][k + "_upper"] for m, mv in (("1", "1m"), ("2w", "2wm")) for k in ("eps", "mu"))
+    res["gates"] = dict(W0=W0_ok, W0a=W0a_ok, W1=W1_ok, W2=W2_ok, W3=W3_ok, W4=W4_ok, W5=W5_ok, all_resolved=resolved)
+    res["predictions"] = dict(R1=R1, R2_energy=R2E, R2_mass=R2M, R2=R2E and R2M, R3=R3)
+    res["target1_mass_below_1"] = {m: sh[m]["mu_upper"] < 1 for m in MESHES}
+    res["gate_values"] = G
+    json.dump(res, open(out_path, "w"), indent=1)
+    print(json.dumps(dict(gates=res["gates"], predictions=res["predictions"]), indent=1))
 
 
 # ------------------------------------------------------------------ the launcher
@@ -827,8 +977,14 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "part":
         run_part(sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], sys.argv[7])
+    elif cmd == "combine":
+        combine(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "plan":
         plan(sys.argv[2])
+    elif cmd == "merge_gates":
+        merge_gates(sys.argv[2], sys.argv[3], *sys.argv[4:])
+    elif cmd == "gates_part":
+        gates_part(sys.argv[2], [x for x in sys.argv[3].split(",") if x], sys.argv[4] == "1", int(sys.argv[5]))
     elif cmd == "gates":
         gates(sys.argv[2])
     elif cmd == "prep":

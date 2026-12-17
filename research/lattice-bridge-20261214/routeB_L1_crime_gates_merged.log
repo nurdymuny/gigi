@@ -1,0 +1,16 @@
+{
+ "W0 0": "routeB_L1_crime_gates.json, seed 20261217",
+ "W0 1": "routeB_L1_crime_gates.json, seed 20261217",
+ "W0 2w": "routeB_L1_crime_gates.json, seed 20261217",
+ "W3 0_sh": "routeB_L1_crime_gates.json",
+ "W3 0_s0": "routeB_L1_crime_gates.json",
+ "W3 1_sh": "routeB_L1_crime_gates.json",
+ "W3 1_s0": "routeB_L1_crime_gates.json",
+ "W3 2w_sh": "routeB_L1_crime_gates.json",
+ "W0 1m": "routeB_L1_crime_gates_1m.json, seed 20261218",
+ "W3 1m_sh": "routeB_L1_crime_gates_1m.json",
+ "W0 2wm": "routeB_L1_crime_gates_2wm.json, seed 20261219",
+ "W3 2wm_sh": "routeB_L1_crime_gates_2wm.json",
+ "W1": "routeB_L1_crime_gates_w1w5.json, seed 20261220",
+ "W5": "routeB_L1_crime_gates_w1w5.json, seed 20261220"
+}

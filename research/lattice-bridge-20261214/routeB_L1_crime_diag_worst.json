@@ -1,0 +1,80 @@
+{
+ "note": "exploratory, not registered",
+ "cells": [
+  {
+   "mesh": "0",
+   "cell": 426,
+   "extreme_value": 5.7898506575033375,
+   "untwisted_gradient_fraction": 0.7056108861404925,
+   "twisted_gradient_fraction": 0.1863741598034897,
+   "scheme_curl": 5.823888137955828,
+   "scheme_curl_from_orderings": 5.82388813795583,
+   "square_of_ordering_average": 5.715953802521975,
+   "spread": 0.10793433543385511,
+   "exact_curl": 0.13973474860549745,
+   "scheme_curvature": 0.3827762718432947,
+   "exact_curvature": 0.2770790036903072,
+   "mass_L": 0.8602652513945027
+  },
+  {
+   "mesh": "1",
+   "cell": 5405,
+   "extreme_value": 22.10548436935105,
+   "untwisted_gradient_fraction": 0.6845221151149381,
+   "twisted_gradient_fraction": 0.1993181363762066,
+   "scheme_curl": 22.018376941629022,
+   "scheme_curl_from_orderings": 22.01837694162891,
+   "square_of_ordering_average": 21.977310685811716,
+   "spread": 0.041066255817195696,
+   "exact_curl": 0.050222551328566505,
+   "scheme_curvature": 0.3440126200978022,
+   "exact_curvature": 0.20668264104660475,
+   "mass_L": 0.9497774486715244
+  },
+  {
+   "mesh": "2w",
+   "cell": 24572,
+   "extreme_value": 21.309040454914626,
+   "untwisted_gradient_fraction": 0.6951743516578398,
+   "twisted_gradient_fraction": 0.2029145676129011,
+   "scheme_curl": 21.340804390287577,
+   "scheme_curl_from_orderings": 21.340804390287634,
+   "square_of_ordering_average": 21.334377387507004,
+   "spread": 0.006427002780629465,
+   "exact_curl": 0.04461522587491645,
+   "scheme_curvature": 0.2976195074045147,
+   "exact_curvature": 0.2847682169070647,
+   "mass_L": 0.9553847741247452
+  },
+  {
+   "mesh": "1m",
+   "cell": 3154,
+   "extreme_value": 502.41248020312867,
+   "untwisted_gradient_fraction": 0.6942589243544445,
+   "twisted_gradient_fraction": 0.04162394186099246,
+   "scheme_curl": 501.90050930351396,
+   "scheme_curl_from_orderings": 501.90050930351237,
+   "square_of_ordering_average": 501.3026634872649,
+   "spread": 0.5978458162474567,
+   "exact_curl": 0.011509014317797946,
+   "scheme_curvature": 0.7397812264786775,
+   "exact_curvature": 0.2163013126580221,
+   "mass_L": 0.9884909856819026
+  },
+  {
+   "mesh": "2wm",
+   "cell": 6912,
+   "extreme_value": 287.68195849946875,
+   "untwisted_gradient_fraction": 0.6995811506610007,
+   "twisted_gradient_fraction": 0.03945985235738276,
+   "scheme_curl": 287.28483274469136,
+   "scheme_curl_from_orderings": 287.2848327446868,
+   "square_of_ordering_average": 287.1885210473526,
+   "spread": 0.0963116973342153,
+   "exact_curl": 0.005637064477455267,
+   "scheme_curvature": 0.8043237186489323,
+   "exact_curvature": 0.4015608998637051,
+   "mass_L": 0.9943629355246061
+  }
+ ]
+}

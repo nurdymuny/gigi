@@ -166,3 +166,60 @@ worst local relative mass error.
 - The rate.
 - M0.
 - The quantum track.
+
+## Amendment 1 (17 December, before the full run)
+
+**In plain words.** Once the remainder was written down, three of the registered rule sizes could not meet W2: the
+denominator certificate caps the ellipse, and the integrand behaves like a degree-8 polynomial in each collapsed
+coordinate. I resized the rule from the a-priori bound alone, switched to an elementary and slightly larger form of the
+remainder, and fixed the choices the registration left open. I also record, in the open, what I computed while testing
+the code.
+
+1. **Rule sizes.** N is now chosen per mesh from the a-priori remainder only: geometry, with no block integrated and no
+   scheme block touched. It is the smallest candidate, at least the registered N, for which every tetrahedron's
+   remainder is at most 10⁻⁶ of a floating scale of its block (the integrand at the centroid, over 6). Receipt:
+   `research/lattice-bridge-20261214/routeB_L1_crime_plan.json` (`routeB_L1_crime.py plan`).
+
+   | mesh | registered N | worst ratio at the registered N | N now | worst ratio now |
+   |---|---|---|---|---|
+   | level 0 | 8 | 6.31·10⁻⁴ | 12 | 4.03·10⁻⁹ |
+   | level 1 | 8 | 2.72·10⁻⁸ | 8 | 2.72·10⁻⁸ |
+   | V2w | 5 | 1.84·10⁻⁴ | 6 | 7.72·10⁻⁷ |
+   | moved level 1 | 8 | 7.56·10⁻⁷ | 8 | 7.56·10⁻⁷ |
+   | moved V2w | 5 | 8.19·10⁻⁴ | 7 | 3.78·10⁻⁸ |
+
+2. **The remainder constant.** I use the elementary form of the bound. On [−1, 1],
+   |I − I_n| ≤ 8M / ((1 − ρ⁻¹) ρ^{2N}). It follows from three facts:
+   - Bernstein's coefficient bound |a_k| ≤ 2Mρ^{−k} (Trefethen, *Approximation Theory and Approximation Practice*,
+     Thm 8.1);
+   - exactness to degree 2N − 1;
+   - positive weights summing to 2, so that |I(T_k) − I_n(T_k)| ≤ 4.
+
+   On [0, 1] it becomes 4M / ((1 − ρ⁻¹) ρ^{2N}). It is larger than eq. (4.14) by a factor (15/8)(1 + ρ⁻¹) ≤ 3.75, so
+   the change is outward. It also does not lean on the sharper constant, which the 2008 paper proves only in part and
+   attributes to Rabinowitz.
+3. **Choices the registration left open.**
+   - **M_k.** A product of certified bounds on each factor over a box that contains the ellipse; the box's real extent
+     follows the ellipse and its imaginary half-height is ρ's minor semi-axis. The bound on |x| uses the affine
+     structure: the real part at the box's corners plus the imaginary part. |θ̃(x, v)| ≤ 2√3|x||v| holds because each
+     coefficient matrix is 2 × a signed permutation (Cauchy–Schwarz). Complex quantities are bounded by
+     |Re| + |Im|.
+   - **The sign test's ladder.** ε_k = ε_float(1 + p_k) + b·2^k, with p_k ∈ {10⁻⁶, …, 1} and
+     b = 2·(the radii's 2-norm bound at ε_float) / λ_min(N_t). The first ε_k that certifies is reported. A cell where
+     none certifies is unresolved. The same holds for μ with L_t.
+   - **Lower bounds.** In every chunk of 1,000 cells, the 12 cells with the largest floating values.
+   - **W2.** Measured per block and cell as the largest entry radius over the largest entry modulus.
+   - **dev_U at s = 0.** Taken as zero: the background there is exactly the identity, which `prep` checks.
+4. **What I computed before this amendment.** While testing the code I ran the comparison on 20 level-0 cells and 30
+   level-1 cells, at the earlier trial sizes (N = 12 and 10), and the gates W0, W1 and W5 on a few points.
+   - Certified worst local energy errors were 5.79 (level 0) and 22.2 (level 1), upper bounds rounded up. The mass
+     errors were 0.404 and 0.575.
+   - The s = 0 control on 20 level-0 cells gave 6.1·10⁻⁹ (energy) and 4.5·10⁻⁶ (mass, with a certified lower bound of
+     4.47·10⁻⁶).
+   - The gates gave W0 1.92·10⁻¹⁵, W1 1.9·10⁻⁸ and W5 at most 2.21·10⁻⁹.
+   - On the level-1 test cell with the largest error, the extreme mode was 99.9% an untwisted local gradient. It
+     carried a scheme curl energy of 22.0 against an exact |d_A w|² of 0.0502 (floating values), in units of N_t.
+
+   These are test values, not results; the full run recomputes everything. This amendment changes only the
+   reference's rule size and remainder constant, which set the enclosures' radii, not their midpoints. **The
+   predictions R1–R3 and the gates stand as registered.**

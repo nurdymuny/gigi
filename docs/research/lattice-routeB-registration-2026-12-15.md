@@ -304,3 +304,20 @@ reused. Like the review, this is conditional on the exact group action on the me
 - All three schemes pass on both meshes: every count is certified and every line enclosed.
 - M2's gate for (c) passes.
 - The registered comparisons are unchanged.
+
+## Amendment 4, 17 December: the theorem's first target
+
+Recorded after the [L1 results](lattice-routeB-L1-results-2026-12-16.md), including the local-versus-global check.
+
+**The first target is convergence without a rate, for variant (c) as certified.**
+- **What convergence needs.** It needs every consistency error to tend to zero, together with uniform gauge stability
+  and discrete compactness.
+- **What L1 shows locally.** Per tetrahedron:
+  - the twist part (the face errors) is second order;
+  - the curvature and interpolation parts fall faster than first order.
+- **So the open obligation for convergence is the gauge slice (L2), not the curvature term.**
+
+**The second-order rate is a conjecture,** supported by the global numbers but not by any local mechanism for the
+curvature term. Before any change of scheme, the discrete Bianchi identity is to be tested as the source of the global
+cancellation. Variant (c′), with the exact F, is deferred until a rate theorem is attempted. Nothing certified changes.
+

@@ -1,0 +1,16 @@
+[    9.0s] mesh 0 (h 0.6283): delta 2.4086e-01 (mu ['2.4086e-01', '-1.9343e-01'], residuals ['3.3e-10', '6.9e-10']); bound max kappa eps 2.5752e+00; kappa max 3.353; eps max 7.6813e-01; eps/h max 1.2225; delta/h 0.3833
+research/lattice-bridge-20261214/routeB_L2_mass.py:85: UserWarning: Exited at iteration 2000 with accuracies 
+[1.14780829e-09 1.87403692e-09 4.44900546e-09 3.30917303e-09
+ 9.01392503e-09 2.82824974e-09 3.15499060e-08 4.18806487e-08]
+not reaching the requested tolerance 1e-10.
+Use iteration 1901 instead with accuracy 
+1.0712748617463479e-08.
+
+  w_, V_ = sla.lobpcg(D, X0, B=M1, M=Pre, largest=largest, tol=1e-10, maxiter=2000)
+research/lattice-bridge-20261214/routeB_L2_mass.py:85: UserWarning: Exited postprocessing with accuracies 
+[8.97624564e-10 1.52779959e-09 3.56515691e-09 2.61513065e-09
+ 7.30463316e-09 3.14450389e-09 2.58077791e-08 3.82246104e-08]
+not reaching the requested tolerance 1e-10.
+  w_, V_ = sla.lobpcg(D, X0, B=M1, M=Pre, largest=largest, tol=1e-10, maxiter=2000)
+[  364.8s] mesh 1 (h 0.3881): delta 2.4372e-01 (mu ['2.4372e-01', '-1.9330e-01'], residuals ['2.7e-10', '1.1e-08']); bound max kappa eps 6.5275e+00; kappa max 18.933; eps max 3.4477e-01; eps/h max 1.0370; delta/h 0.6279
+[  608.3s] mesh 1m (h 0.4856): delta 3.0570e-01 (mu ['3.0570e-01', '-2.3102e-01'], residuals ['4.3e-10', '7.4e-11']); bound max kappa eps 1.2829e+02; kappa max 340.188; eps max 4.3483e-01; eps/h max 1.0751; delta/h 0.6295

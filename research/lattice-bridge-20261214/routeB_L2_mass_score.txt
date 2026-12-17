@@ -1,0 +1,14 @@
+Per mesh (delta = max |mu| of (M1W - M1, M1); bound = max_t kappa_t eps_t)
+  mesh   0 (h 0.6283, 600 tets): delta 2.4086e-01 (mu ['2.4086e-01', '-1.9343e-01'], residuals 6.9e-10); bound 2.5752e+00; kappa max 3.353; eps/h max 1.2225; delta/h 0.3833; bound/h 4.0986
+  mesh   1 (h 0.3881, 10800 tets): delta 2.4372e-01 (mu ['2.4372e-01', '-1.9330e-01'], residuals 1.1e-08); bound 6.5275e+00; kappa max 18.933; eps/h max 1.0370; delta/h 0.6279; bound/h 16.8175
+  mesh  2w (h 0.1842, 84000 tets): delta 9.7986e-02 (mu ['9.7986e-02', '-8.8448e-02'], residuals 8.0e-08); bound 2.9895e+00; kappa max 17.853; eps/h max 1.0608; delta/h 0.5319; bound/h 16.2276
+  mesh  1m (h 0.4856, 10800 tets): delta 3.0570e-01 (mu ['3.0570e-01', '-2.3102e-01'], residuals 4.3e-10); bound 1.2829e+02; kappa max 340.188; eps/h max 1.0751; delta/h 0.6295; bound/h 264.1748
+  mesh 2wm (h 0.2347, 84000 tets): delta 1.5450e-01 (mu ['1.5450e-01', '-1.3355e-01'], residuals 8.2e-10); bound 5.2007e+01; kappa max 317.444; eps/h max 1.0668; delta/h 0.6583; bound/h 221.5910
+
+unmoved, 1 -> 2w: h ratio 2.107; delta falls by 2.487 (order 1.22)
+moved, 1m -> 2wm: h ratio 2.069; delta falls by 1.979 (order 0.94)
+
+N1 (delta <= max_t kappa_t eps_t on every mesh): met
+N2 (eps/h <= 4.1 on every mesh): met (largest 1.2225)
+N3 (delta falls between 1.6x and 2.6x on both steps): met
+largest solver residual: 8.0e-08

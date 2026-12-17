@@ -77,3 +77,42 @@ On the five meshes (levels 0 and 1, V2w, and the two moved meshes), at s = 1/2:
 N1 and N2 follow from the proof, so a failure would mean an error in the proof or in the code. N3 is a prediction: the
 bound is first order, and nothing in the ordering average should cancel the first-order rotations. Edges read at
 different vertices are rotated relative to each other by a link transport.
+
+## Results of the check (17 December)
+
+**Receipts** (in `research/lattice-bridge-20261214/`):
+- `routeB_L2_mass.py` → `routeB_L2_mass_{a,2w,2wm}.{json,log}`;
+- the scoring, `routeB_L2_mass_score.py` → `routeB_L2_mass_score.txt`.
+
+| mesh | h | δ (actual) | δ / h | bound δ_h | κ max | ε / h max |
+|---|---|---|---|---|---|---|
+| level 0 (not scored) | 0.6283 | 0.24086 | 0.383 | 2.575 | 3.353 | 1.2225 |
+| level 1 | 0.3881 | 0.24372 | 0.628 | 6.528 | 18.933 | 1.0370 |
+| V2w | 0.1842 | 0.097986 | 0.532 | 2.990 | 17.853 | 1.0608 |
+| moved level 1 | 0.4856 | 0.30570 | 0.630 | 128.29 | 340.188 | 1.0751 |
+| moved V2w | 0.2347 | 0.15450 | 0.658 | 52.007 | 317.444 | 1.0668 |
+
+| registered | outcome |
+|---|---|
+| N1: δ ≤ δ_h on every mesh | **met** |
+| N2: ε_h / h ≤ 4.1 on every mesh | **met** (1.2225 at the most) |
+| N3: δ falls between 1.6× and 2.6× per step | **met**: 2.487× (level 1 → V2w), 1.979× (moved) |
+
+**In plain words.**
+- **The twisted and untwisted masses differ by about 0.6h.** The actual deviation falls at first order, with a steady
+  constant δ/h = 0.53–0.66 on all four scored meshes, as the lemma's form says.
+- **The lemma's explicit constant is far too pessimistic to be useful yet.**
+  - The bound uses each tetrahedron's shape constant κ_t. That is about 18 on the symmetric meshes and above 300 on
+    the moved ones, where the random moves leave a few badly shaped tetrahedra.
+  - So δ_h exceeds 1 on every mesh here, where the lower bound (1 − δ_h) becomes vacuous. The lemma is valid, but it
+    yields an equivalence only once 4κh < 1, well below these mesh sizes.
+- **The next narrow step is to sharpen the constant, not to change anything else.**
+  - The crude move is bounding Σ|M1_t[p,q]||X_p||X_q| by the shape constant.
+  - The sharp per-tetrahedron constant is ρ_t = max |eig(M1W_t − M1_t, M1_t)|, the local 18×18 pencil. It is still
+    relative inside each tetrahedron, so it still sums with no loss in the number of cells, and it is computable.
+  - The shape hypothesis then enters only through how ρ_t/h_t is bounded.
+
+**On the solver.** LOBPCG stopped at its 2,000-iteration cap on level 1 and V2w, with relative residuals up to 8.0·10⁻⁸
+in the returned pairs. Its values are Rayleigh quotients, which can only underestimate the extreme deviation; the
+lemma's bound is at least 10× larger on every mesh, so N1 does not depend on that accuracy.
+

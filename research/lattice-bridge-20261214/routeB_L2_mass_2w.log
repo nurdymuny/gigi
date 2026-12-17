@@ -1,0 +1,27 @@
+research/lattice-bridge-20261214/routeB_L2_mass.py:85: UserWarning: Exited at iteration 2000 with accuracies 
+[3.95454505e-10 8.71928145e-10 4.45718626e-10 3.54064304e-09
+ 9.11645743e-10 1.15592624e-08 5.46397911e-08 1.42415279e-08]
+not reaching the requested tolerance 1e-10.
+Use iteration 2001 instead with accuracy 
+1.0825746430067746e-08.
+
+  w_, V_ = sla.lobpcg(D, X0, B=M1, M=Pre, largest=largest, tol=1e-10, maxiter=2000)
+research/lattice-bridge-20261214/routeB_L2_mass.py:85: UserWarning: Exited postprocessing with accuracies 
+[3.95322834e-10 8.71903674e-10 4.45805594e-10 3.54077090e-09
+ 9.11694232e-10 1.15587232e-08 5.46394637e-08 1.42432306e-08]
+not reaching the requested tolerance 1e-10.
+  w_, V_ = sla.lobpcg(D, X0, B=M1, M=Pre, largest=largest, tol=1e-10, maxiter=2000)
+research/lattice-bridge-20261214/routeB_L2_mass.py:85: UserWarning: Exited at iteration 2000 with accuracies 
+[1.71257811e-09 8.99295301e-09 3.36645179e-09 3.10354851e-08
+ 1.96850530e-08 8.83646466e-08 2.50633622e-07 1.02854447e-06]
+not reaching the requested tolerance 1e-10.
+Use iteration 1880 instead with accuracy 
+1.4262968328400365e-07.
+
+  w_, V_ = sla.lobpcg(D, X0, B=M1, M=Pre, largest=largest, tol=1e-10, maxiter=2000)
+research/lattice-bridge-20261214/routeB_L2_mass.py:85: UserWarning: Exited postprocessing with accuracies 
+[1.92854876e-09 9.83977288e-09 3.57594456e-09 4.95526374e-08
+ 2.19077484e-08 9.33373133e-08 1.80228166e-07 7.80304458e-07]
+not reaching the requested tolerance 1e-10.
+  w_, V_ = sla.lobpcg(D, X0, B=M1, M=Pre, largest=largest, tol=1e-10, maxiter=2000)
+[ 2581.1s] mesh 2w (h 0.1842): delta 9.7986e-02 (mu ['9.7986e-02', '-8.8448e-02'], residuals ['1.6e-08', '8.0e-08']); bound max kappa eps 2.9895e+00; kappa max 17.853; eps max 1.9462e-01; eps/h max 1.0608; delta/h 0.5319

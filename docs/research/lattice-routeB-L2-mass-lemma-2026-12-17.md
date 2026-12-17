@@ -151,3 +151,47 @@ far below any margin here.
 | C4 | max_t ρ_t / h_t on V2w is at most 1.2× its value on level 1 (a bounded sharp constant along the unmoved step) |
 | consistency | the certified ρ is at least the first check's Ritz deviation on every mesh (local bounds imply the global one) |
 
+## Results of check 2 (17 December)
+
+**Receipts:**
+- `routeB_L2_mass_cert.py` → `routeB_L2_mass_cert_{a,2w,2wm}.{json,log}`;
+- the scoring, `routeB_L2_mass_cert_score.py` → `routeB_L2_mass_cert_score.txt`.
+
+Both sides of the local inequality were certified in every tetrahedron of all five meshes, by verified inertia on the
+18×18 matrices. The smallest margin was 7.16·10⁴. Constants are rounded outward: lower constants down, upper up.
+
+| mesh | ρ⁻ (lower side) | ρ⁺ (upper side) | certified equivalence constants | max ρ_t / h_t | tetrahedra with ρ_t ≥ 1 |
+|---|---|---|---|---|---|
+| level 0 (not scored) | 0.2871 | 0.4036 | [0.7129, 1.4036] | 0.6423 | 0 of 600 |
+| level 1 | 0.3601 | 0.5748 | [0.6399, 1.5748] | 1.4807 | 0 of 10,800 |
+| V2w | 0.1896 | 0.2356 | [0.8104, 1.2356] | 1.2788 | 0 of 84,000 |
+| moved level 1 | 0.8317 | 5.0976 | [0.1683, 6.0976] | 13.0923 | 605 of 10,800 |
+| moved V2w | 0.5948 | 1.4727 | [0.4052, 2.4727] | 7.5364 | 5 of 84,000 |
+
+| registered | outcome |
+|---|---|
+| C1: both sides certified in every tetrahedron | **met** |
+| C2: ρ < 1 on level 1 and V2w | **met** (0.5748, 0.2356) |
+| C3: ρ ≥ 1 on the moved meshes | **met** (5.0976, 1.4727) |
+| C4: max ρ_t/h_t on V2w at most 1.2× level 1's | **met** (1.2788 against 1.2 × 1.4807) |
+| consistency: the certified ρ is at least the Ritz deviation | **holds** on every mesh |
+
+**Target 1, a check on the tested meshes: met on all five.**
+- A positive lower mass bound needs only the lower side, and ρ⁻ < 1 on every mesh, moved ones included.
+- So XᵀM1W X ≥ (1 − ρ⁻) XᵀM1 X > 0 is certified everywhere: at least 0.6399 times the Whitney mass on level 1, 0.8104
+  on V2w, 0.1683 on moved level 1 and 0.4052 on moved V2w.
+- The registered two-sided ρ goes above 1 only on the upper side of the moved meshes, from a few badly shaped
+  tetrahedra: 605 of 10,800 on moved level 1, 5 of 84,000 on moved V2w.
+- Even there, the upper bound is finite, so the two masses are certified equivalent on every mesh, with the constants
+  above.
+
+**Target 2, what the theorem needs: not settled by this check.**
+- The lemma proves ρ_t ≤ κ_t ε_t ≤ 4 κ_t h_t + O(h_t²). That tends to zero along any shape-regular family, so mass
+  consistency holds there by proof.
+- The certified sharp constant, max ρ_t/h_t, is about 1.3–1.5 on the symmetric family, against the proof's
+  4κ ≈ 72–76. So the true constant is far smaller than the proved one.
+- On the moved family it is 7.5–13.1, driven by its worst-shaped tetrahedra. That is the shape-regularity hypothesis
+  showing itself.
+- Evidence on two refinement steps is not the proof. A sharper proved constant would need the local pencil analysed
+  directly. Any finite constant suffices for convergence.
+

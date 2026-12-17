@@ -1,0 +1,1 @@
+[ 1027.9s] mesh 2wm (84000 tets, h 0.2347): all certified True (failures 0, smallest margin 1.09e+05); rho 1.4726e+00 (+ 1.4726e+00, - 5.9475e-01); max rho_t/h_t 7.5364; tets with rho_t >= 1: 5; quantiles (50, 90, 99, 99.9%) ['1.272e-01', '2.465e-01', '4.118e-01', '6.209e-01']; Ritz delta 1.5450e-01

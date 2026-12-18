@@ -1,6 +1,7 @@
 # Uploading *When the Lattice Earns the Spectrum* to Zenodo
 
-**DOI:** not yet published. Record it here after publishing.
+**Published 18 December 2026. Version 1 DOI:** [10.5281/zenodo.25388355](https://doi.org/10.5281/zenodo.25388355).
+See [PUBLICATION.md](PUBLICATION.md) for the verified public file hashes and final packaging details.
 
 This is a **new record**, version 1, not a new version of an earlier one.
 
@@ -51,9 +52,9 @@ Two builds give byte-identical files. Upload only after it ends with `built:`.
 8. **Keywords, notes and related works:** take them from `metadata.json`.
    - *Is supplemented by* the pinned GitHub commit.
    - *References* Licht, arXiv:2310.14276, and Christiansen–Halvorsen, doi:10.1063/1.3692167.
-9. **License:** CC BY 4.0. Publish.
+9. **License:** CC BY 4.0 for the manuscript and original figures; preserve the GIGI license for the accompanying code, style and evidence. See the rights notices in the published archives.
 
 ## 3. After publishing
 
-- Check the files against `MANIFEST.txt`. Zenodo shows MD5, and the manifest lists both MD5 and SHA-256.
-- Record the DOI at the top of this file, and add it to the paper's next version.
+- Completed: checked the four public files against the local upload using the Zenodo record API.
+- Completed: recorded the version DOI above. Add it to the paper's next version, leaving the deposited version unchanged.

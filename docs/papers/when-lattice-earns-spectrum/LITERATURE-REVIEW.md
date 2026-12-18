@@ -61,3 +61,30 @@ Quantum continuum limits, random matrix eigenvalue distributions, gauge-fixing a
 - Imported: ordinary de Rham commutation/compactness, standard geometric and interpolation estimates, scalar elliptic arguments, min–max, edgewise subdivision, and the known smooth spectrum.
 - Scheme-specific claims for review: exact midpoint edge cancellation; arbitrary-field relative energy and mass consistency; covariant graph-norm gauge-lift estimate; the ordinary Hodge–Poisson conversion of the discrete slice; assembly into spectral correctness for this form; admissible projected edgewise family, with V2w's specialization conditional on the archived base data.
 - Computed/certified finite-mesh context only: step 2 vs 2b intervals, gauge diagnostic and the replacement-chart counts. The theorem does not rely on those computations. No rate claim, no fixed-binary64 limit, no claim for the Wilson operator or quantum theory.
+
+## Addendum after the external referee report (17 December 2026)
+
+Version 1 adds the following references. Each was checked as stated.
+- **Christiansen–Halvorsen 2012.** Props 2, 3 and 5 and Thm 2 were read on pp. 15 and 17 of arXiv v4. Now cited by
+  proposition in Lemmas 3.2–3.3.
+- **Christiansen–Halvorsen 2011,** *A gauge invariant discretization on simplicial grids of the Schrödinger eigenvalue
+  problem in an electromagnetic field*, SIAM J. Numer. Anal. 49 (2011) 331–345 (Crossref). The paper itself was not
+  read; it is cited for what its title states.
+- **Dobson–Pasciak 2001,** *Analysis of an algorithm for computing electromagnetic Bloch modes using Nédélec spaces*,
+  Comput. Methods Appl. Math. 1 (2001) 138–153 (Crossref).
+- **Kikuchi 1989,** J. Fac. Sci. Univ. Tokyo Sect. IA Math. 36 (1989) 479–490 (University of Tokyo repository record).
+- **Boffi 2000,** Numer. Math. 87 (2000) 229–246 (Crossref).
+- **Caorsi–Fernandes–Raffetto 2000,** SIAM J. Numer. Anal. 38 (2000) 580–607 (Crossref).
+- **Hanada–Kadoh–Matsuura–Sugino 2018,** Nucl. Phys. B 929 (2018) 266–297 (Crossref). The midpoint prescription,
+  §2.3, Eq. (2.35), was read in arXiv:1711.02319.
+- **Carlsson 2003,** PhD thesis, arXiv:hep-lat/0309138. Eq. (3.11), the midpoint interpolation error a²/24, was read on
+  p. 26.
+- **Tinarrage 2026,** arXiv:2606.25854. The sharp edgewise diameter bound min{1, ⌊(d+1)/2⌋/k}, §1.2.1, Eq. (2), was
+  read in the arXiv HTML.
+- **Completions** (Crossref or publisher pages): Holst–Stern (FoCM 12), Arnold–Li (Math. Comp. 86), Christiansen–Hu
+  (FoCM 23), Droniou–Qian (Math. Eng. 6), Berchenko-Kogan–Stern (SMAI JCM 7), and Christiansen–Winther pp. 164–189.
+  Arnold–Falk–Winther's pp. 281–354 is confirmed.
+- **Licht v2.** Pp. 10–16 and 39–41 were read directly, for the hypotheses of Thm 6.11 (Appendix A).
+- **Not added:** Boffi–Conforti–Gastaldi 2006, because its metadata could not be retrieved.
+- **Edelsbrunner–Grayson.** The lemma names cited (Face, Congruence, Measuring) follow the authors' scan.
+

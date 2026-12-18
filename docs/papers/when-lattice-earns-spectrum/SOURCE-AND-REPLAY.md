@@ -1,7 +1,9 @@
 # Source and replay guide
 
 Research record, 17 December 2026. Base `nurdymuny/gigi` commit
-`84fbe1d1ebd43a6d692ed2dccb8f860f96f06128` on main. The branch
+`84fbe1d1ebd43a6d692ed2dccb8f860f96f06128` on main, with the post-review note
+corrections `d457de81` merged into this branch at `985c6760` (version 1 of the
+manuscript; see `REVISIONS.md`). The branch
 `docs/lattice-spectrum-convergence` adds the supplementary H6 proof,
 manuscript, literature audit, validation and evidence index. The original
 evidence is already tracked in the repository and is retained without
@@ -21,6 +23,7 @@ Within `docs/research/`:
 | `C2-hodge-poisson-registration-2026-12-17` / `C2-hodge-poisson-2026-12-17` | `d900e353`, `2373119a`, correction `a4f494b7`: compactness with ordinary projections, fixed quadrature caveat. |
 | `assembly-registration-2026-12-17` / `assembly-2026-12-17` | `a4f494b7`, `011a2c2a`, correction `ab0799e3`: shifted coercivity, inside-slice approximation, spectral min–max; ambient graph space correction. |
 | `H6-refinement-registration-2026-12-17` / `H6-refinement-2026-12-17` / `H6-refinement-proof-2026-12-17` | `d4871f4c`, `84fbe1d1`: the geometric obligation, Amendment 1 and refinement proof; the supplementary note gives the base-degree argument and alternative packing bound. |
+| post-review corrections | `d457de81`: the lift as a proof device (assembly note), the Licht v2 dependency chain read against the PDF (C2 note), V2w stated according to receipt W0a with its limits (H6 note), W4 as truncation (step 2 results). |
 | `newchart-results-2026-12-16` | `1da7b02f`, outward corrections `17af8e97`, `de2541de`: finite counts, not a proof input. |
 
 `docs/research/lattice-incidence-exact-registration-2026-12-17.md` and the
@@ -32,7 +35,7 @@ separate.
 ## Key records in `research/lattice-bridge-20261214/`
 
 - `routeB_m2.py` (frames, signed face curl and log coupling), `routeB_m2c.py` (sphere metric, rule and exact target definition), `routeB_m2_cert.py`, `routeB_m2c_cert.py` (operator bound builders).
-- `routeB_L1_crime.py`, `routeB_L1_crime.json`, `routeB_L1_crime_score.log`, `routeB_L1_crime_prep.json`, `routeB_L1_crime_gates_merged.json`: original independent reference and certification. `runs["2w_sh"].W0a` is the pinned V2w cone/volume receipt for the new degree argument. `coherent_orientation` in the runner checks exact signed incidence of the supplied tet list. The archived fine total-volume interval is printed in the H6 proof; the proof uses the much wider `[19,20]`. The old per-cell working arrays are not tracked in the original repository and have not been fabricated here.
+- `routeB_L1_crime.py`, `routeB_L1_crime.json`, `routeB_L1_crime_score.log`, `routeB_L1_crime_prep.json`, `routeB_L1_crime_gates_merged.json`: original independent reference and certification. `runs["2w_sh"].W0a` is the pinned V2w cone/volume receipt for the new degree argument. `coherent_orientation` in the runner checks exact signed incidence of the supplied tet list. The archived fine total-volume interval is printed in the H6 proof; the proof uses the much wider `[19,20]`. The old per-cell working arrays are not tracked in the original repository and have not been fabricated here. The tetrahedron list itself is regenerated at run time by a binary64 convex hull, and no hash of it is recorded (manuscript Remark 7.3).
 - `routeB_L1_crime2b.json`, `routeB_L1_crime2b_score.log`, `routeB_L1_crime2b_gates.json`, `routeB_L1_crime2b_prep.json`: full five-mesh result, reproduction and certificate metadata. The lower and upper limits are the worst-cell relative energy/mass discrepancies over arbitrary local fields, not percentages or eigenvalue errors.
 - `routeB_L1_midpoint_checks.py/.json/.log`: proof checks (the monomial check uses rational arithmetic on the rule's binary64 values; edge comparisons are floating point).
 - `routeB_C1_gauge_check.py/.json/.log`: floating diagnostic, not the arbitrary-field proof.
@@ -87,3 +90,10 @@ python research/lattice-bridge-20261214/routeB_L1_crime.py combine2b scratch-ste
 ```
 
 For the manuscript alone: run `pdflatex -interaction=nonstopmode -halt-on-error paper.tex` twice in the manuscript directory. `VALIDATION.md` records the checks and `EVIDENCE-BLOBS.txt` identifies the archived source and receipts. No Zenodo action, new spectrum, or changes to the earlier paper were made here.
+
+## Line endings
+
+The receipts' recorded hashes, for example `verifier_sha256` in the replacement-chart JSON, are hashes of the files as
+stored in git, with LF line endings. Take evidence from the repository at the cited commits, for example with
+`git archive`. A copy converted to CRLF will not match.
+

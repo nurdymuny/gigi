@@ -31,7 +31,15 @@ tetrahedra, induces opposite boundary orientations, and traverses all tets.
 The volume interval lies strictly between 0 and `4*pi^2` even if its printed
 endpoints are enlarged to `[19,20]`. These are inputs to this lemma; the
 reviewer should examine their certification and their identity with this
-base. We do not need a proof that the prescribed tetrahedra are exact hull facets.
+base. Three provenance limits (added after the referee report):
+- the tetrahedron list is regenerated at run time by a binary64 convex hull (`stageD_level2.ComplexV2`), and no
+  hash of the sorted list is archived;
+- the per-cell arrays behind W0a are not archived;
+- the volume endpoints were formed in round-to-nearest arithmetic. Only the bound below `4*pi^2` is used, so this
+  does not matter.
+
+The manuscript states this lemma as Proposition 7.2, with checkable hypotheses (i)–(iii), and the V2w application
+as Remark 7.3. We do not need a proof that the prescribed tetrahedra are exact hull facets.
 
 Let M be the abstract complex. Radial normalization of affine barycentric
 combinations defines a global continuous map `r: |M| -> S^3`: restrictions
@@ -75,7 +83,8 @@ Lemma 1. Write `H_P=diam P` and `d_P=dist(0,aff P)>0`. Every x in P has
 
 For integer `k>=1`, use Edelsbrunner and Grayson, *Edgewise subdivision of a
 simplex*, Discrete Comput. Geom. 24 (2000), 707--719,
-doi:10.1007/s004540010063, Main Theorem, Volume, Congruence and Face Lemmas.
+doi:10.1007/s004540010063, Main Theorem; Measuring, Congruence and Face Lemmas (names as in the authors' scan;
+the Measuring Lemma gives the equal child volumes).
 Take the globally ordered subdivision of each P; the Face Lemma makes the
 subdivisions agree on shared faces (P0). In a parent, the unnormalised
 children have volume `vol(P)/k^3`, and all their shapes are drawn from a fixed

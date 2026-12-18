@@ -1,5 +1,5 @@
 # Existing tracked evidence objects; paths are relative to repository root.
-# Base commit 84fbe1d1ebd43a6d692ed2dccb8f860f96f06128
+# Base commit 985c6760570ceefb36c4f197d47622df8090edd4 (merge of 84fbe1d1 + 0274fdc7 + d457de81)
 # Verify with: git ls-tree <base-commit> -- <path>
 
 100644 blob 37729696649477e5ff53220b6e5e1446d89cbdda	docs/research/lattice-bridge-curl-crossing-2026-12-14.md
@@ -7,12 +7,12 @@
 100644 blob 0dc76b9024c33d9945cb85be59cd5c80bcc8c5df	docs/research/lattice-routeB-B1-literature-2026-12-16.md
 100644 blob 702aa4568c931bf575a336e951da2208ba29987e	docs/research/lattice-routeB-C1-gauge-lift-2026-12-17.md
 100644 blob fb9b970533a860c9d84e3d931a66405de2f449e9	docs/research/lattice-routeB-C1-gauge-lift-registration-2026-12-17.md
-100644 blob d66e821ca4b3e8c84f67daeaac05579c2ebde964	docs/research/lattice-routeB-C2-hodge-poisson-2026-12-17.md
+100644 blob 316a55e40d7e2a7b4a7554f11e1f21955d8c9965	docs/research/lattice-routeB-C2-hodge-poisson-2026-12-17.md
 100644 blob 582c1fe900bdc2111f61c18af1034bc7e81b1aa3	docs/research/lattice-routeB-C2-hodge-poisson-registration-2026-12-17.md
-100644 blob f80a238be218cdec216cf9cb19ef85e91c8e322d	docs/research/lattice-routeB-H6-refinement-2026-12-17.md
+100644 blob 4d7981ffeb668b6ef61f7a9f288c612c32a560de	docs/research/lattice-routeB-H6-refinement-2026-12-17.md
 100644 blob 29bc12b7daf86b35c5d886c8115f45af55031ee4	docs/research/lattice-routeB-H6-refinement-registration-2026-12-17.md
 100644 blob 4a3e61e5faa7254c085e59fb827605530e0a0814	docs/research/lattice-routeB-L1-crime-registration-2026-12-17.md
-100644 blob af402ddc511cf59815df5debe6fbe514e87bd383	docs/research/lattice-routeB-L1-crime-results-2026-12-17.md
+100644 blob 8f79e68cb188c603fbd4b19b5c8c227b194310f9	docs/research/lattice-routeB-L1-crime-results-2026-12-17.md
 100644 blob 5ecf3bb0a739a9db85c502be0c83ce10b658449c	docs/research/lattice-routeB-L1-crime2b-registration-2026-12-17.md
 100644 blob cb7160821f69c3073f4e6f59014a24f0ddac6055	docs/research/lattice-routeB-L1-crime2b-results-2026-12-17.md
 100644 blob 658e79676f12e8700e7a4feb875eb62bbd88ad3b	docs/research/lattice-routeB-L1-curl-split-registration-2026-12-16.md
@@ -24,7 +24,7 @@
 100644 blob af2d017fa86e5e60ec876c4244ed30846cdacc3f	docs/research/lattice-routeB-L2-gauge-results-2026-12-17.md
 100644 blob fee7953a41d7b967b3abd5180995a755af9a1262	docs/research/lattice-routeB-L2-mass-lemma-2026-12-17.md
 100644 blob d330d1c3af2a91c1467315760eafd588d03e3a20	docs/research/lattice-routeB-M2-results-2026-12-16.md
-100644 blob 76f363730f975f4638ce4c784f159cb8b34a00e8	docs/research/lattice-routeB-assembly-2026-12-17.md
+100644 blob dfe470b9985d47642925b493a843209c5f4e8c9f	docs/research/lattice-routeB-assembly-2026-12-17.md
 100644 blob 8c3cbc7e77e3f95e41bee439f4d42e6015dd84d9	docs/research/lattice-routeB-assembly-registration-2026-12-17.md
 100644 blob 8d79b58dfde94298057ec485079adcedae4b64f7	docs/research/lattice-routeB-newchart-results-2026-12-16.md
 100644 blob 7177304f70ed6d0af1e19b8679b75c7aeb712e99	docs/research/lattice-routeB-registration-2026-12-15.md

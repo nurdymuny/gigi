@@ -82,7 +82,8 @@ shift is fixed independently of h.
 
 ### A2. Approximation from inside the slice
 
-**Claim.** For every u ∈ V there are X_h ∈ V_h with ‖W̃X_h − u‖_V → 0, in the full covariant graph norm.
+**Claim.** For every u ∈ V there are X_h ∈ V_h with ‖W̃X_h − u‖_{H(d_A)} → 0, in the full covariant graph norm of the
+ambient space H(d_A). (Corrected notation: lifted fields lie in H(d_A), not in general in V.)
 
 **Route.**
 1. **A Whitney approximant.** Let Y_h be the lattice field whose midpoint lift is Licht's projection π_h¹u. That is,

@@ -1,5 +1,10 @@
 # Route B: the convergence theorem, assembled (proof)
 
+*Corrected 17 December after Bee's review: notation. The lifted discrete fields lie in the ambient space H(d_A), with
+graph norm ‖·‖_{H(d_A)} = N^{1/2}, and not necessarily in the continuous slice V. Norms, boundedness and weak
+convergence of lifted fields are now taken in H(d_A). C2 is what places the limits in V. The argument is otherwise
+unchanged.*
+
 Bee Rosa Davis · 17 December 2026 · Registration `a4f494b7`, reviewed by Bee: A1, A2 and the gauge-stability argument
 are sound as registered, and A3 needs two details, both included here. Written on paper: no rate claim, no numerical
 run.
@@ -30,8 +35,10 @@ bound for that rule does not establish (Q′). That is not a proof that the bina
 ## 0. Setting and inputs
 
 The setting and assumptions are those of the registration.
-- **The slice.** V = {u : d_A u ∈ L², D_A*u = 0 weakly}, with ‖u‖²_V = N(u) = ‖d_A u‖² + ‖u‖². "Weakly" means
-  (u, D_Aζ) = 0 for every ζ ∈ H¹, by density of smooth ζ.
+- **The ambient space and the slice.** H(d_A) = {u ∈ L² : d_A u ∈ L²}, with graph norm
+  ‖u‖²_{H(d_A)} = N(u) = ‖d_A u‖² + ‖u‖². The slice V = {u ∈ H(d_A) : D_A*u = 0 weakly} is a closed subspace, with the
+  same norm. "Weakly" means (u, D_Aζ) = 0 for every ζ ∈ H¹, by density of smooth ζ. Lifted discrete fields lie in
+  H(d_A), but not in general in V.
 - **The forms.** a(u, v) = (d_A u, d_A v) + (F, [u ∧ v]). The discrete side is V_h, a_h and m_h, with the midpoint
   lift W̃ = W̃_h.
 - **The assumptions.** (H1)–(H3), (H6) and (Q′), at s = 1/2.
@@ -90,7 +97,7 @@ them.
 
 ## 3. A2: approximation from inside the slice
 
-**Claim.** There are linear maps P_h: V → V_h with ‖W̃P_h u − u‖_V → 0 for every u ∈ V. Being linear, the convergence
+**Claim.** There are linear maps P_h: V → V_h with ‖W̃P_h u − u‖_{H(d_A)} → 0 for every u ∈ V. Being linear, the convergence
 is uniform on the unit sphere of any finite-dimensional subspace.
 
 *Proof.* Fix u ∈ V.
@@ -100,7 +107,7 @@ is uniform on the unit sphere of any finite-dimensional subspace.
    - By (Π), ‖w_h − u‖ → 0.
    - du = d_A u − [A ∧ u] ∈ L², so d w_h = π_h²du, and ‖d(w_h − u)‖ = ‖(π_h² − I)du‖ → 0.
    - Then ‖d_A(w_h − u)‖ ≤ ‖d(w_h − u)‖ + 2|A|_∞‖w_h − u‖ → 0.
-   - So ‖W̃Y_h − u‖_V → 0.
+   - So ‖W̃Y_h − u‖_{H(d_A)} → 0.
 2. **The gauge removal.** Let ζ^h be the vertex field solving m_h(G_hζ^h, G_hξ) = m_h(Y_h, G_hξ) for all vertex fields
    ξ, and set P_h u = X_h = Y_h − G_hζ^h. Then m_h(X_h, G_hξ) = 0 for all ξ, so X_h ∈ V_h. The map is linear in u.
 3. **Stability.** For any vertex field ξ, with P1 field ξ_h:
@@ -115,16 +122,17 @@ is uniform on the unit sphere of any finite-dimensional subspace.
      ‖D_Aξ_h‖ + ‖W̃(G_hξ)‖ ≤ C‖ξ_h‖_{H¹} and ‖W̃Y_h‖ ≤ C‖u‖.
    - Taking ξ = ζ^h, step 3 gives ‖ζ^h_h‖_{H¹} ≤ 8δ_h/c_A² → 0.
 5. **The correction in the graph norm.** D_Aζ_h ∈ H(d_A), with d_A D_Aζ_h = [F, ζ_h]. So
-   ‖D_Aζ_h‖_V ≤ C‖ζ_h‖_{H¹}. By (G) and (G′), ‖W̃(−G_hζ^h) − D_Aζ^h_h‖_V ≤ C h‖ζ^h_h‖_{H¹}. Hence
-   ‖W̃(G_hζ^h)‖_V ≤ C‖ζ^h_h‖_{H¹} → 0, and ‖W̃X_h − u‖_V ≤ ‖W̃Y_h − u‖_V + ‖W̃(G_hζ^h)‖_V → 0. ∎
+   ‖D_Aζ_h‖_{H(d_A)} ≤ C‖ζ_h‖_{H¹}. By (G) and (G′), ‖W̃(−G_hζ^h) − D_Aζ^h_h‖_{H(d_A)} ≤ C h‖ζ^h_h‖_{H¹}. Hence
+   ‖W̃(G_hζ^h)‖_{H(d_A)} ≤ C‖ζ^h_h‖_{H¹} → 0, and
+   ‖W̃X_h − u‖_{H(d_A)} ≤ ‖W̃Y_h − u‖_{H(d_A)} + ‖W̃(G_hζ^h)‖_{H(d_A)} → 0. ∎
 
 **Where the curl lemma enters.** Step 5 uses G′ to control d_A of the gauge correction, so the correction vanishes in
 the full graph norm and not only in L².
 
 ## 4. A3: spectral convergence
 
-**The shifted problems.** Let â = a + 3(·,·) on V, and â_h = a_h + 3m_h on V_h. By A1, â(u, u) ≥ N(u), and â is
-bounded on V. Write μ = λ + 3.
+**The shifted problems.** Let â = a + 3(·,·), as a form on the ambient H(d_A), and â_h = a_h + 3m_h on V_h. By A1,
+â(u, u) ≥ N(u) on H(d_A), and â is bounded there. Write μ = λ + 3.
 - **Continuous.** â has compact resolvent, because V embeds compactly in L² (§0). Its eigenvalues are
   0 < μ₁ ≤ μ₂ ≤ … → ∞, counted with multiplicity, and
   μ_k = min over k-dimensional S ⊂ V of max over u ∈ S \ 0 of â(u, u)/‖u‖².
@@ -134,7 +142,7 @@ bounded on V. Write μ = λ + 3.
 ### (a) Each eigenvalue converges: μ_{h,k} → μ_k for every fixed k
 
 **Upper bound.** Let u₁, …, u_k be L²-orthonormal eigenfunctions for μ₁, …, μ_k, with span U, and let S_h = P_hU.
-1. **S_h stays k-dimensional.** By A2, W̃P_h u → u in V uniformly on the unit sphere of U. So for h small, W̃P_h is
+1. **S_h stays k-dimensional.** By A2, W̃P_h u → u in H(d_A), uniformly on the unit sphere of U. So for h small, W̃P_h is
    injective on U, and dim S_h = k.
 2. **The Rayleigh quotients converge.** For X = P_h u with u in the unit sphere of U, (E) and (M) give
    â_h(X, X) = â(W̃X, W̃X) + o(1) and m_h(X, X) = ‖W̃X‖² + o(1), uniformly. Also â(W̃X, W̃X) → â(u, u) ≤ μ_k and
@@ -152,8 +160,9 @@ the discrete problem for μ_{h,1}, …, μ_{h,k}.
    is k-dimensional.
 4. **Every unit combination is bounded by μ̲.** Take any unit c and put v_c = Σ_j c_j v_j, so ‖v_c‖ = 1.
    - By linearity, W̃X_{c,h_n} → v_c in L², along the same subsequence.
-   - It is bounded in V, so W̃X_{c,h_n} ⇀ v_c weakly in V: the weak limit must equal the L² limit.
-   - â is a bounded positive quadratic form on V, hence weakly lower semicontinuous.
+   - It is bounded in H(d_A), so W̃X_{c,h_n} ⇀ v_c weakly in H(d_A): the weak limit must equal the L² limit. C2 places
+     v_c in V.
+   - â is a bounded positive quadratic form on H(d_A), hence weakly lower semicontinuous there.
    - With (E): â(v_c, v_c) ≤ liminf â(W̃X_{c,h_n}, W̃X_{c,h_n}) ≤ liminf (â_h(X_{c,h_n}, X_{c,h_n}) + 4ε_{h_n} N(W̃X_{c,h_n})) ≤ μ̲.
 5. **Min–max.** The bound holds for every unit vector of the k-dimensional subspace T ⊂ V. So
    μ_k ≤ max over unit v ∈ T of â(v, v) ≤ μ̲.
@@ -175,15 +184,15 @@ be the span of X_{h,m+1}, …, X_{h,m+r}, also of dimension r by (b). The claim 
 and so does δ(E, W̃E_h).
 
 1. **Pass to the limit along any sequence h_n → 0.** Take a subsequence with:
-   - W̃X_{h_n,j} → v_j in L², with v_j ∈ V, as in (a). Weakly in V as well.
+   - W̃X_{h_n,j} → v_j in L², with v_j ∈ V by C2, as in (a). Weakly in H(d_A) as well.
    - μ_{h_n,j} → μ_j = λ_j + 3, by (a).
    - The v_j orthonormal.
 2. **Identify the limits.** Fix a test field φ ∈ V, and let Y_n = P_{h_n}φ ∈ V_{h_n} be A2's approximants, with
-   W̃Y_n → φ strongly in V. The discrete equation gives â_h(X_{h_n,j}, Y_n) = μ_{h_n,j} m_h(X_{h_n,j}, Y_n). Both sides
+   W̃Y_n → φ strongly in H(d_A). The discrete equation gives â_h(X_{h_n,j}, Y_n) = μ_{h_n,j} m_h(X_{h_n,j}, Y_n). Both sides
    converge.
    - **Left side.** â_h(X, Y_n) = â(W̃X, φ) + â(W̃X, W̃Y_n − φ) + O(ε_h)√N(W̃X)√N(W̃Y_n). The first term tends to
-     â(v_j, φ) by weak convergence in V, since â(·, φ) is continuous on V. The second is at most
-     C√N(W̃X)‖W̃Y_n − φ‖_V → 0. This needs the strong convergence of the test fields.
+     â(v_j, φ) by weak convergence in H(d_A), since â(·, φ) is continuous on H(d_A). The second is at most
+     C√N(W̃X)‖W̃Y_n − φ‖_{H(d_A)} → 0. This needs the strong convergence of the test fields.
    - **Right side.** Likewise m_h(X_{h_n,j}, Y_n) → (v_j, φ).
    - **Conclusion.** â(v_j, φ) = μ_j(v_j, φ) for every φ ∈ V. So v_j is a continuous eigenvector for λ_j ∈ [α, β], and
      v_j ∈ E.
@@ -225,12 +234,14 @@ through the midpoint lift, satisfies the following:
 
 **No runs.** No numerical run, and no spectrum run, was made for this note.
 
-## 6. What is open next (Bee's call)
+## 6. Decisions after review (Bee, 17 December)
 
-- **The binary64 floor.** Three options:
-  - leave the binary64 floor alone;
-  - bound its effect on eigenvalues separately, as a fixed relative perturbation of size about 10⁻¹⁵;
-  - replace the pinned rule by its exact-arithmetic version in future certificates.
-- **(H6) for a concrete refinement family.** It holds on each mesh tested so far. What remains open is its uniformity
-  along a refinement family beyond V2w.
-- **A rate.** This was deliberately postponed.
+- **Quadrature.** The theorem keeps ideal quadrature.
+  - The existing binary64 receipts stay as numerical evidence.
+  - Future certificates will use exact-arithmetic quadrature with certified enclosures.
+  - The existing moment-error bound is not to be read as an equally small relative eigenvalue error, especially near
+    zero. The forms' defect is relative to the shifted norms, and how it moves an eigenvalue near zero needs its own
+    analysis.
+- **The rate.** No rate is attempted here. It needs additional analysis and is a separate project.
+- **(H6).** It is to be closed with a concrete refinement family: edgewise subdivision of V2w, with vertices
+  normalised radially. That is registered and proved in its own notes, before a full review of the theorem.

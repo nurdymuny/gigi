@@ -1,5 +1,10 @@
 # The Lattice Bridge (version 1)
 
+Published 18 December 2026 as an open-access preprint:
+[10.5281/zenodo.25390876](https://doi.org/10.5281/zenodo.25390876).
+See [the publication record](zenodo/PUBLICATION.md) for the source pin and
+verified deposit hashes.
+
 The paper concerns the weighted Wilson Hessians at the prescribed round
 midpoint on level 1 and V2w, not the separate all-midpoint V2 mesh or a
 relaxed V2w background. No convergence rate or quantum spectral result is

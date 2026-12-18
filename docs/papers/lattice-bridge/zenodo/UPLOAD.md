@@ -1,5 +1,8 @@
 # Uploading *The Lattice Bridge* to Zenodo
 
+**Published 18 December 2026. Version 1 DOI:** [10.5281/zenodo.25390876](https://doi.org/10.5281/zenodo.25390876).
+See [PUBLICATION.md](PUBLICATION.md) for verified public file hashes and packaging details.
+
 This is a **new record**, version 1, not a new version of an earlier one.
 
 ## 0. Before building
@@ -53,11 +56,12 @@ The incidence replay imports a Unix-only timing helper (`resource`); run it with
 9. **License:** CC BY 4.0 for the manuscript and original figures; preserve the GIGI license for the accompanying code,
    style and evidence. See `RIGHTS.md` in the archives.
 
-The existing unpublished version-1 draft is at https://zenodo.org/uploads/25390876. Replace its files and update its
-metadata after verifying the revised pin; do not make a separate record or version.
+The version-1 draft at https://zenodo.org/uploads/25390876 was updated and published as
+[record 25390876](https://zenodo.org/records/25390876). These upload steps document that deposit;
+do not create a duplicate record.
 
 ## 3. After publishing
 
-- Check the four public files against `MANIFEST.txt`.
-- Record the version DOI here and in a `PUBLICATION.md`, as for *When the Lattice Earns the Spectrum*. Add it to the
-  paper's next version, leaving the deposited version unchanged.
+- Completed: matched all four public filenames, sizes and MD5 checksums against the local verified upload using the Zenodo record API.
+- Completed: recorded the version DOI above and in `PUBLICATION.md`. Add it to the paper's next version,
+  leaving the deposited version unchanged.

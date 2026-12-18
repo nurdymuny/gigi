@@ -78,6 +78,24 @@ The paper now has three figures, in the house figure style. `make_figures.py` bu
   artifacts of an OCR reading, not errors in the source: ϑ read as "9", g as "8", κ as "k", and dropped symbols such as
   ρ_K, (∀ξ) and [α, β], which are present.
 
+## The V2w seed certificate (after version 1)
+
+The certificate was registered at `69f099e5`, run at `ff87d8e4` and merged into this branch at `d8a92638`. It is
+geometry only.
+- **K0.** The exact recipes reproduce the construction to 2.2·10⁻¹⁶.
+- **K1.** SHA-256 `b4f8d318…` for the tetrahedron list and `d4769c56…` for the vertex recipes. The counts equal the
+  earlier ones.
+- **K2.** Every triangle lies in exactly two tetrahedra; a coherent orientation reaches all 84,000; and all 84,000 cone
+  determinants are Arb-certified positive.
+- **K3.** S ≤ 19.8226 < 4π².
+
+What changed in the paper:
+- Remark 7.3 now states the certificate in place of "according to receipt W0a".
+- Theorem 7.1 names the certified V2w.
+- The status list and the Code and data availability section are updated.
+
+The hash identifies the certified list only, not the earlier, unrecorded one, and the paper says so.
+
 ## House style
 
 The paper now uses the shared Davis Geometric style (`docs/papers/dgstyle.tex`):
@@ -96,7 +114,7 @@ The PDF builds with two pdfLaTeX passes, with no warnings, no overfull or underf
 ## Final precision pass (17 December)
 
 - Lemma 3.2: state the permuted face orientation inside the integral, restore the canonical orientation once, and identify the curvature in the radial-gauge formula as the transformed curvature.
-- Theorem 7.1: retain (Q) when invoking Theorem 2.1 on the refinement family. Proposition 7.2 explicitly assumes a nonempty pure tetrahedral complex, so every preimage has an incident top simplex.
+- Theorem 7.1: retain (Q) when invoking Theorem 2.1 on the refinement family. Proposition 7.2 explicitly assumes a nonempty pure tetrahedral complex, so every preimage has an incident top simplex. The newly certified V2w list satisfies this requirement because the complex consists of the listed tetrahedra and their faces, using all 13,680 vertices.
 - Figure 1: use the common vertical-axis label "edge operator defect" for both reads; neither curve nor the mesh markers change.
 - W4: distinguish the measured error's consistency with the O(h⁶) mass truncation estimate from an enclosure of the leading coefficient or separate rounding contribution.
-- Code and data availability: describe the technical reviews neutrally, without implying formal peer review. The evidence and the main convergence result are unchanged.
+- Code and data availability: describe the technical reviews neutrally, without implying formal peer review. The existing evidence and the main convergence result are unchanged; the separately registered V2w certificate is incorporated with its fingerprint caveat.

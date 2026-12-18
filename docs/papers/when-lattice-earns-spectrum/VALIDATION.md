@@ -9,10 +9,12 @@ maps every finding to its change, and the old statement numbers to the new ones.
 **The theorems' footing.**
 - **Theorem 2.1** is stated under (G0)–(G2), (P) and (Q). (P) is the imported projection theorem. Proposition A.1
   derives it from (G0)–(G2), with Licht v2's hypotheses checked against the PDF.
-- **Theorem 7.1** constructs admissible refinements of exact seeds such as the 600-cell; spectral convergence on
-  them additionally assumes (Q).
-- **V2w** uses Proposition 7.2 through receipt W0a (Remark 7.3), with the receipt's limits stated. No new hull or
-  geometry computation is represented as a certificate.
+- **Theorem 7.1** constructs admissible refinements of exact seeds such as the 600-cell and the certified V2w
+  complex; spectral convergence on them additionally assumes (Q).
+- **V2w** meets Proposition 7.2's hypotheses by an exact certificate (Remark 7.3). It was registered at `69f099e5`
+  and run at `ff87d8e4`, with the receipt in `research/lattice-bridge-20261214/v2w_seed_certificate.json` and SHA-256
+  `b4f8d318…` for the tetrahedron list. The certificate covers that list only. It does not identify the earlier,
+  unrecorded list used by W0a.
 
 **The scorers.** The three read-only scoring scripts reproduce their archived outputs line for line:
 `routeB_L1_crime_score.py` (41 lines), `routeB_L1_crime2b_score.py` (47 lines) and `routeB_newchart_score.py`
@@ -30,9 +32,12 @@ independent mathematical peer review.
 
 **Final precision pass.** The PDF was rebuilt in a fresh temporary directory using two pdfLaTeX passes. It remains
 20 pages; the final log has no warnings or overfull/underfull boxes. The five corrections were checked in the extracted
-PDF text and the affected pages (6, 7, 13, 14, 17 and 18) rendered and inspected. Only Figure 1 was regenerated, from
-its existing formula and archived mesh markers. Figures 2 and 3 and the numerical receipts are unchanged.
-The manuscript PDF SHA-256 is `3332166cc463e613a1de8a991d41b16418da69d9fd10d14a9939aaa8c8b8b2ba`.
+PDF text and the affected pages (6, 7, 13, 14, 15, 17 and 18) rendered and inspected. Only Figure 1 was regenerated, from
+its existing formula and archived mesh markers. Figures 2 and 3 and the pre-existing numerical receipts are unchanged.
+The separately registered V2w seed certificate was integrated from `b5bb01b8` without a rerun.
+All 345 evidence objects match their pinned Git tree. Both new seed fingerprints match the receipt when archived with
+LF line endings; the Windows line-ending configuration is addressed in the source guide.
+The combined manuscript PDF SHA-256 is `120c23058a4e059cb8dd44c6c159c5cb6bf30e7e72956e78c3ee2469261a7918`.
 
-**Not computed.** No spectrum, numerical mesh or relaxation was computed. The finite-count Lattice Bridge draft and its
-Zenodo record were not modified.
+**Not computed in this precision pass.** No spectrum, numerical mesh, relaxation or seed certificate was computed.
+The finite-count Lattice Bridge draft and its Zenodo record were not modified.

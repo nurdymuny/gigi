@@ -94,6 +94,24 @@ For the manuscript alone: run `pdflatex -interaction=nonstopmode -halt-on-error 
 ## Line endings
 
 The receipts' recorded hashes, for example `verifier_sha256` in the replacement-chart JSON, are hashes of the files as
-stored in git, with LF line endings. Take evidence from the repository at the cited commits, for example with
-`git archive`. A copy converted to CRLF will not match.
+stored in Git, with LF line endings. On Windows, even `git archive` can apply the local end-of-line configuration.
+To obtain the fingerprinted seed files with their canonical bytes, use:
+
+```sh
+git -c core.autocrlf=false -c core.eol=lf archive --format=zip -o v2w-seed.zip ff87d8e4 research/lattice-bridge-20261214/v2w_seed_tets.txt research/lattice-bridge-20261214/v2w_seed_vertices.txt
+```
+
+The extracted files match the receipt SHA-256 values. A copy converted to CRLF will not match.
+
+## The V2w seed certificate
+
+- **Registration:** `docs/research/lattice-routeB-V2w-seed-certificate-registration-2026-12-17.md` (`69f099e5`).
+- **Results:** `docs/research/lattice-routeB-V2w-seed-certificate-2026-12-17.md` (`ff87d8e4`).
+- **Files** in `research/lattice-bridge-20261214/`:
+  - `v2w_seed_certificate.py`;
+  - `v2w_seed_certificate.json` and `.log`;
+  - `v2w_seed_tets.txt` and `v2w_seed_vertices.txt`, the hashed files. Their SHA-256 are in the JSON.
+
+To replay, run `python research/lattice-bridge-20261214/v2w_seed_certificate.py`, which takes about 30 s and needs
+python-flint. It rewrites the two hashed files; compare their SHA-256 with the receipt. This is geometry only.
 

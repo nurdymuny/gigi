@@ -57,3 +57,18 @@ volume, in at most 3 congruence classes.
 - certified vertex coordinates. Future certificates on these meshes would need exact or interval vertex coordinates.
 
 **No runs.** Nothing is computed.
+
+## Amendment 1 (17 December, made while writing the proof)
+
+These corrections were made in the open, before the proof was finished. No registered conclusion changes.
+
+1. **P2's size bound was wrong.** The registered h_{s′} ≤ H_P/(k d_P) fails for four of the six small shapes.
+   - Those shapes have an edge (V_1 + V_3)/k, where V_1 + V_3 = (P_1 + P_3) − (P_0 + P_2) is twice the segment between
+     the midpoints of opposite edges. That edge is not parallel to any edge of P.
+   - For a regular parent, |V_1 + V_3| = √2 H_P.
+   - The correct bound is h_{s′} ≤ c_P/(k d_P), with c_P = max(H_P, |V_1 + V_3|) ≤ 2H_P. Uniformity in k is unchanged.
+2. **The nesting line is replaced.** When k divides k′, the spherical cells of T_{k′} refine those of T_k: that follows
+   from the Refinement Lemma, because the cells depend only on cones. The flat cells and their Whitney spaces are not
+   nested, because each fine cell has its own radial map. Theorem B uses no nesting.
+3. **P4's route changes, not its claim.** It is proved by a direct count, at most 24 pieces of a parent at any vertex,
+   instead of through the Translation Lemma.

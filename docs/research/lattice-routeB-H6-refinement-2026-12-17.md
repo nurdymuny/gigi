@@ -52,6 +52,28 @@ That is the standard certificate that the radial images tile S³: one sign makes
 total volume makes the degree 1. So the radial map ν(x) = x/|x| is a homeomorphism from |V2w|, the union of the flat
 cells, onto S³. In particular, two parents meet exactly in a common face.
 
+**Provenance limits of W0a (added after the referee report, 17 December).**
+- **What the recipe checks exactly, in integer logic** (`coherent_orientation`): every triangle lies in exactly two
+  tetrahedra, the induced orientations are opposite, and every tetrahedron is reached, so the complex is connected.
+- **Three limits.** The V2w statement therefore holds according to receipt W0a.
+  - **The tetrahedron list is not hashed.** It is regenerated at run time by a binary64 convex hull
+    (`stageD_level2.ComplexV2`), and no hash of it is recorded.
+  - **The per-cell arrays are not archived.** The cone determinants and cell volumes exist only in the local, uncommitted
+    parts (`routeB_L1_crime_parts/2w_sh_*.npz`).
+  - **The volume endpoints are not outward-rounded.** They were formed in round-to-nearest arithmetic with an allowance
+    for the floating sum. That is immaterial here, because the degree argument needs only a total volume below 4π².
+- **For an exact seed, such as the 600-cell boundary,** the family and Theorem B's application are unconditional.
+- **A check that would make V2w unconditional, not yet registered or run:**
+  - write the sorted tetrahedron list to a file and hash it;
+  - check the cycle and the orientation in integer logic;
+  - check the signs of the 84,000 cone determinants in interval arithmetic on the exact recipes;
+  - bound Σ_K (det Γ_K)² / (6 |det X_K|³) < 4π² in interval arithmetic. This bounds the total spherical volume, because
+    each cell's spherical volume is at most vol(K̂)/d_K³.
+
+**Corroboration of Amendment 1.** Tinarrage (arXiv:2606.25854, §1.2.1, Eq. (2)) states the sharp edgewise bound: the
+largest child diameter is min{1, ⌊(d+1)/2⌋/k} times the parent's. In dimension 3 that is 2/k, the factor c_P ≤ 2H_P
+gives.
+
 **Imported, read on the page.**
 - **Edelsbrunner and Grayson, *Edgewise subdivision of a simplex*** (the scanned copy at Bee's link):
   - the construction Esd_k;

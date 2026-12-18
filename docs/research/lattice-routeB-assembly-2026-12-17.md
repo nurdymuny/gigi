@@ -209,6 +209,18 @@ and so does δ(E, W̃E_h).
 A k-fold λ_j is approximated by the k values λ_{h,j}, …, λ_{h,j+k−1}, which converge to it by (a). They need not be
 equal on any finite mesh.
 
+### (e) Remark: the lift is a proof device (added after the referee report, 17 December)
+
+The discrete problem, a_h, m_h, G_h and V_h, contains no lift. So the eigenvalue convergence and the window counts are
+statements about variant (c) alone.
+- **Where the lift enters.** Only in the consistency estimates (E) and (M), C1's gauge-lift lemma, and the subspace
+  statement.
+- **Either lift works in L².** The two lifts' coefficients differ by rotations of angle ϑ_e/2, so
+  ‖(W̃_h − W_h^end)X‖_K ≤ C h_K ‖W̃_hX‖_K. The L² gap statement therefore holds for the endpoint lift too. Only the
+  graph-norm statements need the midpoint.
+- **What Step 2's registered miss was.** It was a miss of the comparison map, not of the scheme, as Bee framed it at the
+  time.
+
 ## 5. The theorem
 
 **Theorem B.** Assume (H1)–(H3), (H6) and (Q′), at s = 1/2. Then variant (c) on the discrete gauge slice, compared

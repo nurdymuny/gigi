@@ -1,0 +1,13 @@
+Certified two-sided local bounds, (1 - rho-) M1 <= M1W <= (1 + rho+) M1 in every tetrahedron
+  mesh   0 (600 tets, h 0.6283): all certified True (smallest margin 3.73e+06); rho+ 0.4036, rho- 0.2871; certified equivalence constants [0.7129, 1.4036]; max rho_t/h_t 0.6423; tets with rho_t >= 1: 0; Ritz delta 2.4086e-01
+  mesh   1 (10800 tets, h 0.3881): all certified True (smallest margin 1.44e+06); rho+ 0.5748, rho- 0.3601; certified equivalence constants [0.6399, 1.5748]; max rho_t/h_t 1.4807; tets with rho_t >= 1: 0; Ritz delta 2.4372e-01
+  mesh  2w (84000 tets, h 0.1842): all certified True (smallest margin 1.61e+06); rho+ 0.2356, rho- 0.1896; certified equivalence constants [0.8104, 1.2356]; max rho_t/h_t 1.2788; tets with rho_t >= 1: 0; Ritz delta 9.7986e-02
+  mesh  1m (10800 tets, h 0.4856): all certified True (smallest margin 7.16e+04); rho+ 5.0976, rho- 0.8317; certified equivalence constants [0.1683, 6.0976]; max rho_t/h_t 13.0923; tets with rho_t >= 1: 605; Ritz delta 3.0570e-01
+  mesh 2wm (84000 tets, h 0.2347): all certified True (smallest margin 1.09e+05); rho+ 1.4727, rho- 0.5948; certified equivalence constants [0.4052, 2.4727]; max rho_t/h_t 7.5364; tets with rho_t >= 1: 5; Ritz delta 1.5450e-01
+
+C1 (both sides certified in every tetrahedron of all five meshes): met
+C2 (rho < 1 on level 1 and V2w): met (0.5748, 0.2356)
+C3 (rho >= 1 on the moved meshes): met (5.0976, 1.4727)
+C4 (max rho_t/h_t on V2w at most 1.2x level 1's): met (1.2788 against 1.2 x 1.4807)
+consistency (certified rho >= the first check's Ritz deviation on every mesh): holds
+target 1 (certified positive lower mass bound, rho- < 1) on every mesh: yes

@@ -1,0 +1,46 @@
+[  141.4s]   midpoint-radius build: tetrahedra 6000 of 10800
+[  234.2s]   midpoint-radius build: tetrahedra 10800 of 10800
+[  234.5s] operators saved to routeB_ops_b_level1.npz
+[  234.6s] level 1, scheme b: inputs points 6.3e-16, U 6.8e-16; ||H|| <= 1.708e+02, ||dH|| <= 3.79e-08; ||M|| <= 5.992e-01, ||dM|| <= 1.12e-11; ||G|| <= 8.789e+00, ||dG|| <= 8.05e-14
+[  235.3s] 1x1: copies 6/0; chart dV 1.4e-11 + eval 8.0e-15; eA 4.3e-08; counts [0, 1, 1, 1, 1, 1, 1, 1, 1] vs [0, 1, 1, 1, 1, 1, 1, 1, 1], certified True (min margin 1.1e+06); enclosures [(-1.988798, 1e-06, True)]; 1s
+[  236.2s] 1x3: copies 16/4; chart dV 4.5e-11 + eval 4.8e-14; eA 5.4e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 2.4e+04); enclosures []; 1s
+[  237.2s] 1x3': copies 14/2; chart dV 4.5e-11 + eval 5.0e-14; eA 5.4e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.3e+06); enclosures []; 1s
+[  238.2s] 1x4: copies 20/2; chart dV 6.2e-11 + eval 6.4e-14; eA 6.0e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.3e+06); enclosures []; 1s
+[  239.2s] 1x5: copies 26/2; chart dV 8.7e-11 + eval 8.6e-14; eA 6.9e-08; counts [0, 0, 0, 0, 0, 1, 1, 1, 1] vs [0, 0, 0, 0, 0, 1, 1, 1, 1], certified True (min margin 8.8e+05); enclosures [(10.23726, 1e-05, True)]; 1s
+[  240.3s] 2x2: copies 22/4; chart dV 6.0e-11 + eval 7.1e-14; eA 5.9e-08; counts [0, 0, 1, 1, 1, 1, 1, 1, 1] vs [0, 0, 1, 1, 1, 1, 1, 1, 1], certified True (min margin 1.1e+04); enclosures [(1.057807, 1e-05, True)]; 1s
+[  241.3s] 2x2': copies 20/2; chart dV 6.0e-11 + eval 7.0e-14; eA 5.9e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.3e+06); enclosures []; 1s
+[  242.6s] 2x4s: copies 42/6; chart dV 1.6e-10 + eval 1.9e-13; eA 9.4e-08; counts [0, 0, 0, 0, 1, 1, 1, 1, 1] vs [0, 0, 0, 0, 1, 1, 1, 1, 1], certified True (min margin 4.7e+04); enclosures [(7.196332, 1e-05, True)]; 1s
+[  244.2s] 2x6: copies 60/6; chart dV 3.3e-10 + eval 3.3e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 1] vs [0, 0, 0, 0, 0, 0, 0, 0, 1], certified True (min margin 3.9e+05); enclosures [(17.098602, 1e-05, True)]; 2s
+[  245.3s] 2'x2: copies 20/2; chart dV 6.0e-11 + eval 6.7e-14; eA 5.9e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.3e+06); enclosures []; 1s
+[  246.3s] 2'x2': copies 20/2; chart dV 6.0e-11 + eval 6.9e-14; eA 5.9e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 6.1e+05); enclosures []; 1s
+[  247.6s] 2'x4s: copies 40/4; chart dV 1.6e-10 + eval 1.8e-13; eA 9.4e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 4.8e+05); enclosures []; 1s
+[  249.3s] 2'x6: copies 62/8; chart dV 3.3e-10 + eval 3.4e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.8e+05); enclosures []; 2s
+[  250.3s] 3x1: copies 16/4; chart dV 4.5e-11 + eval 4.9e-14; eA 5.4e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 2.4e+04); enclosures []; 1s
+[  251.7s] 3x3: copies 48/6; chart dV 1.9e-10 + eval 2.1e-13; eA 1.1e-07; counts [0, 0, 0, 2, 2, 2, 2, 2, 2] vs [0, 0, 0, 2, 2, 2, 2, 2, 2], certified True (min margin 3.6e+04); enclosures [(6.138005, 1e-05, True), (6.180461, 1e-05, True)]; 1s
+[  253.1s] 3x3': copies 46/4; chart dV 1.9e-10 + eval 2.0e-13; eA 1.1e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 6.0e+05); enclosures []; 1s
+[  254.7s] 3x4: copies 60/6; chart dV 3.3e-10 + eval 3.4e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 3.4e+05); enclosures []; 2s
+[  256.7s] 3x5: copies 76/10; chart dV 5.3e-10 + eval 4.9e-13; eA 2.2e-07; counts [0, 0, 0, 0, 0, 0, 0, 1, 1] vs [0, 0, 0, 0, 0, 0, 0, 1, 1], certified True (min margin 3.9e+04); enclosures [(14.117995, 1e-05, True)]; 2s
+[  257.6s] 3'x1: copies 14/2; chart dV 4.6e-11 + eval 4.8e-14; eA 5.4e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.3e+06); enclosures []; 1s
+[  259.0s] 3'x3: copies 46/4; chart dV 1.9e-10 + eval 2.1e-13; eA 1.1e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 6.0e+05); enclosures []; 1s
+[  260.4s] 3'x3': copies 46/4; chart dV 1.9e-10 + eval 2.2e-13; eA 1.1e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 2.5e+05); enclosures []; 1s
+[  262.0s] 3'x4: copies 62/8; chart dV 3.3e-10 + eval 3.5e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.9e+05); enclosures []; 2s
+[  263.9s] 3'x5: copies 76/10; chart dV 5.3e-10 + eval 4.8e-13; eA 2.2e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 9.2e+04); enclosures []; 2s
+[  264.9s] 4x1: copies 20/2; chart dV 6.2e-11 + eval 6.5e-14; eA 6.0e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.3e+06); enclosures []; 1s
+[  266.5s] 4x3: copies 60/6; chart dV 3.2e-10 + eval 3.5e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 3.4e+05); enclosures []; 2s
+[  268.2s] 4x3': copies 62/8; chart dV 3.2e-10 + eval 3.4e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.9e+05); enclosures []; 2s
+[  270.1s] 4x4: copies 82/10; chart dV 6.0e-10 + eval 5.6e-13; eA 2.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.1e+05); enclosures []; 2s
+[  272.4s] 4x5: copies 102/12; chart dV 1.0e-09 + eval 7.9e-13; eA 4.0e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 5.1e+04); enclosures []; 2s
+[  273.7s] 4sx2: copies 42/6; chart dV 1.6e-10 + eval 1.8e-13; eA 9.4e-08; counts [0, 0, 0, 0, 1, 1, 1, 1, 1] vs [0, 0, 0, 0, 1, 1, 1, 1, 1], certified True (min margin 4.7e+04); enclosures [(7.196332, 1e-05, True)]; 1s
+[  275.0s] 4sx2': copies 40/4; chart dV 1.6e-10 + eval 1.8e-13; eA 9.4e-08; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 4.8e+05); enclosures []; 1s
+[  277.1s] 4sx4s: copies 82/10; chart dV 6.0e-10 + eval 5.4e-13; eA 2.5e-07; counts [0, 0, 0, 0, 0, 0, 2, 2, 2] vs [0, 0, 0, 0, 0, 0, 2, 2, 2], certified True (min margin 3.2e+04); enclosures [(13.056484, 1e-05, True), (13.100496, 1e-05, True)]; 2s
+[  279.7s] 4sx6: copies 122/14; chart dV 1.7e-09 + eval 1.0e-12; eA 6.3e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 2.2e+04); enclosures []; 3s
+[  280.8s] 5x1: copies 26/2; chart dV 8.7e-11 + eval 8.5e-14; eA 6.9e-08; counts [0, 0, 0, 0, 0, 1, 1, 1, 1] vs [0, 0, 0, 0, 0, 1, 1, 1, 1], certified True (min margin 8.8e+05); enclosures [(10.23726, 1e-05, True)]; 1s
+[  282.7s] 5x3: copies 76/10; chart dV 5.3e-10 + eval 4.8e-13; eA 2.2e-07; counts [0, 0, 0, 0, 0, 0, 0, 1, 1] vs [0, 0, 0, 0, 0, 0, 0, 1, 1], certified True (min margin 3.9e+04); enclosures [(14.117995, 1e-05, True)]; 2s
+[  284.7s] 5x3': copies 76/10; chart dV 5.3e-10 + eval 4.7e-13; eA 2.2e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 9.2e+04); enclosures []; 2s
+[  287.0s] 5x4: copies 102/12; chart dV 1.0e-09 + eval 7.8e-13; eA 4.0e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 5.1e+04); enclosures []; 2s
+[  289.7s] 5x5: copies 128/14; chart dV 1.9e-09 + eval 1.1e-12; eA 7.0e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.9e+04); enclosures []; 3s
+[  291.3s] 6x2: copies 60/6; chart dV 3.3e-10 + eval 3.3e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 1] vs [0, 0, 0, 0, 0, 0, 0, 0, 1], certified True (min margin 3.9e+05); enclosures [(17.098602, 1e-05, True)]; 2s
+[  293.0s] 6x2': copies 62/8; chart dV 3.3e-10 + eval 3.3e-13; eA 1.5e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.8e+05); enclosures []; 2s
+[  295.6s] 6x4s: copies 122/14; chart dV 1.7e-09 + eval 1.0e-12; eA 6.3e-07; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 2.2e+04); enclosures []; 3s
+[  299.4s] 6x6: copies 184/22; chart dV 5.6e-09 + eval 2.1e-12; eA 2.0e-06; counts [0, 0, 0, 0, 0, 0, 0, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 0, 0], certified True (min margin 1.0e+04); enclosures []; 4s
+[  299.4s] b on level 1, replacement chart: certified counts equal the smooth counts in every block: True; every line below 19.5 enclosed: True; weighted dimensions {'link': 36720, 'site': 4320}

@@ -1,0 +1,63 @@
+{
+ "registration": "69f099e5",
+ "object": "stageD_level2.ComplexV2(ALPHA_V2W) with routeB_m2.tets_of (as routeB_R1.make_mesh('2w'))",
+ "arithmetic": {
+  "library": "python-flint 0.9.0 (Arb balls)",
+  "prec_bits": 128
+ },
+ "environment": {
+  "python": "3.11.15",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3"
+ },
+ "K0": {
+  "max_dev": 2.220446049250313e-16,
+  "gate": 1e-12,
+  "passed": true
+ },
+ "K1": {
+  "sha256_tets": "b4f8d3184e04c0b6c19fd28e674883e8dfd3361ed0ac89084e752060e4102224",
+  "sha256_vertices": "d4769c56c1ab37809f99eb009125b4da42d255c73d6f9e5222df8c1d07c5e59f",
+  "tets_file": "v2w_seed_tets.txt",
+  "vertices_file": "v2w_seed_vertices.txt",
+  "counts": {
+   "V": 13680,
+   "V_used": 13680,
+   "E": 97680,
+   "F": 168000,
+   "T": 84000,
+   "chi": 0
+  },
+  "expected": {
+   "V": 13680,
+   "E": 97680,
+   "F": 168000,
+   "T": 84000,
+   "chi": 0
+  },
+  "counts_match": true
+ },
+ "K2": {
+  "K2a_every_triangle_in_two": true,
+  "triangle_counts_seen": [
+   2
+  ],
+  "K2b_conflicts": 0,
+  "K2b_reached": 84000,
+  "K2b_passed": true,
+  "K2c_positive": 84000,
+  "K2c_negative": 0,
+  "K2c_undetermined": 0,
+  "K2c_sign": "+",
+  "K2c_min_abs_det_lower": 0.0009491035255425954,
+  "K2c_passed": true
+ },
+ "K3": {
+  "S": "[19.8225923029484 +/- 2.22e-14]",
+  "S_upper": 19.822592302948426,
+  "four_pi2_lower": 39.478417604357425,
+  "passed": true
+ },
+ "verdict": "PASS",
+ "note": "The hashes identify the list certified here; they do not identify the earlier, unrecorded list used by W0a."
+}

@@ -1,0 +1,56 @@
+Gates
+  GA, closed-form F against the tiny loops: 1.4e-8 (rounded up) against 1e-07 -> pass
+  GB, per-tetrahedron continuum summed against the recorded values: 4.1e-10 (rounded up) against 1e-08 -> pass
+  GC, per-tetrahedron scheme values summed against X.K_W.X and X.C_W.X: 2.5e-15 (rounded up) against 1e-10 -> pass
+  GD, summed face-error part against the split's receipt (relative to C): 5.6e-15 (rounded up) against 1e-10 -> pass
+
+curvature term, 24-ordering average: RMS error density per tetrahedron | per vertex star | global relative error, per field
+  mesh   0: ['2.1145e+00', '3.4198e+00', '3.3712e+00'] | ['9.0308e-01', '1.8963e+00', '2.2011e+00'] | ['-2.123e-01', '-2.764e-02', '-3.368e-01']
+  mesh   1: ['1.7561e+00', '3.2383e+00', '2.4664e+00'] | ['3.3263e-01', '5.5886e-01', '6.2360e-01'] | ['-3.998e-02', '-7.914e-04', '-8.061e-02']
+  mesh  2w: ['6.7259e-01', '1.1582e+00', '9.0512e-01'] | ['1.3370e-01', '2.0755e-01', '2.0284e-01'] | ['-8.892e-03', '9.947e-05', '-1.933e-02']
+  mesh  1m: ['1.9791e+00', '3.7274e+00', '2.8316e+00'] | ['3.6070e-01', '6.1234e-01', '6.7310e-01'] | ['-4.530e-02', '-1.873e-03', '-8.461e-02']
+  mesh 2wm: ['7.4109e-01', '1.3070e+00', '1.0072e+00'] | ['1.4934e-01', '2.3253e-01', '2.2214e-01'] | ['-9.800e-03', '1.724e-04', '-2.029e-02']
+curvature term, single ordering: RMS error density per tetrahedron | per vertex star | global relative error, per field
+  mesh   0: ['2.1983e+00', '3.4181e+00', '3.4770e+00'] | ['9.3990e-01', '1.8513e+00', '2.2323e+00'] | ['-6.062e-01', '3.838e-02', '-3.356e-01']
+  mesh   1: ['1.7629e+00', '3.2480e+00', '2.4778e+00'] | ['3.2965e-01', '5.4853e-01', '6.1787e-01'] | ['-5.365e-02', '-9.132e-04', '-8.028e-02']
+  mesh  2w: ['6.7317e-01', '1.1587e+00', '9.0529e-01'] | ['1.3370e-01', '2.0724e-01', '2.0025e-01'] | ['-1.888e-02', '-1.223e-03', '-1.795e-02']
+  mesh  1m: ['1.9855e+00', '3.7428e+00', '2.8438e+00'] | ['3.5816e-01', '6.0088e-01', '6.6765e-01'] | ['-6.149e-02', '-1.714e-03', '-8.390e-02']
+  mesh 2wm: ['7.4172e-01', '1.3083e+00', '1.0073e+00'] | ['1.4935e-01', '2.3227e-01', '2.1962e-01'] | ['-2.027e-02', '-1.162e-03', '-1.882e-02']
+face-error part: RMS error density per tetrahedron | per vertex star | global relative error, per field
+  mesh   0: ['1.5059e+00', '2.8738e+00', '1.7663e+00'] | ['1.4010e+00', '2.7128e+00', '1.6002e+00'] | ['3.393e-02', '3.413e-02', '2.523e-02']
+  mesh   1: ['5.4982e-01', '1.0569e+00', '6.8608e-01'] | ['5.2154e-01', '9.9470e-01', '6.4147e-01'] | ['1.249e-02', '1.248e-02', '1.006e-02']
+  mesh  2w: ['1.0639e-01', '2.0148e-01', '1.2825e-01'] | ['1.0213e-01', '1.9185e-01', '1.2105e-01'] | ['2.446e-03', '2.421e-03', '1.868e-03']
+  mesh  1m: ['6.6962e-01', '1.3049e+00', '8.7477e-01'] | ['5.8108e-01', '1.1046e+00', '7.1717e-01'] | ['1.396e-02', '1.387e-02', '1.127e-02']
+  mesh 2wm: ['1.1956e-01', '2.2995e-01', '1.4824e-01'] | ['1.1076e-01', '2.0861e-01', '1.3227e-01'] | ['2.657e-03', '2.631e-03', '2.047e-03']
+interpolation part: RMS error density per tetrahedron | per vertex star | global relative error, per field
+  mesh   0: ['6.4692e+00', '1.0782e+01', '9.7210e+00'] | ['5.8977e+00', '1.0072e+01', '8.9277e+00'] | ['-1.444e-01', '-1.381e-01', '-1.408e-01']
+  mesh   1: ['3.1307e+00', '4.7834e+00', '4.3807e+00'] | ['8.0809e-01', '1.3885e+00', '1.2543e+00'] | ['-1.800e-02', '-1.750e-02', '-1.772e-02']
+  mesh  2w: ['1.0763e+00', '1.6380e+00', '1.4865e+00'] | ['2.9772e-01', '4.9973e-01', '4.4610e-01'] | ['-6.476e-03', '-6.196e-03', '-6.317e-03']
+  mesh  1m: ['3.6625e+00', '5.6074e+00', '5.0881e+00'] | ['7.9414e-01', '1.3576e+00', '1.2203e+00'] | ['-1.678e-02', '-1.635e-02', '-1.650e-02']
+  mesh 2wm: ['1.2158e+00', '1.8567e+00', '1.6722e+00'] | ['3.1528e-01', '5.2628e-01', '4.6774e-01'] | ['-6.566e-03', '-6.286e-03', '-6.406e-03']
+
+unmoved, 1 -> 2w: h ratio 2.107 (first order 2.11x, second order 4.44x)
+  curvature term, 24-ordering average: tetrahedron level falls by [2.61, 2.8, 2.72] (orders [1.29, 1.38, 1.35]); star level by [2.49, 2.69, 3.07] (orders [1.22, 1.33, 1.51])
+      global relative error falls by [4.5, 'sign change', 4.17]
+  curvature term, single ordering: tetrahedron level falls by [2.62, 2.8, 2.74] (orders [1.29, 1.38, 1.35]); star level by [2.47, 2.65, 3.09] (orders [1.21, 1.31, 1.51])
+      global relative error falls by [2.84, 0.75, 4.47]
+  face-error part: tetrahedron level falls by [5.17, 5.25, 5.35] (orders [2.2, 2.22, 2.25]); star level by [5.11, 5.18, 5.3] (orders [2.19, 2.21, 2.24])
+      global relative error falls by [5.11, 5.16, 5.38]
+  interpolation part: tetrahedron level falls by [2.91, 2.92, 2.95] (orders [1.43, 1.44, 1.45]); star level by [2.71, 2.78, 2.81] (orders [1.34, 1.37, 1.39])
+      global relative error falls by [2.78, 2.82, 2.8]
+moved, 1m -> 2wm: h ratio 2.069 (first order 2.07x, second order 4.28x)
+  curvature term, 24-ordering average: tetrahedron level falls by [2.67, 2.85, 2.81] (orders [1.35, 1.44, 1.42]); star level by [2.42, 2.63, 3.03] (orders [1.21, 1.33, 1.52])
+      global relative error falls by [4.62, 'sign change', 4.17]
+  curvature term, single ordering: tetrahedron level falls by [2.68, 2.86, 2.82] (orders [1.35, 1.45, 1.43]); star level by [2.4, 2.59, 3.04] (orders [1.2, 1.31, 1.53])
+      global relative error falls by [3.03, 1.48, 4.46]
+  face-error part: tetrahedron level falls by [5.6, 5.67, 5.9] (orders [2.37, 2.39, 2.44]); star level by [5.25, 5.3, 5.42] (orders [2.28, 2.29, 2.32])
+      global relative error falls by [5.25, 5.27, 5.51]
+  interpolation part: tetrahedron level falls by [3.01, 3.02, 3.04] (orders [1.52, 1.52, 1.53]); star level by [2.52, 2.58, 2.61] (orders [1.27, 1.3, 1.32])
+      global relative error falls by [2.56, 2.6, 2.58]
+
+P1 (face-error part, tetrahedron level falls by at least 3x on both steps): met
+P2 (curvature term, tetrahedron level falls by at most 2.5x on both steps): not met
+P3 (curvature term, star level: at least 3x unmoved, at most 2.5x moved): unmoved not met, moved not met
+P4 (single ordering / average, tetrahedron level, at least 1.2 on V2w and moved V2w): {'2w': [1.001, 1.0, 1.0], '2wm': [1.001, 1.001, 1.0]} -> not met
+
+All gates pass: True

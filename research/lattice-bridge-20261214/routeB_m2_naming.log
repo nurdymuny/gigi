@@ -1,0 +1,27 @@
+[    0.0s] level 1
+[   71.7s]   1x1: smooth [-2.0]; Whitney lines [-1.988798]; weight rank 1 (expected 1); sin theta_max 0.000142 -> named; 2s
+[   75.8s]   2x2: smooth [1.0]; Whitney lines [1.057807]; weight rank 1 (expected 1); sin theta_max 0.003189 -> named; 4s
+[   84.8s]   3x3: smooth [6.0]; Whitney lines [6.138005, 6.180461]; weight rank 2 (expected 2); sin theta_max 0.010800 -> named; 9s
+[   90.7s]   2x4s: smooth [7.0]; Whitney lines [7.196332]; weight rank 1 (expected 1); sin theta_max 0.010793 -> named; 6s
+[   98.9s]   4sx2: smooth [7.0]; Whitney lines [7.196332]; weight rank 1 (expected 1); sin theta_max 0.010793 -> named; 8s
+[  102.9s]   1x5: smooth [10.0]; Whitney lines [10.23726]; weight rank 1 (expected 1); sin theta_max 0.014600 -> named; 4s
+[  108.6s]   5x1: smooth [10.0]; Whitney lines [10.23726]; weight rank 1 (expected 1); sin theta_max 0.014600 -> named; 6s
+[  126.2s]   4sx4s: smooth [13.0]; Whitney lines [13.056484, 13.100496]; weight rank 2 (expected 2); sin theta_max 0.021315 -> named; 18s
+[  138.2s]   3x5: smooth [14.0]; Whitney lines [14.117995]; weight rank 1 (expected 1); sin theta_max 0.021750 -> named; 12s
+[  150.9s]   5x3: smooth [14.0]; Whitney lines [14.117995]; weight rank 1 (expected 1); sin theta_max 0.021750 -> named; 13s
+[  161.8s]   6x2: smooth [17.0]; Whitney lines [17.098602]; weight rank 1 (expected 1); sin theta_max 0.025612 -> named; 11s
+[  170.1s]   2x6: smooth [17.0]; Whitney lines [17.098602]; weight rank 1 (expected 1); sin theta_max 0.025612 -> named; 8s
+[  170.2s] level 2w
+[  547.7s]   1x1: smooth [-2.0]; Whitney lines [-2.000087]; weight rank 1 (expected 1); sin theta_max 0.000004 -> named; 21s
+[  589.1s]   2x2: smooth [1.0]; Whitney lines [1.011305]; weight rank 1 (expected 1); sin theta_max 0.000523 -> named; 41s
+[  687.9s]   3x3: smooth [6.0]; Whitney lines [6.041529, 6.04829]; weight rank 2 (expected 2); sin theta_max 0.001706 -> named; 99s
+[  756.2s]   2x4s: smooth [7.0]; Whitney lines [7.049457]; weight rank 1 (expected 1); sin theta_max 0.001597 -> named; 68s
+[  830.7s]   4sx2: smooth [7.0]; Whitney lines [7.049457]; weight rank 1 (expected 1); sin theta_max 0.001597 -> named; 74s
+[  865.6s]   1x5: smooth [10.0]; Whitney lines [10.065859]; weight rank 1 (expected 1); sin theta_max 0.002123 -> named; 35s
+[  918.7s]   5x1: smooth [10.0]; Whitney lines [10.065859]; weight rank 1 (expected 1); sin theta_max 0.002123 -> named; 53s
+[ 1087.6s]   4sx4s: smooth [13.0]; Whitney lines [13.073438, 13.080549]; weight rank 2 (expected 2); sin theta_max 0.003448 -> named; 169s
+[ 1228.5s]   3x5: smooth [14.0]; Whitney lines [14.080004]; weight rank 1 (expected 1); sin theta_max 0.003391 -> named; 141s
+[ 1366.1s]   5x3: smooth [14.0]; Whitney lines [14.080004]; weight rank 1 (expected 1); sin theta_max 0.003391 -> named; 138s
+[ 1485.1s]   6x2: smooth [17.0]; Whitney lines [17.091972]; weight rank 1 (expected 1); sin theta_max 0.003915 -> named; 119s
+[ 1584.1s]   2x6: smooth [17.0]; Whitney lines [17.091972]; weight rank 1 (expected 1); sin theta_max 0.003915 -> named; 99s
+[ 1584.6s] M2 naming (variant (b)): every line below 19.5 named by overlap (sin <= 0.05, floating point): True

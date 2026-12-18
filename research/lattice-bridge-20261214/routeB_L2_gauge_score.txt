@@ -1,0 +1,21 @@
+Gates
+  H0, exactness (twisted de Rham map of D_A xi against -G xi): 2.8e-15 (rounded up) against 1e-12 -> pass
+  H1, scalar mass against 2 pi^2: 3.3e-10 (rounded up) against 1e-8 -> pass
+  H2, solver residuals at s = 1/2: 4.1e-13 (rounded up) against 1e-8 -> pass
+  H3, the s = 0 control on level 1 and V2w (0 three times, then 3 twelve times within 10%): pass; s = 0 spectra: 1: [0.0, 0.0, 0.0, 3.00703]; 2w: [0.0, 0.0, 0.0, 3.001648]
+
+Lowest eigenvalues at s = 1/2 (smooth: 1 x4, 2 x6, 6 x9, 7 x16)
+  mesh   0 (h 0.6283): lowest 4 [0.993588, 0.993588, 0.993588, 0.993588]; next 6 [1.772036, 1.772036, 1.772036, 2.45627, 2.45627, 2.45627]; counts below (1.5, 2.5, 6.5, 7.5): [4, 10, 18, 27]; largest computed 13.849; cluster errors ['6.412e-03', '1.142e-01']
+  mesh   1 (h 0.3881): lowest 4 [1.009315, 1.009315, 1.009315, 1.009315]; next 6 [1.959632, 1.959632, 1.959632, 2.100748, 2.100748, 2.100748]; counts below (1.5, 2.5, 6.5, 7.5): [4, 10, 19, 27]; largest computed 14.419; cluster errors ['9.315e-03', '3.019e-02']
+  mesh  2w (h 0.1842): lowest 4 [1.000488, 1.000488, 1.000488, 1.000488]; next 6 [1.988868, 1.988868, 1.988868, 2.021452, 2.021452, 2.021452]; counts below (1.5, 2.5, 6.5, 7.5): [4, 10, 19, 35]; largest computed 13.232; cluster errors ['4.884e-04', '5.160e-03']
+  mesh  1m (h 0.4856): lowest 4 [1.010743, 1.010915, 1.010971, 1.011311]; next 6 [1.958911, 1.959079, 1.959121, 2.108008, 2.108214, 2.10851]; counts below (1.5, 2.5, 6.5, 7.5): [4, 10, 19, 27]; largest computed 14.553; cluster errors ['1.098e-02', '3.364e-02']
+  mesh 2wm (h 0.2347): lowest 4 [1.000631, 1.000643, 1.000648, 1.000655]; next 6 [1.988489, 1.988499, 1.988504, 2.022779, 2.02278, 2.022801]; counts below (1.5, 2.5, 6.5, 7.5): [4, 10, 19, 35]; largest computed 13.254; cluster errors ['6.442e-04', '5.642e-03']
+
+unmoved, 1 -> 2w: h ratio 2.107 (second order 4.44x); cluster errors fall by [19.07, 5.85] (orders [3.96, 2.37])
+moved, 1m -> 2wm: h ratio 2.069 (second order 4.28x); cluster errors fall by [17.05, 5.96] (orders [3.9, 2.46])
+
+Q1 (lowest eigenvalue at least 0.9 on every scored mesh): met (lowest: 1.000488)
+Q2 (counts (4, 10, 19, 35) below (1.5, 2.5, 6.5, 7.5) on every scored mesh): not met ({'1': [4, 10, 19, 27], '2w': [4, 10, 19, 35], '1m': [4, 10, 19, 27], '2wm': [4, 10, 19, 35]})
+Q3 (both cluster errors fall at least 3x on both steps): met
+
+All gates pass: True

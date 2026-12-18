@@ -1,0 +1,6 @@
+[  17.9s] level 1: 10800 tetrahedra; symmetric rule: 1536 points, weights sum 1.000000000000000, worst relative error on monomials up to degree 7: 1.0e-15
+[  20.6s] Euclidean metric vs exact: M1 3.6e-15, M2 2.6e-15, curvature integrals 3.7e-15, volumes 5.3e-15
+[ 259.2s] s = 0: |CW| 0.0e+00; |M1W - M1 (x) I3| 5.1e-16; |KW - D1^T M2 D1 (x) I3| 9.1e-16; pulled-back volume 19.7392087454 (2 pi^2 = 19.7392088022)
+[ 392.1s] s = 1/2: equivariance (six group elements) M1W 1.0e-15, KW 8.0e-16, CW 2.2e-14, HWc 9.2e-16
+[ 525.1s] s = 1/2: gauge covariance (random g at every vertex) M1W 2.9e-16, KW 4.6e-16, CW 4.9e-14, HWc 2.3e-16
+[ 698.9s] s = 1/2: symmetry 0.0e+00; smallest eigenvalue of M1W 2.5958e-02

@@ -1,0 +1,45 @@
+0: pinned eps [5.78984, 5.7899] mu [0.403538, 0.403539]; midpoint eps [0.303345, 0.303367] mu [0.251336, 0.251337]; A True (ratio 0.0524); L4 True; W2 mid {'A': 1.2298839404442072e-08, 'N': 7.279835414655573e-09, 'L': 5.994807317298704e-10}; W0a True; W3 {'rel_S': 2.497853438166272e-15, 'rel_M': 1.8944627204607164e-16}
+1: pinned eps [22.0974, 22.1357] mu [0.57471, 0.574714]; midpoint eps [0.460655, 0.465225] mu [0.281793, 0.281798]; A True (ratio 0.02105); L4 True; W2 mid {'A': 6.774813783957268e-08, 'N': 4.0950154676088856e-08, 'L': 2.0464204594354988e-08}; W0a True; W3 {'rel_S': 0.0, 'rel_M': 2.902808992062321e-16}
+2w: pinned eps [21.2903, 21.3863] mu [0.235569, 0.235633]; midpoint eps [0.206826, 0.254586] mu [0.128193, 0.12826]; A True (ratio 0.01196); L4 True; W2 mid {'A': 5.288097537917273e-07, 'N': 3.20969304631349e-07, 'L': 5.601394721848761e-07}; W0a True; W3 {'rel_S': 3.9799107323973705e-16, 'rel_M': 1.8729253201010892e-16}
+1m: pinned eps [494.682, 533.808] mu [5.09733, 5.09833]; midpoint eps [3.57019, 4.13815] mu [1.71683, 1.71737]; A True (ratio 0.008365); L4 True; W2 mid {'A': 1.983371251964506e-06, 'N': 1.1984143780023654e-06, 'L': 3.853387359136052e-07}; W0a True; W3 {'rel_S': 0.0, 'rel_M': 1.3685387620899194e-16}
+2wm: pinned eps [287.501, 288.398] mu [1.47264, 1.47266]; midpoint eps [1.3181, 1.32797] mu [0.650051, 0.650064]; A True (ratio 0.004619); L4 True; W2 mid {'A': 3.2932405143247704e-08, 'N': 1.9975047457962233e-08, 'L': 2.6876889114256043e-08}; W0a True; W3 {'rel_S': 3.7332242092431683e-16, 'rel_M': 1.7716155317637012e-16}
+{
+ "gates": {
+  "L1": true,
+  "L2": true,
+  "L3": true,
+  "L4": true,
+  "W0a": true,
+  "W2": true,
+  "W3": true,
+  "lift_gates_pass": true
+ },
+ "tests": {
+  "A": true,
+  "A_by_mesh": {
+   "0": true,
+   "1": true,
+   "2w": true,
+   "1m": true,
+   "2wm": true
+  },
+  "B_energy": true,
+  "B_mass": true,
+  "B": true,
+  "C": true
+ },
+ "reported": {
+  "moved_refinement_energy": {
+   "ratio": 2.6884650489665853
+  },
+  "moved_refinement_mass": {
+   "ratio": 2.6410218892716095
+  },
+  "symmetric_refinement_energy": {
+   "ratio": 1.8094310468299701
+  },
+  "symmetric_refinement_mass": {
+   "ratio": 2.197052330494146
+  }
+ }
+}

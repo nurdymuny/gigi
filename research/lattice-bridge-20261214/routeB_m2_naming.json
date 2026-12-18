@@ -1,0 +1,322 @@
+{
+ "1": [
+  {
+   "block": "1x1",
+   "smooth": [
+    -2.0
+   ],
+   "lines": [
+    -1.9887979639145112
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.00014246306924862808,
+   "named": true
+  },
+  {
+   "block": "2x2",
+   "smooth": [
+    0.9999999999999998
+   ],
+   "lines": [
+    1.0578070590437565
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.003188623728647604,
+   "named": true
+  },
+  {
+   "block": "3x3",
+   "smooth": [
+    6.000000000000001
+   ],
+   "lines": [
+    6.138004977496828,
+    6.180461322747842
+   ],
+   "weight_rank": 2,
+   "expected_rank": 2,
+   "sin_max": 0.010799801285793081,
+   "named": true
+  },
+  {
+   "block": "2x4s",
+   "smooth": [
+    6.999999999999998
+   ],
+   "lines": [
+    7.196331727234283
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.01079330451527075,
+   "named": true
+  },
+  {
+   "block": "4sx2",
+   "smooth": [
+    7.000000000000002
+   ],
+   "lines": [
+    7.196331727235689
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.010793304515260463,
+   "named": true
+  },
+  {
+   "block": "1x5",
+   "smooth": [
+    10.0
+   ],
+   "lines": [
+    10.237260497422351
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.014600066314601451,
+   "named": true
+  },
+  {
+   "block": "5x1",
+   "smooth": [
+    10.000000000000004
+   ],
+   "lines": [
+    10.237260497421005
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.014600066314631868,
+   "named": true
+  },
+  {
+   "block": "4sx4s",
+   "smooth": [
+    12.99999999999999
+   ],
+   "lines": [
+    13.056483821294242,
+    13.100496099695809
+   ],
+   "weight_rank": 2,
+   "expected_rank": 2,
+   "sin_max": 0.02131540512560498,
+   "named": true
+  },
+  {
+   "block": "3x5",
+   "smooth": [
+    14.000000000000004
+   ],
+   "lines": [
+    14.117994649436094
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.021750075086525267,
+   "named": true
+  },
+  {
+   "block": "5x3",
+   "smooth": [
+    14.000000000000014
+   ],
+   "lines": [
+    14.117994649435724
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.021750075086525267,
+   "named": true
+  },
+  {
+   "block": "6x2",
+   "smooth": [
+    16.999999999999993
+   ],
+   "lines": [
+    17.0986017704655
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.025612090235534606,
+   "named": true
+  },
+  {
+   "block": "2x6",
+   "smooth": [
+    17.000000000000007
+   ],
+   "lines": [
+    17.098601770465205
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.02561209023553894,
+   "named": true
+  }
+ ],
+ "2w": [
+  {
+   "block": "1x1",
+   "smooth": [
+    -2.0
+   ],
+   "lines": [
+    -2.0000869889347226
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 3.6327368476823895e-06,
+   "named": true
+  },
+  {
+   "block": "2x2",
+   "smooth": [
+    0.9999999999999998
+   ],
+   "lines": [
+    1.0113048820476773
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.0005225218570677076,
+   "named": true
+  },
+  {
+   "block": "3x3",
+   "smooth": [
+    6.000000000000001
+   ],
+   "lines": [
+    6.041529472012338,
+    6.048290472605638
+   ],
+   "weight_rank": 2,
+   "expected_rank": 2,
+   "sin_max": 0.0017061512577595333,
+   "named": true
+  },
+  {
+   "block": "2x4s",
+   "smooth": [
+    6.999999999999998
+   ],
+   "lines": [
+    7.049457102197594
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.0015969628862074231,
+   "named": true
+  },
+  {
+   "block": "4sx2",
+   "smooth": [
+    7.000000000000002
+   ],
+   "lines": [
+    7.049457102194651
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.001596962886276944,
+   "named": true
+  },
+  {
+   "block": "1x5",
+   "smooth": [
+    10.0
+   ],
+   "lines": [
+    10.0658590694719
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.0021228215419593736,
+   "named": true
+  },
+  {
+   "block": "5x1",
+   "smooth": [
+    10.000000000000004
+   ],
+   "lines": [
+    10.065859069473813
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.0021228215422208706,
+   "named": true
+  },
+  {
+   "block": "4sx4s",
+   "smooth": [
+    12.99999999999999
+   ],
+   "lines": [
+    13.073437604622525,
+    13.080548972209378
+   ],
+   "weight_rank": 2,
+   "expected_rank": 2,
+   "sin_max": 0.0034483565300031526,
+   "named": true
+  },
+  {
+   "block": "3x5",
+   "smooth": [
+    14.000000000000004
+   ],
+   "lines": [
+    14.080003987850521
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.0033909747898786496,
+   "named": true
+  },
+  {
+   "block": "5x3",
+   "smooth": [
+    14.000000000000014
+   ],
+   "lines": [
+    14.080003987849324
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.0033909747896494658,
+   "named": true
+  },
+  {
+   "block": "6x2",
+   "smooth": [
+    16.999999999999993
+   ],
+   "lines": [
+    17.091972304266374
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.003915030796313562,
+   "named": true
+  },
+  {
+   "block": "2x6",
+   "smooth": [
+    17.000000000000007
+   ],
+   "lines": [
+    17.091972304265173
+   ],
+   "weight_rank": 1,
+   "expected_rank": 1,
+   "sin_max": 0.003915030796171772,
+   "named": true
+  }
+ ]
+}

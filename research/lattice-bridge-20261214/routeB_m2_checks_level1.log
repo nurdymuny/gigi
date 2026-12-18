@@ -1,0 +1,6 @@
+[  21.6s] level 1: 1440 points, 12240 links, 21600 triangles, 10800 tetrahedra (E - V = 10800); every triangle in exactly two tetrahedra: True
+[ 112.0s] s = 0: |CW| 0.0e+00; |M1W - M1 (x) I3| 6.9e-16; |KW - D1^T M2 D1 (x) I3| 9.0e-16; |KDEC - H| 4.9e-16; |R| / |H| 4.9e-16
+[ 150.6s] s = 1/2: vectorised vs brute force (matrices, central differences of holonomies) on 6 tetrahedra: 2.4e-11; curvature coupling vs quadrature (explicit Whitney forms, logm): 7.2e-15
+[ 151.0s] s = 1/2: equivariance (six group elements) M1W 8.9e-16, KW 5.6e-16, CW 1.2e-14, KDEC 6.0e-16, R 4.2e-14, HW 7.9e-16, HWb 4.5e-16
+[ 178.7s] s = 1/2: gauge covariance (random g at every vertex) M1W 5.9e-16, KW 4.5e-16, CW 1.2e-14, KDEC 6.0e-16, H 4.0e-16, HW 3.4e-16, HWb 2.3e-16
+[ 383.6s] s = 1/2: symmetry 0.0e+00; smallest eigenvalue of M1W 2.5590e-02 (diagonal *1 ranges [1.6405e-04, 1.7012e-01]); |R| / |H| 8.50e-04; nnz: M1W 1832072, HW 1859748, H 1197696

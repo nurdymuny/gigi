@@ -1,0 +1,31 @@
+{
+ "registration": "8e158e3c",
+ "meshes": {
+  "2wm": {
+   "info": {
+    "moved": true,
+    "orientation_kept": true,
+    "min_volume_ratio": 0.24717111215691623,
+    "max_volume_ratio": 2.0619689282660105,
+    "largest_move": 0.03484329810845074
+   },
+   "tets": 84000,
+   "h": 0.23469634664184028,
+   "all_certified": true,
+   "failures": 0,
+   "min_margin": 108738.78193939175,
+   "rho": 1.4726435553945663,
+   "rho_plus": 1.4726435553945663,
+   "rho_minus": 0.5947492039618991,
+   "rho_over_h": 7.53637015500065,
+   "tets_rho_ge_1": 5,
+   "rho_quantiles": [
+    0.1271502470395595,
+    0.2465239187753209,
+    0.41177103702503376,
+    0.6209431772925148
+   ],
+   "ritz_delta": 0.15449765794061415
+  }
+ }
+}

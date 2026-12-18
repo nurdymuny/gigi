@@ -1,0 +1,12 @@
+[    2.1s]   weight copies 4 link / 1 gauge; doublet weight rank 2 (sigma [5.548287, 5.527864, 0.0]); lowest lines [6.37414, 6.414345]
+[    2.1s] mesh 0: 720 links, h = 0.62832: strong residual 4.6855e-01, weak residual 4.6855e-01
+[   25.1s]   weight copies 48 link / 6 gauge; doublet weight rank 2 (sigma [11.354761, 11.344183, 0.0]); lowest lines [6.051396, 6.058784]
+[   25.1s] mesh 1: 12240 links, h = 0.38814: strong residual 4.5780e+00, weak residual 8.0733e-01
+[  137.5s]   weight copies 392 link / 52 gauge; doublet weight rank 2 (sigma [15.481342, 15.478189, 0.0]); lowest lines [6.008872, 6.010642]
+[  137.5s] mesh 2: 103680 links, h = 0.19493: strong residual 7.8573e+00, weak residual 1.9062e-01
+[  241.9s]   weight copies 369 link / 52 gauge; doublet weight rank 2 (sigma [14.462139, 14.459435, 0.0]); lowest lines [6.014123, 6.015544]
+[  242.0s] mesh 2w: 97680 links, h = 0.18423: strong residual 2.9525e+00, weak residual 3.3228e-01
+[  242.0s] order 0 -> 1: strong p_s = -4.73, weak p_w = -1.13 (h ratio 1.619)
+[  242.0s] order 1 -> 2w: strong p_s = 0.59, weak p_w = 1.19 (h ratio 2.107)
+[  242.0s] order 1 -> 2: strong p_s = -0.78, weak p_w = 2.10 (h ratio 1.991)
+[  242.0s] order 0 -> 2w: strong p_s = -1.50, weak p_w = 0.28 (h ratio 3.411)

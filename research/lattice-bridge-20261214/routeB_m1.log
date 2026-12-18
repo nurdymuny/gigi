@@ -1,0 +1,13 @@
+[    4.0s] mesh 0: 120 points, 720 links, h 0.62832; D1 D0 0e+00, symmetry 8.3e-17, D1^T M2 D1 = curl.curl per tet to 4.4e-16
+[    4.0s]   Whitney lines below 8: 6: [4.566934, 4.566934, 4.566934, 4.566934, 4.566934, 4.566934]
+[    4.0s]   DEC     lines below 8: 6: [4.422291, 4.422291, 4.422291, 4.422291, 4.422291, 4.422291]
+[   96.9s] mesh 1: 1440 points, 12240 links, h 0.38814; D1 D0 0e+00, symmetry 6.7e-16, D1^T M2 D1 = curl.curl per tet to 4.2e-16
+[   96.9s]   Whitney lines below 8: 6: [4.111907, 4.111907, 4.111907, 4.111907, 4.111907, 4.111907]
+[   96.9s]   DEC     lines below 8: 6: [4.073142, 4.073142, 4.073142, 4.073142, 4.073142, 4.073142]
+[ 2176.7s] mesh 2w: 13680 points, 97680 links, h 0.18423; D1 D0 0e+00, symmetry 1.3e-15, D1^T M2 D1 = curl.curl per tet to 6.4e-16
+[ 2176.7s]   Whitney lines below 8: 6: [4.025896, 4.025896, 4.025896, 4.025896, 4.025896, 4.025896]
+[ 2176.7s]   DEC     lines below 8: 6: [4.017551, 4.017551, 4.017551, 4.017551, 4.017551, 4.017551]
+[ 2176.7s] order 0 -> 1, whitney: lowest-line error 0.56693 -> 0.11191, p = 3.37
+[ 2176.7s] order 0 -> 1, dec: lowest-line error 0.42229 -> 0.07314, p = 3.64
+[ 2176.7s] order 1 -> 2w, whitney: lowest-line error 0.11191 -> 0.02590, p = 1.96
+[ 2176.7s] order 1 -> 2w, dec: lowest-line error 0.07314 -> 0.01755, p = 1.92

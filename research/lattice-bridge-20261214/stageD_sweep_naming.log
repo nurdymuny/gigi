@@ -1,0 +1,27 @@
+[    0.0s] level 1
+[   17.8s]   1x1: smooth [-2.0] ([(0, 0.0)]); lattice lines [-2.061426]; weight rank 1 (expected 1); sin theta_max 0.002011 -> named; 1s
+[   19.9s]   2x2: smooth [1.0] ([(1, 0.5)]); lattice lines [1.006877]; weight rank 1 (expected 1); sin theta_max 0.003238 -> named; 2s
+[   24.8s]   3x3: smooth [6.0] ([(2, 1.0)]); lattice lines [6.051396, 6.058784]; weight rank 2 (expected 2); sin theta_max 0.009454 -> named; 5s
+[   27.9s]   2x4s: smooth [7.0] ([(1, 1.5)]); lattice lines [7.078444]; weight rank 1 (expected 1); sin theta_max 0.008363 -> named; 3s
+[   31.5s]   4sx2: smooth [7.0] ([(3, 0.5)]); lattice lines [7.078444]; weight rank 1 (expected 1); sin theta_max 0.008363 -> named; 4s
+[   33.6s]   1x5: smooth [10.0] ([(0, 2.0)]); lattice lines [10.081247]; weight rank 1 (expected 1); sin theta_max 0.011052 -> named; 2s
+[   36.5s]   5x1: smooth [10.0] ([(4, 0.0)]); lattice lines [10.081247]; weight rank 1 (expected 1); sin theta_max 0.011052 -> named; 3s
+[   46.6s]   4sx4s: smooth [13.0] ([(3, 1.5)]); lattice lines [12.942666, 12.951267]; weight rank 2 (expected 2); sin theta_max 0.021615 -> named; 10s
+[   53.6s]   3x5: smooth [14.0] ([(2, 2.0)]); lattice lines [13.966781]; weight rank 1 (expected 1); sin theta_max 0.020181 -> named; 7s
+[   61.4s]   5x3: smooth [14.0] ([(4, 1.0)]); lattice lines [13.966781]; weight rank 1 (expected 1); sin theta_max 0.020181 -> named; 8s
+[   67.7s]   6x2: smooth [17.0] ([(5, 0.5)]); lattice lines [16.908072]; weight rank 1 (expected 1); sin theta_max 0.023219 -> named; 6s
+[   72.6s]   2x6: smooth [17.0] ([(1, 2.5)]); lattice lines [16.908072]; weight rank 1 (expected 1); sin theta_max 0.023219 -> named; 5s
+[   72.7s] level 2w
+[  123.0s]   1x1: smooth [-2.0] ([(0, 0.0)]); lattice lines [-2.014123]; weight rank 1 (expected 1); sin theta_max 0.000562 -> named; 11s
+[  144.2s]   2x2: smooth [1.0] ([(1, 0.5)]); lattice lines [1.001797]; weight rank 1 (expected 1); sin theta_max 0.001073 -> named; 21s
+[  190.8s]   3x3: smooth [6.0] ([(2, 1.0)]); lattice lines [6.014123, 6.015544]; weight rank 2 (expected 2); sin theta_max 0.003056 -> named; 47s
+[  224.0s]   2x4s: smooth [7.0] ([(1, 1.5)]); lattice lines [7.020285]; weight rank 1 (expected 1); sin theta_max 0.002594 -> named; 33s
+[  261.3s]   4sx2: smooth [7.0] ([(3, 0.5)]); lattice lines [7.020285]; weight rank 1 (expected 1); sin theta_max 0.002594 -> named; 37s
+[  283.3s]   1x5: smooth [10.0] ([(0, 2.0)]); lattice lines [10.022818]; weight rank 1 (expected 1); sin theta_max 0.003390 -> named; 22s
+[  313.0s]   5x1: smooth [10.0] ([(4, 0.0)]); lattice lines [10.022818]; weight rank 1 (expected 1); sin theta_max 0.003390 -> named; 30s
+[  398.5s]   4sx4s: smooth [13.0] ([(3, 1.5)]); lattice lines [12.996262, 12.997795]; weight rank 2 (expected 2); sin theta_max 0.007185 -> named; 86s
+[  461.7s]   3x5: smooth [14.0] ([(2, 2.0)]); lattice lines [14.001627]; weight rank 1 (expected 1); sin theta_max 0.006633 -> named; 63s
+[  530.6s]   5x3: smooth [14.0] ([(4, 1.0)]); lattice lines [14.001627]; weight rank 1 (expected 1); sin theta_max 0.006633 -> named; 69s
+[  590.4s]   6x2: smooth [17.0] ([(5, 0.5)]); lattice lines [16.991433]; weight rank 1 (expected 1); sin theta_max 0.007650 -> named; 60s
+[  638.4s]   2x6: smooth [17.0] ([(1, 2.5)]); lattice lines [16.991433]; weight rank 1 (expected 1); sin theta_max 0.007650 -> named; 48s
+[  638.5s] S2: every line below 19.5 named by overlap (sin <= 0.05, floating point): True

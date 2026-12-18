@@ -1,0 +1,7 @@
+[   17.5s] V2w: 13680 points, 97680 links, 168000 triangles, 84000 tets
+[   43.4s] A: midpoints + tet circumcentres: 195360 points, 1440000 tets; every point a vertex True; manifold True, Euler 0; flat 0; smallest barycentric -4.5439; outside 302400, below 1e-3 676800; link ratio 17.145
+[   66.2s] B: midpoints + tet centroids: 195360 points, 1268875 tets; every point a vertex True; manifold True, Euler 0; flat 1675; smallest barycentric -2.4591; outside 594000, below 1e-3 595675; link ratio 4.616
+[   96.6s] C: midpoints + face circumcentres: 279360 points, 1572000 tets; every point a vertex True; manifold True, Euler 0; flat 0; smallest barycentric -142.1125; outside 1140000, below 1e-3 1312800; link ratio 443.422
+[  108.7s] D: tet circumcentres only: 97680 points, 641907 tets; every point a vertex True; manifold True, Euler 0; flat 24627; smallest barycentric -6.3855; outside 378299, below 1e-3 410547; link ratio 19.768
+[  121.3s] E: tet centroids only: 97680 points, 651274 tets; every point a vertex True; manifold True, Euler 0; flat 33994; smallest barycentric -4.8124; outside 394684, below 1e-3 450154; link ratio 3.491
+[  158.1s] F: midpoints + face and tet circumcentres: 363360 points, 2016000 tets; every point a vertex True; manifold True, Euler 0; flat 0; smallest barycentric 0.0000; outside 0, below 1e-3 2016000; link ratio 460.388

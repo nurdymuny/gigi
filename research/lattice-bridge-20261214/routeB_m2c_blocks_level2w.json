@@ -1,0 +1,2053 @@
+{
+ "level": "2w",
+ "sigma": [
+  -3.0,
+  -0.5,
+  3.5,
+  6.5,
+  8.5,
+  11.5,
+  13.5,
+  15.5,
+  19.5
+ ],
+ "blocks": [
+  {
+   "block": "1x1",
+   "copies": 41,
+   "gauge_copies": 4,
+   "smooth": [
+    -2.0
+   ],
+   "predicted_counts": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    -2.0141231461629436
+   ],
+   "wilson_counts": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    -1.9893378854150683
+   ],
+   "c_counts": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     -2.0
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 1.6385044733620867e-05,
+    "named": true
+   },
+   "seconds": 14.24643087387085
+  },
+  {
+   "block": "1x3",
+   "copies": 125,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 12.516204833984375
+  },
+  {
+   "block": "1x3'",
+   "copies": 121,
+   "gauge_copies": 18,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 11.958783864974976
+  },
+  {
+   "block": "1x4",
+   "copies": 162,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 15.667004108428955
+  },
+  {
+   "block": "1x5",
+   "copies": 203,
+   "gauge_copies": 26,
+   "smooth": [
+    10.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    10.022817507178061
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    10.011779521635503
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     10.0
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.002140483257527098,
+    "named": true
+   },
+   "seconds": 31.923494338989258
+  },
+  {
+   "block": "2x2",
+   "copies": 166,
+   "gauge_copies": 26,
+   "smooth": [
+    1.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    1.0017969439486445
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    1.0058678020037854
+   ],
+   "c_counts": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     0.9999999999999998
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.0005284152511482028,
+    "named": true
+   },
+   "seconds": 29.468165159225464
+  },
+  {
+   "block": "2x2'",
+   "copies": 162,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 15.691476106643677
+  },
+  {
+   "block": "2x4s",
+   "copies": 328,
+   "gauge_copies": 48,
+   "smooth": [
+    7.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    7.020284789825578
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    7.011576798666447
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     6.999999999999998
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.0016101423570802347,
+    "named": true
+   },
+   "seconds": 51.70935583114624
+  },
+  {
+   "block": "2x6",
+   "copies": 486,
+   "gauge_copies": 66,
+   "smooth": [
+    17.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "wilson_lines": [
+    16.99143270354901
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    17.000192337662618
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     17.000000000000007
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.003949118712232892,
+    "named": true
+   },
+   "seconds": 78.444815158844
+  },
+  {
+   "block": "2'x2",
+   "copies": 162,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 15.691991806030273
+  },
+  {
+   "block": "2'x2'",
+   "copies": 162,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 15.720498085021973
+  },
+  {
+   "block": "2'x4s",
+   "copies": 324,
+   "gauge_copies": 44,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 33.789225816726685
+  },
+  {
+   "block": "2'x6",
+   "copies": 490,
+   "gauge_copies": 70,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 57.77441120147705
+  },
+  {
+   "block": "3x1",
+   "copies": 125,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 12.413733720779419
+  },
+  {
+   "block": "3x3",
+   "copies": 369,
+   "gauge_copies": 52,
+   "smooth": [
+    6.0,
+    6.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "wilson_lines": [
+    6.0141231179595005,
+    6.015544434492216
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    6.0090662656360925,
+    6.0157886832728105
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     6.000000000000001
+    ],
+    "weight_rank": 2,
+    "expected_rank": 2,
+    "sin_max": 0.001720579818481622,
+    "named": true
+   },
+   "seconds": 68.8683090209961
+  },
+  {
+   "block": "3x3'",
+   "copies": 365,
+   "gauge_copies": 48,
+   "smooth": [
+    26.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 38.99320912361145
+  },
+  {
+   "block": "3x4",
+   "copies": 486,
+   "gauge_copies": 66,
+   "smooth": [
+    26.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 57.18654108047485
+  },
+  {
+   "block": "3x5",
+   "copies": 611,
+   "gauge_copies": 88,
+   "smooth": [
+    14.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    14.001627232606072
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    14.004386165535484
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     14.000000000000004
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.003420250682123229,
+    "named": true
+   },
+   "seconds": 105.56238293647766
+  },
+  {
+   "block": "3'x1",
+   "copies": 121,
+   "gauge_copies": 18,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 12.064761638641357
+  },
+  {
+   "block": "3'x3",
+   "copies": 365,
+   "gauge_copies": 48,
+   "smooth": [
+    26.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 38.78258395195007
+  },
+  {
+   "block": "3'x3'",
+   "copies": 365,
+   "gauge_copies": 48,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 38.73481512069702
+  },
+  {
+   "block": "3'x4",
+   "copies": 490,
+   "gauge_copies": 70,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 57.65961408615112
+  },
+  {
+   "block": "3'x5",
+   "copies": 611,
+   "gauge_copies": 88,
+   "smooth": [
+    34.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 79.46604895591736
+  },
+  {
+   "block": "4x1",
+   "copies": 162,
+   "gauge_copies": 22,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 15.703130960464478
+  },
+  {
+   "block": "4x3",
+   "copies": 486,
+   "gauge_copies": 66,
+   "smooth": [
+    26.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 57.00277090072632
+  },
+  {
+   "block": "4x3'",
+   "copies": 490,
+   "gauge_copies": 70,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 57.55605673789978
+  },
+  {
+   "block": "4x4",
+   "copies": 652,
+   "gauge_copies": 92,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 87.86858701705933
+  },
+  {
+   "block": "4x5",
+   "copies": 814,
+   "gauge_copies": 114,
+   "smooth": [
+    34.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 123.26007604598999
+  },
+  {
+   "block": "4sx2",
+   "copies": 328,
+   "gauge_copies": 48,
+   "smooth": [
+    7.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    7.020284789824469
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    7.0115767986658515
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     7.000000000000002
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.0016101423572181385,
+    "named": true
+   },
+   "seconds": 55.34096598625183
+  },
+  {
+   "block": "4sx2'",
+   "copies": 324,
+   "gauge_copies": 44,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 33.77157998085022
+  },
+  {
+   "block": "4sx4s",
+   "copies": 652,
+   "gauge_copies": 92,
+   "smooth": [
+    13.0,
+    13.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   "wilson_lines": [
+    12.9962622113918,
+    12.997794974141065
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    13.003226857073754,
+    13.010297815924787
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     12.99999999999999
+    ],
+    "weight_rank": 2,
+    "expected_rank": 2,
+    "sin_max": 0.0034786091354359863,
+    "named": true
+   },
+   "seconds": 134.80533719062805
+  },
+  {
+   "block": "4sx6",
+   "copies": 976,
+   "gauge_copies": 136,
+   "smooth": [
+    23.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [
+    22.915219143678637
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    22.976868698814204
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 166.54369616508484
+  },
+  {
+   "block": "5x1",
+   "copies": 203,
+   "gauge_copies": 26,
+   "smooth": [
+    10.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    10.022817507174748
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    10.011779521640833
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     10.000000000000004
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.002140483257578966,
+    "named": true
+   },
+   "seconds": 40.448018074035645
+  },
+  {
+   "block": "5x3",
+   "copies": 611,
+   "gauge_copies": 88,
+   "smooth": [
+    14.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "wilson_lines": [
+    14.001627232604077
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    14.004386165538403
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     14.000000000000014
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.0034202506824153713,
+    "named": true
+   },
+   "seconds": 111.03456115722656
+  },
+  {
+   "block": "5x3'",
+   "copies": 611,
+   "gauge_copies": 88,
+   "smooth": [
+    34.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 79.41552400588989
+  },
+  {
+   "block": "5x4",
+   "copies": 814,
+   "gauge_copies": 114,
+   "smooth": [
+    34.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 123.77244210243225
+  },
+  {
+   "block": "5x5",
+   "copies": 1017,
+   "gauge_copies": 140,
+   "smooth": [
+    22.0,
+    22.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [
+    21.910481874760123,
+    21.9122396215453
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    21.977148948666706,
+    21.98431837959986
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 178.05518579483032
+  },
+  {
+   "block": "6x2",
+   "copies": 486,
+   "gauge_copies": 66,
+   "smooth": [
+    17.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "wilson_lines": [
+    16.99143270354575
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    17.00019233766271
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "c_match": true,
+   "c_naming": {
+    "smooth": [
+     16.999999999999993
+    ],
+    "weight_rank": 1,
+    "expected_rank": 1,
+    "sin_max": 0.0039491187121485525,
+    "named": true
+   },
+   "seconds": 90.97319507598877
+  },
+  {
+   "block": "6x2'",
+   "copies": 490,
+   "gauge_copies": 70,
+   "smooth": [],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 57.649497747421265
+  },
+  {
+   "block": "6x4s",
+   "copies": 976,
+   "gauge_copies": 136,
+   "smooth": [
+    23.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [
+    22.9152191436804
+   ],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [
+    22.976868698813085
+   ],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 165.48340582847595
+  },
+  {
+   "block": "6x6",
+   "copies": 1466,
+   "gauge_copies": 206,
+   "smooth": [
+    33.0,
+    33.0
+   ],
+   "predicted_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_lines": [],
+   "wilson_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wilson_match": true,
+   "c_lines": [],
+   "c_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "c_match": true,
+   "seconds": 340.4848382472992
+  }
+ ],
+ "volume": 19.73920880200408,
+ "summary": {
+  "wilson": true,
+  "c": true,
+  "c_named": true
+ },
+ "seconds": 3913.1392409801483
+}

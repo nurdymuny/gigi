@@ -1,0 +1,41 @@
+Worst local relative errors, certified [lower, upper], at s = 1/2
+        level 0 (600 cells, N = 12, h max 0.6284): energy [5.789, 5.790], mass [0.4035, 0.4036]; unresolved 0 / 0; max eps_t/h_t 9.215, max mu_t/h_t 0.6423
+                quantiles (50, 90, 99, 99.9%) of eps_t ['5.69', '5.79', '5.79', '5.79'], of mu_t ['0.404', '0.404', '0.404', '0.404']
+        level 1 (10800 cells, N = 8, h max 0.3882): energy [22.09, 22.14], mass [0.5747, 0.5748]; unresolved 0 / 0; max eps_t/h_t 57.04, max mu_t/h_t 1.481
+                quantiles (50, 90, 99, 99.9%) of eps_t ['21.9', '22.2', '22.2', '22.2'], of mu_t ['0.575', '0.575', '0.575', '0.575']
+            V2w (84000 cells, N = 6, h max 0.1843): energy [21.29, 21.39], mass [0.2355, 0.2357]; unresolved 0 / 0; max eps_t/h_t 137.0, max mu_t/h_t 1.280
+                quantiles (50, 90, 99, 99.9%) of eps_t ['11.8', '20.1', '21.4', '21.4'], of mu_t ['0.120', '0.234', '0.236', '0.236']
+  moved level 1 (10800 cells, N = 8, h max 0.4857): energy [494.6, 533.9], mass [5.097, 5.099]; unresolved 0 / 0; max eps_t/h_t 1372, max mu_t/h_t 13.10
+                quantiles (50, 90, 99, 99.9%) of eps_t ['20.8', '43.7', '95.3', '193'], of mu_t ['0.515', '0.860', '1.49', '2.57']
+      moved V2w (84000 cells, N = 7, h max 0.2347): energy [287.5, 288.4], mass [1.472, 1.473]; unresolved 0 / 0; max eps_t/h_t 1476, max mu_t/h_t 7.537
+                quantiles (50, 90, 99, 99.9%) of eps_t ['11.5', '27.6', '57.9', '105'], of mu_t ['0.128', '0.247', '0.412', '0.621']
+
+Untwisted control (W4), s = 0
+        level 0: energy [0, 6.127E-9], mass [4.475E-6, 4.493E-6]
+        level 1: energy [0, 1.890E-6], mass [0, 2.138E-6]
+
+Gates
+  W0 (traces, relative): 4.66e-15 over 13200 faces -> True
+  W0a 0_sh: cone signs certified True, one oriented sign True, volume [19.7392088021, 19.7392088022] contains 2 pi^2 True
+  W0a 1_sh: cone signs certified True, one oriented sign True, volume [19.7392088020, 19.7392088024] contains 2 pi^2 True
+  W0a 1m_sh: cone signs certified True, one oriented sign True, volume [19.7392088018, 19.7392088026] contains 2 pi^2 True
+  W0a 2w_sh: cone signs certified True, one oriented sign True, volume [19.7392088012, 19.7392088031] contains 2 pi^2 True
+  W0a 2wm_sh: cone signs certified True, one oriented sign True, volume [19.7392088019, 19.7392088025] contains 2 pi^2 True
+  W0a 0_s0: cone signs certified True, one oriented sign True, volume [19.7392088021, 19.7392088022] contains 2 pi^2 True
+  W0a 1_s0: cone signs certified True, one oriented sign True, volume [19.7392088020, 19.7392088024] contains 2 pi^2 True
+  W0a overall: True
+  W1 (closed-form d_A w vs tiny loops): 5.08E-8 -> True
+  W2 (largest radius / largest entry): 0_sh 6.50E-9, 1_sh 4.48E-8, 1m_sh 1.25E-6, 2w_sh 5.61E-7, 2wm_sh 2.69E-8, 0_s0 6.00E-10, 1_s0 2.05E-8 -> True
+  W3 (per-cell sums vs assembled): 0_sh 2.50E-15, 1_sh 2.91E-16, 1m_sh 1.37E-16, 2w_sh 3.98E-16, 2wm_sh 3.74E-16, 0_s0 1.19E-15, 1_s0 3.43E-16 -> True
+  W4 (s = 0, energy and mass at most 1e-6 on levels 0 and 1): False
+  W5: second_difference 1.55E-9, hessian_density 1.10E-8, curvature_density 6.23E-9, block_consistency 1.56E-14 -> True
+
+R1 (W0, W0a, W5 pass; every cell resolved): met
+R2 energy (1.6 x V2w upper <= level-1 lower): not met (1.6 x 21.39 against 22.09)
+R2 mass: met (1.6 x 0.2357 against 0.5747)
+R3 energy, moved level 1 lower > level 1 upper: met (494.6 against 22.14)
+R3 mass, moved level 1 lower > level 1 upper: met (5.097 against 0.5748)
+R3 energy, moved V2w lower > V2w upper: met (287.5 against 21.39)
+R3 mass, moved V2w lower > V2w upper: met (1.472 against 0.2357)
+R3: met
+target 1 (certified mass bound below 1): level 0 True, level 1 True, V2w True, moved level 1 False, moved V2w False

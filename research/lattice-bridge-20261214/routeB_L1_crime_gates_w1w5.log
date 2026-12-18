@@ -1,0 +1,2 @@
+[   31.8s] W1: worst relative difference 5.07e-08
+[  100.6s] W5: {'second_difference': 1.5464565152080059e-09, 'hessian_density': 1.0936960653430368e-08, 'curvature_density': 6.223825751069014e-09, 'block_consistency': 1.5515890495288438e-14}

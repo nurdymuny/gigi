@@ -1,0 +1,12 @@
+[    2.4s]   weight copies 4 link / 1 gauge; doublet weight rank 2 (sigma [5.548287, 5.527864, 0.0]); lowest lines [6.37414, 6.414345]
+[    2.4s] mesh 0: 720 links, h = 0.62832: strong residual 4.6855e-01, weak residual 4.6855e-01; Rayleigh quotient of the transported doublet minus 6: [0.37414, 0.415025]
+[   29.2s]   weight copies 48 link / 6 gauge; doublet weight rank 2 (sigma [11.354761, 11.344183, 0.0]); lowest lines [6.051396, 6.058784]
+[   29.2s] mesh 1: 12240 links, h = 0.38814: strong residual 4.5780e+00, weak residual 8.0733e-01; Rayleigh quotient of the transported doublet minus 6: [0.071996, 0.077482]
+[  155.4s]   weight copies 392 link / 52 gauge; doublet weight rank 2 (sigma [15.481342, 15.478189, 0.0]); lowest lines [6.008872, 6.010642]
+[  155.5s] mesh 2: 103680 links, h = 0.19493: strong residual 7.8573e+00, weak residual 1.9062e-01; Rayleigh quotient of the transported doublet minus 6: [0.015675, 0.01676]
+[  277.8s]   weight copies 369 link / 52 gauge; doublet weight rank 2 (sigma [14.462139, 14.459435, 0.0]); lowest lines [6.014123, 6.015544]
+[  277.9s] mesh 2w: 97680 links, h = 0.18423: strong residual 2.9525e+00, weak residual 3.3228e-01; Rayleigh quotient of the transported doublet minus 6: [0.017655, 0.018728]
+[  277.9s] order 0 -> 1: strong p_s = -4.73, weak p_w = -1.13, Rayleigh p_R = 3.48 (h ratio 1.619)
+[  277.9s] order 1 -> 2w: strong p_s = 0.59, weak p_w = 1.19, Rayleigh p_R = 1.91 (h ratio 2.107)
+[  277.9s] order 1 -> 2: strong p_s = -0.78, weak p_w = 2.10, Rayleigh p_R = 2.22 (h ratio 1.991)
+[  277.9s] order 0 -> 2w: strong p_s = -1.50, weak p_w = 0.28, Rayleigh p_R = 2.53 (h ratio 3.411)

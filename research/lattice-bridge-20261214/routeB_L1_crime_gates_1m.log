@@ -1,0 +1,2 @@
+[   23.7s] W0 1m: 3000 faces, worst relative trace difference 4.66e-15
+[  212.4s] W3 global sums 1m s=0.5: {'S': 1100735.1804134499, 'M': 3322.867890069928}

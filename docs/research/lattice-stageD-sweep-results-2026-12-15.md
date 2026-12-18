@@ -67,12 +67,9 @@ Mirror-partner blocks (α⊠β and β⊠α) give identical lines, as the mirror 
    - That was caught by the same validation and fixed before the commit.
 2. **The σ list.** The first level-1 run placed two σ's on degenerate smooth levels (6 = 6 and 7 = 7, with floating
    rounding). The registration says gaps between distinct levels. That run was replaced; no other count changed.
-3. **Naming (S2).**
-   - Each line is identified by its symmetry block and by the certified counts that place it between the smooth gaps
-     of that block.
-   - Naming by overlap with the transported smooth fields was certified only for 3⊠3 (squares 1 and 2, and step 0).
-     For the other blocks it was not run, and it is left open.
-   - Within a block, the only lines that share a block below 19.5 are the degenerate pairs (3⊠3 at 6, 4s⊠4s at 13).
+3. **Naming (S2), first version.** When this note was first written, naming by overlap had been run only for 3⊠3
+   (certified, in squares 1 and 2 and step 0). It has since been run for every block; see the section below. The
+   naming is floating point; only 3⊠3's angles are certified.
 4. **Background.** All of this is at the prescribed field, the restricted midpoint. Step 0 flagged a larger
    doublet–gauge coupling on V2w, so the V2w relaxation is still to be measured.
 
@@ -85,3 +82,36 @@ Mirror-partner blocks (α⊠β and β⊠α) give identical lines, as the mirror 
   a proof.
 - **For the proof plan,** it is the empirical side of spectral correctness. The theorem has to explain it.
 - **It is not a rate.** It covers only s = ½ and the round sphere.
+
+## S2, naming by overlap (added 15 December, later)
+
+Receipts: `stageD_sweep_naming.{py,log,json}`.
+
+**The method.** For every block with lines below 19.5, the smooth cluster is carried to the mesh by the bridge, the same
+transport as the squares. It is then reduced to the block's w-weight subspace, projected into the gauge slice, and
+compared with the lattice lines by principal angles in the M₁ geometry. The registered criterion is
+sin θ_max ≤ 0.05. This is floating point.
+
+**The check.** The 3⊠3 doublet's floating angles equal its certified ones: 0.009454 on level 1 (certified 0.009454319)
+and 0.003056 on V2w (certified 0.003055874).
+
+| block | smooth | sin θ_max, level 1 | sin θ_max, V2w |
+|---|---|---|---|
+| 1⊠1 | −2 | 0.002011 | 0.000562 |
+| 2⊠2 | 1 | 0.003238 | 0.001073 |
+| 3⊠3 (2 lines) | 6, 6 | 0.009454 | 0.003056 |
+| 2⊠4s, 4s⊠2 | 7 | 0.008363 | 0.002594 |
+| 1⊠5, 5⊠1 | 10 | 0.011052 | 0.003390 |
+| 4s⊠4s (2 lines) | 13, 13 | 0.021615 | 0.007185 |
+| 3⊠5, 5⊠3 | 14 | 0.020181 | 0.006633 |
+| 2⊠6, 6⊠2 | 17 | 0.023219 | 0.007650 |
+
+**Result.** Every line below 19.5 on both meshes is named by its smooth cluster, the worst at 0.0232 (level 1) and
+0.0077 (V2w), against 0.05.
+- In every block the transported cluster's weight rank equals the number of lattice lines: 1, or 2 for the degenerate
+  pairs.
+- The angles shrink 3 to 4 times from level 1 to V2w, like the errors.
+
+**S2 passes**, in floating point, for every block. With S0, S1 and S3, the sweep is complete: on both meshes, every
+low mode is present, counted with certainty, in its right block, and named by its smooth partner.
+

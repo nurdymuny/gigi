@@ -1,0 +1,4 @@
+[   96.0s] mesh 1: kappa -0.33361; |E|/h^3 rms 0.3274; residual |E - kappa P|/h^4 rms 0.1847; residual / |E| rms 0.4266
+[  203.9s] mesh 2w: kappa -0.33305; |E|/h^3 rms 0.3435; residual |E - kappa P|/h^4 rms 0.1888; residual / |E| rms 0.3609
+[  304.4s] mesh 1m: kappa -0.33329; |E|/h^3 rms 0.3138; residual |E - kappa P|/h^4 rms 0.1715; residual / |E| rms 0.4493
+[  417.2s] mesh 2wm: kappa -0.33253; |E|/h^3 rms 0.3342; residual |E - kappa P|/h^4 rms 0.1805; residual / |E| rms 0.2360

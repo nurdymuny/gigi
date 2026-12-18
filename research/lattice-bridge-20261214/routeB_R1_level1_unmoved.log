@@ -1,0 +1,12 @@
+[   24.6s] mesh 1 (unmoved): 1440 points, 12240 links, 10800 tetrahedra; {'moved': False}
+[  289.7s] flat (s = 0): 4 -> 4.018113 (+0.018113, spread 5.15e-14), 9 -> 8.941243 (-0.058757, spread 6.39e-14)
+[  468.4s] operators built; pulled-back volume 19.7392087454
+[  692.2s] slice solve: factorisation 100s, LU nnz 115778679; smallest gap between groups 0.9927; first eigenvalue after the 135: 21.11818442506441
+[  692.2s]    -2.0 (x 1): mean -1.943436 (+0.056564), spread 0.00e+00
+[  692.2s]     1.0 (x 4): mean 1.033650 (+0.033650), spread 8.88e-15
+[  692.2s]     6.0 (x18): mean 6.018918 (+0.018918), spread 4.14e-02
+[  692.2s]     7.0 (x16): mean 7.032311 (+0.032311), spread 1.83e-13
+[  692.2s]    10.0 (x10): mean 10.004088 (+0.004088), spread 1.62e-13
+[  692.2s]    13.0 (x32): mean 12.781452 (-0.218548), spread 4.29e-02
+[  692.2s]    14.0 (x30): mean 13.797205 (-0.202795), spread 2.06e-13
+[  692.2s]    17.0 (x24): mean 16.710287 (-0.289713), spread 1.95e-13

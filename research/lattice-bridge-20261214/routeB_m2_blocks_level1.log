@@ -1,0 +1,43 @@
+[   43.5s] level 1: 1440 points, 12240 links, 10800 tetrahedra; operators built
+[   44.1s] 1x1: copies 6/0; smooth [-2.0]; Wilson [-2.06143] (a) [-2.04246] (b) [-1.9888]; counts match W/a/b True/True/True; 0s
+[   44.9s] 1x3: copies 16/4; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   45.7s] 1x3': copies 14/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   46.7s] 1x4: copies 20/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   47.9s] 1x5: copies 26/2; smooth [10.0]; Wilson [10.08125] (a) [10.21828] (b) [10.23726]; counts match W/a/b True/True/True; 1s
+[   48.9s] 2x2: copies 22/4; smooth [1.0]; Wilson [1.00688] (a) [1.02731] (b) [1.05781]; counts match W/a/b True/True/True; 1s
+[   49.9s] 2x2': copies 20/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   52.1s] 2x4s: copies 42/6; smooth [7.0]; Wilson [7.07844] (a) [7.16366] (b) [7.19633]; counts match W/a/b True/True/True; 2s
+[   56.4s] 2x6: copies 60/6; smooth [17.0]; Wilson [16.90807] (a) [17.09719] (b) [17.0986]; counts match W/a/b True/True/True; 4s
+[   57.4s] 2'x2: copies 20/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   58.4s] 2'x2': copies 20/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   60.4s] 2'x4s: copies 40/4; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 2s
+[   64.5s] 2'x6: copies 62/8; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 4s
+[   65.4s] 3x1: copies 16/4; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   67.9s] 3x3: copies 48/6; smooth [6.0, 6.0]; Wilson [6.0514, 6.05878] (a) [6.09482, 6.11681] (b) [6.138, 6.18046]; counts match W/a/b True/True/True; 3s
+[   70.4s] 3x3': copies 46/4; smooth [26.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 2s
+[   74.4s] 3x4: copies 60/6; smooth [26.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 4s
+[   81.1s] 3x5: copies 76/10; smooth [14.0]; Wilson [13.96678] (a) [14.08757] (b) [14.11799]; counts match W/a/b True/True/True; 7s
+[   81.9s] 3'x1: copies 14/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[   84.4s] 3'x3: copies 46/4; smooth [26.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 2s
+[   86.9s] 3'x3': copies 46/4; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 3s
+[   91.0s] 3'x4: copies 62/8; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 4s
+[   97.4s] 3'x5: copies 76/10; smooth [34.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 6s
+[   98.4s] 4x1: copies 20/2; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 1s
+[  102.4s] 4x3: copies 60/6; smooth [26.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 4s
+[  106.5s] 4x3': copies 62/8; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 4s
+[  114.1s] 4x4: copies 82/10; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 8s
+[  126.8s] 4x5: copies 102/12; smooth [34.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 13s
+[  128.9s] 4sx2: copies 42/6; smooth [7.0]; Wilson [7.07844] (a) [7.16366] (b) [7.19633]; counts match W/a/b True/True/True; 2s
+[  131.0s] 4sx2': copies 40/4; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 2s
+[  138.3s] 4sx4s: copies 82/10; smooth [13.0, 13.0]; Wilson [12.94267, 12.95127] (a) [12.99595, 13.02025] (b) [13.05648, 13.1005]; counts match W/a/b True/True/True; 7s
+[  157.9s] 4sx6: copies 122/14; smooth [23.0]; Wilson [22.51884] (a) [22.64592] (b) [22.6746]; counts match W/a/b True/True/True; 20s
+[  159.2s] 5x1: copies 26/2; smooth [10.0]; Wilson [10.08125] (a) [10.21828] (b) [10.23726]; counts match W/a/b True/True/True; 1s
+[  165.5s] 5x3: copies 76/10; smooth [14.0]; Wilson [13.96678] (a) [14.08757] (b) [14.11799]; counts match W/a/b True/True/True; 6s
+[  172.0s] 5x3': copies 76/10; smooth [34.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 6s
+[  184.5s] 5x4: copies 102/12; smooth [34.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 13s
+[  206.1s] 5x5: copies 128/14; smooth [22.0, 22.0]; Wilson [21.49508, 21.506] (a) [21.52486, 21.55167] (b) [21.6071, 21.65177]; counts match W/a/b True/True/True; 22s
+[  210.1s] 6x2: copies 60/6; smooth [17.0]; Wilson [16.90807] (a) [17.09719] (b) [17.0986]; counts match W/a/b True/True/True; 4s
+[  214.2s] 6x2': copies 62/8; smooth []; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 4s
+[  234.2s] 6x4s: copies 122/14; smooth [23.0]; Wilson [22.51884] (a) [22.64592] (b) [22.6746]; counts match W/a/b True/True/True; 20s
+[  290.3s] 6x6: copies 184/22; smooth [33.0, 33.0]; Wilson [] (a) [] (b) []; counts match W/a/b True/True/True; 56s
+[  290.3s] floating counts equal the smooth prediction in every block: Wilson True, (a) True, (b) True

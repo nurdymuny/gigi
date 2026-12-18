@@ -1,0 +1,8 @@
+[    1.5s] W0 0: 1200 faces, worst relative trace difference 5.97e-16
+[    8.7s] W3 global sums 0 s=0.5: {'S': 15292.641630129241, 'M': 300.05034275356024}
+[   16.2s] W3 global sums 0 s=0.0: {'S': 15361.882475201332, 'M': 299.5434800369282}
+[   36.4s] W0 1: 3000 faces, worst relative trace difference 2.06e-15
+[  171.6s] W3 global sums 1 s=0.5: {'S': 1018846.2934730521, 'M': 3133.1537977866446}
+[  999.8s] W3 global sums 1 s=0.0: {'S': 1018820.780126157, 'M': 3132.229216741095}
+[ 1088.5s] W0 2w: 3000 faces, worst relative trace difference 1.44e-15
+[ 7876.3s] W3 global sums 2w s=0.5: {'S': 14040353.725036638, 'M': 9712.023133136341}

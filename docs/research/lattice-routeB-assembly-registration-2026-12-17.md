@@ -39,7 +39,8 @@ Continuum ties need not survive exactly on finite meshes: a k-fold eigenvalue ma
 - **(H6)**, uniform adjacency and size comparison, as in C2.
 - **(Q′)** The quadrature parts of the energy and mass consistency bounds tend to zero. Ideal quadrature satisfies
   this: exact integration, or the pinned rule in exact arithmetic, whose defect is O(h⁵) in energy and O(h⁶) in mass.
-  The binary64 rule does not, because its defect keeps the fixed floor η. That case is not covered.
+  For the binary64 rule, the current error bound keeps a fixed floor η, so it does not establish (Q′). That is not a
+  proof that the binary64 scheme fails to converge; the case is simply not covered.
 - **The input estimates.** Under (Q′), write ε_h → 0 for their combined constant:
   - **energy and mass consistency, polarised:**
     |a_h(X, Y) − a(W̃X, W̃Y)| ≤ ε_h √N(W̃X) √N(W̃Y) and |m_h(X, Y) − m(W̃X, W̃Y)| ≤ ε_h √m(W̃X) √m(W̃Y);
@@ -139,7 +140,8 @@ on the Coulomb slice, for every shape-regular inscribed family satisfying the as
 
 **What it would not establish.**
 - A rate.
-- The case of the pinned binary64 rule as it stands: its fixed floor η is excluded by (Q′).
+- The case of the pinned binary64 rule as it stands. The current bound does not establish (Q′), and nothing here
+  decides whether that scheme converges.
 - Exact preservation of continuum ties on finite meshes.
 - Anything about the quantum track or the physical H8.
 

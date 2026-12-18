@@ -274,8 +274,8 @@ With 3(a) this gives the bounds on Q^a_K and Q^m_K stated in Theorem 1.
 - **Does the pinned rule integrate the leading reference-cell terms exactly?** Yes: the leading terms have degree 2 and
   3, and the rule is exact through degree 7 up to the floor η.
 - **Does its defect persist under refinement?** Its h-dependent part decays like h⁶ (mass) and h⁵ (coupling). The
-  floor η does not decay. The pinned scheme is therefore consistent only down to a relative level of order 10⁻¹⁵; the
-  ideal rule removes that floor.
+  floor η does not decay. So the proved bound for the pinned scheme reaches only down to a relative level of order
+  10⁻¹⁵. Whether the defect itself persists is not decided by this bound. The ideal rule removes the floor.
 
 **W4.** W4's level-0 miss was the s = 0 mass error, certified in [4.475·10⁻⁶, 4.493·10⁻⁶]. That is this h⁶ term at
 h = 0.63. On level 1 the floating s = 0 mass error was 1.3·10⁻⁷. Between these two meshes, whose cells differ in shape,

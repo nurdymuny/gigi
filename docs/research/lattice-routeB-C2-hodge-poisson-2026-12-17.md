@@ -186,7 +186,8 @@ shape regularity on a manifold (Licht, Remark 3.3).
 
 **Not claimed:**
 - the pinned binary64 rule's limit. With it, Step 3's residual is bounded only by C h + c(C_q h⁶ + η), whose fixed
-  part cη does not tend to zero. The argument gives a decomposition with a defect of order η, not precompactness.
+  part cη does not tend to zero. The argument then does not establish precompactness. That is not a proof that
+  precompactness fails for that scheme.
 - the convergence theorem itself. It is the next step: assemble midpoint-lift consistency, C2, and the gauge-slice
   stability into eigenvalue convergence in the Boffi / Arnold–Falk–Winther framework.
 

@@ -32,17 +32,18 @@ another symmetry block. I test for that failure at the round $SU(2)$ Yang--Mills
 sphaleron on the unit three-sphere. On two fixed triangulations, level~1 and
 the well-centred refinement V2w, I form the weighted Wilson Hessian at the
 prescribed link restriction of the smooth midpoint and compress it to the
-weighted gauge-orthogonal slice. Bordered inertia certifies that the lattice
+weighted gauge-orthogonal slice. Under the operator-error and mesh-reproduction
+hypotheses stated below, bordered inertia certifies that the lattice
 counts agree with the exact smooth reference in all 41 admissible binary
 icosahedral symmetry blocks at nine thresholds through $19.5$. Each mesh has
 14 reduced spectral lines, or 135 eigenvalues counted with representation
 multiplicity, below the cutoff. A separate subspace-angle certificate identifies
-the smooth level-6 doublet. These are comparisons of two prescribed finite
+the doublet at smooth eigenvalue~6. These are comparisons of two prescribed finite
 operators, not a convergence theorem or a claim about a quantum spectrum.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Lattice gauge theory; Yang--Mills Hessian; sphaleron; Wilson action; binary icosahedral
-group; 600-cell; spectral counts; Sylvester inertia; interval arithmetic; computer-assisted proof.
+group; 600-cell; spectral counts; Sylvester inertia; interval enclosures; verified rounding bounds.
 
 \noindent\textbf{MSC 2020.} 81T25, 81T13, 65G30, 65F15, 65N25, 20C35, 58E15.
 
@@ -59,8 +60,9 @@ and compare with the exact smooth answer. All 738 counts agree: no extra low mod
 threshold there are 135 eigenvalues, which the symmetry groups into 14 levels, and every level is closer to its smooth
 value on the finer mesh. For one pair of levels I also check the shape of the modes, not just their number.
 
-This is a statement about two fixed meshes, not a limit. A limit theorem for a related scheme is proved in a separate
-paper. It concerns the classical theory at one fixed field, not the quantum theory.
+This is a statement about two fixed meshes, subject to the stated verification assumptions, not a limit. A limit theorem
+for a related scheme is proved under stated hypotheses in a separate paper. It concerns the classical theory at one fixed
+field, not the quantum theory.
 
 \section{Count the low levels before comparing their values}
 When a lattice calculation reproduces a familiar low mode, I want to know what else
@@ -76,18 +78,19 @@ with a specified weighted lattice action and its gauge-orthogonal compression.
 The discrete background is prescribed, not relaxed. In particular, the word
 \emph{physical} below means that the gauge directions of that background have
 been projected out. It is not a statement of stationarity, stability under
-nonlinear evolution, or gauge-slice independence away from a stationary point.
+nonlinear evolution, or gauge-slice or chart independence away from a stationary point.
 
-Each result carries a status: \PROVED{} (a proof on paper, or rigorous interval arithmetic on a fixed mesh) or
+Each result carries a status: \PROVED{} (a proof on paper, or a verified computation under stated hypotheses) or
 \COMPUTED{} (double precision).
 \begin{itemize}
 \item The smooth reference of Section~\ref{sec:reference}: \PROVED, from Volkov's formula and exact spin addition.
 \item Proposition~\ref{prop:counts}, the line enclosures and the doublet comparison of Section~\ref{sec:results}:
-  \PROVED{} for the two prescribed complexes, by computer-assisted interval arithmetic. They are relative to the
-  operator bounds stated with them, which are carried over rather than re-verified. The symmetry of the meshes is
-  checked exactly.
-\item The floating invariance residuals and the archived smooth builder's numerical check: \COMPUTED. Neither is an
-  input to the counts.
+  \PROVED{} relative to hypotheses (O) and (T) in Section~\ref{sec:certificate}, by interval enclosures and rigorous
+  rounding bounds under the stated floating-point model. The doublet also inherits its overlap error bounds.
+\item The group action on the regenerated mesh incidence: \PROVED{} by exact arithmetic, with hypothesis (T)
+  needed to identify this complex with the one in the count receipts.
+\item The floating overlap comparisons, invariance residuals and archived smooth builder's numerical check:
+  \COMPUTED. None is an input to the certified counts.
 \end{itemize}
 
 \section{The two finite operators}\label{sec:operators}
@@ -96,15 +99,16 @@ centres. V2w adds one normalized point on each level-1 link: for endpoints $p,q$
 uses $((1-a)p+aq)/\lVert(1-a)p+aq\rVert$. Measured from the earlier endpoint
 type (vertex, edge point, cell centre), $a$ is $0.557$, $0.6425$ and $0.523$ for
 vertex--edge, vertex--centre and edge--centre respectively. Reversible links use
-$a=1/2$. This gives the well-centred V2w, not the all-midpoint V2 used in a separate
-doublet and relaxation comparison \cite{geometry}. No spectral value is fitted
-to set the normalization.
+$a=1/2$. This gives V2w, well-centred in the sense that each flat tetrahedron contains its circumcentre in its
+interior \cite{geometry,vanderzee}. V2w was fixed in the all-blocks registration before any count on it
+\cite{registration}; no all-blocks sweep was run on V2, the all-midpoint mesh of the earlier doublet and relaxation
+comparison. No spectral value is fitted to set the normalization.
 
 The tetrahedra are computed in floating point as the simplicial facets of the
 convex hull of these points. Every result below concerns the complex this
 computation produced, which I call the prescribed complex; I do not claim that it
-is exactly the facet complex of the exact hull. Its symmetry, however, is exact
-(Section~\ref{sec:certificate}). The receipts do not record the tetrahedron list
+is exactly the facet complex of the exact hull. Its regenerated incidence has exact symmetry
+(Section~\ref{sec:certificate}). The count receipts do not record the tetrahedron list
 itself. The same construction was later rerun with its list written out and
 fingerprinted, and that list is certified exactly to triangulate the sphere
 radially \cite[Remark~7.3]{earns}. The fingerprint identifies the rerun's list. It
@@ -127,13 +131,18 @@ Site-field dimension & 4,320 & 41,040 \\
 Let $h_{pq}=p^{-1}q$ and $U_{pq}=h_{pq}^{1/2}$, the short-geodesic
 holonomy of the prescribed midpoint, with $U_{qp}=U_{pq}^{-1}$.
 Writing $U_f$ for the oriented triangular holonomy and $\star_k$ for the
-circumcentric weight on $k$-simplices, use
+circumcentric weight on $k$-simplices (dual cell measure divided by primal measure
+\cite[Definition~6.1]{dec}), use
 \[
  S(U)=\sum_f 4(\star_2)_f\left(1-\tfrac12\operatorname{Re}\operatorname{tr} U_f\right),
  \qquad M_1=\operatorname{diag}\bigl((\star_1)_e I_3\bigr).
 \]
-The weights are positive on both fixed meshes. This is a weighted Wilson action;
-it is not the coupled-face simplicial action in \cite{christiansenhalvorsen}.
+The weights are positive on both fixed meshes, from the well-centred geometry and the
+orbit-wise weight enclosures used in the sweep \cite{geometry,sweep}. The Wilson plaquette
+action \cite{wilson} with these circumcentric weights has the form of the random-lattice action of
+Christ, Friedberg and Lee \cite[Section~2]{cflgauge}, \cite[Eq.~(26)]{cflweights}, up to normalization:
+in dimension three the dual of a triangle has length, rather than area.
+It is not the coupled-face simplicial action in \cite{christiansenhalvorsen}.
 In the link chart $U_e\mapsto \exp(X_e)U_e$, let $H$ be the matrix of the second
 derivative of $S$. The derivative of the gauge action is
 $(G\xi)_{pq}=\xi_p-\operatorname{Ad}(U_{pq})\xi_q$.
@@ -162,6 +171,7 @@ injective here: a covariantly constant adjoint field must commute with the
 midpoint curvature, whose components span $\mathfrak{su}(2)$.
 
 The displayed formula is at least $22$ if either spin is at least $3$.
+The next smooth slice value above $17$ is $22$, from $(\ell,r)=(2,2)$; the cutoff $19.5$ is their midpoint.
 Thus the smooth low count does not require assuming that a numerical
 Peter--Weyl truncation found every level. For spins at most $5/2$, restrict
 each $D_\ell$ to the binary icosahedral group $2I$. The restrictions of twice
@@ -172,12 +182,14 @@ also supplies a numerical check of this reference.
 
 \subsection{Why 41 blocks suffice}\label{sec:blocks}
 Left and right actions of $2I$ preserve the mesh construction and the orbit
-weights. The right action is accompanied by the adjoint colour action.
-On the midpoint link field this is an exact symmetry of the action and the
-weighted slice. The diagonal central element $(-1,-1)$ acts trivially. Hence
+weights. Under $p\mapsto gph^{-1}$, $p^{-1}q\mapsto h(p^{-1}q)h^{-1}$; the principal square root commutes
+with conjugation, so $U_{pq}\mapsto hU_{pq}h^{-1}$. The accompanying adjoint colour action, together with
+the oriented link permutations, therefore preserves the action, the mass and the weighted gauge slice in the
+specified exponential chart. The diagonal central element $(-1,-1)$ acts trivially. Hence
 an admissible tensor product $\alpha\boxtimes\beta$ pairs two irreducibles of
 the same central sign. The four spinorial and five nonspinorial irreducibles
-give $4^2+5^2=41$ admissible blocks (Figure~\ref{fig:blocks}a).
+give $4^2+5^2=41$ admissible blocks (Figure~\ref{fig:blocks}a). Spinorial irreducibles are of quaternionic type
+and nonspinorial ones real; pairing like types gives real type on every admissible block \cite{basisreview}.
 
 Rather than storing every representation vector, the computation uses a
 single weight from each tensor product. Its multiplicity space is built by
@@ -204,7 +216,8 @@ with it at every threshold. Both panels are drawn from the saved receipts.}\labe
 In a weight space let $A$ and $B$ be the reduced Hessian and mass matrices,
 and let $C$ be the matrix of the reduced weighted gauge constraint.
 If $C$ has rank $q$ and $B$ is positive on $\ker C$, then the count of slice
-eigenvalues strictly below $\sigma$, with multiplicity, is
+eigenvalues strictly below $\sigma$, with multiplicity, is (the bordered inertia identity for equality constraints,
+cf.\ \cite{gould})
 \begin{equation}
  N(\sigma)=n_-\!\begin{pmatrix}A-\sigma B & C^*\\ C&0\end{pmatrix}-q .
  \label{eq:inertia}
@@ -228,7 +241,7 @@ $\Delta$ of the computed one, the change of basis alone moves the compressed
 Hessian by at most $\lVert H\rVert(2v+\Delta)\Delta$, with analogous terms for
 the mass and the constraint. These terms, the operator assembly bounds and the
 rounding of the reductions give the reduced error bounds $e_A,e_B,e_C$.
-Third, the signs. Let $Q$ hold computed eigenvectors of the border $K$, with
+Third, the signs (cf.\ the verified symmetric eigenvalue method in \cite{yamamoto}). Let $Q$ hold computed eigenvectors of the border $K$, with
 computed eigenvalues $\mu_i$. The defect $\lVert Q^*Q-I\rVert$ and the
 distance from $Q^*KQ$ to $\operatorname{diag}(\mu)$ are bounded with every
 rounding included. Once the defect is below $1/2$, $Q$ is nonsingular, so
@@ -250,21 +263,53 @@ from its smooth value, on level~1 (orange) and V2w (blue). A triangle points up 
 smooth value. The enclosures are narrower than the markers. In $3\boxtimes3$ and $4_s\boxtimes4_s$ the lower line comes
 first, and mirror partners agree to within $10^{-11}$. On every line V2w is closer: the certified factor is at least
 $3.55$, and reaches $21.1$ on the upper line of $4_s\boxtimes4_s$. That compares two meshes; it is not a convergence
-rate. \emph{(b)} The smallest ratio of $\min_i|\mu_i|$ to its radius over the nine thresholds, in each of the 41
+rate. On $3\boxtimes5$ and $5\boxtimes3$ the error changes sign. \emph{(b)} The smallest ratio of $\min_i|\mu_i|$ to its radius over the nine thresholds, in each of the 41
 blocks; grey lines join the same block. A sign is certified when the ratio exceeds~1. The smallest ratios exceed
 $16{,}128$ on level~1 and $583$ on V2w, and the ratio falls on V2w in every block.}\label{fig:meshes}
 \end{figure}
 
-The certificate assumes the stated operator bounds; the Wilson Hessian bound is
-carried over from the sweep \cite{sweep}. It does not assume the symmetry of the
-meshes. An exact check, with every vertex held in $\mathbb Q(\sqrt5)$ and no
-tolerance, shows that each element of $2I\times2I$ permutes the vertices, links,
-faces and tetrahedra of both prescribed complexes, with the vertex maps, signed
-link maps and orientation signs that the receipts use, and that these
-permutations form the group action \cite{incidence}. That check does not cover the
-field-level factors of the action, the colour rotation and the background's link
-transports, which belong to the covariance of the background and to the operator
-bounds.
+\paragraph{Hypothesis (O): operator bounds.} The Wilson operator bounds are carried over from the sweep
+\cite{sweep,newchart}. In the 2-norm, the reported bounds for the full operators, rounded outward here, are
+\[
+\begin{array}{c|ccc}
+ & \lVert\delta H\rVert_2 & \lVert\delta M_1\rVert_2 & \lVert\delta G\rVert_2\\
+\hline
+\text{Level 1} & 2.79\cdot10^{-12} & 2.70\cdot10^{-16} & 8.05\cdot10^{-14}\\
+\text{V2w} & 7.41\cdot10^{-12} & 3.72\cdot10^{-16} & 8.72\cdot10^{-14}
+\end{array}
+\]
+Here $\delta H,\delta M_1,\delta G$ denote differences from the assembled floating matrices.
+With the unrounded recorded values, terms involving these operator errors contribute individually less than $0.1\%$
+of each of $e_A,e_B,e_C$ on both meshes (including their contributions inside the chart terms). This is a
+comparison of the recorded error budgets, not a removal of the assumptions or an independent re-verification of the
+interval weight calculation.
+
+\begin{samepage}
+The local background factors in these bounds can be seen directly. Let $\delta$ bound the modulus of each link
+matrix entry error. A perturbed $2\times2$ unitary factor has norm at most $1+2\delta$ and its error has Frobenius
+norm at most $2\delta$. Telescoping the three factors in a triangular holonomy, using $|\operatorname{tr}(EN)|\le
+\lVert E\rVert_F\lVert N\rVert_F$, bounds the change of each diagonal triangle-Hessian entry by
+$\tfrac{3\sqrt2}{4}w_f\delta(1+2\delta)^2$. The mixed entries have the same bound: their prefactor is $w_f/2$
+but each contains two generators of norm $1/2$. For the adjoint colour matrix the two link factors instead give
+$2\sqrt2\delta(1+2\delta)$. Both are below the implemented $1.5w_f\delta$ and $4\delta$, respectively, at the
+recorded link error scale (both below $10^{-15}$). Weight errors enter separately, with $4$ times the face-weight
+error multiplying the unit-weight magnitude, and the diagonal mass takes the edge-weight error. The code also
+adds its componentwise $\gamma_{64}$ assembly bound and the symmetrization allowance.
+\end{samepage}
+
+The floating-point model in the underlying drivers assumes IEEE~754 binary64 basic operations with
+$u=2^{-53}$ and bounds of the form $\gamma_k=ku/(1-ku)$ \cite[Chapter~3]{higham}. Library routines are checked
+a posteriori where a suitable residual is available, and otherwise assumed accurate to $64$ ulp; that model is
+inherited from the sweep rather than independently certified for a particular library build. The sign test itself
+verifies its proposed eigendecomposition by congruence, rather than assuming an accurate eigensolver.
+
+\paragraph{Hypothesis (T): mesh reproduction.} The incidence used in the count runs must be the one regenerated
+by the pinned construction. On that regenerated incidence, an exact check in $\mathbb Q(\sqrt5)$ with no
+tolerance verifies that every group element permutes the vertices, links, faces and tetrahedra, with signed maps
+commuting with the integer boundary operators, and verifies the group law \cite{incidence}. The unrecorded
+tetrahedron lists in Section~\ref{sec:operators} prevent identifying the rerun with the original run by hash.
+The check verifies mesh incidence, not the field-level colour rotations or background link transports; the
+covariance argument of Section~\ref{sec:blocks} and the operator bounds address those separately.
 
 \section{Results at the registered thresholds}\label{sec:results}
 The registered thresholds are $-3$, $-0.5$, $3.5$, $6.5$, $8.5$, $11.5$,
@@ -272,7 +317,7 @@ $13.5$, $15.5$ and $19.5$. They define bins rather than pointwise equality
 of eigenvalues.
 
 \begin{proposition}[Finite count certificate]\label{prop:counts}
-At each of the nine thresholds, in each of the 41 admissible blocks, the
+Assume (O) and (T) of Section~\ref{sec:certificate}. At each of the nine thresholds, in each of the 41 admissible blocks, the
 weighted Wilson slice at the prescribed round midpoint has the same
 count as the restricted smooth reference, on both level~1 and V2w.
 The reduced count below $19.5$ is $14$ on each mesh. With representation
@@ -286,7 +331,7 @@ Taking consecutive differences yields Table~\ref{tab:bins}, and
 Figure~\ref{fig:blocks}b shows the totals. Interchanging the two labels gives
 the stated mirror partners, counted separately.
 
-\begin{table}[tbp]
+\begin{table}[!htbp]
 \centering\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -315,7 +360,10 @@ The lattice has no extra or missing levels relative to this reference in
 these bins, including in the 29 blocks with no levels below the cutoff. This
 does not say the eigenvalues inside a bin are equal to the smooth value.
 Each of the 14 low lines is also enclosed on both meshes, with half-width at
-most $10^{-4}$. Every V2w line is closer to its smooth value than the
+most $10^{-4}$. Each enclosure uses the smallest tested decade of half-width that passes its endpoint count tests
+(clipped at neighbouring midpoints if needed). The smallest recorded endpoint margins exceed $1.21$ on level~1
+and $1.27$ on V2w; the much larger threshold margins in Figure~\ref{fig:meshes}b refer only to the nine bin cutoffs.
+The mass-positivity flags pass, but the sweep receipts do not store their sign margins. Every V2w line is closer to its smooth value than the
 corresponding level-1 line (Figure~\ref{fig:meshes}a): the largest error its
 V2w enclosure allows is smaller than the smallest error its level-1 enclosure
 allows. That compares two meshes; it is not a convergence rate.
@@ -324,22 +372,24 @@ allows. That compares two meshes; it is not a convergence rate.
 blocks and spectral bins. It does not, by itself, identify vectors. Only in
 $3\boxtimes3$ did the registered workflow complete the certified overlap
 comparison with the transported smooth subspace. On V2w the upper bound on
-$\sin\theta_{\max}$ is $0.003207$, and the two lines in the level-6 cluster
+$\sin\theta_{\max}$ is $0.003207$, and the two lines in the cluster at smooth eigenvalue~6
 have opposite mirror parities, the even one lower. Its centre error lies in
 $[0.0148306139,0.0148369386]$ and its split in
 $[0.0014149919,0.0014276411]$. Both differ from zero, even though the two
 smooth eigenvalues are equal. These bounds come from a replay
 \cite{stepzeroreplay} of the original certificate \cite{stepzero}, with the
 sign test above and a basis distance that includes all of its rounding. The
-replay inherits the original operator and overlap error bounds. Overlap and
-mirror-parity identification are not claimed for the other low blocks.
+replay inherits the original operator and overlap error bounds. Certified overlap and
+mirror-parity identification are not claimed for the other eleven occupied blocks. A floating-point comparison
+was completed for all twelve occupied blocks on both meshes; the recorded maximum sines are below $0.0233$
+and $0.0077$, respectively, against the registered $0.05$ gate \cite{sweep}. This passes the numerical naming
+gate S2, not a certificate of the overlaps.
 
 \section{Scope and record}\label{sec:scope}
 The result is about two finite meshes, the unit round metric, the prescribed
-midpoint and the stated spectral bins. A different level-2 mesh, V2, was used
-in the relaxation study; its small relaxation shifts do not transfer to V2w.
-The V2w midpoint is off shell in the discrete action and has not been replaced
-by a nearby stationary field here. The finite certificate is not a proof
+midpoint and the stated spectral bins. The V2w midpoint is off shell in the discrete action. A separate
+relaxation check of the $3\boxtimes3$ doublet on V2w exists \cite{stepzeroreplay}; the 738 counts were not
+repeated at the relaxed field and no relaxation certificate is used in this paper. The finite certificate is not a proof
 about a family of refinements, an error rate, a Berger interval, or the
 limit of quantum Yang--Mills theory.
 
@@ -352,8 +402,6 @@ put some comparison thresholds inside numerically split copies of a
 degenerate smooth level. The scored receipts use midpoints between distinct
 smooth values, as intended by the registration. An earlier normalization
 error in the spin matrices was caught by the level-1 reduction validation.
-The overlap comparison for the other blocks was not run and is not counted
-as a passing gate.
 
 The first count certificate bounded its reduced basis by a maximum-entry
 intertwining defect, as if an orthogonal fibre rotation preserved it; it does
@@ -364,8 +412,8 @@ changed \cite{basisreview,newchart}. The doublet certificate used the same
 sign test and computed its basis distance without all of its rounding. Its
 replay widened the enclosures quoted above tenfold \cite{stepzeroreplay}.
 The certificate originally assumed the symmetry action on the mesh incidence;
-the exact check of Section~\ref{sec:certificate} has since replaced that
-assumption \cite{incidence}.
+the exact check of Section~\ref{sec:certificate} has since verified the regenerated incidence,
+subject to (T) for the original count runs \cite{incidence}.
 
 \section*{Funding and competing interests}
 This work received no funding. The author declares no competing interests.
@@ -384,12 +432,17 @@ enclosures, the two-mesh comparison, and that the printed doublet intervals cont
 the replay's. It reads the saved files; it does not assemble the operators or
 re-prove their rounding budgets. The figures are drawn by \texttt{make\_figures.py}
 from the same audited receipts, and it prints every plotted value. The numerical
-driver commands and replay dependencies are listed in the accompanying README.
+driver commands and replay dependencies are listed in the accompanying README. Tested dependency versions
+are listed in the deposit's \texttt{requirements.txt}; the count receipts do not record their numerical library versions.
 
 \begin{thebibliography}{99}\small
 \bibitem{christiansenhalvorsen} S.~H.~Christiansen, T.~G.~Halvorsen, A simplicial gauge theory, \emph{J.\ Math.\ Phys.}
 53 (2012) 033501, \href{https://doi.org/10.1063/1.3692167}{doi:10.1063/1.3692167},
 \href{https://arxiv.org/abs/1006.2059}{arXiv:1006.2059}.
+\bibitem{cflgauge} N.~H.~Christ, R.~Friedberg, T.~D.~Lee, Gauge theory on a random lattice,
+\emph{Nucl.\ Phys.\ B} 210 (1982) 310--336, \href{https://doi.org/10.1016/0550-3213(82)90123-7}{doi:10.1016/0550-3213(82)90123-7}.
+\bibitem{cflweights} N.~H.~Christ, R.~Friedberg, T.~D.~Lee, Weights of links and plaquettes in a random lattice,
+\emph{Nucl.\ Phys.\ B} 210 (1982) 337--346, \href{https://doi.org/10.1016/0550-3213(82)90124-9}{doi:10.1016/0550-3213(82)90124-9}.
 \bibitem{geometry} B.~R.~Davis, Well-centred symmetric level-2 refinement, GIGI research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/e9e01031/docs/research/lattice-D3-wellcentred-search-2026-12-15.md}{revision \texttt{e9e01031}}.
 \bibitem{registration} B.~R.~Davis, All-blocks sweep registration, GIGI research record (2026),
@@ -417,9 +470,23 @@ revision \texttt{cedd755a}.
 \bibitem{earns} B.~R.~Davis, When the Lattice Earns the Spectrum: spectral convergence of a transport-averaged simplicial
 Yang--Mills discretization on the round three-sphere, proved through a midpoint lift, preprint, version~1 (2026),
 \href{https://doi.org/10.5281/zenodo.25388355}{doi:10.5281/zenodo.25388355}.
+\bibitem{dec} M.~Desbrun, A.~N.~Hirani, M.~Leok, J.~E.~Marsden, Discrete exterior calculus, preprint (2005),
+\href{https://arxiv.org/abs/math/0508341}{arXiv:math/0508341}.
+\bibitem{gould} N.~I.~M.~Gould, On practical conditions for the existence and uniqueness of solutions to the
+general equality quadratic programming problem, \emph{Math.\ Program.} 32 (1985) 90--99,
+\href{https://doi.org/10.1007/BF01585660}{doi:10.1007/BF01585660}.
+\bibitem{higham} N.~J.~Higham, \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed., SIAM, Philadelphia (2002),
+\href{https://doi.org/10.1137/1.9780898718027}{doi:10.1137/1.9780898718027}.
+\bibitem{vanderzee} E.~VanderZee, A.~N.~Hirani, D.~Guoy, E.~A.~Ramos, Well-centered triangulation,
+\emph{SIAM J.\ Sci.\ Comput.} 31 (2010) 4497--4523, \href{https://doi.org/10.1137/090748214}{doi:10.1137/090748214}.
 \bibitem{volkov} M.~S.~Volkov, Computation of the winding number diffusion rate due to the cosmological sphaleron,
 \emph{Phys.\ Rev.\ D} 54 (1996) 5014, \href{https://doi.org/10.1103/PhysRevD.54.5014}{doi:10.1103/PhysRevD.54.5014},
 \href{https://arxiv.org/abs/hep-th/9604054}{arXiv:hep-th/9604054} (Section~V).
+\bibitem{wilson} K.~G.~Wilson, Confinement of quarks, \emph{Phys.\ Rev.\ D} 10 (1974) 2445--2459,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{\nolinkurl{doi:10.1103/PhysRevD.10.2445}}.
+\bibitem{yamamoto} N.~Yamamoto, A simple method for error bounds of eigenvalues of symmetric matrices,
+\emph{Linear Algebra Appl.} 324 (2001) 227--234,
+\href{https://doi.org/10.1016/S0024-3795(00)00274-3}{doi:10.1016/S0024-3795(00)00274-3}.
 \end{thebibliography}
 
 \end{document}

@@ -5,15 +5,16 @@ midpoint on level 1 and V2w, not the separate all-midpoint V2 mesh or a
 relaxed V2w background. No convergence rate or quantum spectral result is
 claimed.
 
-**Status.** The counts are certified in the replacement chart of the
+**Status.** The counts are certified under hypotheses (O) and (T) in the replacement chart of the
 [reduced-basis review](../../../research/lattice-reduced-basis-20261216/RESULTS.md).
 The certificate rests on the stated operator bounds. The Wilson Hessian bound
 is carried over from the sweep. The receipts also list a second condition, the
 exact action of the symmetry group on the prescribed mesh incidence. That was
-verified exactly at `cedd755a`
+verified exactly for the regenerated incidence at `cedd755a`
 ([registration and results](../../research/lattice-incidence-exact-registration-2026-12-17.md),
 receipts `research/lattice-bridge-20261214/incidence_exact.*`), so it is no
-longer an assumption. The original count receipts
+longer an independent symmetry assumption for that regenerated incidence. The original count receipts do not hash
+the tetrahedron lists, so their agreement with the regenerated lists remains a reproduction hypothesis. The original count receipts
 at `342ee25f` used a basis bound that the review found unjustified. They are
 kept unchanged and are no longer used for the counts.
 

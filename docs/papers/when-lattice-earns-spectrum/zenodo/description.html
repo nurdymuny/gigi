@@ -1,0 +1,45 @@
+<p><strong>Abstract.</strong> I study a sphere-metric, transport-averaged Whitney discretization of the classical
+Yang–Mills second variation at the round SU(2) sphaleron. An edge perturbation is stored at one endpoint, but the
+conforming Whitney reconstruction used in the proof reads it at the arc midpoint, as in the midpoint prescription of
+lattice gauge theory. I prove that this read cancels the first-order transport defect exactly, and that energy and mass
+are consistent, uniformly over the mesh, for arbitrary discrete fields. A separate gauge-lift estimate in the covariant
+graph norm permits approximation inside the discrete slice. For compactness I use the ordinary Whitney complex,
+uniformly bounded commuting projections, which Licht's smoothed projections on manifolds supply, and an ordinary
+Poisson problem; a twisted exact complex is neither assumed nor available. Under shape and adjacency bounds and exact
+integration or vanishing relative quadrature defects, the eigenvalues converge with multiplicity, bounded spectral
+windows with non-eigenvalue endpoints eventually have the correct count, and lifted spectral subspaces converge in the
+L<sup>2</sup> gap. The discrete eigenproblem itself contains no lift, so the eigenvalue statements concern the scheme
+alone. I construct a concrete infinite family of admissible radial triangulations by edgewise subdivision of any exact
+radial seed, such as the boundary of the 600-cell. Earlier finite-mesh certificates motivate but do not enter the proof.
+I neither establish an eigenvalue rate nor claim the limit for the pinned binary64 quadrature implementation. The
+theorem is about the classical Hessian at a fixed prescribed background, not the quantum Yang–Mills spectrum.</p>
+
+<p><strong>What is proved.</strong></p>
+<ul>
+<li>Theorem 2.1, spectral convergence, under the stated mesh hypotheses and exact integration. Its commuting projections
+are imported from Licht (arXiv:2310.14276v2, Theorem 6.11), with every hypothesis checked against that paper in
+Appendix A.</li>
+<li>Theorem 7.1, an infinite admissible family of meshes by edgewise subdivision of any exact radial seed, such as the
+600-cell. Proposition 7.2 gives a checkable certificate for a computed seed.</li>
+<li>The computed seed V2w is certified exactly. Its tetrahedron list is fingerprinted (SHA-256 b4f8d318…), and
+incidence, orientation, all 84,000 cone signs and the volume bound are certified in ball arithmetic. The certificate
+was registered before it was run.</li>
+</ul>
+
+<p><strong>What is not claimed.</strong> A convergence rate; the limit for the binary64 quadrature as implemented; other
+backgrounds or Berger spheres; the weighted Wilson operator; anything quantum.</p>
+
+<p><strong>Files.</strong> The paper (PDF); its LaTeX source with figures, figure script, revision notes, literature
+audit and source guide; a code-and-data archive pinned to the GitHub commit below; and MANIFEST.txt, which lists
+SHA-256 and MD5 for every file.</p>
+
+<p><strong>Code and data.</strong> Everything is pinned to
+<a href="https://github.com/nurdymuny/gigi/tree/c1db2509a278c5b43f1a2d37aaeb1c7bacf4c5ee">nurdymuny/gigi at commit
+c1db2509</a>. The archive holds the registered research notes, the programs and the receipts, exactly as stored in git.
+The paper's three scorers replay their archived outputs byte for byte in seconds, and the V2w certificate replays in
+about a minute.</p>
+
+<p><strong>Revision.</strong> Version 1 incorporates an external referee report, whose verdict was revise, not a block.
+REVISIONS.md maps every finding to its change.</p>
+
+<p>This work received no funding. The author declares no competing interests.</p>

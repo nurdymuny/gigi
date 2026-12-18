@@ -1,24 +1,26 @@
 <p><strong>Abstract.</strong> A discretization can reproduce a low eigenvalue while introducing an extra level in another
 symmetry block. I test for that failure at the round SU(2) Yang–Mills sphaleron on the unit three-sphere. On two fixed
 triangulations, level 1 and the well-centred refinement V2w, I form the weighted Wilson Hessian at the prescribed link
-restriction of the smooth midpoint and compress it to the weighted gauge-orthogonal slice. Bordered inertia certifies
+restriction of the smooth midpoint and compress it to the weighted gauge-orthogonal slice. Under the stated
+operator-error and mesh-reproduction hypotheses, bordered inertia certifies
 that the lattice counts agree with the exact smooth reference in all 41 admissible binary icosahedral symmetry blocks at
 nine thresholds through 19.5. Each mesh has 14 reduced spectral lines, or 135 eigenvalues counted with representation
-multiplicity, below the cutoff. A separate subspace-angle certificate identifies the smooth level-6 doublet. These are
+multiplicity, below the cutoff. A separate subspace-angle certificate identifies the doublet at smooth eigenvalue 6. These are
 comparisons of two prescribed finite operators, not a convergence theorem or a claim about a quantum spectrum.</p>
 
 <p><strong>What is certified.</strong></p>
 <ul>
-<li>Proposition 4.1: on both meshes, at each of the nine registered thresholds and in each of the 41 admissible blocks
+<li>Proposition 4.1, under hypotheses (O) and (T): on both meshes, at each of the nine registered thresholds and in each of the 41 admissible blocks
 of 2I × 2I, the weighted Wilson slice has exactly the smooth reference's count. That is 738 certified counts, with no
 extra and no missing level.</li>
 <li>Each of the 14 low lines is enclosed to half-width at most 10<sup>−4</sup> on both meshes, and every V2w line is
-closer to its smooth value than its level-1 counterpart.</li>
-<li>On V2w, a subspace-angle certificate identifies the smooth level-6 doublet (sin θ<sub>max</sub> ≤ 0.003207), with
+closer to its smooth value than its level-1 counterpart (certified improvement factors from 3.55 to 21.1, not a convergence rate).</li>
+<li>On V2w, a subspace-angle certificate identifies the doublet at smooth eigenvalue 6 (sin θ<sub>max</sub> ≤ 0.003207), with
 opposite mirror parities and a certified nonzero split.</li>
-<li>The certificates are computer-assisted interval arithmetic, relative to operator bounds carried over from the sweep.
-The group action on the mesh incidence of both prescribed complexes is verified exactly, in ℚ(√5) with no tolerance.
-That check does not independently certify the field-level colour rotations or the background link transports.</li>
+<li>The certificates use interval enclosures and verified floating-point rounding bounds, under the stated operator-error and library model (O).
+The group action on the regenerated mesh incidence is verified exactly in ℚ(√5). The original count receipts do not hash their tetrahedron lists;
+their identity with the regenerated lists is the mesh-reproduction hypothesis (T). The incidence check does not independently certify field-level
+colour rotations or background link transports.</li>
 </ul>
 
 <p><strong>What is not claimed.</strong> A convergence theorem or rate; exact equality of the lattice and smooth eigenvalues inside each bin; other
@@ -31,8 +33,8 @@ code-and-data archive pinned to the GitHub commit below; and MANIFEST.txt, which
 file.</p>
 
 <p><strong>Code and data.</strong> Everything is pinned to
-<a href="https://github.com/nurdymuny/gigi/tree/694090ffd9186ea70269c64f77ecb11640ddab7c">nurdymuny/gigi at commit
-694090ff</a>. The archive holds the cited research notes, the programs and the receipts, exactly as stored in git. The
+<a href="https://github.com/nurdymuny/gigi/tree/5523648c52c10b2ee1a2d0e1b40f16548f4657ce">nurdymuny/gigi at commit
+5523648c</a>. The archive holds the cited research notes, the programs and the receipts, exactly as stored in git. The
 count audit and the figure data replay in seconds, and the exact incidence check in about three minutes.</p>
 
 <p><strong>Rights.</strong> The manuscript and its original figures are CC BY 4.0. The GIGI code, style and evidence keep

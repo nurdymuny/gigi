@@ -3,7 +3,7 @@
 *The Lattice Bridge: Certified Low Spectral Counts on Two Round Yang–Mills Meshes*, version 1.
 Bee Rosa Davis, Davis Geometric.
 
-This archive holds files from the GIGI repository at commit `694090ffd9186ea70269c64f77ecb11640ddab7c`, exactly as
+This archive holds files from the GIGI repository at commit `5523648c52c10b2ee1a2d0e1b40f16548f4657ce`, exactly as
 stored in git, together with a few packaging files written for this deposit.
 
 - **The manuscript and its original figures:** `docs/papers/lattice-bridge/lattice-bridge.tex`, the PDF built from

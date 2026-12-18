@@ -24,14 +24,15 @@
       "600-cell",
       "spectral counts",
       "Sylvester inertia",
-      "interval arithmetic",
+      "interval enclosures",
+      "verified rounding bounds",
       "computer-assisted proof"
     ],
     "subjects": [],
-    "notes": "MSC 2020: 81T25, 81T13, 65G30, 65F15, 65N25, 20C35, 58E15. Proposition 4.1 certifies, by computer-assisted interval arithmetic, that on two fixed meshes the weighted Wilson slice has the smooth reference's count at nine thresholds in all 41 admissible blocks (738 counts), relative to operator bounds carried over from the sweep; the group action on mesh incidence is verified exactly, not the field-level colour rotations or background link transports by that check. No convergence theorem or rate, and nothing quantum, is claimed. A spectral convergence theorem for a different, sphere-metric scheme is in doi:10.5281/zenodo.25388355. This work received no funding. The author declares no competing interests.",
+    "notes": "MSC 2020: 81T25, 81T13, 65G30, 65F15, 65N25, 20C35, 58E15. Proposition 4.1 certifies, by interval enclosures and verified floating-point rounding bounds under hypotheses (O) and (T), that on two fixed meshes the weighted Wilson slice has the smooth reference's count at nine thresholds in all 41 admissible blocks (738 counts). (O) carries over operator bounds and the stated library model; (T) identifies the unrecorded tetrahedron lists in the count receipts with the regenerated incidence, on which the group action is verified exactly. The incidence check does not independently certify field-level colour rotations or background link transports. No convergence theorem or rate, and nothing quantum, is claimed. A spectral convergence theorem for a different, sphere-metric scheme is in doi:10.5281/zenodo.25388355. This work received no funding. The author declares no competing interests.",
     "related_identifiers": [
       {
-        "identifier": "https://github.com/nurdymuny/gigi/tree/694090ffd9186ea70269c64f77ecb11640ddab7c",
+        "identifier": "https://github.com/nurdymuny/gigi/tree/5523648c52c10b2ee1a2d0e1b40f16548f4657ce",
         "relation": "isSupplementedBy",
         "resource_type": "software",
         "scheme": "url"

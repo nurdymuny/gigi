@@ -4,7 +4,7 @@ This is a **new record**, version 1, not a new version of an earlier one.
 
 ## 0. Before building
 
-There is nothing to tag. Every link is pinned to commit `694090ff` on the pushed branch `docs/lattice-bridge-paper`.
+There is nothing to tag. Every link is pinned to commit `5523648c` on the pushed branch `docs/lattice-bridge-paper`.
 
 ## 1. Build and verify
 
@@ -52,6 +52,9 @@ The incidence replay imports a Unix-only timing helper (`resource`); run it with
      doi:10.1103/PhysRevD.54.5014; and Christiansen–Halvorsen, doi:10.1063/1.3692167.
 9. **License:** CC BY 4.0 for the manuscript and original figures; preserve the GIGI license for the accompanying code,
    style and evidence. See `RIGHTS.md` in the archives.
+
+The existing unpublished version-1 draft is at https://zenodo.org/uploads/25390876. Replace its files and update its
+metadata after verifying the revised pin; do not make a separate record or version.
 
 ## 3. After publishing
 

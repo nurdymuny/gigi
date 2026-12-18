@@ -2,7 +2,7 @@
 
 Version 1 · Bee Rosa Davis · Davis Geometric
 
-**The pin.** Every file is from `nurdymuny/gigi` commit `694090ffd9186ea70269c64f77ecb11640ddab7c`, exactly as stored in
+**The pin.** Every file is from `nurdymuny/gigi` commit `5523648c52c10b2ee1a2d0e1b40f16548f4657ce`, exactly as stored in
 git, with LF line endings, so the receipts' pinned hashes match the files here. `RIGHTS.md` lists the few packaging
 files written for this deposit. The paper cites some records at the revisions where they were made; the files here are
 those records as they stand at the pin.
@@ -66,4 +66,5 @@ and threaded sums can differ across numerical libraries.
 ## What the code does not do
 
 `check_counts.py` reads the saved receipts. It does not assemble the operators or re-prove their rounding budgets. The
-certificate rests on operator bounds carried over from the sweep.
+certificate rests on the operator bounds and floating-point model (O) and mesh-reproduction hypothesis (T) stated in
+the paper. The exact incidence replay verifies the regenerated list, not the undocumented identity of the original list.

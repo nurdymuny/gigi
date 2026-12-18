@@ -27,7 +27,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-PIN = "694090ffd9186ea70269c64f77ecb11640ddab7c"
+PIN = "5523648c52c10b2ee1a2d0e1b40f16548f4657ce"
 PAPER = "docs/papers/lattice-bridge"
 STEM = "lattice-bridge"
 RB = "research/lattice-bridge-20261214"
@@ -99,7 +99,7 @@ def import_closure(commit, starts):
 
 
 def private(data):
-    return b"/Users/" in data or b"/home/" in data
+    return bool(re.search(rb"(?i)(?:[\\/]+users[\\/]+|/home/)", data))
 
 
 def write_zip(path, prefix, files):

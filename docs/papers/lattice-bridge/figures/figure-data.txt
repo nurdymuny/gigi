@@ -1,0 +1,33 @@
+Fig 1a: 81 blocks, 41 admissible, 12 hold lines below 39/2, 29 are empty below it; level-1 and V2w counts equal in all 41
+  1x1    smooth -2
+  2x2    smooth 1
+  3x3    smooth 6, 6
+  2x4s   smooth 7
+  4sx2   smooth 7
+  1x5    smooth 10
+  5x1    smooth 10
+  4sx4s  smooth 13, 13
+  3x5    smooth 14
+  5x3    smooth 14
+  2x6    smooth 17
+  6x2    smooth 17
+Fig 1b: thresholds -3, -1/2, 7/2, 13/2, 17/2, 23/2, 27/2, 31/2, 39/2
+  reduced counts, both meshes [0, 1, 2, 4, 6, 8, 10, 12, 14]; with multiplicity [0, 1, 5, 23, 39, 49, 81, 111, 135]
+Fig 2a: distance of each certified enclosure from its smooth value (rounded outward to 1e-7); sign of lattice - smooth; certified reduction factor min(level 1) / max(V2w), rounded down
+  1x1    line 0 smooth  -2:  level 1 [0.0614248, 0.0614269] below;  V2w [0.0141221, 0.0141242] below;  factor >= 4.34
+  2x2    line 0 smooth   1:  level 1 [0.0068759, 0.0068780] above;  V2w [0.0017869, 0.0018070] above;  factor >= 3.80
+  3x3    line 0 smooth   6:  level 1 [0.0513951, 0.0513972] above;  V2w [0.0141131, 0.0141332] above;  factor >= 3.63
+  3x3    line 1 smooth   6:  level 1 [0.0587826, 0.0587847] above;  V2w [0.0155344, 0.0155545] above;  factor >= 3.77
+  2x4s   line 0 smooth   7:  level 1 [0.0784427, 0.0784448] above;  V2w [0.0202747, 0.0202948] above;  factor >= 3.86
+  4sx2   line 0 smooth   7:  level 1 [0.0784427, 0.0784448] above;  V2w [0.0202747, 0.0202948] above;  factor >= 3.86
+  1x5    line 0 smooth  10:  level 1 [0.0812461, 0.0812482] above;  V2w [0.0228075, 0.0228276] above;  factor >= 3.55
+  5x1    line 0 smooth  10:  level 1 [0.0812461, 0.0812482] above;  V2w [0.0228075, 0.0228276] above;  factor >= 3.55
+  4sx4s  line 0 smooth  13:  level 1 [0.0573238, 0.0573439] below;  V2w [0.0036377, 0.0038378] below;  factor >= 14.93
+  4sx4s  line 1 smooth  13:  level 1 [0.0487231, 0.0487432] below;  V2w [0.0021050, 0.0023051] below;  factor >= 21.13
+  3x5    line 0 smooth  14:  level 1 [0.0332087, 0.0332288] below;  V2w [0.0015272, 0.0017273] above;  factor >= 19.22
+  5x3    line 0 smooth  14:  level 1 [0.0332087, 0.0332288] below;  V2w [0.0015272, 0.0017273] above;  factor >= 19.22
+  2x6    line 0 smooth  17:  level 1 [0.0919181, 0.0919382] below;  V2w [0.0085572, 0.0085773] below;  factor >= 10.71
+  6x2    line 0 smooth  17:  level 1 [0.0919181, 0.0919382] below;  V2w [0.0085572, 0.0085773] below;  factor >= 10.71
+  factor range over the 14 lines: 3.55 to 21.13
+  largest difference between mirror partners' enclosure endpoints: 8.3e-12
+Fig 2b: smallest margin ratio per block; minimum over the 41 blocks: level 1 16128.207782, V2w 583.663886; the ratio falls from level 1 to V2w in 41 of 41 blocks

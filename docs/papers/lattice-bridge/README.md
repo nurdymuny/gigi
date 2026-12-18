@@ -1,15 +1,19 @@
-# The Lattice Bridge (research draft)
+# The Lattice Bridge (version 1)
 
-The draft concerns the weighted Wilson Hessians at the prescribed round
+The paper concerns the weighted Wilson Hessians at the prescribed round
 midpoint on level 1 and V2w, not the separate all-midpoint V2 mesh or a
 relaxed V2w background. No convergence rate or quantum spectral result is
 claimed.
 
 **Status.** The counts are certified in the replacement chart of the
 [reduced-basis review](../../../research/lattice-reduced-basis-20261216/RESULTS.md).
-The certificate is conditional on the exact action of the symmetry group on
-the prescribed mesh incidence and on the stated operator bounds. The Wilson
-Hessian bound is carried over from the sweep. The original count receipts
+The certificate rests on the stated operator bounds. The Wilson Hessian bound
+is carried over from the sweep. The receipts also list a second condition, the
+exact action of the symmetry group on the prescribed mesh incidence. That was
+verified exactly at `cedd755a`
+([registration and results](../../research/lattice-incidence-exact-registration-2026-12-17.md),
+receipts `research/lattice-bridge-20261214/incidence_exact.*`), so it is no
+longer an assumption. The original count receipts
 at `342ee25f` used a basis bound that the review found unjustified. They are
 kept unchanged and are no longer used for the counts.
 
@@ -32,6 +36,14 @@ This checks:
 It does not revalidate the operator and basis error bounds or simulate a new
 mesh.
 
+**Figures.** `make_figures.py` draws both figures from the same two receipts,
+after checking their pinned hashes, and prints every plotted value. Its output
+is saved in `figures/figure-data.txt`. It needs Matplotlib:
+
+```sh
+python -B docs/papers/lattice-bridge/make_figures.py
+```
+
 The replacement-chart run and the doublet replay are pinned at
 [`3e659656`](https://github.com/nurdymuny/gigi/tree/3e6596567e4278a4db82a1e268baec7519632ec6/research/lattice-bridge-20261214).
 They use Python with NumPy, SciPy, mpmath and python-flint, and the review's
@@ -42,7 +54,11 @@ checkout, with scratch output paths:
 python -B research/lattice-bridge-20261214/routeB_newchart.py /scratch/level1.json 1 wilson
 python -B research/lattice-bridge-20261214/routeB_newchart.py /scratch/level2w.json 2w wilson
 python -B research/lattice-bridge-20261214/stageD_level2w_rigorous.py /scratch/doublet.json
+python -B research/lattice-bridge-20261214/incidence_exact.py /scratch/incidence.json
 ```
+
+The incidence check is exact and takes about three minutes; its verdicts must
+equal those in `incidence_exact.json`.
 
 Compare the certified counts, margins and enclosures, not elapsed time or
 exact JSON bytes from a different numerical environment. The chart's SVD
@@ -51,4 +67,5 @@ original sweep drivers are pinned at
 [`342ee25f`](https://github.com/nurdymuny/gigi/tree/342ee25fedc153ba4ddf83dacaa7f0dbc78b65fd/research/lattice-bridge-20261214).
 
 To typeset the paper, run `pdflatex -halt-on-error lattice-bridge.tex`
-twice from this directory (the shared style requires the newpx fonts).
+twice from this directory (the shared style requires the newpx fonts). The
+Zenodo drop for version 1 is built and checked by `zenodo/build_zenodo.py`.

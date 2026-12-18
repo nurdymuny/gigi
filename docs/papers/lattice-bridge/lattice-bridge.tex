@@ -1,20 +1,27 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1.03in,top=.9in,bottom=.95in,headsep=18pt]{geometry}
-\usepackage{amsmath,amsthm,booktabs}
-\newcommand{\dgshorttitle}{The Lattice Bridge --- Draft}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\dgshorttitle}{The Lattice Bridge}
 \newcommand{\dgauthorshort}{B. R. Davis}
 \input{../dgstyle}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Lattice Bridge},pdfauthor={Bee Rosa Davis}}
-\setlength{\emergencystretch}{2em}
-\newtheorem{proposition}{Proposition}
+\hypersetup{pdftitle={The Lattice Bridge},pdfauthor={Bee Rosa Davis},
+  pdfsubject={Certified low spectral counts of a weighted Wilson Yang--Mills Hessian on two round three-sphere meshes}}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\PROVED}{\textsc{proved}}
+\newcommand{\COMPUTED}{\textsc{computed}}
 
 \title{The Lattice Bridge\\[4pt]
   \large Certified low spectral counts on two round Yang--Mills meshes}
 \author{Bee Rosa Davis\\[1pt]
-  {\normalsize\itshape Davis Geometric}\\[1pt]
+  {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
   {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{Research draft \quad 16 December 2026}
+\date{December 2026 (version 1)}
 
 \begin{document}
 \maketitle
@@ -34,6 +41,27 @@ the smooth level-6 doublet. These are comparisons of two prescribed finite
 operators, not a convergence theorem or a claim about a quantum spectrum.
 \end{abstract}
 
+\noindent\textbf{Keywords.} Lattice gauge theory; Yang--Mills Hessian; sphaleron; Wilson action; binary icosahedral
+group; 600-cell; spectral counts; Sylvester inertia; interval arithmetic; computer-assisted proof.
+
+\noindent\textbf{MSC 2020.} 81T25, 81T13, 65G30, 65F15, 65N25, 20C35, 58E15.
+
+\section*{In plain words}\label{sec:plain}
+\addcontentsline{toc}{section}{In plain words}
+
+A lattice turns a smooth field into finitely many numbers. It can then get the familiar answers right while quietly
+adding an answer that is not there, or dropping one that is. Matching one familiar eigenvalue cannot rule that out,
+because the extra mode could sit in a different symmetry class.
+
+So I count instead of matching. At the round Yang--Mills sphaleron, I take the lattice Hessian on two fixed meshes of
+the three-sphere. In each of its 41 symmetry classes I certify how many eigenvalues lie below each of nine thresholds,
+and compare with the exact smooth answer. All 738 counts agree: no extra low mode, and no missing one. Below the top
+threshold there are 135 eigenvalues, which the symmetry groups into 14 levels, and every level is closer to its smooth
+value on the finer mesh. For one pair of levels I also check the shape of the modes, not just their number.
+
+This is a statement about two fixed meshes, not a limit. A limit theorem for a related scheme is proved in a separate
+paper. It concerns the classical theory at one fixed field, not the quantum theory.
+
 \section{Count the low levels before comparing their values}
 When a lattice calculation reproduces a familiar low mode, I want to know what else
 it admits below it. A close match in one symmetry block cannot answer that question:
@@ -50,16 +78,37 @@ The discrete background is prescribed, not relaxed. In particular, the word
 been projected out. It is not a statement of stationarity, stability under
 nonlinear evolution, or gauge-slice independence away from a stationary point.
 
-\section{The two finite operators}
+Each result carries a status: \PROVED{} (a proof on paper, or rigorous interval arithmetic on a fixed mesh) or
+\COMPUTED{} (double precision).
+\begin{itemize}
+\item The smooth reference of Section~\ref{sec:reference}: \PROVED, from Volkov's formula and exact spin addition.
+\item Proposition~\ref{prop:counts}, the line enclosures and the doublet comparison of Section~\ref{sec:results}:
+  \PROVED{} for the two prescribed complexes, by computer-assisted interval arithmetic. They are relative to the
+  operator bounds stated with them, which are carried over rather than re-verified. The symmetry of the meshes is
+  checked exactly.
+\item The floating invariance residuals and the archived smooth builder's numerical check: \COMPUTED. Neither is an
+  input to the counts.
+\end{itemize}
+
+\section{The two finite operators}\label{sec:operators}
 Level~1 starts from the 600-cell. It adds normalized edge midpoints and cell
 centres. V2w adds one normalized point on each level-1 link: for endpoints $p,q$ it
 uses $((1-a)p+aq)/\lVert(1-a)p+aq\rVert$. Measured from the earlier endpoint
 type (vertex, edge point, cell centre), $a$ is $0.557$, $0.6425$ and $0.523$ for
 vertex--edge, vertex--centre and edge--centre respectively. Reversible links use
-$a=1/2$. The tetrahedra are the simplicial facets of the inscribed convex hull.
-This gives the well-centred V2w, not the all-midpoint V2 used in a separate
+$a=1/2$. This gives the well-centred V2w, not the all-midpoint V2 used in a separate
 doublet and relaxation comparison \cite{geometry}. No spectral value is fitted
 to set the normalization.
+
+The tetrahedra are computed in floating point as the simplicial facets of the
+convex hull of these points. Every result below concerns the complex this
+computation produced, which I call the prescribed complex; I do not claim that it
+is exactly the facet complex of the exact hull. Its symmetry, however, is exact
+(Section~\ref{sec:certificate}). The receipts do not record the tetrahedron list
+itself. The same construction was later rerun with its list written out and
+fingerprinted, and that list is certified exactly to triangulate the sphere
+radially \cite[Remark~7.3]{earns}. The fingerprint identifies the rerun's list. It
+cannot identify, after the fact, the unrecorded list behind the receipts here.
 
 \begin{center}\small
 \begin{tabular}{lrr}
@@ -98,7 +147,7 @@ The direct implementations and the assembly bounds are pinned in
 \cite{sweep,registration}.
 
 \section{The smooth target and the count on a mesh}
-\subsection{The complete smooth reference below the cutoff}
+\subsection{The complete smooth reference below the cutoff}\label{sec:reference}
 Let $D_\ell$ denote the spin-$\ell$ representation of $SU(2)$. In Volkov's
 unit-radius normalization the midpoint background-gauge operator acts by
 \[
@@ -121,14 +170,14 @@ Clebsch--Gordan multiplicities, after the scalar gauge subtraction, give
 the block predictions in Table~\ref{tab:bins}. The archived smooth builder
 also supplies a numerical check of this reference.
 
-\subsection{Why 41 blocks suffice}
+\subsection{Why 41 blocks suffice}\label{sec:blocks}
 Left and right actions of $2I$ preserve the mesh construction and the orbit
 weights. The right action is accompanied by the adjoint colour action.
 On the midpoint link field this is an exact symmetry of the action and the
 weighted slice. The diagonal central element $(-1,-1)$ acts trivially. Hence
 an admissible tensor product $\alpha\boxtimes\beta$ pairs two irreducibles of
 the same central sign. The four spinorial and five nonspinorial irreducibles
-give $4^2+5^2=41$ admissible blocks.
+give $4^2+5^2=41$ admissible blocks (Figure~\ref{fig:blocks}a).
 
 Rather than storing every representation vector, the computation uses a
 single weight from each tensor product. Its multiplicity space is built by
@@ -139,7 +188,19 @@ The link and gauge copy counts, weighted by these dimensions, account for
 all entries of both field spaces. The small floating invariance residuals are
 controls on the implementation, not the reason for exact block separation.
 
-\subsection{How a threshold becomes an integer}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_blocks.pdf}
+\caption{Where the low lines are, and how many. \emph{(a)} The 81 blocks $\alpha\boxtimes\beta$ of $2I\times2I$,
+nonspinorial irreducibles first. Hatched blocks pair irreducibles of opposite central sign and do not occur. Each of
+the other 41 blocks was counted at all nine thresholds on both meshes. Shaded blocks hold the 14 lines below $19.5$,
+labelled with their smooth values; each darker block holds two lines with one smooth value. The pattern is symmetric
+under the mirror $\alpha\boxtimes\beta\leftrightarrow\beta\boxtimes\alpha$. \emph{(b)} The lines below each registered
+threshold (grey), summed over the blocks: the smooth staircase, and the certified counts of both meshes, which agree
+with it at every threshold. Both panels are drawn from the saved receipts.}\label{fig:blocks}
+\end{figure}
+
+\subsection{How a threshold becomes an integer}\label{sec:certificate}
 In a weight space let $A$ and $B$ be the reduced Hessian and mass matrices,
 and let $C$ be the matrix of the reduced weighted gauge constraint.
 If $C$ has rank $q$ and $B$ is positive on $\ker C$, then the count of slice
@@ -179,16 +240,38 @@ proves that $C$ has full rank, so $q$ in \eqref{eq:inertia} is the number of
 constraints. The reduced mass is certified positive definite in every block in
 the same way. No block is empty on either mesh, so all $738$ counts pass this
 test. The smallest ratio of $\min_i|\mu_i|$ to its radius exceeds $16{,}128$ on
-level~1 and $583$ on V2w. The certificate assumes the exact action of the
-symmetry group on the prescribed mesh incidence, and the stated operator
-bounds; the Wilson Hessian bound is carried over from the sweep \cite{sweep}.
+level~1 and $583$ on V2w (Figure~\ref{fig:meshes}b).
 
-\section{Results at the registered thresholds}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_meshes.pdf}
+\caption{The two meshes compared. \emph{(a)} For each of the 14 low lines, the certified distance of its enclosure
+from its smooth value, on level~1 (orange) and V2w (blue). A triangle points up when the lattice line lies above the
+smooth value. The enclosures are narrower than the markers. In $3\boxtimes3$ and $4_s\boxtimes4_s$ the lower line comes
+first, and mirror partners agree to within $10^{-11}$. On every line V2w is closer: the certified factor is at least
+$3.55$, and reaches $21.1$ on the upper line of $4_s\boxtimes4_s$. That compares two meshes; it is not a convergence
+rate. \emph{(b)} The smallest ratio of $\min_i|\mu_i|$ to its radius over the nine thresholds, in each of the 41
+blocks; grey lines join the same block. A sign is certified when the ratio exceeds~1. The smallest ratios exceed
+$16{,}128$ on level~1 and $583$ on V2w, and the ratio falls on V2w in every block.}\label{fig:meshes}
+\end{figure}
+
+The certificate assumes the stated operator bounds; the Wilson Hessian bound is
+carried over from the sweep \cite{sweep}. It does not assume the symmetry of the
+meshes. An exact check, with every vertex held in $\mathbb Q(\sqrt5)$ and no
+tolerance, shows that each element of $2I\times2I$ permutes the vertices, links,
+faces and tetrahedra of both prescribed complexes, with the vertex maps, signed
+link maps and orientation signs that the receipts use, and that these
+permutations form the group action \cite{incidence}. That check does not cover the
+field-level factors of the action, the colour rotation and the background's link
+transports, which belong to the covariance of the background and to the operator
+bounds.
+
+\section{Results at the registered thresholds}\label{sec:results}
 The registered thresholds are $-3$, $-0.5$, $3.5$, $6.5$, $8.5$, $11.5$,
 $13.5$, $15.5$ and $19.5$. They define bins rather than pointwise equality
 of eigenvalues.
 
-\begin{proposition}[Finite count certificate]
+\begin{proposition}[Finite count certificate]\label{prop:counts}
 At each of the nine thresholds, in each of the 41 admissible blocks, the
 weighted Wilson slice at the prescribed round midpoint has the same
 count as the restricted smooth reference, on both level~1 and V2w.
@@ -199,8 +282,9 @@ multiplicities it is $135$. The count below $-3$ is zero in every block.
 \noindent
 The two replacement-chart receipts verify the border signs at all nine
 thresholds in all 41 blocks and account for both field spaces \cite{newchart}.
-Taking consecutive differences yields Table~\ref{tab:bins}. Interchanging
-the two labels gives the stated mirror partners, counted separately.
+Taking consecutive differences yields Table~\ref{tab:bins}, and
+Figure~\ref{fig:blocks}b shows the totals. Interchanging the two labels gives
+the stated mirror partners, counted separately.
 
 \begin{table}[tbp]
 \centering\small
@@ -232,9 +316,9 @@ these bins, including in the 29 blocks with no levels below the cutoff. This
 does not say the eigenvalues inside a bin are equal to the smooth value.
 Each of the 14 low lines is also enclosed on both meshes, with half-width at
 most $10^{-4}$. Every V2w line is closer to its smooth value than the
-corresponding level-1 line: the largest error its V2w enclosure allows is
-smaller than the smallest error its level-1 enclosure allows. That compares
-two meshes; it is not a convergence rate.
+corresponding level-1 line (Figure~\ref{fig:meshes}a): the largest error its
+V2w enclosure allows is smaller than the smallest error its level-1 enclosure
+allows. That compares two meshes; it is not a convergence rate.
 
 \paragraph{A separate test of shape.} Count agreement identifies symmetry
 blocks and spectral bins. It does not, by itself, identify vectors. Only in
@@ -250,7 +334,7 @@ sign test above and a basis distance that includes all of its rounding. The
 replay inherits the original operator and overlap error bounds. Overlap and
 mirror-parity identification are not claimed for the other low blocks.
 
-\section{Scope and replay}
+\section{Scope and record}\label{sec:scope}
 The result is about two finite meshes, the unit round metric, the prescribed
 midpoint and the stated spectral bins. A different level-2 mesh, V2, was used
 in the relaxation study; its small relaxation shifts do not transfer to V2w.
@@ -259,7 +343,9 @@ by a nearby stationary field here. The finite certificate is not a proof
 about a family of refinements, an error rate, a Berger interval, or the
 limit of quantum Yang--Mills theory.
 
-For the distinct sphere-metric, transport-averaged Whitney scheme, a spectral convergence theorem under mesh-regularity and quadrature hypotheses is proved in \href{https://doi.org/10.5281/zenodo.25388355}{\emph{When the Lattice Earns the Spectrum}} (2026).
+For the distinct sphere-metric, transport-averaged Whitney scheme, a spectral
+convergence theorem under mesh-regularity and quadrature hypotheses is proved in
+\emph{When the Lattice Earns the Spectrum} \cite{earns}.
 
 The registration preceded the scored sweep. The first level-1 pass mistakenly
 put some comparison thresholds inside numerically split copies of a
@@ -277,57 +363,63 @@ replacement chart with the outward-rounded sign test above, and no count
 changed \cite{basisreview,newchart}. The doublet certificate used the same
 sign test and computed its basis distance without all of its rounding. Its
 replay widened the enclosures quoted above tenfold \cite{stepzeroreplay}.
+The certificate originally assumed the symmetry action on the mesh incidence;
+the exact check of Section~\ref{sec:certificate} has since replaced that
+assumption \cite{incidence}.
 
-\paragraph{Reproduction.} The replacement-chart receipts, their driver and
-the doublet replay are pinned at \texttt{3e659656}
-\cite{newchart,stepzeroreplay}. The review's verifier is pinned at
-\texttt{5c469506} \cite{basisreview}, and the original sweep at
-\texttt{342ee25f} \cite{sweep}. The accompanying \texttt{check\_counts.py}
-reconstructs the smooth target by exact spin addition and checks all 738
-threshold counts against it. It also checks the certification flags, the
-stated margins, the dimension-weighted coverage, the line enclosures, the
-two-mesh comparison, and that the printed doublet intervals contain the
-replay's. It reads the saved files; it does not assemble the operators or
-re-prove their rounding budgets.
-The numerical driver commands and replay dependencies are listed in the
-accompanying README. This draft has not been deposited.
+\section*{Funding and competing interests}
+This work received no funding. The author declares no competing interests.
 
-\clearpage
-\begin{thebibliography}{9}
-\bibitem{volkov}
-M. S. Volkov, \emph{Computation of the winding number diffusion rate due to
-the cosmological sphaleron}, Phys. Rev. D \textbf{54} (1996), 5014.
-\href{https://doi.org/10.1103/PhysRevD.54.5014}{DOI: 10.1103/PhysRevD.54.5014};
-in particular Section V of \href{https://arxiv.org/abs/hep-th/9604054}{hep-th/9604054}.
-\bibitem{christiansenhalvorsen}
-S. H. Christiansen and T. G. Halvorsen, \emph{A simplicial gauge theory},
-J. Math. Phys. \textbf{53} (2012), 033501.
-\href{https://doi.org/10.1063/1.3692167}{DOI: 10.1063/1.3692167}.
-\bibitem{geometry}
-B. R. Davis, \emph{Well-centred symmetric level-2 refinement}, GIGI
-geometry record (2026), \href{https://github.com/nurdymuny/gigi/blob/e9e01031/docs/research/lattice-D3-wellcentred-search-2026-12-15.md}{revision \texttt{e9e01031}}.
-\bibitem{registration}
-B. R. Davis, \emph{All-blocks sweep registration} (2026),
+\section*{Code and data availability}\label{sec:availability}
+The research notes, programs and receipts are in the \textsc{GIGI} repository,
+\url{https://github.com/nurdymuny/gigi}, on the branch \path{docs/lattice-bridge-paper}.
+The replacement-chart receipts, their driver and the doublet replay are pinned at
+\texttt{3e659656} \cite{newchart,stepzeroreplay}. The review's verifier is pinned
+at \texttt{5c469506} \cite{basisreview}, the original sweep at \texttt{342ee25f}
+\cite{sweep}, and the exact incidence check at \texttt{cedd755a} \cite{incidence}.
+The accompanying \texttt{check\_counts.py} reconstructs the smooth target by exact
+spin addition and checks all 738 threshold counts against it. It also checks the
+certification flags, the stated margins, the dimension-weighted coverage, the line
+enclosures, the two-mesh comparison, and that the printed doublet intervals contain
+the replay's. It reads the saved files; it does not assemble the operators or
+re-prove their rounding budgets. The figures are drawn by \texttt{make\_figures.py}
+from the same audited receipts, and it prints every plotted value. The numerical
+driver commands and replay dependencies are listed in the accompanying README.
+
+\begin{thebibliography}{99}\small
+\bibitem{christiansenhalvorsen} S.~H.~Christiansen, T.~G.~Halvorsen, A simplicial gauge theory, \emph{J.\ Math.\ Phys.}
+53 (2012) 033501, \href{https://doi.org/10.1063/1.3692167}{doi:10.1063/1.3692167},
+\href{https://arxiv.org/abs/1006.2059}{arXiv:1006.2059}.
+\bibitem{geometry} B.~R.~Davis, Well-centred symmetric level-2 refinement, GIGI research record (2026),
+\href{https://github.com/nurdymuny/gigi/blob/e9e01031/docs/research/lattice-D3-wellcentred-search-2026-12-15.md}{revision \texttt{e9e01031}}.
+\bibitem{registration} B.~R.~Davis, All-blocks sweep registration, GIGI research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/fa455bb1/docs/research/lattice-stageD-sweep-registration-2026-12-15.md}{revision \texttt{fa455bb1}}.
-\bibitem{sweep}
-B. R. Davis, \emph{All-blocks sweep: results and saved certificates} (2026),
+\bibitem{sweep} B.~R.~Davis, All-blocks sweep: results and saved certificates, GIGI research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/342ee25fedc153ba4ddf83dacaa7f0dbc78b65fd/docs/research/lattice-stageD-sweep-results-2026-12-15.md}{results}
-and \href{https://github.com/nurdymuny/gigi/tree/342ee25fedc153ba4ddf83dacaa7f0dbc78b65fd/research/lattice-bridge-20261214}{code and receipts}, revision \texttt{342ee25f}.
-\bibitem{stepzero}
-B. R. Davis, \emph{The midpoint doublet on V2w} (2026),
+and \href{https://github.com/nurdymuny/gigi/tree/342ee25fedc153ba4ddf83dacaa7f0dbc78b65fd/research/lattice-bridge-20261214}{code and receipts},
+revision \texttt{342ee25f}.
+\bibitem{stepzero} B.~R.~Davis, The midpoint doublet on V2w, GIGI research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/7ed69539/docs/research/lattice-stageD-sweep-step0-V2w-results-2026-12-15.md}{revision \texttt{7ed69539}}.
-\bibitem{basisreview}
-B. R. Davis, \emph{Replacement reduced-basis budget} (2026),
+\bibitem{basisreview} B.~R.~Davis, Replacement reduced-basis budget, GIGI research record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/5c469506d77718cad8811735ba939e032d8cd604/research/lattice-reduced-basis-20261216/RESULTS.md}{revision \texttt{5c469506}}.
-\bibitem{newchart}
-B. R. Davis, \emph{Route B and the sweep, certified in the replacement chart}
-(2026), weighted Wilson rows:
+\bibitem{newchart} B.~R.~Davis, Route B and the sweep, certified in the replacement chart, GIGI research record (2026),
+weighted Wilson rows:
 \href{https://github.com/nurdymuny/gigi/blob/3e6596567e4278a4db82a1e268baec7519632ec6/docs/research/lattice-routeB-newchart-results-2026-12-16.md}{results}
-and \href{https://github.com/nurdymuny/gigi/tree/3e6596567e4278a4db82a1e268baec7519632ec6/research/lattice-bridge-20261214}{code and receipts}, revision \texttt{3e659656}.
-\bibitem{stepzeroreplay}
-B. R. Davis, \emph{Sweep step 0 and the V2w relaxation check, replayed
-rigorously} (2026),
+and \href{https://github.com/nurdymuny/gigi/tree/3e6596567e4278a4db82a1e268baec7519632ec6/research/lattice-bridge-20261214}{code and receipts},
+revision \texttt{3e659656}.
+\bibitem{stepzeroreplay} B.~R.~Davis, Sweep step 0 and the V2w relaxation check, replayed rigorously, GIGI research
+record (2026),
 \href{https://github.com/nurdymuny/gigi/blob/3e6596567e4278a4db82a1e268baec7519632ec6/docs/research/lattice-stageD-step0-rigorous-replay-2026-12-16.md}{revision \texttt{3e659656}}.
+\bibitem{incidence} B.~R.~Davis, The exact group action on the mesh incidence, GIGI research record (2026),
+\href{https://github.com/nurdymuny/gigi/blob/cedd755ab9adc1d149f894b7c48460359b20cc0d/docs/research/lattice-incidence-exact-registration-2026-12-17.md}{registration and results}
+and \href{https://github.com/nurdymuny/gigi/tree/cedd755ab9adc1d149f894b7c48460359b20cc0d/research/lattice-bridge-20261214}{code and receipts},
+revision \texttt{cedd755a}.
+\bibitem{earns} B.~R.~Davis, When the Lattice Earns the Spectrum: spectral convergence of a transport-averaged simplicial
+Yang--Mills discretization on the round three-sphere, proved through a midpoint lift, preprint, version~1 (2026),
+\href{https://doi.org/10.5281/zenodo.25388355}{doi:10.5281/zenodo.25388355}.
+\bibitem{volkov} M.~S.~Volkov, Computation of the winding number diffusion rate due to the cosmological sphaleron,
+\emph{Phys.\ Rev.\ D} 54 (1996) 5014, \href{https://doi.org/10.1103/PhysRevD.54.5014}{doi:10.1103/PhysRevD.54.5014},
+\href{https://arxiv.org/abs/hep-th/9604054}{arXiv:hep-th/9604054} (Section~V).
 \end{thebibliography}
 
 \end{document}

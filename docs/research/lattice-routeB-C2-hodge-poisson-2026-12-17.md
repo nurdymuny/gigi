@@ -1,5 +1,8 @@
 # Route B, compactness C2: discrete compactness of the lifted slice (proof)
 
+*Corrected 17 December after Bee's review: the binary64 rule's quadrature bound keeps both terms, c(σ)(C_q h⁶ + η), as
+in the consistency note. The first version kept only the η term.*
+
 Bee Rosa Davis · 17 December 2026 · Registration `d900e353` (reviewed by Bee; no amendment). Builds on the consistency
 proof (`0b9271a0`) and C1 (`0d0a35b1`, corrected in `d900e353`). Written on paper: no numerical run. The ideal-quadrature
 condition (Q) is kept explicit throughout.
@@ -134,7 +137,7 @@ Then:
   r_h(ζ_h) = [m(w_h, W̃_h(−G_hζ)) − m_h(X_h, −G_hζ)] + (w_h, D_Aζ_h − W̃_h(−G_hζ)).
   - **The first bracket** is bounded by the polarised mass consistency: (C h + q_h)·√m(w_h)·‖W̃_h(−G_hζ)‖. Here q_h is
     the quadrature part, at most c(σ)C_q h⁶ for the exact-arithmetic pinned rule, zero for exact integration, and at
-    most c(σ)η for the binary64 rule.
+    most c(σ)(C_q h⁶ + η) for the binary64 rule, as in the consistency note.
   - **The second term** is bounded by C1's Lemma G: ‖w_h‖·C h‖ζ_h‖_{H¹}.
   - **Together,** with ‖W̃_h(−G_hζ)‖ ≤ ‖D_Aζ_h‖ + C h‖ζ_h‖_{H¹} ≤ C‖ζ_h‖_{H¹}:
     |r_h(ζ_h)| ≤ ε_h ‖w_h‖ ‖ζ_h‖_{H¹}, with ε_h = C h + C q_h.
@@ -182,8 +185,8 @@ Hence, along a subsequence, dp_h → dp(f) in L².
 shape regularity on a manifold (Licht, Remark 3.3).
 
 **Not claimed:**
-- the pinned binary64 rule's limit. With it, Step 3's residual is bounded only by C h + cη. The argument gives a
-  decomposition with a defect of order η, not precompactness.
+- the pinned binary64 rule's limit. With it, Step 3's residual is bounded only by C h + c(C_q h⁶ + η), whose fixed
+  part cη does not tend to zero. The argument gives a decomposition with a defect of order η, not precompactness.
 - the convergence theorem itself. It is the next step: assemble midpoint-lift consistency, C2, and the gauge-slice
   stability into eigenvalue convergence in the Boffi / Arnold–Falk–Winther framework.
 

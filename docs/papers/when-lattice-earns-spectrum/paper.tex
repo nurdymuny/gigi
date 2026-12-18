@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={When the Lattice Earns the Spectrum},pdfauthor={Bee Rosa Davis},pdfsubject={Private review draft: classical Yang--Mills spectral convergence}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\su}{\mathfrak{su}(2)}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\midlift}{\widetilde W_h}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Wh}{\mathcal W_h}
+\title{When the Lattice Earns the Spectrum\\[4pt]\large Spectral convergence of a midpoint-lifted simplicial\\ Yang--Mills discretization on the round three-sphere}
+\author{Bee Rosa Davis}
+\date{17 December 2026\\Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a sphere-metric, transport-averaged Whitney discretization of the classical Yang--Mills second variation at the round $SU(2)$ sphaleron. An edge perturbation is stored at one endpoint, but its conforming Whitney reconstruction is read at the arc midpoint. We prove an exact cancellation of the first-order transport defect for this lift, and mesh-uniform energy and mass consistency for arbitrary discrete fields. A separate gauge-lift estimate in the covariant graph norm permits approximation inside the discrete slice. For compactness we use the ordinary Whitney complex and an ordinary Poisson problem; a twisted exact complex is neither assumed nor available. Under shape and adjacency bounds and exact integration or vanishing relative quadrature defects, the eigenvalues converge with multiplicity, bounded spectral windows with non-eigenvalue endpoints eventually have the correct count, and lifted spectral subspaces converge in the $L^2$ gap. We construct a concrete infinite family of admissible radial triangulations by edgewise subdivision. Earlier finite-mesh certificates motivate but do not enter the proof. We neither establish an eigenvalue rate nor claim the limit for the pinned binary64 quadrature implementation. The theorem is about the classical Hessian at a fixed prescribed background, not the quantum Yang--Mills spectrum.
+\end{abstract}
+
+\section{A question a count cannot answer}
+What buys the right to trust a lattice spectrum? Finding the expected eigenvalues on one mesh is a comparison, not a limit. Finding the right count on two meshes makes the comparison sharper, but cannot exclude a sequence of additional low modes on later meshes. Conversely, an abstract convergence theorem about a different discrete operator does not explain the numbers obtained here.
+
+The present article addresses the limit for one precisely specified scheme, called variant (c) in the underlying research record. It is distinct from the weighted Wilson operator studied in the finite-count Lattice Bridge draft. It uses the sphere's own metric in its scalar Whitney integrals, and averages transport-dependent element forms over vertex orders. We do not identify this quadratic form with the exact Hessian of a nonlinear lattice action. Its background is the smooth sphaleron restricted to the links; no discrete relaxation enters the theorem.
+
+Non-Abelian finite-element lattices have a long history \cite{mg}. Simplicial gauge theory already provides gauge-invariant transport-based actions and consistency estimates \cite{ch,hs}, and related finite element connection methods give eigenvalue approximation for magnetic Schr\"odinger and Pauli operators \cite{chpauli}. Finite element exterior calculus supplies commuting projections and the spectral approximation machinery for ordinary complexes \cite{afw,licht,bof}. We use these tools where their hypotheses apply, rather than treating the covariant derivative for a nonflat connection as a differential complex. The scheme-specific work is the reconstruction and its estimates for arbitrary discrete fields, together with the slice argument. The round smooth spectrum itself is known \cite{volkov}; recovering it is not a discovery of that spectrum.
+
+\section{The continuous and discrete problems}\label{sec:scheme}
+The manifold is the unit round $S^3=SU(2)$, with its global left trivialization for adjoint-valued forms. Use an orthonormal Lie-coordinate basis in which $[u,v]=u\times v$ and the Maurer--Cartan form $\theta$ has length $2$ on each vector of an orthonormal spatial frame. Fix $s=1/2$ and
+\[
+ A=s\theta,\qquad F=dA+\tfrac12[A\wedge A],\qquad
+ F(v,w)=(s^2-s)\theta(v)\times\theta(w).
+\]
+Here $[u\wedge v](e_i,e_j)=[u_i,v_j]-[u_j,v_i]$ for one-forms. Write $D_A\zeta=d\zeta+[A,\zeta]$ on scalars and $d_Au=du+[A\wedge u]$ on one-forms. All inner products and norms without an element subscript are those of the round metric and Lie inner product. The ambient space and its positive norm are
+\[
+ \mathcal X=H(d_A)=\{u\in L^2:d_Au\in L^2\},\qquad
+ N(u)=\norm{u}^2+\norm{d_Au}^2.
+\]
+The continuous Coulomb slice $V$ consists of $u\in\mathcal X$ with $(u,D_A\zeta)=0$ for all $\zeta\in H^1$. The real symmetric second variation and mass are
+\[
+ a(u,v)=(d_Au,d_Av)+(F,[u\wedge v]),\qquad m(u,v)=(u,v).
+\]
+We consider the eigenproblem on $V$, not on all one-forms. In particular the curvature term need not be positive.
+
+\paragraph{Mesh hypothesis.} A finite abstract tetrahedral complex has distinct vertices on the unit sphere; each flat tetrahedron $\widehat K$ has an affine span missing the origin and is mapped to the spherical cell $K$ by $x\mapsto x/|x|$. The maps together give a homeomorphism onto $S^3$. Let $h_K,\rho_K,d_K$ be respectively the longest chord, Euclidean inradius and distance of its plane to the origin, and $h=\max h_K$. We assume $h\to0$, $h_K/\rho_K\le\sigma$, $d_K\ge d_0>0$, and a uniform bound on incidence counts and on ratios of sizes of incident simplices (with vertex sizes defined as the minimum incident diameter). We require the small-face logarithms to be on the branch at the identity; this is automatic eventually for this smooth background. Section~\ref{sec:geometry} supplies a family. No symmetry or sign condition on circumcentric dual weights is needed.
+
+Let $S_h$ be the radial pullback of piecewise affine scalars; let $\Wh^k$ denote the ordinary conforming radial Whitney $k$-forms, componentwise in $\su$. In a simplex, $W_{ij}=\lambda_i d\lambda_j-\lambda_j d\lambda_i$, with the usual degree-two Whitney basis $W_{ijk}=2(\lambda_i d\lambda_j\wedge d\lambda_k+\mathrm{cyclic})$. Orient edges and faces by increasing vertex index, all integrals respecting that orientation.
+
+\paragraph{Discrete forms.} For an oriented arc from $i$ to $j$ put $U_{ij}=\exp(s\log(p_i^{-1}p_j))$, the transport from $j$ to $i$, and $R_{ij}=\ad U_{ij}$. The stored $X_{ij}\in\su$ for $i<j$ perturbs $U_{ij}$ on the left. Extend it by $X_{ji}=-R_{ji}X_{ij}$. The vertex gauge map is $(G_h\zeta)_{ij}=\zeta_i-R_{ij}\zeta_j$.
+For each of the 24 vertex orders $\pi$ of a tetrahedron, write $b$ for its first vertex. An edge $p=(i,j)$ in canonical orientation is read in the common frame by
+\[
+ E^\pi_p(X)=\begin{cases}R_{bi}X_p,&i\text{ precedes }j,\\R_{bj}R_{ji}X_p,&j\text{ precedes }i.\end{cases}
+\]
+The sign of the canonical orientation is retained here, even in the second case. For face $f$ with vertices in order $(i,j,k)$ under $\pi$, let $\epsilon_f$ be the sign of that order relative to the canonical order. Put $H_f=U_{ij}U_{jk}U_{ki}$ and
+\begin{align*}
+ C^\pi_f(X)&=\epsilon_f R_{bi}\bigl(X_{ij}+R_{ij}X_{jk}-\ad(H_f)X_{ik}\bigr),\\
+ Z^\pi_f&=\epsilon_f R_{bi}\log H_f.
+\end{align*}
+The $C$ formula is the right-trivialized derivative of the face product under the specified link perturbation. The scalar matrices (with the exact round metric on $K$) are
+\[
+ M^1_{pq}=(W_p,W_q)_K,\quad M^2_{fg}=(W_f,W_g)_K,\quad
+ I_{fpq}=(W_f,W_p\wedge W_q)_K.
+\]
+The mass and energy of the scheme are the global sums of the following element averages, each quadratic expression subsequently polarized:
+\begin{align*}
+ m_{h,K}(X)&=\operatorname{avg}_{\pi}\sum_{p,q} M^1_{pq} E^\pi_p\cdot E^\pi_q,\\
+ a_{h,K}(X)&=\operatorname{avg}_{\pi}\left(\sum_{f,g}M^2_{fg} C^\pi_f\cdot C^\pi_g
+ +\sum_{f,p,q}I_{fpq} Z^\pi_f\cdot(E^\pi_p\times E^\pi_q)\right).
+\end{align*}
+In the last sum both ordered edge indices are included: this implements $[w\wedge w]$ without an additional factor of two. The displayed matrices can instead be evaluated by quadrature under the condition below. The discrete slice is $V_h=\{X:m_h(X,G_h\zeta)=0\ \forall\zeta\}$ and the eigenproblem is $a_h(X,Y)=\lambda_h m_h(X,Y)$ for $Y\in V_h$.
+
+\paragraph{The lift.} If $V_{ij}=\exp(\frac{s}{2}\log(p_i^{-1}p_j))$, put
+\begin{equation}\label{eq:lift}
+ \midlift X=\sum_{i<j} Y_{ij}W_{ij},\qquad Y_{ij}=\ad(V_{ij})^{-1}X_{ij}.
+\end{equation}
+This is a global conforming Whitney form: reversing the edge reverses $Y$ (because $V_{ij}^2=U_{ij}$) and the same tangential Whitney trace is used on both sides of each face. It is a linear isomorphism between the full edge space and $\Wh^1$, not between $V_h$ and $V$. The alternate endpoint lift is the same formula with $Y_{ij}=X_{ij}$ in the fixed canonical orientation.
+
+\paragraph{Quadrature condition (Q).} Exact integration suffices. More generally the changes of the energy and mass forms due to quadrature must satisfy, respectively, uniform relative bounds $q^a_h N(\midlift X)$ and $q^m_h\norm{\midlift X}^2$ on every field, with both $q_h\to0$. Section~\ref{sec:quadrature} gives an ideal exact-arithmetic rule with this property.
+
+\begin{theorem}[Spectral convergence]\label{thm:main}
+For the fixed background above, on any mesh family satisfying the stated geometric hypotheses and (Q), the discrete mass is positive and the shifted forms uniformly coercive for all sufficiently small $h$. If $\lambda_k$ and $\lambda_{h,k}$ are the continuous and discrete slice eigenvalues in nondecreasing order, counted with multiplicity, then $\lambda_{h,k}\to\lambda_k$ for every fixed $k$.
+For any bounded window with endpoints outside the continuous spectrum, eventually its eigenvalue count is exactly the continuous count. The images under \eqref{eq:lift} of the corresponding discrete spectral subspaces converge in the two-sided $L^2$ gap. A continuum multiple eigenvalue need not be exactly multiple on a finite mesh.
+\end{theorem}
+The proof occupies Sections~\ref{sec:consistent}--\ref{sec:spectral}. Constants below may depend on the fixed background, $\sigma,d_0$ and the mesh regularity bounds, but not on the particular cell, field, or $h$. All local estimates use that cell's own diameter.
+
+\section{Consistency for arbitrary edge fields}\label{sec:consistent}
+\begin{lemma}[Exact edge cancellation]\label{lem:edge}
+Let $\gamma$ be the constant-speed arc and let its twisted edge integral be
+\[
+ (I^A_h w)_e=\int_0^1\ad(P(i\leftarrow\gamma(t)))w(\dot\gamma(t))\,dt.
+\]
+If the rotation angle of $R_{ij}$ is $\vartheta=2s\phi$ with arc length $\phi$ and axis matrix $Jv=\hat n\times v$, then
+\[
+ (I^A_h\midlift X)_e=(1+c_eJ^2)X_e,\quad
+ c_e=\int_0^1\rho(t)(1-\cos((t-1/2)\vartheta))\,dt,
+ \qquad 0\le c_e\le\vartheta^2/8.
+\]
+As $\phi\to0$ at fixed $s=1/2$, $c_e=\vartheta^2/24+O(\vartheta^4)$. In particular the estimate holds as an operator on the entire edge space.
+\end{lemma}
+\begin{proof}
+Only $W_e$ has a nonzero trace on its own edge; its trace is $d\tau$, where the chord parameter on the arc is $\tau(t)=\sin(t\phi)/(\sin(t\phi)+\sin((1-t)\phi))$. Hence $\rho=\tau'$ is nonnegative, integrates to one, and $\rho(1-t)=\rho(t)$. Transport is a one-parameter rotation because $A(\dot\gamma)$ is constant in the global frame. Substitution of \eqref{eq:lift} gives the integral of $\rho(t)\exp((t-1/2)\vartheta J)$. Rodrigues' formula cancels its odd sine term; the stated bound follows from $1-\cos x\le x^2/2$ and $\norm{J^2}=1$. Taylor expansion gives $\rho=1+O(\phi^2)$ uniformly, and the second central moment of the uniform density is $1/12$. The endpoint lift instead multiplies this expression by $\exp(\vartheta J/2)$; it retains a first-order operator error on the plane normal to the axis.
+\end{proof}
+
+For clarity, the cancellation just proved is about the edge integral, not an assertion that the lifted field is an exact inverse of the twisted interpolation. A second estimate is needed to control the effect of the remaining error on a discrete curl.
+
+\begin{lemma}[Face moments]\label{lem:face}
+For each order and each face, let $B^\pi_f(w)$ be the oriented integral of $d_Aw$ on the face, transported to its first vertex along radial paths within the face and then carried to the element base. For $w=\midlift X$,
+\[
+ |C^\pi_f(X)-B^\pi_f(w)|\le C h_K^2 |X_K|.
+\]
+\end{lemma}
+\begin{proof}
+The derivative of the ordered holonomy along the perturbed smooth connection equals the displayed expression for $C_f^\pi$ with $I_h^A w$ in place of $X$. This follows by differentiating the three edge transports and the inverse last edge; reversal of $I_h^Aw$ obeys the same rule as reversal of $X$. The rotations have norm one, so Lemma~\ref{lem:edge} changes that derivative by at most $C h_K^2|X_K|$.
+
+In radial gauge based at the first face vertex, the connection on the face is $O(h_K)$ in supremum norm. Indeed the homotopy formula for the radial gauge connection contracts the curvature with the radial direction and integrates it, and the cell metric distortion is uniformly bounded. On the two radial sides the transport is the identity; on the remaining side it differs from identity by $O(h_K^2)$. The ordered linearized holonomy consequently differs from the ordinary boundary integral of the transformed field by $C h_K^3\sup_K |w|$. Ordinary Stokes identifies the latter with the integral of its exterior derivative. Reinstating the connection term in the covariant derivative costs at most $C h_K \cdot h_K^2\sup_K|w|$ as well. The gauge transformation of the covariant curl is exactly the transport in $B_f^\pi$. Finally, the barycentric gradients and the radial metric give $\sup_K|w|\le C h_K^{-1}|X_K|$: the inradius controls the heights. Combining the three estimates proves the result.
+\end{proof}
+
+\begin{lemma}[Local consistency]\label{lem:consistency}
+With exact scalar integration on $K$ and $w=\midlift X$,
+\begin{align*}
+ |a_{h,K}(X)-a_K(w,w)|&\le C h_K\bigl(\norm{d_Aw}_K^2+\norm{w}_K^2\bigr),\\
+ |m_{h,K}(X)-\norm{w}_K^2|&\le C h_K\norm{w}_K^2.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Write $l=h_K$. Whitney scaling on a shape-regular tetrahedron gives $M^1\asymp l I$, $M^2\asymp l^{-1}I$ as positive forms. This follows by pulling back to the reference simplex: the singular values of the affine edge matrix are comparable to $l$, and radial projection has uniformly bounded metric and inverse metric. We use also the polynomial inverse inequality and the local interpolation estimate $\norm{(1-I^2_W)v}_K\le C l\norm{\nabla v}_K$ for smooth $v$ with bounded derivatives in the flat chart. For the fields below this estimate follows directly by subtracting a constant two-form, bounding the interpolant by its face moments and scaling on the reference element; equivalently use the canonical Whitney estimate on smooth affine fields and Taylor remainders. No bounded canonical trace interpolation on arbitrary $H^1$ forms is required.
+
+\emph{Curl part.} In the flat chart split $d_Aw$ into the affine form $dw+[A(x_c)\wedge w]$ and a remainder $[A-A(x_c)\wedge w]$ with supremum norm bounded by $C l\sup |w|$. The polynomial inverse inequality and the element mass bound imply
+\[
+ \sup_K |d_Aw|\le C l^{-3/2}(\norm{d_Aw}_K+l\norm{w}_K).
+\]
+Set $T=\norm{d_Aw}_K+l\norm{w}_K$ and $\beta_f=\int_f d_Aw$ in canonical orientation. Thus $|\beta|,|B^\pi|\le C l^{1/2}T$. Transport relative to the global frame is $O(l)$, giving $|B^\pi-\beta|\le C l^{3/2}T$. The two vectors use the same canonical face orientation; no extra face sign is applied to the mass. Lemma~\ref{lem:face}, $|X_K|\le C l^{-1/2}\norm w_K$, and $\norm{M^2}\le C/l$ give
+\begin{align*}
+ \left|(C^\pi)^TM^2C^\pi-\beta^TM^2\beta\right|
+ &\le C\bigl(l^2\norm{w}_K^2+l\norm{w}_K T+l T^2\bigr)\\
+ &\le C l N_K(w).
+\end{align*}
+Here the $l^2$ edge estimate is essential: a first-order edge estimate would only give an $O(1)$ relative energy bound by this argument.
+
+The remaining quantity $\beta^TM^2\beta$ equals $\norm{I^2_Wd_Aw}_K^2$. The ordinary interpolant reproduces $dw$ exactly. In flat coordinates a Whitney one-form has coefficients $a+B x$ with $B$ skew, per Lie component, so its coefficient derivative is controlled by $dw$. The affine part of $[A\wedge w]$ consequently has interpolation error at most $C l\norm{dw}_K$. The Taylor remainder has supremum norm at most $C l\sup|w|$; bounding its Whitney interpolation by the face moments gives the same $C l\norm{w}_K$ bound. Since $\norm{dw}_K\le C(\norm{d_Aw}_K+\norm w_K)$, $\norm{I^2_Wd_Aw-d_Aw}_K\le C l\sqrt{N_K(w)}$. The difference of the two squared norms is bounded by $C l N_K(w)$.
+
+\emph{Curvature and mass.} The canonical face log carried to the base differs from $\int_f F$ in the fixed global frame by $O(l^3)$. This follows in radial gauge from the boundary integral, the $O(l)$ connection bound there and the second-order product error $O(l^4)$, then by undoing the $O(l)$ rotations on an $O(l^2)$ curvature integral. Also $\norm{I_W^2 F-F}_{L^\infty(K)}\le C l$ by smoothness. With $|I_{fpq}|\le C/l$ and $|\int_f F|\le C l^2$, replacing the face moments and the carried edge values by $Y_p$ changes the curvature coupling by at most $C l^2 |X_K|^2\le C l\norm w_K^2$. This uses $|E^\pi_p-Y_p|\le C l |X_p|$. The exact coupling with $I_W^2F$ differs from the continuous one by $C l\norm w_K^2$. The mass estimate follows by the same edge rotation bound and $M^1\asymp l I$. All estimates are uniform in the vertex order and survive averaging.
+\end{proof}
+
+\subsection{Quadrature is a separate error}\label{sec:quadrature}
+The ideal conical product rule used here has four Gauss--Jacobi points with weights $(1-t)^2$, four with weights $(1-t)$, and four Gauss--Legendre points, on the successively collapsed coordinates in $[0,1]$. Average over all vertex orders to obtain 1536 positive evaluations. A barycentric monomial of total degree at most seven becomes a polynomial of degree at most seven in each collapsed variable once its Jacobian weights are absorbed; it is therefore integrated exactly in ideal arithmetic. The scalar element matrices can be written in reference coordinates with the pullback metric
+\[
+ g=|x|^{-2}E^T(1-\hat x\hat x^T)E,\qquad x=p_0+E\xi.
+\]
+After extracting the element scales $l$ for $M^1$ and $l^{-1}$ for $M^2,I$, their smooth metric factors have uniformly bounded scaled Taylor coefficients on the cell. In fact, in orthonormal coordinates on the affine plane the determinant of the radial metric is $d_K^2/|x|^8$, so the denominators are bounded on the shell $d_0\le|x|\le1$. The remaining Whitney products are degree two ($M^1,M^2$) or three ($I$). Taylor expansion of the metric factors to order $7-k$ for a product of degree $k$, using $E=O(l)$ and the shape bounds, leaves a scaled remainder $O(l^{8-k})$. Positivity and exactness of the rule bound its integration error by a constant times that remainder. The shifted-energy estimates above give $\norm{C^\pi}^2/l\le C N_K(w)$; the curvature scale is $O(l^2)$ and $|X|^2\le C\norm w_K^2/l$. Thus the ideal rule satisfies (Q), with bounds $C h^5$ for energy and $C h^6$ for mass.
+
+The implemented rule pins binary64 nodes and weights. Its archived exact-rational monomial check finds a relative error at most $1.03\cdot10^{-15}$ through degree seven, not zero. The Taylor argument for that rule includes an additional $C(\sigma)\eta$ term, where $\eta$ is this monomial error bound. The current estimate therefore does not establish (Q) for that implementation; it also does not establish nonconvergence. We do not translate this bound into an eigenvalue rate or a finite relative spectral error.
+
+\paragraph{Global estimates.} Conformity gives additivity of the exact norms and forms. Sum Lemma~\ref{lem:consistency} and (Q); polarization in the positive reference inner products gives a sequence $\eps_h\to0$ with
+\begin{align}
+ |a_h(X,Y)-a(\midlift X,\midlift Y)|&\le\eps_h N(\midlift X)^{1/2}N(\midlift Y)^{1/2},\label{eq:E}\\
+ |m_h(X,Y)-(\midlift X,\midlift Y)|&\le\eps_h\norm{\midlift X}\norm{\midlift Y}.\label{eq:M}
+\end{align}
+There is no factor equal to the number of tetrahedra: the local estimates are relative to additive squared norms.
+
+\section{The gauge lift}\label{sec:gauge}
+\begin{lemma}[Uniform covariant-gradient estimate]\label{lem:gauge}
+For any vertex field with continuous piecewise affine radial extension $\zeta_h\in S_h$,
+\[
+ \norm{\midlift(-G_h\zeta)-D_A\zeta_h}+\norm{d_A(\midlift(-G_h\zeta)-D_A\zeta_h)}\le C h\norm{\zeta_h}_{H^1}.
+\]
+This is an estimate for discrete scalar fields, not an interpolation theorem restricted to globally $H^2$ functions.
+\end{lemma}
+\begin{proof}
+The coefficient of the lifted gauge direction is $R(\vartheta/2)\zeta_j-R(-\vartheta/2)\zeta_i$. On the arc $A(\dot\gamma)=\vartheta\hat n$ is constant, and the symmetry of the chord parameter gives $\int_0^1\tau(t)dt=1/2$. The ordinary edge moment of $D_A\zeta_h$ is therefore $\zeta_j-\zeta_i+(\vartheta/2)J(\zeta_i+\zeta_j)$. Their difference is exactly
+\[
+ r_e=(\sin(\vartheta/2)-\vartheta/2)J(\zeta_i+\zeta_j)
+       +(1-\cos(\vartheta/2))J^2(\zeta_j-\zeta_i).
+\]
+The two scalar factors are bounded in magnitude by $\vartheta^3/48$ and $\vartheta^2/8$. On a cell of size $l$, inverse estimates for the affine scalar give $|\zeta_i|\le C l^{-3/2}\norm{\zeta_h}_K$ and $|\zeta_j-\zeta_i|\le C l^{-1/2}\norm{d\zeta_h}_K$. The vector of edge remainders thus has length at most $C l^{3/2}\norm{\zeta_h}_{H^1(K)}$. The Whitney scaling for one-forms and for their derivatives bounds the reconstructed remainder $\sum r_eW_e$ in $L^2$ by $C l^2\norm{\zeta_h}_{H^1(K)}$, and its exterior derivative by $C l\norm{\zeta_h}_{H^1(K)}$.
+
+The ordinary canonical interpolant $I^1_W$ reproduces $d\zeta_h$ exactly. Hence the difference in the statement is $(I_W^1-1)[A,\zeta_h]+\sum r_eW_e$. In flat coordinates, $A$ has bounded first and second derivatives and $\zeta_h$ is affine: interpolation of $[A,\zeta_h]$ in $L^2$ has error $C l\norm{\zeta_h}_{H^1(K)}$. The commuting interpolation identity reduces its exterior derivative error to the Whitney two-form interpolation of $d[A,\zeta_h]$. The first derivatives of this last form are bounded in $L^2$ by $C\norm{\zeta_h}_{H^1(K)}$ (second affine scalar derivatives vanish). The local estimates here can be obtained by freezing the smooth coefficients on each cell and bounding their Taylor remainders by inverse estimates for the affine scalar; thus the face and edge moments are defined even though $\zeta_h$ need not be smooth across cells. The exact edge remainder is likewise conforming. Add $[A\wedge\cdot]$ to the derivative estimate and sum squared bounds.
+\end{proof}
+
+The endpoint read has a first-order commutator term that does not cancel in the derivative estimate. Its observed curl error need not improve under refinement; the midpoint lemma establishes a uniform bound rather than fitting that observation.
+
+\begin{lemma}[Gauge coercivity]\label{lem:poincare}
+There is a constant $c_A>0$ such that $\norm{D_A\zeta}\ge c_A\norm{\zeta}_{H^1}$ on $S^3$.
+\end{lemma}
+\begin{proof}
+For a covariantly constant $H^1$ scalar, $[F,\zeta]=d_A D_A\zeta=0$ distributionally (extend the smooth identity by density). The three curvature values on an orthonormal frame span $\su$ at each point at $s=1/2$, so the zero centre of $\su$ forces $\zeta=0$. Were the stated bound false, a unit $H^1$ sequence with $D_A\zeta_n\to0$ would converge along a subsequence in $L^2$ by Rellich. Since $d\zeta_n=D_A\zeta_n-[A,\zeta_n]$, it would then converge strongly in $H^1$ to a nonzero covariantly constant scalar, a contradiction.
+\end{proof}
+
+\section{Compactness without a twisted complex}\label{sec:compact}
+The covariant derivative satisfies $d_A D_A\zeta=[F,\zeta]$, not zero. In fact at this background the Maurer--Cartan form itself obeys $d_A\theta=0$ and $D_A^*\theta=0$. The first identity is Maurer--Cartan; the second follows from unimodularity and $\sum_i[A_i,\theta_i]=0$. Its Hessian energy is negative by the curvature term and it is nonzero. Thus small twisted curl cannot on its own imply proximity to the gauge range. We instead use the ordinary de Rham projections.
+
+\paragraph{Ordinary projections.} Licht's manifold smoothed projections \cite[Thms.~6.7, 6.11]{licht} provide uniformly $L^2$-bounded projections $\pi_h^k$ onto $\Wh^k$ commuting with $d$. To verify the regularity input, write a reference map $\Phi(\xi)=\nu(p_0+E\xi)$ with $\nu(x)=x/|x|$. On the element plane,
+\[
+ D\nu(x)=|x|^{-1}(1-\hat x\hat x^T),\qquad
+ \frac{d_K}{|x|^2}|v|\le |D\nu(x)v|\le \frac{|v|}{|x|}.
+\]
+The lower bound uses the angle of $\hat x$ with the plane normal. Consequently $D\Phi=O(h_K)$, its inverse on the tangent space is $O(h_K^{-1})$, and $D^2\Phi=O(h_K^2)$ by differentiating $\nu$ on the shell. Their normalized Lipschitz and second-order constants are uniform; the incidence and size-comparison constants are hypotheses, not inferred from shape regularity alone. These are the triangulation requirements in \cite[\S3.2, Thm.~3.4 and \S6]{licht}. They apply componentwise to ordinary forms on the smooth compact sphere. Smooth forms admit convergent canonical Whitney approximants by the local interpolation and shape bounds. The projection property and uniform boundedness therefore give $\pi_h^k u\to u$ in $L^2$ first for smooth $u$ and then for all $u\in L^2$. Commutation gives convergence also in the exterior derivative graph norm when $du\in L^2$. These ordinary projections do not commute with $d_A$.
+
+\begin{lemma}[Ordinary discrete compactness]\label{lem:ordinary}
+Let $z_h\in\Wh^1$ satisfy $(z_h,dS_h)=0$ and $\norm{z_h}+\norm{dz_h}\le C$. Then the family is precompact in $L^2$.
+\end{lemma}
+\begin{proof}
+Split $z_h=u_h+d\phi_h$ by the continuous ordinary Hodge decomposition, with $d^*u_h=0$. Gaffney's inequality and $du_h=dz_h$ bound $u_h$ in $H^1$; hence it is precompact. Commutation implies $\pi_h^1d\phi_h=d\pi_h^0\phi_h\in dS_h$ and so
+\[
+ \norm{d\phi_h}^2=(z_h,(1-\pi_h^1)d\phi_h)=-(z_h,(1-\pi_h^1)u_h).
+\]
+The last expression tends to zero because pointwise convergence of uniformly bounded projections is uniform on precompact sets. Thus $z_h$ is precompact. This is the usual commuting-projection compactness mechanism \cite{afw,cw}.
+\end{proof}
+
+\begin{lemma}[Compactness of lifted slices]\label{lem:compact}
+If $X_h\in V_h$ and $N(\midlift X_h)$ is bounded, then $\midlift X_h$ is precompact in $L^2$, and all its limit points lie in $V$.
+\end{lemma}
+\begin{proof}
+Set $w_h=\midlift X_h$. Orthogonality to the discrete gauge directions, \eqref{eq:M} and Lemma~\ref{lem:gauge} give for every $\zeta_h\in S_h$
+\begin{equation}\label{eq:residual}
+ |(w_h,D_A\zeta_h)|=|r_h(\zeta_h)|\le C(h+\eps_h)\norm{w_h}\norm{\zeta_h}_{H^1}.
+\end{equation}
+Use the ordinary discrete Hodge decomposition $w_h=z_h+dp_h$ with $z_h\perp dS_h$ and $p_h\in S_h$ of mean zero. Since $dw_h=d_Aw_h-[A\wedge w_h]$ is bounded, Lemma~\ref{lem:ordinary} makes $z_h$ precompact. The scalar equation is
+\[
+ (dp_h,d\zeta_h)=(w_h,d\zeta_h)=(f_h,\zeta_h)+r_h(\zeta_h),\qquad
+ f_h=-\sum_i w_h(e_i)\times A(e_i).
+\]
+$f_h$ is bounded in $L^2$, hence precompact in $H^{-1}$ by compactness of the adjoint of the Rellich embedding. Subtract its mean, which has no effect on tests of mean zero. Let $p(g)$ be the ordinary mean-zero Poisson solution with forcing $g$ and let $R_h$ be the Ritz projection onto mean-zero $S_h$. Poincar\'e's inequality gives a bounded solution map $H^{-1}\to H^1$. Along a subsequence $f_h-\overline f_h\to f$ in $H^{-1}$, and $p(f_h-\overline f_h)\to p(f)$ in $H^1$. The equation for $p_h$ gives $p_h=R_hp(f_h-\overline f_h)+b_h$, where $\norm{db_h}\le C(h+\eps_h)\norm{w_h}\to0$ by coercivity and \eqref{eq:residual}. Density using $\pi_h^0p(f)$ minus its mean, commutation and the Ritz best approximation property give $dp_h\to dp(f)$ strongly in $L^2$. This proves precompactness of $w_h$.
+
+The closed distributional derivative identifies any weak limit of $d_Aw_h$ with $d_Aw$ for the strong $L^2$ limit $w$. For a smooth scalar $\zeta$ use $\pi_h^0\zeta$ in \eqref{eq:residual}: the approximant converges in $H^1$ and is bounded there. It follows that $(w,D_A\zeta)=0$, then by density for every $H^1$ scalar. Thus $w\in V$.
+\end{proof}
+
+\section{From compactness to the spectrum}\label{sec:spectral}
+\paragraph{Fixed shift.} In an orthonormal frame $|F_{ij}|=1$ and
+\[
+ |(F,[u\wedge u])|\le 2\int\sum_{i<j}|u_i||u_j|\le2\norm u^2.
+\]
+Thus $\widehat a=a+3m\ge N$ on the ambient graph space, not just on $V$. Equations \eqref{eq:E}--\eqref{eq:M} give $\widehat a_h=a_h+3m_h\ge(1-4\eps_h)N(\midlift X)$ and $m_h\ge(1-\eps_h)\norm{\midlift X}^2$. Both are positive for small $h$; $\widehat a_h$ dominates $N/2$ when $\eps_h\le1/8$.
+
+The continuum $V$ embeds compactly into $L^2$: the ordinary Gaffney estimate applies since $du$ and $d^*u$ differ from their covariant versions by bounded zeroth-order terms. The closure is the $L^2$ Coulomb slice. Indeed approximate a Coulomb field in $L^2$ by smooth fields and remove their $D_A$ gradient via the coercive scalar problem of Lemma~\ref{lem:poincare}; the correction is smooth by elliptic regularity and the orthogonal projection is an $L^2$ contraction. This slice is infinite dimensional: on the ordinary $L^2$ coclosed space, the removed gradient is a compact operator since its scalar Poisson-type equation has an $L^2$ zeroth-order forcing and gives an $H^2$ scalar. The ordinary coclosed space is infinite dimensional, so identity minus that compact operator cannot have finite-dimensional image. The positive shifted operator thus has compact resolvent and an infinite sequence of eigenvalues. These standard elliptic and variational facts also underlie the finite element spectral framework \cite{afw,bof}.
+
+\begin{lemma}[Approximation inside the discrete slice]\label{lem:approx}
+There are linear maps $P_h:V\to V_h$ such that $\midlift P_h u\to u$ in $\mathcal X$ for every $u\in V$.
+\end{lemma}
+\begin{proof}
+Take $w_h=\pi_h^1u$ and its inverse midpoint coefficients $Y_h$. Ordinary graph convergence of the commuting projection implies covariant graph convergence, since $A$ is bounded. Remove a discrete gauge direction by solving for a vertex field $\zeta$ the equations
+\[
+ m_h(G_h\zeta,G_h\xi)=m_h(Y_h,G_h\xi)\quad(\forall\xi),\qquad P_hu=Y_h-G_h\zeta.
+\]
+By Lemmas~\ref{lem:gauge} and \ref{lem:poincare}, the mass norm of $G_h\xi$ is bounded below by $c\norm{\xi_h}_{H^1}$ for small $h$. In fact the lift has norm at least $(c_A-Ch)\norm{\xi_h}_{H^1}$ and \eqref{eq:M} transfers that bound. Thus the scalar problem has a unique solution. By \eqref{eq:M}, the gauge estimate, and $(u,D_A\xi_h)=0$, the right-hand side is bounded in magnitude by
+\[
+ C\bigl(\norm{w_h-u}+(h+\eps_h)\norm{w_h}\bigr)\norm{\xi_h}_{H^1}.
+\]
+Testing with $\zeta$ shows $\norm{\zeta_h}_{H^1}\to0$. The covariant identity $d_A D_A\zeta_h=[F,\zeta_h]$ gives $\norm{D_A\zeta_h}_{\mathcal X}\le C\norm{\zeta_h}_{H^1}$. The full graph estimate in Lemma~\ref{lem:gauge} therefore controls the entire removed gradient, giving the desired strong convergence. This is where its curl component is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the shifted eigenvalues $\mu_k=\lambda_k+3$, $\mu_{h,k}=\lambda_{h,k}+3$ and their min--max principles. For the upper bound use the image under $P_h$ of the first $k$ continuous eigenvectors. Lemma~\ref{lem:approx} is uniform on the unit sphere of that finite-dimensional span, so its image has dimension $k$ for small $h$ and \eqref{eq:E}--\eqref{eq:M} imply $\limsup\mu_{h,k}\le\mu_k$.
+
+For the lower bound take a sequence realizing the liminf, and its first $k$ $m_h$-orthonormal eigenvectors. The upper bound and fixed-shift coercivity bound the graph norms of all unit linear combinations. Lemma~\ref{lem:compact} gives a single subsequence along which the $k$ lifts converge strongly in $L^2$ and weakly in $\mathcal X$, to $v_1,\ldots,v_k\in V$. Mass consistency makes these orthonormal. For any unit coefficient vector $c$ on the same subsequence, $v_c=\sum c_iv_i$ is the limit of the corresponding discrete combination. The positive shifted quadratic form is weakly lower semicontinuous on $\mathcal X$. Consistency and boundedness show $\widehat a(v_c,v_c)\le\liminf\mu_{h,k}$. This holds for the entire $k$-dimensional limit span, not merely its basis elements. Continuous min--max gives $\mu_k\le\liminf\mu_{h,k}$ and hence convergence.
+
+For a window $[\alpha,\beta]$ with neither endpoint an eigenvalue, let $K$ be the count up to $\beta$. Convergence for the first $K+1$ indices settles membership for them; ordering excludes all higher indices. This proves exact eventual counts, including when the count up to $\beta$ is zero.
+
+For the gap statement choose any sequence of meshes and bases for the discrete window subspaces, using its now-fixed dimension. Extract a subsequence of the lifted bases as above and pass the shifted discrete eigen-equations to the limit against $P_h v$ for every $v\in V$. The test fields converge strongly in $\mathcal X$, the eigenvectors weakly there and strongly in $L^2$; the form errors tend to zero by \eqref{eq:E}--\eqref{eq:M}. Each limit basis vector is a continuous eigenvector at its limiting eigenvalue. The orthonormal basis spans the window's entire eigenspace by equality of dimensions. Along this subsequence the two-sided $L^2$ gap goes to zero (the finite Gram matrices of the lifted basis tend to identity). Every sequence admits such a subsequence, so the gap goes to zero for the family. Removing the fixed shift changes no eigenspaces, and subtracts the same number from the eigenvalues.
+\end{proof}
+
+\section{A geometric refinement family}\label{sec:geometry}
+The convergence statement needs an infinite family, not just two examples. The following construction does not perpetuate the midpoint-hull recipe that encountered flat facets in the earlier work.
+\begin{theorem}[Admissible radial subdivisions]\label{thm:geo}
+Starting from any finite exact inscribed radial tetrahedral triangulation of $S^3$, subdivide each flat parent edgewise into $k^3$ tetrahedra using a common vertex order, normalize every new vertex to the sphere, and retain the subdivided incidence. As $k\to\infty$ the resulting cells satisfy the geometric hypotheses of Theorem~\ref{thm:main}. In particular this applies to the boundary of the regular unit 600-cell. It applies to the saved V2w mesh if the base certificate specified below is accepted.
+\end{theorem}
+\begin{proof}
+The edgewise construction of Edelsbrunner and Grayson \cite[Main Thm. and Face, Congruence, Volume Lemmas]{eg} agrees on parent faces whose orders agree, has equal child volumes $\operatorname{vol}(P)/k^3$, and, for each fixed parent, child edge matrices scaled by $k$ range over finitely many nondegenerate shapes up to congruence. One way to see the latter is that consecutive ordered shape vectors $V_i=P_i-P_{i-1}$ are permuted and divided by $k$. The possible child edge vectors, before scaling and up to sign, are the seven nonempty subset sums of the $V_i$. Six are parent edges and the seventh is $V_1+V_3$. Shared faces inherit the fixed global vertex order. Thus the raw child edge matrices $E$ have singular values between $a/k$ and $b/k$ with constants from finitely many parents, and their raw diameter is at most $c_P/k$, where $c_P=\max(H_P,|V_1+V_3|)\le2H_P$ for parent longest edge $H_P$.
+
+On a parent plane a positive distance $d_P$ from the origin, each nonzero vertex is normalized by a positive scalar. The cone of each child is therefore unchanged by normalization. As the original parent rays partition the sphere, so do the new cell rays, with intersections exactly the shared faces. The flat normalized children are nondegenerate because their unnormalized vertices are linearly independent (their affine plane misses the origin), and positive rescaling preserves this. Each ray meets its child flat simplex uniquely along a convex combination, yielding the same spherical partition. The chordal simplices agree at common faces as well.
+
+The radial derivative on the plane has singular values between $d_P$ and $1/d_P$ since $d_P\le|x|\le1$. In particular each child diameter after normalization is at most $c_P/(k d_P)$. Taylor expansion of the three normalized edge differences about any child vertex gives $E'=D\nu E+O(k^{-2})$ uniformly, since the second derivative is bounded on that plane segment. Singular-value comparison then gives $\sigma_{\min}(E')\ge d_* a/(2k)$ eventually, where $d_*=\min_P d_P>0$, and $\norm{E'}\le C/k$. The child inradius is at least $c/k$ by the affine image of a reference inscribed ball. Shape regularity is uniform; finitely many smaller $k$ can be included using nondegeneracy.
+
+The circumcenter relative to a child vertex is the solution in the span of $E'$ of $(E')^Tc=(|y_i-y_0|^2/2)_{i=1}^3$. Thus its length, the circumradius, is $O(1/k)$, and the child's plane distance from zero is $\sqrt{1-|c|^2}$, eventually at least $1/2$. Every positive-dimensional simplex radius scale (diameter) is comparable to $1/k$, for chord or geodesic distance, including the incident vertex-size convention. Each spherical child has volume at least $c/k^3$ by the raw equal-volume property and the lower radial Jacobian bound on the parent. All tetrahedra incident to any given simplex lie in a ball of radius $C/k$ about a point of that simplex. Their interiors are disjoint and the ball has volume at most $C'/k^3$; packing bounds their number independently of $k$. Every lower-dimensional incident simplex is contained in one of these finitely many tetrahedra. This proves the requisite uniform adjacency and comparison, including across parent boundaries. The small-face holonomy condition follows by the smooth curvature bound as $h\to0$.
+\end{proof}
+
+\paragraph{Base certificate for V2w.} The family above is unconditional for a known exact radial seed such as the 600-cell. For the prescribed V2w seed, we can avoid assuming the numerically computed convex hull is the exact hull. The archived W0a recipe attests a connected oriented tetrahedral cycle with nonzero coherent cone determinants and total unsigned spherical volume in $[19,20]$, containing the finer reported enclosure near $2\pi^2$. Treat these as certificate inputs, not new computations. For an outward oriented cycle the degree of the radial map is the total unsigned spherical volume divided by $2\pi^2$ (integrate the normalized volume form). It is a positive integer, hence one. Off the image of the two-skeleton each preimage is interior to a tet, orientation preserving, so there is precisely one. At an arbitrary image point each preimage has a neighborhood with positive local degree: subdivide its containing simplices around that preimage and use the oriented local star chain relative to its boundary, which maps away from the point. A nearby generic value meets an incident tetrahedron's interior, and all contributions are positive, so the local degree is at least one. There are finitely many preimages (at most one in each closed tetrahedron). Additivity of local degree rules out a second preimage; nonzero degree gives surjectivity, and compactness gives a homeomorphism. This argument uses the coherent cycle and the volume enclosure for the exact recipes as explicit certificate inputs. No new mesh has been generated.
+
+The family need not preserve the base symmetry; Theorem~\ref{thm:main} does not depend on a symmetry reduction. Divisibility of $k$ permits compatible spherical partitions, but nested Whitney spaces are not required or asserted. In particular the geometry result does not show positive circumcentric stars.
+
+\section{What the earlier measurements did tell us}\label{sec:data}
+We give a small part of the preregistered computational record for context, not as an input to the proof. The endpoint-lift comparison was measured and missed the registered $1.6$-fold energy reduction from level 1 to V2w. A second registration changed only the lift while keeping the variant (c) form, meshes, graph norm, and reference integration. Independent local reference enclosures and sign tests bounded the worst relative diagonal error across all fields and cells. Table~\ref{tab:data} uses the outward-rounded score intervals. The earlier sample that motivated the midpoint lift was exploratory and not scored. Both registrations and the missed controls are retained in the research record.
+
+\begin{table}[ht]
+\centering\small
+\caption{Archived worst local relative energy error, not eigenvalue error. Two reconstructions of the \emph{same} discrete form at $s=1/2$.}\label{tab:data}
+\begin{tabular}{lrrr}\toprule
+Mesh & Tetrahedra & Endpoint lift & Midpoint lift\\\midrule
+Level 0 & 600 & $[5.789,5.790]$ & $[0.3033,0.3034]$\\
+Level 1 & 10,800 & $[22.09,22.14]$ & $[0.4606,0.4653]$\\
+V2w & 84,000 & $[21.29,21.39]$ & $[0.2068,0.2546]$\\
+Moved level 1 & 10,800 & $[494.6,533.9]$ & $[3.570,4.139]$\\
+Moved V2w & 84,000 & $[287.5,288.4]$ & $[1.318,1.328]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Every cell resolved. On level 1 to V2w, the certified midpoint energy reduction is at least $1.80$ and the midpoint mass error changes from $[0.2817,0.2818]$ to $[0.1281,0.1283]$ (reduction at least $2.19$). The midpoint energy errors are not monotone across all three symmetric meshes; these are two different constructions, not consecutive samples of the family in Theorem~\ref{thm:geo}. The untwisted $s=0$ quadrature control W4 missed its strict tolerance, including a real level-0 mass error greater than $4.47\cdot10^{-6}$ due to the pinned rule. The gauge-lift checks were floating-point diagnostics, not certificates of the lemma for all scalar fields.
+
+The archived replacement-chart finite counts for variant (c) on level 1 and V2w match the smooth reference at nine thresholds across 41 admissible symmetry blocks on each mesh, with all 14 reduced low lines enclosed (before merging mirror partners). These are computer-assisted results conditional on their operator bounds; the exact mesh-incidence action was independently checked. They concern the binary64-rule scheme on two prescribed meshes. They neither prove this paper's ideal-rule limit nor provide a convergence rate; in particular the paper does not require that the computed counts be accepted. The smooth reference is the known round sphaleron spectrum \cite{volkov}, with the local builder providing its representation labels. There were no new spectrum or numerical refinement runs for this manuscript.
+
+\section{Position and limits}
+The construction uses simplicial gauge transport, familiar Whitney scaling and ordinary smoothed projections. Christiansen and Halvorsen's action consistency results \cite{ch,hs} are not replaced by the present theorem, and connection-dependent finite element spaces already appear in their earlier magnetic eigenvalue work \cite{chpauli}. Ordinary Hodge--Laplacian approximation in DEC and FEEC \cite{gp,afw} and geometric variational crimes \cite{holst} are relevant precedents. The connection is a lower-order perturbation of the ordinary differential in some estimates, in the spirit of \cite{al}; the discrete Coulomb condition still needs its own proof because the covariant derivative is not a complex. Discrete covariant exterior calculus and Bianchi identities are also well-developed \cite{chu}. The abelian connection problem on nontrivial bundles in \cite{bcm} and charge-conserving time evolutions \cite{bks,dq} address other approximation questions. We do not claim priority for gauge finite elements, midpoint transport, discrete compactness, the spectral min--max argument, or the known smooth answer. The contribution asserted here is the particular midpoint reconstruction with its arbitrary-field estimates and their assembly into spectral correctness for the specified sphere-metric scheme.
+
+What remains open for this program is the rate of the spectral limit, the pinned-rule limit under fixed rounding, and extensions to other backgrounds and metrics. In particular no claim about Berger sphalerons, the weighted Wilson scheme, physical dressing, the mass gap, or the full interacting quantum theory follows here. An exact spherical refinement family is a geometric existence result, not a report of operating a solver at those sizes. The distinction between a finite certified count and a theorem of eventual counts is the point of the paper.
+
+\section*{Research record and reproducibility}
+This draft is based on GIGI commit \texttt{84fbe1d1}, including the midpoint consistency, gauge lift, ordinary Hodge--Poisson compactness and spectral assembly notes (\texttt{0b9271a0}, \texttt{0d0a35b1}, \texttt{2373119a}, \texttt{011a2c2a}, with subsequent corrections) and the refinement proof and Amendment 1 of the H6 registration. The supplementary geometric proof details the base-degree argument and an alternative adjacency bound. The accompanying source guide records the full source paths, exact commits, receipts and reproduction instructions. The finite-count Lattice Bridge draft is a different paper and has not been amended.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{ch} S. H. Christiansen and T. G. Halvorsen, A simplicial gauge theory, \emph{J. Math. Phys.} 53 (2012), 033501. \href{https://doi.org/10.1063/1.3692167}{doi:10.1063/1.3692167}; \href{https://arxiv.org/abs/1006.2059}{arXiv:1006.2059}.
+\bibitem{hs} T. G. Halvorsen and T. M. S\o rensen, Simplicial gauge theory on spacetime, \emph{Numer. Math.} 125 (2013), 733--760. \href{https://doi.org/10.1007/s00211-013-0552-6}{doi:10.1007/s00211-013-0552-6}; \href{https://arxiv.org/abs/1107.1420}{arXiv:1107.1420}.
+\bibitem{chpauli} S. H. Christiansen and T. G. Halvorsen, Second order gauge invariant discretizations to the Schr\"odinger and Pauli equations, \href{https://arxiv.org/abs/1505.08040}{arXiv:1505.08040}.
+\bibitem{afw} D. N. Arnold, R. S. Falk and R. Winther, Finite element exterior calculus: from Hodge theory to numerical stability, \emph{Bull. Amer. Math. Soc.} 47 (2010), 281--354. \href{https://doi.org/10.1090/S0273-0979-10-01278-4}{doi:10.1090/S0273-0979-10-01278-4}.
+\bibitem{licht} M. W. Licht, Smoothed projections over manifolds in finite element exterior calculus, \href{https://arxiv.org/abs/2310.14276v2}{arXiv:2310.14276v2}, specifically version 2.
+\bibitem{bof} D. Boffi, Finite element approximation of eigenvalue problems, \emph{Acta Numerica} 19 (2010), 1--120. \href{https://doi.org/10.1017/S0962492910000012}{doi:10.1017/S0962492910000012}.
+\bibitem{volkov} M. S. Volkov, Computation of the winding number diffusion rate due to the cosmological sphaleron, \emph{Phys. Rev. D} 54 (1996), 5014. \href{https://doi.org/10.1103/PhysRevD.54.5014}{doi:10.1103/PhysRevD.54.5014}, Section V.
+\bibitem{cw} S. H. Christiansen and R. Winther, On variational eigenvalue approximation of semidefinite operators, \emph{IMA J. Numer. Anal.} 33 (2013). \href{https://doi.org/10.1093/imanum/drs002}{doi:10.1093/imanum/drs002}.
+\bibitem{eg} H. Edelsbrunner and D. R. Grayson, Edgewise subdivision of a simplex, \emph{Discrete Comput. Geom.} 24 (2000), 707--719. \href{https://doi.org/10.1007/s004540010063}{doi:10.1007/s004540010063}.
+\bibitem{gp} J. Guzm\'an and P. Potu, A framework for analysis of DEC approximations to Hodge--Laplacian problems using generalized Whitney forms, \href{https://arxiv.org/abs/2505.08934v2}{arXiv:2505.08934v2}; \href{https://doi.org/10.1090/mcom/4245}{doi:10.1090/mcom/4245}.
+\bibitem{holst} M. Holst and A. Stern, Geometric variational crimes: Hilbert complexes, finite element exterior calculus, and problems on hypersurfaces, \href{https://arxiv.org/abs/1005.4455}{arXiv:1005.4455}.
+\bibitem{al} D. N. Arnold and L. Li, Finite element exterior calculus with lower-order terms, \href{https://arxiv.org/abs/1509.06463}{arXiv:1509.06463}.
+\bibitem{chu} S. H. Christiansen and K. Hu, Finite element systems for vector bundles: elasticity and curvature, \href{https://arxiv.org/abs/1906.09128}{arXiv:1906.09128}.
+\bibitem{bcm} G. Bogfjellmo, C. Curry and A. Myklebust, Finite element discretization of Yang--Mills connections, \href{https://arxiv.org/abs/2608.02108}{arXiv:2608.02108}.
+\bibitem{bks} Y. Berchenko-Kogan and A. Stern, Charge-conserving hybrid methods for the Yang--Mills equations, \href{https://arxiv.org/abs/2003.10054}{arXiv:2003.10054}.
+\bibitem{dq} J. Droniou and J. Qian, Two arbitrary-order constraint-preserving schemes for the Yang--Mills equations on polyhedral meshes, \href{https://arxiv.org/abs/2306.09751}{arXiv:2306.09751}.
+\bibitem{mg} K. A. Milton and T. Grose, Non-Abelian gauge theory on a finite-element lattice, \emph{Phys. Rev. D} 41 (1990), 1261. \href{https://doi.org/10.1103/PhysRevD.41.1261}{doi:10.1103/PhysRevD.41.1261}.
+\end{thebibliography}
+\end{document}

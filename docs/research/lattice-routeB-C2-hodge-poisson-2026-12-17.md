@@ -195,3 +195,36 @@ shape regularity on a manifold (Licht, Remark 3.3).
 was dropped.
 
 **No runs.** No numerical run was made for this note, and no spectrum run.
+
+## Addendum (17 December, after the referee report): the import, checked against Licht v2
+
+I read the relevant pages of arXiv:2310.14276v2 directly (pp. 10–16 and 39–41). v2 is a revised version, submitted
+30 September 2026 and not yet published, so the numbering below is v2's.
+
+**What Theorem 6.11 says (p. 41).** For every p ∈ [1, ∞] the smoothed projection π^k: L^pΛ^k → PΛ^k(T) is bounded,
+with a constant depending only on M, the polynomial degree and the regularity of T. It commutes with d on L^{1,1}_loc
+and is the identity on PΛ^k(T).
+
+**What "the regularity of T" means.**
+- **The proof's smallness conditions** (Remark 6.8, p. 40) involve ρ, C_{ϑ,⋆}, ρ_ϑ, C_κ, C_{μ,⋆}, C_μ, C_ρ, C_h, and
+  the atlas constants C_Ψ, N_Ψ, ρ_Ψ.
+- **Theorem 3.8 (pp. 14–15):**
+  - ρ, C_{ϑ,⋆}, C_{ϑ,⋆,m}, ρ_ϑ and C_∘ depend only on n and C_κ;
+  - C_{μ,⋆} depends only on n, C_κ, C_μ and C_ρ;
+  - (3.13) brings in C_{μ,2}, the second-order constant of display (3.4).
+- **Theorem 3.6 (p. 14)** gives C_h = 1.01 C_ρ, and its Lipschitz constant runs through C_λ. Theorem 3.4 (p. 11) bounds
+  C_λ by C_μ and C_ρ.
+- **The atlas constants** are fixed for S³.
+
+So the import needs exactly:
+- a smooth triangulation: axioms (a)–(d) of §3.1, with smooth simplices in the sense of footnote d. Licht's Remark 3.1
+  names unit-sphere triangulations by curved simplices as an instance;
+- uniform C_μ, C_det and C_{μ,2}, from §2 (a)–(d) above;
+- uniform C_κ and C_ρ, which are (H6).
+
+**Two citation points.**
+- **"(3.4)" is right.** It is the numbered display for the higher-order constants (p. 11). Theorem 3.4 is a separate
+  theorem.
+- **The vertex size convention is confirmed (p. 10).** h_V is the minimum of h_T over positive-dimensional simplices
+  containing V.
+

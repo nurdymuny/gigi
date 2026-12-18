@@ -87,7 +87,8 @@ on V2w). The certified mass bound is below 1 on levels 0, 1 and V2w, which gives
 
 **Where W4 fails.** It fails in two places, for different reasons:
 - **Level 0's mass.** The error at s = 0 is real: certified in [4.475·10⁻⁶, 4.493·10⁻⁶]. It is the pinned 1536-point
-  rule's own error on the coarsest mesh.
+  rule's own error on the coarsest mesh. (Clarified after the referee report: it is truncation, the degree-7 rule's
+  h⁶ term at h = 0.63, which the exact-arithmetic rule shares. It is not binary64 rounding.)
 - **Level 1.** The floating s = 0 errors are 1.5·10⁻¹² (energy) and 1.3·10⁻⁷ (mass). The certified bounds, 1.890·10⁻⁶
   and 2.138·10⁻⁶, are limited by the enclosures' resolution, and the lower bounds are 0.
 

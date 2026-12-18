@@ -56,6 +56,29 @@ The house style numbers statements within sections. The draft and the referee re
 - Theorem 7.1's "comparable to 1/k" now carries the co-Lipschitz inequality |ν(x) − ν(y)| ≥ d_P|x − y|. The holonomy condition now gives its O(h²) bound by the non-abelian Stokes estimate.
 - The research record now cites the post-review corrections `d457de81`, merged into this branch at `985c6760`.
 
+## Figures
+
+The paper now has three figures, in the house figure style. `make_figures.py` builds them into `figures/`.
+- **Figure 1, what the midpoint read cancels.** The edge defect of both reads against arc length, from the closed forms
+  of Lemma 3.1, with the five meshes' longest edge arcs read from the Step 2b receipt. The quadrature gives
+  c_e/ϑ² = 0.04258 at ϑ = 0.628, matching the referee's independent table.
+- **Figure 2, the geometry of the family.** Geometry only: the seventh child-edge vector in an edgewise subdivision
+  with k = 2, and the unchanged cones under radial normalization.
+- **Figure 3, the archived certificates of Table 1.** Energy and mass for both lifts, read from
+  `routeB_L1_crime2b.json`, with the level 1 → V2w reductions rounded outward.
+
+## A second reader's comments (17 December)
+
+- **Adopted:**
+  - Lemma 3.1 now says the expansion holds at any fixed s, with ϑ = φ at s = 1/2.
+  - Lemma 5.2 now states the frame convention for f_h: pointwise values of the one-form, with the bracket of su(2) in
+    the global left trivialization.
+  - Section 8 now says when the coercivity bound carries information, e_E + 3e_M < 1, with the sums: 0.6395 on V2w and
+    1.3107 on level 1.
+- **Checked and not needed:** the list of typesetting glitches. Each was checked against the PDF's text layer. They are
+  artifacts of an OCR reading, not errors in the source: ϑ read as "9", g as "8", κ as "k", and dropped symbols such as
+  ρ_K, (∀ξ) and [α, β], which are present.
+
 ## House style
 
 The paper now uses the shared Davis Geometric style (`docs/papers/dgstyle.tex`):

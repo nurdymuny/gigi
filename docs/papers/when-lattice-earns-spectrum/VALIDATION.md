@@ -20,6 +20,9 @@ maps every finding to its change, and the old statement numbers to the new ones.
 **The citations.** Every citation resolves to a bibliography entry, and every entry is cited. New entries were checked
 against Crossref, publisher, repository or arXiv records, as listed in the `LITERATURE-REVIEW.md` addendum.
 
+**The figures.** `make_figures.py` builds them. Data points are read from receipts and curves are the paper's closed
+forms; nothing is typed by hand.
+
 **The PDF.** Built from `paper.tex` in the Davis Geometric house style (`../dgstyle.tex`) with two pdfLaTeX passes.
 There are no warnings, no overfull or underfull boxes and no undefined references. This is document validation, not
 independent mathematical peer review.

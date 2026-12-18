@@ -23,7 +23,7 @@ Within `docs/research/`:
 | `C2-hodge-poisson-registration-2026-12-17` / `C2-hodge-poisson-2026-12-17` | `d900e353`, `2373119a`, correction `a4f494b7`: compactness with ordinary projections, fixed quadrature caveat. |
 | `assembly-registration-2026-12-17` / `assembly-2026-12-17` | `a4f494b7`, `011a2c2a`, correction `ab0799e3`: shifted coercivity, inside-slice approximation, spectral min–max; ambient graph space correction. |
 | `H6-refinement-registration-2026-12-17` / `H6-refinement-2026-12-17` / `H6-refinement-proof-2026-12-17` | `d4871f4c`, `84fbe1d1`: the geometric obligation, Amendment 1 and refinement proof; the supplementary note gives the base-degree argument and alternative packing bound. |
-| post-review corrections | `d457de81`: the lift as a proof device (assembly note), the Licht v2 dependency chain read against the PDF (C2 note), V2w stated according to receipt W0a with its limits (H6 note), W4 as truncation (step 2 results). |
+| post-review corrections | `d457de81`: the lift as a proof device (assembly note), the Licht v2 dependency chain read against the PDF (C2 note), V2w stated according to receipt W0a with its limits (H6 note), W4 discussed as quadrature truncation (step 2 results). The manuscript qualifies this last interpretation: the leading coefficient and separate rounding contribution were not enclosed. |
 | `newchart-results-2026-12-16` | `1da7b02f`, outward corrections `17af8e97`, `de2541de`: finite counts, not a proof input. |
 
 `docs/research/lattice-incidence-exact-registration-2026-12-17.md` and the

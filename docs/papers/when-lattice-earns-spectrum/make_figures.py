@@ -88,7 +88,7 @@ def fig_edge():
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(0.02, 1.6); ax.set_ylim(1e-5, 2.0)
     ax.set_xlabel(r"arc length $\phi$ of the edge  ($s=1/2$, so $\vartheta=\phi$)")
-    ax.set_ylabel(r"edge defect $\Vert\Pi_e-I\Vert$")
+    ax.set_ylabel("edge operator defect")
     xa = 0.035
     ax.text(xa, 1.9 * xa / 2, r"endpoint read $\approx\vartheta/2$", color=ORANGE, fontsize=8, ha="left", va="bottom")
     ax.text(xa, c_edge(xa) / 2.0, r"midpoint read $c_e\approx\vartheta^2/24$", color=BLUE, fontsize=8, ha="left",

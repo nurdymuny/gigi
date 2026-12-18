@@ -328,5 +328,7 @@ O(h) against smooth tests.
 
 **What remains.** The compactness argument proper: precompactness in L² of lifted slice fields with bounded energy.
 - This cannot borrow the untwisted commuting projections directly, because d_A² = [F, ·] ≠ 0.
-- My plan is a perturbation argument in a local almost-flat gauge on each cell, to be written next.
+- *(Updated 17 December.)* The route is now the ordinary Hodge/Poisson argument, registered as C2. An approximate
+  twisted Poincaré route is ruled out: at s = 1/2 the Maurer–Cartan form θ has zero covariant curl and is
+  gauge-orthogonal, but it is not a gauge direction (C1 note, corrected).
 - A low-mode count would be a diagnostic. It would not settle this obligation, or the consistency one.

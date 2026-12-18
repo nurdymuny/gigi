@@ -1,5 +1,11 @@
 # Route B, compactness C1: the lifted gauge map (proof and check)
 
+*Corrected 17 December after Bee's review. (1) The corollary's bound O(h + η) does not imply that the gauge component
+tends to zero while the pinned rule's floor η is fixed; that conclusion is now conditional on ideal quadrature or a
+separately resolved quadrature defect. (2) The route I proposed for C2, an approximate twisted Poincaré lemma, is
+rejected: at s = 1/2 the Maurer–Cartan form θ is a counterexample (below). C2 now follows the ordinary Hodge/Poisson
+route, registered separately. The lemmas and the check are unchanged.*
+
 Bee Rosa Davis · 17 December 2026 · Registration `618d183f`. Check: `research/lattice-bridge-20261214/routeB_C1_gauge_check.{py,json,log}`
 (parts in `routeB_C1_parts/`). The scheme and the midpoint lift are unchanged. The quadrature defect stays separate:
 nothing in the lemmas involves the pinned rule.
@@ -121,8 +127,12 @@ of w_h onto D_A S_h satisfies
 
   ‖P_h w_h‖ = sup_ζ ⟨w_h, D_Aζ_h⟩ / ‖D_Aζ_h‖ ≤ (C h + cη) C_P ‖w_h‖.
 
-So the discrete-gauge component of every lifted slice field is O(h + η), uniformly. This needs no regularity of the
-field, and no injectivity of the mixed operator.
+So the discrete-gauge component of every lifted slice field is bounded by O(h + η), uniformly. This needs no
+regularity of the field, and no injectivity of the mixed operator.
+
+**What this does not give by itself.** It does not give P_h w_h → 0 as h → 0 while η is fixed. That limit holds
+with ideal quadrature (η = 0, where the bound is C h + c C_q h⁶), or once the pinned rule's defect is resolved
+separately. With the pinned binary64 rule as it stands, the bound stops at the floor cη.
 
 ## The check (registered; floating point)
 
@@ -160,26 +170,33 @@ Maxima over the sampled fields (`routeB_C1_gauge_check.log`):
 
 These are floating diagnostics consistent with the lemmas. The lemmas are proved above, not measured.
 
-## C2: what remains for compactness
+## C2: what remains for compactness (corrected)
 
 **The target.** For X_h in the discrete slice with N(W̃_hX_h) bounded, {W̃_hX_h} is precompact in L², and its limit
 points lie in the continuous slice.
 
-**What the corollary gives.** By the corollary, the discrete-gauge component P_h w_h → 0. What remains is the part
-w_h^⊥ = w_h − P_h w_h:
-- it is orthogonal to D_A S_h;
-- its d_A is bounded, because d_A D_Aζ_h = [F, ζ_h].
+**Rejected: an approximate twisted Poincaré lemma.** The route I first proposed needed this: a lattice field with small
+twisted curl is close to a lifted gauge direction. It is false, and the smooth model already shows it (Bee's
+counterexample). At s = 1/2:
+- the Maurer–Cartan form θ has zero covariant curl, d_A θ = (d/ds) F(sθ) = (2s − 1) θ × θ = 0;
+- it is gauge-orthogonal, D_A*θ = 0: d*θ = 0 for a left-invariant form on a unimodular group, and
+  Σ_i [sθ(e_i), θ(e_i)] = 0;
+- it is not zero.
 
-**The structure of the argument.** It is the Kikuchi structure. Split w_h^⊥ = u + D_Aψ, with u in the continuous slice;
-u is bounded in H¹ by the continuous Gaffney inequality, so it is compact. It remains to show ‖D_Aψ‖ → 0.
+So θ is a direction with exactly zero covariant curl that is not a gauge direction. Small twisted curl cannot, by itself,
+imply proximity to the gauge range.
 
-**The missing ingredient.** In the untwisted case this is a commuting interpolant together with discrete exactness. Here
-the lattice "complex" is not exact (d_h G_h ≠ 0, because d_A² = [F, ·]). So I need one of two things:
-- **(a)** a bounded twisted cochain projection, commuting with d_A up to an O(h) term in H(d_A); or
-- **(b)** an approximate discrete Poincaré lemma: a lattice field whose twisted curl is small is close to a lifted gauge
-  direction.
+Zero curl does not mean zero Hessian energy either: a(θ, θ) = ⟨F, [θ ∧ θ]⟩ = (s² − s)·2∫|θ × θ|² < 0. This is the
+sphaleron's breathing direction.
 
-**Where Lemma G′ fits.** It is the estimate that makes (b) usable: lifted gauge directions are O(h)-close to true
-covariant gradients in H(d_A), not only in L².
+No numerical run is needed to establish this obstruction.
 
-That is the next step to register and prove. No spectrum runs until it is written.
+**Adopted: the ordinary Hodge/Poisson route** (Bee). Split w_h = z_h + dp_h in the ordinary Whitney Hodge decomposition.
+- The ordinarily divergence-free part z_h is precompact by classical discrete compactness.
+- p_h solves the ordinary scalar Poisson problem on mean-zero functions. By C1, its right-hand side is
+  −(w_h, [A, ζ_h]) + r_h(ζ_h).
+- The first term is zeroth order in w_h, hence precompact in H⁻¹. The residual tends to zero with ideal quadrature.
+- Coercivity and conforming Galerkin approximation then give precompactness of dp_h.
+
+This needs neither twisted exactness nor injectivity of d*D_A. It is registered in
+`lattice-routeB-C2-hodge-poisson-registration-2026-12-17.md`. No spectrum runs until it is written.

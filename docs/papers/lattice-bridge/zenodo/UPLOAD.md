@@ -25,11 +25,13 @@ python docs/papers/lattice-bridge/zenodo/build_zenodo.py ~/Desktop/zenodo-lattic
 4. the exact incidence check replays and writes `incidence_exact.json` byte for byte. This takes about three minutes.
 
 **It also:**
+- disables Git's checkout newline conversion and verifies every archived research member against its pinned blob;
 - adds `RIGHTS.md` and the pinned `LICENSE-GIGI.txt` to both archives, without altering any other file;
 - adds the modules the replays import from other folders, listing them in `IMPORT-CLOSURE.txt`;
 - refuses any file that contains a local home-directory path, listing what it leaves out in `EXCLUDED.txt`.
 
 Upload only after it ends with `built:`. A build made with `--skip-incidence` is a trial build; do not upload it.
+The incidence replay imports a Unix-only timing helper (`resource`); run it with a Linux or macOS Python environment.
 
 ## 2. On Zenodo
 

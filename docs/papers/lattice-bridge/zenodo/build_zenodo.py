@@ -55,8 +55,20 @@ def git(*args):
 
 def files_at(commit, paths):
     """{path: bytes} for these paths at the commit, exactly as stored in git (LF line endings)."""
-    with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", commit, "--", *paths))) as tar:
-        return {m.name: tar.extractfile(m).read() for m in tar.getmembers() if m.isfile()}
+    # Git archive can perform checkout newline conversion (notably on Windows).
+    archive = git("-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", commit, "--", *paths)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        files = {m.name: tar.extractfile(m).read() for m in tar.getmembers() if m.isfile()}
+    expected = {}
+    for entry in git("ls-tree", "-r", "-z", commit, "--", *paths).split(b"\0"):
+        if entry:
+            meta, name = entry.split(b"\t", 1)
+            expected[name.decode()] = meta.split()[2].decode()
+    for name, data in files.items():
+        oid = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        if expected.get(name) != oid:
+            sys.exit(f"not built: archive member differs from its pinned Git blob: {name}")
+    return files
 
 
 def blob_ids(commit, paths):
@@ -132,7 +144,7 @@ def main():
     up.mkdir(parents=True, exist_ok=True)
     print(f"pinned commit {commit}", flush=True)
 
-    packaging = {"RIGHTS.md": (HERE / "RIGHTS.md").read_bytes(), "LICENSE-GIGI.txt": git("show", f"{commit}:LICENSE")}
+    packaging = {"RIGHTS.md": (HERE / "RIGHTS.md").read_text(encoding="utf-8").encode(), "LICENSE-GIGI.txt": git("show", f"{commit}:LICENSE")}
     check(commit[:8].encode() in packaging["RIGHTS.md"], "RIGHTS.md names the pinned commit")
 
     latex = {k: v for k, v in files_at(commit, [PAPER, "docs/papers/dgstyle.tex"]).items()
@@ -160,8 +172,8 @@ def main():
                                 f"# commit {commit}\n" + "".join(f"{ids[k]}\t{k}\n" for k in hidden)).encode()
     print(f"excluded for private paths: {', '.join(hidden) or 'none'}", flush=True)
     check(not any(private(v) for v in code.values()), "no local home-directory paths in the code archive")
-    code["README.md"] = (HERE / "code-README.md").read_bytes()
-    code["requirements.txt"] = (HERE / "requirements.txt").read_bytes()
+    code["README.md"] = (HERE / "code-README.md").read_text(encoding="utf-8").encode()
+    code["requirements.txt"] = (HERE / "requirements.txt").read_text(encoding="utf-8").encode()
     code.update(packaging)
     zl, zc = up / f"{STEM}-latex.zip", up / f"{STEM}-code-and-data.zip"
     write_zip(zl, f"{STEM}-latex", latex)

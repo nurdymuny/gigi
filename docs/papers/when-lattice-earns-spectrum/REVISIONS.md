@@ -79,6 +79,24 @@ The paper now has three figures, in the house figure style. `make_figures.py` bu
   artifacts of an OCR reading, not errors in the source: ϑ read as "9", g as "8", κ as "k", and dropped symbols such as
   ρ_K, (∀ξ) and [α, β], which are present.
 
+## The V2w seed certificate (after version 1)
+
+The certificate was registered at `69f099e5`, run at `ff87d8e4` and merged into this branch at `d8a92638`. It is
+geometry only.
+- **K0.** The exact recipes reproduce the construction to 2.2·10⁻¹⁶.
+- **K1.** SHA-256 `b4f8d318…` for the tetrahedron list and `d4769c56…` for the vertex recipes. The counts equal the
+  earlier ones.
+- **K2.** Every triangle lies in exactly two tetrahedra; a coherent orientation reaches all 84,000; and all 84,000 cone
+  determinants are Arb-certified positive.
+- **K3.** S ≤ 19.8226 < 4π².
+
+What changed in the paper:
+- Remark 7.3 now states the certificate in place of "according to receipt W0a".
+- Theorem 7.1 names the certified V2w.
+- The status list and the Code and data availability section are updated.
+
+The hash identifies the certified list only, not the earlier, unrecorded one, and the paper says so.
+
 ## House style
 
 The paper now uses the shared Davis Geometric style (`docs/papers/dgstyle.tex`):

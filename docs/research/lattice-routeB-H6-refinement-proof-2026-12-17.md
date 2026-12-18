@@ -39,7 +39,9 @@ base. Three provenance limits (added after the referee report):
   does not matter.
 
 The manuscript states this lemma as Proposition 7.2, with checkable hypotheses (i)–(iii), and the V2w application
-as Remark 7.3. We do not need a proof that the prescribed tetrahedra are exact hull facets.
+as Remark 7.3. After version 1, the V2w seed certificate (registered `69f099e5`, results `ff87d8e4`) proved (i)–(iii)
+exactly for a rebuilt and hashed V2w list (tetrahedra `b4f8d318…`). That removes the receipt condition for that list.
+The hash does not identify the earlier, unrecorded list. We do not need a proof that the prescribed tetrahedra are exact hull facets.
 
 Let M be the abstract complex. Radial normalization of affine barycentric
 combinations defines a global continuous map `r: |M| -> S^3`: restrictions

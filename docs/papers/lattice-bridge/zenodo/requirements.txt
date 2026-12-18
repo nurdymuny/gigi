@@ -1,0 +1,6 @@
+# Replay of the receipts in the code-and-data archive (tested with these versions)
+numpy>=1.26        # 1.26.4
+scipy>=1.11        # 1.15.3
+mpmath>=1.3
+python-flint>=0.6  # 0.9.0; Arb balls for the certificates
+matplotlib>=3.8    # 3.10.7; only for make_figures.py

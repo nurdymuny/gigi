@@ -1,0 +1,58 @@
+# Uploading *The Lattice Bridge* to Zenodo
+
+This is a **new record**, version 1, not a new version of an earlier one.
+
+## 0. Before building
+
+There is nothing to tag. Every link is pinned to commit `694090ff` on the pushed branch `docs/lattice-bridge-paper`.
+
+## 1. Build and verify
+
+Run this from the repository root, with the packages in `requirements.txt`:
+```
+python docs/papers/lattice-bridge/zenodo/build_zenodo.py ~/Desktop/zenodo-lattice-bridge
+```
+
+**What it builds**, all from the pinned commit:
+- the PDF, made reproducible with a fixed source date;
+- the LaTeX archive and the code-and-data archive;
+- `MANIFEST.txt`.
+
+**What it checks.** It unpacks the archives into empty folders and checks four things:
+1. the LaTeX compiles with no warnings, and its PDF is the one uploaded;
+2. `check_counts.py` passes: all 738 counts, the flags, margins, coverage, enclosures and doublet intervals;
+3. `make_figures.py` prints the saved figure data byte for byte;
+4. the exact incidence check replays and writes `incidence_exact.json` byte for byte. This takes about three minutes.
+
+**It also:**
+- adds `RIGHTS.md` and the pinned `LICENSE-GIGI.txt` to both archives, without altering any other file;
+- adds the modules the replays import from other folders, listing them in `IMPORT-CLOSURE.txt`;
+- refuses any file that contains a local home-directory path, listing what it leaves out in `EXCLUDED.txt`.
+
+Upload only after it ends with `built:`. A build made with `--skip-incidence` is a trial build; do not upload it.
+
+## 2. On Zenodo
+
+1. Click **New upload**.
+2. Upload the four files in `zenodo-upload/`:
+   - `lattice-bridge.pdf`;
+   - `lattice-bridge-latex.zip`;
+   - `lattice-bridge-code-and-data.zip`;
+   - `MANIFEST.txt`.
+3. **Resource type:** Publication, Preprint.
+4. **Title:** *The Lattice Bridge: Certified Low Spectral Counts on Two Round Yang–Mills Meshes*.
+5. **Creator:** Davis, Bee Rosa; affiliation **Davis Geometric**; ORCID 0009-0009-8034-4308.
+6. **Description:** paste `description.html` through the editor's **Source code** button.
+7. **Version:** 1. **Language:** English.
+8. **Keywords, notes and related works:** take them from `metadata.json`.
+   - *Is supplemented by* the pinned GitHub commit.
+   - *References* *When the Lattice Earns the Spectrum*, doi:10.5281/zenodo.25388355; Volkov,
+     doi:10.1103/PhysRevD.54.5014; and Christiansen–Halvorsen, doi:10.1063/1.3692167.
+9. **License:** CC BY 4.0 for the manuscript and original figures; preserve the GIGI license for the accompanying code,
+   style and evidence. See `RIGHTS.md` in the archives.
+
+## 3. After publishing
+
+- Check the four public files against `MANIFEST.txt`.
+- Record the version DOI here and in a `PUBLICATION.md`, as for *When the Lattice Earns the Spectrum*. Add it to the
+  paper's next version, leaving the deposited version unchanged.

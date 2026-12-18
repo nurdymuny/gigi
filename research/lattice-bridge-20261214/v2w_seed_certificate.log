@@ -1,0 +1,16 @@
+[    0.0s] building V2w with stageD_level2.ComplexV2(ALPHA_V2W) and routeB_m2.tets_of, as routeB_R1.make_mesh('2w')
+[   27.0s] level 1: 1440 points; V2w: 13680 points, 84000 tetrahedra
+[   27.0s] 600-cell: 720 edges, 600 cells
+[   27.2s] K0 recipe = construction: max |ball - binary64| = 2.220e-16 (gate 1e-12): True
+[   28.1s] K1 sha256(tets) b4f8d3184e04c0b6c19fd28e674883e8dfd3361ed0ac89084e752060e4102224; sha256(vertices) d4769c56c1ab37809f99eb009125b4da42d255c73d6f9e5222df8c1d07c5e59f
+[   28.1s] K1 counts {'V': 13680, 'V_used': 13680, 'E': 97680, 'F': 168000, 'T': 84000, 'chi': 0}; equal to the incidence registration's {'V': 13680, 'E': 97680, 'F': 168000, 'T': 84000, 'chi': 0}: True
+[   28.1s] K2a every triangle in exactly two tetrahedra: True (counts seen: [2])
+[   28.9s] K2b coherent orientation: conflicts 0, reached 84000 of 84000: True
+[   29.3s]   21000 of 84000 tetrahedra
+[   29.7s]   42000 of 84000 tetrahedra
+[   30.1s]   63000 of 84000 tetrahedra
+[   30.5s]   84000 of 84000 tetrahedra
+[   30.5s] K2c oriented cone determinants: 84000 positive, 0 negative, 0 undetermined; one sign: True (sign +; smallest certified |det| >= 9.491035e-04)
+[   30.5s] K3 S = [19.8225923029 +/- 4.85e-11]; certified S <= 19.8225923029; 4 pi^2 >= 39.4784176044: True
+[   30.5s] VERDICT: PASS  (Proposition 7.2 (i)-(iii) for the hashed list)
+[   30.5s] wrote v2w_seed_certificate.json, v2w_seed_tets.txt, v2w_seed_vertices.txt

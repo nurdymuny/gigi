@@ -70,6 +70,12 @@ cells, onto S³. In particular, two parents meet exactly in a common face.
   - bound Σ_K (det Γ_K)² / (6 |det X_K|³) < 4π² in interval arithmetic. This bounds the total spherical volume, because
     each cell's spherical volume is at most vol(K̂)/d_K³.
 
+**Resolved by an exact certificate (V2w seed certificate, registered `69f099e5`).** For the V2w list rebuilt and
+hashed there (SHA-256 `b4f8d318…` for the tetrahedra, `d4769c56…` for the vertex recipes), Proposition 7.2's conditions
+are certified exactly: incidence, coherent orientation, all 84,000 cone signs, and the volume sum S ≤ 19.8226 < 4π².
+V2w is therefore an unconditional seed for that list. The hash does not identify the earlier, unrecorded list used by
+W0a.
+
 **Corroboration of Amendment 1.** Tinarrage (arXiv:2606.25854, §1.2.1, Eq. (2)) states the sharp edgewise bound: the
 largest child diameter is min{1, ⌊(d+1)/2⌋/k} times the parent's. In dimension 3 that is 2/k, the factor c_P ≤ 2H_P
 gives.

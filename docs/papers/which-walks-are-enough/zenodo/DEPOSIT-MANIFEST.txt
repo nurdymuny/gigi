@@ -1,0 +1,11 @@
+Which Walks Are Enough? -- version 1
+Manuscript pin: 44e050afdc06f43aca9a805d3c26f07b850989e9
+Research evidence pin: 156a530419190464bac03a3c4d1265838674f95d
+Checks: exact Git blobs; ZIP CRCs; clean source build; reviewed PDF text/layout;
+342 receipt hashes, numerical tables and rational witness; saved figures byte-identical.
+No new scientific runs or rescoring.
+
+file  bytes  sha256  md5
+which-walks-are-enough.pdf  343992  b00cff11de69f1e26a68dc83d6b4005244cc2b729e9b35a73532f6b286dfdc99  3ed396ed79fae0f4898bb5e1cbf16406
+which-walks-are-enough-latex.zip  76250  1bfc2bdf9f5152ce20ea4bffc11175257439e9522eb52336f7c8cdd248819ae0  a6aa2b3d78c40baece95a8b9c2e5f4fe
+which-walks-are-enough-code-and-data.zip  9355522  d73f9578398c2db967613a8170986d17aff832fad1e9acaf04612ab84756b117  a54b9b0da810a9cd536dd57d61ec2096

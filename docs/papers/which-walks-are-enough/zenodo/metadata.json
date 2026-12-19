@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Which Walks Are Enough? Exact symmetry-resolved Ramanujan certificates from mixed generator moments",
+    "creators": [{"name": "Davis, Bee Rosa", "affiliation": "Davis Geometric", "orcid": "0009-0009-8034-4308"}],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": ["arithmetic Cayley graphs", "Ramanujan graphs", "character theory", "spectral moments", "Christoffel function", "exact spectral certification"],
+    "notes": "MSC 2020: 05C50, 20C15, 44A60, 65F15, 65G99. Finite arithmetic-graph study. The sequential experiment compares its registered power/localizing rule with the restricted polynomial witness, not the full atom-removal test. The manuscript and original figures are CC BY 4.0; repository code, style and evidence retain the PolyForm Noncommercial License 1.0.0 (RIGHTS.md). This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/44e050afdc06f43aca9a805d3c26f07b850989e9", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"},
+      {"identifier": "10.5281/zenodo.18675952", "relation": "references", "scheme": "doi"},
+      {"identifier": "10.1007/BF02126799", "relation": "references", "resource_type": "publication-article", "scheme": "doi"},
+      {"identifier": "10.1016/j.laa.2021.04.023", "relation": "references", "resource_type": "publication-article", "scheme": "doi"},
+      {"identifier": "10.1016/0095-8956(79)90079-0", "relation": "references", "resource_type": "publication-article", "scheme": "doi"}
+    ]
+  }
+}

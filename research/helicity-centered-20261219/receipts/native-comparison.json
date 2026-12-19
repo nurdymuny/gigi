@@ -1,0 +1,621 @@
+{
+  "expected": 18,
+  "actual": 18,
+  "missing": [],
+  "unexpected": [],
+  "rows": [
+    {
+      "name": "planted",
+      "L": 3,
+      "phase": "base",
+      "integer": true,
+      "native": {
+        "name": "planted",
+        "L": 3,
+        "phase": "base",
+        "native_original": 0.0,
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0
+      },
+      "reference": {
+        "original": 0,
+        "shifted": 0,
+        "backward": 0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0
+      },
+      "absolute_differences": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "planted",
+      "L": 3,
+      "phase": "gauge",
+      "integer": true,
+      "native": {
+        "name": "planted",
+        "L": 3,
+        "phase": "gauge",
+        "native_original": -1.0,
+        "original": -1.0,
+        "shifted": 0.0,
+        "backward": 1.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0
+      },
+      "reference": {
+        "original": -1,
+        "shifted": 0,
+        "backward": 1,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": -1
+      },
+      "absolute_differences": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 4,
+      "phase": "base",
+      "integer": true,
+      "native": {
+        "name": "dense-integer",
+        "L": 4,
+        "phase": "base",
+        "native_original": 107.0,
+        "original": 107.0,
+        "shifted": -267.0,
+        "backward": 305.0,
+        "C8_numerator": 1456,
+        "C64_numerator": 1321140
+      },
+      "reference": {
+        "original": 107,
+        "shifted": -267,
+        "backward": 305,
+        "C8_numerator": 1456,
+        "C64_numerator": 1321140,
+        "native_original": 107
+      },
+      "absolute_differences": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 4,
+      "phase": "gauge",
+      "integer": true,
+      "native": {
+        "name": "dense-integer",
+        "L": 4,
+        "phase": "gauge",
+        "native_original": 523.0,
+        "original": 523.0,
+        "shifted": -267.0,
+        "backward": -267.0,
+        "C8_numerator": 1456,
+        "C64_numerator": 1321140
+      },
+      "reference": {
+        "original": 523,
+        "shifted": -267,
+        "backward": -267,
+        "C8_numerator": 1456,
+        "C64_numerator": 1321140,
+        "native_original": 523
+      },
+      "absolute_differences": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 5,
+      "phase": "base",
+      "integer": true,
+      "native": {
+        "name": "dense-integer",
+        "L": 5,
+        "phase": "base",
+        "native_original": 147.0,
+        "original": 147.0,
+        "shifted": -244.0,
+        "backward": 938.0,
+        "C8_numerator": 1220,
+        "C64_numerator": 1099090
+      },
+      "reference": {
+        "original": 147,
+        "shifted": -244,
+        "backward": 938,
+        "C8_numerator": 1220,
+        "C64_numerator": 1099090,
+        "native_original": 147
+      },
+      "absolute_differences": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 5,
+      "phase": "gauge",
+      "integer": true,
+      "native": {
+        "name": "dense-integer",
+        "L": 5,
+        "phase": "gauge",
+        "native_original": 247.0,
+        "original": 247.0,
+        "shifted": -244.0,
+        "backward": 1972.0,
+        "C8_numerator": 1220,
+        "C64_numerator": 1099090
+      },
+      "reference": {
+        "original": 247,
+        "shifted": -244,
+        "backward": 1972,
+        "C8_numerator": 1220,
+        "C64_numerator": 1099090,
+        "native_original": 247
+      },
+      "absolute_differences": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "native_original": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 12,
+      "phase": "base",
+      "integer": false,
+      "native": {
+        "name": "oblique",
+        "L": 12,
+        "phase": "base",
+        "native_original": -7616.392450035676,
+        "original": -7616.392450035676,
+        "shifted": 1.1723955140041653e-13,
+        "backward": -2276.2246427160453,
+        "C8": -8729.536070146687,
+        "C64": -12687.075123305667
+      },
+      "reference": {
+        "original": -7616.392450035968,
+        "shifted": 1.0091927293842673e-13,
+        "backward": -2276.2246427160608,
+        "C8": -8729.536070147133,
+        "C64": -12687.075123305509,
+        "native_original": -7616.392450035968
+      },
+      "absolute_differences": {
+        "original": 2.9194779926910996e-10,
+        "shifted": 1.63202784619898e-14,
+        "backward": 1.546140993013978e-11,
+        "C8": 4.4565240386873484e-10,
+        "C64": 1.5825207810848951e-10,
+        "native_original": 2.9194779926910996e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 12,
+      "phase": "gauge",
+      "integer": false,
+      "native": {
+        "name": "oblique",
+        "L": 12,
+        "phase": "gauge",
+        "native_original": -7442.390229458574,
+        "original": -7442.390229458574,
+        "shifted": 3.6148861681795097e-13,
+        "backward": -3383.085463760248,
+        "C8": -8729.536070147293,
+        "C64": -12687.075123306
+      },
+      "reference": {
+        "original": -7442.390229458314,
+        "shifted": 3.523107731477375e-13,
+        "backward": -3383.0854637602047,
+        "C8": -8729.536070147133,
+        "C64": -12687.07512330551,
+        "native_original": -7442.390229458314
+      },
+      "absolute_differences": {
+        "original": 2.601154847070575e-10,
+        "shifted": 9.177843670213456e-15,
+        "backward": 4.320099833421409e-11,
+        "C8": 1.6007106751203537e-10,
+        "C64": 4.893081495538354e-10,
+        "native_original": 2.601154847070575e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 24,
+      "phase": "base",
+      "integer": false,
+      "native": {
+        "name": "oblique",
+        "L": 24,
+        "phase": "base",
+        "native_original": -13198.39224676134,
+        "original": -13198.39224676134,
+        "shifted": -11794.758792122437,
+        "backward": -10530.441396931483,
+        "C8": -14758.144280586295,
+        "C64": -16508.725510073706
+      },
+      "reference": {
+        "original": -13198.392246764637,
+        "shifted": -11794.758792120683,
+        "backward": -10530.441396931625,
+        "C8": -14758.144280588607,
+        "C64": -16508.72551007545,
+        "native_original": -13198.392246764637
+      },
+      "absolute_differences": {
+        "original": 3.2978277886286378e-09,
+        "shifted": 1.7535057850182056e-09,
+        "backward": 1.418811734765768e-10,
+        "C8": 2.3119355319067836e-09,
+        "C64": 1.7425918485969305e-09,
+        "native_original": 3.2978277886286378e-09
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 24,
+      "phase": "gauge",
+      "integer": false,
+      "native": {
+        "name": "oblique",
+        "L": 24,
+        "phase": "gauge",
+        "native_original": -13413.879986205042,
+        "original": -13413.879986205042,
+        "shifted": -11794.75879212184,
+        "backward": -11516.632466481255,
+        "C8": -14758.144280587583,
+        "C64": -16508.72551007323
+      },
+      "reference": {
+        "original": -13413.87998620412,
+        "shifted": -11794.758792120683,
+        "backward": -11516.632466481451,
+        "C8": -14758.144280588607,
+        "C64": -16508.72551007545,
+        "native_original": -13413.87998620412
+      },
+      "absolute_differences": {
+        "original": 9.222276275977492e-10,
+        "shifted": 1.1568772606551647e-09,
+        "backward": 1.964508555829525e-10,
+        "C8": 1.0240910341963172e-09,
+        "C64": 2.219167072325945e-09,
+        "native_original": 9.222276275977492e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 48,
+      "phase": "base",
+      "integer": false,
+      "native": {
+        "name": "oblique",
+        "L": 48,
+        "phase": "base",
+        "native_original": -15637.427162821263,
+        "original": -15637.427162821263,
+        "shifted": -15882.093802999312,
+        "backward": -14335.908240795186,
+        "C8": -16680.307848746466,
+        "C64": -17179.196193783755
+      },
+      "reference": {
+        "original": -15637.42716279219,
+        "shifted": -15882.093803004975,
+        "backward": -14335.908240793842,
+        "C8": -16680.30784873642,
+        "C64": -17179.196193768686,
+        "native_original": -15637.42716279219
+      },
+      "absolute_differences": {
+        "original": 2.9072907636873424e-08,
+        "shifted": 5.662514013238251e-09,
+        "backward": 1.344233169220388e-09,
+        "C8": 1.0048097465187311e-08,
+        "C64": 1.5068508218973875e-08,
+        "native_original": 2.9072907636873424e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 48,
+      "phase": "gauge",
+      "integer": false,
+      "native": {
+        "name": "oblique",
+        "L": 48,
+        "phase": "gauge",
+        "native_original": -15837.359196562613,
+        "original": -15837.359196562613,
+        "shifted": -15882.093803003398,
+        "backward": -14896.509696285802,
+        "C8": -16680.307848757082,
+        "C64": -17179.196193780786
+      },
+      "reference": {
+        "original": -15837.359196589658,
+        "shifted": -15882.093803004975,
+        "backward": -14896.509696288696,
+        "C8": -16680.307848736422,
+        "C64": -17179.196193768686,
+        "native_original": -15837.359196589658
+      },
+      "absolute_differences": {
+        "original": 2.7044734451919794e-08,
+        "shifted": 1.5770638128742576e-09,
+        "backward": 2.8940121410414577e-09,
+        "C8": 2.0660081645473838e-08,
+        "C64": 1.2099917512387037e-08,
+        "native_original": 2.7044734451919794e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "no-head-phase",
+      "L": 12,
+      "phase": "base",
+      "integer": false,
+      "native": {
+        "name": "no-head-phase",
+        "L": 12,
+        "phase": "base",
+        "native_original": -28894.605989864154,
+        "original": -28894.605989864154,
+        "shifted": -47472.0177646211,
+        "backward": 32391.218641460408,
+        "C8": -16211.99555884385,
+        "C64": -28797.64670845491
+      },
+      "reference": {
+        "original": -28894.605989863772,
+        "shifted": -47472.01776462121,
+        "backward": 32391.21864146049,
+        "C8": -16211.995558844683,
+        "C64": -28797.64670845538,
+        "native_original": -28894.605989863772
+      },
+      "absolute_differences": {
+        "original": 3.8198777474462986e-10,
+        "shifted": 1.0913936421275139e-10,
+        "backward": 8.36735125631094e-11,
+        "C8": 8.330971468240023e-10,
+        "C64": 4.69299266114831e-10,
+        "native_original": 3.8198777474462986e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "no-head-phase",
+      "L": 12,
+      "phase": "gauge",
+      "integer": false,
+      "native": {
+        "name": "no-head-phase",
+        "L": 12,
+        "phase": "gauge",
+        "native_original": -41692.97047201287,
+        "original": -41692.97047201287,
+        "shifted": -47472.01776462138,
+        "backward": 24556.228184247997,
+        "C8": -16211.995558844355,
+        "C64": -28797.64670845464
+      },
+      "reference": {
+        "original": -41692.97047201309,
+        "shifted": -47472.01776462121,
+        "backward": 24556.228184248506,
+        "C8": -16211.995558844685,
+        "C64": -28797.646708455377,
+        "native_original": -41692.97047201309
+      },
+      "absolute_differences": {
+        "original": 2.1827872842550278e-10,
+        "shifted": 1.673470251262188e-10,
+        "backward": 5.093170329928398e-10,
+        "C8": 3.292370820418e-10,
+        "C64": 7.385096978396177e-10,
+        "native_original": 2.1827872842550278e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "no-head-phase",
+      "L": 24,
+      "phase": "base",
+      "integer": false,
+      "native": {
+        "name": "no-head-phase",
+        "L": 24,
+        "phase": "base",
+        "native_original": -62856.81352946279,
+        "original": -62856.81352946279,
+        "shifted": -59844.34909717892,
+        "backward": -36425.22414902092,
+        "C8": -47472.01776462175,
+        "C64": -57804.839080228994
+      },
+      "reference": {
+        "original": -62856.813529449224,
+        "shifted": -59844.34909717333,
+        "backward": -36425.22414902201,
+        "C8": -47472.017764621225,
+        "C64": -57804.839080232,
+        "native_original": -62856.813529449224
+      },
+      "absolute_differences": {
+        "original": 1.3562384992837906e-08,
+        "shifted": 5.587935447692871e-09,
+        "backward": 1.0913936421275139e-09,
+        "C8": 5.238689482212067e-10,
+        "C64": 3.004970494657755e-09,
+        "native_original": 1.3562384992837906e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "no-head-phase",
+      "L": 24,
+      "phase": "gauge",
+      "integer": false,
+      "native": {
+        "name": "no-head-phase",
+        "L": 24,
+        "phase": "gauge",
+        "native_original": -72215.55157467931,
+        "original": -72215.55157467931,
+        "shifted": -59844.34909717513,
+        "backward": -52559.14530948736,
+        "C8": -47472.017764630706,
+        "C64": -57804.83908021846
+      },
+      "reference": {
+        "original": -72215.55157466479,
+        "shifted": -59844.34909717333,
+        "backward": -52559.145309487336,
+        "C8": -47472.01776462123,
+        "C64": -57804.83908023199,
+        "native_original": -72215.55157466479
+      },
+      "absolute_differences": {
+        "original": 1.4522811397910118e-08,
+        "shifted": 1.7971615307033062e-09,
+        "backward": 2.1827872842550278e-11,
+        "C8": 9.47329681366682e-09,
+        "C64": 1.3533281162381172e-08,
+        "native_original": 1.4522811397910118e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "no-head-phase",
+      "L": 48,
+      "phase": "base",
+      "integer": false,
+      "native": {
+        "name": "no-head-phase",
+        "L": 48,
+        "phase": "base",
+        "native_original": -69047.27375830419,
+        "original": -69047.27375830419,
+        "shifted": -63304.748091883645,
+        "backward": -66491.40322135593,
+        "C8": -59844.34909717757,
+        "C64": -63160.54224810916
+      },
+      "reference": {
+        "original": -69047.27375826103,
+        "shifted": -63304.748091864756,
+        "backward": -66491.40322134519,
+        "C8": -59844.349097173435,
+        "C64": -63160.542248192796,
+        "native_original": -69047.27375826103
+      },
+      "absolute_differences": {
+        "original": 4.316098056733608e-08,
+        "shifted": 1.8888385966420174e-08,
+        "backward": 1.0739313438534737e-08,
+        "C8": 4.132743924856186e-09,
+        "C64": 8.363713277503848e-08,
+        "native_original": 4.316098056733608e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "no-head-phase",
+      "L": 48,
+      "phase": "gauge",
+      "integer": false,
+      "native": {
+        "name": "no-head-phase",
+        "L": 48,
+        "phase": "gauge",
+        "native_original": -73864.37600541211,
+        "original": -73864.37600541211,
+        "shifted": -63304.74809187291,
+        "backward": -76391.29457865468,
+        "C8": -59844.34909712238,
+        "C64": -63160.54224827044
+      },
+      "reference": {
+        "original": -73864.37600554143,
+        "shifted": -63304.748091864756,
+        "backward": -76391.29457864138,
+        "C8": -59844.34909717343,
+        "C64": -63160.542248192796,
+        "native_original": -73864.37600554143
+      },
+      "absolute_differences": {
+        "original": 1.293228706344962e-07,
+        "shifted": 8.15634848549962e-09,
+        "backward": 1.3300450518727303e-08,
+        "C8": 5.1048118621110916e-08,
+        "C64": 7.764174370095134e-08,
+        "native_original": 1.293228706344962e-07
+      },
+      "pass": true
+    }
+  ],
+  "C4": true
+}

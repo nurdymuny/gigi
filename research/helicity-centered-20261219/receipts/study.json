@@ -1,0 +1,649 @@
+{
+  "registration": "435be572c783996f37de94be4cc755c6e146ec41",
+  "source": "ff87d8e484c922050f43a896e669f83d010c9db4",
+  "denominators": {
+    "C8": 8,
+    "C64": 4096
+  },
+  "C0": {
+    "rows": [
+      {
+        "name": "planted",
+        "L": 3,
+        "phase": "base",
+        "values": {
+          "original": 0,
+          "shifted": 0,
+          "backward": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "planted",
+        "L": 3,
+        "phase": "gauge",
+        "values": {
+          "original": -1,
+          "shifted": 0,
+          "backward": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "dense-integer",
+        "L": 4,
+        "phase": "base",
+        "values": {
+          "original": 107,
+          "shifted": -267,
+          "backward": 305
+        },
+        "pass": true
+      },
+      {
+        "name": "dense-integer",
+        "L": 4,
+        "phase": "gauge",
+        "values": {
+          "original": 523,
+          "shifted": -267,
+          "backward": -267
+        },
+        "pass": true
+      },
+      {
+        "name": "dense-integer",
+        "L": 5,
+        "phase": "base",
+        "values": {
+          "original": 147,
+          "shifted": -244,
+          "backward": 938
+        },
+        "pass": true
+      },
+      {
+        "name": "dense-integer",
+        "L": 5,
+        "phase": "gauge",
+        "values": {
+          "original": 247,
+          "shifted": -244,
+          "backward": 1972
+        },
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 12,
+        "phase": "base",
+        "values": {
+          "original": -7616.392450035968,
+          "shifted": 1.0091927293842673e-13,
+          "backward": -2276.2246427160608
+        },
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 12,
+        "phase": "gauge",
+        "values": {
+          "original": -7442.390229458314,
+          "shifted": 3.523107731477375e-13,
+          "backward": -3383.0854637602047
+        },
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 24,
+        "phase": "base",
+        "values": {
+          "original": -13198.392246764637,
+          "shifted": -11794.758792120683,
+          "backward": -10530.441396931625
+        },
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 24,
+        "phase": "gauge",
+        "values": {
+          "original": -13413.87998620412,
+          "shifted": -11794.758792120683,
+          "backward": -11516.632466481451
+        },
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 48,
+        "phase": "base",
+        "values": {
+          "original": -15637.42716279219,
+          "shifted": -15882.093803004975,
+          "backward": -14335.908240793842
+        },
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 48,
+        "phase": "gauge",
+        "values": {
+          "original": -15837.359196589658,
+          "shifted": -15882.093803004975,
+          "backward": -14896.509696288696
+        },
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "integers": [
+    {
+      "L": 3,
+      "name": "planted",
+      "CG_nonzero": 0,
+      "residual_nonzero": {
+        "original": 486,
+        "C8": 0,
+        "C64": 0,
+        "mutant": 324
+      },
+      "base": {
+        "original": 0,
+        "shifted": 0,
+        "backward": 0,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "mutant_numerator": 0
+      },
+      "gauge": {
+        "original": -1,
+        "shifted": 0,
+        "backward": 1,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "mutant_numerator": -1
+      },
+      "changes": {
+        "original": -1,
+        "shifted": 0,
+        "backward": 1,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "mutant_numerator": -1
+      },
+      "pass_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "denominators": {
+        "C8": 8,
+        "C64": 4096
+      },
+      "passed": true
+    },
+    {
+      "L": 4,
+      "name": "dense-integer",
+      "CG_nonzero": 0,
+      "residual_nonzero": {
+        "original": 1152,
+        "C8": 0,
+        "C64": 0,
+        "mutant": 768
+      },
+      "base": {
+        "original": 107,
+        "shifted": -267,
+        "backward": 305,
+        "C8_numerator": 1456,
+        "C64_numerator": 1321140,
+        "mutant_numerator": 1621
+      },
+      "gauge": {
+        "original": 523,
+        "shifted": -267,
+        "backward": -267,
+        "C8_numerator": 1456,
+        "C64_numerator": 1321140,
+        "mutant_numerator": 660
+      },
+      "changes": {
+        "original": 416,
+        "shifted": 0,
+        "backward": -572,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "mutant_numerator": -961
+      },
+      "pass_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "denominators": {
+        "C8": 8,
+        "C64": 4096
+      },
+      "passed": true
+    },
+    {
+      "L": 5,
+      "name": "dense-integer",
+      "CG_nonzero": 0,
+      "residual_nonzero": {
+        "original": 2250,
+        "C8": 0,
+        "C64": 0,
+        "mutant": 1500
+      },
+      "base": {
+        "original": 147,
+        "shifted": -244,
+        "backward": 938,
+        "C8_numerator": 1220,
+        "C64_numerator": 1099090,
+        "mutant_numerator": 1561
+      },
+      "gauge": {
+        "original": 247,
+        "shifted": -244,
+        "backward": 1972,
+        "C8_numerator": 1220,
+        "C64_numerator": 1099090,
+        "mutant_numerator": 61
+      },
+      "changes": {
+        "original": 100,
+        "shifted": 0,
+        "backward": 1034,
+        "C8_numerator": 0,
+        "C64_numerator": 0,
+        "mutant_numerator": -1500
+      },
+      "pass_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "denominators": {
+        "C8": 8,
+        "C64": 4096
+      },
+      "passed": true
+    }
+  ],
+  "C1": true,
+  "oblique": [
+    {
+      "L": 12,
+      "name": "oblique",
+      "continuum": -17363.514940967896,
+      "formula": {
+        "shifted": -9.036757077288802e-13,
+        "C8": -8729.536070147142,
+        "C64": -12687.075123305522
+      },
+      "max_face_change": 1.3322676295501878e-15,
+      "base": {
+        "original": -7616.392450035968,
+        "shifted": 1.0091927293842673e-13,
+        "backward": -2276.2246427160608,
+        "C8": -8729.536070147133,
+        "C64": -12687.075123305509
+      },
+      "gauge": {
+        "original": -7442.390229458314,
+        "shifted": 3.523107731477375e-13,
+        "backward": -3383.0854637602047,
+        "C8": -8729.536070147133,
+        "C64": -12687.07512330551
+      },
+      "changes": {
+        "original": 174.00222057765404,
+        "shifted": 2.513915002093108e-13,
+        "backward": -1106.860821044144,
+        "C8": 0.0,
+        "C64": -1.8189894035458565e-12
+      },
+      "relative_errors": {
+        "original": 0.5613565297159006,
+        "shifted": 1.0,
+        "backward": 0.8689076117102603,
+        "C8": 0.49724833365677273,
+        "C64": 0.2693256425073637
+      },
+      "retained_fraction": {
+        "original": 0.43864347028409945,
+        "shifted": -5.812145368119871e-18,
+        "backward": 0.13109238828973974,
+        "C8": 0.5027516663432272,
+        "C64": 0.7306743574926363
+      },
+      "checks": {
+        "faces": true,
+        "gauge": true,
+        "formula": true,
+        "sign": true
+      },
+      "pass": true
+    },
+    {
+      "L": 24,
+      "name": "oblique",
+      "continuum": -17363.514940967896,
+      "formula": {
+        "shifted": -11794.75879212065,
+        "C8": -14758.144280588565,
+        "C64": -16508.725510075397
+      },
+      "max_face_change": 6.661338147750939e-16,
+      "base": {
+        "original": -13198.392246764637,
+        "shifted": -11794.758792120683,
+        "backward": -10530.441396931625,
+        "C8": -14758.144280588607,
+        "C64": -16508.72551007545
+      },
+      "gauge": {
+        "original": -13413.87998620412,
+        "shifted": -11794.758792120683,
+        "backward": -11516.632466481451,
+        "C8": -14758.144280588607,
+        "C64": -16508.72551007545
+      },
+      "changes": {
+        "original": -215.48773943948254,
+        "shifted": 0.0,
+        "backward": -986.1910695498264,
+        "C8": 0.0,
+        "C64": 0.0
+      },
+      "relative_errors": {
+        "original": 0.23987785355463762,
+        "shifted": 0.32071594765113803,
+        "backward": 0.39353054766083984,
+        "C8": 0.15004857422226847,
+        "C64": 0.04922905493493354
+      },
+      "retained_fraction": {
+        "original": 0.7601221464453624,
+        "shifted": 0.6792840523488619,
+        "backward": 0.6064694523391602,
+        "C8": 0.8499514257777315,
+        "C64": 0.9507709450650664
+      },
+      "checks": {
+        "faces": true,
+        "gauge": true,
+        "formula": true,
+        "sign": true
+      },
+      "pass": true
+    },
+    {
+      "L": 48,
+      "name": "oblique",
+      "continuum": -17363.514940967896,
+      "formula": {
+        "shifted": -15882.093803004882,
+        "C8": -16680.307848736327,
+        "C64": -17179.19619376858
+      },
+      "max_face_change": 3.3306690738754696e-16,
+      "base": {
+        "original": -15637.42716279219,
+        "shifted": -15882.093803004975,
+        "backward": -14335.908240793842,
+        "C8": -16680.30784873642,
+        "C64": -17179.196193768686
+      },
+      "gauge": {
+        "original": -15837.359196589658,
+        "shifted": -15882.093803004975,
+        "backward": -14896.509696288696,
+        "C8": -16680.307848736422,
+        "C64": -17179.196193768686
+      },
+      "changes": {
+        "original": -199.93203379746774,
+        "shifted": 0.0,
+        "backward": -560.6014554948542,
+        "C8": -3.637978807091713e-12,
+        "C64": 0.0
+      },
+      "relative_errors": {
+        "original": 0.09940889180814036,
+        "shifted": 0.08531804435907275,
+        "backward": 0.17436600310865893,
+        "C8": 0.03934728046448145,
+        "C64": 0.01061529003924911
+      },
+      "retained_fraction": {
+        "original": 0.9005911081918596,
+        "shifted": 0.9146819556409272,
+        "backward": 0.8256339968913411,
+        "C8": 0.9606527195355186,
+        "C64": 0.9893847099607509
+      },
+      "checks": {
+        "faces": true,
+        "gauge": true,
+        "formula": true,
+        "sign": true
+      },
+      "pass": true
+    }
+  ],
+  "no-head-phase": [
+    {
+      "L": 12,
+      "name": "no-head-phase",
+      "continuum": -64493.05549502362,
+      "formula": {
+        "shifted": -47472.01776462124,
+        "C8": -16211.995558844694,
+        "C64": -28797.646708455395
+      },
+      "max_face_change": 3.552713678800501e-15,
+      "base": {
+        "original": -28894.605989863772,
+        "shifted": -47472.01776462121,
+        "backward": 32391.21864146049,
+        "C8": -16211.995558844683,
+        "C64": -28797.64670845538
+      },
+      "gauge": {
+        "original": -41692.97047201309,
+        "shifted": -47472.01776462121,
+        "backward": 24556.228184248506,
+        "C8": -16211.995558844685,
+        "C64": -28797.646708455377
+      },
+      "changes": {
+        "original": -12798.364482149318,
+        "shifted": 0.0,
+        "backward": -7834.990457211985,
+        "C8": -1.8189894035458565e-12,
+        "C64": 3.637978807091713e-12
+      },
+      "relative_errors": {
+        "original": 0.5519733749923925,
+        "shifted": 0.2639204732936832,
+        "backward": 1.5022435112251713,
+        "C8": 0.7486241668283863,
+        "C64": 0.5534767815322775
+      },
+      "retained_fraction": {
+        "original": 0.4480266250076076,
+        "shifted": 0.7360795267063168,
+        "backward": -0.5022435112251713,
+        "C8": 0.2513758331716137,
+        "C64": 0.44652321846772247
+      },
+      "checks": {
+        "faces": true,
+        "gauge": true,
+        "formula": true,
+        "sign": true
+      },
+      "pass": true
+    },
+    {
+      "L": 24,
+      "name": "no-head-phase",
+      "continuum": -64493.05549502362,
+      "formula": {
+        "shifted": -59844.34909717333,
+        "C8": -47472.01776462124,
+        "C64": -57804.83908023198
+      },
+      "max_face_change": 1.7763568394002505e-15,
+      "base": {
+        "original": -62856.813529449224,
+        "shifted": -59844.34909717333,
+        "backward": -36425.22414902201,
+        "C8": -47472.017764621225,
+        "C64": -57804.839080232
+      },
+      "gauge": {
+        "original": -72215.55157466479,
+        "shifted": -59844.34909717333,
+        "backward": -52559.145309487336,
+        "C8": -47472.01776462123,
+        "C64": -57804.83908023199
+      },
+      "changes": {
+        "original": -9358.738045215563,
+        "shifted": 0.0,
+        "backward": -16133.921160465325,
+        "C8": -7.275957614183426e-12,
+        "C64": 7.275957614183426e-12
+      },
+      "relative_errors": {
+        "original": 0.025370824083542593,
+        "shifted": 0.07208072810581886,
+        "backward": 0.43520703323115717,
+        "C8": 0.26392047329368296,
+        "C64": 0.10370444326843364
+      },
+      "retained_fraction": {
+        "original": 0.9746291759164574,
+        "shifted": 0.9279192718941811,
+        "backward": 0.5647929667688428,
+        "C8": 0.736079526706317,
+        "C64": 0.8962955567315664
+      },
+      "checks": {
+        "faces": true,
+        "gauge": true,
+        "formula": true,
+        "sign": true
+      },
+      "pass": true
+    },
+    {
+      "L": 48,
+      "name": "no-head-phase",
+      "continuum": -64493.05549502362,
+      "formula": {
+        "shifted": -63304.748091864654,
+        "C8": -59844.34909717333,
+        "C64": -63160.542248192694
+      },
+      "max_face_change": 6.661338147750939e-16,
+      "base": {
+        "original": -69047.27375826103,
+        "shifted": -63304.748091864756,
+        "backward": -66491.40322134519,
+        "C8": -59844.349097173435,
+        "C64": -63160.542248192796
+      },
+      "gauge": {
+        "original": -73864.37600554143,
+        "shifted": -63304.748091864756,
+        "backward": -76391.29457864138,
+        "C8": -59844.34909717343,
+        "C64": -63160.542248192796
+      },
+      "changes": {
+        "original": -4817.102247280403,
+        "shifted": 0.0,
+        "backward": -9899.89135729619,
+        "C8": 7.275957614183426e-12,
+        "C64": 0.0
+      },
+      "relative_errors": {
+        "original": 0.07061563804476313,
+        "shifted": 0.01842535438952111,
+        "backward": 0.030985471396618256,
+        "C8": 0.07208072810581728,
+        "C64": 0.02066134464560515
+      },
+      "retained_fraction": {
+        "original": 1.0706156380447631,
+        "shifted": 0.9815746456104789,
+        "backward": 1.0309854713966182,
+        "C8": 0.9279192718941827,
+        "C64": 0.9793386553543949
+      },
+      "checks": {
+        "faces": true,
+        "gauge": true,
+        "formula": true,
+        "sign": true
+      },
+      "pass": true
+    }
+  ],
+  "C2_reductions": {
+    "C8": [
+      3.3139157518430915,
+      3.813442058790223
+    ],
+    "C64": [
+      5.470867617981569,
+      4.637560985419466
+    ]
+  },
+  "C2": true,
+  "C3": true
+}

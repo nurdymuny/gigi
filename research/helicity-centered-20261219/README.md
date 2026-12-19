@@ -23,3 +23,8 @@ check independently constructs weighted placements from oriented face paths,
 and Rust performs a direct tensor sum and calls the original native GQL
 verb for each input. The centered stencils are development-only.
 Both scripts refuse to overwrite their own saved receipts.
+
+[Results](../../docs/research/helicity-centered-results-2026-12-19.md)
+and [validation](VALIDATION.md) are archived with the raw receipts.
+Run `python -B verify_receipts.py` in this folder to check their hashes
+and gate summaries without a new run.

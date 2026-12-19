@@ -19,7 +19,7 @@ At level 1, the ideal rule's mass truncation is 1.28·10⁻⁷, below W4's 10⁻
 
 All intervals are rounded outward from the receipt.
 
-**D1, reported and not scored.** The first omitted terms of the expansion, P₂q³ + P₄q², alone give μ = 3.358·10⁻⁶ at
+**D1, reported and not scored; a floating-point diagnostic, not part of the enclosure.** The first omitted terms of the expansion, P₂q³ + P₄q², alone give μ = 3.358·10⁻⁶ at
 level 0. That is three quarters (0.750) of μ^T, so they are its leading term. The rest comes from higher powers of q:
 at level 0, q is at most ρ = 0.143, which is not small.
 
@@ -56,6 +56,9 @@ at level 0, q is at most ρ = 0.143, which is not small.
   - μ^T: an enclosed Rayleigh quotient gives the lower bound, and certified positive definiteness (ball Cholesky) of
     μL ∓ (M − L) gives the upper.
   - μ^R: ‖M_pin − M_ideal‖_F over a certified lower bound on L's smallest eigenvalue.
+  - **The stored nodes.** The pinned rule's binary64 barycentric coordinates sum to one only to within 7.64·10⁻¹⁷
+    (936 of the 1536 nodes are off by a nonzero amount). M_pin evaluates the integrands at the nodes exactly as stored,
+    as the route-B implementation does (`routeB_m2c.py`, line 77), so μ^R includes this normalization defect.
 
 ## Fingerprints (C5)
 
@@ -80,6 +83,22 @@ These identify the lists used here. Identity with the unrecorded lists behind W4
    complete run.
 
 Neither fix changes what is measured or scored.
+
+3. **Outward rounding, after the external review of 19 December 2026.** Three float conversions in `w4_split.py`
+   rounded to nearest instead of outward:
+   - the radius of the certified series tail;
+   - the quotient for μ^R;
+   - the quotient for C2's bound.
+
+   Each denominator is an exact point ball, so the quotient is the only rounding there. `w4_split_outward.py` is
+   `w4_split.py` with these three conversions rounded up. Its receipt is `w4_split_outward.json`, with
+   `w4_split_outward.log`. Against the registered receipt, only two fields change, each by one unit in the last
+   place, upward:
+   - μ^R, from 9.842814910613684·10⁻¹⁶ to 9.842814910613686·10⁻¹⁶;
+   - C2's bound, from 7.415698785510681·10⁻³⁵ to 7.415698785510682·10⁻³⁵.
+
+   Every μ^T enclosure is identical. P1, P2 and P3 are met, and every control passes. Every bound quoted above
+   stands as printed. The registered script and receipt are unchanged.
 
 ## What this changes
 

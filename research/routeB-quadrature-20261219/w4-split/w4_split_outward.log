@@ -1,0 +1,16 @@
+[     0.9s] level 0: 600 cells; distinct edge Gram matrices, exactly in Q(sqrt 5): 1
+[     2.9s] level 0 at 128 bits: series N = 18, tail 3.63e-17 against smallest eigenvalue 1.499342e-02; mu^T in [4.479798084697e-06, 4.479798548695e-06]; mu^R <= 9.843e-16
+[     2.9s] C1: ideal rule minus exact moments encloses 0 for all M2 and I entries: True (widest radius 8.3e-36)
+[     3.1s] C2: flat metric, every entry of M - L encloses 0: True; mu^T <= 7.42e-35
+[     3.2s] C3: degree-5 rule mu^T in [2.578214e-04, 2.578214e-04], strictly above the degree-7 enclosure: True
+[    14.0s] D1: the degree-8 terms alone give mu 3.358492e-06, a share 0.7497 of mu^T
+[   117.9s] C4: step 2's reference (N = 12) overlaps L entrywise on all 600 cells: True; same cells True; step 2's widest radius 1.60e-11
+[   150.6s] level 1: 10800 cells; images of fingerprinted cells under all 240 maps missing from the list: 0; 2 orbits, sizes [3600, 7200]
+[   150.7s] level 1: exact recipes against the construction's coordinates, max 1.1e-16
+[   151.1s] level 1 orbit of 7200 (representative 0): mu^T in [1.2801802121e-07, 1.2801804244e-07] at 128 bits
+[   151.5s] level 1 orbit of 3600 (representative 7200): mu^T in [3.8539721556e-08, 3.8539727846e-08] at 128 bits
+[   194.9s] level 1: 100 of 100 sampled cells agree with their representatives (worst midpoint difference 6.6e-24)
+[   194.9s] controls pass: True
+[   194.9s] P1 (level-0 truncation in W4's interval, width <= 1e-9): True: [4.479798084697e-06, 4.479798548695e-06]
+[   194.9s] P2 (pinned departure <= 1e-12): True: 9.843e-16
+[   194.9s] P3 (level-1 truncation in [1e-7, 2e-7]): True: [1.2801802121e-07, 1.2801804244e-07]

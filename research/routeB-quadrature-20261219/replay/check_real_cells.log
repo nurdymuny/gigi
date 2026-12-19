@@ -1,0 +1,3 @@
+environment: NumPy 1.26.4, SciPy 1.15.3
+level 0: 600 cells, longest edge 0.6180; worst entry difference between the degree-7 and degree-15 rules, relative to the block's largest entry: M1 1.19e-06, M2 6.18e-15, I 7.87e-15
+level 1: 10800 cells, longest edge 0.3857; worst entry difference between the degree-7 and degree-15 rules, relative to the block's largest entry: M1 3.27e-08, M2 7.24e-15, I 7.35e-15

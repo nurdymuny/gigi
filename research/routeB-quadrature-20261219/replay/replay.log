@@ -1,0 +1,6 @@
+environment: Python 3.11.15, NumPy 1.26.4, SciPy 1.15.3, SymPy 1.14.0
+tests: 10 of 10 ok; final line 'OK'
+certified rule fields at 64, 96, 128 bits, degrees 0-9: identical to the archived results.json
+binary64 diagnostic, largest relative moment error through degree 7: archived 3.370238e-16 (SciPy 1.17.0), replay 1.020559e-15 (SciPy 1.15.3)
+metric exact fields (4 cells, 12 entries): identical to the archived metric_results.json
+metric binary64 diagnostics: 23 of 24 values differ from the archived ones (library versions)

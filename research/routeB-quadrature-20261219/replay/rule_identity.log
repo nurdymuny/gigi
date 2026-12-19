@@ -1,0 +1,3 @@
+environment: NumPy 1.26.4, SciPy 1.15.3
+prototype binary64 rule byte-identical to routeB_m2c.symmetric_rule(4): True
+exact audit, largest relative moment error through degree 7: 1.020559e-15

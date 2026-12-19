@@ -2,7 +2,7 @@
 
 Bee Rosa Davis · 19 December 2026 · Route B, variant (c)
 
-**Status.** A refinement of the quadrature argument, with a standalone exploratory numerical check. The polynomial identities and the ideal-rule exactness below are proved; the numerical checks concern the isolated rule and selected entries on synthetic cells. The full finite-precision assembly and its convergence are still open. No new spectrum or V2w assembly was run. The original certificates are unchanged.
+**Status.** A refinement of the quadrature argument, with standalone exploratory numerical checks and an independent replay. The polynomial identities and the ideal-rule exactness below are proved; the numerical checks concern the isolated rule, selected entries on synthetic cells and, in an exploratory binary64 comparison, every local block on level 0 and level 1 (Section 5.4). The full finite-precision assembly and its convergence are still open. No new spectrum or V2w assembly was run. The original certificates are unchanged.
 
 **Source pin:** `ff87d8e484c922050f43a896e669f83d010c9db4`. The [quadrature prototype and its original receipts](../../research/routeB-quadrature-20261219/README.md) accompany this note.
 
@@ -198,6 +198,8 @@ All ideal-rule moment enclosures through degree seven contain the exact referenc
 
 The binary64 baseline here reproduces the rule-construction algorithm with SciPy 1.17.0, not the exact stored node/weight bytes of the earlier environment. Its low-degree error differs from the previously recorded $1.03\times10^{-15}$ bound. I retain the original receipt as it stands.
 
+I then checked that difference in the environment the route-B receipts were made in (Python 3.11.15, NumPy 1.26.4, SciPy 1.15.3). There the prototype's binary64 construction is byte-identical to the repository's `symmetric_rule(4)`, and its exact audit gives a largest relative error of $1.020559\times10^{-15}$ through degree seven: the recorded bound, rounded up. The $3.371\times10^{-16}$ above is SciPy 1.17.0 computing slightly different nodes. So the recorded bound is consistent with the rule the pinned code builds in that environment. That does not by itself identify the bytes used in the original runs. The check is [`replay/rule_identity.py`](../../research/routeB-quadrature-20261219/replay/rule_identity.py), with its log.
+
 ### 5.2 Selected metric entries
 
 For this check I did not regenerate V2w. The four test tetrahedra are synthetic rational inscribed cells, with $X_0=(1,0,0,0)$ and $X_i=(b,c e_i)$ for the three coordinate unit vectors $e_i\in\mathbb R^3$, where $b=(1-t^2)/(1+t^2)$ and $c=2t/(1+t^2)$. Each vertex has exactly unit norm. The four parameters are $t=1/4,1/8,1/16,1/32$.
@@ -224,6 +226,23 @@ This is four cells and three entries, not a whole-matrix or a whole-mesh certifi
 ### 5.3 Validation status
 
 The saved `tests.log` reports 10 tests passed in 7.566 seconds, covering rational moments, signed and zero-divisor interval arithmetic, the Gaussian rule and symmetry, low-degree containment with the degree-eight negative control, binary64 baseline, the metric identity at a rational point, polynomial degrees and the mass-series remainder. These are the original exploratory check results; in preparing this note I reviewed the proof, code and receipts and verified their hashes, without rerunning the tests. The interval implementation is a transparent prototype, not a production arithmetic library.
+
+**Replay (19 December).** I then reran the prototype in a scratch copy, in the route-B environment of Section 5.1 with SymPy 1.14.0. All ten tests pass. Every exact rational field is reproduced identically: the rule enclosures at 64, 96 and 128 bits in `results.json`, and the bounds, tails and containment flags in `metric_results.json`. Only the binary64 diagnostics move with the library versions. Twenty-three of the 24 metric diagnostic values differ, as rounding noise for $M_2$ and $I$ and in their last digits for $M_1$; the moment-audit value is the one in Section 5.1. The driver, its log and the regenerated receipts are in [`replay/`](../../research/routeB-quadrature-20261219/replay/README.md). The archived files above are only read.
+
+### 5.4 Every block on real cells (exploratory)
+
+Section 5.2 checks three entries on four synthetic cells. As an exploratory complement I compared the pinned degree-seven rule with a degree-fifteen rule of the same construction (eight points per direction, 12,288 points). The comparison covers every entry of every local block of every cell of level 0 and level 1, using the repository's own `metric_masses`. Both computations are binary64, so this is not a certificate.
+
+| Mesh | Cells | Longest edge | $M_1$ | $M_2$ | $I$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Level 0 | 600 | 0.6180 | $1.19\times10^{-6}$ | $6.18\times10^{-15}$ | $7.87\times10^{-15}$ |
+| Level 1 | 10,800 | 0.3857 | $3.27\times10^{-8}$ | $7.24\times10^{-15}$ | $7.35\times10^{-15}$ |
+
+Each entry is the worst difference between the two rules, relative to the largest entry of that block.
+
+The two energy blocks agree to rounding on both meshes, as Corollary 1 requires of two rules that are both exact on them. Only the one-form mass differs, by amounts the size of truncation. The degree-fifteen rule is not exact for that rational integrand either, so the difference approximates the pinned rule's truncation rather than equalling it. Level 0 and level 1 are different constructions, so the drop between them is not a rate.
+
+The level-0 mass difference is of the same order as W4's certified level-0 mass error, $[4.475,4.493]\times10^{-6}$. That error is measured differently: as a Loewner bound against an enclosed exact reference. The agreement in order is consistent with reading the W4 miss as truncation of the ideal rule; a registered enclosure of the split would settle it. The script and its log are [`replay/check_real_cells.py`](../../research/routeB-quadrature-20261219/replay/check_real_cells.py) and `check_real_cells.log`.
 
 ## 6. Carrying the gain into the convergence proof
 
@@ -321,10 +340,13 @@ Only then would I consider a new full spectral certificate. A finite mesh run is
 | Polynomial identities and ideal energy-block exactness | Proved for the scalar kernels of variant (c) |
 | Ideal relative one-form mass truncation $O(h_K^6)$ | Proved under uniform shape/shell bounds |
 | Selected synthetic-cell numerical checks | Exploratory, recorded; not a V2w block certificate |
+| Replay of the prototype in the route-B environment | Ten tests pass; every exact field identical (`replay/`) |
+| Binary64 rule against the pinned `symmetric_rule(4)` | Byte-identical in that environment; audit $1.020559\times10^{-15}$ |
+| Whole-block comparison on every cell of levels 0 and 1 | Exploratory, binary64; energy blocks agree to rounding |
 | Uniform realized-block, transport, gauge and assembly error | Outstanding |
 | Fixed binary64 convergence or new spectral rate | Not established here |
 
-The complete standalone evidence is in [`research/routeB-quadrature-20261219`](../../research/routeB-quadrature-20261219/README.md): `quadrature.py`, `metric_probe.py`, the two test files, `results.json`, `metric_results.json`, `tests.log`, `requirements.txt`, the derivation `HANDOFF.md` and `SHA256SUMS`. The files are retained byte for byte, with all ten manifest entries checked. The original packet SHA-256 is `75771e4ae4899b4050cf3003970f6f0e439a833340fc453fc9a842e586ef2dbe`. The recorded environment is Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0.
+The complete standalone evidence is in [`research/routeB-quadrature-20261219`](../../research/routeB-quadrature-20261219/README.md): `quadrature.py`, `metric_probe.py`, the two test files, `results.json`, `metric_results.json`, `tests.log`, `requirements.txt`, the derivation `HANDOFF.md` and `SHA256SUMS`. The files are retained byte for byte, with all ten manifest entries checked. The original packet SHA-256 is `75771e4ae4899b4050cf3003970f6f0e439a833340fc453fc9a842e586ef2dbe`. The recorded environment is Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0. The replay and the two review checks of Sections 5.1, 5.3 and 5.4 are in [`replay/`](../../research/routeB-quadrature-20261219/replay/README.md), with their own `SHA256SUMS`; they read the files above and never write them.
 
 To reproduce, copy the standalone evidence directory to a scratch location and follow its README (the scripts write the output JSON files):
 

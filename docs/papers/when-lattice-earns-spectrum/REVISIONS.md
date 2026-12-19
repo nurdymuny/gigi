@@ -7,7 +7,7 @@ Theorem 2.1, its hypotheses and its conclusions are unchanged.
 
 | Change | Where | Record |
 |---|---|---|
-| The ideal rule integrates the energy blocks exactly. The radial factor g/√det g = (r²Γ − zzᵀ)/D_K is a quadratic polynomial, so M² and I have polynomial integrands of degree at most 4 and 5, and (Q) holds with no energy defect. The mass defect stays O(h⁶), now by an explicit expansion of (1 − q)⁻¹ | §3.1 | quadrature note `cf084ea8`; independent replay `8d3aef6f` |
+| The ideal rule integrates the energy blocks exactly. The radial factor g/√det g = (r²Γ − zzᵀ)/D_K is a quadratic polynomial, so M² and I have polynomial integrands of degree at most 4 and 5, and (Q) holds with no energy defect. The mass defect stays O(h⁶), now by an explicit expansion of r⁻² in powers of 1 − r² | §3.1 | quadrature note `cf084ea8`; independent replay `8d3aef6f` |
 | W4's level-0 mass error is enclosed. The ideal rule's truncation is [4.4797980, 4.4797986]·10⁻⁶, the pinned rule's departure is at most 9.843·10⁻¹⁶, the degree-8 terms carry three quarters of it, and level 1 is at most 1.2801805·10⁻⁷. W4's verdict is unchanged | §8 | W4 split, registered `1fe9a904`, run `9d58bf01` |
 | The incidence check is stated for the regenerated tetrahedron lists. Their identity with the receipts' unrecorded lists is a hypothesis, as in The Lattice Bridge | §8 | the exact incidence check `cedd755a` |
 | The Lattice Bridge is cited by its DOI, [10.5281/zenodo.25390876](https://doi.org/10.5281/zenodo.25390876) | §1, §8, availability | — |

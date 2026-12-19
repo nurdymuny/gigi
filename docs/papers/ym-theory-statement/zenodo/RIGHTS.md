@@ -1,7 +1,7 @@
 # Rights by component
 
 *The Lowest Note: A Geometric Theory of the Yang–Mills Mass Gap*, version 10. Bee Rosa Davis, Davis Geometric.
-Version-10 source commit `f40bbfc8ef7ae6beadd7c5af7c605fc9296d0a8c`; the evidence revisions are listed in `PINS.txt`
+Version-10 source commit `98fc2821895ec61017d821dd381a1d11418d92aa`; the evidence revisions are listed in `PINS.txt`
 and `MANIFEST.txt`.
 
 - **The manuscript and its publication figure** use Creative Commons Attribution 4.0 International (CC BY 4.0),

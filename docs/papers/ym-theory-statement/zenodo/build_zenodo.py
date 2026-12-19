@@ -27,7 +27,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-PIN = "f40bbfc8ef7ae6beadd7c5af7c605fc9296d0a8c"
+PIN = "98fc2821895ec61017d821dd381a1d11418d92aa"
 PAPER = "docs/papers/ym-theory-statement"
 STEM = "the-lowest-note"
 HERE = Path(__file__).resolve().parent
@@ -78,8 +78,11 @@ def blob_sha1(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+PRIVATE = re.compile(rb"/Users/|/home/|[A-Za-z]:[\\/]+(?:Users|Documents and Settings)[\\/]")   # POSIX and Windows homes
+
+
 def private(data):
-    return b"/Users/" in data or b"/home/" in data
+    return PRIVATE.search(data) is not None
 
 
 def write_zip(path, prefix, files):

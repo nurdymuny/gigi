@@ -13,7 +13,7 @@ a PDF in a substituted font cannot be uploaded by mistake. Run this from the rep
 python docs/papers/ym-theory-statement/zenodo/build_zenodo.py ~/Desktop/zenodo-lowest-note-v10
 ```
 
-**What it builds**, from the pinned version-10 commit `f40bbfc8` and the evidence revisions the paper links:
+**What it builds**, from the pinned version-10 commit `98fc2821` and the evidence revisions the paper links:
 - the PDF, made reproducible with a fixed source date;
 - the LaTeX archive, in version 9's layout;
 - the code-and-data archive, one folder per pinned revision;
@@ -26,7 +26,7 @@ python docs/papers/ym-theory-statement/zenodo/build_zenodo.py ~/Desktop/zenodo-l
 4. the H1 scorer reproduces `score_sc.txt` byte for byte.
 
 It also adds `RIGHTS.md` and the pinned `LICENSE-GIGI.txt` to both archives, without altering any other file. It refuses
-any file that contains a local home-directory path. The zip bytes are the same on every platform.
+any file that contains a local home-directory path, macOS, Linux or Windows. The zip bytes are the same on every platform.
 
 Upload only a build that ends with `built:`. A build made with `--trial` accepts LaTeX warnings and is marked "TRIAL
 BUILD: DO NOT UPLOAD" in its manifest.
@@ -45,7 +45,7 @@ BUILD: DO NOT UPLOAD" in its manifest.
 5. **Related works:** take them from `metadata.json`.
    - *Is new version of* version 9.
    - The same five *references* as version 9.
-   - *Is supplemented by* the pinned commit `f40bbfc8`. This replaces version 9's tag link, which returns 404.
+   - *Is supplemented by* the pinned commit `98fc2821`. This replaces version 9's tag link, which returns 404.
 6. **Notes:** from `metadata.json`.
 7. **Rights:** CC BY 4.0 for the manuscript and publication figure, and PolyForm Noncommercial 1.0.0 for the code,
    evidence and companion report. See `RIGHTS.md` in the archives.

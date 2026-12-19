@@ -1,0 +1,18 @@
+{
+  "frozen_sha_verified": true,
+  "full_sector_rows_verified": 128,
+  "scored_rows_verified": 96,
+  "coverage_rows_verified": 16,
+  "example": {
+    "graph": "H-0",
+    "sector": "F02.1",
+    "raw_m5": 4827214,
+    "shifted_polynomial": [
+      "1",
+      "19068534/109099619",
+      "710822/109099619"
+    ],
+    "trace": "89873412/109099619"
+  },
+  "duplicate_full_norm_factor_pairs": []
+}

@@ -28,6 +28,10 @@ are tracked.
 - [Mixed-product held-out registration](05-mixed-product-registration.md)
 - [Held-out predictions frozen before scoring](../../../research/arithmetic-spectrum-20261219/lps-mixed-product-study-20261219/receipts/PREDICTION.json)
 - [Mixed-product results and validation](../../../research/arithmetic-spectrum-20261219/lps-mixed-product-study-20261219/RESULTS.md)
+- [Sequential certificate registration](06-sequential-certificate-registration.md)
+- [Sequential early ledger, frozen before the full outcome](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/receipts/EARLY.json)
+- [Sequential results, worked example, and validation](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/RESULTS.md)
+- [Exact sector stopping budgets](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/receipts/sector-stops.csv)
 
 The LPS and sector directories contain SHA256SUMS manifests. Their sibling
 directory layout preserves the pinned dependency of the sector replay on

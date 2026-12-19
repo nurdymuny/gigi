@@ -1,0 +1,39 @@
+{
+  "safe_control": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "polynomial": [
+      [
+        "-163/137"
+      ],
+      [
+        "15/137"
+      ]
+    ],
+    "trace": [
+      "98/137"
+    ],
+    "shift_signs": [
+      1
+    ]
+  },
+  "violating_control": null,
+  "rank_control": {
+    "verdict": "safe",
+    "kind": "rank-closure",
+    "annihilator": [
+      [
+        "-4"
+      ],
+      [
+        "1"
+      ]
+    ],
+    "distinct_counts": [
+      0,
+      1,
+      0
+    ]
+  },
+  "zero_diagonal_indefinite_refused": true
+}

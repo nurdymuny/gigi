@@ -1,0 +1,6774 @@
+{
+  "freeze_commit": "3c142e0b7bef156bf412293929e1505fe86a3b21",
+  "freeze_sha256": "1760e5fcf5153d6695379011b527118895906be8baa34fbb097c0ba2778edb0c",
+  "Q0": true,
+  "Q1": true,
+  "Q2": true,
+  "Q3": true,
+  "deduplicated": {
+    "P": {
+      "coverage": [
+        {
+          "budget": 4,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 6,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 10,
+          "moment_calls": 24,
+          "moment_errors": 0,
+          "completed_with_fallback": 24,
+          "stop_errors": 0
+        },
+        {
+          "budget": 14,
+          "moment_calls": 61,
+          "moment_errors": 0,
+          "completed_with_fallback": 61,
+          "stop_errors": 0
+        },
+        {
+          "budget": 20,
+          "moment_calls": 84,
+          "moment_errors": 0,
+          "completed_with_fallback": 84,
+          "stop_errors": 0
+        },
+        {
+          "budget": 28,
+          "moment_calls": 94,
+          "moment_errors": 0,
+          "completed_with_fallback": 94,
+          "stop_errors": 0
+        },
+        {
+          "budget": 40,
+          "moment_calls": 95,
+          "moment_errors": 0,
+          "completed_with_fallback": 95,
+          "stop_errors": 0
+        },
+        {
+          "budget": 60,
+          "moment_calls": 95,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        }
+      ],
+      "mean_stop": "799/48",
+      "median_stop": 14.0,
+      "sum_stop": 1598,
+      "stop_kinds": {
+        "power-safe": 75,
+        "localizing": 20,
+        "full-newton": 1
+      },
+      "strictly_before_fallback": 95,
+      "graph_max": {
+        "H-0": 28,
+        "H-107": 28,
+        "H-53": 28,
+        "L-0": 60,
+        "L-161": 28,
+        "L-323": 28
+      }
+    },
+    "W": {
+      "coverage": [
+        {
+          "budget": 4,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 6,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 10,
+          "moment_calls": 56,
+          "moment_errors": 0,
+          "completed_with_fallback": 56,
+          "stop_errors": 0
+        },
+        {
+          "budget": 14,
+          "moment_calls": 83,
+          "moment_errors": 0,
+          "completed_with_fallback": 83,
+          "stop_errors": 0
+        },
+        {
+          "budget": 20,
+          "moment_calls": 92,
+          "moment_errors": 0,
+          "completed_with_fallback": 92,
+          "stop_errors": 0
+        },
+        {
+          "budget": 28,
+          "moment_calls": 96,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        },
+        {
+          "budget": 40,
+          "moment_calls": 96,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        },
+        {
+          "budget": 60,
+          "moment_calls": 96,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        }
+      ],
+      "mean_stop": "205/16",
+      "median_stop": 10.0,
+      "sum_stop": 1230,
+      "stop_kinds": {
+        "polynomial-safe": 56,
+        "localizing": 20,
+        "power-safe": 20
+      },
+      "strictly_before_fallback": 96,
+      "graph_max": {
+        "H-0": 28,
+        "H-107": 28,
+        "H-53": 28,
+        "L-0": 20,
+        "L-161": 14,
+        "L-323": 28
+      }
+    },
+    "full_only": {
+      "sum_budget": 5520,
+      "mean_budget": "115/2",
+      "graph_max": {
+        "H-0": 60,
+        "H-107": 60,
+        "H-53": 60,
+        "L-0": 60,
+        "L-161": 60,
+        "L-323": 60
+      }
+    },
+    "n": 96,
+    "failing": 20,
+    "old_fitted": {
+      "A": {
+        "n": 96,
+        "TP": 11,
+        "FP": 2,
+        "TN": 74,
+        "FN": 9,
+        "balanced": "579/760"
+      },
+      "B": {
+        "n": 96,
+        "TP": 9,
+        "FP": 0,
+        "TN": 76,
+        "FN": 11,
+        "balanced": "29/40"
+      },
+      "C": {
+        "n": 96,
+        "TP": 9,
+        "FP": 1,
+        "TN": 75,
+        "FN": 11,
+        "balanced": "273/380"
+      },
+      "E": {
+        "n": 96,
+        "TP": 7,
+        "FP": 2,
+        "TN": 74,
+        "FN": 13,
+        "balanced": "503/760"
+      }
+    }
+  },
+  "raw": {
+    "P": {
+      "coverage": [
+        {
+          "budget": 4,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 6,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 10,
+          "moment_calls": 24,
+          "moment_errors": 0,
+          "completed_with_fallback": 24,
+          "stop_errors": 0
+        },
+        {
+          "budget": 14,
+          "moment_calls": 61,
+          "moment_errors": 0,
+          "completed_with_fallback": 61,
+          "stop_errors": 0
+        },
+        {
+          "budget": 20,
+          "moment_calls": 84,
+          "moment_errors": 0,
+          "completed_with_fallback": 84,
+          "stop_errors": 0
+        },
+        {
+          "budget": 28,
+          "moment_calls": 94,
+          "moment_errors": 0,
+          "completed_with_fallback": 94,
+          "stop_errors": 0
+        },
+        {
+          "budget": 40,
+          "moment_calls": 95,
+          "moment_errors": 0,
+          "completed_with_fallback": 95,
+          "stop_errors": 0
+        },
+        {
+          "budget": 60,
+          "moment_calls": 95,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        }
+      ],
+      "mean_stop": "799/48",
+      "median_stop": 14.0,
+      "sum_stop": 1598,
+      "stop_kinds": {
+        "power-safe": 75,
+        "localizing": 20,
+        "full-newton": 1
+      },
+      "strictly_before_fallback": 95,
+      "graph_max": {
+        "H-0": 28,
+        "H-107": 28,
+        "H-53": 28,
+        "L-0": 60,
+        "L-161": 28,
+        "L-323": 28
+      }
+    },
+    "W": {
+      "coverage": [
+        {
+          "budget": 4,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 6,
+          "moment_calls": 0,
+          "moment_errors": 0,
+          "completed_with_fallback": 0,
+          "stop_errors": 0
+        },
+        {
+          "budget": 10,
+          "moment_calls": 56,
+          "moment_errors": 0,
+          "completed_with_fallback": 56,
+          "stop_errors": 0
+        },
+        {
+          "budget": 14,
+          "moment_calls": 83,
+          "moment_errors": 0,
+          "completed_with_fallback": 83,
+          "stop_errors": 0
+        },
+        {
+          "budget": 20,
+          "moment_calls": 92,
+          "moment_errors": 0,
+          "completed_with_fallback": 92,
+          "stop_errors": 0
+        },
+        {
+          "budget": 28,
+          "moment_calls": 96,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        },
+        {
+          "budget": 40,
+          "moment_calls": 96,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        },
+        {
+          "budget": 60,
+          "moment_calls": 96,
+          "moment_errors": 0,
+          "completed_with_fallback": 96,
+          "stop_errors": 0
+        }
+      ],
+      "mean_stop": "205/16",
+      "median_stop": 10.0,
+      "sum_stop": 1230,
+      "stop_kinds": {
+        "polynomial-safe": 56,
+        "localizing": 20,
+        "power-safe": 20
+      },
+      "strictly_before_fallback": 96,
+      "graph_max": {
+        "H-0": 28,
+        "H-107": 28,
+        "H-53": 28,
+        "L-0": 20,
+        "L-161": 14,
+        "L-323": 28
+      }
+    },
+    "full_only": {
+      "sum_budget": 5520,
+      "mean_budget": "115/2",
+      "graph_max": {
+        "H-0": 60,
+        "H-107": 60,
+        "H-53": 60,
+        "L-0": 60,
+        "L-161": 60,
+        "L-323": 60
+      }
+    },
+    "n": 96,
+    "failing": 20,
+    "old_fitted": {
+      "A": {
+        "n": 96,
+        "TP": 11,
+        "FP": 2,
+        "TN": 74,
+        "FN": 9,
+        "balanced": "579/760"
+      },
+      "B": {
+        "n": 96,
+        "TP": 9,
+        "FP": 0,
+        "TN": 76,
+        "FN": 11,
+        "balanced": "29/40"
+      },
+      "C": {
+        "n": 96,
+        "TP": 9,
+        "FP": 1,
+        "TN": 75,
+        "FN": 11,
+        "balanced": "273/380"
+      },
+      "E": {
+        "n": 96,
+        "TP": 7,
+        "FP": 2,
+        "TN": 74,
+        "FN": 13,
+        "balanced": "503/760"
+      }
+    }
+  },
+  "graph_counts": [
+    {
+      "name": "lps-5-29",
+      "counts": [
+        0,
+        12179,
+        0
+      ]
+    },
+    {
+      "name": "whole-conjugation",
+      "counts": [
+        0,
+        12179,
+        0
+      ]
+    },
+    {
+      "name": "H-0",
+      "counts": [
+        104,
+        12075,
+        0
+      ]
+    },
+    {
+      "name": "H-53",
+      "counts": [
+        104,
+        12075,
+        0
+      ]
+    },
+    {
+      "name": "H-107",
+      "counts": [
+        148,
+        12031,
+        0
+      ]
+    },
+    {
+      "name": "L-0",
+      "counts": [
+        56,
+        12123,
+        0
+      ]
+    },
+    {
+      "name": "L-161",
+      "counts": [
+        84,
+        12095,
+        0
+      ]
+    },
+    {
+      "name": "L-323",
+      "counts": [
+        142,
+        12037,
+        0
+      ]
+    }
+  ],
+  "early_class_values_verified": 5576,
+  "full_class_values_verified": 8296,
+  "scored_rows": [
+    {
+      "name": "H-0",
+      "sector": "F02.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "12057739/109099619"
+            ],
+            [
+              "-9364346/109099619"
+            ],
+            [
+              "710822/109099619"
+            ]
+          ],
+          "trace": [
+            "89873412/109099619"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F03.1",
+      "dimension": 29,
+      "counts": [
+        1,
+        28,
+        0
+      ],
+      "regular": [
+        29,
+        812,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F04.1",
+      "dimension": 15,
+      "counts": [
+        1,
+        14,
+        0
+      ],
+      "regular": [
+        15,
+        210,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F04.2",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "335365040584023/5361693088832899",
+              "104341221018/5361693088832899"
+            ],
+            [
+              "-1402592942099611/26808465444164495",
+              "-829083093479/53616930888328990"
+            ],
+            [
+              "20455191955091/4124379299102230",
+              "5976249869/8248758598204460"
+            ]
+          ],
+          "trace": [
+            "9711239132286593/5361693088832899",
+            "-3313504644978/5361693088832899"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F05.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "15515396522655661/138425842357519101",
+              "-1461174791240/138425842357519101"
+            ],
+            [
+              "-1521499891677844/19775120336788443",
+              "2089217656562/138425842357519101"
+            ],
+            [
+              "839801076674404/138425842357519101",
+              "-100807945850/138425842357519101"
+            ]
+          ],
+          "trace": [
+            "385462962928229668/415277527072557303",
+            "221915776671472/415277527072557303"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F05.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "15515396522655661/138425842357519101",
+              "-1461174791240/138425842357519101"
+            ],
+            [
+              "-1521499891677844/19775120336788443",
+              "2089217656562/138425842357519101"
+            ],
+            [
+              "839801076674404/138425842357519101",
+              "-100807945850/138425842357519101"
+            ]
+          ],
+          "trace": [
+            "385462962928229668/415277527072557303",
+            "221915776671472/415277527072557303"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F06.1",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F06.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F06.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "2714703780727335844466245349/45396005041268353950340130689",
+              "6601076231439945954975940/45396005041268353950340130689",
+              "17612040453805569226140/45396005041268353950340130689"
+            ],
+            [
+              "-2316615227027189404289666413/45396005041268353950340130689",
+              "-2884019475366049688887457/45396005041268353950340130689",
+              "-9155528778719990783487/45396005041268353950340130689"
+            ],
+            [
+              "222534014502712015479168034/45396005041268353950340130689",
+              "127698283189702619556933/45396005041268353950340130689",
+              "413746337801485616109/45396005041268353950340130689"
+            ]
+          ],
+          "trace": [
+            "21659773828768521110461441616/45396005041268353950340130689",
+            "-3209845253417638407224896/45396005041268353950340130689",
+            "287553513020927405343044/45396005041268353950340130689"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F07.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-77407952158999871397685521041747609511714341311/1113255031143961412247478809882428177206603040009",
+              "8586977867629073290655571309062848758880980/1113255031143961412247478809882428177206603040009",
+              "30728709491645355274049149489704251633140/1113255031143961412247478809882428177206603040009"
+            ],
+            [
+              "102945698132340836512083292037763539880594850706/1113255031143961412247478809882428177206603040009",
+              "-14623301979826264756482983985516101455997969/1113255031143961412247478809882428177206603040009",
+              "-29031726415588320627192201608824465802017/1113255031143961412247478809882428177206603040009"
+            ],
+            [
+              "-19217347367531126359274474147416646454819614002/1113255031143961412247478809882428177206603040009",
+              "2648564428293329262166995681675712863880656/1113255031143961412247478809882428177206603040009",
+              "3655126808548696153300803812561739915018/1113255031143961412247478809882428177206603040009"
+            ],
+            [
+              "852335995958574387139161018641945446379283246/1113255031143961412247478809882428177206603040009",
+              "-96943338698554435378474270533628245648898/1113255031143961412247478809882428177206603040009",
+              "-114018113074919675506315830292238862700/1113255031143961412247478809882428177206603040009"
+            ]
+          ],
+          "trace": [
+            "1643038153973064942474298044933832520172361007988/1113255031143961412247478809882428177206603040009",
+            "1102223861680424572312804943613164472189872564/1113255031143961412247478809882428177206603040009",
+            "-3370863668966350995815860671435916521987484/1113255031143961412247478809882428177206603040009"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F07.2",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F07.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F08.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "6212246373834656447559828726639880896913/63598390094573170557549684708890640188553",
+              "892907992605053193787770489765580360/21199463364857723519183228236296880062851",
+              "2077934006115504803084816711297800/21199463364857723519183228236296880062851",
+              "-14103906813328637201427354005480/63598390094573170557549684708890640188553"
+            ],
+            [
+              "-134314391699823812567383206407322383745002/1844353312742621946168940856557828565468037",
+              "-13910502030207427721961058404705449402/614784437580873982056313618852609521822679",
+              "-38785354107353260710866089513660490/614784437580873982056313618852609521822679",
+              "223367592588015656951593624394866/1844353312742621946168940856557828565468037"
+            ],
+            [
+              "988746818613157536485765898098118112354/167668482976601995106267350596166233224367",
+              "57344479276955002686221778157024354/55889494325533998368755783532055411074789",
+              "162601589993117176119968660373994/55889494325533998368755783532055411074789",
+              "-922349671403132422770563459486/167668482976601995106267350596166233224367"
+            ]
+          ],
+          "trace": [
+            "1577132539106800586200270493904505917871996/1844353312742621946168940856557828565468037",
+            "-1031576275802762343199157343833224312144/1844353312742621946168940856557828565468037",
+            "-901624121452295168198854272428054000/1844353312742621946168940856557828565468037",
+            "1226887309024482713936378267533392/614784437580873982056313618852609521822679"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F08.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "6212246373834656447559828726639880896913/63598390094573170557549684708890640188553",
+              "892907992605053193787770489765580360/21199463364857723519183228236296880062851",
+              "2077934006115504803084816711297800/21199463364857723519183228236296880062851",
+              "-14103906813328637201427354005480/63598390094573170557549684708890640188553"
+            ],
+            [
+              "-134314391699823812567383206407322383745002/1844353312742621946168940856557828565468037",
+              "-13910502030207427721961058404705449402/614784437580873982056313618852609521822679",
+              "-38785354107353260710866089513660490/614784437580873982056313618852609521822679",
+              "223367592588015656951593624394866/1844353312742621946168940856557828565468037"
+            ],
+            [
+              "988746818613157536485765898098118112354/167668482976601995106267350596166233224367",
+              "57344479276955002686221778157024354/55889494325533998368755783532055411074789",
+              "162601589993117176119968660373994/55889494325533998368755783532055411074789",
+              "-922349671403132422770563459486/167668482976601995106267350596166233224367"
+            ]
+          ],
+          "trace": [
+            "1577132539106800586200270493904505917871996/1844353312742621946168940856557828565468037",
+            "-1031576275802762343199157343833224312144/1844353312742621946168940856557828565468037",
+            "-901624121452295168198854272428054000/1844353312742621946168940856557828565468037",
+            "1226887309024482713936378267533392/614784437580873982056313618852609521822679"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F08.3",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "6212246373834656447559828726639880896913/63598390094573170557549684708890640188553",
+              "892907992605053193787770489765580360/21199463364857723519183228236296880062851",
+              "2077934006115504803084816711297800/21199463364857723519183228236296880062851",
+              "-14103906813328637201427354005480/63598390094573170557549684708890640188553"
+            ],
+            [
+              "-134314391699823812567383206407322383745002/1844353312742621946168940856557828565468037",
+              "-13910502030207427721961058404705449402/614784437580873982056313618852609521822679",
+              "-38785354107353260710866089513660490/614784437580873982056313618852609521822679",
+              "223367592588015656951593624394866/1844353312742621946168940856557828565468037"
+            ],
+            [
+              "988746818613157536485765898098118112354/167668482976601995106267350596166233224367",
+              "57344479276955002686221778157024354/55889494325533998368755783532055411074789",
+              "162601589993117176119968660373994/55889494325533998368755783532055411074789",
+              "-922349671403132422770563459486/167668482976601995106267350596166233224367"
+            ]
+          ],
+          "trace": [
+            "1577132539106800586200270493904505917871996/1844353312742621946168940856557828565468037",
+            "-1031576275802762343199157343833224312144/1844353312742621946168940856557828565468037",
+            "-901624121452295168198854272428054000/1844353312742621946168940856557828565468037",
+            "1226887309024482713936378267533392/614784437580873982056313618852609521822679"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F08.4",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "6212246373834656447559828726639880896913/63598390094573170557549684708890640188553",
+              "892907992605053193787770489765580360/21199463364857723519183228236296880062851",
+              "2077934006115504803084816711297800/21199463364857723519183228236296880062851",
+              "-14103906813328637201427354005480/63598390094573170557549684708890640188553"
+            ],
+            [
+              "-134314391699823812567383206407322383745002/1844353312742621946168940856557828565468037",
+              "-13910502030207427721961058404705449402/614784437580873982056313618852609521822679",
+              "-38785354107353260710866089513660490/614784437580873982056313618852609521822679",
+              "223367592588015656951593624394866/1844353312742621946168940856557828565468037"
+            ],
+            [
+              "988746818613157536485765898098118112354/167668482976601995106267350596166233224367",
+              "57344479276955002686221778157024354/55889494325533998368755783532055411074789",
+              "162601589993117176119968660373994/55889494325533998368755783532055411074789",
+              "-922349671403132422770563459486/167668482976601995106267350596166233224367"
+            ]
+          ],
+          "trace": [
+            "1577132539106800586200270493904505917871996/1844353312742621946168940856557828565468037",
+            "-1031576275802762343199157343833224312144/1844353312742621946168940856557828565468037",
+            "-901624121452295168198854272428054000/1844353312742621946168940856557828565468037",
+            "1226887309024482713936378267533392/614784437580873982056313618852609521822679"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F02.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "34657/310467"
+            ],
+            [
+              "-16653/206978"
+            ],
+            [
+              "3877/620934"
+            ]
+          ],
+          "trace": [
+            "81660/103489"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F03.1",
+      "dimension": 29,
+      "counts": [
+        1,
+        28,
+        0
+      ],
+      "regular": [
+        29,
+        812,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F04.1",
+      "dimension": 15,
+      "counts": [
+        1,
+        14,
+        0
+      ],
+      "regular": [
+        15,
+        210,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F04.2",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F05.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-63072679155888223753079677501/1230044950369375646926858526619",
+              "18971359717691079788462360/1230044950369375646926858526619"
+            ],
+            [
+              "10110966510922080956168386894/136671661152152849658539836291",
+              "-3245542001284154883356662/136671661152152849658539836291"
+            ],
+            [
+              "-1974602138532129827151312648/136671661152152849658539836291",
+              "661882686565870799151418/136671661152152849658539836291"
+            ],
+            [
+              "822713919534369584539294262/1230044950369375646926858526619",
+              "-227193933890459759716171/1230044950369375646926858526619"
+            ]
+          ],
+          "trace": [
+            "209403887660699617820360782606/1230044950369375646926858526619",
+            "-381212552403754958130300116/1230044950369375646926858526619"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F05.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "306229804122685769/2883330948511125729",
+              "-121520416373440/2883330948511125729"
+            ],
+            [
+              "-236266875110320922/2883330948511125729",
+              "68635304295592/2883330948511125729"
+            ],
+            [
+              "18256096616487146/2883330948511125729",
+              "-3127964173846/2883330948511125729"
+            ]
+          ],
+          "trace": [
+            "71288544674545580/99425205121073301",
+            "-82928255321200/99425205121073301"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F06.1",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F06.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "3502596139692995148304673111/49274100870658952616452683511",
+              "4815057006033009956480500/49274100870658952616452683511",
+              "13873609947975880052720/49274100870658952616452683511"
+            ],
+            [
+              "-2868036663318943960943795880/49274100870658952616452683511",
+              "-2747497011481549559651685/49274100870658952616452683511",
+              "-8223798713548942796756/49274100870658952616452683511"
+            ],
+            [
+              "257830594993362091717559820/49274100870658952616452683511",
+              "125337208058994953091383/49274100870658952616452683511",
+              "376505910807507439706/49274100870658952616452683511"
+            ]
+          ],
+          "trace": [
+            "71344794110894882396137593472/49274100870658952616452683511",
+            "-173628532433642910178864680/49274100870658952616452683511",
+            "-180717495398707238677776/49274100870658952616452683511"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F06.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "3502596139692995148304673111/49274100870658952616452683511",
+              "4815057006033009956480500/49274100870658952616452683511",
+              "13873609947975880052720/49274100870658952616452683511"
+            ],
+            [
+              "-2868036663318943960943795880/49274100870658952616452683511",
+              "-2747497011481549559651685/49274100870658952616452683511",
+              "-8223798713548942796756/49274100870658952616452683511"
+            ],
+            [
+              "257830594993362091717559820/49274100870658952616452683511",
+              "125337208058994953091383/49274100870658952616452683511",
+              "376505910807507439706/49274100870658952616452683511"
+            ]
+          ],
+          "trace": [
+            "71344794110894882396137593472/49274100870658952616452683511",
+            "-173628532433642910178864680/49274100870658952616452683511",
+            "-180717495398707238677776/49274100870658952616452683511"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F07.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-43121750781449991217272619518537282558125814833/1121697675993752671063426541376733530629452386287",
+              "31166933479469398555475521081091531384550540/1121697675993752671063426541376733530629452386287",
+              "-51327260089784581542382486022307559189540/1121697675993752671063426541376733530629452386287"
+            ],
+            [
+              "66264301167157071004218822695364357917006608976/1121697675993752671063426541376733530629452386287",
+              "-43137024874714076976864137760464630017390567/1121697675993752671063426541376733530629452386287",
+              "73687101616895791324965022734862853975837/1121697675993752671063426541376733530629452386287"
+            ],
+            [
+              "-13784740531228033727777583089243037707575564426/1121697675993752671063426541376733530629452386287",
+              "6555415477232387586402022175528616047707112/1121697675993752671063426541376733530629452386287",
+              "-10919029484705191863668382184035380928218/1121697675993752671063426541376733530629452386287"
+            ],
+            [
+              "669178701990409341663419492835649842234708974/1121697675993752671063426541376733530629452386287",
+              "-223824078359767861697375204510405668764948/1121697675993752671063426541376733530629452386287",
+              "368149627704243187563804363117400356370/1121697675993752671063426541376733530629452386287"
+            ]
+          ],
+          "trace": [
+            "2092104609202002332324007937490022364666022583300/1121697675993752671063426541376733530629452386287",
+            "1648138283096682088894240646671671280626465316/1121697675993752671063426541376733530629452386287",
+            "-4202471277373960761451011356856432563679432/1121697675993752671063426541376733530629452386287"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F07.2",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F07.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "64471571401570736563522644459/569028530375207276454145802059",
+              "-10916656334306210535710900/569028530375207276454145802059",
+              "-13550441006160347347720/569028530375207276454145802059"
+            ],
+            [
+              "-44811032294990797875496758960/569028530375207276454145802059",
+              "7287642075190327984605525/569028530375207276454145802059",
+              "2459318233683026150506/569028530375207276454145802059"
+            ],
+            [
+              "3501944012183631243501395842/569028530375207276454145802059",
+              "-337090462923750872890999/569028530375207276454145802059",
+              "-89089809168750439156/569028530375207276454145802059"
+            ]
+          ],
+          "trace": [
+            "1350800866187165451902008705216/569028530375207276454145802059",
+            "582801272738571639520465560/569028530375207276454145802059",
+            "-1863205315367703557724064/569028530375207276454145802059"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F08.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "17715161556152567394852370474743855355607/158967237467849106166046104090981668690327",
+              "-12857918993364556041583618267142226520/158967237467849106166046104090981668690327",
+              "-5738153000246107519529556264925160/158967237467849106166046104090981668690327",
+              "35392788583241895928400926660480/158967237467849106166046104090981668690327"
+            ],
+            [
+              "-142442908559794904946756325773996678408224/1748639612146340167826507145000798355593597",
+              "61735907545462416297344569542132156386/1748639612146340167826507145000798355593597",
+              "50645929554250150657314923822361358/1748639612146340167826507145000798355593597",
+              "-60723810501153457117528575662968/582879870715446722608835715000266118531199"
+            ],
+            [
+              "3668859171853800021181881321048791262372/582879870715446722608835715000266118531199",
+              "-2733202604955595523723678974760196590/1748639612146340167826507145000798355593597",
+              "-2374497270205739576078683393832626/1748639612146340167826507145000798355593597",
+              "8135269889133866429598260866282/1748639612146340167826507145000798355593597"
+            ]
+          ],
+          "trace": [
+            "1760139512015304629741356891521948431037932/1748639612146340167826507145000798355593597",
+            "1396114543592806337064761971862970600608/1748639612146340167826507145000798355593597",
+            "-866075992175636851425991044895948160/1748639612146340167826507145000798355593597",
+            "-3472253570249443829897673956551568/1748639612146340167826507145000798355593597"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F08.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "17715161556152567394852370474743855355607/158967237467849106166046104090981668690327",
+              "-12857918993364556041583618267142226520/158967237467849106166046104090981668690327",
+              "-5738153000246107519529556264925160/158967237467849106166046104090981668690327",
+              "35392788583241895928400926660480/158967237467849106166046104090981668690327"
+            ],
+            [
+              "-142442908559794904946756325773996678408224/1748639612146340167826507145000798355593597",
+              "61735907545462416297344569542132156386/1748639612146340167826507145000798355593597",
+              "50645929554250150657314923822361358/1748639612146340167826507145000798355593597",
+              "-60723810501153457117528575662968/582879870715446722608835715000266118531199"
+            ],
+            [
+              "3668859171853800021181881321048791262372/582879870715446722608835715000266118531199",
+              "-2733202604955595523723678974760196590/1748639612146340167826507145000798355593597",
+              "-2374497270205739576078683393832626/1748639612146340167826507145000798355593597",
+              "8135269889133866429598260866282/1748639612146340167826507145000798355593597"
+            ]
+          ],
+          "trace": [
+            "1760139512015304629741356891521948431037932/1748639612146340167826507145000798355593597",
+            "1396114543592806337064761971862970600608/1748639612146340167826507145000798355593597",
+            "-866075992175636851425991044895948160/1748639612146340167826507145000798355593597",
+            "-3472253570249443829897673956551568/1748639612146340167826507145000798355593597"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F08.3",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-1394988089784108123260702379240078359757598907998265783565023563/23605822432551119749590683400105248155381640596442481628391513037",
+              "-130315661370923769146874226944263235938102211845379271527860/23605822432551119749590683400105248155381640596442481628391513037",
+              "336462390583596007548920177125377158385377334494313460520/23605822432551119749590683400105248155381640596442481628391513037",
+              "147746683671240854124843494070051417613046675716487940/7868607477517039916530227800035082718460546865480827209463837679"
+            ],
+            [
+              "22655989718218544679263319228761415804063393087133461001777456370/259664046758062317245497517401157729709198046560867297912306643407",
+              "2670895829432430842593758197382872837850294346280847190997601/86554682252687439081832505800385909903066015520289099304102214469",
+              "-2205582324928685388033725618092848563320541282806315056922/86554682252687439081832505800385909903066015520289099304102214469",
+              "-17969846009726798245277324677078521665914147584137428741/259664046758062317245497517401157729709198046560867297912306643407"
+            ],
+            [
+              "-4346288817874741215017001193610072970014182896235944530448436942/259664046758062317245497517401157729709198046560867297912306643407",
+              "-397086982848400001393936290558860728014611942242706595340088/86554682252687439081832505800385909903066015520289099304102214469",
+              "432655116339608239315975788420129290595462492331579831058/86554682252687439081832505800385909903066015520289099304102214469",
+              "2273934222587252125527047465940995608129054885526604482/259664046758062317245497517401157729709198046560867297912306643407"
+            ],
+            [
+              "195050581066401637377862417055199932948867116412569601709418444/259664046758062317245497517401157729709198046560867297912306643407",
+              "39710512740901789072214209165505924867729474280587031866882/259664046758062317245497517401157729709198046560867297912306643407",
+              "-48819035801028539997523191370870422957195208063619292740/259664046758062317245497517401157729709198046560867297912306643407",
+              "-23127183725063159728808013672464146113107064284439055/86554682252687439081832505800385909903066015520289099304102214469"
+            ]
+          ],
+          "trace": [
+            "81022826740270035233489203226833939915097773563798309802379471270/259664046758062317245497517401157729709198046560867297912306643407",
+            "223034144657146240761981943677090993269812882401002500056350308/259664046758062317245497517401157729709198046560867297912306643407",
+            "-1455412587444873065317401898880645370399496081393430040856/259664046758062317245497517401157729709198046560867297912306643407",
+            "-220928604900649379307534455520818408748028413133095690480/86554682252687439081832505800385909903066015520289099304102214469"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-53",
+      "sector": "F08.4",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "17715161556152567394852370474743855355607/158967237467849106166046104090981668690327",
+              "-12857918993364556041583618267142226520/158967237467849106166046104090981668690327",
+              "-5738153000246107519529556264925160/158967237467849106166046104090981668690327",
+              "35392788583241895928400926660480/158967237467849106166046104090981668690327"
+            ],
+            [
+              "-142442908559794904946756325773996678408224/1748639612146340167826507145000798355593597",
+              "61735907545462416297344569542132156386/1748639612146340167826507145000798355593597",
+              "50645929554250150657314923822361358/1748639612146340167826507145000798355593597",
+              "-60723810501153457117528575662968/582879870715446722608835715000266118531199"
+            ],
+            [
+              "3668859171853800021181881321048791262372/582879870715446722608835715000266118531199",
+              "-2733202604955595523723678974760196590/1748639612146340167826507145000798355593597",
+              "-2374497270205739576078683393832626/1748639612146340167826507145000798355593597",
+              "8135269889133866429598260866282/1748639612146340167826507145000798355593597"
+            ]
+          ],
+          "trace": [
+            "1760139512015304629741356891521948431037932/1748639612146340167826507145000798355593597",
+            "1396114543592806337064761971862970600608/1748639612146340167826507145000798355593597",
+            "-866075992175636851425991044895948160/1748639612146340167826507145000798355593597",
+            "-3472253570249443829897673956551568/1748639612146340167826507145000798355593597"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F02.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "11492487/103666247"
+            ],
+            [
+              "-7846192/103666247"
+            ],
+            [
+              "622744/103666247"
+            ]
+          ],
+          "trace": [
+            "82717124/103666247"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F03.1",
+      "dimension": 29,
+      "counts": [
+        2,
+        27,
+        0
+      ],
+      "regular": [
+        58,
+        783,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F04.1",
+      "dimension": 15,
+      "counts": [
+        1,
+        14,
+        0
+      ],
+      "regular": [
+        15,
+        210,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F04.2",
+      "dimension": 15,
+      "counts": [
+        1,
+        14,
+        0
+      ],
+      "regular": [
+        15,
+        210,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F05.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "2271762017103629/21847996936051789",
+              "-265150066240/21847996936051789"
+            ],
+            [
+              "-1710787909005312/21847996936051789",
+              "53215978192/21847996936051789"
+            ],
+            [
+              "134479982747636/21847996936051789",
+              "-1997923744/21847996936051789"
+            ]
+          ],
+          "trace": [
+            "13657962330117996/21847996936051789",
+            "-2234190454016/21847996936051789"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F05.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "2271762017103629/21847996936051789",
+              "-265150066240/21847996936051789"
+            ],
+            [
+              "-1710787909005312/21847996936051789",
+              "53215978192/21847996936051789"
+            ],
+            [
+              "134479982747636/21847996936051789",
+              "-1997923744/21847996936051789"
+            ]
+          ],
+          "trace": [
+            "13657962330117996/21847996936051789",
+            "-2234190454016/21847996936051789"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F06.1",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F06.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F06.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "331195878582368485447424909/6169316183433841397472881509",
+              "1046329706225075497447050/6169316183433841397472881509",
+              "3030771923357940407530/6169316183433841397472881509"
+            ],
+            [
+              "-373698670189434937620724340/6169316183433841397472881509",
+              "-666389935333028682715885/12338632366867682794945763018",
+              "-1992745711060963690793/12338632366867682794945763018"
+            ],
+            [
+              "66560468543200858322199717/12338632366867682794945763018",
+              "28087848235526056648559/12338632366867682794945763018",
+              "42241712968129241251/6169316183433841397472881509"
+            ]
+          ],
+          "trace": [
+            "2098801727171618628908764890/6169316183433841397472881509",
+            "-1498845790355992759452706/6169316183433841397472881509",
+            "43903441586658961204380/6169316183433841397472881509"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F07.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-41134018583867494549107208510849968723952785717/1358240603047663967860626308316497889314316931963",
+              "53679582130169673800167227457800528630270780/1358240603047663967860626308316497889314316931963",
+              "-75219560542786488814078223975789996923460/1358240603047663967860626308316497889314316931963"
+            ],
+            [
+              "72589817690287436916842197113081581792222899124/1358240603047663967860626308316497889314316931963",
+              "-75416480298494839764817844374737347086400499/1358240603047663967860626308316497889314316931963",
+              "92509758759029765049328157281657720051013/1358240603047663967860626308316497889314316931963"
+            ],
+            [
+              "-16627611140908973042648549933911499814337542982/1358240603047663967860626308316497889314316931963",
+              "12711256851953651173689137236809074325144508/1358240603047663967860626308316497889314316931963",
+              "-13277434026943479623282708459234606292762/1358240603047663967860626308316497889314316931963"
+            ],
+            [
+              "824827840523671492641538693516289518491103616/1358240603047663967860626308316497889314316931963",
+              "-453731589617716668497433154335835414620008/1358240603047663967860626308316497889314316931963",
+              "441999749517447879642574807754559764126/1358240603047663967860626308316497889314316931963"
+            ]
+          ],
+          "trace": [
+            "3180963253450915906841340789465297425281419097872/1358240603047663967860626308316497889314316931963",
+            "2645965423780452928753895405085018925281050552/1358240603047663967860626308316497889314316931963",
+            "-7607574520590358980109231262156281900369544/1358240603047663967860626308316497889314316931963"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F07.2",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F07.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F08.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F08.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "220546262502101549447127576700994764413577/2018984002810293109285758318063257995154697",
+              "-11788125758274739655203462514215215360/672994667603431036428586106021085998384899",
+              "-42842910067316595751668128925534960/672994667603431036428586106021085998384899",
+              "162574189819553135161546709397760/2018984002810293109285758318063257995154697"
+            ],
+            [
+              "-160672075636609519282521319699199846309504/2018984002810293109285758318063257995154697",
+              "-1654859344409978242508475358470421952/672994667603431036428586106021085998384899",
+              "23573290863543196037994115600864588/672994667603431036428586106021085998384899",
+              "-29953280757045232375938964667648/2018984002810293109285758318063257995154697"
+            ],
+            [
+              "4176566044200318287907547612788550130776/672994667603431036428586106021085998384899",
+              "112213281616185761263432424209059136/672994667603431036428586106021085998384899",
+              "-1071557268008868312520535457729392/672994667603431036428586106021085998384899",
+              "363742854434459593631027153296/672994667603431036428586106021085998384899"
+            ]
+          ],
+          "trace": [
+            "1615154430452705987983261011696588377039996/2018984002810293109285758318063257995154697",
+            "873286450338658030878710134554990817152/672994667603431036428586106021085998384899",
+            "-13208336959870611242433480575387904/672994667603431036428586106021085998384899",
+            "-7301045910187231658414305521533056/2018984002810293109285758318063257995154697"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F08.3",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-4955372184498406634791924270405739675455113022278666427324052391/74208539688362195771608480487773562162905335239018564186050908289",
+              "7593059973048654208727407669067812515197828769930837256177820/222625619065086587314825441463320686488716005717055692558152724867",
+              "29240162847394366709661931938168783095147211300142553936440/222625619065086587314825441463320686488716005717055692558152724867",
+              "-47701720156611735286074356525366243586293347615598294740/222625619065086587314825441463320686488716005717055692558152724867"
+            ],
+            [
+              "6225563032943312976961383069779258289391498842245516386419627714/74208539688362195771608480487773562162905335239018564186050908289",
+              "5037945886868225686748820739598832102233359752915474440983829/222625619065086587314825441463320686488716005717055692558152724867",
+              "-15042966376764797580298638790311851544353340779355591135062/222625619065086587314825441463320686488716005717055692558152724867",
+              "1738865311516936236989332201401546560527540519976899937/222625619065086587314825441463320686488716005717055692558152724867"
+            ],
+            [
+              "-3492151640353427804370528067422173312545435357641323144841231052/222625619065086587314825441463320686488716005717055692558152724867",
+              "-1486155457047109926123971850497860099362415657078025586714436/222625619065086587314825441463320686488716005717055692558152724867",
+              "1552418005701380319032549313657388989019654936440106539712/222625619065086587314825441463320686488716005717055692558152724867",
+              "2433482019921266542607646492625660017775090806748857580/222625619065086587314825441463320686488716005717055692558152724867"
+            ],
+            [
+              "157602326222919268793716182132081466646220694663211245823929955/222625619065086587314825441463320686488716005717055692558152724867",
+              "60763775638553850313235614717262448148137654875371238576240/222625619065086587314825441463320686488716005717055692558152724867",
+              "-43668504699081317839588610199360918476992796286134168390/222625619065086587314825441463320686488716005717055692558152724867",
+              "-120058549255279200812096360569116086841786723185435342/222625619065086587314825441463320686488716005717055692558152724867"
+            ]
+          ],
+          "trace": [
+            "19012018524083028852679980061566952304911807431723069221425496298/74208539688362195771608480487773562162905335239018564186050908289",
+            "106082735269338910418910923079973539131758160436424820982509248/222625619065086587314825441463320686488716005717055692558152724867",
+            "-51954527279455417665563951709996011898038374372068360430792/222625619065086587314825441463320686488716005717055692558152724867",
+            "-254161629797552170775625316736444651961984588482381586956/222625619065086587314825441463320686488716005717055692558152724867"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "H-107",
+      "sector": "F08.4",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F02.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-37967668102974273635969096/531370159603957848613494899"
+            ],
+            [
+              "440587132898813644133367939/2125480638415831394453979596"
+            ],
+            [
+              "-216885117793497716764377457/2125480638415831394453979596"
+            ],
+            [
+              "36278295030736412112926625/2125480638415831394453979596"
+            ],
+            [
+              "-1212695275583879496268821/1062740319207915697226989798"
+            ],
+            [
+              "55642432409750213817091/2125480638415831394453979596"
+            ]
+          ],
+          "trace": [
+            "128172047389019269038352162/531370159603957848613494899"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F03.1",
+      "dimension": 29,
+      "counts": [
+        0,
+        29,
+        0
+      ],
+      "regular": [
+        0,
+        841,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 40
+        },
+        "moment_correct": true,
+        "stop_budget": 40,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-418592113250645042788379/9882303209982459157835021"
+            ],
+            [
+              "1444903759928341793605666/9882303209982459157835021"
+            ],
+            [
+              "-3490666441814729632151964/49411516049912295789175105"
+            ],
+            [
+              "590478665844272609304757/49411516049912295789175105"
+            ],
+            [
+              "-40258148290056038910452/49411516049912295789175105"
+            ],
+            [
+              "943985961563752670543/49411516049912295789175105"
+            ]
+          ],
+          "trace": [
+            "11906067410149778255969661/49411516049912295789175105"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F04.1",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F04.2",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F05.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-182082236568185757027897389/3043874543608972974959418051",
+              "42787526384807486753980/3043874543608972974959418051"
+            ],
+            [
+              "75831421434548875810312124/1014624847869657658319806017",
+              "-39550414500865859535133/1014624847869657658319806017"
+            ],
+            [
+              "-42310531350569498709708790/3043874543608972974959418051",
+              "22598137869784645211645/3043874543608972974959418051"
+            ],
+            [
+              "216670611587944800934057/338208282623219219439935339",
+              "-93180802836759916657/338208282623219219439935339"
+            ]
+          ],
+          "trace": [
+            "2148823333719537479765465428/3043874543608972974959418051",
+            "170245418734490903026792/3043874543608972974959418051"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F05.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-182082236568185757027897389/3043874543608972974959418051",
+              "42787526384807486753980/3043874543608972974959418051"
+            ],
+            [
+              "75831421434548875810312124/1014624847869657658319806017",
+              "-39550414500865859535133/1014624847869657658319806017"
+            ],
+            [
+              "-42310531350569498709708790/3043874543608972974959418051",
+              "22598137869784645211645/3043874543608972974959418051"
+            ],
+            [
+              "216670611587944800934057/338208282623219219439935339",
+              "-93180802836759916657/338208282623219219439935339"
+            ]
+          ],
+          "trace": [
+            "2148823333719537479765465428/3043874543608972974959418051",
+            "170245418734490903026792/3043874543608972974959418051"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F06.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-6584109109550780195288935109291477817749121/1009722541299765859465148023816920684748662019",
+              "-134650624711121771036959907760723879792840/1009722541299765859465148023816920684748662019",
+              "-588293261860525786702038583113206768380/1009722541299765859465148023816920684748662019"
+            ],
+            [
+              "51471039292324862742429177602235893352552837/1009722541299765859465148023816920684748662019",
+              "21694933661948762357735558229262957804342/1009722541299765859465148023816920684748662019",
+              "331969518310396874769197797384276955679/1009722541299765859465148023816920684748662019"
+            ],
+            [
+              "-10527053805644423344409433969057762904793854/1009722541299765859465148023816920684748662019",
+              "-5144511303143567390585509402237662807435/1009722541299765859465148023816920684748662019",
+              "-56266847435815317720470688311453224643/1009722541299765859465148023816920684748662019"
+            ],
+            [
+              "524713423352573590321953374313074932179112/1009722541299765859465148023816920684748662019",
+              "219819559091196685014556563008816230835/1009722541299765859465148023816920684748662019",
+              "2056955233747339422438294745001119689/1009722541299765859465148023816920684748662019"
+            ]
+          ],
+          "trace": [
+            "-50300769644816664454218582232053935301981928/1009722541299765859465148023816920684748662019",
+            "854391551228216293767323769244959920360284/1009722541299765859465148023816920684748662019",
+            "3861219944849126766390477796453891636792/1009722541299765859465148023816920684748662019"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F06.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F06.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-233801079133695644396636783/5292991443416906936457056417",
+              "3469083851882779018005280/5292991443416906936457056417",
+              "8723059111840505091010/5292991443416906936457056417"
+            ],
+            [
+              "-163769564737782703078546460/5292991443416906936457056417",
+              "-986009787865125267449254/5292991443416906936457056417",
+              "-5099310183662698447941/10585982886833813872914112834"
+            ],
+            [
+              "22005459543265641606061556/5292991443416906936457056417",
+              "81255559527098631654899/10585982886833813872914112834",
+              "105675106811966198471/5292991443416906936457056417"
+            ]
+          ],
+          "trace": [
+            "-217832950979611674065802/5292991443416906936457056417",
+            "12594056650852174079691470/5292991443416906936457056417",
+            "52517489567007628729664/5292991443416906936457056417"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F07.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-712301216492227128154716768317198296634628257/7856418482958922910264031455879857583994911363",
+              "-59991466930249875472034801499366967514120/7856418482958922910264031455879857583994911363",
+              "310818458083435739502124782668251446020/7856418482958922910264031455879857583994911363"
+            ],
+            [
+              "829672807729635382388279013422081989890847381/7856418482958922910264031455879857583994911363",
+              "-103368695595832058444704185123757185288994/7856418482958922910264031455879857583994911363",
+              "129528134019697560514433318443542425999/7856418482958922910264031455879857583994911363"
+            ],
+            [
+              "-143365439871590332667709476181725370597131600/7856418482958922910264031455879857583994911363",
+              "23056188920416026837211039129547900146415/7856418482958922910264031455879857583994911363",
+              "-52709664272738406007642525060230922015/7856418482958922910264031455879857583994911363"
+            ],
+            [
+              "6165179936686821932217119803555695540208154/7856418482958922910264031455879857583994911363",
+              "-886888773664939961314787143480581173159/7856418482958922910264031455879857583994911363",
+              "2272810571327246931658277359069158605/7856418482958922910264031455879857583994911363"
+            ]
+          ],
+          "trace": [
+            "17016348743876330953570907357236381025309457360/7856418482958922910264031455879857583994911363",
+            "8657166901190866553301639116615354390175492/7856418482958922910264031455879857583994911363",
+            "-28991551043449030095353323679164247290488/7856418482958922910264031455879857583994911363"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F07.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": null,
+        "moment_correct": true,
+        "stop_budget": 60,
+        "stop_kind": "full-newton",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-346658578161482461964374159956647027755359114575745606508388389964587588692149695692922809/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "-67623899428948006799853078382802564811273909926248181259089545534467720753129024129740/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "390557926377057219422498423576821331381275568720340393109467440980949492844127723100/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+            ],
+            [
+              "1295275801257920324064114964322595442024041578590219055061688471453885826954372892196029162/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "283128958527103392793323326711380254124570001562108316329350015026567078057745985500367/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "-1491863949568466652221461684473321938704903039500490144744049382606747644851695926775/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+            ],
+            [
+              "-743400139579348790156215975188006059488956236965373650626336731576233355729767025385007418/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "-243798846197276249967597253617159227537095898064323837436505621895016096718122940248034/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "964750043928009536308761098468587857862118832337789378529233903829767664859258857791/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+            ],
+            [
+              "136975998352779565604940397838553514904901530875409190483993867016955679400673140311059690/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "54170602899310740086402965597103291509351339423342861199926129278329091121226727211427/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "-188071471252872260058132501414024073645140092889020408255453550291872752300798190998/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+            ],
+            [
+              "-9805058474691190947188200226232577154753293589503920231241502048774037149340664435131915/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "-4311214700543605946133563053252827178782908648269964349151294657176370721720691112318/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "13865311424366767986956641001124920182594868503878353198381647987068305403798645538/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+            ],
+            [
+              "234963225939276574725659375202613041038823895210636240675770433601174114917660082169510/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "108860660031340128383787078667076532821129031700270319716897640288936297297607545529/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+              "-334478548244348855045781329059168801798809051631937354564799161536468721481534847/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+            ]
+          ],
+          "trace": [
+            "6076334465957854227291741953350575992300668892407266311581925928276365128767550236793482272/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+            "2957242485820014154044974872614283207748459140601873759879843270711337255331434660581292/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231",
+            "-11853656814435712370389426524121770158369557469317899749465261340893998184907018333248/7079755492588420368352682210870343820064715027761432279966684264176445705879573804027813231"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F07.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-712301216492227128154716768317198296634628257/7856418482958922910264031455879857583994911363",
+              "-59991466930249875472034801499366967514120/7856418482958922910264031455879857583994911363",
+              "310818458083435739502124782668251446020/7856418482958922910264031455879857583994911363"
+            ],
+            [
+              "829672807729635382388279013422081989890847381/7856418482958922910264031455879857583994911363",
+              "-103368695595832058444704185123757185288994/7856418482958922910264031455879857583994911363",
+              "129528134019697560514433318443542425999/7856418482958922910264031455879857583994911363"
+            ],
+            [
+              "-143365439871590332667709476181725370597131600/7856418482958922910264031455879857583994911363",
+              "23056188920416026837211039129547900146415/7856418482958922910264031455879857583994911363",
+              "-52709664272738406007642525060230922015/7856418482958922910264031455879857583994911363"
+            ],
+            [
+              "6165179936686821932217119803555695540208154/7856418482958922910264031455879857583994911363",
+              "-886888773664939961314787143480581173159/7856418482958922910264031455879857583994911363",
+              "2272810571327246931658277359069158605/7856418482958922910264031455879857583994911363"
+            ]
+          ],
+          "trace": [
+            "17016348743876330953570907357236381025309457360/7856418482958922910264031455879857583994911363",
+            "8657166901190866553301639116615354390175492/7856418482958922910264031455879857583994911363",
+            "-28991551043449030095353323679164247290488/7856418482958922910264031455879857583994911363"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F08.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F08.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "599521876197267002598309754058085165347/6337065433172777143947621070835964731607",
+              "241777764169727836958850842595546160/6337065433172777143947621070835964731607",
+              "397613880207060719760405448223540/6337065433172777143947621070835964731607",
+              "-509529381091912824276021722380/2112355144390925714649207023611988243869"
+            ],
+            [
+              "-153493493784735117885955780541448681329/2112355144390925714649207023611988243869",
+              "-28714787036219178555645690823869716/2112355144390925714649207023611988243869",
+              "-10284616429014767238116271124459/2112355144390925714649207023611988243869",
+              "94215911647222968822752203299/2112355144390925714649207023611988243869"
+            ],
+            [
+              "37367882960149043036266645373162001115/6337065433172777143947621070835964731607",
+              "3702773645008557190949726517091592/6337065433172777143947621070835964731607",
+              "548657763834563286316427048110/6337065433172777143947621070835964731607",
+              "-3436972129631366380447555859/2112355144390925714649207023611988243869"
+            ]
+          ],
+          "trace": [
+            "14362907511258529228308454111913965047692/6337065433172777143947621070835964731607",
+            "33244015390743669262476846796853369656/6337065433172777143947621070835964731607",
+            "-21564988523035214744935123093947040/6337065433172777143947621070835964731607",
+            "-25567118921126763708826765903392/2112355144390925714649207023611988243869"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F08.3",
+      "dimension": 28,
+      "counts": [
+        2,
+        26,
+        0
+      ],
+      "regular": [
+        56,
+        728,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F08.4",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "599521876197267002598309754058085165347/6337065433172777143947621070835964731607",
+              "241777764169727836958850842595546160/6337065433172777143947621070835964731607",
+              "397613880207060719760405448223540/6337065433172777143947621070835964731607",
+              "-509529381091912824276021722380/2112355144390925714649207023611988243869"
+            ],
+            [
+              "-153493493784735117885955780541448681329/2112355144390925714649207023611988243869",
+              "-28714787036219178555645690823869716/2112355144390925714649207023611988243869",
+              "-10284616429014767238116271124459/2112355144390925714649207023611988243869",
+              "94215911647222968822752203299/2112355144390925714649207023611988243869"
+            ],
+            [
+              "37367882960149043036266645373162001115/6337065433172777143947621070835964731607",
+              "3702773645008557190949726517091592/6337065433172777143947621070835964731607",
+              "548657763834563286316427048110/6337065433172777143947621070835964731607",
+              "-3436972129631366380447555859/2112355144390925714649207023611988243869"
+            ]
+          ],
+          "trace": [
+            "14362907511258529228308454111913965047692/6337065433172777143947621070835964731607",
+            "33244015390743669262476846796853369656/6337065433172777143947621070835964731607",
+            "-21564988523035214744935123093947040/6337065433172777143947621070835964731607",
+            "-25567118921126763708826765903392/2112355144390925714649207023611988243869"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F02.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-498818893997/9746819582383"
+            ],
+            [
+              "768881103699/9746819582383"
+            ],
+            [
+              "-155370397174/9746819582383"
+            ],
+            [
+              "7127021909/9746819582383"
+            ]
+          ],
+          "trace": [
+            "2519270441800/9746819582383"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F03.1",
+      "dimension": 29,
+      "counts": [
+        0,
+        29,
+        0
+      ],
+      "regular": [
+        0,
+        841,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "30277/314592"
+            ],
+            [
+              "-86717/1258368"
+            ],
+            [
+              "2393/419456"
+            ]
+          ],
+          "trace": [
+            "14895/26216"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F04.1",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F04.2",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F05.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-71573111529785788345338733/903662975269109805473093667",
+              "-30750401707090481914000/903662975269109805473093667"
+            ],
+            [
+              "8848817247440844175573340/82151179569919073224826697",
+              "545915675928278722460/82151179569919073224826697"
+            ],
+            [
+              "-17449921906284870929522216/903662975269109805473093667",
+              "996755663749425352312/903662975269109805473093667"
+            ],
+            [
+              "751058131859482280875148/903662975269109805473093667",
+              "-61006664062112622244/903662975269109805473093667"
+            ]
+          ],
+          "trace": [
+            "386252618144222331665354324/903662975269109805473093667",
+            "-317454307615064026338688/903662975269109805473093667"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F05.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-71573111529785788345338733/903662975269109805473093667",
+              "-30750401707090481914000/903662975269109805473093667"
+            ],
+            [
+              "8848817247440844175573340/82151179569919073224826697",
+              "545915675928278722460/82151179569919073224826697"
+            ],
+            [
+              "-17449921906284870929522216/903662975269109805473093667",
+              "996755663749425352312/903662975269109805473093667"
+            ],
+            [
+              "751058131859482280875148/903662975269109805473093667",
+              "-61006664062112622244/903662975269109805473093667"
+            ]
+          ],
+          "trace": [
+            "386252618144222331665354324/903662975269109805473093667",
+            "-317454307615064026338688/903662975269109805473093667"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F06.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "1287192844724171290059580062613449230248274291/71314439822459138693623570764323611105404961051",
+              "-25171771604612607403608969148436403107638300/71314439822459138693623570764323611105404961051",
+              "-61320348504686465029143774952620248328980/71314439822459138693623570764323611105404961051"
+            ],
+            [
+              "687220274185998771791059746419487121325389938/71314439822459138693623570764323611105404961051",
+              "24865050096786130265753116385856523335243355/71314439822459138693623570764323611105404961051",
+              "58984294020951536316148847282503690336289/71314439822459138693623570764323611105404961051"
+            ],
+            [
+              "-256112218826982536282796365888980707769914020/71314439822459138693623570764323611105404961051",
+              "-4014125701488355576256315375274087484002512/71314439822459138693623570764323611105404961051",
+              "-9659392043363233165590184895460616735512/71314439822459138693623570764323611105404961051"
+            ],
+            [
+              "19840966128101000810107667766114087819576812/71314439822459138693623570764323611105404961051",
+              "141690131283029029073884098942617616250472/71314439822459138693623570764323611105404961051",
+              "343173910678868625617780098435849141976/71314439822459138693623570764323611105404961051"
+            ]
+          ],
+          "trace": [
+            "5216954506494578292946173440403737754287769264/71314439822459138693623570764323611105404961051",
+            "89068126843983257087687818812206363828244408/71314439822459138693623570764323611105404961051",
+            "299648640110929209087154081642703950726024/71314439822459138693623570764323611105404961051"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F06.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "83122697670580645315721023/6256656097009915304643329143",
+              "1947914785087341466429260/6256656097009915304643329143",
+              "5544164575895954610520/6256656097009915304643329143"
+            ],
+            [
+              "-287048023841319315045814354/6256656097009915304643329143",
+              "-691038848522558192000643/6256656097009915304643329143",
+              "-1887801359682785503566/6256656097009915304643329143"
+            ],
+            [
+              "29786234690414302400609738/6256656097009915304643329143",
+              "29682155463409555933959/6256656097009915304643329143",
+              "80529656544399388652/6256656097009915304643329143"
+            ]
+          ],
+          "trace": [
+            "-1542888020964472859261776528/6256656097009915304643329143",
+            "32530693031489512897471240/6256656097009915304643329143",
+            "88873171784865742362048/6256656097009915304643329143"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F06.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "1287192844724171290059580062613449230248274291/71314439822459138693623570764323611105404961051",
+              "-25171771604612607403608969148436403107638300/71314439822459138693623570764323611105404961051",
+              "-61320348504686465029143774952620248328980/71314439822459138693623570764323611105404961051"
+            ],
+            [
+              "687220274185998771791059746419487121325389938/71314439822459138693623570764323611105404961051",
+              "24865050096786130265753116385856523335243355/71314439822459138693623570764323611105404961051",
+              "58984294020951536316148847282503690336289/71314439822459138693623570764323611105404961051"
+            ],
+            [
+              "-256112218826982536282796365888980707769914020/71314439822459138693623570764323611105404961051",
+              "-4014125701488355576256315375274087484002512/71314439822459138693623570764323611105404961051",
+              "-9659392043363233165590184895460616735512/71314439822459138693623570764323611105404961051"
+            ],
+            [
+              "19840966128101000810107667766114087819576812/71314439822459138693623570764323611105404961051",
+              "141690131283029029073884098942617616250472/71314439822459138693623570764323611105404961051",
+              "343173910678868625617780098435849141976/71314439822459138693623570764323611105404961051"
+            ]
+          ],
+          "trace": [
+            "5216954506494578292946173440403737754287769264/71314439822459138693623570764323611105404961051",
+            "89068126843983257087687818812206363828244408/71314439822459138693623570764323611105404961051",
+            "299648640110929209087154081642703950726024/71314439822459138693623570764323611105404961051"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F07.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-80923521998901836746758815250768816077302684821/979323013446599809635975928078241447828682325339",
+              "26383866827517097666991801637541076753646540/979323013446599809635975928078241447828682325339",
+              "25884731504981367013559020816286264995580/979323013446599809635975928078241447828682325339"
+            ],
+            [
+              "94422886094750232395883389108739848529276497308/979323013446599809635975928078241447828682325339",
+              "-43421913057192816357709809958117751349610807/979323013446599809635975928078241447828682325339",
+              "1911914844787780990917831752733791213981/979323013446599809635975928078241447828682325339"
+            ],
+            [
+              "-17149974723795117610932857912969875723741667060/979323013446599809635975928078241447828682325339",
+              "7381123952778976390960784204200211873519384/979323013446599809635975928078241447828682325339",
+              "-2074355787092696252707660717495455702068/979323013446599809635975928078241447828682325339"
+            ],
+            [
+              "753972337883568005354776265792770447852140236/979323013446599809635975928078241447828682325339",
+              "-263799398349406415862138660519408849896148/979323013446599809635975928078241447828682325339",
+              "95702410804542689281393578890902523944/979323013446599809635975928078241447828682325339"
+            ]
+          ],
+          "trace": [
+            "937281419206325687654122013947594930458495989920/979323013446599809635975928078241447828682325339",
+            "-212601146126199645375302154325342452503409016/979323013446599809635975928078241447828682325339",
+            "-950931623648369735473804373471498759669976/979323013446599809635975928078241447828682325339"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F07.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-80923521998901836746758815250768816077302684821/979323013446599809635975928078241447828682325339",
+              "26383866827517097666991801637541076753646540/979323013446599809635975928078241447828682325339",
+              "25884731504981367013559020816286264995580/979323013446599809635975928078241447828682325339"
+            ],
+            [
+              "94422886094750232395883389108739848529276497308/979323013446599809635975928078241447828682325339",
+              "-43421913057192816357709809958117751349610807/979323013446599809635975928078241447828682325339",
+              "1911914844787780990917831752733791213981/979323013446599809635975928078241447828682325339"
+            ],
+            [
+              "-17149974723795117610932857912969875723741667060/979323013446599809635975928078241447828682325339",
+              "7381123952778976390960784204200211873519384/979323013446599809635975928078241447828682325339",
+              "-2074355787092696252707660717495455702068/979323013446599809635975928078241447828682325339"
+            ],
+            [
+              "753972337883568005354776265792770447852140236/979323013446599809635975928078241447828682325339",
+              "-263799398349406415862138660519408849896148/979323013446599809635975928078241447828682325339",
+              "95702410804542689281393578890902523944/979323013446599809635975928078241447828682325339"
+            ]
+          ],
+          "trace": [
+            "937281419206325687654122013947594930458495989920/979323013446599809635975928078241447828682325339",
+            "-212601146126199645375302154325342452503409016/979323013446599809635975928078241447828682325339",
+            "-950931623648369735473804373471498759669976/979323013446599809635975928078241447828682325339"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F07.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "7754095016570025116485281341/56752494736580887992581997521",
+              "-829803032380508923466820/56752494736580887992581997521",
+              "-1377639257336849215220/56752494736580887992581997521"
+            ],
+            [
+              "-178264151498352772844243139/1956982577123478896295930949",
+              "48992613883392392451069/1956982577123478896295930949",
+              "-20659522812558781231/1956982577123478896295930949"
+            ],
+            [
+              "380979018972638677814394342/56752494736580887992581997521",
+              "-68964782549967696745383/56752494736580887992581997521",
+              "33400406221552355823/56752494736580887992581997521"
+            ]
+          ],
+          "trace": [
+            "96177228274678791692008797592/56752494736580887992581997521",
+            "-46970602811124447232061040/56752494736580887992581997521",
+            "-32367310554484203068568/56752494736580887992581997521"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F08.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F08.2",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "16706455748458262760060925117489953532067/169089406636275048900247764786201650155107",
+              "-4985838342913367402569104608285961840/56363135545425016300082588262067216718369",
+              "-6634423182002391217384336667063360/56363135545425016300082588262067216718369",
+              "43148559812081084198362494255200/169089406636275048900247764786201650155107"
+            ],
+            [
+              "-48628982864605652203430510014042479471136/619994490999675179300908470882739383902059",
+              "21768082639151423752918975926201877892/619994490999675179300908470882739383902059",
+              "50690182094679592239648605124428528/619994490999675179300908470882739383902059",
+              "-74578389348164367813506535354840/619994490999675179300908470882739383902059"
+            ],
+            [
+              "11484878579105809449369714592995943577804/1859983472999025537902725412648218151706177",
+              "-951293577527453584075298419582229944/619994490999675179300908470882739383902059",
+              "-2352062467228913853504360997877184/619994490999675179300908470882739383902059",
+              "10000173007392425356571011711208/1859983472999025537902725412648218151706177"
+            ]
+          ],
+          "trace": [
+            "4895393807550883940310659025935946893837212/1859983472999025537902725412648218151706177",
+            "4699139988428445195628473947820282939520/619994490999675179300908470882739383902059",
+            "-2276851844699071888558836537583341760/619994490999675179300908470882739383902059",
+            "-35286506544517427167583782523152448/1859983472999025537902725412648218151706177"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F08.3",
+      "dimension": 28,
+      "counts": [
+        3,
+        25,
+        0
+      ],
+      "regular": [
+        84,
+        700,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-161",
+      "sector": "F08.4",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F02.1",
+      "dimension": 28,
+      "counts": [
+        1,
+        27,
+        0
+      ],
+      "regular": [
+        28,
+        756,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1
+          ],
+          "terminal_zero": true,
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F03.1",
+      "dimension": 29,
+      "counts": [
+        0,
+        29,
+        0
+      ],
+      "regular": [
+        0,
+        841,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 28
+        },
+        "moment_correct": true,
+        "stop_budget": 28,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-379223788613/3893146866047"
+            ],
+            [
+              "447435682373/3893146866047"
+            ],
+            [
+              "-82601172642/3893146866047"
+            ],
+            [
+              "3545515758/3893146866047"
+            ]
+          ],
+          "trace": [
+            "2051668180203/3893146866047"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F04.1",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F04.2",
+      "dimension": 15,
+      "counts": [
+        0,
+        15,
+        0
+      ],
+      "regular": [
+        0,
+        225,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 40,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F05.1",
+      "dimension": 28,
+      "counts": [
+        1,
+        27,
+        0
+      ],
+      "regular": [
+        28,
+        756,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F05.2",
+      "dimension": 28,
+      "counts": [
+        1,
+        27,
+        0
+      ],
+      "regular": [
+        28,
+        756,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F06.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "275880403309659226523203977/7183191581119315024825221037",
+              "1808735639409940537679870/7183191581119315024825221037",
+              "4519385402678334517060/7183191581119315024825221037"
+            ],
+            [
+              "-241127661602553489687212497/7183191581119315024825221037",
+              "-2547585281158597648903947/14366383162238630049650442074",
+              "-3115685260968862565633/7183191581119315024825221037"
+            ],
+            [
+              "58649322049303627960231335/14366383162238630049650442074",
+              "59167792930440089878399/7183191581119315024825221037",
+              "144485799541747291989/7183191581119315024825221037"
+            ]
+          ],
+          "trace": [
+            "-704837640160611744380367024/7183191581119315024825221037",
+            "17116647298722330915493172/7183191581119315024825221037",
+            "51617335319540930959366/7183191581119315024825221037"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F06.2",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F06.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "275880403309659226523203977/7183191581119315024825221037",
+              "1808735639409940537679870/7183191581119315024825221037",
+              "4519385402678334517060/7183191581119315024825221037"
+            ],
+            [
+              "-241127661602553489687212497/7183191581119315024825221037",
+              "-2547585281158597648903947/14366383162238630049650442074",
+              "-3115685260968862565633/7183191581119315024825221037"
+            ],
+            [
+              "58649322049303627960231335/14366383162238630049650442074",
+              "59167792930440089878399/7183191581119315024825221037",
+              "144485799541747291989/7183191581119315024825221037"
+            ]
+          ],
+          "trace": [
+            "-704837640160611744380367024/7183191581119315024825221037",
+            "17116647298722330915493172/7183191581119315024825221037",
+            "51617335319540930959366/7183191581119315024825221037"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F07.1",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "1554168225004953089253463424441302114592149157/25183565937673861108823573599801880754817203617",
+              "3632689078158778184178227745117691147602660/25183565937673861108823573599801880754817203617",
+              "-7963358796973328214654891625543285713040/25183565937673861108823573599801880754817203617"
+            ],
+            [
+              "-1315414937989837068306256915083307292884600017/25183565937673861108823573599801880754817203617",
+              "-3719919148406500305041405635409348840902813/25183565937673861108823573599801880754817203617",
+              "8570929558640750305539168005670308358032/25183565937673861108823573599801880754817203617"
+            ],
+            [
+              "9135084947768546590153280685364877464412529/1937197379821066239140274892292452365755169509",
+              "42980017296423361128469325887265312123098/1937197379821066239140274892292452365755169509",
+              "-99129591639579571785657228592547873163/1937197379821066239140274892292452365755169509"
+            ],
+            [
+              "10496787689953478952147366004867938288672/868398825437029693407709434475926922579903573",
+              "-658320672635475215307718145046165247283/868398825437029693407709434475926922579903573",
+              "1517321742025741790471073793937008875/868398825437029693407709434475926922579903573"
+            ]
+          ],
+          "trace": [
+            "65347250989963247416225394110506093698329089684/25183565937673861108823573599801880754817203617",
+            "47709337285248110463435204178175934225433380/25183565937673861108823573599801880754817203617",
+            "-145508678280588173012697133193184528875564/25183565937673861108823573599801880754817203617"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F07.2",
+      "dimension": 30,
+      "counts": [
+        1,
+        29,
+        0
+      ],
+      "regular": [
+        30,
+        870,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F07.3",
+      "dimension": 30,
+      "counts": [
+        0,
+        30,
+        0
+      ],
+      "regular": [
+        0,
+        900,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F08.1",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F08.2",
+      "dimension": 28,
+      "counts": [
+        1,
+        27,
+        0
+      ],
+      "regular": [
+        28,
+        756,
+        0
+      ],
+      "truth": true,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "fail",
+          "kind": "localizing",
+          "pivot_signs": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "terminal_zero": true,
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "localizing",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F08.3",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "295498253782251478617749998664873857019/3572434719214543183100009178224148536179",
+              "814556430582142156806916335179399980/10717304157643629549300027534672445608537",
+              "4009298988280469223203703365000/10717304157643629549300027534672445608537",
+              "-2313027829567603268402416215860/10717304157643629549300027534672445608537"
+            ],
+            [
+              "-824889652208827678504644112490168086466/10717304157643629549300027534672445608537",
+              "-511901020599379433333455854282905279/10717304157643629549300027534672445608537",
+              "199108886732384829143669545937750/10717304157643629549300027534672445608537",
+              "1034410641953012512675202712233/10717304157643629549300027534672445608537"
+            ],
+            [
+              "65821506101183571708849149471202964417/10717304157643629549300027534672445608537",
+              "7852886651171205424885167292065588/3572434719214543183100009178224148536179",
+              "-3321822528029980876747162185100/3572434719214543183100009178224148536179",
+              "-45937962523731617462754095072/10717304157643629549300027534672445608537"
+            ]
+          ],
+          "trace": [
+            "5643443913081363740360610730223425657500/3572434719214543183100009178224148536179",
+            "-18608549626081623493904027155791086456/10717304157643629549300027534672445608537",
+            "-32513623557467668429279562807308192/10717304157643629549300027534672445608537",
+            "73364589201624454390829511380920/10717304157643629549300027534672445608537"
+          ],
+          "shift_signs": [
+            1,
+            1
+          ],
+          "budget": 10
+        },
+        "moment_correct": true,
+        "stop_budget": 10,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    },
+    {
+      "name": "L-323",
+      "sector": "F08.4",
+      "dimension": 28,
+      "counts": [
+        0,
+        28,
+        0
+      ],
+      "regular": [
+        0,
+        784,
+        0
+      ],
+      "truth": false,
+      "fallback_budget": 60,
+      "dedup": true,
+      "old_fitted": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false
+      },
+      "P": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "power-safe",
+          "budget": 20
+        },
+        "moment_correct": true,
+        "stop_budget": 20,
+        "stop_kind": "power-safe",
+        "stop_correct": true
+      },
+      "W": {
+        "moment": {
+          "verdict": "safe",
+          "kind": "polynomial-safe",
+          "polynomial": [
+            [
+              "-42245383257840653680377410650513970676054719163289245170647/998896347483482554329842466453466064585103803258132131890273",
+              "-19274077951409282254788435415432996760095961952136143140/998896347483482554329842466453466064585103803258132131890273",
+              "-58399355713195838180709667039977197152506686456700280/998896347483482554329842466453466064585103803258132131890273",
+              "15611770646667115357163601948509925162285357323020/332965449161160851443280822151155354861701267752710710630091"
+            ],
+            [
+              "64970674924816745314449070817440363871910100055520078698966/998896347483482554329842466453466064585103803258132131890273",
+              "13504144883373224383589832032237691350172990581371383899/332965449161160851443280822151155354861701267752710710630091",
+              "45566530053937890447447475325306881425007669649032418/332965449161160851443280822151155354861701267752710710630091",
+              "-73990928888290739125896538875036870870075867256873/998896347483482554329842466453466064585103803258132131890273"
+            ],
+            [
+              "-4252406763834741123911833554961610695832787604005636888332/332965449161160851443280822151155354861701267752710710630091",
+              "-7980666884419192906329240996319443166415030065796447387/998896347483482554329842466453466064585103803258132131890273",
+              "-22002842682438863486375921300006088678972258213375952/998896347483482554329842466453466064585103803258132131890273",
+              "17410748451221467730741130771883466771390911502521/998896347483482554329842466453466064585103803258132131890273"
+            ],
+            [
+              "201859014535278235433976613612879399700929235254907669545/332965449161160851443280822151155354861701267752710710630091",
+              "300161517339586622721386864001118597789466069173554008/998896347483482554329842466453466064585103803258132131890273",
+              "765693078181558475735528708440499972905118724108142/998896347483482554329842466453466064585103803258132131890273",
+              "-691414514332846706981251542137272383330212915980/998896347483482554329842466453466064585103803258132131890273"
+            ]
+          ],
+          "trace": [
+            "106656976342689910198687629472023051313932306331572915337144/90808758862134777666349315132133278598645800296193830171843",
+            "-244387989648639629542867851654682451937910894961085280768/90808758862134777666349315132133278598645800296193830171843",
+            "-365914656385370932158214151316454519928132563840686584/90808758862134777666349315132133278598645800296193830171843",
+            "279942438958618103172836301826494024694637679876456/30269586287378259222116438377377759532881933432064610057281"
+          ],
+          "shift_signs": [
+            1,
+            1,
+            1
+          ],
+          "budget": 14
+        },
+        "moment_correct": true,
+        "stop_budget": 14,
+        "stop_kind": "polynomial-safe",
+        "stop_correct": true
+      }
+    }
+  ]
+}

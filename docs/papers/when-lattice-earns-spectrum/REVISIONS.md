@@ -13,6 +13,9 @@ Theorem 2.1, its hypotheses and its conclusions are unchanged.
 | The Lattice Bridge is cited by its DOI, [10.5281/zenodo.25390876](https://doi.org/10.5281/zenodo.25390876) | §1, §8, availability | — |
 | Version line. The status list adds §3.1 as proved. The open problems note that the pinned-rule limit is now a question of rounding alone on the energy side | title, §1, §9 | — |
 
+**Numbering.** Statement numbers are unchanged. The identity is the new display (2), so version 1's displays (2), (3)
+and (4) are now (3), (4) and (5). The paper's own references follow automatically.
+
 **Nothing new was computed for this version.** The W4 split and the replay are registered or replayed records on
 `research/routeb-quadrature-note`, merged into this branch at `7b517690`. The build has no warnings: 21 pages.
 

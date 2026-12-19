@@ -17,6 +17,13 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 19 December 2026: the helicity pairing
+
+| note | what it is |
+| --- | --- |
+| [Registration](helicity-pairing-registration-2026-12-19.md) | The original cubic helicity reading, predicted counterexample, head-shift pairing and finite smooth comparison. Pushed before running. |
+| [Where the edge meets the face: results](helicity-pairing-results-2026-12-19.md) | Proved integrated Abelian gauge invariance for the shifted pairing; exact counterexample to the original and three incidence certificates. The corrected pairing loses all helicity on the coarsest oblique grid through exact phase cancellation, but passes the registered finite refinement test. No production change or rate claim. |
+
 ## 14 December 2026: the lattice bridge
 
 | note | what it is |

@@ -1,0 +1,21 @@
+
+running 13 tests
+test n1_abc_beltrami_l16 ... [HELICITY] ABC L=16 H=725.171345 ratio=0.974495 (golden 725.171)
+ok
+test n1_abc_beltrami_l24 ... [HELICITY] ABC L=24 H=735.679177 ratio=0.988616 (golden 735.679)
+ok
+test n1_abc_beltrami_l32 ... [HELICITY] ABC L=32 H=739.378291 ratio=0.993587 (golden 739.378)
+ok
+test n1_abc_beltrami_l48 ... ignored, L=48 release gate — 331776 edges, slow in debug
+test n2_left_handed_mirror_negative ... ok
+test n2_right_handed_positive_helicity ... ok
+test n2_unlinked_zero ... ok
+test n3_zero_field_exact_zero ... ok
+test n4_non_cubic_v_typed_error ... ok
+test n4_non_unit_edge_typed_error ... ok
+test n4_partial_2d_bundle_typed_error ... ok
+test n5_density_sums_to_scalar ... ok
+test n6_negation_invariance ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.36s
+

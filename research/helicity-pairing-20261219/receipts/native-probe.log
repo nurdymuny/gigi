@@ -1,0 +1,23 @@
+running 1 test
+test registered_helicity_pairing ... HELICITY_PAIRING_ROW {"name":"abc","L":16,"phase":"base","native_original":725.171344952539,"direct_original":725.171344952539,"shifted":725.1713449525389,"backward":725.171344952539}
+HELICITY_PAIRING_ROW {"name":"abc","L":24,"phase":"base","native_original":735.6791769493157,"direct_original":735.6791769493157,"shifted":735.6791769493158,"backward":735.6791769493157}
+HELICITY_PAIRING_ROW {"name":"abc","L":32,"phase":"base","native_original":739.3782914996407,"direct_original":739.3782914996407,"shifted":739.3782914996409,"backward":739.3782914996407}
+HELICITY_PAIRING_ROW {"name":"abc","L":48,"phase":"base","native_original":742.027323566862,"direct_original":742.027323566862,"shifted":742.027323566862,"backward":742.0273235668619}
+HELICITY_PAIRING_ROW {"name":"right","L":4,"phase":"base","native_original":157.91367041742959,"direct_original":157.91367041742959,"shifted":157.91367041742959,"backward":157.91367041742959}
+HELICITY_PAIRING_ROW {"name":"left","L":4,"phase":"base","native_original":-157.91367041742959,"direct_original":-157.91367041742959,"shifted":-157.91367041742959,"backward":-157.91367041742959}
+HELICITY_PAIRING_ROW {"name":"unlinked","L":4,"phase":"base","native_original":0.0,"direct_original":0.0,"shifted":0.0,"backward":0.0}
+HELICITY_PAIRING_ROW {"name":"zero","L":4,"phase":"base","native_original":0.0,"direct_original":0.0,"shifted":0.0,"backward":0.0}
+HELICITY_PAIRING_ROW {"name":"planted","L":3,"phase":"base","native_original":0.0,"direct_original":0.0,"shifted":0.0,"backward":0.0}
+HELICITY_PAIRING_ROW {"name":"planted","L":3,"phase":"gauge","native_original":-1.0,"direct_original":-1.0,"shifted":0.0,"backward":1.0}
+HELICITY_PAIRING_ROW {"name":"dense-integer","L":4,"phase":"base","native_original":107.0,"direct_original":107.0,"shifted":-267.0,"backward":305.0}
+HELICITY_PAIRING_ROW {"name":"dense-integer","L":4,"phase":"gauge","native_original":523.0,"direct_original":523.0,"shifted":-267.0,"backward":-267.0}
+HELICITY_PAIRING_ROW {"name":"dense-integer","L":5,"phase":"base","native_original":147.0,"direct_original":147.0,"shifted":-244.0,"backward":938.0}
+HELICITY_PAIRING_ROW {"name":"dense-integer","L":5,"phase":"gauge","native_original":247.0,"direct_original":247.0,"shifted":-244.0,"backward":1972.0}
+HELICITY_PAIRING_ROW {"name":"oblique","L":12,"phase":"base","native_original":-7616.392450035676,"direct_original":-7616.392450035676,"shifted":1.1723955140041653e-13,"backward":-2276.2246427160453}
+HELICITY_PAIRING_ROW {"name":"oblique","L":12,"phase":"gauge","native_original":-7442.390229458574,"direct_original":-7442.390229458574,"shifted":3.6148861681795097e-13,"backward":-3383.085463760248}
+HELICITY_PAIRING_ROW {"name":"oblique","L":24,"phase":"base","native_original":-13198.39224676134,"direct_original":-13198.39224676134,"shifted":-11794.758792122437,"backward":-10530.441396931483}
+HELICITY_PAIRING_ROW {"name":"oblique","L":24,"phase":"gauge","native_original":-13413.879986205042,"direct_original":-13413.879986205042,"shifted":-11794.75879212184,"backward":-11516.632466481255}
+HELICITY_PAIRING_ROW {"name":"oblique","L":48,"phase":"base","native_original":-15637.427162821263,"direct_original":-15637.427162821263,"shifted":-15882.093802999312,"backward":-14335.908240795186}
+HELICITY_PAIRING_ROW {"name":"oblique","L":48,"phase":"gauge","native_original":-15837.359196562613,"direct_original":-15837.359196562613,"shifted":-15882.093803003398,"backward":-14896.509696285802}
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.43s

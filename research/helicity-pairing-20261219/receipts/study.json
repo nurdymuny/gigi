@@ -1,0 +1,404 @@
+{
+  "registration": "4ac7035108c7bb9d222bb2f2a043bb502f09f3b0",
+  "source": "ff87d8e484c922050f43a896e669f83d010c9db4",
+  "historical": [
+    {
+      "name": "abc",
+      "L": 16,
+      "target": 725.1713449525386,
+      "original": 725.1713449525386,
+      "shifted": 725.1713449525386,
+      "backward": 725.1713449525386,
+      "tolerance": 7.251713449525386e-07,
+      "pass": true
+    },
+    {
+      "name": "abc",
+      "L": 24,
+      "target": 735.6791769493201,
+      "original": 735.6791769493201,
+      "shifted": 735.6791769493201,
+      "backward": 735.6791769493201,
+      "tolerance": 7.356791769493202e-07,
+      "pass": true
+    },
+    {
+      "name": "abc",
+      "L": 32,
+      "target": 739.3782914996426,
+      "original": 739.3782914996427,
+      "shifted": 739.3782914996427,
+      "backward": 739.3782914996427,
+      "tolerance": 7.393782914996427e-07,
+      "pass": true
+    },
+    {
+      "name": "abc",
+      "L": 48,
+      "target": 742.027323566855,
+      "original": 742.027323566855,
+      "shifted": 742.027323566855,
+      "backward": 742.027323566855,
+      "tolerance": 7.420273235668551e-07,
+      "pass": true
+    },
+    {
+      "name": "right",
+      "L": 4,
+      "target": 157.91367041742973,
+      "original": 157.91367041742973,
+      "shifted": 157.91367041742973,
+      "backward": 157.91367041742973,
+      "tolerance": 1.5791367041742974e-07,
+      "pass": true
+    },
+    {
+      "name": "left",
+      "L": 4,
+      "target": -157.91367041742973,
+      "original": -157.91367041742973,
+      "shifted": -157.91367041742973,
+      "backward": -157.91367041742973,
+      "tolerance": 1.5791367041742974e-07,
+      "pass": true
+    },
+    {
+      "name": "unlinked",
+      "L": 4,
+      "target": 0.0,
+      "original": 0.0,
+      "shifted": 0.0,
+      "backward": 0.0,
+      "tolerance": 1e-09,
+      "pass": true
+    },
+    {
+      "name": "zero",
+      "L": 4,
+      "target": 0.0,
+      "original": 0.0,
+      "shifted": 0.0,
+      "backward": 0.0,
+      "tolerance": 1e-09,
+      "pass": true
+    }
+  ],
+  "R0_prototype": true,
+  "planted": {
+    "L": 3,
+    "name": "planted",
+    "base": {
+      "original": 0,
+      "shifted": 0,
+      "backward": 0
+    },
+    "gauge": {
+      "original": -1,
+      "shifted": 0,
+      "backward": 1
+    },
+    "changes": {
+      "original": -1,
+      "shifted": 0,
+      "backward": 1
+    },
+    "negative_field_shifted": 0,
+    "nonzero_base_faces": [
+      [
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        -1
+      ]
+    ],
+    "nonzero_gradient_edges": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        0,
+        0,
+        2,
+        -1
+      ],
+      [
+        1,
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        0,
+        1,
+        1
+      ]
+    ],
+    "exact_checks": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "pass": true
+  },
+  "R1_exact": true,
+  "matrices": [
+    {
+      "L": 3,
+      "vertices": 27,
+      "edges": 81,
+      "faces": 81,
+      "CG_nonzero": 0,
+      "GTPC_nonzero": {
+        "0": 486,
+        "1": 0,
+        "-1": 486
+      },
+      "pass": true
+    },
+    {
+      "L": 4,
+      "vertices": 64,
+      "edges": 192,
+      "faces": 192,
+      "CG_nonzero": 0,
+      "GTPC_nonzero": {
+        "0": 1152,
+        "1": 0,
+        "-1": 1536
+      },
+      "pass": true
+    },
+    {
+      "L": 5,
+      "vertices": 125,
+      "edges": 375,
+      "faces": 375,
+      "CG_nonzero": 0,
+      "GTPC_nonzero": {
+        "0": 2250,
+        "1": 0,
+        "-1": 3000
+      },
+      "pass": true
+    }
+  ],
+  "dense": [
+    {
+      "L": 4,
+      "name": "dense-integer",
+      "base": {
+        "original": 107,
+        "shifted": -267,
+        "backward": 305
+      },
+      "gauge": {
+        "original": 523,
+        "shifted": -267,
+        "backward": -267
+      },
+      "changes": {
+        "original": 416,
+        "shifted": 0,
+        "backward": -572
+      },
+      "negative_field_shifted": -267,
+      "exact_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "L": 5,
+      "name": "dense-integer",
+      "base": {
+        "original": 147,
+        "shifted": -244,
+        "backward": 938
+      },
+      "gauge": {
+        "original": 247,
+        "shifted": -244,
+        "backward": 1972
+      },
+      "changes": {
+        "original": 100,
+        "shifted": 0,
+        "backward": 1034
+      },
+      "negative_field_shifted": -244,
+      "exact_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    }
+  ],
+  "R2_exact": true,
+  "smooth": {
+    "rows": [
+      {
+        "name": "oblique",
+        "L": 12,
+        "continuum": -17363.514940967896,
+        "base": {
+          "original": -7616.392450035968,
+          "shifted": 1.0091927293842673e-13,
+          "backward": -2276.2246427160608
+        },
+        "gauge": {
+          "original": -7442.390229458314,
+          "shifted": 3.523107731477375e-13,
+          "backward": -3383.0854637602047
+        },
+        "change": {
+          "original": 174.00222057765404,
+          "shifted": 2.513915002093108e-13,
+          "backward": -1106.860821044144
+        },
+        "max_face_gauge_difference": 1.3322676295501878e-15,
+        "relative_errors": {
+          "original": 0.5613565297159006,
+          "shifted": 1.0,
+          "backward": 0.8689076117102603
+        },
+        "gauge_tolerance": 1e-10,
+        "gauge_pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 24,
+        "continuum": -17363.514940967896,
+        "base": {
+          "original": -13198.392246764637,
+          "shifted": -11794.758792120683,
+          "backward": -10530.441396931625
+        },
+        "gauge": {
+          "original": -13413.87998620412,
+          "shifted": -11794.758792120683,
+          "backward": -11516.632466481451
+        },
+        "change": {
+          "original": -215.48773943948254,
+          "shifted": 0.0,
+          "backward": -986.1910695498264
+        },
+        "max_face_gauge_difference": 6.661338147750939e-16,
+        "relative_errors": {
+          "original": 0.23987785355463762,
+          "shifted": 0.32071594765113803,
+          "backward": 0.39353054766083984
+        },
+        "gauge_tolerance": 1.1794758792120684e-06,
+        "gauge_pass": true
+      },
+      {
+        "name": "oblique",
+        "L": 48,
+        "continuum": -17363.514940967896,
+        "base": {
+          "original": -15637.42716279219,
+          "shifted": -15882.093803004975,
+          "backward": -14335.908240793842
+        },
+        "gauge": {
+          "original": -15837.359196589658,
+          "shifted": -15882.093803004975,
+          "backward": -14896.509696288696
+        },
+        "change": {
+          "original": -199.93203379746774,
+          "shifted": 0.0,
+          "backward": -560.6014554948542
+        },
+        "max_face_gauge_difference": 3.3306690738754696e-16,
+        "relative_errors": {
+          "original": 0.09940889180814036,
+          "shifted": 0.08531804435907275,
+          "backward": 0.17436600310865893
+        },
+        "gauge_tolerance": 1.5882093803004975e-06,
+        "gauge_pass": true
+      }
+    ],
+    "shifted_error_reductions": [
+      3.1180239315313374,
+      3.7590635141771505
+    ],
+    "pass": true
+  },
+  "R3_floating": true
+}

@@ -1,0 +1,549 @@
+{
+  "rows": [
+    {
+      "name": "abc",
+      "L": 16,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "abc",
+        "L": 16,
+        "phase": "base",
+        "native_original": 725.171344952539,
+        "direct_original": 725.171344952539,
+        "shifted": 725.1713449525389,
+        "backward": 725.171344952539
+      },
+      "python_reference": {
+        "original": 725.1713449525386,
+        "shifted": 725.1713449525386,
+        "backward": 725.1713449525386
+      },
+      "absolute_differences": {
+        "native_original": 4.547473508864641e-13,
+        "direct_original": 4.547473508864641e-13,
+        "shifted": 3.410605131648481e-13,
+        "backward": 4.547473508864641e-13
+      },
+      "pass": true
+    },
+    {
+      "name": "abc",
+      "L": 24,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "abc",
+        "L": 24,
+        "phase": "base",
+        "native_original": 735.6791769493157,
+        "direct_original": 735.6791769493157,
+        "shifted": 735.6791769493158,
+        "backward": 735.6791769493157
+      },
+      "python_reference": {
+        "original": 735.6791769493201,
+        "shifted": 735.6791769493201,
+        "backward": 735.6791769493201
+      },
+      "absolute_differences": {
+        "native_original": 4.433786671143025e-12,
+        "direct_original": 4.433786671143025e-12,
+        "shifted": 4.320099833421409e-12,
+        "backward": 4.433786671143025e-12
+      },
+      "pass": true
+    },
+    {
+      "name": "abc",
+      "L": 32,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "abc",
+        "L": 32,
+        "phase": "base",
+        "native_original": 739.3782914996407,
+        "direct_original": 739.3782914996407,
+        "shifted": 739.3782914996409,
+        "backward": 739.3782914996407
+      },
+      "python_reference": {
+        "original": 739.3782914996427,
+        "shifted": 739.3782914996427,
+        "backward": 739.3782914996427
+      },
+      "absolute_differences": {
+        "native_original": 2.0463630789890885e-12,
+        "direct_original": 2.0463630789890885e-12,
+        "shifted": 1.8189894035458565e-12,
+        "backward": 2.0463630789890885e-12
+      },
+      "pass": true
+    },
+    {
+      "name": "abc",
+      "L": 48,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "abc",
+        "L": 48,
+        "phase": "base",
+        "native_original": 742.027323566862,
+        "direct_original": 742.027323566862,
+        "shifted": 742.027323566862,
+        "backward": 742.0273235668619
+      },
+      "python_reference": {
+        "original": 742.027323566855,
+        "shifted": 742.027323566855,
+        "backward": 742.027323566855
+      },
+      "absolute_differences": {
+        "native_original": 7.048583938740194e-12,
+        "direct_original": 7.048583938740194e-12,
+        "shifted": 7.048583938740194e-12,
+        "backward": 6.934897101018578e-12
+      },
+      "pass": true
+    },
+    {
+      "name": "right",
+      "L": 4,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "right",
+        "L": 4,
+        "phase": "base",
+        "native_original": 157.91367041742959,
+        "direct_original": 157.91367041742959,
+        "shifted": 157.91367041742959,
+        "backward": 157.91367041742959
+      },
+      "python_reference": {
+        "original": 157.91367041742973,
+        "shifted": 157.91367041742973,
+        "backward": 157.91367041742973
+      },
+      "absolute_differences": {
+        "native_original": 1.4210854715202004e-13,
+        "direct_original": 1.4210854715202004e-13,
+        "shifted": 1.4210854715202004e-13,
+        "backward": 1.4210854715202004e-13
+      },
+      "pass": true
+    },
+    {
+      "name": "left",
+      "L": 4,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "left",
+        "L": 4,
+        "phase": "base",
+        "native_original": -157.91367041742959,
+        "direct_original": -157.91367041742959,
+        "shifted": -157.91367041742959,
+        "backward": -157.91367041742959
+      },
+      "python_reference": {
+        "original": -157.91367041742973,
+        "shifted": -157.91367041742973,
+        "backward": -157.91367041742973
+      },
+      "absolute_differences": {
+        "native_original": 1.4210854715202004e-13,
+        "direct_original": 1.4210854715202004e-13,
+        "shifted": 1.4210854715202004e-13,
+        "backward": 1.4210854715202004e-13
+      },
+      "pass": true
+    },
+    {
+      "name": "unlinked",
+      "L": 4,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "unlinked",
+        "L": 4,
+        "phase": "base",
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "python_reference": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "zero",
+      "L": 4,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "zero",
+        "L": 4,
+        "phase": "base",
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "python_reference": {
+        "original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "planted",
+      "L": 3,
+      "phase": "base",
+      "exact_integer": true,
+      "values": {
+        "name": "planted",
+        "L": 3,
+        "phase": "base",
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "python_reference": {
+        "original": 0,
+        "shifted": 0,
+        "backward": 0
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "planted",
+      "L": 3,
+      "phase": "gauge",
+      "exact_integer": true,
+      "values": {
+        "name": "planted",
+        "L": 3,
+        "phase": "gauge",
+        "native_original": -1.0,
+        "direct_original": -1.0,
+        "shifted": 0.0,
+        "backward": 1.0
+      },
+      "python_reference": {
+        "original": -1,
+        "shifted": 0,
+        "backward": 1
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 4,
+      "phase": "base",
+      "exact_integer": true,
+      "values": {
+        "name": "dense-integer",
+        "L": 4,
+        "phase": "base",
+        "native_original": 107.0,
+        "direct_original": 107.0,
+        "shifted": -267.0,
+        "backward": 305.0
+      },
+      "python_reference": {
+        "original": 107,
+        "shifted": -267,
+        "backward": 305
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 4,
+      "phase": "gauge",
+      "exact_integer": true,
+      "values": {
+        "name": "dense-integer",
+        "L": 4,
+        "phase": "gauge",
+        "native_original": 523.0,
+        "direct_original": 523.0,
+        "shifted": -267.0,
+        "backward": -267.0
+      },
+      "python_reference": {
+        "original": 523,
+        "shifted": -267,
+        "backward": -267
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 5,
+      "phase": "base",
+      "exact_integer": true,
+      "values": {
+        "name": "dense-integer",
+        "L": 5,
+        "phase": "base",
+        "native_original": 147.0,
+        "direct_original": 147.0,
+        "shifted": -244.0,
+        "backward": 938.0
+      },
+      "python_reference": {
+        "original": 147,
+        "shifted": -244,
+        "backward": 938
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "dense-integer",
+      "L": 5,
+      "phase": "gauge",
+      "exact_integer": true,
+      "values": {
+        "name": "dense-integer",
+        "L": 5,
+        "phase": "gauge",
+        "native_original": 247.0,
+        "direct_original": 247.0,
+        "shifted": -244.0,
+        "backward": 1972.0
+      },
+      "python_reference": {
+        "original": 247,
+        "shifted": -244,
+        "backward": 1972
+      },
+      "absolute_differences": {
+        "native_original": 0.0,
+        "direct_original": 0.0,
+        "shifted": 0.0,
+        "backward": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 12,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "oblique",
+        "L": 12,
+        "phase": "base",
+        "native_original": -7616.392450035676,
+        "direct_original": -7616.392450035676,
+        "shifted": 1.1723955140041653e-13,
+        "backward": -2276.2246427160453
+      },
+      "python_reference": {
+        "original": -7616.392450035968,
+        "shifted": 1.0091927293842673e-13,
+        "backward": -2276.2246427160608
+      },
+      "absolute_differences": {
+        "native_original": 2.9194779926910996e-10,
+        "direct_original": 2.9194779926910996e-10,
+        "shifted": 1.63202784619898e-14,
+        "backward": 1.546140993013978e-11
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 12,
+      "phase": "gauge",
+      "exact_integer": false,
+      "values": {
+        "name": "oblique",
+        "L": 12,
+        "phase": "gauge",
+        "native_original": -7442.390229458574,
+        "direct_original": -7442.390229458574,
+        "shifted": 3.6148861681795097e-13,
+        "backward": -3383.085463760248
+      },
+      "python_reference": {
+        "original": -7442.390229458314,
+        "shifted": 3.523107731477375e-13,
+        "backward": -3383.0854637602047
+      },
+      "absolute_differences": {
+        "native_original": 2.601154847070575e-10,
+        "direct_original": 2.601154847070575e-10,
+        "shifted": 9.177843670213456e-15,
+        "backward": 4.320099833421409e-11
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 24,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "oblique",
+        "L": 24,
+        "phase": "base",
+        "native_original": -13198.39224676134,
+        "direct_original": -13198.39224676134,
+        "shifted": -11794.758792122437,
+        "backward": -10530.441396931483
+      },
+      "python_reference": {
+        "original": -13198.392246764637,
+        "shifted": -11794.758792120683,
+        "backward": -10530.441396931625
+      },
+      "absolute_differences": {
+        "native_original": 3.2978277886286378e-09,
+        "direct_original": 3.2978277886286378e-09,
+        "shifted": 1.7535057850182056e-09,
+        "backward": 1.418811734765768e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 24,
+      "phase": "gauge",
+      "exact_integer": false,
+      "values": {
+        "name": "oblique",
+        "L": 24,
+        "phase": "gauge",
+        "native_original": -13413.879986205042,
+        "direct_original": -13413.879986205042,
+        "shifted": -11794.75879212184,
+        "backward": -11516.632466481255
+      },
+      "python_reference": {
+        "original": -13413.87998620412,
+        "shifted": -11794.758792120683,
+        "backward": -11516.632466481451
+      },
+      "absolute_differences": {
+        "native_original": 9.222276275977492e-10,
+        "direct_original": 9.222276275977492e-10,
+        "shifted": 1.1568772606551647e-09,
+        "backward": 1.964508555829525e-10
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 48,
+      "phase": "base",
+      "exact_integer": false,
+      "values": {
+        "name": "oblique",
+        "L": 48,
+        "phase": "base",
+        "native_original": -15637.427162821263,
+        "direct_original": -15637.427162821263,
+        "shifted": -15882.093802999312,
+        "backward": -14335.908240795186
+      },
+      "python_reference": {
+        "original": -15637.42716279219,
+        "shifted": -15882.093803004975,
+        "backward": -14335.908240793842
+      },
+      "absolute_differences": {
+        "native_original": 2.9072907636873424e-08,
+        "direct_original": 2.9072907636873424e-08,
+        "shifted": 5.662514013238251e-09,
+        "backward": 1.344233169220388e-09
+      },
+      "pass": true
+    },
+    {
+      "name": "oblique",
+      "L": 48,
+      "phase": "gauge",
+      "exact_integer": false,
+      "values": {
+        "name": "oblique",
+        "L": 48,
+        "phase": "gauge",
+        "native_original": -15837.359196562613,
+        "direct_original": -15837.359196562613,
+        "shifted": -15882.093803003398,
+        "backward": -14896.509696285802
+      },
+      "python_reference": {
+        "original": -15837.359196589658,
+        "shifted": -15882.093803004975,
+        "backward": -14896.509696288696
+      },
+      "absolute_differences": {
+        "native_original": 2.7044734451919794e-08,
+        "direct_original": 2.7044734451919794e-08,
+        "shifted": 1.5770638128742576e-09,
+        "backward": 2.8940121410414577e-09
+      },
+      "pass": true
+    }
+  ],
+  "expected_rows": 20,
+  "actual_rows": 20,
+  "missing": [],
+  "unexpected": [],
+  "pass": true
+}

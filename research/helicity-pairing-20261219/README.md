@@ -15,3 +15,15 @@ cargo test --offline --locked --features halcyon --test helicity_pairing_researc
 ```
 
 Capture the second native command's complete stdout to a UTF-8 log and pass it to `validate_native.py`. This is a finite research test, not a change to the documented storage or query contract.
+
+For the complete historical replay invoke the normally ignored L48
+test separately:
+
+```powershell
+cargo test --offline --locked --features halcyon --test helicity_basic n1_abc_beltrami_l48 -- --ignored --nocapture --test-threads=1
+```
+
+The [results note](../../docs/research/helicity-pairing-results-2026-12-19.md)
+and [validation record](VALIDATION.md) report all four gates, including
+the coarse smooth-grid failure of accuracy. For a read-only integrity
+check of the archived receipts, run `python -B verify_receipts.py`.

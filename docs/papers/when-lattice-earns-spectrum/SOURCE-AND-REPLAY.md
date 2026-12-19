@@ -130,5 +130,6 @@ Replay, from the repository root:
 python research/routeB-quadrature-20261219/replay/replay.py          # about a minute; the exact fields must be identical
 python research/routeB-quadrature-20261219/replay/rule_identity.py   # the pinned rule against routeB_m2c
 python research/routeB-quadrature-20261219/w4-split/w4_split.py OUT.json   # about three minutes
+python research/routeB-quadrature-20261219/w4-split/w4_split_outward.py OUT.json   # the outward-rounding audit, same time
 ```
 The binary64 diagnostics depend on the NumPy and SciPy versions; the exact fields and the W4 enclosures do not.

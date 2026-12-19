@@ -19,6 +19,20 @@ and (4) are now (3), (4) and (5). The paper's own references follow automaticall
 **Nothing new was computed for this version.** The W4 split and the replay are registered or replayed records on
 `research/routeb-quadrature-note`, merged into this branch at `7b517690`. The build has no warnings: 21 pages.
 
+### After external review (19 December 2026)
+
+An external review of version 2 found the new quadrature proof correct, and recommended four refinements before upload.
+All four are made here.
+
+| Recommendation | Change | Record |
+|---|---|---|
+| Mention the exact energy integration in the abstract | One sentence: in exact arithmetic the degree-seven conical rule meets (Q), integrating the energy blocks exactly with a relative mass defect O(h⁶) | abstract |
+| Account for the normalization defect of the stored binary64 barycentric coordinates | §3.1 states it (within 7.64·10⁻¹⁷; 936 of 1536 nodes are off) and that the implementation evaluates the nodes as stored, so it belongs to the pinned rule's departure. §8 says the W4 bound includes it | §3.1, §8; W4 results note |
+| Make the W4 tail-radius conversion and the final bound division outward-rounded | An audit copy of the W4 script rounds all three float conversions up. Only μ^R and C2's bound move, each by one unit in the last place; every enclosure is identical, and every printed bound stands | `w4_split_outward.py`, receipt `w4_split_outward.json`, commit `65877070` |
+| Label the three-quarters share of the degree-eight terms as a floating-point diagnostic | §8 now calls it a floating-point diagnostic, not part of the enclosure | §8; W4 results note, D1 |
+
+The quadrature branch was merged again at `150f5514`. The evidence list has 377 entries.
+
 ## Version 1 (17 December 2026)
 
 Bee Rosa Davis · 17 December 2026 · version 1 of *When the Lattice Earns the Spectrum*.

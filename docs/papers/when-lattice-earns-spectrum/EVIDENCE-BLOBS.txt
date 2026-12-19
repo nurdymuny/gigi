@@ -348,10 +348,10 @@
 100644 blob 63e7291cca6525432251b3feff1ea7e83e9aaa05	scripts/ricci_su2_sector_gauge_check.py
 100644 blob 10b492033226ddf6b690347fdd001a7a712e6c45	scripts/ricci_su2_spin_sector.py
 
-# Version 2 additions, at merge 7b517690 (the quadrature note, its replay and the W4 split)
+# Version 2 additions, at merge 150f5514 (the quadrature note, its replay, the W4 split and its outward-rounding audit)
 100644 blob 1d12e0cf9beea6c423bf3de8be729508292ccb2d	docs/research/lattice-routeB-V2w-quadrature-2026-12-19.md
 100644 blob 91ba9c5cfee6ebe4cba813c636869cb9a293f541	docs/research/lattice-routeB-W4-split-registration-2026-12-19.md
-100644 blob 3da1c6d98f5c49e322684653baae47f27824ccae	docs/research/lattice-routeB-W4-split-results-2026-12-19.md
+100644 blob ff6f208e4e3ff8f676d0fb0293e972e41e362b41	docs/research/lattice-routeB-W4-split-results-2026-12-19.md
 100644 blob fecadba4cf7be1564b7b3c2d614ab0fe422b409b	research/routeB-quadrature-20261219/.gitattributes
 100644 blob 2336c9e34d058da96754b4483e798f32c0b5b57c	research/routeB-quadrature-20261219/HANDOFF.md
 100644 blob a4c8082f007c2b39501b22140bf9f93fbda97511	research/routeB-quadrature-20261219/README.md
@@ -374,7 +374,10 @@
 100644 blob f8fcd5a8932492b545e6cdb3a11d6bbb2ef6e070	research/routeB-quadrature-20261219/test_metric.py
 100644 blob 47e23491b3acf74afacba3b702691d3be766ffdb	research/routeB-quadrature-20261219/test_quadrature.py
 100644 blob e797f2a380b868be44b070edf5e99e670f1fb913	research/routeB-quadrature-20261219/tests.log
-100644 blob e6ce6d91d3b17d49c9903ad31d82085ecca6c4e4	research/routeB-quadrature-20261219/w4-split/SHA256SUMS
+100644 blob cbefb8260ab6c7b23d9b044fb7e1ea509257e63b	research/routeB-quadrature-20261219/w4-split/SHA256SUMS
 100644 blob d47b1fac5709ad09d92ed92469a8a9695ec1e892	research/routeB-quadrature-20261219/w4-split/w4_split.json
 100644 blob 14ba9dcff108765d7cf66342a0ae3d2c75e8d592	research/routeB-quadrature-20261219/w4-split/w4_split.log
 100644 blob ff7fe6241087651aec8ea41b9c76a51f0fd0361d	research/routeB-quadrature-20261219/w4-split/w4_split.py
+100644 blob c9fa8455b2ef3333055e28b6d3a3ccd86fafb8e7	research/routeB-quadrature-20261219/w4-split/w4_split_outward.json
+100644 blob b45b16b70df05fed9223114526fd2e3a5999d318	research/routeB-quadrature-20261219/w4-split/w4_split_outward.log
+100644 blob f754f7386cb4bbab7bf112ce0fb8eb6eadc544f7	research/routeB-quadrature-20261219/w4-split/w4_split_outward.py

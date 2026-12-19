@@ -9,6 +9,12 @@
 - **The numbers in §8:** each is read from `research/routeB-quadrature-20261219/w4-split/w4_split.json`, rounded
   outward. P1, P2 and P3 were met, and all five controls passed.
 - **No AI names and no home-directory paths:** checked in every changed file.
+- **After the external review:**
+  - The W4 outward-rounding audit was run, and its receipt compared field by field with the registered one. Only μ^R
+    and C2's bound differ, each by one unit in the last place, upward.
+  - The normalization defect, 7.64·10⁻¹⁷ at most, was computed exactly from the stored nodes of
+    `routeB_m2c.symmetric_rule(4)`.
+  - The deposit's home-path filter now also catches Windows paths.
 
 ## Version 1
 

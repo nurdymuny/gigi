@@ -13,7 +13,7 @@
     "description": "@description.html",
     "access_right": "open",
     "license": "cc-by-4.0",
-    "version": "1",
+    "version": "2",
     "language": "eng",
     "keywords": [
       "Yang–Mills Hessian",
@@ -27,13 +27,19 @@
       "sphaleron"
     ],
     "subjects": [],
-    "notes": "MSC 2020: 65N30, 65N25, 65N12, 81T13, 81T25, 58E15, 58J50, 57Q15. Theorem 2.1 is proved under the stated mesh hypotheses and exact integration; its commuting projections are imported from Licht, arXiv:2310.14276v2, Theorem 6.11, with the hypotheses checked in Appendix A. No convergence rate is claimed, and the pinned binary64 quadrature is not claimed either way. The V2w mesh is certified exactly as a seed (SHA-256 of its tetrahedron list: b4f8d3184e04c0b6c19fd28e674883e8dfd3361ed0ac89084e752060e4102224). Version 1 incorporates an external referee report (revise, not a block); REVISIONS.md in the LaTeX archive maps every finding. This work received no funding. The author declares no competing interests.",
+    "notes": "MSC 2020: 65N30, 65N25, 65N12, 81T13, 81T25, 58E15, 58J50, 57Q15. Version 2 of doi:10.5281/zenodo.25388355. Theorem 2.1 is proved under the stated mesh hypotheses and exact integration; its commuting projections are imported from Licht, arXiv:2310.14276v2, Theorem 6.11, with the hypotheses checked in Appendix A. Theorem 2.1 and its hypotheses are unchanged from version 1. New in version 2: the ideal degree-seven rule integrates the energy blocks exactly (the radial factor g/sqrt(det g) is a quadratic polynomial), so (Q) holds with no energy defect and a mass defect O(h^6); W4's level-0 mass error is enclosed as the ideal rule's truncation [4.4797980, 4.4797986]e-6, with the pinned rule's departure at most 9.843e-16; the incidence check is stated for the regenerated lists, their identity with the receipts' lists being a hypothesis; The Lattice Bridge is cited by DOI. No convergence rate is claimed, and the pinned binary64 quadrature is not claimed either way. The V2w mesh is certified exactly as a seed (SHA-256 of its tetrahedron list: b4f8d3184e04c0b6c19fd28e674883e8dfd3361ed0ac89084e752060e4102224). Version 1 incorporated an external referee report (revise, not a block); REVISIONS.md in the LaTeX archive maps every finding and every version-2 change. This work received no funding. The author declares no competing interests.",
     "related_identifiers": [
       {
-        "identifier": "https://github.com/nurdymuny/gigi/tree/c1db2509a278c5b43f1a2d37aaeb1c7bacf4c5ee",
+        "identifier": "https://github.com/nurdymuny/gigi/tree/e7a7ae6c855c30c806a03062886ba7a13116fda9",
         "relation": "isSupplementedBy",
         "resource_type": "software",
         "scheme": "url"
+      },
+      {
+        "identifier": "10.5281/zenodo.25388355",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
       },
       {
         "identifier": "arXiv:2310.14276",
@@ -45,6 +51,12 @@
         "identifier": "10.1063/1.3692167",
         "relation": "references",
         "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.25390876",
+        "relation": "references",
+        "resource_type": "publication-preprint",
         "scheme": "doi"
       }
     ]

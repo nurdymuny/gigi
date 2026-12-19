@@ -1,8 +1,8 @@
 # *When the Lattice Earns the Spectrum*: code and data
 
-Version 1 · Bee Rosa Davis · Davis Geometric
+Version 2 · Bee Rosa Davis · Davis Geometric
 
-**The pin.** Every file is pinned to `nurdymuny/gigi` commit `c1db2509a278c5b43f1a2d37aaeb1c7bacf4c5ee`, exactly as
+**The pin.** Every file is pinned to `nurdymuny/gigi` commit `e7a7ae6c855c30c806a03062886ba7a13116fda9`, exactly as
 stored in git, with LF line endings. The receipts' recorded hashes therefore match the files here. `EVIDENCE-BLOBS.txt`,
 in the LaTeX archive, lists every file with its git blob ID.
 
@@ -14,19 +14,24 @@ in the LaTeX archive, lists every file with its git blob ID.
   - ordinary Hodge–Poisson compactness;
   - the spectral assembly;
   - the refinement family;
-  - the V2w seed certificate.
+  - the V2w seed certificate;
+  - new in version 2: the quadrature note, and the W4 split's registration and results.
 - **`research/lattice-bridge-20261214/`:** the programs and receipts:
   - the Step 2 and Step 2b runners, with their certified score outputs;
   - the replacement-chart finite counts;
   - the smooth round-sphaleron reference;
   - the V2w seed certificate and its two fingerprinted files.
+- **`research/routeB-quadrature-20261219/`, new in version 2:**
+  - the quadrature note's prototype and its original receipts;
+  - `replay/`, the independent replay;
+  - `w4-split/`, the W4 split.
 - **`research/lattice-reduced-basis-20261216/basis_budget.py`, `research/gauge-observer-20261202/` and
   `scripts/ricci_su2_*.py`:** supporting modules.
 
 ## Two notes on completeness
 
-- **`IMPORT-CLOSURE.txt`** lists two supporting modules the replays import that the paper's evidence index omits:
-  `identify.py` and `lattice_measure.py`. They come from the same pinned commit, and the list gives their blob IDs.
+- **`IMPORT-CLOSURE.txt`** lists the supporting modules the replays import that the paper's evidence index omits. They
+  come from the same pinned commit, and the list gives their blob IDs.
 - **`EXCLUDED.txt`** lists one Stage D run log that is left out because it contains a local home-directory path. It is
   unchanged in the repository at the pinned commit, and no replay here needs it.
 
@@ -46,6 +51,19 @@ python research/lattice-bridge-20261214/v2w_seed_certificate.py
 ```
 It rewrites `v2w_seed_tets.txt` and `v2w_seed_vertices.txt`. Their SHA-256 must equal those in
 `v2w_seed_certificate.json`.
+
+**New in version 2: the quadrature records.**
+```
+python research/routeB-quadrature-20261219/replay/replay.py               # about a minute
+python research/routeB-quadrature-20261219/replay/rule_identity.py        # seconds
+python research/routeB-quadrature-20261219/w4-split/w4_split.py OUT.json  # about three minutes
+```
+- **The replay** must print `tests: 10 of 10 ok`, and report the exact fields identical to the archived
+  `results.json` and `metric_results.json`.
+- **The W4 split** must meet P1, P2 and P3, pass its controls, and reproduce the enclosures in
+  `w4-split/w4_split.json`.
+- **Binary64 diagnostics** in these logs vary with the NumPy and SciPy versions. The exact fields and the W4 enclosures
+  do not.
 
 **The heavy reruns** of the original certificates take hours and are listed in `SOURCE-AND-REPLAY.md`, in the LaTeX
 archive. They are not needed to check the theorem.

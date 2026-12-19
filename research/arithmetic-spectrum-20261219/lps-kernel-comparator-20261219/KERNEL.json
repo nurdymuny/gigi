@@ -1,0 +1,2172 @@
+{
+ "registration": "79a321cf",
+ "inputs": {
+  "EARLY.json": "1760e5fcf5153d6695379011b527118895906be8baa34fbb097c0ba2778edb0c",
+  "OUTCOMES.json": "84b44c85a4b84e7c9a00a29113e90e5ebc5a5cd36671aa353317cbad862d154b",
+  "class-table-29.json (regenerated)": "c417001397ec1df4384cc76e59323fdef3ee13a631658c71e256c5556bdb6667",
+  "class_table_identical_after_line_endings": true
+ },
+ "fixtures": {
+  "certifies_9_9_16_16": true,
+  "refuses_9_9_16_21": true,
+  "g_9_9_16_16": [
+   "39/98",
+   "15/49",
+   "1/49"
+  ]
+ },
+ "coverage": {
+  "P": [
+   0,
+   0,
+   24,
+   61,
+   84,
+   94,
+   95
+  ],
+  "W": [
+   0,
+   0,
+   56,
+   83,
+   92,
+   96,
+   96
+  ],
+  "X": [
+   0,
+   0,
+   56,
+   83,
+   92,
+   96,
+   96
+  ]
+ },
+ "checks": {
+  "X1_no_incorrect_call": true,
+  "X2_dominance": true,
+  "X3_reproduces_frozen_P_and_W": true,
+  "X3_W_row_is_registered": true,
+  "X4_fixtures": true
+ },
+ "earlier": [],
+ "kinds_X": {
+  "localizing": 20,
+  "power-safe": 20,
+  "kernel-safe": 56,
+  "rank-closure": 0
+ },
+ "rows": [
+  {
+   "name": "H-0",
+   "sector": "F02.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F03.1",
+   "dimension": 29,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F04.1",
+   "dimension": 15,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F04.2",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F05.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F05.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F06.1",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F06.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F06.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F07.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F07.2",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F07.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F08.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F08.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F08.3",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-0",
+   "sector": "F08.4",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F02.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F03.1",
+   "dimension": 29,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F04.1",
+   "dimension": 15,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F04.2",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F05.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F05.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F06.1",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F06.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F06.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F07.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F07.2",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F07.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F08.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F08.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F08.3",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-53",
+   "sector": "F08.4",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F02.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F03.1",
+   "dimension": 29,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F04.1",
+   "dimension": 15,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F04.2",
+   "dimension": 15,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F05.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F05.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F06.1",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F06.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F06.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F07.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F07.2",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F07.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F08.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F08.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F08.3",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "H-107",
+   "sector": "F08.4",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F02.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F03.1",
+   "dimension": 29,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 40
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F04.1",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F04.2",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F05.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F05.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F06.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F06.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F06.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F07.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F07.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": null,
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F07.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F08.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F08.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F08.3",
+   "dimension": 28,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-0",
+   "sector": "F08.4",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F02.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F03.1",
+   "dimension": 29,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F04.1",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F04.2",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F05.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F05.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F06.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F06.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F06.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F07.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F07.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F07.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F08.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F08.2",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F08.3",
+   "dimension": 28,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-161",
+   "sector": "F08.4",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F02.1",
+   "dimension": 28,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 28
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F03.1",
+   "dimension": 29,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 28
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F04.1",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F04.2",
+   "dimension": 15,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F05.1",
+   "dimension": 28,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F05.2",
+   "dimension": 28,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F06.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F06.2",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F06.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F07.1",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F07.2",
+   "dimension": 30,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F07.3",
+   "dimension": 30,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F08.1",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F08.2",
+   "dimension": 28,
+   "truth_fail": true,
+   "P": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "X": {
+    "verdict": "fail",
+    "kind": "localizing",
+    "budget": 20
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F08.3",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 10
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 10
+   },
+   "W_matches_frozen": true
+  },
+  {
+   "name": "L-323",
+   "sector": "F08.4",
+   "dimension": 28,
+   "truth_fail": false,
+   "P": {
+    "verdict": "safe",
+    "kind": "power-safe",
+    "budget": 20
+   },
+   "W": {
+    "verdict": "safe",
+    "kind": "polynomial-safe",
+    "budget": 14
+   },
+   "X": {
+    "verdict": "safe",
+    "kind": "kernel-safe",
+    "budget": 14
+   },
+   "W_matches_frozen": true
+  }
+ ],
+ "seconds": 6.77939510345459
+}

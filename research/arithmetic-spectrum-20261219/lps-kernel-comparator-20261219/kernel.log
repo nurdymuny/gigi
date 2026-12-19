@@ -1,0 +1,20 @@
+[    0.0s] X4 fixtures: 9,9,16,16 certified True; 9,9,16,21 refused True
+S0 PASS 29 17 irreducibles [('F01', 1, 1, 'trivial'), ('F02', 28, 1, 'irreducible'), ('F03', 29, 1, 'projective-line'), ('F04', 15, 2, 'irreducible'), ('F05', 28, 2, 'irreducible'), ('F06', 30, 3, 'irreducible'), ('F07', 30, 3, 'irreducible'), ('F08', 28, 4, 'irreducible')]
+[    2.9s] class table regenerated; identical to the archived one after line-ending normalization: True
+[    3.6s] H-0: 16 sectors done
+[    4.2s] H-53: 16 sectors done
+[    4.8s] H-107: 16 sectors done
+[    5.6s] L-0: 16 sectors done
+[    6.2s] L-161: 16 sectors done
+[    6.8s] L-323: 16 sectors done
+[    6.8s] budgets [4, 6, 10, 14, 20, 28, 40]
+[    6.8s]   P correct moment-only calls: [0, 0, 24, 61, 84, 94, 95]
+[    6.8s]   W correct moment-only calls: [0, 0, 56, 83, 92, 96, 96]
+[    6.8s]   X correct moment-only calls: [0, 0, 56, 83, 92, 96, 96]
+[    6.8s] X earliest calls by kind: {'localizing': 20, 'power-safe': 20, 'kernel-safe': 56, 'rank-closure': 0}
+[    6.8s] blocks X settles strictly earlier than W: 0
+[    6.8s] X1_no_incorrect_call: True
+[    6.8s] X2_dominance: True
+[    6.8s] X3_reproduces_frozen_P_and_W: True
+[    6.8s] X3_W_row_is_registered: True
+[    6.8s] X4_fixtures: True

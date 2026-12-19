@@ -8,6 +8,7 @@ December 19, 2026.
 | [Exact abelian walk counts](02-abelian-walk-registration.md) | Historical copy of the local registration for the independent count |
 | [LPS and matched generator changes](03-lps-registration.md) | Historical copy of the local registration, preserved after that run |
 | [Irreducible LPS symmetry sectors](04-irreducible-sector-registration.md) | Posted before execution of the new sector study |
+| [The full atom-removal test as a comparator](07-kernel-comparator-registration.md) | Posted before computing; post hoc with respect to the already-known outcomes, as it states |
 
 The first three documents record earlier local registrations. This commit
 does not retroactively timestamp those studies before their execution.

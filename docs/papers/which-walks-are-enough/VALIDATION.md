@@ -1,6 +1,6 @@
 # Manuscript validation
 
-Review draft, December 19, 2026. The scientific evidence is pinned at
+Version 1 manuscript prepared for deposit, December 19, 2026. The scientific evidence is pinned at
 `156a530419190464bac03a3c4d1265838674f95d` on
 `research/arithmetic-spectrum`. No new scientific experiments were
 performed for this manuscript.
@@ -35,7 +35,7 @@ were drawn from those same archived results by `make_figures.py`.
 SHA-256 of the reviewed PDF artifacts:
 
 ```text
-89cef748072644866c37511b01222a201b18548135f93cfac70dfdd5cccd9374  paper.pdf
+b00cff11de69f1e26a68dc83d6b4005244cc2b729e9b35a73532f6b286dfdc99  paper.pdf
 98bf979770ca7f326280de2d57c71eb1bc2803a1bb57246e990cdf80d730507b  figures/paired.pdf
 c119962834d54162782df91cef84d5afa9fc3de888b14f41c4fe6e1f5dafe0f4  figures/coverage.pdf
 ```
@@ -53,6 +53,6 @@ and labels of both figures were reviewed after redrawing the same
 saved data. The worked example is correctly identified as H-0
 throughout. The receipt verifier passed again during revision.
 
-The PDF is a review draft, not a new deposit. The verification above
+The PDF is prepared for deposit, not a publication record. The verification above
 is of the manuscript against archived evidence, not an independent
 rerun of the entire research program.

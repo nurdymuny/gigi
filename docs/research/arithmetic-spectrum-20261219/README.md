@@ -32,7 +32,7 @@ are tracked.
 - [Sequential early ledger, frozen before the full outcome](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/receipts/EARLY.json)
 - [Sequential results, worked example, and validation](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/RESULTS.md)
 - [Exact sector stopping budgets](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/receipts/sector-stops.csv)
-- [Which Walks Are Enough? (standalone review draft)](../../papers/which-walks-are-enough/paper.pdf)
+- [Which Walks Are Enough? (standalone version 1 manuscript)](../../papers/which-walks-are-enough/paper.pdf)
 - [Manuscript evidence, literature and validation guide](../../papers/which-walks-are-enough/README.md)
 
 The LPS and sector directories contain SHA256SUMS manifests. Their sibling

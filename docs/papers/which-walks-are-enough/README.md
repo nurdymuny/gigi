@@ -1,7 +1,7 @@
 # Which Walks Are Enough?
 
 **Exact symmetry-resolved Ramanujan certificates from mixed generator
-moments** — Bee Rosa Davis, December 2026, review draft.
+moments** — Bee Rosa Davis, December 2026, version 1 (deposit preparation).
 
 - [Manuscript PDF](paper.pdf)
 - [LaTeX source](paper.tex)

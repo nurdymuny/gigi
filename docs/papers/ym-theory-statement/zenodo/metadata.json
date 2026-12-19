@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "The Lowest Note: A Geometric Theory of the Yang–Mills Mass Gap",
+    "creators": [
+      {
+        "name": "Davis, Bee Rosa",
+        "affiliation": "Davis Geometric",
+        "orcid": "0009-0009-8034-4308"
+      }
+    ],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "10",
+    "language": "eng",
+    "keywords": [
+      "Yang-Mills Theory",
+      "mass gap",
+      "Millennium Prize Problems",
+      "Lattice QCD",
+      "Yang–Mills mass gap",
+      "Berger sphere",
+      "Chern–Simons functional",
+      "superpotential",
+      "glueball spectrum",
+      "Born–Oppenheimer reduction",
+      "asymptotic freedom",
+      "zeta regularization",
+      "fibre bundle",
+      "lattice gauge theory",
+      "Osterwalder–Schrader axioms",
+      "Helike"
+    ],
+    "subjects": [],
+    "notes": "Version 10 proves H1 (S_C) at the two sourced controls, and with it Helike's ordering below the charge-0 competitor in the reduced model there (three of four certificates). An actual switch still depends on the unsourced ordering. Every other statement keeps its version-9 status. The record's source link now points at a pinned commit. This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25069376",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.25068826",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.25068716",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24375338",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24799417",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24386756",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/nurdymuny/gigi/tree/f40bbfc8ef7ae6beadd7c5af7c605fc9296d0a8c",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

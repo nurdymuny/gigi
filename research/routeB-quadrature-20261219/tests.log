@@ -1,0 +1,15 @@
+test_energy_polynomial_degrees_and_exact_reference (test_metric.MetricTests.test_energy_polynomial_degrees_and_exact_reference) ... ok
+test_independent_metric_at_rational_point (test_metric.MetricTests.test_independent_metric_at_rational_point) ... ok
+test_mass_reference_tail (test_metric.MetricTests.test_mass_reference_tail) ... ok
+test_binary64 (test_quadrature.Tests.test_binary64) ... ok
+test_gauss_1d (test_quadrature.Tests.test_gauss_1d) ... ok
+test_moment_convergence_and_degree8_control (test_quadrature.Tests.test_moment_convergence_and_degree8_control) ... ok
+test_moment_reference (test_quadrature.Tests.test_moment_reference) ... ok
+test_rule_symmetry_and_normalization (test_quadrature.Tests.test_rule_symmetry_and_normalization) ... ok
+test_signed_arithmetic (test_quadrature.Tests.test_signed_arithmetic) ... ok
+test_zero_divisor (test_quadrature.Tests.test_zero_divisor) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 7.566s
+
+OK

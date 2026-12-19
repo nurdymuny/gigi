@@ -73,3 +73,12 @@ and W results, the frozen ledger, or version 1.
 ## Outputs
 
 `kernel.py`, its receipt `KERNEL.json` and log `kernel.log`, then `RESULTS.md`, with `SHA256SUMS`.
+
+## Amendment 1 (19 December 2026, before the comparison was computed)
+
+The first run stopped at the class-table check. The regenerated table differs from the archived one only in its line
+endings: the archive was written on Windows (CRLF) and the regeneration on macOS (LF). After CRLF is converted to LF the
+two files are byte-identical, and their parsed JSON is identical. The check is amended to read: byte-identical after
+line-ending normalization, with the archived file still matching its pinned SHA-256. Nothing else changes. When this
+was written only the fixtures (X4) had run, and they passed; no comparison, coverage or check X1 to X3 had been
+computed.

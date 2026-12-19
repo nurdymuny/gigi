@@ -115,3 +115,20 @@ The extracted files match the receipt SHA-256 values. A copy converted to CRLF w
 To replay, run `python research/lattice-bridge-20261214/v2w_seed_certificate.py`, which takes about 30 s and needs
 python-flint. It rewrites the two hashed files; compare their SHA-256 with the receipt. This is geometry only.
 
+
+## Version 2 records
+
+The records come from `research/routeb-quadrature-note`, merged at `7b517690`:
+- **The quadrature note:** `docs/research/lattice-routeB-V2w-quadrature-2026-12-19.md`, with its prototype and
+  original receipts in `research/routeB-quadrature-20261219/`.
+- **The independent replay:** `research/routeB-quadrature-20261219/replay/`.
+- **The W4 split:** `docs/research/lattice-routeB-W4-split-registration-2026-12-19.md` and
+  `docs/research/lattice-routeB-W4-split-results-2026-12-19.md`, with `research/routeB-quadrature-20261219/w4-split/`.
+
+Replay, from the repository root:
+```
+python research/routeB-quadrature-20261219/replay/replay.py          # about a minute; the exact fields must be identical
+python research/routeB-quadrature-20261219/replay/rule_identity.py   # the pinned rule against routeB_m2c
+python research/routeB-quadrature-20261219/w4-split/w4_split.py OUT.json   # about 2.5 minutes
+```
+The binary64 diagnostics depend on the NumPy and SciPy versions; the exact fields and the W4 enclosures do not.

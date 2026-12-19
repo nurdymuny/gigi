@@ -1,4 +1,16 @@
-# Validation, version 1
+# Validation
+
+## Version 2 (19 December 2026)
+
+- **Build:** two pdfLaTeX passes with no warnings; 21 pages.
+- **The identity of §3.1:** it is Proposition 1 and Corollary 1 of the quadrature note. The note's prototype was
+  replayed independently (all 10 tests pass, and every exact field is identical). An exploratory binary64 comparison
+  on every level-0 and level-1 cell agrees: M² and I match to rounding, and only M¹ differs.
+- **The numbers in §8:** each is read from `research/routeB-quadrature-20261219/w4-split/w4_split.json`, rounded
+  outward. P1, P2 and P3 were met, and all five controls passed.
+- **No AI names and no home-directory paths:** checked in every changed file.
+
+## Version 1
 
 **The research base.** `84fbe1d1ebd43a6d692ed2dccb8f860f96f06128`, with the post-review note corrections `d457de81`,
 merged into this branch at `985c6760`.

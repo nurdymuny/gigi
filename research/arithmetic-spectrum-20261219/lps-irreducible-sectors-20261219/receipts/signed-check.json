@@ -1,0 +1,1451 @@
+[
+  {
+    "graph": "lps-5-13",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "lps-5-13",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F01.1",
+    "standard_name": null,
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F02.1",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 17,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F03.1",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 16,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F04.1",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 18,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F05.1",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 18,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F05.2",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 18,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F06.1",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 9,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F06.2",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 9,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F07.1",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 16,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F07.2",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 16,
+    "trivial": false
+  },
+  {
+    "graph": "lps-13-17",
+    "sector": "F07.3",
+    "standard_name": null,
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 16,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "whole-conjugation",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-0",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-0",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-0",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-14",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-14",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-14",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-28",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-28",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-28",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-43",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "H-43",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "H-43",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-0",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-0",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-0",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-14",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-14",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-14",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-28",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-28",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-28",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F01.1",
+    "standard_name": "trivial",
+    "positive_violations": 1,
+    "negative_violations": 0,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-43",
+    "sector": "F02.1",
+    "standard_name": "Steinberg-twist",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F03.1",
+    "standard_name": "principal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F04.1",
+    "standard_name": "Steinberg",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 13,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F05.1",
+    "standard_name": "principal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F06.1",
+    "standard_name": "principal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F07.1",
+    "standard_name": "sign",
+    "positive_violations": 0,
+    "negative_violations": 1,
+    "dimension": 1,
+    "trivial": true
+  },
+  {
+    "graph": "L-43",
+    "sector": "F08.1",
+    "standard_name": "principal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F08.2",
+    "standard_name": "principal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 14,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F09.1",
+    "standard_name": "cuspidal-2",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F09.2",
+    "standard_name": "cuspidal-6",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F09.3",
+    "standard_name": "cuspidal-4",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F10.1",
+    "standard_name": "cuspidal-1",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F10.2",
+    "standard_name": "cuspidal-5",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  },
+  {
+    "graph": "L-43",
+    "sector": "F10.3",
+    "standard_name": "cuspidal-3",
+    "positive_violations": 0,
+    "negative_violations": 0,
+    "dimension": 12,
+    "trivial": false
+  }
+]

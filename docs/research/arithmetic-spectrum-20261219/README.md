@@ -13,3 +13,20 @@ The first three documents record earlier local registrations. This commit
 does not retroactively timestamp those studies before their execution.
 The fourth registers the next study prospectively. No new sector outcomes
 have been calculated at the time of this commit.
+
+## Results and evidence
+
+The following records were added after the corresponding runs concluded.
+Each directory contains the methods, receipts and local reproduction
+instructions. Native walk-module copies are included; no built targets
+are tracked.
+
+- [Abelian arithmetic spectrum revisit](../../../research/arithmetic-spectrum-20261219/arithmetic-spectrum-revisit-20261219/REVISIT.md)
+- [Nonabelian LPS replay and matched perturbations](../../../research/arithmetic-spectrum-20261219/lps-arithmetic-study-20261219/RESULTS.md)
+- [Irreducible-sector decomposition](../../../research/arithmetic-spectrum-20261219/lps-irreducible-sectors-20261219/RESULTS.md)
+- [All 161 sector results](../../../research/arithmetic-spectrum-20261219/lps-irreducible-sectors-20261219/receipts/sector-table.csv)
+
+The LPS and sector directories contain SHA256SUMS manifests. Their sibling
+directory layout preserves the pinned dependency of the sector replay on
+the LPS receipts. Nothing here changes the original publications or
+asserts a global L-function result.

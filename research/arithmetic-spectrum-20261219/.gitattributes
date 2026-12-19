@@ -1,0 +1,2 @@
+# Preserve the byte-identical numerical receipts and pinned module sources.
+* -text whitespace=cr-at-eol

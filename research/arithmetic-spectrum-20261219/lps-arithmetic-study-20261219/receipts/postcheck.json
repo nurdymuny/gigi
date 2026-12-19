@@ -1,0 +1,192 @@
+{
+  "validation": [
+    {
+      "name": "lps-5-13",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "37380939906753/8796093022208",
+        "9345234976689/2199023255552"
+      ],
+      "outward_decimal": [
+        "4.249720849",
+        "4.249720850"
+      ]
+    },
+    {
+      "name": "lps-13-17",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "62365794368479/8796093022208",
+        "31182897184243/4398046511104"
+      ],
+      "outward_decimal": [
+        "7.090169943",
+        "7.090169944"
+      ]
+    },
+    {
+      "name": "whole-conjugation",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "37380939906753/8796093022208",
+        "9345234976689/2199023255552"
+      ],
+      "outward_decimal": [
+        "4.249720849",
+        "4.249720850"
+      ]
+    },
+    {
+      "name": "H-0",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "38826464486127/8796093022208",
+        "19413232243065/4398046511104"
+      ],
+      "outward_decimal": [
+        "4.414057967",
+        "4.414057968"
+      ]
+    },
+    {
+      "name": "H-14",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "39899014477071/8796093022208",
+        "19949507238537/4398046511104"
+      ],
+      "outward_decimal": [
+        "4.535992784",
+        "4.535992785"
+      ]
+    },
+    {
+      "name": "H-28",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "39899014477071/8796093022208",
+        "19949507238537/4398046511104"
+      ],
+      "outward_decimal": [
+        "4.535992784",
+        "4.535992785"
+      ]
+    },
+    {
+      "name": "H-43",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "39103391453439/8796093022208",
+        "19551695726721/4398046511104"
+      ],
+      "outward_decimal": [
+        "4.445540918",
+        "4.445540919"
+      ]
+    },
+    {
+      "name": "L-0",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "2504276734545/549755813888",
+        "40068427752723/8796093022208"
+      ],
+      "outward_decimal": [
+        "4.555252843",
+        "4.555252844"
+      ]
+    },
+    {
+      "name": "L-14",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "39529283226603/8796093022208",
+        "19764641613303/4398046511104"
+      ],
+      "outward_decimal": [
+        "4.493959207",
+        "4.493959208"
+      ]
+    },
+    {
+      "name": "L-28",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "9886086957567/2199023255552",
+        "39544347830271/8796093022208"
+      ],
+      "outward_decimal": [
+        "4.495671854",
+        "4.495671855"
+      ]
+    },
+    {
+      "name": "L-43",
+      "verified_moments": 513,
+      "exact_max_magnitude_interval": [
+        "9513903258633/2199023255552",
+        "38055613034535/8796093022208"
+      ],
+      "outward_decimal": [
+        "4.326422303",
+        "4.326422304"
+      ]
+    }
+  ],
+  "conjugate_pairs": [
+    [
+      "H-14",
+      "H-28"
+    ]
+  ],
+  "isospectral_squared_pairs": [
+    [
+      "H-14",
+      "H-28"
+    ]
+  ],
+  "first_differences_from_baseline": [
+    {
+      "H-0": [
+        6,
+        876,
+        894
+      ],
+      "H-14": [
+        6,
+        876,
+        922
+      ],
+      "H-28": [
+        6,
+        876,
+        922
+      ],
+      "H-43": [
+        6,
+        876,
+        888
+      ],
+      "L-0": [
+        6,
+        876,
+        888
+      ],
+      "L-14": [
+        6,
+        876,
+        900
+      ],
+      "L-28": [
+        6,
+        876,
+        892
+      ],
+      "L-43": [
+        6,
+        876,
+        892
+      ]
+    }
+  ]
+}

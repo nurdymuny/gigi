@@ -1,0 +1,245 @@
+{
+  "split_generator": [
+    1,
+    0,
+    0,
+    7
+  ],
+  "nonsplit_generator": [
+    1,
+    1,
+    7,
+    1
+  ],
+  "split_class_exponents": {
+    "9": 1,
+    "6": 2,
+    "10": 3,
+    "5": 4,
+    "8": 5,
+    "0": 6
+  },
+  "nonsplit_class_exponents": {
+    "13": 1,
+    "4": 2,
+    "11": 3,
+    "1": 4,
+    "12": 5,
+    "2": 6,
+    "7": 7
+  },
+  "real_cyclotomic_polynomial": [
+    "1",
+    "0",
+    "-16",
+    "0",
+    "60",
+    "0",
+    "-78",
+    "0",
+    "44",
+    "0",
+    "-11",
+    "0",
+    "1"
+  ],
+  "matches": [
+    {
+      "sector": "F01.1",
+      "standard_name": "trivial",
+      "dimension": 1,
+      "alpha_real_cyclotomic": [
+        "16872"
+      ]
+    },
+    {
+      "sector": "F02.1",
+      "standard_name": "Steinberg-twist",
+      "dimension": 13,
+      "alpha_real_cyclotomic": [
+        "180"
+      ]
+    },
+    {
+      "sector": "F03.1",
+      "standard_name": "principal-3",
+      "dimension": 14,
+      "alpha_real_cyclotomic": [
+        "24"
+      ]
+    },
+    {
+      "sector": "F04.1",
+      "standard_name": "Steinberg",
+      "dimension": 13,
+      "alpha_real_cyclotomic": [
+        "-12"
+      ]
+    },
+    {
+      "sector": "F05.1",
+      "standard_name": "principal-4",
+      "dimension": 14,
+      "alpha_real_cyclotomic": [
+        "-54"
+      ]
+    },
+    {
+      "sector": "F06.1",
+      "standard_name": "principal-2",
+      "dimension": 14,
+      "alpha_real_cyclotomic": [
+        "-132"
+      ]
+    },
+    {
+      "sector": "F07.1",
+      "standard_name": "sign",
+      "dimension": 1,
+      "alpha_real_cyclotomic": [
+        "-7464"
+      ]
+    },
+    {
+      "sector": "F08.1",
+      "standard_name": "principal-5",
+      "dimension": 14,
+      "alpha_real_cyclotomic": [
+        "63",
+        "91",
+        "0",
+        "-182",
+        "0",
+        "91",
+        "0",
+        "-13"
+      ]
+    },
+    {
+      "sector": "F08.2",
+      "standard_name": "principal-1",
+      "dimension": 14,
+      "alpha_real_cyclotomic": [
+        "63",
+        "-91",
+        "0",
+        "182",
+        "0",
+        "-91",
+        "0",
+        "13"
+      ]
+    },
+    {
+      "sector": "F09.1",
+      "standard_name": "cuspidal-2",
+      "dimension": 12,
+      "alpha_real_cyclotomic": [
+        "206",
+        "0",
+        "-728",
+        "0",
+        "897",
+        "0",
+        "-494",
+        "0",
+        "130",
+        "0",
+        "-13"
+      ]
+    },
+    {
+      "sector": "F09.2",
+      "standard_name": "cuspidal-6",
+      "dimension": 12,
+      "alpha_real_cyclotomic": [
+        "-93",
+        "0",
+        "1391",
+        "0",
+        "-2574",
+        "0",
+        "1807",
+        "0",
+        "-520",
+        "0",
+        "52"
+      ]
+    },
+    {
+      "sector": "F09.3",
+      "standard_name": "cuspidal-4",
+      "dimension": 12,
+      "alpha_real_cyclotomic": [
+        "89",
+        "0",
+        "-663",
+        "0",
+        "1677",
+        "0",
+        "-1313",
+        "0",
+        "390",
+        "0",
+        "-39"
+      ]
+    },
+    {
+      "sector": "F10.1",
+      "standard_name": "cuspidal-1",
+      "dimension": 12,
+      "alpha_real_cyclotomic": [
+        "-67",
+        "0",
+        "403",
+        "0",
+        "-1092",
+        "0",
+        "871",
+        "0",
+        "-260",
+        "0",
+        "26"
+      ]
+    },
+    {
+      "sector": "F10.2",
+      "standard_name": "cuspidal-5",
+      "dimension": 12,
+      "alpha_real_cyclotomic": [
+        "50",
+        "0",
+        "-1014",
+        "0",
+        "1911",
+        "0",
+        "-1352",
+        "0",
+        "390",
+        "0",
+        "-39"
+      ]
+    },
+    {
+      "sector": "F10.3",
+      "standard_name": "cuspidal-3",
+      "dimension": 12,
+      "alpha_real_cyclotomic": [
+        "-171",
+        "0",
+        "611",
+        "0",
+        "-819",
+        "0",
+        "481",
+        "0",
+        "-130",
+        "0",
+        "13"
+      ]
+    }
+  ],
+  "class_entries_verified": 225,
+  "pgl_block_polynomials_reproduced": 150,
+  "table_source": "https://udspace.udel.edu/server/api/core/bitstreams/a1384905-fca7-4229-aa00-8598a7490809/content#page=28"
+}

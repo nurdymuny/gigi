@@ -45,10 +45,11 @@ def paired():
     b.set_title("(b) Maximum nontrivial magnitude",loc="left",pad=10,fontsize=10)
     y=[2,1,0]
     b.axvline(2*5**.5,color=GRAY,ls="--",lw=1)
-    b.text(2*5**.5,.97,"bound",transform=b.get_xaxis_transform(),fontsize=8,ha="right",va="top")
+    b.text(2*5**.5-.008,.97,r"$2\sqrt{5}$",transform=b.get_xaxis_transform(),fontsize=8,ha="right",va="top")
     for x,j,col,k in zip(values,y,colors,names):
         b.plot(x,j,marker="o",ms=6,color=col)
-        b.text(x+.008,j+.13,f"{x:.5f}",color=col,fontsize=8,ha="left")
+        left = k == "H-43"
+        b.text(x-.008 if left else x+.008,j+.13,f"{x:.5f}",color=col,fontsize=8,ha="right" if left else "left")
     b.set_yticks(y,["Original","H-43","L-0"])
     b.set_xlim(4.18,4.64);b.set_ylim(-.4,2.45)
     b.set_xlabel(r"$\max|\lambda|$")
@@ -71,7 +72,7 @@ def coverage():
     ax.annotate("96 of 96",(28,96),xytext=(33,80),color=TEAL,
                 arrowprops={"arrowstyle":"-","color":TEAL,"lw":.8},fontsize=9)
     ax.annotate("56",(10,56),xytext=(10,66),color=TEAL,ha="center")
-    ax.annotate("24",(10,24),xytext=(10,13),color=BLUE,ha="center")
+    ax.annotate("24",(10,24),xytext=(12,12),color=BLUE,ha="center")
     ax.set_xlim(3,62);ax.set_ylim(0,105)
     ax.set_xticks(x);ax.set_yticks([0,24,48,72,96])
     ax.set_xlabel("Longest word counted");ax.set_ylabel("Correct moment-only decisions")

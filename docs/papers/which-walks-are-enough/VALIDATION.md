@@ -24,7 +24,7 @@ were drawn from those same archived results by `make_figures.py`.
 ## Document checks
 
 - Two pdfLaTeX passes using the shared Davis Geometric style.
-- Final manuscript: 15 pages, with no errors, undefined references,
+- Revised manuscript: 16 pages, with no errors, undefined references,
   compilation warnings or overfull/underfull box diagnostics.
 - Rendered pages reviewed, including the two receipt-driven figures,
   equation layout, tables, title page and bibliography.
@@ -35,10 +35,23 @@ were drawn from those same archived results by `make_figures.py`.
 SHA-256 of the reviewed PDF artifacts:
 
 ```text
-54fa00e8153d7ec412e3a588a93bb19d06443555c15e39b1423fac6397e7ec29  paper.pdf
-7456b40f47b8891617de346f6e05cd329700877f23c866cc09ae88695487572c  figures/paired.pdf
-0219eeB41BDA7F94F4474CD09AB9E405F0D95BB7CBE1A0FC76FEFCA05B522213  figures/coverage.pdf
+89cef748072644866c37511b01222a201b18548135f93cfac70dfdd5cccd9374  paper.pdf
+98bf979770ca7f326280de2d57c71eb1bc2803a1bb57246e990cdf80d730507b  figures/paired.pdf
+c119962834d54162782df91cef84d5afa9fc3de888b14f41c4fe6e1f5dafe0f4  figures/coverage.pdf
 ```
+
+## Review revisions
+
+The comparison with the full atom-removal test is an analytic
+addition: congruence yields the equivalent kernel inequality, and
+Cauchy--Schwarz proves dominance over the restricted polynomial
+witness at the same degree. Neither the registered tests nor their
+thresholds have changed; no new comparator was evaluated. Babai,
+Curto--Fialkow and Davidoff--Sarnak--Valette were checked against
+their primary texts and added with precise attribution. The captions
+and labels of both figures were reviewed after redrawing the same
+saved data. The worked example is correctly identified as H-0
+throughout. The receipt verifier passed again during revision.
 
 The PDF is a review draft, not a new deposit. The verification above
 is of the manuscript against archived evidence, not an independent

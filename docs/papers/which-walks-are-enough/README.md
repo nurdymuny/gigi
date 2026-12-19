@@ -17,6 +17,10 @@ It does not claim a general stopping rate, a runtime improvement, a
 new theorem establishing Ramanujan graphs, or a result about the zeros
 of the Riemann zeta function.
 
+The positive-definite full atom-removal test from the moment-method
+literature dominates the restricted witness used in the experiment.
+Section 3.1 proves that comparison, without rescoring the observations.
+
 ## Exact evidence pin
 
 The complete research packet is preserved on the same branch at

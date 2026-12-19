@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\newcommand{\dgshorttitle}{Which Walks Are Enough?}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{graphicx,booktabs,array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Walks Are Enough?},pdfauthor={Bee Rosa Davis},
+  pdfsubject={Symmetry-resolved spectral certificates for arithmetic Cayley graphs}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PROVED}{\textsc{proved}}
+\newcommand{\CERTIFIED}{\textsc{certified}}
+\newcommand{\OBSERVED}{\textsc{observed}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSD}{\succeq 0}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\title{Which Walks Are Enough?\\[4pt]\large Exact symmetry-resolved Ramanujan certificates\\from mixed generator moments}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (review draft)}
+\begin{document}
+\maketitle
+\begin{abstract}
+I study what finite walks can certify about the spectrum of an arithmetic Cayley graph when the individual conjugacy classes of its generators remain unchanged. Two degree-six graphs on $\PGL(2,\F_{13})$ in a matched generator experiment agree in every identity-return count through length seven, yet one is Ramanujan and the other has 28 nontrivial violations. An exact class-algebra decomposition identifies the irreducible sectors and all multiplicities. I combine character-weighted walk moments with localizing-matrix failure tests and polynomial exclusion witnesses derived from the Christoffel variational problem. The exclusion test is one-sided and requires an explicit strict tail inequality; a failed test does not certify the opposite verdict. A frozen ten-step predictor, trained on $\PGL(2,\F_{13})$, catches 11 of 12 violating twist-orbit observations on $\PGL(2,\F_{17})$, with 12 false alarms. A separate mathematical rule makes 37 correct calls and abstains on 35. On a further held-out LPS graph with 12,180 vertices, six fixed generator replacements give 96 nontrivial irreducible-block observations. Under a registered sequential budget, the enhanced rule certifies 56 of them at word length ten, compared with 24 for a power-sum and localizing-matrix comparator, and all 96 by length 28 without full-polynomial fallback. Every verdict is checked against an exact signed and squared block spectrum. These are finite arithmetic-graph results, not an asymptotic complexity bound or an assertion about the zeros of a global $L$-function.
+\end{abstract}
+
+\noindent\textbf{Keywords.} arithmetic Cayley graphs; Ramanujan graphs; character theory; spectral moments; Christoffel function; exact spectral certification.
+
+\noindent\textbf{MSC 2020.} 05C50, 20C15, 44A60, 65F15, 65G99.
+
+\section*{In plain words}
+I wanted to know how much I could change a graph while leaving my original measurements alone. I changed two of its six allowed moves. Each new move was individually a relabeling of the old one, but I changed how it interacted with the other moves. On two of the resulting graphs, even the counts of all walks that came home through seven steps agreed. One graph passed the spectral bound. The other did not.
+
+Symmetry tells me where the failure lives. The next question is how much I have to measure to decide whether it is there. A short walk gives me a few sums of powers of the eigenvalues, not the eigenvalues themselves. A better polynomial can turn these same sums into a proof that no eigenvalue is beyond the threshold. When it cannot, I take another step or decline to decide. On the last set of graphs, this process settled every sector before I needed its full spectrum.
+
+\section{The question and the limits of the claim}
+The Ramanujan condition is a bound on individual modes, including the extreme ones. A bulk statistic can be correct while an outlying mode is missed. In an earlier arithmetic graph study \cite{davisold}, I examined an abelian primorial ladder. An exact revisit of its last graph, with 480 vertices and degree eight, confirms 24 nontrivial violations after both trivial eigenvalues are removed \cite{record}. Here I leave the proposed infinite arithmetic limit aside. I begin with known nonabelian Ramanujan graphs and ask which finite changes can destroy their bound, whether symmetry localizes the change, and how much walk information can prove the resulting verdict.
+
+The constituent mathematical tools are not new. The trace method is used in the original LPS proof \cite[Eq.~(4.1)]{lps}. Finite-group Fourier decomposition and character orthogonality are standard \cite{serre}. Lasserre studies support bounds from Hankel and localizing matrices \cite[Prop.~3.2]{lasserre}. Barreras, Hayhoe, Hassani and Preciado develop upper and lower graph spectral-radius bounds from walk moments \cite[Sects.~3--4]{barreras}. The Christoffel minimizer and the interpretation of a zero moment norm in the singular case are classical \cite[Eq.~(2), Lemmas 1--3]{pauwels}. In fact, the polynomial exclusion criterion below can be read directly as a witness to violation of a necessary atom-removal moment inequality used in \cite[Lemma~16]{barreras}. I do not claim a new general moment inequality, nor compare against every existing upper bound in that literature. The registered comparator is precisely defined in Section~\ref{sec:sequential}.
+
+What I contribute is a matched arithmetic perturbation and an exact, sector-resolved application and evaluation of these ideas. The first experiment shows that even matched low-order total moments need not determine the Ramanujan verdict. The next uses character-weighted walks to name the failing sectors. I then separate prediction from proof on two new, held-out groups. The final algorithm uses a fixed word-length budget, two one-sided certificates and a complete exact fallback. The positive results do not require an identification between the graph spectrum and zeros of the Riemann zeta function.
+
+I use the following statuses: \PROVED{} for mathematical implications; \CERTIFIED{} for finite exact outcomes with their stated inputs; and \OBSERVED{} for reported empirical performance on the frozen sample.
+
+\section{From a walk to an irreducible sector}\label{sec:walk}
+Let $G$ be a finite group and $S\subset G\setminus\{1\}$ a distinct, inverse-closed generating set of size $D\geq2$. I use the Cayley graph with edges from $g$ to $sg$ for $s\in S$. Its adjacency operator on $\C[G]$ is the sum of left translations. The graph is simple, connected and $D$-regular. Its eigenvalue $D$ is simple; $-D$ is also an eigenvalue, simple, exactly when the graph is bipartite. These are the trivial eigenvalues. I call the graph Ramanujan when all the remaining eigenvalues satisfy
+\begin{equation}
+ |\lambda|\leq 2\sqrt{D-1}.
+ \label{eq:bound}
+\end{equation}
+Write $T=4(D-1)$ for the equivalent threshold on squared eigenvalues. All the matched perturbation experiments here have $D=6$, so $T=20$.
+
+For an irreducible unitary representation $\rho$ of dimension $d_\rho$, put
+\[
+ B_\rho=\sum_{s\in S}\rho(s).
+\]
+Since $S=S^{-1}$, $B_\rho$ is Hermitian. The regular representation is a direct sum of $d_\rho$ copies of each irreducible $\rho$ \cite{serre}; hence every eigenvalue of $B_\rho$ appears in the regular spectrum with its block multiplicity multiplied by $d_\rho$.
+
+Let $K_i$ be the conjugacy classes of $G$ and $g_i$ a representative of $K_i$. Denote by $W_i(\ell)$ the number of ordered words of length $\ell$ in the generator alphabet whose product belongs to $K_i$. The identity class is a singleton. Its word count is denoted $W(\ell)$.
+
+\begin{proposition}[Class-weighted trace]\label{prop:trace}
+For every $\ell\geq0$,
+\begin{equation}
+ \tr B_\rho^\ell=\sum_i W_i(\ell)\chi_\rho(g_i).
+ \label{eq:trace}
+\end{equation}
+For the whole graph, $\tr A^\ell=|G|W(\ell)$.
+\end{proposition}
+\begin{proof}
+Expand $B_\rho^\ell$ as the sum of the representations of the ordered words and use constancy of the character on a conjugacy class. Right translation acts transitively on the vertices and commutes with left adjacency, so all the diagonal entries of $A^\ell$ equal the return count at the identity.
+\end{proof}
+
+\paragraph{Changing one inverse pair.}
+Write $S=R\mathbin{\dot\cup}U$ with $U$ an inverse pair and $R$ the retained generators. Replace $U$ by $hUh^{-1}$ without overlapping $R$. Every generator's conjugacy class is preserved. In particular, $\tr B_\rho$ is unchanged in every representation, not just in the regular representation. Conjugating \emph{all} generators by a common element instead yields an isomorphic graph and similar blocks.
+
+\begin{proposition}[Mixed words]\label{prop:mixed}
+For a relative pair replacement, define
+\[
+ W^{\rm mix}_i(\ell)=W^S_i(\ell)-W^R_i(\ell)-W^U_i(\ell),\quad \ell\geq1,
+\]
+and set the mixed count to zero at $\ell=0$. These are nonnegative counts of words using both alphabets. The change in every block moment is
+\begin{equation}
+ \Delta\tr B_\rho^\ell
+   =\sum_i\Delta W^{\rm mix}_i(\ell)\chi_\rho(g_i).
+ \label{eq:mixed}
+\end{equation}
+In particular, $\Delta\tr B_\rho^2=2\tr(B_{\rho,R}\Delta B_{\rho,U})$.
+\end{proposition}
+\begin{proof}
+The pure $R$ words are unchanged. Each pure $U$ word is replaced by its simultaneous conjugate, preserving every class count. Subtract the two pure contributions in \eqref{eq:trace}. For the second moment, expand $(B_{\rho,R}+B_{\rho,U})^2$ and use trace cyclicity and the invariance of $\tr B_{\rho,U}^2$. The empty word is common to both pure alphabets and is handled separately.
+\end{proof}
+These identities are \PROVED. They explain why comparing separate generators or separate pure walks is not enough to control a changed spectrum.
+
+\paragraph{Determinant twists.}
+On $\PGL(2,\F_q)$ let $\delta$ be the determinant square-class character. In the bipartite LPS cases below every generator is in the nonsquare coset. Hence $B_{\rho\otimes\delta}=-B_\rho$. The paired blocks have the same squared spectrum and opposite signed spectra. A self-twist has symmetric spectrum on its own block. I use these identities to avoid scoring two copies of the same squared question as if they were separate predictions.
+
+\section{Certify or abstain from a finite moment prefix}\label{sec:cert}
+For a nontrivial block $B=B_\rho$ write $y_i=\lambda_i(B)^2$ with multiplicity, and
+\begin{equation}
+ m_j=\tr(B^{2j})=\sum_{i=1}^{d_\rho}y_i^j,\qquad m_0=d_\rho.
+ \label{eq:moment}
+\end{equation}
+The measure here is the \emph{unnormalized counting measure} on squared eigenvalues. A single outlier carries mass at least one. By Proposition~\ref{prop:trace}, access to words through length $b$ provides the moments through $k=\lfloor b/2\rfloor$.
+
+\begin{theorem}[Two-sided decisions from moments]\label{thm:decision}
+Let $T>0$ and let the available moments in \eqref{eq:moment} be exact.
+\begin{enumerate}[label=(\roman*)]
+\item For $2r+1\leq k$, define the localizing matrix
+\[
+ K_r=(T m_{i+j}-m_{i+j+1})_{i,j=0}^{r}.
+\]
+If $K_r\not\PSD$, some $y_i>T$.
+\item If $m_k\leq T^k$ for $k\geq1$, all $y_i\leq T$.
+\item For any real polynomial $p$ of degree at most $s$, $2s\leq k$, suppose
+\begin{equation}
+ p(T)=1,\qquad p(T+x)>1\ (x>0),\qquad
+ \tr[p(B^2)^2]\leq 1.
+ \label{eq:witness}
+\end{equation}
+Then all $y_i\leq T$. More generally, if $M=\tr[p(B^2)^2]$, the number of $y_i>T$ is at most $\max(0,\ceil{M}-1)$.
+\end{enumerate}
+These are sufficient conditions. Failure to obtain either verdict does not imply the other.
+\end{theorem}
+\begin{proof}
+For the coefficient vector $v$ of $q(y)=\sum_{j=0}^r v_jy^j$,
+\[
+ v^\top K_rv=\sum_i(T-y_i)q(y_i)^2.
+\]
+A negative value requires at least one negative summand. For (ii), $y_i^k\leq m_k$ by nonnegativity. For (iii), each root strictly beyond $T$ contributes more than one to a sum of nonnegative squares. If there is even one such root the trace exceeds one. If there are $n_+>0$ such roots, $n_+<M$, which gives the stated integer bound. The case $n_+=0$ is handled by the maximum with zero.
+\end{proof}
+
+The upper-tail proof is the direct polynomial version of atom-removal positivity: if $y$ is in the spectrum then $H_s-z(y)z(y)^\top\PSD$, where $H_s=(m_{i+j})_{i,j=0}^s$ and $z(y)=(1,y,\ldots,y^s)^\top$. Testing this necessary inequality with the coefficient vector of $p$ cannot give a negative value at an actual root. Condition \eqref{eq:witness} gives such a negative value for \emph{every} $y>T$. This relates the certificate explicitly to the upper-bound construction in \cite[Lemma~16 and Thm.~21]{barreras}, specialized here to unit counting weights and a threshold decision. It does not establish that this chosen witness is the best among all possible moment-problem certificates.
+
+\subsection{Choose the polynomial before inspecting the eigenvalues}
+For $2s\leq k$ form
+\[
+ H_s=(m_{i+j})_{i,j=0}^{s},\qquad z=z(T)=(1,T,\ldots,T^s)^\top .
+\]
+If $H_s$ is positive definite, minimize $c^\top H_s c$ subject to $z^\top c=1$. The optimizer is
+\begin{equation}
+ p(y)=z(y)^\top c,\qquad
+ c=\frac{H_s^{-1}z}{z^\top H_s^{-1}z},\qquad
+ \tr[p(B^2)^2]=\frac1{z^\top H_s^{-1}z}.
+ \label{eq:christoffel}
+\end{equation}
+Indeed Cauchy--Schwarz in the $H_s$ inner product gives
+$(z^\top c)^2\leq(z^\top H_s^{-1}z)(c^\top H_sc)$, with equality in the displayed direction. This is the Christoffel variational minimizer \cite[Eq.~(2), Lemma~1]{pauwels}. I require, independently, that every nonconstant coefficient of $p(T+x)$ be nonnegative and at least one be positive. That is a sufficient algebraic test for the strict tail inequality. If the shifted sign check or the trace bound fails, the procedure is unresolved at this budget. The minimizing polynomial is not presumed to satisfy it.
+
+\subsection{Rank loss and the full fallback}
+\begin{lemma}[An exact rank-closure test]\label{lem:rank}
+Suppose available moments determine $H_r$ and its leading $H_{r-1}$ is positive definite. Suppose a monic degree-$r$ polynomial $h$ satisfies $\tr[h(B^2)^2]=0$, checked from those moments. Then there are exactly $r$ distinct squared eigenvalues and they are the roots of $h$.
+\end{lemma}
+\begin{proof}
+The Hankel matrix is a Gram matrix of monomials evaluated on the support, with positive weights. The positive definiteness of $H_{r-1}$ implies at least $r$ distinct support points. The vanishing sum of squares forces $h$ to vanish at all of them. Its degree gives at most $r$. No sign or rank decision is obtained by discarding a small numerical singular value.
+\end{proof}
+In the singular case I solve the leading Gram system for a monic recurrence polynomial, then check the vanishing sum of squares exactly. Lemma~\ref{lem:rank} decides whether any distinct root exceeds $T$; it does not by itself assign repeated-root multiplicities. The latter can be recovered from the power sums, or the full fallback may be used.
+
+Once $m_1,\ldots,m_{d_\rho}$ are available the complete squared characteristic polynomial is determined. Newton's identities for $P(y)=y^{d_\rho}+c_1 y^{d_\rho-1}+\cdots+c_{d_\rho}$ are
+\begin{equation}
+ kc_k=-\sum_{j=1}^k c_{k-j}m_j,\qquad c_0=1.
+ \label{eq:newton}
+\end{equation}
+The Hermitian hypothesis makes $P$ real-rooted. Shift $P$ by $T$. The number of positive roots (counting multiplicity) is the sign variation of the shifted coefficients, with zero coefficients ignored; powers of the shift variable give boundary multiplicity. To see exactness of Descartes' rule here, remove zero roots and compare the sign variations of the polynomial and its reflection. Their sum is at most the remaining degree: an adjacent pair of nonzero coefficients with exponent gap $g$ contributes at most $g$ to the sum. Descartes bounds each root count above, while all the roots are real and the two counts sum to the degree. Both bounds must be equalities.
+
+This gives a finite procedure with no unbounded search: increase $b$ along a fixed ladder, retain a valid verdict, and if necessary use the complete polynomial at a budget $b\geq 2d_\rho$. These implications are \PROVED. The improvement in how often they settle the decision before that point is an empirical question.
+
+\section{One short example and one exact arithmetic block}\label{sec:example}
+For a planted teaching example, take squared eigenvalues $9,9,16,16$ and $T=20$. Then $m_2=674>400$. Failure of the raw moment condition does not imply an outlier. With the same $m_0,m_1,m_2$, Eq.~\eqref{eq:christoffel} gives
+\[
+ p(y)=\frac{15y-163}{137},\qquad
+ p(20+x)=1+\frac{15}{137}x,\qquad
+ \sum_i p(y_i)^2=\frac{98}{137}<1.
+\]
+There can be no squared eigenvalue greater than 20. The roots in this control are given only to test the claim; the polynomial was found from the moments. The alternative fixture $9,9,16,21$ must not be declared safe. A repeated-root fixture and an indefinite symmetric matrix with zero diagonal also test the rank and PSD decisions.
+
+Here is a block from the actual final held-out arithmetic graph (Section~\ref{sec:sequential}). The 28-dimensional irreducible F02.1 of the replacement H-0 has
+\begin{equation}
+ (m_0,\ldots,m_5)=(28,164,1812,23618,330980,4827214).
+ \label{eq:examplemom}
+\end{equation}
+These are exact class-trace sums from words through length ten. The raw bound does not close at that budget, since $m_5=4827214>20^5=3200000$. The degree-two polynomial obtained from $m_0$ through $m_4$ is
+\begin{equation}
+\begin{aligned}
+ p(y)&=\frac{12057739-9364346y+710822y^2}{109099619},\\
+ p(20+x)&=1+\frac{19068534x+710822x^2}{109099619},\\
+ \tr[p(B^2)^2]&=\frac{89873412}{109099619}<1.
+\end{aligned}
+\label{eq:realwitness}
+\end{equation}
+Each displayed identity can be checked by rational arithmetic from \eqref{eq:examplemom}. The unnormalized trace is essential. Eq.~\eqref{eq:realwitness} certifies this one block safe at length ten; the baseline rule settles it at fourteen. Other blocks of H-0 are unsafe. No spectrum of this block entered the construction of the witness. Its full exact polynomial, obtained separately after the early ledger was frozen, verifies the declared verdict.
+
+\section{Exact computational method}\label{sec:arithmetic}
+I use the native Rust weighted-walk primitive in \textsc{GIGI}. The local module is pinned by SHA256 in the record \cite{record}; the development adapter extends its exact integer propagation by accumulating the class of the endpoint at each step. The original module is preserved byte for byte, and its individual-target method agrees with the extension at identity and another selected target. I independently accumulate right-multiplication walks using Python arbitrary-precision integers. Ordered word reversal interchanges the left and right enumerations. Every stored class value must agree, including the total $D^\ell$ at each length. A deliberate wrong partition (moving a nonidentity neighbor to the identity class) changes the first return-class count and is refused by the partition check. I am not asserting that this local adapter is a deployed engine endpoint.
+
+\subsection{Construct the character table, rather than assuming a list of blocks}
+For each group used in the irreducible study, enumerate and normalize all projective matrices. Form the conjugacy-class sums $C_i=\sum_{g\in K_i}g$ in $\Q[G]$. For the coefficient of a representative $g_k$ in $C_iC_j$, count the $h\in K_i$ for which $h^{-1}g_k\in K_j$. This constructs integral matrices for multiplication by the class sums. Check the partition, class sizes, inverse classes, commutation, weighted adjointness and product masses. All the classes in these particular groups are inverse-stable.
+
+In the complex group algebra the center is one-dimensional per irreducible \cite{serre}. On $\rho$, the class sum acts by $z_i=|K_i|\chi_\rho(g_i)/d_\rho$. I choose $Z=\sum_i(i+1)C_i$ in the lexicographic class ordering. Its center multiplication characteristic polynomial is squarefree in each relevant group, so its roots $\alpha$ distinguish the individual irreducibles. The power basis in $Z$ gives $C_i=q_i(Z)$ by exact rational linear solves, checked again as matrix identities. For the real characters here,
+\[
+ z_i=q_i(\alpha),\qquad
+ d_\rho^2=\frac{|G|}{\sum_i q_i(\alpha)^2/|K_i|}.
+\]
+The second formula follows from the squared norm of an irreducible character, which is one. Reduce these expressions modulo the rational irreducible factor of the central polynomial. The dimension must be a positive integer, and summing dimension squares over all embeddings must recover $|G|$. Exact column orthogonality is checked by field traces. This verifies the character table without assuming its entries. The standard split and nonsplit torus labels of the PGL characters were cross-checked independently using \cite[Table~2.1]{plaza} in real cyclotomic fields; all 225 entries for $q=13$ and 361 for $q=17$ agree. A central-factor/root identifier used for PSL is defined by sorting monic rational factors by degree and coefficient list in ascending powers, then ordering the real roots of each factor.
+
+For a sector polynomial I store coefficients in the exact field $\Q[t]/(f)$ with a selected real root of $f$. Zero coefficients are recognized by exact reduction; signs of nonzero coefficients are determined by rational interval refinement at that root. A singular or unresolved certificate is not converted to a floating-point verdict. The PSD test uses exact symmetric elimination; a block with zero diagonal and a nonzero off-diagonal entry is not PSD. The positive-definite Gram solve, tail coefficient test, and trace of the polynomial in \eqref{eq:witness} use the same exact character field.
+
+\subsection{Independent complete spectral comparisons}
+The initial full-spectrum experiments use the identity-return moments to reconstruct the monic polynomial of \emph{distinct} squared eigenvalues by a modular recurrence and Chinese-remainder lifting. A proposed polynomial $P=\sum_i P_i y^i$ must satisfy
+\[
+ \sum_{i,j} P_iP_j s_{i+j}=\sum_{\lambda\ \mathrm{nontrivial}}P(\lambda^2)^2=0,
+\]
+where $s_j=|G|W(2j)-tD^{2j}$ and $t$ is the number of trivial eigenvalues. This forces annihilation, rather than trusting a modular recurrence. The polynomial must be squarefree. From $P$ and the first moments the resolvent numerator is obtained as the polynomial part of $P(y)\sum_j s_j/y^{j+1}$. On each rational irreducible factor the ratio of this numerator to $P'$ gives the root multiplicity, which must be a positive integer. Every factor, residue and total multiplicity is checked; in particular an extraneous root cannot have nonzero residue. This gives a complete independent full-spectrum certificate for the smaller graphs.
+
+The sector calculation uses \eqref{eq:newton} in each field. Its rational norm (the characteristic polynomial of the companion operator on a field power basis) multiplies the polynomials across all embeddings of that field. Weight each norm's factor multiplicities by $d_\rho$. The full squared spectrum from these norms must agree with the preceding identity-return certificate, including multiplicities and the trivial factors. The line-action quotient provides a separate check on its nonconstant block. For the larger final family I instead reconstruct signed and squared block polynomials from the independent right-walk class counts; check their exact squaring relation; verify norm power sums, total multiplicity, and the weighted signed traces against identity-return counts at all measured lengths. This is a complete exact block certificate using Proposition~\ref{prop:trace} and the verified irreducibles, without a dense eigensolver. No full graph spectrum, floating or otherwise, supplies a feature to the held-out predictors.
+
+\section{Matched arithmetic graphs}\label{sec:matched}
+I use the original LPS quaternion construction \cite[Eq.~(2.1)]{lps}. Let $p,q$ be unequal primes congruent to one modulo four, $i^2=-1$ in $\F_q$ (choose the smaller square root). Enumerate all integer quadruples $a=(a_0,a_1,a_2,a_3)$ with norm $p$, $a_0$ positive odd and the other entries even. The projective generators are the classes of
+\[
+ \begin{pmatrix}a_0+ia_1&a_2+ia_3\\-a_2+ia_3&a_0-ia_1\end{pmatrix}.
+\]
+The determinant before projective normalization is $p$. If $(p/q)=-1$ the group is $\PGL(2,\F_q)$, and if $(p/q)=1$ the group is $\PSL(2,\F_q)$. The respective orders are $q(q^2-1)$ and half that number. I normalize each matrix by scaling its first nonzero entry to one, order the vertices lexicographically, and check generator distinctness, inverse closure, degree, connectivity and the actual bipartition if any.
+
+Four baseline graphs reproduce the known Ramanujan result \cite[Thm.~4.1]{lps}. Table~\ref{tab:lps} gives their complete nontrivial counts. The $p=13,q=17$ graph is an additional branch check, not a training graph. In these cases no nontrivial eigenvalue equals the threshold.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{ccrrrr}
+\toprule
+$(p,q)$ & Group & Vertices & $D$ & Inside & Outside\\
+\midrule
+$(5,13)$ & PGL & 2184 & 6 & 2182 & 0\\
+$(13,17)$ & PSL & 2448 & 14 & 2447 & 0\\
+$(5,17)$ & PGL & 4896 & 6 & 4894 & 0\\
+$(5,29)$ & PSL & 12180 & 6 & 12179 & 0\\
+\bottomrule
+\end{tabular}
+\caption{\CERTIFIED{} counts for the original, connected LPS graphs. Both trivial eigenvalues $\pm D$ are excluded in the bipartite PGL cases; only $+D$ is excluded in the PSL cases.}
+\label{tab:lps}
+\end{table}
+
+\subsection{Selection without reading the spectrum}
+For each degree-six baseline I remove the first lexicographic inverse pair, retaining four generators. Enumerate all conjugate replacements of that pair in the given group, removing the unchanged pair, overlap with a retained generator, identity or repeated elements. Divide the choices into $H$ (at least one fixed projective point in common with a retained generator) and $L$ (no such point). In the initial PGL study and its first PGL holdout, disconnected choices were excluded before sorting the eligible pairs; four equally spaced integer ranks $\lfloor j(n-1)/3\rfloor$, $j=0,1,2,3$, were selected per stratum. In the final PSL holdout three ranks $\lfloor j(n-1)/2\rfloor$, $j=0,1,2$, were selected per structural stratum before connectivity was checked, with refusal rather than replacement on disconnection. All selected graphs in fact are connected. The entire simultaneous conjugation control is defined separately by the first group element giving a changed generator set. It agrees with the original graph in all tested counts and each same-labelled polynomial.
+
+\subsection{Same generator classes, same short returns, different verdict}
+\label{sec:paired}
+For $(p,q)=(5,13)$ the baseline and both replacements below are six-regular graphs on 2,184 vertices, with exactly the same multiset of individual generator conjugacy classes. Appendix~\ref{app:matrices} gives the explicit normalized matrices. The two replacements H-43 and L-0 agree in all identity-return counts through length seven:
+\begin{equation}
+ (W(0),W(2),W(4),W(6))=(1,6,66,888).
+ \label{eq:matchedwalk}
+\end{equation}
+Odd counts vanish by bipartiteness. At length eight their counts are 13,682 and 13,634 respectively. Yet the first replacement is Ramanujan while the second has 28 violations (Figure~\ref{fig:paired}). Notice that the larger eight-step count is on the safe graph.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paired.pdf}
+\caption{\CERTIFIED{} matched counterexample on $\PGL(2,\F_{13})$. H-43 and L-0 share every return count through length seven (shared column on the left), but their greatest nontrivial magnitudes lie on opposite sides of $2\sqrt5$. Markers are displayed at the midpoints of certified intervals, whose widths are below the plot resolution. Generator conjugacy-class inventories are identical.}
+\label{fig:paired}
+\end{figure}
+
+More precisely, the table of full spectrum bounds and the integer certificate give
+\begin{center}\small
+\begin{tabular}{lcr}
+\toprule
+Graph & Certified maximum nontrivial magnitude & Violations\\
+\midrule
+Original & $[4.249720849,4.249720850]$ & 0\\
+H-43 & $[4.445540918,4.445540919]$ & 0\\
+L-0 & $[4.555252843,4.555252844]$ & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+This establishes a finite counterexample to determining the Ramanujan verdict from the individual class inventory and that particular length-seven moment prefix. It is not a claim that an arbitrarily long finite prefix never suffices.
+
+The complete irreducible decomposition localizes all the observed failures in the initial eight replacements. On $\PGL(2,\F_{13})$ there are 15 irreducibles, of dimensions 1 (two), 12 (six), 13 (two), and 14 (five). In the classical notation of \cite{plaza}, label the principal series by cyclic characters of the split torus and the cuspidal series by characters of the nonsplit torus, identified up to inversion. The exact generator and label conventions are in Appendix~\ref{app:matrices}. The only violating pairs in the registered sample are:
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Case & principal 1/5 & cuspidal 3/4 & cuspidal 1/6\\
+\midrule
+H-0 & 0&0&0\\
+H-14, H-28 (each) & 28&24&0\\
+H-43 & 0&0&0\\
+L-0 &28&0&0\\
+L-14, L-28 (each)&0&0&24\\
+L-43 &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each active irreducible has one violating block root, weighted by its dimension in the regular representation. The determinant twist has the opposite signed root. For instance, the 52 violations in H-14 consist of 26 on either side. All other blocks pass; in particular, the degree-13 projective-line representation and its twist pass throughout this sample. The original principal 1/5 magnitude is only about 3.442472, further from the threshold than the two later violating cuspidal pairs (about 4.246980 and 4.249721). Nevertheless the principal pair attains the largest violating magnitude after a replacement.
+
+The data record distinguishes H-14 and H-28 as conjugate graphs: the sample of eight has seven distinct squared spectra and four distinct violating spectra. The original fixed-point-overlap comparison reversed after removing this duplicate, so I make no predictor claim concerning that stratum. The exact counterexample and sector assignments are \CERTIFIED; neither depends on a frequency estimate.
+
+\section{Can the short walks predict the failing sectors?}\label{sec:prediction}
+On the initial PGL sample I compare two kinds of question: a prediction from a short prefix, and a proof from Theorem~\ref{thm:decision}. A failure to distinguish those two would give an attractive but misleading result.
+
+With $m_0,\ldots,m_5$ obtained through word length ten, define the $3\times3$ Hankel matrices $H_0=(m_{i+j})$ and $H_1=(m_{i+j+1})$, $0\le i,j\le2$. The largest quotient
+\[
+ L=\max_{v^\top H_0v>0}\frac{v^\top H_1v}{v^\top H_0v}
+\]
+is a lower bound on $\max_i y_i$, since it is a weighted average using squared polynomial values. The kernel of $H_0$ lies in that of $H_1$, so $uH_0-H_1\PSD$ exactly when $u\ge L$, even if $H_0$ is singular. I determine $a=\ceil{2^{20}L}$ by exact determinant signs at the rational bisection points; retaining the upward quantization does not turn it into an upper bound on the actual maximum.
+
+Let $a_0$ be the corresponding value of the original LPS block and set $Q=2^{20}$. For degree six, the mixed-change score is
+\[
+ A=\frac{a-a_0}{20Q-a_0};
+\]
+it is undefined if that denominator is nonpositive. This compares a change in the lower estimate with its baseline lower-estimate margin, not the true spectral margin. Three comparators are the absolute score $B=a/Q$, the high-moment ratio $C=\ceil{Q m_5/m_4}/Q$ (zero when $m_4=0$), and the mean square $E=\ceil{Qm_1/m_0}/Q$. Equation~\eqref{eq:mixed} identifies the source of changes in the moments; it does not guarantee that any one of these scores predicts the verdict.
+
+The development sample is deduplicated both by graph inner conjugacy and by determinant-twist orbits; it has 49 scored units, five failing. Fit exactly one threshold for each score by maximizing balanced accuracy (the arithmetic mean of sensitivity and specificity) over the distinct observed scores and a threshold greater than the maximum, choosing the greatest threshold on a tie. No sector-specific adjustment. The exact thresholds for $A,B,C,E$ respectively are
+\[
+ \frac{316896}{524761},\quad
+ \frac{19932195}{1048576},\quad
+ \frac{9135299}{524288},\quad
+ \frac{7040439}{1048576}.
+\]
+These were fitted before complete spectra of the new PGL $(5,17)$ graph or its eight replacements were calculated. The complete predictions were saved and pushed at revision \texttt{7b2e168a}. This is a graph-family holdout in the same degree, not another draw varying only a few sectors of the original graph.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor & TP & FP & TN & FN & Balanced acc.\\
+\midrule
+Mixed change &11&12&48&1&85.83\%\\
+Absolute pencil &6&0&60&6&75.00\%\\
+Moment ratio &9&2&58&3&85.83\%\\
+Mean square &6&5&55&6&70.83\%\\
+Always safe &0&0&60&12&50.00\%\\
+\bottomrule
+\end{tabular}
+\caption{\OBSERVED{} held-out predictions after freezing the thresholds. There are 72 deduplicated graph/twist-orbit units, 12 failing and 60 safe. No test threshold was refitted.}
+\label{tab:pred}
+\end{table}
+
+All eight held-out replacements violate the bound in some sector, while both the original and conjugation control pass. Of their sector-orbit observations 12 actually fail. The mixed-change score meets the registered improvement over the mean-square comparator (Table~\ref{tab:pred}); the high-order ratio has the same balanced accuracy with fewer false alarms but more misses. I cannot claim the mixed score is categorically preferable. The previous absolute fit was perfect on development and missed half the failures on holdout. The separately scored, nonlearned localizing and power-safe certificates at length ten settle 37/72 observations: 3 certified failures and 34 certified safe, zero wrong calls, and 35 unresolved. The nine other failing orbits remain among the unresolved calls. This is a useful reason to continue the calculation, not to guess a label.
+
+\section{Sequential decisions on a further held-out graph}\label{sec:sequential}
+The final experiment uses the new nonbipartite LPS graph $(p,q)=(5,29)$ on $\PSL(2,\F_{29})$ with 12,180 vertices. Its 17 irreducibles have dimensions 1 (one), 15 (two), 28 (seven), 29 (one) and 30 (six). The previous PGL training spectra are not used to choose the witnesses. Of the structurally eligible conjugate inverse pairs, 108 are in $H$ and 324 in $L$. The fixed selection yields H-0, H-53, H-107, L-0, L-161, L-323. Connectivity checks pass in each. None is a duplicate under the registered inner-conjugacy criterion, nor does any pair share the complete squared-spectrum factors in the saved comparison. The sample has 96 nontrivial irreducible-block observations (six graphs times sixteen blocks), with no sign-twist identification in PSL.
+
+\subsection{Protocol}
+Use only word lengths $4,6,10,14,20,28,40,60$. At each budget $b$ write $k=\lfloor b/2\rfloor$. Baseline $P$ uses Theorem~\ref{thm:decision}(i) with $r=\lfloor(k-1)/2\rfloor$, and part (ii) with $m_k$. Enhanced $W$ retains these and tries the polynomial safe certificate of part (iii) with $s=\lfloor k/2\rfloor$, or the checked rank-closure criterion of Lemma~\ref{lem:rank} if the moment matrix is singular. Both retain the earliest valid call and use a common complete-polynomial fallback at the first ladder budget $b\ge2d_\rho$. I do not credit a fallback as a moment-only decision.
+
+The registration is revision \texttt{36d46447}; the full early ledger through length forty, including all case choices, moments and certificates, was frozen and pushed at \texttt{3c142e0b} before the length-sixty outcome calculation. I used the same squared threshold $T=20$ and did not refit the earlier learned cutoffs. The early adapter computes length forty so that each prefix can be replayed; the subsequent independent outcomes use length sixty and match every earlier class value. This deliberately validates every prefix, rather than attempting to benchmark a program that actually stops at the first verdict.
+
+\subsection{Full truth and stopping costs}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Graph & Graph violations & Failing blocks & $P$ max & $W$ max\\
+\midrule
+Original & 0 & 0 &60&20\\
+Whole conjugation &0&0&60&20\\
+H-0 &104&4&28&28\\
+H-53 &104&4&28&28\\
+H-107 &148&5&28&28\\
+L-0 &56&1&60&20\\
+L-161 &84&1&28&14\\
+L-323 &142&5&28&28\\
+\bottomrule
+\end{tabular}
+\caption{\CERTIFIED{} final outcomes and longest stopping word budgets in each graph. Graph counts include regular multiplicity; a failing irreducible block may contain more than one violating root. The first two rows are controls, not part of the 96 scored observations.}
+\label{tab:truth}
+\end{table}
+Every modified graph has a violating block, but the location and multiplicity differ (Table~\ref{tab:truth}). For example H-0 has four failing irreducibles of dimensions 29, 15, 30 and 30 with one root beyond the threshold in each; thus the regular count is $29+15+30+30=104$. L-0 has a single 28-dimensional failing irreducible with two violating roots and hence 56 violations; this is distinct from its safe F02.1 block in \eqref{eq:realwitness}. No nontrivial root is on the threshold. The baseline and full-conjugation control reproduce the LPS count, preserve every block polynomial and close all enhanced safe verdicts by length twenty.
+
+All $17\cdot8=136$ complete block spectra (128 nontrivial) account for every regular mode. The two independent class-count computations agree at each of 5,576 early and 8,296 full class/length values (the earlier prefix is repeated in the latter audit). The signed-to-squared polynomial identity, rational norm factors, total dimension and weighted signed traces agree exactly, including all 61 global trace values per graph. These are \CERTIFIED{} finite results.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/coverage.pdf}
+\caption{\CERTIFIED{} cumulative correct \emph{moment-only} calls among the 96 selected nontrivial blocks, at the fixed word-length budgets. The baseline curve reaches 95 without full recovery and uses the common full-polynomial fallback for the last sector at 60. The enhanced curve reaches all 96 at 28, with no incorrect calls and no fallback. Data come from the frozen ledger and subsequently checked outcome, not a fitted convergence curve.}
+\label{fig:coverage}
+\end{figure}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Word length &4&6&10&14&20&28&40&60\\
+\midrule
+Baseline $P$ &0&0&24&61&84&94&95&95\\
+Enhanced $W$ &0&0&56&83&92&96&96&96\\
+\bottomrule
+\end{tabular}
+\caption{\CERTIFIED{} moment-only coverage. An unresolved unit is an abstention, not an incorrect decision. The final baseline fallback is omitted from its column.}
+\label{tab:coverage}
+\end{table}
+
+All registered sequential conditions pass. Table~\ref{tab:coverage} and Figure~\ref{fig:coverage} show the correct moment-only coverage: the enhanced rule exceeds the comparator at length twenty (92 versus 84), and resolves all 96 by 28. Both methods have zero incorrect verdicts at all budgets. The enhanced earliest calls consist of 20 localizing failures, 20 raw power-safe certificates and 56 polynomial-safe certificates. No rank-closure call is needed in these graph cases, although the planted rank fixture passes. The baseline uses 20 localizing failures, 75 power-safe certificates and one full fallback; its full completion budget is 60. The complete results do not require any change to the physical threshold.
+
+The median sector stop decreases from 14 to 10, and the notional mean sector budgets are $1598/96$ and $1230/96$, respectively (about 16.646 and 12.813). A full-only schedule would sum to 5520 across those blocks. These are counts of accessible word lengths, not measured wall times. The class propagation supplies every sector together, so the graph-level stopping maximum in Table~\ref{tab:truth} is the more appropriate length accounting for this implementation. The six selected graph maxima sum to 200 for $P$, 146 for $W$, and 360 for full-only. An actual streaming implementation could stop at those maxima; the audit itself propagates through 40 and 60 to validate the prefixes. I make no complexity, memory, or elapsed-time speedup claim.
+
+The frozen length-ten learned rules from the preceding section are also scored without refitting. Their $(\mathrm{TP},\mathrm{FP},\mathrm{TN},\mathrm{FN})$ on this sample are $(11,2,74,9)$ for $A$, $(9,0,76,11)$ for $B$, $(9,1,75,11)$ for $C$, and $(7,2,74,13)$ for $E$. The twenty actual failing and seventy-six safe blocks are a different distribution of labels from the preceding test. All of these learned predictions miss failures, whereas every valid exact witness agrees with the complete certificate. This is why the two questions remain separate.
+
+\section{What the result does and does not earn}
+The explicit finite counterexample in Section~\ref{sec:paired} and the certificates in Sections~\ref{sec:cert}--\ref{sec:sequential} are the central results. Class-weighted walks expose the symmetry information discarded by the global trace; the polynomial safe test changes the question asked of the available moments. These two operations combine to make a reliable stopping rule on the stated inputs.
+
+The case selection is small, deterministic, and tied to specific arithmetic groups. I have not estimated the distribution of violating replacements, proved a uniform stopping budget over infinite LPS families, or shown that this witness dominates all known moment bounds. The old prediction cutoffs have only the held-out performances reported here. Rank closure, when it applies, is a proof about exact finite support; a numerical near-rank deficiency has no such meaning. The code uses exact integer class counts and rational algebraic signs; the results do not automatically extend to noisy graph observations.
+
+A finite Cayley word count is not the prime-counting function, and a graph Ramanujan inequality does not identify Riemann zeta zeros. This paper neither constructs such an identification nor claims a Riemann hypothesis result. It ends at an inspectable finite spectral question: how much information was sufficient to decide the bound, and what proof permitted the calculation to stop?
+
+\appendix
+\section{Concrete matrices and names for the matched example}\label{app:matrices}
+Use row-major normalized projective matrices modulo 13, writing each as a four-tuple. The retained set of the $(5,13)$ LPS graph is
+\[
+ \{(1,2,11,1),(1,3,3,1),(1,10,10,1),(1,11,2,1)\}.
+\]
+The original pair is $\{(1,0,0,6),(1,0,0,11)\}$. The two replacements in Section~\ref{sec:paired} use
+\begin{align*}
+ \mathrm{H\mbox{-}43}:&\quad \{(1,11,0,11),(1,12,0,6)\},\\
+ \mathrm{L\mbox{-}0}:&\quad \{(0,1,5,3),(1,4,7,0)\}.
+\end{align*}
+The full selection table and conjugator matrices are included in the evidence \cite{record}. The principal labels here refer to cyclic characters of the split torus generated by $\diag(2,1)$, represented by $(1,0,0,7)$, of order 12. The nonsplit torus is multiplication by elements of $\F_{13}[\sqrt2]$ modulo scalars, with generator $(1,1,7,1)$ of order 14. The labels $k$ take the respective generator to $e^{2\pi i k/12}$ or $e^{2\pi i k/14}$, modulo inversion. Their identification with the computed central factors is an exact table comparison, not a match by approximate eigenvalue order. For the other groups the complete normalized matrices, representatives, and exact character labels are in the corresponding receipts.
+
+\section*{Funding and competing interests}
+This work received no funding. The author declares no competing interests.
+
+\section*{Code and data availability}
+The \textsc{GIGI} record \cite{record} pins the code, registrations, walk counts, polynomials, predictions, outcomes and manifests at \texttt{156a5304}, on branch \path{research/arithmetic-spectrum}. The index distinguishes historical local registrations from prospective pushes. The irreducible, mixed and sequential registrations and both freeze commits are listed in the companion \texttt{README.md}. Its read-only verifier checks the tables and \eqref{eq:realwitness}; \texttt{make\_figures.py} draws the figures from those receipts. Neither the figure script nor the manuscript build invokes the research runners.
+
+\begin{thebibliography}{99}\small
+\bibitem{barreras} F.~Barreras, M.~Hayhoe, H.~Hassani, V.~M.~Preciado,
+Measure-theoretic bounds on the spectral radius of graphs from walks,
+\emph{Linear Algebra Appl.} 625 (2021) 126--145,
+\href{https://doi.org/10.1016/j.laa.2021.04.023}{doi:10.1016/j.laa.2021.04.023},
+\href{https://arxiv.org/abs/1911.05169}{arXiv:1911.05169}.
+\bibitem{davisold} B.~R.~Davis, Spectral Density Depletion in Arithmetic Cayley Graphs:
+From the Primorial Ladder to the Davis Law of Ramanujan, Zenodo record (2026),
+\href{https://doi.org/10.5281/zenodo.18675952}{doi:10.5281/zenodo.18675952}.
+\bibitem{record} B.~R.~Davis, Arithmetic spectrum: exact walk counts, irreducible
+sector study, mixed-product prediction and sequential certificates,
+GIGI research record (2026),
+\href{https://github.com/nurdymuny/gigi/tree/156a530419190464bac03a3c4d1265838674f95d/research/arithmetic-spectrum-20261219}{code, data and notes},
+revision \texttt{156a5304}.
+\bibitem{lasserre} J.~B.~Lasserre, Bounding the support of a measure from
+its marginal moments, preprint (2010),
+\href{https://arxiv.org/abs/1011.0138}{arXiv:1011.0138}.
+\bibitem{lps} A.~Lubotzky, R.~Phillips, P.~Sarnak, Ramanujan graphs,
+\emph{Combinatorica} 8 (1988) 261--277,
+\href{https://doi.org/10.1007/BF02126799}{doi:10.1007/BF02126799}.
+\bibitem{pauwels} E.~Pauwels, M.~Putinar, J.~B.~Lasserre,
+Data analysis from empirical moments and the Christoffel function,
+\emph{Found. Comput. Math.} 21 (2021) 243--273,
+\href{https://doi.org/10.1007/s10208-020-09451-2}{doi:10.1007/s10208-020-09451-2},
+\href{https://arxiv.org/abs/1810.08480}{arXiv:1810.08480}.
+\bibitem{plaza} R.~Plaza, \emph{Representation Theory Methods in Extremal Combinatorics},
+Ph.D. dissertation, University of Delaware (2016), Table 2.1.
+\href{https://udspace.udel.edu/server/api/core/bitstreams/a1384905-fca7-4229-aa00-8598a7490809/content}{University repository}.
+\bibitem{serre} J.~P.~Serre, \emph{Linear Representations of Finite Groups},
+Graduate Texts in Mathematics 42, Springer, New York (1977),
+\href{https://doi.org/10.1007/978-1-4684-9458-7}{doi:10.1007/978-1-4684-9458-7}.
+\end{thebibliography}
+\end{document}

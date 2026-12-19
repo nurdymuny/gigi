@@ -1,0 +1,692 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\dgshorttitle}{Where the Edge Meets the Face}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{graphicx,booktabs,array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PROVED}{\textsc{proved}}
+\newcommand{\CERTIFIED}{\textsc{certified}}
+\newcommand{\COMPUTED}{\textsc{computed}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Cen}{H_{\mathrm{c}}}
+\newcommand{\Cub}{H_{\mathrm{cub}}}
+\newcommand{\pin}[2]{\href{https://github.com/nurdymuny/gigi/commit/#1}{\texttt{#2}}}
+
+\title{Where the Edge Meets the Face\\[4pt]
+\large Gauge Invariance and Centering in a Cubic Helicity Read}
+\author{Bee Rosa Davis\\[1pt]{\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (draft, version 0.1)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The original cubic helicity read in GIGI pairs each edge cochain with a
+complementary face circulation at its tail. I give an exact three-site-per-axis
+counterexample to its integrated Abelian gauge invariance: a gradient
+addition keeps every face circulation fixed but changes the scalar from
+$0$ to $-1$. Reading the face at the head instead restores gauge invariance
+by periodic summation by parts. Every common translation of this pairing,
+and every fixed linear combination of such translations, obeys the same
+identity.
+
+The head read has a separate phase defect: on a prescribed oblique
+Fourier wave it is exactly zero on the $12^3$ grid although the continuum
+helicity is nonzero. I derive the transfer factors for a positive
+eight-face centered average (an established lattice Chern--Simons
+pairing) and a signed tensor-product cubic midpoint interpolation.
+Neither has this phase cancellation on a resolved single helical wave.
+On that prescribed coarse grid they recover $50.28\%$ and $73.07\%$ of
+the continuum magnitude; on $48^3$ their relative errors are $3.93\%$
+and $1.06\%$. A second, prospectively fixed wave favors the head read,
+showing that centering need not improve accuracy. Two registered studies
+include exact integer incidence certificates, a gauge-breaking mutation,
+and independent Python and native Rust comparisons. The results concern
+real periodic Abelian cochains and static integrated observables; no
+time-discrete conservation, general error rate or non-Abelian extension
+is claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} helicity; Abelian Chern--Simons functional;
+cubic cochains; gauge invariance; summation by parts; midpoint interpolation.
+
+\noindent\textbf{MSC 2020.} 65D25, 65N06, 76B47, 81T25.
+
+\section*{In plain words}
+I had an old calculation that took a reading along an edge and multiplied
+it by the circulation around a nearby square. It gave the expected
+answers on the fields I had used to test it. What I had not asked was
+whether I could change the edge readings in a way that left \emph{every}
+square's circulation alone and still change the total.
+
+I could. The new test takes a zero result to minus one, exactly. I did
+not need a finer grid to fix this. I needed the edge and the square to
+meet at the right place. Moving the square to the head of the edge
+restores the symmetry, but then a wave on a coarse grid reveals a second
+problem: the shifted measurement cancels itself.
+
+I give the edge a centered neighborhood instead. It recovers part of
+the lost signal while keeping the exact symmetry. There is a catch:
+the head read still wins on a different wave. A test of symmetry and
+a test of accuracy are not asking the same question.
+
+\section{The observable and its scope}
+The helicity integral $\int u\cdot\operatorname{curl}u\,dV$ is familiar
+from the study of vortex linkage \cite{moffatt}. When a real one-form
+$A$ is identified with a vector field using a Euclidean metric, the
+same expression is $\int A\wedge dA$. On a closed manifold the latter
+is invariant under $A\mapsto A+d\phi$, since its change is the
+integral of $d(\phi\,dA)$. For a fluid velocity this addition is not
+necessarily an admissible change of state: it need not preserve
+incompressibility. Here I test the discrete Abelian scalar, not a
+fluid evolution or a general physical velocity equivalence.
+
+The original GIGI implementation, shipped in July 2026, reads the
+real edge and oriented plaquette data on a periodic cubic lattice.
+I pin it to the code in \cite{original}. The earlier documentation
+and historical tests establish benchmark values, not the gauge
+identity. My two December registrations \cite{regone,regtwo} separate
+that identity, its counterexample, and a numerical accuracy comparison.
+
+There is substantial precedent for compatible discrete
+Chern--Simons terms. Di Bartolo, Grau and Leal \cite{dibartolo}
+developed a mimetic lattice differential-form description.
+Figueroa and Shaposhnikov \cite{figueroa} use averaged spatial
+fields to construct compatible lattice Chern--Simons numbers;
+Zhang \cite{zhang} uses a primal/dual eight-link average. In
+Section~\ref{sec:prior} I identify their spatial pairing with
+the positive centered read in this paper. I claim neither priority
+for that stencil nor a new discretization of quantum Chern--Simons
+theory. The purpose is to make the failure and repair of this
+particular observable explicit, and to distinguish its exact
+compatibility from its finite-grid transfer of helicity.
+
+\section{Cochains and gauge invariance}
+Let $L\ge3$, $\Lambda=(\Z/L\Z)^3$, and let $e_1,e_2,e_3$ denote the
+unit coordinate vectors. All indices below wrap periodically.
+Use a positively directed edge cochain $A_i(s)$ from $s$ to $s+e_i$,
+and define $T_i f(s)=f(s+e_i)$, $D_i=T_i-I$. The gradient
+is $(G\phi)_i=D_i\phi$, and the complementary oriented face
+circulation is $(CA)_i=\Omega_i$, where for cyclic $(i,j,l)$,
+\begin{equation}
+ \Omega_i(s)=D_j A_l(s)-D_l A_j(s).
+ \label{eq:curl}
+\end{equation}
+This is a four-edge boundary sum with the face based at $s$ and
+normal in direction $i$. The positive edge and oriented face
+cochain values already include the natural length and area
+scales when they are exact integrals, so the scalar pairing
+needs no additional power of the mesh width.
+
+The original, head, and reverse-shift reads are respectively
+\begin{equation}
+ H_0(A)=\sum_{s,i} A_i(s)\Omega_i(s),\qquad
+ H_\pm(A)=\sum_{s,i} A_i(s)\Omega_i(s\pm e_i).
+ \label{eq:old}
+\end{equation}
+The minus shift is a negative control, not a proposed correction.
+For a common translation $t\in\Z^3$ define
+\begin{equation}
+ K_t(A)=\sum_{s,i} A_i(s)\Omega_i(s+e_i+t).
+ \label{eq:translated}
+\end{equation}
+In particular $K_0=H_+$ (not $H_0$).
+
+\begin{theorem}[translated compatible pairings; \PROVED]\label{thm:gauge}
+For every $A\in\R^{3L^3}$, $\phi\in\R^{L^3}$, and common translation
+$t$, $K_t(A+G\phi)=K_t(A)$. Every finite fixed linear combination
+of the $K_t$ is invariant under the same addition.
+\end{theorem}
+\begin{proof}
+The translations commute, hence $CG=0$ by \eqref{eq:curl}, and
+$\sum_i D_i\Omega_i=0$ by cancellation of mixed differences.
+The gauge addition therefore leaves all the $\Omega_i$ unchanged.
+By shifting the first term of each forward difference in the
+periodic sum,
+\begin{align*}
+ K_t(A+G\phi)-K_t(A)
+ &=\sum_{s,i}(\phi(s+e_i)-\phi(s))\Omega_i(s+e_i+t)\\
+ &=-\sum_s \phi(s)\sum_i D_i\Omega_i(s+t)=0.
+\end{align*}
+Linearity in the fixed pairing weights proves the last assertion.
+\end{proof}
+For the co-located read the same calculation gives instead
+$-\sum_s\phi(s)\sum_i(\Omega_i(s)-\Omega_i(s-e_i))$.
+The backward divergence of the forward curl is not identically
+zero. This is a difference of placements, not a failure of the
+commutation of the underlying translations.
+
+\begin{proposition}[an exact counterexample; \PROVED]\label{prop:witness}
+On $\Lambda=(\Z/3\Z)^3$ take $A_3(0)=1$ and every other edge zero;
+take $\phi(e_1)=1$ and all other vertex values zero. Then all face
+circulations of $A+G\phi$ equal those of $A$, yet
+\[
+\begin{array}{c|rrr}
+ & H_0&H_+&H_-\\\hline
+ A&0&0&0\\
+ A+G\phi&-1&0&1 .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The only nonzero face coefficients are
+$\Omega_1(0)=-1$, $\Omega_1(-e_2)=1$,
+$\Omega_2(0)=1$, and $\Omega_2(-e_1)=-1$.
+Before the addition every term in the three sums is zero since the
+only nonzero edge is in direction 3 and $\Omega_3=0$. The gradient adds
+$+1$ on each edge ending at $e_1$ and $-1$ on each edge leaving it.
+At the tail of the edge from $0$ to $e_1$ the co-located face is
+$\Omega_1(0)=-1$, the only overlapping nonzero contribution for $H_0$.
+For $H_-$ the edge from $e_1$ in direction 1 instead contributes
+$(-1)\Omega_1(0)=1$. The other gradient terms contribute zero to
+these two sums (indices are modulo 3). Theorem~\ref{thm:gauge}
+gives the head result and $CG=0$ gives unchanged faces.
+\end{proof}
+
+\section{Putting the face around the midpoint}\label{sec:center}
+Let the lattice have spacing $h$. The center of the edge $(s,i)$
+is $h(s+e_i/2)$ and the center of the face used by $K_t$ is
+$h(s+e_i+t+(e_j+e_l)/2)$. Their difference is
+$h(t+(1,1,1)/2)$ independently of $i$. Consequently a tensor
+product of offset weights symmetric about $-1/2$ centers the
+complementary face read on the edge midpoint in every direction.
+
+For one-axis weights $w_r$ of unit sum define
+\begin{equation}
+ H_w=\sum_{t\in\Z^3}w_{t_1}w_{t_2}w_{t_3} K_t,
+ \label{eq:weighted}
+\end{equation}
+with zero weights off the finite support. I fix two stencils:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Read & One-axis offsets & One-axis weights\\
+\midrule
+$\Cen$ (C8) & $-1,0$ & $(1,1)/2$\\
+$\Cub$ (C64) & $-2,-1,0,1$ & $(-1,9,9,-1)/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first reads the eight nearest complementary faces with
+equal positive weights. The second uses the ordinary cubic midpoint
+interpolation: at displacements $-3/2,-1/2,1/2,3/2$ about the
+midpoint the weights sum to one, the odd moments vanish by
+symmetry, and the second moment is
+$( -9+9+9-9)/(4\cdot16)=0$. They therefore reproduce polynomials
+through degree three at that point. This does not assert fourth-order
+accuracy for the integrated helicity of cochains. The weights are
+signed, so this stencil is not a convex average.
+
+\begin{corollary}[centered gauge invariance; \PROVED]
+Both $\Cen$ and $\Cub$ are exactly invariant under $A\mapsto A+G\phi$.
+For integer data, the corresponding unnormalized quadratics have
+integer values with denominators 8 and 4096.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:weighted} is a finite weighted sum of the
+compatible pairings of Theorem~\ref{thm:gauge}. The two denominators
+are $2^3$ and $16^3$.
+\end{proof}
+
+\subsection{Relation to established lattice pairings}\label{sec:prior}
+The positive centered stencil is not new. To see its precise
+relation to Zhang's construction \cite[Sec.~II, Eqs.~(2)--(4)]{zhang},
+reindex the sum for $\Cen$ so the face is at $p=s+e_i+t$:
+\begin{equation}
+ \Cen(A)=\sum_{p,i}\Omega_i(p)
+ \left(\frac18\sum_{t\in\{-1,0\}^3}A_i(p-e_i-t)\right).
+ \label{eq:zhang}
+\end{equation}
+The inner expression averages the eight parallel edges normal to
+the face: one above and one below each of its four vertices.
+This is exactly Zhang's average on the dual link and hence his
+quadratic action apart from its Chern--Simons level normalization.
+His Section III proves gauge invariance of that action.
+
+The same eight-face spatial average appears as $B_i^{(8)}$ in
+Figueroa and Shaposhnikov \cite[Sec.~4, Eqs.~(4.5), (4.10)]{figueroa}.
+In their notation $B_i^{(4)}$ averages the four transverse neighboring
+faces and $B_i^{(8)}$ averages that quantity across the link.
+Indeed,
+\[
+ (P_{\mathrm c}\Omega)_i(s)
+ =\frac18(I+T_i)(I+T_j^{-1})(I+T_l^{-1})\Omega_i(s).
+\]
+Their same-time spatial product in Eq.~(5.12), after moving the
+two-edge averaging operator to the face by a periodic index shift
+and converting the point-scaled fields to integral cochains, is
+proportional to $\Cen$ (their initial-time constant and normalization
+are not part of my observable). Their work addresses evolution
+equations and a time-dependent lattice Chern--Simons number. I do
+not transfer those dynamical conclusions here.
+
+Thus the contribution of the positive center in this study is
+its identification as the repair of the audited GIGI read, not
+its invention. I use the translated family to place the positive
+and signed centered versions under one short proof and to compare
+their transfer factors and registered measurements. No priority
+claim is made for standard cubic interpolation.
+
+\section{What a single Fourier wave measures}\label{sec:fourier}
+I make the continuum comparison on the flat torus $[0,2\pi)^3$
+with spacing $h=2\pi/L$. Let
+\begin{equation}
+ u(x)=a\cos(k\cdot x)+b\sin(k\cdot x),\quad
+ k\in\Z^3\setminus\{0\},\quad a\ne0,\quad
+ a\cdot k=0,\quad b=k\times a .
+ \label{eq:wave}
+\end{equation}
+Then $k\times b=-|k|^2a$, $a\cdot b=0$ and
+$|b|^2=|k|^2|a|^2$. Therefore
+\[
+ u\cdot\operatorname{curl}u=-|k|^2|a|^2,\qquad
+ H_*=-|k|^2|a|^2(2\pi)^3 .
+\]
+Let $A_i(s)$ be the exact integral of $u_i$ along the edge from
+$hs$ in direction $i$. Write $\theta_i=k_i h/2$ and
+$\sinc v=\sin(v)/v$, with $\sinc 0=1$.
+
+\begin{theorem}[single-wave transfer; \PROVED]\label{thm:transfer}
+If $2k$ is not the zero frequency modulo $L$, the cochain of
+\eqref{eq:wave} obeys
+\begin{align}
+ K_t/H_*&=\left(\prod_i\sinc\theta_i\right)
+          \cos\!\left(\sum_i(1+2t_i)\theta_i\right),\label{eq:Kt}\\
+ \Cen/H_*&=\prod_i\sinc(2\theta_i),\label{eq:C8}\\
+ \Cub/H_*&=\prod_i\left(\sinc\theta_i\,
+                   \frac{9\cos\theta_i-\cos(3\theta_i)}8\right).\label{eq:C64}
+\end{align}
+\end{theorem}
+\begin{proof}
+Use $c=a-\ii b$ so $u(x)=\operatorname{Re}(c e^{\ii k\cdot x})$.
+The integral along edge $i$ has complex amplitude $f_i c_i$ with
+\[
+ f_i=\int_0^h e^{\ii k_i r}\,dr
+    = h e^{\ii\theta_i}\sinc\theta_i.
+\]
+The forward difference multiplies a wave by
+$e^{2\ii\theta_j}-1=\ii k_j f_j$. Consequently the amplitude of
+the complementary face in \eqref{eq:curl} is
+$\ii f_j f_l(k\times c)_i$ for cyclic $(i,j,l)$.
+Reading it at $s+e_i+t$ multiplies it by
+$e^{2\ii\theta_i}e^{2\ii\sum_m t_m\theta_m}$.
+Since $\overline f_i e^{2\ii\theta_i}=f_i$ and the $2k$ wave sums to
+zero over the grid, the real pair product summed over sites gives
+\[
+ K_t=\frac{L^3}{2}\operatorname{Re}\left[
+ \left(\prod_i f_i\right)e^{2\ii\sum_i t_i\theta_i}
+ \overline c\cdot\ii(k\times c)\right].
+\]
+Here $\overline c\cdot\ii(k\times c)=-2|k|^2|a|^2$
+is real. Using $Lh=2\pi$ gives \eqref{eq:Kt}.
+For product weights the complex phase factor is separable.
+The one-axis weighted factors $\sum_r w_r e^{\ii(1+2r)\theta}$
+are respectively $\cos\theta$ and
+$(9\cos\theta-\cos 3\theta)/8$, both real. Substituting into
+\eqref{eq:weighted} and using the double-angle identity gives
+\eqref{eq:C8}--\eqref{eq:C64}.
+\end{proof}
+
+\begin{corollary}[sign and removal of the phase zero; \PROVED]\label{cor:sign}
+If $|k_i|<L/2$ for each coordinate, then
+\[
+ 0<\Cen/H_*\le\Cub/H_*\le\prod_i\sinc\theta_i\le1 .
+\]
+Thus neither centered read can lose this single wave's nonzero
+helicity through the overall phase zero of $H_+$.
+\end{corollary}
+\begin{proof}
+The nonzero $k$ under this strict bound satisfies the non-aliasing
+hypothesis of Theorem~\ref{thm:transfer}. Each $\sinc\theta_i$ is
+positive and at most one. Each $c_i=\cos\theta_i$ lies in $(0,1]$;
+the cubic multiplier is $c_i(3-c_i^2)/2$. It exceeds or equals
+$c_i$ because $c_i(1-c_i^2)\ge0$ and is at most one because
+$c(3-c^2)/2$ is nondecreasing on $[0,1]$ and equals one at its
+right endpoint. Multiplying proves the inequalities.
+\end{proof}
+In particular, $H_+$ retains the factor $\cos(\sum_i\theta_i)$.
+It can vanish despite all individual coordinates being strictly below
+Nyquist. Centering does not restore the complete magnitude: the other
+factors also attenuate the wave. Conversely, when $\sum_i k_i=0$,
+$H_+/H_*$ equals $\prod_i\sinc\theta_i$ and the centered
+factors can only reduce it. This is why the second registered wave
+is a necessary control. The assertions concern a single wave in
+\eqref{eq:wave}, not all rough cochains, Nyquist frequencies,
+or sums of waves whose helicities can have opposite signs.
+
+\section{The registered evidence}\label{sec:results}
+The first registration was pushed as \pin{4ac7035108c7bb9d222bb2f2a043bb502f09f3b0}{4ac70351},
+the runner as \pin{e688ad1e4193a0f9c21fa29573de39337cfe5b77}{e688ad1e},
+and the results as \pin{3eb9cdb15d1c8f1084f91c88bd9d524736cfb8e8}{3eb9cdb1}.
+The second registration was pushed as
+\pin{435be572c783996f37de94be4cc755c6e146ec41}{435be572},
+the runner as \pin{cbc7494b5431ee971dadbf5e56ab356dc476e5ae}{cbc7494b},
+and the results as \pin{2368bd5e262d343468918a74c97d542a1b3d4904}{2368bd5e}.
+Each registration and source freeze preceded its new computations.
+The figures and tables in this paper use those receipts only.
+
+\subsection{Reproduction first}
+The original integration suite passed twelve tests, plus the
+normally ignored $L=48$ case separately (13/13). Native GQL and
+the independent calculation also reproduce the fixed ABC field
+$u=(\sin z+\cos y,\sin x+\cos z,\sin y+\cos x)$, whose
+discrete benchmark is $12\pi^2 L\sin(2\pi/L)$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$L$ & Original & Head\\
+\midrule
+16&725.171345&725.171345\\
+24&735.679177&735.679177\\
+32&739.378291&739.378291\\
+48&742.027324&742.027324\\
+\bottomrule
+\end{tabular}
+\end{center}
+The handedness controls $u=(0,\sin x,\cos x)$ and
+$u=(0,\cos x,\sin x)$ give $+16\pi^2$ and $-16\pi^2$ on $L=4$;
+the unlinked and zero fields give zero. Their nonzero complementary
+face components do not vary along the direction of the shift.
+The three original placements therefore agree on these controls.
+This explains why passing them alone did not test the gauge property.
+The centered studies do not claim to reproduce these same coarse
+historical scalar values under the different interpolation.
+
+\subsection{Exact integer certificates}
+In the independent incidence construction $G$ has rows with a
+$-1$ at the edge tail and $+1$ at the head. $C$ uses the signed four-edge
+face boundary. For each pairing the matrix $P$ maps faces into edge
+rows. For $H_0,H_+,H_-$ it is an integer placement; for the
+centered pairings I use the integer placement numerator before
+dividing by 8 or 4096. The scalar is $A^T PC A$ (with the
+respective normalization), so $CG=0$ and $G^T PC=0$
+are sufficient exact conditions for its invariance. The proofs in
+Sections 2--3 imply these identities for the compatible placements.
+The audited grids support the proofs with exact integer arithmetic,
+not numerical samples of the matrix entries.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{r r rr r rr r}
+\toprule
+$L$ & $CG$ & $H_0$ & $H_-$ & $H_+$ & C8 & C64 & mutant\\
+\midrule
+3 &0&486&486&0&0&0&324\\
+4 &0&1152&1536&0&0&0&768\\
+5 &0&2250&3000&0&0&0&1500\\
+\bottomrule
+\end{tabular}
+\caption{Exact nonzero-entry counts, with the six rightmost columns
+counting $G^T PC$ for the indicated placement. Every entry is zero
+when a count is zero. Three grids, integer arithmetic.}
+\label{tab:matrix}
+\end{table}
+
+The second registration includes a mechanism-removal control. In
+C8, replace just the direction-1 $t=0$ head face by its co-located
+face; leave every other term alone. This is not a common
+translation any more. On Proposition~\ref{prop:witness}'s input,
+the changed numerator differs from that of C8 by the direction-1
+co-located minus head contribution. Under the gauge addition
+$\Omega_1$ is unchanged and the corresponding difference of gradient
+pairings is $-1-0=-1$, so the normalized mutant changes by $-1/8$.
+The independent incidence products detect the broken identity
+(Table~\ref{tab:matrix}); both actual centered numerator
+changes are zero. Removing a common translation from all three
+components would not be a valid gauge-breaking control.
+
+I also retain the two dense integer fixtures (Appendix A). The
+direct stencil, independent face-boundary contraction, and
+local Rust read reproduce the following integers:
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{r r r r r}
+\toprule
+$L$ & $H_0$ before/after & $H_+$ before/after &
+$8\Cen$ before/after & $4096\Cub$ before/after\\
+\midrule
+3 & $0/-1$ & $0/0$ & $0/0$ & $0/0$\\
+4 & $107/523$ & $-267/-267$ & $1456/1456$ & $1321140/1321140$\\
+5 & $147/247$ & $-244/-244$ & $1220/1220$ & $1099090/1099090$\\
+\bottomrule
+\end{tabular}
+\caption{Exact gauge additions on the planted and two dense inputs.
+The last two columns report unnormalized numerators, not the values
+of the two normalized centered reads.}
+\label{tab:dense}
+\end{table}
+There is no continuum reference for these rough inputs. In particular
+the sign or size of the centered read need not agree with the head
+read on a dense fixture. The invariant tested here is equality under
+the gauge addition for each fixed read.
+
+\subsection{The oblique wave: an exact zero and its removal}
+The first study fixes $k=(1,2,3)$, $a=(2,-1,0)$, $b=(3,6,-5)$.
+The continuum value is $H_*=-70(2\pi)^3\simeq-17363.514941$.
+The registered sizes are $L=12,24,48$. At $L=12$,
+$\sum_i\theta_i=\pi/2$, so $H_+=0$ by \eqref{eq:Kt}.
+That is a geometric phase cancellation, not a rounding problem.
+The second study keeps every input and size the same, replacing
+only the pairing. Both centered reads keep the sign and recover
+some of the magnitude.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$L$ & $H_0$ & $H_+$ & $H_-$ & C8 & C64\\
+\midrule
+12&56.1357&100.0000&86.8908&49.7248&26.9326\\
+24&23.9878&32.0716&39.3531&15.0049&4.9229\\
+48&9.9409&8.5318&17.4366&3.9347&1.0615\\
+\bottomrule
+\end{tabular}
+\caption{Relative absolute errors (percent) against $H_*$ on the
+original oblique wave, unmodified field, from the two saved studies.}
+\label{tab:oblique}
+\end{table}
+The head passes the first registration's factor-1.5 improvement
+tests (3.1180 and 3.7591), with final error below ten percent
+despite its coarse failure. At $L=12$ the centered values are
+$-8729.536070$ and $-12687.075123$: they retain $50.2752\%$ and
+$73.0674\%$, exceeding the second registration's minimums $45\%$
+and $65\%$. The C8 error falls by factors 3.3139 and 3.8134,
+and the C64 error by 5.4709 and 4.6376. Both meet the two
+factor-1.5 gates and the final ten-percent cutoff.
+
+\subsection{The no-head-phase wave: a deliberately different result}
+The second study fixes another wave before computing:
+$k=(1,3,-4)$, $a=(3,-1,0)$ and $b=(-4,-12,-10)$.
+Now $H_*=-260(2\pi)^3$ and $\sum_i k_i=0$. Theorem~\ref{thm:transfer}
+predicts no phase zero for the head read and
+Corollary~\ref{cor:sign} predicts that centering gives no greater
+magnitude than the head factor on these grids.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$L$ & $H_0$ & $H_+$ & $H_-$ & C8 & C64\\
+\midrule
+12&55.1973&26.3920&150.2244&74.8624&55.3477\\
+24&2.5371&7.2081&43.5207&26.3920&10.3704\\
+48&7.0616&1.8425&3.0985&7.2081&2.0661\\
+\bottomrule
+\end{tabular}
+\caption{Relative absolute errors (percent) on the second fixed
+wave. The reverse shift even has the wrong scalar sign at $L=12$.
+The head is more accurate than either centered choice on each
+of these grids.}
+\label{tab:control}
+\end{table}
+At $L=12$ the head retains $73.6080\%$ of the magnitude against
+$25.1376\%$ (C8) and $44.6523\%$ (C64). On $L=24$ the original
+read happens to be the closest of the five, but it still changes
+under the gauge addition. The no-phase test has a gauge gate and
+an independent formula gate, not a general accuracy cutoff.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/relative-errors.pdf}
+\caption{The two registered waves on a common relative-error
+scale. (a) Centering removes the head's exact coarse phase zero.
+(b) When the head has no phase cancellation, its measurement is
+closer than either centered read. Lines connect only the three
+measured grids; they are not fitted convergence rates. Drawn
+from the archived receipts. The reverse-shift control is given
+in Tables~\ref{tab:oblique} and \ref{tab:control}.}
+\label{fig:errors}
+\end{figure}
+
+\subsection{Gauge controls and independent implementations}
+The smooth tests add $\phi(x)=\sin(k\cdot x)$ by analytic endpoint
+differences to the edge integrals evaluated in binary64.
+The registered face-change tolerance is $10^{-12}$ in absolute
+units. The first study's largest face change is below $1.34\times10^{-15}$;
+the second's is below $3.56\times10^{-15}$.
+The first oblique wave's original scalar changes by approximately
+$174.002221$, $-215.487739$, $-199.932034$ on the three meshes,
+whereas the independent head read changes by at most
+$2.52\times10^{-13}$. In the second study the maximum
+independent centered scalar change across both waves is below
+$7.28\times10^{-12}$. Both centered candidates satisfy the
+registered relative/absolute criterion
+$|H(A+G\phi)-H(A)|\le10^{-10}\max(1,|H(A)|)$
+in both Python and Rust. This is a floating check of an exact
+algebraic identity, not interval certification of the floating values.
+
+The original native GQL read was called on the input records of each
+study. The Python reference assembles independent integer face
+boundaries and uses a direct shifted read (first study) or separable
+axis filtering (second study). Rust uses direct placement and
+direct tensor sums, respectively, with the production kernel as
+an unchanged baseline. The first native comparison passes
+20/20 rows (six integer input records); the second passes 18/18
+(six integer input records). Floating comparisons have a fixed
+tolerance $10^{-9}\max(1,|\text{reference}|)$ per value;
+integer comparison is exact. The second archived validation also
+checks the native centered values against the independent
+formula with tolerance $10^{-9}|H_*|$. All registered gates pass.
+These are two runs of linked studies, not 38 independent wave
+experiments. A row is a before/after or historical scalar input.
+
+\section{What the result earns}
+The exact proof, the counterexample and the finite incidence
+certificates establish an integrated cochain symmetry, not
+a pointwise density identity. The translated head family is
+useful because one can change the local interpolation without
+losing that global identity. The Fourier calculation establishes
+a second result: the two centered transfers have no overall
+phase zero on the specified resolved single-wave family.
+The computed comparisons give a practical demonstration and
+also a limit: no single tested read is closest to the continuum on
+every tested input.
+
+Several obligations remain separate. Signed interpolation may
+respond differently to noise; no noise or stability test was
+run. The sinc factors remain and no scheme-wide rate or
+accuracy for arbitrary rough data follows. At an open boundary
+the summation-by-parts argument would have boundary terms.
+Compact-group large gauge transformations and non-Abelian
+connections require different analysis; they are not covered.
+There is no time step in either study, so the results do not
+establish discrete helicity conservation along an Euler or
+Navier--Stokes simulation, much less regularity. The production
+GIGI scalar and density contracts are unchanged.
+
+\paragraph{Status of claims.}
+\PROVED: Theorems~\ref{thm:gauge}, \ref{thm:transfer},
+Proposition~\ref{prop:witness}, and Corollary~\ref{cor:sign}.
+\CERTIFIED: the finite integer incidence and planted/dense
+checks in Tables~\ref{tab:matrix}--\ref{tab:dense}.
+\COMPUTED: the historical and two smooth-wave tables, and
+the native replay. The literature's compatible centered
+pairing is credited in Section~\ref{sec:prior}. Numerical
+accuracy away from the stated comparisons is open here.
+
+\paragraph{Funding.} This work was carried out independently
+using local computing resources.
+
+\paragraph{Code and data.}
+The source, pre-registrations and immutable receipts are in the
+GIGI repository at the two results pins above. See the
+\href{https://github.com/nurdymuny/gigi/tree/3eb9cdb15d1c8f1084f91c88bd9d524736cfb8e8/research/helicity-pairing-20261219}{first study packet}
+and
+\href{https://github.com/nurdymuny/gigi/tree/2368bd5e262d343468918a74c97d542a1b3d4904/research/helicity-centered-20261219}{centered study packet}.
+Each has a reproduction guide, source, raw data and
+a read-only SHA-256 verifier. The paper's figure is produced
+from those saved values; the manuscript does not add a scientific run.
+
+\appendix
+\section{Finite input recipes and scoring}
+All dense records use coordinates $i,j,k\in\{0,\ldots,L-1\}$
+with positive remainders under the indicated moduli:
+\begin{align*}
+ A_1&=(3i+5jk+2k^2+1)\bmod11-5,\\
+ A_2&=(2j+3ik+i^2+4)\bmod13-6,\\
+ A_3&=(5k+2ij+3j^2+2)\bmod17-8,\\
+ \phi&=(ij+2jk+3ki+i^2+2)\bmod13-6.
+\end{align*}
+The planted example is as in Proposition~\ref{prop:witness}.
+For both smooth fields the edge value at site $s$ with
+$\vartheta=h\,k\cdot s$ is, for $k_i\ne0$,
+\[
+ A_i(s)=\frac{a_i(\sin(\vartheta+k_i h)-\sin\vartheta)
+             +b_i(\cos\vartheta-\cos(\vartheta+k_i h))}{k_i}.
+\]
+For $k_i=0$ the value is $h,u_i(hs)$ by continuity. The added
+gradient is $\sin(\vartheta+k_i h)-\sin\vartheta$.
+The error in every smooth accuracy table is
+$100|H_{\rm read}-H_*|/|H_*|$. No smooth accuracy test uses the
+gauge-added read as its reference. All reported table entries
+are rounded; integer numerator/count tables are exact.
+
+The first study's R0 is original replay; R1 is the planted
+counterexample; R2 is the matrix and dense checks; R3 is the
+fixed oblique comparison. The second's C0 is reproduction of
+the archived first checks (twelve input rows replayed); C1 is
+the centered incidence certificate and mutant; C2 the oblique
+recovery and refinement gates; C3 the no-phase control; C4 the
+separate native comparison. No threshold, wavelength, stencil
+weight or size was selected after its registered result.
+
+\begin{thebibliography}{99}\small
+\bibitem{original} B.~R.~Davis, GIGI, original HELICITY kernel and
+historical integration tests, July 2026.
+\href{https://github.com/nurdymuny/gigi/blob/ff87d8e484c922050f43a896e669f83d010c9db4/src/helicity.rs}{Pinned kernel},
+\href{https://github.com/nurdymuny/gigi/blob/ff87d8e484c922050f43a896e669f83d010c9db4/tests/helicity_basic.rs}{pinned tests}.
+\bibitem{regone} B.~R.~Davis, Where the edge meets the face:
+registered helicity study and results, December 19, 2026.
+\href{https://github.com/nurdymuny/gigi/blob/4ac7035108c7bb9d222bb2f2a043bb502f09f3b0/docs/research/helicity-pairing-registration-2026-12-19.md}{Registration},
+\href{https://github.com/nurdymuny/gigi/blob/3eb9cdb15d1c8f1084f91c88bd9d524736cfb8e8/docs/research/helicity-pairing-results-2026-12-19.md}{results}.
+\bibitem{regtwo} B.~R.~Davis, Putting the face around the edge:
+centered helicity registration and results, December 19, 2026.
+\href{https://github.com/nurdymuny/gigi/blob/435be572c783996f37de94be4cc755c6e146ec41/docs/research/helicity-centered-registration-2026-12-19.md}{Registration},
+\href{https://github.com/nurdymuny/gigi/blob/2368bd5e262d343468918a74c97d542a1b3d4904/docs/research/helicity-centered-results-2026-12-19.md}{results}.
+\bibitem{dibartolo} C.~Di Bartolo, J.~Grau, L.~Leal,
+Mimetic discretization of the Abelian Chern--Simons theory and link
+invariants, 2012, \href{https://arxiv.org/abs/1210.4716}{arXiv:1210.4716}.
+\bibitem{figueroa} D.~G.~Figueroa, M.~Shaposhnikov,
+Lattice implementation of Abelian gauge theories with Chern--Simons
+number and an axion field, \emph{Nucl.\ Phys.\ B} 926 (2018) 544--569,
+\href{https://doi.org/10.1016/j.nuclphysb.2017.12.001}{DOI}.
+\bibitem{moffatt} H.~K.~Moffatt, The degree of knottedness of tangled
+vortex lines, \emph{J.\ Fluid Mech.} 35 (1969) 117--129,
+\href{https://doi.org/10.1017/S0022112069000991}{doi:10.1017/S0022112069000991}.
+\bibitem{zhang} B.~Zhang, Abelian Chern--Simons gauge theory on the
+lattice, \emph{Phys.\ Rev.\ D} 105 (2022) 014507,
+\href{https://doi.org/10.1103/PhysRevD.105.014507}{doi:10.1103/PhysRevD.105.014507}.
+\end{thebibliography}
+\end{document}

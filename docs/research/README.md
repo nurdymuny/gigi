@@ -25,6 +25,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | [Where the edge meets the face: results](helicity-pairing-results-2026-12-19.md) | Proved integrated Abelian gauge invariance for the shifted pairing; exact counterexample to the original and three incidence certificates. The corrected pairing loses all helicity on the coarsest oblique grid through exact phase cancellation, but passes the registered finite refinement test. No production change or rate claim. |
 | [Centered helicity registration](helicity-centered-registration-2026-12-19.md) | Two fixed centered translation stencils, exact gauge prediction, old oblique-wave recovery and a new control without head-phase cancellation. Pushed before computing. |
 | [Putting the face around the edge: results](helicity-centered-results-2026-12-19.md) | Both centered pairings keep the exact gauge identity. On the coarse oblique grid they retain 50.28% and 73.07% of the continuum magnitude instead of zero. The no-head-phase wave favors the old head pairing. All five gates pass; no production change. |
+| [Where the Edge Meets the Face (paper draft)](../papers/where-edge-meets-face/paper.pdf) | Both registrations and results assembled into a standalone proof-and-evidence paper, with explicit prior-art equivalence for the positive centered pairing. No additional research run. |
 
 ## 14 December 2026: the lattice bridge
 

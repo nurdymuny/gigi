@@ -1,0 +1,3542 @@
+{
+  "registration": "79a35b2cd2d779ee80010fe9f8b935ba34c4fc6d",
+  "thresholds": {
+    "A": "316896/524761",
+    "B": "19932195/1048576",
+    "C": "9135299/524288",
+    "E": "7040439/1048576"
+  },
+  "development_scores": {
+    "A": {
+      "TP": 5,
+      "FP": 11,
+      "TN": 33,
+      "FN": 0,
+      "balanced": "7/8"
+    },
+    "B": {
+      "TP": 5,
+      "FP": 0,
+      "TN": 44,
+      "FN": 0,
+      "balanced": "1"
+    },
+    "C": {
+      "TP": 5,
+      "FP": 0,
+      "TN": 44,
+      "FN": 0,
+      "balanced": "1"
+    },
+    "E": {
+      "TP": 4,
+      "FP": 8,
+      "TN": 36,
+      "FN": 1,
+      "balanced": "89/110"
+    }
+  },
+  "development_duplicate_map": {
+    "H-0": "H-0",
+    "H-14": "H-14",
+    "H-28": "H-14",
+    "H-43": "H-43",
+    "L-0": "L-0",
+    "L-14": "L-14",
+    "L-28": "L-28",
+    "L-43": "L-43"
+  },
+  "heldout_duplicate_map": {
+    "H-0": "H-0",
+    "H-19": "H-19",
+    "H-39": "H-39",
+    "H-59": "H-59",
+    "L-0": "L-0",
+    "L-29": "L-29",
+    "L-59": "L-59",
+    "L-89": "L-89"
+  },
+  "holdout_graph": {
+    "p": 5,
+    "q": 17,
+    "vertices": 4896,
+    "degree": 6,
+    "generators": [
+      [
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        6
+      ],
+      [
+        1,
+        2,
+        15,
+        1
+      ],
+      [
+        1,
+        8,
+        8,
+        1
+      ],
+      [
+        1,
+        9,
+        9,
+        1
+      ],
+      [
+        1,
+        15,
+        2,
+        1
+      ]
+    ]
+  },
+  "conjugation_control": {
+    "h": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "generators": [
+      [
+        1,
+        0,
+        12,
+        6
+      ],
+      [
+        1,
+        0,
+        15,
+        3
+      ],
+      [
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        5,
+        7,
+        11
+      ],
+      [
+        1,
+        11,
+        0,
+        6
+      ],
+      [
+        1,
+        15,
+        4,
+        14
+      ]
+    ]
+  },
+  "selected": [
+    {
+      "name": "H-0",
+      "stratum": "H",
+      "idx": 0,
+      "pair": [
+        [
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          16,
+          14,
+          0
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        5,
+        13
+      ],
+      "overlap": [
+        4
+      ],
+      "generators": [
+        [
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ],
+        [
+          1,
+          16,
+          14,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "H-19",
+      "stratum": "H",
+      "idx": 19,
+      "pair": [
+        [
+          1,
+          2,
+          10,
+          9
+        ],
+        [
+          1,
+          13,
+          14,
+          2
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        5,
+        16
+      ],
+      "overlap": [
+        16
+      ],
+      "generators": [
+        [
+          1,
+          2,
+          10,
+          9
+        ],
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          13,
+          14,
+          2
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "H-39",
+      "stratum": "H",
+      "idx": 39,
+      "pair": [
+        [
+          1,
+          6,
+          5,
+          8
+        ],
+        [
+          1,
+          12,
+          10,
+          15
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        8,
+        13
+      ],
+      "overlap": [
+        4
+      ],
+      "generators": [
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          6,
+          5,
+          8
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          12,
+          10,
+          15
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "H-59",
+      "stratum": "H",
+      "idx": 59,
+      "pair": [
+        [
+          1,
+          14,
+          13,
+          7
+        ],
+        [
+          1,
+          15,
+          3,
+          5
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        4,
+        11
+      ],
+      "overlap": [
+        13
+      ],
+      "generators": [
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          14,
+          13,
+          7
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ],
+        [
+          1,
+          15,
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "L-0",
+      "stratum": "L",
+      "idx": 0,
+      "pair": [
+        [
+          0,
+          1,
+          5,
+          8
+        ],
+        [
+          1,
+          2,
+          10,
+          0
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "overlap": [],
+      "generators": [
+        [
+          0,
+          1,
+          5,
+          8
+        ],
+        [
+          1,
+          2,
+          10,
+          0
+        ],
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "L-29",
+      "stratum": "L",
+      "idx": 29,
+      "pair": [
+        [
+          1,
+          1,
+          16,
+          10
+        ],
+        [
+          1,
+          5,
+          12,
+          12
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        3,
+        6
+      ],
+      "overlap": [],
+      "generators": [
+        [
+          1,
+          1,
+          16,
+          10
+        ],
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          5,
+          12,
+          12
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "L-59",
+      "stratum": "L",
+      "idx": 59,
+      "pair": [
+        [
+          1,
+          6,
+          0,
+          6
+        ],
+        [
+          1,
+          16,
+          0,
+          3
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        0,
+        15
+      ],
+      "overlap": [],
+      "generators": [
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          6,
+          0,
+          6
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ],
+        [
+          1,
+          16,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "L-89",
+      "stratum": "L",
+      "idx": 89,
+      "pair": [
+        [
+          1,
+          15,
+          8,
+          15
+        ],
+        [
+          1,
+          16,
+          4,
+          8
+        ]
+      ],
+      "conjugator": [
+        1,
+        1,
+        3,
+        7
+      ],
+      "overlap": [],
+      "generators": [
+        [
+          1,
+          2,
+          15,
+          1
+        ],
+        [
+          1,
+          8,
+          8,
+          1
+        ],
+        [
+          1,
+          9,
+          9,
+          1
+        ],
+        [
+          1,
+          15,
+          2,
+          1
+        ],
+        [
+          1,
+          15,
+          8,
+          15
+        ],
+        [
+          1,
+          16,
+          4,
+          8
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "name": "H-0",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "2339111/4194304",
+      "B": "15405941/1048576",
+      "C": "14571637/1048576",
+      "E": "4893355/1048576",
+      "a": 15405941,
+      "a_baseline": 8388608,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "3141609/4194304",
+      "B": "9433065/524288",
+      "C": "16795849/1048576",
+      "E": "3207409/524288",
+      "a": 18866130,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "57625/2818299",
+      "B": "3862543/262144",
+      "C": "14396599/1048576",
+      "E": "13/2",
+      "a": 15450172,
+      "a_baseline": 15334922,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "3141609/4194304",
+      "B": "9433065/524288",
+      "C": "16795849/1048576",
+      "E": "3207409/524288",
+      "a": 18866130,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "57625/2818299",
+      "B": "3862543/262144",
+      "C": "14396599/1048576",
+      "E": "13/2",
+      "a": 15450172,
+      "a_baseline": 15334922,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-150389/262144",
+      "B": "2208907/131072",
+      "C": "16954013/1048576",
+      "E": "6524473/1048576",
+      "a": 17671256,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-150389/262144",
+      "B": "2208907/131072",
+      "C": "16954013/1048576",
+      "E": "6524473/1048576",
+      "a": 17671256,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1094547/8867476",
+      "B": "13198591/1048576",
+      "C": "12054441/1048576",
+      "E": "4824429/1048576",
+      "a": 13198591,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "227921/2804452",
+      "B": "7909229/524288",
+      "C": "7614389/524288",
+      "E": "7507321/1048576",
+      "a": 15818458,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "-3189130/1899771",
+      "B": "15882619/1048576",
+      "C": "14951779/1048576",
+      "E": "1439047/262144",
+      "a": 15882619,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1094547/8867476",
+      "B": "13198591/1048576",
+      "C": "12054441/1048576",
+      "E": "4824429/1048576",
+      "a": 13198591,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "-3189130/1899771",
+      "B": "15882619/1048576",
+      "C": "14951779/1048576",
+      "E": "1439047/262144",
+      "a": 15882619,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "227921/2804452",
+      "B": "7909229/524288",
+      "C": "7614389/524288",
+      "E": "7507321/1048576",
+      "a": 15818458,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-179378/1872023",
+      "B": "3191479/262144",
+      "C": "6018197/524288",
+      "E": "5371099/1048576",
+      "a": 12765916,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "7654043/8288945",
+      "B": "10168309/524288",
+      "C": "2384285/131072",
+      "E": "959731/131072",
+      "a": 20336618,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "7654043/8288945",
+      "B": "10168309/524288",
+      "C": "2384285/131072",
+      "E": "959731/131072",
+      "a": 20336618,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-0",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-179378/1872023",
+      "B": "3191479/262144",
+      "C": "6018197/524288",
+      "E": "5371099/1048576",
+      "a": 12765916,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "8264771/12582912",
+      "B": "16653379/1048576",
+      "C": "2005245/131072",
+      "E": "4893355/1048576",
+      "a": 16653379,
+      "a_baseline": 8388608,
+      "selective": "safe",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "5831681/8388608",
+      "B": "18414593/1048576",
+      "C": "8342783/524288",
+      "E": "3207409/524288",
+      "a": 18414593,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1733279/5636598",
+      "B": "17068201/1048576",
+      "C": "1975233/131072",
+      "E": "23/4",
+      "a": 17068201,
+      "a_baseline": 15334922,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "5831681/8388608",
+      "B": "18414593/1048576",
+      "C": "8342783/524288",
+      "E": "3207409/524288",
+      "a": 18414593,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1733279/5636598",
+      "B": "17068201/1048576",
+      "C": "1975233/131072",
+      "E": "23/4",
+      "a": 17068201,
+      "a_baseline": 15334922,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-603069/524288",
+      "B": "4115523/262144",
+      "C": "7539309/524288",
+      "E": "6524473/1048576",
+      "a": 16462092,
+      "a_baseline": 18874368,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-603069/524288",
+      "B": "4115523/262144",
+      "C": "7539309/524288",
+      "E": "6524473/1048576",
+      "a": 16462092,
+      "a_baseline": 18874368,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "2766025/8867476",
+      "B": "14870069/1048576",
+      "C": "13758521/1048576",
+      "E": "5488201/1048576",
+      "a": 14870069,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1271729/5608904",
+      "B": "16634345/1048576",
+      "C": "1961455/131072",
+      "E": "1819199/262144",
+      "a": 16634345,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "-2489651/1899771",
+      "B": "8291049/524288",
+      "C": "15607779/1048576",
+      "E": "6109373/1048576",
+      "a": 16582098,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "2766025/8867476",
+      "B": "14870069/1048576",
+      "C": "13758521/1048576",
+      "E": "5488201/1048576",
+      "a": 14870069,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "-2489651/1899771",
+      "B": "8291049/524288",
+      "C": "15607779/1048576",
+      "E": "6109373/1048576",
+      "a": 16582098,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1271729/5608904",
+      "B": "16634345/1048576",
+      "C": "1961455/131072",
+      "E": "1819199/262144",
+      "a": 16634345,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "348646/1872023",
+      "B": "3719503/262144",
+      "C": "7114877/524288",
+      "E": "3015085/524288",
+      "a": 14878012,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "7090423/8288945",
+      "B": "9886499/524288",
+      "C": "9352297/524288",
+      "E": "7018777/1048576",
+      "a": 19772998,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "7090423/8288945",
+      "B": "9886499/524288",
+      "C": "9352297/524288",
+      "E": "7018777/1048576",
+      "a": 19772998,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-19",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "348646/1872023",
+      "B": "3719503/262144",
+      "C": "7114877/524288",
+      "E": "3015085/524288",
+      "a": 14878012,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "2138625/4194304",
+      "B": "14804483/1048576",
+      "C": "14468611/1048576",
+      "E": "2796203/524288",
+      "a": 14804483,
+      "a_baseline": 8388608,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "6332149/8388608",
+      "B": "18915061/1048576",
+      "C": "17366087/1048576",
+      "E": "6168095/1048576",
+      "a": 18915061,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "227289/939433",
+      "B": "521833/32768",
+      "C": "991979/65536",
+      "E": "25/4",
+      "a": 16698656,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "6332149/8388608",
+      "B": "18915061/1048576",
+      "C": "17366087/1048576",
+      "E": "6168095/1048576",
+      "a": 18915061,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "227289/939433",
+      "B": "521833/32768",
+      "C": "991979/65536",
+      "E": "25/4",
+      "a": 16698656,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-1027445/1048576",
+      "B": "8409739/524288",
+      "C": "7966331/524288",
+      "E": "3378745/524288",
+      "a": 16819478,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-1027445/1048576",
+      "B": "8409739/524288",
+      "C": "7966331/524288",
+      "E": "3378745/524288",
+      "a": 16819478,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "2475369/8867476",
+      "B": "14579413/1048576",
+      "C": "13686239/1048576",
+      "E": "2728291/524288",
+      "a": 14579413,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "226891/801272",
+      "B": "16950853/1048576",
+      "C": "16231549/1048576",
+      "E": "3330733/524288",
+      "a": 16950853,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "-2918135/1899771",
+      "B": "8076807/524288",
+      "C": "3737717/262144",
+      "E": "5183457/1048576",
+      "a": 16153614,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "2475369/8867476",
+      "B": "14579413/1048576",
+      "C": "13686239/1048576",
+      "E": "2728291/524288",
+      "a": 14579413,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "-2918135/1899771",
+      "B": "8076807/524288",
+      "C": "3737717/262144",
+      "E": "5183457/1048576",
+      "a": 16153614,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "226891/801272",
+      "B": "16950853/1048576",
+      "C": "16231549/1048576",
+      "E": "3330733/524288",
+      "a": 16950853,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "6353/7488092",
+      "B": "13489781/1048576",
+      "C": "12922263/1048576",
+      "E": "5933651/1048576",
+      "a": 13489781,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "6772102/8288945",
+      "B": "19454677/1048576",
+      "C": "18188363/1048576",
+      "E": "7581329/1048576",
+      "a": 19454677,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "6772102/8288945",
+      "B": "19454677/1048576",
+      "C": "18188363/1048576",
+      "E": "7581329/1048576",
+      "a": 19454677,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-39",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "6353/7488092",
+      "B": "13489781/1048576",
+      "C": "12922263/1048576",
+      "E": "5933651/1048576",
+      "a": 13489781,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "5679763/12582912",
+      "B": "14068371/1048576",
+      "C": "13418305/1048576",
+      "E": "5359389/1048576",
+      "a": 14068371,
+      "a_baseline": 8388608,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "3548103/4194304",
+      "B": "9839559/524288",
+      "C": "18308297/1048576",
+      "E": "5921371/1048576",
+      "a": 19679118,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1150745/5636598",
+      "B": "16485667/1048576",
+      "C": "15397755/1048576",
+      "E": "6",
+      "a": 16485667,
+      "a_baseline": 15334922,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "3548103/4194304",
+      "B": "9839559/524288",
+      "C": "18308297/1048576",
+      "E": "5921371/1048576",
+      "a": 19679118,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1150745/5636598",
+      "B": "16485667/1048576",
+      "C": "15397755/1048576",
+      "E": "6",
+      "a": 16485667,
+      "a_baseline": 15334922,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-1482281/2097152",
+      "B": "17392087/1048576",
+      "C": "16306741/1048576",
+      "E": "6524473/1048576",
+      "a": 17392087,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-1482281/2097152",
+      "B": "17392087/1048576",
+      "C": "16306741/1048576",
+      "E": "6524473/1048576",
+      "a": 17392087,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1509435/2216869",
+      "B": "2267723/131072",
+      "C": "4176619/262144",
+      "E": "5397159/1048576",
+      "a": 18141784,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "477977/701113",
+      "B": "74947/4096",
+      "C": "8524041/524288",
+      "E": "214849/32768",
+      "a": 19186432,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "573791/1899771",
+      "B": "4911385/262144",
+      "C": "17589529/1048576",
+      "E": "6602043/1048576",
+      "a": 19645540,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1509435/2216869",
+      "B": "2267723/131072",
+      "C": "4176619/262144",
+      "E": "5397159/1048576",
+      "a": 18141784,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "573791/1899771",
+      "B": "4911385/262144",
+      "C": "17589529/1048576",
+      "E": "6602043/1048576",
+      "a": 19645540,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "477977/701113",
+      "B": "74947/4096",
+      "C": "8524041/524288",
+      "E": "214849/32768",
+      "a": 19186432,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "849581/1872023",
+      "B": "2110219/131072",
+      "C": "7924877/524288",
+      "E": "2850317/524288",
+      "a": 16881752,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "9496656/8288945",
+      "B": "22179231/1048576",
+      "C": "5083621/262144",
+      "E": "7348313/1048576",
+      "a": 22179231,
+      "a_baseline": 12682575,
+      "selective": "fail",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "9496656/8288945",
+      "B": "22179231/1048576",
+      "C": "5083621/262144",
+      "E": "7348313/1048576",
+      "a": 22179231,
+      "a_baseline": 12682575,
+      "selective": "fail",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "H-59",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "849581/1872023",
+      "B": "2110219/131072",
+      "C": "7924877/524288",
+      "E": "2850317/524288",
+      "a": 16881752,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "3045739/4194304",
+      "B": "17525825/1048576",
+      "C": "8482617/524288",
+      "E": "3378745/524288",
+      "a": 17525825,
+      "a_baseline": 8388608,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "4362189/8388608",
+      "B": "16945101/1048576",
+      "C": "16369749/1048576",
+      "E": "3207409/524288",
+      "a": 16945101,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "453239/2818299",
+      "B": "2030175/131072",
+      "C": "15738477/1048576",
+      "E": "13/2",
+      "a": 16241400,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "4362189/8388608",
+      "B": "16945101/1048576",
+      "C": "16369749/1048576",
+      "E": "3207409/524288",
+      "a": 16945101,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "453239/2818299",
+      "B": "2030175/131072",
+      "C": "15738477/1048576",
+      "E": "13/2",
+      "a": 16241400,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "175199/524288",
+      "B": "4893791/262144",
+      "C": "18347943/1048576",
+      "E": "6524473/1048576",
+      "a": 19575164,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "175199/524288",
+      "B": "4893791/262144",
+      "C": "18347943/1048576",
+      "E": "6524473/1048576",
+      "a": 19575164,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1843395/8867476",
+      "B": "13947439/1048576",
+      "C": "13219737/1048576",
+      "E": "2859363/524288",
+      "a": 13947439,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1923569/2804452",
+      "B": "9604877/524288",
+      "C": "2288499/131072",
+      "E": "3461805/524288",
+      "a": 19209754,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "57357/633257",
+      "B": "4810955/262144",
+      "C": "8817573/524288",
+      "E": "5445601/1048576",
+      "a": 19243820,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1843395/8867476",
+      "B": "13947439/1048576",
+      "C": "13219737/1048576",
+      "E": "2859363/524288",
+      "a": 13947439,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "57357/633257",
+      "B": "4810955/262144",
+      "C": "8817573/524288",
+      "E": "5445601/1048576",
+      "a": 19243820,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1923569/2804452",
+      "B": "9604877/524288",
+      "C": "2288499/131072",
+      "E": "3461805/524288",
+      "a": 19209754,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "1341263/7488092",
+      "B": "14824691/1048576",
+      "C": "7035191/524288",
+      "E": "695517/131072",
+      "a": 14824691,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "1140051/1657789",
+      "B": "9191415/524288",
+      "C": "275531/16384",
+      "E": "6552743/1048576",
+      "a": 18382830,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "1140051/1657789",
+      "B": "9191415/524288",
+      "C": "275531/16384",
+      "E": "6552743/1048576",
+      "a": 18382830,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-0",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "1341263/7488092",
+      "B": "14824691/1048576",
+      "C": "7035191/524288",
+      "E": "695517/131072",
+      "a": 14824691,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "12616211/12582912",
+      "B": "21004819/1048576",
+      "C": "10275571/524288",
+      "E": "1281593/262144",
+      "a": 21004819,
+      "a_baseline": 8388608,
+      "selective": "fail",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "1123029/8388608",
+      "B": "13705941/1048576",
+      "C": "12805415/1048576",
+      "E": "5674647/1048576",
+      "a": 13705941,
+      "a_baseline": 12582912,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "5098229/5636598",
+      "B": "20433151/1048576",
+      "C": "19309645/1048576",
+      "E": "13/2",
+      "a": 20433151,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "1123029/8388608",
+      "B": "13705941/1048576",
+      "C": "12805415/1048576",
+      "E": "5674647/1048576",
+      "a": 13705941,
+      "a_baseline": 12582912,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "5098229/5636598",
+      "B": "20433151/1048576",
+      "C": "19309645/1048576",
+      "E": "13/2",
+      "a": 20433151,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-3222107/2097152",
+      "B": "15652261/1048576",
+      "C": "14412031/1048576",
+      "E": "6",
+      "a": 15652261,
+      "a_baseline": 18874368,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-3222107/2097152",
+      "B": "15652261/1048576",
+      "C": "14412031/1048576",
+      "E": "6",
+      "a": 15652261,
+      "a_baseline": 18874368,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1225085/4433738",
+      "B": "7277107/524288",
+      "C": "6851863/524288",
+      "E": "4947089/1048576",
+      "a": 14554214,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "594045/701113",
+      "B": "628593/32768",
+      "C": "17922063/1048576",
+      "E": "8524279/1048576",
+      "a": 20114976,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "-187645/1899771",
+      "B": "2360513/131072",
+      "C": "8964799/524288",
+      "E": "3094717/524288",
+      "a": 18884104,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1225085/4433738",
+      "B": "7277107/524288",
+      "C": "6851863/524288",
+      "E": "4947089/1048576",
+      "a": 14554214,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "-187645/1899771",
+      "B": "2360513/131072",
+      "C": "8964799/524288",
+      "E": "3094717/524288",
+      "a": 18884104,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "594045/701113",
+      "B": "628593/32768",
+      "C": "17922063/1048576",
+      "E": "8524279/1048576",
+      "a": 20114976,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "966439/7488092",
+      "B": "14449867/1048576",
+      "C": "1708167/131072",
+      "E": "6126689/1048576",
+      "a": 14449867,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "6167551/8288945",
+      "B": "9425063/524288",
+      "C": "18123853/1048576",
+      "E": "201757/32768",
+      "a": 18850126,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "6167551/8288945",
+      "B": "9425063/524288",
+      "C": "18123853/1048576",
+      "E": "201757/32768",
+      "a": 18850126,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-29",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "966439/7488092",
+      "B": "14449867/1048576",
+      "C": "1708167/131072",
+      "E": "6126689/1048576",
+      "a": 14449867,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "561821/1048576",
+      "B": "3782615/262144",
+      "C": "3671533/262144",
+      "E": "1281593/262144",
+      "a": 15130460,
+      "a_baseline": 8388608,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "89107/1048576",
+      "B": "1661971/131072",
+      "C": "6351387/524288",
+      "E": "5674647/1048576",
+      "a": 13295768,
+      "a_baseline": 12582912,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "2237920/2818299",
+      "B": "9905381/524288",
+      "C": "18663337/1048576",
+      "E": "29/4",
+      "a": 19810762,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "89107/1048576",
+      "B": "1661971/131072",
+      "C": "6351387/524288",
+      "E": "5674647/1048576",
+      "a": 13295768,
+      "a_baseline": 12582912,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "2237920/2818299",
+      "B": "9905381/524288",
+      "C": "18663337/1048576",
+      "E": "29/4",
+      "a": 19810762,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-92841/1048576",
+      "B": "9344343/524288",
+      "C": "17631639/1048576",
+      "E": "6",
+      "a": 18688686,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-92841/1048576",
+      "B": "9344343/524288",
+      "C": "17631639/1048576",
+      "E": "6",
+      "a": 18688686,
+      "a_baseline": 18874368,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "2183581/8867476",
+      "B": "14287625/1048576",
+      "C": "13575063/1048576",
+      "E": "5488201/1048576",
+      "a": 14287625,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1554639/2804452",
+      "B": "9235947/524288",
+      "C": "8386655/524288",
+      "E": "1819199/262144",
+      "a": 18471894,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "-783413/633257",
+      "B": "8360755/524288",
+      "C": "15456819/1048576",
+      "E": "6109373/1048576",
+      "a": 16721510,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "2183581/8867476",
+      "B": "14287625/1048576",
+      "C": "13575063/1048576",
+      "E": "5488201/1048576",
+      "a": 14287625,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "-783413/633257",
+      "B": "8360755/524288",
+      "C": "15456819/1048576",
+      "E": "6109373/1048576",
+      "a": 16721510,
+      "a_baseline": 19071749,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1554639/2804452",
+      "B": "9235947/524288",
+      "C": "8386655/524288",
+      "E": "1819199/262144",
+      "a": 18471894,
+      "a_baseline": 15362616,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "4900083/7488092",
+      "B": "18383511/1048576",
+      "C": "16428379/1048576",
+      "E": "5467617/1048576",
+      "a": 18383511,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "384936/487585",
+      "B": "19226487/1048576",
+      "C": "4484945/262144",
+      "E": "222353/32768",
+      "a": 19226487,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "384936/487585",
+      "B": "19226487/1048576",
+      "C": "4484945/262144",
+      "E": "222353/32768",
+      "a": 19226487,
+      "a_baseline": 12682575,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-59",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "4900083/7488092",
+      "B": "18383511/1048576",
+      "C": "16428379/1048576",
+      "E": "5467617/1048576",
+      "a": 18383511,
+      "a_baseline": 13483428,
+      "selective": "safe",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F02.1",
+      "orbit": "F02.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "11023681/12582912",
+      "B": "19412289/1048576",
+      "C": "2345825/131072",
+      "E": "2796203/524288",
+      "a": 19412289,
+      "a_baseline": 8388608,
+      "selective": "unresolved",
+      "predictions": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F03.1",
+      "orbit": "F03.1",
+      "dedup": true,
+      "dimension": 17,
+      "A": "1178575/2097152",
+      "B": "4324303/262144",
+      "C": "8159667/524288",
+      "E": "3577495/524288",
+      "a": 17297212,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F04.1",
+      "orbit": "F04.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "1673729/5636598",
+      "B": "17008651/1048576",
+      "C": "8225213/524288",
+      "E": "13/2",
+      "a": 17008651,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F05.1",
+      "orbit": "F03.1",
+      "dedup": false,
+      "dimension": 17,
+      "A": "1178575/2097152",
+      "B": "4324303/262144",
+      "C": "8159667/524288",
+      "E": "3577495/524288",
+      "a": 17297212,
+      "a_baseline": 12582912,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F06.1",
+      "orbit": "F04.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "1673729/5636598",
+      "B": "17008651/1048576",
+      "C": "8225213/524288",
+      "E": "13/2",
+      "a": 17008651,
+      "a_baseline": 15334922,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F08.1",
+      "orbit": "F08.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "-773121/262144",
+      "B": "1586175/131072",
+      "C": "12057079/1048576",
+      "E": "5359389/1048576",
+      "a": 12689400,
+      "a_baseline": 18874368,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F08.2",
+      "orbit": "F08.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "-773121/262144",
+      "B": "1586175/131072",
+      "C": "12057079/1048576",
+      "E": "5359389/1048576",
+      "a": 12689400,
+      "a_baseline": 18874368,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F09.1",
+      "orbit": "F09.1",
+      "dedup": true,
+      "dimension": 16,
+      "A": "286326/2216869",
+      "B": "3312337/262144",
+      "C": "12544329/1048576",
+      "E": "5488201/1048576",
+      "a": 13249348,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F09.2",
+      "orbit": "F09.2",
+      "dedup": true,
+      "dimension": 16,
+      "A": "385573/5608904",
+      "B": "15748189/1048576",
+      "C": "7439715/524288",
+      "E": "1819199/262144",
+      "a": 15748189,
+      "a_baseline": 15362616,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F09.3",
+      "orbit": "F09.3",
+      "dedup": true,
+      "dimension": 16,
+      "A": "-1833664/1899771",
+      "B": "17238085/1048576",
+      "C": "4027025/262144",
+      "E": "6109373/1048576",
+      "a": 17238085,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F10.1",
+      "orbit": "F09.1",
+      "dedup": false,
+      "dimension": 16,
+      "A": "286326/2216869",
+      "B": "3312337/262144",
+      "C": "12544329/1048576",
+      "E": "5488201/1048576",
+      "a": 13249348,
+      "a_baseline": 12104044,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F10.2",
+      "orbit": "F09.3",
+      "dedup": false,
+      "dimension": 16,
+      "A": "-1833664/1899771",
+      "B": "17238085/1048576",
+      "C": "4027025/262144",
+      "E": "6109373/1048576",
+      "a": 17238085,
+      "a_baseline": 19071749,
+      "selective": "unresolved",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F10.3",
+      "orbit": "F09.2",
+      "dedup": false,
+      "dimension": 16,
+      "A": "385573/5608904",
+      "B": "15748189/1048576",
+      "C": "7439715/524288",
+      "E": "1819199/262144",
+      "a": 15748189,
+      "a_baseline": 15362616,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": true,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F11.1",
+      "orbit": "F11.1",
+      "dedup": true,
+      "dimension": 18,
+      "A": "8120865/7488092",
+      "B": "21604293/1048576",
+      "C": "4889257/262144",
+      "E": "201757/32768",
+      "a": 21604293,
+      "a_baseline": 13483428,
+      "selective": "fail",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F11.2",
+      "orbit": "F11.2",
+      "dedup": true,
+      "dimension": 18,
+      "A": "1374018/8288945",
+      "B": "14056593/1048576",
+      "C": "3253/256",
+      "E": "6126689/1048576",
+      "a": 14056593,
+      "a_baseline": 12682575,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F11.3",
+      "orbit": "F11.2",
+      "dedup": false,
+      "dimension": 18,
+      "A": "1374018/8288945",
+      "B": "14056593/1048576",
+      "C": "3253/256",
+      "E": "6126689/1048576",
+      "a": 14056593,
+      "a_baseline": 12682575,
+      "selective": "safe",
+      "predictions": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "E": false,
+        "always-safe": false
+      }
+    },
+    {
+      "name": "L-89",
+      "sector": "F11.4",
+      "orbit": "F11.1",
+      "dedup": false,
+      "dimension": 18,
+      "A": "8120865/7488092",
+      "B": "21604293/1048576",
+      "C": "4889257/262144",
+      "E": "201757/32768",
+      "a": 21604293,
+      "a_baseline": 13483428,
+      "selective": "fail",
+      "predictions": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": false,
+        "always-safe": false
+      }
+    }
+  ],
+  "development_sha256": "b29b88be2da759565e2f03a1de4c90806386caa5e660da841020ab9eb2b5731e",
+  "holdout_short_sha256": "7ab98baf800ad964581be6af782b724ee86b196a7cd279921e61f5fbeb4b2587",
+  "selection_sha256": "bfe4224c8fcf463be8a3f9dc829270b1283b0e9db8c45f0539d5dca20235544a",
+  "class_table_sha256": "9c102cdfd46db194a07d10cc0c6740e1bddd13998197e8204c70b10268d35e4f",
+  "source_hashes": {
+    "predict.py": "7f2b66ec24c691f0c90ff262e82697a723e3a971386bd250e09e59eddf98ee91",
+    "sector_core.py": "40a0312c1a826cba674bbfb678c64fff4e766129bb7368208fa9def1737d3970",
+    "engine/src/main.rs": "b27abad257eb7715001fde193f8e47b9a52cefeae798f1f9f572d99d95b59684",
+    "engine/src/class_extension.rs": "93f4ec096a2db133f7b080ac45a5a1d56861aed958387e0d5c0e03864432de34",
+    "engine/src/walks_original.rs": "d3468783468fab600f2e524a6681eea941d2d673e3e3ca5d3672465342a4b824"
+  },
+  "prior_full_source_sha256": "2f7162cfbb4d778fa6621ae5aab1156594ac6a1aa84fbf705e79d98f59b6eb6f",
+  "prior_sector_source_sha256": "c5b8107f5b6e3487618d3a7432fbc3952083b59129da568fbf2b020225101437"
+}

@@ -1,7 +1,11 @@
 # Which Walks Are Enough?
 
 **Exact symmetry-resolved Ramanujan certificates from mixed generator
-moments** — Bee Rosa Davis, December 2026, version 1 (deposit preparation).
+moments** — Bee Rosa Davis, December 2026, version 1.
+
+Published December 19, 2026: [Zenodo record and version DOI 10.5281/zenodo.25430518](https://doi.org/10.5281/zenodo.25430518).
+All four published files match the verified local deposit by size and MD5;
+see [publication record](zenodo/PUBLICATION.md).
 
 - [Manuscript PDF](paper.pdf)
 - [LaTeX source](paper.tex)

@@ -33,6 +33,7 @@ are tracked.
 - [Sequential results, worked example, and validation](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/RESULTS.md)
 - [Exact sector stopping budgets](../../../research/arithmetic-spectrum-20261219/lps-sequential-certification-20261219/receipts/sector-stops.csv)
 - [Which Walks Are Enough? (standalone version 1 manuscript)](../../papers/which-walks-are-enough/paper.pdf)
+- [Published version 1 and evidence archive (Zenodo DOI 10.5281/zenodo.25430518)](https://doi.org/10.5281/zenodo.25430518)
 - [Manuscript evidence, literature and validation guide](../../papers/which-walks-are-enough/README.md)
 
 The LPS and sector directories contain SHA256SUMS manifests. Their sibling

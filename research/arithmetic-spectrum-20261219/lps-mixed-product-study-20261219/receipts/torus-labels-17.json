@@ -1,0 +1,39 @@
+{
+  "q": 17,
+  "split_generator": [
+    1,
+    0,
+    0,
+    6
+  ],
+  "nonsplit_generator": [
+    1,
+    1,
+    6,
+    1
+  ],
+  "nonsquare": 3,
+  "class_entries_verified": 361,
+  "labels": {
+    "F01.1": "trivial",
+    "F07.1": "sign",
+    "F05.1": "Steinberg",
+    "F03.1": "Steinberg-twist",
+    "F11.3": "principal-1",
+    "F08.1": "principal-2",
+    "F11.1": "principal-3",
+    "F02.1": "principal-4",
+    "F11.4": "principal-5",
+    "F08.2": "principal-6",
+    "F11.2": "principal-7",
+    "F09.3": "cuspidal-1",
+    "F10.3": "cuspidal-2",
+    "F06.1": "cuspidal-3",
+    "F10.1": "cuspidal-4",
+    "F09.1": "cuspidal-5",
+    "F04.1": "cuspidal-6",
+    "F09.2": "cuspidal-7",
+    "F10.2": "cuspidal-8"
+  },
+  "source": "Rafael Plaza, Representation Theory Methods in Extremal Combinatorics (2016), section 2.4, Table 2.1"
+}

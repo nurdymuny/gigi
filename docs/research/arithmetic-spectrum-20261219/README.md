@@ -25,6 +25,9 @@ are tracked.
 - [Nonabelian LPS replay and matched perturbations](../../../research/arithmetic-spectrum-20261219/lps-arithmetic-study-20261219/RESULTS.md)
 - [Irreducible-sector decomposition](../../../research/arithmetic-spectrum-20261219/lps-irreducible-sectors-20261219/RESULTS.md)
 - [All 161 sector results](../../../research/arithmetic-spectrum-20261219/lps-irreducible-sectors-20261219/receipts/sector-table.csv)
+- [Mixed-product held-out registration](05-mixed-product-registration.md)
+- [Held-out predictions frozen before scoring](../../../research/arithmetic-spectrum-20261219/lps-mixed-product-study-20261219/receipts/PREDICTION.json)
+- [Mixed-product results and validation](../../../research/arithmetic-spectrum-20261219/lps-mixed-product-study-20261219/RESULTS.md)
 
 The LPS and sector directories contain SHA256SUMS manifests. Their sibling
 directory layout preserves the pinned dependency of the sector replay on

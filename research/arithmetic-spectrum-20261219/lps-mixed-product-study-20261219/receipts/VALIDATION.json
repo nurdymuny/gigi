@@ -1,0 +1,8 @@
+{
+  "frozen_feature_checks": 287,
+  "frozen_thresholds_verified": 4,
+  "all_frozen_predictions_recomputed": 136,
+  "outcome_row_map_verified": 136,
+  "selective_decisions_verified": 37,
+  "method": "direct principal minors at exact rational endpoints, exact re-scoring"
+}

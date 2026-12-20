@@ -30,6 +30,7 @@ class Pilot:
         self.pos = None
         self.heart = None
         self.gps = None
+        self.ekf = None
         self.messages = []
 
     def tick(self):
@@ -41,6 +42,7 @@ class Pilot:
             if m.get_type() == 'GLOBAL_POSITION_INT': self.pos = m
             if m.get_type() == 'HEARTBEAT': self.heart = m
             if m.get_type() == 'GPS_RAW_INT': self.gps = m
+            if m.get_type() == 'EKF_STATUS_REPORT': self.ekf = m
             if m.get_type() == 'STATUSTEXT':
                 self.messages.append(m.text)
         return m
@@ -97,7 +99,7 @@ def collect(root, case):
     command = f'cd {shlex.quote(native)} || exit 2; ' + shlex.join(args) + f' & child=$!; echo "$child" > {shlex.quote(wp)}/sitl.pid; wait "$child"'
     receipt = {'case':case, 'binary_sha256':sha(binary),'defaults_sha256':sha(defaults),'home':HOME,'params':{},'complete':False}
     with (out/'sitl.txt').open('w', encoding='utf-8') as log:
-        p = subprocess.Popen(['wsl','-d','Ubuntu','--','bash','-lc',command], stdout=log, stderr=subprocess.STDOUT)
+        p = subprocess.Popen(['wsl','-d','Ubuntu','--exec','bash','-lc',command], stdout=log, stderr=subprocess.STDOUT)
         conn = None
         try:
             # Connect only to the local WSL2 VM. No external telemetry endpoint.
@@ -122,9 +124,9 @@ def collect(root, case):
             for name, value in PARAMS.items(): receipt['params'][name] = pilot.param(name, value)
             conn.mav.request_data_stream_send(conn.target_system,conn.target_component,MAV.MAV_DATA_STREAM_ALL,10,1)
             pilot.wait(lambda m: pilot.gps is not None and pilot.gps.fix_type >=3 and pilot.pos is not None,45,'GPS fix and position')
-            # Wait for prearm readiness using native prearm messages, not forced arming.
-            until = time.monotonic() + 15
-            while time.monotonic() < until: pilot.tick()
+            # Wait for native estimator position validity, not a fixed delay or forced arming.
+            pilot.command(MAV.MAV_CMD_SET_MESSAGE_INTERVAL,193,200000)
+            pilot.wait(lambda m: pilot.ekf is not None and (pilot.ekf.flags & MAV.EKF_POS_HORIZ_ABS) and (pilot.ekf.flags & MAV.EKF_ATTITUDE),90,'EKF absolute horizontal position')
             pilot.mode('GUIDED')
             pilot.command(MAV.MAV_CMD_COMPONENT_ARM_DISARM,1)
             pilot.wait(lambda m: m and m.get_type()=='HEARTBEAT' and m.base_mode & MAV.MAV_MODE_FLAG_SAFETY_ARMED,10,'armed')
@@ -156,6 +158,7 @@ def collect(root, case):
             receipt['termination'] = 'local simulated process shutdown'
         except Exception as exc:
             receipt['error'] = repr(exc)
+            if 'pilot' in locals(): receipt['status_messages'] = pilot.messages
             raise
         finally:
             if conn: conn.close()

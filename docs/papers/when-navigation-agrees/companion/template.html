@@ -12,9 +12,51 @@
 <a class="skip" href="#main">Skip to research</a>
 <header class="topbar"><a class="brand" href="https://www.davisgeometric.com/">Davis Geometric</a><span class="top-record">ICARUS / Research companion</span><nav aria-label="Research documents"><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/nurdymuny/gigi/tree/f2c15ca0ef352fc02fe11e90d18345ecd96bd5d6/docs/research/icarus-nav-confidence">Evidence</a></nav></header>
 <main id="main" class="wrap">
+  <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="roadmap-ident"><span>ICARUS / GIGI &nbsp; <span class="roadmap-separator">|</span> &nbsp; Robotics engineering</span><span>Research map &middot; 2026.12</span></div>
+    <h1 id="roadmap-title">ICARUS + GIGI <span>&middot; Robotics Engineering.</span></h1>
+    <p class="roadmap-subtitle">From a virtual aircraft to a geometric navigation witness.</p>
+    <div class="roadmap-stats"><div><strong>03</strong><span>Registered studies</span></div><div><strong>33</strong><span>Flight / replay arms</span></div><div><strong>3,795</strong><span>Scoring observations</span></div><div><strong>$0</strong><span>New hardware</span></div></div>
+    <div class="roadmap-grid">
+      <div class="vehicle-column"><div class="skill-tree">
+        <div class="board-head"><h2>Simulation skill tree</h2><span class="status-tag">Recorded</span></div>
+        <div class="tree">
+          <div class="tree-row"><a class="tree-node capstone" href="#results"><span class="node-id">08 &nbsp; Verification &middot; Honest models</span><strong>Measure coverage &amp; correctness</strong><small>1,235 / 1,235 healthy accepted &middot; 0 / 490 hazardous accepted</small></a></div>
+          <div class="tree-join fan" aria-hidden="true"></div>
+          <div class="tree-row pair"><a class="tree-node proof-node" href="#time" data-road-node="nominal-combined"><span class="node-id">06 &nbsp; Time &amp; motion</span><strong>Transport the enclosure</strong><small>Clock bound + relative displacement</small></a><a class="tree-node proof-node" href="#time" data-road-node="gps_bias-frame_audited"><span class="node-id">07 &nbsp; Reference frame</span><strong>Audit the translation</strong><small>Hidden fault &rarr; surveyed correction</small></a></div>
+          <div class="tree-join merge" aria-hidden="true"></div>
+          <div class="tree-row"><a class="tree-node proof-node" href="#geometry" data-road-node="gps_bias-honest"><span class="node-id">05 &nbsp; Geometry</span><strong>Bound position with four ranges</strong><small>Conditional exact integer error witness</small></a></div>
+          <div class="tree-join stem" aria-hidden="true"></div>
+          <div class="tree-row"><a class="tree-node warning-node" href="#agreement" data-road-node="gps_bias-hidden_shared"><span class="node-id">04 &nbsp; Counterexample</span><strong>Inject a common position fault</strong><small>GPS agrees with a report nearly 15 m wrong</small></a></div>
+          <div class="tree-join fan" aria-hidden="true"></div>
+          <div class="tree-row pair"><a class="tree-node" href="#agreement"><span class="node-id">02 &nbsp; ICARUS</span><strong>Passive confidence budget</strong><small>Disagreement, report age, delivery rate</small></a><a class="tree-node" href="#agreement"><span class="node-id">03 &nbsp; GIGI</span><strong>Wasserstein residual diagnostic</strong><small>Compare recent and nominal distributions</small></a></div>
+          <div class="tree-join merge" aria-hidden="true"></div>
+          <div class="tree-row"><a class="tree-node base-node" href="#agreement"><span class="node-id">01 &nbsp; Flight foundation</span><strong>ArduPilot SITL &middot; ArduCopter 4.5.0</strong><small>Native simulator messages and scoring truth kept separate</small></a></div>
+        </div>
+        <div class="tree-key"><span><i class="key-line"></i>Recorded simulation</span><span><i class="key-line proof-key"></i>Conditional witness</span><span><i class="key-line warning-key"></i>Failed assumption</span></div>
+      </div><div class="next-tools"><h3>Next simulation tools</h3><div><span>ROS 2 <small>Message transport &amp; sensor pipelines</small></span><span class="planned-tag">Planned</span></div><div><span>MuJoCo <small>Dynamics and contact studies</small></span><span class="planned-tag">Planned</span></div></div></div>
+      <div class="vehicle-column">
+        <div class="vehicle-board">
+          <div class="board-head"><div><h2>Your virtual aircraft</h2><span class="board-sub">ArduCopter SITL / passive advisory</span></div><span class="status-tag">Local</span></div>
+          <div class="vehicle-schematic">
+            <svg viewBox="0 0 440 226" role="img" aria-label="Schematic of a virtual quadrotor with four motors, position report, GPS measurement and simulator truth; not a hardware photograph">
+              <defs><pattern id="board-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#e4e9eb" fill="none" stroke-width=".7"/></pattern><linearGradient id="body-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#41545b"/><stop offset=".6" stop-color="#23333b"/><stop offset="1" stop-color="#1a262c"/></linearGradient><g id="rotor"><circle r="32" fill="#edf1f2" fill-opacity=".9" stroke="#788f99" stroke-dasharray="3 4"/><path d="M-27 -5Q-13 -10 0 -1Q14 -7 27 5Q13 10 0 1Q-14 7 -27 -5Z" fill="#8c9da4" stroke="#60757e" stroke-width=".7"/><circle r="8" fill="#34474f" stroke="#122129" stroke-width="1.5"/><circle r="3.2" fill="#b9c5c7"/></g></defs>
+              <rect x="0" y="0" width="440" height="226" fill="url(#board-grid)"/>
+              <g transform="translate(220 112)"><g stroke="#25383f" stroke-width="12" stroke-linecap="round"><path d="M-72 -72 72 72M72 -72 -72 72"/></g><g stroke="#71878d" stroke-width="2.5"><path d="M-72 -72 72 72M72 -72 -72 72"/></g><use href="#rotor" x="-72" y="-72"/><use href="#rotor" x="72" y="-72"/><use href="#rotor" x="-72" y="72"/><use href="#rotor" x="72" y="72"/><path d="M-19 -43H19L34 -24V27L18 42H-18L-34 27V-24Z" fill="url(#body-metal)" stroke="#162b34" stroke-width="2"/><rect x="-22" y="-17" width="44" height="43" rx="3" fill="#356760" stroke="#a0b4af"/><rect x="-8" y="-8" width="16" height="15" rx="1" fill="#b8c8c7"/><path d="M-15 -12V20M15 -12V20M-12 11H12" stroke="#a3c4b8" stroke-width="1.4" fill="none"/><circle cx="0" cy="-30" r="7" fill="#e3e9e7" stroke="#688e87" stroke-width="2"/><path d="M0 -37V-53" stroke="#286e7e" stroke-width="2"/><circle cx="0" cy="18" r="2.5" fill="#90dca4"/></g>
+              <g fill="none" stroke="#57737e" stroke-width="1"><path d="M220 82H337V54H426"/><path d="M240 116H328V152H426"/><path d="M201 126H88V150H14"/><path d="M148 40H65V19H14"/></g>
+              <g font-family="Arial,sans-serif" font-size="10.5" fill="#405c68"><text x="426" y="48" text-anchor="end">Receiver / GPS</text><text x="426" y="146" text-anchor="end">Position estimator</text><text x="14" y="164">ICARUS advisory</text><text x="14" y="13">Virtual motors</text><text x="14" y="213" font-size="9" fill="#657680">SCHEMATIC</text></g>
+            </svg>
+          </div>
+          <div class="board-head replay-head"><div><h3>Flight replay</h3><span class="board-sub">Recorded horizontal positions, Study II / III</span></div><a href="#geometry">Inspect evidence &rarr;</a></div>
+          <div class="board-replay"><label for="board-case" class="sr-only">Replay scenario</label><select id="board-case"><option value="gps_bias-honest">Independent ranges</option><option value="gps_bias-hidden_shared">Hidden shared frame</option><option value="nominal-combined">Delayed reference</option><option value="gps_bias-frame_audited">Surveyed frame</option></select><div id="board-track" class="board-track" aria-label="Recorded trajectory and position report at the current epoch"></div><div class="board-play"><button id="board-play" type="button" aria-label="Play flight replay" aria-pressed="false" title="Play / pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button><input id="board-time" type="range" min="0" max="114" value="76" aria-label="Replay elapsed sample"><output id="board-clock">17.2 s</output></div><div class="board-metric"><div><span>True position error</span><strong id="board-error">14.911 m</strong></div><div><span>Geometric witness</span><strong id="board-verdict">Outside</strong></div></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="roadmap-foot">All results below are from saved experiments. The aircraft is a schematic; the replay uses archived positions, not a new simulator run. ROS 2 and MuJoCo have not been tested in these studies.</p>
+  </section>
   <header class="heading">
     <div class="eyebrow"><span>Guidance, navigation &amp; control</span><span class="draft">December 2026 / Review draft</span></div>
-    <h1>When navigation agrees with the wrong position</h1>
+    <h2 class="research-title">When navigation agrees with the wrong position</h2>
     <p class="lede">The GPS and the estimator agree. The aircraft is nearly fifteen metres away. What would it take for me to trust that position?</p>
     <div class="byline">Bee Rosa Davis <span aria-hidden="true">·</span> Three registered local simulation studies</div>
     <nav class="topics" aria-label="Sections"><a href="#agreement">01 Agreement</a><a href="#geometry">02 Independent geometry</a><a href="#time">03 Clock &amp; frame</a><a href="#results">04 Results</a></nav>

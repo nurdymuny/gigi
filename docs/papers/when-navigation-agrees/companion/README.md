@@ -3,8 +3,14 @@
 Open [visualization.html](../visualization.html) directly in a browser. No web
 server, API, installation, or external assets are required. The companion uses
 the three registered evidence sets at `f2c15ca0ef352fc02fe11e90d18345ecd96bd5d6`.
-All three timeline controls display the 115 saved scoring epochs for the chosen
+All three study timeline controls display the 115 saved scoring epochs for the chosen
 flight and condition, not a newly simulated trajectory.
+
+The opening engineering skill tree links to the recorded studies. Its quadrotor
+is a schematic, not a photograph or a physical hardware build. The flight replay
+plots the saved horizontal position and report samples with equal scales per axis.
+ROS 2 and MuJoCo are shown only as possible future simulation tools, not validated
+integrations.
 
 - Study I: hide/reveal simulator truth, compare the passive advisory outputs,
   and scrub through native and 1 Hz report paths.

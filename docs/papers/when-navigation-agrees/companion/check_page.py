@@ -19,6 +19,23 @@ def check(browser, screenshots):
     assert read('pilot-residual') == '0.979 m'
     assert read('pilot-w2') == '0.126 m'
     assert read('pilot-error') == 'Hidden'
+    assert page.locator('.tree-node').count() == 8
+    assert read('board-error') == '14.911 m' and read('board-verdict') == 'Outside'
+    page.locator('#board-case').select_option('gps_bias-hidden_shared')
+    assert read('board-verdict') == 'Within (wrong)'
+    page.locator('#board-case').select_option('nominal-combined')
+    assert read('board-error') == '0.112 m' and read('board-verdict') == 'Within'
+    page.locator('#board-play').click()
+    page.wait_for_function('document.querySelector("#board-time").value > 76')
+    page.locator('#board-play').click()
+    assert page.locator('#board-play').get_attribute('aria-pressed') == 'false'
+    page.locator('[data-road-node="gps_bias-frame_audited"]').click()
+    assert read('board-verdict') == 'Outside'
+    assert page.locator('#degraded-case').input_value() == 'gps_bias-frame_audited'
+    page.locator('[data-case="nominal-combined"]').click()
+    page.locator('#board-case').select_option('gps_bias-honest')
+    assert read('board-clock') == '17.2 s'
+    page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     if screenshots:
         page.screenshot(path=screenshots / '01-desktop.png')
     page.locator('#predict-yes').click()
@@ -90,4 +107,4 @@ if __name__ == '__main__':
             launch['executable_path'] = args.chrome
         with playwright.chromium.launch(**launch) as browser:
             check(browser, args.screenshots)
-    print('PASS archived landmarks, all 33 cases at four times, controls, 25 bars, and four viewport widths')
+    print('PASS skill tree, flight replay, archived landmarks, all 33 cases at four times, controls, 25 bars, and four viewport widths')

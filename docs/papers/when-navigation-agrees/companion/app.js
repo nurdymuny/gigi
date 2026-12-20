@@ -124,7 +124,31 @@
   $('pilot-jump').addEventListener('click',()=>{stop('pilot');setIndex('pilot',76);});$('range-jump').addEventListener('click',()=>{stop('range');setIndex('range',76);});
   document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{stop('degraded');state.degraded.id=b.dataset.case;$('degraded-case').value=b.dataset.case;setIndex('degraded',76);}));
   for(const id of ['show-old','show-speed','show-fused'])$(id).addEventListener('change',degraded);
-  coverage();for(const k of ['pilot','range','degraded'])render(k);
+  const board={i:76,timer:null};
+  function boardSet(){const id=$('board-case').value;return [...ARCHIVE.range.sets,...ARCHIVE.degraded.sets].find(s=>s.id===id);}
+  function boardRender(){
+    const set=boardSet(),r=set.rows[board.i],host=$('board-track'),w=440,h=156,L=30,R=10,T=14,B=28;
+    const points=set.rows.flatMap(s=>[[s.x,s.y],[s.px,s.py]]).filter(point);
+    const xmin=Math.min(...points.map(p=>p[0]))-5,xmax=Math.max(...points.map(p=>p[0]))+5;
+    const ymin=Math.min(...points.map(p=>p[1]))-5,ymax=Math.max(...points.map(p=>p[1]))+5;
+    const scale=Math.min((w-L-R)/(xmax-xmin),(h-T-B)/(ymax-ymin));
+    const X=x=>L+(w-L-R)/2+(x-(xmin+xmax)/2)*scale,Y=y=>T+(h-T-B)/2-(y-(ymin+ymax)/2)*scale;
+    const y0=(ymin+ymax)/2-(h-T-B)/2/scale,y1=(ymin+ymax)/2+(h-T-B)/2/scale;
+    let g=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Equal scale north and east, recorded simulator positions and position reports through the selected observation"><rect x="${L}" y="${T}" width="${w-L-R}" height="${h-T-B}" fill="#f8faf9" stroke="#dce5e5"/>`;
+    for(let n=Math.ceil(xmin/20)*20;n<=xmax;n+=20)g+=`<line x1="${X(n)}" y1="${T}" x2="${X(n)}" y2="${h-B}" stroke="#e0e7e7"/><text x="${X(n)}" y="${h-B+10}" text-anchor="middle" font-family="Arial" font-size="9" fill="#65757b">${n}</text>`;
+    for(let n=Math.ceil(y0/10)*10;n<=y1;n+=10)g+=`<line x1="${L}" y1="${Y(n)}" x2="${w-R}" y2="${Y(n)}" stroke="#e0e7e7"/><text x="${L-4}" y="${Y(n)+3}" text-anchor="end" font-family="Arial" font-size="9" fill="#65757b">${n}</text>`;
+    const path=(a,b)=>{let d='',valid=false;for(const s of set.rows.slice(0,board.i+1)){const p=[s[a],s[b]];if(!point(p)){valid=false;continue;}d+=`${valid?'L':'M'}${X(p[0]).toFixed(2)},${Y(p[1]).toFixed(2)} `;valid=true;}return d;};
+    g+=`<path d="${path('x','y')}" fill="none" stroke="#334b55" stroke-width="2"/><path d="${path('px','py')}" fill="none" stroke="#ba8b43" stroke-width="2" stroke-dasharray="4 3"/>`;
+    if(point([r.x,r.y])&&point([r.px,r.py]))g+=`<line x1="${X(r.x)}" y1="${Y(r.y)}" x2="${X(r.px)}" y2="${Y(r.py)}" stroke="#b54b32" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="${X(r.x)}" cy="${Y(r.y)}" r="4" fill="#334b55" stroke="white" stroke-width="1"/><path d="M${X(r.px)-4},${Y(r.py)-4}l8,8m0,-8l-8,8" stroke="#ba8b43" stroke-width="2"/>`;
+    g+=`<text x="${L}" y="10" font-family="Arial" font-size="10" fill="#65757b">East (m)</text><text x="${w-R}" y="${h-B+20}" text-anchor="end" font-family="Arial" font-size="9" fill="#65757b">North (m)</text><line x1="${L}" x2="${L+13}" y1="${h-5}" y2="${h-5}" stroke="#334b55" stroke-width="2"/><text x="${L+17}" y="${h-2}" font-size="9" font-family="Arial" fill="#65757b">SIM truth</text><line x1="${L+73}" x2="${L+86}" y1="${h-5}" y2="${h-5}" stroke="#ba8b43" stroke-width="2" stroke-dasharray="3 2"/><text x="${L+90}" y="${h-2}" font-size="9" font-family="Arial" fill="#65757b">Position report</text></svg>`;
+    host.innerHTML=g;$('board-time').value=board.i;text('board-clock',`${fmt(r.t,1)} s`);text('board-error',meter(r.e));$('board-verdict').innerHTML=verdictHTML(r.verdict||r.fv,r.e);
+  }
+  function boardStop(){if(board.timer){clearInterval(board.timer);board.timer=null;}$('board-play').setAttribute('aria-pressed','false');$('board-play').setAttribute('aria-label','Play flight replay');$('board-play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>';}
+  $('board-time').addEventListener('input',()=>{boardStop();board.i=Number($('board-time').value);boardRender();});
+  $('board-case').addEventListener('change',()=>{boardStop();boardRender();});
+  $('board-play').addEventListener('click',()=>{if(board.timer){boardStop();return;}if(board.i>=114)board.i=0;boardRender();$('board-play').setAttribute('aria-pressed','true');$('board-play').setAttribute('aria-label','Pause flight replay');$('board-play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>';board.timer=setInterval(()=>{if(board.i>=114){boardStop();return;}board.i++;boardRender();},160);});
+  document.querySelectorAll('[data-road-node]').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.roadNode;boardStop();$('board-case').value=id;board.i=76;boardRender();const k=a.hash==='#geometry'?'range':a.hash==='#time'?'degraded':null;if(k){stop(k);state[k].id=id;$(k+'-case').value=id;setIndex(k,76);}}));
+  coverage();boardRender();for(const k of ['pilot','range','degraded'])render(k);
   let pending;window.addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(()=>{for(const k of ['pilot','range','degraded'])render(k);},100);});
-  window.addEventListener('pagehide',()=>{for(const k of ['pilot','range','degraded'])stop(k);});
+  window.addEventListener('pagehide',()=>{boardStop();for(const k of ['pilot','range','degraded'])stop(k);});
 })();

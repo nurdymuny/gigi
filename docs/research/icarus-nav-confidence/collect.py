@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import subprocess
 import time
@@ -21,7 +20,7 @@ def sha(path):
 
 
 def wsl_path(path):
-    return subprocess.check_output(['wsl', '-d', 'Ubuntu', '--', 'wslpath', '-a', str(path)], text=True).strip()
+    return '/mnt/' + path.drive[0].lower() + path.as_posix()[2:]
 
 
 class Pilot:
@@ -87,8 +86,15 @@ def collect(root, case):
     out.mkdir(parents=True, exist_ok=False)
     wp, wb, wd = map(wsl_path, (out, binary, defaults))
     import shlex
-    args = [wb, '-w', '-S', '-I31', '--model', 'quad', '--speedup', '1', '--home', HOME, '--defaults', wd]
-    command = f'cd {shlex.quote(wp)} && echo $$ > sitl.pid && exec ' + shlex.join(args)
+    # Keep SITL's EEPROM and logger on a native Linux filesystem. The first
+    # startup on the Windows mount exited before sending a heartbeat.
+    native = subprocess.check_output(['wsl','-d','Ubuntu','--','mktemp','-d','/tmp/icarus-sitl.XXXXXX'],text=True).strip()
+    subprocess.run(['wsl','-d','Ubuntu','--','cp',wb,native+'/arducopter'],check=True)
+    subprocess.run(['wsl','-d','Ubuntu','--','cp',wd,native+'/copter.parm'],check=True)
+    args = [native+'/arducopter', '-w', '-S', '-I31', '--model', 'quad', '--speedup', '1', '--home', HOME, '--defaults', native+'/copter.parm']
+    # The shell must remain the immediate parent of SITL, because its scheduler
+    # checks kill(parent_pid, 0). Avoid a second shell living only for `cd && ...`.
+    command = f'cd {shlex.quote(native)} || exit 2; ' + shlex.join(args) + f' & child=$!; echo "$child" > {shlex.quote(wp)}/sitl.pid; wait "$child"'
     receipt = {'case':case, 'binary_sha256':sha(binary),'defaults_sha256':sha(defaults),'home':HOME,'params':{},'complete':False}
     with (out/'sitl.txt').open('w', encoding='utf-8') as log:
         p = subprocess.Popen(['wsl','-d','Ubuntu','--','bash','-lc',command], stdout=log, stderr=subprocess.STDOUT)
@@ -105,7 +111,12 @@ def collect(root, case):
                 except OSError:
                     time.sleep(0.5)
             if conn is None: raise RuntimeError('could not connect to local SITL')
-            h = conn.wait_heartbeat(timeout=15)
+            h = None
+            deadline = time.monotonic()+20
+            while time.monotonic()<deadline:
+                if p.poll() is not None: raise RuntimeError(f'SITL exited before heartbeat, status {p.returncode}')
+                h = conn.recv_match(type='HEARTBEAT',blocking=True,timeout=0.5)
+                if h: break
             if h is None or h.autopilot != MAV.MAV_AUTOPILOT_ARDUPILOTMEGA: raise RuntimeError('no ArduPilot heartbeat')
             pilot = Pilot(conn)
             for name, value in PARAMS.items(): receipt['params'][name] = pilot.param(name, value)
@@ -156,7 +167,9 @@ def collect(root, case):
                 except subprocess.TimeoutExpired:
                     subprocess.run(['wsl','-d','Ubuntu','--','kill','-TERM',str(pid)],timeout=10,check=False)
                     p.wait(timeout=12)
-            receipt['logs'] = [{'name':str(f.relative_to(out)).replace('\\','/'),'sha256':sha(f),'bytes':f.stat().st_size} for f in sorted(out.rglob('*.BIN'))+sorted(out.rglob('*.bin'))]
+            receipt['exit_status'] = p.poll()
+            subprocess.run(['wsl','-d','Ubuntu','--','bash','-lc',f'if [ -d {shlex.quote(native)}/logs ]; then cp -r {shlex.quote(native)}/logs {shlex.quote(wp)}/; fi'],check=True)
+            receipt['logs'] = [{'name':str(f.relative_to(out)).replace('\\','/'),'sha256':sha(f),'bytes':f.stat().st_size} for f in sorted(out.rglob('*')) if f.is_file() and f.suffix.lower()=='.bin' and f.name!='eeprom.bin']
             (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
 
 

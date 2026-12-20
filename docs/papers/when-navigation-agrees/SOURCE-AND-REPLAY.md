@@ -27,3 +27,11 @@ pdflatex -interaction=nonstopmode -halt-on-error paper.tex
 The script reads the three evidence SHA256 manifests and the corresponding archived JSON and CSVs. It checks hashes, recomputes only the tabulated counts from saved decision labels and true-error columns, checks the comparator ties and control totals, and draws two figures. It never calls the simulation, collection, bridge, experiment generators, or score runners. The output includes four row fragments and two PDF figures under `generated/`; these are part of the manuscript source. `paper.pdf` is the compiled review copy. Build scratch files should stay outside the repository. A fixed `SOURCE_DATE_EPOCH=1797724800` and `FORCE_SOURCE_DATE=1` were used for the review PDF. A manuscript rebuild is not a new research run.
 
 The manuscript is not a Zenodo deposit or a claim of peer review. The house style, author details and links match the existing Davis Geometric papers. The prior literature and explicit scope are in `LITERATURE-REVIEW.md`.
+
+## Interactive companion
+
+Open [visualization.html](visualization.html) directly in a browser for the offline
+teaching replay of all 3,795 archived scoring observations. The build and optional
+browser regression check are documented in [companion/README.md](companion/README.md).
+The companion imports the saved witness boxes and decision labels; it does not
+run another simulation or calculate new witness outcomes.

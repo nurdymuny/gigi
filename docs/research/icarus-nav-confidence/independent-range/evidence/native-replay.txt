@@ -1,0 +1,1 @@
+PASS all seven native result files byte-identical

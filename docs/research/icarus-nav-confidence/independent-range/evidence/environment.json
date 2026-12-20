@@ -1,0 +1,9 @@
+{
+  "python": "Python 3.12.10",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "prior_executable_sha256": "2b8ed3a280985138d4696a2d1d9ecbd03b2024a6915e38e8510c586dfd4b8b0f",
+  "range_executable_sha256": "19b8e59f86218874993388ab09700cd6f25ba89e9dd19035cf2599fca481f241",
+  "prior_sources_verified": true,
+  "hardware_spending": 0,
+  "cloud_spending": 0
+}

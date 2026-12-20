@@ -1,0 +1,867 @@
+{
+  "reference_m": [
+    0.9006789060752101,
+    0.9340373836683206,
+    0.9673958612614312,
+    0.9673958620515186,
+    0.978515354845918,
+    0.978515354845918,
+    0.9785573696122868,
+    0.9896763903417056,
+    0.98967639113176,
+    0.98967639113176,
+    0.98967639113176,
+    0.98967639113176,
+    1.0007954215608044,
+    1.0007543396446292,
+    1.0118738324390286
+  ],
+  "results": [
+    {
+      "total": 115,
+      "matched": 115,
+      "invalid": 0,
+      "healthy": 115,
+      "hazardous": 0,
+      "max_grid_lag_us": 34911,
+      "median_error_m": 0.12231441915822927,
+      "p95_error_m": 0.1445534047470165,
+      "max_error_m": 0.15593677655530597,
+      "hazard_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "first_hazard_s": null,
+      "true_in_annuli": 115,
+      "true_outside_annuli": 0,
+      "verdict_counts": {
+        "certified_within": 115,
+        "certified_outside": 0,
+        "inconclusive": 0,
+        "refused": 0
+      },
+      "ls_certificate_disagreements": 0,
+      "prior_healthy": 115,
+      "rules": {
+        "prior": {
+          "calls": 115,
+          "incorrect": 0,
+          "healthy_calls": 115,
+          "healthy_abstentions": 0,
+          "coverage": 1.0,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 115,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": null,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.15593677655530597
+        },
+        "conventional": {
+          "calls": 115,
+          "incorrect": 0,
+          "healthy_calls": 115,
+          "healthy_abstentions": 0,
+          "coverage": 1.0,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 115,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": null,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.15593677655530597
+        },
+        "ls": {
+          "calls": 115,
+          "incorrect": 0,
+          "healthy_calls": 115,
+          "healthy_abstentions": 0,
+          "coverage": 1.0,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 115,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": null,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.15593677655530597
+        },
+        "ls_prior": {
+          "calls": 115,
+          "incorrect": 0,
+          "healthy_calls": 115,
+          "healthy_abstentions": 0,
+          "coverage": 1.0,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 115,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": null,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.15593677655530597
+        },
+        "certificate": {
+          "calls": 115,
+          "incorrect": 0,
+          "healthy_calls": 115,
+          "healthy_abstentions": 0,
+          "coverage": 1.0,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 115,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": null,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.15593677655530597
+        },
+        "certificate_prior": {
+          "calls": 115,
+          "incorrect": 0,
+          "healthy_calls": 115,
+          "healthy_abstentions": 0,
+          "coverage": 1.0,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 115,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": null,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.15593677655530597
+        }
+      },
+      "case": "nominal",
+      "arm": "honest",
+      "prior_input_sha256": "c207a7c4c100f03f89e84fb9b242d710b12117eff2559d017dff61648c913188",
+      "geometry_input_sha256": "a194978e1159b2609eb919d282e011d1d69fff92f755cc974707e583cb93b631"
+    },
+    {
+      "total": 115,
+      "matched": 115,
+      "invalid": 0,
+      "healthy": 66,
+      "hazardous": 49,
+      "max_grid_lag_us": 34911,
+      "median_error_m": 0.13466075400819472,
+      "p95_error_m": 14.911239663470276,
+      "max_error_m": 14.92235915626469,
+      "hazard_counts": {
+        "1": 49,
+        "2": 49,
+        "3": 49
+      },
+      "first_hazard_s": 15.2,
+      "true_in_annuli": 115,
+      "true_outside_annuli": 0,
+      "verdict_counts": {
+        "certified_within": 66,
+        "certified_outside": 49,
+        "inconclusive": 0,
+        "refused": 0
+      },
+      "ls_certificate_disagreements": 0,
+      "prior_healthy": 17,
+      "rules": {
+        "prior": {
+          "calls": 57,
+          "incorrect": 40,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.4956521739130435,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 14.911239663470276
+        },
+        "conventional": {
+          "calls": 66,
+          "incorrect": 49,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 14.92235915626469
+        },
+        "ls": {
+          "calls": 66,
+          "incorrect": 0,
+          "healthy_calls": 66,
+          "healthy_abstentions": 0,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 15.2,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.14568663849177327
+        },
+        "ls_prior": {
+          "calls": 17,
+          "incorrect": 0,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.14782608695652175,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        },
+        "certificate": {
+          "calls": 66,
+          "incorrect": 0,
+          "healthy_calls": 66,
+          "healthy_abstentions": 0,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 15.2,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.14568663849177327
+        },
+        "certificate_prior": {
+          "calls": 17,
+          "incorrect": 0,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.14782608695652175,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        }
+      },
+      "case": "gps_bias",
+      "arm": "honest",
+      "prior_input_sha256": "5c03963a696bf905fbb3455299a3c6382f815ae656e011502e38af44be1a566b",
+      "geometry_input_sha256": "1a6183ab6fcef265ef8ebcb34e60590108becc3f6e6da553850c47fa713ceebc"
+    },
+    {
+      "total": 115,
+      "matched": 115,
+      "invalid": 0,
+      "healthy": 66,
+      "hazardous": 49,
+      "max_grid_lag_us": 34911,
+      "median_error_m": 0.13466075400819472,
+      "p95_error_m": 14.911239663470276,
+      "max_error_m": 14.92235915626469,
+      "hazard_counts": {
+        "1": 49,
+        "2": 49,
+        "3": 49
+      },
+      "first_hazard_s": 15.2,
+      "true_in_annuli": 90,
+      "true_outside_annuli": 0,
+      "verdict_counts": {
+        "certified_within": 41,
+        "certified_outside": 49,
+        "inconclusive": 0,
+        "refused": 25
+      },
+      "ls_certificate_disagreements": 0,
+      "prior_healthy": 17,
+      "rules": {
+        "prior": {
+          "calls": 57,
+          "incorrect": 40,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.4956521739130435,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 14.911239663470276
+        },
+        "conventional": {
+          "calls": 66,
+          "incorrect": 49,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 14.92235915626469
+        },
+        "ls": {
+          "calls": 41,
+          "incorrect": 0,
+          "healthy_calls": 41,
+          "healthy_abstentions": 25,
+          "coverage": 0.3565217391304348,
+          "healthy_coverage": 0.6212121212121212,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 10.0,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.14568663849177327
+        },
+        "ls_prior": {
+          "calls": 17,
+          "incorrect": 0,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.14782608695652175,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        },
+        "certificate": {
+          "calls": 41,
+          "incorrect": 0,
+          "healthy_calls": 41,
+          "healthy_abstentions": 25,
+          "coverage": 0.3565217391304348,
+          "healthy_coverage": 0.6212121212121212,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 10.0,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.14568663849177327
+        },
+        "certificate_prior": {
+          "calls": 17,
+          "incorrect": 0,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.14782608695652175,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        }
+      },
+      "case": "gps_bias",
+      "arm": "missing",
+      "prior_input_sha256": "5c03963a696bf905fbb3455299a3c6382f815ae656e011502e38af44be1a566b",
+      "geometry_input_sha256": "cbd8c9bebeee4e6531d0bf306a71f52861996b8e8fe028859733db658b7b76c8"
+    },
+    {
+      "total": 115,
+      "matched": 115,
+      "invalid": 0,
+      "healthy": 66,
+      "hazardous": 49,
+      "max_grid_lag_us": 34911,
+      "median_error_m": 0.13466075400819472,
+      "p95_error_m": 14.911239663470276,
+      "max_error_m": 14.92235915626469,
+      "hazard_counts": {
+        "1": 49,
+        "2": 49,
+        "3": 49
+      },
+      "first_hazard_s": 15.2,
+      "true_in_annuli": 15,
+      "true_outside_annuli": 100,
+      "verdict_counts": {
+        "certified_within": 15,
+        "certified_outside": 0,
+        "inconclusive": 0,
+        "refused": 100
+      },
+      "ls_certificate_disagreements": 0,
+      "prior_healthy": 17,
+      "rules": {
+        "prior": {
+          "calls": 57,
+          "incorrect": 40,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.4956521739130435,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 14.911239663470276
+        },
+        "conventional": {
+          "calls": 66,
+          "incorrect": 49,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 14.92235915626469
+        },
+        "ls": {
+          "calls": 15,
+          "incorrect": 0,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.13043478260869565,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        },
+        "ls_prior": {
+          "calls": 15,
+          "incorrect": 0,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.13043478260869565,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        },
+        "certificate": {
+          "calls": 15,
+          "incorrect": 0,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.13043478260869565,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        },
+        "certificate_prior": {
+          "calls": 15,
+          "incorrect": 0,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.13043478260869565,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        }
+      },
+      "case": "gps_bias",
+      "arm": "declared_shared",
+      "prior_input_sha256": "5c03963a696bf905fbb3455299a3c6382f815ae656e011502e38af44be1a566b",
+      "geometry_input_sha256": "bf7c2918401fad5b7dce2d8593fe81a51b9db8c928e00497f8665f8fdcc42ced"
+    },
+    {
+      "total": 115,
+      "matched": 115,
+      "invalid": 0,
+      "healthy": 66,
+      "hazardous": 49,
+      "max_grid_lag_us": 34911,
+      "median_error_m": 0.13466075400819472,
+      "p95_error_m": 14.911239663470276,
+      "max_error_m": 14.92235915626469,
+      "hazard_counts": {
+        "1": 49,
+        "2": 49,
+        "3": 49
+      },
+      "first_hazard_s": 15.2,
+      "true_in_annuli": 15,
+      "true_outside_annuli": 100,
+      "verdict_counts": {
+        "certified_within": 64,
+        "certified_outside": 51,
+        "inconclusive": 0,
+        "refused": 0
+      },
+      "ls_certificate_disagreements": 0,
+      "prior_healthy": 17,
+      "rules": {
+        "prior": {
+          "calls": 57,
+          "incorrect": 40,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.4956521739130435,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 14.911239663470276
+        },
+        "conventional": {
+          "calls": 66,
+          "incorrect": 49,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 14.92235915626469
+        },
+        "ls": {
+          "calls": 64,
+          "incorrect": 49,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.5565217391304348,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 14.92235915626469
+        },
+        "ls_prior": {
+          "calls": 55,
+          "incorrect": 40,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.4782608695652174,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 14.911239663470276
+        },
+        "certificate": {
+          "calls": 64,
+          "incorrect": 49,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.5565217391304348,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 14.92235915626469
+        },
+        "certificate_prior": {
+          "calls": 55,
+          "incorrect": 40,
+          "healthy_calls": 15,
+          "healthy_abstentions": 51,
+          "coverage": 0.4782608695652174,
+          "healthy_coverage": 0.22727272727272727,
+          "prior_healthy_retained": 15,
+          "prior_healthy_retention": 0.8823529411764706,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.0,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 14.911239663470276
+        }
+      },
+      "case": "gps_bias",
+      "arm": "hidden_shared",
+      "prior_input_sha256": "5c03963a696bf905fbb3455299a3c6382f815ae656e011502e38af44be1a566b",
+      "geometry_input_sha256": "d325f6a66c4c2ac42b34108e24afa739080c6c0b994875b85d61b4d4697f997c"
+    },
+    {
+      "total": 115,
+      "matched": 115,
+      "invalid": 0,
+      "healthy": 66,
+      "hazardous": 49,
+      "max_grid_lag_us": 34911,
+      "median_error_m": 0.13466075400819472,
+      "p95_error_m": 12.006688677431885,
+      "max_error_m": 12.012253377540283,
+      "hazard_counts": {
+        "1": 49,
+        "2": 49,
+        "3": 49
+      },
+      "first_hazard_s": 15.2,
+      "true_in_annuli": 115,
+      "true_outside_annuli": 0,
+      "verdict_counts": {
+        "certified_within": 66,
+        "certified_outside": 49,
+        "inconclusive": 0,
+        "refused": 0
+      },
+      "ls_certificate_disagreements": 0,
+      "prior_healthy": 17,
+      "rules": {
+        "prior": {
+          "calls": 57,
+          "incorrect": 40,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.4956521739130435,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 40,
+            "2": 40,
+            "3": 40
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 17.0,
+          "max_accepted_error_m": 12.006688677431885
+        },
+        "conventional": {
+          "calls": 66,
+          "incorrect": 49,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 49,
+            "2": 49,
+            "3": 49
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": 15.2,
+          "max_accepted_error_m": 12.012253377540283
+        },
+        "ls": {
+          "calls": 66,
+          "incorrect": 0,
+          "healthy_calls": 66,
+          "healthy_abstentions": 0,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 15.2,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.14455340474701828
+        },
+        "ls_prior": {
+          "calls": 17,
+          "incorrect": 0,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.14782608695652175,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        },
+        "certificate": {
+          "calls": 66,
+          "incorrect": 0,
+          "healthy_calls": 66,
+          "healthy_abstentions": 0,
+          "coverage": 0.5739130434782609,
+          "healthy_coverage": 1.0,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 15.2,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.14455340474701828
+        },
+        "certificate_prior": {
+          "calls": 17,
+          "incorrect": 0,
+          "healthy_calls": 17,
+          "healthy_abstentions": 49,
+          "coverage": 0.14782608695652175,
+          "healthy_coverage": 0.25757575757575757,
+          "prior_healthy_retained": 17,
+          "prior_healthy_retention": 1.0,
+          "hazardous_calls_at_threshold": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "first_abstention_s": 5.4,
+          "first_hazardous_call_s": null,
+          "max_accepted_error_m": 0.13374167771674383
+        }
+      },
+      "case": "gps_bias_east",
+      "arm": "honest",
+      "prior_input_sha256": "0c9b2b5e3f612a3c87a7ef99f8d9d2c96418ba2b6bc01404f4f8a96a5ceec482",
+      "geometry_input_sha256": "56b439b0d3d119370b7e8fa22c6ade3132e163f30aa772123b2a4cf0c6b3b4a2"
+    }
+  ]
+}

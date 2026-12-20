@@ -1,0 +1,10 @@
+test_alignment_and_declaration (test_range.ExactRangeFixtures.test_alignment_and_declaration) ... ok
+test_measurement_rounding_and_containment (test_range.ExactRangeFixtures.test_measurement_rounding_and_containment) ... ok
+test_missing_stale_and_empty (test_range.ExactRangeFixtures.test_missing_stale_and_empty) ... ok
+test_safe_unsafe_and_boundary (test_range.ExactRangeFixtures.test_safe_unsafe_and_boundary) ... ok
+test_shared_reference_negative_control (test_range.ExactRangeFixtures.test_shared_reference_negative_control) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

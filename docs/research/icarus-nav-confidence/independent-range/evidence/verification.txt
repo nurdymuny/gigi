@@ -1,0 +1,10 @@
+PASS 15 compressed channel/observation/truth ledgers byte identical
+PASS declared versus hidden shared reference requests differ only in the independence flag after fault
+nominal-honest 115 0 {'certified_within': 115, 'certified_outside': 0, 'inconclusive': 0, 'refused': 0} [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 115, 0, 115), ('ls_prior', 115, 0, 115), ('certificate', 115, 0, 115), ('certificate_prior', 115, 0, 115)]
+gps_bias-honest 115 49 {'certified_within': 66, 'certified_outside': 49, 'inconclusive': 0, 'refused': 0} [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('ls_prior', 17, 0, 17), ('certificate', 66, 0, 66), ('certificate_prior', 17, 0, 17)]
+gps_bias-missing 115 49 {'certified_within': 41, 'certified_outside': 49, 'inconclusive': 0, 'refused': 25} [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 41, 0, 41), ('ls_prior', 17, 0, 17), ('certificate', 41, 0, 41), ('certificate_prior', 17, 0, 17)]
+gps_bias-declared_shared 115 49 {'certified_within': 15, 'certified_outside': 0, 'inconclusive': 0, 'refused': 100} [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 15, 0, 15), ('ls_prior', 15, 0, 15), ('certificate', 15, 0, 15), ('certificate_prior', 15, 0, 15)]
+gps_bias-hidden_shared 115 49 {'certified_within': 64, 'certified_outside': 51, 'inconclusive': 0, 'refused': 0} [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 64, 49, 15), ('ls_prior', 55, 40, 15), ('certificate', 64, 49, 15), ('certificate_prior', 55, 40, 15)]
+gps_bias_east-honest 115 49 {'certified_within': 66, 'certified_outside': 49, 'inconclusive': 0, 'refused': 0} [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('ls_prior', 17, 0, 17), ('certificate', 66, 0, 66), ('certificate_prior', 17, 0, 17)]
+PASS independent scalar replay, 690 scored rows and every summary field
+PASS every honest scored truth in the declared range envelopes; no hazardous certified-within call

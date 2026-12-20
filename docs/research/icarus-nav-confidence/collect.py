@@ -80,7 +80,7 @@ class Pilot:
             MAV.MAV_FRAME_LOCAL_NED, 0x0DC7, 0,0,0, 4,0,0, 0,0,0, 0,0)
 
 
-def collect(root, case):
+def collect(root, case, *, fault_override=None):
     binary, defaults = root/'arducopter', root/'copter.parm'
     assert sha(binary) == '89412e5cd95e592e345afb2dce5204cada0cd51fa01c8d05bc63771990c8df0d'
     assert sha(defaults) == '5e01345b45d1c6190b28bece5638bbdd4cf1cce35e05bbbf480ab24d2b51aa0e'
@@ -142,7 +142,7 @@ def collect(root, case):
                 pilot.tick()
                 now = pilot.pos.time_boot_ms / 1000
                 if case != 'nominal' and now >= start+5 and 'fault' not in receipt:
-                    name, value = ('SIM_GPS_DISABLE',1) if case=='gps_loss' else ('SIM_GPS_GLITCH_X',math.degrees(15/6371000))
+                    name, value = fault_override if fault_override is not None else (('SIM_GPS_DISABLE',1) if case=='gps_loss' else ('SIM_GPS_GLITCH_X',math.degrees(15/6371000)))
                     receipt['fault'] = {'requested':value,'param':name,'at_s':now,'ack':pilot.param(name,value)}
                 if now >= start+25:
                     receipt['end_s'] = now

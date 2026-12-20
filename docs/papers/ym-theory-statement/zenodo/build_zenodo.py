@@ -78,11 +78,15 @@ def blob_sha1(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-PRIVATE = re.compile(rb"/Users/|/home/|[A-Za-z]:[\\/]+(?:Users|Documents and Settings)[\\/]")   # POSIX and Windows homes
+PRIVATE = re.compile(rb"/Users/|/home/|[A-Za-z]:[\\/]+(?:Users|Documents and Settings)[\\/]", re.IGNORECASE)
 
 
 def private(data):
     return PRIVATE.search(data) is not None
+
+
+def local(name):
+    return (HERE / name).read_bytes().replace(b"\r\n", b"\n")
 
 
 def write_zip(path, prefix, files):
@@ -119,7 +123,7 @@ def main():
     up.mkdir(parents=True, exist_ok=True)
     print(f"pinned version-10 commit {PIN}", flush=True)
 
-    packaging = {"RIGHTS.md": (HERE / "RIGHTS.md").read_bytes(), "LICENSE-GIGI.txt": git("show", f"{PIN}:LICENSE")}
+    packaging = {"RIGHTS.md": local("RIGHTS.md"), "LICENSE-GIGI.txt": git("show", f"{PIN}:LICENSE")}
     check(PIN[:8].encode() in packaging["RIGHTS.md"], "RIGHTS.md names the pinned commit")
 
     src = files_at(PIN, [f"{PAPER}/{p}" for p in LATEX])
@@ -149,9 +153,11 @@ def main():
     check(not any(private(v) for v in code.values()), "no home-directory paths in the code-and-data archive")
     code["PINS.txt"] = ("# revision\tgit blob\tpath   (each file sits in the folder named after the first 8 characters "
                         "of its revision)\n" + "".join(pins)).encode()
-    code["README.md"] = (HERE / "code-README.md").read_bytes()
-    code["requirements.txt"] = (HERE / "requirements.txt").read_bytes()
+    code["README.md"] = local("code-README.md")
+    code["requirements.txt"] = local("requirements.txt")
     code.update(packaging)
+    check(not any(private(v) for v in code.values()) and not any(private(v) for v in latex.values()),
+          "both final archives are free of home-directory paths")
     zl, zc = up / f"{STEM}-latex.zip", up / f"{STEM}-code-and-data.zip"
     write_zip(zl, STEM, latex)
     write_zip(zc, f"{STEM}-code-and-data", code)
@@ -189,7 +195,11 @@ def main():
             z.extractall(tmp / "code")
         c = tmp / "code" / f"{STEM}-code-and-data"
         rev, script, want = SCORER
-        r = subprocess.run([a.python, "-B", f"{rev}/{script}"], cwd=c, capture_output=True)
+        # Canonical stdout encoding and LF on Windows, without changing the archived scorer or log.
+        runner = ("import runpy,sys,pathlib; p=sys.argv.pop(1); "
+                  "sys.argv[0]=p; sys.path.insert(0,str(pathlib.Path(p).resolve().parent)); "
+                  "sys.stdout.reconfigure(encoding='utf-8',newline=chr(10)); runpy.run_path(p,run_name='__main__')")
+        r = subprocess.run([a.python, "-B", "-c", runner, f"{rev}/{script}"], cwd=c, capture_output=True)
         check(r.returncode == 0 and r.stdout == (c / rev / want).read_bytes(),
               "the H1 scorer reproduces score_sc.txt byte for byte")
 

@@ -25,8 +25,10 @@ python docs/papers/ym-theory-statement/zenodo/build_zenodo.py ~/Desktop/zenodo-l
 3. the LaTeX compiles in two passes with no warnings at all;
 4. the H1 scorer reproduces `score_sc.txt` byte for byte.
 
-It also adds `RIGHTS.md` and the pinned `LICENSE-GIGI.txt` to both archives, without altering any other file. It refuses
-any file that contains a local home-directory path, macOS, Linux or Windows. The zip bytes are the same on every platform.
+It also adds `RIGHTS.md` and the pinned `LICENSE-GIGI.txt` to both archives, without altering any other archived file.
+It excludes evidence files containing local home-directory paths (macOS, Linux or Windows) and checks both final archives.
+The builder uses canonical LF for the packaging text and the scorer's captured output; the pinned evidence is unchanged.
+See `BUILD-VALIDATION.md` for the two matching release builds.
 
 Upload only a build that ends with `built:`. A build made with `--trial` accepts LaTeX warnings and is marked "TRIAL
 BUILD: DO NOT UPLOAD" in its manifest.

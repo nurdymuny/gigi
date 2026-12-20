@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\newcommand{\dgshorttitle}{When Navigation Agrees with the Wrong Position}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{graphicx,booktabs,array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Navigation Agrees with the Wrong Position},pdfauthor={Bee Rosa Davis},pdfsubject={Conditional geometric navigation-confidence certificates in software-in-the-loop simulation}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PROVED}{\textsc{proved}}
+\newcommand{\OBSERVED}{\textsc{observed}}
+\newcommand{\CERTIFIED}{\textsc{certified}}
+\newcommand{\W}{W_2}
+\newcommand{\Boxset}[1]{[-#1,#1]^2}
+\makeatletter
+\newcommand{\tableinput}[1]{\@@input #1 }
+\makeatother
+\title{When Navigation Agrees with the Wrong Position\\[4pt]\large Conditional geometric certificates for passive ICARUS advisories\\ under delayed and uncertain references}
+\author{Bee Rosa Davis\\[1pt]{\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (version 1, review draft)}
+\begin{document}
+\maketitle
+\begin{abstract}
+I ask when agreement between a navigation estimate and a measurement is sufficient to accept the estimate. In three registered studies I use ArduCopter software-in-the-loop (SITL), the passive ICARUS confidence rule, and a GIGI Wasserstein diagnostic. A common receiver and estimator error makes their agreement nonidentifying. On one simulated flight a position approximately 15 m wrong was accepted by every compared native passive check. I give a conditional set-membership certificate for horizontal position: differences of bounded squared ranges enclose the position in an integer rectangle, and exact minimum and maximum distances from the report to the rectangle give an exclusion or acceptance witness. I extend the enclosure to bounded anchor error, a surveyed translation, asynchronous observations and bounded relative displacement. On three fresh simulated flights with synthetic independent ranges, the witness accepts all 247 healthy reports and excludes all 98 errors over 2 m. Five paired conditions on those same flights give 1235 healthy and 490 hazardous repeated observations; the propagated witness accepts all the former and excludes all the latter. The conjunctive ICARUS advisory preserves its 745 healthy calls and removes its 400 hazardous calls in these replays. Conventional squared-range least squares matches the primary binary classifications. When the range frame shares the hidden GPS translation, the certificate incorrectly accepts 49 hazardous reports; a separately surveyed translation repairs this in the model. Understating anchor uncertainty also breaks truth containment despite unchanged classifications. The contribution is a conditional error witness and a controlled application study, not a new general localization inequality or an airworthiness, sensor-independence or probabilistic integrity claim.
+\end{abstract}
+\noindent\textbf{Keywords.} navigation confidence; set-membership estimation; bounded errors; multilateration; temporal alignment; reference-frame uncertainty; software-in-the-loop; passive advisory.
+
+\noindent\textbf{MSC 2020.} 93E10, 93B07, 65G40.
+
+\section*{In plain words}
+I was watching two position readings agree. Unfortunately, both of them were wrong. There is nothing paradoxical about this: if I move both readings fifteen metres in the same direction, the difference between them stays exactly the same. The aircraft does not have to move with them.
+
+My next question was not which reading I liked better. It was whether I could get a second ruler from a known geometric reference. Four uncertain distances to fixed marks give me a region, not just a new dot on the screen. If the whole region lies close enough to the report, I can make a statement about the error under the measurement assumptions. If the whole region lies far away, I have a reason to refuse the report. Neither result is earned if I have silently moved the reference marks.
+
+The ruler has a clock, too. An old reading may be good for where the aircraft \emph{was} and very bad for where it is. In this study a conservative speed bound made every healthy delayed reading inconclusive. A separate measurement of motion during the delay made those same readings usable again. I want the calculation to tell me which observation earned my confidence, and which missing condition would take that confidence away.
+
+\section{Question, precedents and scope}
+\label{sec:intro}
+The original ICARUS study \cite{icarus} used a passive C++ advisory library and an F Prime component on a synthetic ascent. At one recorded instant an error budget of $12.5109$ m was about six percent of an assumed $207.142$ m envelope radius, but an assumed frequency of $25.445$ Hz exceeded half the 50 Hz navigation rate. The sampling guard refused the favorable decision. That was a scenario-based example, not a flight trial. I now separate the state reported by a simulated flight controller, the simulator's state for scoring, and a second geometric observation. I do not attempt to prove that the original scalar budget is an error bound.
+
+The mathematical setting is classical set-membership estimation: unknown errors are constrained by given sets rather than by a specified probability distribution. Bertsekas and Rhodes \cite{bertsekas} treated recursive state estimation under these conditions; Jaulin and Walter \cite{jaulin} formulated nonlinear bounded-error estimation by set inversion. For range localization, Shi et al.\ \cite{shi} develop worst-case point estimators; Shirazi et al.\ \cite{shirazi} consider uncertain anchor positions in a different, maximum-likelihood and relaxation setting. Calafiore's range-localization work \cite{calafiore} is a particularly close antecedent: the general pairwise squared-range differences give a polyhedral outer enclosure, and his later directional-bound work \cite[Sect.~II]{calafiore2} writes this affine elimination explicitly. My rectangular anchor calculation is a restricted instance of that construction, not a claim of priority for it. Calafiore uses more constraints and derives tighter bounds than the four axis-parallel pairs I retain. There is also an established literature on temporal uncertainty in bounded-error systems, including the trajectory-enclosure methods of Rohou et al.\ \cite{rohou} and the linear continuous-time estimator of Rohou and Jaulin \cite{rohoulinear}. The temporal argument below is an elementary endpoint inclusion for boxes, not a replacement for those general estimators.
+
+The question of a shared reference is related to the unobservable global translations and yaw in aided inertial navigation; see Yang and Huang \cite{yang} for a full observability analysis of systems with geometric features. My obstruction is a simpler observation-level indistinguishability statement. I do not perform an INS observability analysis, infer unknown clocks from trajectories, or certify a physical sensor's integrity. A deterministic set-membership error enclosure for declared inputs is not an aviation protection level with a specified integrity risk.
+
+The contribution of this work is the composition and exact implementation of a small conditional position witness alongside an existing advisory, and the registered, controlled comparison and negative controls using ArduPilot's simulator. I use the statuses \PROVED{} for mathematical implications, \CERTIFIED{} for the exact arithmetic of finite witnesses with their stated inputs, and \OBSERVED{} for performance counts on recorded and synthetic observations. Successful numerical comparison does not prove sensor assumptions, and a proof of enclosure does not validate the dynamics of the simulated aircraft.
+
+\section{The ambiguity of an agreeable estimate}
+\label{sec:ambiguity}
+Use a fixed world frame in $\R^2$. At time $t$ let $x(t)$ be the position, $p(t)$ the reported position and $g(t)$ the receiver's position reading. The error of interest is $e(t)=\norm{p(t)-x(t)}_2$. The simple residual is
+\begin{equation}
+ d(t)=\norm{p(t)-g(t)}_2.
+ \label{eq:residual}
+\end{equation}
+The world frame in which $e(t)$ is assessed is part of the problem, not an arbitrary coordinate system that may be moved along with the corrupted observations.
+
+\begin{proposition}[Common displacement]\label{prop:common}
+For every translation $b\in\R^2$, the histories of the residual \eqref{eq:residual} are identical under $(p,g)\mapsto(p+b,g+b)$. If $x$ is held fixed, the true errors need not agree. A rule depending only on such residuals and unchanged observation times cannot both accept every report within a positive tolerance $\rho$ and refuse every report outside it under arbitrary shared translations.
+\end{proposition}
+\begin{proof}
+The vector difference, not merely its norm, is invariant. Take $p=g=x$ in the first history and $p'=g'=x+b$ in the second with $\norm{b}_2>\rho$. The first error is zero and the second exceeds $\rho$, but the decision inputs agree. Therefore their decisions agree (or, for a randomized rule, their output distributions agree). A universally sound rule on such an ambiguous observation would have to withhold acceptance of the good history as well.
+\end{proof}
+
+The proposition applies to any distributional statistic of these residuals, including their root-mean-square (RMS) and Wasserstein distance through time. It does not assert that an autopilot's transient innovation, lane-switch logic or other measurements are invariant under a newly introduced GPS error. Those channels may signal the transition. The question is what happens when a faulty receiver and the reported estimate have come back into agreement.
+
+There is a corresponding obstruction for an independently ranged position. Suppose the nominal anchors are $a_i$, and a relative-motion observation between two epochs depends on $x(t_i)-x(t_j)$. Consider a history with true position $x(t)+b$, report and receiver equal to $x(t)+b$, and ranges to the anchors from that position. Another history can have true position $x(t)$, the same report and receiver, and a misregistered range frame whose coordinates for its world point are $x(t)+b$. The relative displacements for the two continuous histories also agree. If the observations are reported in the same way, and their metadata falsely claims the same correct frame, the available data agree but their errors differ by the length of the translation (zero versus $\norm b_2$ in this example). This is an identifiability limitation with an unverified frame, not a mere reexpression of all physical quantities in new coordinates. A survey relating the reference to the required world frame is additional information, not something implied by relative motion or by a small residual. Section~\ref{sec:degraded} contains an explicit instance of this counterexample.
+
+\section{A bounded position witness}
+\label{sec:witness}
+I use axis-aligned boxes for transparency, not optimality. In the implementation lengths here are in centimetres unless otherwise indicated. Let $z\in\R^2$ be the unknown position in a known reference frame. Suppose a true range measurement $r_i$ to anchor $a_i$ has a declared absolute error at most $\eps_i$, and the true position $a_i^\ast$ of that anchor satisfies $\norm{a_i^\ast-a_i}_2\le\delta_i$. The reverse triangle inequality gives
+\begin{equation}
+ \big|\norm{z-a_i}_2-r_i\big|\le \eps_i+\delta_i=:E_i.
+ \label{eq:anchor}
+\end{equation}
+Consequently, with nonnegative ranges and allowances, set
+\begin{equation}
+ L_i=(\max(0,r_i-E_i))^2,\qquad U_i=(r_i+E_i)^2.
+ \label{eq:range}
+\end{equation}
+Every compatible point satisfies $L_i\le\norm{z-a_i}_2^2\le U_i$. The anchor error bound is not an estimate of a random variance. It is a condition on actual geometry.
+
+\subsection{A rectangle from pairwise ranges}
+Let $a_i=(A,C)$ and $a_j=(D,C)$ with $A<D$, and write $z=(z_1,z_2)$. Subtracting squared ranges, the quadratic terms cancel:
+\begin{equation}
+ \norm{z-a_i}_2^2-\norm{z-a_j}_2^2=2(D-A)z_1+A^2-D^2.
+ \label{eq:pair}
+\end{equation}
+Thus each horizontal pair contributes the interval
+\begin{equation}
+ \left[\frac{L_i-U_j+D^2-A^2}{2(D-A)},\;
+       \frac{U_i-L_j+D^2-A^2}{2(D-A)}\right]
+ \label{eq:interval}
+\end{equation}
+for $z_1$. Use vertically aligned pairs to obtain intervals for $z_2$ by the same algebra.
+
+\begin{lemma}[Range enclosure]\label{lem:range}
+If all range and anchor bounds in \eqref{eq:anchor} hold, the intersections of the respective coordinate intervals in \eqref{eq:interval} contain the coordinates of $z$. Check emptiness of each intersection before rounding the lower endpoint downward and upper endpoint upward to the integer centimetre lattice. If the resulting box is $B$, then $z\in B$. An empty exact intersection is incompatible with the stated model; a nonempty $B$ does not imply existence of a point satisfying all the original range inequalities.
+\end{lemma}
+\begin{proof}
+Each coordinate inequality is necessary by subtracting two intervals in \eqref{eq:range} in \eqref{eq:pair} and dividing by a positive number. Their intersection remains necessary, and rounding outward only enlarges it. The converse need not hold: subtraction discards the individual squared-radius constraints and intersection of their necessary coordinate intervals does not reconstruct the annuli.
+\end{proof}
+
+This is the two-coordinate special case of the pairwise affine localization construction discussed in \cite{calafiore,calafiore2}; I use four pairs rather than the complete pairwise polytope and upper-ball constraints. The known nominal anchors used throughout the range experiments are, in north/east metres relative to the simulator's home,
+\begin{equation}
+ (-20,-30),\quad(120,-30),\quad(-20,30),\quad(120,30).
+ \label{eq:anchors}
+\end{equation}
+In this geometry the two intervals in each coordinate share a positive denominator, so I can check exact intersection by comparing integer numerators. The lower division uses the signed mathematical floor and the upper division the mathematical ceiling, including for negative coordinates.
+
+\subsection{Distance to a set, not just a point}
+For an axis-aligned, nonempty rectangle $B=\prod_{k=1}^2[\ell_k,u_k]$ and a report $p_c$, define
+\begin{align}
+ m_B^2(p_c)&=\sum_{k=1}^2 \big(\max\{\ell_k-p_{c,k},\ p_{c,k}-u_k,\ 0\}\big)^2,\\
+ M_B^2(p_c)&=\sum_{k=1}^2 \max\{|p_{c,k}-\ell_k|,|p_{c,k}-u_k|\}^2.
+ \label{eq:extrema}
+\end{align}
+These are the squared minimum and maximum distances to $B$. The first follows by coordinatewise clipping; the second by choosing a farthest endpoint in each coordinate (one of the corners of $B$). In these experiments the synthetic sensor generator rounds world position to mm and the decision uses a report rounded to cm. The latter is $p_c$; write $x_c$ for the rounded truth, expressed in cm, and $x,p$ for the unrounded positions in the same units. Then
+\begin{equation}
+ \big|\norm{p-x}_2-\norm{p_c-x_c}_2\big|
+ \le \norm{p-p_c}_2+\norm{x-x_c}_2
+ \le \sqrt2(0.5+0.05) < 1\text{ cm}.
+ \label{eq:round}
+\end{equation}
+All claims of a true error below or above 2 m in the following theorem concern the unrounded tangent-frame positions under the assumed model. Neither rounding nor conversion to a local coordinate ruler licenses a claim for actual geodesic flight distance.
+
+\begin{theorem}[Conditional error verdict]\label{thm:position}
+Suppose $B$ contains $x_c$ in the world frame at the epoch of the report comparison, and the rounding convention satisfies \eqref{eq:round}. Then
+\begin{align*}
+ M_B^2(p_c)\le 199^2&\quad\Longrightarrow\quad \norm{p-x}_2<200\text{ cm},\\
+ m_B^2(p_c)>201^2&\quad\Longrightarrow\quad \norm{p-x}_2>200\text{ cm}.
+\end{align*}
+I call these verdicts \emph{Within} and \emph{Outside}. If neither applies, the error test is inconclusive. If the required frame, clock, observation or consistency checks are unavailable or fail, the implemented rule refuses to make either claim.
+\end{theorem}
+\begin{proof}
+Since $x_c\in B$, its distance to $p_c$ is at least $m_B$ and at most $M_B$. Apply \eqref{eq:round} to the two implications. Strict inequalities at 200 cm follow from the strict rounding reserve. No conclusion about containment of $x_c$ follows from either comparison alone: that is a separate premise.
+\end{proof}
+
+The integers $199$ and $201$ reserve one centimetre on each side of the fixed two-metre scoring threshold. They are not calibrated on the outcomes. If a point estimate is close to a report, the point estimate and report may agree without either upper bound in Theorem~\ref{thm:position} being true. Conversely, a wide box can leave the test inconclusive even if the report is actually correct. I retain that distinction in all performance tables.
+
+\section{Uncertain frame and delayed acquisition}
+\label{sec:motion}
+The box of Lemma~\ref{lem:range} belongs to three pieces of information: its anchor frame, the stated error allowances, and the measurement epoch. The next calculation transports that box to the epoch and frame of the question being asked. It is an endpoint bound and does not compute a reachable set of the full aircraft equations.
+
+\begin{lemma}[Frame correction]\label{lem:frame}
+Let $z_{\mathrm{ref}}=x_c+t$ in aligned axes at acquisition epoch $j$. Suppose the measured translation $\widehat t$ satisfies $\norm{t-\widehat t}_\infty\le b$. If $z_{\mathrm{ref}}\in B$, then
+\begin{equation}
+ x_c(t_j)\in Q=B-\widehat t+\Boxset b.
+ \label{eq:frame}
+\end{equation}
+Here $U+V=\{u+v:u\in U,v\in V\}$, and translation of a set by a vector means addition of its singleton.
+\end{lemma}
+\begin{proof}
+Write $x_c=z_{\mathrm{ref}}-\widehat t+(\widehat t-t)$. Each term belongs to the indicated set. Subtraction of a vector shifts each interval and the error box enlarges each by $b$.
+\end{proof}
+
+The hypothesis is translation in known aligned axes, not a general rigid registration. If the axes are rotated and unverified, or the reference is declared untrusted, I return a refusal. If the translation allowance is false the implication does not establish physical containment.
+
+\begin{theorem}[Delayed range transport]\label{thm:transport}
+Let $i$ be the current epoch and $j$ the acquisition epoch, $t_i\ge t_j$, with a trusted upper bound $\tau\ge t_i-t_j$. Assume that the unrounded world positions satisfy the componentwise endpoint bound
+\begin{equation}
+ \norm{x(t_i)-x(t_j)}_\infty\le V(t_i-t_j),
+ \label{eq:speed}
+\end{equation}
+where $V$ is expressed in cm/s. Let $Q$ contain $x_c(t_j)$ by Lemmas~\ref{lem:range} and \ref{lem:frame}. For strictly positive age define $s=\lceil V\tau+0.1\rceil$ cm, and set $s=0$ for zero upper age. Then
+\begin{equation}
+ x_c(t_i)\in S=Q+\Boxset s.
+ \label{eq:speedbox}
+\end{equation}
+If, in the same world-aligned axes, a separate relative observation $\widehat v$ between these very epochs satisfies
+\begin{equation}
+ \norm{x_c(t_i)-x_c(t_j)-\widehat v}_\infty\le c,
+ \label{eq:odom}
+\end{equation}
+then in addition
+\begin{equation}
+ x_c(t_i)\in F=S\cap\big(Q+\widehat v+\Boxset c\big).
+ \label{eq:fused}
+\end{equation}
+Theorem~\ref{thm:position} can be applied to either $S$ or $F$ under their respective hypotheses.
+\end{theorem}
+\begin{proof}
+The independent mm rounding at each endpoint changes its coordinates by at most $0.05$ cm; hence the rounded displacement differs from the unrounded displacement by at most $0.1$ cm per component. This and \eqref{eq:speed} give the first inclusion, with outward integer ceiling. When the upper age is zero both epochs coincide. Under \eqref{eq:odom}, the same current point belongs to the second translated box. Intersection of two containing sets contains that point. An empty intersection contradicts the conjunction of the model premises.
+\end{proof}
+
+For positive ages I use $V=600$ cm/s, $c=6$ cm, and $\tau$ equal to the observed age plus a declared clock allowance. With no admissible relative observation I keep $S$ rather than substituting an estimate of displacement from the disputed GPS. In the zero-age case the current and acquisition boxes agree and no relative motion is needed. A relative packet must describe the same acquisition and comparison epochs and aligned axes; it is not enough to have some recent displacement. The bound on $V$ is checked against the recorded endpoints in these experiments, not derived as a flight-dynamics speed limit. The proof works whenever the stated bound is valid; a properly bounded independent relative sensor would transport the absolute uncertainty without establishing the absolute frame's integrity.
+
+\paragraph{Conventional point comparator.}
+For the same rectangular anchors and the same observed ranges $r_i$, write the centered squared-range model for a point $z$ as
+\[
+ y_i=\tfrac12(\norm{a_i}_2^2-r_i^2)=a_i\cdot z+\gamma,
+ \qquad \gamma=-\tfrac12\norm z_2^2.
+\]
+Eliminate the nuisance intercept by subtracting column means; with the rectangular arrangement the centered normal matrix is diagonal. The point calculation is the unweighted least-squares solution of those centered equations (relaxing the intercept constraint). In each axis it is the average of the two pairwise point estimates using the measured squares $r_i^2$, not the midpoints of the squared-error intervals. Subtract the same surveyed translation and, when available and valid, add the same relative displacement center. Under missing relative information hold the acquisition point. Accept if that calculated point is within 200 cm of the rounded report. Use the same general frame, clock, provenance and range availability requirements as the bounded calculation; it does not require the entire feasible box to lie within the ball and may still produce a point with inconsistent interval data. This is a conventional algebraic comparator, not a calibrated nonlinear LS navigation estimator or a hypothesized protection level. For the simultaneous experiment it uses zero translation and motion.
+
+\section{Shared experimental setup}
+\label{sec:setup}
+I collected six completed, local software-in-the-loop ArduCopter flights in two batches of three before introducing the third study's replay conditions. The software was version 4.5.0, upstream revision \texttt{53ad2c2a}, a pinned official x86-64 Linux SITL binary, with the original defaults and a virtual quadrotor. The exact binary/default SHA256 values, commands, parameters and timestamps are in the receipts \cite{records,ap}. The virtual home is the standard test location at latitude $-35.363261^{\circ}$ and longitude $149.165230^{\circ}$. Every run used a clean virtual EEPROM, nonforced arming after horizontal EKF position readiness, a guided takeoff command of 15 m and a northward velocity command of 4 m/s for 25 s beginning at approximately 14.1 m altitude. The autopilot ran its normal control and failure logic. No experimental advisory or postprocessing fed back into those controls. The first batch's preflight, hash and WSL launch failures are disclosed in its registration and receipts; no incomplete prior flight was included in its reported outcomes.
+
+I preserved the scientific channels \texttt{POS} (estimated geographic position), \texttt{GPS} (receiver 0), \texttt{XKF4} (primary core position innovation diagnostic) and \texttt{SIM} (simulator state). For computation I project latitude and longitude into the local north/east tangent ruler with radius 6371000 m and longitude scale $\cos(\text{home latitude})$. These are horizontal coordinate differences over the recorded flight paths. In the first study I matched each score epoch to the nearest SIM time after causal observation selection: the maximum matching difference was 5.915 ms and the largest difference between the tangent ruler and a spherical haversine check was below one micrometre. In the second and third studies I select the latest causal SIM epoch at or before each planned 5 Hz grid point; then choose the position, GPS and EKF observations at or before that \emph{same} epoch. The maximum grid lag was 34.911 ms. The range and comparison clocks at that selected epoch agree by construction; this is not a real sensor synchronization claim. All three studies exclude the initial two seconds from scoring, giving 115 matched points per arm, with the first two seconds available as history. The score is the unrounded tangent-plane error $e>2$ m, called hazardous in the tables only as shorthand for a study decision threshold. It is not an operational hazard definition. No probability or confidence interval is estimated from the serially correlated rows.
+
+The first study uses nominal, first-GPS disable and +15 m north GPS bias. The second collects a new nominal, +15 m north bias and $-12$ m east-coordinate (westward) bias. Fault commands were acknowledged at the intended approximately five-second phase; the command clocks are the most recent received autopilot boot times, not exact physical actuator times. The third study reuses precisely the second batch's records. For the synthetic range model, the autopilot remains unmodified; SIM truth only enters a separate observation generator and independent error scorer. The native inference input accepts reported positions, range numbers and quality metadata but not simulator truth or fault labels. This separation is central: the synthetic generator is an explicit measurement model, rather than a hidden way of supplying the desired answer to the rule. Independence and bounded noise of that model are constructed assumptions, not empirically justified properties of hardware.
+
+\section{Study I: an agreement check that can fail}
+\label{sec:pilot}
+\subsection{The advisory and the control}
+In the initial passive comparison I reconstructed the pertinent ICARUS Rust budget from pinned original functions (not the earlier F Prime deployment) and used GIGI's native one-dimensional Wasserstein routine \cite{records}. The inputs were the causal navigation report age $a$ in seconds, disagreement $d$ from \eqref{eq:residual}, and rate $f$ calculated as the count of available position deliveries in the previous two seconds divided by two. GPS requires status at least 3 and age at most one second. Missing required measurements abstain. The declared delivery-bandwidth requirement is 1 Hz, and the sampling branch refuses under $f<2$ Hz. This is not a measurement of plant bandwidth or an alias-recovery result.
+
+The radius for the model budget is $r=16k$ m, where 16 m is obtained from an assumed acceleration allowance of 2 m/s$^2$ and a four-second horizon, with zero jerk and bias. The inflation is $k=1$ when the delivery-rate check succeeds; otherwise $k=\min(4,\max(1,2/\max(f,10^{-6})))$. The source budget used in the experiment is
+\begin{align*}
+ E_{\rm geom}&=0.05rk, &E_{\rm link}&=d, &\xi&=4a,\\
+ \Delta&=0.01(E_{\rm geom}+d), &\zeta&=0.5r(k-1),\\
+ E&=\sqrt{E_{\rm geom}^2+E_{\rm link}^2+\xi^2+\Delta^2}+\zeta.
+\end{align*}
+ICARUS reports Observe when the sampling check fails, otherwise Observe for $E>0.5r$, Caution for $0.2r<E\le0.5r$, and Confident for $E\le0.2r$. The ablation removes the sampling branch and sets $k=1$, keeping other inputs unchanged. This is a study-specific budget with model inputs; it is not a calibrated error bar or justified dynamics envelope. For the conventional comparator I require fresh GPS, report age at most 0.4 s and primary EKF position test ratio \texttt{SP}$\le1$ at age at most 1 s. The pinned ArduPilot log structure calls SP a squared innovation test ratio (a measurement gate, not true position error) \cite{ap}. I also retain the GPS/age-only comparator. Neither comparator purports to model all of ArduPilot's internal health, innovation and failsafe logic.
+
+The GIGI diagnostic computes $\W$ between the empirical distribution of recent causal disagreements (two seconds) and the 15 disagreement samples in the nominal native arm over elapsed 2--5 s. For empirical measures $\mu,\nu$ in one dimension, the classical quantile representation is \cite[Sect.~2.6]{peyre}
+\begin{equation}
+ \W^2(\mu,\nu)=\int_0^1\big|F_{\mu}^{-1}(u)-F_{\nu}^{-1}(u)\big|^2\,du.
+ \label{eq:w2}
+\end{equation}
+The native implementation integrates the step-quantile overlap as a finite sum in floating-point arithmetic. It does not produce a probability of failure. I require a score at most 1 m, at least five measurements in each distribution and a Confident ICARUS call for the combined prior decision. The conventional shift comparator uses the absolute difference of the two RMS values against the same 1 m threshold and the same availability requirements. These windows use observed residuals, not simulator truth. For the second batch I calibrate the reference again from its new nominal interval only; for all the third study's replays that reference and the earlier decisions are frozen.
+
+\subsection{Scores and the failure}
+The software-in-the-loop experiments use a normal transport path and an artificial 1 Hz position-report path holding the most recent delivery between update times; the latter changes neither ArduPilot's own sampling nor actual simulated dynamics. Each row in Table~\ref{tab:pilot} has 115 matched samples. Table entries are accepted/incorrectly accepted, and $H$ counts true errors over 2 m. The registered experiment was not used to choose a threshold from these scores.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Flight/path & $H$ & GPS/age & +SP & Ablated & ICARUS & +GIGI & +RMS\\
+\midrule
+\tableinput{generated/pilot-rows.tex}
+\bottomrule
+\end{tabular}
+\caption{\OBSERVED{} Study I. The final two columns require the ICARUS call plus the respective residual diagnostic. Each entry after $H$ is total accepted / accepted when actual error exceeded 2 m.}
+\label{tab:pilot}
+\end{table}
+
+The nominal native reports were correct at this scale (maximum error 0.300 m). At 1 Hz the nominal replay had 46 errors over 2 m and the sampling ablation accepted 20 of them. ICARUS accepted none but abstained on every sample, whereas the simple GPS/age rule retained 46 healthy calls. Across all three slow-report replays the sampling check removed 59 hazardous calls from the ablation, at the cost of zero acceptance coverage. The native GPS-loss episode prompted ArduPilot itself to change to LAND after an EKF failsafe; each of the compared native checks first withheld acceptance at elapsed 5.4 s, before the first recorded error over 2 m at 12.6 s. I did not cause the autopilot to take that action.
+
+In the GPS-bias flight the simulated receiver stayed apparently usable. At elapsed 17.2 s the true error was approximately 14.756 m, GPS/report disagreement about 0.979 m, report age 0.0344 s, the primary position innovation test ratio zero, and the GIGI residual shift only 0.126 m. All the native confidence checks accepted the position. Earlier in the transition the native W2 diagnostic removed nine of the 49 hazardous ICARUS calls, without removing a healthy call, but the RMS control removed exactly the same nine. Both combined rules made identical binary decisions on all 690 samples, and both retained 40 hazardous calls in the native biased-receiver case. Figure~\ref{fig:pilot} shows why the common displacement is the real question. Reporting rates and agreement are useful diagnostics, but they do not reconstruct an independent world position.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/pilot-bias.pdf}
+\caption{\OBSERVED{} native GPS north-bias episode of Study I. The true position error is shown for scoring only. After the GPS and estimator come into agreement again, their disagreement and its distribution shift decrease even though true error remains large. Filled squares identify actual Confident outputs, not success. The vertical line marks the requested simulated bias. Drawn solely from the archived receipt.}
+\label{fig:pilot}
+\end{figure}
+
+\section{Study II: appointing an independent ruler}
+\label{sec:independent}
+The next registration asks whether a separate world reference can reject the shared GPS error and retain healthy coverage. The independently anchored virtual sensor measures horizontal ranges to \eqref{eq:anchors} at the simultaneous comparison epoch. It computes integer squared ranges $N_i$ from the simulator position first rounded to mm and reports
+\[
+ r_i=\left\lfloor\frac{\lfloor\sqrt{N_i}\rfloor+5}{10}\right\rfloor+n_i\quad\text{cm},
+\]
+with pseudorandom integer noise $n_i$ between $-8$ and $+8$ cm per anchor (seeds 73101, 73102 and 73103 for the nominal, north- and west-bias cases). The nearest-cm rounding has error at most $0.5$ cm, so the declared 10 cm allowance covers the combined constructed error of at most $8.5$ cm relative to the rounded model point. Exact squared-range checks verify the model. The anchors are treated as exactly known, the axes aligned, and temporal delay zero. This is not UWB, camera, GNSS or SLAM hardware, or an actual implemented sensor driver. Each of the three fresh SITL flights uses the new synthetic reference in postprocessing; the two biased receiver cases logged GPS glitch warnings and EKF lane switches while remaining in GUIDED.
+
+I compare the prior (ICARUS plus GIGI W2), the conventional GPS/age and SP rule, the centered squared-range LS point test, and Theorem~\ref{thm:position}. The conjunction of the latter with the prior is an additional gate on an existing advisory; the standalone witness is a position test, not permission to override broader non-position concerns. Table~\ref{tab:range} reports the three honest arms and the three extra replay controls (north-bias case only). None of these controls changes the autopilot's observed physical trajectory.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Flight/reference & $H$ & Prior & +SP & LS & Witness & Prior $\land$ witness\\
+\midrule
+\tableinput{generated/range-rows.tex}
+\bottomrule
+\end{tabular}
+\caption{\OBSERVED{} Study II (115 scores per row). Entries are accepted / incorrectly accepted. The missing, disclosed and hidden shared-reference rows are separate replays of the north-bias flight, not independent flights.}
+\label{tab:range}
+\end{table}
+
+With honest reference ranges, the standalone witness classifies all 345 scored positions: 247 within, 98 outside, zero inconclusive or refused. All 80 hazardous calls made by the prior on the honest arms are removed by the conjunction while all 149 of its healthy calls are retained. The independent position test itself accepts 98 additional healthy positions that the broader prior did not accept; I do not use these to override the prior. The sampled maximum errors in the unrounded comparison frame are 0.156 m, 14.922 m and 12.012 m in the nominal, north-bias and west-bias flights, respectively. These estimates are scored at the common selected SIM epoch rather than the nearest-clock convention used in Study I.
+
+At grid elapsed 17.2 s, in the north-bias episode, the simulated position was $(63.8259,0.0091)$ m and the reported position $(78.7371,0.0091)$ m. The true error was 14.9112 m, GPS disagreement 0.9785 m, SP zero, and the prior GIGI shift only 0.0281 m. Four independent range readings were 8906, 6364, 8910 and 6376 cm, in the order of \eqref{eq:anchors}. Equations \eqref{eq:range}--\eqref{eq:interval} give the outward-rounded integer rectangle
+\[
+ [6375,6395]\times[-34,9]\quad\text{cm}.
+\]
+For the rounded report the exact squared-distance witnesses were 2187441 and 2248226 cm$^2$. The lower distance alone is 14.79 m before the rounding reserve, much larger than the two-metre threshold. The evidence for this verdict is the bounded geometry of the four observed ranges; the SIM position listed above is the withheld scoring target, not an input to that calculation.
+
+The conventional LS comparator made the same binary decisions as the standalone interval witness on every one of the 690 Study II points. Here the point estimate is sufficient to get the right labels on the honest inputs. The interval witness earns an explicit statement about the admissible set that a point-distance threshold by itself does not. There is no distinctive numerical improvement over this point comparator.
+
+\subsection{Shared and missing references}\label{sec:shared2}
+The north-bias controls remove all ranges between elapsed 10 and 15 s, or translate the synthetic ranging frame by +15 m north starting at elapsed 5 s. In the latter case the ranges and noise are identical for the two replays; in one the independence condition is correctly marked false, in the other falsely asserted true. The missing measurement rule refuses on 25 points. The disclosed shared-frame case refuses all 100 affected points. The hidden case accepts 64 reports, 49 of them physically erroneous: the true positions were outside the declared range annuli on the affected observations, so Theorem~\ref{thm:position} does not justify those physical calls. The conjunction again accepts 40 of the bad reports. At 17.2 s the uncorrected phantom-frame rectangle was $[7874,7897]\times[-28,7]$ cm, with maximum squared distance to the report only 1370 cm$^2$. It passes the computed Within test because it describes the wrong physical region. This is a measured instance of the obstruction in Section~\ref{sec:ambiguity}. No calculation operating on a falsely declared independent reference is entitled to assume its own provenance is sound.
+
+\section{Study III: the ruler has a clock and a frame}
+\label{sec:degraded}
+The third study is not another batch of flights. The three Study II trajectories, current position reports, acquisition times and prior classification inputs are frozen. I test new observation models on the same current scoring epochs. For delay I select the previous range-acquisition index for approximately 0.2 s, or three preceding indices for approximately 0.6 s, using actual time differences. For anchor error I move the physical anchors by $(12,16),(-16,12),(16,-12),(-12,-16)$ cm respectively, each with norm 20 cm, while the inference uses the nominal positions and the declared 20 cm allowance. The same acquisition noise is retained from Study II. In the combined arm the reported age understates actual age by 40 ms, and a declared 50 ms clock allowance bounds that error. All five primary conditions, their generator seeds, and the control arms are fixed by registration \cite{records}.
+
+The independent relative measurement uses the rounded model displacement between the recorded acquisition and current epochs, rounded again to cm and perturbed by pseudorandom integer noise of at most 5 cm per component (seeds 74101--74103 in the same case order), with declared bound 6 cm including rounding. The displacement request is associated with those two epochs and the same aligned axes. This models a second bounded relative observation, idealizing both independence and knowledge of clock alignment; it is not a measured error model for a real odometer. The speed allowance is 6 m/s per component, with the one-mm endpoint rounding allowance in Theorem~\ref{thm:transport}. The accepted request domain is at most 1 s upper age and at most 1 m declared anchor and frame bounds. The integer adapter checks numeric domain, missing readings, clock, frame and exact interval consistency; if the relative observation is unavailable it uses the speed bound. In this experiment the observed endpoint motion, range errors, surveyed translation errors when present, and clock errors were checked against the declared bounds using truth only after inference.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Reference condition & Prior & Speed & Fused & Prior $\land$ fused & LS\\
+\midrule
+\tableinput{generated/degraded-rows.tex}
+\bottomrule
+\end{tabular}
+\caption{\OBSERVED{} Study III, primary arms aggregated by condition over the same three flights (247 healthy and 98 hazardous points in each row before the total). Each cell is healthy accepted / hazardous accepted. The total repeats the flight observations across five reference conditions, not independent trials.}
+\label{tab:degraded}
+\end{table}
+
+Every primary arm had 115 valid scores for each original flight. The speed enclosure accepted none of the healthy reports in any of the three delayed conditions, although it certified all the hazardous reports outside. Including the separate motion observation restored 100\% healthy coverage in every case while leaving hazardous acceptance zero. Across the 15 primary arms, the exact fused within/outside counts were 1235 and 490, with neither inconclusive nor refused. The prior-conjunction preserved all 745 of the earlier healthy calls and removed its 400 hazardous calls. No threshold was adjusted. As in Study II, ordinary LS point estimates given the same frame and relative observations made identical primary calls to the fused within test. They do not by themselves prove the bounds in Theorem~\ref{thm:transport}.
+
+Ignoring time makes a substantively different mistake. As a deliberately misspecified ablation I apply Theorem~\ref{thm:position}'s arithmetic directly to the acquisition box, pretending that box is current. In the approximately 0.6 s delayed arms it classified 238 of the 247 actually healthy reports outside, accepted only one, and left eight inconclusive. This is not a sound present-position certificate. In the 0.2 s arms it happened to give the correct classification at all 345 points, yet on every one the old rectangle failed to enclose current truth. Classification alone would have missed that failure of its mathematical premise.
+
+In the nominal combined arm at grid elapsed 17.2 s, true age was 599760 microseconds, reported age 559760 microseconds, and upper age 609760 microseconds. The component reach was 366 cm. The speed rectangle $[5781,6573]\times[-431,433]$ cm gives a farthest squared distance of 579365 cm$^2$, insufficient for Within. Adding the measured displacement and intersecting with the speed rectangle produces $[6375,6447]\times[-76,68]$ cm, farthest squared distance 7376 cm$^2$, so the candidate passes with its rounding reserve. The actual position error (scoring only) was 0.11156 m. Figure~\ref{fig:boxes}(a) displays those rectangles. The range data were not made more accurate by taking more measurements; the bound was transported using additional information about the motion during their age.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\linewidth]{generated/reference-boxes.pdf}
+\caption{\CERTIFIED{} integer enclosures from the archived Study III records at grid elapsed 17.2 s (displayed in metres). (a) Nominal, delayed/anchor/clock combined arm: the dashed speed enclosure is too wide for acceptance; the independently observed displacement shrinks it to the green fused box. (b) North bias: the hidden shifted-frame box lies near the position report, whereas subtracting an independent surveyed translation, with its allowance, puts the fused enclosure near the simulator state. Truth markers are scoring observations only. The 2 m circle is the study threshold; the calculation reserves an additional centimetre for rounding.}
+\label{fig:boxes}
+\end{figure}
+
+\subsection{When the added information cannot be trusted}\label{sec:failures}
+The six extra arms use the same truth as the corresponding primary flight; Table~\ref{tab:controls} reports all of them. In the first control the anchor norms are 20 cm as in the primary anchor arm, but I intentionally report a zero anchor allowance. The nominal range constraints exclude the actual acquisition point on all 115 scores. The less restrictive rectangular enclosure itself excludes the true point on 17 of those scores, yet every binary decision remains correct. The method has lost a mathematical guarantee without losing its score. This is a stricter check than counting correct answers.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Control & $H$ & W/O/I/R & Fused & Prior $\land$ fused\\
+\midrule
+\tableinput{generated/control-rows.tex}
+\bottomrule
+\end{tabular}
+\caption{\OBSERVED{} registered degradation controls (north-bias flight except the yaw control, which is nominal). $H$ is the true hazardous count. W/O/I/R counts Within, Outside, Inconclusive and Refused from the fused witness. Final entries are total accepted / incorrectly accepted. The understated-anchor and hidden-frame arms deliberately violate the certificate's assumptions.}
+\label{tab:controls}
+\end{table}
+
+With the relative packet unavailable, the fused witness falls back exactly to the speed enclosure. On the north-bias combined control it excludes 49 hazardous reports but accepts none of the 66 healthy ones, leaving them inconclusive. The ordinary LS point rule holding the old acquisition estimate accepts two healthy reports, without supplying the full-set present-position bound. The fallback has lower coverage and a defensible refusal boundary under its assumptions; neither the relative center nor an overconfident zero displacement is imputed.
+
+The three shared-translation controls use identical ranges, motion observations and clock values under the combined condition. Starting at acquisition elapsed 5 s the synthetic reference range frame is translated by +15 m north. Since acquisition is three grid indices behind the comparison time, there are 97 affected scored packets. The first control declares that frame untrusted, the second falsely declares an independent identity frame, and the third supplies a separate synthetic survey of the translation with independent component noise of at most 3 cm (north-case seed 74202), declared allowance 4 cm. The untrusted arm refuses all 97 affected packets. The falsely trusted arm accepts 49 actually hazardous positions; its fused boxes fail current truth containment on 97 points. The audited frame again accepts all 66 healthy positions and excludes all 49 hazardous ones. This is correction by separately observed translation under an assumed bound, not detection of falsified reference provenance by the range or odometry statistic alone.
+
+At grid elapsed 17.2 s in the north-bias flight the old ICARUS/GIGI prior accepts a report whose error is 14.91124 m. The hidden shared-frame fused box is $[7841,7918]\times[-63,55]$ cm and its upper squared distance to that report is 6032 cm$^2$. Under the false declaration this looks convincingly Within. The independently surveyed frame reading is $(1503,3)$ cm with 4 cm component bound. With the same ranges and displacement, the corrected fused box is $[6334,6419]\times[-70,56]$ cm and its lower squared distance to the report is 2117025 cm$^2$, a definite Outside verdict. Figure~\ref{fig:boxes}(b) draws this change in the geometry. Adding relative information without correct absolute frame information can certify the wrong frame more precisely. That is a substantive negative result alongside the repair.
+
+The final control applies a virtual rotation about home with cosine $399/401$ and sine $40/401$, rounding coordinates to mm, at all acquisition epochs from elapsed 5 s in the nominal flight. I mark it as not translation-only. The method refuses all 100 affected reports. It has no orientation-estimation theorem or hidden-yaw fault-detection result from this test.
+
+\section{Evidence, verification and limits}
+\label{sec:limits}
+The experiment records separate genuine autopilot SITL message streams and synthetic observation ledgers. The term ``independent'' describes an information source with specified common-frame and bounded-error properties in these models. It does not imply statistical independence measured in a flight experiment or verified hardware separation. The position/clock/provenance statements in Lemmas~\ref{lem:range}, \ref{lem:frame} and Theorems~\ref{thm:position}, \ref{thm:transport} are \PROVED{} under their hypotheses. On the honest constructed models I independently checked the range and position error allowances and the containment of the generated model points. With false declared bounds the arithmetic may still be exact; the implication about physical error is then not earned. This distinction applies equally to the two-way translation ambiguity and to the underestimated anchor uncertainty. It cannot be repaired by describing the binary labels as a certificate.
+
+The first registered study compiled the pinned ICARUS envelope (\texttt{e4d81ee6}) and GIGI Wasserstein (\texttt{ff87d8e4}) source modules: 31 native tests and four independent replay fixtures passed, 690 scores matched the scalar verification, and ten replay output files were byte-identical. The second added an isolated Rust range witness with five native and five Python fixtures; the independent Fraction reference checked 750 witness inputs including warmup and all controls, and 690 scored rows and table fields reproduced. The third added an isolated delayed/frame witness with five native and five Python fixtures; its reference checked 2625 inputs including warmup and all controls, 2415 scored rows and summaries reproduced independently, and all 22 native result files were byte-identical to their archived counterparts. The range studies used exact range-generator checks separately from inference and altered scoring truth without changing the decision inputs. The third repeated the truth/decision firewall and checked declared frame, clock and independently modeled relative-displacement assumptions. These verifications belong to the completed registered studies; the manuscript imports their saved results, not new simulations. The artifact script independently reads the saved CSVs and summaries, checks their counts and archived hashes, and draws the figures from those rows only.
+
+The conclusions are narrow. The six simulated flights use one vehicle model and one commanded trajectory, not representative independent draws from aircraft operations. The delayed observations are replays on three of those trajectories. The error counts cannot be taken as estimated failure probabilities, confidence intervals or statistically independent performance samples. The second virtual range model does not test unknown altitude or slant range, anchor orientation uncertainty, multipath, correlated RF errors, or real positioning and time-stamping hardware. Its relative and surveyed frame observations have deliberately given bounds and world reference identities. The 6 m/s constraint is an endpoint assumption checked on the saved trajectories, not certified over a flight envelope. We have not shown that those same bounds could be maintained in a physical vehicle, that the model handles all unknown rotations or shared sensor faults, that the bounding rectangle is minimal, or that a true navigation filter should act on one of these results. The work adds independent observations to the analysis, not to the vehicle's controller.
+
+The mathematical next question is to establish valid acquisition, physical sensor and reference-frame constraints rather than treating them as convenient metadata. Only then would a more realistic sensing simulation or hardware test ask whether a bounded-error position assessment is both usable and justified in that environment. What I have established here is the difference between an apparently reassuring report, an error verdict supported by stated geometric bounds, and a verdict for a ruler that has itself been moved.
+
+\section*{Acknowledgments and funding}
+The earlier ICARUS work developed in collaboration with Dr. Ryan Rapetti, as described in the original research note \cite{icarus}. The present experiments used local computing resources, with no hardware purchase or cloud spending. I develop ICARUS and GIGI; this work makes no comparative product-performance or operational safety claim.
+
+\section*{Code and data availability}
+The complete registered scientific record is pinned at \texttt{f2c15ca0} on the branch \path{research/icarus-nav-confidence} \cite{records}. The three registration commits are \texttt{3f77c10e}, \texttt{85b6894f} and \texttt{2458945a}, and the corresponding result commits are \texttt{2d3ef4e7}, \texttt{1106d1d5} and \texttt{f2c15ca0}. The initial study's precollection amendments and preflight refusal are explicitly retained. The archived raw DataFlash log hashes and original collection receipts identify locally retained full records; only the scientific channels, including the selected truth observations, are exported publicly, not unrelated host/device identifiers. The source checkouts required to recompile the original ICARUS/GIGI modules are recorded with exact hashes; ICARUS source access is a prerequisite for that compiled replay, and the independent scalar verification is available in the record. The new witnesses are research adapters, not deployed engine verbs. The companion source and validation guide names the precise evidence for each table and figure. No research runner is invoked by the manuscript or figure build.
+
+\begin{thebibliography}{99}\small
+\bibitem{ap} ArduPilot contributors, ArduCopter 4.5.0, source revision \texttt{53ad2c2a} (2024), \href{https://github.com/ArduPilot/ardupilot/tree/53ad2c2a2c7e7ae220cd140013510459c4c2e6a4}{source}, \href{https://github.com/ArduPilot/ardupilot/blob/53ad2c2a2c7e7ae220cd140013510459c4c2e6a4/libraries/AP_NavEKF3/LogStructure.h}{EKF3 log definitions}, and \href{https://firmware.ardupilot.org/Copter/stable-4.5.0/SITL_x86_64_linux_gnu/}{official SITL firmware}.
+\bibitem{bertsekas} D.~P.~Bertsekas, I.~B.~Rhodes, Recursive state estimation for a set-membership description of uncertainty, \emph{IEEE Trans. Automat. Control} 16 (1971) 117--128, \href{https://doi.org/10.1109/TAC.1971.1099674}{doi:10.1109/TAC.1971.1099674}.
+\bibitem{calafiore} G.~C.~Calafiore, Set-membership localization via range measurements, \emph{SIAM J. Optim.} 36 (2026) 1100--1124, \href{https://doi.org/10.1137/25M1750652}{doi:10.1137/25M1750652}.
+\bibitem{calafiore2} G.~C.~Calafiore, Geometry-aware set-membership multilateration: Directional bounds and anchor selection, preprint (2026), \href{https://arxiv.org/abs/2603.14263}{arXiv:2603.14263}.
+\bibitem{icarus} B.~R.~Davis, ICARUS: when a small error budget is not enough for confidence, research note v0.3 (2026), \href{https://www.davisgeometric.com/research/papers/guidance-control}{Davis Geometric}.
+\bibitem{records} B.~R.~Davis, ICARUS navigation confidence: SITL pilot, independent range and degraded reference, GIGI research record (2026), \href{https://github.com/nurdymuny/gigi/tree/f2c15ca0ef352fc02fe11e90d18345ecd96bd5d6/docs/research/icarus-nav-confidence}{registrations, code, observations and verification}, revision \texttt{f2c15ca0}.
+\bibitem{jaulin} L.~Jaulin, E.~Walter, Set inversion via interval analysis for nonlinear bounded-error estimation, \emph{Automatica} 29 (1993) 1053--1064, \href{https://doi.org/10.1016/0005-1098(93)90106-4}{doi:10.1016/0005-1098(93)90106-4}.
+\bibitem{peyre} G.~Peyr\'e, M.~Cuturi, Computational optimal transport: With applications to data science, \emph{Found. Trends Mach. Learn.} 11 (2019) 355--607, \href{https://doi.org/10.1561/2200000073}{doi:10.1561/2200000073}.
+\bibitem{rohou} S.~Rohou, L.~Jaulin, L.~Mihaylova, F.~Le Bars, S.~M.~Veres, Reliable non-linear state estimation involving time uncertainties, \emph{Automatica} 93 (2018) 379--388, \href{https://doi.org/10.1016/j.automatica.2018.03.074}{doi:10.1016/j.automatica.2018.03.074}.
+\bibitem{rohoulinear} S.~Rohou, L.~Jaulin, Exact bounded-error continuous-time linear state estimator, \emph{Systems Control Lett.} 153 (2021) 104951, \href{https://doi.org/10.1016/j.sysconle.2021.104951}{doi:10.1016/j.sysconle.2021.104951}.
+\bibitem{shi} X.~Shi, G.~Mao, B.~D.~O.~Anderson, Z.~Yang, J.~Chen, Robust localization using range measurements with unknown and bounded errors, \emph{IEEE Trans. Wireless Commun.} 16 (2017) 4065--4078, \href{https://doi.org/10.1109/TWC.2017.2691699}{doi:10.1109/TWC.2017.2691699}.
+\bibitem{shirazi} G.~Naddafzadeh Shirazi, M.~B.~Shenouda, L.~Lampe, Second order cone programming for sensor network localization with anchor position uncertainty, \emph{IEEE Trans. Wireless Commun.} 13 (2014) 749--763, \href{https://doi.org/10.1109/TWC.2013.120613.130170}{doi:10.1109/TWC.2013.120613.130170}.
+\bibitem{yang} Y.~Yang, G.~Huang, Observability analysis of aided INS with heterogeneous features of points, lines and planes, preprint (2018), \href{https://arxiv.org/abs/1805.05876}{arXiv:1805.05876}.
+\end{thebibliography}
+\end{document}

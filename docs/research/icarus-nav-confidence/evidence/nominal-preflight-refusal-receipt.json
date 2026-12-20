@@ -1,0 +1,21 @@
+{
+  "case": "nominal",
+  "binary_sha256": "89412e5cd95e592e345afb2dce5204cada0cd51fa01c8d05bc63771990c8df0d",
+  "defaults_sha256": "5e01345b45d1c6190b28bece5638bbdd4cf1cce35e05bbbf480ab24d2b51aa0e",
+  "home": "-35.363261,149.165230,584,353",
+  "params": {
+    "LOG_DISARMED": 1.0,
+    "LOG_BITMASK": 65535.0,
+    "SIM_SPEEDUP": 1.0
+  },
+  "complete": false,
+  "error": "RuntimeError('command 400 rejected: 4')",
+  "exit_status": 0,
+  "logs": [
+    {
+      "name": "logs/00000001.BIN",
+      "sha256": "2c3f2bd2acc493af87743af1f7b759ce005fa32304c245027c50c71cf6ce725e",
+      "bytes": 7000064
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "nominal",
+  "binary_sha256": "89412e5cd95e592e345afb2dce5204cada0cd51fa01c8d05bc63771990c8df0d",
+  "defaults_sha256": "5e01345b45d1c6190b28bece5638bbdd4cf1cce35e05bbbf480ab24d2b51aa0e",
+  "home": "-35.363261,149.165230,584,353",
+  "params": {},
+  "complete": false,
+  "error": "RuntimeError('SITL exited before heartbeat, status 1')",
+  "exit_status": 1,
+  "logs": []
+}

@@ -1,0 +1,9 @@
+test_causal_stale_and_rate (test_score.ReplayTests.test_causal_stale_and_rate) ... ok
+test_missing_gps_is_not_zero_residual (test_score.ReplayTests.test_missing_gps_is_not_zero_residual) ... ok
+test_score_truth_is_independent (test_score.ReplayTests.test_score_truth_is_independent) ... ok
+test_shift_independent (test_score.ReplayTests.test_shift_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK

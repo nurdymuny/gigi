@@ -1,0 +1,58 @@
+{
+  "case": "gps_loss",
+  "binary_sha256": "89412e5cd95e592e345afb2dce5204cada0cd51fa01c8d05bc63771990c8df0d",
+  "defaults_sha256": "5e01345b45d1c6190b28bece5638bbdd4cf1cce35e05bbbf480ab24d2b51aa0e",
+  "home": "-35.363261,149.165230,584,353",
+  "params": {
+    "LOG_DISARMED": 1.0,
+    "LOG_BITMASK": 65535.0,
+    "SIM_SPEEDUP": 1.0
+  },
+  "complete": true,
+  "start_s": 52.357,
+  "start_relative_alt_m": 14.099,
+  "fault": {
+    "requested": 1,
+    "param": "SIM_GPS_DISABLE",
+    "at_s": 57.357,
+    "ack": 1.0
+  },
+  "end_s": 77.357,
+  "end_mode": 9,
+  "status_messages": [
+    "Barometer 1 calibration complete",
+    "Barometer 2 calibration complete",
+    "ArduPilot Ready",
+    "AHRS: DCM active",
+    "RC7: SaveWaypoint LOW",
+    "EKF3 IMU0 initialised",
+    "EKF3 IMU1 initialised",
+    "AHRS: EKF3 active",
+    "EKF3 IMU0 tilt alignment complete",
+    "EKF3 IMU1 tilt alignment complete",
+    "EKF3 IMU0 MAG0 initial yaw alignment complete",
+    "EKF3 IMU1 MAG0 initial yaw alignment complete",
+    "GPS 1: detected as u-blox at 230400 baud",
+    "EKF3 IMU0 origin set",
+    "Field Elevation Set: 584m",
+    "EKF3 IMU1 origin set",
+    "EKF3 IMU0 is using GPS",
+    "EKF3 IMU1 is using GPS",
+    "Arming motors",
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "EKF variance",
+    "EKF Failsafe: changed to LAND Mode",
+    "EKF3 IMU0 stopped aiding",
+    "EKF3 IMU1 stopped aiding"
+  ],
+  "termination": "local simulated process shutdown",
+  "exit_status": 0,
+  "logs": [
+    {
+      "name": "logs/00000001.BIN",
+      "sha256": "4874953e28b5503f8797c4c5778b862a0fe2548c8ed1a628afc8e3f077ed87e0",
+      "bytes": 17309696
+    }
+  ]
+}

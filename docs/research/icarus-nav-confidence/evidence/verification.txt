@@ -1,0 +1,7 @@
+PASS nominal/native: 115 rows, every CSV field and summary count
+PASS nominal/1hz: 115 rows, every CSV field and summary count
+PASS gps_loss/native: 115 rows, every CSV field and summary count
+PASS gps_loss/1hz: 115 rows, every CSV field and summary count
+PASS gps_bias/native: 115 rows, every CSV field and summary count
+PASS gps_bias/1hz: 115 rows, every CSV field and summary count
+PASS independent scalar replay: 690 scored rows

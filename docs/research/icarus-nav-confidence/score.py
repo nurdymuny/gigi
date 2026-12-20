@@ -2,6 +2,7 @@
 import argparse
 from bisect import bisect_left, bisect_right
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -136,7 +137,7 @@ def score(rows,outputs,truth):
     decoded=[]
     for r,o in zip(rows,outputs):
         if r['elapsed']<2: continue
-        t=r['t']; true=truth.nearest(t); dt=age(true,t) if true else None
+        t=r['t']; true=truth.nearest(t)
         clock_dt=abs(true['TimeUS']/1e6-t) if true else None
         err=None if r['p'] is None or clock_dt is None or clock_dt>0.15 else distance(r['p'],true)
         gap=None if err is None else abs(err-haversine(r['p'],true))
@@ -161,7 +162,7 @@ def summarize(rows):
                 max_clock_gap_s=maximum([r['truth_dt'] for r in valid]),max_haversine_difference_m=maximum([r['haversine_difference_m'] for r in valid]),
                 median_error_m=statistics.median(errors) if errors else None,max_error_m=maximum(errors),
                 p95_error_m=sorted(errors)[math.ceil(.95*len(errors))-1] if errors else None,
-                max_true_displacement_m=distance({'Lat':valid[0]['true_lat'],'Lng':valid[0]['true_lon']},
+                net_true_displacement_m=distance({'Lat':valid[0]['true_lat'],'Lng':valid[0]['true_lon']},
                                                 {'Lat':valid[-1]['true_lat'],'Lng':valid[-1]['true_lon']}) if valid else None,
                 hazard_counts={str(k):sum(hazard(r,k) for r in valid) for k in (1,2,3)},rules={})
     first_hazard=next((r['elapsed'] for r in valid if hazard(r,2)),None)
@@ -176,20 +177,34 @@ def summarize(rows):
     return result
 
 
-def main(root,bridge,output):
+def main(root,bridge,output,archived=False):
     output.mkdir(parents=True,exist_ok=True)
     prepared=[]
     reports=[]
     for case in CASES:
-        folder=root/'flights'/case
-        if not (folder/'receipt.json').is_file(): continue
-        receipt=json.loads((folder/'receipt.json').read_text())
-        if not receipt['complete']: continue
-        logs=[folder/x['name'] for x in receipt['logs'] if x['name'].upper().endswith('.BIN')]
-        if len(logs)!=1: raise RuntimeError(f'{case}: expected one flight log, got {logs}')
-        expected=next(x for x in receipt['logs'] if x['name']==str(logs[0].relative_to(folder)).replace('\\','/'))
-        assert hashlib.sha256(logs[0].read_bytes()).hexdigest()==expected['sha256']
-        streams=extract(logs[0]); start=receipt['start_s']
+        if archived:
+            saved=root/f'{case}-observations.json.gz'
+            if not saved.exists(): continue
+            export=json.loads(gzip.decompress(saved.read_bytes()))
+            assert export['case']==case
+            streams={k:Series(v) for k,v in export['channels'].items()}
+            start=export['start_s']
+            (output/saved.name).write_bytes(saved.read_bytes())
+        else:
+            folder=root/'flights'/case
+            if not (folder/'receipt.json').is_file(): continue
+            receipt=json.loads((folder/'receipt.json').read_text())
+            if not receipt['complete']: continue
+            logs=[folder/x['name'] for x in receipt['logs'] if x['name'].upper().endswith('.BIN')]
+            if len(logs)!=1: raise RuntimeError(f'{case}: expected one flight log, got {logs}')
+            expected=next(x for x in receipt['logs'] if x['name']==str(logs[0].relative_to(folder)).replace('\\','/'))
+            assert hashlib.sha256(logs[0].read_bytes()).hexdigest()==expected['sha256']
+            streams=extract(logs[0]); start=receipt['start_s']
+            # Publish only the registered scientific channels; full raw BIN logs may
+            # contain unrelated device identifiers. Their SHA-256 stays in receipts.
+            export={'case':case,'start_s':start,'raw_sha256':expected['sha256'],
+                    'channels':{k:v.rows for k,v in streams.items()}}
+            (output/f'{case}-observations.json.gz').write_bytes(gzip.compress(json.dumps(export,sort_keys=True,separators=(',',':'),allow_nan=False).encode(),mtime=0))
         observed={k:v for k,v in streams.items() if k!='SIM'}
         for arm in ('native','1hz'):
             rows=causal_observations(observed,start,arm)
@@ -215,5 +230,5 @@ def main(root,bridge,output):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('bridge',type=Path);p.add_argument('output',type=Path)
-    a=p.parse_args();main(a.root,a.bridge,a.output)
+    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('bridge',type=Path);p.add_argument('output',type=Path);p.add_argument('--archived',action='store_true')
+    a=p.parse_args();main(a.root,a.bridge,a.output,a.archived)

@@ -15,6 +15,10 @@
   - The normalization defect, 7.64·10⁻¹⁷ at most, was computed exactly from the stored nodes of
     `routeB_m2c.symmetric_rule(4)`.
   - The deposit's home-path filter now also catches Windows paths.
+  - The final proof pass states the explicit scaling under normalization
+    of a stored barycentric node. The uniform ideal-rule result is
+    unchanged. The D1 diagnostic is a norm ratio, not a decomposition
+    of the truncation error.
 
 ## Version 1
 

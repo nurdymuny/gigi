@@ -8,7 +8,7 @@ Theorem 2.1, its hypotheses and its conclusions are unchanged.
 | Change | Where | Record |
 |---|---|---|
 | The ideal rule integrates the energy blocks exactly. The radial factor g/√det g = (r²Γ − zzᵀ)/D_K is a quadratic polynomial, so M² and I have polynomial integrands of degree at most 4 and 5, and (Q) holds with no energy defect. The mass defect stays O(h⁶), now by an explicit expansion of r⁻² in powers of 1 − r² | §3.1 | quadrature note `cf084ea8`; independent replay `8d3aef6f` |
-| W4's level-0 mass error is enclosed. The ideal rule's truncation is [4.4797980, 4.4797986]·10⁻⁶, the pinned rule's departure is at most 9.843·10⁻¹⁶, the degree-8 terms carry three quarters of it, and level 1 is at most 1.2801805·10⁻⁷. W4's verdict is unchanged | §8 | W4 split, registered `1fe9a904`, run `9d58bf01` |
+| W4's level-0 mass error is enclosed. The ideal rule's truncation is [4.4797980, 4.4797986]·10⁻⁶, the pinned rule's departure is at most 9.843·10⁻¹⁶, the isolated degree-8 error norm is about 0.750 of the full error norm in a floating diagnostic, and level 1 is at most 1.2801805·10⁻⁷. W4's verdict is unchanged | §8 | W4 split, registered `1fe9a904`, run `9d58bf01` |
 | The incidence check is stated for the regenerated tetrahedron lists. Their identity with the receipts' unrecorded lists is a hypothesis, as in The Lattice Bridge | §8 | the exact incidence check `cedd755a` |
 | The Lattice Bridge is cited by its DOI, [10.5281/zenodo.25390876](https://doi.org/10.5281/zenodo.25390876) | §1, §8, availability | — |
 | Version line. The status list adds §3.1 as proved. The open problems note that the pinned-rule limit is now a question of rounding alone on the energy side | title, §1, §9 | — |
@@ -32,6 +32,15 @@ All four are made here.
 | Label the three-quarters share of the degree-eight terms as a floating-point diagnostic | §8 now calls it a floating-point diagnostic, not part of the enclosure | §8; W4 results note, D1 |
 
 The quadrature branch was merged again at `150f5514`. The evidence list has 377 entries.
+
+The final proof pass explicitly derives the one-form numerator scales from
+the unit-vertex identity and bounds the off-simplex stored-node defect
+by normalizing the nodes analytically: the three integrands scale by
+the first, third and fourth powers of their stored barycentric sum.
+The rounding estimate now keeps both the moment and normalization
+defects. The W4 statement uses an absolute change of error norm and
+describes D1 as a ratio of norms, not an additive decomposition.
+No theorem hypothesis, registered verdict, or original receipt changes.
 
 ## Version 1 (17 December 2026)
 

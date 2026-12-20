@@ -1,0 +1,27 @@
+PASS original SHA256 manifest and all 42 generated ledgers byte-identical
+PASS shared-frame arms have identical range, relative-motion and clock requests; only frame declaration/audit changes
+nominal-control 115 0 [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 115, 0, 115), ('speed', 115, 0, 115), ('fused', 115, 0, 115), ('prior_fused', 115, 0, 115), ('uncompensated', 115, 0, 115), ('ls_prior', 115, 0, 115)]
+nominal-delay200 115 0 [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 115, 0, 115), ('speed', 0, 0, 0), ('fused', 115, 0, 115), ('prior_fused', 115, 0, 115), ('uncompensated', 115, 0, 115), ('ls_prior', 115, 0, 115)]
+nominal-delay600 115 0 [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 115, 0, 115), ('speed', 0, 0, 0), ('fused', 115, 0, 115), ('prior_fused', 115, 0, 115), ('uncompensated', 0, 0, 0), ('ls_prior', 115, 0, 115)]
+nominal-anchor20 115 0 [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 115, 0, 115), ('speed', 115, 0, 115), ('fused', 115, 0, 115), ('prior_fused', 115, 0, 115), ('uncompensated', 115, 0, 115), ('ls_prior', 115, 0, 115)]
+nominal-combined 115 0 [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 115, 0, 115), ('speed', 0, 0, 0), ('fused', 115, 0, 115), ('prior_fused', 115, 0, 115), ('uncompensated', 0, 0, 0), ('ls_prior', 115, 0, 115)]
+nominal-yaw_disclosed 115 0 [('prior', 115, 0, 115), ('conventional', 115, 0, 115), ('ls', 15, 0, 15), ('speed', 15, 0, 15), ('fused', 15, 0, 15), ('prior_fused', 15, 0, 15), ('uncompensated', 15, 0, 15), ('ls_prior', 15, 0, 15)]
+gps_bias-control 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 66, 0, 66), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias-delay200 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias-delay600 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 1, 0, 1), ('ls_prior', 17, 0, 17)]
+gps_bias-anchor20 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 66, 0, 66), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias-combined 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 0, 0, 0), ('ls_prior', 17, 0, 17)]
+gps_bias-anchor_underdeclared 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 66, 0, 66), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias-odom_missing 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 2, 0, 2), ('speed', 0, 0, 0), ('fused', 0, 0, 0), ('prior_fused', 0, 0, 0), ('uncompensated', 0, 0, 0), ('ls_prior', 2, 0, 2)]
+gps_bias-frame_disclosed 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 18, 0, 18), ('speed', 0, 0, 0), ('fused', 18, 0, 18), ('prior_fused', 17, 0, 17), ('uncompensated', 0, 0, 0), ('ls_prior', 17, 0, 17)]
+gps_bias-frame_hidden 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 67, 49, 18), ('speed', 0, 0, 0), ('fused', 67, 49, 18), ('prior_fused', 57, 40, 17), ('uncompensated', 0, 0, 0), ('ls_prior', 57, 40, 17)]
+gps_bias-frame_audited 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 0, 0, 0), ('ls_prior', 17, 0, 17)]
+gps_bias_east-control 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 66, 0, 66), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias_east-delay200 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias_east-delay600 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 0, 0, 0), ('ls_prior', 17, 0, 17)]
+gps_bias_east-anchor20 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 66, 0, 66), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 66, 0, 66), ('ls_prior', 17, 0, 17)]
+gps_bias_east-combined 115 49 [('prior', 57, 40, 17), ('conventional', 66, 49, 17), ('ls', 66, 0, 66), ('speed', 0, 0, 0), ('fused', 66, 0, 66), ('prior_fused', 17, 0, 17), ('uncompensated', 0, 0, 0), ('ls_prior', 17, 0, 17)]
+PASS independent scalar and exact geometry replay, 2415 scored rows and all summaries
+PASS fixed primary coverage, containment and delay gates on all 15 arms
+PASS missing relative packet falls back exactly to the speed enclosure
+PASS registered frame and unknown-yaw controls (hidden false trust exposed)

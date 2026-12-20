@@ -1,0 +1,10 @@
+test_anchor_triangle_allowance (test_degraded.DegradedFixtures.test_anchor_triangle_allowance) ... ok
+test_boundaries_and_contradiction (test_degraded.DegradedFixtures.test_boundaries_and_contradiction) ... ok
+test_clock_uncertainty_and_range_missing (test_degraded.DegradedFixtures.test_clock_uncertainty_and_range_missing) ... ok
+test_temporal_transport_and_fallback (test_degraded.DegradedFixtures.test_temporal_transport_and_fallback) ... ok
+test_translation_audit_and_rotation_refusal (test_degraded.DegradedFixtures.test_translation_audit_and_rotation_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

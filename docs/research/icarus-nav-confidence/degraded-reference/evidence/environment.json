@@ -1,0 +1,11 @@
+{
+  "parent_commit": "1106d1d57c65bf5cf94f3dce4909a68d4aa655c2",
+  "parent_manifest_sha256": "b88e59193d8845fb83a090e7e55ddafd6529a4f9fd5b9dcba820aeed434c162a",
+  "python": "Python 3.12.10",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "prior_executable_sha256": "2b8ed3a280985138d4696a2d1d9ecbd03b2024a6915e38e8510c586dfd4b8b0f",
+  "witness_executable_sha256": "e2cbc9ce88dc304d81a34cc22d31ba604c59a3bac3b320474ce82cf154177f59",
+  "new_flights": 0,
+  "hardware_spending": 0,
+  "cloud_spending": 0
+}

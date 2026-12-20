@@ -17,6 +17,31 @@
     <h1 id="roadmap-title">ICARUS + GIGI <span>&middot; Robotics Engineering.</span></h1>
     <p class="roadmap-subtitle">From a virtual aircraft to a geometric navigation witness.</p>
     <div class="roadmap-stats"><div><strong>03</strong><span>Registered studies</span></div><div><strong>33</strong><span>Flight / replay arms</span></div><div><strong>3,795</strong><span>Scoring observations</span></div><div><strong>$0</strong><span>New hardware</span></div></div>
+    <section class="flight-lab" id="flight-lab" aria-labelledby="flight-title">
+      <div class="flight-heading"><div><div class="eyebrow">Recorded SITL / Spatial replay</div><h2 id="flight-title">Where does the aircraft think it is?</h2></div><span class="status-tag">Archived data</span></div>
+      <div class="flight-presets" role="group" aria-label="Replay examples"><button type="button" data-flight-preset="range:gps_bias-honest">Independent range check</button><button type="button" data-flight-preset="pilot:gps_bias-native">Original ICARUS + GIGI</button><button type="button" data-flight-preset="range:gps_bias-hidden_shared">Hidden frame fault</button><button type="button" data-flight-preset="degraded:gps_bias-frame_audited">Surveyed correction</button></div>
+      <div class="flight-toolbar"><label for="flight-case">Flight / reference model</label><select id="flight-case" aria-label="3D flight and reference condition"></select><div class="camera-tools" role="group" aria-label="Camera position"><button type="button" data-camera="follow" aria-pressed="true">Follow</button><button type="button" data-camera="overview" aria-pressed="false">Overview</button><button type="button" data-camera="top" aria-pressed="false">Top</button><button type="button" id="flight-reset-camera" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 10V4m0 6h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
+      <div class="flight-layout">
+        <div class="flight-view">
+          <div id="flight-canvas" class="flight-canvas" aria-label="Interactive three-dimensional replay of archived ArduCopter simulator and positioning channels" tabindex="0">
+            <div class="flight-view-hud"><span id="flight-camera-label">FOLLOW / NED → WORLD</span><span>METRES</span></div>
+            <svg id="flight-label-lines" class="flight-label-lines" aria-hidden="true"></svg>
+            <div class="flight-scene-tag truth-tag" id="flight-truth-tag">SIM truth</div><div class="flight-scene-tag gps-tag" id="flight-gps-tag">GPS</div><div class="flight-scene-tag report-tag" id="flight-report-tag">Estimator</div><div class="flight-scene-tag bound-tag" id="flight-bound-tag">Range box</div><div class="flight-scene-tag gap-tag" id="flight-gap-tag">Horizontal error</div><div class="flight-scene-tag gap-tag" id="flight-command-tag">Fault command</div>
+            <div class="flight-fallback" id="flight-fallback" hidden>3D rendering is unavailable in this browser. The recorded 2D replay and decision evidence remain available below.</div>
+          </div>
+          <div class="flight-legend"><span><i class="flight-key actual"></i>SIM aircraft</span><span><i class="flight-key gps"></i>GPS measurement</span><span><i class="flight-key estimate"></i>Estimated position</span><span><i class="flight-key enclosure"></i>Horizontal witness</span></div>
+          <div class="flight-control"><button id="flight-rewind" type="button" title="Replay from start" aria-label="Replay from start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 5 7 12l11 7z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button id="flight-play" type="button" title="Play / pause" aria-label="Play 3D flight" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button><div class="flight-scrub"><div class="flight-epochs"><span>2 s</span><span id="flight-fault-tick">Fault command ≈ 5 s</span><span>24.8 s</span></div><input id="flight-time" type="range" min="0" max="114" value="76" aria-label="Recorded 3D elapsed sample"><div class="flight-time-line" id="flight-fault-line"></div></div><output id="flight-clock" for="flight-time">17.2 s</output><label class="sr-only" for="flight-speed">Playback speed</label><select id="flight-speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+        </div>
+        <aside class="flight-instrument" aria-label="Recorded navigation decision at selected epoch">
+          <div class="flight-error"><span>True horizontal error</span><strong id="flight-error">14.911 m</strong><small>SIM scoring only · threshold 2 m</small></div>
+          <div class="flight-values"><div><span>GPS vs estimator</span><strong id="flight-disagreement">0.979 m</strong></div><div><span>GPS vs SIM (scoring)</span><strong id="flight-gps-error">13.933 m</strong></div><div><span>GIGI W₂ residual shift</span><strong id="flight-w2">0.028 m</strong></div><div><span>SIM altitude above initial ground</span><strong id="flight-alt">14.040 m</strong></div></div>
+          <div id="flight-decisions" class="flight-decisions"></div>
+          <p class="flight-story" id="flight-story" aria-live="polite"></p>
+          <div class="flight-panel-foot"><a id="flight-proof-link" href="#geometry">Inspect the witness calculation &rarr;</a></div>
+        </aside>
+      </div>
+      <div class="flight-note"><span>Recorded scoring segment after takeoff: original logged 3D positions and SIM attitude. Aircraft and point markers are enlarged for visibility. Range boxes and the 2 m circle lie on the horizontal projection plane; no altitude certification is claimed.</span><span>Drag to orbit · scroll to zoom</span></div>
+    </section>
     <div class="roadmap-grid">
       <div class="vehicle-column"><div class="skill-tree">
         <div class="board-head"><h2>Simulation skill tree</h2><span class="status-tag">Recorded</span></div>
@@ -110,5 +135,7 @@
 <footer><div class="wrap footer-inner"><span>Davis Geometric · ICARUS</span><span>Review companion · Evidence pin <code>f2c15ca0</code></span></div></footer>
 <script>/*COMPANION_DATA*/</script>
 <script>/*COMPANION_SCRIPT*/</script>
+<script>/*THREE_LIBRARY*/</script>
+<script>/*FLIGHT_SCRIPT*/</script>
 </body>
 </html>

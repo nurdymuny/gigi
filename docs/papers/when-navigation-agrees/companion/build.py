@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+from flight_data import pack_flight
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]/'research'/'icarus-nav-confidence'
@@ -57,10 +58,14 @@ def build():
         assert totals['fused']=={'good':247,'bad':0} and totals['prior_fused']=={'good':149,'bad':0}
         groups.append(dict(label=ARMS[arm],totals=totals))
     data['coverage']=groups
+    data['flight']=pack_flight(E1,E2,E3)
     assert [sum(s['n'] for s in data[k]['sets']) for k in ('pilot','range','degraded')]==[690,690,2415]
     text=(HERE/'template.html').read_text(encoding='utf-8')
     payload=json.dumps(data,allow_nan=False,separators=(',',':')).replace('<','\\u003c')
-    for mark,value in (('/*COMPANION_STYLE*/',(HERE/'style.css').read_text(encoding='utf-8')),('/*COMPANION_DATA*/','const ARCHIVE='+payload+';'),('/*COMPANION_SCRIPT*/',(HERE/'app.js').read_text(encoding='utf-8'))):
+    three=(HERE/'vendor'/'three.min.js').read_bytes()
+    assert hashlib.sha256(three).hexdigest()=='170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa'
+    assert b'</script' not in three.lower()
+    for mark,value in (('/*COMPANION_STYLE*/',(HERE/'style.css').read_text(encoding='utf-8')),('/*COMPANION_DATA*/','const ARCHIVE='+payload+';'),('/*COMPANION_SCRIPT*/',(HERE/'app.js').read_text(encoding='utf-8')),('/*THREE_LIBRARY*/',three.decode('utf-8')),('/*FLIGHT_SCRIPT*/',(HERE/'flight.js').read_text(encoding='utf-8'))):
         assert text.count(mark)==1; text=text.replace(mark,value)
     target=HERE.parent/'visualization.html'
     target.write_text(text,encoding='utf-8',newline='\n')

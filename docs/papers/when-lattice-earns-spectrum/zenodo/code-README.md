@@ -2,7 +2,7 @@
 
 Version 2 · Bee Rosa Davis · Davis Geometric
 
-**The pin.** Every file is pinned to `nurdymuny/gigi` commit `e7a7ae6c855c30c806a03062886ba7a13116fda9`, exactly as
+**The pin.** Every file is pinned to `nurdymuny/gigi` commit `7d92794c8006fed30a445868128898a875e3ff6c`, exactly as
 stored in git, with LF line endings. The receipts' recorded hashes therefore match the files here. `EVIDENCE-BLOBS.txt`,
 in the LaTeX archive, lists every file with its git blob ID.
 
@@ -56,12 +56,14 @@ It rewrites `v2w_seed_tets.txt` and `v2w_seed_vertices.txt`. Their SHA-256 must 
 ```
 python research/routeB-quadrature-20261219/replay/replay.py               # about a minute
 python research/routeB-quadrature-20261219/replay/rule_identity.py        # seconds
-python research/routeB-quadrature-20261219/w4-split/w4_split.py OUT.json  # about three minutes
+python research/routeB-quadrature-20261219/w4-split/w4_split.py OUT.json          # about three minutes
+python research/routeB-quadrature-20261219/w4-split/w4_split_outward.py OUT.json  # the outward-rounding audit
 ```
 - **The replay** must print `tests: 10 of 10 ok`, and report the exact fields identical to the archived
   `results.json` and `metric_results.json`.
 - **The W4 split** must meet P1, P2 and P3, pass its controls, and reproduce the enclosures in
-  `w4-split/w4_split.json`.
+  `w4-split/w4_split.json`. The audit copy rounds three float conversions outward and must reproduce
+  `w4_split_outward.json`; it differs from the registered receipt only by one unit in the last place in two bounds.
 - **Binary64 diagnostics** in these logs vary with the NumPy and SciPy versions. The exact fields and the W4 enclosures
   do not.
 

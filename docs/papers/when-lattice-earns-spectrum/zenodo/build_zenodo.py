@@ -12,7 +12,8 @@ from the two archives, it checks:
   2. the paper's three scorers reproduce their archived outputs byte for byte;
   3. the V2w seed certificate replays, passes, and regenerates both fingerprinted files with the recorded SHA-256;
   4. the quadrature prototype's replay reproduces every exact field of its archived receipts;
-  5. the W4 split replays with the archived enclosures, and P1, P2 and P3 met (about three minutes).
+  5. the W4 split's outward-rounding audit replays with its archived enclosures, and P1, P2 and P3 met (about three
+     minutes).
 Checks 4 and 5 compare only environment-independent values; binary64 diagnostics vary with NumPy and SciPy.
 Upload only after it ends with 'built:'."""
 import argparse
@@ -31,7 +32,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-PIN = "e7a7ae6c855c30c806a03062886ba7a13116fda9"
+PIN = "7d92794c8006fed30a445868128898a875e3ff6c"
 PAPER = "docs/papers/when-lattice-earns-spectrum"
 STEM = "when-lattice-earns-spectrum"
 RB = "research/lattice-bridge-20261214"
@@ -39,6 +40,7 @@ HERE = Path(__file__).resolve().parent
 EPOCH = int(dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc).timestamp())
 STAMP = (2026, 12, 19, 0, 0, 0)
 QD = "research/routeB-quadrature-20261219"
+PRIVATE = re.compile(rb"/Users/|/home/|[A-Za-z]:[\\/]+(?:Users|Documents and Settings)[\\/]")   # POSIX and Windows homes
 SCORERS = [("routeB_L1_crime_score.py", "routeB_L1_crime_score.log"),
            ("routeB_L1_crime2b_score.py", "routeB_L1_crime2b_score.log"),
            ("routeB_newchart_score.py", "routeB_newchart_score.txt")]
@@ -127,7 +129,7 @@ def main():
     code["IMPORT-CLOSURE.txt"] = ("# Modules the replays import that EVIDENCE-BLOBS.txt does not list; from the same commit\n"
                                   f"# commit {commit}\n" + "".join(f"{tree_ids[q]}\t{q}\n" for q in added)).encode()
     print(f"import closure adds {len(added)}: {', '.join(added) or 'none'}", flush=True)
-    private = sorted(k for k, v in code.items() if b"/Users/" in v or b"/home/" in v)
+    private = sorted(k for k, v in code.items() if PRIVATE.search(v))
     if private:
         ids = {ln.split("\t", 1)[1]: ln.split()[2] for ln in git("ls-tree", commit, "--", *private).decode().splitlines()}
         for k in private:
@@ -136,7 +138,7 @@ def main():
                                 "# in the repository at the pinned commit, and no replay here needs them.\n"
                                 f"# commit {commit}\n" + "".join(f"{ids[k]}\t{k}\n" for k in private)).encode()
     print(f"excluded for private paths: {', '.join(private) or 'none'}", flush=True)
-    check(not any(b"/Users/" in v or b"/home/" in v for v in code.values()), "no local home-directory paths in the code archive")
+    check(not any(PRIVATE.search(v) for v in code.values()), "no local home-directory paths in the code archive")
     def local(name):                               # LF on every platform, as for the files from git
         return (HERE / name).read_bytes().replace(b"\r\n", b"\n")
     packaging = {"RIGHTS.md": local("RIGHTS.md"), "LICENSE-GIGI.txt": git("show", f"{commit}:LICENSE")}
@@ -146,7 +148,7 @@ def main():
     code.update(packaging)
     latex = {k: v for k, v in files_at(commit, [PAPER, "docs/papers/dgstyle.tex"]).items()
              if not k.endswith("/paper.pdf") and not k.startswith(f"{PAPER}/zenodo/")}
-    check(not any(b"/Users/" in v or b"/home/" in v for v in latex.values()), "no local home-directory paths in the LaTeX archive")
+    check(not any(PRIVATE.search(v) for v in latex.values()), "no local home-directory paths in the LaTeX archive")
     latex.update(packaging)
     zl, zc = up / f"{STEM}-latex.zip", up / f"{STEM}-code-and-data.zip"
     write_zip(zl, f"{STEM}-latex", latex)
@@ -186,21 +188,21 @@ def main():
               and "identical to the archived metric_results.json" in r.stdout,
               "the quadrature replay passes its tests and reproduces every exact field")
         w4 = tmp / "w4.json"
-        r = subprocess.run([a.python, "-B", f"{QD}/w4-split/w4_split.py", str(w4)], cwd=cr, capture_output=True, text=True)
+        r = subprocess.run([a.python, "-B", f"{QD}/w4-split/w4_split_outward.py", str(w4)], cwd=cr, capture_output=True, text=True)
         ok = r.returncode == 0 and w4.exists()
         if ok:
-            new, old = json.loads(w4.read_text()), json.loads((cr / QD / "w4-split/w4_split.json").read_text())
+            new, old = json.loads(w4.read_text()), json.loads((cr / QD / "w4-split/w4_split_outward.json").read_text())
             ok = all(new["scoring"][k] for k in ("P1", "P2", "P3", "controls_pass")) and all(
                 new[lv][k] == old[lv][k] for lv, k in (("level0", "muT_lower"), ("level0", "muT_upper"),
                                                          ("level1", "muT_max_lower"), ("level1", "muT_max_upper")))
-        check(ok, "the W4 split replays with the archived enclosures, P1, P2 and P3 met")
+        check(ok, "the W4 outward-rounding audit replays with its archived enclosures, P1, P2 and P3 met")
 
     lines = ["When the Lattice Earns the Spectrum, version 2: Zenodo drop",
              f"pinned commit: {commit}",
              f"built: {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}",
              "checks: LaTeX compiles with no warnings; three scorers reproduce byte for byte; "
              "V2w seed certificate replays with the recorded hashes; the quadrature replay reproduces every exact field; "
-             "the W4 split replays with its enclosures, P1-P3 met",
+             "the W4 outward-rounding audit replays with its enclosures, P1-P3 met",
              "", "file  bytes  sha256  md5"]
     for name in (f"{STEM}.pdf", zl.name, zc.name):
         p = up / name

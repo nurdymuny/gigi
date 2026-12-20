@@ -1,7 +1,7 @@
 # Rights by component
 
 *When the Lattice Earns the Spectrum*, version 2. Bee Rosa Davis, Davis Geometric. Source commit
-`e7a7ae6c855c30c806a03062886ba7a13116fda9`.
+`7d92794c8006fed30a445868128898a875e3ff6c`.
 
 - **The manuscript and its original figures** use
   [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That covers

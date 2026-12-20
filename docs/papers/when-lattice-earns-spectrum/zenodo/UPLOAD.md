@@ -9,7 +9,7 @@ what version 2 changes.
 
 ## 0. Before building
 
-There is nothing to tag. Every link is pinned to commit `e7a7ae6c` on the pushed branch
+There is nothing to tag. Every link is pinned to commit `7d92794c` on the pushed branch
 `docs/lattice-spectrum-convergence`.
 
 ## 1. Build and verify
@@ -29,7 +29,7 @@ python docs/papers/when-lattice-earns-spectrum/zenodo/build_zenodo.py ~/Desktop/
 2. the three scorers reproduce their archived outputs byte for byte;
 3. the V2w seed certificate replays, and regenerates both fingerprinted files with the recorded SHA-256;
 4. the quadrature replay passes its tests and reproduces every exact field of its archived receipts;
-5. the W4 split replays with its archived enclosures, and P1, P2 and P3 are met.
+5. the W4 split's outward-rounding audit replays with its archived enclosures, and P1, P2 and P3 are met.
 
 The whole build takes about five minutes, most of it the W4 split.
 
@@ -55,7 +55,7 @@ installation. Upload only after it ends with `built:`.
 4. **Description:** paste `description.html` through the editor's **Source code** button.
 5. **Related works:** take them from `metadata.json`.
    - *Is new version of* version 1.
-   - *Is supplemented by* the pinned commit `e7a7ae6c`. This replaces version 1's link to `c1db2509`.
+   - *Is supplemented by* the pinned commit `7d92794c`. This replaces version 1's link to `c1db2509`.
    - *References:* the two from version 1 (Licht, arXiv:2310.14276, and Christiansen–Halvorsen, doi:10.1063/1.3692167),
      and The Lattice Bridge, doi:10.5281/zenodo.25390876.
 6. **Notes:** from `metadata.json`.

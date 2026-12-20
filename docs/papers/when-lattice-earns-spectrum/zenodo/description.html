@@ -8,7 +8,9 @@ uniformly bounded commuting projections, which Licht's smoothed projections on m
 Poisson problem; a twisted exact complex is neither assumed nor available. Under shape and adjacency bounds and exact
 integration or vanishing relative quadrature defects, the eigenvalues converge with multiplicity, bounded spectral
 windows with non-eigenvalue endpoints eventually have the correct count, and lifted spectral subspaces converge in the
-L<sup>2</sup> gap. The discrete eigenproblem itself contains no lift, so the eigenvalue statements concern the scheme
+L<sup>2</sup> gap. In exact arithmetic a degree-seven conical product rule meets that condition: on each radial
+cell the metric factor of the energy blocks is a quadratic polynomial, so the rule integrates them exactly, and its
+relative mass defect is O(h<sup>6</sup>). The discrete eigenproblem itself contains no lift, so the eigenvalue statements concern the scheme
 alone. I construct a concrete infinite family of admissible radial triangulations by edgewise subdivision of any exact
 radial seed, such as the boundary of the 600-cell. Earlier finite-mesh certificates motivate but do not enter the proof.
 I neither establish an eigenvalue rate nor claim the limit for the pinned binary64 quadrature implementation. The
@@ -21,7 +23,8 @@ defect, and the mass defect is O(h<sup>6</sup>) by an explicit expansion. The le
 control W4 is now enclosed: the ideal rule's truncation is [4.4797980, 4.4797986]&times;10<sup>&minus;6</sup>, and the
 pinned binary64 rule's departure adds at most 9.843&times;10<sup>&minus;16</sup>. The mesh-incidence check is stated
 for the regenerated tetrahedron lists, with their identity with the receipts' lists as a hypothesis. The Lattice Bridge
-is cited by its DOI. Theorem 2.1, its hypotheses and its conclusions are unchanged.</p>
+is cited by its DOI. After an external review, the stored nodes' normalization defect is stated, the W4 bounds are
+rounded outward throughout, and the degree-eight share is labelled a floating-point diagnostic. Theorem 2.1, its hypotheses and its conclusions are unchanged.</p>
 
 <p><strong>What is proved.</strong></p>
 <ul>
@@ -45,8 +48,8 @@ audit and source guide; a code-and-data archive pinned to the GitHub commit belo
 SHA-256 and MD5 for every file.</p>
 
 <p><strong>Code and data.</strong> Everything is pinned to
-<a href="https://github.com/nurdymuny/gigi/tree/e7a7ae6c855c30c806a03062886ba7a13116fda9">nurdymuny/gigi at commit
-e7a7ae6c</a>. The archive holds the registered research notes, the programs and the receipts, exactly as stored in git.
+<a href="https://github.com/nurdymuny/gigi/tree/7d92794c8006fed30a445868128898a875e3ff6c">nurdymuny/gigi at commit
+7d92794c</a>. The archive holds the registered research notes, the programs and the receipts, exactly as stored in git.
 The paper's three scorers replay their archived outputs byte for byte in seconds, and the V2w certificate replays in
 about a minute. New in version 2, the quadrature replay reproduces every exact field of its receipts, and the W4 split
 replays its enclosures in about three minutes.</p>

@@ -2,7 +2,7 @@
 
 Version 2 · Bee Rosa Davis · Davis Geometric
 
-**The pin.** Every file is pinned to `nurdymuny/gigi` commit `7d92794c8006fed30a445868128898a875e3ff6c`, exactly as
+**The pin.** Every file is pinned to `nurdymuny/gigi` commit `77fff8c07da93ff14089935d2d1c3b58895a7052`, exactly as
 stored in git, with LF line endings. The receipts' recorded hashes therefore match the files here. `EVIDENCE-BLOBS.txt`,
 in the LaTeX archive, lists every file with its git blob ID.
 
@@ -49,8 +49,8 @@ python research/lattice-bridge-20261214/routeB_newchart_score.py     # = routeB_
 ```
 python research/lattice-bridge-20261214/v2w_seed_certificate.py
 ```
-It rewrites `v2w_seed_tets.txt` and `v2w_seed_vertices.txt`. Their SHA-256 must equal those in
-`v2w_seed_certificate.json`.
+It rewrites `v2w_seed_tets.txt` and `v2w_seed_vertices.txt`. Their SHA-256 over canonical LF text must equal
+those in `v2w_seed_certificate.json`.
 
 **New in version 2: the quadrature records.**
 ```
@@ -61,11 +61,13 @@ python research/routeB-quadrature-20261219/w4-split/w4_split_outward.py OUT.json
 ```
 - **The replay** must print `tests: 10 of 10 ok`, and report the exact fields identical to the archived
   `results.json` and `metric_results.json`.
-- **The W4 split** must meet P1, P2 and P3, pass its controls, and reproduce the enclosures in
-  `w4-split/w4_split.json`. The audit copy rounds three float conversions outward and must reproduce
-  `w4_split_outward.json`; it differs from the registered receipt only by one unit in the last place in two bounds.
-- **Binary64 diagnostics** in these logs vary with the NumPy and SciPy versions. The exact fields and the W4 enclosures
-  do not.
+- **The W4 split** must meet P1, P2 and P3 and pass its controls. The archived audit copy rounds three float
+  conversions outward; its original receipt differs from the registered receipt only by one unit in the last
+  place in two bounds. The builder checks the published bounds and the original mesh and sample fingerprints.
+- **Binary64 diagnostics and regenerated rule hashes** can vary with the numerical library build. Even the endpoints
+  of a certified enclosure can vary when the floating-point candidate used to construct its witness differs. The
+  builder requires overlap with the original enclosures and containment in the published bounds, and prints both
+  rule hashes. A different regenerated rule is not a byte-for-byte replay of the original stored nodes and weights.
 
 **The heavy reruns** of the original certificates take hours and are listed in `SOURCE-AND-REPLAY.md`, in the LaTeX
 archive. They are not needed to check the theorem.

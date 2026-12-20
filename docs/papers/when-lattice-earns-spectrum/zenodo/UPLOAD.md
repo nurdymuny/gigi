@@ -9,7 +9,7 @@ what version 2 changes.
 
 ## 0. Before building
 
-There is nothing to tag. Every link is pinned to commit `7d92794c` on the pushed branch
+There is nothing to tag. Every link is pinned to commit `77fff8c0` on the pushed branch
 `docs/lattice-spectrum-convergence`.
 
 ## 1. Build and verify
@@ -29,18 +29,21 @@ python docs/papers/when-lattice-earns-spectrum/zenodo/build_zenodo.py ~/Desktop/
 2. the three scorers reproduce their archived outputs byte for byte;
 3. the V2w seed certificate replays, and regenerates both fingerprinted files with the recorded SHA-256;
 4. the quadrature replay passes its tests and reproduces every exact field of its archived receipts;
-5. the W4 split's outward-rounding audit replays with its archived enclosures, and P1, P2 and P3 are met.
+5. the W4 split's outward-rounding audit reproduces the published bounds on the fingerprinted meshes, and P1, P2,
+   P3 and all controls are met. If the locally generated binary64 rule differs, its hash is reported separately
+   from the original receipt's hash in the manifest.
 
 The whole build takes about five minutes, most of it the W4 split.
 
 **It also:**
 - adds the modules the replays import, listing them in `IMPORT-CLOSURE.txt`;
-- refuses any file that contains a local home-directory path. One Stage D log is left out and listed in
+- checks the evidence against the pinned Git blobs;
+- excludes evidence files that contain a local home-directory path. One Stage D log is left out and listed in
   `EXCLUDED.txt`;
 - puts `RIGHTS.md` and the GIGI license in both archives.
 
-Two builds give byte-identical files. The two archives are the same on any platform; the PDF depends on the TeX
-installation. Upload only after it ends with `built:`.
+The archive inputs use canonical LF and pinned Git bytes. The PDF depends on the TeX installation.
+See `BUILD-VALIDATION.md` for the release checks. Upload only after it ends with `built:`.
 
 ## 2. On Zenodo
 
@@ -55,7 +58,7 @@ installation. Upload only after it ends with `built:`.
 4. **Description:** paste `description.html` through the editor's **Source code** button.
 5. **Related works:** take them from `metadata.json`.
    - *Is new version of* version 1.
-   - *Is supplemented by* the pinned commit `7d92794c`. This replaces version 1's link to `c1db2509`.
+   - *Is supplemented by* the pinned commit `77fff8c0`. This replaces version 1's link to `c1db2509`.
    - *References:* the two from version 1 (Licht, arXiv:2310.14276, and Christiansen–Halvorsen, doi:10.1063/1.3692167),
      and The Lattice Bridge, doi:10.5281/zenodo.25390876.
 6. **Notes:** from `metadata.json`.

@@ -21,10 +21,11 @@ factor g/&radic;det g = (r<sup>2</sup>&Gamma; &minus; zz<sup>T</sup>)/D<sub>K</s
 integrands are polynomials of degree at most four and five. The quadrature condition therefore holds with no energy
 defect, and the mass defect is O(h<sup>6</sup>) by an explicit expansion. The level-0 mass error of the quadrature
 control W4 is now enclosed: the ideal rule's truncation is [4.4797980, 4.4797986]&times;10<sup>&minus;6</sup>, and the
-pinned binary64 rule's departure adds at most 9.843&times;10<sup>&minus;16</sup>. The mesh-incidence check is stated
+pinned binary64 rule's departure changes that error by at most 9.843&times;10<sup>&minus;16</sup>. The mesh-incidence check is stated
 for the regenerated tetrahedron lists, with their identity with the receipts' lists as a hypothesis. The Lattice Bridge
 is cited by its DOI. After an external review, the stored nodes' normalization defect is stated, the W4 bounds are
-rounded outward throughout, and the degree-eight share is labelled a floating-point diagnostic. Theorem 2.1, its hypotheses and its conclusions are unchanged.</p>
+rounded outward throughout, and the ratio of the isolated degree-eight error norm to the total truncation error norm
+is labelled a floating-point diagnostic, not an additive decomposition. Theorem 2.1, its hypotheses and its conclusions are unchanged.</p>
 
 <p><strong>What is proved.</strong></p>
 <ul>
@@ -48,11 +49,12 @@ audit and source guide; a code-and-data archive pinned to the GitHub commit belo
 SHA-256 and MD5 for every file.</p>
 
 <p><strong>Code and data.</strong> Everything is pinned to
-<a href="https://github.com/nurdymuny/gigi/tree/7d92794c8006fed30a445868128898a875e3ff6c">nurdymuny/gigi at commit
-7d92794c</a>. The archive holds the registered research notes, the programs and the receipts, exactly as stored in git.
+<a href="https://github.com/nurdymuny/gigi/tree/77fff8c07da93ff14089935d2d1c3b58895a7052">nurdymuny/gigi at commit
+77fff8c0</a>. The archive holds the registered research notes, the programs and the receipts, exactly as stored in git.
 The paper's three scorers replay their archived outputs byte for byte in seconds, and the V2w certificate replays in
 about a minute. New in version 2, the quadrature replay reproduces every exact field of its receipts, and the W4 split
-replays its enclosures in about three minutes.</p>
+reproduces the published bounds on the fingerprinted meshes. If a different binary64 rule is regenerated, the builder
+reports its hash separately from that of the archived rule.</p>
 
 <p><strong>Versions.</strong> Version 1 (<a href="https://doi.org/10.5281/zenodo.25388355">doi:10.5281/zenodo.25388355</a>)
 incorporated an external referee report, whose verdict was revise, not a block. REVISIONS.md maps every finding to its

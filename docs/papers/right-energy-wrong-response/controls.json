@@ -1,0 +1,1540 @@
+{
+  "no_gauge": {
+    "expected": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "G0": true
+  },
+  "decoupled": {
+    "expected": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 0.25,
+        "gauge_D_min": 0.25,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 8.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 0.25,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 0.25,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 1.0,
+        "gauge_D_min": 1.0,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 2.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 1.0,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 1.0,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": 4.0,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 2.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 4.0,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 4.0,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": 16.0,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 8.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 16.0,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 16.0,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": 64.0,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 32.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 64.0,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 64.0,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 2.0,
+        "gauge_D_min": 256.0,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 128.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 256.0,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 256.0,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "G0": true
+  },
+  "coupled_2x2": {
+    "expected": [
+      null,
+      1.0,
+      0.14285714285714285,
+      0.03225806451612903,
+      0.007874015748031496,
+      0.0019569471624266144
+    ],
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": false,
+        "min_shifted": -0.20376822659183116
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 0.38196601125010515,
+        "gauge_D_min": 1.0,
+        "direct_excess": 0.9999999999999996,
+        "schur_excess": 0.9999999999999996,
+        "worst_force_excess": 0.9999999999999996,
+        "rho": 0.4999999999999999,
+        "solve_residual": 3.3306690738754696e-16,
+        "condition_bound": 6.854101966249685,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": -49.499999999999986,
+            "pass": false
+          },
+          "1/20": {
+            "min_eigenvalue": -9.499999999999998,
+            "pass": false
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 1.585786437626905,
+        "gauge_D_min": 4.0,
+        "direct_excess": 0.1428571428571428,
+        "schur_excess": 0.14285714285714282,
+        "worst_force_excess": 0.1428571428571428,
+        "rho": 0.12499999999999997,
+        "solve_residual": 2.482534153247273e-16,
+        "condition_bound": 2.783611624891224,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": -46.499999999999986,
+            "pass": false
+          },
+          "1/20": {
+            "min_eigenvalue": -6.499999999999998,
+            "pass": false
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 1.9289321881345247,
+        "gauge_D_min": 16.0,
+        "direct_excess": 0.03225806451612878,
+        "schur_excess": 0.032258064516129024,
+        "worst_force_excess": 0.03225806451612878,
+        "rho": 0.031249999999999993,
+        "solve_residual": 2.220446049250313e-16,
+        "condition_bound": 8.331587761728342,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": -34.499999999999986,
+            "pass": false
+          },
+          "1/20": {
+            "min_eigenvalue": 5.500000000000002,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 1.983875161458355,
+        "gauge_D_min": 64.0,
+        "direct_excess": 0.007874015748031482,
+        "schur_excess": 0.007874015748031494,
+        "worst_force_excess": 0.007874015748031482,
+        "rho": 0.007812499999999998,
+        "solve_residual": 2.482534153247273e-16,
+        "condition_bound": 32.26822235703739,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 13.500000000000014,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 53.5,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 1.9960630531478367,
+        "gauge_D_min": 256.0,
+        "direct_excess": 0.001956947162426559,
+        "schur_excess": 0.001956947162426614,
+        "worst_force_excess": 0.001956947162426559,
+        "rho": 0.0019531249999999996,
+        "solve_residual": 0.0,
+        "condition_bound": 128.25443391837155,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 205.5,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 245.5,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "thresholds": {
+      "1/100": 50.499999999999986,
+      "1/20": 10.499999999999998
+    },
+    "G0": true
+  },
+  "critical_x0_j0": {
+    "rank": 0,
+    "dimension": 9,
+    "singular": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mu": -1.0,
+    "slice_floor": 4.0,
+    "twist": null,
+    "construction_errors": {
+      "hermiticity": 0.0,
+      "frame": 0.0,
+      "horizontal": 0.0,
+      "gauge_reconstruction": 0.0,
+      "H_reconstruction": 0.0
+    },
+    "G0": true,
+    "coupling_norm": 0.0,
+    "HG_relative": 0.0,
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 1.1102230246251565e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 1.1102230246251565e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 1.1102230246251565e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 1.1102230246251565e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 1.1102230246251565e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": null,
+        "direct_excess": 0.0,
+        "schur_excess": 0.0,
+        "worst_force_excess": 0.0,
+        "rho": 0.0,
+        "solve_residual": 1.1102230246251565e-16,
+        "condition_bound": 1.0,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": null,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": null,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "critical_decoupled": true
+  },
+  "critical_x0_j2": {
+    "rank": 9,
+    "dimension": 27,
+    "singular": [
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903,
+      2.8284271247461903
+    ],
+    "mu": -1.0,
+    "slice_floor": 3.9999999999999973,
+    "twist": null,
+    "construction_errors": {
+      "hermiticity": 0.0,
+      "frame": 3.2145636237801273e-16,
+      "horizontal": 2.0358397819615619e-16,
+      "gauge_reconstruction": 2.76682924543615e-16,
+      "H_reconstruction": 4.855597664076159e-16
+    },
+    "G0": true,
+    "coupling_norm": 3.4729912683846012e-15,
+    "HG_relative": 2.1020087665706837e-17,
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 2.9999999999999956,
+        "gauge_D_min": 2.999999999999996,
+        "direct_excess": 1.1546319456101628e-14,
+        "schur_excess": 5.67377677349704e-32,
+        "worst_force_excess": -3.3306690738754696e-16,
+        "rho": 5.67377677349704e-32,
+        "solve_residual": 1.2122487729569559e-16,
+        "condition_bound": 5.666666666666681,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 2.9999999999999964,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 2.9999999999999982,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 4.9999999999999964,
+        "gauge_D_min": 8.999999999999996,
+        "direct_excess": 1.176836406102666e-14,
+        "schur_excess": 1.8912589244990122e-32,
+        "worst_force_excess": -2.220446049250313e-16,
+        "rho": 1.8912589244990122e-32,
+        "solve_residual": 1.3675778320585468e-16,
+        "condition_bound": 3.4000000000000044,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 8.999999999999996,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 8.999999999999996,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 4.999999999999998,
+        "gauge_D_min": 32.999999999999986,
+        "direct_excess": 1.199040866595169e-14,
+        "schur_excess": 5.157978884997309e-33,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 5.157978884997309e-33,
+        "solve_residual": 3.243811232126378e-16,
+        "condition_bound": 6.600000000000007,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 32.99999999999997,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 32.999999999999986,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 5.0,
+        "gauge_D_min": 128.9999999999999,
+        "direct_excess": 1.1546319456101628e-14,
+        "schur_excess": 1.3194829705807069e-33,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 1.3194829705807069e-33,
+        "solve_residual": 4.997017624122683e-16,
+        "condition_bound": 25.80000000000002,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 128.99999999999994,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 128.9999999999999,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 5.000000000000048,
+        "gauge_D_min": 512.9999999999998,
+        "direct_excess": 9.769962616701378e-15,
+        "schur_excess": 3.317998113156164e-34,
+        "worst_force_excess": -1.3322676295501878e-15,
+        "rho": 3.317998113156164e-34,
+        "solve_residual": 2.9422705840865948e-15,
+        "condition_bound": 102.59999999999916,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 512.9999999999998,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 512.9999999999998,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 4.999999999999973,
+        "gauge_D_min": 2048.9999999999973,
+        "direct_excess": 8.659739592076221e-15,
+        "schur_excess": 8.307140224739446e-35,
+        "worst_force_excess": -4.218847493575595e-15,
+        "rho": 8.307140224739446e-35,
+        "solve_residual": 7.792402169887548e-15,
+        "condition_bound": 409.8000000000023,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 2048.999999999999,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 2048.999999999999,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "critical_decoupled": true
+  },
+  "critical_x0_j4": {
+    "rank": 15,
+    "dimension": 45,
+    "singular": [
+      4.898979485566357,
+      4.898979485566357,
+      4.898979485566357,
+      4.898979485566357,
+      4.898979485566357,
+      4.898979485566357,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356,
+      4.898979485566356
+    ],
+    "mu": -1.0,
+    "slice_floor": 15.999999999999956,
+    "twist": null,
+    "construction_errors": {
+      "hermiticity": 0.0,
+      "frame": 2.5299859049883035e-16,
+      "horizontal": 2.0776263938877602e-16,
+      "gauge_reconstruction": 2.3045712391011424e-16,
+      "H_reconstruction": 3.777456488838259e-16
+    },
+    "G0": true,
+    "coupling_norm": 1.3640203451599425e-14,
+    "HG_relative": 8.008770108063556e-18,
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 6.999999999999979,
+        "gauge_D_min": 6.999999999999994,
+        "direct_excess": 5.10702591327572e-15,
+        "schur_excess": 1.716397668280938e-31,
+        "worst_force_excess": -2.220446049250313e-16,
+        "rho": 1.716397668280938e-31,
+        "solve_residual": 1.657293431589721e-16,
+        "condition_bound": 5.285714285714309,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 6.999999999999992,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 6.999999999999993,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 16.99999999999997,
+        "gauge_D_min": 24.999999999999968,
+        "direct_excess": 5.329070518200751e-15,
+        "schur_excess": 4.8059134711866275e-32,
+        "worst_force_excess": -1.1102230246251565e-16,
+        "rho": 4.8059134711866275e-32,
+        "solve_residual": 1.7374037660054535e-16,
+        "condition_bound": 2.1764705882353,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 24.999999999999968,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 24.99999999999997,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 16.999999999999986,
+        "gauge_D_min": 96.99999999999987,
+        "direct_excess": 5.329070518200751e-15,
+        "schur_excess": 1.2386374925738728e-32,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 1.2386374925738728e-32,
+        "solve_residual": 2.299196667128423e-16,
+        "condition_bound": 5.705882352941186,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 96.99999999999986,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 96.99999999999987,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 16.999999999999822,
+        "gauge_D_min": 384.9999999999998,
+        "direct_excess": 4.884981308350689e-15,
+        "schur_excess": 3.120723033238069e-33,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 3.120723033238069e-33,
+        "solve_residual": 1.06469346262258e-15,
+        "condition_bound": 22.64705882352968,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 384.9999999999994,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 384.9999999999996,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 16.99999999999948,
+        "gauge_D_min": 1536.9999999999989,
+        "direct_excess": 5.10702591327572e-15,
+        "schur_excess": 7.81703557447402e-34,
+        "worst_force_excess": 8.881784197001252e-16,
+        "rho": 7.81703557447402e-34,
+        "solve_residual": 2.856909778655399e-15,
+        "condition_bound": 90.41176470588518,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 1536.9999999999977,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 1536.9999999999982,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 16.999999999998174,
+        "gauge_D_min": 6144.9999999999945,
+        "direct_excess": 1.509903313490213e-14,
+        "schur_excess": 1.9552129663086356e-34,
+        "worst_force_excess": -1.887379141862766e-15,
+        "rho": 1.9552129663086356e-34,
+        "solve_residual": 1.2677741791482478e-14,
+        "condition_bound": 361.4705882353332,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 6144.999999999993,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 6144.999999999995,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "critical_decoupled": true
+  },
+  "critical_x1_j0": {
+    "rank": 3,
+    "dimension": 9,
+    "singular": [
+      1.4142135623730951,
+      1.4142135623730951,
+      1.414213562373095
+    ],
+    "mu": -2.9999999999999876,
+    "slice_floor": -1.9999999999999876,
+    "twist": null,
+    "construction_errors": {
+      "hermiticity": 0.0,
+      "frame": 2.0398888795485265e-16,
+      "horizontal": 1.4555146645863655e-16,
+      "gauge_reconstruction": 2.398355846665908e-16,
+      "H_reconstruction": 3.108818378404764e-16
+    },
+    "G0": true,
+    "coupling_norm": 9.226297746455457e-16,
+    "HG_relative": 0.0,
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 0.9999999999999876,
+        "gauge_D_min": 3.4999999999999876,
+        "direct_excess": 5.329070518200751e-15,
+        "schur_excess": 1.7321605910146892e-32,
+        "worst_force_excess": 0.0,
+        "rho": 1.7321605910146892e-32,
+        "solve_residual": 5.225219097489954e-16,
+        "condition_bound": 13.000000000000155,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 3.4999999999999876,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 3.4999999999999876,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 0.9999999999999876,
+        "gauge_D_min": 4.999999999999988,
+        "direct_excess": 5.329070518200751e-15,
+        "schur_excess": 1.2125124137102811e-32,
+        "worst_force_excess": 0.0,
+        "rho": 1.2125124137102811e-32,
+        "solve_residual": 5.249733829064609e-16,
+        "condition_bound": 13.000000000000153,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 4.999999999999988,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 4.999999999999988,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 0.9999999999999876,
+        "gauge_D_min": 10.999999999999984,
+        "direct_excess": 5.329070518200751e-15,
+        "schur_excess": 5.511420062319455e-33,
+        "worst_force_excess": 0.0,
+        "rho": 5.511420062319455e-33,
+        "solve_residual": 5.358662449031261e-16,
+        "condition_bound": 13.000000000000151,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 10.999999999999984,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 10.999999999999984,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 0.9999999999999876,
+        "gauge_D_min": 34.99999999999998,
+        "direct_excess": 5.773159728050814e-15,
+        "schur_excess": 1.7321605910146836e-33,
+        "worst_force_excess": 0.0,
+        "rho": 1.7321605910146836e-33,
+        "solve_residual": 5.930729156084961e-16,
+        "condition_bound": 35.00000000000042,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 34.99999999999998,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 34.99999999999998,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 0.9999999999999876,
+        "gauge_D_min": 130.99999999999994,
+        "direct_excess": 5.329070518200751e-15,
+        "schur_excess": 4.627909975993429e-34,
+        "worst_force_excess": 4.440892098500626e-16,
+        "rho": 4.627909975993429e-34,
+        "solve_residual": 5.658181970743002e-16,
+        "condition_bound": 131.0000000000016,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 130.99999999999994,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 130.99999999999994,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 0.9999999999999858,
+        "gauge_D_min": 514.9999999999998,
+        "direct_excess": 4.6629367034256575e-15,
+        "schur_excess": 1.1771965181653183e-34,
+        "worst_force_excess": -2.9976021664879227e-15,
+        "rho": 1.1771965181653183e-34,
+        "solve_residual": 2.531760715581792e-15,
+        "condition_bound": 515.0000000000073,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 514.9999999999998,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 514.9999999999998,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "critical_decoupled": true
+  },
+  "critical_x1_j2": {
+    "rank": 9,
+    "dimension": 27,
+    "singular": [
+      3.741657386773943,
+      3.7416573867739418,
+      3.7416573867739413,
+      3.741657386773941,
+      3.7416573867739404,
+      2.449489742783179,
+      2.4494897427831788,
+      2.449489742783178,
+      1.4142135623730956
+    ],
+    "mu": -1.0,
+    "slice_floor": 5.9999999999999725,
+    "twist": null,
+    "construction_errors": {
+      "hermiticity": 0.0,
+      "frame": 4.567371815309376e-16,
+      "horizontal": 2.0807827973537916e-16,
+      "gauge_reconstruction": 6.601377722040008e-16,
+      "H_reconstruction": 5.332133969841903e-16
+    },
+    "G0": true,
+    "coupling_norm": 1.1339294303828178e-14,
+    "HG_relative": 1.7380778796166245e-17,
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 1.4999999999999982,
+        "gauge_D_min": 1.4999999999999996,
+        "direct_excess": 1.021405182655144e-14,
+        "schur_excess": 1.1109683222898548e-30,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 1.1109683222898548e-30,
+        "solve_residual": 2.206143988643169e-16,
+        "condition_bound": 18.000000000000032,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 1.4999999999999993,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 1.4999999999999987,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 2.999999999999998,
+        "gauge_D_min": 3.0,
+        "direct_excess": 1.0658141036401503e-14,
+        "schur_excess": 5.044696989943538e-31,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 5.044696989943538e-31,
+        "solve_residual": 2.657218332968204e-16,
+        "condition_bound": 9.000000000000009,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 2.999999999999997,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 2.999999999999994,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 6.999999999999986,
+        "gauge_D_min": 9.00000000000001,
+        "direct_excess": 1.0880185641326534e-14,
+        "schur_excess": 1.6282313684180297e-31,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 1.6282313684180297e-31,
+        "solve_residual": 3.351035731902796e-16,
+        "condition_bound": 8.142857142857164,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 9.000000000000004,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 9.000000000000004,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 6.999999999999982,
+        "gauge_D_min": 32.99999999999998,
+        "direct_excess": 9.325873406851315e-15,
+        "schur_excess": 4.402116130276127e-32,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 4.402116130276127e-32,
+        "solve_residual": 9.43151691776196e-16,
+        "condition_bound": 32.14285714285724,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 33.00000000000001,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 33.00000000000002,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 6.999999999999777,
+        "gauge_D_min": 129.0,
+        "direct_excess": 1.021405182655144e-14,
+        "schur_excess": 1.1236243497014037e-32,
+        "worst_force_excess": 6.661338147750939e-16,
+        "rho": 1.1236243497014037e-32,
+        "solve_residual": 3.5413201098039536e-15,
+        "condition_bound": 128.14285714286126,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 129.00000000000003,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 128.99999999999994,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 6.999999999999489,
+        "gauge_D_min": 513.0000000000001,
+        "direct_excess": 1.2878587085651816e-14,
+        "schur_excess": 2.8239119512298287e-33,
+        "worst_force_excess": -8.881784197001252e-16,
+        "rho": 2.8239119512298287e-33,
+        "solve_residual": 1.760512420757705e-14,
+        "condition_bound": 512.1428571428946,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 513.0000000000001,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 513.0000000000002,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "critical_decoupled": true
+  },
+  "critical_x1_j4": {
+    "rank": 15,
+    "dimension": 45,
+    "singular": [
+      5.830951894845303,
+      5.830951894845301,
+      5.830951894845301,
+      5.8309518948453,
+      5.830951894845299,
+      5.830951894845299,
+      5.830951894845299,
+      4.690415759823431,
+      4.690415759823431,
+      4.69041575982343,
+      4.69041575982343,
+      4.690415759823428,
+      3.741657386773942,
+      3.7416573867739418,
+      3.7416573867739413
+    ],
+    "mu": -1.0,
+    "slice_floor": 10.0,
+    "twist": null,
+    "construction_errors": {
+      "hermiticity": 0.0,
+      "frame": 5.535781393844015e-16,
+      "horizontal": 2.2595817348356954e-16,
+      "gauge_reconstruction": 7.554135401693688e-16,
+      "H_reconstruction": 6.498275155483741e-16
+    },
+    "G0": true,
+    "coupling_norm": 2.814205671370959e-14,
+    "HG_relative": 6.086834512698423e-18,
+    "thresholds": {
+      "1/100": 0.0,
+      "1/20": 0.0
+    },
+    "weights": [
+      {
+        "alpha": "1/4",
+        "admissible": true,
+        "min_shifted": 4.499999999999973,
+        "gauge_D_min": 4.499999999999995,
+        "direct_excess": 4.085620730620576e-14,
+        "schur_excess": 8.493432363294482e-31,
+        "worst_force_excess": 6.661338147750939e-16,
+        "rho": 8.493432363294482e-31,
+        "solve_residual": 2.431754124489544e-16,
+        "condition_bound": 11.333333333333412,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 4.499999999999999,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 4.4999999999999964,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "1",
+        "admissible": true,
+        "min_shifted": 11.000000000000027,
+        "gauge_D_min": 14.999999999999988,
+        "direct_excess": 4.063416270128073e-14,
+        "schur_excess": 2.449644917445943e-31,
+        "worst_force_excess": 4.440892098500626e-16,
+        "rho": 2.449644917445943e-31,
+        "solve_residual": 2.3185300826936023e-16,
+        "condition_bound": 4.636363636363629,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 14.999999999999993,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 14.999999999999986,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "4",
+        "admissible": true,
+        "min_shifted": 10.999999999999995,
+        "gauge_D_min": 56.999999999999986,
+        "direct_excess": 4.107825191113079e-14,
+        "schur_excess": 6.373572473589192e-32,
+        "worst_force_excess": 4.440892098500626e-16,
+        "rho": 6.373572473589192e-32,
+        "solve_residual": 3.8573792861282617e-16,
+        "condition_bound": 12.454545454545467,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 57.0,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 56.99999999999998,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "16",
+        "admissible": true,
+        "min_shifted": 10.999999999999913,
+        "gauge_D_min": 225.0,
+        "direct_excess": 4.1522341120980855e-14,
+        "schur_excess": 1.6098789759474873e-32,
+        "worst_force_excess": 2.220446049250313e-16,
+        "rho": 1.6098789759474873e-32,
+        "solve_residual": 1.118936321184855e-15,
+        "condition_bound": 49.54545454545494,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 224.99999999999991,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 224.99999999999997,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "64",
+        "admissible": true,
+        "min_shifted": 10.999999999999558,
+        "gauge_D_min": 897.0000000000002,
+        "direct_excess": 4.085620730620576e-14,
+        "schur_excess": 4.0351500113033e-33,
+        "worst_force_excess": 0.0,
+        "rho": 4.0351500113033e-33,
+        "solve_residual": 4.500412112233136e-15,
+        "condition_bound": 197.90909090909912,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 896.9999999999994,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 896.9999999999995,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      },
+      {
+        "alpha": "256",
+        "admissible": true,
+        "min_shifted": 10.999999999998863,
+        "gauge_D_min": 3584.999999999998,
+        "direct_excess": 3.9968028886505635e-14,
+        "schur_excess": 1.009443153409809e-33,
+        "worst_force_excess": -6.661338147750939e-16,
+        "rho": 1.009443153409809e-33,
+        "solve_residual": 1.887558008186916e-14,
+        "condition_bound": 791.363636363719,
+        "criterion": {
+          "1/100": {
+            "min_eigenvalue": 3584.9999999999977,
+            "pass": true
+          },
+          "1/20": {
+            "min_eigenvalue": 3585.0000000000005,
+            "pass": true
+          }
+        },
+        "G1": true,
+        "G2_numeric": true
+      }
+    ],
+    "critical_decoupled": true
+  }
+}

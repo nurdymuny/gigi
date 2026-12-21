@@ -1,0 +1,34 @@
+{
+  "cases": 18,
+  "exact_matrix_checks": 288,
+  "direct_rational_force_witness": {
+    "case": "t=4,x=-2,y=3,j=0",
+    "basis_column": 1,
+    "force": [
+      "0",
+      "-3/2",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "slice_compliance": "169/792",
+    "penalty_compliance": "31/108",
+    "relative_excess": "175/507",
+    "decimal": 0.34516765285996054
+  },
+  "numeric_maxima": {
+    "direct_vs_schur": 1.376676550535194e-13,
+    "direct_vs_worst_force": 1.1546319456101628e-13,
+    "relative_solve_residual": 5.315098703968718e-13
+  },
+  "hashes": {
+    "controls.json": "912202065f99a3bf01619238912a610071d77b5bac2028641801939d8395a9ad",
+    "exact-j0.json": "221ad9c95d0bd045832c72e9697790ef1face9d621eedf4552f074156a4ddfb6",
+    "numeric.json": "143e401a8361ff94712524c77a5bf831d42bb3cf9745d00ec92395f13ee0bffb",
+    "summary.json": "74374a0544f7b3bf10108a5b8e0985f9f3abfd25282ba358c4c9f31c01c6c481"
+  }
+}

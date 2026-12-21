@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\dgshorttitle}{The Right Energy, the Wrong Response}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{dgstyle}
+\usepackage{graphicx,booktabs,array,url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{The Right Energy, the Wrong Response\\[4pt]
+\large Sharp penalty thresholds for constrained linear response on Berger spheres}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (private working draft)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The lowest eigenvalue of a gauge-fixed Yang--Mills Hessian can be exactly
+right while its response to a gauge-orthogonal load is wrong. I compare
+the positive shifted quadratic form on the gauge-orthogonal slice with
+the response obtained by solving the penalized problem and reading its
+horizontal component. Classical Schur-complement theory gives a sharp
+relative work error for all horizontal loads and a necessary and sufficient
+matrix test for a proposed penalty weight. On a registered panel of 90
+Berger sector problems, the unit penalty has the exact sector floor in all
+90, yet only four meet a one-percent work tolerance and 14 a five-percent
+tolerance (numerical scores). Fifteen failures among the 18 homogeneous
+sectors are certified by rational arithmetic. A separate exact calculation
+in the largest sampled error case encloses the excess between
+$1.53058104$ and $1.53058105$; the worst load receives over two and a half
+times the correct work. Gauge equivariance gives an all-sector tail
+estimate and a uniform existence result for the penalty weight on the
+previously certified box, at shifts a fixed distance below the sector
+floors. The block inequalities themselves are classical.
+\end{abstract}
+\noindent\textbf{Keywords.} Yang--Mills Hessian; Berger sphere; constrained response;
+quadratic penalty; gauge orthogonality; Schur complement.
+
+\section*{In plain words}
+If I know the easiest way to disturb a field, do I also know how the field
+will respond to a specified push?
+
+Imagine that one direction of motion is supposed to be clamped. A spring
+can discourage that motion, without ruling it out. A different disturbance,
+which never touches the spring, can still win the competition for the lowest
+energy bend. A test that looks only at that winning number tells me nothing
+about how much the spring allowed another disturbance to borrow.
+
+On the Berger spheres I already have an exact answer for the lowest bend
+in each sector on a box of backgrounds. I keep those fields fixed. I give the
+restricted quadratic problem and the problem with the penalty the same load.
+I measure the work of each solution under that load, after a common shift
+that makes both minimizations well posed. On one of the backgrounds the
+lowest eigenvalue is $-83/9$ in both readings. Yet the same unit load gives
+about $0.02782$ in one and $0.07039$ in the other. Nothing was wrong with
+the lowest note. It was the wrong test for this new question.
+
+This is a study of local, static, shifted quadratic problems. The backgrounds
+need not be Yang--Mills critical points. The load is not a physical force
+measured in a time evolution; a negative unshifted eigenvalue at one of
+these prescribed fields is not by itself a stability claim.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{floor-response.pdf}
+\caption{One fixed sector, $(t,x,y,j)=(9,-3/2,1/2,2)$.
+(a) The lowest eigenvalue is fixed exactly for every shown weight.
+(b) Registered worst-load work excess, on a logarithmic scale.
+The one-percent line is a tolerance, not a confidence band.
+The point at $\alpha=1$ is independently enclosed exactly in
+Section~\ref{sec:exact}. Connecting lines guide the eye between samples.}
+\label{fig:response}
+\end{figure}
+
+\section{Two questions about the same Hessian}
+Let $H$ be self-adjoint on a finite-dimensional complex Hilbert space $V$.
+Let $G:W\to V$ be a gauge tangent map. Write $P,Q$ for orthonormal
+column bases for $\ker G^*$ and $\operatorname{ran}G$:
+\[
+S=P^*HP,\quad B=Q^*HQ,\quad C=P^*HQ,\quad K=Q^*GG^*Q.
+\]
+On the gauge range $K>0$. For a real shift $\mu<\lambda_{\min}(S)$,
+let
+\[
+T=S-\mu I,\qquad D_\alpha=B-\mu I+\alpha K,\qquad
+A_\alpha=H+\alpha GG^*.
+\]
+For a nonzero horizontal load $Pf$ define
+\[
+J_0(f)=f^*T^{-1}f,\qquad
+J_\alpha(f)=f^*P^*(A_\alpha-\mu I)^{-1}Pf.
+\]
+The second quantity is used only when $A_\alpha-\mu I>0$. Both are
+twice the magnitude of the corresponding minimum of the quadratic
+energy minus linear work. The exact constrained minimizer is $PT^{-1}f$.
+The penalized minimizer is generally not horizontal, though only its
+horizontal component contributes to $J_\alpha$.
+
+If $Hu=\lambda u$ and $G^*u=0$, then $A_\alpha u=\lambda u$ for every
+$\alpha$, and the load proportional to $u$ gives exactly the constrained
+answer whenever both shifts are admissible. This familiar selection
+rule \cite{gauge} predicts agreement for those loads; it does not predict
+agreement for the other loads.
+
+\section{The price of the penalty}
+\begin{theorem}[Exact relative work test]\label{thm:test}
+Assume $T>0$. Whenever $A_\alpha-\mu I>0$ (so $D_\alpha>0$), define
+\[
+E_\alpha=T^{-1/2}CD_\alpha^{-1}C^*T^{-1/2},
+\qquad \rho_\alpha=\lambda_{\max}(E_\alpha).
+\]
+Then $0\le\rho_\alpha<1$ and
+\begin{equation}\label{eq:excess}
+\max_{f\ne0}\frac{J_\alpha(f)-J_0(f)}{J_0(f)}
+=\frac{\rho_\alpha}{1-\rho_\alpha}.
+\end{equation}
+For $\delta>0$, the shifted problem is admissible and every load meets
+the relative tolerance $\delta$ if and only if
+\begin{equation}\label{eq:test}
+D_\alpha>0,\qquad
+D_\alpha-\frac{1+\delta}{\delta}C^*T^{-1}C\succeq0.
+\end{equation}
+For $\alpha\ge0$ the threshold for the semidefinite condition is the
+nonnegative part of the largest generalized eigenvalue of the pair
+\[
+\left(\frac{1+\delta}{\delta}C^*T^{-1}C-(B-\mu I),\ K\right).
+\]
+At its endpoint check strict positivity of $D_\alpha$ separately.
+If the gauge range is empty, the responses are identical.
+\end{theorem}
+\begin{proof}
+Block elimination gives
+\[
+P^*(A_\alpha-\mu I)^{-1}P=(T-CD_\alpha^{-1}C^*)^{-1}.
+\]
+The Schur complement is $T^{1/2}(I-E_\alpha)T^{1/2}>0$.
+If $v=T^{-1/2}f$, the work values are $v^*v$ and
+$v^*(I-E_\alpha)^{-1}v$. Their ratio has largest value
+$(1-\rho_\alpha)^{-1}$, attained in the top eigenspace.
+Thus the tolerance is equivalent to $\rho_\alpha\le\delta/(1+\delta)$.
+The nonzero eigenvalues of $E_\alpha$ coincide with those of
+$D_\alpha^{-1/2}C^*T^{-1}CD_\alpha^{-1/2}$, the two products
+$LL^*$ and $L^*L$ for $L=T^{-1/2}CD_\alpha^{-1/2}$.
+Congruence proves \eqref{eq:test}; with $D_\alpha>0$ it implies
+$I-E_\alpha>0$. Whiten the inequality linear in $\alpha$ by $K^{-1/2}$
+to obtain the threshold.
+\end{proof}
+Allowing gauge variables to relax can only increase the work of a fixed
+horizontal load in this positive problem. As $\alpha$ increases,
+$D_\alpha^{-1}$ decreases in the Loewner order, so the worst relative
+excess is nonincreasing wherever admissible. If $C=0$ the excess is zero.
+The same calculation bounds horizontal solution error in the $T$-energy
+norm, not full displacement including gauge components.
+
+\paragraph{What the floor cannot tell us.}
+Consider the protected eigenvalue $0$ in the first coordinate of
+\[
+H=\begin{pmatrix}0&0&0\\0&L-1&L-2\\0&L-2&L-2\end{pmatrix},
+\quad G=e_3,\quad L\ge2,\quad \alpha=1,\quad \mu=-1.
+\]
+The constrained and penalized matrices have the same simple floor $0$,
+with other penalized eigenvalues $1$ and $2L-3$. In the coupled
+horizontal direction $T=D=L$ and $C=L-2$. The excess is
+$(L-2)^2/(4L-4)$, unbounded as $L\to\infty$. Even a strictly separated
+common lowest eigenvalue supplies no universal bound of the desired kind.
+
+\paragraph{Relation to classical results.}
+In Brannick et al.\ \cite[Eq.~(3.10), p.~284]{brannick}, put $A_c=T$,
+$S_A=T-CD^{-1}C^*$ and $\gamma^2=\rho_\alpha$. Their strengthened
+Cauchy--Schwarz constant is the norm of $T^{-1/2}CD^{-1/2}$.
+Inverting their Schur spectral-equivalence inequalities gives exactly
+the all-load factor in \eqref{eq:excess}. This is not a new matrix
+inequality. Benzi, Golub and Liesen
+\cite[\S8.2, Eqs.~(8.8)--(8.11)]{benzi} describe the same quadratic
+penalty with constraint matrix $G^*$ and zero constraint data; their
+positive semidefinite original-objective hypothesis need not hold for
+an unpenalized shifted Hessian. The elimination here requires positivity
+of the restriction and the penalized problem. Their discussion explains
+why a very large penalty can be numerically unattractive.
+There is a further useful distinction from mixed constrained PDE methods:
+Greif and Sch\"otzau \cite[\S3, Theorem~3.3 and \S4]{greif}
+use the augmented curl--curl operator to analyze preconditioners for a
+Maxwell saddle system. The constraint remains in the system.
+In our variables one could likewise solve
+\[
+\begin{pmatrix}H-\mu I+\alpha GG^*&G\\G^*&0\end{pmatrix}
+\binom{u}{v}=\binom{Pf}{0},
+\]
+with redundant gauge parameters removed. Its solution $u=PT^{-1}f$
+is independent of the augmentation, since $G^*u=0$ exactly.
+It is dropping this constraint equation, not simply adding a term,
+that changes the response studied here.
+
+\section{The Berger family and a uniform tail}
+Use the conventions of \emph{By Enough, But Not Too Much} \cite{byenough}.
+The metric has squared lengths $(t,1,1)$ relative to the invariant frame
+with Lie bracket $[X_i,X_k]=2\epsilon_{ikl}X_l$. In the orthonormal
+frame the background colour vectors are $(x e_0,y e_1,y e_2)$; the
+colour bracket is the cross product. In the Peter--Weyl sector $V_j$
+of spin $j/2$, the gauge map is the stack of
+\[
+D_i=\rho_i/\sqrt{g_i}+\operatorname{ad}(M_i),\qquad g=(t,1,1).
+\]
+For a real perturbation $a$ the Hessian form is
+\[
+\sum_{i<k}\norm{D_i a_k-D_k a_i-c_{ik}^l a_l}^2
++2\sum_{i<k}\langle F_{ik},[a_i,a_k]\rangle,
+\]
+extended as a Hermitian form to the complex sectors (sum over $l$).
+Here $c_{ik}^l$ are the orthonormal-frame brackets and
+$F_{ik}=[M_i,M_k]-\sum_l c_{ik}^lM_l$. These formulas fix the operator
+normalization.
+
+The earlier box theorem gives the exact sector floor
+\begin{equation}\label{eq:floor}
+\lambda_j=\left(x+\frac{j+2}{\sqrt t}\right)^2+2\sqrt t\,x-y^2
+\end{equation}
+of $A_1$ on
+$\mathcal D=[3,10]_t\times[-3,-3/2]_x\times[1/2,3]_y$,
+with precisely the twist pair. The pair lies in the slice; restriction
+proves the same floor for $S$. Since $GG^*\succeq0$ and annihilates
+this pair, the floor is unchanged at every $\alpha\ge1$.
+This imports the floor theorem, rather than proving it again.
+The global minimum over all nonnegative integral $j$ is obtained at
+the closest such $j$ to $-x\sqrt t-2$ (including possible ties).
+The experiment uses sector-specific shifts $\mu_j=\lambda_j-1$,
+not a common global resolvent shift.
+
+\begin{proposition}[Coupling from noncriticality]\label{prop:gauge}
+At a smooth background, let $b=\operatorname{grad}\mathcal E(A)$ be the
+unshifted Yang--Mills energy gradient under the conventions above.
+Then $H G\xi=[b,\xi]$. If $\sigma_j$ is the least singular value of an
+injective gauge map in sector $j$, then $\norm C\le\norm b_\infty/\sigma_j$.
+\end{proposition}
+\begin{proof}
+For $A^g=g^{-1}Ag+g^{-1}dg$, gauge invariance and the invariant
+$L^2$ metric imply $\operatorname{grad}\mathcal E(A^g)=
+g^{-1}\operatorname{grad}\mathcal E(A)g$.
+Differentiate at $g=\exp(s\xi)$, identifying tangent vectors in the
+affine connection space. This gives $HG\xi=[b,\xi]$.
+A unit vector in $\operatorname{ran}G$ has a preimage of norm at most
+$\sigma_j^{-1}$. The pointwise cross-product estimate and compression
+prove the bound. At a critical background $b=0$, so the coupling vanishes.
+\end{proof}
+
+\begin{theorem}[Uniformly attainable response accuracy]\label{thm:uniform}
+On $\mathcal D$, with $\alpha\ge1$ and shifts $\mu_j\le\lambda_j-\varepsilon$
+for fixed $\varepsilon>0$, the sector gauge maps are injective and
+\begin{equation}\label{eq:tail}
+\rho_{\alpha,j}\le
+\frac{\norm b_\infty^2}
+{\varepsilon\,\sigma_j^2(\varepsilon+(\alpha-1)\sigma_j^2)}.
+\end{equation}
+There is a uniform positive lower bound for $\sigma_j$ on all sectors
+and backgrounds in $\mathcal D$. For every $\delta>0$ a single finite
+$\alpha\ge1$ suffices to meet the all-load tolerance in all sectors on
+that box. For fixed $\alpha\ge1$, the bound is $O(j^{-2})$
+(or $O(j^{-4})$ if $\alpha>1$), uniformly on the box.
+\end{theorem}
+\begin{proof}
+The floor theorem yields $T\ge\varepsilon I$ and
+$A_\alpha-\mu_j I\ge\varepsilon I+(\alpha-1)GG^*$.
+Thus $D_\alpha\ge(\varepsilon+(\alpha-1)\sigma_j^2)I$.
+Use Proposition~\ref{prop:gauge} in the norm estimate for $E_\alpha$.
+
+The Casimir identity $-\sum_i\rho_i^2=j(j+2)I$ gives a large-sector bound:
+\[
+\sigma_j\ge\sqrt{j(j+2)/t}-\sqrt{x^2+2y^2}.
+\]
+The derivative stack has at least the first norm on unit vectors
+and the background stack has at most the second norm. Use the reverse
+triangle inequality when the difference is positive.
+
+If $G\xi=0$, all $D_i\xi=0$. The commutator relation
+$[D_i,D_k]-\sum_l c_{ik}^lD_l=\operatorname{ad}(F_{ik})$
+implies that $\xi$ commutes with all curvatures. Here
+$F_{01}=y(x-2/\sqrt t)e_2$ and $F_{02}=-y(x-2/\sqrt t)e_1$ have
+nonzero orthogonal colour, so their common centralizer is zero.
+This proves injectivity. On the compact box the finitely many low-sector
+least singular values have positive minima; the Casimir bound controls
+the remaining sectors.
+
+For an explicit bound, when $j\le31$, $\norm{D_i}\le j+3$.
+The two commutator identities and Cauchy--Schwarz imply
+\[
+|y(x-2/\sqrt t)|^2\norm{\xi}^2
+\le \left(4(j+3)^2+\frac83\right)\norm{G\xi}^2.
+\]
+Indeed each commutator application is bounded by
+$(j+3)(\norm{D_0\xi}+\norm{D_i\xi})+
+(2/\sqrt t)\norm{D_l\xi}$ with the remaining index $l$.
+The sum of squared brackets on the left dominates the displayed
+left-hand side by orthogonal colour. Since $|y(x-2/\sqrt t)|>1$,
+$\sigma_j>1/69$; for $j\ge32$ the Casimir bound exceeds $5$.
+The homogeneous energy density is
+\[
+\mathcal E=\tfrac12\{2y^2(x-2/\sqrt t)^2+(y^2-2\sqrt t\,x)^2\}.
+\]
+Direct differentiation in the full nine connection components gives
+zero off-diagonals and diagonal gradient components
+\begin{align*}
+b_0&=2y^2(x-2/\sqrt t)-2\sqrt t(y^2-2\sqrt t x),\\
+b_1=b_2&=y(x-2/\sqrt t)^2+y(y^2-2\sqrt t x).
+\end{align*}
+Their magnitudes are less than $268,159,159$ on the box, hence
+$\norm b_\infty<350$. The bound in \eqref{eq:tail} is uniform
+and tends to zero with $\alpha\to\infty$. For large $j$,
+$\sigma_j=\Omega(j)$ gives the asserted upper bounds.
+Use Theorem~\ref{thm:test} when the upper bound is at most
+$\delta/(1+\delta)$.
+\end{proof}
+The estimate is deliberately generous. It establishes an all-sector
+statement, not an optimal numerical weight. The individual finite-sector
+thresholds are sharp. A uniform shift gap is required. For a common shift
+below the global floor by $\varepsilon$, the Hilbert direct sum of
+sectorwise shifted inverses is bounded; summing the nonnegative sector
+work values extends the inequality to square-summable horizontal
+loads. This does not prove a statement for arbitrary connections,
+resolvents at poles, or a discretization that changes the slice.
+
+\section{What the independent load found}
+Before computing I fixed $t\in\{4,9\}$, $x\in\{-3,-2,-3/2\}$,
+$y\in\{1/2,3/2,3\}$ and $j\in\{0,2,4,8,12\}$: 18 backgrounds,
+five sectors per background. The shifts were $\mu_j=\lambda_j-1$.
+Table~\ref{tab:weights} gives both frozen tolerances and all six weights.
+A nonpositive shifted matrix is refused and counts in the denominator
+but not as a success. The registration and first-run evidence are preserved.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Penalty $\alpha$ & Admissible & Within 1\% & Within 5\%\\
+\midrule
+$1/4$ &82&2&7\\
+$1$   &90&4&14\\
+$4$   &90&12&27\\
+$16$  &90&23&47\\
+$64$  &90&43&82\\
+$256$ &90&75&90\\
+\bottomrule
+\end{tabular}
+\caption{Numerical decisions from all 90 registered problems per weight.
+A success is a case in which every horizontal load meets the tolerance.}
+\label{tab:weights}
+\end{table}
+At $\alpha=1$ the exact floor theorem covers every case, yet 86 of 90
+numerical work tests fail one percent. Numerical thresholds for the
+semidefinite condition range from 0 to 452.074512 at one percent and
+0 to 85.061776 at five percent. Figure~\ref{fig:response} shows one
+of the registered rows at the weights $\alpha\ge1$.
+
+\subsection{Exact certificates}\label{sec:exact}
+I independently differentiated the $j=0$ energy in nine real connection
+components and constructed $G$ from the colour brackets. For all 18
+homogeneous cases use rational bases $P,Q$ of the two orthogonal
+spaces: the shifted blocks now use their Gram matrices instead of
+identity matrices. Congruence gives the same test \eqref{eq:test}.
+Leading principal minors certify positive definiteness; all principal
+minors certify the $3\times3$ tolerance matrix. Fifteen cases provably
+fail one percent at unit penalty. At $(4,-2,3,0)$ the floor is $-16$,
+shift $-17$, and the ambient horizontal load
+\[
+F=(0,-3/2,0,1,0,0,0,0,0)^T
+\]
+has work values from independent rational solves
+\[
+J_0=\frac{169}{792},\qquad J_1=\frac{31}{108},\qquad
+\frac{J_1}{J_0}-1=\frac{175}{507}.
+\]
+Its one-percent threshold for all loads is enclosed between
+$2113095/16384$ and $264137/2048$ (about $128.973$).
+
+The largest excess \emph{observed at unit penalty in the registered panel}
+is at $(9,-3/2,1/2,2)$. After the registered computation I recast $V_2$
+as the real adjoint representation $\rho_i=2[e_i,\cdot]$, unitarily
+equivalent to spin one. Since $\sqrt t=3$ the problem is rational.
+Exact congruence elimination proves $A_1+(83/9)I\succeq0$ of rank
+25 in dimension 27; the two null directions are horizontal. This
+certifies the floor and multiplicity directly for this case.
+With shift $-92/9$ the rational tolerance test is negative at
+$\delta=1.53058104$ and strictly positive at $\delta=1.53058105$:
+\[
+1.53058104 < \max_{f\ne0}(J_1/J_0-1) < 1.53058105 .
+\]
+This encloses the one case, not the maximum over the entire box;
+the case selection is post hoc. In the real basis (frame, colour,
+orbital, zero-based indices), a unit horizontal load has nonzero
+components, to the shown precision:
+\[
+\begin{array}{r|rrrrrr}
+\text{index}&5&7&11&15&19&21\\
+\hline
+F_i&-.65005924&-.65005924&-.02504840&.27712012&-.02504840&.27712012
+\end{array}
+\]
+The archived load is rational before Euclidean normalization; the
+rounded display is not the certificate. The normalized exact load
+gives $0.0278164011590$ and $0.0703916574393$ in the constrained and
+unit-penalty solves (rounded), with exact quotient inside the same
+enclosure. A separate rational elimination of the ambient constrained
+saddle system and the full shifted penalized matrix reproduces both
+unrounded work values with exactly zero residuals, without the slice
+basis or the Schur test. This is work under one load, not displacement error,
+typical error, or a measurement of flow.
+
+\subsection{Checks that do not use the floor as their answer}
+The registered implementation checks orthogonality, reconstruction,
+full shifted solve residual, Schur reading and worst-load scalar
+reading. Over admissible registered cases direct versus Schur and
+direct versus worst-load excesses differ by at most
+$1.38\cdot10^{-13}$ and $1.16\cdot10^{-13}$ respectively.
+The largest relative solve residual is $5.32\cdot10^{-13}$.
+Controls have zero gauge rank or zero coupling, and a two-dimensional
+coupled example with exact excess $1/(2\alpha-1)$ for $\alpha>1/2$
+(refused otherwise). Round flat and Maurer--Cartan half-background
+controls verify critical decoupling.
+
+In a second implementation I used a cyclically rotated spin basis,
+direct linear-curvature and flux assembly, QR rather than SVD, and the
+generalized eigenvalue of two direct response matrices. All 90 cases and
+six weights match the admissibility decisions; largest excess difference
+$4.53\cdot10^{-14}$. It imports neither of the first-run matrix builders.
+This is numerical agreement, not interval certification of all 90
+cases. Exact receipt replay independently checks 288 rational matrix
+tests in the homogeneous cases and the rational load above.
+As a separate check of the analytic tail, the gradient was verified
+symbolically in all nine connection components and the identity
+$HG\xi=[b,\xi]$ was checked in every independently rebuilt sector;
+largest relative Frobenius residual $5.10\cdot10^{-15}$.
+This validates the normalization and sign used in the analytical proof,
+not the proof by sampling.
+
+\section{Position and limits}
+The question was prompted by B\'elusca-Ma\"ito, Ilakovac,
+Ma{\dj}or-Bo\v{z}inovi\'c and St\"ockinger's one-loop study
+\cite[\S6]{one} and the two-loop work with K\"uhler \cite[\S8.3]{two}.
+In the latter, finite counterterms calculated from Slavnov--Taylor
+breaking insertions were checked against ordinary diagram calculations
+of the Ward relations (8.12)--(8.14), including photon transversality
+and the fermion self-energy/vertex relation. Though the Ward relations
+follow from the restored identity, computing them differently tests
+the calculation. That suggested my question here: after a modification
+passes one test, which other answers should still be checked?
+The analogy stops there. This classical penalty is not a
+symmetry-restoring BRST counterterm; the work is not a quantum Green
+function or a calculation of perturbative renormalization.
+
+The general block result and penalty method are classical.
+My earlier \emph{What the Gauge Cannot Reach} \cite{gauge} already gives
+the selection rule, critical decoupling, eigenvalue nesting and the
+leading correction to slice eigenvalues. The new question is work
+under horizontal loading. The contribution here is the registered
+contrast on the certified Berger box, the rational witnesses and
+thresholds and the all-sector tail estimate combining gauge equivariance,
+the sector floor and the Casimir. The sharp finite-sector test does
+not give the smallest single weight over the whole box. The literature
+comparison identifies the close linear-algebra antecedents; priority
+over the whole gauge and penalty literature is not claimed.
+
+\paragraph{Reproduction.}
+The private companion includes the frozen \texttt{REGISTRATION.md},
+the archive-pinned builders in \texttt{source.zip}, \texttt{run\_response.py},
+\texttt{numeric.json}, \texttt{exact-j0.json}, \texttt{controls.json},
+\texttt{summary.json} and first-run log. \texttt{verify\_receipts.py}
+replays the rational certificates. \texttt{audit\_response.py} constructs
+the 90 cases independently and records the adjoint representation
+certificate in \texttt{independent-audit.json}. \texttt{figure.py} reads
+only recorded data. \texttt{audit\_tail.py} records the additional
+coupling and bound checks in \texttt{tail-audit.json}.
+\texttt{verify\_load.py} replays the exact adjoint load via the saddle
+system and records \texttt{load-replay.json}.
+The computations use archive-pinned mathematical
+builders; no live GIGI engine execution is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{benzi} M. Benzi, G. H. Golub and J. Liesen,
+Numerical solution of saddle point problems,
+\emph{Acta Numerica} 14 (2005), 1--137.
+\href{https://page.math.tu-berlin.de/~liesen/Publicat/BenGolLie05.pdf}{Full text}, \S8.2.
+\bibitem{brannick} J. Brannick, A. Frommer, K. Kahl, S. MacLachlan and
+L. Zikatanov, Adaptive reduction-based multigrid for nearly singular and highly
+disordered physical systems, \emph{ETNA} 37 (2010), 276--295.
+\href{https://etna.ricam.oeaw.ac.at/vol.37.2010/pp276-295.dir/pp276-295.pdf}{Full text}, p.~284.
+\bibitem{greif} C. Greif and D. Sch\"otzau, Preconditioners for the discretized
+time-harmonic Maxwell equations in mixed form, \emph{Numerical Linear
+Algebra with Applications} 14 (2007), 281--297.
+\href{https://www.cs.ubc.ca/sites/default/files/tr/2006/TR-2006-01_0.pdf}{Technical report}, \S\S3--4.
+\bibitem{byenough} B. R. Davis, \emph{By Enough, But Not Too Much:
+Where the Twist Is the Floor of the Yang--Mills Hessian on Berger Spheres},
+version 2 (2026). \href{https://doi.org/10.5281/zenodo.25068826}{DOI: 10.5281/zenodo.25068826};
+\href{https://www.davisgeometric.com/research/papers/by-enough}{research record}.
+Source pin \texttt{991d3775}, theorem \emph{The floor on a domain}.
+\bibitem{gauge} B. R. Davis, \emph{What the Gauge Cannot Reach:
+A Selection Rule and an Edge Law for Gauge-Fixed Spectra},
+living draft, version 0.6 (2026), \S1, source pin \texttt{44e7e15a}.
+\bibitem{one} H. B\'elusca-Ma\"ito, A. Ilakovac, M. Ma{\dj}or-Bo\v{z}inovi\'c
+and D. St\"ockinger, Dimensional Regularization and Breitenlohner--Maison /
+'t Hooft--Veltman Scheme for $\gamma_5$ applied to Chiral YM Theories:
+Full One-Loop Counterterm and RGE Structure,
+\href{https://arxiv.org/abs/2004.14398v2}{arXiv:2004.14398v2} (2020).
+\bibitem{two} H. B\'elusca-Ma\"ito, A. Ilakovac, P. K\"uhler,
+M. Ma{\dj}or-Bo\v{z}inovi\'c and D. St\"ockinger,
+Two-loop application of the Breitenlohner--Maison/'t Hooft--Veltman scheme
+with non-anticommuting $\gamma_5$: Full renormalization and
+symmetry-restoring counterterms in an abelian chiral gauge theory,
+\href{https://arxiv.org/abs/2109.11042v2}{arXiv:2109.11042v2} (2021);
+\emph{JHEP} 11 (2021) 159.
+\end{thebibliography}
+\endgroup
+\end{document}

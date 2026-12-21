@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "The Right Energy, the Wrong Response: Sharp penalty thresholds for constrained linear response on Berger spheres",
+    "creators": [{"name": "Davis, Bee Rosa", "affiliation": "Davis Geometric", "orcid": "0009-0009-8034-4308"}],
+    "description": "@description.html",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1",
+    "language": "eng",
+    "keywords": ["Yang–Mills Hessian", "Berger sphere", "constrained linear response", "quadratic penalty", "gauge orthogonality", "Schur complement"],
+    "notes": "MSC 2020: 58E15, 81T13, 15A42, 65F10. Manuscript and original figure CC BY 4.0; repository code, style and archived evidence retain PolyForm Noncommercial License 1.0.0 (RIGHTS.md). This work received no funding. The author declares no competing interests.",
+    "related_identifiers": [
+      {"identifier": "https://github.com/nurdymuny/gigi/tree/38c292af470743d719b5b82a20963f188537482b/docs/papers/right-energy-wrong-response", "relation": "isSupplementedBy", "scheme": "url"},
+      {"identifier": "10.5281/zenodo.25068826", "relation": "references", "scheme": "doi"},
+      {"identifier": "10.1007/JHEP08(2020)024", "relation": "references", "scheme": "doi"},
+      {"identifier": "10.1007/JHEP11(2021)159", "relation": "references", "scheme": "doi"}
+    ]
+  }
+}

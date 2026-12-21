@@ -14,7 +14,7 @@
 \large Sharp penalty thresholds for constrained linear response on Berger spheres}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (private working draft)}
+\date{December 2026 (review draft)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -38,6 +38,8 @@ floors. The block inequalities themselves are classical.
 \end{abstract}
 \noindent\textbf{Keywords.} Yang--Mills Hessian; Berger sphere; constrained response;
 quadratic penalty; gauge orthogonality; Schur complement.
+
+\noindent\textbf{MSC 2020.} 58E15, 81T13, 15A42, 65F10.
 
 \section*{In plain words}
 If I know the easiest way to disturb a field, do I also know how the field
@@ -88,6 +90,11 @@ let
 T=S-\mu I,\qquad D_\alpha=B-\mu I+\alpha K,\qquad
 A_\alpha=H+\alpha GG^*.
 \]
+For the Yang--Mills application this is the quadratic background
+gauge-fixing family: adding
+$\norm{G^*a}^2/(2\xi_{\rm gf})$ to the quadratic energy gives
+$\alpha=1/\xi_{\rm gf}$, with unit weight corresponding to background
+Feynman gauge in this normalization \cite[Eqs.~(2.35)--(2.37)]{suzuki}.
 For a nonzero horizontal load $Pf$ define
 \[
 J_0(f)=f^*T^{-1}f,\qquad
@@ -168,6 +175,8 @@ $(L-2)^2/(4L-4)$, unbounded as $L\to\infty$. Even a strictly separated
 common lowest eigenvalue supplies no universal bound of the desired kind.
 
 \paragraph{Relation to classical results.}
+The strengthened Cauchy--Buniakowskii--Schwarz inequality and its
+multilevel applications are surveyed by Eijkhout and Vassilevski \cite{eijkhout}.
 In Brannick et al.\ \cite[Eq.~(3.10), p.~284]{brannick}, put $A_c=T$,
 $S_A=T-CD^{-1}C^*$ and $\gamma^2=\rho_\alpha$. Their strengthened
 Cauchy--Schwarz constant is the norm of $T^{-1/2}CD^{-1/2}$.
@@ -202,11 +211,11 @@ frame the background colour vectors are $(x e_0,y e_1,y e_2)$; the
 colour bracket is the cross product. In the Peter--Weyl sector $V_j$
 of spin $j/2$, the gauge map is the stack of
 \[
-D_i=\rho_i/\sqrt{g_i}+\operatorname{ad}(M_i),\qquad g=(t,1,1).
+\nabla_i=\rho_i/\sqrt{g_i}+\operatorname{ad}(M_i),\qquad g=(t,1,1).
 \]
 For a real perturbation $a$ the Hessian form is
 \[
-\sum_{i<k}\norm{D_i a_k-D_k a_i-c_{ik}^l a_l}^2
+\sum_{i<k}\norm{\nabla_i a_k-\nabla_k a_i-c_{ik}^l a_l}^2
 +2\sum_{i<k}\langle F_{ik},[a_i,a_k]\rangle,
 \]
 extended as a Hermitian form to the complex sectors (sum over $l$).
@@ -236,15 +245,21 @@ Then $H G\xi=[b,\xi]$. If $\sigma_j$ is the least singular value of an
 injective gauge map in sector $j$, then $\norm C\le\norm b_\infty/\sigma_j$.
 \end{proposition}
 \begin{proof}
-For $A^g=g^{-1}Ag+g^{-1}dg$, gauge invariance and the invariant
-$L^2$ metric imply $\operatorname{grad}\mathcal E(A^g)=
-g^{-1}\operatorname{grad}\mathcal E(A)g$.
-Differentiate at $g=\exp(s\xi)$, identifying tangent vectors in the
+For $A^h=h^{-1}Ah+h^{-1}dh$, gauge invariance and the invariant
+$L^2$ metric imply $\operatorname{grad}\mathcal E(A^h)=
+h^{-1}\operatorname{grad}\mathcal E(A)h$.
+Differentiate at $h=\exp(s\xi)$, identifying tangent vectors in the
 affine connection space. This gives $HG\xi=[b,\xi]$.
 A unit vector in $\operatorname{ran}G$ has a preimage of norm at most
 $\sigma_j^{-1}$. The pointwise cross-product estimate and compression
 prove the bound. At a critical background $b=0$, so the coupling vanishes.
 \end{proof}
+The disappearance of this particular horizontal gauge-parameter
+dependence at a critical field has a qualitative parallel in
+Nielsen's analysis of the gauge dependence of the quantum effective
+potential \cite{nielsen}. Here it follows from classical gauge
+equivariance and the block inverse, under the admissibility condition;
+no quantum identity or gauge-independent quantum observable is derived.
 
 \begin{theorem}[Uniformly attainable response accuracy]\label{thm:uniform}
 On $\mathcal D$, with $\alpha\ge1$ and shifts $\mu_j\le\lambda_j-\varepsilon$
@@ -274,8 +289,8 @@ The derivative stack has at least the first norm on unit vectors
 and the background stack has at most the second norm. Use the reverse
 triangle inequality when the difference is positive.
 
-If $G\xi=0$, all $D_i\xi=0$. The commutator relation
-$[D_i,D_k]-\sum_l c_{ik}^lD_l=\operatorname{ad}(F_{ik})$
+If $G\xi=0$, all $\nabla_i\xi=0$. The commutator relation
+$[\nabla_i,\nabla_k]-\sum_l c_{ik}^l\nabla_l=\operatorname{ad}(F_{ik})$
 implies that $\xi$ commutes with all curvatures. Here
 $F_{01}=y(x-2/\sqrt t)e_2$ and $F_{02}=-y(x-2/\sqrt t)e_1$ have
 nonzero orthogonal colour, so their common centralizer is zero.
@@ -283,15 +298,15 @@ This proves injectivity. On the compact box the finitely many low-sector
 least singular values have positive minima; the Casimir bound controls
 the remaining sectors.
 
-For an explicit bound, when $j\le31$, $\norm{D_i}\le j+3$.
+For an explicit bound, when $j\le31$, $\norm{\nabla_i}\le j+3$.
 The two commutator identities and Cauchy--Schwarz imply
 \[
 |y(x-2/\sqrt t)|^2\norm{\xi}^2
 \le \left(4(j+3)^2+\frac83\right)\norm{G\xi}^2.
 \]
 Indeed each commutator application is bounded by
-$(j+3)(\norm{D_0\xi}+\norm{D_i\xi})+
-(2/\sqrt t)\norm{D_l\xi}$ with the remaining index $l$.
+$(j+3)(\norm{\nabla_0\xi}+\norm{\nabla_i\xi})+
+(2/\sqrt t)\norm{\nabla_l\xi}$ with the remaining index $l$.
 The sum of squared brackets on the left dominates the displayed
 left-hand side by orthogonal colour. Since $|y(x-2/\sqrt t)|>1$,
 $\sigma_j>1/69$; for $j\ge32$ the Casimir bound exceeds $5$.
@@ -313,8 +328,20 @@ Use Theorem~\ref{thm:test} when the upper bound is at most
 $\delta/(1+\delta)$.
 \end{proof}
 The estimate is deliberately generous. It establishes an all-sector
-statement, not an optimal numerical weight. The individual finite-sector
-thresholds are sharp. A uniform shift gap is required. For a common shift
+statement, not an optimal numerical weight. For example, at $\varepsilon=1$
+and $\delta=1/100$, inserting $\norm b_\infty<350$ and
+$\sigma_j>1/69$ into \eqref{eq:tail} gives the sufficient weight
+\[
+\alpha\ \ge\ 1+69^2(101\cdot350^2\cdot69^2-1)
+\ \approx\ 2.80\times10^{14}.
+\]
+Compare this with the largest numerically observed one-percent threshold
+of about $452.07$ in Table~\ref{tab:weights}'s panel. Even using the
+Casimir bound, at $\alpha=1$, $\varepsilon=1$, the upper estimate for
+$\rho$ drops below $1$ at $j\ge1123$ on the full box, and below
+$1/101$ at $j\ge11139$. These sufficient cutoffs are not the first sectors
+where the response is accurate; a smaller useful uniform bound remains open.
+The individual finite-sector thresholds are sharp. A uniform shift gap is required. For a common shift
 below the global floor by $\varepsilon$, the Hilbert direct sum of
 sectorwise shifted inverses is bounded; summing the nonnegative sector
 work values extends the inequality to square-summable horizontal
@@ -322,7 +349,9 @@ loads. This does not prove a statement for arbitrary connections,
 resolvents at poles, or a discretization that changes the slice.
 
 \section{What the independent load found}
-Before computing I fixed $t\in\{4,9\}$, $x\in\{-3,-2,-3/2\}$,
+I froze the registration locally before the first computation; its
+subsequent GitHub archive does not supply an independent pre-run timestamp.
+I fixed $t\in\{4,9\}$, $x\in\{-3,-2,-3/2\}$,
 $y\in\{1/2,3/2,3\}$ and $j\in\{0,2,4,8,12\}$: 18 backgrounds,
 five sectors per background. The shifts were $\mu_j=\lambda_j-1$.
 Table~\ref{tab:weights} gives both frozen tolerances and all six weights.
@@ -363,7 +392,7 @@ minors certify the $3\times3$ tolerance matrix. Fifteen cases provably
 fail one percent at unit penalty. At $(4,-2,3,0)$ the floor is $-16$,
 shift $-17$, and the ambient horizontal load
 \[
-F=(0,-3/2,0,1,0,0,0,0,0)^T
+\ell=(0,-3/2,0,1,0,0,0,0,0)^T
 \]
 has work values from independent rational solves
 \[
@@ -393,7 +422,7 @@ components, to the shown precision:
 \begin{array}{r|rrrrrr}
 \text{index}&5&7&11&15&19&21\\
 \hline
-F_i&-.65005924&-.65005924&-.02504840&.27712012&-.02504840&.27712012
+\ell_i&-.65005924&-.65005924&-.02504840&.27712012&-.02504840&.27712012
 \end{array}
 \]
 The archived load is rational before Euclidean normalization; the
@@ -461,7 +490,7 @@ comparison identifies the close linear-algebra antecedents; priority
 over the whole gauge and penalty literature is not claimed.
 
 \paragraph{Reproduction.}
-The private companion includes the frozen \texttt{REGISTRATION.md},
+The \href{https://github.com/nurdymuny/gigi/tree/research/gauge-response/docs/papers/right-energy-wrong-response}{review companion} includes the frozen \texttt{REGISTRATION.md},
 the archive-pinned builders in \texttt{source.zip}, \texttt{run\_response.py},
 \texttt{numeric.json}, \texttt{exact-j0.json}, \texttt{controls.json},
 \texttt{summary.json} and first-run log. \texttt{verify\_receipts.py}
@@ -474,6 +503,16 @@ coupling and bound checks in \texttt{tail-audit.json}.
 system and records \texttt{load-replay.json}.
 The computations use archive-pinned mathematical
 builders; no live GIGI engine execution is claimed.
+
+\paragraph{Status.}
+\textsc{Proved}: the sharp block test and the uniform bound under the
+stated box and shift hypotheses. \textsc{Certified}: the rational
+homogeneous checks and the selected adjoint-case enclosure.
+\textsc{Computed}: the remaining panel decisions and sampled thresholds.
+\textsc{Open}: a practical sharp weight uniform on the entire box.
+
+\paragraph{Funding and competing interests.}
+Author declarations to be confirmed before deposit.
 
 \begingroup\small
 \begin{thebibliography}{9}
@@ -497,11 +536,15 @@ Source pin \texttt{991d3775}, theorem \emph{The floor on a domain}.
 \bibitem{gauge} B. R. Davis, \emph{What the Gauge Cannot Reach:
 A Selection Rule and an Edge Law for Gauge-Fixed Spectra},
 living draft, version 0.6 (2026), \S1, source pin \texttt{44e7e15a}.
+GIGI branch \texttt{docs/gauge-exact-identities},
+\href{https://github.com/nurdymuny/gigi/blob/44e7e15a7ff9d610e37136772cf4baf02ea99690/docs/papers/what-the-gauge-cannot-reach/paper.tex}{pinned manuscript source}.
 \bibitem{one} H. B\'elusca-Ma\"ito, A. Ilakovac, M. Ma{\dj}or-Bo\v{z}inovi\'c
 and D. St\"ockinger, Dimensional Regularization and Breitenlohner--Maison /
 't Hooft--Veltman Scheme for $\gamma_5$ applied to Chiral YM Theories:
 Full One-Loop Counterterm and RGE Structure,
-\href{https://arxiv.org/abs/2004.14398v2}{arXiv:2004.14398v2} (2020).
+\emph{JHEP} 08 (2020) 024.
+\href{https://doi.org/10.1007/JHEP08(2020)024}{DOI};
+\href{https://arxiv.org/abs/2004.14398v2}{arXiv:2004.14398v2}.
 \bibitem{two} H. B\'elusca-Ma\"ito, A. Ilakovac, P. K\"uhler,
 M. Ma{\dj}or-Bo\v{z}inovi\'c and D. St\"ockinger,
 Two-loop application of the Breitenlohner--Maison/'t Hooft--Veltman scheme
@@ -509,6 +552,18 @@ with non-anticommuting $\gamma_5$: Full renormalization and
 symmetry-restoring counterterms in an abelian chiral gauge theory,
 \href{https://arxiv.org/abs/2109.11042v2}{arXiv:2109.11042v2} (2021);
 \emph{JHEP} 11 (2021) 159.
+\bibitem{eijkhout} V. Eijkhout and P. S. Vassilevski, The role of the
+strengthened Cauchy--Buniakowskii--Schwarz inequality in multilevel
+methods, \emph{SIAM Review} 33 (1991), 405--419.
+\href{https://doi.org/10.1137/1033098}{DOI}.
+\bibitem{suzuki} H. Suzuki, Background field method in the gradient flow,
+\emph{PTEP} 2015 (2015), 103B03.
+\href{https://doi.org/10.1093/ptep/ptv139}{DOI};
+\href{https://arxiv.org/abs/1507.02360}{arXiv:1507.02360}.
+\bibitem{nielsen} N. K. Nielsen, On the gauge dependence of spontaneous
+symmetry breaking in gauge theories, \emph{Nuclear Physics B} 101
+(1975), 173--188.
+\href{https://doi.org/10.1016/0550-3213(75)90301-6}{DOI}.
 \end{thebibliography}
 \endgroup
 \end{document}

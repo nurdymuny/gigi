@@ -5,7 +5,7 @@ its proof and source, original research receipts, and independent validation.
 The registration was frozen locally before the first run; this GitHub commit
 archives it afterward, not as an independent pre-run timestamp.
 
-- [Read the eight-page draft](paper.pdf).
+- [Read the revised draft](paper.pdf).
 - [LaTeX source](paper.tex) and [figure](floor-response.pdf).
 - [Original registration](REGISTRATION.md) and [first-run results](summary.json).
 - [Mathematical audit, comparison with prior literature, and reproduction instructions](REVIEW.md).
@@ -18,6 +18,11 @@ case is independently enclosed by rational arithmetic. It is not a claimed
 global maximum on the parameter box. The draft also proves a uniform tail
 bound, conditional on the existing box floor and a fixed positive shift gap.
 
-The original logs and receipts are immutable evidence; do not rerun the
+The original registration, logs and receipts are immutable evidence; do not rerun the
 first-run script on this directory. Use a scratch copy for verification.
 See [SHA256SUMS](SHA256SUMS) for the archived bytes.
+
+The revision following independent review adds numerical scale to the
+all-sector estimate, clarifies registration provenance and notation, and
+expands the references. See REVIEW.md for the response and remaining
+declaration check.

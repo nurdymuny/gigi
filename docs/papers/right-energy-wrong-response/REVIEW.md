@@ -1,7 +1,7 @@
 # The Right Energy, the Wrong Response
 
-Working draft and independent mathematical audit, shared on a review branch.
-No release approval or live engine claim. Earlier registered artifacts
+Version 1 and independent mathematical audit, shared on the research branch.
+No live engine claim. Earlier registered artifacts
 are preserved.
 
 ## Novelty and source ledger
@@ -51,8 +51,10 @@ required. The follow-up revision adds:
 - Unambiguous notation for covariant derivative, ambient load and gauge
   group element, status/MSC labels, and the published one-loop citation
   (JHEP 08 (2020) 024), plus a direct link to the earlier living manuscript.
-- Funding and competing-interest declarations require author confirmation
-  before deposit. No research computation or registered result was changed.
+- The author confirmed no funding and no competing interests before deposit.
+  The final manuscript uses the same declarations as the earlier papers.
+  The equation numbers for Suzuki are explicitly from the arXiv edition.
+  No research computation or registered result was changed.
 
 ## Discrepancies and repair log
 

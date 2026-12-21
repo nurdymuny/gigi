@@ -14,7 +14,7 @@
 \large Sharp penalty thresholds for constrained linear response on Berger spheres}
 \author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
 {\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
-\date{December 2026 (review draft)}
+\date{December 2026 (version 1)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -93,8 +93,9 @@ A_\alpha=H+\alpha GG^*.
 For the Yang--Mills application this is the quadratic background
 gauge-fixing family: adding
 $\norm{G^*a}^2/(2\xi_{\rm gf})$ to the quadratic energy gives
-$\alpha=1/\xi_{\rm gf}$, with unit weight corresponding to background
-Feynman gauge in this normalization \cite[Eqs.~(2.35)--(2.37)]{suzuki}.
+$\alpha=1/\xi_{\rm gf}$ (Suzuki's $\lambda_0$), with unit weight
+corresponding to background Feynman gauge in this normalization
+\cite[arXiv Eqs.~(2.35)--(2.37)]{suzuki}.
 For a nonzero horizontal load $Pf$ define
 \[
 J_0(f)=f^*T^{-1}f,\qquad
@@ -489,11 +490,14 @@ not give the smallest single weight over the whole box. The literature
 comparison identifies the close linear-algebra antecedents; priority
 over the whole gauge and penalty literature is not claimed.
 
+\begingroup\raggedright
 \paragraph{Reproduction.}
-The \href{https://github.com/nurdymuny/gigi/tree/research/gauge-response/docs/papers/right-energy-wrong-response}{review companion} includes the frozen \texttt{REGISTRATION.md},
-the archive-pinned builders in \texttt{source.zip}, \texttt{run\_response.py},
-\texttt{numeric.json}, \texttt{exact-j0.json}, \texttt{controls.json},
-\texttt{summary.json} and first-run log. \texttt{verify\_receipts.py}
+The frozen registration and outputs are in the \href{https://github.com/nurdymuny/gigi/tree/research/gauge-response/docs/papers/right-energy-wrong-response}{research companion}.
+It includes \texttt{REGISTRATION.md}, the archive-pinned builders in
+\texttt{source.zip}, and the original script \texttt{run\_response.py}.
+The first-run log, numerical and rational receipts
+(\texttt{numeric.json} and \texttt{exact-j0.json}), controls and
+\texttt{summary.json} are archived unchanged. The script \texttt{verify\_receipts.py}
 replays the rational certificates. \texttt{audit\_response.py} constructs
 the 90 cases independently and records the adjoint representation
 certificate in \texttt{independent-audit.json}. \texttt{figure.py} reads
@@ -503,6 +507,7 @@ coupling and bound checks in \texttt{tail-audit.json}.
 system and records \texttt{load-replay.json}.
 The computations use archive-pinned mathematical
 builders; no live GIGI engine execution is claimed.
+\par\endgroup
 
 \paragraph{Status.}
 \textsc{Proved}: the sharp block test and the uniform bound under the
@@ -512,7 +517,7 @@ homogeneous checks and the selected adjoint-case enclosure.
 \textsc{Open}: a practical sharp weight uniform on the entire box.
 
 \paragraph{Funding and competing interests.}
-Author declarations to be confirmed before deposit.
+This work received no funding. The author declares no competing interests.
 
 \begingroup\small
 \begin{thebibliography}{9}

@@ -1,0 +1,7 @@
+eps=     0: smallest roots by spin S0:1.000000000000, S1:1.101867871379, S2:1.333333333333 | first=S0
+eps= 1/160: smallest roots by spin S0:1.000001929017, S1:1.101318204982, S2:1.329763310995 | first=S0 | (t6-1)/eps^2 = 0.04938283
+eps=  1/80: smallest roots by spin S0:1.000007622021, S1:1.100788182988, S2:1.326268509100 | first=S0 | (t6-1)/eps^2 = 0.04878093
+eps=  1/40: smallest roots by spin S0:1.000029762961, S1:1.099783836029, S2:1.319495284506 | first=S0 | (t6-1)/eps^2 = 0.04762074
+eps=  1/20: smallest roots by spin S0:1.000113651462, S1:1.097977396829, S2:1.306754501626 | first=S0 | (t6-1)/eps^2 = 0.04546058
+eps=  1/10: smallest roots by spin S0:1.000416855617, S1:1.095036096807, S2:1.284082437034 | first=S0 | (t6-1)/eps^2 = 0.04168556
+eps=     1: smallest roots by spin S0:1.016218122214, S1:1.086748120928, S2:1.121608476442 | first=S0 | (t6-1)/eps^2 = 0.01621812

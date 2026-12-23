@@ -44,8 +44,9 @@ multiplet unless the increments are 2-periodic, and 2-periodic
 increments are precisely the uniform and alternating rings where the
 exact singlet lives. In particular, every period-three ring whose three
 couplings are not all equal keeps the polarized multiplet as its only
-ground spin at its boundary. The exact threshold and winning spin for
-longer finite rings remain open.
+ground spin at its boundary. Off a 2-periodic ring, the handoff leaves
+the boundary exactly at second order in the modulation (Section 3.4).
+The exact threshold and winning spin for longer finite rings remain open.
 
 ## 2. Convention and structural floor
 
@@ -237,6 +238,96 @@ magnetization). Open chains of seven and eight sites whose only generic
 window sits at one end are rigid. The fully 2-periodic control has
 modular nullity min(k,N-k)+1. These check the theorem; they are not
 its proof.
+
+### 3.4 The handoff leaves the boundary at second order (post hoc)
+
+Added December 23, 2026, after the one-site extension was independently
+checked.
+
+For window i write p,q,r = x_i, x_(i+1), x_(i+2), and fix every spin
+outside sites i..i+3, with exactly two down spins inside. Label the six
+inside amplitudes by their down pair in local coordinates 0..3:
+A=f(01), B=f(02), C=f(03), D=f(12), E=f(13), F=f(23). The four kernel
+rows of Section 3.1 on this slice are
+
+    R1 = p A - (p+q) B + q D,
+    R2 = q C - (p+q) E + p F,
+    R3 = q D - (q+r) E + r F,
+    R4 = r A - (q+r) B + q C .
+
+**Window identity.** For every increment triple, exactly,
+
+    R1 + R2 - R3 - R4 = (p - r) W,    W = A - B - E + F .
+
+On a generic window W therefore vanishes on every kernel vector. On a
+degenerate window (p = r) the slice kernel is the affine plane of
+Section 3.1 plus the vector (A,B,C,D,E,F) = (1, 0, -p/q, -p/q, 0, 1),
+on which W = 2. Affine slices lie in the kernel for every p, q, r, so W
+vanishes on them. Hence W = 0 on a degenerate window's slice forces the
+slice to be affine.
+
+**Window criterion.** Let n >= 5, take any positive increments, and let
+psi be a critical zero mode of the ring. If at one window W vanishes on
+every two-down slice of psi, then psi lies in the polarized multiplet.
+
+*Proof.* The slices at that window are affine: by the base computation
+if the window is generic, by the paragraph above if it is degenerate.
+Cut the ring at a bond outside the window. The extension step of
+Section 3.3 uses only the triangle equations and the affine form of the
+slices, so it applies to the slices of the single vector psi, with the
+one-up equation in place of spin flip for nearly full segments.
+Extending site by site in both directions makes psi affine on the cut
+chain, and the wrap equation of Section 3.2 removes the slope. []
+
+**Theorem (quadratic displacement).** Let n >= 6 be even, x0 2-periodic
+and y not 2-periodic. Take increments x(eps) = x0 + eps y with unit
+next-nearest weights, and let t_n(eps) be the first loss of positivity
+on the complement of the polarized multiplet. There are c, C > 0 such
+that, for all small eps != 0,
+
+    c eps^2 <= t_n(eps) - 1 <= C eps^2 .
+
+*Proof.* Write K(eps) = sum_i Q_i and N_P = sum_i P_(i,i+2). Then
+(H - E_F)/4 = K(eps) - (t-1) N_P, and t_n(eps) - 1 is the least value
+of <psi,K psi>/<psi,N_P psi> over the complement of the polarized
+multiplet. Let Z be the zero modes of K(0) in that complement; it
+contains the singlet of Dmitriev, Krivnov and Ovchinnikov. Every z in Z
+has <z,N_P z> > 0: if N_P z = 0, then <z,K(0) z> = 0 forces every
+nearest-neighbour singlet projection to vanish, and z would be
+polarized.
+
+Upper bound: K(eps) >= 0 and K(0) z = 0, so <z,K(eps) z> = O(eps^2) for
+a fixed z in Z.
+
+Lower bound: positivity also removes the first-order term on Z. The
+small eigenvalues of K(eps) on the complement are therefore eps^2 times
+the eigenvalues of the second-order form
+
+    E_2(z) = min_phi lim eps^(-2) <z + eps phi, K(eps)(z + eps phi)>,
+
+up to higher order (Kato's reduction). K(eps) is a positive combination
+of the rank-two projectors of Section 2, so E_2(z) = 0 forces every
+local row of z + eps phi to be O(eps^2). At a window with
+y_i != y_(i+2), the window identity then gives eps (y_i - y_(i+2)) W(z)
+= O(eps^2). So W(z) = 0 on every slice there, and the window criterion
+makes z polarized. Thus E_2 is positive definite on Z, and with
+N_P <= n I, t_n(eps) - 1 >= eps^2 m_2/(2n) for small eps, where m_2 > 0
+is the least eigenvalue of E_2 on Z. []
+
+The limit of (t_n(eps)-1)/eps^2 is the least generalized eigenvalue of
+E_2 against N_P on Z. This is the pattern of my paper *When the Symmetry
+Yields*: positivity removes the first order, and a geometric identity
+makes the second-order coupling nonzero. Here the protecting structure
+is 2-periodicity, and the identity is the window identity.
+
+Post hoc check, unregistered, in `review-20261222/quad_check.py`. The
+six-site ring has increments x(eps) = (1, 1+eps, 1+2eps) repeated:
+eps = 0 is the uniform ring, eps = 1 the registered (7,4,3) ring. The
+ratio (t_6(eps) - 1)/eps^2 is 0.04938283 at eps = 1/160, 0.04878093 at
+1/80 and 0.04546058 at 1/20. Spin zero hands off first at every eps
+checked. At eps = 1 the ratio is 0.01621812, so the quadratic law
+describes the neighbourhood of the uniform ring, not the registered
+point.
 
 ## 4. The finite-size threshold
 
@@ -460,13 +551,12 @@ exact mode, structural floor, rival sector, handoff.
    275, 154, 54 and 11, and exact LDL^T inertia bisection would show
    whether spin zero keeps winning and how t_12-1 compares with
    t_1(4)-1 = 0.0472785955.
-2. The size of t_n-1 near the uniform ring. Take x = 1+eps y with y of
-   period three and not constant, and m even. The shifted operator
-   stays PSD and the DKO singlet is a zero mode at eps=0, so the first
-   order vanishes, and second-order perturbation theory gives
-   t_n(eps)-1 = kappa_n eps^2 + O(eps^3) with kappa_n >= 0 computable
-   exactly. That is the structure of *When the Symmetry Yields*: a tie
-   protected by 2-periodicity and broken at second order.
+2. The coefficient of the quadratic law. Section 3.4 proves that
+   t_n(eps)-1 is exactly of order eps^2 off a 2-periodic ring. Its
+   coefficient is the least generalized eigenvalue of E_2 against N_P
+   on the critical kernel. Its exact value and its dependence on n remain
+   open. The post hoc check gives 0.04938283 at eps = 1/160 for the
+   six-site ring along x = (1, 1+eps, 1+2eps).
 3. DKO's uniqueness assertion for 2-periodic increments. A proof that
    only spin zero and spin n/2 reach the boundary there would complete
    both sides of the dichotomy.
@@ -504,6 +594,12 @@ their own checksums. Among the pinned files only this note changed;
 `SHA256SUMS` was regenerated for it, and the other twelve pinned files
 keep the bytes of `6b34cde1`. No registered result, code or receipt was
 changed.
+
+Second revision, December 23, 2026. This adds Section 3.4: the window
+identity, the window criterion and the quadratic displacement theorem.
+It also adds the post hoc check `quad_check.py` and its log to
+`review-20261222/`, recorded in its `REVIEW.md`. Among the pinned files
+only this note changed again, and `SHA256SUMS` was regenerated for it.
 
 This completes the registered study. Preserve the all-length induction
 and the exact six-site threshold. The exact handoff for general finite

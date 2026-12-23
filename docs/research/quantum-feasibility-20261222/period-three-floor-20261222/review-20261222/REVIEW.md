@@ -79,6 +79,29 @@ These checks motivated the one-site extension lemma of Section 3.3 of
 the research note, which proves the general statement. The checks are
 not the proof.
 
+## Post hoc check of the quadratic handoff law (`quad_check.py`)
+
+Added December 23, 2026 with Section 3.4 of the research note. The
+six-site ring has increments x(eps)=(1,1+eps,1+2eps) repeated, unit
+next-nearest weight, at the local positivity boundary t=1. At eps=0 it
+is the uniform ring of Dmitriev, Krivnov and Ovchinnikov; at eps=1 it is
+the registered (7,4,3) ring. For each spin sector, the script computes the
+smallest loss-of-positivity root by the determinant-ratio method of part D.
+
+| eps | Smallest root, spin 0 | (t_6(eps)-1)/eps^2 | First to hand off |
+|---|---|---|---|
+| 0 | 1.000000000000 | (exact tie) | spin 0 |
+| 1/160 | 1.000001929017 | 0.04938283 | spin 0 |
+| 1/80 | 1.000007622021 | 0.04878093 | spin 0 |
+| 1/40 | 1.000029762961 | 0.04762074 | spin 0 |
+| 1/20 | 1.000113651462 | 0.04546058 | spin 0 |
+| 1/10 | 1.000416855617 | 0.04168556 | spin 0 |
+| 1 | 1.016218122214 | 0.01621812 | spin 0 |
+
+The ratio settles as eps decreases, consistent with the theorem of
+Section 3.4 that the displacement is exactly of order eps^2. The table
+is a check of that theorem, not its proof, and was not registered.
+
 ## Reproduce
 
 From this folder, tested with Python 3.11, SymPy 1.14 and NumPy 1.26:
@@ -86,7 +109,8 @@ From this folder, tested with Python 3.11, SymPy 1.14 and NumPy 1.26:
     python -B indep.py > indep.log
     python -B explore.py > explore.log
     python -B explore2.py > explore2.log
+    python -B quad_check.py > quad_check.log
 
-`explore.py` and `explore2.py` import `indep.py` from the working
-directory. Only the final timing line of `indep.log` varies between
+`explore.py`, `explore2.py` and `quad_check.py` import `indep.py` from
+the working directory. Only the final timing line of `indep.log` varies between
 runs. `SHA256SUMS` pins the files in this folder.

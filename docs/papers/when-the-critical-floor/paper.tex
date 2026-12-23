@@ -1,0 +1,581 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in,headsep=18pt]{geometry}
+\usepackage{amsmath, amsthm}
+\newcommand{\dgshorttitle}{When the Critical Floor Does Not Change Hands}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../dgstyle}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Pol}{\mathcal F}
+\newcommand{\Swap}{\mathrm{Swap}}
+\newcommand{\eps}{\varepsilon}
+
+\title{When the Critical Floor Does Not Change Hands\\[4pt]
+\large Kernel rigidity at the ferromagnetic boundary of modulated frustrated spin-1/2 rings}
+\author{Bee Rosa Davis\\[1pt] {\normalsize\upshape\itshape Davis Geometric}\\[1pt]
+{\footnotesize\upshape ORCID \href{https://orcid.org/0009-0009-8034-4308}{0009-0009-8034-4308}}}
+\date{December 2026 (draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a ring of spin-1/2 sites with ferromagnetic nearest-neighbour couplings and antiferromagnetic
+next-nearest-neighbour couplings, the fully polarized multiplet is the ground space up to a local positivity
+boundary. For uniform and alternating chains that boundary is also an exact level crossing. A singlet found by
+Hamada, Kane, Nakagawa and Natsume, and by Dmitriev, Krivnov and Ovchinnikov, is degenerate with the polarized
+states there, so the ground state changes hands exactly at the boundary for every even length. I show that this
+coincidence is a property of 2-periodicity. I parametrize the boundary couplings by positive increments $x_i$
+and next-nearest weights $t_i$. Then the boundary Hamiltonian is a sum of three-site terms, each a positive
+multiple of a doublet projector. If the increments are not 2-periodic, the ground space at the boundary is exactly
+the polarized multiplet, for every ring length and all positive weights. The proof combines a four-site rank
+computation with a one-site extension lemma that propagates rigidity from a single window. Consequently the
+finite-size transition lies strictly beyond the boundary, and for a modulation of strength $\eps$ away from a
+2-periodic ring it moves by exactly order $\eps^2$. For period three the boundary has the closed form
+$\sum_i t/(a_i-t)=1$. For the ring with couplings $(7,4,3)$ I give the exact one-magnon threshold for every length,
+which shows that the transition approaches the boundary as the ring grows. I also give the exact six-site handoff:
+it goes to spin zero, not to a magnon, at $t=(52-2\sqrt{235})/21$.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Frustrated ferromagnet; zigzag chain; exact ground states; frustration-free
+decomposition; level crossing; spectral gap; interchange process.
+
+\noindent\textbf{MSC 2020.} 82B10, 82B20, 81Q10, 47B15, 15A18.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+Frustrated chains with ferromagnetic nearest-neighbour and antiferromagnetic next-nearest-neighbour exchange are
+among the simplest systems in which a ferromagnet gives way to a singlet as frustration grows. For the uniform
+chain the polarized state is the exact ground state up to $J_2/|J_1|=1/4$. At that point a singlet becomes exactly
+degenerate with it~\cite{hknn,dko}. Dmitriev, Krivnov and Ovchinnikov carried the exact singlet over to chains whose
+nearest-neighbour bonds alternate~\cite{dko}. Suzuki and Takano treated alternation of the next-nearest bonds as
+well~\cite{st}. In all of these cases the floor changes hands exactly at the boundary of ferromagnetism, at every
+even ring length.
+
+This paper asks whether that is generic. It is not. The answer rests on one structural fact about the boundary.
+Parametrize the nearest-neighbour couplings by positive increments $x_i$ and positive next-nearest weights $t_i$
+(Section~\ref{sec:model}). Then the boundary Hamiltonian is a sum of three-site operators, each a positive multiple
+of the projector onto one spin-1/2 doublet. Its ground space is the common kernel of these local terms, so the
+question of a handoff at the boundary becomes a question about a finite system of linear equations. The results
+are these.
+\begin{itemize}
+\item \emph{Rigidity and a dichotomy} (Theorem~\ref{thm:dichotomy}). If $x_i\ne x_{i+2}$ for some $i$, the
+ground space at the boundary is exactly the polarized multiplet, for every ring length $n\ge5$ and every choice of
+positive weights. If the increments are 2-periodic, the ring is uniform or alternating, and for even $n$ the
+known singlet is present. A single four-site window with unequal alternate increments forces rigidity. The
+proof is a one-site extension lemma (Lemma~\ref{lem:extension}) that carries rigidity along the chain.
+\item \emph{Quadratic displacement} (Theorem~\ref{thm:quadratic}). Away from a 2-periodic ring, the finite-size
+transition moves beyond the boundary by exactly order $\eps^2$ in the modulation. The proof combines positivity
+with a window identity (Lemma~\ref{lem:window}) that detects the obstruction locally.
+\item \emph{Period three} (Corollary~\ref{cor:period3}). For any three nearest-neighbour couplings $(a_0,a_1,a_2)$
+with a uniform next-nearest coupling $t$, the boundary is the root of $\sum_i t/(a_i-t)=1$. At the boundary the
+polarized multiplet is the whole ground space unless all three couplings are equal.
+\item \emph{An exact example} (Section~\ref{sec:example}). For couplings $(7,4,3)$ I give the exact one-magnon
+threshold at every length and the exact six-site handoff. The rival there is a singlet, not a magnon.
+\end{itemize}
+
+The three-site operator inequality underlying the boundary is the simplest case of the octopus inequality of
+Caputo, Liggett and Richthammer~\cite{clr}. The new ingredients are the rigidity of the kernel, the window identity
+and the consequences for where and how the floor changes hands.
+
+\paragraph{Status of the results.} Everything in Sections~\ref{sec:model}--\ref{sec:quadratic} and
+Propositions~\ref{prop:magnon} and~\ref{prop:bracket} is proved. Theorem~\ref{thm:sixsite} is an exact symbolic
+computation, carried out in three independent implementations. The numbers in Remark~\ref{rem:coefficient} are a
+numerical check, not part of any proof. This paper continues my programme of exact floors~\cite{guide}: find the
+exact mode, prove the floor, identify the rival and certify the handoff.
+
+%======================================================================
+\section{The model and its exact floor}\label{sec:model}
+
+Let $n\ge5$, label the sites of a ring by $i\in\mathbb Z_n$, and let $\sigma_i$ be the Pauli vector at site $i$.
+Write $P_{ij}=\tfrac12(1-\Swap_{ij})$ for the projector onto the singlet of sites $i$ and $j$, so that
+$\sigma_i\cdot\sigma_j=1-4P_{ij}$. Let $\Pol$ denote the polarized multiplet, the span of the states symmetric under
+every transposition of sites.
+
+\paragraph{Couplings from increments.} Fix positive increments $x_i$, one for each nearest-neighbour bond
+$(i,i+1)$, and positive weights $t_i$, one for each next-nearest bond $(i,i+2)$. Define
+\begin{equation}\label{eq:couplings}
+a_i=\frac{t_i\,(x_i+x_{i+1})+t_{i-1}\,(x_{i-1}+x_i)}{x_i},
+\end{equation}
+and for a scale $s\ge0$ consider
+\begin{equation}\label{eq:H}
+H_s=-\sum_i a_i\,\sigma_i\cdot\sigma_{i+1}+s\sum_i t_i\,\sigma_i\cdot\sigma_{i+2}.
+\end{equation}
+The polarized multiplet has energy $E_\Pol(s)=-\sum_ia_i+s\sum_it_i$, and
+\begin{equation}\label{eq:shift}
+\tfrac14\bigl(H_s-E_\Pol(s)\bigr)=\sum_i a_iP_{i,i+1}-s\sum_it_iP_{i,i+2}.
+\end{equation}
+With constant increments and weights, $a_i=4t$, which is the uniform chain at $J_2/|J_1|=1/4$. With 2-periodic
+increments and constant weights one obtains, up to scale, every member of the alternating family of~\cite{dko}. The
+increments $x=(1,2,3)$ repeated, with unit weights, give the couplings $a=(7,4,3)$ studied in
+Section~\ref{sec:example}.
+
+\begin{lemma}[three-site operator]\label{lem:triangle}
+For $p,q>0$ let
+\[
+Q=\Bigl(1+\frac qp\Bigr)P_{01}+\Bigl(1+\frac pq\Bigr)P_{12}-P_{02}
+\]
+act on three spin-1/2 sites. Then $Q=\lambda\,\Pi$, where $\lambda=(p^2+pq+q^2)/(pq)$ and $\Pi$ is the projector
+onto one spin-1/2 doublet. The kernel of $Q$ is six-dimensional. It consists of the spin-3/2 quartet and the doublet
+whose amplitudes $(f_0,f_1,f_2)$ with one down spin at site $0,1,2$ satisfy $q f_0-(p+q)f_1+pf_2=0$.
+\end{lemma}
+
+\begin{proof}
+$Q$ commutes with the local magnetization and vanishes on the two aligned states. On the states with one down
+spin, $\ip f{P_{jk}f}=\tfrac12|f_j-f_k|^2$. Writing $d_0=f_1-f_0$ and $d_1=f_2-f_1$,
+\[
+\ip f{Qf}=\tfrac12\Bigl[\Bigl(1+\frac qp\Bigr)|d_0|^2+\Bigl(1+\frac pq\Bigr)|d_1|^2-|d_0+d_1|^2\Bigr]
+=\frac{pq}2\Bigl|\frac{d_0}p-\frac{d_1}q\Bigr|^2 .
+\]
+This is the rank-one form $\tfrac{pq}2|w\cdot f|^2$ with $w=(-1/p,\,1/p+1/q,\,-1/q)$. Its nonzero eigenvalue is
+$\tfrac{pq}2|w|^2=\lambda$. The states with one up spin give the same block by spin flip. So $Q$ has rank two and
+the single eigenvalue $\lambda$, and by rotation invariance its range is a doublet. The kernel in the one-down
+block is $d_0/p=d_1/q$, which is the stated equation. Together with the aligned states and the one-up block, the
+kernel has dimension $2+2+2=6$.
+\end{proof}
+
+The form $uP_{01}+vP_{12}-\tfrac{uv}{u+v}P_{02}\succeq0$ is the case of a star with two leaves in the octopus
+inequality~\cite{clr}. There the three-vertex correction matrix vanishes identically, consistent with the exact
+square above. For the ring put
+\[
+Q_i=u_iP_{i,i+1}+v_iP_{i+1,i+2}-P_{i,i+2},\qquad u_i=1+\frac{x_{i+1}}{x_i},\qquad v_i=1+\frac{x_i}{x_{i+1}} .
+\]
+By~\eqref{eq:couplings}, $t_iu_i+t_{i-1}v_{i-1}=a_i$, so~\eqref{eq:shift} becomes
+\begin{equation}\label{eq:decomposition}
+\tfrac14\bigl(H_s-E_\Pol(s)\bigr)=\sum_it_iQ_i+(1-s)\sum_it_iP_{i,i+2}.
+\end{equation}
+
+\begin{proposition}[exact floor]\label{prop:floor}
+For $0\le s\le1$, $H_s-E_\Pol(s)\succeq0$. For $0\le s<1$ its kernel is $\Pol$. At $s=1$ its kernel is
+$\bigcap_i\ker Q_i$.
+\end{proposition}
+
+\begin{proof}
+Both sums in~\eqref{eq:decomposition} are positive semidefinite. If $s<1$, a zero vector satisfies
+$P_{i,i+2}\psi=0$ and $Q_i\psi=0$ for every $i$, hence $\ip\psi{P_{i,i+1}\psi}=0$ for every $i$. It is therefore
+invariant under all adjacent transpositions and lies in $\Pol$. At $s=1$ the kernel of a sum of positive
+semidefinite terms is the intersection of their kernels.
+\end{proof}
+
+If some $t_i$ vanish, the corresponding triangles impose no condition. The $\Delta$-chain limit of the family
+in~\cite{st} is of this kind, and its degeneracy at the boundary is much larger. Throughout this paper every $t_i$
+is positive.
+
+%======================================================================
+\section{Kernel rigidity}\label{sec:rigidity}
+
+\begin{lemma}[local equations]\label{lem:local}
+A vector $\psi$ lies in $\ker Q_i$ if and only if the following holds. For every configuration of the spins
+outside $\{i,i+1,i+2\}$ and for each local sector with exactly one down spin, or exactly one up spin, in the
+triple, the amplitudes $f_i,f_{i+1},f_{i+2}$ indexed by the position of that spin satisfy
+\begin{equation}\label{eq:row}
+x_{i+1}f_i-(x_i+x_{i+1})f_{i+1}+x_if_{i+2}=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$Q_i$ acts on the triple and conserves its magnetization. Apply Lemma~\ref{lem:triangle} with $p=x_i$ and
+$q=x_{i+1}$ for each configuration of the other spins.
+\end{proof}
+
+\paragraph{Open chains and rigid sectors.} For $N\ge4$ consider sites $0,\dots,N-1$ with increments
+$x_0,\dots,x_{N-2}$, weights $t_0,\dots,t_{N-3}$ and the operator $K_N=\sum_{i=0}^{N-3}t_iQ_i$. Its end bonds carry
+only one share each. Put $z_0=0$ and $z_{j+1}=z_j+x_j$, and write $f(D)$ for the amplitude of the configuration
+whose down spins occupy the set $D$. Let $\zeta(D)=\sum_{j\in D}z_j$. By Lemma~\ref{lem:local}, the constant function
+$1$ and $\zeta$ lie in $\ker K_N$ in every sector. In the one-down equations $\zeta$ is affine in the position of the
+spin; in the one-up equations it is a constant minus $z$ of the up site. Call window $i$, the sites $i,\dots,i+3$,
+\emph{generic} if $x_i\ne x_{i+2}$ and \emph{degenerate} otherwise. Call a sector of $k$ down spins, $0<k<N$,
+\emph{rigid} if the kernel of $K_N$ in that sector is exactly $\operatorname{span}\{1,\zeta\}$.
+
+\begin{lemma}[four sites]\label{lem:four}
+Let $N=4$ and $(p,q,r)=(x_0,x_1,x_2)$. The sectors $k=1$ and $k=3$ are rigid. The sector $k=2$ is rigid if and only
+if $p\ne r$. If $p=r$ its kernel is three-dimensional, and the third direction is a singlet.
+\end{lemma}
+
+\begin{proof}
+For $k=1$, equation~\eqref{eq:row} says that the slopes $(f_{j+1}-f_j)/x_j$ agree, so $f$ is affine in $z$. Spin
+flip commutes with $K_N$ and maps sector $k$ to sector $N-k$ and affine functions to affine functions, which gives
+$k=3$. For $k=2$ write $A,B,C,D,E,F$ for the amplitudes of $\{0,1\},\{0,2\},\{0,3\},\{1,2\},\{1,3\},\{2,3\}$.
+Equation~\eqref{eq:row} gives four rows:
+\begin{equation}\label{eq:rows}
+\begin{aligned}
+R_1&=pA-(p+q)B+qD, & R_2&=qC-(p+q)E+pF,\\
+R_3&=qD-(q+r)E+rF, & R_4&=rA-(q+r)B+qC .
+\end{aligned}
+\end{equation}
+Suppose $\sum_kc_kR_k=0$. The coefficients of $D$ and $C$ give $c_3=-c_1$ and $c_4=-c_2$. Those of $A$ and $F$ then
+give $pc_1=rc_2$ and $pc_2=rc_1$, hence $(p^2-r^2)c_1=0$. For $p\ne r$ the rows are independent. The kernel in this
+six-dimensional sector then has dimension two, and it contains $1$ and $\zeta$. For $p=r$ the dependencies are the
+multiples of $(1,1,-1,-1)$, so the kernel has dimension three. The kernel in sector $k=1$ has dimension two. It
+therefore carries exactly one spin-2 and one spin-1 multiplet, which account for $\operatorname{span}\{1,\zeta\}$ in
+sector $k=2$. The remaining kernel direction is a singlet.
+\end{proof}
+
+\begin{lemma}[one-site extension]\label{lem:extension}
+Let $M\ge4$ and suppose every interior sector of $K_M$ is rigid. Add a site $M$ with any increment $x_{M-1}>0$ and
+weight $t_{M-2}>0$. Then every interior sector of $K_{M+1}$ is rigid. The same holds when the new site is added on
+the left.
+\end{lemma}
+
+\begin{proof}
+Fix $2\le k\le M-2$ and $\psi\in\ker K_{M+1}$ in sector $k$. For $b\in\{0,1\}$, the slice of $\psi$ with site $M$ down
+($b=1$) or up ($b=0$) satisfies every equation of $K_M$. It lies in an interior sector of the first $M$ sites, so it
+equals $A_b+B_b\zeta$ there. Apply~\eqref{eq:row} to the new triangle $(M-2,M-1,M)$, with $k-1$ down spins at sites
+$0,\dots,M-3$ whose coordinates sum to $Z$. The three amplitudes are $A_0+B_0(Z+z_{M-2})$, $A_0+B_0(Z+z_{M-1})$ and
+$A_1+B_1Z$. Since $z_M=z_{M-1}+x_{M-1}$, the equation reduces to
+\[
+x_{M-2}\bigl[(A_1-A_0-B_0z_M)+(B_1-B_0)Z\bigr]=0 .
+\]
+The spectators can be chosen in at least two ways with different $Z$, because $1\le k-1\le M-3$ and the $z_j$ are
+strictly increasing. Hence $B_1=B_0$ and $A_1=A_0+B_0z_M$, that is, $f=A_0+B_0\zeta$ on the whole sector. The
+sector $k=1$ follows from the slope equations, and $k=M-1$ and $k=M$ follow by spin flip. Adding a site on the left
+reduces to this case by reflecting the chain, which preserves~\eqref{eq:row} and maps affine functions of $z$ to
+affine functions.
+\end{proof}
+
+\begin{theorem}[dichotomy]\label{thm:dichotomy}
+\begin{enumerate}
+\item[(a)] On an open chain with $N\ge4$, if some window is generic then every interior sector of $K_N$ is rigid.
+\item[(b)] On a ring with $n\ge5$, if $x_i\ne x_{i+2}$ for some $i$, then $\bigcap_i\ker Q_i=\Pol$. Consequently
+$\Pol$ is the whole ground space of $H_1$, and $H_s-E_\Pol(s)$ is positive definite on $\Pol^\perp$ for all $s$ in
+some interval $[1,1+\delta)$.
+\item[(c)] If $x_i=x_{i+2}$ for every $i$, then for odd $n$ the increments are constant, and for even $n$ they are
+uniform or alternating. For even $n$ the kernel at $s=1$ contains the singlet of~\cite{dko} (of~\cite{hknn} in the
+uniform case).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) A generic window is rigid by Lemma~\ref{lem:four}. Extend it one site at a time in both directions with
+Lemma~\ref{lem:extension}.
+
+(b) Window $i$ uses the bonds $i,i+1,i+2$. Since $n\ge5$, cut the ring at another bond, and relabel so that the cut
+lies between sites $n-1$ and $0$. The open chain obtained contains the generic window. Its operator is a sum of some
+of the $Q_i$, so by (a) every sector of the ring kernel lies in $\operatorname{span}\{1,\zeta\}$. For $1\le k\le n-2$,
+apply~\eqref{eq:row} to the wrap triangle $(n-2,n-1,0)$. Put one down spin in it and $k-1$ down spins at sites
+$1,\dots,n-3$. The constants cancel, and the coefficient of $B$ is
+\[
+x_{n-1}(z_{n-2}-z_{n-1})+x_{n-2}(z_0-z_{n-1})=-x_{n-2}\sum_{i=0}^{n-1}x_i<0 ,
+\]
+so $B=0$. The sector $k=n-1$ follows by spin flip. Every sector of the kernel is then constant, which is $\Pol$. The
+statement about $s$ near $1$ follows from Proposition~\ref{prop:floor}, finite dimension and continuity.
+
+(c) Stepping by two generates $\mathbb Z_n$ for odd $n$ and the two sublattices for even $n$. By
+Lemma~\ref{lem:local} the kernel depends only on the increments, and 2-periodic increments are, up to scale,
+those of the alternating family of~\cite{dko}, where the singlet is constructed.
+\end{proof}
+
+\begin{corollary}[period three]\label{cor:period3}
+Let $n=3m\ge6$, take nearest-neighbour couplings $(a_0,a_1,a_2)$ repeated around the ring and a constant
+next-nearest coupling $t$. Let $t_c$ be the unique root in $(0,\min_ia_i)$ of
+\[
+\sum_{i=0}^{2}\frac{t_c}{a_i-t_c}=1 .
+\]
+Then the polarized multiplet is a ground space for $0\le t\le t_c$. At $t=t_c$ it is the whole ground space unless
+$a_0=a_1=a_2$.
+\end{corollary}
+
+\begin{proof}
+The left side increases from $0$ to $\infty$ on $(0,\min_ia_i)$, so the root is unique. Put $x_i=1/(a_i-t_c)$ and
+$S=\sum_ix_i$, so that $t_cS=1$. With period three, $x_{i-1}+2x_i+x_{i+1}=S+x_i$, and~\eqref{eq:couplings} with
+$t_i=t_c$ returns $t_c(S+x_i)/x_i=t_c+(a_i-t_c)=a_i$. Proposition~\ref{prop:floor} applies with $s=t/t_c$. Finally,
+$x_i=x_{i+2}$ for all $i$ means $x$ is constant, which happens exactly when the $a_i$ are equal.
+\end{proof}
+
+For $(7,4,3)$, $t_c=1$ because $\tfrac16+\tfrac13+\tfrac12=1$, and $x$ is proportional to $(1,2,3)$. Rings with
+exactly two equal couplings, which an earlier form of the argument (requiring every window to be generic)
+excluded, are covered.
+
+\begin{remark}
+Restoring the full end couplings of an ordinary open chain adds positive multiples of $P_{0,1}$ and $P_{N-2,N-1}$
+to $K_N$. On a rigid chain these remove the zero-energy magnon $\zeta$ and leave only the polarized multiplet. For
+2-periodic open chains, Suzuki and Takano construct one multiplet of every total spin~\cite{st}.
+\end{remark}
+
+%======================================================================
+\section{How the floor leaves a 2-periodic ring}\label{sec:quadratic}
+
+\begin{lemma}[window identity]\label{lem:window}
+In the notation of~\eqref{eq:rows}, with $(p,q,r)=(x_i,x_{i+1},x_{i+2})$ and every spin outside the window fixed,
+\[
+R_1+R_2-R_3-R_4=(p-r)\,W,\qquad W=A-B-E+F,
+\]
+identically in the amplitudes and for all positive $p,q,r$.
+\end{lemma}
+
+\begin{proof}
+Collect coefficients. Those of $C$ and $D$ cancel, $A$ and $F$ receive $p-r$, and $B$ and $E$ receive $r-p$.
+\end{proof}
+
+\begin{lemma}[degenerate windows]\label{lem:degenerate}
+On a degenerate window ($p=r$), $W$ vanishes on the affine slices $\operatorname{span}\{1,\zeta\}$ and equals $2$
+on the kernel vector $(A,\dots,F)=(1,0,-p/q,-p/q,0,1)$. Hence a slice in the kernel with $W=0$ is affine.
+\end{lemma}
+
+\begin{proof}
+The given vector satisfies the four rows when $p=r$, and $W=2$ on it. Affine slices lie in the kernel for every
+$p,q,r$, including some with $p\ne r$, so Lemma~\ref{lem:window} gives $W=0$ on them. By Lemma~\ref{lem:four} the
+kernel is three-dimensional, so it is spanned by the affine slices and the given vector.
+\end{proof}
+
+\begin{proposition}[window criterion]\label{prop:criterion}
+Let $n\ge5$, take any positive increments, and let $\psi$ satisfy $Q_i\psi=0$ for every $i$. If at one window $W$
+vanishes on every two-down slice of $\psi$, then $\psi\in\Pol$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:four} or Lemma~\ref{lem:degenerate}, the slices of $\psi$ at that window are affine. Cut the ring
+at a bond outside the window. The proof of Lemma~\ref{lem:extension} used only the triangle equations and the
+affine form of the slices, so it applies to the slices of the single vector $\psi$. For nearly full segments it
+uses the one-up equations in place of spin flip. Extending one site at a time in both directions makes $\psi$
+affine on the cut chain, and the wrap equation in the proof of Theorem~\ref{thm:dichotomy}(b) removes the slope.
+\end{proof}
+
+Fix unit weights $t_i=1$ and write $K(x)=\sum_iQ_i$ and $N_P=\sum_iP_{i,i+2}$. Then, by~\eqref{eq:decomposition},
+\[
+\tfrac14\bigl(H_s-E_\Pol(s)\bigr)=K(x)-(s-1)N_P .
+\]
+Define the handoff $t_n(x)=1+\mu(x)$, where $\mu(x)$ is the infimum of $\ip\psi{K\psi}/\ip\psi{N_P\psi}$ over
+nonzero $\psi\in\Pol^\perp$. It is the first scale at which $H_s-E_\Pol(s)$ fails to be positive definite on
+$\Pol^\perp$.
+
+\begin{theorem}[quadratic displacement]\label{thm:quadratic}
+Let $n\ge6$ be even, let $x^0$ be 2-periodic and positive, and let $y\in\mathbb R^n$ not be 2-periodic. Put
+$x(\eps)=x^0+\eps y$. There are constants $0<c\le C$ such that, for all sufficiently small $\eps\ne0$,
+\[
+c\,\eps^2\le t_n(x(\eps))-1\le C\,\eps^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $K(\eps)=K(x(\eps))$. Every $Q_i$ annihilates $\Pol$, so $\Pol^\perp$ is invariant for every $\eps$. Let $Z$
+be the kernel of $K(0)$ in $\Pol^\perp$. By Theorem~\ref{thm:dichotomy}(c), $Z$ contains the singlet of~\cite{dko}.
+
+Every $z\in Z$ has $\ip z{N_Pz}>0$. If $N_Pz=0$, then $\ip z{K(0)z}=0$ forces $\ip z{P_{i,i+1}z}=0$ for every $i$,
+and $z$ would lie in $\Pol$.
+
+\emph{Upper bound.} Take a unit $z\in Z$. Since $K(\eps)\succeq0$ and $K(0)z=0$, the function
+$\eps\mapsto\ip z{K(\eps)z}$ is nonnegative, smooth, and vanishes to second order at $0$. Hence
+$\mu\le\ip z{K(\eps)z}/\ip z{N_Pz}\le C\eps^2$.
+
+\emph{Lower bound.} Expand $K(\eps)=K_0+\eps K_1+\eps^2K_2+O(\eps^3)$. Positivity gives $\ip z{K_1z}=0$ on $Z$. By
+the reduction process of analytic perturbation theory~\cite{kato}, the eigenvalues of $K(\eps)$ on $\Pol^\perp$
+that tend to zero are $\eps^2$ times the eigenvalues of the form
+\[
+E_2(z)=\min_\varphi\bigl[\ip z{K_2z}+2\operatorname{Re}\ip\varphi{K_1z}+\ip\varphi{K_0\varphi}\bigr]
+=\min_\varphi\,\lim_{\eps\to0}\eps^{-2}\ip{z+\eps\varphi}{K(\eps)(z+\eps\varphi)}
+\]
+on $Z$, up to $O(\eps^3)$. By Lemma~\ref{lem:triangle}, $K(\eps)=\sum_i\lambda_i(\eps)\Pi_i(\eps)$, with rank-two
+projectors depending smoothly on $\eps$ and $\lambda_i>0$. Hence $E_2(z)=0$ forces
+$\Pi_i(\eps)(z+\eps\varphi)=O(\eps^2)$ for every $i$. The rows~\eqref{eq:row} of triangle $i$ are smooth functionals
+with common zero set $\ker\Pi_i(\eps)$, so every row applied to $z+\eps\varphi$ is $O(\eps^2)$.
+
+Now choose a window with $y_i\ne y_{i+2}$. Since $x^0_i=x^0_{i+2}$, Lemma~\ref{lem:window} gives
+\[
+\eps\,(y_i-y_{i+2})\,W(z)+O(\eps^2)=O(\eps^2)
+\]
+on every slice. So $W(z)=0$ there, and Proposition~\ref{prop:criterion} with increments $x^0$ puts $z$ in $\Pol$, a
+contradiction. Thus $E_2$ is positive definite on $Z$, with least eigenvalue $m_2>0$. For small $\eps$ the least
+eigenvalue of $K(\eps)$ on $\Pol^\perp$ is at least $m_2\eps^2/2$. Since $N_P\preceq n$, this gives
+$\mu\ge m_2\eps^2/(2n)$.
+\end{proof}
+
+\begin{remark}[the coefficient and a check]\label{rem:coefficient}
+The limit of $(t_n-1)/\eps^2$ is the least generalized eigenvalue of $E_2$ against $N_P$ on $Z$. Its exact value
+and its dependence on $n$ remain open. The structure is that of~\cite{yields}: positivity removes the first order,
+and a geometric identity makes the second-order coupling nonzero. Here the protecting structure is 2-periodicity,
+and the identity is Lemma~\ref{lem:window}.
+
+As a numerical check I took the six-site ring with $x(\eps)=(1,1+\eps,1+2\eps)$ repeated. At $\eps=0$ it is the
+uniform ring; at $\eps=1$ it is the $(7,4,3)$ ring of Section~\ref{sec:example}. Exact sector determinants give
+$(t_6-1)/\eps^2=0.04938283$ at $\eps=1/160$, $0.04878093$ at $1/80$ and $0.04546058$ at $1/20$. Spin zero hands
+off first at every $\eps$ checked. At $\eps=1$ the ratio is $0.01621812$, so the quadratic law describes the
+neighbourhood of the uniform ring, not the $(7,4,3)$ ring.
+\end{remark}
+
+%======================================================================
+\section{The ring with couplings $(7,4,3)$}\label{sec:example}
+
+Throughout this section $n=3m\ge6$, $a=(7,4,3)$ repeated, and $s=t$ is the next-nearest coupling.
+
+\begin{proposition}[one-magnon threshold]\label{prop:magnon}
+On one-magnon states, $\tfrac12(H_t-E_\Pol(t))$ is the graph Laplacian with weights $a_i$ on nearest-neighbour
+bonds and $-t$ on next-nearest bonds. Reduce by translations of the three-site cell, with cell momentum
+$q=2\pi j/m$ and $c=\cos q$. Its $3\times3$ Bloch matrix has determinant
+\[
+4(c-1)\,F(t,c),\qquad F(t,c)=(1+c)\,t^3-21t^2+61t-42 .
+\]
+The one-magnon sector first loses positivity at $t_1(m)$, the least positive root of $F(t,\cos(2\pi/m))$. Moreover
+\[
+t_1(m)=1+\frac{1-\cos(2\pi/m)}{25}+O(m^{-4}),\qquad t_1(2)=\frac{61-\sqrt{193}}{42} .
+\]
+\end{proposition}
+
+\begin{proof}
+The first statement follows from $(1-\Swap_{ij})$ acting on one-magnon states as the edge Laplacian. The determinant
+is a direct computation.
+\begin{itemize}
+\item At $q=0$ the two nonzero eigenvalues are those of the Laplacian of a triangle with weights $7-t$, $4-t$ and
+$3-t$. Their product is $3(3t^2-28t+61)$ and their sum is $2(14-3t)$, so both are positive for
+$t<(14-\sqrt{13})/3$, which is above every $t_1(m)$.
+\item For $q\ne0$ the block is positive definite at $t=0$, and its eigenvalues decrease in $t$.
+\item $\partial F/\partial c=t^3>0$ and $F(0,c)=-42$, so the least positive root decreases as $c$ increases, and
+$j=1$ is reached first.
+\end{itemize}
+Finally, $F(t,1)=(t-1)(2t-7)(t-6)$ has derivative $25$ at $t=1$, which gives the expansion.
+\end{proof}
+
+\begin{proposition}[finite-size bracket]\label{prop:bracket}
+For every $n=3m\ge6$ the handoff $t_n$, the first $t$ at which $H_t-E_\Pol(t)$ fails to be positive definite on
+$\Pol^\perp$, satisfies $1<t_n\le t_1(m)$. In particular $t_n\to1$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Theorem~\ref{thm:dichotomy}(b), and the upper bound is Proposition~\ref{prop:magnon}. The
+expansion of $t_1(m)$ gives the limit.
+\end{proof}
+
+A simpler sufficient bound comes from the gradient trial $d_{3r+j}=x_je^{2\pi ir/m}$. One cell gives
+$\sum_ja_j|d_j|^2=50$ and $\sum_j|d_j+d_{j+1}|^2=44+6\cos(2\pi/m)$, hence $t_n\le50/(44+6\cos(2\pi/m))$. That bound
+is asymptotically three times further from one than $t_1(m)$.
+
+\begin{theorem}[six-site handoff; exact computation]\label{thm:sixsite}
+Let $n=6$. On the highest-weight vectors of total spin $S<3$, the operator $\tfrac12(H_t-E_\Pol(t))$ defines a
+pencil $C_S-tD_S$ with $C_S\succ0$ and $D_S\succeq0$. Up to nonzero constants its determinants are
+\begin{align*}
+p_0(t)&=(3t-14)(3t-7)(21t^2-104t+84),\\
+p_1(t)&=(t-7)(9t^3-154t^2+755t-798)(189t^4-2424t^3+8323t^2-10676t+4620),\\
+p_2(t)&=(3t^2-28t+61)(21t^2-61t+42).
+\end{align*}
+All roots are real, positive and simple. The least roots are
+$t_6=(52-2\sqrt{235})/21=1.0162181222\ldots$ for $S=0$, $1.0867481209\ldots$ for $S=1$ and
+$(61-\sqrt{193})/42=1.1216084764\ldots$ for $S=2$. Hence the polarized multiplet hands off to a singlet at $t_6$,
+and the ground spin is zero for $t_6<t\le27/25$.
+\end{theorem}
+
+\paragraph{Status.} The polynomials were computed exactly three times:
+\begin{itemize}
+\item in a highest-weight basis;
+\item in an independent noncrossing valence-bond basis;
+\item by determinants on the magnetization sectors orthogonal to the polarized vector, divided sector by sector,
+with no highest-weight basis.
+\end{itemize}
+All three agree. Exact characteristic polynomials at rational $t$ give the inertia in Table~\ref{tab:inertia}.
+The factor $21t^2-61t+42=-F(t,-1)$ of $p_2$ is the momentum-$\pi$ magnon block, and $3t^2-28t+61$ is the $q=0$
+optical pair of Proposition~\ref{prop:magnon}.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+$t$ & nonpolarized multiplets below $E_\Pol$\\
+\midrule
+$1.016$ & none\\
+$1.017$ and $27/25$ & one, of spin $0$\\
+$1.09$ & spins $0$ and $1$\\
+$1.13$ & spins $0$, $1$ and $2$\\
+\bottomrule
+\end{tabular}
+\caption{Exact inertia of the six-site $(7,4,3)$ ring near the handoff, by magnetization sector and then by spin.}
+\label{tab:inertia}
+\end{table}
+
+\begin{remark}[a frustrated exception to the magnon rule]
+For ferromagnets with nonnegative couplings, the theorem of Caputo, Liggett and Richthammer~\cite{clr} puts the
+first excitation above the polarized multiplet in the one-magnon sector. There the interchange process and the
+random walk have the same gap. Here the floor is still certified by the two-leaf case of their octopus
+inequality. Yet the first rival is a singlet, at about $0.13$ of the one-magnon threshold's distance above the
+boundary.
+\end{remark}
+
+%======================================================================
+\section{Relation to earlier work}\label{sec:prior}
+
+The exact singlet at the boundary of the uniform chain is due to Hamada, Kane, Nakagawa and Natsume~\cite{hknn}.
+Dmitriev, Krivnov and Ovchinnikov extended it to alternating nearest-neighbour bonds, wrote the boundary Hamiltonian
+as a sum of three-site cells, and treated open chains~\cite{dko}. They state, without proof, that on cyclic chains
+only spin zero and spin $n/2$ reach the boundary. Suzuki and Takano allowed both nearest and next-nearest bonds to
+alternate~\cite{st}. They found the transition line on which the harmonic mean of the nearest couplings is four
+times the mean next-nearest coupling, and constructed one exact multiplet of every total spin on the corresponding
+open chain. These works are the 2-periodic side of Theorem~\ref{thm:dichotomy}.
+
+For uniform chains of spin $s\ge1$, Dmitriev, Krivnov and Richter report that at finite size the singlet lies
+slightly above the polarized level at the boundary, the two meeting only as the length tends to
+infinity~\cite{dkr}. That is the same absence of an exact handoff, found numerically and driven by the spin
+magnitude rather than by a modulation. Conditions for ferromagnetic ground states of Heisenberg Hamiltonians with
+competing interactions go back to Bader and Schilling~\cite{bs}. The three-site inequality of
+Lemma~\ref{lem:triangle} is the simplest case of the octopus inequality~\cite{clr}. The Majumdar--Ghosh
+chain~\cite{mg} is the classical example of an exact singlet floor from three-site positivity on the
+antiferromagnetic side.
+% Author: compare with the full text of Bader and Schilling before submission.
+
+I found no earlier treatment of modulations of period three or longer at the ferromagnetic boundary, and no
+statement of the rigidity, the dichotomy or the quadratic displacement.
+
+%======================================================================
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item The coefficient of the quadratic law in Theorem~\ref{thm:quadratic}, and its dependence on $n$.
+\item The winning spin beyond six sites. For $n=12$ the highest-weight spaces have dimensions $132$, $297$, $275$,
+$154$, $54$ and $11$, so exact pencils are within reach.
+\item A proof of the assertion in~\cite{dko} that on 2-periodic rings only spin zero and spin $n/2$ reach the
+boundary. That would complete the other side of the dichotomy.
+\item The nature of the transition in the infinite chain beyond the boundary, and the phase that follows it.
+\item Two-dimensional analogues. Shastry--Sutherland-type dimer models carry similar local positivity
+certificates, and the same questions of rigidity and handoff can be asked there.
+\end{enumerate}
+
+%======================================================================
+\section*{Data and code availability}
+
+The registered study, with its code, receipts and independent replay, is archived in the public repository
+\url{https://github.com/nurdymuny/gigi}, branch \texttt{research/quantum-feasibility}, folder
+\texttt{docs/research/quantum-feasibility-20261222/period-three-floor-20261222}. The registration is at commit
+\texttt{2399da45}, the implementation freeze at \texttt{6c434b18} and the results at \texttt{6b34cde1}, with
+revisions at \texttt{562bfbda} and \texttt{28ee8889}. The post hoc checks cited here, including
+Remark~\ref{rem:coefficient}, are in its subfolder \texttt{review-20261222}.
+
+% Declarations (funding, competing interests, use of AI tools) and submission details: to be added by the author.
+
+\begin{thebibliography}{99}\small
+\bibitem{bs} H. P. Bader and R. Schilling, Conditions for a ferromagnetic ground state of Heisenberg Hamiltonians,
+\emph{Phys. Rev. B} \textbf{19} (1979) 3556--3560, \href{https://doi.org/10.1103/PhysRevB.19.3556}{doi:10.1103/PhysRevB.19.3556}.
+\bibitem{clr} P. Caputo, T. M. Liggett and T. Richthammer, Proof of Aldous' spectral gap conjecture, \emph{J. Amer.
+Math. Soc.} \textbf{23} (2010) 831--851, \href{https://arxiv.org/abs/0906.1238}{arXiv:0906.1238}.
+\bibitem{guide} B. R. Davis, Exact floors of the Yang--Mills Hessian on Berger spheres, and what gauge fixing can
+move: a guide to a programme, draft, 2026.
+\bibitem{yields} B. R. Davis, When the symmetry yields: quadratic coupling and finite gaps at the physical
+sector-four tie, 2026.
+\bibitem{dko} D. V. Dmitriev, V. Ya. Krivnov and A. A. Ovchinnikov, Exact ground states for a class of
+one-dimensional frustrated quantum spin models, \emph{Phys. Rev. B} \textbf{56} (1997) 5985,
+\href{https://arxiv.org/abs/cond-mat/9912010}{arXiv:cond-mat/9912010}.
+\bibitem{dkr} D. V. Dmitriev, V. Ya. Krivnov and J. Richter, Zigzag spin-$S$ chain near ferromagnet-antiferromagnet
+transition point, \emph{Phys. Rev. B} \textbf{75} (2007) 014424,
+\href{https://arxiv.org/abs/cond-mat/0610103}{arXiv:cond-mat/0610103}.
+\bibitem{hknn} T. Hamada, J. Kane, S. Nakagawa and Y. Natsume, Exact solution of ground state for uniformly
+distributed RVB in one-dimensional spin-1/2 Heisenberg systems with frustration, \emph{J. Phys. Soc. Jpn.}
+\textbf{57} (1988) 1891--1894.
+\bibitem{kato} T. Kato, \emph{Perturbation Theory for Linear Operators}, reprint of the 2nd ed., Springer, 1995,
+Chapter II.
+\bibitem{mg} C. K. Majumdar and D. K. Ghosh, On next-nearest-neighbor interaction in linear chain I, II,
+\emph{J. Math. Phys.} \textbf{10} (1969) 1388--1398, 1399--1402.
+\bibitem{st} H. Suzuki and K. Takano, Exact degenerate ground states for the F-AF spin chain with bond alternation,
+\emph{J. Phys. Soc. Jpn.} \textbf{77} (2008) 113701, \href{https://arxiv.org/abs/0806.1604}{arXiv:0806.1604}.
+\end{thebibliography}
+
+\end{document}

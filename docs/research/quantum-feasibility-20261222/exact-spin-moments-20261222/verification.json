@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "cases": 30,
+  "archived_cases": 36,
+  "fresh_exact_moment_entries": 2132,
+  "archived_moment_entries": 2184,
+  "full_intertwining_columns": 13296,
+  "fresh_independent_charpoly_cases": 16,
+  "all_timing_medians_and_gates_checked": true,
+  "results_sha256": "caa0f93857f7fe5e077185c25ac4f437e3f046f1b2d8cf1083e3dac60a78fabd"
+}

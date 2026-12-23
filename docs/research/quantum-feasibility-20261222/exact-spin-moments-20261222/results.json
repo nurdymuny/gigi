@@ -1,0 +1,194 @@
+{
+ "registration": "369850e46bfa47b308bd556e1c44eb2ef035b983",
+ "panel_sha256": "6af3889a4e3caa855ef6952fbb9a2706fd9668806947ebac10b0fe01ef693d61",
+ "archive_sha256": "3520fbab97bae1cb461b5284d4198d8f8518e9d5b53f237c5a7b0f40781dde93",
+ "exe_sha256": "8217a168134efa72cdd2847e623e09cc7ccff36e7ea70f0de1d46a5f36894011",
+ "summary": {
+  "by_size": {
+   "6": {
+    "count": 8,
+    "sums": {
+     "native": {
+      "end_to_end_seconds": 0.29077520000282675
+     },
+     "mag": {
+      "end_to_end_seconds": 0.05757559998892248,
+      "internal_seconds": 0.0015065,
+      "assembly_seconds": 0.0003121,
+      "trace_seconds": 0.0006081999999999999
+     },
+     "spin": {
+      "end_to_end_seconds": 0.06491169999935664,
+      "internal_seconds": 0.0023427,
+      "assembly_seconds": 0.0015953999999999999,
+      "trace_seconds": 0.0002458
+     },
+     "sparse": {
+      "end_to_end_seconds": 0.00640430000203196
+     },
+     "dense": {
+      "end_to_end_seconds": 0.002532499987864867
+     }
+    },
+    "fastest_ground_seconds": 0.002532499987864867,
+    "spin_vs_ground": 25.631471001144305,
+    "mag_over_spin": 0.6430614248516668,
+    "native_over_spin": 4.4795499117371556,
+    "spin_dimensions": 160,
+    "mag_dimensions": 336,
+    "spin_nnz": 817,
+    "mag_nnz": 2448,
+    "spin_mad": 57657,
+    "mag_mad": 183206,
+    "spin_fallback": 0,
+    "mag_fallback": 0
+   },
+   "8": {
+    "count": 8,
+    "sums": {
+     "native": {
+      "end_to_end_seconds": 1.17309469995962
+     },
+     "mag": {
+      "end_to_end_seconds": 0.07788500000606291,
+      "internal_seconds": 0.0074948,
+      "assembly_seconds": 0.0013361,
+      "trace_seconds": 0.005267
+     },
+     "spin": {
+      "end_to_end_seconds": 0.08504839999659453,
+      "internal_seconds": 0.0101804,
+      "assembly_seconds": 0.0074988,
+      "trace_seconds": 0.0018744999999999999
+     },
+     "sparse": {
+      "end_to_end_seconds": 0.010914399972534738
+     },
+     "dense": {
+      "end_to_end_seconds": 0.005429400043794885
+     }
+    },
+    "fastest_ground_seconds": 0.005429400043794885,
+    "spin_vs_ground": 15.66441951423234,
+    "mag_over_spin": 0.736198970570901,
+    "native_over_spin": 13.793260073165309,
+    "spin_dimensions": 560,
+    "mag_dimensions": 1304,
+    "spin_nnz": 5328,
+    "mag_nnz": 12056,
+    "spin_mad": 1033311,
+    "mag_mad": 2580424,
+    "spin_fallback": 0,
+    "mag_fallback": 0
+   },
+   "10": {
+    "count": 8,
+    "sums": {
+     "native": {
+      "end_to_end_seconds": 13.366685900007724
+     },
+     "mag": {
+      "end_to_end_seconds": 0.1483843000169145,
+      "internal_seconds": 0.0730203,
+      "assembly_seconds": 0.0057043,
+      "trace_seconds": 0.0660141
+     },
+     "spin": {
+      "end_to_end_seconds": 0.13520839999546297,
+      "internal_seconds": 0.0597223,
+      "assembly_seconds": 0.0358635,
+      "trace_seconds": 0.022642
+     },
+     "sparse": {
+      "end_to_end_seconds": 0.016982700006337836
+     },
+     "dense": {
+      "end_to_end_seconds": 0.02038149996951688
+     }
+    },
+    "fastest_ground_seconds": 0.016743200001656078,
+    "spin_vs_ground": 8.075421662650475,
+    "mag_over_spin": 1.2226638960656238,
+    "native_over_spin": 98.85987779203255,
+    "spin_dimensions": 2016,
+    "mag_dimensions": 5104,
+    "spin_nnz": 28388,
+    "mag_nnz": 57264,
+    "spin_mad": 15426248,
+    "mag_mad": 34257600,
+    "spin_fallback": 0,
+    "mag_fallback": 0
+   },
+   "12": {
+    "count": 4,
+    "sums": {
+     "mag": {
+      "end_to_end_seconds": 0.5372900999791455,
+      "internal_seconds": 0.4713886,
+      "assembly_seconds": 0.0136443,
+      "trace_seconds": 0.4561257
+     },
+     "spin": {
+      "end_to_end_seconds": 0.30229330000292975,
+      "internal_seconds": 0.2611535,
+      "assembly_seconds": 0.09442590000000001,
+      "trace_seconds": 0.165293
+     },
+     "sparse": {
+      "end_to_end_seconds": 0.0185769999952754
+     }
+    },
+    "fastest_ground_seconds": 0.0185769999952754,
+    "spin_vs_ground": 16.272449807816685,
+    "mag_over_spin": 1.8050250140243191,
+    "native_over_spin": null,
+    "spin_dimensions": 3696,
+    "mag_dimensions": 10040,
+    "spin_nnz": 68533,
+    "mag_nnz": 132536,
+    "spin_mad": 103640710,
+    "mag_mad": 203089856,
+    "spin_fallback": 0,
+    "mag_fallback": 0
+   },
+   "14": {
+    "count": 2,
+    "sums": {
+     "mag": {
+      "end_to_end_seconds": 2.879891400007182,
+      "internal_seconds": 2.8548877999999998,
+      "assembly_seconds": 0.0280661,
+      "trace_seconds": 2.8242203000000003
+     },
+     "spin": {
+      "end_to_end_seconds": 1.5800266999867745,
+      "internal_seconds": 1.555355,
+      "assembly_seconds": 0.3286693,
+      "trace_seconds": 1.2237621
+     },
+     "sparse": {
+      "end_to_end_seconds": 0.038250600002356805
+     }
+    },
+    "fastest_ground_seconds": 0.038250600002356805,
+    "spin_vs_ground": 41.30723962210845,
+    "mag_over_spin": 1.8355216654718696,
+    "native_over_spin": null,
+    "spin_dimensions": 6864,
+    "mag_dimensions": 19816,
+    "spin_nnz": 153252,
+    "mag_nnz": 300936,
+    "spin_mad": 624216914,
+    "mag_mad": 1065220162,
+    "spin_fallback": 0,
+    "mag_fallback": 0
+   }
+  },
+  "cheaper_vs_mag": false,
+  "cheaper_vs_native": true,
+  "practical_classical_hurdle": false,
+  "columns_intertwined": 13296,
+  "charpoly_cases": 16,
+  "exactness_gate": true
+ }
+}

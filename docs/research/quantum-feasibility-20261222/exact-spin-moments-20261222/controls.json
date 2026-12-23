@@ -1,0 +1,10 @@
+{
+ "signed_lift": true,
+ "triangle_mutant_fails": true,
+ "triangle_m3": 129,
+ "unsigned_m3": 141,
+ "missed_mode_refused": true,
+ "singular_equality_refused": true,
+ "atom_removal_positive_negative": true,
+ "strict_pd_control": true
+}

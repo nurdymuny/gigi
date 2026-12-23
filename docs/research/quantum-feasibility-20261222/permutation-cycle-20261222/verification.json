@@ -1,0 +1,12 @@
+{
+ "passed": true,
+ "archived_cases": 66,
+ "fresh_cases": 30,
+ "archived_spin_moment_entries": 2324,
+ "fresh_spin_moment_entries": 1148,
+ "weight_polynomial_entries_checked": 12946,
+ "fresh_order_two_decisions_checked": 164,
+ "fresh_full_static_exclusions": 22,
+ "all_timing_and_gate_arithmetic_checked": true,
+ "results_sha256": "315cae6ec209b08fc2629775c2de8e10ccfb650f0d5777206a5a82daaade6c83"
+}

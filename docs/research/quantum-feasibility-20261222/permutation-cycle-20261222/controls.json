@@ -1,0 +1,1170 @@
+{
+ "original_gigi": {
+  "signed_lift": true,
+  "triangle_mutant_fails": true,
+  "triangle_m3": 129,
+  "unsigned_m3": 141,
+  "missed_mode_refused": true,
+  "singular_equality_refused": true,
+  "atom_removal_positive_negative": true,
+  "strict_pd_control": true
+ },
+ "cycle_fixtures": [
+  {
+   "case": {
+    "id": "positive",
+    "n": 2,
+    "edges": [
+     [
+      0,
+      1,
+      1
+     ]
+    ]
+   },
+   "closed": {
+    "B_weight_polynomials": [],
+    "C": "4",
+    "M": "3",
+    "internal_seconds": 1e-05,
+    "mode": "closed",
+    "n": 2,
+    "order": 2,
+    "spin_moments": [
+     [
+      "1",
+      "6",
+      "36"
+     ],
+     [
+      "1",
+      "2",
+      "4"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 0,
+     "cache_hits": 0,
+     "connected_sets": 0,
+     "dp_branches": 0,
+     "dp_states": 0,
+     "forest_shortcuts": 0,
+     "local_words": 0,
+     "multisets": 0
+    },
+    "end_to_end_seconds": 0.00015759999223519117
+   },
+   "connected": {
+    "B_weight_polynomials": [
+     [
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "1",
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "1",
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "1",
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "1"
+     ]
+    ],
+    "C": "4",
+    "M": "3",
+    "internal_seconds": 2.92e-05,
+    "mode": "connected",
+    "n": 2,
+    "order": 6,
+    "spin_moments": [
+     [
+      "1",
+      "6",
+      "36",
+      "216",
+      "1296",
+      "7776",
+      "46656"
+     ],
+     [
+      "1",
+      "2",
+      "4",
+      "8",
+      "16",
+      "32",
+      "64"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 6,
+     "cache_hits": 0,
+     "connected_sets": 1,
+     "dp_branches": 21,
+     "dp_states": 12,
+     "forest_shortcuts": 1,
+     "local_words": 5,
+     "multisets": 6
+    },
+    "end_to_end_seconds": 8.600000001024455e-05
+   },
+   "independent": {
+    "mode": "sparse-exact",
+    "order": 6,
+    "spin_moments": [
+     [
+      1,
+      6,
+      36,
+      216,
+      1296,
+      7776,
+      46656
+     ],
+     [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+     ]
+    ],
+    "magnetization": [
+     [
+      2,
+      8,
+      40,
+      224,
+      1312,
+      7808,
+      46720
+     ],
+     [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+     ]
+    ],
+    "power_nonzeros": [
+     [
+      2,
+      4,
+      4,
+      4
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "row_bounds": [
+     6,
+     2
+    ],
+    "python_reductions": 0,
+    "end_to_end_seconds": 0.010789100007968955
+   }
+  },
+  {
+   "case": {
+    "id": "negative",
+    "n": 2,
+    "edges": [
+     [
+      0,
+      1,
+      -1
+     ]
+    ]
+   },
+   "closed": {
+    "B_weight_polynomials": [],
+    "C": "2",
+    "M": "3",
+    "internal_seconds": 1.7e-06,
+    "mode": "closed",
+    "n": 2,
+    "order": 2,
+    "spin_moments": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "4",
+      "16"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 0,
+     "cache_hits": 0,
+     "connected_sets": 0,
+     "dp_branches": 0,
+     "dp_states": 0,
+     "forest_shortcuts": 0,
+     "local_words": 0,
+     "multisets": 0
+    },
+    "end_to_end_seconds": 5.400000372901559e-05
+   },
+   "connected": {
+    "B_weight_polynomials": [
+     [
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "-1",
+      "0",
+      "-1"
+     ],
+     [
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "-1",
+      "0",
+      "-1"
+     ],
+     [
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "-1",
+      "0",
+      "-1"
+     ],
+     [
+      "1",
+      "2",
+      "1"
+     ]
+    ],
+    "C": "2",
+    "M": "3",
+    "internal_seconds": 1.67e-05,
+    "mode": "connected",
+    "n": 2,
+    "order": 6,
+    "spin_moments": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "4",
+      "16",
+      "64",
+      "256",
+      "1024",
+      "4096"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 6,
+     "cache_hits": 0,
+     "connected_sets": 1,
+     "dp_branches": 21,
+     "dp_states": 12,
+     "forest_shortcuts": 1,
+     "local_words": 5,
+     "multisets": 6
+    },
+    "end_to_end_seconds": 6.040000880602747e-05
+   },
+   "independent": {
+    "mode": "sparse-exact",
+    "order": 6,
+    "spin_moments": [
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+     ]
+    ],
+    "magnetization": [
+     [
+      2,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+     ],
+     [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+     ]
+    ],
+    "power_nonzeros": [
+     [
+      2,
+      4,
+      4,
+      4
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "row_bounds": [
+     4,
+     4
+    ],
+    "python_reductions": 0,
+    "end_to_end_seconds": 0.0009603000071365386
+   }
+  },
+  {
+   "case": {
+    "id": "empty",
+    "n": 4,
+    "edges": []
+   },
+   "closed": {
+    "B_weight_polynomials": [],
+    "C": "0",
+    "M": "0",
+    "internal_seconds": 5e-06,
+    "mode": "closed",
+    "n": 4,
+    "order": 2,
+    "spin_moments": [
+     [
+      "2",
+      "0",
+      "0"
+     ],
+     [
+      "3",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 0,
+     "cache_hits": 0,
+     "connected_sets": 0,
+     "dp_branches": 0,
+     "dp_states": 0,
+     "forest_shortcuts": 0,
+     "local_words": 0,
+     "multisets": 0
+    },
+    "end_to_end_seconds": 4.3199994252063334e-05
+   },
+   "connected": {
+    "B_weight_polynomials": [
+     [
+      "1",
+      "4",
+      "6",
+      "4",
+      "1"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "C": "0",
+    "M": "0",
+    "internal_seconds": 8.9e-06,
+    "mode": "connected",
+    "n": 4,
+    "order": 6,
+    "spin_moments": [
+     [
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 0,
+     "cache_hits": 0,
+     "connected_sets": 0,
+     "dp_branches": 0,
+     "dp_states": 24,
+     "forest_shortcuts": 0,
+     "local_words": 0,
+     "multisets": 0
+    },
+    "end_to_end_seconds": 6.0699996538460255e-05
+   },
+   "independent": {
+    "mode": "sparse-exact",
+    "order": 6,
+    "spin_moments": [
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "magnetization": [
+     [
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "power_nonzeros": [
+     [
+      6,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "row_bounds": [
+     0,
+     0,
+     0
+    ],
+    "python_reductions": 0,
+    "end_to_end_seconds": 0.0013286999892443419
+   }
+  },
+  {
+   "case": {
+    "id": "disjoint",
+    "n": 4,
+    "edges": [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "closed": {
+    "B_weight_polynomials": [],
+    "C": "8",
+    "M": "6",
+    "internal_seconds": 6.1e-06,
+    "mode": "closed",
+    "n": 4,
+    "order": 2,
+    "spin_moments": [
+     [
+      "2",
+      "16",
+      "160"
+     ],
+     [
+      "3",
+      "20",
+      "144"
+     ],
+     [
+      "1",
+      "4",
+      "16"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 0,
+     "cache_hits": 0,
+     "connected_sets": 0,
+     "dp_branches": 0,
+     "dp_states": 0,
+     "forest_shortcuts": 0,
+     "local_words": 0,
+     "multisets": 0
+    },
+    "end_to_end_seconds": 8.510000770911574e-05
+   },
+   "connected": {
+    "B_weight_polynomials": [
+     [
+      "1",
+      "4",
+      "6",
+      "4",
+      "1"
+     ],
+     [
+      "2",
+      "4",
+      "4",
+      "4",
+      "2"
+     ],
+     [
+      "4",
+      "8",
+      "16",
+      "8",
+      "4"
+     ],
+     [
+      "8",
+      "16",
+      "16",
+      "16",
+      "8"
+     ],
+     [
+      "16",
+      "32",
+      "64",
+      "32",
+      "16"
+     ],
+     [
+      "32",
+      "64",
+      "64",
+      "64",
+      "32"
+     ],
+     [
+      "64",
+      "128",
+      "256",
+      "128",
+      "64"
+     ]
+    ],
+    "C": "8",
+    "M": "6",
+    "internal_seconds": 3.71e-05,
+    "mode": "connected",
+    "n": 4,
+    "order": 6,
+    "spin_moments": [
+     [
+      "2",
+      "16",
+      "160",
+      "1792",
+      "20992",
+      "249856",
+      "2990080"
+     ],
+     [
+      "3",
+      "20",
+      "144",
+      "1088",
+      "8448",
+      "66560",
+      "528384"
+     ],
+     [
+      "1",
+      "4",
+      "16",
+      "64",
+      "256",
+      "1024",
+      "4096"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 12,
+     "cache_hits": 5,
+     "connected_sets": 2,
+     "dp_branches": 42,
+     "dp_states": 24,
+     "forest_shortcuts": 2,
+     "local_words": 5,
+     "multisets": 12
+    },
+    "end_to_end_seconds": 0.00012430000060703605
+   },
+   "independent": {
+    "mode": "sparse-exact",
+    "order": 6,
+    "spin_moments": [
+     [
+      2,
+      16,
+      160,
+      1792,
+      20992,
+      249856,
+      2990080
+     ],
+     [
+      3,
+      20,
+      144,
+      1088,
+      8448,
+      66560,
+      528384
+     ],
+     [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+     ]
+    ],
+    "magnetization": [
+     [
+      6,
+      40,
+      320,
+      2944,
+      29696,
+      317440,
+      3522560
+     ],
+     [
+      4,
+      24,
+      160,
+      1152,
+      8704,
+      67584,
+      532480
+     ],
+     [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+     ]
+    ],
+    "power_nonzeros": [
+     [
+      6,
+      14,
+      18,
+      18
+     ],
+     [
+      4,
+      8,
+      8,
+      8
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "row_bounds": [
+     12,
+     8,
+     4
+    ],
+    "python_reductions": 0,
+    "end_to_end_seconds": 0.0017229999939445406
+   }
+  },
+  {
+   "case": {
+    "id": "triangle-wrap",
+    "n": 6,
+    "edges": [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      2,
+      -2
+     ],
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      0,
+      5,
+      1
+     ],
+     [
+      4,
+      5,
+      -1
+     ]
+    ]
+   },
+   "closed": {
+    "B_weight_polynomials": [],
+    "C": "26",
+    "M": "24",
+    "internal_seconds": 7.5e-06,
+    "mode": "closed",
+    "n": 6,
+    "order": 2,
+    "spin_moments": [
+     [
+      "5",
+      "126",
+      "3476"
+     ],
+     [
+      "9",
+      "222",
+      "6004"
+     ],
+     [
+      "5",
+      "118",
+      "3012"
+     ],
+     [
+      "1",
+      "22",
+      "484"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 0,
+     "cache_hits": 0,
+     "connected_sets": 0,
+     "dp_branches": 0,
+     "dp_states": 0,
+     "forest_shortcuts": 0,
+     "local_words": 0,
+     "multisets": 0
+    },
+    "end_to_end_seconds": 0.00023809999402146786
+   },
+   "connected": {
+    "B_weight_polynomials": [
+     [
+      "1",
+      "6",
+      "15",
+      "20",
+      "15",
+      "6",
+      "1"
+     ],
+     [
+      "2",
+      "8",
+      "14",
+      "16",
+      "14",
+      "8",
+      "2"
+     ],
+     [
+      "4",
+      "68",
+      "204",
+      "280",
+      "204",
+      "68",
+      "4"
+     ],
+     [
+      "8",
+      "14",
+      "128",
+      "244",
+      "128",
+      "14",
+      "8"
+     ],
+     [
+      "16",
+      "1268",
+      "4488",
+      "6472",
+      "4488",
+      "1268",
+      "16"
+     ],
+     [
+      "32",
+      "-1272",
+      "3344",
+      "9296",
+      "3344",
+      "-1272",
+      "32"
+     ],
+     [
+      "64",
+      "27656",
+      "117408",
+      "179632",
+      "117408",
+      "27656",
+      "64"
+     ]
+    ],
+    "C": "26",
+    "M": "24",
+    "internal_seconds": 0.0036483,
+    "mode": "connected",
+    "n": 6,
+    "order": 6,
+    "spin_moments": [
+     [
+      "5",
+      "126",
+      "3476",
+      "102552",
+      "3171920",
+      "101361376",
+      "3313179968"
+     ],
+     [
+      "9",
+      "222",
+      "6004",
+      "175368",
+      "5432272",
+      "175512032",
+      "5838234688"
+     ],
+     [
+      "5",
+      "118",
+      "3012",
+      "83464",
+      "2494608",
+      "79304288",
+      "2638434624"
+     ],
+     [
+      "1",
+      "22",
+      "484",
+      "10648",
+      "234256",
+      "5153632",
+      "113379904"
+     ]
+    ],
+    "stats": {
+     "aggregated_support_orders": 63,
+     "cache_hits": 67,
+     "connected_sets": 22,
+     "dp_branches": 220,
+     "dp_states": 80,
+     "forest_shortcuts": 19,
+     "local_words": 13233,
+     "multisets": 306
+    },
+    "end_to_end_seconds": 0.0039124000031733885
+   },
+   "independent": {
+    "mode": "sparse-exact",
+    "order": 6,
+    "spin_moments": [
+     [
+      5,
+      126,
+      3476,
+      102552,
+      3171920,
+      101361376,
+      3313179968
+     ],
+     [
+      9,
+      222,
+      6004,
+      175368,
+      5432272,
+      175512032,
+      5838234688
+     ],
+     [
+      5,
+      118,
+      3012,
+      83464,
+      2494608,
+      79304288,
+      2638434624
+     ],
+     [
+      1,
+      22,
+      484,
+      10648,
+      234256,
+      5153632,
+      113379904
+     ]
+    ],
+    "magnetization": [
+     [
+      20,
+      488,
+      12976,
+      372032,
+      11333056,
+      361331328,
+      11903229184
+     ],
+     [
+      15,
+      362,
+      9500,
+      269480,
+      8161136,
+      259969952,
+      8590049216
+     ],
+     [
+      6,
+      140,
+      3496,
+      94112,
+      2728864,
+      84457920,
+      2751814528
+     ],
+     [
+      1,
+      22,
+      484,
+      10648,
+      234256,
+      5153632,
+      113379904
+     ]
+    ],
+    "power_nonzeros": [
+     [
+      20,
+      80,
+      148,
+      184
+     ],
+     [
+      15,
+      55,
+      95,
+      117
+     ],
+     [
+      6,
+      16,
+      22,
+      26
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "row_bounds": [
+     42,
+     42,
+     42,
+     22
+    ],
+    "python_reductions": 0,
+    "end_to_end_seconds": 0.0023625000030733645
+   }
+  }
+ ]
+}

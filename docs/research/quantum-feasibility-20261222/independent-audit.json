@@ -1,0 +1,53 @@
+{
+  "verified_blocks": 48,
+  "verified_statevector_sets": 288,
+  "max_ritz_error": 2.432201995361538e-09,
+  "max_floor_error": 1.2434497875801753e-13,
+  "exclusions": [
+    {
+      "id": "n6-08",
+      "parity": -1,
+      "floor": -20.867483024462505,
+      "incumbent": "-21",
+      "k": 12,
+      "sturm_variations_at_threshold": 2,
+      "sturm_variations_at_infinity": 2,
+      "positive_principal_minors": 10,
+      "minimum_minor": "23",
+      "f_at_threshold": "21170117091685577479417132180922829455/101973699401961971277001473882849345536",
+      "threshold": "99"
+    },
+    {
+      "id": "n8-06",
+      "parity": -1,
+      "floor": -25.66435327786316,
+      "incumbent": "-27",
+      "k": 8,
+      "sturm_variations_at_threshold": 3,
+      "sturm_variations_at_infinity": 3,
+      "positive_principal_minors": 35,
+      "minimum_minor": "34",
+      "f_at_threshold": "364920929161420525687/2981682156287359622705",
+      "threshold": "102"
+    }
+  ],
+  "policy_totals": {
+    "all": {
+      "jobs": 48,
+      "correct": 22
+    },
+    "gershgorin": {
+      "jobs": 48,
+      "correct": 22
+    },
+    "power": {
+      "jobs": 48,
+      "correct": 22
+    },
+    "full": {
+      "jobs": 46,
+      "correct": 22
+    }
+  },
+  "pass_gate": true
+}

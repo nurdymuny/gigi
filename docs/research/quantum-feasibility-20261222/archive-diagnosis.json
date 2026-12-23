@@ -1,0 +1,707 @@
+{
+  "status": "retrospective numeric oracle ceiling, not a certificate or new protocol",
+  "source_sha256": "197957f4826cb28dec6d928b4eaae8775d43a53427a66bd64c9f61c9b1eaf392",
+  "first_sector_is_lower": 15,
+  "initial_trial_ties": 6,
+  "original_strictly_excludable": 2,
+  "prefix_eligibility_counts_by_numeric_margin": {
+    "0": {
+      "1": 2,
+      "2": 10,
+      "4": 14,
+      "6": 15,
+      "8": 15,
+      "10": 15
+    },
+    "0.05": {
+      "1": 2,
+      "2": 9,
+      "4": 14,
+      "6": 15,
+      "8": 15,
+      "10": 15
+    },
+    "0.1": {
+      "1": 2,
+      "2": 9,
+      "4": 14,
+      "6": 14,
+      "8": 15,
+      "10": 15
+    }
+  },
+  "rows": [
+    {
+      "id": "n6-00",
+      "initial_incumbent": "-17",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -23.412301988906655,
+      "exact_truth_rival_of_first": -17.594559663545198,
+      "truth_sector_gap": 5.817742325361458,
+      "trial_excess": 6.4123019889066555,
+      "best_possible_original_margin": -0.5945596635451977,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -17.0,
+        "2": -22.456202488532178,
+        "4": -23.326668194555996,
+        "6": -23.410611799292585,
+        "8": -23.412248361722916,
+        "10": -23.412295342369706
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -0.5945596635451977,
+        "2": 4.86164282498698,
+        "4": 5.732108531010798,
+        "6": 5.8160521357473876,
+        "8": 5.817688698177719,
+        "10": 5.8177356788245085
+      }
+    },
+    {
+      "id": "n6-01",
+      "initial_incumbent": "-21",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -24.920735723834575,
+      "exact_truth_rival_of_first": -24.920735723834575,
+      "truth_sector_gap": 1.868714355526997,
+      "trial_excess": 3.920735723834575,
+      "best_possible_original_margin": -2.052021368307578,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -21.0,
+        "2": -22.50236066544306,
+        "4": -23.0465286960739,
+        "6": -23.051016420919154,
+        "8": -23.051607219866185,
+        "10": -23.05198689235361
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -3.920735723834575,
+        "2": -2.418375058391515,
+        "4": -1.8742070277606757,
+        "6": -1.8697193029154207,
+        "8": -1.8691285039683905,
+        "10": -1.8687488314809642
+      }
+    },
+    {
+      "id": "n6-02",
+      "initial_incumbent": "-21",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -33.36571434281625,
+      "exact_truth_rival_of_first": -23.313332342470048,
+      "truth_sector_gap": 10.0523820003462,
+      "trial_excess": 12.365714342816247,
+      "best_possible_original_margin": -2.313332342470048,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -21.0,
+        "2": -31.018354839101498,
+        "4": -33.3627416561333,
+        "6": -33.36569450912676,
+        "8": -33.365713167458146,
+        "10": -33.365713762331055
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -2.313332342470048,
+        "2": 7.70502249663145,
+        "4": 10.049409313663254,
+        "6": 10.052362166656714,
+        "8": 10.052380824988099,
+        "10": 10.052381419861007
+      }
+    },
+    {
+      "id": "n6-03",
+      "initial_incumbent": "-15",
+      "trial_tie": false,
+      "first_sector": -1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -23.011285241607645,
+      "exact_truth_rival_of_first": -23.011285241607645,
+      "truth_sector_gap": 1.7484017193199826,
+      "trial_excess": 8.011285241607645,
+      "best_possible_original_margin": -6.262883522287662,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -15.0,
+        "2": -19.42469778323732,
+        "4": -20.484024428305712,
+        "6": -21.00384887005184,
+        "8": -21.02098071626254,
+        "10": -21.03525885398379
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -8.011285241607645,
+        "2": -3.5865874583703246,
+        "4": -2.5272608133019325,
+        "6": -2.007436371555805,
+        "8": -1.9903045253451062,
+        "10": -1.976026387623854
+      }
+    },
+    {
+      "id": "n6-04",
+      "initial_incumbent": "-18",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -27.186463175770793,
+      "exact_truth_rival_of_first": -27.186463175770793,
+      "truth_sector_gap": 2.2127301816420015,
+      "trial_excess": 9.186463175770793,
+      "best_possible_original_margin": -6.973732994128792,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -18.0,
+        "2": -22.64259220311068,
+        "4": -24.186803430425535,
+        "6": -24.970119159365414,
+        "8": -24.97347415322342,
+        "10": -24.973721809823545
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -9.186463175770793,
+        "2": -4.5438709726601125,
+        "4": -2.9996597453452587,
+        "6": -2.2163440164053796,
+        "8": -2.2129890225473723,
+        "10": -2.212741365947249
+      }
+    },
+    {
+      "id": "n6-05",
+      "initial_incumbent": "-21",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -29.922050022311808,
+      "exact_truth_rival_of_first": -24.233344414251135,
+      "truth_sector_gap": 5.688705608060673,
+      "trial_excess": 8.922050022311808,
+      "best_possible_original_margin": -3.2333444142511354,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -21.0,
+        "2": -27.781364829446673,
+        "4": -29.913457273178636,
+        "6": -29.922024888623017,
+        "8": -29.922045446177712,
+        "10": -29.922049974631246
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -3.2333444142511354,
+        "2": 3.5480204151955377,
+        "4": 5.680112858927501,
+        "6": 5.688680474371882,
+        "8": 5.688701031926577,
+        "10": 5.688705560380111
+      }
+    },
+    {
+      "id": "n6-06",
+      "initial_incumbent": "-24",
+      "trial_tie": false,
+      "first_sector": -1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -27.728883341272905,
+      "exact_truth_rival_of_first": -24.890508445594524,
+      "truth_sector_gap": 2.838374895678381,
+      "trial_excess": 3.7288833412729048,
+      "best_possible_original_margin": -0.8905084455945236,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -24.0,
+        "2": -24.89481553082194,
+        "4": -27.436488738397472,
+        "6": -27.72888334127298,
+        "8": -27.72888334127299,
+        "10": -27.728883341272983
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -0.8905084455945236,
+        "2": 0.004307085227416962,
+        "4": 2.5459802928029482,
+        "6": 2.838374895678456,
+        "8": 2.8383748956784665,
+        "10": 2.8383748956784594
+      }
+    },
+    {
+      "id": "n6-07",
+      "initial_incumbent": "-12",
+      "trial_tie": true,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -25.42152099557583,
+      "exact_truth_rival_of_first": -25.208501428330052,
+      "truth_sector_gap": 0.21301956724577664,
+      "trial_excess": 13.421520995575829,
+      "best_possible_original_margin": -13.208501428330052,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -12.0,
+        "2": -20.021726255032956,
+        "4": -23.03177501053373,
+        "6": -25.261945614855,
+        "8": -25.421506508480917,
+        "10": -25.42149211414485
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -13.208501428330052,
+        "2": -5.186775173297097,
+        "4": -2.1767264177963206,
+        "6": 0.05344418652494909,
+        "8": 0.2130050801508645,
+        "10": 0.2129906858147983
+      }
+    },
+    {
+      "id": "n6-08",
+      "initial_incumbent": "-21",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -30.95685159489232,
+      "exact_truth_rival_of_first": -20.867483024462505,
+      "truth_sector_gap": 10.089368570429816,
+      "trial_excess": 9.95685159489232,
+      "best_possible_original_margin": 0.13251697553749509,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -21.0,
+        "2": -28.306546909649416,
+        "4": -30.93343246211994,
+        "6": -30.956818953828066,
+        "8": -30.9568504502441,
+        "10": -30.95685061552717
+      },
+      "rival_minus_numeric_candidate": {
+        "1": 0.13251697553749509,
+        "2": 7.439063885186911,
+        "4": 10.065949437657434,
+        "6": 10.08933592936556,
+        "8": 10.089367425781596,
+        "10": 10.089367591064665
+      }
+    },
+    {
+      "id": "n6-09",
+      "initial_incumbent": "-13",
+      "trial_tie": false,
+      "first_sector": -1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -21.045362244236625,
+      "exact_truth_rival_of_first": -17.301740959338815,
+      "truth_sector_gap": 3.7436212848978094,
+      "trial_excess": 8.045362244236625,
+      "best_possible_original_margin": -4.301740959338815,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -13.0,
+        "2": -19.33394781187154,
+        "4": -21.007538056680247,
+        "6": -21.045236978208692,
+        "8": -21.045358239081494,
+        "10": -21.045360601538157
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -4.301740959338815,
+        "2": 2.032206852532724,
+        "4": 3.7057970973414314,
+        "6": 3.7434960188698767,
+        "8": 3.743617279742679,
+        "10": 3.7436196421993415
+      }
+    },
+    {
+      "id": "n6-10",
+      "initial_incumbent": "-15",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -21.58877033780284,
+      "exact_truth_rival_of_first": -20.158297432310423,
+      "truth_sector_gap": 1.4304729054924152,
+      "trial_excess": 6.588770337802838,
+      "best_possible_original_margin": -5.158297432310423,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -15.0,
+        "2": -20.603096277309497,
+        "4": -21.52169574087778,
+        "6": -21.58874036818441,
+        "8": -21.588764514139022,
+        "10": -21.588764543717687
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -5.158297432310423,
+        "2": 0.44479884499907385,
+        "4": 1.3633983085673584,
+        "6": 1.4304429358739874,
+        "8": 1.4304670818285992,
+        "10": 1.430467111407264
+      }
+    },
+    {
+      "id": "n6-11",
+      "initial_incumbent": "-13",
+      "trial_tie": true,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -20.170870591698908,
+      "exact_truth_rival_of_first": -20.170870591698908,
+      "truth_sector_gap": 0.5153734215410957,
+      "trial_excess": 7.1708705916989075,
+      "best_possible_original_margin": -6.655497170157812,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -13.0,
+        "2": -18.354114660394504,
+        "4": -19.603131470919443,
+        "6": -19.654820116021405,
+        "8": -19.655496807468268,
+        "10": -19.655496011620006
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -7.1708705916989075,
+        "2": -1.816755931304403,
+        "4": -0.5677391207794642,
+        "6": -0.5160504756775026,
+        "8": -0.5153737842306398,
+        "10": -0.5153745800789018
+      }
+    },
+    {
+      "id": "n8-00",
+      "initial_incumbent": "-23",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -31.030192492744487,
+      "exact_truth_rival_of_first": -28.85422195432686,
+      "truth_sector_gap": 2.1759705384176264,
+      "trial_excess": 8.030192492744487,
+      "best_possible_original_margin": -5.85422195432686,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -23.0,
+        "2": -28.574478895335083,
+        "4": -30.33667659462895,
+        "6": -30.910725717487235,
+        "8": -31.014926456916033,
+        "10": -31.024686421743855
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -5.85422195432686,
+        "2": -0.27974305899177665,
+        "4": 1.482454640302091,
+        "6": 2.056503763160375,
+        "8": 2.160704502589173,
+        "10": 2.170464467416995
+      }
+    },
+    {
+      "id": "n8-01",
+      "initial_incumbent": "-19",
+      "trial_tie": true,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -33.04850698499629,
+      "exact_truth_rival_of_first": -33.04850698499629,
+      "truth_sector_gap": 0.5689817713302645,
+      "trial_excess": 14.048506984996287,
+      "best_possible_original_margin": -13.479525213666022,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -19.0,
+        "2": -27.773746084958702,
+        "4": -31.995144863511065,
+        "6": -32.16968359521744,
+        "8": -32.204528241543905,
+        "10": -32.23544617030388
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -14.048506984996287,
+        "2": -5.274760900037585,
+        "4": -1.0533621214852218,
+        "6": -0.8788233897788444,
+        "8": -0.8439787434523822,
+        "10": -0.8130608146924061
+      }
+    },
+    {
+      "id": "n8-02",
+      "initial_incumbent": "-22",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -32.05392803334495,
+      "exact_truth_rival_of_first": -32.05392803334495,
+      "truth_sector_gap": 3.1299588710832964,
+      "trial_excess": 10.053928033344953,
+      "best_possible_original_margin": -6.923969162261656,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -22.0,
+        "2": -26.918384969654653,
+        "4": -28.6062646918646,
+        "6": -28.69019987040848,
+        "8": -28.73917066751593,
+        "10": -28.794966412033958
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -10.053928033344953,
+        "2": -5.1355430636902994,
+        "4": -3.4476633414803537,
+        "6": -3.3637281629364715,
+        "8": -3.314757365829024,
+        "10": -3.258961621310995
+      }
+    },
+    {
+      "id": "n8-03",
+      "initial_incumbent": "-22",
+      "trial_tie": true,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -30.622730387690837,
+      "exact_truth_rival_of_first": -30.622730387690837,
+      "truth_sector_gap": 0.466916391040062,
+      "trial_excess": 8.622730387690837,
+      "best_possible_original_margin": -8.155813996650775,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -22.0,
+        "2": -26.4414858985695,
+        "4": -29.015951854430497,
+        "6": -29.491012490757925,
+        "8": -29.76393188780787,
+        "10": -29.961751081335525
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -8.622730387690837,
+        "2": -4.181244489121337,
+        "4": -1.6067785332603393,
+        "6": -1.131717896932912,
+        "8": -0.8587984998829654,
+        "10": -0.660979306355312
+      }
+    },
+    {
+      "id": "n8-04",
+      "initial_incumbent": "-19",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -27.08258007139594,
+      "exact_truth_rival_of_first": -25.79332247977844,
+      "truth_sector_gap": 1.2892575916175026,
+      "trial_excess": 8.082580071395942,
+      "best_possible_original_margin": -6.793322479778439,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -19.000000000000004,
+        "2": -23.88637209265752,
+        "4": -26.56353322786922,
+        "6": -26.975605326505054,
+        "8": -27.073253586382364,
+        "10": -27.079653775772613
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -6.7933224797784355,
+        "2": -1.9069503871209186,
+        "4": 0.7702107480907827,
+        "6": 1.1822828467266149,
+        "8": 1.2799311066039252,
+        "10": 1.2863312959941737
+      }
+    },
+    {
+      "id": "n8-05",
+      "initial_incumbent": "-28",
+      "trial_tie": false,
+      "first_sector": -1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -36.46109471934912,
+      "exact_truth_rival_of_first": -32.277014557322005,
+      "truth_sector_gap": 4.184080162027115,
+      "trial_excess": 8.46109471934912,
+      "best_possible_original_margin": -4.277014557322005,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -28.000000000000007,
+        "2": -34.10318389380515,
+        "4": -36.378166167914415,
+        "6": -36.45594870769775,
+        "8": -36.46099950561134,
+        "10": -36.46105954304647
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -4.277014557321998,
+        "2": 1.8261693364831473,
+        "4": 4.10115161059241,
+        "6": 4.178934150375746,
+        "8": 4.183984948289336,
+        "10": 4.184044985724462
+      }
+    },
+    {
+      "id": "n8-06",
+      "initial_incumbent": "-27",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -30.116257162911868,
+      "exact_truth_rival_of_first": -25.66435327786316,
+      "truth_sector_gap": 4.451903885048708,
+      "trial_excess": 3.116257162911868,
+      "best_possible_original_margin": 1.3356467221368398,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -27.000000000000007,
+        "2": -28.548433108667798,
+        "4": -30.016940118313126,
+        "6": -30.115079153634944,
+        "8": -30.116235221684903,
+        "10": -30.11625371237894
+      },
+      "rival_minus_numeric_candidate": {
+        "1": 1.3356467221368469,
+        "2": 2.8840798308046374,
+        "4": 4.352586840449966,
+        "6": 4.450725875771784,
+        "8": 4.451881943821743,
+        "10": 4.451900434515778
+      }
+    },
+    {
+      "id": "n8-07",
+      "initial_incumbent": "-23",
+      "trial_tie": false,
+      "first_sector": -1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -30.079470219791254,
+      "exact_truth_rival_of_first": -29.92072922173583,
+      "truth_sector_gap": 0.15874099805542485,
+      "trial_excess": 7.079470219791254,
+      "best_possible_original_margin": -6.920729221735829,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -23.000000000000007,
+        "2": -29.003469787436078,
+        "4": -30.021373465920913,
+        "6": -30.056380554185285,
+        "8": -30.075976805498975,
+        "10": -30.07889339919147
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -6.920729221735822,
+        "2": -0.9172594342997513,
+        "4": 0.10064424418508366,
+        "6": 0.1356513324494557,
+        "8": 0.1552475837631455,
+        "10": 0.15816417745564237
+      }
+    },
+    {
+      "id": "n8-08",
+      "initial_incumbent": "-33",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -40.64988945571169,
+      "exact_truth_rival_of_first": -38.12740737589445,
+      "truth_sector_gap": 2.5224820798172374,
+      "trial_excess": 7.649889455711687,
+      "best_possible_original_margin": -5.12740737589445,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -33.00000000000001,
+        "2": -39.00716583817971,
+        "4": -40.621326646259696,
+        "6": -40.649607992514056,
+        "8": -40.649802700741006,
+        "10": -40.64984613736007
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -5.1274073758944425,
+        "2": 0.8797584622852597,
+        "4": 2.4939192703652466,
+        "6": 2.5222006166196067,
+        "8": 2.5223953248465563,
+        "10": 2.5224387614656223
+      }
+    },
+    {
+      "id": "n8-09",
+      "initial_incumbent": "-22",
+      "trial_tie": false,
+      "first_sector": 1,
+      "first_sector_is_lower": true,
+      "exact_truth_ground": -29.533152710595665,
+      "exact_truth_rival_of_first": -29.068548348758124,
+      "truth_sector_gap": 0.46460436183754084,
+      "trial_excess": 7.533152710595665,
+      "best_possible_original_margin": -7.068548348758124,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -22.000000000000004,
+        "2": -27.189063626128426,
+        "4": -29.20991749093243,
+        "6": -29.482184719821262,
+        "8": -29.51355160830615,
+        "10": -29.518693860052696
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -7.068548348758121,
+        "2": -1.879484722629698,
+        "4": 0.1413691421743053,
+        "6": 0.4136363710631379,
+        "8": 0.44500325954802733,
+        "10": 0.45014551129457203
+      }
+    },
+    {
+      "id": "n8-10",
+      "initial_incumbent": "-25",
+      "trial_tie": true,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -33.22889433518294,
+      "exact_truth_rival_of_first": -33.22889433518294,
+      "truth_sector_gap": 1.882356579944016,
+      "trial_excess": 8.228894335182943,
+      "best_possible_original_margin": -6.346537755238927,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -25.0,
+        "2": -29.16949644464336,
+        "4": -30.922973076586395,
+        "6": -31.035033250898437,
+        "8": -31.241810524089143,
+        "10": -31.322294787168346
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -8.228894335182943,
+        "2": -4.059397890539582,
+        "4": -2.3059212585965483,
+        "6": -2.1938610842845065,
+        "8": -1.9870838110938003,
+        "10": -1.9065995480145972
+      }
+    },
+    {
+      "id": "n8-11",
+      "initial_incumbent": "-19",
+      "trial_tie": true,
+      "first_sector": 1,
+      "first_sector_is_lower": false,
+      "exact_truth_ground": -29.739404469386976,
+      "exact_truth_rival_of_first": -29.739404469386976,
+      "truth_sector_gap": 1.337428110457271,
+      "trial_excess": 10.739404469386976,
+      "best_possible_original_margin": -9.401976358929705,
+      "prefix_ritz_numeric_upper_candidates": {
+        "1": -19.000000000000004,
+        "2": -25.631741962108727,
+        "4": -27.256539153725136,
+        "6": -27.736510960100674,
+        "8": -28.174352148793268,
+        "10": -28.31289154348685
+      },
+      "rival_minus_numeric_candidate": {
+        "1": -10.739404469386972,
+        "2": -4.107662507278249,
+        "4": -2.48286531566184,
+        "6": -2.0028935092863023,
+        "8": -1.5650523205937077,
+        "10": -1.426512925900127
+      }
+    }
+  ]
+}

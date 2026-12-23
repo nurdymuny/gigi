@@ -1,0 +1,229 @@
+{
+  "status": "analytic identity checked against existing archived moments only",
+  "source_sha256": "197957f4826cb28dec6d928b4eaae8775d43a53427a66bd64c9f61c9b1eaf392",
+  "pass_gate": true,
+  "checked_cases": 24,
+  "first_contrast_counts": {
+    "n6-order3": 12,
+    "n8-order4": 11,
+    "n8-order5": 1
+  },
+  "rows": [
+    {
+      "id": "n6-00",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -36,
+      "predicted_first_possible_contrast": "13824",
+      "archived_first_possible_contrast": "13824"
+    },
+    {
+      "id": "n6-01",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -7,
+      "predicted_first_possible_contrast": "2688",
+      "archived_first_possible_contrast": "2688"
+    },
+    {
+      "id": "n6-02",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -50,
+      "predicted_first_possible_contrast": "19200",
+      "archived_first_possible_contrast": "19200"
+    },
+    {
+      "id": "n6-03",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": 6,
+      "predicted_first_possible_contrast": "-2304",
+      "archived_first_possible_contrast": "-2304"
+    },
+    {
+      "id": "n6-04",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": 23,
+      "predicted_first_possible_contrast": "-8832",
+      "archived_first_possible_contrast": "-8832"
+    },
+    {
+      "id": "n6-05",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -6,
+      "predicted_first_possible_contrast": "2304",
+      "archived_first_possible_contrast": "2304"
+    },
+    {
+      "id": "n6-06",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": 3,
+      "predicted_first_possible_contrast": "-1152",
+      "archived_first_possible_contrast": "-1152"
+    },
+    {
+      "id": "n6-07",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -42,
+      "predicted_first_possible_contrast": "16128",
+      "archived_first_possible_contrast": "16128"
+    },
+    {
+      "id": "n6-08",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -73,
+      "predicted_first_possible_contrast": "28032",
+      "archived_first_possible_contrast": "28032"
+    },
+    {
+      "id": "n6-09",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": 2,
+      "predicted_first_possible_contrast": "-768",
+      "archived_first_possible_contrast": "-768"
+    },
+    {
+      "id": "n6-10",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": -5,
+      "predicted_first_possible_contrast": "1920",
+      "archived_first_possible_contrast": "1920"
+    },
+    {
+      "id": "n6-11",
+      "n": 6,
+      "first_possible": 3,
+      "first_observed": 3,
+      "signed_weighted_matching_sum": 13,
+      "predicted_first_possible_contrast": "-4992",
+      "archived_first_possible_contrast": "-4992"
+    },
+    {
+      "id": "n8-00",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": -51,
+      "predicted_first_possible_contrast": "-313344",
+      "archived_first_possible_contrast": "-313344"
+    },
+    {
+      "id": "n8-01",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": 92,
+      "predicted_first_possible_contrast": "565248",
+      "archived_first_possible_contrast": "565248"
+    },
+    {
+      "id": "n8-02",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": 25,
+      "predicted_first_possible_contrast": "153600",
+      "archived_first_possible_contrast": "153600"
+    },
+    {
+      "id": "n8-03",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": 26,
+      "predicted_first_possible_contrast": "159744",
+      "archived_first_possible_contrast": "159744"
+    },
+    {
+      "id": "n8-04",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": 49,
+      "predicted_first_possible_contrast": "301056",
+      "archived_first_possible_contrast": "301056"
+    },
+    {
+      "id": "n8-05",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": -81,
+      "predicted_first_possible_contrast": "-497664",
+      "archived_first_possible_contrast": "-497664"
+    },
+    {
+      "id": "n8-06",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": 51,
+      "predicted_first_possible_contrast": "313344",
+      "archived_first_possible_contrast": "313344"
+    },
+    {
+      "id": "n8-07",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": -27,
+      "predicted_first_possible_contrast": "-165888",
+      "archived_first_possible_contrast": "-165888"
+    },
+    {
+      "id": "n8-08",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": 32,
+      "predicted_first_possible_contrast": "196608",
+      "archived_first_possible_contrast": "196608"
+    },
+    {
+      "id": "n8-09",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 5,
+      "signed_weighted_matching_sum": 0,
+      "predicted_first_possible_contrast": "0",
+      "archived_first_possible_contrast": "0"
+    },
+    {
+      "id": "n8-10",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": -17,
+      "predicted_first_possible_contrast": "-104448",
+      "archived_first_possible_contrast": "-104448"
+    },
+    {
+      "id": "n8-11",
+      "n": 8,
+      "first_possible": 4,
+      "first_observed": 4,
+      "signed_weighted_matching_sum": -29,
+      "predicted_first_possible_contrast": "-178176",
+      "archived_first_possible_contrast": "-178176"
+    }
+  ]
+}

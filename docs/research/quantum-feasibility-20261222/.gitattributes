@@ -1,0 +1,2 @@
+# Preserve the measured evidence, original line endings and pinned Rust source.
+** -text whitespace=cr-at-eol

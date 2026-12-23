@@ -1,0 +1,77 @@
+{
+  "source_commit": "06f611709259ad157b514213f1f457ebd9911e14",
+  "source_receipt_sha256": "48d0e7994b0babf799a37507f6d9eb86140ff32f221e696d41a9813b1edebc68",
+  "original_status": "UNRESOLVED",
+  "cases": [
+    {
+      "file": "N12-g2-0.5.npz",
+      "sha256": "91b5e31d92a23efd9040f4bb8c501a6dc5e1094590bf0026356757d5d1aefc55",
+      "dimension": 1134,
+      "absolute_gap": 1.5663337985791523,
+      "first_multiplicity": 1,
+      "eigen_error": 6.750155989720952e-14,
+      "gram_error": 4.884981308350689e-15,
+      "stored_gram": 5.995204332975845e-15,
+      "residual": 2.5479359777124868e-17,
+      "stored_residual": 3.330823200267769e-17,
+      "H0": {
+        "recomputed": 0.30321470315260063,
+        "archive": 0.3032147031525982,
+        "absolute_error": 2.4424906541753444e-15
+      },
+      "H2": {
+        "recomputed": 2.2530872214955914e-29,
+        "archive": 1.9337192356961686e-29,
+        "absolute_error": 3.193679857994228e-30
+      },
+      "g2": 0.5
+    },
+    {
+      "file": "N12-g2-1.npz",
+      "sha256": "4f943919d3f84e34dfc5ed16294c9ddc314999dfdf792da55e84bd68c21552bb",
+      "dimension": 1134,
+      "absolute_gap": 2.2898146240874437,
+      "first_multiplicity": 1,
+      "eigen_error": 7.105427357601002e-14,
+      "gram_error": 3.3306690738754696e-15,
+      "stored_gram": 4.6629367034256575e-15,
+      "residual": 2.90917562952329e-17,
+      "stored_residual": 3.742174519480199e-17,
+      "H0": {
+        "recomputed": 0.36578825677111465,
+        "archive": 0.3657882567711179,
+        "absolute_error": 3.2751579226442118e-15
+      },
+      "H2": {
+        "recomputed": 1.067077104054819e-28,
+        "archive": 2.7714972298466964e-29,
+        "absolute_error": 7.899273810701492e-29
+      },
+      "g2": 1
+    },
+    {
+      "file": "N12-g2-2.npz",
+      "sha256": "181d5994da2bcd0060de0d5fb4dc4937a2db95a0b32faaeefbeb6c08e9f34162",
+      "dimension": 1134,
+      "absolute_gap": 3.0941573922695076,
+      "first_multiplicity": 5,
+      "eigen_error": 1.9895196601282805e-13,
+      "gram_error": 3.774758283725532e-15,
+      "stored_gram": 4.440892098500626e-15,
+      "residual": 3.3549643753153946e-17,
+      "stored_residual": 4.138748967283018e-17,
+      "H0": {
+        "recomputed": 3.540443382842066e-26,
+        "archive": 2.6369082460063586e-26,
+        "absolute_error": 9.035351368357072e-27
+      },
+      "H2": {
+        "recomputed": 0.9915399533021529,
+        "archive": 0.991539953302153,
+        "absolute_error": 1.1102230246251565e-16
+      },
+      "g2": 2
+    }
+  ],
+  "pass_gate": true
+}

@@ -1,0 +1,11 @@
+{
+ "passed": true,
+ "cases": 20,
+ "local_certificates": 1952,
+ "dual_certificates": 244,
+ "upper_witnesses": 408,
+ "exclusions": 143,
+ "exact_sector_spectra": 44,
+ "one_magnon_roots": 224,
+ "results_sha256": "d81237783ba5d48c628491662abcac6f346da5695359e9c767c7bbd28d4874e2"
+}

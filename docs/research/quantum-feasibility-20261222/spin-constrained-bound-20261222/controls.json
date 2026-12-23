@@ -1,0 +1,131 @@
+{
+ "singlet_X": [
+  [
+   3,
+   -3
+  ],
+  [
+   -3,
+   3
+  ]
+ ],
+ "triplet_X": [
+  [
+   3,
+   1
+  ],
+  [
+   1,
+   3
+  ]
+ ],
+ "mutated_dual_refused": true,
+ "extra_zero_one_magnon": {
+  "W": 4,
+  "L": [
+   [
+    1,
+    -2,
+    1,
+    0
+   ],
+   [
+    -2,
+    4,
+    -2,
+    0
+   ],
+   [
+    1,
+    -2,
+    2,
+    -1
+   ],
+   [
+    0,
+    0,
+    -1,
+    1
+   ]
+  ],
+  "polynomial": [
+   "1",
+   "-8",
+   "11",
+   "0",
+   "0"
+  ],
+  "restricted": [
+   "1",
+   "-8",
+   "11",
+   "0"
+  ],
+  "intervals": [
+   {
+    "lo": "0",
+    "hi": "0",
+    "multiplicity": 1
+   },
+   {
+    "lo": "11933/6765",
+    "hi": "9654/5473",
+    "multiplicity": 1
+   },
+   {
+    "lo": "34130/5473",
+    "hi": "42187/6765",
+    "multiplicity": 1
+   }
+  ],
+  "root_lo": "34130/5473",
+  "root_hi": "42187/6765",
+  "lower": "-57314/6765",
+  "upper": "-46368/5473",
+  "seconds": 0.002468199993018061
+ },
+ "local_singlet": {
+  "vertices": [
+   0,
+   1
+  ],
+  "coefficients": [
+   [
+    0,
+    1,
+    1
+   ]
+  ],
+  "dimension": 2,
+  "lower_num": -3145730,
+  "lower_den": 1048576,
+  "numerical_floor": -3.0000000000000004,
+  "leading_minors": [
+   "2097154",
+   "8388612"
+  ]
+ },
+ "strict_tie_refused": true,
+ "original": {
+  "signed_lift": true,
+  "triangle_mutant_fails": true,
+  "triangle_m3": 129,
+  "unsigned_m3": 141,
+  "missed_mode_refused": true,
+  "singular_equality_refused": true,
+  "atom_removal_positive_negative": true,
+  "strict_pd_control": true
+ },
+ "solver_versions": {
+  "cvxpy": "1.9.3",
+  "solvers": [
+   "CLARABEL",
+   "SCS",
+   "SCIPY",
+   "HIGHS",
+   "CUCLARABEL",
+   "PDCS",
+   "OSQP"
+  ]
+ }
+}

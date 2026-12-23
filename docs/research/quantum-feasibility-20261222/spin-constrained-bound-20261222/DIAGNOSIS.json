@@ -1,0 +1,210 @@
+{
+  "status": "descriptive numerical oracle ceiling, not a proof or rerun",
+  "margin": 1e-07,
+  "results_sha256": "d81237783ba5d48c628491662abcac6f346da5695359e9c767c7bbd28d4874e2",
+  "primary": {
+    "actual": 9,
+    "excluded_magnon_counts": {
+      "2": 7,
+      "3": 1,
+      "4": 1
+    },
+    "oracle_possible_lower_spin": 9,
+    "oracle_additional_lower_spin": 0,
+    "oracle_unique_spin_count": 0,
+    "strictly_improved_bounds": 62,
+    "cases": [
+      {
+        "id": "spin-bound-n8-00",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 3
+      },
+      {
+        "id": "spin-bound-n8-01",
+        "actual_lower_spin": [
+          0
+        ],
+        "numerical_oracle_lower_spin": [
+          0
+        ],
+        "oracle_remaining": 2
+      },
+      {
+        "id": "spin-bound-n8-02",
+        "actual_lower_spin": [
+          2
+        ],
+        "numerical_oracle_lower_spin": [
+          2
+        ],
+        "oracle_remaining": 2
+      },
+      {
+        "id": "spin-bound-n8-03",
+        "actual_lower_spin": [
+          2
+        ],
+        "numerical_oracle_lower_spin": [
+          2
+        ],
+        "oracle_remaining": 2
+      },
+      {
+        "id": "spin-bound-n10-00",
+        "actual_lower_spin": [
+          3
+        ],
+        "numerical_oracle_lower_spin": [
+          3
+        ],
+        "oracle_remaining": 3
+      },
+      {
+        "id": "spin-bound-n10-01",
+        "actual_lower_spin": [
+          3,
+          2
+        ],
+        "numerical_oracle_lower_spin": [
+          2,
+          3
+        ],
+        "oracle_remaining": 2
+      },
+      {
+        "id": "spin-bound-n10-02",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 4
+      },
+      {
+        "id": "spin-bound-n10-03",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 4
+      },
+      {
+        "id": "spin-bound-n12-00",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 5
+      },
+      {
+        "id": "spin-bound-n12-01",
+        "actual_lower_spin": [
+          4
+        ],
+        "numerical_oracle_lower_spin": [
+          4
+        ],
+        "oracle_remaining": 4
+      },
+      {
+        "id": "spin-bound-n12-02",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 5
+      },
+      {
+        "id": "spin-bound-n12-03",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 5
+      },
+      {
+        "id": "spin-bound-n14-00",
+        "actual_lower_spin": [
+          5
+        ],
+        "numerical_oracle_lower_spin": [
+          5
+        ],
+        "oracle_remaining": 5
+      },
+      {
+        "id": "spin-bound-n14-01",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 6
+      },
+      {
+        "id": "spin-bound-n14-02",
+        "actual_lower_spin": [
+          5
+        ],
+        "numerical_oracle_lower_spin": [
+          5
+        ],
+        "oracle_remaining": 5
+      },
+      {
+        "id": "spin-bound-n14-03",
+        "actual_lower_spin": [],
+        "numerical_oracle_lower_spin": [],
+        "oracle_remaining": 6
+      }
+    ]
+  },
+  "scale": {
+    "actual": 7,
+    "excluded_magnon_counts": {
+      "2": 4,
+      "3": 2,
+      "4": 1
+    },
+    "oracle_possible_lower_spin": 8,
+    "oracle_additional_lower_spin": 1,
+    "oracle_unique_spin_count": 0,
+    "strictly_improved_bounds": 24,
+    "cases": [
+      {
+        "id": "spin-bound-n16-00",
+        "actual_lower_spin": [
+          6
+        ],
+        "numerical_oracle_lower_spin": [
+          6
+        ],
+        "oracle_remaining": 6
+      },
+      {
+        "id": "spin-bound-n16-01",
+        "actual_lower_spin": [
+          6,
+          5
+        ],
+        "numerical_oracle_lower_spin": [
+          5,
+          6
+        ],
+        "oracle_remaining": 5
+      },
+      {
+        "id": "spin-bound-n18-00",
+        "actual_lower_spin": [
+          7
+        ],
+        "numerical_oracle_lower_spin": [
+          6,
+          7
+        ],
+        "oracle_remaining": 6
+      },
+      {
+        "id": "spin-bound-n18-01",
+        "actual_lower_spin": [
+          6,
+          7,
+          5
+        ],
+        "numerical_oracle_lower_spin": [
+          5,
+          6,
+          7
+        ],
+        "oracle_remaining": 5
+      }
+    ]
+  }
+}

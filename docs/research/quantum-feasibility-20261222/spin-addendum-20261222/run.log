@@ -1,0 +1,74 @@
+# Re-execution of the 22 December 2026 exploratory analysis to record its receipts. Same inputs and computations; no new analysis.
+# environment: Python 3.11.15 | NumPy 1.26.4 | SciPy 1.15.3 | SymPy 1.14.0
+## identities.py
+identities.json written: {'cases': 24, 'spin_parity_holds': 24, 'contrast_identity_holds_all_orders': 24, 'first_order_holds': 24, 'next_order_holds': 24, 'floors_by_spin_count': {'0': 6, '1': 14, '2': 4, '3': 0, '4': 0}}
+  n8-09: hafnian 0; next-order contrast predicted 4300800, archived 4300800
+## exit 0
+## spin_moments.py
+spin-moments.json written: {'cases': 24, 'consistent': 24}
+## exit 0
+## frozen_u.py
+frozen-u-certificates.json written: {'half_filling_states': 1080, 'excluded': {'registered_parity_blocks': 45, 'nested_Sz_pd': 195, 'nested_Sz_moments': 195, 'spin_sectors_pd': 239, 'spin_sectors_moments': 239}, 'moments_reach_pd_ceiling_every_case': True}
+## exit 0
+## certified_incumbents.py
+certified-incumbents.json written
+  r=1: rivals 2/24 -> 46 jobs; spin-resolved states 239/1080
+  r=2: rivals 9/24 -> 39 jobs; spin-resolved states 382/1080
+  r=4: rivals 13/24 -> 35 jobs; spin-resolved states 550/1080
+  r=6: rivals 15/24 -> 33 jobs; spin-resolved states 588/1080
+  r=8: rivals 15/24 -> 33 jobs; spin-resolved states 588/1080
+  r=10: rivals 15/24 -> 33 jobs; spin-resolved states 588/1080
+## exit 0
+## seed_spin.py
+seed-spin.json written: {"seeds": 144, "hits": 111, "misses": 33, "hits_by_seed": {"CAT": 38, "FIXED": 38, "MATCH": 35}, "weight_in_floor_spin": {"hits_median": 0.8000000000000004, "hits_min": 0.19999999999999984, "misses_median": 0.6000000000000001, "misses_max": 1.0}}
+## exit 0
+## verify_addendum.py
+{
+ "input_hashes_match": true,
+ "identities_rows_verified": 24,
+ "spin_moment_sums_match_archive": 24,
+ "frozen_u_decisions_reproduced": 24,
+ "frozen_u_states": {
+  "registered_parity_blocks": 45,
+  "nested_Sz_pd": 195,
+  "nested_Sz_moments": 195,
+  "spin_sectors_pd": 239,
+  "spin_sectors_moments": 239
+ },
+ "certified_incumbent_steps_reproduced": 144,
+ "certified_incumbent_bounds_valid": 144,
+ "certified_incumbent_totals": {
+  "r=1": {
+   "rivals_excluded": 2,
+   "sector_jobs": 46,
+   "spin_states_excluded": 239
+  },
+  "r=2": {
+   "rivals_excluded": 9,
+   "sector_jobs": 39,
+   "spin_states_excluded": 382
+  },
+  "r=4": {
+   "rivals_excluded": 13,
+   "sector_jobs": 35,
+   "spin_states_excluded": 550
+  },
+  "r=6": {
+   "rivals_excluded": 15,
+   "sector_jobs": 33,
+   "spin_states_excluded": 588
+  },
+  "r=8": {
+   "rivals_excluded": 15,
+   "sector_jobs": 33,
+   "spin_states_excluded": 588
+  },
+  "r=10": {
+   "rivals_excluded": 15,
+   "sector_jobs": 33,
+   "spin_states_excluded": 588
+  }
+ },
+ "passed": true
+}
+## exit 0

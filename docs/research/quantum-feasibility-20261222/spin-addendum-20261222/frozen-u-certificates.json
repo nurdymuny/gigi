@@ -1,0 +1,2283 @@
+{
+ "inputs": {
+  "results.json": "197957f4826cb28dec6d928b4eaae8775d43a53427a66bd64c9f61c9b1eaf392",
+  "statevectors-trotter.npz": "394d98c60156d5f9bb4ec710ec46dd9b825727c25f8121751103ab5be54b86f3",
+  "screens.py": "fcac12a8a69a5aeddf5c3fa47865d1508846e9167a2a2e22cd27925f341ad3b6"
+ },
+ "summary": {
+  "half_filling_states": 1080,
+  "excluded": {
+   "registered_parity_blocks": 45,
+   "nested_Sz_pd": 195,
+   "nested_Sz_moments": 195,
+   "spin_sectors_pd": 239,
+   "spin_sectors_moments": 239
+  },
+  "moments_reach_pd_ceiling_every_case": true
+ },
+ "rows": [
+  {
+   "id": "n6-00",
+   "n": 6,
+   "U": -17,
+   "threshold_T": "89",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-01",
+   "n": 6,
+   "U": -21,
+   "threshold_T": "99",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 2,
+   "lowest_nested_Sz_moments": 2,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 6,
+    "nested_moments": 6,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-02",
+   "n": 6,
+   "U": -21,
+   "threshold_T": "105",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-03",
+   "n": 6,
+   "U": -15,
+   "threshold_T": "111",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 1,
+    "spin_moments": 1,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-04",
+   "n": 6,
+   "U": -18,
+   "threshold_T": "93",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 2,
+   "lowest_nested_Sz_moments": 2,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 6,
+    "nested_moments": 6,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-05",
+   "n": 6,
+   "U": -21,
+   "threshold_T": "111",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-06",
+   "n": 6,
+   "U": -24,
+   "threshold_T": "102",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 2,
+   "lowest_nested_Sz_moments": 2,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 6,
+    "nested_moments": 6,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-07",
+   "n": 6,
+   "U": -12,
+   "threshold_T": "90",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 1,
+    "spin_moments": 1,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-08",
+   "n": 6,
+   "U": -21,
+   "threshold_T": "99",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 2,
+   "lowest_nested_Sz_moments": 2,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 6,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [
+    "-1"
+   ],
+   "states_excluded": {
+    "nested_pd": 6,
+    "nested_moments": 6,
+    "spin_pd": 11,
+    "spin_moments": 11,
+    "registered_parity": 10
+   }
+  },
+  {
+   "id": "n6-09",
+   "n": 6,
+   "U": -13,
+   "threshold_T": "82",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-10",
+   "n": 6,
+   "U": -15,
+   "threshold_T": "78",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 6,
+    "spin_moments": 6,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n6-11",
+   "n": 6,
+   "U": -13,
+   "threshold_T": "70",
+   "nested": [
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3
+     ],
+     "dim": 6,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3
+     ],
+     "dim": 15,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 9,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 5,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 1,
+    "spin_moments": 1,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-00",
+   "n": 8,
+   "U": -23,
+   "threshold_T": "131",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 4,
+   "lowest_nested_Sz_moments": 4,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 1,
+    "spin_moments": 1,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-01",
+   "n": 8,
+   "U": -19,
+   "threshold_T": "112",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 4,
+   "lowest_nested_Sz_moments": 4,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 1,
+    "spin_moments": 1,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-02",
+   "n": 8,
+   "U": -22,
+   "threshold_T": "121",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 6,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": true,
+     "certificate": {
+      "order": 8,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 6,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 8,
+    "nested_moments": 8,
+    "spin_pd": 22,
+    "spin_moments": 22,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-03",
+   "n": 8,
+   "U": -22,
+   "threshold_T": "130",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 4,
+   "lowest_nested_Sz_moments": 4,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 1,
+    "nested_moments": 1,
+    "spin_pd": 1,
+    "spin_moments": 1,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-04",
+   "n": 8,
+   "U": -19,
+   "threshold_T": "100",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 8,
+    "nested_moments": 8,
+    "spin_pd": 8,
+    "spin_moments": 8,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-05",
+   "n": 8,
+   "U": -28,
+   "threshold_T": "118",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": true,
+     "certificate": {
+      "order": 8,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 2,
+   "lowest_nested_Sz_moments": 2,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": true,
+     "certificate": {
+      "order": 8,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 28,
+    "nested_moments": 28,
+    "spin_pd": 28,
+    "spin_moments": 28,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-06",
+   "n": 8,
+   "U": -27,
+   "threshold_T": "102",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": true,
+     "certificate": {
+      "order": 8,
+      "method": "atom_removal"
+     }
+    }
+   ],
+   "lowest_nested_Sz_pd": 1,
+   "lowest_nested_Sz_moments": 1,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": true,
+     "certificate": {
+      "order": 8,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [
+    "-1"
+   ],
+   "states_excluded": {
+    "nested_pd": 56,
+    "nested_moments": 56,
+    "spin_pd": 56,
+    "spin_moments": 56,
+    "registered_parity": 35
+   }
+  },
+  {
+   "id": "n8-07",
+   "n": 8,
+   "U": -23,
+   "threshold_T": "98",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 8,
+    "nested_moments": 8,
+    "spin_pd": 8,
+    "spin_moments": 8,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-08",
+   "n": 8,
+   "U": -33,
+   "threshold_T": "138",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 2,
+   "lowest_nested_Sz_moments": 2,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 28,
+    "nested_moments": 28,
+    "spin_pd": 28,
+    "spin_moments": 28,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-09",
+   "n": 8,
+   "U": -22,
+   "threshold_T": "112",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 8,
+    "nested_moments": 8,
+    "spin_pd": 8,
+    "spin_moments": 8,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-10",
+   "n": 8,
+   "U": -25,
+   "threshold_T": "118",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 8,
+    "nested_moments": 8,
+    "spin_pd": 8,
+    "spin_moments": 8,
+    "registered_parity": 0
+   }
+  },
+  {
+   "id": "n8-11",
+   "n": 8,
+   "U": -19,
+   "threshold_T": "106",
+   "nested": [
+    {
+     "Sz": 4,
+     "spins_covered": [
+      4
+     ],
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    },
+    {
+     "Sz": 3,
+     "spins_covered": [
+      3,
+      4
+     ],
+     "dim": 8,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "Sz": 2,
+     "spins_covered": [
+      2,
+      3,
+      4
+     ],
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "Sz": 1,
+     "spins_covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "dim": 56,
+     "pd": false,
+     "certificate": null
+    }
+   ],
+   "lowest_nested_Sz_pd": 3,
+   "lowest_nested_Sz_moments": 3,
+   "spin_sectors": [
+    {
+     "S": 0,
+     "dim": 14,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 1,
+     "dim": 28,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 2,
+     "dim": 20,
+     "pd": false,
+     "certificate": null
+    },
+    {
+     "S": 3,
+     "dim": 7,
+     "pd": true,
+     "certificate": {
+      "order": 4,
+      "method": "atom_removal"
+     }
+    },
+    {
+     "S": 4,
+     "dim": 1,
+     "pd": true,
+     "certificate": {
+      "order": 2,
+      "method": "power"
+     }
+    }
+   ],
+   "registered_parity_blocks_excluded": [],
+   "states_excluded": {
+    "nested_pd": 8,
+    "nested_moments": 8,
+    "spin_pd": 8,
+    "spin_moments": 8,
+    "registered_parity": 0
+   }
+  }
+ ]
+}

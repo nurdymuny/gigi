@@ -1,0 +1,56 @@
+{
+ "status": "read-only verification of the addendum receipts",
+ "inputs": {
+  "results.json": "197957f4826cb28dec6d928b4eaae8775d43a53427a66bd64c9f61c9b1eaf392",
+  "statevectors-trotter.npz": "394d98c60156d5f9bb4ec710ec46dd9b825727c25f8121751103ab5be54b86f3",
+  "screens.py": "fcac12a8a69a5aeddf5c3fa47865d1508846e9167a2a2e22cd27925f341ad3b6"
+ },
+ "checks": {
+  "input_hashes_match": true,
+  "identities_rows_verified": 24,
+  "spin_moment_sums_match_archive": 24,
+  "frozen_u_decisions_reproduced": 24,
+  "frozen_u_states": {
+   "registered_parity_blocks": 45,
+   "nested_Sz_pd": 195,
+   "nested_Sz_moments": 195,
+   "spin_sectors_pd": 239,
+   "spin_sectors_moments": 239
+  },
+  "certified_incumbent_steps_reproduced": 144,
+  "certified_incumbent_bounds_valid": 144,
+  "certified_incumbent_totals": {
+   "r=1": {
+    "rivals_excluded": 2,
+    "sector_jobs": 46,
+    "spin_states_excluded": 239
+   },
+   "r=2": {
+    "rivals_excluded": 9,
+    "sector_jobs": 39,
+    "spin_states_excluded": 382
+   },
+   "r=4": {
+    "rivals_excluded": 13,
+    "sector_jobs": 35,
+    "spin_states_excluded": 550
+   },
+   "r=6": {
+    "rivals_excluded": 15,
+    "sector_jobs": 33,
+    "spin_states_excluded": 588
+   },
+   "r=8": {
+    "rivals_excluded": 15,
+    "sector_jobs": 33,
+    "spin_states_excluded": 588
+   },
+   "r=10": {
+    "rivals_excluded": 15,
+    "sector_jobs": 33,
+    "spin_states_excluded": 588
+   }
+  },
+  "passed": true
+ }
+}

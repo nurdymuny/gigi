@@ -1,0 +1,58 @@
+A. local: Q^2=lam*Q True | tr Q=2lam True | uv/(u+v)=1 True | rank at (1,2): 2 | affine kernel True | lam = (x0**2 + x0*x1 + x1**2)/(x0*x1)
+B. ring x=(1,2,3) n=6 a-cell=['7', '4', '3'] t=1: k=0:dim1,rk0/0,nullity<=1 k=1:dim6,rk5/5,nullity<=1 k=2:dim15,rk14/14,nullity<=1 k=3:dim20,rk19/19,nullity<=1 k=4:dim15,rk14/14,nullity<=1 k=5:dim6,rk5/5,nullity<=1 k=6:dim1,rk0/0,nullity<=1
+B. ring x=(1,2,3) n=9 a-cell=['7', '4', '3'] t=1: k=0:dim1,rk0/0,nullity<=1 k=1:dim9,rk8/8,nullity<=1 k=2:dim36,rk35/35,nullity<=1 k=3:dim84,rk83/83,nullity<=1 k=4:dim126,rk125/125,nullity<=1 k=5:dim126,rk125/125,nullity<=1 k=6:dim84,rk83/83,nullity<=1 k=7:dim36,rk35/35,nullity<=1 k=8:dim9,rk8/8,nullity<=1 k=9:dim1,rk0/0,nullity<=1
+B. ring x=(1,2,3) n=12 a-cell=['7', '4', '3'] t=1: k=6:dim924,rk923/923,nullity<=1
+B. ring uniform x=1 [control] n=6 a-cell=['4'] t=1: k=0:dim1,rk0/0,nullity<=1 k=1:dim6,rk5/5,nullity<=1 k=2:dim15,rk14/14,nullity<=1 k=3:dim20,rk18/18,nullity<=2 k=4:dim15,rk14/14,nullity<=1 k=5:dim6,rk5/5,nullity<=1 k=6:dim1,rk0/0,nullity<=1
+B. ring uniform x=1 [control] n=8 a-cell=['4'] t=1: k=0:dim1,rk0/0,nullity<=1 k=1:dim8,rk7/7,nullity<=1 k=2:dim28,rk27/27,nullity<=1 k=3:dim56,rk55/55,nullity<=1 k=4:dim70,rk68/68,nullity<=2 k=5:dim56,rk55/55,nullity<=1 k=6:dim28,rk27/27,nullity<=1 k=7:dim8,rk7/7,nullity<=1 k=8:dim1,rk0/0,nullity<=1
+B. ring alternating x=(2,1) [control] n=6 a-cell=['1', '2'] t=1/3: k=0:dim1,rk0/0,nullity<=1 k=1:dim6,rk5/5,nullity<=1 k=2:dim15,rk14/14,nullity<=1 k=3:dim20,rk18/18,nullity<=2 k=4:dim15,rk14/14,nullity<=1 k=5:dim6,rk5/5,nullity<=1 k=6:dim1,rk0/0,nullity<=1
+B. ring alternating x=(2,1) [control] n=8 a-cell=['1', '2'] t=1/3: k=0:dim1,rk0/0,nullity<=1 k=1:dim8,rk7/7,nullity<=1 k=2:dim28,rk27/27,nullity<=1 k=3:dim56,rk55/55,nullity<=1 k=4:dim70,rk68/68,nullity<=2 k=5:dim56,rk55/55,nullity<=1 k=6:dim28,rk27/27,nullity<=1 k=7:dim8,rk7/7,nullity<=1 k=8:dim1,rk0/0,nullity<=1
+C. open x=(1,2,3,...) N=4: nullity by k=0..N: 1 2 2 2 1
+C. open x=(1,2,3,...) N=5: nullity by k=0..N: 1 2 2 2 2 1
+C. open x=(1,2,3,...) N=6: nullity by k=0..N: 1 2 2 2 2 2 1
+C. open x=(1,2,3,...) N=7: nullity by k=0..N: 1 2 2 2 2 2 2 1
+C. open x=(1,2,3,...) N=8: nullity by k=0..N: 1 2 2 2 2 2 2 2 1
+C. open x=(1,2,3,...) N=9: nullity by k=0..N: 1 2 2 2 2 2 2 2 2 1
+C. open x=(1,2,3,...) N=10: nullity by k=0..N: 1 2 2 2 2 2 2 2 2 2 1
+C. open uniform [control] N=4: nullity by k=0..N: 1 2 3(cert2) 2 1
+C. open uniform [control] N=5: nullity by k=0..N: 1 2 3(cert2) 3(cert2) 2 1
+C. open uniform [control] N=6: nullity by k=0..N: 1 2 3(cert2) 4(cert2) 3(cert2) 2 1
+C. open uniform [control] N=7: nullity by k=0..N: 1 2 3(cert2) 4(cert2) 4(cert2) 3(cert2) 2 1
+C. open uniform [control] N=8: nullity by k=0..N: 1 2 3(cert2) 4(cert2) 5(cert2) 4(cert2) 3(cert2) 2 1
+C. open alternating (2,1) [control] N=4: nullity by k=0..N: 1 2 3(cert2) 2 1
+C. open alternating (2,1) [control] N=5: nullity by k=0..N: 1 2 3(cert2) 3(cert2) 2 1
+C. open alternating (2,1) [control] N=6: nullity by k=0..N: 1 2 3(cert2) 4(cert2) 3(cert2) 2 1
+C. open alternating (2,1) [control] N=7: nullity by k=0..N: 1 2 3(cert2) 4(cert2) 4(cert2) 3(cert2) 2 1
+C. open alternating (2,1) [control] N=8: nullity by k=0..N: 1 2 3(cert2) 4(cert2) 5(cert2) 4(cert2) 3(cert2) 2 1
+D. S^z=0: complement dim 19, det degree 16
+D. S^z=1: complement dim 14, det degree 12
+D. S^z=2: complement dim 5, det degree 4
+D. spin 0: factor_list [(3*t - 14, 1), (3*t - 7, 1), (21*t**2 - 104*t + 84, 1)] | matches study: True
+D. spin 1: factor_list [(t - 7, 1), (9*t**3 - 154*t**2 + 755*t - 798, 1), (189*t**4 - 2424*t**3 + 8323*t**2 - 10676*t + 4620, 1)] | matches study: True
+D. spin 2: factor_list [(3*t**2 - 28*t + 61, 1), (21*t**2 - 61*t + 42, 1)] | matches study: True
+D. spin-0 smallest root equals t6: True | t6 ~ 1.0162181222137246041
+D. spin 0: all 4 roots real & >0: True; smallest ~ 1.01621812221372; roots in [0,1]: 0; in [0,27/25]: 1
+D. spin 1: all 8 roots real & >0: True; smallest ~ 1.08674812092823; roots in [0,1]: 0; in [0,27/25]: 0
+D. spin 2: all 4 roots real & >0: True; smallest ~ 1.12160847644167; roots in [0,1]: 0; in [0,27/25]: 0
+E. t=1: negatives by S^z [(0, 0), (1, 0), (2, 0), (3, 0)], zero modes by S^z [(0, 1), (1, 1), (2, 1), (3, 1)] -> negative multiplets by spin {0: 0, 1: 0, 2: 0, 3: 0}
+E. t=127/125: negatives by S^z [(0, 0), (1, 0), (2, 0), (3, 0)], zero modes by S^z [(0, 1), (1, 1), (2, 1), (3, 1)] -> negative multiplets by spin {0: 0, 1: 0, 2: 0, 3: 0}
+E. t=1017/1000: negatives by S^z [(0, 1), (1, 0), (2, 0), (3, 0)], zero modes by S^z [(0, 1), (1, 1), (2, 1), (3, 1)] -> negative multiplets by spin {0: 1, 1: 0, 2: 0, 3: 0}
+E. t=27/25: negatives by S^z [(0, 1), (1, 0), (2, 0), (3, 0)], zero modes by S^z [(0, 1), (1, 1), (2, 1), (3, 1)] -> negative multiplets by spin {0: 1, 1: 0, 2: 0, 3: 0}
+E. t=109/100: negatives by S^z [(0, 2), (1, 1), (2, 0), (3, 0)], zero modes by S^z [(0, 1), (1, 1), (2, 1), (3, 1)] -> negative multiplets by spin {0: 1, 1: 1, 2: 0, 3: 0}
+E. t=113/100: negatives by S^z [(0, 3), (1, 2), (2, 1), (3, 0)], zero modes by S^z [(0, 1), (1, 1), (2, 1), (3, 1)] -> negative multiplets by spin {0: 1, 1: 1, 2: 1, 3: 0}
+F. one-magnon Bloch det(t, c=cos q) = 4*(c - 1)*(c*t**3 + t**3 - 21*t**2 + 61*t - 42)
+F. (m, best j, exact one-magnon threshold min_j, study bound, m^2(thr-1), m^2(bound-1)):
+    (2, 1, 1.1216084764, 1.3157894737, 0.486434, 1.263158)
+    (3, 1, 1.0791120716, 1.2195121951, 0.712009, 1.97561)
+    (4, 1, 1.0472785955, 1.1363636364, 0.756458, 2.181818)
+    (5, 1, 1.0308451438, 1.090414987, 0.771129, 2.260375)
+    (6, 1, 1.0216036475, 1.0638297872, 0.777731, 2.297872)
+    (7, 1, 1.0159445634, 1.0473191614, 0.781284, 2.318639)
+    (8, 1, 1.0122410126, 1.0364275108, 0.783425, 2.331361)
+    (9, 1, 1.0096891407, 1.028885621, 0.78482, 2.339735)
+    (10, 1, 1.007857833, 1.0234555132, 0.785783, 2.345551)
+    (11, 1, 1.0064998104, 1.0194195095, 0.786477, 2.349761)
+    (12, 1, 1.0054652375, 1.0163396432, 0.786994, 2.352909)
+    (20, 1, 1.0019716742, 1.0059079165, 0.78867, 2.363167)
+    (50, 1, 1.0003157707, 1.0009471321, 0.789427, 2.36783)
+    (100, 1, 1.0000789533, 1.0002368487, 0.789533, 2.368487)
+total 15.5s

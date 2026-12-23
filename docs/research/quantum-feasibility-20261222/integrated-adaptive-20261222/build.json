@@ -1,0 +1,38 @@
+{
+ "runs": [
+  {
+   "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--locked",
+    "--offline",
+    "--quiet"
+   ],
+   "seconds": 15.777876499996637,
+   "returncode": 0,
+   "stdout": "\nrunning 13 tests\n.............\ntest result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--quiet"
+   ],
+   "seconds": 5.361627200007206,
+   "returncode": 0,
+   "stdout": "",
+   "stderr": ""
+  }
+ ],
+ "exe_sha256": "eba77b807540e604e01e0fb90734033fb09aaba3972ee12d8cca52b585799cae",
+ "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+ "previous_sources": {
+  "exact-spin-moments-20261222\\kernel\\src\\main.rs": "8b22d40635c387fdb67f79f212bbce3bd976f7072a31fab25e8cd29a9cff484d",
+  "permutation-cycle-20261222\\kernel\\src\\main.rs": "b6f47f1552c1283c12ae42d405a5f52fc1637667a74f372819743c6f7437d1bd"
+ }
+}

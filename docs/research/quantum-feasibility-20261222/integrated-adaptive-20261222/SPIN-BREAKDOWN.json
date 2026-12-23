@@ -1,0 +1,190 @@
+{
+  "status": "post-hoc accounting, not a changed schedule or new gate",
+  "original_integrated_result_sha256": "45c91881c6596727074960c4d850ea8eb7976f4017df537ca2d952e965df9b33",
+  "cycle_result_sha256": "315cae6ec209b08fc2629775c2de8e10ccfb650f0d5777206a5a82daaade6c83",
+  "adaptive_result_sha256": "9e59ec8560cf8bbeabe8c7568fc5bc45e30b1118a74d751507de6ec0f3c562d6",
+  "primary": {
+    "all": {
+      "exclusions": {},
+      "excluded_weight_zero_dimensions": {},
+      "by_class_and_order": {},
+      "matrix_proxy": {
+        "lower_spin": 14400,
+        "one_magnon": 4800
+      },
+      "jobs": {
+        "lower_spin": 72,
+        "one_magnon": 24
+      },
+      "evolved": {
+        "lower_spin": 648,
+        "one_magnon": 216
+      },
+      "final_holder_classes": {
+        "lower_spin": 22,
+        "one_magnon": 2
+      },
+      "lower_spin_matrix_saved_fraction": 0.0
+    },
+    "full": {
+      "exclusions": {
+        "lower_spin": 48,
+        "one_magnon": 22,
+        "polarized": 24
+      },
+      "excluded_weight_zero_dimensions": {
+        "lower_spin": 1582,
+        "one_magnon": 158,
+        "polarized": 24
+      },
+      "by_class_and_order": {
+        "lower_spin:10": 12,
+        "one_magnon:2": 8,
+        "polarized:2": 24,
+        "lower_spin:4": 9,
+        "lower_spin:8": 14,
+        "one_magnon:4": 12,
+        "lower_spin:6": 10,
+        "one_magnon:6": 2,
+        "lower_spin:12": 3
+      },
+      "matrix_proxy": {
+        "lower_spin": 5248,
+        "one_magnon": 400
+      },
+      "jobs": {
+        "lower_spin": 38,
+        "one_magnon": 2
+      },
+      "evolved": {
+        "lower_spin": 250,
+        "one_magnon": 18
+      },
+      "final_holder_classes": {
+        "lower_spin": 22,
+        "one_magnon": 2
+      },
+      "lower_spin_matrix_saved_fraction": 0.6355555555555555
+    },
+    "cycle2": {
+      "exclusions": {
+        "one_magnon": 16,
+        "polarized": 24,
+        "lower_spin": 1
+      },
+      "excluded_weight_zero_dimensions": {
+        "one_magnon": 112,
+        "polarized": 24,
+        "lower_spin": 5
+      },
+      "by_class_and_order": {
+        "one_magnon:2": 16,
+        "polarized:2": 24,
+        "lower_spin:2": 1
+      },
+      "matrix_proxy": {
+        "lower_spin": 14200,
+        "one_magnon": 1616
+      },
+      "jobs": {
+        "lower_spin": 71,
+        "one_magnon": 10
+      },
+      "evolved": {
+        "lower_spin": 639,
+        "one_magnon": 74
+      },
+      "final_holder_classes": {
+        "lower_spin": 22,
+        "one_magnon": 2
+      },
+      "lower_spin_matrix_saved_fraction": 0.01388888888888884
+    },
+    "hybrid": {
+      "exclusions": {
+        "one_magnon": 22,
+        "polarized": 24,
+        "lower_spin": 46
+      },
+      "excluded_weight_zero_dimensions": {
+        "one_magnon": 158,
+        "polarized": 24,
+        "lower_spin": 1540
+      },
+      "by_class_and_order": {
+        "one_magnon:2": 14,
+        "polarized:2": 24,
+        "lower_spin:6": 13,
+        "lower_spin:2": 1,
+        "lower_spin:4": 16,
+        "lower_spin:8": 11,
+        "one_magnon:4": 8,
+        "lower_spin:12": 2,
+        "lower_spin:10": 3
+      },
+      "matrix_proxy": {
+        "lower_spin": 6304,
+        "one_magnon": 464
+      },
+      "jobs": {
+        "lower_spin": 71,
+        "one_magnon": 10
+      },
+      "evolved": {
+        "lower_spin": 341,
+        "one_magnon": 26
+      },
+      "final_holder_classes": {
+        "lower_spin": 22,
+        "one_magnon": 2
+      },
+      "lower_spin_matrix_saved_fraction": 0.5622222222222222
+    }
+  },
+  "order_two_lower_spin_exception": [
+    {
+      "case": "integrated-n6-01",
+      "arm": "cycle2",
+      "spin": 0,
+      "U": "-389208295319641937817263886157781676779/15950735949418995697183261090254651291",
+      "method": "atom_removal",
+      "order": 2
+    },
+    {
+      "case": "integrated-n6-01",
+      "arm": "hybrid",
+      "spin": 0,
+      "U": "-389208295319641937817263886157781676779/15950735949418995697183261090254651291",
+      "method": "atom_removal",
+      "order": 2
+    }
+  ],
+  "cycle_static_exclusions": {
+    "2": {
+      "polarized": 17,
+      "one_magnon": 2
+    },
+    "4": {
+      "polarized": 17,
+      "one_magnon": 4
+    },
+    "6": {
+      "polarized": 17,
+      "one_magnon": 5
+    },
+    "12": {
+      "polarized": 17,
+      "one_magnon": 5
+    }
+  },
+  "old_adaptive_exclusions": {
+    "polarized": 36,
+    "lower_spin": 61,
+    "one_magnon": 33
+  },
+  "old_adaptive_excluded_weight_zero_dimensions": {
+    "polarized": 36,
+    "lower_spin": 1322,
+    "one_magnon": 211
+  }
+}

@@ -108,6 +108,18 @@ atom, ascending moment order is preserved. Native
 decisions are replayed against the original Python exact
 implementation, not just numerical spectra.
 
+The quadratic threshold is the classical Samuelson-type
+trace bound of H. Wolkowicz and G. P. H. Styan, *Bounds for
+Eigenvalues Using Traces*, Linear Algebra and its Applications
+29 (1980), 471–506, Theorem 2.1, equation (2.3)
+([author PDF](https://www.math.uwaterloo.ca/~hwolkowi/henry/reports/PAPER31.pdf#page=4),
+[DOI](https://doi.org/10.1016/0024-3795(80)90258-X)).
+Indeed with Delta>0 its right-hand endpoint is
+(a+sqrt((d-1) Delta))/d, precisely the threshold above.
+The contribution here is its exact use with the direct
+cycle moments and the staged allocation procedure, not a
+new bound on eigenvalues.
+
 ### Making an improving upper bound honest
 
 The spin trial families are unchanged: fixed singlets and a
@@ -193,6 +205,62 @@ as 92 avoided jobs. The cycle2-only policy saves only
 17.625% of the matrix proxy, below the 25% feasibility
 target, even though its moments themselves are extremely
 cheap.
+
+### Review correction: separate the simple high-spin sectors
+
+The above is the frozen registered calculation, but counting
+the S=n/2-1 sector as a nontrivial computational problem
+overstates the case for quantum allocation. In the one-magnon
+weight space the same Hamiltonian is (sum J) I-2 L_J,
+where L_J is the signed weighted graph Laplacian. The uniform
+vector is the polarized spin multiplet; restricting to its
+orthogonal complement gives the complete S=n/2-1 spectrum,
+including any additional zero Laplacian modes. This is an
+n-dimensional classical eigenproblem. Exact exclusion would
+require a certified eigenvalue bound, not just a floating
+eigensolve. The fully polarized eigenvalue is already known
+exactly. More generally a fixed number of magnons gives a
+dimension polynomial in n. In the following table "lower spin"
+means only S <= n/2-2, not an assertion of hardness for every
+remaining sector.
+
+I recomputed the accounting from the saved, verified traces
+only, with these two high-spin sectors removed from the
+projection-work denominator and numerator. This is a
+post-hoc breakdown, NOT a new run of the policy with the
+one-magnon sector precomputed; changing the available initial
+upper bound might change the schedule. The registered gates
+and original observations remain untouched.
+
+| Policy | Lower-spin matrix proxy | Reduction vs all | Lower-spin exclusions |
+|---|---:|---:|---:|
+| All | 14,400 | -- | 0 |
+| Full | 5,248 | 63.56% | 48 |
+| Cycle2 | 14,200 | 1.39% | 1 |
+| Hybrid | 6,304 | 56.22% | 46 |
+
+The hybrid's 92 primary exclusions split into 24 polarized,
+22 one-magnon and 46 lower-spin exclusions. The 41
+order-two-only exclusions split into 24, 16 and 1; the
+single lower-spin example is the singlet on integrated-n6-01.
+The 46 lower-spin hybrid exclusions represent 1,540
+weight-zero dimensions. The earlier 130 adaptive exclusions
+split into 36 polarized, 33 one-magnon, and 61 lower-spin;
+1,322 of the 1,569 excluded weight-zero dimensions were in
+the lower-spin group. However, every one of the previous
+cycle study's 22 fresh static exclusions was high-spin
+(17 polarized, five one-magnon). Its order-two static
+timing crossover should therefore not be described as
+certifying any difficult low-spin sector.
+
+Even under the stricter retrospective accounting the
+hybrid saves substantial lower-spin projected work, while
+the order-two-only policy nearly loses its signal. This
+corrects the interpretation without retroactively altering
+the experimental protocol. The archive remains readable
+and reproducible with spin_breakdown.py and
+SPIN-BREAKDOWN.json. The next prospectively registered
+baseline will solve one-magnon directly in every arm.
 
 ## Complete local cost comparison
 
@@ -324,5 +392,7 @@ and refuse to replace the submitted evidence:
 
 Use a one-thread BLAS configuration for the timed run.
 Timing observations are machine dependent. On the unchanged
-review folder, python -B manifest.py checks the exact saved
-bytes without a new experiment.
+review folder, python -B review_manifest.py checks the revised
+packet, including the spin-class analysis, without a new experiment.
+The original SHA256SUMS belongs to the exact pre-review
+snapshot at 6a5e7f98 and is preserved as historical evidence.

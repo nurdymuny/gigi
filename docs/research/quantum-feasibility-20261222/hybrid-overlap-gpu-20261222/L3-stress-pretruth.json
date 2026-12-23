@@ -1,0 +1,45 @@
+{
+ "quantum": {
+  "dimer": {
+   "status": "ok",
+   "seconds": 25.377127100000507,
+   "setup_seconds": 0.0020840999932261184,
+   "recurrence_seconds": 25.371775399995386,
+   "readout_seconds": 0.0032676000118954107,
+   "archive_seconds": 0.0508786999998847,
+   "estimate": -18.18508313432909,
+   "M": 32768,
+   "queries_per_shot": 32767,
+   "queries_registered": 3309467,
+   "phase_bits": 15,
+   "rng_seed": 2026122223,
+   "probability_checks": {
+    "raw_min": 2.1680669079506547e-10,
+    "raw_mass": 0.9999999999999998,
+    "removed_negative_mass": -0.0
+   },
+   "file": "L3-stress-dimer.npz"
+  },
+  "neel": {
+   "status": "ok",
+   "seconds": 20.400395999997272,
+   "setup_seconds": 0.0023550999903818592,
+   "recurrence_seconds": 20.3932058000064,
+   "readout_seconds": 0.004835100000491366,
+   "archive_seconds": 0.06453189998865128,
+   "estimate": -5.63107401438257,
+   "M": 32768,
+   "queries_per_shot": 32767,
+   "queries_registered": 3309467,
+   "phase_bits": 15,
+   "rng_seed": 2026122223,
+   "probability_checks": {
+    "raw_min": 6.390327847944157e-10,
+    "raw_mass": 1.0,
+    "removed_negative_mass": -0.0
+   },
+   "file": "L3-stress-neel.npz"
+  }
+ },
+ "walk": null
+}

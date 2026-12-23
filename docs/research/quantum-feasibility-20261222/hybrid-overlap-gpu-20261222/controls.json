@@ -1,0 +1,54 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "id": "L2-weak",
+   "seed_norm": "16",
+   "H0_exact": true,
+   "residual_squared": "27/64",
+   "mean": "0",
+   "mutation_detected": true
+  },
+  {
+   "id": "L2-stress",
+   "seed_norm": "16",
+   "H0_exact": true,
+   "residual_squared": "3/4",
+   "mean": "0",
+   "mutation_detected": true
+  },
+  {
+   "id": "L3-weak",
+   "seed_norm": "64",
+   "H0_exact": true,
+   "residual_squared": "75/448",
+   "mean": "0",
+   "mutation_detected": true
+  },
+  {
+   "id": "L3-stress",
+   "seed_norm": "64",
+   "H0_exact": true,
+   "residual_squared": "21/16",
+   "mean": "0",
+   "mutation_detected": true
+  },
+  {
+   "id": "L4-weak",
+   "seed_norm": "256",
+   "H0_exact": true,
+   "residual_squared": "15/128",
+   "mean": "0",
+   "mutation_detected": true
+  },
+  {
+   "id": "L4-stress",
+   "seed_norm": "256",
+   "H0_exact": true,
+   "residual_squared": "15/8",
+   "mean": "0",
+   "mutation_detected": true
+  }
+ ],
+ "unseen_lower_state": true
+}

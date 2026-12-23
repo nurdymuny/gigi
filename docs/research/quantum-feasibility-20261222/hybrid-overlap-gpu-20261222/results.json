@@ -1,0 +1,27 @@
+{
+ "registration": "41152df9",
+ "cases": 6,
+ "complete": true,
+ "delta": "1/40",
+ "shots": 101,
+ "weak_results": [
+  "L2-weak",
+  "L3-weak",
+  "L4-weak"
+ ],
+ "gates": {
+  "mathematical": true,
+  "gpu": true,
+  "runtime": false,
+  "competition": false
+ },
+ "results": [
+  "L2-weak",
+  "L2-stress",
+  "L3-weak",
+  "L3-stress",
+  "L4-weak",
+  "L4-stress"
+ ],
+ "elapsed_seconds": 348.3667642000073
+}

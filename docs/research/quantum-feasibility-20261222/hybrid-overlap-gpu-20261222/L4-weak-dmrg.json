@@ -1,0 +1,17 @@
+{
+ "status": "ok",
+ "seconds": 0.8727700000017649,
+ "setup_seconds": 0.5676339999918127,
+ "solve_seconds": 0.28969140000117477,
+ "energy": -24.010105208617468,
+ "converged": true,
+ "sweeps": 3,
+ "sweep_energies": [
+  -24.010099653846353,
+  -24.010105205909753,
+  -24.010105208617468
+ ],
+ "mpo_check": null,
+ "seed_energy": -23.99999999999997,
+ "quimb_version": "1.16.0"
+}

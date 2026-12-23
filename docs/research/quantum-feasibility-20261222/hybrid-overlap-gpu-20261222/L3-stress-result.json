@@ -1,0 +1,173 @@
+{
+ "id": "L3-stress",
+ "dimension": 924,
+ "nnz": 18060,
+ "assembly_seconds": 0.003573499998310581,
+ "certificate": {
+  "id": "L3-stress",
+  "g": "5/2",
+  "b": "21/4",
+  "D": "-1/4",
+  "r2": "21/16",
+  "E0": "-18",
+  "conditional": false,
+  "global_ok": false,
+  "overlap_lower": null,
+  "energy_lower": null,
+  "per_shot_lower": null,
+  "median_failure": null,
+  "identity": "35/4",
+  "alpha": "117/4",
+  "M": 32768,
+  "lcu_terms": 35,
+  "analytic_seconds": 0.02539239999896381
+ },
+ "quantum": {
+  "dimer": {
+   "status": "ok",
+   "seconds": 25.377127100000507,
+   "setup_seconds": 0.0020840999932261184,
+   "recurrence_seconds": 25.371775399995386,
+   "readout_seconds": 0.0032676000118954107,
+   "archive_seconds": 0.0508786999998847,
+   "estimate": -18.18508313432909,
+   "M": 32768,
+   "queries_per_shot": 32767,
+   "queries_registered": 3309467,
+   "phase_bits": 15,
+   "rng_seed": 2026122223,
+   "probability_checks": {
+    "raw_min": 2.1680669079506547e-10,
+    "raw_mass": 0.9999999999999998,
+    "removed_negative_mass": -0.0
+   },
+   "file": "L3-stress-dimer.npz",
+   "in_tolerance_probability": 0.9691408730707564,
+   "error": 0.0006018830855758495,
+   "accurate": true,
+   "shots_for_one_99pct": 2
+  },
+  "neel": {
+   "status": "ok",
+   "seconds": 20.400395999997272,
+   "setup_seconds": 0.0023550999903818592,
+   "recurrence_seconds": 20.3932058000064,
+   "readout_seconds": 0.004835100000491366,
+   "archive_seconds": 0.06453189998865128,
+   "estimate": -5.63107401438257,
+   "M": 32768,
+   "queries_per_shot": 32767,
+   "queries_registered": 3309467,
+   "phase_bits": 15,
+   "rng_seed": 2026122223,
+   "probability_checks": {
+    "raw_min": 6.390327847944157e-10,
+    "raw_mass": 1.0,
+    "removed_negative_mass": -0.0
+   },
+   "file": "L3-stress-neel.npz",
+   "in_tolerance_probability": 0.013809520715835695,
+   "error": 12.554611003032097,
+   "accurate": false,
+   "shots_for_one_99pct": 332
+  }
+ },
+ "walk": null,
+ "classical": {
+  "cpu-random": {
+   "status": "ok",
+   "energy": -18.185685017414702,
+   "seconds": 0.004179499999736436,
+   "residual": 2.1422454255252955e-12,
+   "error": 3.552713678800501e-14,
+   "accurate": true,
+   "total_seconds": 0.0077529999980470166
+  },
+  "cpu-dimer": {
+   "status": "ok",
+   "energy": -18.185685017414702,
+   "seconds": 0.003050300001632422,
+   "residual": 6.073664498074045e-11,
+   "error": 3.552713678800501e-14,
+   "accurate": true,
+   "total_seconds": 0.006623799999943003
+  },
+  "cpu-neel": {
+   "status": "ok",
+   "energy": -18.185685017414695,
+   "seconds": 0.0031651999888708815,
+   "residual": 7.621094360890692e-13,
+   "error": 2.842170943040401e-14,
+   "accurate": true,
+   "total_seconds": 0.006738699987181462
+  },
+  "gpu-dimer": {
+   "status": "ok",
+   "energy": -18.1856850174147,
+   "seconds": 0.034115300004486926,
+   "residual": 7.74613021082913e-15,
+   "error": 3.197442310920451e-14,
+   "accurate": true,
+   "total_seconds": 0.03768880000279751
+  },
+  "gpu-neel": {
+   "status": "ok",
+   "energy": -18.18568501741469,
+   "seconds": 0.06877900000836235,
+   "residual": 8.582468126151135e-15,
+   "error": 2.4868995751603507e-14,
+   "accurate": true,
+   "total_seconds": 0.07235250000667293
+  },
+  "dmrg": {
+   "status": "ok",
+   "seconds": 8.665657399993506,
+   "setup_seconds": 1.061842600000091,
+   "solve_seconds": 1.1821691999939503,
+   "energy": -18.18568501741473,
+   "converged": true,
+   "sweeps": 6,
+   "sweep_energies": [
+    -18.10718158398968,
+    -18.13205719778093,
+    -18.13654699196541,
+    -18.163081020836383,
+    -18.185685017406477,
+    -18.18568501741473
+   ],
+   "mpo_check": null,
+   "seed_energy": -17.999999999999982,
+   "quimb_version": "1.16.0",
+   "internal_seconds": 2.275259800007916,
+   "error": 6.394884621840902e-14,
+   "accurate": true,
+   "total_seconds": 8.665657399993506
+  },
+  "seed": {
+   "status": "diagnostic",
+   "seconds": 0.02539239999896381,
+   "energy": -18.0,
+   "error": 0.18568501741466648,
+   "accurate": false,
+   "total_seconds": 0.02539239999896381
+  }
+ },
+ "reference": {
+  "casimir": 1.4617518844102269e-30,
+  "spin": 0,
+  "energy": -18.185685017414666,
+  "gap": 3.4097857412164636,
+  "residual": 2.7635670643998407e-14,
+  "overlap": {
+   "dimer": 0.9739231536404417,
+   "neel": 0.01387750094774891
+  },
+  "unique_numerical": true
+ },
+ "fastest_classical": [
+  "cpu-dimer",
+  0.006623799999943003
+ ],
+ "hybrid_seconds": 25.40609299999778,
+ "runtime_win": false
+}

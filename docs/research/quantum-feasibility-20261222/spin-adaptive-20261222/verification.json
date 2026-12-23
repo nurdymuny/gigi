@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "cases": 36,
+  "moment_sequences": 408,
+  "exact_prefix_bounds": 1020,
+  "exact_exclusions": 297,
+  "policy_screen_requests": 4864,
+  "distinct_replayed_screens": 2148,
+  "max_independent_span_residual": 6.913691209198108e-12,
+  "max_rayleigh_difference": 3.552713678800501e-14,
+  "panel_sha256": "80b1cf92ae7892debe7f18ee9692dec1307c43fd40768b401d36d6d8d872d02d",
+  "results_sha256": "9e59ec8560cf8bbeabe8c7568fc5bc45e30b1118a74d751507de6ec0f3c562d6"
+}

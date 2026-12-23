@@ -1,0 +1,236 @@
+{
+  "status": "descriptive oracle comparison is not a new certificate",
+  "results_sha256": "e249e2a3b1968d515d0d75a6e3584ebeea14579c580f257915c12aa97f3ce716",
+  "overlap_gap_reduction": 0.15402918384500297,
+  "primary": {
+    "arms": {
+      "baseline": {
+        "excluded_magnon_counts": {
+          "2": 7
+        },
+        "oracle_unique": 0,
+        "oracle_lower_spin_exclusions": 7,
+        "certified": []
+      },
+      "pair": {
+        "excluded_magnon_counts": {
+          "2": 11,
+          "3": 7,
+          "4": 5,
+          "5": 3,
+          "6": 2
+        },
+        "oracle_unique": 8,
+        "oracle_lower_spin_exclusions": 30,
+        "certified": [
+          {
+            "id": "rdm-n8-01",
+            "spin": 0,
+            "ground_spin_numeric": [
+              0
+            ],
+            "magnons": 4,
+            "energy_error": 0.000606797754528543,
+            "margin": "1278782857076309724215314876882881775/1063382396627932754672839736938201088"
+          },
+          {
+            "id": "rdm-n8-02",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 3,
+            "energy_error": 0.20175536214039624,
+            "margin": "2193195310925436102935777245517599130171/10889035741470026504620234425006553038848"
+          },
+          {
+            "id": "rdm-n8-03",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 3,
+            "energy_error": 0.012948489173613353,
+            "margin": "353366164356259654183108194691816714442364551/2537329231477262176347168541645183754900078592"
+          },
+          {
+            "id": "rdm-n10-01",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 4,
+            "energy_error": 0.047132427019846546,
+            "margin": "420497340060544971181953059794933285/5316911983139664761219085586535299072"
+          },
+          {
+            "id": "rdm-n10-02",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 4,
+            "energy_error": 0.13241916168060186,
+            "margin": "537180111629160621923606776126635080827683375921921068094357227/397234494684003683203404548916401719295862398421023888328622080"
+          },
+          {
+            "id": "rdm-n10-03",
+            "spin": 2,
+            "ground_spin_numeric": [
+              2
+            ],
+            "magnons": 3,
+            "energy_error": 0.13618919274716035,
+            "margin": "7482361761541651194618368139355126774534465796734249649449/8546830735661469359783171970535615712141545603733546598400"
+          },
+          {
+            "id": "rdm-n12-00",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 5,
+            "energy_error": 0.08323370765621263,
+            "margin": "30261585330109205056316028086784652399170960708431734001117/31005642993572927186014237896332760308811791273628188534636544"
+          }
+        ]
+      },
+      "overlap": {
+        "excluded_magnon_counts": {
+          "2": 11,
+          "3": 7,
+          "4": 5,
+          "5": 3,
+          "6": 2
+        },
+        "oracle_unique": 9,
+        "oracle_lower_spin_exclusions": 31,
+        "certified": [
+          {
+            "id": "rdm-n8-01",
+            "spin": 0,
+            "ground_spin_numeric": [
+              0
+            ],
+            "magnons": 4,
+            "energy_error": 0.000606797754528543,
+            "margin": "798089716375002108991351545261145915/531691198313966377336419868469100544"
+          },
+          {
+            "id": "rdm-n8-02",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 3,
+            "energy_error": 0.20175536214039624,
+            "margin": "13573077862456195519061115925171824460743/43556142965880106018480937700026212155392"
+          },
+          {
+            "id": "rdm-n8-03",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 3,
+            "energy_error": 0.012948489173613353,
+            "margin": "268139337187626904688160439254563902829352583/1268664615738631088173584270822591877450039296"
+          },
+          {
+            "id": "rdm-n10-01",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 4,
+            "energy_error": 0.047132427019846546,
+            "margin": "8407415489671690941984199554245452796877/43556142965880133723906749124897169997824"
+          },
+          {
+            "id": "rdm-n10-02",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 4,
+            "energy_error": 0.13241916168060186,
+            "margin": "328850524699345767169429023291656689363579053548894931015590131/198617247342001841601702274458200859647931199210511944164311040"
+          },
+          {
+            "id": "rdm-n10-03",
+            "spin": 2,
+            "ground_spin_numeric": [
+              2
+            ],
+            "magnons": 3,
+            "energy_error": 0.13618919274716035,
+            "margin": "82923515071338143539933393472628523009786893467567616483/66772115122355229373306031019809497751105825029168332800"
+          },
+          {
+            "id": "rdm-n12-00",
+            "spin": 1,
+            "ground_spin_numeric": [
+              1
+            ],
+            "magnons": 5,
+            "energy_error": 0.08323370765621263,
+            "margin": "987294641290414576187780394606811369314222205054001276190616747039/16255886553814362848501032758192510236786316423267975710447524380672"
+          }
+        ]
+      }
+    },
+    "rdm_cost_seconds": {
+      "global-overlap": 8.305426299921237,
+      "pair": 4.141705699876184,
+      "overlap": 32.87902099995699
+    },
+    "statuses": {
+      "optimal": 107,
+      "optimal_inaccurate": 1
+    },
+    "largest_repair_loss": 4.7326087951660156e-05
+  },
+  "scale": {
+    "arms": {
+      "baseline": {
+        "excluded_magnon_counts": {
+          "2": 4
+        },
+        "oracle_unique": 0,
+        "oracle_lower_spin_exclusions": 4,
+        "certified": []
+      },
+      "pair": {
+        "excluded_magnon_counts": {
+          "2": 4,
+          "3": 4,
+          "4": 1,
+          "7": 1
+        },
+        "oracle_unique": 0,
+        "oracle_lower_spin_exclusions": 11,
+        "certified": []
+      },
+      "overlap": {
+        "excluded_magnon_counts": {
+          "2": 4,
+          "3": 4,
+          "4": 1,
+          "7": 1
+        },
+        "oracle_unique": 0,
+        "oracle_lower_spin_exclusions": 12,
+        "certified": []
+      }
+    },
+    "rdm_cost_seconds": {
+      "global-overlap": 10.748518399981549,
+      "pair": 5.271079300015117,
+      "overlap": 56.29711179998412
+    },
+    "statuses": {
+      "optimal": 56
+    },
+    "largest_repair_loss": 6.878376007080078e-05
+  }
+}

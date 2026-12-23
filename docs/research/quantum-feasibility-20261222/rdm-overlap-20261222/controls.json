@@ -1,0 +1,33 @@
+{
+ "exact_singlet_windows": 8,
+ "consistent_overlap_pairs": 36,
+ "forbidden_blocks_zero": true,
+ "planted_overlap_different": true,
+ "all_planted_pair_expectations_equal": true,
+ "violated_overlap_observables": 9,
+ "planted_differences": [
+  8,
+  -48,
+  48,
+  0,
+  -16,
+  48,
+  -48,
+  288,
+  -288,
+  96
+ ],
+ "previous_verification_sha256": "c62137695edb00660712b7dc11039dbf904fabfbfd6fc632fa0fa5e3b664883f",
+ "solver": {
+  "cvxpy": "1.9.3",
+  "installed": [
+   "CLARABEL",
+   "SCS",
+   "SCIPY",
+   "HIGHS",
+   "CUCLARABEL",
+   "PDCS",
+   "OSQP"
+  ]
+ }
+}

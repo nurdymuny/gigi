@@ -1,0 +1,14 @@
+{
+ "passed": true,
+ "cases": 16,
+ "local_cuts": 1440,
+ "prior_duals": 180,
+ "rdm_duals": 164,
+ "rdm_psd_blocks": 7356,
+ "upper_witnesses": 296,
+ "exact_sector_spectra": 44,
+ "one_magnon_roots": 164,
+ "exclusions": 183,
+ "map_checks": 12,
+ "results_sha256": "e249e2a3b1968d515d0d75a6e3584ebeea14579c580f257915c12aa97f3ce716"
+}

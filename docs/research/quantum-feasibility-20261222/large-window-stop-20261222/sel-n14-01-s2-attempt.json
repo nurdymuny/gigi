@@ -1,0 +1,10 @@
+{
+ "spin": 2,
+ "status": "certified",
+ "lower": "-856103911/16777216",
+ "file": "sel-n14-01-s2-dual.json",
+ "sha256": "a97564e2e17dd850f189e59ff50163d0594a9ccc432f9a591dfa75b24907a1e4",
+ "stdout": "",
+ "stderr": "",
+ "seconds": 5.700848500011489
+}

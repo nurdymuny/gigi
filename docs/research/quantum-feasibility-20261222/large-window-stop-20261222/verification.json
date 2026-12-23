@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "cases": 4,
+ "targets": 11,
+ "verified_duals": 11,
+ "psd_blocks": 412,
+ "strict_new_exclusions": 5,
+ "refusals": 0,
+ "timeouts": 0,
+ "worker_failures": 0,
+ "unique": 1,
+ "improved": 11,
+ "omitted_paths": 30,
+ "map_checks": 20,
+ "results_sha256": "36f758543ed915d8b5c0ee63d7cc7b7df3be49dd83ce2978db77ec10e5dfa0e2"
+}

@@ -1,0 +1,10 @@
+{
+ "spin": 0,
+ "status": "certified",
+ "lower": "-52923302590075/1099511627776",
+ "file": "sel-n14-01-s0-dual.json",
+ "sha256": "73a86c4c97f2360c788809a819eec078f42a1947e5c0a8423f5766f0b6b95340",
+ "stdout": "",
+ "stderr": "<study>\\rdm-overlap-20261222\\rdm_dual.py:141: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\r\n  value=problem.solve(solver=solver,warm_start=False,verbose=False,**opts)\r\n",
+ "seconds": 5.691715699998895
+}

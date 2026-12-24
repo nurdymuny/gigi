@@ -1,17 +1,29 @@
 \clearpage
 \renewcommand{\dgshorttitle}{What the Passage Remembers}
 \phantomsection\addcontentsline{toc}{part}{What survives the count}
-\section*{What survives the count}
+\section*{What survives the count}\label{summary}
 
 At the starting line I could keep the whole list of lap lengths and lose the answer to a question about one person. The same difficulty turned up inside the construction of Part V. I knew exactly which corners were empty. I still had two names in the wrong order. In that calculation the useful record was the rank of each traveler relative to a vacancy.
 
-\paragraph{What is established independently of the last construction.}
-In a specified graph, a path is more information than a point at half the distance. A packing is more information than a path. A pairing specifies something a packing count does not. Parts II and III give examples where all entrance corners are served and only one pairing is possible, and sufficient conditions under which I can choose the pairing in advance. Those conditions are not claimed to be necessary.
+\paragraph{What four tickets can tell me.}
+Each passage carries all four people. The cut circuit of Lemma~\ref{iii:lap} forces a pairing. The opposite squares of Theorem~\ref{iii:eleven} allow eleven pairings. With a single extra bit in the marker construction, Theorem~\ref{iii:spare} allows all 24. Those are three different graphs. Giving me a capacity of four does not tell me which one I am in.
 
-For the two cut circuits with $N=2^r$ tickets and $m$ turns, the number of bits by which the destinations differ from forced transport is at most $4mb$ when $b$ tickets are missing. The example attaining that bound changes one bit on each of many tickets. Bringing a traveler home instead requires changing every bit on that ticket. The distinction is why sharpness of the error count does not settle the minimum loss.
+\paragraph{What the counter cannot settle.}
+By Theorem~\ref{iii:sign}, precisely the returns of the same coordinate-permutation sign can be arranged to give identical one-lap readings. Even when the return is known, a sharp bound on the total number of wrong bits is not a sharp count of the people who can get home.
 
-\paragraph{What is still missing.}
-I do not know the optimal unrestricted loss for either family, or whether the lower bounds $1/13$ and $1/25$ are approached. Even if the improvement of Part V stands, it answers a strict inequality, not that question. The fixed-control limits in Part IV are asymptotic statements, not formulas for each finite dimension.
+\paragraph{What changing a control settles.}
+Write $\beta_r$ for the minimum unrestricted loss fraction in each circuit. With $K=2^{57}$ the results for even $r\to\infty$ are
+\[
+\begin{array}{lccc}
+ & \text{lower bound on }\liminf\beta_r & \text{upper bound on }\limsup\beta_r & \text{two-phase limit}\\\hline
+ \text{Minimal}&1/9&1/7&1/7\\
+ \text{Short}&1/13&\floor{K/10}/K&1/10\\
+ \text{Balanced}&1/25&\floor{K/19}/K&1/19
+\end{array}
+\]
+The last two strict improvements follow from Part V. The first row leaves a different question: can temporary changes help at all when each bit has only two turns? Theorem~\ref{iv:net} says what such a change would have to save. No row identifies the unrestricted optimum.
+
+\paragraph{A separate question at density $4.2$.}
 
 For the random application the logical order is important. Fix eligible disjoint faces about the specified endpoints. Within the theorem's budget range, if the endpoints connect, all the stated routes are available, including any one prescribed pairing under the hypotheses of Corollary~\ref{iii:event}. The result does not locate the first connecting budget. The observed distant pairs do not prove indivisibility. Neither the existence of a linear barrier at $4.2$ nor a conclusion about computational complexity is established here.
 
@@ -84,7 +96,7 @@ Part III uses a fixed physical closing matching. The archived source at \texttt{
 The earlier proof of Theorem~\ref{iv:exact} used $12d$ for both groups. In the balanced case the correct total per group is $24d$. Even with the original four reserved bits, $2^{d-4}\ge24d+1$ holds for even $d\ge14$. The two-coordinate marker in the present text reduces the sufficient condition to even $d\ge10$. This is not a claim that ten is the first possible value.
 
 \paragraph{Two hypotheses.}
-Corollary~\ref{iv:almost} records a consequence of Theorem~\ref{iv:savings} identified in review. It concerns the reference prediction, not the observation interval in Theorem~\ref{iv:local}. The example at the end of Part IV separates those conditions. These additions are deductions, not data from the earlier checks.
+Corollary~\ref{iv:almost} records a consequence of Theorem~\ref{iv:savings} identified in review. It concerns the reference prediction, not the observation interval in Theorem~\ref{iv:local}. The example in Section~\ref{iv:counts} separates those conditions. These additions are deductions, not data from the earlier checks.
 
 \clearpage
 \section{Source concordance}\label{app:sources}
@@ -99,7 +111,7 @@ I & \emph{How Wide Is a Way Out?} & \arch{how-wide/paper.tex}{\path{how-wide/pap
 II & \emph{Where the Doubling Comes From} & \arch{doubling/paper.tex}{\path{doubling/paper.tex}}; revised chain argument\\[3pt]
 III & \emph{What Comes Back?} & \arch{what-comes-back/paper.tex}{\path{what-comes-back/paper.tex}}; cut circuits\\[3pt]
 IV & \emph{How Many Must Stay Home?} & \path{Loss bounds/loss.tex}; separate proof draft, corrected here\\[3pt]
-V & \emph{Borrowing a Corner} & \path{Control changes/controls.tex}; separate proof draft under review\\
+V & \emph{Borrowing a Corner} & \path{Control changes/controls.tex}; original proof draft, clarified here\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -113,6 +125,9 @@ The Git commit is \href{\repo/tree/\snapshot}{\texttt{\snapshot}}. The local sna
 44fe34714a9277267f7418a7c291fe804345b6c1540d3438845dd78ea19da790
 \end{center}
 The archive identifies an edition of the sources. It does not supply an independent timestamp for a locally fixed plan. Older pins in the evidence appendix identify the inputs actually used at the time.
+
+\paragraph{Additions to the unified text.}
+The \href{\repo/tree/7f0f7cf59a101288a68382c9a568b3cfd2c9b628/docs/research/sat-hessian-rewrites/what-the-passage-remembers}{first unified edition} predates the two-turn construction and counter classification identified in review. I have included those arguments in Part III, with a six-turn identity for padding, the nesting characterization, the count of eleven and the spare-bit construction. Part IV now includes the minimal circuit in the common two-phase proof and counts double hits and misses separately. After review I clarified the possible extra slide in Lemma~\ref{v:nine}. The strict comparison in Part V rests on the proof, not on a simulation. These additions are not registered outcomes of the earlier studies.
 
 \paragraph{Building the unified edition.}
 The master file is \path{passage.tex}. Its part files, house style and eight external figure PDFs are included. Run PDFLaTeX until the contents and references are stable. The original proofs and tables can be read without executing a study or contacting a service.

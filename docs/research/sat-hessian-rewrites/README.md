@@ -2,7 +2,7 @@
 
 The question is whether every path between specified satisfying assignments must cross a positive curvature barrier. The local Hessian index, the maximum curvature along a path, and the integrated path cost are different measurements. None is a lower bound on unrestricted computation.
 
-**Unified manuscript:** [What the Passage Remembers](what-the-passage-remembers/passage.pdf) collects the five parts on reachability, capacity, forced returns and loss. [Source](what-the-passage-remembers/passage.tex) · [Evidence and edition guide](what-the-passage-remembers/README.md) · [Checksums](what-the-passage-remembers/SHA256SUMS). Part V is under review. The results in Parts I–IV do not depend on it, and the barrier height at density 4.2 remains open.
+**Unified manuscript:** [What the Passage Remembers](what-the-passage-remembers/passage.pdf) collects the five parts on reachability, capacity, forced returns and loss. [Source](what-the-passage-remembers/passage.tex) · [Evidence and edition guide](what-the-passage-remembers/README.md) · [Checksums](what-the-passage-remembers/SHA256SUMS). Part V proves strict improvements over the two-phase limits for the short and balanced circuits. The unrestricted optima and the barrier height at density 4.2 remain open.
 
 | Material | Main result | Reproduction |
 |---|---|---|

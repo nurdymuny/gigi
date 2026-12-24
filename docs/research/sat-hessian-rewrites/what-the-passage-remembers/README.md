@@ -11,29 +11,41 @@ complete text. The page references below are for this edition.
 | 1-3 | The four travelers, the questions and the contents |
 | 4-20 | I. How Wide Is a Way Out? |
 | 21-33 | II. Where the Doubling Comes From |
-| 34-43 | III. What Comes Back? |
-| 44-54 | IV. How Many Must Stay Home? |
-| 55-66 | V. Borrowing a Corner |
-| 67-71 | Conclusions, evidence, revisions, source concordance and references |
+| 34-48 | III. What Comes Back? |
+| 49-60 | IV. How Many Must Stay Home? |
+| 61-72 | V. Borrowing a Corner |
+| 73-77 | Conclusions, evidence, revisions, source concordance and references |
 
-## Status and changes
+## Results and limits
 
-The result in Part V is under review. Parts I-IV do not depend on it.
-The density-4.2 application does not determine the barrier height.
-This edition adds no new research runs. Archived observations, exact finite
-checks, asymptotic statements and explicit constructions have different scopes.
+Page 2 distinguishes deterministic proofs, high-probability statements, finite
+observations and conjectures. Page 73 compares the loss bounds for all three
+circuits. The application at density 4.2 concerns existing paths. It does not
+determine the barrier height.
 
-- Theorem IV.3.1 (p. 47) corrects the balanced count to 24d slides per
+- Pages 38-40 give the minimal two-turn blocks, the one-lap classification
+  by coordinate-permutation sign, and the nesting theorem. The sign is
+  unavoidable across realizations; a particular reading may reveal more.
+- Pages 43 and 46 prove that four travelers admit exactly eleven pairings
+  between the specified squares, and all 24 in the four-turn product with
+  one extra bit. The graph and terminals matter in both statements.
+- Theorem IV.3.1 (p. 52) corrects the balanced count to 24d slides per
   group. Reserving two coordinates gives a sufficient condition of even d >= 10.
   The archived draft uses the original four-coordinate marker and d >= 14.
-- Corollary IV.7.2 (p. 52) treats almost all predicted detours. Section IV.8.1
-  (p. 54) distinguishes this from keeping the controls fixed during their own
-  blocks. The exact short-circuit optimum under local control remains open.
-- Section V.3 (pp. 58-59) accounts for traveler identities; Section V.8
-  (pp. 64-66) accounts for the cost of not finishing.
-- Appendix A identifies the evidence behind the finite comparisons. Appendices
-  B and C trace revisions and the original source files. References to the
-  original studies do not assign their registrations to the later deductions.
+- Pages 53-56 prove two-phase optima of 1/7, 1/10 and 1/19 in the limit.
+  Pages 57-60 distinguish reference detours, local control changes and
+  the net count for minimal circuits. The exact short-circuit optimum with
+  locally fixed controls remains open.
+- Part V proves strict improvements over 1/10 and 1/19 when temporary control
+  changes are allowed. The proof of Lemma V.2.1 (p. 63) allows a further
+  ordinary slide. Section V.3 (pp. 64-65) tracks the exchanged identities;
+  Section V.8 (pp. 70-72) bounds the cost of unfinished rows.
+- No strict improvement over 1/7 is proved for the minimal circuit. The
+  three unrestricted optima are open. The limits are not finite-size claims.
+
+Appendices A-C identify earlier experiments, controls, losses and corrections.
+The added circuit and routing arguments are deductions. No new experiment
+was run, and the original registrations do not extend to those arguments.
 
 ## Rebuilding the manuscript
 

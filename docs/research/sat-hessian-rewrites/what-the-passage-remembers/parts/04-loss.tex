@@ -2,7 +2,7 @@
 \label{iv:part}
 Suppose I can get twelve bits wrong. I could change one bit on each of twelve tickets. Or I could change all twelve bits on one ticket. If a circuit would otherwise send every traveler to the opposite corner, only the second arrangement gets a traveler home.
 
-That distinction matters for the two fractions in Theorem~\ref{iii:loss} and Corollary~\ref{iii:price}. I had counted the bits. I had not shown that I could put the errors where I needed them.
+That distinction matters for all three lower bounds in Corollary~\ref{iii:price}. I had counted the bits. I had not shown that I could put the errors where I needed them.
 
 \begin{figure}[h!]
 \centering
@@ -22,15 +22,16 @@ That distinction matters for the two fractions in Theorem~\ref{iii:loss} and Cor
 \end{figure}
 
 \paragraph{The fixed-control comparison.}
-The total bit-error bound is sharp, even on the full-complement circuits. The two fractions for bringing \emph{every remaining traveler} home are necessary. I have not established their unrestricted sharpness. Before allowing the temporary changes in Part V, the construction gives the following comparison as even dimensions grow:
+I can attain the bit-error bound on the short and balanced circuits. How many people must I leave out if all the others have to get home? Here are the three comparisons for even $r$. The first bound allows unrestricted paths. The last column imposes the two-phase rule of Section~\ref{iv:phases}.
 \[
 \begin{array}{lccc}
- &\text{Necessary loss}&\text{Fixed-control construction}&\text{Two-phase optimum}\\ \hline
- \text{Six turns per pair} &1/13&1/10+o(1)&1/10+o(1)\\
- \text{Twelve turns per pair}&1/25&1/19+o(1)&1/19+o(1)
+\text{Circuit} &m&\text{Necessary loss fraction}&\text{Two-phase limit}\\ \hline
+\text{Minimal, consecutive}&2r&1/9&1/7\\
+\text{Short}&3r&1/13&1/10\\
+\text{Balanced}&6r&1/25&1/19
 \end{array}
 \]
-The last column has an additional restriction, defined in Section~\ref{iv:phases}. Section~\ref{iv:controlsection} shows that the balanced limit also holds under a weaker, local restriction. Theorems~\ref{iv:budget}, \ref{iv:savings} and \ref{iv:local} give inequalities for \emph{unrestricted} paths. All examples here are deductions, not experiments.
+The last column is exact under that restriction. I prove it once for all three in Theorem~\ref{iv:upper}. Part V beats the last two entries by relaxing the restriction. The unrestricted optima remain open.
 
 \newpage
 \section{Counting the places where a label can move}\label{iv:setup}
@@ -47,10 +48,10 @@ For a pair of transported bits $(x,y)$ the following words say when the active b
  A'&\bar x&y&\bar x&\bar y&x&\bar y
 \end{array}
 \]
-Here $\bar x=1-x$. The short circuit uses $B$ on each successive pair, so $m=3r$. The balanced one uses the reflected identity $A'$ then $B$ on each pair, so $m=6r$. Both have forced physical return $H(x)=\bar x$ on whole words. Returning home therefore means reaching the transported label $\bar x$ from label $x$.
+Here $\bar x=1-x$. The short circuit uses $B$ on each successive pair, so $m=3r$. The balanced one uses the reflected identity $A'$ then $B$ on each pair, so $m=6r$. In the minimal circuit each bit has two consecutive turns with opposite detour indicators. All three have forced physical return $H(x)=\bar x$ on whole words. Returning home therefore means reaching the transported label $\bar x$ from label $x$.
 
 \paragraph{The smallest case.}
-With $r=2$, one missing traveler is necessary and sufficient in either circuit. In transported coordinates, leave $00$ vacant. In each of six successive narrow layers slide the next traveler into the vacant position, with the vacancy following
+With $r=2$, one missing traveler is necessary and sufficient in the short and balanced circuits. In transported coordinates, leave $00$ vacant. In each of six successive narrow layers slide the next traveler into the vacant position, with the vacancy following
 \[
  00\to01\to11\to10\to00\to01\to11.
 \]
@@ -82,7 +83,7 @@ $D=m(P-N/2)+\sum_j u_j$ for the second, and $E=rP$ for the third.
 Each missed common corner in this particular count costs two units of the old error budget. An unused corner here means unused by the selected visits, not necessarily vacant in the graph. Extra visits and changes later reversed can only cost more.
 
 \begin{plain}
-Approaching either original fraction requires $\sum_j u_j=o(rN)$. Nearly every common corner, on average across turns, has to be used by a selected through-visit. Full use alone need not bring anyone home.
+Approaching any of the three lower bounds requires $\sum_j u_j=o(rN)$. Nearly every common corner, on average across turns, has to be used by a selected through-visit. Full use alone need not bring anyone home.
 \end{plain}
 
 \paragraph{One elementary move.}
@@ -93,7 +94,7 @@ In a narrow layer one traveler can move into a vacant neighboring label. In a fu
 \section{The bit-error constant really is sharp}
 
 \begin{theorem}\label{iv:exact}
-For $r=2d$ with even $d\ge10$, in either circuit there is a packing with $b=1$ and $E=4m$. In particular no uniform smaller coefficient of $mb$ is possible, even with the forced full complement.
+For $r=2d$ with even $d\ge10$, in each of the short and balanced circuits there is a packing with $b=1$ and $E=4m$. In particular no uniform smaller coefficient of $mb$ is possible, even with the forced full complement.
 \end{theorem}
 
 \begin{proof}
@@ -117,7 +118,7 @@ This is the spread-out array in Figure~\ref{iv:spread}. For $r>1$ this particula
 \newpage
 \section{What if the two halves take turns?}\label{iv:phases}
 
-Take $r\ge4$. Divide the ordered pairs into two consecutive groups of even sizes $u,v$ measured in bits, $u+v=r$, as nearly equal as possible. Write an initial label as $(x,y)$. In the first group require the transported $x$ to stay fixed; in the second require the transported $y$ to stay fixed. Cross the join between groups exactly once. Within either group the lower bound permits backtracking. The two groups must perform
+Take $r\ge4$. Group consecutive bits into pairs also in the minimal construction. Divide the ordered pairs into two consecutive groups of even sizes $u,v$ measured in bits, $u+v=r$, as nearly equal as possible. Write an initial label as $(x,y)$. In the first group require the transported $x$ to stay fixed; in the second require the transported $y$ to stay fixed. Cross the join between groups exactly once. Within either group the lower bound permits backtracking. The two groups must perform
 \[
              (x,y)\longrightarrow (x,\bar y)
                    \longrightarrow(\bar x,\bar y).
@@ -129,6 +130,7 @@ For a group of $u$ controlling bits held at $x$, the number of successive positi
 \[
  S_u(x)=
  \begin{cases}
+ 6u,&\text{minimal},\\
  8u+2|x|,&\text{short},\\
  18u,&\text{balanced}.
  \end{cases}
@@ -136,7 +138,7 @@ For a group of $u$ controlling bits held at $x$, the number of successive positi
 At those positions there is a copy of $Q_v$ for the moving bits. Consecutive copies are connected by the identity matching on those bits.
 \end{lemma}
 \begin{proof}
-Each turn supplies one position at a common corner or three on a detour, then one in the narrow layer. Thus a turn contributes two plus twice its detour indicator. For a pair, $B$ contributes $12+2(2+x_1+x_2)$ and $A'B$ contributes $24+2\cdot6=36$. Sum over the pairs. All moving coordinates are ordinary free bits, so their cube edges exist at every position. The two forced detour edges and the connecting marker edges preserve them. This lists all vertices over the fixed control word. In the restricted graph there is no edge skipping a position: the remaining three vertices of a turn square form an induced path.
+Each turn supplies one position at a common corner or three on a detour, then one in the narrow layer. Thus a turn contributes two plus twice its detour indicator. In the minimal circuit each bit contributes $(3+1)+(1+1)=6$ in one order or the other. For a pair, $B$ contributes $12+2(2+x_1+x_2)$ and $A'B$ contributes $24+2\cdot6=36$. Sum over the pairs. All moving coordinates are ordinary free bits, so their cube edges exist at every position. The two forced detour edges and the connecting marker edges preserve them. This lists all vertices over the fixed control word. In the restricted graph there is no edge skipping a position: the remaining three vertices of a turn square form an induced path.
 \end{proof}
 
 \begin{proposition}[A finite lower bound]\label{iv:fibre}
@@ -145,12 +147,12 @@ For two-phase all-home packings,
   \frac bN\ \ge\
    \max\left\{\mathbb E_x\frac{v}{S_u(x)+v},
                    \mathbb E_y\frac{u}{S_v(y)+u}\right\}
-   \ \ge\ \begin{cases}1/10,&\text{short},\\1/19,&\text{balanced}.\end{cases}
+   \ \ge\ \begin{cases}1/7,&\text{minimal},\\1/10,&\text{short},\\1/19,&\text{balanced}.\end{cases}
 \]
 Both averages use uniform words, not just surviving travelers.
 \end{proposition}
 \begin{proof}
-Over a fixed $x$ there are $2^v S_u(x)$ vertices. Each crossing needs at least $S_u(x)$ vertices to pass the positions, plus $v$ more to change all moving bits. Sum the resulting bound on the number of travelers over $x$, then repeat at the other end. The control word there is $\bar y$, a relabeling of the same index set. Apply convexity to $v/(s+v)$ with mean position count $9u$ or $18u$. Use the group with fewer controlling bits. This last argument works for \emph{any} split into two nonempty consecutive groups of pairs. Choosing unequal groups alone therefore cannot beat these bounds.
+Over a fixed $x$ there are $2^v S_u(x)$ vertices. Each crossing needs at least $S_u(x)$ vertices to pass the positions, plus $v$ more to change all moving bits. Sum the resulting bound on the number of travelers over $x$, then repeat at the other end. The control word there is $\bar y$, a relabeling of the same index set. Apply convexity to $v/(s+v)$ with mean position count $6u$, $9u$ or $18u$. Use the group with fewer controlling bits. This last argument works for \emph{any} split into two nonempty consecutive groups of pairs. Choosing unequal groups alone therefore cannot beat these bounds.
 \end{proof}
 
 
@@ -197,10 +199,10 @@ For the extra two bits, identify their square with a directed four-cycle in Gray
 \section{Matching the two-phase lower bound}
 
 \begin{theorem}[Two-phase limit]\label{iv:upper}
-As $r$ tends to infinity through even integers the minimum two-phase loss fraction tends to $1/10$ in the short circuit and $1/19$ in the balanced one. These are also upper bounds on the respective unrestricted limit superiors.
+As $r$ tends to infinity through even integers the minimum two-phase loss fraction tends to $1/7$ in the consecutive minimal circuit, $1/10$ in the short circuit and $1/19$ in the balanced circuit. These are also upper bounds on the respective unrestricted limit superiors.
 \end{theorem}
 \begin{proof}
-Put $c=9$ or $18$, respectively. I first explain the construction for $u=v=d$ a power of two. Tile each half by Lemma~\ref{iv:tiling}; let $\theta$ be position on its oriented cycle modulo $2d$. Declare a word vacant if
+Put $c=6,9,18$, respectively. I first explain the construction for $u=v=d$ a power of two. Tile each half by Lemma~\ref{iv:tiling}; let $\theta$ be position on its oriented cycle modulo $2d$. Declare a word vacant if
 \[
                   \theta(x)+\theta(y)\pmod{2d}\ \in S ,
 \]
@@ -229,18 +231,18 @@ For large $d$ we have $1\le k\le d$. A short cycle needs at most $J$ rounds and 
 positions, where $w'=r-w$ is the controlling length. The last inequality holds eventually: $|w-w'|\le2$, the saving $w d^{-1/3}$ is of order $r^{8/9}$, and $d^2$ and $(w')^{2/3}$ are of order $r^{2/3}$. Pad any spare positions by keeping labels fixed.
 
 \paragraph{Short control words.}
-The balanced case always has enough positions. In the short case exclude controlling words $z$ with $S_{w'}(z)<9w'-(w')^{2/3}$. For a uniform word the variance of $2|z|$ is $w'$, so the excluded fraction is at most $(w')^{-1/3}$ by Chebyshev. This is a count of words, not a sampling assumption.
+The minimal and balanced circuits always have enough positions. In the short case exclude controlling words $z$ with $S_{w'}(z)<9w'-(w')^{2/3}$. For a uniform word the variance of $2|z|$ is $w'$, so the excluded fraction is at most $(w')^{-1/3}$ by Chebyshev. This is a count of words, not a sampling assumption.
 
 To be precise about the join, take just the initially occupied tickets $(x,y)$ with both $x$ and $\bar y$ good as controlling words. For the first half use the prescribed schedules in the good $x$ slices, keeping only paths for retained tickets. For the second half plan independently from the nominal vacant set translated by complementation of $y$. In each good $\bar y$ slice keep only the paths starting at $(x,\bar y)$ for retained tickets. These two collections agree at the join. Removing paths never creates a collision. In particular, this argument makes no assumption that a bad slice itself could execute the schedule.
 
-The loss fraction is at most $k/(2d)+u^{-1/3}+v^{-1/3}$, with the last two terms unnecessary for the balanced circuit. Since $J/d\to c$, the upper bound tends to $1/(1+c)$. Proposition~\ref{iv:fibre} gives the opposite bound under the two-phase restriction.
+The loss fraction is at most $k/(2d)+u^{-1/3}+v^{-1/3}$, with the last two terms needed only in the short circuit. Since $J/d\to c$, the upper bound tends to $1/(1+c)$. Proposition~\ref{iv:fibre} gives the opposite bound under the two-phase restriction.
 \end{proof}
 
 
 \newpage
 \section{The remaining price of changing the controls}
 
-Here is a test of any proposed improvement, with no two-phase assumption. For each path and turn, choose the through-visit from Section~\ref{iv:refinement}. Compare with a reference word: on the first group use that traveler's initial transported word, and on the second use its final transported word (the complement of the initial one).
+For this section and Section~\ref{iv:controlsection} take the short and balanced circuits only. Here is a test of any improvement, with no two-phase assumption. For each path and turn, choose the through-visit from Section~\ref{iv:refinement}. Compare with a reference word: on the first group use that traveler's initial transported word, and on the second use its final transported word (the complement of the initial one).
 
 Let $A$ count the occasions when this reference predicts a detour but the selected visit touches the common corner instead. It counts occasions, not distinct paths or distinct bits. Let $\beta=b/N$.
 
@@ -306,7 +308,7 @@ To approach $1/13$ in the short circuit one would need $\liminf C/(rN)\ge1/26$; 
 For the short circuit even the locally undisturbed problem remains between $1/11$ and $1/10$ asymptotically. The local estimate uses the worst possible omitted words at each block. In the two-phase problem many blocks must share one fixed word, and the averaging in Proposition~\ref{iv:fibre} is stronger.
 
 \clearpage
-\subsection{Why the two counts differ}
+\subsection{Why the two counts differ}\label{iv:counts}
 The word on arrival at a block need not be the reference word. A bit can have changed before its observation interval even if it never changes during that interval. The following example separates the hypotheses; it is not an improvement in loss.
 
 Take $r=4j$ and index the $2j$ pairs cyclically. Give the four words of each pair the indices $0,1,2,3$ in the Gray order $00,01,11,10$. Leave vacant the words whose index sum is zero modulo four. While pair $i$ controls, advance pair $i+1$ by two on its square, taking the last pair's successor to be the first. Use just six narrow positions: one vacancy in each square takes six successive backward steps, moving each of the three travelers forward twice. Holding the other pairs fixed, this is the six-slide example of Section~\ref{iv:setup}. After a block the rule for the vacant sum shifts by two. It still leaves one vacancy per square.
@@ -336,3 +338,40 @@ Every traveler finishes complemented and no controlling pair changes during its 
 
 \paragraph{The next constraint.}
 Keeping the controls fixed during their own blocks costs at least $1/19$ in the balanced circuit. To do better there, I must let a traveler leave a control row while it is active. That creates a new obligation: restoring the number of people in each row will not tell me whether I restored their identities.
+
+\clearpage
+\section{Two visits to the same bit}\label{iv:minimalcontrol}
+
+In the shortest circuit there are only two opportunities to read a bit. If I save a detour at the first turn and pay it back at the second, I have saved nothing. Here I can count that cancellation exactly. The argument also works with the nested order of Theorem~\ref{iii:nest}.
+
+Take any constant-lap full complement at $m=2r$. Use the selected visits of Section~\ref{iv:refinement} for each traveler at the two turns that move original bit $i$. Say that the traveler--bit pair is disturbed if a single value of transported bit $i$ does not hold throughout both visits. Count such pairs in $C_*$, without monitoring the interval in between. This is a different observation from $C$ in Theorem~\ref{iv:local}.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Common corner touched & Pairs & Misses per pair & Saving against one miss\\
+\midrule
+Both visits & $S$ & 0 & $+1$\\
+Just one & $rP-S-T$ & 1 & 0\\
+Neither & $T$ & 2 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Net detours]\label{iv:net}
+For every all-home packing in these shortest constant-lap circuits, with $P=N-b$ and $\beta=b/N$,
+\[
+ \boxed{\displaystyle 7\beta+\frac{2C_*}{rN}\ \ge\ 7\beta+\frac{2(S-T)}{rN}\ \ge\ 1.}
+\]
+In the consecutive two-turn construction of Proposition~\ref{iii:minimal}, the minimum loss with $C_*=0$ tends to $1/7$. The same limit holds with any allowance $C_*\le a_r$ where $0\le a_r=o(rN)$.
+\end{theorem}
+\begin{proof}
+Outside $C_*$ the two detour indicators are opposite functions of the same bit by Theorem~\ref{iii:nest}. Such a pair misses exactly once. Thus $S+T\le C_*$, while the table gives $D=rP-S+T$. Now Theorem~\ref{iv:budget} gives
+\[
+ 3rP-2(S-T)=rP+2D\le 6rN-4rP.
+\]
+Substitute $P=N-b$. For consecutive blocks Theorem~\ref{iv:upper} attains the limit with $C_*=0$. No such construction is assumed for an arbitrary nested order.
+\end{proof}
+
+\paragraph{What remains open.}
+Approaching loss $1/9$ would require $S-T\ge(1/9-o(1))rN$, or at least $1/8-o(1)$ of the surviving traveler--bit pairs, net of double misses. I do not know whether changing the controls beats $1/7$ here. Part V borrows corners in three-turn windows inside the six-turn words of the other two circuits.

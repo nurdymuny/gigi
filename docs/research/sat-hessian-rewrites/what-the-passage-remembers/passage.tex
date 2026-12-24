@@ -94,10 +94,10 @@ Did the person who started at $00$ come back to $00$?
 \label{iii:tickets}
 \end{figure}
 
-\noindent I can make the question harder. I can give everyone exactly 36 steps on every lap in both circuits. I can even tell you that in each circuit there is only one way to carry all four people at once. The two answers are still different.
+\noindent I can make the question harder. I can build two smaller circuits where every traveler takes exactly 12 steps, every lap. I can even tell you that in each circuit there is only one way to carry all four people at once. Does the new counter tell me who came home? The two answers are still different (p.~\pageref{iii:minimal}).
 
 \begin{abstract}
-I study what survives when I replace a path by a count. In a graph of low-violation assignments I transport coordinate faces along a walk and bound the cost of cutting all routes. I then distinguish the number of disjoint paths from the set of endpoint pairings they realize. Tight exchanges can force a single pairing. With sufficient spare coordinates every pairing is possible. On circuits with a fixed return matching I construct identical length records with different returns, bound the effect of removing paths, and study the loss needed to bring each remaining traveler home. The final part gives a proposed strict improvement over the fixed-control limits. The random applications are conditional on connectivity; the constructions do not prove a linear barrier at density $4.2$.
+I ask what the length and number of paths leave out. Three passages carry four travelers each but allow one, eleven and 24 pairings. In a marked cube circuit I classify the returns that can have identical one-lap readings. For three full complements I prove asymptotic minimum losses of $1/7$, $1/10$ and $1/19$ under a two-phase rule. Temporary changes of control strictly beat the last two limits. None of the three unrestricted optima is known here. Separately, I transport faces along existing low-violation walks in a random model at density $4.2$. That result does not establish a linear barrier.
 \end{abstract}
 
 \clearpage
@@ -120,8 +120,26 @@ A return requires one more decision: which exit counts as the original entrance?
 \paragraph{Two settings.}
 In the random application, the budget $h$ is the number of failed clauses allowed at any one time. The barrier $B(a,b)$ is the smallest such budget permitting a walk. In the constructed circuits the loss $b$ is a count of travelers omitted. Neither a small $b$ nor a large capacity estimates $B(a,b)$. The letter $m$ counts clauses in Part I and turns in the circuits. The dimensions and controls are specified locally in each construction.
 
-\paragraph{What depends on what.}
-Part I supplies the random event used in Parts II and III. The deterministic results on chains, circuits and loss do not depend on that event. Parts IV and V take the same two full-complement circuits of Part III and change the permitted traffic. Nothing in Parts I--IV needs the proposed improvement in Part V.
+\paragraph{How to read the results.}
+\emph{Deterministic.} The cube and routing proofs can be read from Part II through Part V without any random assumption. Sections~\ref{ii:random} and \ref{iii:random} apply them separately to Part I. For the return problem alone begin at Part III, then read the three rows of Part IV together. Part V uses just the short and balanced rows. No earlier proof depends on it.
+
+\emph{High probability.} Lemma~\ref{i:inputs} and Theorem~\ref{i:transport} give the common random event. Consequences on this event have the same asymptotic qualification. Where a route is assumed, the guarantee concerns what one can do \emph{if the route exists}. It does not supply the first route.
+
+\emph{Observed, checked or conjectured.} A finite certificate settles its stated instance. Observations describe only the recorded panel. The three conjectures at the end of Part II are questions, not inputs to any proof.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}@{}}
+\toprule
+Scope & Where to check it\\
+\midrule
+Deterministic proofs & The default for the cube results, including Parts IV and V. Theorem~\ref{i:exact} separates an exact assertion from its probabilistic size bound.\\[3pt]
+High probability & Lemma~\ref{i:inputs}, Theorem~\ref{i:transport} and its consequences in Sections I.4 and I.7; Theorem~\ref{ii:application}, Corollaries~\ref{ii:walls} and \ref{iii:event}.\\[3pt]
+Observed or certified & Part I, Section I.8 and Part II, Section II.3.2. Appendix~\ref{i:ledger} gives the evidence and the controls.\\[3pt]
+Open & Section~\ref{i:limits} on separation, Section II.8 on conjectures and p.~\pageref{summary} on the minimum loss.\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \paragraph{Evidence.}
 I have kept the failed predictions, the choice of examples after seeing the results, the controls and the unregistered observations alongside the proofs. The appendices identify the inputs, the checks and the revisions. No new experiment was run to assemble this record.

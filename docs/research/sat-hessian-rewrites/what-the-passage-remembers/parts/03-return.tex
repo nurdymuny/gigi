@@ -5,7 +5,7 @@ In the open chain I can change the names of the exit corners without changing a 
 Return to Figure~\ref{iii:tickets}. The complete step counts were $16,18,18,20$ in both circuits. The difference was in the return. The surprise for me was that I didn't have to choose between two ways of sending people around the same circuit. In each circuit, once I asked for all four paths at once, I had \emph{no choice}. Even the last step across the starting line preserves every data bit. Where does the exchange take place?
 
 \begin{plain}
-I prove three things. In a tight chain, full traffic can force a return that no change of names removes. Even the length of every successive lap, for each person, can miss it. With enough room in a chain of coordinate cubes the opposite happens: I can specify \emph{any} pairing before anyone moves. Merely counting the paths does not tell these situations apart.
+Give me four travelers. I can make a passage that forces one pairing, another that allows eleven and another that allows all 24. The capacity is four each time. In the first passage, even the length of every successive lap, for each person, can miss who comes home.
 \end{plain}
 
 The circuits below are exact constructions. I also bound how many bits can arrive at the wrong destination when paths are missing. The application returns to the high-probability event of Part II. It does not decide when two solutions first become connected.
@@ -148,16 +148,121 @@ Let $P_a$ send the basis vector $e_x$ to $e_{H_a(x)}$. The diagonal of $P_a^j$ c
 Indeed $H_a^2=I$ and a nonzero translation fixes no word. Even complete endpoint records at even laps therefore miss the exchange. An odd lap distinguishes identity from every nonzero mask. This is the measurement question I recognize from \href{https://doi.org/10.5281/zenodo.25430518}{\emph{Which Walks Are Enough?}}; here the operator is a return permutation, not the adjacency matrix of the graph.
 
 \paragraph{An obstruction, not a missing case.}
-Every turn uses zero or two data edges, so data parity is preserved. With the same fixed bit at the end, a translation must change an even number of positions. In particular the full complement is possible here exactly for even $r$. This is consistent with the even signed permutation group of the cube boundary \cite[Theorem 3.2]{ziv}. I do not claim a new computation of that group.
+Every turn uses zero or two data edges, so data parity is preserved. With the same fixed bit at the end, a translation must change an even number of positions. In particular the full complement is possible here exactly for even $r$. The group is the even signed permutation group of the cube boundary \cite[Theorem 3.2]{ziv}. Theorem~\ref{iii:sign} below asks which of its elements can give the same length function.
 
 \paragraph{What survives a change of names?}
-There are $2^{r-1}$ distinct labeled returns in either family. Under arbitrary relabeling all nonzero translations are conjugate: each is a product of $2^{r-1}$ disjoint transpositions. Identity is different. Under cube isometries there are $r/2+1$ classes, since every displacement is $|a|$ and coordinate permutations identify masks of equal weight.
+There are $2^{r-1}$ distinct labeled returns in each family of Theorem~\ref{iii:masks}. Under arbitrary relabeling all nonzero translations are conjugate: each is a product of $2^{r-1}$ disjoint transpositions. Identity is different. Under cube isometries there are $r/2+1$ classes, since every displacement is $|a|$ and coordinate permutations identify masks of equal weight.
 
 For the first family the old binomial row is still there. If $d$ is Hamming distance, keeping the return displacement changes the record to
 \[
  \sum_x z^{L_a(x)}w^{d(x,H_ax)}=w^{|a|}z^{8r}(1+z^2)^r .
 \]
 Setting $w=1$ erases exactly the factor that distinguishes these classes. For the full complement, every selected cycle covers the marker cycle twice. This is a statement about the selected edges after contracting the within-layer paths, not a claim about spinors or a covering of the whole ambient graph.
+
+\newpage
+\subsection{Can I get the same effect in fewer turns?}
+Twelve turns let me hide the answer through every lap for four people. Four turns suffice. I can make one detour compulsory without specifying which turn takes it.
+
+\begin{proposition}[Minimal constant-lap family]\label{iii:minimal}
+Let $r\ge2$ be even. For each even-weight mask $a$ there is a $2r$-turn circuit on $Q_{3r+1}$ with return $x\mapsto x\oplus a$ and lap $6r$ at every corner. For the full complement this minimizes turns and constant lap length in the marker construction.
+\end{proposition}
+\begin{proof}
+Start with $Z=0$. With a single marker cycle throughout, concatenate blocks of two turns
+\[
+       (Z=f)\longrightarrow (X_i=g)\longrightarrow (Z=1-f).
+\]
+Write $x_i$ for the value on $X_i$ at the start of this block. The intermediate value on $Z$ is $x_i\oplus f\oplus g$. The detour indicators are $x_i\oplus g$ and its opposite. Counting the four marker steps, every traveler spends six steps, leaves $1-x_i$ on $X_i$ and changes no other free bit. Use one block for every requested flip, filling the remaining places up to $r$ blocks with identical-axis pairs. The fixed value on $Z$ returns to zero, having started there.
+
+A complemented bit ending on its original axis must move at least twice. Each turn moves just one bit. Also every turn detours for half of the inputs, since the preceding turns are bijections. Hence $m\ge2r$ for complementation and the mean lap is always $3m$.
+\end{proof}
+
+\noindent For $r=2$ the rows are particularly small:
+\[
+\begin{array}{c|ccccc|c}
+& P_0&P_1&P_2&P_3&P_4&\text{lap}\\ \hline
+\text{identity}&Z&X&Z&X&Z&12\\
+\text{complement}&Z&X&Z&Y&Z&12\\
+\text{fixed values in both}&0&0&1&0&0&
+\end{array}
+\]
+Each has $4(8+4)=48$ vertices in $Q_7$. Even repeated laps do not distinguish the rows by length. For odd $r\ge3$, $r-1$ blocks suffice for every even mask. The all-ones mask is then excluded.
+
+I will keep all three circuits. In the \emph{minimal} full complement I give each bit one consecutive two-turn block. The earlier \emph{short} and \emph{balanced} circuits of Theorem~\ref{iii:masks} have $3r$ and $6r$ turns. Extra turns cost steps when everybody travels. When I leave some people home, those same turns give me more places to change the pairing. Part IV will need this distinction.
+
+\begin{plain}
+Minimality concerns the number of turns and the constant reading for a full complement in Lemma~\ref{iii:lap}. I have not minimized the dimension over all possible embeddings of the paths.
+\end{plain}
+
+\newpage
+\subsection{What the mean reveals}
+Take the entire function $L$, with the starting corners still attached. Which different returns can I arrange to have the same record? This asks whether a common reading is possible, not whether it is inevitable.
+
+\begin{theorem}[One-lap classification]\label{iii:sign}
+For $r\ge2$ the forced returns are precisely $H(x)=\pi x\oplus a$ with $\pi$ a permutation of the coordinate slots and $|a|$ even. Two such returns admit realizations with identical one-lap functions on the labelled inputs if and only if their coordinate permutations have the same sign. A constant reading is possible exactly for even $\pi$.
+\end{theorem}
+\begin{proof}
+Each move exchanges the fixed slot and one free bit. The fixed slot comes home. Thus $\operatorname{sgn}\pi=(-1)^m$. The number of bit inversions is even modulo two because the changes $f\oplus g$ telescope around the closed row. Conversely the all-zero fixed values on $Z,X_i,X_j,Z$ transpose $i,j$. Two blocks from Proposition~\ref{iii:minimal} on distinct bits flip that pair. These operations generate all claimed returns.
+
+At turn $t$ the detour indicator reads $x_{\tau(t)}\oplus h_t$ for one original input slot $\tau(t)$ and a fixed bit $h_t$. Consequently
+\[
+ L(x)=3m+2\sum_i v_i(x_i-\half),\qquad
+ v_i=\sum_{t:\tau(t)=i}(-1)^{h_t},\qquad
+ \sum_i v_i\equiv m\pmod2 .
+\]
+A common reading forces a common mean $3m$, hence a common sign. A constant reading forces $v=0$ and even $m$.
+
+For sufficiency, the six-turn row $A$ is an identity with lap $16+2(x_i+x_j)$. Reflecting either coordinate at will gives identity blocks with coefficient vectors $\pm e_i\pm e_j$, where $e_i$ denotes a unit vector. They generate the even-sum lattice: differences move all weight to the first slot and a sum plus a difference gives $2e_1$. Prepend such identities to bring $v$ to zero for even sign and to $e_1$ for odd sign. Each join uses the same facet once. Prepending adds the functions since the input to the old row is unchanged.
+
+Four turns of zero-slope identity come from flipping the same bit twice. Six also suffice:
+\[
+\begin{array}{c|ccccccc}
+\text{axis}&Z&X&Z&Y&X&Y&Z\\
+\text{value}&0&0&1&0&0&1&0 .
+\end{array}
+\]
+Turns 1--2 and 4--5 each flip $X$ with one detour. Turn 3 puts $1-y$ on $Z$; turn 6 restores $y$ on $Y$. Their detour indicators sum to one. The lap is 18. Since 4 and 6 generate every even integer at least four, pad both rows to a sufficiently large common turn count of the required parity.
+\end{proof}
+
+\paragraph{When the counter says more.}
+The sign is that of the coordinate permutation, not the permutation of corners. With $r=2$, the all-zero row $Z,X,Z,X,Z$ has $L=8+8x_1$. Its mean forces $m=4$ and $v_1=4$ uses every read. The second bit never moves; even flip parity then forces the identity. This particular reading gives away the entire return.
+
+\newpage
+\subsection{Where the two moves of a bit can occur}\label{iii:order}
+
+There is another question once the length is minimal. Do the two turns on a bit have to come next to each other? They do not. The last bit to leave its slot must be the first one back among the bits still away.
+
+\begin{theorem}[Shortest constant laps]\label{iii:nest}
+For a full complement at $m=2r$, the pairs of moves of the original bits form a nested forest. The lap is constant exactly when each excursion reverses the fixed value of its parent slot on return. In that case each node has an even number of immediate children, including the extra root standing for $Z$. Conversely every such rooted ordered tree with $r$ distinctly labelled nonroot nodes admits a fixed-value row giving the constant-lap complement.
+\end{theorem}
+\begin{proof}
+Every original bit moves exactly twice, first away from its own slot and then back. A first move puts the bit into the current hole and opens a new hole at its own slot. A second move must return a bit to its own slot. Thus the only possible closing move belongs to the most recently opened bit still away: its home is the current hole. This proves nesting by induction. The immediately enclosed pairs are the children of a pair, and outer pairs are children of $Z$.
+
+For a pair belonging to $i$, write the opening turn as $p=f\to X_i=g$ and the closing turn as $X_i=g'\to p=f'$. The stored value $x_i\oplus f\oplus g$ on $p$ is untouched in between. The two detours and the flip of bit $i$ are respectively
+\[
+ x_i\oplus g,\qquad x_i\oplus f\oplus g\oplus f',
+ \qquad f\oplus g\oplus g'\oplus f'.
+\]
+No other move reads this input bit. Thus constancy requires and suffices that $f'\ne f$ for every pair. For a complement the last expression is one, so $g'=g$. Every child reverses the fixed value of $X_i$ on return. There must be an even number of children. At the root the same conclusion follows from closing the row.
+
+Conversely enter each node with any fixed value, perform its child excursions in order and return with the opposite of the parent's value at departure. Even child count ensures the node still has its entry value at closing. The displayed formulas give one detour and one flip per bit. Even root degree closes the row.
+\end{proof}
+
+\noindent For example, with all entry values zero and two outer excursions,
+\[
+ Z_0,\ A_0,\ B_0,\ A_1,\ C_0,\ A_0,\ Z_1,\ D_0,\ Z_0
+\]
+has $B,C$ inside $A$ and $D$ outside. The subscripts are fixed values. All four bits return complemented and every lap takes 24 steps.
+
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=.65cm]
+\foreach \i/\b in {1/A,2/B,3/B,4/C,5/C,6/A,7/D,8/D}{
+\node[font=\small] at (\i,0) {$\b$};\node[font=\scriptsize,text=dgmuted] at (\i,-.74) {\i};}
+\foreach \x/\y in {2/3,4/5,7/8}
+\draw[thick,dgtan] (\x,.38) -- (\x,1.06) -- (\y,1.06) -- (\y,.38);
+\draw[thick,dgchord] (1,.38)--(1,1.82)--(6,1.82)--(6,.38);
+\end{tikzpicture}
+\end{center}
+\noindent Read the letters as the original bits moved, not the physical slots. The outer pair on $A$ holds its bit across the two complete excursions on $B$ and $C$. This distinction matters when I charge for changing a bit at a turn in Section~\ref{iv:minimalcontrol}.
 
 \newpage
 \section{If a few people stay home}\label{iii:losssection}
@@ -189,7 +294,7 @@ edges can change a label there. A narrow layer has only $N$ vertices and hence a
 \end{proof}
 
 \begin{corollary}[Changing the return costs capacity]\label{iii:price}
-In the full-complement circuit with $m=3r$, at most $12b$ of the $N-b$ travelers can return to their own corners. If all do, $b\ge\ceil{N/13}$. In the constant-length version with $m=6r$, the corresponding lower bound is $\ceil{N/25}$.
+In the minimal, short and balanced full complements with $m=2r,3r,6r$, respectively, at most $8b,12b,24b$ travelers can get home. If all $N-b$ do, the respective necessary losses are $\ceil{N/9},\ceil{N/13},\ceil{N/25}$.
 \end{corollary}
 \begin{proof}
 Each return to the starting corner costs $r$ wrong bits relative to the forced complement. Thus $r(N-b)\le 4mb$ when every remaining traveler returns to the start. These are necessary losses, not claims of sharpness.
@@ -226,6 +331,54 @@ In the worst case one needs at least $K+1$ vertices per starting ticket in an en
 \paragraph{Scope of the question.}
 This is simultaneous vertex-disjoint routing between two faces. It is not arc-disjoint packet routing between all vertices of a directed cube \cite{routing}. The common ambient coordinates matter in the proof below. I do not assume the paths already use different copies of repeated corners.
 
+
+\newpage
+\subsection{Eleven pairings}\label{iii:elevensec}
+I can carry all four people. I can even swap any two I choose. Does it follow that I can swap two pairs at once? In the example below, it matters which pairs I choose.
+
+For terminal sets of equal size, write $\mathcal R(A,B)$ for the set of bijections realized by vertex-disjoint paths. Identify the ports here by their first two bits.
+\begin{theorem}[An intermediate case]\label{iii:eleven}
+In $Q_4=Q_2\times Q_2$ take $A=Q_2\times\{00\}$ and $B=Q_2\times\{11\}$. Capacity is four, and $|\mathcal R(A,B)|=11$.
+\end{theorem}
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \pos/\name/\num in {0/Identity/1,3.4/One swap/6,6.8/Two swaps/2,10.2/Four-cycle/2}{
+\begin{scope}[xshift=\pos cm]
+\draw[dgrule,thick] (0,0) rectangle (1.55,1.55);
+\foreach \u/\v in {0/0,0/1.55,1.55/0,1.55/1.55}{\fill[dgink] (\u,\v) circle(2pt);}
+\node[font=\small] at (.775,-.43) {\name};
+\node[font=\large,text=dgchord] at (.775,-.99) {$\num$};
+\end{scope}}
+\foreach \x/\y in {0/0,0/1.55,1.55/0,1.55/1.55}{\draw[dgchord,thick] (\x,\y) circle(5pt);}
+\draw[<->,dgchord,thick] (3.48,.08)--(4.87,1.47);
+\foreach \y in {0,1.55}{\draw[<->,dgchord,thick](6.9,\y)--(8.25,\y);}
+\draw[->,dgchord,thick] (10.3,0)--(11.65,0);
+\draw[->,dgchord,thick] (11.75,.1)--(11.75,1.45);
+\draw[->,dgchord,thick] (11.65,1.55)--(10.3,1.55);
+\draw[->,dgchord,thick] (10.2,1.45)--(10.2,.1);
+\end{tikzpicture}
+\caption{Assignments between the two squares, not routes. The diagonal denotes a swap, not an edge. The counts include all choices of labels for that type on this square.}\label{iii:elevenfig}
+\end{figure}
+
+\begin{proof}
+To realize a permutation all eight terminal vertices are endpoints. A path cannot use another terminal along the way. It must therefore pass through exactly one of the two intermediate squares, indexed by $01$ and $10$. These squares have no edge between them. A path from $x$ to $\pi(x)$ must occupy the vertices with data labels $x$ and $\pi(x)$ in its chosen square, just one vertex when $x=\pi(x)$ is routed straight.
+
+Color a nonfixed arrow $x\to\pi(x)$ by its square. The next arrow of its permutation cycle must take the other color, since both would use the label $\pi(x)$. Thus a three-cycle is impossible.
+
+\paragraph{One swap.}
+The identity works by flipping the last two bits in order. For a single transposition, use one square for each direction. Adjacent words need only their common edge. For a diagonal swap choose different intermediate data labels, one in each square. Route each fixed word straight through the square in which its label was not used. This realizes all six transpositions.
+
+\paragraph{Moving all four words.}
+There are then at least eight intermediate vertices required, and exactly eight available. Each arrow must be an edge of the data square. Two disjoint transpositions must be one of the two perfect matchings; a four-cycle must go around the boundary in one of its two orientations. In all four cases alternating the two colors on each cycle works. Consequently
+\[
+               |\mathcal R(A,B)|=1+6+2+2=\boxed{11}.
+\]
+The four straight paths already attain capacity.
+\end{proof}
+
+\begin{plain}
+A diagonal exchange can be made when the other two people keep their addresses. They still travel, but I can choose which square each uses. When all four addresses change, the spare corners for that detour disappear.
+\end{plain}
 
 \newpage
 \section{Two ingredients for the prescribed pairing}
@@ -291,6 +444,23 @@ For a vertex-disjoint realization give each stage a distinct clock word, consecu
 \label{iii:switchfig}
 \end{figure}
 
+\clearpage
+\subsection{What a single extra bit buys in a marker circuit}
+The four-turn example had only one possible pairing. Add one free bit along the route and insist that everybody starts and finishes with that bit zero. Does this put us somewhere near eleven?
+
+\begin{theorem}[A switch in each narrow layer]\label{iii:spare}
+Let $G$ be the cut graph of Lemma~\ref{iii:lap} with $r\ge2$ and $m\ge 2r$. In $G\times Q_1$, with the original terminal sets at spare bit zero, every bijection is realizable. In particular each of the two 48-vertex graphs of Proposition~\ref{iii:minimal} at $r=2$ gives all 24 pairings on doubling.
+\end{theorem}
+\begin{proof}
+The final matching is absent in both copies. Use the transported labels of Theorem~\ref{iii:loss}. In each full layer the canonical paths for distinct labels are disjoint even before taking the product. For each label independently I can choose the spare bit at departure. Follow its canonical path and change height at its last vertex if necessary. Even when that path has length zero the two copies of its vertex are available. This uses only one traveler per label.
+
+In the next narrow layer choose a coordinate. Its edges pair up all labels. For each pair I can leave the two labels alone or exchange them. For an exchange, choose opposite spare bits in the preceding full layer. The two travelers cross the same data edge in opposite directions on distinct copies of the cube. Different pairs have disjoint endpoints. At the next full layer there is again exactly one traveler on each label. This realizes one independent layer of switches, with no crossing in the graph.
+
+Use the first $2r-1$ narrow layers in the order $1,2,\ldots,r,r-1,\ldots,1$ of Lemma~\ref{iii:switch}. One more full layer sets all heights back to zero. Leave any remaining switches idle. For the physical request $\phi$, program $H^{-1}\circ\phi$ in transported labels, since reading the final address applies $H$.
+\end{proof}
+
+It matters that the marker separates the layers. I can use the same data address again at a different marker. The argument is not a one-bit guarantee for the arbitrary overlapping faces of Theorem~\ref{iii:free}.
+
 \section{Keeping the rest of the chain out of the switch}
 
 \begin{proof}[Proof of Theorem~\ref{iii:free}]
@@ -311,7 +481,7 @@ Apply Lemma~\ref{iii:capacity} to this chain with $d=K-1$, $q=t-1$. It gives som
 Concatenating these paths with the $b$-edges and the outside paths realizes $\phi$ disjointly. Finally $2^{c+2}\le32(2s-1)\le64K$, and $32K\ge16\sqrt{K-1}$, proving the simpler sufficient condition.
 \end{proof}
 
-\section{Where the result at 4.2 stops}
+\section{Where the result at 4.2 stops}\label{iii:random}
 
 \begin{corollary}[On the earlier nested-face event]\label{iii:event}
 As in Theorem~\ref{ii:application}, draw $\floor{4.2n}$ independent uniform triples of distinct variables with independent fair literal signs. Repetitions across clauses are allowed. Let $G_h$ be the single-flip graph on assignments with at most $h$ failed clauses. With probability tending to one, simultaneously throughout the earlier range $0\le h\le10^{-4}n$, the following holds. For connected $a,b$ in $G_h$, take any disjoint coordinate $s$-faces in their designated cubes, $0\le s\le\floor{0.00217n}$. Every bijection between these faces can be realized by vertex-disjoint paths in $G_h$.
@@ -340,6 +510,8 @@ When the ports are identified by a physical closing matching I would retain the 
 Geometry & Capacity & Allowed pairings\\
 \midrule
 Forced lap, cut open & $2^r$ & One, possibly not identity\\[3pt]
+Opposite squares in $Q_4$ & $4$ & Exactly 11 of 24 (Theorem~\ref{iii:eleven})\\[3pt]
+Four turns, $r=2$, one spare bit & $4$ & All 24 (Theorem~\ref{iii:spare})\\[3pt]
 Opposite faces, $2^t<K+1$ & $2^s$ & Identity works, complement fails\\[3pt]
 Chain satisfying \eqref{iii:room} & $2^s$ & Every bijection\\
 \bottomrule

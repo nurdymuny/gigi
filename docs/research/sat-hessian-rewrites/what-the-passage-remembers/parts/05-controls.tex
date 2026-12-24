@@ -4,8 +4,8 @@ I let one traveler step out of the row so the others could move. Then I put that
 
 The second time I borrow a corner I need to exchange those \emph{same two people}. They won't be at the same addresses. Counting the people between successive vacancies, instead of counting the distance between them, tells me where to look.
 
-\begin{mainresult}[Proposed strict improvement]
-Let $\beta_r$ be the minimum fraction of tickets omitted when every retained traveler must return to their own physical corner in one of the two full-complement circuits of Part III Set $K=2^{57}$. As $r$ tends to infinity through even integers,
+\begin{mainresult}[Strict improvement]\label{v:strict}
+Let $\beta_r$ be the minimum fraction of tickets omitted when every retained traveler must return to their own physical corner in the short or the balanced full-complement circuit of Theorem~\ref{iii:masks}. Set $K=2^{57}$. As $r$ tends to infinity through even integers,
 \[
 \begin{array}{lccc}
   & \text{lower bound on }\liminf\beta_r
@@ -19,12 +19,12 @@ Both middle entries are strictly below the corresponding last entries. The new p
 \end{mainresult}
 
 \paragraph{What changed.}
-The outside columns are the earlier bounds. The middle column is the claim under review. In the first part of the trip a traveler may now change a bit in the controlling half and change it back. The groups are unequal, but by Proposition~\ref{iv:fibre} that alone cannot give the improvement. No backward trip between layers is needed.
+The outside columns come from Parts III and IV. The middle column is the improvement proved here. I use the six-turn words of the short and balanced circuits throughout. I do not get an improvement for the two-turn blocks of Proposition~\ref{iii:minimal}. In the first part of the trip a traveler may now change a bit in the controlling half and change it back. The groups are unequal, but by Proposition~\ref{iv:fibre} that alone cannot give the improvement. No backward trip between layers is needed.
 
 \paragraph{Scale.}
 Since $K$ leaves remainders 2 and 8 on division by 10 and 19, the guaranteed improvements in the upper bounds are $1/(5K)$ and $8/(19K)$, respectively. Those are deliberately small. They decide whether there is a strict difference, not how much it is worth in a small circuit. I do not know the optimum. No numerical experiment enters the argument.
 
-\paragraph{Where to check the claim.}
+\paragraph{How the proof fits together.}
 Lemma~\ref{v:nine} accounts for the local moves. Lemma~\ref{v:two} checks the names. Sections~\ref{v:timing} and \ref{v:cost} charge both lenders. Sections~\ref{v:clock} and \ref{v:triple} supply simultaneous phases. Section~\ref{v:finish} deals with the exceptional rows and the final destinations.
 
 \newpage
@@ -84,7 +84,7 @@ Each step of a vacancy to the left is a slide of its left neighbor to the right.
 
 Here is the clearance check. At the start of position $t=2,\ldots,9$ the two locations are $U_i=H_i-\min(t-1,d_i)$ and $V_i=C_i-(t-2)$. Then $U_i-V_i\ge6$ and $V_i-U_{i-1}\ge 10-d_i\ge2$. At position 1 the entering cross edge at $C_i$ misses every sliding edge. At 9 the waiting vacancy at $C_i$ accepts the returning traveler and the other slides miss it. Thus every move uses separate vertices.
 
-The traveler at $C_i-1$ enters $C_i$ at position 2 and moves to $C_i+1$ when the first vacancy reaches $C_i$. No other traveler crosses that address before the return. All ordinary slides preserve order. This proves the exchange and the count.
+The traveler at $C_i-1$ enters $C_i$ at position 2 and moves to $C_i+1$ when the first vacancy reaches $C_i$. This need not be the last slide. If $H_{i+1}-H_i=10$ and $(d_i,d_{i+1})=(7,8)$, then $V_{i+1}=C_i+2$ at the start of position 9 and the traveler slides there. No other traveler crosses $C_i$ before the return. Further ordinary slides preserve the exchange: the returning traveler has passed exactly one neighbor. The two vacancy tracks give the stated count.
 \end{proof}
 
 \newpage
@@ -309,4 +309,4 @@ Every retained ticket now has its own complemented transported label. The omissi
 \end{proof}
 
 \paragraph{Scope.}
-The comparison concerns only these two circuits. The proof gives no practical size threshold, exact limiting optimum or conclusion about a random model.
+The strict gains answer the question about changing the controls, not the question about the optimum. By Corollary~\ref{iv:almost} the construction must miss a positive fraction of the predicted detours. In the balanced circuit Theorem~\ref{iv:local} also forces a positive fraction of disturbed traveler--bit pairs. In the short circuit the local inequality alone does not imply that conclusion. This argument provides neither a practical size threshold nor a conclusion about a random model.

@@ -1,0 +1,5 @@
+# Keep the bytes used by the registered receipt hashes on every platform.
+*.json -text
+*.py -text
+*.tex -text
+*.pdf binary

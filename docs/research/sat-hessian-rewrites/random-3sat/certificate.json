@@ -1,0 +1,10 @@
+{
+  "small_per_variable_upper": -0.05662919132395356,
+  "large_interval_upper": -0.1546038439872508,
+  "worst_interval": [
+    99,
+    100
+  ],
+  "denominator": 128,
+  "near_pair_exponent_lower": 0.16081351282722675
+}

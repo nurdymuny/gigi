@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\K}{K_{\mathrm{loc}}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathsf H}
+\title{\textbf{Which Directions Are Actually Blocked?}\\[4pt]
+\large A fixed-endpoint barrier test for random 3-SAT}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large distance between two solutions need not mean that a path between
+them pays anything. In random 3-SAT, a positive fraction of variables
+can be absent entirely. I prove a zero-barrier result in the pure-literal
+regime, a deterministic projected test for a linear barrier, and a
+probabilistic obstruction to one simple way of certifying that test near
+density four. The remaining question is a robust separation of low-violation
+assignments in the directions that matter, not a count of satisfying
+assignments or of negative eigenvalues.
+\end{abstract}
+
+\section{The comparison}
+In the Helike floor problem \cite{floor} the exact mode is a candidate, not the
+certificate that no rival lies below it. The space, pairing and allowed
+directions matter. The analogous question here is whether \emph{every}
+path between specified endpoints pays a given cost. The diagonal or a
+single-variable path can give an upper bound. Neither gives a lower bound
+without control of the other paths. This is a methodological comparison,
+not an identification of a Yang--Mills operator with a SAT Hessian.
+
+Take $F$ with $m=\lfloor\alpha n\rfloor$ independent clauses, each an
+independent uniform triple of distinct variables and independent fair
+signs. For a literal of sign $a_{Ci}$ write
+\[
+ u_{Ci}=(1-a_{Ci}s_i)/2,\quad p_C=\prod_{i\in C}u_{Ci},\quad
+ E=\sum_Cp_C^2,\quad
+ \K=\frac1n\sum_{i<j}|\partial_i\partial_j E|,\qquad
+ s\in[-1,1]^n .
+\]
+For satisfying Boolean endpoints $a,b$, denote the infimum of the
+$\ell^1$-arc-length integral of $\K$ by $\D(a,b)$ and the infimum of the
+maximum of $\K$ by $\M(a,b)$. Use absolutely continuous paths. In
+particular this is the normalized squared relaxation, with the absolute
+value taken \emph{after} assembly, not the July Hessian index or the
+January program's width proxy. Let $V(x)$ count clauses violated by
+a Boolean assignment $x$.
+
+\section{Zero directions}
+\begin{lemma}\label{zero}
+A sequence of satisfying assignments differing by one variable per
+step has a zero-cost continuous realization. If pure-literal deletion
+empties the formula, all its satisfying assignments are connected by
+such sequences.
+\end{lemma}
+\begin{proof}
+For distinct $i,j,l$ in a clause, its mixed entry is
+\begin{equation}\label{entry}
+ \partial_i\partial_j p_C^2=a_{Ci}a_{Cj}u_{Ci}u_{Cj}u_{Cl}^2.
+\end{equation}
+On a segment joining neighboring solutions each clause has a fixed
+true literal, so all three mixed entries vanish. For the second claim
+set the pure literal true. Either endpoint can be moved to that slice
+by at most one flip without losing satisfaction. Within the slice the
+remaining problem is exactly the formula with those clauses deleted.
+Induct, ending at the full cube for the empty formula.
+\end{proof}
+
+\begin{corollary}
+At fixed $0<\alpha\le1.63$, with probability tending to one all solution
+pairs have $\D=\M=0$.
+\end{corollary}
+\begin{proof}
+Apply the pure-literal success theorem of Broder, Frieze and Upfal
+\cite{bfu} and Lemma~\ref{zero}. If the sampling convention is without
+replacement, transfer to independent sampling by conditioning on
+distinct clauses: the expected number of duplicate clause pairs is
+$\binom m2/(8\binom n3)=O(1/n)$.
+\end{proof}
+
+There is a different obstruction at \emph{all} fixed densities.
+If $U$ counts variables absent from the formula, then
+\[
+ \E U=n(1-3/n)^m,\qquad \operatorname{Var}(U)\le n,
+\]
+since two specified variables are jointly absent in a clause with
+probability $(n-3)(n-4)/(n(n-1))\le(1-3/n)^2$. Hence
+$U/n\to e^{-3\alpha}$ in probability. Whenever the formula is
+satisfiable, flip all those variables in any solution. The resulting
+pair is at distance $U$ and has zero cost. The constant is small at
+$\alpha=4.2$ (about $3.37\cdot10^{-6}$), but strictly positive.
+A lower bound for \emph{all} pairs at some unspecified linear distance
+is therefore not the right target. This does not refute a lower bound
+for pairs separated by a specified larger fraction or belonging to
+different robust components.
+
+\section{What would suffice at density 4.2?}
+Let $r_{ij}$ count occurrences of a variable pair and put
+$R=\sum_{i<j} r_{ij}\mathbf1_{\{r_{ij}\ge2\}}$.
+The probability of a specified pair in a clause is $6/(n(n-1))$.
+Thus $\E R\le18m(m-1)/(n(n-1))$ and $R=o(n)$ in probability.
+This is for the unconditioned ensemble.
+
+\begin{theorem}[Projected barrier]\label{proj}
+Let $T$ be a set of coordinates, let $a,b$ satisfy $F$, and write
+$d_T(a,x)$ for the number of disagreements on $T$. Let $0<l\le r<d_T(a,b)$.
+Suppose that
+\[
+ h=\min_{x:\,l\le d_T(a,x)\le r} V(x).
+\]
+The minimum is over all Boolean assignments, with the other coordinates
+free. Then
+\[
+ \M(a,b)\ge \frac{3(h-R)_+}{256n},\qquad
+ \D(a,b)\ge \frac{3(r-l+1)(h-R)_+}{256n}.
+\]
+The same conclusion holds if $h$ is only a lower bound for violations
+among the clauses supported entirely on $T$.
+\end{theorem}
+\begin{proof}
+Remove clauses containing a repeated variable pair. At most $R$ clauses
+are removed. On a polygonal path round each coordinate by a fixed
+independently uniform threshold in $[-1/2,1/2]$. Almost surely the
+crossings are separate. The rounded path visits every projected distance
+from $0$ to $d_T(a,b)$, by single flips. At the first arrival at each
+distance in $[l,r]$, there are at least $(h-R)_+$ remaining violated
+clauses. Every literal in one of them has $u_{Ci}\ge1/4$ at the crossing
+time. Each of its three distinct entries in \eqref{entry} is therefore
+at least $1/256$ in absolute value and cannot be canceled by another
+clause. This proves the peak bound. For the integral, on each straight
+segment the expected sum of $\K$ at the crossings of coordinate $i$
+equals
+\[
+ \int \K(\gamma(t))\mathbf1_{\{|\gamma_i(t)|\le1/2\}}
+ |\dot\gamma_i(t)|\,dt .
+\]
+Sum over segments and coordinates, and retain only the $r-l+1$ first
+arrivals. Polygonal interpolation on refining partitions converges
+uniformly and in derivative in $L^1$ for absolutely continuous paths;
+the costs converge by continuity of $\K$. This proves the claim.
+\end{proof}
+
+\paragraph{A more direct estimate.}
+Because $|\partial_{ij}p_C^2|\ge p_C^2$ and each repeated pair
+occurrence contributes at most one, one has
+\[
+ \K\ge \frac3n\sum_C p_C^2-\frac Rn
+ \ge \frac{3}{nm}\left(\sum_C p_C\right)^2-\frac Rn .
+\]
+Independent Boolean rounding with means $s_i$ gives expected violation
+count $\sum_C p_C$. For $\rho_T(s)=\sum_{i\in T}(1-a_i s_i)/2$
+the rounded projected distance has variance at most $|T|/4$.
+For $l+\eta n\le\rho_T(s)\le r-\eta n$ this gives the pointwise bound
+\[
+ \K(s)\ge
+ \frac{3h^2}{nm}\left(1-\frac{|T|}{4\eta^2n^2}\right)_+^2-\frac Rn .
+\]
+A positive right side bounds the peak, and multiplying by
+$2(r-l-2\eta n)$ bounds the integral, using
+$2|\dot\rho_T|\le\|\dot\gamma\|_1$. This estimate has different
+constants and only requires the \emph{mean} projected distance to lie
+in the inner interval. Neither calculation requires simultaneous flips.
+
+\paragraph{What must be proved.}
+A band of $\Theta(n)$ projected distances with $h=\Omega(n)$, crossed
+by a pair of solutions, gives a positive peak and linear integrated
+cost with high probability on the event $R=o(n)$. A band containing
+no satisfying assignments but containing assignments with one violation
+does not provide this. The recent threshold preprint \cite{av} concerns
+satisfiability; its introduction explicitly distinguishes its argument
+from a correspondence between messages and solution clusters. I do
+not use its threshold as a geometric theorem.
+
+\section{An exact finite certificate}
+For a chosen solution $a$, call a clause a support of $i$ if its only
+true literal at $a$ is on $i$. Keep only supports inside $T$. If their
+other variables are $j,l$, their failure under a flip set $X\subset T$
+is exactly $i\in X$, $j,l\notin X$. Define
+\[
+ L(X)=\sum_{(i;j,l)} \mathbf1_{\{i\in X\}}
+                (1-\mathbf1_{\{j\in X\}})(1-\mathbf1_{\{l\in X\}}).
+\]
+Then $V(x)\ge L(X)$ for $X$ the projected disagreements, regardless of
+the remaining variables. A proof of $\min_{l_0\le |X|\le r_0}L(X)\ge h$
+is a certificate for Theorem~\ref{proj}. This is a sufficient test only:
+a clause with two initially true literals may matter after both change.
+
+For a usable lower certificate put $z_i=\mathbf1_{\{i\in X\}}$,
+$d_i=$ number of supports of $i$, and let $B$ have entries
+$B_{ij}$ counting supports of $i$ with $j$ one of their other variables.
+Then
+\[
+ L(X)\ \ge\ d^\top z-z^\top Bz .
+\]
+For a fixed cardinality $q$ write $p=q/|T|$, $z=p\mathbf1+y$,
+$y\perp\mathbf1$, $\|y\|^2=q(1-p)$. With
+$S=(B+B^\top)/2$, $P=I-\mathbf1\mathbf1^\top/|T|$ and $D=\sum_i d_i$,
+the right side is bounded below by
+\[
+ p(1-2p)D-\sqrt{q(1-p)}\|P(d-2pS\mathbf1)\|
+ -\lambda_{\max}(S|_{\mathbf1^\perp})\,q(1-p).
+\]
+Here $S|_{\mathbf1^\perp}$ means the \emph{compression}, not an assumed
+invariant restriction. A negative lower bound is inconclusive. A positive
+one is independently checkable by an upper enclosure of the largest
+compressed eigenvalue and the displayed norm. It does not depend on the
+spectrum of the SAT energy at a random point. In the regular balanced
+case $B\mathbf1=B^\top\mathbf1=2d_0\mathbf1$ and $d_i=d_0$,
+this becomes $q[d_0(1-2p)-\lambda_{\max}(S|_{\mathbf1^\perp})(1-p)]$.
+One must check whether this model of the core can occur before pursuing
+a spectral bound.
+
+\section{An obstruction to a two-support core}
+The following calculation is about the actual random 3-SAT ensemble,
+not a planted formula. An assignment on a set $T$ is internally
+satisfying when it satisfies every clause with all variables in $T$.
+
+\begin{theorem}\label{obstruction}
+For fixed $4\le\alpha\le4.27$, with probability tending to one there
+is no nonempty $T$ and internally satisfying assignment on it for which
+at least $99\%$ of its variables each have two or more supports inside
+$T$. In particular a regular internal support certificate with
+$d_0\ge2$ is unavailable in this range.
+\end{theorem}
+
+\begin{proof}
+First Poissonize the total number of clauses with mean $\alpha n$.
+Fix $T$ of size $u=sn$ and its signs. By independent Poisson splitting,
+the count of violated internal clauses and the counts of supports for
+the separate anchors are mutually independent. The first has mean
+$\alpha n\binom u3/(8\binom n3)$. Each anchor count has mean
+\[
+ \lambda=\frac{3\alpha}{8}\frac{(u-1)(u-2)}{(n-1)(n-2)}
+ \le Cs^2,\qquad C=3(4.27)/8 .
+\]
+This last bound is for $u\ge3$; smaller sets cannot qualify. Put
+$\epsilon=.01$, $g(x)=1-(1+x)e^{-x}$ and
+$\Hh(s)=-s\log s-(1-s)\log(1-s)$. Choose the exempt set of at
+most $\epsilon u$ variables, then sum over $T$ and its signs. For
+each $u$ the expected number of qualifying signed sets is bounded by
+\[
+ \exp\left\{n\Hh(s)+u(\log2+\Hh(\epsilon))
+ +(1-\epsilon)u\log g(Cs^2)
+ -\frac{\alpha n}{8}\frac{\binom u3}{\binom n3}\right\}.
+\]
+The exemption factor uses the standard binomial-ball bound
+$\sum_{j\le\epsilon u}\binom uj\le e^{u\Hh(\epsilon)}$.
+It is enough to use the upper bound on the number of exemptions even
+when few variables actually need one.
+
+For $s\le1/2$, discard the last term. Use
+$g(x)\le x^2/2$ by the second factorial moment, and
+$\Hh(s)\le s(1-\log s)$. The logarithm of the bound divided by $u$
+is at most
+\[
+ 1+\epsilon\log2+\Hh(\epsilon)
+ +2(1-\epsilon)\log C+(3-4\epsilon)\log s .
+\]
+At $s=1/2$ this is below $-.05$. For $3\le u\le\sqrt n$ the
+bound is at most $(C_1 n^{-1.48})^u$ for a fixed $C_1$, since
+$3-4\epsilon=2.96$. For $\sqrt n<u\le n/2$ the sum is bounded by
+$n e^{-.05\sqrt n}$.
+
+For $1/2\le s\le1$ the error from replacing the binomial ratio by $s^3$
+is uniformly $O(1/n)$. Dividing by $n$ and using $\alpha\ge4$ leaves
+an upper bound, up to $O(1/n)$, of
+\[
+ f(s)=\Hh(s)+s(\log2+\Hh(\epsilon))
+       +(1-\epsilon)s\log g(Cs^2)-s^3/2 .
+\]
+For each interval $[a,b]=[j/128,(j+1)/128]$, $64\le j\le127$,
+monotonicity and the negative sign of $\log g$ give
+\[
+ f(s)\le \Hh(a)+b(\log2+\Hh(\epsilon))
+       +(1-\epsilon)a\log g(Cb^2)-a^3/2.
+\]
+The rational bounds in \texttt{certificate.py} show that the largest
+of these upper bounds is below $-.15$. Thus this part of the sum
+decays exponentially. Finally the Poisson probability of exactly
+$\lfloor\alpha n\rfloor$ clauses is $\Theta(n^{-1/2})$ by Stirling.
+The bound for the entire bad event is $o(n^{-1/2})$, so conditioning
+on this count still gives probability $o(1)$. This recovers the
+fixed-size independent-clause model.
+\end{proof}
+
+\paragraph{What this rules out.}
+It rules out a particular way of proving expansion, not a barrier.
+A core with one support at many variables, support chains, weighted
+certificates, or constraints with two initially true literals can
+behave differently. An unconditional statement also cannot be
+transferred to an exponentially rare conditioned ensemble just by
+renaming the probability space.
+
+\section{Why the large-width pair count stops here}
+For distance $dn$, the exponent of the expected count of ordered
+satisfying pairs in the limit is
+\[
+ \log2+\Hh(d)+\alpha\log\big(3/4+(1-d)^3/8\big).
+\]
+This follows by counting the $2^n\binom n{dn}$ pairs and subtracting
+the probability of a clause violated by either assignment. At
+$d=.01$, $\alpha=4.27$, the exponent is greater than $.16$.
+Thus that direct first-moment calculation cannot exclude even exact
+pairs at this distance. A positive exponent does not prove existence
+with high probability. The earlier large-width estimate cannot simply
+be reused at three.
+
+For an explicit arithmetic audit the script rescales logarithms to
+$[1,2]$ and uses the first eighteen terms of
+$2\operatorname{atanh}z$ with $z=(x-1)/(x+1)$, bounding the tail by
+$2z^{37}/(37(1-z^2))$. The exponential upper bound uses positive
+Taylor terms and a geometric tail. All decisions use rationals;
+the JSON decimals are display values only.
+
+\paragraph{Status.}
+The high-density positive barrier for random 3-SAT is still open in
+this work. A useful next calculation would isolate a support kernel
+without imposing two supports per vertex, or give an independent
+low-violation escape path. The certificate must state which endpoints,
+which projection and which relaxation it uses. No claim about a
+lower bound on unrestricted SAT algorithms follows.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bfu} A. Z. Broder, A. M. Frieze and E. Upfal,
+\href{https://www.math.cmu.edu/users/af1p/Texfiles/puresat.pdf}
+{\emph{On the Satisfiability and Maximum Satisfiability of Random 3-CNF Formulas}},
+pure-literal success bound.
+\bibitem{av} D. Achlioptas and F. Vorobyev,
+\href{https://arxiv.org/abs/2612.21251}{\emph{The Random $k$-SAT Threshold}},
+arXiv:2612.21251, introduction and threshold statement.
+\bibitem{floor} B. R. Davis, \href{https://doi.org/10.5281/zenodo.25068716}{\emph{Floor Theorem}}, version 4.
+\end{thebibliography}
+\end{document}

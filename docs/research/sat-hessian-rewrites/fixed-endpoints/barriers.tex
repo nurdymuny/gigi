@@ -1,0 +1,502 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{K_{\rm loc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{\textbf{How Much Curvature Must a Path Cross?}\\[5pt]
+\large Fixed endpoints in the Davis SAT relaxation}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two satisfying assignments can be far apart even when it is easy to find either one.
+I ask how much curvature a path between them must accumulate. For a three-variable
+formula the answer is exactly $4/5$, and the smallest possible peak is $1/6$.
+For arbitrary 3-CNF I compare the continuous problem with the cost of a sequence
+of single-variable flips. The lower bound survives backtracking and gives a
+condition under which every path must cross a macroscopic barrier. Finally, I
+prove such a barrier in random formulas of sufficiently large fixed width and
+construct two families with the same two solutions and the same density and
+variable degrees. One has bounded path cost, the other linear path cost.
+Both have elementary linear-time solvers. This separates a geometric obstruction
+from an algorithmic lower bound.
+\end{abstract}
+
+\section{What are the endpoints?}
+Consider a formula $F$ with $m$ clauses of three distinct variables each, on
+$n$ variables. A sign $a_{Ci}\in\{-1,1\}$ denotes the literal of variable $i$
+in clause $C$. True is $+1$. On the cube $Q=[-1,1]^n$ set
+\[
+ u_{Ci}(s)=\frac{1-a_{Ci}s_i}{2},\qquad
+ p_C(s)=\prod_{i\in C}u_{Ci}(s),\qquad E(s)=\sum_C p_C(s)^2.
+\]
+This is the squared, normalized energy in the January paper \cite{davis}.
+On a Boolean vertex $E$ counts violated clauses. At an interior point $p_C$
+is the probability that $C$ fails when coordinates are rounded independently
+with means $s_i$. The energy uses its square.
+
+Write $H=\nabla^2 E$ and
+\[
+ \K(s)=\frac1n\sum_{i<j}|H_{ij}(s)|.
+\]
+The absolute value is \emph{after} assembly. I count unordered variable pairs.
+The normalization is essential: the unnormalized GIGI energy for triples
+multiplies every value here by $64$. This quantity is neither a Hessian index
+nor a Riemannian curvature or a parallel-transport holonomy.
+
+For Boolean endpoints $a,b$, take the infima over absolutely continuous
+paths in $Q$ with $\gamma(0)=a$ and $\gamma(1)=b$:
+\[
+ \D(a,b)=\inf_\gamma\int_0^1 \K(\gamma(t))\|\dot\gamma(t)\|_1\,dt,
+ \qquad
+ \M(a,b)=\inf_\gamma\max_{0\le t\le1}\K(\gamma(t)).
+\]
+The integral also covers rectifiable paths after arc-length parametrization.
+The two quantities ask different questions. The first measures total exposure;
+the second asks for the smallest peak. Neither measures the time of a SAT solver.
+
+\paragraph{Why the change from basins matters.}
+If $A,B\subset Q$ have intersecting closures, the infimum of the integrated
+cost over endpoints anywhere in $A,B$ is zero. Indeed, choose points in the
+two sets within distance $\epsilon$ of a common closure point. Their segment
+costs at most $2\epsilon\max_Q\K$. This is a direct obstruction to the
+set-to-set definition in (51) of \cite{davis}. It does not say the fixed
+minima have zero distance, nor does it say every pair of basins touches.
+
+\section{One triple: an exact answer}
+Take the six clauses on $x,y,z$ whose sign patterns contain both signs.
+They forbid the six nonconstant Boolean triples. Denote the constant
+corners by $a=(-1,-1,-1)$ and $b=(1,1,1)$.
+
+\begin{theorem}\label{one}
+For this formula $\D(a,b)=4/5$ and $\M(a,b)=1/6$.
+The diagonal realizes both optima. Every minimizing path for the integral
+is a nondecreasing traversal of the diagonal, with pauses allowed.
+\end{theorem}
+
+\begin{proof}
+Set $t=(x+y+z)/3$, $d_i=s_i-t$, $D=\sum_i d_i^2$ and $P=d_1d_2d_3$.
+Expansion of the six squares gives
+\[
+ E=\frac3{32}(1+x^2)(1+y^2)(1+z^2)
+   -\frac18(xy+xz+yz+xyz(x+y+z)).
+\]
+For example $-8H_{xy}=(1+z^2)(1-3xy)+2z(x+y)$.
+Summing cyclically and using $\sum_i d_i=0$ gives the identity
+\begin{align}
+ A:=-8\sum_{i<j}H_{ij}
+ &=3+\sum_i s_i^2+\sum_{i<j}s_i s_j-3xyz(x+y+z) \notag\\
+ &=3(1-t^2)(1+3t^2)+\frac{1+9t^2}{2}D-9tP. \label{A}
+\end{align}
+The first line is unchanged by changing all signs, so assume $t\ge0$.
+If $P>0$, the centered coordinates have the form $r,-u,-v$ with
+$u,v>0$, $r=u+v\le1-t$. Then $6uv\le r^2+u^2+v^2$ by
+$2(u-v)^2\ge0$. Thus $P\le(1-t)D/6$, also true if $P\le0$.
+Writing $q=|t|$ gives
+\[
+ \frac{1+9q^2}{2}-\frac{3q(1-q)}2
+ =\frac{13}{32}+\frac{3(8q-1)^2}{32}.
+\]
+Consequently, on the whole cube,
+\begin{equation}\label{point}
+ \K\ \ge\ \frac{A}{24}\ \ge\ k(t)+\frac{13}{768}D,\qquad
+ k(t)=\frac{(1-t^2)(1+3t^2)}8.
+\end{equation}
+On the diagonal each mixed derivative equals $-k(t)$, so the bound is attained.
+
+Along an arbitrary path $\|\dot\gamma\|_1\ge3|\dot t|$. If
+$J(t)=\int_{-1}^t k(v)\,dv$, the total variation of $J(t)$ is at least its
+net change. It follows that
+\[
+ \int_\gamma \K\,d\ell_1
+ \ \ge\ 3\int_0^1 k(t)|\dot t|\,du
+ \ \ge\ 3\int_{-1}^1 k(v)\,dv
+ =\frac38\left(2+\frac43-\frac65\right)=\frac45 ,
+\]
+where $u$ is the path parameter. Equality requires
+$\int D\|\dot\gamma\|_1\,du=0$. On each open interval where $D>0$ the path
+would be constant by absolute continuity, which contradicts continuity at
+its boundary where $D=0$. Hence the path is diagonal. Since $J$ is strictly
+increasing on $[-1,1]$, equality in the variation bound forces nondecreasing
+motion. Finally $k(t)=1/6-(3t^2-1)^2/24$ and every path passes through
+the mean values $\pm1/\sqrt3$. This proves the peak claim.
+\end{proof}
+
+\paragraph{A check on the basin distinction.}
+At both corners $H=I/2$, and the gradient vanishes. The diagonal is invariant
+under the negative gradient flow, with
+$\dot t=t(1-t^2)(3t^2+1)/16$. Thus points with $0<t<1$ approach $b$ and
+points with $-1<t<0$ approach $a$. Both attraction regions approach the
+origin. The integrated cost between them is zero, even though the cost
+between their attracting points is strictly positive.
+
+\section{A discrete certificate for all continuous paths}
+An assignment walk $w=(v_0,\ldots,v_\ell)$ starts at $a$, ends at $b$ and
+flips one sign at a time. Reversals are allowed. Let $V(v)$ be the set of
+violated \emph{clause indices}. Put
+\[
+ W_F=\min_w\sum_{j=1}^\ell |V(v_{j-1})\cup V(v_j)|,\qquad
+ B_F=\min_w\max_j |V(v_j)|.
+\]
+The union counts a clause once per step if it fails at either end.
+These are finite graph optimization problems, not solver runtimes.
+
+For each pair let $r_{ij}$ be the number of clauses containing it.
+Call a clause clean if all three of its pairs occur in no other clause.
+Let $F_0$ consist of these clean clauses, keeping the same $n$ and endpoints.
+The restriction protects the lower bound against cancellation. For instance,
+an implied clause can cancel a mixed derivative of a clause already present.
+
+\begin{theorem}[Transfer to and from the Boolean cube]\label{transfer}
+For any such 3-CNF and satisfying endpoints,
+\[
+ \frac{3W_{F_0}}{256n}\ \le\ \D(a,b)\ \le\ \frac{6W_F}{n},\qquad
+ \frac{3B_{F_0}}{256n}\ \le\ \M(a,b)\ \le\ \frac{6B_F}{n}.
+\]
+In particular, when no pair repeats these are comparisons of the same
+discrete problem on both sides.
+\end{theorem}
+
+\begin{proof}
+For distinct $i,j,k$ of one clause the mixed derivative is
+\begin{equation}\label{mixed}
+ \partial_{ij}p_C^2=a_{Ci}a_{Cj}u_{Ci}u_{Cj}u_{Ck}^2 .
+\end{equation}
+Its absolute value is at most one. Along a segment flipping a single variable,
+a clause satisfied at both ends has a fixed true literal. Its three mixed
+entries vanish identically because every term in \eqref{mixed} contains that
+literal's factor. Thus the segment has $\K\le 3|V(v)\cup V(v')|/n$ and
+length two. Concatenation gives both upper bounds.
+
+For the lower bounds, first use a polygonal path. Independently draw a
+threshold $\theta_i$ uniformly on $[-1/2,1/2]$ for each coordinate and set
+the rounded sign to $+1$ above the threshold and $-1$ below it. Almost
+surely no threshold is hit at a polygon vertex, no constant segment
+lies on a threshold, and no two crossing times coincide. The rounded path
+is an assignment walk, possibly with repeated visits.
+
+At a crossing, if a clause is violated before or after the flip, every
+literal has $a_{Ci}s_i\le1/2$ at that point. Hence all three $u_{Ci}$ are
+at least $1/4$. Each of the three absolute derivatives in \eqref{mixed}
+is at least $1/256$. For clean clauses they occupy disjoint entries,
+so the number of clean clauses violated on either side is at most
+$256n\K/3$. Taking the maximum proves the peak lower bound.
+
+For the integrated bound, on a straight segment parameterized by $u$ the
+expected sum of $\K$ over crossings of coordinate $i$ is
+\[
+ \int_{\rm segment}\K(\gamma(u))
+     \mathbf 1_{\{|\gamma_i(u)|\le1/2\}}|\dot\gamma_i(u)|\,du.
+\]
+This is just substitution in the uniform threshold integral; the threshold
+interval has length one. The same thresholds are used on every segment.
+Linearity of expectation, not independence between repeated crossings, gives
+\[
+ W_{F_0}\le\mathbb E_\theta\sum_{\rm steps}
+ |V_0(v)\cup V_0(v')|\le\frac{256n}{3}\int_\gamma\K\,d\ell_1.
+\]
+Finally interpolate an absolutely continuous path on partitions of vanishing
+mesh. The interpolants stay in the cube and converge uniformly; their
+derivatives are interval averages of the original derivative and converge in
+$L^1$ (first approximate the derivative by a continuous function). Continuity
+and boundedness of $\K$ imply convergence of both costs. Taking infima
+completes the proof.
+\end{proof}
+
+\paragraph{What this establishes.}
+A macroscopic discrete barrier forces a continuous one. It is not necessary
+to assert that many specified flips are simultaneously in progress. A
+Boolean walk obtained from any path must pay the discrete cost. If the
+formula has a sequence of satisfying assignments joining the endpoints by
+single flips, then both costs are zero. Conversely, with clean clauses only,
+zero cost implies such a walk. These are statements about a specified
+relaxation and two specified assignments.
+
+\section{The missing hypothesis for random formulas}
+Let $R=\sum_{i<j}r_{ij}\mathbf 1_{\{r_{ij}\ge2\}}$. At most $R$ clauses
+are removed in $F_0$. If $m=\lfloor\alpha n\rfloor$ independent triples
+are uniform among distinct-variable triples, a fixed pair occurs with
+probability $6/[n(n-1)]$ per clause. Since $r\mathbf1_{\{r\ge2\}}\le r(r-1)$,
+\[
+ \mathbb E R\le\binom n2 m(m-1)\left(\frac6{n(n-1)}\right)^2
+ =\frac{18m(m-1)}{n(n-1)} .
+\]
+Thus $R/n\to0$ in probability at fixed density. This is an unconditional
+statement about the sampling model; it does not automatically survive
+conditioning on a rare event.
+
+\begin{corollary}[A robust forbidden interval]\label{robust}
+Suppose $a,b$ satisfy $F$, their Hamming distance is at least $r_2$, and
+every Boolean vertex at distance $r_1,\ldots,r_2$ from $a$ violates at least
+$h$ clauses, where $0<r_1\le r_2<d_H(a,b)$. Then
+\[
+ \M(a,b)\ge\frac{3(h-R)_+}{256n},\qquad
+ \D(a,b)\ge\frac{3(r_2-r_1+1)(h-R)_+}{256n}.
+\]
+\end{corollary}
+\begin{proof}
+Every walk reaches each integer distance in the interval. At the first arrival
+at each such distance its last step costs at least $(h-R)_+$ in the clean
+formula. These are distinct steps. Apply Theorem~\ref{transfer}.
+\end{proof}
+
+An interval of width proportional to $n$ with $h$ proportional to $n$ and
+$R=o(n)$ gives a positive peak and a linear integral. A gap in the set of
+\emph{exact} solutions alone gives only $h\ge1$. Establishing a robust
+gap for the random ensemble at the claimed density remains open here.
+
+There is a second direct bound that can be stronger when a violation
+margin is known. Since $|\partial_{ij}p_C^2|\ge p_C^2$ and each discarded
+pair occurrence has magnitude at most one,
+\[
+ \K\ge \frac{3}{n}\sum_C p_C^2-\frac{R}{n}
+ \ge \frac{3}{nm}\left(\sum_C p_C\right)^2-\frac{R}{n}.
+\]
+Here the first inequality drops repeated \emph{entries}, not whole clauses.
+For the independent rounding with means $s_i$, $\sum_C p_C$ is expected
+violation count. The Hamming distance to $a$ has mean
+$\rho(s)=\sum_i(1-a_i s_i)/2$ and variance at most $n/4$. If
+$r_1+\eta n\le \rho(s)\le r_2-\eta n$, Chebyshev's inequality yields
+\[
+ \K(s)\ge
+ \frac{3h^2}{nm}\left(1-\frac1{4\eta^2n}\right)_+^2-\frac Rn .
+\]
+For a nonempty inner interval this lower bound, clipped at zero, also
+bounds the peak from below. Multiplying by $2(r_2-r_1-2\eta n)$ bounds the
+integral from below, because $2|\dot\rho|\le\|\dot\gamma\|_1$. This gives
+an alternative route from a robust combinatorial gap to all continuous paths.
+
+\section{A random-formula theorem for large width}
+The robust interval above can be proved in a different regime. I give
+the argument to make clear which part is probabilistic and where the
+three-literal case still needs work. The idea of excluding pairs of
+near-solutions at intermediate distances is related to the overlap
+gap property \cite{ogp}. The following proof uses just a pair count.
+
+\begin{theorem}\label{random}
+Fix a sufficiently large integer $k$, independent of $n$. Choose
+$m=\lfloor\alpha n\rfloor$ independent uniform signed clauses of $k$
+distinct variables each, with $\alpha=0.8\,2^k\log 2$. Use the same
+normalized squared energy and the same definitions of $\K,\D,\M$.
+With probability tending to one:
+\begin{enumerate}
+\item Every satisfying assignment has a second satisfying assignment at
+Hamming distance greater than $n/100$.
+\item For every such pair $a,b$ the peak is bounded below by a positive
+constant and the integrated cost is $\Theta(n)$, with constants depending
+on $k$. These statements hold simultaneously for all the pairs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $q=2^{-k}$ and $H(p)=-p\log p-(1-p)\log(1-p)$.
+First, add independent clauses to reach density
+$\alpha'=0.95\,2^k\log 2$. The larger formula is satisfiable with high
+probability for sufficiently large $k$, by Achlioptas and Peres
+\cite[Theorem 2]{ap}. If $Z$ is the original solution count, the
+conditional probability that any solution survives is at most
+$Z(1-q)^{\lfloor\alpha'n\rfloor-m}$. On $Z\le2^{0.1n}$ this is at most
+$\exp(-0.05n\log 2+O(1))$. Consequently
+$\Pr(Z\le 2^{0.1n})=o(1)$. A Hamming ball of radius $n/100$ contains
+at most $\exp(nH(0.01))$ assignments, and $H(0.01)<0.1\log 2$.
+This proves the first claim.
+
+Next take two assignments at distance $dn$ for
+$0.005\le d\le0.01$. The probability that a single clause fails at
+either one is
+\[
+ p_d=2q-q\frac{\binom{n-dn}{k}}{\binom nk}
+ \ \ge\ q\big(2-0.995^k\big).
+\]
+Indeed simultaneous failure requires every variable in the clause to
+lie among the agreeing coordinates, with exactly one choice of signs.
+The number $X$ of clauses failing at either assignment is binomial.
+For $k\ge1000$, $0.995^k<0.01$. Applying Markov's inequality to
+$e^{-2X}$ gives
+\[
+ \Pr(X\le0.01n)\le
+ \exp\{0.02n-mp_d(1-e^{-2})\}.
+\]
+There are at most $\exp(n(\log 2+H(0.01)))$ ordered pairs in the
+distance interval. The union bound is exponentially small because
+\[
+ \log 2+H(0.01)+0.02-0.8(\log 2)\,1.99(1-e^{-2})<-0.18 .
+\]
+Thus with high probability no such pair has at most $0.01n$ violations
+in its union. Taking the first assignment satisfying gives a robust
+forbidden interval for every solution at once.
+
+For this width a pair occurs with probability $k(k-1)/(n(n-1))$
+in one clause, so the earlier estimate on $R$ still gives $R/n=o(1)$
+in probability. For each mixed derivative of a clause, its magnitude
+is $u_{Ci}u_{Cj}\prod_{\ell\ne i,j}u_{C\ell}^2\ge p_C^2$ and is
+at most one. The independent-rounding bound in the preceding section
+therefore applies with $3$ replaced by $\binom{k}{2}$. On
+$0.006n\le\rho(s)\le0.009n$, the expected violation count is at least
+$0.01n(1-1/(4\cdot0.001^2 n))_+$. Hence with high probability,
+uniformly on this interval and for all satisfying $a$,
+\[
+ \K(s)\ \ge\ c_k:=\frac{\binom{k}{2}(0.01)^2}{2\alpha}>0 .
+\]
+Any path to a solution at distance greater than $0.01n$ crosses
+that interval. This gives $\M\ge c_k$ and $\D\ge0.006n c_k$.
+The straight segment costs at most $2n\alpha\binom{k}{2}$ by the
+per-clause upper bound, completing the proof.
+\end{proof}
+
+This proves a geometric barrier in a satisfiable random ensemble, not
+at the 3-SAT threshold. The numerical inequality in the pair argument
+fails for $k=3$; the proof cannot be transferred by changing the label.
+The result concerns paths between solutions, not the time to find one.
+
+\section{Same solutions, different growth}
+Here is a family on which the geometric conclusion can be tested without
+any random SAT conjecture. Let $G$ be a connected loopless cubic graph,
+allowing parallel edges as distinct edges. Use one variable per edge, so
+$n=|E(G)|$. At each vertex impose the six-clause equality triple of
+Theorem~\ref{one} on its incident edges. There are $2n/3$ vertices and
+$m=4n$ clauses. Each variable occurs twelve times. At each vertex all
+three incident signs must agree, so connectedness leaves precisely the
+two constant solutions. The equality constraints can be recognized and
+propagated in linear time. These are ordinary 3-CNF formulas, not uniform
+random 3-SAT.
+
+\begin{theorem}[Expansion produces a barrier]\label{expansion}
+Write $\delta=3-\lambda_2(G)$ for the adjacency gap, with eigenvalues
+ordered decreasingly, and set $c=\min\{2,15\delta/32\}$. For the two
+constant solutions,
+\[
+ \frac{cn}{18}\le\D(a,b)\le\frac{8n}{15},\qquad
+ \frac{c}{24}\le\M(a,b)\le\frac13 .
+\]
+\end{theorem}
+\begin{proof}
+For a vertex $v$ write $t_v$ for the mean of its three edge variables,
+$D_v$ for their squared deviations and $A_v$ for \eqref{A} on that triple.
+The same signed sum works even if entries overlap. By linearity of
+differentiation and the triangle inequality,
+\[
+ 24n\K\ge \sum_v A_v
+ \ge\sum_v\left[\sum_{i\ni v}(1-s_i^2)+\frac{45}{32}D_v\right].
+\]
+The second inequality follows from
+$3(1-t_v^2)=\sum_{i\ni v}(1-s_i^2)+D_v$ and \eqref{point}.
+Let $B$ be the unsigned vertex-edge incidence matrix. Then
+$BB^\top=3I+\operatorname{Adj}(G)$ and
+\[
+ \sum_vD_v=2\|s\|_2^2-\frac13\|Bs\|_2^2
+  =\frac13s^\top(6I-B^\top B)s .
+\]
+The nonzero spectra of $B^\top B$ and $BB^\top$ coincide with multiplicity.
+On the complement of the constant edge vector the last quadratic form is
+at least $\delta\|s-\bar s\mathbf1\|_2^2/3$, with $\bar s$ the edge mean.
+Thus
+\[
+ 24n\K\ge
+ 2\sum_i(1-s_i^2)+\frac{15\delta}{32}\sum_i(s_i-\bar s)^2
+ \ge cn(1-\bar s^2).
+\]
+Every path passes through mean zero, and
+$\|\dot\gamma\|_1\ge n|\dot{\bar s}|$. The integral of $1-t^2$ from $-1$
+to $1$ is $4/3$, proving the two lower bounds. Along the diagonal all
+mixed entries have the same sign and $\K=2k(t)$, with $k$ from
+Theorem~\ref{one}. Its cost is $2n\cdot4/15$ and its peak is $1/3$.
+\end{proof}
+
+\begin{corollary}[An unbounded contrast at density four]\label{contrast}
+For all sufficiently large $L$ there are two formulas of this type with
+$n=3L$, identical solution sets, identical variable degrees and identical
+clause counts. One has $\D=O(1)$ and $\M=O(1/n)$; the other has
+$\D=\Theta(n)$ and $\M=\Theta(1)$.
+\end{corollary}
+\begin{proof}
+For the second family use three perfect matchings on $2L$ vertices.
+Friedman's theorem for this model \cite[Theorem 1.3]{friedman} gives graphs
+with $\lambda_2\le 2\sqrt2+\epsilon<3$ for fixed sufficiently small
+$\epsilon>0$ and all sufficiently large $L$. They are connected since
+the top eigenvalue is simple. Theorem~\ref{expansion} applies.
+
+For the first family use the prism $C_L\square K_2$. Label the columns
+cyclically. In column $j$ flip the rung and both horizontal edges from
+$j$ to $j+1$, in any order, and process columns $0,\ldots,L-1$ in order.
+At every intermediate point only the triples in columns $0,j,j+1$ can be
+nonconstant. At a constant corner of a triple all its mixed entries are
+zero. Each of the three absolute mixed entries of one equality triple is
+at most one: in the expression for $-8H_{xy}$ it suffices by separate
+affinity to check $x,y=\pm1$, obtaining $-2(1-z)^2$, $-2(1+z)^2$
+or $4(1+z^2)$. Thus $\K\le18/n$ and the path of length $2n$ costs
+at most $36$. The result follows. The bounds are not asserted sharp.
+\end{proof}
+
+The two formulas have the same value of the old program's width-based
+$\widehat K_{\max}=12$ and the same $\Gamma=\tau/(3\log 2)$, since the
+one-variable cycle probe never propagates on distinct triples. They are
+not examples of different complexity classes. They show precisely what
+the scalar proxy loses: the organization of constraints. They also show
+that even a genuine linear barrier between solutions need not prevent
+a polynomial-time decision or search algorithm.
+
+\section{Finite checks and the remaining question}
+The companion \texttt{check.py} expands the energy independently from
+the sign patterns, verifies the symbolic identities, and enumerates all
+$2^{15}$ Boolean states for the pentagonal prism and the Petersen graph.
+It computes $W_F$ and $B_F$ by shortest paths on the full cube, not just
+monotone paths. The finite comparisons below are checks, not the asymptotic
+proof. Here $F_0$ is empty because the equality triples repeat pairs;
+Theorem~\ref{expansion} is the appropriate lower bound.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Graph & Variables & Clauses & $W_F$ & $B_F$\\
+\midrule
+Pentagonal prism & 15 & 60 & 68 & 4\\
+Petersen & 15 & 60 & 72 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+At a single Boolean state a mixed triple violates exactly one of its
+six clauses. A flip can change which clause fails, which is why the
+union cost is not generally the number of mixed triples alone.
+
+\paragraph{Limit of the argument.}
+A continuous path is not a computation transcript. A solver need not
+move between two solutions, visit all basins or make a uniform restart.
+To recover an algorithmic theorem one must specify a model that forces
+the relevant paths and prove a simulation or a lower bound in that
+model. For the random 3-SAT problem the immediate geometric question is
+whether a robust forbidden interval, or another lower bound on the
+discrete cost in Theorem~\ref{transfer}, holds between specified clusters.
+This note does not establish that probabilistic hypothesis or a separation
+of P from NP.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{davis} B. R. Davis, \emph{P $\ne$ NP under the Davis
+Information-Geometric Axioms}, January 2026, especially \S2,
+\S8.2, \S8.6 and Appendix A. Source: Davis Wilson lattice,
+\texttt{docs/proofs/p\_neq\_np\_geometric\_separation.tex},
+revision \texttt{07528ea9}. The numerical proxy discussed here is
+\texttt{validation/p\_vs\_np/pnp\_008\_gap\_closing\_tests.py}.
+\bibitem{friedman} J. Friedman, \href{https://arxiv.org/abs/cs/0405020}
+{\emph{A proof of Alon's second eigenvalue conjecture and related problems}},
+Theorem 1.3, perfect-matching model, arXiv:cs/0405020.
+\bibitem{ap} D. Achlioptas and Y. Peres, \href{https://arxiv.org/abs/cs/0305009}
+{\emph{The threshold for random $k$-SAT is $2^k\ln 2-O(k)$}},
+Theorem 2, arXiv:cs/0305009.
+\bibitem{ogp} E. C. K{\i}z{\i}lda\u{g}, \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2025.48}
+{\emph{Sharp Thresholds for the Overlap Gap Property: Ising $p$-Spin Glass and Random $k$-SAT}},
+APPROX/RANDOM 2025, Article 48, especially the near-optimality condition.
+\end{thebibliography}
+\end{document}

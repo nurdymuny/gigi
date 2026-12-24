@@ -72,7 +72,7 @@ I can count how many routes have to be there \emph{if one exists}. I still canno
 \section{Where I had seen the factor before}
 
 \paragraph{A count I could recognize.}
-In \emph{The Lift Unification}, Falsification 6, I roll until the first six and look at histories in which every roll is even. At length $k$ the last roll is fixed. Every earlier position can be a two or a four. There are $2^{k-1}$ histories. Each \emph{particular} history has probability $6^{-k}$; the probability of the whole event at that length is $2^{k-1}/6^k$. I mean the numerator here, not the ratio of two expectations discussed later in that paper.
+In \emph{The Lift Unification}, Falsification 6, I roll until the first six and look at histories in which every roll is even. At length $k$ the last roll is fixed. Every earlier position can be a two or a four. There are $2^{k-1}$ histories. Each \emph{particular} history has probability $6^{-k}$; the probability of the whole event at that length is $2^{k-1}/6^k$. I mean the numerator here, not the ratio of two expectations discussed later in that paper. The word \emph{capacity} there names the ratio $C=\tau/K$; here it is a number of disjoint paths.
 
 \paragraph{A control that already separated three measurements.}
 In the joint-support study I added two unused variables. Every old solution acquired four completions. I also tried duplicating the clauses instead. Here is what moved, and what did not.
@@ -91,7 +91,7 @@ Clauses duplicated instead & 226 & 2\\
 \end{center}
 The archive measured a count and a peak, not a path packing. Here is the related statement for paths.
 
-\begin{proposition}[A genuinely unused bit]
+\begin{proposition}[A genuinely unused bit]\label{unused}
 For a finite graph $G$ and disjoint terminal sets $A,B$, write $c$ for their capacity. In the Cartesian product $G\square Q_j$, with $A\times Q_j$ and $B\times Q_j$ as terminals, the capacity is $2^jc$.
 \end{proposition}
 \begin{proof}
@@ -186,6 +186,29 @@ At full capacity every first-overlap word occurs once. Each zero contributes two
 Putting $z=1$ forgets the lengths and recovers the doubling. Keeping them gives an additional check: adding one transmitted bit copies the previous histogram twice, shifting one copy two steps to the right. This is a counting identity, not a random-walk model.
 
 For example, at $s=8$ a packing with one route missing still has at least $127-4\cdot7=99$ routes obeying the complete first-hit label rule. The exact length histogram above is for \emph{full} capacity only.
+
+\paragraph{Where the choice is kept (added after review).}
+Put $Q_i=X_{i+1}(1-Y_i)$ for $1\le i<s$. Before turn $i$ the slot $Y_i$ is fixed at zero, so $Q_i=X_{i+1}$. During the turn the label of Figure~2 is conserved. After it $X_{i+1}=1$, so $Q_i=1-Y_i$. Every $Q_i$ is therefore constant along every route of a full packing, and the word $(Q_1,\ldots,Q_{s-1})$ is the starting label $x$. The routes are the level sets of $Q$ in the middle faces. At every visited corner each incoming bit is held by at least one live coordinate. During a detour it is held twice, and then the old copy is fixed. The chain is a relay: each turn hands one bit from a retiring slot to a new one.
+
+\paragraph{The same routes by zero forcing.}
+In the graph on the middle faces $F_1,\ldots,F_{s-1}$, color $H_1$ and let a colored corner with exactly one uncolored neighbor color that neighbor. In $F_1$ each corner $(u,v)=(0,0)$ of $H_1$ has the single uncolored neighbor $(0,1)$. In the next round each of those has the single uncolored neighbor $(1,1)$. That colors all of $H_2$, and the two rounds repeat at every turn. So zero forcing from $H_1$ colors the whole middle, and its forcing chains are exactly the routes of Theorem~\ref{rigid}. A rigid linkage is the only linkage between its two endpoint sets; Ferrero et al.\ relate rigid linkages to partial zero forcing \cite{ferrero}. I have not checked whether their theorem yields Theorem~\ref{rigid} directly.
+
+\begin{proposition}[Any facet exchange]\label{general}
+Take $s$-faces $F_0,\ldots,F_m$ in which each $H_i=F_{i-1}\cap F_i$ is a facet of both faces and every corner lies in an interval of faces. Join them to an entrance at $F_0$ and an exit at $F_m$ so that the capacity is $2^{s-1}$. In every maximum packing each path meets each overlap once, and its segment inside $F_i$, $0<i<m$, is forced:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $H_i=\{v=v_0\}$ and $H_{i+1}=\{u=u_1\}$ with $u\ne v$, it stays put on $H_i\cap H_{i+1}$ and otherwise flips $v$ and then $u$, so that $v_{\mathrm{new}}=v_0\oplus u_{\mathrm{old}}\oplus u_1$;
+\item if $H_i=\{u=1-u_1\}$ and $H_{i+1}=\{u=u_1\}$, it is the single $u$-edge;
+\item if $H_i=H_{i+1}$, it is one corner.
+\end{enumerate}
+Hence every maximum packing induces the same bijection from $H_1$ to $H_m$, and that bijection is a signed relabeling of coordinates.
+\end{proposition}
+\begin{proof}
+The interval property makes each overlap a minimum cut, met once per path, and keeps each segment inside its face, exactly as in Theorem~\ref{rigid}. Case (a) is the counting there with the ports relabeled. In case (b) the two overlaps are disjoint halves of $F_i$. So $h$ disjoint segments of at least two corners fill its $2h$ corners exactly, and each is one edge across the halves. Case (c) is immediate.
+\end{proof}
+In the recorded chain each retiring bit is fixed at one and its replacement is released from zero. So $u_1\oplus v_0=1$, and every turn complements. A chain that fixed retiring bits at their reference values would copy instead.
+
+\paragraph{What the lengths measure.}
+In the recorded chain each forced middle route is a geodesic of the cube, so the polynomial is $\sum_{p\in H_1}z^{d(p,\varphi(p))}$ for the forced bijection $\varphi$. Renaming coordinates can turn the complement into a copy, but it cannot change these distances. The map $\varphi$ is not the nearest-point map, which sends every $p$ to the same corner of $H_s$. Each zero costs a detour because the routes may not share corners. The binomial shape needs every turn to be transversal, with every retiring bit an original one. An opposite-facet turn contributes a factor $z$, and a bit that retires after it arrived couples two turns. Only even powers occur here because each turn moves $0$ or $2$ steps: the same bipartite parity that removes odd walk counts in \emph{Which Walks Are Enough?}
 \newpage
 \subsection{What comes back on the second trip?}
 
@@ -208,6 +231,9 @@ Here I can make the comparison precise without borrowing the physics. Identify o
 \end{figure}
 
 Changing the coding at one end can undo the complement. The intrinsic assertion is the \emph{forced bijection} in the stated coordinates. I have not identified a topological double cover of the low graph. Width doubles when I add a slot. The order of this map remains two, however many slots there are.
+
+\paragraph{Which comparison is exact (added after review).}
+The Davis--Wilson sign cannot be removed by any change of basis; that is what makes that cover nontrivial. Here the opposite holds. The capacity doubling is a product (Proposition~\ref{unused}), and a twisted cover has the same capacity as an untwisted one, so capacity cannot see a twist. The complement can be removed by renaming one end. The closest exact parallel is the determinant twist of \emph{Which Walks Are Enough?}: two gauges of one question. There the signed spectra trade places while the squared spectrum stays. Here the complement can become a copy while the length polynomial stays. A genuine double cover would need a closed loop of exchanges that returns to the same overlap, whose transport contains the global complement and survives every relabeling. The local maps of Proposition~\ref{general} are signed permutations, the symmetries of the cube, so this is a question about holonomy. On a closed loop the interval property fails, and flows force the transport only on the unrolled chain. I have not found such a loop.
 
 \subsection{Reading the archived paths}
 \begin{center}\small
@@ -243,6 +269,9 @@ Post hoc reading of \path{chains.json}, \texttt{full.paths} only. Bit 0 is $X_1$
 \end{center}
 \noindent\small
 The numbers above the bars are the archived counts grouped by the difference of the two hit indices. All seven full packings give the binomial row at their respective dimension. A zero means the two cuts share the same corner on this route, not that the entire journey has length zero.\normalsize
+
+\paragraph{Every maximum packing, checked exactly (added after review).}
+The table reads one stored packing. Theorem~\ref{rigid} covers them all, and this can also be checked without the proof. In the vertex-split network with unit capacities, a maximum flow is unique on a set of arcs exactly when no residual cycle passes through them. I rebuilt the seven graphs from their definition. In the residual graph of each stored packing, no arc of the middle faces $F_1,\ldots,F_{s-1}$ lies on a cycle: none of 12 at $s=2$, up to none of 9{,}984 at $s=8$. Outside the middle, 8{,}192 of the 8{,}704 arcs at $s=8$ do lie on cycles. So the routes are free before $H_1$ and after $H_s$, and forced in between. The middle routes cover all $s\,2^{s-1}$ middle corners: a unique spanning linkage, of the kind Robertson and Seymour call vital \cite{rs}. All fourteen stored certificates, full and thin, check against the rebuilt graphs (\href{https://github.com/nurdymuny/gigi/tree/research/sat-hessian-rewrites/research/sat-doubling-review-20261224}{\texttt{check\_rigidity.py}}).
 \newpage
 \section{Keeping the spare directions}
 
@@ -256,7 +285,7 @@ Here $A,B$ are disjoint coordinate subfaces. A separator may include terminals. 
  t\ge6,\qquad 2^t\ge16t(t+1)\sqrt K,\qquad
  H_K=\frac{7\sqrt2}{64}\frac{2^K}{\sqrt K}> tM.
 \end{equation}
-The last inequality follows from the preceding one.
+The last inequality follows from the preceding one. The second has no solution for $t\le13$. It first holds at $t=14$, for $14\le K\le23$, so $s\le9$; at $t=20$ it allows $K\le24{,}347$. In particular $t\ge6$ is implied.
 
 \begin{theorem}[Full capacity with room to spare]\label{full}
 Under \eqref{room}, every separator $D$ of $A,B$ satisfies at least one of the following:
@@ -294,7 +323,7 @@ For $S\subset Q_d$ of density $p$, its outside vertex boundary satisfies
 \begin{equation}\label{cube}
  |\partial S|\ge \sqrt{2/d}\,p(1-p)2^d
 \end{equation}
-by Christofides, Ellis and Keevash, Theorem 3 \cite{cek}. Also, after at most $t$ deletions in $Q_t$, $t\ge3$, all surviving vertices with a surviving neighbor lie in one component, with at most one survivor outside it. I give the short argument next.
+by Christofides, Ellis and Keevash, Theorem 3 \cite{cek}. Also, after at most $t$ deletions in $Q_t$, $t\ge3$, all surviving vertices with a surviving neighbor lie in one component, with at most one survivor outside it. This is a case of the maximal-component theorem for faulty cubes \cite{yang}. I give the short argument next.
 
 \newpage
 \section{Why cutting almost the whole entrance is not enough}
@@ -351,6 +380,9 @@ Give each terminal capacity $t$ and every other vertex capacity one. In case (ii
 \paragraph{A sharp example.}
 In $Q_s\times Q_t$ take the two ends at spare words $0^t$ and $1^t$. Keep the first $s$ bits fixed. Flip the spare bits in cyclic order, starting at any one of the $t$ positions. A nonempty proper cyclic interval of flipped bits remembers its start, so the interiors of these paths are disjoint. Deleting the $tM$ first neighbors blocks all paths. The count is sharp for the class; the sufficient reserve in \eqref{room} need not be.
 
+\paragraph{Memory needs tightness (added after review).}
+Theorem~\ref{rigid} has no spare direction, and it forces the pairing. Corollary~\ref{pack} has spare directions, and it leaves the pairing free. Two classical results sit on either side. Between two levels of the Boolean lattice, Lehman and Ron find disjoint saturated chains for sets matched by inclusion, but the chains need not follow the given matching \cite{lehmanron}. Gessel and Viennot count disjoint path systems in networks that admit only one pairing \cite{gv}; there the layout forces the pairing, and here saturation does. A full passage remembers every incoming choice. Room lets it forget.
+
 
 \newpage
 \section{What follows at density 4.2}
@@ -372,6 +404,17 @@ Consecutive good vectors share at least $s_*+10^{-6}n-D_*$ retained directions. 
 Inside one retained set exchange directions one at a time between $K$-subsets. Each exchange shares half the corners. Use a common $K$-subset at each priority change and a parallel matching on the common directions across the pivot. Concatenation along the given walk supplies the chain. Finally $t\ge t_*$ grows linearly, so \eqref{room} holds uniformly for large $n$. Apply Theorem~\ref{full}.
 \end{proof}
 
+\begin{corollary}[Walls, not gates; added after review]\label{walls}
+On the event of Theorem~\ref{application}, let $a,b$ be solutions and $B(a,b)$ the least $h$ for which they are connected in $G_h$. For disjoint $s$-subfaces of $F_a,F_b$ with $0\le s\le s_*$, the capacity in $G_h$ is $0$ for $h<B(a,b)$ and exactly $2^s$ for $B(a,b)\le h\le10^{-4}n$.
+\end{corollary}
+\begin{proof}
+The faces are flat, so each lies in the component of its center. Below $B(a,b)$ those components differ. From $B(a,b)$ on, apply Theorem~\ref{application}.
+\end{proof}
+In this range, then, a separation can only be a wall. The width of a passage says nothing about its height beyond the threshold, and a barrier proof has to show that no path exists at all.
+
+\paragraph{How large is large.}
+These statements are asymptotic. As written, the union bound for $\Delta\le\ceil{\ln n}$ tends to zero only once $\ln n>12.6e^2\approx93.1$. The bounded-differences step with reserve $10^{-6}n$ needs $n$ near $1.3\cdot10^{17}$. That falls to $7.9\cdot10^{16}$ if one uses that only pool variables, of clause degree at most 31, affect a retained set, so that one priority moves at most 63 decisions. The reserve reaches $t_*\ge6$ at $n=1.2\cdot10^7$, and \eqref{room} first holds near $n=4.4\cdot10^7$. None of this describes the logged sizes (\href{https://github.com/nurdymuny/gigi/tree/research/sat-hessian-rewrites/research/sat-doubling-review-20261224}{\texttt{effective\_size.py}}).
+
 \newpage
 \section{The next measurement}
 
@@ -388,11 +431,19 @@ The size of the response to one prescribed change is not the number of disjoint 
 I would ask whether a proposed obstruction charges \emph{all} the ways through or follows one particular repair. It is possible to have an expensive move and a wide passage. It is also possible to have no passage at all.
 \end{plain}
 
+\paragraph{Conjectures, labeled as such (added after review).}
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{Walls at 4.2.} There is $c>0$ such that, with probability bounded away from zero over the formula and a uniformly random pair $a,b$ of its solutions, $B(a,b)\ge cn$. With Corollary~\ref{walls}, the capacity between their faces would be $0$ below $cn$ and full above it. Some pairs are joined at budget one, so the statement must allow pairs in one cluster \cite{count}.
+\item \emph{A relaxation barrier for large width.} Wang, Yin, Yu and Zhang prove that between distinct regions in their window every single-flip path fails more than $n/k^{60}$ clauses \cite{wyyz}. My two-sided transfer $3(B-R')_+/(16n)\le\mathcal M\le3B/n$ was proved at width three, with $R'=O_P(1)$ \cite{escape}. If it extends to width $k$ with a constant $c_k$, then $\mathcal M(a,b)\ge c_k/k^{60}-o(1)$ for a typical pair of solutions there.
+\item \emph{Toward P versus NP.} For some $k$ and a density in the shattered window, no polynomial-time algorithm finds a satisfying assignment of a random formula with non-negligible probability. This would imply P $\ne$ NP. Geometry alone cannot prove it. Random XORSAT has walls and is solved by elimination \cite{am}. Path capacity alone gives no lower bounds, as linear-size superconcentrators show \cite{pip}. What separates 3-SAT from XORSAT in complexity is algebra, through the CSP dichotomy \cite{bulatov,zhuk}. A geometric invariant that tells the two apart would be the next useful piece.
+\end{enumerate}
+
 \paragraph{Scope.}
 These are geometric deductions, not a fresh panel. Figure 1 does not test the asymptotic theorem. At $n=1000$ the guaranteed reserve $t_*$ is zero. Neither connectivity nor separation at $4.2$ follows. There is no claim about algorithmic running time. I make no priority claim.
 
 \subsection{Source trail}
 {\small\raggedright
+Revised 24 December after an independent review. That revision added Proposition~\ref{general}, Corollary~\ref{walls}, the exact uniqueness check, the conserved charges and zero forcing, the comparison paragraphs, the effective sizes and the conjectures. Checks: \href{https://github.com/nurdymuny/gigi/tree/research/sat-hessian-rewrites/research/sat-doubling-review-20261224}{\path{research/sat-doubling-review-20261224}}; witness counts and closure classes: \href{https://github.com/nurdymuny/gigi/blob/research/sat-hessian-rewrites/docs/research/sat-hessian-rewrites/witness-count-k3-2026-12-24.md}{\emph{Counting Witnesses at k = 3}}.\par
 B. R. Davis, \emph{How Wide Is a Way Out?}, evidence edition, 24 December 2026, Lemma 2.3, Theorems 3.1 and 4.1, Proposition 4.4. Figure 1 uses \path{data/supplement/chains.csv}; the path and cut witnesses are in \path{data/supplement/chains.json}. Both files are in the companion \path{how-wide} directory. The controlled chains use the same recorded endpoint, not independent random formulas.\par
 Davis--Wilson, \path{validation/double_cover/reports/dc_gigi_double_cover_receipt.json}, all five rows; generator \path{dc_gigi_double_cover.py}. Archived values only.\par
 \note{joint-support/RESULTS.md}{Joint-support results}, rows A and C0 and the three controls, snapshot \texttt{452f2a8b}. Earlier geometry: \note{face-transport.md}{face transport} and \note{widening-the-way-out-2026-12-24.md}{the widening note}.\par
@@ -400,7 +451,19 @@ Davis--Wilson, \path{validation/double_cover/reports/dc_gigi_double_cover_receip
 \href{\repo/blob/d7a266ee/docs/papers/by-enough/paper.tex\#L417-L434}{\emph{By Enough, But Not Too Much}, exact twist};
 \href{https://doi.org/10.5281/zenodo.25430518}{\emph{Which Walks Are Enough?}}, determinant twists.\par
 }
-\begin{thebibliography}{1}\small
+\begin{thebibliography}{99}\small
 \bibitem{cek} D. Christofides, D. Ellis and P. Keevash, \emph{An approximate isoperimetric inequality for $r$-sets}, \href{https://arxiv.org/pdf/1203.3699\#page=3}{Theorem 3, p.~3}, 2012.
+\bibitem{rs} N. Robertson and P. Seymour, \emph{Graph Minors. XXI. Graphs with unique linkages}, J. Combin. Theory Ser. B 99 (2009) 583--616, \href{https://doi.org/10.1016/j.jctb.2008.08.003}{doi:10.1016/j.jctb.2008.08.003}.
+\bibitem{ferrero} D. Ferrero, M. Flagg, H. T. Hall, L. Hogben, J. C.-H. Lin, S. A. Meyer, S. Nasserasr and B. Shader, \emph{Rigid linkages and partial zero forcing}, Electron. J. Combin. 26(2) (2019) P2.43, \href{https://doi.org/10.37236/8097}{doi:10.37236/8097}.
+\bibitem{lehmanron} E. Lehman and D. Ron, \emph{On disjoint chains of subsets}, J. Combin. Theory Ser. A 94 (2001) 399--404, \href{https://doi.org/10.1006/jcta.2000.3148}{doi:10.1006/jcta.2000.3148}.
+\bibitem{gv} I. Gessel and G. Viennot, \emph{Binomial determinants, paths, and hook length formulae}, Adv. Math. 58 (1985) 300--321, \href{https://doi.org/10.1016/0001-8708(85)90121-5}{doi:10.1016/0001-8708(85)90121-5}.
+\bibitem{yang} X. Yang, D. J. Evans, B. Chen, G. M. Megson and H. Lai, \emph{On the maximal connected component of hypercube with faulty vertices}, Int. J. Comput. Math. 81 (2004) 515--525, \href{https://doi.org/10.1080/00207160410001661726}{doi:10.1080/00207160410001661726}.
+\bibitem{wyyz} C. Wang, Y. Yin, Y. Yu and Y. Zhang, \emph{Single-Variable Connectivity in Random $k$-SAT}, \href{https://arxiv.org/abs/2611.05981}{arXiv:2611.05981}, 2026.
+\bibitem{am} D. Achlioptas and M. Molloy, \emph{The solution space geometry of random linear equations}, Random Structures Algorithms 46 (2015) 197--231, \href{https://doi.org/10.1002/rsa.20494}{doi:10.1002/rsa.20494}.
+\bibitem{pip} N. Pippenger, \emph{Superconcentrators}, SIAM J. Comput. 6 (1977) 298--304.
+\bibitem{bulatov} A. A. Bulatov, \emph{A dichotomy theorem for nonuniform CSPs}, FOCS 2017.
+\bibitem{zhuk} D. Zhuk, \emph{A proof of the CSP dichotomy conjecture}, J. ACM 67(5) (2020).
+\bibitem{escape} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/research/sat-hessian-rewrites/docs/research/sat-hessian-rewrites/escape-or-margin-2026-12-24.md}{\emph{What Supports Cannot Block}}, 2026, \S2.3, the two-sided transfer.
+\bibitem{count} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/research/sat-hessian-rewrites/docs/research/sat-hessian-rewrites/witness-count-k3-2026-12-24.md}{\emph{Counting Witnesses at k = 3}}, 2026. Exploratory and unregistered.
 \end{thebibliography}
 \end{document}

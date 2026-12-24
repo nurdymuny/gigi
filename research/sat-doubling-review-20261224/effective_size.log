@@ -1,0 +1,25 @@
+Room condition 2^t >= 16 t (t+1) sqrt(K), with K = s + t >= t:
+  t=10: no K >= t (largest K allowed is 0)
+  t=11: no K >= t (largest K allowed is 0)
+  t=12: no K >= t (largest K allowed is 2)
+  t=13: no K >= t (largest K allowed is 7)
+  t=14: holds for 14 <= K <= 23, i.e. s <= 9
+  t=15: holds for 15 <= K <= 72, i.e. s <= 57
+  t=16: holds for 16 <= K <= 226, i.e. s <= 210
+  t=17: holds for 17 <= K <= 716, i.e. s <= 699
+  t=18: holds for 18 <= K <= 2295, i.e. s <= 2277
+  t=19: holds for 19 <= K <= 7435, i.e. s <= 7416
+  t=20: holds for 20 <= K <= 24347, i.e. s <= 24327
+  first t with any admissible K: 14
+
+Degree bound: P(Delta >= d) <= n (12.6 e / d)^d tends to 0 at d = ln n once ln n > 12.6 e^2:
+  12.6 e^2 = 93.1021068465   so n > 2.71476e+40
+
+Bounded differences, (n+1) exp(-2 (1e-6 n)^2 / (n D*^2)) < 1/2:
+  with D* = 1 + 2 ceil(ln n): 1.32e+17
+  with D* = 63 (pool variables have clause degree <= 31): 7.86e+16
+
+Spare directions t* = floor(5e-7 n) >= 6 needs n >= 12000000
+  room condition at t = t*, K = floor(0.00217 n) + t* first holds near n = 44000449
+
+All-reference normalization 2^n (7/8)^m with m = 4.2n: exponent ln 2 + 4.2 ln(7/8) = 0.1323153315

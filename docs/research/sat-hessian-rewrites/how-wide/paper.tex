@@ -486,6 +486,9 @@ $n$ / seed & Distance / $n$ & $|W|$ & Cycles & Two true & Scope\\
 
 The nine distant pairs retain $0.728$--$0.899$ of $|W|$ with cycles and descendants alone, $0.842$--$0.967$ with two-true protection and $0.897$--$0.985$ under the scope rule. The close pair retains $0.162$, $0.180$ and $0.360$, respectively. These are ranges of logged values, not confidence intervals. Large endpoint cores survive a stricter definition in these examples. That does not show a gap in the sizes of reachable witnesses.
 
+\paragraph{Closure classes (added after review).}
+A later exploratory study took the repair closure of single forced variables and of forcing cycles inside the disagreement of each pair \cite{count}. Inside the disagreement no closure can fail, because the other endpoint satisfies every clause. On 14 distant pairs with $n=1000$--$8000$ and 400 seeds each, a closure either stayed below $10\%$ of the forced disagreement (264 of 5{,}600) or fell in a single band covering $60$--$100\%$. None landed in between. The close pair split into closures of at most 18 vertices, and a walk of flat-face moves and three closures joined it at peak one. This used one greedy repair rule. It is an observation, not a theorem: another rule might find closed sets of intermediate size.
+
 \clearpage
 \section{Where the proof stops at 4.2}\label{limits}
 At seed 631701 a solution at every distance still leaves the destination isolated. In the switch example a large jump occurs on a walk with no failed clauses. One reading can make passage look too easy, the other too hard.
@@ -494,7 +497,7 @@ At seed 631701 a solution at every distance still leaves the destination isolate
 A route and a matching obstruction settle the peak in Figure~\ref{midpoint}. A set of disjoint paths and a cut of the same size settle the capacity in Figure~\ref{caps}. The first certifies one pair; the second certifies a constructed chain. Neither is a statement about typical separation.
 \end{plain}
 \paragraph{Proved with high probability.}
-One event of the unconditioned random formula gives the designated faces, the chain along every existing low walk, the price of separating the endpoint faces and the relaxed witness count. The core localization itself is deterministic. The counterexample is also deterministic, not a frequency estimate. The exponent is asymptotic; the small reserve in \eqref{mean} makes the proof unsuitable for predicting a crossover at the sizes in the logs.
+One event of the unconditioned random formula gives the designated faces, the chain along every existing low walk, the price of separating the endpoint faces and the relaxed witness count. The core localization itself is deterministic. The counterexample is also deterministic, not a frequency estimate. The exponent is asymptotic; the small reserve in \eqref{mean} makes the proof unsuitable for predicting a crossover at the sizes in the logs. For scale: as written, the degree bound in Lemma~\ref{inputs} needs $\ln n>12.6e^2\approx93.1$, and the reserve in \eqref{mean} needs $n$ near $1.3\cdot10^{17}$ in the bounded-differences step (\href{https://github.com/nurdymuny/gigi/tree/research/sat-hessian-rewrites/research/sat-doubling-review-20261224}{\texttt{effective\_size.py}}).
 
 \paragraph{Conditional.}
 Fix $0<\varepsilon\le10^{-4}$ and $h=\floor{\varepsilon n}$. Take solutions $a,b$ with $|K(W_b,B_b)|\ge j$ relative to $a$. If there is no witness \eqref{witness} at that one size anywhere in $G_h$, then $B(a,b)>h$. On the transport event it also suffices that the \emph{entire} number of assignments satisfying \eqref{slack} be less than $Q_s(t)$ for one $t$. These are contrapositives of Theorems~\ref{exact} and \ref{thick}. Neither requires a core of exact size $j$ along the path. Independently, Corollary~\ref{middle} gives a thin-level criterion without any core assumption.
@@ -509,6 +512,15 @@ For fixed $j,t,h$ let $N_a$ count assignments in \eqref{slack}, using the determ
 Here $\PP_{a_0}$ draws exactly $m$ independent clauses conditioned on $a_0$ satisfying them: each uniform scope has seven equiprobable allowed sign patterns. For each fixed reference the conditioning costs $(7/8)^m$ in the unconditioned probability. Relabeling coordinates and complementing bits proves \eqref{count}. This is a sum over reference assignments, not the law of a uniform solution of a sampled formula.
 
 If the right side were $o(Q_s(t))$, Markov's inequality would give $N_a<Q_s(t)$ simultaneously at all solutions with high probability. To conclude a barrier this way I would \emph{also} need solutions $a,b$ with $|K(W_b,B_b)|\ge j$ relative to $a$. This all-reference bound is only sufficient and may be too strong. A count based on a single selected reference needs its own sampling justification.
+
+\paragraph{The estimate, examined (added after review).}
+Two facts make the all-reference route too strong at $4.2$.
+
+First, the normalization $2^n(7/8)^m$ grows like $e^{0.1323n}$, while $Q_s(t)\le2^s$. So the right side of \eqref{count} is $o(Q_s(t))$ only if the sum over $d$ decays at rate at least $0.13$.
+
+Second, asymptotic upper bounds on the planted first moment of witness-type sets are positive at every size from $0.002n$ to $0.4n$ \cite{count}. That holds with a refined exceptional set, when only used or needed unforced flips are charged, when Horn clauses count as dependencies, and with the forcing profile of solver solutions.
+
+A positive upper bound decides nothing by itself. But the structures that dominate it occur: forcing cycles with finite repair trees. From one recorded solver solution, unions of such rotations reached $0.024n$ changed variables, $0.016n$ of them forced, with every vertex supported and the energy never above one. Their forced part is its own core, so by Theorem~\ref{exact} that component holds witnesses of every size up to $0.016n$. The missing estimate will not come from this first moment. It needs a potential that rotations cannot move.
 
 \paragraph{Open.}
 I have neither of those random-model conclusions in the required combination. I have not proved a separating level, a linear barrier between some solutions, or a low route between every pair at $4.2$. The shattering theorem of \cite[Theorem 1.4]{wyyz} concerns sufficiently large fixed clause width. It does not supply the missing probability at width three. None of these geometric statements is a claim about P versus NP.
@@ -550,6 +562,9 @@ Identity \eqref{count} & All 64 ordered two-clause lists on three bits, includin
 \paragraph{Controls and limits.}
 Removing the second edge of the first menu disconnects it. Omitting one-conflict links changes 26 partitions. Removing two-true protection erases all the all-enabled crossings. Omitting $(7/8)^2$ in \eqref{count} changes ten nonzero cells; the two zeros cannot detect the omission. The exact identity check uses $j=1,2,3$, $h=0,1$, and formal tolerances $t=0,1$ on the small law, not the large-$n$ prescription for $s$. For example $j=1,t=h=0$ gives $75/8$ versus $600/49$ without the factor. This checks the accounting, not decay of the first moment.
 
+\paragraph{Added after review.}
+On 24 December I added the closure-class paragraph in Section~8.2, the examination of the missing estimate in Section~9 and the scale remark there. Their sources are the exploratory study \cite{count} and the effective-size script cited above, not the checks of this edition.
+
 \paragraph{Reproduction.}
 With the supplied \texttt{inputs.zip}, run \texttt{python -B check.py} followed by \texttt{capacity.py}, \texttt{routes.py} and \texttt{plots.py} with the same interpreter using the versions in \texttt{requirements.txt}. Build \texttt{paper.tex} twice with PDFLaTeX. No network, model calls or endpoint searches are needed for the checks. The accompanying guide maps data columns to the source files.
 
@@ -583,5 +598,7 @@ Exploratory, unregistered observations.
 \note{joint-support/RESULTS.md}{\emph{A single violation can move between two isolated solutions}}. GIGI, 2026. Data D1.
 \bibitem{flatdata} B. R. Davis.
 \note{flat-faces/RESULTS.md}{\emph{The flat faces and the connections between them}}. GIGI, 2026. Data D2.
+\bibitem{count} B. R. Davis.
+\href{https://github.com/nurdymuny/gigi/blob/research/sat-hessian-rewrites/docs/research/sat-hessian-rewrites/witness-count-k3-2026-12-24.md}{\emph{Counting Witnesses at k = 3}}. GIGI, 2026. Witness first-moment bounds, rotations and closure classes; exploratory, unregistered.
 \end{thebibliography}
 \end{document}

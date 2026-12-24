@@ -9,6 +9,10 @@ forced label map, the length distribution and a full-capacity theorem for
 larger faces. It uses the same stored paths. The restricted graph on page 8
 and the enlarged graph in the companion are different.
 
+## Added after review
+
+Section 8.2 now reports the closure classes of the distant pairs, and Section 9 examines the missing estimate. Both draw on the exploratory study [Counting Witnesses at k = 3](../witness-count-k3-2026-12-24.md); the scale remark draws on [effective_size.py](../../../../research/sat-doubling-review-20261224/effective_size.py). They are additions to the evidence edition, not part of its registered checks.
+
 ## Reproduction
 
 Use Python 3.12.10 with requirements.txt in an environment with the listed packages.

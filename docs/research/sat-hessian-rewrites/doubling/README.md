@@ -18,6 +18,19 @@ Theorem 4.1 is deterministic. If a chain has the stated overlaps or matchings an
 
 Theorem 7.1 uses the uniform inputs of [Lemma 2.3](../how-wide/paper.pdf) to supply the extra directions asymptotically. The conclusion is conditional on connection, not on a conjectured barrier. It neither proves nor excludes separation at 4.2. The finite chain measurements do not test the enlarged-face theorem.
 
+## Added after review
+
+The revised note adds:
+
+- Proposition 3.2: any facet-exchange chain is rigid, and its forced map is a signed relabeling of coordinates;
+- the conserved charges $Q_i=X_{i+1}(1-Y_i)$, and zero forcing from the first overlap, which reproduces the forced routes;
+- an exact check that *every* maximum packing of the seven recorded graphs has the same middle;
+- Corollary 7.2: at density 4.2 the capacity between designated faces is 0 below the barrier and full above it, so there are walls, not gates;
+- the sizes at which the asymptotic conditions first hold;
+- three labeled conjectures, one of them toward P versus NP.
+
+The checks are in [research/sat-doubling-review-20261224](../../../../research/sat-doubling-review-20261224/README.md). The witness counts and closure classes come from [Counting Witnesses at k = 3](../witness-count-k3-2026-12-24.md).
+
 ## Reading the evidence
 
 From this directory, with Node.js 20 or later:

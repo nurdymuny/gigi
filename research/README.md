@@ -6,6 +6,7 @@ Published papers cite these folders by path, so **folders here are never renamed
 
 | folder | files | cited by |
 | --- | --- | --- |
+| [sat-doubling-review-20261224/](sat-doubling-review-20261224/README.md) | exact uniqueness check of the recorded chains, effective sizes | [Where the Doubling Comes From](../docs/research/sat-hessian-rewrites/doubling/paper.pdf) and [How Wide Is a Way Out?](../docs/research/sat-hessian-rewrites/how-wide/paper.pdf), paragraphs added after review |
 | [sat-witness-count-k3-20261224/](sat-witness-count-k3-20261224/README.md) | witness first moments, rotation and closure-class runs | [Counting witnesses at k = 3](../docs/research/sat-hessian-rewrites/witness-count-k3-2026-12-24.md) |
 | [sat-widening-way-out-20261224/](sat-widening-way-out-20261224/README.md) | constant certificates, cube check, face and auxiliary-core measurements | [Widening the way out](../docs/research/sat-hessian-rewrites/widening-the-way-out-2026-12-24.md) |
 | [sat-missing-pattern-review-20261224/](sat-missing-pattern-review-20261224/README.md) | interval-arithmetic rebuild and log | [Review: one peak, component size, and the missing-pattern test](../docs/research/sat-hessian-rewrites/missing-pattern-review-2026-12-24.md) |

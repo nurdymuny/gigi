@@ -1,0 +1,410 @@
+\passagepart{Where the Doubling Comes From}{How many paths can move at once, and when is the pairing forced?}
+\label{ii:part}
+I gave the entrance one more switch. The number of ways through went from 64 to 128. That sounds ordinary until I tell you that by the time I got to the other end, \emph{every switch I started with had been replaced.} Where was the choice being kept?
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.43cm]
+\foreach \j/\num in {0/1,1/2,2/4,3/8,4/16,5/32,6/64,7/128}{
+ \draw[dgrule!62] (0,\j)--(6.12,\j);
+ \node[anchor=east,font=\scriptsize] at (-.07,\j) {\num};}
+\foreach \i/\s in {0/2,1/3,2/4,3/5,4/6,5/7,6/8}{
+ \node[below,font=\small] at (\i,-.16) {\s};
+ \fill[dgchord] (\i,\i+1) circle (2.45pt);
+ \fill[dgtan] (\i,0) circle (2.2pt);}
+\draw[thick,dgchord] (0,1)--(6,7);
+\draw[thick,dgtan] (0,0)--(6,0);
+\node[font=\footnotesize] at (3,-1.58) {Free bits $s$ in one face};
+\node[anchor=west,font=\small,text=dgchord] at (6.4,7) {All entrance edges};
+\node[anchor=west,font=\small] at (6.4,5.83) {$2,4,8,16,32,64,128$};
+\node[anchor=west,font=\small,text=dgtan!85!black] at (6.4,1.4) {One entrance edge};
+\node[anchor=west,font=\small] at (6.4,.2) {$1,1,1,1,1,1,1$};
+\end{tikzpicture}
+\caption{Number of vertex-disjoint paths, on a doubling scale. The same seven prescribed chains as in Figure~\ref{i:caps}. The control kept every corner. It changed the entrance edges. The line joins measurements; the formula came afterwards.}\label{ii:comparison}
+\end{figure}
+
+\paragraph{What I counted.}
+In the graph of a binary cube, adjacent corners differ in one bit. A face fixes some bits and lets the others vary freely. I call the maximum number of paths from one set to another with no common vertex their \emph{capacity}. Even the starting and finishing corners have to be distinct. Two different orders of flipping bits do not give two usable routes if the routes share a corner.
+
+\paragraph{The distinction that matters.}
+For the restricted graph in Figure~\ref{ii:comparison} an $s$-dimensional entrance carries exactly $2^{s-1}$ paths. The first overlap fixes one bit. I can prove the same rule for arbitrary changes of coordinates along a chain with no unintended identifications (Theorem~\ref{ii:strip}).
+
+There is a stronger conclusion in the setting of Part I. The proof of Theorem~\ref{i:transport} leaves extra directions available. Keeping them lets me give \emph{all} $2^s$ entrance corners distinct routes to distinct exit corners, for disjoint designated faces in the same component, with high probability under the model at density $4.2$. This uses a different, larger graph. The chain of faces may revisit old corners; the paths must still be disjoint.
+
+\begin{plain}
+I can count how many routes have to be there \emph{if one exists}. I still cannot conclude that two given solutions can reach one another, or that a typical pair must cross a linear barrier.
+\end{plain}
+
+\newpage
+\section{Where I had seen the factor before}
+
+\paragraph{A count I could recognize.}
+In \emph{The Lift Unification}, Falsification 6, I roll until the first six and look at histories in which every roll is even. At length $k$ the last roll is fixed. Every earlier position can be a two or a four. There are $2^{k-1}$ histories. Each \emph{particular} history has probability $6^{-k}$; the probability of the whole event at that length is $2^{k-1}/6^k$. I mean the numerator here, not the ratio of two expectations discussed later in that paper. The word \emph{capacity} there names the ratio $C=\tau/K$; here it is a number of disjoint paths.
+
+\paragraph{A control that already separated three measurements.}
+In the joint-support study I added two unused variables. Every old solution acquired four completions. I also tried duplicating the clauses instead. Here is what moved, and what did not.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Recorded case & Solutions & Peak failures on a best route\\
+\midrule
+A and C0 & 226 & 1\\
+Two unused bits added, all bits flipped & 904 & 1\\
+Same instance, only the unused bits flipped & 904 & 0\\
+Clauses duplicated instead & 226 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The archive measured a count and a peak, not a path packing. Here is the related statement for paths.
+
+\begin{proposition}[A genuinely unused bit]\label{ii:unused}
+For a finite graph $G$ and disjoint terminal sets $A,B$, write $c$ for their capacity. In the Cartesian product $G\square Q_j$, with $A\times Q_j$ and $B\times Q_j$ as terminals, the capacity is $2^jc$.
+\end{proposition}
+\begin{proof}
+Copy a maximum packing at every setting of the new bits. Conversely take a minimum vertex separator in $G$, allowing the deletion of terminals. Its size is $c$ by the set version of Menger's theorem. Delete all its copies. Any path left upstairs would project to a walk avoiding the separator downstairs, after suppressing repeated vertices.
+\end{proof}
+
+\paragraph{A cover with a twist.}
+More generally replace each vertex by $m$ copies, each edge by a perfect matching of its two fibers, and allow edges within a fiber. Use the full terminal fibers. The capacity is $mc$: each simple base path lifts from all $m$ starts, with a permutation at each step keeping the copies apart. Projection gives the same upper bound. For $m=2$ the sheets can even exchange on a circuit. The second route does not need a globally fixed sheet name.
+
+\paragraph{Where I would \emph{not} make the identification.}
+In \emph{By Enough, But Not Too Much}, the maximal charges $l+2$ and $-l-2$ give the same eigenvalue in distinct blocks. The proof gives multiplicity \emph{at least} two. In \emph{Which Walks Are Enough?}, determinant twists take $B$ to $-B$ in the specified bipartite cases. Squaring leaves one spectral question, not two independent tests. Both examples ask which labels the measurement remembers. Neither supplies a fresh binary choice at each step.
+
+\begin{plain}
+The dice give me the right count. The unused variables give me a product. The twist reminds me to check what is distinct. The puzzle in Figure~\ref{ii:comparison} is that I have none of the original free bits at the finish.
+\end{plain}
+
+
+\newpage
+\section{The choice can move}
+
+Suppose I enter a square with $u$ free and $v=0$, and leave with $u=1$ and $v$ free. Try moving $u$ first. The route from $00$ hits $10$, the other starting point. Instead:
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.4cm]
+\draw[densely dashed,dgmuted] (0,0)--(1,0)--(1,1);
+\draw[ultra thick,dgchord,->] (0,.1)--(0,.87);
+\draw[ultra thick,dgchord,->] (.1,1)--(.87,1);
+\foreach \x/\y/\bits/\col in {0/0/00/dgchord,0/1/01/dgchord,1/1/11/dgchord,1/0/10/dgtan}
+\node[draw=\col,thick,fill=white,font=\ttfamily\small,inner sep=3pt] at (\x,\y) {\bits};
+\node[anchor=west,text=dgchord] at (1.75,.9) {$00\longrightarrow 01\longrightarrow 11$};
+\node[anchor=west,text=dgtan!80!black] at (1.75,.16) {$10$ stays where it is.};
+\node[anchor=west] at (4.5,.53) {Label: $u(1-v)$};
+\end{tikzpicture}
+\caption{A change of carrier. The chosen paths keep the labels 0 and 1 apart. The label is constant along these paths, not on arbitrary edges of the square.}\label{ii:turnpicture}
+\end{figure}
+
+\begin{lemma}[One cube]
+Any two coordinate faces of dimension $r$ in a cube can be joined by $2^r$ disjoint paths, allowing a common corner to stay put.
+\end{lemma}
+\begin{proof}
+Keep common free bits. Pair each retiring free bit with a new one. Complement individual coordinates to put each pair in the convention of Figure~\ref{ii:turnpicture}. Apply the exchange to one pair at a time. Flip the bits fixed differently at both ends, one at a time. The unchanged common bits and one label per pair recover the starting word at \emph{every} visited vertex. Thus different words never meet. The distinct endpoints exhaust the target face.
+\end{proof}
+
+\begin{theorem}[Equal-width overlaps]\label{ii:strip}
+Take a list of initially disjoint cubes. At each step either identify two $r$-faces by a cube isomorphism, or join corresponding corners of two faces of equal dimension at least $r$ by a matching under such an isomorphism. No other identifications or links are made. Take the whole first and last cubes as terminals, assumed disjoint. If at least one identification occurs, capacity is exactly $2^r$.
+\end{theorem}
+\begin{proof}
+Keep the entire overlap at each identification. For a matching choose an $r$-subface and its image. Connect the chosen openings in each intervening cube by the lemma. Each overlap corner is used exactly once on each side. Thus appending one cube at a time joins paths only at their intended ends. A corner persisting across several overlaps stays on the same path. Deleting any identified overlap separates the two sides, giving the matching upper bound.
+\end{proof}
+
+In the recorded chain the entrance frees $X_1,\ldots,X_s$ and fixes $Y=0$. The middle faces successively fix $X_i=1$ and free $Y_i$, in order. Full matchings enter and leave this sequence on separate marker layers. A given middle corner occurs for an interval of indices: its $X$ prefix puts an upper bound on the index and its $Y$ suffix puts a lower bound. Thus no separated occurrences were identified. The theorem gives $r=s-1$, as measured.
+
+\begin{plain}
+An extra free bit in every overlap doubles the capacity here. Widening only the entrance need not change it. In a graph with returns, counting two appearances of a corner as two different corners would invalidate the proof.
+\end{plain}
+
+\newpage
+\section{At full capacity the pairing is forced}\label{ii:turns}
+
+The count did not tell me whether the route through Figure~\ref{ii:turnpicture} was just a choice I made. It was not. There is no room left to use a different pairing.
+
+Index the middle faces by $F_0,\ldots,F_s$. In $F_i$, the bits $X_1,\ldots,X_i$ are fixed at one and $Y_{i+1},\ldots,Y_s$ at zero. Write $H_i=F_{i-1}\cap F_i$ for the $i$th overlap, of size $h=2^{s-1}$. Read
+\[
+ x=(X_2,\ldots,X_s)\ \text{at the first hit of }H_1,\qquad
+ y=(Y_1,\ldots,Y_{s-1})\ \text{at the first hit of }H_s.
+\]
+These are cuts \emph{inside} the chain. I do not read the labels out on the two unconstrained outer faces.
+
+\begin{theorem}[Rigidity and a loss bound]\label{ii:rigid}
+For any $h$ disjoint paths through the recorded chain, $y=\mathbf 1-x$ on every path. At each intervening turn exactly half the paths stay put and half use the indicated two-edge detour. More generally, among $h-b$ disjoint paths at most $4(s-1)b$ can fail the complement rule.
+\end{theorem}
+
+\begin{proof}
+Orient all paths toward the exit. For turn $i$, $1\le i<s$, stop each path at its first hit of $H_{i+1}$ and take the segment from its last hit of $H_i$ up to and including that time. The cuts occur in this weak order: the prefix and suffix of the chain meet exactly in their common overlap. Indeed, the interval property following Theorem~\ref{ii:strip} puts any shared corner there. Thus a segment lies in $F_i$; it cannot go back out without meeting $H_i$ again, or forward without already touching $H_{i+1}$.
+
+In $F_i$ the ports are $v=0$ and $u=1$ for $(u,v)=(X_{i+1},Y_i)$. A stationary segment uses one common corner; there are at most $h/2$ of these. All other segments go from $00$ to $11$ and need at least three vertices. If $z$ are stationary, the excess $e$ over these minimum vertex counts satisfies
+\[
+ 2h\ \ge\ z+3(h-b-z)+e,\qquad
+ 0\le e\le 3b-2(h/2-z)\le 3b .
+\]
+A length-two segment cannot go through $10$, which would already hit the outgoing port. It goes through $01$, without touching any other coordinate. For $b=0$ every inequality is tight. Each overlap is used exactly once per path, so the turns compose: $Y_i=1-X_{i+1}$ and the other transmitted bits are unchanged.
+
+For $b>0$ at most $3b$ segments per turn exceed their minimum length. At most $b$ paths can use more than one vertex of $H_i$, since $h-b$ disjoint paths all meet it. On all other paths the trimmed start is the first hit, and the local rule holds between first hits. Take the union of these exceptions over the $s-1$ turns.
+\end{proof}
+
+\paragraph{The doubling has a shape.}
+At full capacity every first-overlap word occurs once. Each zero contributes two steps, each one contributes none. For the part of a path between its first and last overlap, let $N_s(j)$ count paths of length $2j$. Then
+\[
+ \sum_{j=0}^{s-1} N_s(j)z^{2j}=(1+z^2)^{s-1},
+ \qquad N_s(j)=\binom{s-1}{j}.
+\]
+Putting $z=1$ forgets the lengths and recovers the doubling. Keeping them gives an additional check: adding one transmitted bit copies the previous histogram twice, shifting one copy two steps to the right. This is a counting identity, not a random-walk model.
+
+For example, at $s=8$ a packing with one route missing still has at least $127-4\cdot7=99$ routes obeying the complete first-hit label rule. The exact length histogram above is for \emph{full} capacity only.
+
+\paragraph{Where the choice is kept (added after review).}
+Put $Q_i=X_{i+1}(1-Y_i)$ for $1\le i<s$. Before turn $i$ the slot $Y_i$ is fixed at zero, so $Q_i=X_{i+1}$. During the turn the label of Figure~\ref{ii:turnpicture} is conserved. After it $X_{i+1}=1$, so $Q_i=1-Y_i$. Every $Q_i$ is therefore constant along every route of a full packing, and the word $(Q_1,\ldots,Q_{s-1})$ is the starting label $x$. The routes are the level sets of $Q$ in the middle faces. At every visited corner each incoming bit is held by at least one live coordinate. During a detour it is held twice, and then the old copy is fixed. The chain is a relay: each turn hands one bit from a retiring slot to a new one.
+
+\paragraph{The same routes by zero forcing.}
+In the graph on the middle faces $F_1,\ldots,F_{s-1}$, color $H_1$ and let a colored corner with exactly one uncolored neighbor color that neighbor. In $F_1$ each corner $(u,v)=(0,0)$ of $H_1$ has the single uncolored neighbor $(0,1)$. In the next round each of those has the single uncolored neighbor $(1,1)$. That colors all of $H_2$, and the two rounds repeat at every turn. So zero forcing from $H_1$ colors the whole middle, and its forcing chains are exactly the routes of Theorem~\ref{ii:rigid}. These chains span the middle, starting at $H_1$ and ending at $H_s$. By Ferrero et al.\ \cite[Corollary 2.12 and the forward proof of Theorem 2.10]{ferrero}, they form the unique linkage between these sets. This gives a second proof of uniqueness at full capacity, not the loss bound for missing paths.
+
+\begin{proposition}[Any facet exchange]\label{ii:general}
+Take $s$-faces $F_0,\ldots,F_m$ in which each $H_i=F_{i-1}\cap F_i$ is a facet of both faces and every corner lies in an interval of faces. Join them to an entrance at $F_0$ and an exit at $F_m$ so that the capacity is $2^{s-1}$. In every maximum packing each path meets each overlap once, and its segment inside $F_i$, $0<i<m$, is forced:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $H_i=\{v=v_0\}$ and $H_{i+1}=\{u=u_1\}$ with $u\ne v$, it stays put on $H_i\cap H_{i+1}$ and otherwise flips $v$ and then $u$, so that $v_{\mathrm{new}}=v_0\oplus u_{\mathrm{old}}\oplus u_1$;
+\item if $H_i=\{u=1-u_1\}$ and $H_{i+1}=\{u=u_1\}$, it is the single $u$-edge;
+\item if $H_i=H_{i+1}$, it is one corner.
+\end{enumerate}
+Hence every maximum packing induces the same bijection from $H_1$ to $H_m$, and that bijection is a signed relabeling of coordinates.
+\end{proposition}
+\begin{proof}
+The interval property makes each overlap a minimum cut, met once per path, and keeps each segment inside its face, exactly as in Theorem~\ref{ii:rigid}. Case (a) is the counting there with the ports relabeled. In case (b) the two overlaps are disjoint halves of $F_i$. So $h$ disjoint segments of at least two corners fill its $2h$ corners exactly, and each is one edge across the halves. Case (c) is immediate.
+\end{proof}
+In the recorded chain each retiring bit is fixed at one and its replacement is released from zero. So $u_1\oplus v_0=1$, and every turn complements. A chain that fixed retiring bits at their reference values would copy instead.
+
+\paragraph{What the lengths measure.}
+In the recorded chain each forced middle route is a geodesic of the cube, so the polynomial is $\sum_{p\in H_1}z^{d(p,\varphi(p))}$ for the forced bijection $\varphi$. Renaming coordinates can turn the complement into a copy, but it cannot change these distances. The map $\varphi$ is not the nearest-point map, which sends every $p$ to the same corner of $H_s$. Each zero costs a detour because the routes may not share corners. The binomial shape needs every turn to be transversal, with every retiring bit an original one. An opposite-facet turn contributes a factor $z$, and a bit that retires after it arrived couples two turns. Only even powers occur here because each turn moves $0$ or $2$ steps: the same bipartite parity that removes odd walk counts in \emph{Which Walks Are Enough?}
+\newpage
+\subsection{What comes back on the second trip?}
+
+The Davis--Wilson double-cover receipt records a $2\pi$ rotation lifting to $-1$ and $4\pi$ to $+1$. For rotation orders $2,3,4,5,6$, the recorded lifted orders are $4,6,8,10,12$. In that example I have to say whether I am looking at the rotation or at its lift.
+
+Here I can make the comparison precise without borrowing the physics. Identify output slot $Y_i$ by position with input slot $X_{i+1}$ on a fresh, equally oriented copy. On labels the map is $T(x)=\mathbf1-x$, so $T^2(x)=x$ but $T(x)\ne x$ for $s\ge2$. There are $2^{s-2}$ disjoint pairs of labels.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=3.33cm,y=.58cm]
+\foreach \a/\b/\k/\col in {00/11/3/dgchord,01/10/2/dgarc,10/01/1/dgblend,11/00/0/dgtan}{
+ \draw[thick,\col] (0,\k)--(1,3-\k)--(2,\k);
+ \foreach \i/\bit in {0/\a,2/\a} \node[draw=\col,fill=white,inner sep=2pt,font=\ttfamily\small] at (\i,\k) {\bit};
+ \node[draw=\col,fill=white,inner sep=2pt,font=\ttfamily\small] at (1,3-\k) {\b};}
+\node[font=\small] at (0,4) {First label};
+\node[font=\small] at (1,4) {One transfer};
+\node[font=\small] at (2,4) {Two transfers};
+\end{tikzpicture}
+\caption{Slot labels for $s=3$, sorted numerically at each column. Lines crossing on this page are not shared vertices. Matching the output to the next input by position is a convention, not a closed loop already present in the experiment.}
+\end{figure}
+
+Changing the coding at one end can undo the complement. The intrinsic assertion is the \emph{forced bijection} in the stated coordinates. I have not identified a topological double cover of the low graph. Width doubles when I add a slot. The order of this map remains two, however many slots there are.
+
+\paragraph{Which comparison is exact (added after review).}
+The Davis--Wilson sign cannot be removed by any change of basis; that is what makes that cover nontrivial. Here the opposite holds. The capacity doubling is a product (Proposition~\ref{ii:unused}), and a twisted cover has the same capacity as an untwisted one, so capacity cannot see a twist. The complement can be removed by renaming one end. The closest exact parallel is the determinant twist of \emph{Which Walks Are Enough?}: two gauges of one question. There the signed spectra trade places while the squared spectrum stays. Here the complement can become a copy while the length polynomial stays. A genuine double cover would need a closed loop of exchanges that returns to the same overlap, whose transport contains the global complement and survives every relabeling. The local maps of Proposition~\ref{ii:general} are signed permutations, the symmetries of the cube, so this is a question about holonomy. On a closed loop the interval property fails, and flows force the transport only on the unrolled chain. The recorded chain is open. In Part III I construct separate circuits with a specified cut and a closing matching that preserves every data bit.
+
+\newpage
+\subsection{Reading the archived paths}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & Paths & Overlap hits & Turns & Stay / detour & Complement\\
+\midrule
+2 & 2 & 4 & 2 & 1 / 1 & 2\\
+3 & 4 & 12 & 8 & 4 / 4 & 4\\
+4 & 8 & 32 & 24 & 12 / 12 & 8\\
+5 & 16 & 80 & 64 & 32 / 32 & 16\\
+6 & 32 & 192 & 160 & 80 / 80 & 32\\
+7 & 64 & 448 & 384 & 192 / 192 & 64\\
+8 & 128 & 1024 & 896 & 448 / 448 & 128\\
+\midrule
+Total & 254 & 1792 & 1538 & 769 / 769 & 254\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\small
+Post hoc reading of \path{chains.json}, \texttt{full.paths} only. Bit 0 is $X_1$, bit $s$ is $Y_1$. At a middle mask $w$, $\floor{w/2^{2s}}=1$. For $H_i$ require the lowest $i$ bits all one and the $s$-bit $Y$ word below $2^{i-1}$. Each path hit each overlap in one vertex. Compare the actual segment to the singleton or the two flips in Figure~\ref{ii:turnpicture}, then compare the two label words. The counts are not independent trials. The loss bound is analytic, not a measured failure rate.\normalsize
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.038cm]
+\foreach \j/\num/\step in {0/1/0,1/7/2,2/21/4,3/35/6,4/35/8,5/21/10,6/7/12,7/1/14}{
+ \fill[dgchord!78] (\j-.32,0) rectangle (\j+.32,\num);
+ \node[above,font=\scriptsize] at (\j,\num) {\num};
+ \node[below,font=\scriptsize] at (\j,-1) {\step};}
+ \draw[dgmuted] (-.6,0)--(7.6,0);
+ \node[anchor=west,font=\footnotesize] at (8.1,24) {$s=8$: 128 paths};
+ \node[anchor=west,font=\footnotesize] at (8.1,9) {Steps from $H_1$ to $H_8$};
+\end{tikzpicture}
+\end{center}
+\noindent\small
+The numbers above the bars are the archived counts grouped by the difference of the two hit indices. All seven full packings give the binomial row at their respective dimension. A zero means the two cuts share the same corner on this route, not that the entire journey has length zero.\normalsize
+
+\paragraph{Every maximum packing, checked exactly (added after review).}
+The table reads one stored packing. Theorem~\ref{ii:rigid} covers them all, and this can also be checked without the proof. In the vertex-split network with unit capacities, a maximum flow is unique on a set of arcs exactly when no residual cycle passes through them. I rebuilt the seven graphs from their definition. In the residual graph of each stored packing, no arc of the middle faces $F_1,\ldots,F_{s-1}$ lies on a cycle: none of 12 at $s=2$, up to none of 9{,}984 at $s=8$. Outside the middle, 8{,}192 of the 8{,}704 arcs at $s=8$ do lie on cycles. So the routes are free before $H_1$ and after $H_s$, and forced in between. The middle routes cover all $s\,2^{s-1}$ middle corners: a unique spanning linkage, of the kind Robertson and Seymour call vital \cite{rs}. All fourteen stored certificates, full and thin, check against the rebuilt graphs (\href{https://github.com/nurdymuny/gigi/tree/36784f026b3560c32136b1a18e71bb3be2de62bf/research/sat-doubling-review-20261224}{\texttt{check\_rigidity.py}}).
+\newpage
+\section{Keeping the spare directions}
+
+I now allow a face to return, a corner to reappear, and additional edges. I do not count copies of a vertex. Let $F_0,\ldots,F_m$ be cubes of dimension $K$ in a finite graph, with all their internal edges. Every consecutive pair shares at least half its corners or has a perfect matching between its corners. Take
+\[
+ A\subset F_0,\quad B\subset F_m,\qquad
+ \dim A=\dim B=s,\quad K=s+t,\quad M=2^s.
+\]
+Here $A,B$ are disjoint coordinate subfaces. A separator may include terminals. The following constants are sufficient, not proposed as optimal:
+\begin{equation}\label{ii:room}
+ t\ge6,\qquad 2^t\ge16t(t+1)\sqrt K,\qquad
+ H_K=\frac{7\sqrt2}{64}\frac{2^K}{\sqrt K}> tM.
+\end{equation}
+The last inequality follows from the preceding one. The second has no solution for $t\le13$. It first holds at $t=14$, for $14\le K\le23$, so $s\le9$; at $t=20$ it allows $K\le24{,}347$. In particular $t\ge6$ is implied.
+
+\begin{theorem}[Full capacity with room to spare]\label{ii:full}
+Under \eqref{ii:room}, every separator $D$ of $A,B$ satisfies at least one of the following:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $|D\cap F_i|\ge H_K$ for some $i$;
+\item for an end $(P,F)=(A,F_0)$ or $(B,F_m)$,
+\[
+ |D\cap(F\setminus P)|\ \ge\ t\,|P\setminus D|.
+\]
+\end{enumerate}
+In particular the capacity is $M$. The only minimum separators are $A$ and $B$. If neither terminal set may be touched, every separator has size at least $tM$.
+\end{theorem}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1.06cm,y=.52cm]
+\foreach \j in {0,...,3}{
+ \draw[dgrule] (0,\j)--(4.5,\j);
+ \foreach \i in {0,...,3} \fill[dgchord] (\i,\j) circle (1.8pt);
+ \fill[dgchord] (4.5,\j) circle (1.8pt);}
+\draw[dgchord,very thick] (0,0)--(0,3);
+\draw[dgrule,dashed] (.5,-.4)--(.5,3.37);
+\node[font=\footnotesize,below] at (0,-.34) {$P$};
+\node[font=\footnotesize,below] at (2.8,-.34) {Spare settings};
+\foreach \j in {0,1,2} \node[fill=white,inner sep=.7pt,text=dgtan!90!black] at (0,\j) {$\times$};
+\node[anchor=west,font=\small] at (5.15,3) {One starting corner survives.};
+\node[anchor=west,font=\small] at (5.15,1.65) {Deleting the others does not};
+\node[anchor=west,font=\small] at (5.15,.65) {block its $t$ first moves.};
+\end{tikzpicture}
+\caption{A schematic of $P\times Q_t$. Each row stands for a whole $t$-cube, not a path. A cut that spares even one corner of $P$ has a second bill to pay outside $P$.}
+\end{figure}
+
+\paragraph{Two ingredients.}
+For $S\subset Q_d$ of density $p$, its outside vertex boundary satisfies
+\begin{equation}\label{ii:cube}
+ |\partial S|\ge \sqrt{2/d}\,p(1-p)2^d
+\end{equation}
+by Christofides, Ellis and Keevash, Theorem 3 \cite{cek}. Also, after at most $t$ deletions in $Q_t$, $t\ge3$, all surviving vertices with a surviving neighbor lie in one component, with at most one survivor outside it. This is a case of the maximal-component theorem for faulty cubes \cite{yang}. I give the short argument next.
+
+\newpage
+\section{Why cutting almost the whole entrance is not enough}
+
+First, $Q_j$ stays connected after fewer than $j$ deletions. Induct from $j=1$ by splitting into two halves. If each loses at most $j-2$ corners both stay connected and some matching edge remains, since $2^{j-1}>j-1$. Otherwise one half is intact and every survivor on the other side touches it. Now allow $t$ deletions. If both halves lose at most $t-2$, use $2^{t-1}>t$ for $t\ge3$. Otherwise one half loses at most one and is connected. All survivors across from it attach directly except possibly one. Any surviving neighbor of that exception connects it too.
+
+\begin{lemma}[Reaching the interior]\label{ii:interior}
+At either end write $F=P\times Q_t$ with $P$ at spare word $0$. Suppose $u=|P\setminus D|>0$, $b=|D\cap(F\setminus P)|<tu$ and $|D\cap F|< H_K$. More than $7/8$ of $F$ is reachable within $F\setminus D$ from surviving corners of $P$.
+\end{lemma}
+\begin{proof}
+Each surviving corner starts a separate row $Q_t$. Call a row good if it loses at most $t$ vertices and its start has a surviving neighbor in the row. Each other surviving-start row costs at least $t$ deletions outside $P$. Thus the number $g$ of good rows is positive.
+
+Take the quarter $W$ of $F$ where the first two spare bits are both 1. It contains no start or immediate spare neighbor. I claim
+\begin{equation}\label{ii:account}
+ |D\cap W|\le t(t+1)g.
+\end{equation}
+Indeed, first set aside $t$ lost vertices for each of the $u-g$ rows that start at a survivor but are not good. For each such row write its loss as $t+e$. If $e=0$, all $t$ lost vertices must be immediate neighbors, so none is in $W$. If $e\ge1$, at most $t+e\le(t+1)e$ are in $W$. Count every off-start loss in a deleted-start row as excess too. Total excess is at most $b-t(u-g)<tg$, \emph{including} the losses in good rows. Charging at most $t+1$ for each of these remaining units proves \eqref{ii:account}.
+
+Let $R$ be the set of reachable vertices in $W$, allowing the path to use the whole surviving $F$. By the row observation just proved,
+\[
+ |R|\ge g(2^{t-2}-t-1)\ge g2^{t-3}.
+\]
+If $R$ occupied at most half of $W$, \eqref{ii:cube} inside $W$ would give
+\[
+ |D\cap W|\ge|\partial_W R|\ge\frac{|R|}{\sqrt{2(K-2)}}
+ \ge\frac{g2^{t-3}}{\sqrt{2(K-2)}}>t(t+1)g.
+\]
+Every outside neighbor in $W$ really must be deleted, since a surviving one would be reachable. This contradicts \eqref{ii:account}. More than half the quarter is reached, hence more than $1/8$ of $F$. Any reachable fraction in $[1/8,7/8]$ would require at least $H_K$ deletions by \eqref{ii:cube} in $F$. This gives the claim.
+\end{proof}
+
+
+\newpage
+\section{Joining the ends without counting a corner twice}
+
+\begin{proof}[Proof of Theorem~\ref{ii:full}]
+Suppose neither alternative holds. Color all vertices reachable from surviving corners of $A$ blue, using the graph minus $D$. By Lemma~\ref{ii:interior} the first face is more than $7/8$ blue. Every face is either more than $7/8$ blue or less than $1/8$ blue: intermediate densities would cost at least $H_K$ deletions by \eqref{ii:cube}.
+
+Across a shared half the blue fraction can fall by at most $1/2$. Across a matching, each blue corner keeps its partner blue unless that partner is deleted. The drop there is less than $H_K/2^K<1/8$. Neither transition allows the fraction to fall from above $7/8$ to below $1/8$. The last face is therefore more than $7/8$ blue. Applying Lemma~\ref{ii:interior} at $B$ shows that more than $7/8$ of that same face is reachable from $B$. The sets intersect, contradicting separation.
+
+In case (i), $|D|>tM$. In (ii), writing $u=|P\setminus D|$ gives
+\[
+ |D|\ge M-u+tu=M+(t-1)u.
+\]
+Thus equality at $M$ requires deleting an entire end and nothing else. Either end suffices. Menger's theorem gives $M$ disjoint paths. If the ends are protected then $u=M$, giving $tM$.
+\end{proof}
+
+\begin{corollary}[Separate interiors]\label{ii:pack}
+If there is no edge from $A$ to $B$, there are $t$ families of $M$ paths. Each family uses each starting and finishing corner exactly once. No interior vertex is used twice, even across families. The pairing of starts with finishes is not prescribed and may change between families.
+\end{corollary}
+\begin{proof}
+Give each terminal capacity $t$ and every other vertex capacity one. In case (ii) the weighted cost is at least $t(M-u)+tu=tM$, and case (i) costs still more. Split vertices with these integer capacities and apply integral max-flow/min-cut, joining a source to $A$ and $B$ to a sink with all other arcs of capacity greater than $tM$. Trim paths at the last visit to $A$ before the first visit to $B$. Total terminal capacity forces saturation; no interior can be a terminal. Each path now gives an edge of a $t$-regular bipartite multigraph on the two ends. Any subset of one side has at least as many neighbors by counting incident edges. Hall's theorem gives a perfect matching; remove it and repeat.
+\end{proof}
+
+\paragraph{A sharp example.}
+In $Q_s\times Q_t$ take the two ends at spare words $0^t$ and $1^t$. Keep the first $s$ bits fixed. Flip the spare bits in cyclic order, starting at any one of the $t$ positions. A nonempty proper cyclic interval of flipped bits remembers its start, so the interiors of these paths are disjoint. Deleting the $tM$ first neighbors blocks all paths. The count is sharp for the class; the sufficient reserve in \eqref{ii:room} need not be.
+
+\paragraph{Memory needs tightness (added after review).}
+Theorem~\ref{ii:rigid} has no spare direction, and it forces the pairing. Corollary~\ref{ii:pack} gives several families, but leaves their pairings unspecified. That does not mean I can prescribe a pairing in advance. Two classical results sit on either side. Between two levels of the Boolean lattice, Lehman and Ron find disjoint saturated chains for sets matched by inclusion, but the chains need not follow the given matching \cite{lehmanron}. Gessel and Viennot count disjoint path systems in networks that admit only one pairing \cite{gv}; there the layout forces the pairing, and here saturation does. The extra room needed to realize every pairing is a separate question.
+
+
+\newpage
+\section{What follows at density 4.2}
+
+As in Part I, I draw $\floor{4.2n}$ independent uniform triples of distinct variables with independent fair signs. Let $G_h$ be the induced cube graph on assignments failing at most $h$ clauses, counted with multiplicity. A flat face here has the same set of failures at all corners.
+
+\begin{theorem}[Nested faces]\label{ii:application}
+Put $s_*=\floor{0.00217n}$, $t_*=\floor{0.0000005n}$ and $K=s_*+t_*$. With probability tending to one, one can designate a flat $K$-face $F_x$ through every corner with at most $10^{-4}n$ failures, simultaneously. For each integer $0\le h\le10^{-4}n$ and $a,b$ connected in $G_h$, take \emph{any} disjoint $s$-subfaces of $F_a,F_b$ with $0\le s\le s_*$. Their capacity in $G_h$ is exactly $2^s$. Theorem~\ref{ii:full} and Corollary~\ref{ii:pack} apply with $t=K-s$ under their stated endpoint conventions.
+\end{theorem}
+\begin{proof}
+Use the uniform event of Lemma~\ref{i:inputs}. Join variables occurring in a common clause. At each low corner choose the first $q=\floor{0.0176n}$ occurring variables of clause degree at most 31 which neither support a clause alone nor occur in a failed one. On that event these exist, they span fewer than $0.0625n$ edges, and the maximum clause degree is $\Delta\le\ceil{\ln n}$. Independent sets in this pool give flat faces: any clause touched still has a fixed true literal.
+
+At independent continuous uniform priorities retain each variable earlier than all its pool neighbors. The expected size is at least $q^2/(q+0.125n)$ by summing reciprocal closed degrees and using Cauchy--Schwarz. Since $0.0176^2/0.1426>0.002172$, the gap to $s_*+10^{-6}n$ is eventually at least $10^{-6}n$. Changing one priority affects at most $D_*=1+2\Delta$ decisions. Bounded differences gives a probability of missing the target at most $\delta_n=\exp(-2\cdot10^{-12}n/D_*^2)$.
+
+Replace priorities one entry at a time between independent draws. Each intermediate vector has the same law. By averaging, at each corner there is a good starting vector from which a set of final vectors of measure at least $1-(n+1)\delta_n>1/2$ can be reached through good vectors. This gives existence separately at each corner, without a union bound over corners. Designate $K$ retained directions there.
+
+Consecutive good vectors share at least $s_*+10^{-6}n-D_*$ retained directions. Across an edge take a final vector good in the preceding sense for both endpoints. Eligibility changes only in the pivot's closed neighborhood. The ordered pools differ in at most $2D_*$ entries, since their selections among commonly eligible variables are nested prefixes. At shared priorities the retained sets differ in at most $2D_*^2$ places. Removing the pivot neighborhood still leaves $s_*+10^{-6}n-2D_*^2-D_*\ge K$ common directions for large $n$.
+
+Inside one retained set exchange directions one at a time between $K$-subsets. Each exchange shares half the corners. Use a common $K$-subset at each priority change and a parallel matching on the common directions across the pivot. Concatenation along the given walk supplies the chain. Finally $t\ge t_*$ grows linearly, so \eqref{ii:room} holds uniformly for large $n$. Apply Theorem~\ref{ii:full}.
+\end{proof}
+
+\begin{corollary}[Walls, not gates; added after review]\label{ii:walls}
+On the event of Theorem~\ref{ii:application}, let $a,b$ be solutions and $B(a,b)$ the least $h$ for which they are connected in $G_h$. For disjoint $s$-subfaces of $F_a,F_b$ with $0\le s\le s_*$, the capacity in $G_h$ is $0$ for $h<B(a,b)$ and exactly $2^s$ for $B(a,b)\le h\le10^{-4}n$.
+\end{corollary}
+\begin{proof}
+The faces are flat, so each lies in the component of its center. Below $B(a,b)$ those components differ. From $B(a,b)$ on, apply Theorem~\ref{ii:application}.
+\end{proof}
+In this range, then, a separation can only be a wall. The width of a passage says nothing about its height beyond the threshold, and a barrier proof has to show that no path exists at all.
+
+\paragraph{How large is large.}
+These statements are asymptotic. As written, the union bound for $\Delta\le\ceil{\ln n}$ tends to zero only once $\ln n>12.6e^2\approx93.1$. The bounded-differences step with reserve $10^{-6}n$ needs $n$ near $1.3\cdot10^{17}$. That falls to $7.9\cdot10^{16}$ if one uses that only pool variables, of clause degree at most 31, affect a retained set, so that one priority moves at most 63 decisions. The reserve reaches $t_*\ge6$ at $n=1.2\cdot10^7$, and \eqref{ii:room} first holds near $n=4.4\cdot10^7$. None of this describes the logged sizes (\href{https://github.com/nurdymuny/gigi/tree/36784f026b3560c32136b1a18e71bb3be2de62bf/research/sat-doubling-review-20261224}{\texttt{effective\_size.py}}).
+
+\section{The next measurement}
+
+\paragraph{A direct doubling law.}
+Choose nested entrance and exit subfaces inside the same two enlarged faces. As long as the larger terminals remain disjoint and $s+1\le s_*$, the two capacities are $2^s$ and $2^{s+1}$. This is a comparison \emph{inside one graph}. The routes may rearrange entirely when the ends grow. The capacity count alone does not prescribe destinations. In Theorem~\ref{iii:free} and Corollary~\ref{iii:event} I give sufficient conditions for any one prescribed pairing. This still does not show that I can keep an existing packing intact as I widen the ends.
+
+\paragraph{What a midpoint would have to account for.}
+Let $\Phi$ change by at most one per edge and be integer valued. If $\max_A\Phi<\ell<\min_B\Phi$, every route hits level $\ell$ away from its endpoints. Thus one connected pair under the hypotheses of Theorem~\ref{ii:full} requires at least $t2^s$ different corners on that level. If the level misses both \emph{enlarged} end faces, alternative (ii) is impossible: a single chain face must contain at least $H_K$ level corners. For example, use distance from $a$ when $K<\ell<\mathrm{dist}_{\rm Ham}(a,b)-K$. A total count and a local count answer different questions.
+
+\paragraph{Why a forced move can still look enormous.}
+The size of the response to one prescribed change is not the number of disjoint paths available between sets of starts and finishes. As an elementary control, take any fixed path of length $L$ and its product with $Q_s$. Traversing it still requires at least $L$ steps, yet the capacity between the end layers is $2^s$. This illustrates length versus width, not an identification of closure size with path length. No closure measurements enter these proofs.
+
+\begin{plain}
+I would ask whether a proposed obstruction charges \emph{all} the ways through or follows one particular repair. It is possible to have an expensive move and a wide passage. It is also possible to have no passage at all.
+\end{plain}
+
+\newpage
+\paragraph{Three conjectures recorded after review.}
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{Walls at 4.2.} There is $c>0$ such that, with probability bounded away from zero over the formula and a uniformly random pair $a,b$ of its solutions, $B(a,b)\ge cn$. For such a pair, $cn$ would be a lower bound, not the transition height. In the range of Corollary~\ref{ii:walls}, capacity between the stated disjoint faces is zero for $h<B(a,b)$ and full for $h\ge B(a,b)$. Some pairs are joined at budget one, so the statement must allow pairs in one cluster \cite{count}.
+\item \emph{A relaxation barrier for large width.} Wang, Yin, Yu and Zhang prove that between distinct regions in their window every single-flip path fails more than $n/k^{60}$ clauses \cite{wyyz}. My two-sided transfer $3(B-R')_+/(16n)\le\mathcal M\le3B/n$ was proved at width three, with $R'=O_P(1)$ \cite{escape}. If it extends to width $k$ with a constant $c_k$, then $\mathcal M(a,b)\ge c_k/k^{60}-o(1)$ for a typical pair of solutions there.
+\item \emph{Toward P versus NP.} For some $k$ and a density in the shattered window, no polynomial-time algorithm finds a satisfying assignment of a random formula with non-negligible probability. This would imply P $\ne$ NP. Geometry alone cannot prove it. Random XORSAT has walls and is solved by elimination \cite{am}. Path capacity alone gives no lower bounds, as linear-size superconcentrators show \cite{pip}. What separates 3-SAT from XORSAT in complexity is algebra, through the CSP dichotomy \cite{bulatov,zhuk}. A geometric invariant that tells the two apart would be the next useful piece.
+\end{enumerate}
+
+\paragraph{Scope.}
+These are geometric deductions, not a fresh panel. Figure~\ref{ii:comparison} does not test the asymptotic theorem. At $n=1000$ the guaranteed reserve $t_*$ is zero. Neither connectivity nor separation at $4.2$ follows. There is no claim about algorithmic running time. I make no priority claim.

@@ -3,3 +3,7 @@
 *.py -text
 *.tex -text
 *.pdf binary
+
+# Preserve the unified edition's manifest bytes and Markdown hard break.
+what-the-passage-remembers/** -text
+what-the-passage-remembers/README.md whitespace=-blank-at-eol

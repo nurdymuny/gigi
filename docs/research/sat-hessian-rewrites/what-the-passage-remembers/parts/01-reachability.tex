@@ -1,0 +1,496 @@
+\passagepart{How Wide Is a Way Out?}{Reachability and cuts in the low-violation graph}
+\label{i:part}
+\section{I showed you the middle. Can you get there?}
+I have four tables. Each is held or open. You can change one card at a time, and the chart after every change has to be on the printed list. I give you the same starting chart, the same ending chart and exactly the same chart halfway across. Can you get from all held to all open in both diners?
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=2.06cm,y=0.82cm]
+\foreach \i in {0,...,4}
+ \node[font=\small,color=dgmuted] at (\i,1) {\i};
+\node[anchor=east, color=dgmuted, font=\small] at (-.43,1) {Open};
+\foreach \r/\name in {0/A,-1/B}
+ \node[anchor=east] at (-.43,\r) {\name};
+\draw[very thick,dgchord] (0,0)--(4,0);
+\draw[very thick,dgchord] (0,-1)--(1,-1);
+\draw[very thick,dgarc!80!black] (2,-1)--(4,-1);
+\foreach \x/\a/\b in {0/HHHH/HHHH,1/OHHH/HHHO,2/OOHH/OOHH,3/OOOH/OOOH,4/OOOO/OOOO}{
+ \foreach \y/\w in {0/\a,-1/\b}{
+  \node[draw=dgrule,fill=white,inner xsep=5pt,inner ysep=3.5pt,font=\ttfamily] at (\x,\y) {\w};
+ }}
+\foreach \y in {0,-1}
+ \node[draw=dgtan,thick,fill=dgtan!7,inner xsep=5pt,inner ysep=3.5pt,font=\ttfamily] at (2,\y) {OOHH};
+\end{tikzpicture}
+\caption{Every allowed chart, and every one-card move. The columns give the same counts. In B the only first move opens table four. Getting from there to the middle would change three cards.}
+\label{i:fig:diner}
+\end{figure}
+
+A count by distance gives me five ones in either diner. Even the identity of the middle chart doesn't settle the question. I need to know what touches what. Now suppose I know there \emph{is} a route. How much of the middle would I have to remove to break it? That is the question I can answer quantitatively in a random model.
+
+\paragraph{The measurement.}
+A clause is an OR of three signed bits on distinct variables. Let $V(x)$ count the failed clauses at $x\in\{0,1\}^n$, with multiplicity. Write $G_h$ for the induced cube graph on $V\le h$. Two vertices are adjacent if they differ in one bit. For solutions $a,b$, write
+\[
+ B(a,b)=\min_{\gamma:a\leadsto b}\ \max_{x\in\gamma} V(x),
+\]
+where the minimum is over single-flip walks in the full cube. A walk can revisit a coordinate. This is the fixed-endpoint reconfiguration question in failure units \cite{ho}. The printed lists illustrate adjacency, not a random formula.
+
+\paragraph{The model.}
+I draw $m=\floor{4.2n}$ independent uniform triples with independent fair literal signs. Repetition across clauses is allowed. With high probability means with probability tending to one over the formula as $n\to\infty$. All statements about low vertices below are simultaneous, without planting a solution or sampling a walk. No assertion about the existence of two components follows from this quantifier.
+
+\subsection{The same question in the data}
+The diner is made up. This next example isn't. In a registered twelve-variable panel I found a formula with six satisfying assignments, one at every distance from zero through five from the chosen start \cite{joint}. Cover the second row of Figure~\ref{i:midpoint}. At distance four would you take the assignment that gets every clause right?
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/midpoint}
+\caption{\textbf{The right distance, the wrong neighbor.} Seed 631701, $n=12$, $m=50$. The top row is the entire solution graph. The bottom is one archived path at budget one, not the entire sublevel. Each line is a one-bit change. Integers are masks; the rightmost bit is variable one. Source: D1 and \csvfile{midpoint}.}
+\label{i:midpoint}
+\end{figure}
+
+The satisfying assignment 3470 is three flips from 3562. Assignment 3498, in the very same column, is one flip away. It fails one clause. The last solution in the upper row is isolated, so no zero-failure walk arrives. The lower row gives a walk with peak one. Together these two facts prove $B(3481,3562)=1$. This is an exact finite answer.
+
+I checked the drawing against the 4,096 possible assignments, not just the six entries in the recorded path. The endpoint pair was selected in the earlier study. Its formula has density $50/12$, the rounded-down count in the model, and is not a large-$n$ result. The source labels D1--D3 below refer to the archived inputs listed in Appendix~\ref{i:ledger}. The source archive contains the CSVs.
+
+\section{What can move together?}
+A variable \emph{supports} a clause at $x$ if it supplies its only true literal. Call a variable eligible at $x$ if it occurs, supports no clause and is in no failed clause. Join variables that share a clause in a simple graph $L$. For any independent set $I$ of eligible variables let $F(x,I)$ be the cube obtained by freeing $I$ and keeping everything else at $x$.
+
+\begin{lemma}[Flatness]\label{i:flat}
+Every corner of $F(x,I)$ has exactly the original failed clauses. On its continuous extension, the energy and all mixed Hessian entries are constant, and the free Hessian columns vanish.
+\end{lemma}
+\begin{proof}
+Put $z_i=2x_i-1$ at corners, extend to $[-1,1]^n$, and let $\sigma_{Ci}=1$ for a positive literal and $-1$ for a negative one. Define
+\[
+ u_{Ci}=(1-\sigma_{Ci}z_i)/2,\qquad
+ E(z)=\sum_C\prod_{i\in C}u_{Ci}^2 .
+\]
+At a corner $E=V$. A clause meeting $I$ meets it once and has a fixed true literal elsewhere. Its term and each mixed derivative vanish: at most one derivative hits that fixed squared factor. A second derivative involving a free coordinate also leaves a zero factor. Other clauses are independent of $I$. Diagonal entries on fixed coordinates need not be constant.
+\end{proof}
+
+\subsection{Touching is not the only legal transition}
+A partial assignment leaves some variables free. Call it admissible at budget $h$ if its fixed true literals cover at least $m-h$ clauses. Every completion then belongs to $G_h$. Keep the inclusion-maximal admissible cubes. A conflict between cubes is a bit they both fix, but differently.
+
+\begin{proposition}[One conflict]\label{i:conflict}
+Joining cubes that conflict on at most one bit recovers the component partition of the low corners.
+\end{proposition}
+\begin{proof}
+Every low corner itself gives an admissible full assignment and is covered by a maximal cube. The minimum distance between completions of two partial assignments is the number of conflicts: each conflict is unavoidable and all other bits can be made to agree. A permitted link therefore gives a shared corner or a legal edge. The cubes are internally connected. Conversely any two cubes covering the endpoints of a legal edge conflict in at most one place. These observations lift paths in either direction.
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/partitions}
+\caption{\textbf{Does intersection alone recover the components?} D2, \csvfile{registered}. Pos is a positive triple, J9 the coupled example, Mix the six mixed clauses, and 00--11 abbreviate seeds 631700--631711. Empty means no low corner. The dash is an unregistered budget, not a failed test.}
+\label{i:partitions}
+\end{figure}
+
+At budget one, J9 has 530 low corners and 320 maximal admissible cubes. Requiring a shared corner splits those cubes into 50 groups. The original graph has \emph{one} component. Permitting a single conflicting bit restores that component. I did not change the budget or add corners. I changed which connections the representation remembered.
+
+The original registered comparison checked the full component labels, not just their number \cite{flatdata}. The archive's \texttt{same} field describes the intersection-only control. The one-conflict equality was asserted separately in the original program. Figure~\ref{i:partitions} retabulates that receipt; the present census independently reconstructs direct component counts for the twelve numbered fixtures at three budgets.
+
+\subsection{Enough directions at every low corner}
+\begin{lemma}[Uniform inputs at 4.2]\label{i:inputs}
+With high probability the following hold together. Every $x$ with $V(x)\le 10^{-4}n$ has more than $0.018n$ unsupported variables and at least $q=\floor{0.0176n}$ eligible ones of clause degree at most 31. Every $q$ vertices span fewer than $0.0625n$ edges of $L$. The maximum clause degree $\Delta$ is at most $\ceil{\ln n}$.
+\end{lemma}
+\begin{proof}
+I include the estimates from the component and face notes \cite{notes,wide} because it matters here that they hold \emph{before} choosing a path. Use natural logarithms. For a fixed $x$, first draw a Poisson number of clauses of mean $tn$, $t=4.4$. Failure and support of a particular variable are disjoint categories of probabilities $1/8$ and $3/(8n)$. Poisson splitting makes the failure count and the number of unsupported variables independent, with laws
+\[
+ \operatorname{Pois}(\mu n),\qquad \operatorname{Bin}(n,p_0),
+ \qquad \mu=t/8,\quad p_0=e^{-3t/8}.
+\]
+Put $\alpha=4.2$, $\eta=10^{-4}$, $u=0.018$ and let $D(u\Vert p)$ be binary relative entropy in nats. Chernoff bounds, conditioning on the clause count $m$, and a union bound over $2^n$ assignments give an upper bound $\exp(n[c+o(1)])$ for any low corner with at most $un$ unsupported variables, where
+\begin{align*}
+ c&=\ln 2-\mu+\eta(1+\ln(\mu/\eta))-D(u\Vert p_0)
+       +\alpha\ln(\alpha/t)+t-\alpha\\
+  &< -0.00024 .
+\end{align*}
+The last three terms enter with a plus sign for the Poisson rate function: I divide by the probability of the exact count, using Stirling's formula. The unused fraction converges in probability to $e^{-12.6}<0.000004$: one variable is missed with probability $(1-3/n)^m$, and two specified variables with probability $[\binom{n-2}3/\binom n3]^m\to e^{-25.2}$. A degree has binomial mean at most $12.6$, so $\PP(\Delta\ge d)\le n(12.6e/d)^d=o(1)$ at $d=\ceil{\ln n}$.
+
+I also reserve a bounded-degree pool. By the exponential binomial tail bound,
+\[
+ \PP(\deg_{\rm clause}(i)\ge32)
+ \le e^{-12.6}(12.6e/32)^{32}<0.00004 .
+\]
+Indeed use the exponential moment at $\ln(32/12.6)$. Replacing one clause changes the number of such variables by at most six, so bounded differences \cite{mcd} put their fraction below $0.00005$ with high probability. Discarding them, the unused variables, and at most $3\eta n$ variables of failed clauses leaves a fraction at least
+$0.018-0.00005-0.000004-0.0003>0.0176$.
+
+For a fixed $q$-set put $p=0.0176$. Its pair count $Y$ in a random clause takes values $0,1,3$. By sampling without replacement, $\PP(Y=1)\le3p^2$ and $\PP(Y=3)\le p^3$. Thus $\E 8^Y\le1+21p^2+511p^3$. Summing across clauses counts repeated pairs at least once. A union bound over the sets, with $H$ binary entropy in nats, has exponent per variable at most
+\[
+ H(p)+4.2(21p^2+511p^3)-0.0625\ln8
+ <0.089+0.0391-0.1299<0 .
+\]
+This slightly simpler tilt suffices for the pair constant in \cite{wide}.
+\end{proof}
+
+\paragraph{Volume is a different count.}
+Every unsupported flip can only remove failures or leave them alone. Thus every nonempty component of $G_h$ in this range has minimum degree greater than $0.018n$, and therefore more than $2^{0.018n}$ corners. Indeed a cube subgraph of minimum degree $d>0$ splits on a varying coordinate into two nonempty parts of minimum degree at least $d-1$. Induct from $d=0$. A large volume says nothing by itself about the size of a cut between two parts.
+
+\section{Carrying a large face along a walk}
+I can choose the directions again as I move. That freedom makes a difference. Having many directions at each corner would not by itself tell me how to move from one choice to the next.
+
+\begin{theorem}[Transport of chosen faces]\label{i:transport}
+Put $s=\floor{0.00217n}$. With high probability, one can designate an $s$-face $F_x$ as in Lemma~\ref{i:flat} at every low corner $x$ simultaneously. For every integer $0\le h\le 10^{-4}n$ and every walk in $G_h$ from $a$ to $b$, there is a chain of flat $s$-faces in $G_h$ from $F_a$ to $F_b$. Every free variable has clause degree at most 31. Each link either shares an $(s-1)$-face or has $2^s$ parallel edges matching its corners. A matching across a step preserves the two endpoint failure sets separately.
+\end{theorem}
+
+\begin{proof}
+Fix a formula satisfying Lemma~\ref{i:inputs}. Take the first $q$ eligible variables of clause degree at most 31 at $x$ in index order, denoted by $Q_x$. Give all $n$ variables independent uniform priorities in $[0,1]$, breaking ties by index. Within $L[Q_x]$ keep each variable earlier than all its neighbors. The resulting set $I_x(\omega)$ is independent. Writing $d_v$ for its ambient degree in $L[Q_x]$, the local-minimum proof of the Caro--Wei bound gives
+\begin{equation}\label{i:mean}
+ \E_\omega |I_x|=\sum_{v\in Q_x}\frac{1}{1+d_v}
+ \ge \frac{q^2}{q+0.125n},\qquad
+ \frac{0.0176^2}{0.0176+0.125}>0.002172 .
+\end{equation}
+Call a priority vector good at $x$ if $|I_x|\ge s+10^{-6}n$. This small reserve is linear. Changing one priority affects at most $D_*=1+2\Delta$ decisions. The bounded-differences inequality \cite{mcd} therefore gives, uniformly in $x$ for all sufficiently large $n$,
+\[
+ \PP_\omega(\text{bad at }x)\le
+ \exp\{-2(10^{-6}n)^2/(nD_*^2)\}=:\delta_n,\qquad (n+1)\delta_n=o(1).
+\]
+
+\paragraph{Within one corner.}
+Between two independent priority vectors, replace one entry at a time, in index order. Each of the $n+1$ intermediate vectors, including the endpoints, has the original product law. With probability at least $1-(n+1)\delta_n$ every vector is good at $x$. By averaging, there is a fixed starting vector $\omega_x$ from which a set $T_x$ of final vectors of measure at least $1-(n+1)\delta_n$ can be reached this way through good vectors. Designate any $s$-subset of $I_x(\omega_x)$ as the directions of $F_x$.
+
+Consecutive good vectors have at least $s+10^{-6}n-D_*\ge s$ common retained variables. Within a given retained set, any two $s$-subsets are connected by replacing one differing member at a time. The corresponding faces through $x$ share $s-1$ directions. Using a common $s$-subset at each change of priorities joins $F_x$ to any choice of $s$ directions in $I_x(\omega)$ for $\omega\in T_x$.
+
+\paragraph{Across one edge.}
+Let $x,y$ differ at $i$. Eligibility can change only in the closed neighborhood $N_L[i]$, of size at most $D_*$. The ordered prefixes consequently satisfy $|Q_x\triangle Q_y|\le2D_*$: the common eligible variables selected on the two sides are nested prefixes of the same list. Choose $\omega\in T_x\cap T_y$, possible since both measures exceed $1/2$. At fixed priorities the retained sets can differ only in the closed neighborhood of the prefix difference. Thus
+\[
+ |(I_x(\omega)\cap I_y(\omega))\setminus N_L[i]|
+ \ \ge\ s+10^{-6}n-2D_*^2-D_*\ \ge\ s .
+\]
+Use the same $s$ directions at both ends. None shares a clause with the pivot. Flipping the pivot at each setting of those directions gives the matching. Join the two faces to their designated faces by the within-corner argument and concatenate over the walk.
+\end{proof}
+
+The priorities are a proof device. I do not require a single random ordering to work at exponentially many corners. Once the formula meets the uniform conditions, each corner has its own choice, and each edge needs just one common final ordering. The theorem does not connect arbitrary prescribed large faces through a large intersection. The earlier $0.000255n$ handoff in \cite{wide} addressed that different constraint.
+
+\subsection{What happened on the recorded satisfying edges?}
+I went back to the endpoints in the registered face study \cite{flatdata}. The original test asked how many directions a greedy choice could free together. The new check asks whether changing the choice one priority at a time can carry a face across an edge. The two measurements have different denominators.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/transport}
+\caption{\textbf{Individual moves, simultaneous moves and transfer.} Left: the original endpoint counts (D2, \csvfile{endpoints}). Right: the smallest pool of common directions encountered at any priority change or matching across any tested incident edge, compared with the required dimension $s$ (\csvfile{transport}). Both axes count directions; the scales differ. Rows identify size, seed and endpoint.}
+\label{i:transportplot}
+\end{figure}
+
+For each of the seven stored solutions I reconstructed the signed clauses from the generator, checked the mask, and considered every incident satisfying edge. I fixed one priority vector per endpoint and one shared vector per edge. In index order I replaced entries by the shared priorities on each side, measuring consecutive intersections and the common directions avoiding the pivot neighborhood. I did not retry a draw. A fixed true literal outside the chosen directions in every clause at each end checks the whole matching at once.
+
+The 341 edge records at $n=1000$ required $s=2$ and the smallest observed intersection was 11. The 486 at $n=2000$ required $s=4$ and the smallest was 25. All 827 passed on these orders. They share seven starting points and four formulas. These are not 827 independent samples, nor a check of the exponentially many corners in Theorem~\ref{i:transport}. A miss with one ordering would not refute the existence proof.
+
+At $n=2000$, seed 2, the first archived endpoint search stopped at two million flips. I retained that missing row. The second search started from the resulting random state. I make no pairing claim between its endpoint B and the later walk logs \cite{flatdata}.
+
+\section{How much of the middle has to be there?}
+A set $D$ separates two faces in $G_h$ if deleting it leaves no path between their surviving corners. I allow deletion of endpoint corners. This is a set-to-set question: a single vertex could be isolated by deleting just its neighbors.
+
+\begin{theorem}[A local price for separation]\label{i:cut}
+On the event of Theorem~\ref{i:transport}, let $a,b$ be connected in $G_h$ in the stated budget range, and take $s\ge2$. For any separator $D$ of $F_a,F_b$, every chain as in that theorem has a face $F$ with
+\begin{equation}\label{i:width}
+ |D\cap F|\ \ge\ L_s:=\frac{3\sqrt{2}}{16}\frac{2^s}{\sqrt{s}}.
+\end{equation}
+In particular, for disjoint designated faces there are at least $\ceil{L_s}$ vertex-disjoint paths between the faces, with distinct starting and ending corners.
+\end{theorem}
+
+\begin{proof}
+In an $s$-cube a set of density $p$ has at least
+$\sqrt{2/s}\,p(1-p)2^s$ outside neighbors, by Christofides, Ellis and Keevash \cite[Theorem 3]{cek}. Here is the short induction behind that estimate. Normalize the boundary size by $2^s$ and put $c_s=\sqrt{2/s}$. Dimension one is immediate. Split into two halves of densities $p+\delta,p-\delta$, with $\delta\ge0$. Edges between halves give a normalized boundary at least $\delta$. If $\delta<c_sp(1-p)$, the boundaries inside the two halves instead give at least
+\[
+ c_{s-1}\{p(1-p)-\delta^2\}
+ \ \ge\ c_{s-1}p(1-p)(1-1/(2s))
+ \ \ge\ c_sp(1-p).
+\]
+The last step uses $1-1/(2s)\ge\sqrt{1-1/s}$.
+
+Suppose each face of the chain loses fewer than $L_s$ corners, hence less than one quarter of its volume. In $G_h\setminus D$ color every vertex reachable from any survivor of $F_a$ blue. In the initial face the blue fraction exceeds $3/4$. In the final one it is zero. Two faces sharing half their corners differ in blue fraction by at most $1/2$. On a full matching a blue corner can be paired with a nonblue one only if the latter was deleted. The difference there is less than $1/4$.
+
+The first face at or below $3/4$ blue is therefore at least $1/4$ blue. Every nonblue corner of that face adjacent to a blue one in the face lies in $D$. Since $p(1-p)\ge3/16$ on that interval, this costs at least $L_s$ corners, a contradiction. The path count is the set form of Menger's theorem, or follows by splitting each vertex into an input and an output with unit capacity.
+\end{proof}
+
+\begin{corollary}[Midpoint test]\label{i:middle}
+Let $\Phi$ be integer valued on $G_h$ and change by at most one per edge. If
+$\Phi(a)<\ell-s$ and $\Phi(b)>\ell+s$ for an integer $\ell$, a low walk requires at least $L_s$ corners with $\Phi=\ell$ \emph{in one flat face} of its chain.
+\end{corollary}
+\begin{proof}
+Each endpoint face is within $s$ internal steps of its center. They lie on opposite sides of $\ell$. Removing the level separates them, so Theorem~\ref{i:cut} applies.
+\end{proof}
+
+For example take $\Phi$ to be Hamming distance from $a$. The necessary local count has exponent $0.00217n-O(\log n)$. A large count alone does not establish a route to $b$.
+
+\begin{corollary}[A range where the distance test cannot separate]\label{i:blind}
+On the same event, from every solution $a$ there are at least $\binom qi$ solutions in its own zero-failure component at distance $i$ for each $0\le i\le q$. For every integer $s<\ell<q-s$ there is already a flat solution face with at least $L_s$ corners at distance $\ell$ from $a$, regardless of the destination.
+\end{corollary}
+\begin{proof}
+At distance $i<q$ at least $q-i$ eligible flips lead out one layer and preserve satisfaction. A corner in the next layer has at most $i+1$ parents. Double counting these edges from the initial singleton proves the binomial bound. Use any reachable solution at distance $q$ as a temporary destination in Corollary~\ref{i:middle} with $h=0$.
+\end{proof}
+
+Thus even the local thin-level test cannot work at those radii for this potential. Other potentials and larger radii remain possible. Existence of a starting solution with high probability at $4.2$ follows separately from the threshold in \cite[Theorem 1.1(i)]{av}. The geometric proofs do not use that threshold.
+
+\begin{plain}
+If a passage exists, I can widen it by changing which cards I leave free. Somewhere on that passage the middle has to occupy a substantial part of a single chart family. The theorem doesn't put the passage there.
+\end{plain}
+
+\subsection{A controlled chain with an exact capacity}
+I wanted to check a whole chain, not just the inequality on an individual cube. I used the 44 recorded free directions of the first $n=1000$, seed 1 solution in D2, taking the first $2s+2$ of them in index order. Here $s$ is a test dimension from 2 to 8, not the formula-based choice in Theorem~\ref{i:transport}. I measured only the prescribed edges below, not every edge available in the formula.
+
+Call the first $s$ bits $X_1,\ldots,X_s$, the next $s$ bits $Y_1,\ldots,Y_s$, with zero meaning agreement with the recorded solution. Use the last two bits as entrance and exit markers. Begin with the $X$ bits free and $Y=0$. Enter by a full matching changing the markers from $00$ to $10$. In the middle, face $F_k$ has
+\[
+ X_1=\cdots=X_k=1,\qquad Y_{k+1}=\cdots=Y_s=0,
+ \qquad 0\le k\le s,
+\]
+with the other $s$ data bits free. Exit from $F_s$ by changing the markers from $10$ to $11$. Keep all within-face edges, including in the two outer faces, and just the specified matchings.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/capacity}
+\caption{\textbf{An exchange with two lanes.} At each internal step $X_{k+1},Y_k$ use disjoint parts of a square. Right: the rounded lower bound $\ceil{L_s}$, measured capacity, and the control with just one entrance edge. The lower bound does not apply to the control. Data: \texttt{supplement/chains.csv} and \texttt{routes.csv}.}
+\label{i:caps}
+\end{figure}
+
+I recorded this follow-up separately. I used unit vertex capacities and checked a list of disjoint paths and a separating set of equal size in the original graph for each entry. The prediction was only that the intact chain would meet the lower bound and the control would admit one route. I noticed the doubling \emph{after} seeing the numbers.
+
+\begin{proposition}[Capacity of this chain]\label{i:chain}
+With the specified edges the capacity is exactly $2^{s-1}$ for every $s\ge 2$.
+\end{proposition}
+\begin{proof}
+Every route must pass through $F_0\cap F_1$: in the entrance layer one can only enter $F_0$, and every later middle face fixes $X_1=1$. This intersection has $2^{s-1}$ corners, giving the upper bound.
+
+Start one route at each entrance corner with $X_1=1$. Use the matching, arriving already in $F_1$. In face $F_k$, $1\le k<s$, consider the pair $(X_{k+1},Y_k)$. If it reads $10$, leave it alone. If it reads $00$, use $00\to01\to11$. Either way we are now in $F_{k+1}$. Finally use the exit matching. No two routes meet: the $s-1$ bits $X_{k+1}(1-Y_k)$ retain their initial values at every visited corner, including both outer faces. They distinguish all the starting routes.
+\end{proof}
+
+This is a property of the controlled graph. Restoring other legal moves can bypass the displayed cut. The small control leaves just the entrance edge at $X=0$; the connected faces still give one path, and all paths must use that edge.
+
+\section{A quantity that can skip the middle}\label{i:aux}
+The preceding argument needs small steps in the measurement, not just small steps in the assignment. A core of dependent changes can grow by a long chain in a single flip. I next ask what a walk must leave behind even if it skips the size I want to measure.
+
+\paragraph{Reference and direction.}
+Fix a solution $a$ of any 3-CNF with distinct variables in each clause. Write $U$ for its unsupported variables. Call the remaining variables forced \emph{at $a$}, not frozen in a component. On those remaining variables draw $u\to v$ in $H$ if $u$ supplies the sole true literal of a clause at $a$ and $v$ is another forced variable of that clause. For an assignment $y$ write
+\[
+ y=a\oplus(W\cup B),\qquad W\subseteq[n]\setminus U,\qquad B\subseteq U ,
+\]
+where $\oplus$ flips the displayed coordinates. All references to true and false in the following definition are evaluated at $a$.
+
+\paragraph{Which clauses can save a change?}
+When two true literals have both turned false, only the third literal can rescue the clause. Define $E_2(W,B)$ as the union of the forced members of every clause with \emph{exactly two} true literals at $a$ and all three variables in $W\cup B$. Thus $E_2\subseteq W$. A clause with three true literals and all three flipped already fails; it cannot be a rescue. In particular the two-true rule and the archived at-least-two rule agree at every satisfying endpoint, but need not agree along a walk.
+
+Define $K(W,B)$ to be the largest subset of $W$ in which every vertex outside $E_2$ has an incoming arrow from inside the subset. Equivalently, in $H[W]$ take everything reachable from $E_2$ or from directed cycles, including the starts. Indeed, following predecessors backwards in a qualifying subset must reach a protected vertex or repeat a vertex. The reachable set itself qualifies. Thus $K$ is monotone under inclusion of the \emph{full} disagreement set. It is outgoing-closed in $H[W]$, and $H[W\setminus K]$ is acyclic.
+
+This specializes the construction of Wang, Yin, Yu and Zhang \cite[Definition 8.3 and Lemmas 8.4--8.7]{wyyz}. Their exceptional rule at width three uses scopes inside $U\cup W$, even if the unforced bits have not changed. Mine keeps track of $B$. A flip in $U$ can now start a jump. Their large-width probability theorem is not an input at width three.
+
+\subsection{An exact-size witness in the same component}
+Write $\src(G)$ for the vertices of indegree zero in a directed graph. A witness at size $j$ for $a,h$ is an assignment $a\oplus(S\cup B)$ with $S$ forced at $a$, $B\subseteq U$, and
+\begin{equation}\label{i:witness}
+ |S|=j,\qquad V(a\oplus(S\cup B))\le h,\qquad
+ |\src(H[S])\setminus E_2(S,B)|\le 2\Delta\ceil{\log_2(n+1)}.
+\end{equation}
+The size counts \emph{changed forced variables}, not the size of the witness's own core.
+
+\begin{theorem}[No skipped witness size]\label{i:exact}
+If $y$ lies in the component of $a$ in $G_h$ and $|K(W_y,B_y)|=M$, then for every $1\le j\le M$ there is a witness of size $j$ in that component. It need not lie on the given walk. This holds for every formula in the stated width-three model and every budget. At density $4.2$ the allowance for unprotected sources is $O(\log^2 n)$ with high probability, uniformly in the reference and the walk.
+\end{theorem}
+
+I give the details because a proof that assumes the pivot is forced, or invokes a discrete intermediate value theorem for the core itself, would miss a case. The exact-size step below is a stopping choice in the halving argument of \cite[Lemma 8.7]{wyyz}, not a new isoperimetric inequality.
+
+\begin{lemma}[Trimming stays connected]\label{i:trim}
+Let $K=K(W,B)$, $H_0=H[W\setminus K]$, and let $A$ be outgoing-closed in $H_0$. Put $S=K\cup A$. From $a\oplus(W\cup B)$ one can restore the variables in $W\setminus S$ to their reference values one at a time without introducing a new failed clause at any step. Moreover
+\[
+ E_2(S,B)=E_2(W,B),\qquad
+ \src(H[S])\setminus E_2(S,B)\subseteq\src(H_0[A]).
+\]
+\end{lemma}
+\begin{proof}
+The set $S$ is outgoing-closed in $H[W]$. All forced members of a protected triple are retained in $K$, and $B$ is unchanged, proving the equality. The deleted part is acyclic and has no incoming edge from $S$. Delete its vertices in source-first topological order. Each deleted vertex has no incoming edge from any still present forced variable.
+
+If a previously satisfied clause first fails on restoring $v$, its literal at $v$ was false at $a$, and all literals true at $a$ are still flipped. There is at least one, as $a$ satisfies the clause. If there was just one, its variable is a still present forced predecessor of $v$, impossible. If there were two, the whole triple was flipped before this restoration, so $v$ was already in $E_2(W,B)\subseteq K$, also impossible. Three are impossible since $v$ was false. Finally each unprotected vertex of $K$ has a predecessor in $K$. Any remaining unprotected source must therefore lie in $A$ and be a source there.
+\end{proof}
+
+\begin{lemma}[Exact truncation of a directed acyclic graph]\label{i:dag}
+If a finite acyclic digraph $G$ has $b$ sources and maximum outdegree $d$, then for each $1\le m'\le |V(G)|$ it contains an outgoing-closed set of exactly $m'$ vertices inducing at most $\max(b,d)\ceil{\log_2(m'+1)}$ sources.
+\end{lemma}
+\begin{proof}
+Count a vertex among its descendants. For any target $t$ between one and the order of the graph, first find a closed block of size between $t$ and $2t-1$ with at most $\max(b,d)$ sources. If each source has fewer than $t$ descendants, take a minimal union of their descendant sets reaching $t$. These sets together cover the graph. Otherwise choose a vertex with at least $t$ descendants but with every child having fewer than $t$. Take its descendants if there are exactly $t$. If there are more, the child sets together contain at least $t$ vertices; take a minimal union reaching $t$. In either union the last set adds fewer than $t$ vertices and only roots of included sets can be sources.
+
+With $r$ vertices still wanted, use $t=\ceil{r/2}$. This does not overshoot and leaves at most $\floor{r/2}$ wanted. Remove the block and repeat. No outgoing edge leaves a removed block in the residual graph, so no new residual source appears. The union stays closed in the original graph and its sources are among the sources of the individual blocks. At most $\ceil{\log_2(m'+1)}$ blocks suffice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{i:exact}]
+Start at $a$, where the core is empty. For a prescribed $j$ consider the first step with $|K|<j\le |K'|$, using primes for the new data. Monotonicity shows that this step adds one disagreement $p$, possibly in $U$. If $|K'|=j$, trim the new assignment to $K'$ by Lemma~\ref{i:trim} with $A=\varnothing$. There is no unprotected source.
+
+Suppose $|K'|\ge j+1$. Work on the \emph{old} side of the step. In $H_0$ take $A_0$ to be the outgoing closure of $(K'\cap W)\setminus K$. At most one new forced variable was added, hence
+\[
+ |A_0|\ge |K'|-1-|K|\ge j-|K|.
+\]
+Every source $v$ in $H_0[A_0]$ was one of the generators of this closure. If it is newly protected, a protecting clause must contain $p$. Otherwise $v$ has a predecessor in $K'$. An old predecessor in $K$ would force $v\in K$ by closure. Any other old predecessor in $K'$ would belong to $A_0$, contrary to the source property. Thus the predecessor must be $p$; this second possibility cannot occur for an unforced pivot.
+
+In both cases $v$ shares a clause with $p$. There are at most $2\Delta$ such vertices, and the outdegree is at most $2\Delta$. Apply Lemma~\ref{i:dag} inside $H_0[A_0]$ with $m'=j-|K|$. The resulting set $A$ is closed in $H_0$ since $A_0$ was closed there. Lemma~\ref{i:trim} gives \eqref{i:witness} at $K\cup A$, connected to the old assignment within the budget. The last assertion follows from Lemma~\ref{i:inputs}.
+\end{proof}
+
+\begin{plain}
+If one move takes the core from four to forty, I haven't shown that the core ever read seventeen. I've shown that there is a reachable chart with exactly seventeen changed forced variables and a bound on how many of them lack an incoming explanation.
+\end{plain}
+
+\section{What a jump looks like across a face}\label{i:counter}
+A flat face from Lemma~\ref{i:flat} through the reference solution $a$ has only unforced directions at $a$, so its core is empty. A face through some other $x$ is a different matter. Eligibility is measured at $x$, while the support arrows are measured at $a$.
+
+Consider a pivot and $d$ other free bits on one flat face. Orient all free bits from agreement with $a$ to disagreement. Let $K_i(T)$ be the core with pivot status $i\in\{0,1\}$ and the other changed free bits $T\subseteq[d]$. By monotonicity a vertex joins the core on \emph{every} parallel flip exactly when it lies in
+\[
+ K_1(\varnothing)\setminus K_0([d]).
+\]
+For a threshold $l$ the number of parallel copies crossing it is exactly
+\[
+ \#\{T:|K_1(T)|\ge l\}-\#\{T:|K_0(T)|\ge l\}.
+\]
+This subtraction works because the second family is contained in the first. Neither the jump size nor the event of crossing has to increase with $T$.
+
+\begin{proposition}[One crossing, no barrier]\label{i:one}
+For every $d\ge1$ there is a 3-CNF and a reachable $(d+1)$-dimensional face of solutions on which precisely one of the $2^d$ parallel pivot edges crosses core size $2d$. Changing signs alone can make the number of crossings any $2^b$, $0\le b\le d$, with the same face still made entirely of solutions.
+\end{proposition}
+
+\begin{proof}
+Take the all-zero reference. Put $m_*=3d$ and introduce variables $w_i,g_i,u_i,v_i$ for $1\le i\le m_*$, a terminal bit $t$, and switches $p_i$ with private $r_i,s_i,z_i$ for $0\le i\le d$. All names are distinct. Set $w_{m_*+1}=t$ as notation, and $j(0)=1$, $j(i)=i$ for $i>0$. Use the clauses
+\[
+\begin{array}{ll}
+ \neg g_i\lor u_i\lor v_i,\qquad \neg w_i\lor w_{i+1}\lor g_i
+      & (1\le i\le m_*),\\
+ \neg p_i\lor r_i\lor s_i,\qquad \neg p_i\lor w_{j(i)}\lor\neg z_i
+      & (0\le i\le d).
+\end{array}
+\]
+The forced variables at the reference are the $g_i,w_i$ for $1\le i\le m_*$ and the switches. Set $t$ to one, then $w_{m_*},\ldots,w_1$ to one in reverse order, then all $r_i,z_i$ to one. Leave every other variable zero. No step fails a clause. Now free the switches, with $p_0$ the pivot. Every clause has a fixed true literal, and no two switches share a clause.
+
+In the changed forced set the $w_i$ form a directed chain. The guards are absent. Each active switch protects itself and $w_{j(i)}$ by the two-true rule, hence the suffix of the chain enters the core. If $T$ indexes the active nonpivot switches and $c_i(T)=|K_i(T)|$, this gives
+\[
+ c_0(\varnothing)=0,\quad c_0(T)=|T|+m_*-\min T+1\quad(T\ne\varnothing),
+ \qquad c_1(T)=|T|+m_*+1.
+\]
+Thus only $T=\varnothing$ crosses $2d$. To disable $b$ nonpivot switches, replace $\neg z_i$ by $z_i$ in their second clauses. A disabled switch now has an outgoing support arrow but no predecessor or protection. Its value does not start the chain. Exactly the settings with every enabled nonpivot switch off cross, giving $2^b$ copies.
+\end{proof}
+
+This is a constructed example, not a random sample at $4.2$. Energy and mixed Hessian entries vanish throughout the face in all versions. The example counts crossings on \emph{one specified family of edges}. It gives no small separator of two entire endpoint faces.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/switches}
+\caption{\textbf{Same face, different jumps.} Each square is one pivot edge, indexed in binary order by the other eight switches. I disable the first $b$ switches in these five panels. Orange means $c_0<16\le c_1$; gray means no crossing. Counts from \csvfile{switches}, $d=8$, disabled masks $0,3,15,63,255$. The ordering is not a drawing of adjacency.}
+\label{i:switchplot}
+\end{figure}
+
+I checked the signed clauses for every disabled subset at $d=1,\ldots,8$, not just the five masks shown. For each pivot position I computed the core by repeatedly removing unprotected sources and compared the resulting \emph{membership}, not only the size, with the predicted suffix and switches. All 510 disabled subsets across the eight dimensions gave the predicted counts over 87,380 parallel edges. With all switches enabled, dropping the protection rule left an empty core throughout: no crossing survived this control.
+
+\section{From one witness to a family}
+The two measurements can be used together, provided I say which tolerances I am spending. A witness from Theorem~\ref{i:exact} sits on a large flat face. Moving on it costs nothing in failed clauses. It can cost something in the other two entries of \eqref{i:witness}.
+
+\begin{theorem}[A necessary count with explicit slack]\label{i:thick}
+On the event of Theorem~\ref{i:transport}, suppose a walk in $G_h$ from a solution $a$ reaches core size at least $j\ge1$. Let $b_n=2\Delta\ceil{\log_2(n+1)}$. For every integer $1\le t\le s$, at least $\binom{s}{t}$ distinct assignments $y$ in that same component satisfy
+\begin{equation}\label{i:slack}
+ \big|\,|W_y|-j\,\big|\le t,\qquad V(y)\le h,\qquad
+ |\src(H[W_y])\setminus E_2(W_y,B_y)|\le b_n+62t.
+\end{equation}
+For each $j$ one flat face suffices for all the counts in $t$.
+\end{theorem}
+\begin{proof}
+Choose the exact witness $x$ and its designated face, with directions $I$. All $s$ directions have clause degree at most 31. Take any $t$-subset $T$ of $I$. Of its flips let $u$ add disagreements and $v=t-u$ remove disagreements.
+
+Adding disagreements cannot remove any predecessor or any protection, and introduces at most $u$ new forced vertices. An old vertex that stays in the changed forced set and becomes a newly unprotected source must lose a predecessor or lose protection. Either requires a clause containing that vertex and a removed disagreement, possibly an \emph{unforced} one. There are at most $2\cdot31v$ such neighbors. Thus the source count increases by at most $u+62v\le62t$. The size changes by at most $t$, and the face stays in the same component by Lemma~\ref{i:flat}. Distinct subsets give distinct corners.
+\end{proof}
+
+All shells through radius $t$ obey the same upper tolerances, so the total in \eqref{i:slack} is at least $Q_s(t)=\sum_{i=0}^t\binom{s}{i}$, including the center.
+
+For $t=\floor{\tau n}$, $0<\tau<0.00217$, the outer shell alone has exponential rate $0.00217 H(\tau/0.00217)$ in nats. The price is real: the added source allowance divided by $n$ tends to $62\tau$. For large $\tau$ the condition can be vacuous. This is not exponential multiplicity at the exact size and source tolerance. I count one face, without assuming faces at different witnesses are disjoint.
+
+\subsection{Which parts can the small panel test?}
+I used every solution in the twelve archived formulas as a reference. Four had none. The other eight supplied 66 reference assignments. For $h=0,1,2$ I tabulated the component containing each reference. The largest core attained there was positive in 168 of 198 reference--budget combinations. For each $j$ up to that maximum I looked for the fewest unprotected sources among reachable assignments with exactly $j$ forced changes.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/witnesses}
+\caption{\textbf{How demanding was the test?} Left: minimum source counts by budget (\csvfile{sizes}). Right: sources gained or lost after flipping $t$ directions on a chosen face (\csvfile{shells}). A decrease is possible because the starting witness minimizes sources at its original size. Rows count occurrences, not independent draws.}
+\label{i:witnessplot}
+\end{figure}
+
+Every required size occurred. The minimum was zero in 831 rows and one in 78. Seed 631711 supplied 521 of the 909 rows. The smallest allowance $b_n$ was 136 for only twelve variables. \emph{The source ceiling could not have failed.} The observed minima do not establish a bound of one in general. Size alone is automatic along a walk: $|W|$ changes by at most one per flip. The content of Theorem~\ref{i:exact} is simultaneous control of sources at large sizes.
+
+For each row I took the lowest mask among minimizers and retained eligible variables in ascending order unless adjacent to an earlier choice. Dimensions $0,1,2,3$ occurred $256,592,57,4$ times. On all 791 noncentral corner occurrences the failed clause indices stayed fixed; the source change ranged from $-1$ to $2$. These check local constancy, not asymptotic growth. At $n=12$ the theorem's prescribed $s$ is zero. Budgets one and two here probe only deterministic statements.
+
+\clearpage
+\section{What the earlier walks and endpoints measured}
+\subsection{One route does not measure the best route}
+These observations are exploratory, unregistered and predate the new checks \cite{wide}. The smallest common dimension along a selected walk is not a minimum over all possible walks.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/walks}
+\caption{\textbf{Two measurements of the same walk.} Left: the largest number of simultaneous failures. Right: the minimum number of common safe directions reported at any edge, divided by $n$. D3, \csvfile{faces}, columns \texttt{peak} and \texttt{min\_dim}. The unsolved case has no walk.}
+\label{i:walkplot}
+\end{figure}
+
+The 11 completed walks in 12 records include 11,842 edge steps. At $n=4000$, index 1, the walk took 237 steps, peaked at one failure and retained at least 175 common safe directions per edge. That sounds like a small peak. Yet the theorem's budget here is $\floor{0.4}=0$. All eleven walks have positive peaks and $n<10000$, so none stays within that budget. This particular walk gives an upper bound of one; without a lower bound I cannot call one the optimal peak. Compare Figure~\ref{i:midpoint}, where both bounds are available.
+
+\clearpage
+\subsection{How much of a large core depends on the definition?}\label{i:definitions}
+I keep the endpoints fixed and change only which vertices get protection. The denominator is $|W|$, the number of changed forced variables, not $n$ and not the total distance. The scope rule uses \cite[Definition 8.3]{wyyz}. The cycle rule includes descendants, not just vertices on cycles. The middle series uses the archived at-least-two rule. With satisfying endpoints this equals the two-true rule of Section~\ref{i:aux}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/cores}
+\caption{\textbf{One pair, three readings.} Each line joins measurements on one pair, not an uncertainty interval. Apart is distance divided by $n$. D3, \csvfile{auxv}, sorted by logged distance. The close pair is above the rule. The unsolved case ($1000$, index 3) has no pair and is not plotted.}
+\label{i:coreplot}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ / seed & Distance / $n$ & $|W|$ & Cycles & Two true & Scope\\
+\midrule
+4000 / 1 & 0.0592 & 111 & 0.162 & 0.180 & 0.360\\
+\midrule
+1000 / 1 & 0.2130 & 184 & 0.728 & 0.842 & 0.897\\
+2000 / 2 & 0.2645 & 470 & 0.809 & 0.930 & 0.964\\
+1000 / 4 & 0.2720 & 241 & 0.851 & 0.934 & 0.963\\
+4000 / 4 & 0.2795 & 990 & 0.834 & 0.937 & 0.968\\
+4000 / 3 & 0.2988 & 1069 & 0.899 & 0.963 & 0.977\\
+2000 / 3 & 0.3045 & 540 & 0.861 & 0.954 & 0.978\\
+2000 / 1 & 0.3070 & 544 & 0.853 & 0.967 & 0.985\\
+1000 / 2 & 0.3110 & 264 & 0.848 & 0.955 & 0.981\\
+4000 / 2 & 0.3335 & 1204 & 0.883 & 0.960 & 0.979\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The nine distant pairs retain $0.728$--$0.899$ of $|W|$ with cycles and descendants alone, $0.842$--$0.967$ with two-true protection and $0.897$--$0.985$ under the scope rule. The close pair retains $0.162$, $0.180$ and $0.360$, respectively. These are ranges of logged values, not confidence intervals. Large endpoint cores survive a stricter definition in these examples. That does not show a gap in the sizes of reachable witnesses.
+
+\paragraph{Closure classes (added after review).}
+A later exploratory study took the repair closure of single forced variables and of forcing cycles inside the disagreement of each pair \cite{count}. Inside the disagreement no closure can fail, because the other endpoint satisfies every clause. On 14 distant pairs with $n=1000$--$8000$ and 400 seeds each, a closure either stayed below $10\%$ of the forced disagreement (264 of 5{,}600) or fell in a single band covering $60$--$100\%$. None landed in between. The close pair split into closures of at most 18 vertices, and a walk of flat-face moves and three closures joined it at peak one. This used one greedy repair rule. It is an observation, not a theorem: another rule might find closed sets of intermediate size.
+
+\section{Where the proof stops at 4.2}\label{i:limits}
+At seed 631701 a solution at every distance still leaves the destination isolated. In the switch example a large jump occurs on a walk with no failed clauses. One reading can make passage look too easy, the other too hard.
+
+\begin{plain}
+A route and a matching obstruction settle the peak in Figure~\ref{i:midpoint}. A set of disjoint paths and a cut of the same size settle the capacity in Figure~\ref{i:caps}. The first certifies one pair; the second certifies a constructed chain. Neither is a statement about typical separation.
+\end{plain}
+\paragraph{Proved with high probability.}
+One event of the unconditioned random formula gives the designated faces, the chain along every existing low walk, the price of separating the endpoint faces and the relaxed witness count. The core localization itself is deterministic. The counterexample is also deterministic, not a frequency estimate. The exponent is asymptotic; the small reserve in \eqref{i:mean} makes the proof unsuitable for predicting a crossover at the sizes in the logs. For scale: as written, the degree bound in Lemma~\ref{i:inputs} needs $\ln n>12.6e^2\approx93.1$, and the reserve in \eqref{i:mean} needs $n$ near $1.3\cdot10^{17}$ in the bounded-differences step (\href{https://github.com/nurdymuny/gigi/tree/36784f026b3560c32136b1a18e71bb3be2de62bf/research/sat-doubling-review-20261224}{\texttt{effective\_size.py}}).
+
+\paragraph{Conditional.}
+Fix $0<\varepsilon\le10^{-4}$ and $h=\floor{\varepsilon n}$. Take solutions $a,b$ with $|K(W_b,B_b)|\ge j$ relative to $a$. If there is no witness \eqref{i:witness} at that one size anywhere in $G_h$, then $B(a,b)>h$. On the transport event it also suffices that the \emph{entire} number of assignments satisfying \eqref{i:slack} be less than $Q_s(t)$ for one $t$. These are contrapositives of Theorems~\ref{i:exact} and \ref{i:thick}. Neither requires a core of exact size $j$ along the path. Independently, Corollary~\ref{i:middle} gives a thin-level criterion without any core assumption.
+
+\paragraph{An explicit missing estimate.}
+For fixed $j,t,h$ let $N_a$ count assignments in \eqref{i:slack}, using the deterministic upper allowance $2\ceil{\ln n}\ceil{\log_2(n+1)}+62t$ in place of $b_n+62t$. For a fixed reference $a_0$ and a fixed assignment $y_d$ at distance $d$ from it, write $\mathcal A_d$ for this relaxed test. Then
+\begin{equation}\label{i:count}
+ \E\!\left[\sum_{a:V(a)=0} N_a\right]
+ =2^n(7/8)^m\sum_{d=0}^n\binom nd\,
+   \PP_{a_0}(\mathcal A_d).
+\end{equation}
+Here $\PP_{a_0}$ draws exactly $m$ independent clauses conditioned on $a_0$ satisfying them: each uniform scope has seven equiprobable allowed sign patterns. For each fixed reference the conditioning costs $(7/8)^m$ in the unconditioned probability. Relabeling coordinates and complementing bits proves \eqref{i:count}. This is a sum over reference assignments, not the law of a uniform solution of a sampled formula.
+
+If the right side were $o(Q_s(t))$, Markov's inequality would give $N_a<Q_s(t)$ simultaneously at all solutions with high probability. To conclude a barrier this way I would \emph{also} need solutions $a,b$ with $|K(W_b,B_b)|\ge j$ relative to $a$. This all-reference bound is only sufficient and may be too strong. A count based on a single selected reference needs its own sampling justification.
+
+\paragraph{The estimate, examined (added after review).}
+Two facts make the all-reference route too strong at $4.2$.
+
+First, the normalization $2^n(7/8)^m$ grows like $e^{0.1323n}$, while $Q_s(t)\le2^s$. So the right side of \eqref{i:count} is $o(Q_s(t))$ only if the sum over $d$ decays at rate at least $0.13$.
+
+Second, asymptotic upper bounds on the planted first moment of witness-type sets are positive at every size from $0.002n$ to $0.4n$ \cite{count}. That holds with a refined exceptional set, when only used or needed unforced flips are charged, when Horn clauses count as dependencies, and with the forcing profile of solver solutions.
+
+A positive upper bound decides nothing by itself. But the structures that dominate it occur: forcing cycles with finite repair trees. From one recorded solver solution, unions of such rotations reached $0.024n$ changed variables, $0.016n$ of them forced, with every vertex supported and the energy never above one. Their forced part is its own core, so by Theorem~\ref{i:exact} that component holds witnesses of every size up to $0.016n$. The missing estimate will not come from this first moment. It needs a potential that rotations cannot move.
+
+\paragraph{Open.}
+I have neither of those random-model conclusions in the required combination. I have not proved a separating level, a linear barrier between some solutions, or a low route between every pair at $4.2$. The shattering theorem of \cite[Theorem 1.4]{wyyz} concerns sufficiently large fixed clause width. It does not supply the missing probability at width three. None of these geometric statements is a claim about P versus NP.
+
+I can now say how much of the middle a route would have to use, and what remains measurable when a dependency count jumps over the middle. I still have to show whether the route is there.

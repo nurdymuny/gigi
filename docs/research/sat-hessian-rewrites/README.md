@@ -2,6 +2,8 @@
 
 The question is whether every path between specified satisfying assignments must cross a positive curvature barrier. The local Hessian index, the maximum curvature along a path, and the integrated path cost are different measurements. None is a lower bound on unrestricted computation.
 
+**Unified manuscript:** [What the Passage Remembers](what-the-passage-remembers/passage.pdf) collects the five parts on reachability, capacity, forced returns and loss. [Source](what-the-passage-remembers/passage.tex) · [Evidence and edition guide](what-the-passage-remembers/README.md) · [Checksums](what-the-passage-remembers/SHA256SUMS). Part V is under review. The results in Parts I–IV do not depend on it, and the barrier height at density 4.2 remains open.
+
 | Material | Main result | Reproduction |
 |---|---|---|
 | [Fixed endpoints](fixed-endpoints/barriers.pdf) · [TeX](fixed-endpoints/barriers.tex) | The six-clause triple has exact integrated minimum 4/5 and peak minimum 1/6. A discrete walk bounds continuous paths. A random-formula theorem applies to sufficiently large fixed width, not to width three. | [Checks](fixed-endpoints/check.py) · [Receipt](fixed-endpoints/checks.json) |

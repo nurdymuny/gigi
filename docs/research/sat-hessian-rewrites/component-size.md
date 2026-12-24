@@ -69,18 +69,29 @@ $$
 q(A)=\frac{1}{8\binom n3}\sum_{|J|=3}(8-|\pi_J A|),
 $$
 
-where $\pi_J$ restricts a vertex to the three coordinates in $J$. This is exactly the probability that **one fresh uniform clause** rejects every member of $A$: for each triple there is one sign pattern for each possible forbidden assignment. This quantity measures a common restriction of a family, not the number of solutions in it.
+where $\pi_J$ restricts a vertex to the three coordinates in $J$.
 
-**Proposition.** At density 4.2, $q(\operatorname{Sol}(F))=o_P(1)$. More generally, for any fixed $\delta>0$, with high probability either some solution-containing component has $q(S_C)<\delta$, or there are at least $\exp(0.05\delta n)$ solution-containing components. In particular, if any component has $q(S_C)\ge\delta$, then with high probability it cannot contain every solution.
+The [original §3](https://github.com/nurdymuny/gigi/blob/62882695/docs/research/sat-hessian-rewrites/component-size.md#3-a-relative-test-instead-of-counting-every-solution) reversed the event. The [independent review](missing-pattern-review-2026-12-24.md) identified the error. A clause forbids exactly one pattern on its triple. If that pattern is missing from the projection of a nonempty family $A$, the clause rejects **nobody** in $A$. To reject **everybody**, the projection must consist of just the forbidden pattern. Thus if $f$ coordinates are constant on $A$, the probability of eliminating $A$ in one clause is
 
-**Proof.** Use the [Achlioptas–Vorobyev threshold preprint, Theorem 1.1](https://arxiv.org/pdf/2612.21251), which places 4.26 below the threshold. Append $k=\lfloor4.26n\rfloor-m$ independent clauses. A family $A$ determined by the original formula can survive only if none of the added clauses rejects all of it. Its conditional probability of survival is at most $(1-q(A))^k$. For the entire solution set, on the event $q(\operatorname{Sol}(F))\ge\delta$ this is at most $e^{-\delta k}$. Since the extended formula is satisfiable with probability tending to one, the original event has probability tending to zero. For the second assertion, if all solution-containing components have $q\ge\delta$ and there are fewer than $\exp(.05\delta n)$ of them, the conditional survival probability of the entire formula is at most $\exp(.05\delta n-\delta k)=o(1)$. This gives the stated alternative. QED.
+$$
+\kappa_1(A)=\frac{\binom f3}{8\binom n3}.
+$$
 
-If a component's exact solutions agree on at least $\rho n$ coordinates, then $q(S_C)\ge(7/8)\binom{\lceil\rho n\rceil}{3}/\binom n3$. Agreement on a positive fraction is therefore sufficient to separate that component from other solutions, with high probability. The same test can detect forbidden patterns without any individual coordinate fixed. It is enough to find **one** such component at a fixed positive sublevel. The property need not hold for all components.
+For $A=\{0^n,1^n\}$, $q=3/4$ but $\kappa_1=0$. The exact survival probability after $k$ independent clauses is $2(7/8)^k-(3/4)^k$: each clause excludes at most one of the two assignments. In particular it is at least $(7/8)^k$, not bounded above by $(1/4)^k$.
 
-This does not assume the whitening core is nonempty, and it does not equate a whitening core at one solution with agreement throughout a component. The condition is on the projection of *all exact solutions reachable within the sublevel*, allowing detours. It is not proved that any component at 4.2 has this property. Conversely, a family can have small projection deficit but still be very small; a zero deficit is not a connectivity certificate.
+I withdraw the original proposition in §3, the survival estimate using $q$, and the inference that a positive missing-pattern fraction alone separates a component. The assertion $q(\mathrm{Sol}(F))=o_P(1)$ is not established by that argument. This correction does not change the size estimates in §§1-2.
+
+### What the extension argument does prove
+
+Let $\kappa_r(A)$ be the chance that $r$ fresh clauses jointly eliminate $A$. In each independent block of $r$ clauses, the family still alive is a subset of $A$. The block eliminates it with probability at least $\kappa_r(A)$. Thus survival after $k$ clauses has probability at most
+$(1-\kappa_r(A))^{\lfloor k/r\rfloor}$.
+
+For fixed $r$, append $k=\lfloor4.26n\rfloor-\lfloor4.2n\rfloor$ clauses to the original random formula. By [Achlioptas and Vorobyev, Theorem 1.1](https://arxiv.org/pdf/2612.21251), the extension is satisfiable with probability tending to one. On the event that the original solution family is nonempty and has $\kappa_r\ge\delta>0$, the conditional survival probability tends uniformly to zero. Hence that event has probability tending to zero. No component selection needs to be independent of the original formula.
+
+For a fixed positive sublevel $V<\varepsilon n$, with high probability any solution-containing component with $\kappa_r(S_C)\ge\delta$ misses another solution. Indeed otherwise $S_C$ is the entire solution family. This gives a discrete peak of at least $\varepsilon n$ between the two solutions. Agreement of all exact solutions in one component on $\rho n$ coordinates suffices, since $\kappa_1\ge\rho^3/8-o(1)$. This is a sufficient condition, not a necessary one. Existence of such a component at 4.2 remains open here.
 
 ## Arithmetic checks and status
 
-The accompanying [rational check](component_bounds.py) uses the positive series for the exponential and the series for $2\operatorname{atanh}z$ for logarithms, with geometric remainder bounds. For the imbalance it sums the Poisson probabilities with both counts below 40, using $\mathbb E[X\mathbf1_{X\ge40}]=\lambda\Pr(X\ge39)$ for the tail. The script verifies the strict exponent inequalities, not random instances. The local counting and conditional upper estimates are independent of the threshold theorem. The missing-pattern test uses its satisfiability conclusion at 4.26.
+The accompanying [rational check](component_bounds.py) uses the positive series for the exponential and the series for $2\operatorname{atanh}z$ for logarithms, with geometric remainder bounds. For the imbalance it sums the Poisson probabilities with both counts below 40, using $\mathbb E[X\mathbf1_{X\ge40}]=\lambda\Pr(X\ge39)$ for the tail. The script verifies the strict exponent inequalities, not random instances. The local counting and conditional upper estimates are independent of the threshold theorem. The corrected elimination test uses its satisfiability conclusion at 4.26.
 
-The next mathematical task is to prove a projection deficit for a component that can be specified without first enumerating it, or to give a uniform escape argument. Looking only at the number of variables that are free at a single solution cannot resolve either question.
+The next task is to find a separating potential that sees local structure, or to give a uniform escape argument. A projection deficit alone is insufficient.

@@ -1,0 +1,7 @@
+
+certification (interval arithmetic, asymptotic n -> infinity)
+  pair lemma, sets of size 0.0176 n: fewer than 0.0625 n co-clause pairs; exponent upper end -0.002449  PASS
+  Caro-Wei: q^2/(q+2 c1) = 0.0021722 n  >= R = 0.00217 n : True
+  pair lemma, sets of size 2R = 0.00434 n: fewer than 0.0123 n pairs; exponent upper end -0.001647  PASS
+  handoff: theta c2/(R-theta) = 0.0016379 < R-2theta = 0.0016600 : True   (r = 0.00026 n)
+  old -> new: R 0.0018 -> 0.00217 ; r 0.0001 -> 0.00026 ; cut-threshold exponent x2.55

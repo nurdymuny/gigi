@@ -1,0 +1,2 @@
+family=random n=4000 param=4.2000 m=16800 d(sig,tau)/n=0.2795
+RESULT n=4000 d=0.2795n |W|=990 (0.2475n): WYYZ core 0.968 of W (W3 0.798 of W) | support-cycle core 0.834 of W | refined core 0.937 of W (refined W3 0.430 of W)

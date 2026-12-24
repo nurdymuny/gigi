@@ -6,6 +6,7 @@ Published papers cite these folders by path, so **folders here are never renamed
 
 | folder | files | cited by |
 | --- | --- | --- |
+| [sat-widening-way-out-20261224/](sat-widening-way-out-20261224/README.md) | constant certificates, cube check, face and auxiliary-core measurements | [Widening the way out](../docs/research/sat-hessian-rewrites/widening-the-way-out-2026-12-24.md) |
 | [sat-missing-pattern-review-20261224/](sat-missing-pattern-review-20261224/README.md) | interval-arithmetic rebuild and log | [Review: one peak, component size, and the missing-pattern test](../docs/research/sat-hessian-rewrites/missing-pattern-review-2026-12-24.md) |
 | [sat-escape-or-margin-20261224/](sat-escape-or-margin-20261224/README.md) | review scripts, walk tool, logs | [What supports cannot block](../docs/research/sat-hessian-rewrites/escape-or-margin-2026-12-24.md), [review](../docs/research/sat-hessian-rewrites/escape-or-margin-review-2026-12-24.md) |
 | [harmonic-shape-returns-20261202/](harmonic-shape-returns-20261202/PACKET.md) | 2D and stereo packets | [The shape comes back before the arrow does](../docs/research/the-shape-comes-back-2026-12-02.md) |

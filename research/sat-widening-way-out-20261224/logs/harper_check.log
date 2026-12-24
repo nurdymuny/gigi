@@ -1,0 +1,9 @@
+d= 2: max (corners outside giant)/b = 1.000 over 4 deletion sets with b<d ; giant>half always: True
+d= 3: max (corners outside giant)/b = 1.000 over 36 deletion sets with b<d ; giant>half always: True
+d= 4: max (corners outside giant)/b = 1.000 over 696 deletion sets with b<d ; giant>half always: True
+d= 5: max (corners outside giant)/b = 1.000 over 12000 deletion sets with b<d ; giant>half always: True
+d= 6: max (corners outside giant)/b = 1.000 over 15000 deletion sets with b<d ; giant>half always: True
+d= 7: max (corners outside giant)/b = 1.000 over 15000 deletion sets with b<d ; giant>half always: True
+d= 8: max (corners outside giant)/b = 1.000 over 15000 deletion sets with b<d ; giant>half always: True
+d= 9: max (corners outside giant)/b = 1.000 over 15000 deletion sets with b<d ; giant>half always: True
+d=10: max (corners outside giant)/b = 1.000 over 15000 deletion sets with b<d ; giant>half always: True

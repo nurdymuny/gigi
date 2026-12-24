@@ -1,0 +1,3 @@
+family=random n=1000 param=4.2000 m=4200 d(sig,tau)/n=0.3110
+solution: free-and-occurring 84 (0.0840n) | greedy safe sets 50, 55 (0.0500n) overlap 36 | far set 50 overlap 25 | balanced handoff r_eff=13 (0.0130n), handoff face 25+13+13 | cross pairs 36 (0.0360n)
+walk: 311 edges, peak V=22 (0.0220n) | common edge-safe dimension min 47 (0.0470n) median 54 (0.0540n) mean 54.1

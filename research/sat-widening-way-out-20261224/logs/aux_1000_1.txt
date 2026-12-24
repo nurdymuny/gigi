@@ -1,0 +1,3 @@
+family=random n=1000 param=4.2000 m=4200 d(sig,tau)/n=0.2130
+RESULT auxcore n=1000 d(sig,tau)=213 (0.2130n) unforced=0.0730n forced disagreements |W|=184 (0.1840n) |W3|=110 |W_aux|=165 (0.1650n, 0.897 of W)
+RESULT auxcore-reverse |W|=176 |W3|=110 |W_aux|=165 (0.1650n, 0.938 of W)

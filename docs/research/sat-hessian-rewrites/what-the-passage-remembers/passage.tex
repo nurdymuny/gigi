@@ -62,8 +62,39 @@
 \author{Bee Rosa Davis}
 \date{Davis Geometric \quad$\cdot$\quad 24 December 2026 \quad$\cdot$\quad Research manuscript}
 \begin{document}
+\pdfbookmark[0]{Abstract}{abstract}
 \maketitle
-\noindent I gave four people a starting corner apiece. I counted every step each person took, including the last one across the starting line. Then I changed the circuit and did it again. Here are the two records, in the order the people started.
+\begin{abstract}
+A linkage between two terminal sets in a subgraph of the discrete cube is a family of vertex-disjoint paths joining the sets. The maximum size of a linkage is the capacity. I study how much information about the pairing of endpoints can be recovered from capacity and path lengths. Three constructions of capacity four admit exactly one, eleven and twenty-four bijections, respectively.
+
+In a family of circuits built from successive turns between coordinate facets, cutting a fixed matching gives a unique linkage at full capacity. Restoring the matching defines a return map on the $r$ free bits. For $r\ge2$, the possible returns are precisely the coordinate permutations followed by an even number of bit flips. Two returns admit realizations with identical lap lengths at every labelled starting corner if and only if their coordinate permutations have the same sign.
+
+For a linkage of size $2^r-b$ in an $m$-turn circuit, the sum of the Hamming distances between the actual and forced destinations is at most $4mb$. The coefficient is sharp. When the forced return complements every bit, I ask what fraction of inputs must be omitted for all remaining paths to return to their starting corners. Under a two-phase restriction on which transported coordinates may change, the minimum fractions for three families with $2r$, $3r$ and $6r$ turns tend to $1/7$, $1/10$ and $1/19$, respectively, as $r$ tends to infinity through even integers. Temporary changes of control strictly improve the latter two bounds. The unrestricted optima remain open.
+
+A separate application concerns random 3-SAT at density $4.2$. With high probability, the following holds for all $0\le h\le10^{-4}n$. If two assignments are connected by single-bit flips with at most $h$ violated clauses at each step, then every bijection between disjoint $s$-dimensional subfaces of their designated coordinate faces is realizable by vertex-disjoint paths at the same budget, for $s\le\lfloor0.00217n\rfloor$. This implication does not establish a linear barrier.
+\end{abstract}
+
+\phantomsection
+\addcontentsline{toc}{part}{Introduction}
+\section*{Introduction}
+Two distinctions motivate this paper. A point halfway between two assignments need not be reachable from either one by allowed moves. Even when disjoint paths exist and their lengths are known, those lengths need not determine which endpoints the paths join.
+
+The vertices of the discrete cube $Q_n$ are words of $n$ bits. An edge changes one bit. A coordinate face holds some bits fixed. A linkage is a collection of paths that do not share vertices, including their endpoints. For disjoint terminal sets $U,W$ of equal size I keep three different records:
+\[
+ \begin{array}{rl}
+ \text{reachability:}&\text{does even one path join the two sets?}\\
+ \text{capacity:}&\text{how many can do so without meeting?}\\
+ \text{pairings:}&\text{which bijections }U\to W\text{ can I realize?}
+ \end{array}
+\]
+To define a \emph{return}, I fix a matching that identifies each exit with an entrance. A full linkage followed by this matching permutes the entrances. If the linkage is unique, the return is forced. How much capacity must be given up to change it?
+
+\clearpage
+\pdfbookmark[1]{Four travelers}{travelers}
+\subsection*{Four travelers}
+Two circuits constructed in Part~\ref{iii:part} agree on the length of a lap from each starting corner but disagree on where it ends.
+
+I gave four people a starting corner apiece. I counted every step each person took, including the last one across the starting line. Then I changed the circuit and did it again. Here are the two records, indexed by starting corner.
 \[
 \begin{array}{c|rrrr}
 \text{Starting corner}&00&01&10&11\\ \hline
@@ -96,36 +127,11 @@ Did the person who started at $00$ come back to $00$?
 
 \noindent I can make the question harder. I can build two smaller circuits where every traveler takes exactly 12 steps, every lap. I can even tell you that in each circuit there is only one way to carry all four people at once. Does the new counter tell me who came home? The two answers are still different (p.~\pageref{iii:minimal}).
 
-\begin{abstract}
-I ask what the length and number of paths leave out. Three passages carry four travelers each but allow one, eleven and 24 pairings. In a marked cube circuit I classify the returns that can have identical one-lap readings. For three full complements I prove asymptotic minimum losses of $1/7$, $1/10$ and $1/19$ under a two-phase rule. Temporary changes of control strictly beat the last two limits. None of the three unrestricted optima is known here. Separately, I transport faces along existing low-violation walks in a random model at density $4.2$. That result does not establish a linear barrier.
-\end{abstract}
+\pdfbookmark[1]{Organization and scope}{scope}
+\subsection*{Organization and scope}
+Part~\ref{i:part} studies reachability. Part~\ref{ii:part} asks how many disjoint paths a given walk can support. Part~\ref{iii:part} identifies the two ends and determines the forced return. Part~\ref{iv:part} bounds the cost of changing that return. Part~\ref{v:part} improves two of the bounds by temporarily changing the controlling coordinates.
 
-\clearpage
-\phantomsection\pdfbookmark[0]{One record, five questions}{orientation}
-\section*{What I kept in the record}
-
-My first question was whether two assignments could be joined if I let a few clauses fail along the way. I could exhibit an assignment halfway between them. I couldn't tell from that assignment whether I could reach it. Much later, even when I had a route for everybody, I still needed to know who had arrived where. Both times I had thrown away information before I asked the question.
-
-\paragraph{The objects.}
-A corner of $Q_n$ is a word of $n$ bits. An edge changes one bit. A coordinate face holds some bits fixed. A linkage is a collection of paths that do not share vertices, including their endpoints. For disjoint terminal sets $U,W$ of equal size I keep three different records:
-\[
- \begin{array}{rl}
- \text{reachability:}&\text{does even one path join the two sets?}\\
- \text{capacity:}&\text{how many can do so without meeting?}\\
- \text{pairings:}&\text{which bijections }U\to W\text{ can I realize?}
- \end{array}
-\]
-A return requires one more decision: which exit counts as the original entrance? I fix that identification in the graph before I count anything. Only then does it make sense to ask what it costs to change the return.
-
-\paragraph{Two settings.}
-In the random application, the budget $h$ is the number of failed clauses allowed at any one time. The barrier $B(a,b)$ is the smallest such budget permitting a walk. In the constructed circuits the loss $b$ is a count of travelers omitted. Neither a small $b$ nor a large capacity estimates $B(a,b)$. The letter $m$ counts clauses in Part I and turns in the circuits. The dimensions and controls are specified locally in each construction.
-
-\paragraph{How to read the results.}
-\emph{Deterministic.} The cube and routing proofs can be read from Part II through Part V without any random assumption. Sections~\ref{ii:random} and \ref{iii:random} apply them separately to Part I. For the return problem alone begin at Part III, then read the three rows of Part IV together. Part V uses just the short and balanced rows. No earlier proof depends on it.
-
-\emph{High probability.} Lemma~\ref{i:inputs} and Theorem~\ref{i:transport} give the common random event. Consequences on this event have the same asymptotic qualification. Where a route is assumed, the guarantee concerns what one can do \emph{if the route exists}. It does not supply the first route.
-
-\emph{Observed, checked or conjectured.} A finite certificate settles its stated instance. Observations describe only the recorded panel. The three conjectures at the end of Part II are questions, not inputs to any proof.
+In Part I the budget $h$ limits the number of clauses that may fail at any one time. The barrier $B(a,b)$ is the least such budget permitting a walk. In the circuits, the loss $b$ counts omitted travelers. Neither that loss nor the capacity estimates the height of the barrier. The letter $m$ counts clauses in Part I and turns in the circuits.
 
 \begin{center}
 \small
@@ -133,16 +139,13 @@ In the random application, the budget $h$ is the number of failed clauses allowe
 \toprule
 Scope & Where to check it\\
 \midrule
-Deterministic proofs & The default for the cube results, including Parts IV and V. Theorem~\ref{i:exact} separates an exact assertion from its probabilistic size bound.\\[3pt]
+Deterministic proofs & The cube results in Parts II--V require no random hypothesis. Sections~\ref{ii:random} and \ref{iii:random} give separate applications to Part I.\\[3pt]
 High probability & Lemma~\ref{i:inputs}, Theorem~\ref{i:transport} and its consequences in Sections I.4 and I.7; Theorem~\ref{ii:application}, Corollaries~\ref{ii:walls} and \ref{iii:event}.\\[3pt]
-Observed or certified & Part I, Section I.8 and Part II, Section II.3.2. Appendix~\ref{i:ledger} gives the evidence and the controls.\\[3pt]
+Observed or certified & Sections I.8 and II.3.2. Appendix~\ref{i:ledger} records controls, failed predictions and exploratory observations. Finite certificates apply only to the instances checked.\\[3pt]
 Open & Section~\ref{i:limits} on separation, Section II.8 on conjectures and p.~\pageref{summary} on the minimum loss.\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-\paragraph{Evidence.}
-I have kept the failed predictions, the choice of examples after seeing the results, the controls and the unregistered observations alongside the proofs. The appendices identify the inputs, the checks and the revisions. No new experiment was run to assemble this record.
 
 \clearpage
 \phantomsection\pdfbookmark[0]{Contents}{contents}

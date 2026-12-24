@@ -9,7 +9,7 @@ At the starting line I could keep the whole list of lap lengths and lose the ans
 Each passage carries all four people. The cut circuit of Lemma~\ref{iii:lap} forces a pairing. The opposite squares of Theorem~\ref{iii:eleven} allow eleven pairings. With a single extra bit in the marker construction, Theorem~\ref{iii:spare} allows all 24. Those are three different graphs. Giving me a capacity of four does not tell me which one I am in.
 
 \paragraph{What the counter cannot settle.}
-By Theorem~\ref{iii:sign}, precisely the returns of the same coordinate-permutation sign can be arranged to give identical one-lap readings. Even when the return is known, a sharp bound on the total number of wrong bits is not a sharp count of the people who can get home.
+By Theorem~\ref{iii:sign}, precisely the returns of the same coordinate-permutation sign can be arranged to give identical one-lap readings. The bit bound $4mb$ is sharp in all three families (Theorem~\ref{iv:exact}). The one-vacancy packings I use to attain equality bring nobody home. Counting wrong bits and counting complete returns are different problems.
 
 \paragraph{What changing a control settles.}
 Write $\beta_r$ for the minimum unrestricted loss fraction in each circuit. With $K=2^{57}$ the results for even $r\to\infty$ are
@@ -93,7 +93,7 @@ Davis--Wilson, \path{validation/double_cover/reports/dc_gigi_double_cover_receip
 Part III uses a fixed physical closing matching. The archived source at \texttt{36784f02} cites the earlier chain results as of \href{\repo/tree/a07a678b448a54565a14cf578388373c18dc98c6}{\texttt{a07a678b}}. The two loss drafts came later and are identified separately in Appendix~\ref{app:sources}. Neither is a result of rerunning the finite panel.
 
 \paragraph{Counting correction.}
-The earlier proof of Theorem~\ref{iv:exact} used $12d$ for both groups. In the balanced case the correct total per group is $24d$. Even with the original four reserved bits, $2^{d-4}\ge24d+1$ holds for even $d\ge14$. The two-coordinate marker in the present text reduces the sufficient condition to even $d\ge10$. This is not a claim that ten is the first possible value.
+The earlier proof of Theorem~\ref{iv:exact} used $12d$ for both groups. In the balanced case the correct total per group is $24d$. Even with the original four reserved bits, $2^{d-4}\ge24d+1$ holds for even $d\ge14$. Theorem~\ref{iv:exact} now balances the counter sizes rather than requiring equal groups. Its sufficient dimensions are not claimed minimal. The three paths in Section~\ref{iv:setup} are transcribed from the finite integer programming check (\texttt{pairing\_ilp.log}); the table is a self-contained witness.
 
 \paragraph{Two hypotheses.}
 Corollary~\ref{iv:almost} records a consequence of Theorem~\ref{iv:savings} identified in review. It concerns the reference prediction, not the observation interval in Theorem~\ref{iv:local}. The example in Section~\ref{iv:counts} separates those conditions. These additions are deductions, not data from the earlier checks.

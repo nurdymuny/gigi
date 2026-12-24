@@ -8,7 +8,9 @@ complete text. The page references below are for this edition.
 
 | Pages | Record |
 | --- | --- |
-| 1-3 | The four travelers, the questions and the contents |
+| 1 | Abstract and introduction |
+| 2 | Four travelers, organization and scope |
+| 3 | Contents |
 | 4-20 | I. How Wide Is a Way Out? |
 | 21-33 | II. Where the Doubling Comes From |
 | 34-48 | III. What Comes Back? |
@@ -29,16 +31,21 @@ determine the barrier height.
 - Pages 43 and 46 prove that four travelers admit exactly eleven pairings
   between the specified squares, and all 24 in the four-turn product with
   one extra bit. The graph and terminals matter in both statements.
-- Theorem IV.3.1 (p. 52) corrects the balanced count to 24d slides per
-  group. Reserving two coordinates gives a sufficient condition of even d >= 10.
-  The archived draft uses the original four-coordinate marker and d >= 14.
+- Pages 49-50 show that at r = 2 the minimum all-home loss is one traveler in
+  each family. The table gives the entire four-turn witness. An omitted port
+  can still be an internal vertex.
+- Theorem IV.3.1 (p. 52) attains the bit-error bound with one vacancy in
+  even dimensions r >= 14 (consecutive minimal) and r >= 18 (short and
+  balanced). These are sufficient dimensions, not minimum sizes. A balanced
+  group of w bits has 24w slides. The archived proof reserved four bits.
 - Pages 53-56 prove two-phase optima of 1/7, 1/10 and 1/19 in the limit.
   Pages 57-60 distinguish reference detours, local control changes and
   the net count for minimal circuits. The exact short-circuit optimum with
   locally fixed controls remains open.
 - Part V proves strict improvements over 1/10 and 1/19 when temporary control
   changes are allowed. The proof of Lemma V.2.1 (p. 63) allows a further
-  ordinary slide. Section V.3 (pp. 64-65) tracks the exchanged identities;
+  ordinary slide. Lemma V.3.1 (pp. 64-65) tracks the exchanged identities
+  and gives the exact range for its pickup rule, including both endpoints;
   Section V.8 (pp. 70-72) bounds the cost of unfinished rows.
 - No strict improvement over 1/7 is proved for the minimal circuit. The
   three unrestricted optima are open. The limits are not finite-size claims.

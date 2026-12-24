@@ -1,0 +1,3 @@
+# Preserve the bytes pinned by the manifest on all platforms.
+* -text
+paper.pdf binary

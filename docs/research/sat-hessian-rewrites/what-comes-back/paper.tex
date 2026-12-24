@@ -1,0 +1,427 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.90in,bottom=0.90in]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\dgshorttitle}{What Comes Back?}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{../how-wide/dgstyle}
+\usepackage{booktabs,tikz,graphicx,array}
+
+\usepackage[colorlinks=true,linkcolor=dgchord,citecolor=dgchord,urlcolor=dgchord,
+  pdftitle={What Comes Back?},pdfauthor={Bee Rosa Davis}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\src}{src}
+\newcommand{\repo}{https://github.com/nurdymuny/gigi}
+\newcommand{\note}[2]{\href{\repo/blob/a07a678b448a54565a14cf578388373c18dc98c6/docs/research/sat-hessian-rewrites/#1}{#2}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\blue}[1]{\textcolor{dgchord}{#1}}
+\newcommand{\green}[1]{\textcolor{dgarc!74!black}{#1}}
+\newcommand{\cutcost}{\mathcal C}
+\title{What Comes Back?\\[3pt]
+{\large Forced returns and prescribed pairings in chains of cubes}}
+\author{Bee Rosa Davis}
+\date{Davis Geometric \quad$\cdot$\quad 24 December 2026 \quad$\cdot$\quad Working paper}
+\begin{document}
+\maketitle
+
+Imagine four people starting at different corners of the same square. They go around a circuit and cross the starting line again. I record the number of steps each person takes. Here is the entire record, in starting order, for two different circuits:
+\[
+\begin{array}{c|cccc}
+\text{start}&00&01&10&11\\ \hline
+ A&16&18&18&20\\
+ B&16&18&18&20
+\end{array}
+\]
+Did the person who left from $00$ come back to $00$? I can show you every entry in the table and still owe you an answer.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1cm,y=.75cm]
+\foreach \d/\name/\ink in {0/A/dgchord,7.1/B/dgtan}{
+\begin{scope}[xshift=\d cm]
+\node[font=\small] at (2.45,4.12) {Circuit $\name$};
+\node[font=\footnotesize,text=dgmuted] at (.34,3.49) {Start};
+\node[font=\footnotesize,text=dgmuted] at (4.56,3.49) {Return};
+\foreach \i/\x in {0/00,1/01,2/10,3/11}{
+\node[font=\small] at (.34,3-\i) {$\x$};
+\node[font=\small] at (4.56,3-\i) {$\x$};
+\fill[\ink] (.87,3-\i) circle (1.9pt);
+\fill[\ink] (4.03,3-\i) circle (1.9pt);}
+\end{scope}}
+\foreach \i in {0,1,2,3}{
+\draw[->,dgchord,thick] (.87,3-\i)--(3.95,3-\i);
+\draw[->,dgtan,thick,preaction={draw=white,line width=3pt}] (7.97,3-\i)..controls (9.2,3-\i) and (9.9,\i)..(11.05,\i);}
+\end{tikzpicture}
+\caption{The same physical square is shown twice for each circuit. The lines record destinations, not paths in the graph. In $A$ everybody comes back to the same corner. In $B$ nobody does.}
+\label{tickets}
+\end{figure}
+
+The surprise for me was that I didn't have to choose between two ways of sending people around the same circuit. In each circuit, once I asked for all four paths at once, I had \emph{no choice}. Even the last step across the starting line preserves every data bit. Where does the exchange take place?
+
+\begin{plain}
+I prove three things. In a tight chain, full traffic can force a return that no change of names removes. Even the length of every successive lap, for each person, can miss it. With enough room in a chain of coordinate cubes the opposite happens: I can specify \emph{any} pairing before anyone moves. Merely counting the paths does not tell these situations apart.
+\end{plain}
+
+The circuits below are exact constructions. I also bound how many bits can arrive at the wrong destination when paths are missing. The final application concerns a previously proved high-probability event. It does not decide when two solutions first become connected.
+
+\newpage
+\section{One turn leaves no choice}
+
+Write $Q_d$ for the graph on $d$ bits in which an edge changes exactly one bit. A coordinate face fixes some bits and leaves the rest free. A facet fixes just one. A linkage here consists of vertex-disjoint simple paths, including distinct endpoints; when the terminal sets meet, I allow a one-vertex path. Capacity is the maximum number of paths between the sets, with no pairing specified.
+
+\begin{lemma}[The turn]\label{turn}
+In $Q_{r+1}$ enter through the facet $p=f$ and leave through the facet $q=g$, with $p\ne q$. At capacity $2^r$ the entire linkage is forced. If $u$ is the incoming value of $q$, the outgoing value of $p$ and the number of steps are
+\[
+             p_{\rm out}=u\oplus f\oplus g,\qquad
+             \ell=2(u\oplus g),
+\]
+where $\oplus$ is addition modulo two (the length uses ordinary multiplication). All the other free coordinates keep their values.
+\end{lemma}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=2.55cm,y=1.78cm]
+\draw[dgrule,thick] (0,1)--(0,0)--(1,0);
+\draw[dgchord,very thick,->] (0,1)--(.945,1);
+\draw[dgchord,very thick,->] (1,1)--(1,.08);
+\foreach \x/\y in {0/1,1/1,1/0}{\fill[dgchord] (\x,\y) circle (2.8pt);}
+\fill[dgarc!72!black] (0,0) circle (3.5pt);
+\node[left] at (-.04,1) {$(0,1)$};
+\node[right] at (1.04,1) {$(1,1)$};
+\node[left] at (-.04,0) {$(0,0)$};
+\node[right] at (1.04,0) {$(1,0)$};
+\node[anchor=west,text=dgchord] at (1.85,.83) {Two steps: $01\to11\to10$};
+\node[anchor=west,text=dgarc!72!black] at (1.85,.24) {Stay: $00\to00$};
+\end{tikzpicture}
+\caption{One square when $f=g=0$, with coordinates $(p,q)$. Enter on the left, leave at the bottom. Both left-hand corners must start a path. Both bottom corners must end one.}
+\end{figure}
+
+\begin{proof}
+All terminals are used. Each of the $2^{r-1}$ common corners must be both a beginning and an end, hence must stay put. Each remaining path changes both $p$ and $q$, using at least three vertices. This already accounts for $2^{r-1}(1+3)=2^{r+1}$ vertices. There is no step left for any other coordinate. Changing $q$ first would run through an occupied common corner, so $p$ changes first. These choices work simultaneously, one square for each assignment of the other coordinates.
+\end{proof}
+
+The rule is a facet identification fixing the intersection pointwise. Such identifications and their composites around loops belong to the theory of cubical holonomy \cite{ziv}. Here disjointness forces the identification, and also tells me exactly what it costs. This is the transverse case of \cite[Proposition 3.2]{doubling}. In a spanning zero-forcing construction, rigidity also follows from \cite[Theorem 2.10 and Corollary 2.12]{rigid}.
+
+\paragraph{Why close the circuit?}
+On an open chain I can rename the output corners independently of the input corners. On returning to the same square, a single change of names $D$ replaces a return $H$ by $DHD^{-1}$. In particular, the number of fixed corners cannot change.
+
+
+\newpage
+\section{Closing the circuit without putting in the answer}
+
+Let $P_0,\ldots,P_m=P_0$ be facets of the same data cube $Q_{r+1}$, with different fixed axes at consecutive entries and $m\ge 3$. A sequence of turns on paper might reuse the same corner many times. I want disjoint paths in an actual graph.
+
+Use $m$ more bits as a location marker. From zero flip $1,2,\ldots,m$ and then $1,2,\ldots,m$ again. This is an induced $2m$-cycle in $Q_m$: the shorter arc between any two positions uses distinct bits, so its length is their Hamming distance. At position $2i-2$ keep the entire data cube, and at $2i-1$ keep only $P_i$, for $i=1,\ldots,m$. Take the induced subgraph of $Q_{m+r+1}$ on these vertices.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.56cm]
+\foreach \i in {0,1,2}{
+\draw[dgchord,thick] (4*\i,0) rectangle (4*\i+1.5,2);
+\node[font=\small] at (4*\i+.75,1) {$Q_{r+1}$};
+\draw[->,thick,dgmuted] (4*\i+1.53,1)--(4*\i+2.15,1);}
+\foreach \i/\k in {0/1,1/2,2/3}{
+\draw[dgarc!80!black,thick] (4*\i+2.2,.45) rectangle (4*\i+3.28,1.55);
+\node[font=\small] at (4*\i+2.74,1) {$P_\k$};}
+\foreach \i in {0,1}{\draw[->,thick,dgmuted] (4*\i+3.31,1)--(4*\i+3.95,1);}
+\draw[->,dgtan,thick] (10.74,.4)--(10.74,-.68)--(.75,-.68)--(.75,-.08);
+\node[fill=white,text=dgtan!88!black,font=\small] at (5.75,-.68) {same data word across the cut};
+\end{tikzpicture}
+\caption{Marker construction for $m=3$. Each arrow represents $2^r$ undirected matching edges, drawn in the direction of travel. At the cut, $P_3=P_0$. The example on page 1 uses six turns.}
+\end{figure}
+
+\begin{lemma}[A forced lap]\label{lap}
+Cut just the matching between the last marker and the first. Use its two sets of endpoints as terminal sets. There is a unique linkage of size $2^r$. Restoring the matching gives the return map $H$ equal to the composite of the turns. For input $x$, the length $L(x)$ through the next crossing, including the restored edge, is $2m$ plus the lengths of its turns.
+\end{lemma}
+\begin{proof}
+Only neighboring marker layers communicate, and every intervening boundary has exactly $2^r$ edges. Each path must cross each boundary, hence exactly once and forward. A narrow layer has only $2^r$ vertices; no path can take a step within it. Each full layer now has precisely the ports of Lemma~\ref{turn}. Conversely, joining the forced paths by the data-preserving matching edges realizes the linkage. The restored matching also changes only a marker bit.
+\end{proof}
+
+I am claiming uniqueness for this cut and these terminals, not uniqueness of all cycles in the induced graph. Once the matching is restored the selected edges form disjoint cycles. One lap ends at the next crossing, which need not be a return to the starting vertex. The cycles of $H$ say how many laps it takes.
+
+\newpage
+\section{The four travelers}
+
+The data axes are $X,Y,Z$. Start with $(x,y,0)$. For each row of the table, the header names the fixed axis and the entry gives its fixed value. Every other bit is free.
+\[
+\begin{array}{c|ccccccc}
+        &P_0&P_1&P_2&P_3&P_4&P_5&P_6\\
+\text{fixed axis}& Z&X&Y&Z&X&Y&Z\\ \hline
+ A&0&0&1&0&1&0&0\\
+ B&0&1&0&1&1&0&0
+\end{array}
+\]
+Both circuits are induced subgraphs of $Q_9$, with the same marker cycle and the same cut. Write $\bar x=1-x$. Applying the turn rule gives the following complete ledger. A $1$ in a detour column means two steps; a $0$ means none.
+\[
+\begin{array}{c|ccc|c|ccc|c}
+ &1&2&3&\text{after turn 3}&4&5&6&\text{after turn 6}\\ \hline
+ A&x&\bar y&x&(\bar y,\bar x,0)&y&\bar x&y&(x,y,0)\\
+ B&\bar x&y&x&(\bar y,x,1)&y&x&\bar y&(\bar x,\bar y,0)
+\end{array}
+\]
+For example, $B$ begins at $(x,y,0)$, goes to $(1,y,\bar x)$, then $(\bar y,0,\bar x)$, then $(\bar y,x,1)$. In either row the ordinary sum of the six indicators is $2+x+y$. The twelve marker steps give
+\[
+  L_A(x,y)=L_B(x,y)=16+2(x+y),\qquad
+  H_A(x,y)=(x,y),\quad H_B(x,y)=(\bar x,\bar y).
+\]
+Thus the equality of the two records holds \emph{for each starting corner}, not just after sorting. As a check, both linkages use all $6(8+4)=72$ vertices. With the cut restored, $A$ has four selected cycles of lengths $16,18,18,20$; $B$ has two of length $36$ each.
+
+\subsection{Would a second lap settle it?}
+
+Here it would. Measure steps from departure through the \emph{second} crossing. In $A$ the four totals are $32,36,36,40$. In $B$ they are all $36$. In symbols the observation is $L(x)+L(Hx)$, not generally $2L(x)$.
+
+Now reflect both $X$ and $Y$ in the six turns of $A$, leaving $Z$ alone. This reflected block still returns every word to itself and costs $20-2(x+y)$. Put it \emph{before} each of $A$ and $B$ using a single twelve-turn marker construction. The common intermediate facet $Z=0$ is used once at the join. The cost is now $36$ steps from every start in both circuits. The two returns have not changed.
+
+\begin{plain}
+After any positive number $j$ of laps both counters read $36j$. Yet one traveler is back at the starting corner after one lap and the other needs two. Recording the corner at the first crossing distinguishes them immediately. The two counters alone never do.
+\end{plain}
+
+
+\newpage
+\section{How much can a counter miss?}
+
+A return is a map on one physical port. Let $|a|$ denote the number of ones in a bit string $a$. For a word $x$ at the port, $H(x)=x\oplus a$ means that the same set of positions is changed on every return.
+
+\begin{theorem}[Matched lap lengths]\label{masks}
+For every even $r\ge2$ and every mask $a\in\{0,1\}^r$ of even weight, there is a circuit of Lemma~\ref{lap} in $Q_{4r+1}$ with $2^r$ forced paths across the cut and
+\[
+                 H_a(x)=x\oplus a,\qquad L_a(x)=8r+2|x|.
+\]
+There is also a family of circuits in $Q_{7r+1}$ with the same returns in which every lap from every corner takes $18r$ steps, regardless of $a$.
+\end{theorem}
+\begin{proof}
+Use $r$ data bits and a common spare bit $Z$. Pair the ones of $a$ among themselves, and the zeros among themselves. For each pair run the six turns of $B$ on a pair of ones or $A$ on a pair of zeros. Only those two axes and $Z$ are involved. All other bits are free throughout that block and Lemma~\ref{turn} keeps them unchanged. Each block begins and ends at $Z=0$. Use one marker cycle for the $3r$ turns.
+
+Each bit contributes to the cost in exactly one block, before it has been changed. Adding the block costs gives $16(r/2)+2|x|$. For the second family prepend a reflected identity block to each pair as above. There are now $6r$ turns, with $36$ steps per pair, hence $36(r/2)=18r$ steps per lap. Adding the marker dimensions to the $r+1$ data dimensions gives the asserted ambient cubes.
+\end{proof}
+
+\paragraph{Which laps are enough?}
+Let $P_a$ send the basis vector $e_x$ to $e_{H_a(x)}$. The diagonal of $P_a^j$ counts returns to the very same corner. For $j\ge1$,
+\[
+ 2^{-r}\operatorname{tr}(P_a^j)=
+ \begin{cases}1,&a=0\text{ or }j\text{ even},\\0,&a\ne0\text{ and }j\text{ odd}.\end{cases}
+\]
+Indeed $H_a^2=I$ and a nonzero translation fixes no word. Even complete endpoint records at even laps therefore miss the exchange. An odd lap distinguishes identity from every nonzero mask. This is the measurement question I recognize from \href{https://doi.org/10.5281/zenodo.25430518}{\emph{Which Walks Are Enough?}}; here the operator is a return permutation, not the adjacency matrix of the graph.
+
+\paragraph{An obstruction, not a missing case.}
+Every turn uses zero or two data edges, so data parity is preserved. With the same fixed bit at the end, a translation must change an even number of positions. In particular the full complement is possible here exactly for even $r$. This is consistent with the even signed permutation group of the cube boundary \cite[Theorem 3.2]{ziv}. I do not claim a new computation of that group.
+
+\paragraph{What survives a change of names?}
+There are $2^{r-1}$ distinct labeled returns in either family. Under arbitrary relabeling all nonzero translations are conjugate: each is a product of $2^{r-1}$ disjoint transpositions. Identity is different. Under cube isometries there are $r/2+1$ classes, since every displacement is $|a|$ and coordinate permutations identify masks of equal weight.
+
+For the first family the old binomial row is still there. If $d$ is Hamming distance, keeping the return displacement changes the record to
+\[
+ \sum_x z^{L_a(x)}w^{d(x,H_ax)}=w^{|a|}z^{8r}(1+z^2)^r .
+\]
+Setting $w=1$ erases exactly the factor that distinguishes these classes. For the full complement, every selected cycle covers the marker cycle twice. This is a statement about the selected edges after contracting the within-layer paths, not a claim about spinors or a covering of the whole ambient graph.
+
+\newpage
+\section{If a few people stay home}\label{losssection}
+
+Could one missing traveler be enough to undo the exchange for everybody else? Counting wrong destinations treats one changed bit and a full complement the same. I want to charge for each bit separately. I adapt the loss accounting of \cite[Theorem 3.1]{doubling} to count bit errors in the marker circuits here.
+
+\begin{theorem}[Total error in the returned bits]\label{loss}
+Cut a circuit of Lemma~\ref{lap} with $m$ turns and $N=2^r$ ports. Let $H$ be the forced full return. For \emph{any} $N-b$ disjoint paths between the two sides of the cut, write $x_i$ for the start and $y_i$ for the destination read across the closing matching. Then
+\[
+                   \sum_{i=1}^{N-b} d(x_i,H^{-1}y_i)
+             =     \sum_{i=1}^{N-b} d(Hx_i,y_i)\ \le\ 4mb.
+\]
+Paths need not progress monotonically through the layers.
+\end{theorem}
+
+\begin{proof}
+Give every vertex a word in the coordinates of the starting port. At each port, transport back by the inverse of the turns preceding that port in the fixed forward order, independent of the path taken. Each turn is a signed permutation of free coordinates, hence an isometry. Within a full layer first read in its incoming coordinates: keep the common bits and in the slot for $q$ read
+\[
+       \lambda(p,q)=
+       \begin{cases}g,&p=f,\ q=g,\\1-g,&\text{otherwise}.\end{cases}
+\]
+On the incoming facet this reads $q$. On the outgoing facet it inverts the turn. Transport this word back through the earlier turns. This is the square label of the earlier paper in a general orientation. Across every uncut marker edge the words agree; an internal edge changes at most one bit. Both edges of the forced detour change none.
+
+Every path visits each layer, so at most $2N-(N-b)=N+b$ internal path edges occur in a full layer: each contiguous visit costs one more vertex than edges. At most $N/2$ paths touch the common corners. Each remaining path has a visit crossing from input to output without touching the intersection (take its first forward departure and the preceding entrance). It must change both special bits. Both changes cost zero in the label since the whole visit avoids the intersection. Thus at most
+\[
+                    (N+b)-2(N-b-N/2)=3b
+\]
+edges can change a label there. A narrow layer has only $N$ vertices and hence at most $b$ internal path edges. Sum over $m$ layers of each kind and apply the triangle inequality on each path.
+\end{proof}
+
+\begin{corollary}[Changing the return costs capacity]\label{price}
+In the full-complement circuit with $m=3r$, at most $12b$ of the $N-b$ travelers can return to their own corners. If all do, $b\ge\ceil{N/13}$. In the constant-length version with $m=6r$, the corresponding lower bound is $\ceil{N/25}$.
+\end{corollary}
+\begin{proof}
+Each return to the starting corner costs $r$ wrong bits relative to the forced complement. Thus $r(N-b)\le 4mb$ when every remaining traveler returns to the start. These are necessary losses, not claims of sharpness.
+\end{proof}
+
+\newpage
+\section{Having a choice, and choosing in advance}
+
+In the previous construction not a single vertex was spare. Now suppose I can get every person through, but you hand me the seating chart for the other end \emph{first}. Can I honor it?
+
+Work in a subgraph of one $Q_n$. Let $F_0,\ldots,F_m$ be coordinate $K$-cubes present with all their internal edges. Consecutive cubes share at least half their vertices or admit a perfect matching of cube edges between them. Repetitions and extra edges are allowed. Let $A\subseteq F_0$ and $B\subseteq F_m$ be disjoint coordinate $s$-faces. Put $K=s+t$, $M=2^s$. The $t$ extra directions need not be the same along the chain.
+
+\begin{theorem}[Prescribed pairing]\label{free}
+Suppose $s\ge1$. Set $c=2+\ceil{\log_2(2s-1)}$. If
+\begin{equation}\label{room}
+                 t\ge c+2,\qquad 2^{t-1}\ge16\sqrt{K-1},
+\end{equation}
+then for \emph{each} bijection $\phi:A\to B$ there are $M$ vertex-disjoint paths joining $x$ to $\phi(x)$, simultaneously for all $x\in A$. In particular $2^t\ge64K$ suffices.
+\end{theorem}
+
+I will reserve a small cube at the entrance, route around it even if the chain comes back, then set its switches. First, here is why the reservation matters.
+
+\begin{proposition}[A limit from counting vertices]\label{lower}
+A guarantee for all such chains with $t\ge1$ requires $2^t\ge K+1$. Even the full-capacity hypotheses of \cite[Theorem 4.1]{doubling} alone do not guarantee every pairing.
+\end{proposition}
+\begin{proof}
+Take a single $Q_s\times Q_t$ with terminals $(x,0^t)$ and $(y,1^t)$. Keeping $x$ fixed and flipping the last $t$ bits in order gives full capacity. Prescribing $y=\bar x$ instead requires at least $K+1$ vertices per path, while the graph has only $M2^t$ vertices. For $K=2^{2j+1}$ and $t=2j$, eventually $2^t=K/2\ge16t(t+1)\sqrt K$, yet the indicated pairing is impossible.
+\end{proof}
+
+\begin{plain}
+In the worst case one needs at least $K+1$ vertices per starting ticket in an end cube. Allowing $64K$ suffices, regardless of the number of cubes in the chain. These bounds locate the required reserve to within six bits, not an exact threshold.
+\end{plain}
+
+\paragraph{Scope of the question.}
+This is simultaneous vertex-disjoint routing between two faces. It is not arc-disjoint packet routing between all vertices of a directed cube \cite{routing}. The common ambient coordinates matter in the proof below. I do not assume the paths already use different copies of repeated corners.
+
+
+\newpage
+\section{Two ingredients for the prescribed pairing}
+
+\begin{lemma}[Unspecified pairing]\label{capacity}
+In a chain as above of dimension $d=s+q$, disjoint $s$-face terminals can be joined by $M$ disjoint paths if $q\ge2$ and $2^q\ge16\sqrt d$. No endpoint assignment is prescribed.
+\end{lemma}
+\begin{proof}
+Delete any set $D$ of fewer than $M$ vertices. Color vertices reachable from the surviving first terminal set blue. Inside a $j$-cube the exterior vertex boundary of a set of fraction $p$ has size at least $\sqrt{2/j}\,p(1-p)2^j$ by \cite[Theorem 3]{cek}. The boundary of the blue set inside each cube is deleted. Thus no $d$-cube in the chain can be between $1/8$ and $7/8$ blue, inclusive: its boundary would cost at least
+\[
+                  \frac{7\sqrt2}{64}\frac{2^d}{\sqrt d}>M.
+\]
+
+Let $u>0$ first terminals survive. Fewer than $u$ deletions lie off that terminal set. The spare coordinates give a $q$-cube row over each survivor. More than $u/2$ such rows lose at most one vertex, so remain connected (a cube of dimension at least two stays connected after a single deletion). In the half $W$ of the first cube opposite the terminals on one spare bit, at least
+\[
+                 (u/2)(2^{q-1}-1)\ \ge\ u2^{q-3}
+\]
+vertices are therefore blue. If at most half of $W$ were blue, the same boundary bound in $W$ would require at least $u2^{q-3}/\sqrt{2d}>u$ deletions there. But $W$ contains no first terminal. Hence more than a quarter of the first cube is blue and so more than $7/8$ is blue.
+
+A half overlap transmits more than $3/8$ of a cube in blue. A perfect matching transmits more than $7/8-2^{-q}>1/8$ after deletions. The forbidden interval forces more than $7/8$ blue in the next cube in either case. At the other end the same argument from the last terminals gives more than $7/8$ reachable from them. The two reachable sets meet. Vertex Menger, with a unit capacity on every vertex including the terminals, now gives $M$ paths.
+\end{proof}
+
+\begin{lemma}[A switch inside an ordinary cube]\label{switch}
+In $Q_s\times Q_c$ with $c$ as in Theorem~\ref{free}, there are two fixed, disjoint parallel $s$-faces between which any permutation can be routed by vertex-disjoint paths. The first can be taken at auxiliary word $0^c$.
+\end{lemma}
+\begin{proof}
+Use the Bene\v{s} arrangement \cite{benes}: $2s-1$ stages with bit indices
+$1,2,\ldots,s,s-1,\ldots,1$. At a stage, each pair differing in that bit may stay or swap independently. For $s=1$ this is one switch. For $s>1$, group inputs and outputs into pairs along bit 1. Draw one edge per requested connection between its input pair and its output pair. The bipartite multigraph has degree two everywhere; alternate two colors around each even cycle, including doubled edges. First switches send each color into its own half, last switches take it to its desired output, and induction routes the two permutations inside the halves.
+
+\newpage
+For a vertex-disjoint realization give each stage a distinct clock word, consecutive words differing in one bit. The first $2s-1$ words of reflected Gray order suffice (start at zero; prefix a list by zero and its reversal by one). There are two additional lane bits. At one clock word enter on $00$ and leave on $11$, reversing these roles at alternate stages. In a paired switch give one traveler lane $10$, the other $01$. Move to that lane, flip the data bit there only if swapping, then move to the exit lane. The two interior lanes are disjoint, and different switches use disjoint data pairs. Advance the clock keeping data and lane fixed. The final face is fixed independently of all switch choices.
+\end{proof}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1cm,y=.72cm]
+\foreach \d/\name in {0/Keep,6.8/Swap}{
+\begin{scope}[xshift=\d cm]
+\node at (2.3,2.95) {\name};
+\foreach \x/\l in {0/00,4.6/11}{
+  \node[font=\footnotesize,text=dgmuted] at (\x,-.65) {lane $\l$};
+  \node[above,font=\scriptsize] at (\x,2.02) {$0$};
+  \node[below,font=\scriptsize] at (\x,-.02) {$1$};}
+\end{scope}}
+\draw[dgchord,thick,->] (0,2)--(2.3,2)--(4.6,2);
+\draw[dgtan,thick,->] (0,0)--(2.3,0)--(4.6,0);
+\foreach \x in {0,2.3,4.6}{
+\fill[dgchord] (\x,2) circle (2pt);
+\fill[dgtan] (\x,0) circle (2pt);}
+\node[above,font=\footnotesize] at (2.3,2.02) {$0:10$};
+\node[below,font=\footnotesize] at (2.3,-.02) {$1:01$};
+\begin{scope}[xshift=6.8cm]
+\draw[dgchord,thick,->] (0,2)--(1.3,2)--(3.3,0)--(4.6,0);
+\draw[dgtan,thick,->,preaction={draw=white,line width=3pt}] (0,0)--(1.3,0)--(3.3,2)--(4.6,2);
+\foreach \x/\y/\c in {0/2/dgchord,1.3/2/dgchord,3.3/0/dgchord,4.6/0/dgchord,0/0/dgtan,1.3/0/dgtan,3.3/2/dgtan,4.6/2/dgtan}
+\fill[\c] (\x,\y) circle (2pt);
+\foreach \x/\w/\v in {1.3/10/01,3.3/01/10}{
+\node[above,font=\footnotesize] at (\x,2.02) {$0:\w$};
+\node[below,font=\footnotesize] at (\x,-.02) {$1:\v$};}
+\end{scope}
+\end{tikzpicture}
+\caption{One switch at a fixed clock value. Interior labels are data bit : lane. In a swap, the two data flips occur in distinct lanes. The crossing on the page is not a vertex.}
+\label{switchfig}
+\end{figure}
+
+\section{Keeping the rest of the chain out of the switch}
+
+\begin{proof}[Proof of Theorem~\ref{free}]
+Disjoint coordinate faces $A,B$ fix at least one common coordinate $j$ to opposite values: otherwise their two lists of fixed bits are consistent. Inside $F_0$ free $c$ extra bits of $A$, avoiding $j$, to get $U\cong Q_s\times Q_c$ disjoint from $B$. Identify $A$ with the input of Lemma~\ref{switch}. Let $P$ denote its fixed exit face. At least two directions of $F_0$ are still fixed on $U$. Pick one, $b\ne j$. Flip $b$ on $P$ to obtain the adjacent face $A'$. It misses both $U$ and $B$.
+
+I claim there is a chain of $(K-1)$-cubes outside $U$ starting with the half of $F_0$ containing $A'$ opposite $U$ on $b$, and ending in a half of $F_m$ containing $B$.
+
+Indeed, every consecutive pair shares at least $K-1$ free directions. This is immediate for a half overlap. For a matching, if two directions free on the first cube were fixed on the other, some vertex would disagree with both fixed values and have no neighbor there. If the cubes are disjoint, all matching edges must flip the same conflicting coordinate, so the cubes are parallel. Intersecting distinct cubes with $K-1$ common directions share half their vertices.
+
+
+\newpage
+For each consecutive pair choose a common free direction $e$ fixed on $U$. One exists since $\dim U=s+c\le K-2$. On both sides take the half opposite $U$ on $e$. These halves still share at least half their vertices or retain the parallel matching. Within a given $F_i$ the incoming and outgoing halves both avoid $U$. They are equal, share half, or are opposite and perfectly matched. This also joins the prescribed first half. For the final half fix $j$ at its value on $B$ if free on $F_m$; if already fixed, all of $F_m$ avoids $U$ and any half containing $B$ works. The same within-cube argument covers $m=0$.
+
+Apply Lemma~\ref{capacity} to this chain with $d=K-1$, $q=t-1$. It gives some bijection $\pi:A'\to B$ realized outside $U$. Let $\eta:P\to A'$ flip $b$. Inside $U$ prescribe
+\[
+                       \eta^{-1}\circ\pi^{-1}\circ\phi:A\longrightarrow P.
+\]
+Concatenating these paths with the $b$-edges and the outside paths realizes $\phi$ disjointly. Finally $2^{c+2}\le32(2s-1)\le64K$, and $32K\ge16\sqrt{K-1}$, proving the simpler sufficient condition.
+\end{proof}
+
+\section{Where the result at 4.2 stops}
+
+\begin{corollary}[On the earlier nested-face event]\label{event}
+As in \cite[Theorem 7.1]{doubling}, draw $\floor{4.2n}$ independent uniform triples of distinct variables with independent fair literal signs. Repetitions across clauses are allowed. Let $G_h$ be the single-flip graph on assignments with at most $h$ failed clauses. With probability tending to one, simultaneously throughout the earlier range $0\le h\le10^{-4}n$, the following holds. For connected $a,b$ in $G_h$, take any disjoint coordinate $s$-faces in their designated cubes, $0\le s\le\floor{0.00217n}$. Every bijection between these faces can be realized by vertex-disjoint paths in $G_h$.
+\end{corollary}
+\begin{proof}
+Use the chain constructed in the proof of the cited theorem, not just its capacity conclusion. Its steps are half overlaps or parallel matchings in the same assignment cube. Its dimension is $K=\floor{0.00217n}+\floor{0.0000005n}$. Uniformly, $t=K-s\ge\floor{0.0000005n}$, so eventually $2^t\ge64K$. Apply Theorem~\ref{free}; for $s=0$ only connectivity is needed.
+\end{proof}
+
+For solutions $a,b$, fix disjoint eligible faces containing them and let $B(a,b)$ be the least budget connecting them. Within the stated range there are no pairings below $B(a,b)$, since each face is connected to its center. At and above $B(a,b)$ all $(2^s)!$ pairings are possible. A lower bound on $B(a,b)$ alone does not locate the change. This counts \emph{alternative} assignments of destinations, not additional simultaneous paths.
+
+\newpage
+\section{What I would measure}
+
+Capacity asks how many can cross at once. A different question is which assignments of destinations can be realized at that same count. For disjoint terminal sets of equal size $A,B$ I would record
+\[
+ {\cal R}(A,B)=
+ \{\phi:A\overset{\sim}{\longrightarrow} B:
+       \text{a vertex-disjoint linkage realizes }\phi\}.
+\]
+When the ports are identified by a physical closing matching I would retain the resulting permutations, not independently re-sort the lists at the two ends.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.36\linewidth}p{.17\linewidth}p{.37\linewidth}@{}}
+\toprule
+Geometry & Capacity & Allowed pairings\\
+\midrule
+Forced lap, cut open & $2^r$ & One, possibly not identity\\[3pt]
+Opposite faces, $2^t<K+1$ & $2^s$ & Identity works, complement fails\\[3pt]
+Chain satisfying \eqref{room} & $2^s$ & Every bijection\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is proved and what is not.}
+The matched records and the switch construction are deterministic. No random sample was used to obtain them. Corollary~\ref{event} inherits the model and asymptotic qualifications of the earlier proof. At $n=8000$ the stated lower bound on the spare dimension is still zero. It would be a mistake to label the observed distant pairs indivisible on this basis. Neither their barrier height nor a linear separation theorem at $4.2$ has been established here.
+
+A next finite question is how small the gap between Proposition~\ref{lower} and Theorem~\ref{free} can be made. Even in one cube, having all the vertices required by a length count does not itself construct a routing. I make no claim of priority, of a running-time bound, or of an implication for complexity classes.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{doubling} B. R. Davis, \note{doubling/paper.pdf}{\emph{Where the Doubling Comes From}}, Theorems 3.1, 4.1 and 7.1, Proposition 3.2 and Corollary 7.2; \note{how-wide/paper.pdf}{\emph{How Wide Is a Way Out?}}, Lemma 2.3. Research notes, 24 December 2026, snapshot \texttt{a07a678b}.
+\bibitem{ziv} R. T. \v{Z}ivaljevi\'c, \emph{Combinatorial groupoids, cubical complexes, and the Lov\'asz conjecture}, \href{https://arxiv.org/pdf/math/0510204\#page=7}{Theorem 3.2, p.~7}, 2005.
+\bibitem{rigid} D. Ferrero, M. Flagg, H. T. Hall, L. Hogben, J. C.-H. Lin, S. A. Meyer, S. Nasserasr and B. Shader, \href{https://doi.org/10.37236/8097}{\emph{Rigid linkages and partial zero forcing}}, Electron. J. Combin. 26(2) (2019) P2.43, \href{https://emis.de/ft/31424\#page=8}{pp.~8--9}.
+\bibitem{benes} V. E. Bene\v{s}, \href{https://doi.org/10.1002/j.1538-7305.1964.tb04103.x}{\emph{Optimal rearrangeable multistage connecting networks}}, Bell System Technical Journal 43 (1964), 1641--1656.
+\bibitem{cek} D. Christofides, D. Ellis and P. Keevash, \emph{An approximate isoperimetric inequality for $r$-sets}, \href{https://arxiv.org/pdf/1203.3699\#page=3}{Theorem 3, p.~3}, 2012.
+\bibitem{routing} O. Baudon, G. Fertin and I. Havel, \href{https://doi.org/10.1016/S0166-218X(00)00386-3}{\emph{Routing permutations and 2--1 routing requests in the hypercube}}, Discrete Applied Mathematics 113 (2001), 43--58.
+\end{thebibliography}
+\end{document}

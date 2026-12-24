@@ -8,9 +8,26 @@ Bee Rosa Davis · Research note · December 24, 2026
 >
 > **Builds on.** The fixed-endpoint note [`fixed-endpoints/barriers.tex`](fixed-endpoints/barriers.tex), the random 3-SAT note [`random-3sat/three.tex`](random-3sat/three.tex), and the registered joint-support study [`joint-support/RESULTS.md`](joint-support/RESULTS.md) (registration `261b2118`). The line-by-line review of the two notes is [`escape-or-margin-review-2026-12-24.md`](escape-or-margin-review-2026-12-24.md).
 
+## Errata
+
+Added December 24, 2026, after review. E1–E4 were identified in the "Distinctions" section of [One peak is enough](peak-and-width.md). E5 is from the [missing-pattern review](missing-pattern-review-2026-12-24.md). Markers in the text link here. None of these affects Lemma W, Lemma R, the two-sided transfer, the witness-system theorem or any measured number.
+
+- **E1. Ultrametric.** Section 0, Corollary 4(1) and Section 3 call $\mathcal M$ an ultrametric on corners.
+  - It is a pseudo-ultrametric on satisfying corners. The strong triangle inequality holds, but $\mathcal M$ vanishes between distinct solutions joined at zero cost, so the barrier tree lives on solutions modulo that zero relation.
+  - On a nonsatisfying corner the constant path has peak $K(x)$, so $\mathcal M(x,x)$ can be positive.
+  - The discrete and continuous trees agree only up to the transfer constants and the deletion error $R'$.
+- **E2. Submodularity.** Section 4.1 says the support loss $L$ is a directed-hypergraph cut and hence submodular, and Section 4.3 says submodularity is lost once Horn clauses are added. Both are wrong: $L$ is not submodular. For one support $(i;j,l)$, the sets $\{i,j\}$ and $\{i,l\}$ cost $0$, their union costs $0$, and their intersection $\{i\}$ costs $1$. Lemma W does not use submodularity and is unaffected.
+- **E3. Single clause classes.** Sections 0 and 9.3 say clauses with two true literals, or three, never block on their own. That is an observation about the measured random instances, from greedy upper bounds, not a theorem. The $C_9$-only control of the joint-support study has two true literals per clause at its all-true endpoint and $B=1$.
+- **E4. Regularization.** Track E defines $\phi_w$ through $\mathbb E\log$ of a count that can be zero, which is $-\infty$ with positive probability. A usable version needs a regularization, together with control of its removal: for example $\log(1+\cdot)$, a truncation, or conditioning on an event of positive probability.
+- **E5. The full-core first moment.** Section 8 conditions on every variable having a support. At $\alpha=4.2$, with high probability no solution has that property.
+  - The first-moment exponent is $-0.0638$ ([receipt](../../../research/sat-missing-pattern-review-20261224/rebuild_component_bounds.log)). The same follows from the bound $U(x)>0.018n$ of the [component-size note](component-size.md).
+  - Section 8 is therefore a conditional statement about an event of vanishing probability, not evidence about actual cores. Its conclusion that a first moment cannot certify a band should be read with that in mind.
+
 ---
 
 ## Contents
+
+- [Errata](#errata)
 
 0. [Summary](#0-summary)
 1. [The question](#1-the-question)
@@ -40,7 +57,7 @@ Bee Rosa Davis · Research note · December 24, 2026
 
 1. **The relaxation is the energy barrier.** Let $B_F(a,b)$ be the least possible maximum number of violated clauses along a single-flip walk, and $R'$ the number of clauses that contain a repeated variable pair ($R'=O_P(1)$). Then
    $$\frac{3\,(B_F-R')_+}{16\,n}\ \le\ \mathcal M(a,b)\ \le\ \frac{3\,B_F}{n}.$$
-   The lower constant improves my earlier $3/256$ sixteenfold. The upper bound is the segment estimate of the joint-support study. For the integral, $\mathcal D\ge \frac{96}{3125}\,W_{F_0}/n$. So the continuous question is the discrete energy-barrier question of shattering theory, up to a factor of 16; the relaxation neither creates nor removes an obstruction. $\mathcal M$ is an ultrametric, and its barrier tree is the invariant quotient ([Section 2](#2-the-relaxation-is-the-energy-barrier)).
+   The lower constant improves my earlier $3/256$ sixteenfold. The upper bound is the segment estimate of the joint-support study. For the integral, $\mathcal D\ge \frac{96}{3125}\,W_{F_0}/n$. So the continuous question is the discrete energy-barrier question of shattering theory, up to a factor of 16; the relaxation neither creates nor removes an obstruction. $\mathcal M$ is an ultrametric, and its barrier tree is the invariant quotient ([Section 2](#2-the-relaxation-is-the-energy-barrier)). *([Erratum E1](#errata).)*
 2. **Separating sets.** $B_F(a,b)$ is the maximum, over vertex sets $S$ that separate $a$ from $b$ in the cube, of $\min_S V$. Projected Hamming shells are one admissible choice. Any potential that changes by at most 1 across an edge works ([Proposition 5](#25-separating-sets-and-potentials)).
 3. **Supports are null (Lemma W).** In flip coordinates around a solution $a$, clauses with one true literal are dual-Horn, and clauses with two or three true literals are Horn. If the whitening core of $a$ is empty, some walk from $a$ to any other solution never violates a support clause of $a$. So no certificate built from supports alone can be positive, for any projection, band, weighting or chain structure ([Section 4](#4-flip-coordinates-supports-are-dual-horn-the-rest-is-horn)).
 4. **Rigid blocks and cores are macroscopic (Lemma R).** With high probability every set of at most $n/(2e^2\alpha)$ variables spans fewer clauses than it has variables. Hence no such set is rigid, and every nonempty whitening core has more than $0.0161\,n$ variables at $\alpha=4.2$ ([Section 5](#5-rigid-blocks-and-whitening-cores-are-macroscopic)).
@@ -51,7 +68,7 @@ Bee Rosa Davis · Research note · December 24, 2026
 **What I measured** (exploratory, $n\le 32000$, local CPU).
 
 - The support system of every solution I tested has an empty whitening core. An explicit walk crosses it with **zero** support violations at $n=1000,2000,4000$. The cost of that walk sits entirely in clauses with two or three true literals.
-- Clauses with two true literals, or three, never block anything on their own. In the expander control, supports alone give 2, two-true clauses alone give 2, and together they give about $0.10n$. A margin can only be joint.
+- Clauses with two true literals, or three, never block anything on their own. *([Erratum E3](#errata).)* In the expander control, supports alone give 2, two-true clauses alone give 2, and together they give about $0.10n$. A margin can only be joint.
 - Around solver solutions at $n=2000$, Hamming shells hold assignments with at most two violated clauses at every distance. At $n=4000$ the probe's bounds rise to 7, but it reports the same values right next to exact solutions.
 - Path heuristics overestimate. On 3-XORSAT at $\gamma=0.7$, the greedy sweep reports about $0.055n$. An explicit peeling-basis walk shows the truth is at most $48$ at $n=8000$, which is $0.006n$. On the support system alone the heuristics report about $0.01n$ where the truth is $0$. So the linear-looking walk peaks of $0.005$–$0.019\,n$ between solver solutions at density 4.2 are upper bounds, not evidence of a barrier.
 
@@ -142,7 +159,7 @@ $$\frac{3\,(B_F-R')_+}{16\,n}\ \le\ \mathcal M(a,b)\ \le\ \frac{3\,B_F}{n}.$$
 
 **Corollary 4.**
 
-1. $\mathcal M$ is an ultrametric on corners, $\mathcal M(a,c)\le\max\{\mathcal M(a,b),\mathcal M(b,c)\}$, and $\mathcal D$ is a pseudometric. Concatenate near-optimal paths.
+1. $\mathcal M$ is an ultrametric on corners, $\mathcal M(a,c)\le\max\{\mathcal M(a,b),\mathcal M(b,c)\}$, and $\mathcal D$ is a pseudometric. Concatenate near-optimal paths. *([Erratum E1](#errata).)*
 2. The relaxation neither creates nor removes obstructions: $\mathcal M(a,b)\ge c$ holds if and only if $B_F(a,b)\ge c'n$, up to the factor 16 and the additive $R'$.
 3. The target of Section 1.4 is equivalent to this: with high probability, two solutions lie in different connected components of
    $$G_\varepsilon=\bigl(\{x: V(x)<\varepsilon n\},\ \text{single flips}\bigr).$$
@@ -175,7 +192,7 @@ A *null direction* is a move that costs nothing. Several kinds are proved or mea
 - **Peak-1 chains.** About one in five singly supported variables starts a repair chain that reaches a new solution with one violation at a time (Section 6).
 - **The whole support system,** whenever the whitening core is empty (Lemma W, Section 4).
 
-**The barrier tree.** Because $\mathcal M$ is an ultrametric, the right invariant object is its tree. For each height $h$, take the components of $\{x:V(x)<h\}$ that contain solutions, and record where they merge as $h$ grows. This is the disconnectivity graph of energy-landscape theory. Up to the factor 16, $\mathcal M(a,b)$ is the merge height of $a$ and $b$ divided by $n$. The question is whether the tree splits at height $\varepsilon n$.
+**The barrier tree.** Because $\mathcal M$ is an ultrametric, the right invariant object is its tree. *([Erratum E1](#errata).)* For each height $h$, take the components of $\{x:V(x)<h\}$ that contain solutions, and record where they merge as $h$ grows. This is the disconnectivity graph of energy-landscape theory. Up to the factor 16, $\mathcal M(a,b)$ is the merge height of $a$ and $b$ divided by $n$. The question is whether the tree splits at height $\varepsilon n$.
 
 A projection $T$, or a potential $\Phi$, captures the obstruction exactly when one of its levels separates two branches at that height. Variables outside $T$ remain free in the minimization, as they must. Null directions are precisely what the tree collapses at height zero.
 
@@ -196,7 +213,7 @@ $$C\ \equiv\ \bigvee_{i\in S_C}\neg z_i\ \vee\ \bigvee_{j\in F_C}z_j .$$
 
 The shares come from [`logs/runs/sp_*.txt`](../../../research/sat-escape-or-margin-20261224/logs/runs/). Solutions of a dual-Horn formula are closed under coordinatewise OR, and solutions of a Horn formula under coordinatewise AND. So the support system $F_1(a)$ has union-closed solutions, while the two-true and three-true systems are intersection-closed. The support-loss functional of the random 3-SAT note,
 $$L(X)=\#\{\text{supports }(i;j,l):\ i\in X,\ j,l\notin X\},$$
-counts violated clauses of $F_1(a)$ at $a\oplus X$. It is a directed-hypergraph cut, and hence submodular.
+counts violated clauses of $F_1(a)$ at $a\oplus X$. It is a directed-hypergraph cut, and hence submodular. *([Erratum E2](#errata): this is false.)*
 
 ### 4.2 Whitening
 
@@ -216,7 +233,7 @@ where $L_T$ counts failing supports of $a$ that lie inside $T$.
 
 *Proof.* Along the walk of Lemma W the projected flip set $X\cap T$ takes every size from $0$ to $\lvert T\rvert$, and $L_T(X\cap T)\le L(X)=0$. $\square$
 
-So no strengthening of the support certificate can help: not three-body terms, weights, contracted chains or irregular support graphs. The "lowest admissible direction" of the support functional is zero in every direction. A certificate must involve the Horn clauses, and once they are included submodularity is lost, because a Horn body is an AND of two flips.
+So no strengthening of the support certificate can help: not three-body terms, weights, contracted chains or irregular support graphs. The "lowest admissible direction" of the support functional is zero in every direction. A certificate must involve the Horn clauses, and once they are included submodularity is lost, because a Horn body is an AND of two flips. *([Erratum E2](#errata).)*
 
 ### 4.4 Checked on instances
 
@@ -311,7 +328,7 @@ What it rules out is the regular two-support route, exactly as stated. Contracti
 
 ## 8. The joint first moment
 
-Could a first moment certify a band if supports, two-true and three-true clauses are all counted, starting from the most favourable endpoint? Take the Poisson model and an assignment $a$ in which **every** variable has a support, so the whitening core is everything. Count flip sets $X$ with $\lvert X\rvert=\theta n$ such that $a\oplus X$ violates nothing. Given $a$, the expected count has exponent
+Could a first moment certify a band if supports, two-true and three-true clauses are all counted, starting from the most favourable endpoint? Take the Poisson model and an assignment $a$ in which **every** variable has a support, so the whitening core is everything. *([Erratum E5](#errata): at 4.2 no solution has this property.)* Count flip sets $X$ with $\lvert X\rvert=\theta n$ such that $a\oplus X$ violates nothing. Given $a$, the expected count has exponent
 $$\psi(\theta)=H(\theta)+\theta\log\frac{e^{-\lambda(1-\theta)^2}-e^{-\lambda}}{1-e^{-\lambda}}-\frac{3\alpha}{8}\theta^2(1-\theta)-\frac{\alpha}{8}\theta^3,\qquad \lambda=\frac{3\alpha}{8}.$$
 The terms come from the following counts:
 - $H(\theta)$ counts the sets $X$.
@@ -327,7 +344,7 @@ Results ([`logs/joint_core_first_moment.log`](../../../research/sat-escape-or-ma
 | 4.200 | 0.0708 | 0.1573 | 0.1665 | 0.0716 | −0.2031 | $\theta\ge0.773$ |
 | 4.267 | 0.0692 | 0.1530 | 0.1600 | 0.0639 | −0.2114 | $\theta\ge0.766$ |
 
-The first moment excludes partners only beyond $0.773n$, near the complement, where three-true clauses dominate. It cannot certify any intermediate band, even with a full core and every clause class counted. For the record, the planted first moment of exact solutions at distance $d$ is also positive at every $d\in[0.001,0.499]$, with minimum $0.0061$ ([`logs/planted_first_moment.log`](../../../research/sat-escape-or-margin-20261224/logs/planted_first_moment.log)). So is the pair first moment of the random 3-SAT note, $0.1608$ at $d=0.01$. Whatever certifies a band at $k=3$ must be a second-order estimate.
+The first moment excludes partners only beyond $0.773n$, near the complement, where three-true clauses dominate. It cannot certify any intermediate band, even with a full core and every clause class counted. *([Erratum E5](#errata).)* For the record, the planted first moment of exact solutions at distance $d$ is also positive at every $d\in[0.001,0.499]$, with minimum $0.0061$ ([`logs/planted_first_moment.log`](../../../research/sat-escape-or-margin-20261224/logs/planted_first_moment.log)). So is the pair first moment of the random 3-SAT note, $0.1608$ at $d=0.01$. Whatever certifies a band at $k=3$ must be a second-order estimate.
 
 ---
 
@@ -376,7 +393,7 @@ The heuristics pass the easy controls. They fail the two hard ones, and in the s
 
 At $\alpha=3.5$, below the clustering transition, the same procedure gives $0.004$–$0.009n$ for $n=1000$–$4000$ ([`logs/runs/g_r35_*`](../../../research/sat-escape-or-margin-20261224/logs/runs/)). Neither decreases with $n$. By Section 9.2 that is consistent both with a linear barrier and with sublinear escapes that the heuristics cannot find.
 
-**Clause classes** (greedy upper bounds; [`logs/runs/sf_*`](../../../research/sat-escape-or-margin-20261224/logs/runs/)). Clauses with two true literals alone, three alone, and the two together are crossed with zero violations at every size. Supports alone give $0.004$–$0.0105n$, which is spurious since the truth is $0$. Supports with two-true clauses give $0.006$–$0.0175n$, and the full formula $0.005$–$0.0165n$. In the expander control at $n=1200$: supports alone $2$, two-true alone $2$, together $121$ ($0.10n$).
+**Clause classes** (greedy upper bounds; [`logs/runs/sf_*`](../../../research/sat-escape-or-margin-20261224/logs/runs/)). Clauses with two true literals alone, three alone, and the two together are crossed with zero violations at every size. *([Erratum E3](#errata).)* Supports alone give $0.004$–$0.0105n$, which is spurious since the truth is $0$. Supports with two-true clauses give $0.006$–$0.0175n$, and the full formula $0.005$–$0.0165n$. In the expander control at $n=1200$: supports alone $2$, two-true alone $2$, together $121$ ($0.10n$).
 
 **Hamming shells** ([`logs/runs/sp_*`](../../../research/sat-escape-or-margin-20261224/logs/runs/), [`logs/fixdist.log`](../../../research/sat-escape-or-margin-20261224/logs/fixdist.log)):
 
@@ -412,7 +429,7 @@ By Theorem 3, the target is the energy-barrier half of shattering at $k=3$, up t
 - the clustering transition at $k=3$ is continuous, with no d1RSB phase;
 - planted and solver solutions have trivial cores, so Lemma W kills every support certificate;
 - Lemma R forbids bounded rigid blocks;
-- the joint first moment is positive on every intermediate band, even with a full core;
+- the joint first moment is positive on every intermediate band, even with a full core (see [Erratum E5](#errata));
 - near-solutions fill the Hamming shells around solver solutions.
 
 If a linear barrier exists, it is global (Lemma R), directional (not visible in shells), and carried jointly by dual-Horn and Horn clauses (Lemma W and the expander control). Otherwise it starts from atypical frozen endpoints, whose existence at 4.2 is itself unproven. None were observed.
@@ -434,7 +451,7 @@ What it cannot be, from this note:
 | $\Phi$ = support loss of $a$ | identically zero when the core is empty (Lemma W) |
 | $\Phi$ = Hamming distance to a typical $a$ | $h\le2$ at $n=2000$; unresolved at $n=4000$ |
 | bounded rigid blocks with an expander | impossible (Corollary R1) |
-| first-moment union bound, any clause classes | positive exponent on every intermediate band (Section 8) |
+| first-moment union bound, any clause classes | positive exponent on every intermediate band (Section 8; see Erratum E5) |
 | bounded chains plus two-true clauses | blind with high probability (Lemma C) |
 
 What remains open:
@@ -537,6 +554,7 @@ The output is an overestimate curve, the ratio of heuristic to exact barrier, as
 
 The only rigorous tools I know that bound constrained ground states at fixed $k=3$ are the interpolation bounds of Franz–Leone and Panchenko–Talagrand. They are the same family of bounds that the threshold proof turned into certified numerics. The quantity is the constrained two-replica entropy
 $$\phi_w(\ell,\varepsilon)=\lim_{n\to\infty}\frac1n\,\mathbb E\log\#\{(a,x):\ a\models F,\ \Phi_w(x)=\ell n,\ V(x)\le\varepsilon n\}.$$
+*([Erratum E4](#errata): this needs a regularization.)*
 An interpolation upper bound on $\phi_w$ below the solution entropy, over a range of $\ell$, gives a band around most solutions. Section 9 shows the overlap cannot be plain Hamming distance, because shells are full. It must be directional. For frozen endpoints (Track B) the natural choice is the core indicator $w=\mathbf 1_K$, which makes the constraint part of a Poisson-splitting computation.
 
 ### A registration-ready next study

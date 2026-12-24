@@ -1,0 +1,25 @@
+peak-and-width
+  3a+9a^2 at a=21/5 = 4284/25 = 171.36 (exact); < 172: True
+  12*172 = 2064; 96/3125/3 = 32/3125
+  0.06 log(8/7) - 0.008  (> 0)                                 [1.18835574714e-05, 1.18835574714e-05]   claim: > 0   PASS
+  H(0.001) - 0.008  (< 0)                                      [-9.27448877679e-05, -9.27448877679e-05]   claim: < 0   PASS
+component-size, section 1 (tilted Poisson count, t = 4.4)
+  r < q = e^{-3t/8} (Chernoff direction)                       [0.192049908621, 0.192049908621]   claim: > 0.018   PASS
+  exponent  log2-mu+eta(1+log(mu/eta))-I(r||q)+a log(a/t)+t-a  [-0.000242112868976, -0.000242112868976]   claim: < -0.00024   PASS
+     pieces: I(r||q)=0.1489664781  correction(+)=0.0046159343  Poisson tail=0.0009612503
+  0.018 log 2 - 0.01247  (> 0)                                 [6.64925007902e-06, 6.64925007902e-06]   claim: > 0   PASS
+component-size, section 2 (literal imbalance)
+  log 2 + a log(7/8)                                           [0.132315331537, 0.132315331537]   claim: ~0.13232   PASS
+  E|Pois(6.3)-Pois(6.3)|  (upper end)                          [2.80367099098, 2.80367099098]   claim: < 2.81   PASS
+  E|Pois(7.2)-Pois(5.4)|  (lower end)                          [3.15717207525, 3.15717207525]   claim: > 3.15   PASS
+  log2 + a log(7/8) - 2(0.33)^2/(36a)                          [0.130874855346, 0.130874855346]   claim: < 0.131   PASS
+  bounded differences: replacing one clause moves T by <= 6 (3 removed + 3 added occurrences); m inputs -> 2s^2/(36m)
+missing-pattern identity, two-point family A = {0^n, 1^n}
+  q(A) = 6/8 (patterns 000,111 present on every triple); kappa_1(A) = 0; kappa_2(A) = 1/32
+  k= 10: true P(A survives k clauses) = 4.569e-01   vs (1-q)^k = 9.537e-07   ratio 4.8e+05
+  k= 50: true P(A survives k clauses) = 2.519e-03   vs (1-q)^k = 7.889e-31   ratio 3.2e+27
+  k=200: true P(A survives k clauses) = 5.042e-12   vs (1-q)^k = 3.873e-121   ratio 1.3e+109
+further checks
+  first moment of solutions with EVERY variable supported      [-0.0637944010208, -0.0637944010208]   claim: < 0 (none exist whp)   PASS
+  fragility ceiling (aSAT-4.2) log(8/7)                        [0.00891779978327, 0.00891779978327]   claim: ~0.00892   PASS
+  counting floor 0.018 log 2 minus ceiling                     [0.00355884946681, 0.00355884946681]   claim: > 0: counting cannot kill a component before aSAT   PASS

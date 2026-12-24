@@ -1,0 +1,29 @@
+# Where the Doubling Comes From
+
+[Proof note](paper.pdf) · [TeX](paper.tex) · [How Wide Is a Way Out?](../how-wide/paper.pdf) · [Evidence guide](../how-wide/README.md)
+
+When I let one more bit through, I saw the number of disjoint paths double. By the last overlap I had replaced every free bit I started with. What had carried the choice across?
+
+## The recorded chains
+
+In the prescribed chain with $s$ free bits per face, the first overlap has $2^{s-1}$ corners. The exchange in Figure 2 fills that cut. At full capacity it also forces the slot map $y=1-x$ bit by bit between first hits of the first and last overlaps. This is not a rule for arbitrary endpoints or paths in the original formula.
+
+Theorem 3.1 includes a loss bound for incomplete packings. At full capacity the path-length polynomial between the two overlaps is $(1+z^2)^{s-1}$. The coefficient of $z^{2j}$ counts paths taking $2j$ steps there, not across the entire graph. At $s=8$ the counts are 1, 7, 21, 35, 35, 21, 7, 1.
+
+The seven stored packings have 254 paths and 1,538 turns, split evenly between stationary turns and two-step detours. The power of two and the label and length checks were retrospective. The [initial plan](../how-wide/protocol.md) and [capacity follow-up](../how-wide/follow-up.md) record what I asked before measuring. There is no new sample here.
+
+## Larger faces at density 4.2
+
+Theorem 4.1 is deterministic. If a chain has the stated overlaps or matchings and enough spare directions, the capacity between disjoint $s$-dimensional terminal subfaces is $2^s$. Protecting the terminals changes the cut question. When no edge directly joins the terminal sets, Corollary 6.1 allows each terminal corner to be used $t$ times, with distinct interior vertices and no prescribed pairing.
+
+Theorem 7.1 uses the uniform inputs of [Lemma 2.3](../how-wide/paper.pdf) to supply the extra directions asymptotically. The conclusion is conditional on connection, not on a conjectured barrier. It neither proves nor excludes separation at 4.2. The finite chain measurements do not test the enlarged-face theorem.
+
+## Reading the evidence
+
+From this directory, with Node.js 20 or later:
+
+    node read-paths.mjs
+
+The reader checks the digest of the original [path records](../how-wide/data/supplement/chains.json), then reads the full paths and checks disjointness, overlap hits, turns, complements and histograms. It does not search for routes. The [capacity table](../how-wide/data/supplement/chains.csv) also gives the one-edge control. The [Davis-Wilson receipt](dc_gigi_double_cover_receipt.json) is a separate rotation example, not evidence that the assignment graph is a double cover.
+
+Build paper.tex twice with PDFLaTeX from this directory using the adjacent how-wide style file. SHA256SUMS pins the note, this guide, the reader and its shared inputs.

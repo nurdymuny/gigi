@@ -1,0 +1,4 @@
+# Keep the bytes pinned in SHA256SUMS on all platforms.
+* -text
+# Preserve the archived Windows receipt, including its original line endings.
+dc_gigi_double_cover_receipt.json whitespace=cr-at-eol

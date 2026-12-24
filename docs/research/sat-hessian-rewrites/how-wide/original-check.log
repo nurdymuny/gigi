@@ -1,0 +1,22 @@
+Checking extract
+registered 44
+faces 12
+auxv 11
+Checking bounds
+bounds 6
+Checking fixtures
+cube 4
+dag 6
+Checking transport
+endpoints 8
+transport 827
+Checking census
+midpoint 6
+census 36
+sizes 909
+shells 11
+Checking switches
+switches 510
+Checking normalization
+identity 12
+All required checks completed; see transport.csv for individual choices.

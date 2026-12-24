@@ -1,0 +1,13 @@
+n,seed,file,status,single,chosen,overlap,added,steps,peak,min_dim
+1000,1,faces_1000_1.txt,completed,73,45,21,12,213,8,40
+1000,2,faces_1000_2.txt,completed,84,50,25,13,311,22,47
+1000,3,faces_1000_3.txt,unsolved,,,,,,,
+2000,1,faces_2000_1.txt,completed,163,98,40,26,614,36,84
+2000,2,faces_2000_2.txt,completed,154,89,28,29,529,30,81
+2000,3,faces_2000_3.txt,completed,191,108,42,34,609,35,95
+4000,1,faces_4000_1.txt,completed,306,190,89,48,237,1,175
+4000,2,faces_4000_2.txt,completed,300,195,110,46,1334,83,189
+4000,3,faces_4000_3.txt,completed,307,199,100,47,1195,72,188
+8000,1,faces_8000_1.txt,completed,666,393,178,117,2012,89,376
+8000,2,faces_8000_2.txt,completed,641,397,167,108,2518,135,370
+8000,3,faces_8000_3.txt,completed,654,410,192,103,2270,116,378

@@ -1,0 +1,740 @@
+{
+  "large": [
+    {
+      "distance": 213,
+      "flips": [
+        160028,
+        35442
+      ],
+      "n": 1000,
+      "seed": 1,
+      "solutions": [
+        {
+          "bits": "0x7123ab96d191fd7887840566a6b1dd579c58236fe4bf284c7f23c58098829d272df61664e94b5ca373fdb4f2e4a46ec3e72d0fe2bd99b1ed36252e1b0737bf29b4df799d2515fc634d63724e7f84ee7183359f7ff55cc510a5830f0850888f7031c4f5c8e9e4bc719ff0a98a5e67792500b9a263a717fadc883564f077",
+          "dimension": 44,
+          "edge_max": 44,
+          "edge_median": 43,
+          "edge_min": 42,
+          "face": "0x20000080040000000000000000000000000000000400000000000000000000000000000000000010000400000000c00020000000001020004000040400100000000104020000000000000400000000000000001810000042080008400008200001000204006004002020000400080000040100c0000008000",
+          "moves": 73,
+          "occurring": 73
+        },
+        {
+          "bits": "0x5523ab96d1a0f972e79c47b236a1db575dd332efe4b8a9257b23c4841982bd22a9de12c1f94b5da372b1acd365062e41ee2d8bee9db191ed3025a61bb737b72a7cef798534453d44296f7a0a5f95ce1381158729ac7dc5547c238f0850084f5531d666c969d4b8f9d3eea98a1e67d9a044b8af66a377fefc8a1602b130",
+          "dimension": 44,
+          "edge_max": 45,
+          "edge_median": 43,
+          "edge_min": 40,
+          "face": "0x10000400000000000020000000000000000000000000000004000000000000000000000000000000200000000c04000000000080000000210000000000000200100001c0142000000002000000020000000000001000000000000102000080010280000040008001811000090040000002100c000040400004000",
+          "moves": 89,
+          "occurring": 89
+        }
+      ]
+    },
+    {
+      "distance": 311,
+      "flips": [
+        736487,
+        257062
+      ],
+      "n": 1000,
+      "seed": 2,
+      "solutions": [
+        {
+          "bits": "0xd398b56c08436645f289667a199d15a10f276cc6d2a3eb4981e9b634bd11fe88e11cf25f01c04aaded5ca143011d03b4253ac9ec8f8745caad42f9626706f9deb54afb85f1d82c58138ec18b3707b3d96c9096b87422d0f8684f8e9a70d8c60ea41d34ef2bd65b942902c042a7e092ec5fbbe20fa9f63d9b2827818169",
+          "dimension": 48,
+          "edge_max": 50,
+          "edge_median": 47.0,
+          "edge_min": 46,
+          "face": "0x4002001000010000000000010110000000000010040800000000008000004000000000a000000000000000000000800000000001001000000044000000100840000000000000002000024050000000188020000000000840000000010080010000080000403000000000041000200040480802",
+          "moves": 84,
+          "occurring": 84
+        },
+        {
+          "bits": "0x9dd636ec024166c9d218e67d1bcea5e10da66843d2a6abd98889e772bf9872a3a257ee1f0740cc65ad1ec5cb03896338e8bae8e3c9ff5144a9792d73580c69ffd4dbfb94f5912a59b5cca38bbe47569d6097da2db450c3dcfd106edab0c8e61c34bc909507d40e3690064259a2e6e2feef3bd38f6ff30d7ba85e802f19",
+          "dimension": 59,
+          "edge_max": 59,
+          "edge_median": 58,
+          "edge_min": 56,
+          "face": "0x818000000000000000000000020000010001002000000004010008000000000000800000000000080020000400000000400000040200000001000200000040000000100800000080000000000000200040040000990002000000208000320000130000110000000c002010120500209e0200080001080000",
+          "moves": 95,
+          "occurring": 95
+        }
+      ]
+    },
+    {
+      "distance": 614,
+      "flips": [
+        330524,
+        385304
+      ],
+      "n": 2000,
+      "seed": 1,
+      "solutions": [
+        {
+          "bits": "0x1b896c80c2babfb652a712f54769f4f13d242b59ce38a14ee33e48641f8377f733ec9553b923bd7a267340a35867cc70ee3f931c9c8180763f6fc00fc7c18bfbb9ebe3a8f5d255487c0c4bd89216a865e85893040ae3c0531f73e0e31e0cc7f1c1b5c1af858828dbe15b034709b3db7e733ce836bbf20858f61cce24fe9eed1213ff1a05cc0670d5c36f199001a030d7de1fff8d4a5fb78f6e45eaa050747d736290d11300ee5ea8122b970476bf6fa5a4acb099f9279bef12bd3621693195dbda3302935d54b382d5fe6a7b5909c7ffa5a0770425ecb11948f8c1a773c3966c0e7d70b16e9bc762037a1abf56b1acb2206690649b4143f85766",
+          "dimension": 97,
+          "edge_max": 98,
+          "edge_median": 96,
+          "edge_min": 94,
+          "face": "0x80000004180000000000000001000400000000000000000002000220004000010000000000000040000000000002400000010000008080c008000000000000000100000000800000000000000000010000000001000000008000000000400000080081404200000000000000000020100000100000000000040080000109010001000100000000000040002012040000008100801a000000000420000000400020000000000000000004048200000400400000000010000041000000080000000000000000000208010100400040800000101000020000000080001000041080000886200100101000010018000800000060000000000000",
+          "moves": 163,
+          "occurring": 163
+        },
+        {
+          "bits": "0x18cd0e98ca51bfa255c109776f61dff520d42ddbae8981c8c73a463e01a321f731ccf71b7b32fd47243be2bb4835dcc7921e8614fd0aa1e2ba6e878fe64b8b98f92ef9b025a04cc8681d5b589042bce5f03c4368d1b5c5b45a9326ae9a0ee1bde021438f04ca38d7395a45474ef7fa720f1ccfadabf441c2b67eda206c9caebb17fe3906cc9e55d5c04f11b989a06b56de2f7f1e0e5db509fb6438d178576f3142aacd570b6d4ca42afebf04571b2782a2fbf1fbf5641a4eaf9937a179a1914fcb2101da3d94f6815bd638fe499cd3b5e4607f0e73acf01448e6cfb1b10386245ce27ca3567b8363052237a5f6026fba206e89bd1d0a476a442a",
+          "dimension": 103,
+          "edge_max": 103,
+          "edge_median": 102.0,
+          "edge_min": 98,
+          "face": "0x400020400400800000000010000000004010000000100000000000010040100000000200000000000100000004000000800001000008000208000810004000040042000000000000800000000000000000020800000000080000000000001080204000000800006004000000000000000000212000000804482000000002000004000090042400000000002000000000100010200000000204000000002009200000000000000010000010480000000000000001000000080000000000000000180008040000010001080000200800008000000040001001000000200148a000010100000004c00008020020080060020440000800000",
+          "moves": 162,
+          "occurring": 162
+        }
+      ]
+    },
+    {
+      "flips": [
+        2000000,
+        340729
+      ],
+      "n": 2000,
+      "seed": 2,
+      "solutions": [
+        {
+          "bits": "0x5ce533cf7d8a5785d78694597f8e4d1a151b7c8d5389ab704e8ce44d055a4d0001c51a16c1b130c667e3ac12501d4f7dbedd8fdf70e09c653c2b3b52e7a079570196b5534f002d14c5c2148f33fb425b51ecb607264d185ea0c420ff3e840b189d1612f1554415265b2adc136a1b84aea395734e4429cc7695b315c5786c6208641d0842c199f2281b6f85287b8c49ad723260fe885a08b11c400fb8f64f60e9eaeaeadf449f0ccdeb99971634c42fa2e06dc415174c7512dcf33dd56f1d9580c4aa4860fa03988b70136b07a766481a1c0ed16eb241df6ff45795da64403d9cd88d5a2106d05630e4e37ee4c4754d69b4eee317414808e0a0fd",
+          "dimension": 103,
+          "edge_max": 103,
+          "edge_median": 102,
+          "edge_min": 100,
+          "face": "0x10004000000020000100200100000000800000001000000000040000000000000000000000000000000100000000000000000000009040000000200000000000040800000000000000000000000000020000000800000000000000000008100000480000040000410000000240000200000004000000004500800000000000002000001080000101000000081100010180000000000000200004820004000000090002001000000000800000000220008000000002100000020210002000000000440000000040082080800000000000000010280400000002204028020000844000000001028000000002220000134112004000013000020201",
+          "moves": 161,
+          "occurring": 161
+        }
+      ]
+    }
+  ],
+  "mutation": "rejected",
+  "small": [
+    {
+      "hist": [
+        {
+          "0": 1,
+          "2": 7
+        },
+        {
+          "0": 3,
+          "1": 9
+        }
+      ],
+      "levels": [
+        {
+          "components": 1,
+          "cubes": 3,
+          "intersection": 1,
+          "k": 0,
+          "same": true,
+          "vertices": 7
+        },
+        {
+          "components": 1,
+          "cubes": 1,
+          "intersection": 1,
+          "k": 1,
+          "same": true,
+          "vertices": 8
+        },
+        {
+          "components": 1,
+          "cubes": 1,
+          "intersection": 1,
+          "k": 2,
+          "same": true,
+          "vertices": 8
+        }
+      ],
+      "n": 3,
+      "name": "positive"
+    },
+    {
+      "hist": [
+        {
+          "0": 2,
+          "1": 208,
+          "2": 320
+        },
+        {
+          "0": 256,
+          "1": 720
+        }
+      ],
+      "levels": [
+        {
+          "components": 2,
+          "cubes": 2,
+          "intersection": 2,
+          "k": 0,
+          "same": true,
+          "vertices": 2
+        },
+        {
+          "components": 1,
+          "cubes": 320,
+          "intersection": 50,
+          "k": 1,
+          "same": false,
+          "vertices": 530
+        }
+      ],
+      "n": 16,
+      "name": "joint9"
+    },
+    {
+      "hist": [
+        {
+          "0": 8
+        },
+        {
+          "0": 12
+        }
+      ],
+      "levels": [
+        {
+          "components": 2,
+          "cubes": 2,
+          "intersection": 2,
+          "k": 0,
+          "same": true,
+          "vertices": 2
+        },
+        {
+          "components": 1,
+          "cubes": 6,
+          "intersection": 2,
+          "k": 1,
+          "same": false,
+          "vertices": 8
+        },
+        {
+          "components": 1,
+          "cubes": 12,
+          "intersection": 1,
+          "k": 2,
+          "same": true,
+          "vertices": 8
+        }
+      ],
+      "n": 3,
+      "name": "mixed"
+    },
+    {
+      "hist": [
+        {
+          "0": 26,
+          "1": 72,
+          "2": 65,
+          "3": 8
+        },
+        {
+          "0": 131,
+          "1": 205,
+          "2": 76
+        }
+      ],
+      "levels": [
+        {
+          "components": 1,
+          "cubes": 1,
+          "intersection": 1,
+          "k": 0,
+          "same": true,
+          "vertices": 1
+        },
+        {
+          "components": 1,
+          "cubes": 17,
+          "intersection": 9,
+          "k": 1,
+          "same": false,
+          "vertices": 35
+        },
+        {
+          "components": 2,
+          "cubes": 99,
+          "intersection": 20,
+          "k": 2,
+          "same": false,
+          "vertices": 171
+        }
+      ],
+      "n": 12,
+      "name": "631700"
+    },
+    {
+      "hist": [
+        {
+          "0": 31,
+          "1": 68,
+          "2": 61,
+          "3": 48
+        },
+        {
+          "0": 129,
+          "1": 212,
+          "2": 180,
+          "3": 12
+        }
+      ],
+      "levels": [
+        {
+          "components": 2,
+          "cubes": 5,
+          "intersection": 2,
+          "k": 0,
+          "same": true,
+          "vertices": 6
+        },
+        {
+          "components": 2,
+          "cubes": 34,
+          "intersection": 5,
+          "k": 1,
+          "same": false,
+          "vertices": 59
+        },
+        {
+          "components": 1,
+          "cubes": 114,
+          "intersection": 17,
+          "k": 2,
+          "same": false,
+          "vertices": 208
+        }
+      ],
+      "n": 12,
+      "name": "631701"
+    },
+    {
+      "hist": [
+        {
+          "0": 32,
+          "1": 64,
+          "2": 32,
+          "3": 28
+        },
+        {
+          "0": 115,
+          "1": 151,
+          "2": 92,
+          "3": 8
+        }
+      ],
+      "levels": [
+        {
+          "components": 1,
+          "cubes": 1,
+          "intersection": 1,
+          "k": 0,
+          "same": true,
+          "vertices": 1
+        },
+        {
+          "components": 2,
+          "cubes": 18,
+          "intersection": 6,
+          "k": 1,
+          "same": false,
+          "vertices": 34
+        },
+        {
+          "components": 1,
+          "cubes": 97,
+          "intersection": 28,
+          "k": 2,
+          "same": false,
+          "vertices": 156
+        }
+      ],
+      "n": 12,
+      "name": "631702"
+    },
+    {
+      "hist": [
+        {
+          "0": 37,
+          "1": 18,
+          "2": 8
+        },
+        {
+          "0": 73,
+          "1": 22,
+          "2": 4
+        }
+      ],
+      "levels": [
+        {
+          "components": 1,
+          "cubes": 1,
+          "intersection": 1,
+          "k": 0,
+          "same": true,
+          "vertices": 2
+        },
+        {
+          "components": 2,
+          "cubes": 7,
+          "intersection": 3,
+          "k": 1,
+          "same": false,
+          "vertices": 8
+        },
+        {
+          "components": 7,
+          "cubes": 49,
+          "intersection": 24,
+          "k": 2,
+          "same": false,
+          "vertices": 63
+        }
+      ],
+      "n": 12,
+      "name": "631703"
+    },
+    {
+      "hist": [
+        {
+          "0": 38,
+          "1": 128,
+          "2": 57,
+          "3": 16
+        },
+        {
+          "0": 255,
+          "1": 316,
+          "2": 40
+        }
+      ],
+      "levels": [
+        {
+          "components": 2,
+          "cubes": 8,
+          "intersection": 2,
+          "k": 0,
+          "same": true,
+          "vertices": 9
+        },
+        {
+          "components": 2,
+          "cubes": 50,
+          "intersection": 5,
+          "k": 1,
+          "same": false,
+          "vertices": 69
+        },
+        {
+          "components": 1,
+          "cubes": 183,
+          "intersection": 7,
+          "k": 2,
+          "same": false,
+          "vertices": 239
+        }
+      ],
+      "n": 12,
+      "name": "631704"
+    },
+    {
+      "hist": [
+        {
+          "0": 33,
+          "1": 85,
+          "2": 60
+        },
+        {
+          "0": 158,
+          "1": 218,
+          "2": 32
+        }
+      ],
+      "levels": [
+        {
+          "components": 1,
+          "cubes": 1,
+          "intersection": 1,
+          "k": 0,
+          "same": true,
+          "vertices": 2
+        },
+        {
+          "components": 5,
+          "cubes": 20,
+          "intersection": 9,
+          "k": 1,
+          "same": false,
+          "vertices": 37
+        },
+        {
+          "components": 1,
+          "cubes": 115,
+          "intersection": 22,
+          "k": 2,
+          "same": false,
+          "vertices": 178
+        }
+      ],
+      "n": 12,
+      "name": "631705"
+    },
+    {
+      "hist": [
+        {
+          "0": 59,
+          "1": 24
+        },
+        {
+          "0": 110,
+          "1": 10
+        }
+      ],
+      "levels": [
+        {
+          "components": 0,
+          "cubes": 0,
+          "intersection": 0,
+          "k": 0,
+          "same": true,
+          "vertices": 0
+        },
+        {
+          "components": 5,
+          "cubes": 8,
+          "intersection": 8,
+          "k": 1,
+          "same": false,
+          "vertices": 9
+        },
+        {
+          "components": 2,
+          "cubes": 72,
+          "intersection": 39,
+          "k": 2,
+          "same": false,
+          "vertices": 83
+        }
+      ],
+      "n": 12,
+      "name": "631706"
+    },
+    {
+      "hist": [
+        {
+          "0": 36,
+          "1": 23,
+          "2": 12
+        },
+        {
+          "0": 60,
+          "1": 31,
+          "2": 4
+        }
+      ],
+      "levels": [
+        {
+          "components": 0,
+          "cubes": 0,
+          "intersection": 0,
+          "k": 0,
+          "same": true,
+          "vertices": 0
+        },
+        {
+          "components": 3,
+          "cubes": 5,
+          "intersection": 5,
+          "k": 1,
+          "same": false,
+          "vertices": 5
+        },
+        {
+          "components": 5,
+          "cubes": 51,
+          "intersection": 33,
+          "k": 2,
+          "same": false,
+          "vertices": 71
+        }
+      ],
+      "n": 12,
+      "name": "631707"
+    },
+    {
+      "hist": [
+        {
+          "0": 43,
+          "1": 102
+        },
+        {
+          "0": 179,
+          "1": 97
+        }
+      ],
+      "levels": [
+        {
+          "components": 0,
+          "cubes": 0,
+          "intersection": 0,
+          "k": 0,
+          "same": true,
+          "vertices": 0
+        },
+        {
+          "components": 6,
+          "cubes": 13,
+          "intersection": 11,
+          "k": 1,
+          "same": false,
+          "vertices": 17
+        },
+        {
+          "components": 1,
+          "cubes": 110,
+          "intersection": 46,
+          "k": 2,
+          "same": false,
+          "vertices": 145
+        }
+      ],
+      "n": 12,
+      "name": "631708"
+    },
+    {
+      "hist": [
+        {
+          "0": 59,
+          "1": 110,
+          "2": 20
+        },
+        {
+          "0": 267,
+          "1": 151,
+          "2": 4
+        }
+      ],
+      "levels": [
+        {
+          "components": 1,
+          "cubes": 4,
+          "intersection": 1,
+          "k": 0,
+          "same": true,
+          "vertices": 5
+        },
+        {
+          "components": 1,
+          "cubes": 43,
+          "intersection": 18,
+          "k": 1,
+          "same": false,
+          "vertices": 58
+        },
+        {
+          "components": 1,
+          "cubes": 165,
+          "intersection": 18,
+          "k": 2,
+          "same": false,
+          "vertices": 189
+        }
+      ],
+      "n": 12,
+      "name": "631709"
+    },
+    {
+      "hist": [
+        {
+          "0": 38,
+          "1": 75,
+          "2": 48
+        },
+        {
+          "0": 169,
+          "1": 162,
+          "2": 20
+        }
+      ],
+      "levels": [
+        {
+          "components": 0,
+          "cubes": 0,
+          "intersection": 0,
+          "k": 0,
+          "same": true,
+          "vertices": 0
+        },
+        {
+          "components": 2,
+          "cubes": 15,
+          "intersection": 11,
+          "k": 1,
+          "same": false,
+          "vertices": 26
+        },
+        {
+          "components": 2,
+          "cubes": 114,
+          "intersection": 24,
+          "k": 2,
+          "same": false,
+          "vertices": 161
+        }
+      ],
+      "n": 12,
+      "name": "631710"
+    },
+    {
+      "hist": [
+        {
+          "0": 42,
+          "1": 117,
+          "2": 99,
+          "3": 60,
+          "4": 28
+        },
+        {
+          "0": 257,
+          "1": 446,
+          "2": 295,
+          "3": 108
+        }
+      ],
+      "levels": [
+        {
+          "components": 3,
+          "cubes": 11,
+          "intersection": 3,
+          "k": 0,
+          "same": true,
+          "vertices": 40
+        },
+        {
+          "components": 1,
+          "cubes": 63,
+          "intersection": 4,
+          "k": 1,
+          "same": false,
+          "vertices": 152
+        },
+        {
+          "components": 1,
+          "cubes": 235,
+          "intersection": 3,
+          "k": 2,
+          "same": false,
+          "vertices": 346
+        }
+      ],
+      "n": 12,
+      "name": "631711"
+    }
+  ]
+}

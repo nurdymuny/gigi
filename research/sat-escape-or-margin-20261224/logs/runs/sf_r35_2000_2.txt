@@ -1,0 +1,2 @@
+family=random n=2000 param=3.5000 m=7000 d(sig,tau)/n=0.3865
+RESULT family=random n=2000 param=3.500 d=0.3865  t1:m=3213,B=6(0.00300n)  t2:m=2870,B=0(0.00000n)  t1+t2:m=6083,B=15(0.00750n)  t3:m=917,B=0(0.00000n)  t2+t3:m=3787,B=0(0.00000n)  all:m=7000,B=13(0.00650n)

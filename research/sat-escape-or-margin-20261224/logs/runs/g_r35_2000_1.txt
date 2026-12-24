@@ -1,0 +1,2 @@
+family=random n=2000 param=3.5000 m=7000 d(sig,tau)/n=0.3760
+RESULT family=random n=2000 param=3.500 d=0.3760 greedy_monotone=16 (0.00800 n) greedy_detour=12 (0.00600 n)

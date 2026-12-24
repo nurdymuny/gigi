@@ -1,0 +1,2 @@
+family=expander n=1200 param=0.0000 m=4800 d(sig,tau)/n=1.0000
+RESULT family=expander n=1200 param=0.000 d=1.0000  t1:m=2400,B=2(0.00167n)  t2:m=2400,B=2(0.00167n)  t1+t2:m=4800,B=122(0.10167n)  t3:m=0,B=0(0.00000n)  t2+t3:m=2400,B=2(0.00167n)  all:m=4800,B=120(0.10000n)

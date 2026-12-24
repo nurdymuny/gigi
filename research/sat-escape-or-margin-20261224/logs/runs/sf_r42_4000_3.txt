@@ -1,0 +1,2 @@
+family=random n=4000 param=4.2000 m=16800 d(sig,tau)/n=0.2988
+RESULT family=random n=4000 param=4.200 d=0.2988  t1:m=7826,B=39(0.00975n)  t2:m=6805,B=0(0.00000n)  t1+t2:m=14631,B=61(0.01525n)  t3:m=2169,B=0(0.00000n)  t2+t3:m=8974,B=0(0.00000n)  all:m=16800,B=64(0.01600n)

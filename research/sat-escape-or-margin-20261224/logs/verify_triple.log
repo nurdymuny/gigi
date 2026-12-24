@@ -1,0 +1,11 @@
+E expansion matches: True
+-8 Hxy claim: True
+A first line: True
+A second line: True
+quadratic identity: True
+integral 3*int k = 4/5 ; k max = 1/6 ; k-(1/6-(3q^2-1)^2/24) = 0
+diagonal Hxy=-k: True
+corner (-1, -1, -1) H= [1/2, 0, 0, 0, 1/2, 0, 0, 0, 1/2] grad= [0, 0, 0]
+corner (1, 1, 1) H= [1/2, 0, 0, 0, 1/2, 0, 0, 0, 1/2] grad= [0, 0, 0]
+integral constant f(c)=3c(1-c)^4/8: critical [1/5, 1] f(1/5)= 96/3125 vs 3/256 = 3/256 ratio 8192/3125
+peak constant 3((1-c)/2)^4 at c->0: 3/16 vs 3/256

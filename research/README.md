@@ -6,6 +6,7 @@ Published papers cite these folders by path, so **folders here are never renamed
 
 | folder | files | cited by |
 | --- | --- | --- |
+| [sat-escape-or-margin-20261224/](sat-escape-or-margin-20261224/README.md) | review scripts, walk tool, logs | [What supports cannot block](../docs/research/sat-hessian-rewrites/escape-or-margin-2026-12-24.md), [review](../docs/research/sat-hessian-rewrites/escape-or-margin-review-2026-12-24.md) |
 | [harmonic-shape-returns-20261202/](harmonic-shape-returns-20261202/PACKET.md) | 2D and stereo packets | [The shape comes back before the arrow does](../docs/research/the-shape-comes-back-2026-12-02.md) |
 | [mop-gyro-20261202/](mop-gyro-20261202/README.md) | gyroscope analysis (registered, no recordings yet) | [registration](../docs/research/mop-gyroscope-prereg-2026-12-02.md) |
 | [mop-holonomy-20261202/](mop-holonomy-20261202/README.md) | transport script and receipt | [The mop does not come back the same way](../docs/research/the-mop-does-not-come-back-the-same-way-2026-12-02.md) |

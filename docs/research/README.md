@@ -17,6 +17,14 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 24 December 2026: SAT paths, fixed endpoints and supports
+
+| note | what it is |
+| --- | --- |
+| [SAT geometry: fixed endpoints, support and escape paths](sat-hessian-rewrites/README.md) | The thread: the fixed-endpoint note (six-clause triple exact; discrete walks bound continuous paths), the random 3-SAT note (a two-support core is excluded at densities 4 to 4.27), the registered joint-support study (two isolated solutions joined at one violation; expansion of a projected set is what forces a barrier), and the matched-rewrite study (the Hessian index did not predict solver work) |
+| [What supports cannot block](sat-hessian-rewrites/escape-or-margin-2026-12-24.md) | Research note. PROVED: the continuous peak is the discrete energy barrier within a factor of 16; separating-set duality; Lemma W (with an empty whitening core, supports alone carry no margin); Lemma R (rigid blocks and nonempty cores are macroscopic in random formulas); witness systems with certified expansion, including a certified barrier at density 4.2 for a padded block family. COMPUTED, exploratory: calibrated walks, clause-class splits, shells and first moments at density 4.2. The separation lemma remains open; five tracks and a draft registration. [Receipts](../../research/sat-escape-or-margin-20261224/README.md) |
+| [Review of the two SAT notes](sat-hessian-rewrites/escape-or-margin-review-2026-12-24.md) | Line-by-line review: every claim verified; the obstruction certificate rebuilt to every printed digit with interval arithmetic; controls and literature |
+
 ## 14 December 2026: the lattice bridge
 
 | note | what it is |

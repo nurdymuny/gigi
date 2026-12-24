@@ -1,0 +1,2 @@
+family=xorsat n=500 param=0.9000 m=1800 d(sig,tau)/n=0.4820
+RESULT family=xorsat n=500 param=0.900 d=0.4820 greedy_monotone=59 (0.11800 n) greedy_detour=51 (0.10200 n)

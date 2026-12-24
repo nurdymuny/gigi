@@ -1,0 +1,4 @@
+RESULT xorbasis n=1000 gamma=0.700 d=0.4900 core_eqs=0 basis_used=143 max_basis_weight=143 path_peak=26 (0.02600 n)
+RESULT xorbasis n=2000 gamma=0.700 d=0.5010 core_eqs=0 basis_used=298 max_basis_weight=190 path_peak=33 (0.01650 n)
+RESULT xorbasis n=4000 gamma=0.700 d=0.5112 core_eqs=0 basis_used=609 max_basis_weight=207 path_peak=33 (0.00825 n)
+RESULT xorbasis n=8000 gamma=0.700 d=0.5025 core_eqs=0 basis_used=1227 max_basis_weight=334 path_peak=48 (0.00600 n)

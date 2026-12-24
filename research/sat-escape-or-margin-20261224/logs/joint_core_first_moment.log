@@ -1,0 +1,3 @@
+alpha=4.000: exponent at theta=0.1,0.3,0.5,0.7,0.9 = 0.0754, 0.1703, 0.1856, 0.0947, -0.1783 ; negative for theta in [0.793, 0.999] (207 grid pts)
+alpha=4.200: exponent at theta=0.1,0.3,0.5,0.7,0.9 = 0.0708, 0.1573, 0.1665, 0.0716, -0.2031 ; negative for theta in [0.773, 0.999] (227 grid pts)
+alpha=4.267: exponent at theta=0.1,0.3,0.5,0.7,0.9 = 0.0692, 0.1530, 0.1600, 0.0639, -0.2114 ; negative for theta in [0.766, 0.999] (234 grid pts)

@@ -1,0 +1,4 @@
+diagonal flow -dE/dx = -t*(t - 1)*(t + 1)*(3*t**2 + 1)/16  claim t(1-t^2)(3t^2+1)/16: True
+min (K-k)/D over 2e6 random cube points: 0.01693 at [ 0.323 -1.     0.312] ; note constant 13/768=0.01693
+min K-k over cube sample (must be >=0): 3.991e-08
+Rayleigh decomposition identity: lhs=4.500000 rhs=4.500000 ||y||^2=2.9167 q(1-p)=2.9167

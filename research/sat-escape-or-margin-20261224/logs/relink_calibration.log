@@ -1,0 +1,4 @@
+  p=128: REACHED  min_d/n fwd=0.1880  hops=1407 peak_seen=23
+RESULT family=xorsat n=1000 param=0.700 d=0.4900 Bhat=128 Bhat/n=0.12800
+  p=12: REACHED  min_d/n fwd=0.1640  hops=612 peak_seen=12
+RESULT family=random n=1000 param=4.200 d=0.2130 Bhat=12 Bhat/n=0.01200

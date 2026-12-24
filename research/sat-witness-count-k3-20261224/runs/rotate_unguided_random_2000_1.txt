@@ -1,0 +1,8 @@
+family=random n=2000 param=4.2000 m=8400 d(sig,tau)/n=0.3070
+ref V=0 t0=0.0000 t1=0.4617 t2=0.4136 t3=0.1248 free=0.0815 single=0.3240
+rotate: forced=0.9185 unforced=0.0815
+forcing-count histogram p_k (k=0..10, 11+): 0.08150 0.32400 0.31700 0.17350 0.07150 0.02250 0.00800 0.00200 0.00000 0.00000 0.00000 0.00000
+clause classes per n: t1=1.93900 t2=1.73700 t3=0.52400
+  |F|=0.0035 forced=0.0020 Horn core=0.0035 (forced 0.0020) rounds=14 acc=1 rej=13 last(cycle=2 add=7 peak=1) maxpeak=1 viol=0
+  |F|=0.0085 forced=0.0060 Horn core=0.0085 (forced 0.0060) rounds=5063 acc=2 rej=4815 last(cycle=6 add=10 peak=1) maxpeak=1 viol=0
+RESULT rotate n=2000 |F|=0.0085 Horn=0.0085 d(x,cur)=0.0085 V(cur)=0 accepted=2 rejected=18447 maxpeak=1

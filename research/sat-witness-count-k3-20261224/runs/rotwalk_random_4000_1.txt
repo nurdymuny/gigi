@@ -1,0 +1,5 @@
+family=random n=4000 param=4.2000 m=16800 d(sig,tau)/n=0.0592
+  d/d0=0.046 steps=1 free=224 last(size=2 peak=1) maxpeak=1 (0.00025n)
+  d/d0=0.034 steps=2 free=224 last(size=3 peak=1) maxpeak=1 (0.00025n)
+  d/d0=0.008 steps=3 free=226 last(size=4 peak=1) maxpeak=1 (0.00025n)
+RESULT rotwalk n=4000 d0=0.0592 reached=1 steps=3 free_moves=228 maxpeak=1 (0.00025n)

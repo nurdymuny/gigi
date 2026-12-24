@@ -1,0 +1,4 @@
+family=planted n=2000 param=4.2000 m=8400 d(sig,tau)/n=0.2805
+dclosure: |D|=0.2805 forced=0.1975 HornCore(D)=0.2310 (forced 0.1635)
+closure/forced(D) histogram (deciles 0-0.1..0.9-1, 1): 136 0 0 0 0 0 96 168 0 0 0
+RESULT dclosure n=2000 trials=400 mean=0.4695 min=2 max=411 below0.1=136

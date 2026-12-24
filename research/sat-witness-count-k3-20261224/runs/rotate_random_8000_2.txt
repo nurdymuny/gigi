@@ -1,0 +1,9 @@
+family=random n=8000 param=4.2000 m=33600 d(sig,tau)/n=0.3147
+ref V=0 t0=0.0000 t1=0.4627 t2=0.4131 t3=0.1243 free=0.0801 single=0.3324
+guided repairs: whitening rounds=31 max depth=31 frozen=0
+rotate: forced=0.9199 unforced=0.0801
+forcing-count histogram p_k (k=0..10, 11+): 0.08013 0.33237 0.30462 0.17325 0.07612 0.02525 0.00688 0.00112 0.00025 0.00000 0.00000 0.00000
+clause classes per n: t1=1.94325 t2=1.73487 t3=0.52187
+  |F|=0.0051 forced=0.0034 Horn core=0.0051 (forced 0.0034) rounds=122 acc=1 rej=102 last(cycle=2 add=41 peak=1) maxpeak=1 viol=0
+  |F|=0.0145 forced=0.0097 Horn core=0.0145 (forced 0.0097) rounds=3408 acc=2 rej=2956 last(cycle=5 add=75 peak=1) maxpeak=1 viol=0
+RESULT rotate n=8000 |F|=0.0145 Horn=0.0145 d(x,cur)=0.0145 V(cur)=0 accepted=2 rejected=12903 maxpeak=1

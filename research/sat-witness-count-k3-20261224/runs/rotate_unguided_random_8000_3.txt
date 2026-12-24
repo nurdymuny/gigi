@@ -1,0 +1,6 @@
+family=random n=8000 param=4.2000 m=33600 d(sig,tau)/n=0.2838
+ref V=0 t0=0.0000 t1=0.4670 t2=0.4043 t3=0.1287 free=0.0818 single=0.3291
+rotate: forced=0.9183 unforced=0.0818
+forcing-count histogram p_k (k=0..10, 11+): 0.08175 0.32913 0.29838 0.17438 0.08050 0.02700 0.00688 0.00175 0.00025 0.00000 0.00000 0.00000
+clause classes per n: t1=1.96150 t2=1.69813 t3=0.54038
+RESULT rotate n=8000 |F|=0.0016 Horn=0.0016 d(x,cur)=0.0016 V(cur)=0 accepted=2 rejected=17409 maxpeak=1

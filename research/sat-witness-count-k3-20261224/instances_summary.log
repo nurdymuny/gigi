@@ -1,0 +1,118 @@
+== census: solutions y from perturbed restarts around sigma; |W| = forced disagreement / n;
+   sources = vertices of W with no in-edge from W in the forcing digraph of sigma
+  random: bin of |W|/n (width 0.01): count, mean sources/|W|
+    [0.00,0.01) 118  sources/W=0.623
+    [0.01,0.02)  28  sources/W=0.494
+    [0.02,0.03)  23  sources/W=0.429
+    [0.03,0.04)   5  sources/W=0.302
+    [0.04,0.05)   2  sources/W=0.312
+    [0.05,0.06)   4  sources/W=0.253
+    [0.06,0.07)   2  sources/W=0.237
+    [0.07,0.08)   6  sources/W=0.242
+    [0.08,0.09)   1  sources/W=0.214
+    [0.09,0.10)   2  sources/W=0.195
+    [0.10,0.11)   1  sources/W=0.248
+    [0.11,0.12)   2  sources/W=0.159
+    [0.13,0.14)   3  sources/W=0.150
+    [0.14,0.15)   5  sources/W=0.151
+    [0.15,0.16)   6  sources/W=0.146
+    [0.16,0.17)   3  sources/W=0.146
+    [0.17,0.18)   5  sources/W=0.132
+    [0.18,0.19)  12  sources/W=0.126
+    [0.19,0.20)  10  sources/W=0.119
+    [0.20,0.21)   5  sources/W=0.123
+    [0.21,0.22)   6  sources/W=0.117
+    [0.22,0.23)   9  sources/W=0.109
+    [0.23,0.24)  13  sources/W=0.109
+    [0.24,0.25)  11  sources/W=0.103
+    [0.25,0.26)   5  sources/W=0.091
+    [0.26,0.27)   6  sources/W=0.094
+    [0.27,0.28)  16  sources/W=0.091
+    [0.28,0.29)   7  sources/W=0.087
+    [0.29,0.30)   5  sources/W=0.085
+    [0.31,0.32)   4  sources/W=0.076
+  planted: bin of |W|/n (width 0.01): count, mean sources/|W|
+    [0.00,0.01) 107  sources/W=0.602
+    [0.01,0.02)  31  sources/W=0.447
+    [0.02,0.03)  24  sources/W=0.400
+    [0.03,0.04)  22  sources/W=0.377
+    [0.04,0.05)  12  sources/W=0.356
+    [0.05,0.06)  13  sources/W=0.358
+    [0.06,0.07)  11  sources/W=0.291
+    [0.07,0.08)  11  sources/W=0.282
+    [0.08,0.09)   7  sources/W=0.282
+    [0.09,0.10)   6  sources/W=0.276
+    [0.10,0.11)   9  sources/W=0.281
+    [0.11,0.12)  10  sources/W=0.246
+    [0.12,0.13)  18  sources/W=0.247
+    [0.13,0.14)  14  sources/W=0.223
+    [0.14,0.15)  13  sources/W=0.207
+    [0.15,0.16)  14  sources/W=0.201
+    [0.16,0.17)   6  sources/W=0.187
+    [0.18,0.19)   2  sources/W=0.176
+
+== closure classes inside D = Delta(sigma,tau): seeds = random forced variables and forcing cycles, 400 per pair
+  dclosure_planted_2000_1: d=0.2925 forced(D)=0.2170 HornCore(D)/|D|=0.829 small(<0.1)=127 middle[0.1,0.6)=0 giant band=[0.6,0.8) max closure=425
+  dclosure_planted_2000_2: d=0.2805 forced(D)=0.1975 HornCore(D)/|D|=0.824 small(<0.1)=136 middle[0.1,0.6)=0 giant band=[0.6,0.8) max closure=411
+  dclosure_planted_2000_3: d=0.2880 forced(D)=0.2055 HornCore(D)/|D|=0.745 small(<0.1)=181 middle[0.1,0.6)=1 giant band=[0.6,0.8) max closure=396
+  dclosure_planted_4000_1: d=0.3023 forced(D)=0.2172 HornCore(D)/|D|=0.769 small(<0.1)=171 middle[0.1,0.6)=0 giant band=[0.6,0.8) max closure=832
+  dclosure_planted_4000_2: d=0.2888 forced(D)=0.2100 HornCore(D)/|D|=0.804 small(<0.1)=130 middle[0.1,0.6)=0 giant band=[0.6,0.8) max closure=785
+  dclosure_planted_4000_3: d=0.2893 forced(D)=0.2005 HornCore(D)/|D|=0.782 small(<0.1)=205 middle[0.1,0.6)=0 giant band=[0.6,0.8) max closure=791
+  dclosure_random_1000_1: d=0.2130 forced(D)=0.1840 HornCore(D)/|D|=0.770 small(<0.1)=24 middle[0.1,0.6)=0 giant band=[0.6,0.8) max closure=157
+  dclosure_random_1000_2: d=0.3110 forced(D)=0.2640 HornCore(D)/|D|=0.891 small(<0.1)=25 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=266
+  dclosure_random_1000_3: unsolved
+  dclosure_random_1000_4: d=0.2720 forced(D)=0.2410 HornCore(D)/|D|=0.908 small(<0.1)=11 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=241
+  dclosure_random_2000_1: d=0.3070 forced(D)=0.2720 HornCore(D)/|D|=0.945 small(<0.1)=14 middle[0.1,0.6)=0 giant band=[0.8,1.0) max closure=560
+  dclosure_random_2000_2: d=0.2645 forced(D)=0.2350 HornCore(D)/|D|=0.866 small(<0.1)=26 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=442
+  dclosure_random_2000_3: d=0.3045 forced(D)=0.2700 HornCore(D)/|D|=0.931 small(<0.1)=24 middle[0.1,0.6)=0 giant band=[0.8,1.0) max closure=547
+  dclosure_random_2000_4: d=0.3600 forced(D)=0.3280 HornCore(D)/|D|=0.967 small(<0.1)=10 middle[0.1,0.6)=0 giant band=[0.9,1.0) max closure=677
+  dclosure_random_4000_1: d=0.0592 forced(D)=0.0278 HornCore(D)/|D|=0.096 small(<0.1)=379 middle[0.1,0.6)=21 giant band=- max closure=18
+  dclosure_random_4000_2: d=0.3335 forced(D)=0.3010 HornCore(D)/|D|=0.934 small(<0.1)=13 middle[0.1,0.6)=0 giant band=[0.8,1.0) max closure=1191
+  dclosure_random_4000_3: d=0.2988 forced(D)=0.2672 HornCore(D)/|D|=0.934 small(<0.1)=16 middle[0.1,0.6)=0 giant band=[0.8,1.0) max closure=1076
+  dclosure_random_4000_4: d=0.2795 forced(D)=0.2475 HornCore(D)/|D|=0.903 small(<0.1)=22 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=961
+  dclosure_random_8000_1: d=0.2515 forced(D)=0.2180 HornCore(D)/|D|=0.877 small(<0.1)=25 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=1664
+  dclosure_random_8000_2: d=0.3147 forced(D)=0.2816 HornCore(D)/|D|=0.929 small(<0.1)=14 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=2221
+  dclosure_random_8000_3: d=0.2838 forced(D)=0.2504 HornCore(D)/|D|=0.896 small(<0.1)=14 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=1945
+  dclosure_random_8000_4: d=0.3237 forced(D)=0.2876 HornCore(D)/|D|=0.931 small(<0.1)=26 middle[0.1,0.6)=0 giant band=[0.8,0.9) max closure=2264
+  distant random pairs: 14 pairs, 5600 seeds, small closures 264 (0.047), closures in [0.1,0.6): 0
+
+== rotation growth from sigma: unions of accepted rotations (fully supported, exact solution after each)
+  rotate_diag_random_2000_1: unforced=0.0815 whitening depth=26 |F|=0.0240 Horn core=0.0240 accepted=3 attempts rejected=277 max peak=1
+  rotate_planted_2000_1: unforced=0.1640 whitening depth=9 |F|=0.0925 Horn core=0.0925 accepted=8 attempts rejected=1269 max peak=1
+  rotate_planted_2000_2: unforced=0.1690 whitening depth=9 |F|=0.0895 Horn core=0.0895 accepted=2 attempts rejected=1316 max peak=1
+  rotate_planted_2000_3: unforced=0.1630 whitening depth=8 |F|=0.0765 Horn core=0.0765 accepted=7 attempts rejected=1672 max peak=1
+  rotate_planted_4000_1: unforced=0.1608 whitening depth=8 |F|=0.0835 Horn core=0.0835 accepted=8 attempts rejected=1383 max peak=1
+  rotate_planted_4000_2: unforced=0.1580 whitening depth=9 |F|=0.0762 Horn core=0.0762 accepted=12 attempts rejected=1243 max peak=1
+  rotate_planted_4000_3: unforced=0.1745 whitening depth=8 |F|=0.0885 Horn core=0.0885 accepted=12 attempts rejected=624 max peak=1
+  rotate_random_2000_1: unforced=0.0815 whitening depth=26 |F|=0.0240 Horn core=0.0240 accepted=3 attempts rejected=18439 max peak=1
+  rotate_random_2000_2: unforced=0.0770 whitening depth=62 |F|=0.0080 Horn core=0.0080 accepted=2 attempts rejected=19583 max peak=1
+  rotate_random_2000_3: unforced=0.0955 whitening depth=22 |F|=0.0035 Horn core=0.0035 accepted=2 attempts rejected=12239 max peak=1
+  rotate_random_4000_1: unforced=0.0765 whitening depth=32 |F|=0.0180 Horn core=0.0180 accepted=5 attempts rejected=11301 max peak=1
+  rotate_random_4000_2: unforced=0.0750 whitening depth=25 |F|=0.0222 Horn core=0.0222 accepted=4 attempts rejected=18452 max peak=1
+  rotate_random_4000_3: unforced=0.0767 whitening depth=59 |F|=0.0035 Horn core=0.0035 accepted=2 attempts rejected=18237 max peak=1
+  rotate_random_8000_1: unforced=0.0833 whitening depth=26 |F|=0.0056 Horn core=0.0056 accepted=3 attempts rejected=9243 max peak=1
+  rotate_random_8000_2: unforced=0.0801 whitening depth=31 |F|=0.0145 Horn core=0.0145 accepted=2 attempts rejected=12903 max peak=1
+  rotate_random_8000_3: unforced=0.0818 whitening depth=32 |F|=0.0095 Horn core=0.0095 accepted=4 attempts rejected=14073 max peak=1
+  rotate_unguided_random_2000_1: unforced=0.0815 whitening depth=None |F|=0.0085 Horn core=0.0085 accepted=2 attempts rejected=18447 max peak=1
+  rotate_unguided_random_2000_2: unforced=0.0770 whitening depth=None |F|=0.0080 Horn core=0.0080 accepted=2 attempts rejected=19579 max peak=1
+  rotate_unguided_random_2000_3: unforced=0.0955 whitening depth=None |F|=0.0035 Horn core=0.0035 accepted=2 attempts rejected=12134 max peak=1
+  rotate_unguided_random_4000_1: unforced=0.0765 whitening depth=None |F|=0.0015 Horn core=0.0015 accepted=2 attempts rejected=15605 max peak=1
+  rotate_unguided_random_4000_2: unforced=0.0750 whitening depth=None |F|=0.0000 Horn core=0.0000 accepted=0 attempts rejected=18822 max peak=0
+  rotate_unguided_random_4000_3: unforced=0.0767 whitening depth=None |F|=0.0090 Horn core=0.0090 accepted=3 attempts rejected=15077 max peak=1
+  rotate_unguided_random_8000_1: unforced=0.0833 whitening depth=None |F|=0.0021 Horn core=0.0021 accepted=2 attempts rejected=8469 max peak=1
+  rotate_unguided_random_8000_2: unforced=0.0801 whitening depth=None |F|=0.0016 Horn core=0.0016 accepted=1 attempts rejected=14220 max peak=1
+  rotate_unguided_random_8000_3: unforced=0.0818 whitening depth=None |F|=0.0016 Horn core=0.0016 accepted=2 attempts rejected=17409 max peak=1
+
+== rotation walk sigma -> tau (flat-face moves + repair closures inside D, re-based each step)
+  rotwalk_random_1000_1: d0=0.2130 reached=1 closure steps=1 free moves=85 max peak=24 (0.02400n); first closure size=128
+  rotwalk_random_1000_2: d0=0.3110 reached=1 closure steps=1 free moves=95 max peak=57 (0.05700n); first closure size=216
+  rotwalk_random_1000_3: unsolved
+  rotwalk_random_2000_1: d0=0.3070 reached=1 closure steps=2 free moves=152 max peak=132 (0.06600n); first closure size=460
+  rotwalk_random_2000_2: d0=0.2645 reached=1 closure steps=1 free moves=161 max peak=94 (0.04700n); first closure size=368
+  rotwalk_random_2000_3: d0=0.3045 reached=1 closure steps=1 free moves=158 max peak=130 (0.06500n); first closure size=451
+  rotwalk_random_4000_1: d0=0.0592 reached=1 closure steps=3 free moves=228 max peak=1 (0.00025n); first closure size=2
+  rotwalk_random_4000_2: d0=0.3335 reached=1 closure steps=1 free moves=310 max peak=333 (0.08325n); first closure size=1024
+  rotwalk_random_4000_3: d0=0.2988 reached=1 closure steps=1 free moves=284 max peak=263 (0.06575n); first closure size=911
+
+== rejected rotation closures (guided, random n=2000 seed 1, first 40 rejections; DIAG run)
+  40 rejections: closure size at rejection min=1756 max=1800 mean=1782 of n=2000; reasons {'t3': 40}; cycle lengths 2-79

@@ -1,0 +1,16 @@
+family=planted n=4000 param=4.2000 m=16800 d(sig,tau)/n=0.2888
+ref V=0 t0=0.0000 t1=0.4315 t2=0.4294 t3=0.1391 free=0.1580 single=0.3013
+guided repairs: whitening rounds=9 max depth=9 frozen=0
+rotate: forced=0.8420 unforced=0.1580
+forcing-count histogram p_k (k=0..10, 11+): 0.15800 0.30125 0.26900 0.16075 0.07500 0.02775 0.00625 0.00150 0.00050 0.00000 0.00000 0.00000
+clause classes per n: t1=1.81225 t2=1.80350 t3=0.58425
+  |F|=0.0120 forced=0.0067 Horn core=0.0120 (forced 0.0067) rounds=5 acc=1 rej=1 last(cycle=4 add=48 peak=1) maxpeak=1 viol=0
+  |F|=0.0262 forced=0.0158 Horn core=0.0262 (forced 0.0158) rounds=6 acc=2 rej=1 last(cycle=6 add=57 peak=1) maxpeak=1 viol=0
+  |F|=0.0333 forced=0.0203 Horn core=0.0333 (forced 0.0203) rounds=10 acc=3 rej=2 last(cycle=6 add=28 peak=1) maxpeak=1 viol=0
+  |F|=0.0357 forced=0.0215 Horn core=0.0357 (forced 0.0215) rounds=14 acc=4 rej=3 last(cycle=2 add=10 peak=1) maxpeak=1 viol=0
+  |F|=0.0398 forced=0.0238 Horn core=0.0398 (forced 0.0238) rounds=74 acc=5 rej=25 last(cycle=4 add=16 peak=1) maxpeak=1 viol=0
+  |F|=0.0437 forced=0.0262 Horn core=0.0437 (forced 0.0262) rounds=84 acc=6 rej=30 last(cycle=4 add=16 peak=1) maxpeak=1 viol=0
+  |F|=0.0455 forced=0.0275 Horn core=0.0455 (forced 0.0275) rounds=87 acc=7 rej=30 last(cycle=4 add=7 peak=1) maxpeak=1 viol=0
+  |F|=0.0568 forced=0.0335 Horn core=0.0568 (forced 0.0335) rounds=93 acc=8 rej=33 last(cycle=4 add=45 peak=1) maxpeak=1 viol=0
+  |F|=0.0683 forced=0.0408 Horn core=0.0683 (forced 0.0408) rounds=425 acc=10 rej=165 last(cycle=2 add=18 peak=1) maxpeak=1 viol=0
+RESULT rotate n=4000 |F|=0.0762 Horn=0.0762 d(x,cur)=0.0762 V(cur)=0 accepted=12 rejected=1243 maxpeak=1

@@ -1,0 +1,8 @@
+s=0.005 rho=0.00563 exponent=+0.00536  supports per S-vertex=1.016 per R-vertex=1.016 forcing clauses per S-vertex (tilted)=1.873 clause density beta=4.2099
+s=0.02 rho=0.02000 exponent=+0.02028  supports per S-vertex=1.066 per R-vertex=1.066 forcing clauses per S-vertex (tilted)=1.818 clause density beta=4.2383
+s=0.05 rho=0.04000 exponent=+0.04540  supports per S-vertex=1.174 per R-vertex=1.174 forcing clauses per S-vertex (tilted)=1.757 clause density beta=4.2880
+
+(S,R) with needed R, planted, fixed clause counts, theta = 0: where S-coverage comes from at the optimum
+s=0.005 rho=0.01062 exponent=+0.01112  S-coverage from exemptions=0.748 from in-edges=0.252; exempting clauses with both true variables in R=0.653
+s=0.02 rho=0.03000 exponent=+0.03124  S-coverage from exemptions=0.568 from in-edges=0.432; exempting clauses with both true variables in R=0.461
+s=0.05 rho=0.05500 exponent=+0.06077  S-coverage from exemptions=0.452 from in-edges=0.548; exempting clauses with both true variables in R=0.335

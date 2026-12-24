@@ -93,6 +93,6 @@ Between distant solutions at $k=3$, the auxiliary core is large and mostly cycli
 
 ## 5. Next steps
 
-1. **The witness first moment at $k=3$, with the refined exceptional set.** Compute the planted first moment of low witnesses in exact arithmetic, for the $(6/7,\varepsilon,\kappa)$ windows of Wang, Yin, Yu and Zhang, and in a face-quotient version that counts witness sets rather than corners.
+1. **The witness first moment at $k=3$, with the refined exceptional set.** Compute the planted first moment of low witnesses in exact arithmetic, for the $(6/7,\varepsilon,\kappa)$ windows of Wang, Yin, Yu and Zhang, and in a face-quotient version that counts witness sets rather than corners. *Done in [Counting Witnesses at k = 3](witness-count-k3-2026-12-24.md): the first-moment bound is positive at every level. That note gives the cause (rotations) and the observed structure of distant disagreements.*
 2. **Calibrating the gap.** Measure the minimum free-variable count over all corners met by actual low walks, against the worst case $0.018n$. The gap is where a conditional or second-moment argument could widen $R$.
 3. **A transversal potential.** Test Corollary D with $\Phi$ built from the forced disagreement set, which is constant on the reference faces, instead of from Hamming distance.

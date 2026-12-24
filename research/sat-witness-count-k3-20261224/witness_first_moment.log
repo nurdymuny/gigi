@@ -1,0 +1,158 @@
+alpha=4.2 lam=1.8000 planted unforced fraction e^-lam=0.16530
+
+[check 1] occupancy dual: inf_z [G(z) + mu(e^z - 1)] = ln(1 - e^-mu)
+  mu=0.3: dual=-1.35022561  exact=-1.35022561
+  mu=1.0: dual=-0.45867515  exact=-0.45867515
+  mu=2.5: dual=-0.08565048  exact=-0.08565048
+
+[check 2] surjection rate g(c) vs exact (1/m) ln[surj(cm,m)/m^(cm)] (mpmath, m=400)
+  c=1.2: g=-0.591697 exact(m=400)=-0.589531
+  c=2.0: g=-0.179239 exact(m=400)=-0.178588
+  c=3.0: g=-0.055830 exact(m=400)=-0.055585
+
+[check 3] coverage off, theta=0: SB bookkeeping vs planted solutions at distance d
+  d=0.05: Poissonized split max=0.112940 (closed form 0.112940);  fixed-m split max=0.112056 (exact 0.112056)
+  d=0.1: Poissonized split max=0.162483 (closed form 0.162483);  fixed-m split max=0.159252 (exact 0.159252)
+  d=0.2: Poissonized split max=0.207602 (closed form 0.207602);  fixed-m split max=0.196896 (exact 0.196896)
+  d=0.3: Poissonized split max=0.216664 (closed form 0.216664);  fixed-m split max=0.196919 (exact 0.196919)
+
+[profiles] planted measured (6 solutions): p0=0.16393 mean k=1.8036 T2=1.8024 T3=0.5940
+[profiles] random-formula solver solutions (6): p0=0.07890 mean k=1.9588 T2=1.7058 T3=0.5354
+
+[repairability] AND-OR least fixed point (1 = every forced variable has a finite repair tree)
+  planted Poisson(1.8): q*=1.000000000 after 11 iterations; forcing-digraph edges to forced vertices per forced vertex = 2*E[k|k>=1]*(1-p0) = 3.6000
+  solver profile: q*=1.000000000 after 16 iterations; forcing-digraph edges to forced vertices per forced vertex = 2*E[k|k>=1]*(1-p0) = 3.9176
+
+[SB | planted | fixed clause counts | theta=0.0]  level s : max exponent (at b or rho)
+  s=0.002  +0.12584 (at 0.10000)
+  s=0.005  +0.12748 (at 0.10000)
+  s=0.01   +0.12939 (at 0.10000)
+  s=0.02   +0.13236 (at 0.10500)
+  s=0.05   +0.13909 (at 0.10500)
+  s=0.1    +0.14776 (at 0.11000)
+  s=0.15   +0.15354 (at 0.10500)
+  s=0.2    +0.15595 (at 0.10500)
+  s=0.25   +0.15449 (at 0.10000)
+  s=0.3    +0.14871 (at 0.09000)
+  s=0.4    +0.12299 (at 0.08000)
+
+[SB | planted | fixed clause counts | theta=0.001]  level s : max exponent (at b or rho)
+  s=0.002  +0.13010 (at 0.10000)
+  s=0.005  +0.13209 (at 0.10000)
+  s=0.01   +0.13438 (at 0.10000)
+  s=0.02   +0.13781 (at 0.10500)
+  s=0.05   +0.14519 (at 0.10500)
+  s=0.1    +0.15435 (at 0.11000)
+  s=0.15   +0.16040 (at 0.10500)
+  s=0.2    +0.16299 (at 0.10500)
+  s=0.25   +0.16166 (at 0.10000)
+  s=0.3    +0.15597 (at 0.09000)
+  s=0.4    +0.13037 (at 0.08000)
+
+[SRu | planted | fixed clause counts | theta=0.0]  level s : max exponent (at b or rho)
+  s=0.002  +0.00560 (at 0.00563)
+  s=0.005  +0.01131 (at 0.01062)
+  s=0.01   +0.01903 (at 0.02000)
+  s=0.02   +0.03246 (at 0.03000)
+  s=0.05   +0.06412 (at 0.05500)
+  s=0.1    +0.10294 (at 0.07500)
+  s=0.15   +0.13075 (at 0.09000)
+  s=0.2    +0.14997 (at 0.09500)
+  s=0.25   +0.16182 (at 0.09500)
+  s=0.3    +0.16687 (at 0.09000)
+  s=0.4    +0.15799 (at 0.08000)
+
+[SRu | planted | fixed clause counts | theta=0.001]  level s : max exponent (at b or rho)
+  s=0.002  +0.00842 (at 0.00411)
+  s=0.005  +0.01505 (at 0.01062)
+  s=0.01   +0.02340 (at 0.02000)
+  s=0.02   +0.03752 (at 0.03000)
+  s=0.05   +0.07000 (at 0.05500)
+  s=0.1    +0.10941 (at 0.07500)
+  s=0.15   +0.13752 (at 0.09000)
+  s=0.2    +0.15693 (at 0.09500)
+  s=0.25   +0.16891 (at 0.09500)
+  s=0.3    +0.17406 (at 0.09000)
+  s=0.4    +0.16529 (at 0.08000)
+
+[SRn | planted | fixed clause counts | theta=0.0]  level s : max exponent (at b or rho)
+  s=0.002  +0.00555 (at 0.00563)
+  s=0.005  +0.01112 (at 0.01062)
+  s=0.01   +0.01852 (at 0.02000)
+  s=0.02   +0.03124 (at 0.03000)
+  s=0.05   +0.06077 (at 0.05500)
+  s=0.1    +0.09709 (at 0.07500)
+  s=0.15   +0.12330 (at 0.08500)
+  s=0.2    +0.14181 (at 0.09000)
+  s=0.25   +0.15359 (at 0.09000)
+  s=0.3    +0.15902 (at 0.09000)
+  s=0.4    +0.15172 (at 0.08000)
+
+[SRn | planted | fixed clause counts | theta=0.001]  level s : max exponent (at b or rho)
+  s=0.002  +0.00838 (at 0.00411)
+  s=0.005  +0.01487 (at 0.01062)
+  s=0.01   +0.02290 (at 0.02000)
+  s=0.02   +0.03631 (at 0.03000)
+  s=0.05   +0.06666 (at 0.05000)
+  s=0.1    +0.10356 (at 0.07500)
+  s=0.15   +0.13007 (at 0.08500)
+  s=0.2    +0.14877 (at 0.09000)
+  s=0.25   +0.16068 (at 0.09000)
+  s=0.3    +0.16621 (at 0.09000)
+  s=0.4    +0.15902 (at 0.08000)
+
+[Horn | planted | fixed clause counts | theta=0.0]  level s : max exponent (at b or rho)
+  s=0.002  +0.00218 (at 0.00218)
+  s=0.005  +0.00536 (at 0.00563)
+  s=0.01   +0.01054 (at 0.01062)
+  s=0.02   +0.02028 (at 0.02000)
+  s=0.05   +0.04540 (at 0.04000)
+  s=0.1    +0.07625 (at 0.06500)
+  s=0.15   +0.09679 (at 0.07500)
+  s=0.2    +0.10932 (at 0.08000)
+  s=0.25   +0.11522 (at 0.08500)
+  s=0.3    +0.11504 (at 0.08500)
+  s=0.4    +0.09791 (at 0.07500)
+
+[Horn | planted | fixed clause counts | theta=0.001]  level s : max exponent (at b or rho)
+  s=0.002  +0.00467 (at 0.00218)
+  s=0.005  +0.00879 (at 0.00563)
+  s=0.01   +0.01470 (at 0.01062)
+  s=0.02   +0.02515 (at 0.02000)
+  s=0.05   +0.05119 (at 0.04000)
+  s=0.1    +0.08267 (at 0.06500)
+  s=0.15   +0.10354 (at 0.07500)
+  s=0.2    +0.11628 (at 0.08000)
+  s=0.25   +0.12233 (at 0.08500)
+  s=0.3    +0.12226 (at 0.08500)
+  s=0.4    +0.10528 (at 0.07500)
+
+[Horn | solver profile | fixed clause counts | theta=0.0]  level s : max exponent (at b or rho)
+  s=0.002  +0.00121 (at 0.00116)
+  s=0.005  +0.00302 (at 0.00299)
+  s=0.01   +0.00601 (at 0.00563)
+  s=0.02   +0.01186 (at 0.01062)
+  s=0.05   +0.02856 (at 0.02500)
+  s=0.1    +0.05351 (at 0.04000)
+  s=0.15   +0.07461 (at 0.04500)
+  s=0.2    +0.09162 (at 0.05000)
+  s=0.25   +0.10419 (at 0.05500)
+  s=0.3    +0.11196 (at 0.05500)
+  s=0.4    +0.11162 (at 0.05000)
+
+[Horn | solver profile | fixed clause counts | theta=0.001]  level s : max exponent (at b or rho)
+  s=0.002  +0.00390 (at 0.00084)
+  s=0.005  +0.00667 (at 0.00299)
+  s=0.01   +0.01039 (at 0.00563)
+  s=0.02   +0.01694 (at 0.01062)
+  s=0.05   +0.03445 (at 0.02500)
+  s=0.1    +0.05997 (at 0.04000)
+  s=0.15   +0.08138 (at 0.04500)
+  s=0.2    +0.09857 (at 0.05000)
+  s=0.25   +0.11127 (at 0.05500)
+  s=0.3    +0.11913 (at 0.05500)
+  s=0.4    +0.11893 (at 0.05000)
+
+real	7m36.389s
+user	7m34.244s
+sys	0m2.629s

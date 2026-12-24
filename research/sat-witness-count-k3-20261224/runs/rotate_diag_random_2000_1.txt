@@ -1,0 +1,50 @@
+family=random n=2000 param=4.2000 m=8400 d(sig,tau)/n=0.3070
+ref V=0 t0=0.0000 t1=0.4617 t2=0.4136 t3=0.1248 free=0.0815 single=0.3240
+guided repairs: whitening rounds=26 max depth=26 frozen=0
+rotate: forced=0.9185 unforced=0.0815
+forcing-count histogram p_k (k=0..10, 11+): 0.08150 0.32400 0.31700 0.17350 0.07150 0.02250 0.00800 0.00200 0.00000 0.00000 0.00000 0.00000
+clause classes per n: t1=1.93900 t2=1.73700 t3=0.52400
+    reject: cycle=18 closure=1774 reason=t3
+    reject: cycle=25 closure=1785 reason=t3
+    reject: cycle=16 closure=1788 reason=t3
+    reject: cycle=56 closure=1776 reason=t3
+    reject: cycle=71 closure=1781 reason=t3
+    reject: cycle=22 closure=1792 reason=t3
+    reject: cycle=31 closure=1756 reason=t3
+    reject: cycle=12 closure=1782 reason=t3
+    reject: cycle=2 closure=1800 reason=t3
+    reject: cycle=35 closure=1779 reason=t3
+    reject: cycle=51 closure=1790 reason=t3
+    reject: cycle=58 closure=1799 reason=t3
+    reject: cycle=54 closure=1779 reason=t3
+    reject: cycle=38 closure=1769 reason=t3
+    reject: cycle=60 closure=1777 reason=t3
+    reject: cycle=20 closure=1793 reason=t3
+    reject: cycle=4 closure=1784 reason=t3
+    reject: cycle=79 closure=1766 reason=t3
+    reject: cycle=43 closure=1773 reason=t3
+    reject: cycle=50 closure=1795 reason=t3
+    reject: cycle=18 closure=1784 reason=t3
+    reject: cycle=18 closure=1795 reason=t3
+    reject: cycle=2 closure=1771 reason=t3
+    reject: cycle=6 closure=1785 reason=t3
+    reject: cycle=64 closure=1773 reason=t3
+    reject: cycle=26 closure=1796 reason=t3
+    reject: cycle=79 closure=1763 reason=t3
+    reject: cycle=21 closure=1787 reason=t3
+    reject: cycle=43 closure=1776 reason=t3
+    reject: cycle=7 closure=1773 reason=t3
+    reject: cycle=33 closure=1795 reason=t3
+    reject: cycle=23 closure=1772 reason=t3
+    reject: cycle=66 closure=1792 reason=t3
+    reject: cycle=30 closure=1789 reason=t3
+    reject: cycle=10 closure=1798 reason=t3
+    reject: cycle=13 closure=1777 reason=t3
+    reject: cycle=13 closure=1776 reason=t3
+    reject: cycle=61 closure=1764 reason=t3
+    reject: cycle=3 closure=1789 reason=t3
+    reject: cycle=17 closure=1779 reason=t3
+  |F|=0.0050 forced=0.0035 Horn core=0.0050 (forced 0.0035) rounds=61 acc=1 rej=58 last(cycle=3 add=10 peak=1) maxpeak=1 viol=0
+  |F|=0.0080 forced=0.0055 Horn core=0.0080 (forced 0.0055) rounds=65 acc=2 rej=61 last(cycle=2 add=6 peak=1) maxpeak=1 viol=0
+  |F|=0.0240 forced=0.0160 Horn core=0.0240 (forced 0.0160) rounds=141 acc=3 rej=125 last(cycle=3 add=32 peak=0) maxpeak=1 viol=0
+RESULT rotate n=2000 |F|=0.0240 Horn=0.0240 d(x,cur)=0.0240 V(cur)=0 accepted=3 rejected=277 maxpeak=1

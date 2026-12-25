@@ -1,0 +1,5 @@
+pq/(uv) = 1/D | q^2/u^2 = B/(A*D*t)
+split - [-(4/D)(1 + B/(A t))] = 0
+depends on C: False
+residual expansion at t=3: 4*a*g**2/3 - 4*b*g**2/3 + 16*d*g**2/3 - 16/3 | (4/3)(4d+a-b) = 4*a/3 - 4*b/3 + 16*d/3
+coefficient shift when the common factor changes: -16*z/3 | total through g_R^4 unchanged: True

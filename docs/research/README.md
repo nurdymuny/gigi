@@ -17,6 +17,15 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 24–25 December 2026: what the square root keeps
+
+| date | note |
+| --- | --- |
+| 24 Dec | [What Survives the Projection?](what-survives-the-projection-2026-12-24.pdf) (working note, 12 pp): the weighted chord decomposition of a Wilson loop; curvature matching by the oriented area tensor; matching ⇔ the square root of the potential is a gradient ⇔ AC = BD; the origin coefficients δ_H and δ_C |
+| 25 Dec | [Does the Matching Survive?](does-the-matching-survive-2026-12-25.pdf) (working note, 12 pp): Berger polarization, the axial pair pole at 36/t, regulator-sensitive proper-time shells, and a fast second-order shift that is scalar on both pairs, so −4(1+1/t) survives |
+| 25 Dec | [A Ruler in Charge Four](a-ruler-in-charge-four-2026-12-25.pdf) (working note, 6 pp): a flowed charge-four observable that calibrates g²/D without using either level, and the subtraction ℐ = J + Lr |
+| 25 Dec | [What the square root keeps](what-the-square-root-keeps-2026-12-25.md): the whole thread recorded end to end, with every number rechecked. In the slow sector Helike's origin level and the ruler's charge-four state are exact to all orders (the potential is half the squared gradient of the homogeneous Chern–Simons function), and the neutral pair carries all of −4(1+1/t). The ruler's reweighting part contains no Gauss contact. Receipts in [`research/square-root-keeps-20261225/`](../../research/square-root-keeps-20261225/README.md) |
+
 ## 22 November 2026: the morning notes
 
 | note | what it is |

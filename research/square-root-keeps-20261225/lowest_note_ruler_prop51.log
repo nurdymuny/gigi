@@ -1,0 +1,7 @@
+m_hat - v0^2 = y*(h1 - h2)/(4*(l1 - l2)) | r = (-h1*l2 + h2*l1)/(4*(l1 - l2)) | matches note: True
+I = J + L r (confirmed)
+r shifts by z | I shift: 0
+r_wt = -d | J_wt = 4*(a - b + d*t + d)/t | I_wt = 4*(a - b)/t | at t=3: 4*a/3 - 4*b/3
+N/y = ((-h1 + h3)*(l1 - l2) + (h1 - h2)*(l1 - l3))/(4*(l1 - l2)) | note's form: True
+N kills common shift & rate change: True True
+operator normalisation: r shift alpha/2 | I shift L*alpha/2

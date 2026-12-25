@@ -1,0 +1,20 @@
+t = 1.5: absolute second-order shift of the vacuum = 4.441e-16
+  charge two  : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral     : g^2 coefficient of (E - E_vac) = -6.666666666667
+  charge four : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral - charge two = -6.666666666667;  -4(1 + 1/t) = -6.666666666667
+t = 3.0: absolute second-order shift of the vacuum = 4.441e-16
+  charge two  : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral     : g^2 coefficient of (E - E_vac) = -5.333333333333
+  charge four : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral - charge two = -5.333333333333;  -4(1 + 1/t) = -5.333333333333
+t = 4.5: absolute second-order shift of the vacuum = -8.882e-16
+  charge two  : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral     : g^2 coefficient of (E - E_vac) = -4.888888888889
+  charge four : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral - charge two = -4.888888888889;  -4(1 + 1/t) = -4.888888888889
+t = 7.0: absolute second-order shift of the vacuum = 0.000e+00
+  charge two  : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral     : g^2 coefficient of (E - E_vac) = -4.571428571429
+  charge four : g^2 coefficient of (E - E_vac) = -0.000000000000
+  neutral - charge two = -4.571428571429;  -4(1 + 1/t) = -4.571428571429

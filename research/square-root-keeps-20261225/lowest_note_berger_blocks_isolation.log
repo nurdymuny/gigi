@@ -1,0 +1,15 @@
+[curl blocks] j = 1..7, t in {1, 1.5, 3, 4.5, 7}: max deviation from the listed eigenvalues = 1.6e-14
+  t=1.5: extreme doublet S1 weight 2.000000 (expect 2), S2 weight 4.95e-31 (expect 0); W1 = 432.000000 vs 32(t+3)^2/t = 432.000000; b-branch multiplicity 1, max |<b,S_i b>| = 1.1e-16
+  t=3.0: extreme doublet S1 weight 2.000000 (expect 2), S2 weight 2.40e-32 (expect 0); W1 = 384.000000 vs 32(t+3)^2/t = 384.000000; b-branch multiplicity 1, max |<b,S_i b>| = 1.3e-16
+  t=4.5: extreme doublet S1 weight 2.000000 (expect 2), S2 weight 1.35e-32 (expect 0); W1 = 400.000000 vs 32(t+3)^2/t = 400.000000; b-branch multiplicity 1, max |<b,S_i b>| = 1.8e-16
+  t=7.0: extreme doublet S1 weight 2.000000 (expect 2), S2 weight 3.04e-32 (expect 0); W1 = 457.142857 vs 32(t+3)^2/t = 457.142857; b-branch multiplicity 1, max |<b,S_i b>| = 3.7e-16
+
+[isolation bound] free left-invariant colour-singlet states vs the competitors at 2v (reduced units)
+  t=1.01: min over listed states 0.006604, delta(t) 0.006604, equal True; attained by: two fast; every fast quantum above v: True
+  t=1.2: min over listed states 0.111963, delta(t) 0.111963, equal True; attained by: two fast; every fast quantum above v: True
+  t=2.0: min over listed states 0.333851, delta(t) 0.333851, equal True; attained by: two fast; every fast quantum above v: True
+  t=3.0: min over listed states 0.429873, delta(t) 0.429873, equal True; attained by: two fast; every fast quantum above v: True
+  t=4.5: min over listed states 0.471405, delta(t) 0.471405, equal True; attained by: two fast = three quanta; every fast quantum above v: True
+  t=6.0: min over listed states 0.408248, delta(t) 0.408248, equal True; attained by: two fast = three quanta; every fast quantum above v: True
+  t=20.0: min over listed states 0.223607, delta(t) 0.223607, equal True; attained by: two fast = three quanta; every fast quantum above v: True
+  delta(3) = 0.42987344440727093  (sqrt(33)-5)/sqrt(3) = 0.42987344440727104

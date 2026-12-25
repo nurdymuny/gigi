@@ -1,0 +1,3 @@
+[Theorem 2.1] 2000 random unitary products (N=2..5, m=2..8, random weights): max |lhs - rhs| = 1.57e-13
+[Theorem 7.1] 500 random positive weight sets: max deviation of the six frequencies and of Z - c_minus from the formulas = 1.01e-09; c_minus strictly lowest every time: True
+[Theorem 8.1 at the original point, t=3] delta_H = 0.0, delta_C = -5.333333 (note: -16/3 = -5.333333)

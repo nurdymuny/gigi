@@ -1,0 +1,12 @@
+t=1.5 s=1.0800: V_bg = -0.11757312, lowest found = -0.11757312, gap to background -4.2e-17, non-orbit points at or below V_bg: 0
+t=1.5 s=1.1600: V_bg = -0.29136725, lowest found = -0.29136725, gap to background -1.1e-16, non-orbit points at or below V_bg: 0
+t=1.5 s=1.2400: V_bg = -0.53385472, lowest found = -0.53385472, gap to background -2.2e-16, non-orbit points at or below V_bg: 0
+t=1.5 s=1.3200: V_bg = -0.85865472, lowest found = -0.85865472, gap to background -4.4e-16, non-orbit points at or below V_bg: 0
+t=3.0 s=1.0500: V_bg = -0.04823438, lowest found = -0.04823438, gap to background -2.1e-17, non-orbit points at or below V_bg: 0
+t=3.0 s=1.1000: V_bg = -0.11091667, lowest found = -0.11091667, gap to background -6.9e-17, non-orbit points at or below V_bg: 0
+t=3.0 s=1.1500: V_bg = -0.19010937, lowest found = -0.19010937, gap to background -5.6e-17, non-orbit points at or below V_bg: 0
+t=3.0 s=1.2000: V_bg = -0.28800000, lowest found = -0.28800000, gap to background -1.1e-16, non-orbit points at or below V_bg: 0
+t=6.0 s=1.0286: V_bg = -0.02072736, lowest found = -0.02072736, gap to background -1.0e-17, non-orbit points at or below V_bg: 0
+t=6.0 s=1.0571: V_bg = -0.04500614, lowest found = -0.04500614, gap to background -2.8e-17, non-orbit points at or below V_bg: 0
+t=6.0 s=1.0857: V_bg = -0.07313219, lowest found = -0.07313219, gap to background -5.6e-17, non-orbit points at or below V_bg: 0
+t=6.0 s=1.1143: V_bg = -0.10541208, lowest found = -0.10541208, gap to background -6.9e-17, non-orbit points at or below V_bg: 0

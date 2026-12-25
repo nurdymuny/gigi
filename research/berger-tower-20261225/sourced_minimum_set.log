@@ -1,0 +1,5 @@
+identity for the w-part: True | alpha + 2 s^2 = s(t+2): True | 1 - alpha/(t s^2) = (t+2)(s-1)/(t s): True
+(4.2) on 20000 random real matrices (incl. collinear rows, a zero row, both orientations): max relative error 2.3e-15; min of E 8.56e-04 (>= 0)
+t=3.0 s=1.15: 2U at D_s R = -0.380218750000, 2 m_s = -0.380218750000; at the origin 0; on the negative sheet sample min 2U = +0.0029
+t=1.0 s=1.3: 2U at D_s R = -1.977300000000, 2 m_s = -1.977300000000; at the origin 0; on the negative sheet sample min 2U = +1.8044
+t=6.0 s=1.1: 2U at D_s R = -0.177466666667, 2 m_s = -0.177466666667; at the origin 0; on the negative sheet sample min 2U = +1.6656

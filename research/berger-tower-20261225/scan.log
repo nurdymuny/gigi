@@ -1,0 +1,26 @@
+ t        h1fin-h2fin   fit spread   4(a-b)/t = 32 D/t   smallest-cutoff value
+ 1        +0.000000    8.4e-13      +0.00000          +0.000000
+ 1.02     -0.009218    1.0e-07      -0.28920          -0.009139
+ 1.05     -0.023156    2.8e-07      -0.70570          -0.022948
+ 1.1      -0.046619    6.4e-07      -1.35620          -0.046180
+ 1.2      -0.094110    1.6e-06      -2.50960          -0.093152
+ 1.5      -0.237482    5.4e-06      -5.06628          -0.234729
+ 2        -0.472004    1.4e-05      -7.55206          -0.466079
+ 2.5      -0.702075    2.3e-05      -8.98656          -0.693123
+ 3        -0.932657    3.3e-05      -9.94834          -0.920902
+ 4        -1.409662    5.2e-05      -11.27730          -1.392908
+ 4.25     -1.533778    5.6e-05      -11.54845          -1.515879
+ 4.4      -1.609328    5.8e-05      -11.70420          -1.590760
+ 4.5      -1.660158    6.0e-05      -11.80557          -1.641151
+ 4.6      -1.711367    6.1e-05      -11.90516          -1.691925
+ 4.75     -1.788899    6.3e-05      -12.05153          -1.768816
+ 6        -2.469916    7.0e-05      -13.17289          -2.444868
+ 10       -5.072857    3.2e-04      -16.23314          -5.034888
+negative at every sampled t > 1: True 
+onset at the round sphere: D = +5.69e-05 -0.46250 (t-1) -0.04171 (t-1)^2 near t = 1  (quadratic fit on t-1 in 0.02..0.20; the constant should be ~0)
+  slopes D/(t-1): t=1.02: -0.46092, t=1.05: -0.46312, t=1.1: -0.46619, t=1.2: -0.47055
+through t = 9/2: polynomial of degree 2 on t in 4..4.75, max residual 1.7e-05
+through t = 9/2: polynomial of degree 3 on t in 4..4.75, max residual 5.4e-07
+  quadratic + corner: max residual 1.1e-05, corner coefficient kappa = -1.9e-04, slope jump 2 kappa = -3.9e-04
+  cubic + corner: max residual 6.0e-07, corner coefficient kappa = -8.3e-06, slope jump 2 kappa = -1.7e-05
+  for scale, the free neutral isolation distance jumps in slope by -0.0629 at 9/2

@@ -1,0 +1,10 @@
+Z+.Z+ = 4g^2 [ w - g^2 (1/v^2 + 16/lambda_1) S1 ] + O(g^6): True
+transverse filter part sum_{j=2,3} (|q_j|^2 w - (q_j.q+)^2) = 0
+<S1>_axial = w / w1: True
+h_slow(s->0) = sqrt(t)*(-4*t - 66)/(2*t + 1) | r_slow = sqrt(t)*(-2*t - 33)/(2*(2*t + 1))
+at t = 3: h = -78*sqrt(3)/7 = -19.299994712910348 | r = -4.824998678227587 | I_slow = -8912*sqrt(3)/189 = -81.6721523653642 | linear control -800/(9 sqrt 3) = -51.32002392796674
+  t=1.5: r_slow = -5.5114 (linear control +0.6124), I_slow = -105.237
+  t=3: r_slow = -4.8250 (linear control +0.8660), I_slow = -81.672
+  t=4.5: r_slow = -4.4548 (linear control +1.0607), I_slow = -81.928
+  t=7: r_slow = -4.1450 (linear control +1.3229), I_slow = -87.527
+  t=20: r_slow = -3.9813 (linear control +2.2361), I_slow = -121.019

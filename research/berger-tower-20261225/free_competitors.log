@@ -1,0 +1,12 @@
+t=1.5 charge 0: distance 0.224469  predicted 0.224469  agree True;  attained by 1: (r+ l=1 m=+0) + (r+ m=+0)
+t=1.5 charge 2: distance 0.928731  predicted 0.928731  agree True;  attained by 1: (r+ l=1 m=+0) + (extreme m=+2)
+t=3.0 charge 0: distance 0.429873  predicted 0.429873  agree True;  attained by 1: (r+ l=1 m=+0) + (r+ m=+0)
+t=3.0 charge 2: distance 0.792287  predicted 0.792287  agree True;  attained by 1: (r+ l=1 m=+0) + (extreme m=+2)
+t=4.5 charge 0: distance 0.471405  predicted 0.471405  agree True;  attained by 2: (extreme l=1/2 m=-1.5) + (extreme m=+1.5); (r+ l=1 m=+0) + (r+ m=+0)
+t=4.5 charge 2: distance 0.707107  predicted 0.707107  agree True;  attained by 1: (r+ l=1 m=+0) + (extreme m=+2)
+t=6.0 charge 0: distance 0.408248  predicted 0.408248  agree True;  attained by 1: (extreme l=1/2 m=-1.5) + (extreme m=+1.5)
+t=6.0 charge 2: distance 0.646084  predicted 0.646084  agree True;  attained by 1: (r+ l=1 m=+0) + (extreme m=+2)
+t=10.0 charge 0: distance 0.316228  predicted 0.316228  agree True;  attained by 1: (extreme l=1/2 m=-1.5) + (extreme m=+1.5)
+t=10.0 charge 2: distance 0.540182  predicted 0.540182  agree True;  attained by 1: (r+ l=1 m=+0) + (extreme m=+2)
+at t = 9/2: sqrt2/3 = 0.47140452079103173  sqrt2/2 = 0.7071067811865476 | b(9/2) = w(9/2) = 1.4142135623730954 1.4142135623730951
+detuning slopes d b/dt = -0.094281 (-sqrt2/15 = -0.094281), d w/dt = -0.157135 (-sqrt2/9 = -0.157135), difference coefficient 0.062854 (2 sqrt2/45 = 0.062854)

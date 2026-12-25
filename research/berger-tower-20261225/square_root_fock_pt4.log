@@ -1,0 +1,24 @@
+t = 3.0
+  vacuum      : E2 = +0.0000000000  E4 = +0.0000000000   (X on degenerate level: along psi0 +4.44e-16, off psi0 0.0e+00)
+  charge two  : E2 = +0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 +2.32e-15, off psi0 7.4e-16)
+  neutral     : E2 = -5.3333333333  E4 = -55.9388260815   (X on degenerate level: along psi0 -5.33e+00, off psi0 0.0e+00)
+  charge four : E2 = +0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 -7.70e-16, off psi0 2.9e-15)
+  g^4 coefficient of neutral - charge two: -55.9388260815;  eq. (5.5): -55.9388260815;  difference -2.91e-13
+t = 1.5
+  vacuum      : E2 = +0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 +1.33e-15, off psi0 0.0e+00)
+  charge two  : E2 = -0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 -3.85e-16, off psi0 8.0e-16)
+  neutral     : E2 = -6.6666666667  E4 = -68.4949909556   (X on degenerate level: along psi0 -6.67e+00, off psi0 0.0e+00)
+  charge four : E2 = -0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 -4.15e-16, off psi0 3.2e-15)
+  g^4 coefficient of neutral - charge two: -68.4949909556;  eq. (5.5): -68.4949909556;  difference +2.84e-14
+t = 4.5
+  vacuum      : E2 = +0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 +8.88e-16, off psi0 0.0e+00)
+  charge two  : E2 = -0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 -3.18e-15, off psi0 2.5e-15)
+  neutral     : E2 = -4.8888888889  E4 = -60.1493877701   (X on degenerate level: along psi0 -4.89e+00, off psi0 0.0e+00)
+  charge four : E2 = -0.0000000000  E4 = +0.0000000000   (X on degenerate level: along psi0 -3.10e-15, off psi0 3.4e-15)
+  g^4 coefficient of neutral - charge two: -60.1493877701;  eq. (5.5): -60.1493877701;  difference +5.54e-13
+t = 7.0
+  vacuum      : E2 = +0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 +0.00e+00, off psi0 0.0e+00)
+  charge two  : E2 = -0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 -7.52e-15, off psi0 2.2e-15)
+  neutral     : E2 = -4.5714285714  E4 = -68.5786967626   (X on degenerate level: along psi0 -4.57e+00, off psi0 0.0e+00)
+  charge four : E2 = +0.0000000000  E4 = -0.0000000000   (X on degenerate level: along psi0 +1.67e-15, off psi0 4.6e-15)
+  g^4 coefficient of neutral - charge two: -68.5786967626;  eq. (5.5): -68.5786967626;  difference +6.25e-13

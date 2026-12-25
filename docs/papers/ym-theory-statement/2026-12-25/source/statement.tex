@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=0.85in,top=0.85in,bottom=0.85in,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{newpxtext}
+\usepackage[slantedGreek]{newpxmath}
+\linespread{1.045}
+\usepackage{xcolor,booktabs,array,enumitem,microtype,multicol,longtable,needspace,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{25343D}
+\definecolor{teal}{HTML}{176F78}
+\definecolor{gold}{HTML}{A16623}
+\definecolor{muted}{HTML}{52636B}
+\definecolor{plum}{HTML}{7A3E6B}
+\definecolor{sky}{HTML}{2F6690}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-16pt plus -3pt minus -2pt}{7pt}{\normalfont\large\bfseries\color{teal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-12pt plus -2pt minus -1pt}{5pt}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlist[itemize]{leftmargin=18pt,itemsep=4pt,topsep=5pt}
+\setlist[enumerate]{leftmargin=20pt,itemsep=5pt,topsep=5pt}
+\numberwithin{equation}{section}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\postdisplaypenalty=300
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}THE LOWEST NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}25 DECEMBER 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={The Lowest Note: a geometric theory of the Yang-Mills mass gap},pdfauthor={Bee Rosa Davis}}
+
+% Statement labels stay stable as the evidence changes; Appendix A records the current status.
+\newcommand{\statuscolor}[1]{%
+  \ifnum\pdfstrcmp{#1}{PROVED}=0 teal\else
+  \ifnum\pdfstrcmp{#1}{PROVED (CITED)}=0 teal\else
+  \ifnum\pdfstrcmp{#1}{COMPUTED}=0 sky\else
+  \ifnum\pdfstrcmp{#1}{CONDITIONAL}=0 gold\else
+  \ifnum\pdfstrcmp{#1}{CONJECTURE}=0 plum\else muted\fi\fi\fi\fi\fi}
+\newcounter{claimno}
+\newenvironment{claim}[2]{%
+  \par\addvspace{8pt}\Needspace{6\baselineskip}\refstepcounter{claimno}%
+  \noindent{\bfseries Statement \theclaimno.\ #2.}%
+  \ {\sffamily\small\color{\statuscolor{#1}}(#1)}\par\nobreak
+  \noindent\ignorespaces
+}{\par\addvspace{6pt}}
+\newcommand{\spine}[1]{{\small\bfseries Point #1 of the theory.}\ }
+\newcommand{\evidence}[1]{\par\nopagebreak[3]{\small\color{muted}\textbf{Evidence.} #1}\par}
+\newcommand{\lines}[1]{}
+\renewenvironment{abstract}{\section*{Abstract}\begingroup\small}{\par\endgroup\medskip}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\av}{\mathbb E}
+\newcommand{\kb}{\kappa_{\rm ad}}
+\newcommand{\sph}{\sqrt{t}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Vol}{\mathrm{Vol}}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\nobreak\hfill$\square$\par}
+\newenvironment{plain}{\par\begingroup\color{teal}\small}{\par\endgroup}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\sffamily\small\color{teal} A CONJECTURAL FRAMEWORK \quad / \quad WORKING REVISION \hfill 25 DECEMBER 2026}\par\vspace{7pt}
+{\fontsize{27}{31}\selectfont The Lowest Note\par}
+\vspace{3pt}{\large A geometric theory of the Yang--Mills mass gap\par}
+\vspace{7pt}{\normalsize Bee Rosa Davis\par}
+\vspace{7pt}{\small\color{muted}\emph{This document supersedes my earlier Zenodo posting, which claimed a proof of the Yang--Mills mass gap. That claim is withdrawn. What follows is a theory, not a proof: my complete account, as of today, of what I believe the mass gap is.}\par}
+
+\input{sections/s0-abstract}
+\input{sections/s1-problem}
+\input{sections/s2-framing}
+\input{sections/s3-note}
+\input{sections/s4-room}
+\input{sections/s5-carriers}
+\input{sections/s6-fast}
+\input{sections/s7-growing}
+\input{sections/s8-limit}
+\input{sections/s9-content}
+\input{sections/s10-what-it-is}
+\input{sections/s11-availability}
+\clearpage
+\appendix
+\input{sections/appendix-a-register}
+\clearpage
+\input{sections/appendix-b-vacuum}
+\clearpage
+\input{sections/appendix-c-calibration}
+\clearpage
+{\fontsize{9.5}{12}\selectfont\raggedright\setlength{\parskip}{0pt}
+\setlength{\columnsep}{22pt}\begin{multicols}{2}\input{refs}\end{multicols}}
+\end{document}

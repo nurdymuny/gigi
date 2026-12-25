@@ -1,0 +1,67 @@
+% Fixed-source links for the numerical evidence quoted in the narrative.
+\section*{Data and code availability}
+
+The numerical evidence and the accompanying analysis are retained in the GIGI repository~\cite{HelikeReport,ClosedSet}.
+The source snapshot supporting the calculations quoted here is
+\href{https://github.com/nurdymuny/gigi/tree/df949c7a69aae59b873230aabf9ccab7e5821910}{revision \texttt{df949c7a}}.
+The typeset source, scripts, logs and receipts travel together in the repository; later branch revisions may contain
+further work.
+
+\begin{itemize}
+\item \textbf{Reduced-model methods and numerical evidence:}
+the \href{https://github.com/nurdymuny/gigi/tree/df949c7a69aae59b873230aabf9ccab7e5821910/docs/papers/helike-quantum-probe}{companion report and data tables},
+with its \href{https://github.com/nurdymuny/gigi/blob/df949c7a69aae59b873230aabf9ccab7e5821910/docs/papers/helike-quantum-probe/artifact-manifest.json}{artifact manifest}
+and verification record.
+\item \textbf{Fast-mode dressing and coupling comparison:}
+the \href{https://github.com/nurdymuny/gigi/blob/df949c7a69aae59b873230aabf9ccab7e5821910/research/gigi-m3-20261127/result.json}{saved numerical receipt}
+underlying the quoted shifts and discrepancies in \S6.
+\item \textbf{Loop and gauge-rewrite checks:}
+the \href{https://github.com/nurdymuny/gigi/blob/df949c7a69aae59b873230aabf9ccab7e5821910/research/gigi-lattice-gauge-20261127/result.json}{lattice-gauge receipt}
+for the measurements in \S3.
+\item \textbf{Claim provenance:}
+the \href{https://github.com/nurdymuny/gigi/tree/df949c7a69aae59b873230aabf9ccab7e5821910/docs/research/closed-set-20261127}{fixed register}
+and the earlier \href{https://github.com/nurdymuny/gigi/tree/df949c7a69aae59b873230aabf9ccab7e5821910/research/lowest-note-mechanism-20261127}{algebra and document-check receipts}.
+\end{itemize}
+
+The later pure-math closure of Statement~\ref{b:cubicquartic} is recorded separately in
+\href{https://github.com/nurdymuny/gigi/blob/f67812e50746826f2f7d57931c834de50936a308/docs/research/h7-cubic-quartic-proof-2026-11-27.md}{the dated cubic--quartic proof note},
+with its convention audit and focused exact-algebra receipts. This link is pinned to the revision that last changed the note; it is not the fixed numerical
+baseline above. The inequality is a deduction from~\cite{AustingWheater03}, not a simulation result.
+
+The \href{https://github.com/nurdymuny/gigi/blob/8fd4e0338fd3dbd80f6d67eee68f07a8847365bb/docs/research/h6-wick-triangle-proof-2026-11-27.md}{Wick-triangle proof note}
+records the later correction to Statement~\ref{b:nontrivial}: exact cancellation, the nonzero four-point coefficient,
+and connected-pairing controls. Lean checks the finite-matrix trace argument, not a construction of QFT.
+This pinned link likewise records work after the numerical baseline.
+
+The prior code archive includes the saved H1 route and then-conditional ordering margins, the original switch estimates,
+and the finite-coupling reduced H8 comparisons. Its README and \texttt{HANDOFF.md} give the reproduction
+instructions and distinguish checks that require a full Git checkout from checks runnable in the archive.
+The independent review reanalyses saved spectra; it does not regenerate them. The original fit and threshold
+receipts have been retained so the finite-step comparison and the new extrapolation can be checked separately.
+
+The H1 update carried forward from version 10 uses the \href{https://github.com/nurdymuny/gigi/blob/f3d52ea542572dabdfd2a44504d155649ce20394/docs/research/helike-sc-R2-results-2026-12-15.md}{corrected R2 results note}
+and its \href{https://github.com/nurdymuny/gigi/tree/f3d52ea542572dabdfd2a44504d155649ce20394/research/sc-r2-20261215}{scored receipts}.
+They retain the budget-limited O2 runs and the amended reruns separately.
+
+The new vacuum-log records are the original driver and sampled sums, plus a refit that does not run the sector
+solver (\texttt{check\_lowest\_note\_kinetic\_log.py}). The low-block specification and separate Gaussian-response
+receipt retain the charge selection and the sign of the sourced and unsourced detunings. A separate
+\texttt{check\_lowest\_note\_paper\_coupling.py} receipt preserves the original parity control and checks the
+finite model at the corrected reduced coupling. Neither check computes the finite matched kinetic coefficient.
+
+The later finite pole and Gauss-charge results use the separately pinned
+\href{https://github.com/nurdymuny/gigi/tree/9b7f2fe53a1eee3e07eb71137cef21d8293cacfe/research/lowest-note-pole-work-20261203}{pole-work archive}
+and \href{https://github.com/nurdymuny/gigi/blob/9b7f2fe53a1eee3e07eb71137cef21d8293cacfe/docs/research/lowest-note-pole-review-2026-12-03.md}{review note}.
+The archive contains both cutoffs, the original gate ledger, and eight cached
+static spectra and derivative samples. The accompanying check refits the
+finite kinetic difference and static logarithms and tests the retained-pair
+matrix at the two fixed fields. It does not match the absolute finite
+kinetic and static terms or certify the dressed ordering.
+
+The 25 December revision is based on \href{https://github.com/nurdymuny/gigi/tree/6b6176e3b9a748a427437598acb558444c6fb6bd/docs/papers/ym-theory-statement}{the version 10 source}.
+The sourced potential in~\eqref{eq:heldU} uses the
+\href{https://github.com/nurdymuny/gigi/blob/6b6176e3b9a748a427437598acb558444c6fb6bd/docs/papers/helike-quantum-probe/report.tex\#L620-L638}{quadratic sources in the companion report}.
+The fold and weak-coupling switch proofs in \S\S\ref{sec:wall} and~\ref{sec:smallproof},
+the new origin calculation, finite-cutoff comparison and calibration formulas are analytic deductions in
+this text, not additional runs or extensions of the older verification records. In particular the Fock and
+Lean checks for Statement~\ref{b:origin} are not checks of the fourth-order coefficient.

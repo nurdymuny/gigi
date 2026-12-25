@@ -1,0 +1,856 @@
+\section{What the vacuum fast modes can distinguish}\label{app:vacuum}
+This appendix supplies the calculations behind \S\ref{sec:vacupdate}. The curvature reweighting,
+the one-loop response and the finite oscillator theorem have different hypotheses. I do not assume
+the effective action is a four-parameter family.
+\subsection{Which gradient?}
+If two rulers agreed before I put the fine structure back, what would make them keep agreeing? I work in the coordinates of \S6. I use its unsourced origin $M=0$, not the held field at $s=1.15$. The flat endpoint at winding one will enter only as a check on what a potential can represent.
+
+Let $t>0$ and let the three homogeneous rows $q_i$ take values in $\su(2)$ with orthonormal generators and cross-product bracket. Set $\omega=(\sph,1/\sph,1/\sph)$ and $F_i=\omega_iq_i-g[q_j,q_k]$ cyclically. The constant four-weight family is
+\[
+ V=\tfrac12(A|F_1|^2+B|F_2|^2+B|F_3|^2),\qquad
+ T=\tfrac12(C|\dot q_1|^2+D|\dot q_2|^2+D|\dot q_3|^2).
+\]
+All four weights are positive. Write $(x,y,z)=(\sqrt Cq_1,\sqrt D q_2,\sqrt D q_3)$. Then $V=|f|^2/2$ with
+\[
+ f=(ux-gp[y,z],\,vy-gq[z,x],\,vz-gq[x,y]),
+ \qquad
+ \begin{array}{ll}
+ u^2=At/C,&v^2=B/(tD),\\
+ p=\sqrt A/D,&q=\sqrt{B/(CD)} .
+ \end{array}
+\]
+Here $q$ without a subscript is a coefficient. For an $x$ variation $h$ and a $y$ variation $k$,
+\[
+ \dd(f^\flat)(h,k)=g(p-q)\langle h,[k,z]\rangle .
+\]
+Thus for $g\ne0$ this particular one-form is closed on an open set exactly when $p=q$, or $AC=BD$. In that case a primitive is $(u|x|^2+v|y|^2+v|z|^2)/2-gp\langle x,[y,z]\rangle$.
+
+
+The physical force in these coordinates is $-(Df)^Tf=-\nabla V$ for \emph{all} the weights. Its Jacobian is symmetric even at $A=4$, $B=C=D=1$. The skew part of the true force derivative therefore cannot detect that mismatch. Even $Df$ itself is symmetric at the origin. One must retain the bracket term or know how the two quadratic forms were identified.
+
+\paragraph{What exact static elimination preserves.}
+For a smooth energy $U(x,w)$ and a branch $U_w=0$ with invertible fast Hessian, the Hessian of the restricted energy is
+$U_{xx}-U_{xw}U_{ww}^{-1}U_{wx}$. For a fixed measure and a differentiable Gibbs integral the Hessian of $-\beta^{-1}\log\int e^{-\beta U}\dd w$ is
+$\langle U_{xx}\rangle-\beta\,\operatorname{Cov}(U_x,U_x)$. Both are symmetric. Neither identity enforces a relation with the kinetic metric.
+
+For an exact counterexample, start at unit weights and adjoin a real fast oscillator of frequency $\Omega+\lambda|F_1|^2$, with $\Omega,\lambda>0$. Freezing the slow variables and taking the fast ground energy adds precisely $\lambda |F_1|^2/2$ after a constant subtraction. The static surface with the original metric has $A=1+\lambda$, $B=C=D=1$. Even the first derivative of the oscillator frequency vanishes at zero. This is a static example, not a calculation of the Berger modes.
+
+\subsection{The quantity I can actually match}
+Use Yang--Mills frequency units, twice the reduced frequencies, and the same background $M=2gq_{\rm rows}$ as in \S6. For a fixed unit colour $T_0$ let $U_i=e_i\otimes T_0$. Index $1$ means axial and $2$ either one transverse direction. Put
+\[
+ c_1=2\sph,\quad c_2=c_3=2/\sph,\quad
+ k_i=c_i^2,\qquad \gamma=g_{\rm YM}^2/\Vol=8g^2.
+\]
+Hold these coordinates and the time normalization fixed. In this chart write the dressed inverse quadratic response through first order in $\gamma$ and through two time derivatives as
+\[
+ k_i+\gamma\HH_i-\zeta\{1+\gamma(\PP_i-\CC_i)\},
+ \qquad \zeta=\text{squared external Yang--Mills frequency}.
+\]
+Here $\HH$ is the curvature of the fast zero-point energy in $M$, $\PP$ the pair inertia and $\CC$ the Gauss contact, with the volume absorbed into $\gamma$. The sign is that of the \emph{Lagrangian} inertia. In Section 6 the inverse kinetic metric in the Hamiltonian has the opposite first variation. In reduced units $\gamma\HH_i/4=2g^2\HH_i$, as required.
+
+At this order define the four weights by fitting these quadratic coefficients: $A=1+\gamma\HH_1/k_1$, $B=1+\gamma\HH_2/k_2$, $C=1+\gamma(\PP_1-\CC_1)$, $D=1+\gamma(\PP_2-\CC_2)$. The signed test is
+\begin{equation}\label{test}
+ \log\frac{AC}{BD}=\gamma\,\mathcal L+O(\gamma^2),\qquad
+ \boxed{\mathcal L=\frac{\HH_1}{k_1}-\frac{\HH_2}{k_2}
+       +\PP_1-\PP_2-\CC_1+\CC_2.}
+\end{equation}
+A common fractional stiffness and a common inertia shift cancel separately. A frequency shift alone measures a difference of stiffness and inertia corrections, not this sum. A quadratic fit does not identify cubic and quartic vertices. Nor is this a test invariant under independent redefinitions of the original rows.
+
+\paragraph{Two exact controls.}
+At the round origin, with a symmetry-preserving prescription, rotation symmetry equates the two directions term by term. In contrast, even there the \emph{global} fast potential cannot be a constant plus a reweighting of the three curvature squares. Here is the obstruction for any $t$.
+
+\begin{prop}[Flat endpoints]\label{flat}
+The difference in the reduced fast harmonic zero-point sums, winding one minus zero, after removing a common spectral regulator is
+\[
+ -c_-=-\frac{\sqrt{t+8}-\sqrt t}{2}.
+\]
+\end{prop}
+\begin{proof}
+Gauge transport by the group coordinate intertwines the full physical slice spectra at the two flat endpoints~\cite{rungs}. The difference of fast traces is therefore the negative of the difference of omitted homogeneous traces. Put $u=\sqrt t$, $v=1/\sqrt t$. The reduced origin frequencies are $u$ three times and $v$ six times. At winding one the six normal frequencies are $c_-$, $c_-+u$, twice $u+v$ and twice $2v$. These also follow from the absolute eigenvalues of the neutral block $\left(\begin{smallmatrix}u&-\sqrt2\\-\sqrt2&0\end{smallmatrix}\right)$, two rank-one blocks $\left(\begin{smallmatrix}u&1\\1&v\end{smallmatrix}\right)$ and the two tensor entries $2v$. Half the difference of the finite sums is $c_-$. Use a common spectral multiplier tending to one, so the full traces cancel before it is removed.
+\end{proof}
+At $t=1$ this gives $-1$ in reduced units, or $-2$ in Section 6's $E_0$. Every $F_i$ vanishes at both endpoints. The fast correction compensates the change of split; it is not a physical energy difference of gauge-equivalent vacua. No continuation through a rank-changing slice was assumed.
+
+\subsection{A fast pair that distinguishes the directions}
+I need both the frequencies and the matrix elements. The spectrum itself is classical; compare Capoferri and Vassiliev~\cite[Theorem D.1, crediting Gibbons]{curl} with $a=\sqrt t$ and the opposite curl orientation. I give the block argument to fix the polarization and multiplicity.
+
+\paragraph{Vacuum blocks.}
+In left sector $j\ge1$ put $\ell=j/2$, $S_i=\mathrm i(e_i\times\,\cdot\,)$ and let $J_i$ be the spin-$\ell$ matrices. Suppress colour and the left multiplicity $j+1$. The vacuum curl is
+\[
+ L=-\diag(c_i)-2(S_1J_1/\sph+S_2J_2+S_3J_3).
+\]
+The Hessian on the slice is the restriction of $L^2$ to the nonzero curl eigenspaces. With $m=S_1+J_1$ denoting the total weight, order the form components $+1,0,-1$. For $|m|\le\ell-1$ the diagonal is $(-2m/\sqrt t,-2\sqrt t,2m/\sqrt t)$. The upper and lower links have entries $-\sqrt{2(\ell(\ell+1)-m(m\mp1))}$ respectively. The remaining corner entry is zero. One eigenvalue is longitudinal zero. Taking the trace and the sum of principal minors gives the following list, with absent rows deleted at the ends:
+\[
+\begin{array}{cl}
+ |m|=\ell+1&-(2\ell+2)/\sqrt t\\
+ |m|=\ell&-2\sqrt t-2\ell/\sqrt t\\
+ |m|\le\ell-1&-\sqrt t\ \pm\sqrt{t+4[\ell(\ell+1)-(1-1/t)m^2]} .
+\end{array}
+\]
+
+
+\begin{prop}[Bottom frequencies and a selection rule]\label{first}
+For $t>1$ the only candidate fast frequencies at or below $w=3/\sqrt t$ are the two $j=1$ extremes at $w$ and the $j=2,m=0$ branch at $b=\sqrt{t+8}-\sqrt t$ when $b\le w$. The fast minimum is exactly $\min(b,w)$. Let $K$ be the slice Hessian, and let $K'_i$ be its derivative along $U_i$ in a parallel orthonormal slice frame. The compression of the derivative to the $b$ branch vanishes. Inside the two extreme $w$ modes the squared Hilbert--Schmidt norms, including colour and left multiplicity, are
+\begin{equation}\label{strength}
+ \W_1=8(2w+c_1)^2=\frac{32(t+3)^2}{t},\qquad \W_2=0.
+\end{equation}
+\end{prop}
+\begin{proof}
+For $\ell\ge3/2$ the interior radicand satisfies
+\[
+ t[\ell(\ell+1)-(1-1/t)m^2]\ge t(3\ell-1)+(\ell-1)^2
+ \ge 7t/2+1/4>3t/2+9/4 .
+\]
+This is precisely the strict comparison of the smaller absolute interior eigenvalue with $w$. The other edges follow directly from the list. The two candidate branches meet at $t=9/2$ and cannot mix across $j$.
+
+Let $\Gamma$ be the gauge derivative, $H$ the full spatial Hessian and $W_i=(e_i\times\,\cdot\,)\otimes\ad_{T_0}$, with identity on the right spin. At zero, $H\Gamma=0$, so differentiating the moving slice contributes nothing at first order in a parallel frame. From $B_i=-c_i M_i+[M_j,M_k]$ cyclically and $H=L_M^2+*[B,\,\cdot\,]$ in component notation one gets
+\begin{equation}\label{vertex}
+ \langle a,K'_i d\rangle=(\lambda_a+\lambda_d-c_i)\langle a,W_i d\rangle
+\end{equation}
+for signed curl eigenvalues. Indeed the two curl factors give the first two terms and the magnetic Hessian contributes $-c_i W_i$.
+
+The $m=0$ spatial state has equal outer amplitudes. Its $S_1$ expectation is zero and the other two generators change weight. In the extreme doublet the weights differ by three, so neither transverse generator connects them or has a diagonal entry. The axial generator has eigenvalues $\pm1$. There are two extreme weights, two left copies and $\|\ad_{T_0}\|_F^2=2$, giving~\eqref{strength}. This trace uses the complexification of a real block, not a further doubling.
+\end{proof}
+
+\paragraph{A useful comparison.}
+Both $b$ and $w$ exceed $2/\sqrt t$ strictly for $t>1$. For $b$, square $\sqrt{t+8}>\sqrt t+2/\sqrt t$. Thus the smallest reduced fast quantum costs more than one transverse slow quantum. This fact will matter for the physical singlets, though it gives no such guarantee for a single axial coordinate.
+
+\subsection{What the pair does at nonzero frequency}
+Let $\mu_a=\Omega_a^2$ denote the positive slice eigenvalues and $\Delta_{ad}=\Omega_a+\Omega_d$. In sums over ordered indices $a,d$ within a right block, include colour and multiply by $j+1$ once; write this convention as $\sum'$. For a single sum it has the same meaning. The Gaussian pair response after static subtraction is
+\begin{equation}\label{pole}
+ P_i(\zeta)=\frac14\sum_{a,d}'\frac{|(K'_i)_{ad}|^2}
+ {\Omega_a\Omega_d\Delta_{ad}(\Delta_{ad}^2-\zeta)} .
+\end{equation}
+Use complete finite blocks first, including the two bottom branches. The oscillator vertex $y^TK'_iy/2$ creates an unordered normalized pair with amplitude $(K'_i)_{ad}/(2\sqrt{\Omega_a\Omega_d}\sqrt{1+\delta_{ad}})$ in a real basis. Multiply its square by $2\Delta_{ad}/(\Delta_{ad}^2-\zeta)$, subtract the value at zero, divide by $\zeta$ and convert to ordered pairs. This gives~\eqref{pole}, including the identical-pair factor. The uncut value per block at zero is precisely the pair inertia of~\cite{kinetic} in the $\gamma$ convention. The static contribution must not be added twice.
+
+\begin{theorem}[An axial pole]\label{resonance}
+For $t>1$ the first nonzero pair pole in the axial response is at $\zeta_*=36/t$. In a neighbourhood of it,
+\[
+ P_1(\zeta)-P_2(\zeta)
+ =\frac{R_t}{\zeta_*-\zeta}+\text{regular part},\qquad
+ R_t=\frac{\W_1}{8w^3}=\frac{4\sqrt t(t+3)^2}{27}.
+\]
+The coefficient is unchanged in the once-subtracted difference $[P_1(\zeta)-P_1(0)]-[P_2(\zeta)-P_2(0)]$ for the infinite tower.
+\end{theorem}
+\begin{proof}
+The only lower candidate is the $b,b$ pair, whose vertex is zero. A mixed pair involving $b$ must stay in $j=2$. The next frequency there is at least $4/\sqrt t$, by the list, and $b>2/\sqrt t$. Hence such a pair is strictly above $2w$. Proposition~\ref{first} leaves just the two extremes, with the stated coefficient. At fixed $t$ the block frequencies grow as $j$, the squared norm of the vertex with left multiplicity is $O(j^4)$ by~\eqref{vertex}, and subtraction gives a denominator of order $j^7$ on compact sets away from poles. The remainder converges normally. A constant contact cannot cancel the pole.
+\end{proof}
+
+At $t=3$, $\zeta_*=k_1=12$ and $R_3=16/\sqrt3$. Thus the \emph{bare axial coordinate} is exactly resonant with a fast pair in this response. If the regular part is finite and analytic there, multiplying the axial equation by $\zeta-12$ gives
+\[
+ (\zeta-12)^2=12\gamma R_3+O(\gamma|\zeta-12|),
+ \qquad \zeta_\pm=12\pm\sqrt{12\gamma R_3}+O(\gamma)
+\]
+in the one-loop pole equation. The two roots follow by rescaling $\zeta-12$ by $\sqrt\gamma$; each limiting root is simple. These are not two physical singlet masses. This conclusion does not assign a value to the static finite part.
+
+
+\subsection{A scale-by-scale test at zero external frequency}
+A pole does not settle a static matching question. I now use the actual proper-time kernels of~\cite{proper}, evaluated at the unsourced origin. Write $\sigma>0$ for the lower proper-time cutoff, not the source. Use the transported slice $K$ and
+\[
+ Q_{i,a}=\langle\Gamma_i'{}^*a,(\Gamma^*\Gamma)^{-1}\Gamma_i'{}^*a\rangle,\qquad
+ E_\sigma(M)=-\frac{1}{4\sqrt\pi}\int_\sigma^\infty
+       r^{-3/2}\tr_{\rm fast}e^{-rK(M)}\,\dd r .
+\]
+The inverse is on $j\ge1$, and the fast trace includes left multiplicity. Define $\HH_i=\partial_i^2 E_\sigma(0)$ and
+\begin{align*}
+ \PP_i&=\frac{1}{4\sqrt\pi}\int_\sigma^\infty r^{3/2}
+ \sum_{a,d}' |(K'_i)_{ad}|^2\int_0^1 x(1-x)e^{-r[x\mu_a+(1-x)\mu_d]}\dd x\,\dd r,\\
+ \CC_i&=\frac32\sum_a'Q_{i,a}\frac{\operatorname{erfc}(\sqrt{\sigma\mu_a})}{\sqrt{\mu_a}}.
+\end{align*}
+This fixes the regulator, including the contact profile. It is a mathematical prescription, not a proof that a unique continuum matching scheme has this profile. In particular I do not splice a heat-weighted energy to a proper-time contact. The kinetic integral at $\sigma=0$ on a finite block agrees with~\eqref{pole} at zero: the inner integral after the $r$ integration uses
+$\int_0^1 x(1-x)[x u^2+(1-x)v^2]^{-5/2}\dd x=4/[3uv(u+v)^3]$, by direct substitution.
+
+\begin{theorem}[Matching is not an identity of the shells]\label{shell}
+Let $\mathcal L_t(\sigma)$ be~\eqref{test} for these three kernels. For each $t>1$ neither $\mathcal L_t$ nor its logarithmic derivative vanishes identically on any open cutoff interval. In particular a single common rescaling cannot preserve matching at every scale. At $t=1$ the difference is identically zero.
+\end{theorem}
+
+\begin{proof}
+Use the normalized contribution of a shell
+\[
+ F_t(\sigma)=\frac{4\sqrt\pi}{\sqrt\sigma}
+ \left(-\frac{\dd}{\dd\log\sigma}\mathcal L_t(\sigma)\right).
+\]
+For $\delta=|\mu_a-\mu_d|$ put $y=\sigma\delta$, $\psi(y)=(1-e^{-y})/y$, and
+$\phi(y)=[(y-2)+(y+2)e^{-y}]/y^3$, extended at zero by $1$ and $1/6$. The functions are the integrals of $e^{-xy}$ and $x(1-x)e^{-xy}$ on $[0,1]$. Write $F_t=F_{t,1}-F_{t,2}$. Differentiating the lower endpoints and taking two derivatives of the heat trace yields
+\begin{align}
+ F_{t,i}={}&\sum_a'\left(\frac{(K_i'')_{aa}}{k_i}-6Q_{i,a}\right)e^{-\sigma\mu_a}\nonumber\\
+ &+\sum_{a,d}' |(K'_i)_{ad}|^2 e^{-\sigma\min(\mu_a,\mu_d)}
+ \left[\sigma^2\phi(y)-\frac{\sigma}{k_i}\psi(y)\right].\label{flow}
+\end{align}
+Indeed the heat trace has second derivative $-\sigma\tr K_i''e^{-\sigma K}$ plus $\sigma^2\int_0^1\tr K_i'e^{-x\sigma K}K_i'e^{-(1-x)\sigma K}\dd x$. This accounts for the minus sign on the static mixing term. The $-6$ is the derivative of the stated contact with the same normalization.
+
+For different eigenvalues, the bracket times the exponential in~\eqref{flow} is exactly
+\begin{equation}\label{divided}
+ e^{-\sigma\mu_<}\left(\frac1{\delta^2}-\frac{2}{\sigma\delta^3}-\frac1{k_i\delta}\right)
+ +e^{-\sigma\mu_>}\left(\frac1{\delta^2}+\frac{2}{\sigma\delta^3}+\frac1{k_i\delta}\right).
+\end{equation}
+For equal eigenvalues it is $e^{-\sigma\mu}(\sigma^2/6-\sigma/k_i)$. Thus only an internal matrix element within one eigenspace can produce a quadratic power multiplying the exponential.
+
+At $\mu_*=9/t$ the coefficient of $\sigma^2 e^{-\sigma\mu_*}$ in $F_t$ is exactly $\W_1/6>0$ by~\eqref{strength}, even at $t=9/2$. If $b^2<\mu_*$ the only lower exponential has coefficient $a_0+a_1/\sigma$, since its internal vertex vanishes. If this coefficient is nonzero it dominates at large $\sigma$; otherwise the positive quadratic term dominates. No other contribution can cancel it identically.
+
+For clarity, these comparisons need no uniform gaps between large eigenvalues. Use~\eqref{divided} only for the finitely many blocks meeting the two low branches. The original integral forms bound the high blocks by a polynomial in $j$ and $|\sigma|$ times $\exp(-c j^2\operatorname{Re}\sigma)$ for sufficiently large $j$ on compact subsets of the right half-plane. Indeed $\Gamma^*\Gamma$ grows as $j^2$, $\Gamma'$ is bounded, $H=O(j^2)$, $H'=O(j)$, and differentiation of the slice projection gives polynomial bounds. This also justifies the trace derivatives locally at the vacuum. The sum is real analytic for positive $\sigma$. Nonvanishing somewhere therefore excludes an interval of zeros. The round case follows from symmetry, not by taking the isolated residue alone at $t=1$.
+\end{proof}
+
+\paragraph{Finite steps, not just an infinitesimal test.}
+For any fixed $a>1$, $\mathcal L_t(\sigma)-\mathcal L_t(a\sigma)$ cannot vanish on an interval when $t>1$. Otherwise analyticity and iteration would give $\mathcal L_t(\sigma)=\lim_{n\to\infty}\mathcal L_t(a^n\sigma)=0$ at every $\sigma$. Thus even equal-ratio proper-time steps fail to preserve matching except possibly at isolated scales. This statement is about the first-order coefficient.
+
+At $t=3$ the exact coefficient of $e^{-3\sigma}$ in~\eqref{flow} is
+$64\sigma^2-32\sigma+a_2+a_3/\sigma$. Its quadratic term is a second way to see the very same matrix element as the pole. It is \emph{not} the leading exponential. To get the sign one must keep the lower mode and the moving slice.
+
+
+\subsection{Which branch the measurement sees}\label{sec:crossing}
+At $t_0=9/2$ the signed curl eigenvalues are $+\sqrt2$ and $-\sqrt2$.
+It is their \emph{absolute values} that meet. Write
+$\mu=b^2$, $\nu=w^2=9/t$ and $\Delta=\nu-\mu$. Then
+\[
+ \mu(t_0)=\nu(t_0)=2,\qquad
+ \mu'(t_0)=-4/15,\quad \nu'(t_0)=-4/9,\quad \Delta'(t_0)=-8/45 .
+\]
+The bottom changes from $j=2$ to $j=1$. Yet the first axial pole in
+Theorem~\ref{resonance} follows $j=1$ on \emph{both} sides. At the tie
+$\W_1=400$, $\W_2=0$, $\zeta_*=8$ and $R_{t_0}=25/\sqrt2$.
+The extra states add no weight to this pole: the internal $b$ vertex is
+zero and the mixed vertex is forbidden by left translations. This is a
+selection rule for a one-particle matrix element. It does not forbid mixing
+of two different pairs that are both singlets.
+
+To compare the static calculation with matching, put
+\[
+ D_t^{\rm st}=\HH_1/k_1-\HH_2/k_2,\qquad
+ G_t=\frac{4\sqrt\pi}{\sqrt\sigma}
+       \left(-\frac{\dd D_t^{\rm st}}{\dd\log\sigma}\right).
+\]
+Thus $G_t$ keeps just the static terms of $F_t$. Large $\sigma$ selects
+the low end of the spectrum; removing the cutoff means the opposite limit.
+
+\begin{theorem}[Signs at the low end]\label{sign}
+In the prescription of Theorem~\ref{shell}, for each fixed $t>1$ and all
+sufficiently large $\sigma$,
+\[
+ \operatorname{sgn} F_t=\operatorname{sgn}\mathcal L_t
+ =\begin{cases}-1&1<t<t_0,\\+1&t\ge t_0,\end{cases}
+ \qquad G_t<0,\qquad D_t^{\rm st}<0 .
+\]
+\end{theorem}
+\begin{proof}
+The $w$ branch contributes a leading positive quadratic power to $F_t$
+but a negative linear power to $G_t$. To compare these with the constant
+term from $b$ I need the motion of the slice.
+
+\paragraph{Moving the slice.}
+Let $a$ be a unit eigenvector of $H(0)$ with eigenvalue $\mu>0$ and write $\Gamma=\Gamma(0)$. Its derivative in a parallel slice frame is $a'=-\Gamma(\Gamma^*\Gamma)^{-1}\Gamma_i'{}^*a$. This is frame transport, not differentiation of individual eigenvectors of $K$. Hence $\|a'\|^2=Q_{i,a}$. Gauge covariance gives
+\[
+ H(M)\Gamma(M)\xi=[\nabla E_{\rm mag}(M),\xi],\qquad
+ H'_i\Gamma+H\Gamma'_i=k_i\Gamma'_i
+\]
+at the derivative step, since the homogeneous magnetic Hessian acts by $k_i$ on $U_i$. The first identity follows by differentiating the covariant gradient along a gauge orbit. In the rank-one direction $U_i$ the second magnetic-field derivative is zero, so $H_i''=2W_i^2$. Differentiate $\langle a,H a\rangle$ twice. The frame acceleration contributes $-2\mu Q_{i,a}$, the cross term $-4(k_i-\mu)Q_{i,a}$ and $\langle a',H a'\rangle=0$. Thus
+\begin{equation}\label{motion}
+ (K_i'')_{aa}=2\|W_i a\|^2+(2\mu-4k_i)Q_{i,a}.
+\end{equation}
+In particular differentiating a fixed compression twice would give the wrong account.
+
+\paragraph{The bottom branch.}
+Use the $j=2$, $m=0$ spatial eigenvector $(h,l,h)$, with
+\[
+ l=-bh/2,\qquad h^2=\frac4{8+b^2},\qquad
+ \mu=b^2,\qquad \delta=(2\sqrt t+2/\sqrt t)^2-\mu .
+\]
+Factor out the three left copies and the colour trace $2$. Define $R_i$ as the remaining squared norm of $W_i$ on the spatial state, $q_i^*$ as the remaining contact, and $T_i$ as the summed squared off-diagonal vertex to the other physical modes. Directly,
+\[
+\begin{array}{c|ccc}
+ i&R_i&q_i^*&T_i\\ \hline
+ 1&2h^2&l^2/8&0\\[2pt]
+ 2&1-h^2&h^2/[4(1+1/t)]&
+ (b-2\sqrt t-4/\sqrt t)^2(l+\sqrt t\,h)^2/(1+t)
+\end{array}
+\]
+To see the contact, the scalar gauge Laplacian at right weight $r$ is $4[2-(1-1/t)r^2]$. Extracting the axial row selects $r=0$; a real transverse row selects $r=\pm1$ with total squared amplitude $h^2$. The axial spin generator takes the symmetric outer components to the antisymmetric longitudinal direction. The transverse generator sends them into $m=\pm1$: in each block its amplitudes are $(l,h)/\sqrt2$ up to an overall phase, in the order (outer, axial). The physical unit vector is $(1,\sqrt t)/\sqrt{1+t}$. Projecting and using~\eqref{vertex} gives $T_2$. These statements use consistent positive ladder phases in the curl block.
+
+From~\eqref{flow}--\eqref{motion}, the constant coefficient of $e^{-\sigma\mu}$ for each direction, divided by six, is
+\begin{equation}\label{low}
+ A_i^*=\frac{2R_i}{k_i}
+  +\left(\frac{2\mu}{k_i}-10\right)q_i^*
+  +2T_i\left(\frac1{\delta^2}-\frac1{k_i\delta}\right).
+\end{equation}
+The factor two in the last term counts both ordered entries. For the static
+shell the corresponding coefficient is
+$A_i^{\rm st}=A_i^*+6q_i^*-2T_i/\delta^2$:
+remove the contact and the pair inertia in~\eqref{flow}.
+
+\paragraph{A rational sign test.}
+On $1<t\le t_0$ put $p=\sqrt t\,b=8/(1+\sqrt{1+8/t})$ and $y=p-2$.
+Then $0<y\le1$, $t=p^2/[2(4-p)]$, $\mu=2(4-p)$ and $h^2=2/(8-p)$.
+Writing $N=p^2-2p+8$, substitution gives
+\[
+ q_1^*=\frac{4-p}{8(8-p)},\quad q_2^*=\frac{p^2}{2(8-p)N},
+ \qquad A_1^*=-\frac{(4-p)(p-2)(p+4)}{(8-p)p^2}<0 .
+\]
+Here $q_2^*>q_1^*$: they agree at $p=2$, then the first decreases
+and the second increases ($p^2/N$ increases). Let $U_2$ be $A_2^*$ with
+the $T_2$ term omitted. Then
+\[
+ U_2=\frac{p^2(p-2)(12-y^2)}{2(8-p)(4-p)N}>0,\qquad
+ \frac{2T_2}{k_2\delta U_2}
+ =\frac{4y(4+y^2)^2}{(y^2+y+2)(6+y)(12-y^2)}
+ \le\frac{25}{66}<1 .
+\]
+Indeed $\delta=8(p^2-3p+4)(p+4)/[(4-p)p^2]$ and
+$T_2=64(p^2-4p+8)^2(p-2)^2/[(4-p)p^2(8-p)N]$;
+use $y^2+y+2\ge4y$. Thus $A_2^*\ge U_2-2T_2/(k_2\delta)>0$, and
+\[
+ A_1^{\rm st}-A_2^{\rm st}
+ =A_1^*-\left(U_2-\frac{2T_2}{k_2\delta}\right)+6(q_1^*-q_2^*)<0 .
+\]
+This settles the leading coefficients when $\mu<\nu$. When $\nu\le\mu$,
+the $w$ terms dominate, even at equality, by~\eqref{flow}:
+\[
+ F_t\sim\frac{\W_1}{6}\sigma^2 e^{-\nu\sigma},
+ \qquad G_t\sim-\frac{\W_1}{k_1}\sigma e^{-\nu\sigma}.
+\]
+Finally all the regulated terms vanish at infinity, so
+\[
+ (\mathcal L_t,D_t^{\rm st})(\sigma)=\frac1{4\sqrt\pi}
+ \int_\sigma^\infty r^{-1/2}(F_t,G_t)(r)\,\dd r .
+\]
+Integration preserves each eventual sign.
+\end{proof}
+
+\paragraph{Two distinct changes of sign.}\label{par:tworoots}
+Fix any compact stretch interval in $(1,\infty)$ with $t_0$ in its interior.
+For all sufficiently large $\sigma$, the shell $F_t(\sigma)$ and its
+integrated tail $\mathcal L_t(\sigma)$ each have exactly one zero in this
+interval, denoted by $t_F$ and $t_{\mathcal L}$ respectively. Put
+$A(t)=6(A_1^*-A_2^*)$, $B(t)=\W_1/6$. For either zero,
+\[
+ t_\bullet=t_0-\frac{45}{8\sigma}
+ \left(2\log\sigma+\log\frac{B(t_0)}{-A(t_0)}+o(1)\right).
+ \qquad
+ t_{\mathcal L}-t_F=\frac{45}{8}\frac{\log\sigma}{\sigma^2}
+                       +O(\sigma^{-2}) .
+\]
+In particular the shell is already positive on a short interval where
+the integrated tail is still negative.
+
+\begin{proof}
+On a small fixed interval about $t_0$, the two leading terms are
+\[
+ F_t=e^{-\mu\sigma}\big[A(t)+O_{C^1}(\sigma^{-1})\big]
+     +e^{-\nu\sigma}\sigma^2\big[B(t)+O_{C^1}(\sigma^{-1})\big].
+\]
+The error notation controls one $t$ derivative \emph{inside} the brackets.
+Use~\eqref{divided} in the bottom blocks: all other eigenvalues there
+stay separated from the two low ones and no denominator uses $\Delta$.
+Absorb the remaining exponentially smaller terms into the first bracket.
+For high blocks a stretch derivative in the heat integrals costs only
+polynomial factors in $j,\sigma$ by Duhamel's formula, since the block
+derivative is $O(j^2)$ and the heat bound is uniform nearby. On compact
+subintervals away from $t_0$ the sign argument above is uniform by the
+strict gap from the leading branch and the same high-block estimate.
+
+For $4\sqrt{\pi\sigma}\mathcal L_t$ the same formula holds with $A,B$
+replaced by $A/\mu,B/\nu$. Indeed put $r=\sigma+u$ in the integral;
+the residual factors $(1+u/\sigma)^{-1/2}$ and $(1+u/\sigma)^{3/2}$
+may be replaced by one at cost $O_{C^1}(1/\sigma)$ after integration
+against the decaying exponentials in $u$. Thus each zero solves
+\[
+ \sigma\Delta(t)=2\log\sigma+\log\frac{B(t)}{-A(t)}
+                  +\eta(t)+O_{C^1}(\sigma^{-1}),
+ \qquad
+ \eta=\begin{cases}0&\text{shell},\\
+                 \log(\mu/\nu)&\text{tail}.\end{cases}
+\]
+The derivative of the left side is negative of order $\sigma$; that
+of the right side is bounded. The endpoint signs prove existence and
+uniqueness. Taylor expansion first gives $|t_\bullet-t_0|=O(\log\sigma/\sigma)$,
+then the stated common location since $\eta(t_0)=0$. At $t_{\mathcal L}$,
+$\log(\mu/\nu)=-\Delta/\nu+O(\Delta^2)=-(\log\sigma)/\sigma+O(1/\sigma)$.
+Subtracting the equations and using
+$\Delta'=-8/45+O(\log\sigma/\sigma)$ between the roots gives their separation.
+\end{proof}
+
+The static shell has no such zero near $t_0$. Its two terms have leading
+coefficients $6(A_1^{\rm st}-A_2^{\rm st})$ and $-\sigma\W_1/k_1$,
+both negative there. At $t_0$ these are $-3061/462$ and $-200\sigma/9$.
+Their magnitudes become comparable when $\sigma\Delta=\log\sigma+O(1)$,
+not $2\log\sigma+O(1)$. Neither comparison is a phase transition.
+
+
+\paragraph{A regulator sensitivity, not a second physical prediction.}
+There is a choice in the contact prescription explicitly raised in~\cite{proper}. Replace only $\operatorname{erfc}(\sqrt x)$ by the normalized upper incomplete gamma function
+\[
+ \frac{\Gamma(3/2,x)}{\Gamma(3/2)}
+ =\operatorname{erfc}(\sqrt x)+\frac{2\sqrt{x}}{\sqrt\pi}e^{-x},
+ \qquad x=\sigma\mu_a .
+\]
+The $-6Q_{i,a}$ in~\eqref{flow} becomes $-12\sigma\mu_a Q_{i,a}$. No quadratic power is introduced, so the nonidentity proof still works. But at $t=3$ the leading term of $F_3$ is now
+$72\sigma b^2(q_2^*-q_1^*)e^{-\sigma b^2}>0$, since $q_2^*>9/128$ and $q_1^*<1/32$. The low-end sign reverses. This one-term change is a sensitivity comparison, not a derivation of a second consistent action. A physical interpretation of that sign requires the regulator of the contact to be fixed together with the other terms.
+
+
+\subsection{The static logarithm on a moving slice}\label{sec:movlog}
+The numerical agreement of two fitted slopes does not justify differentiating an on-shell
+identity off shell. Here I can bound that error for the proper-time static curvature at the origin.
+This calculation is at fixed $t$, for the $SU(2)$ magnetic Hessian, with all $j\ge1$ included.
+
+\begin{theorem}[Common static divergence]\label{movlog}
+For the proper-time energy $E_\sigma$ above and the two vacuum directions,
+\[
+ \frac{\HH_i(\sigma)}{k_i}
+ =\frac{(22/3)\Vol}{16\pi^2}\log\sigma+h_i^{\rm fin}+O_t(\sqrt{\sigma})
+ \qquad (\sigma\downarrow0).
+\]
+In particular the difference of the normalized static curvatures has an absolutely convergent
+proper-time integral after subtracting the two integrands, with no logarithm left to fit.
+\end{theorem}
+\begin{proof}
+Take a small fixed neighbourhood of zero among homogeneous backgrounds $M$. Write
+$\Gamma=d_M$ on adjoint scalars, $D=\Gamma^*\Gamma$, $H$ for the unreduced magnetic Hessian,
+$L=H+\Gamma\Gamma^*$ on one-forms, $P$ for projection off $\operatorname{im}\Gamma$, and
+$K=PHP$ on that slice. All inverse powers in the block argument are on the fast subspace.
+Let $E$ denote the covariant magnetic gradient, not the energy. Gauge covariance gives the
+off-shell identity $H\Gamma=\Gamma'_E$, where $\Gamma'_E\xi=[E,\xi]$.
+In the orthogonal decomposition into the slice and the range of the isometry $\Gamma D^{-1/2}$,
+\[
+ L=\begin{pmatrix}K&X\\X^*&D+Y\end{pmatrix},\qquad
+ X=P\Gamma'_E D^{-1/2},\qquad
+ Y=D^{-1/2}\Gamma^*\Gamma'_E D^{-1/2}.
+\]
+They are small in high sectors, not identically zero.
+
+\paragraph{The trace comparison.}
+Let $\operatorname{Tr}_f$ include all fast multiplicities. For heat time $r\downarrow0$,
+\begin{equation}\label{eq:heatcomp}
+ \operatorname{Tr}_f e^{-rK}
+ =\operatorname{Tr}_f e^{-rL}-\operatorname{Tr}_f e^{-rD}
+    +r\operatorname{Tr}_f(Y e^{-rD})+O_{C^2}(r^{3/2}) .
+\end{equation}
+The norm here includes two background derivatives. For details, in sector $j$ the two
+diagonal unperturbed blocks are bounded below by $c j^2$ on a sufficiently small neighbourhood.
+At zero this follows from the scalar Casimir and the curl list; perturbation is $O(j|M|+|M|^2)$
+in bounded coordinates, including the slice rotation. Indeed $\Gamma/j$ and $D/j^2$ have
+uniformly bounded derivatives and $D/j^2$ is uniformly invertible. Thus $D^{-1/2}=O(1/j)$,
+$P'=O(1/j)$, and one may use the isometry $P(M)P(0)[P(0)P(M)P(0)]^{-1/2}$
+on the initial slice. This gives $O(j)$ bounds for the first two derivatives of the diagonal
+blocks and $O(1/j)$ for $X,Y$ including those derivatives. Decrease the neighbourhood for the
+finitely many low sectors.
+
+Expand the heat trace about $\operatorname{diag}(K,D)$ once by Duhamel's formula.
+Only $Y$ contributes to the linear trace. The remainder has two insertions of the block
+perturbation and a time simplex of area $r^2/2$. Two more background derivatives can hit
+the insertions or the heat factors; differentiating a heat factor costs at most a constant
+times $rj$ per insertion. With dimension $O(j^2)$ including multiplicity, the bound is
+\[
+ C r^2\sum_{j\ge1}j^2 j^{-2}(1+rj)^2 e^{-c r j^2}=O(r^{3/2}).
+\]
+This proves~\eqref{eq:heatcomp} without differentiating individual eigenvectors at a crossing.
+
+\paragraph{The linear trace cannot be discarded.}
+Taking real traces, using $D'_E=\Gamma^*\Gamma'_E+(\Gamma'_E)^*\Gamma$ and cycling the
+trace gives
+\[
+ \operatorname{Tr}_f(Y e^{-rD})
+ =-\frac12\int_r^\infty
+        \frac{\partial_E\operatorname{Tr}_f e^{-pD}}p\,\dd p .
+\]
+Here $\partial_E$ differentiates the background in the direction $E(M)$ at the given $M$.
+The scalar connection Laplacian has no connection dependence in its first two integrated
+heat coefficients. In dimension three the derivative of its full heat trace is therefore
+$O_{C^2}(p^{1/2})$ near zero. Deleting $j=0$ changes this derivative by $O_{C^2}(p)$:
+its matrix has fixed dimension before compression. At infinity the fast trace derivatives
+decay exponentially. Thus the linear trace is bounded with two derivatives, and its
+contribution in~\eqref{eq:heatcomp} is $O_{C^2}(r)$, smaller than the $r^{1/2}$ term sought.
+
+For these ordinary differential Laplacians the heat expansion is used with finitely many
+parameter derivatives. The metric and principal symbol are fixed; the local Gaussian
+parametrix has the same distance function for every $M$. Its transport equations have smooth
+coefficients with bounded derivatives on a compact parameter ball. Taking three derivatives
+of a sufficiently long truncation leaves a uniformly integrable remainder of the required
+order by convolution with the heat kernel (derivatives of the operator have order at most
+one). This use of the local expansion is for $L,D$, not an assumption that $K$ is local.
+
+\paragraph{The coefficient.}
+In the full traces of $L$ and $D$, the gauge-dependent coefficient at $r^{1/2}$ follows from
+the Laplace-type heat formula~\cite[Eqs.~(4.26)--(4.28)]{HeatManual}. For clarity, set
+$S_F=\sum_{i,j}|F_{ij}|^2$ with ordered indices for the background curvature, so
+$S_F=4E_{\rm mag}$ for magnetic energy density. The one-form Laplacian has the Ricci
+term and the gauge endomorphism with entries $-2\operatorname{ad}F_{ij}$, from commuting
+covariant derivatives and the magnetic Hessian. Its squared gauge trace is $4\kappa_{\rm ad}S_F$.
+The connection-curvature trace in the one-form minus scalar difference is
+$-(3-1)\kappa_{\rm ad} S_F$. Cross terms vanish by the colour trace, and integrated
+divergences vanish on the closed sphere. Thus the gauge-dependent density, before
+the factor $(4\pi)^{-3/2}$, is
+\[
+ \left(\frac{4}{2}-\frac{3-1}{12}\right)\kappa_{\rm ad} S_F
+   =\frac{44}{3}E_{\rm mag}
+ \qquad(\kappa_{\rm ad}=2).
+\]
+The connection-independent terms drop out of the second derivative; deleting the
+two full $j=0$ blocks again costs only $O(r)$ after differentiation. Since
+$\partial_i^2 E_{\rm mag}(0)=k_i$,~\eqref{eq:heatcomp} gives
+\[
+ \partial_i^2\operatorname{Tr}_f e^{-rK}\big|_{0}
+ =\frac{44\Vol}{3(4\pi)^{3/2}}k_i\,r^{1/2}+O_t(r).
+\]
+Integrating with $-r^{-3/2}/(4\sqrt\pi)$ proves the assertion including its sign.
+\end{proof}
+
+With $\sigma=(\Lambda_{\rm cut}R)^{-2}$, the coefficient of $\log(\Lambda_{\rm cut}R)$
+per unit volume in the normalized curvature is $-(22/3)/(8\pi^2)$. This gives the
+one-loop $SU(2)$ value $b_0=11C_A/3$ with $C_A=2$~\cite{GrossWilczek73,Politzer73}
+without using the fit in Statement~\ref{b:b0}. The calculation is local to the origin.
+
+An exact expression for the remaining number in this prescription is therefore
+\[
+ h_1^{\rm fin}-h_2^{\rm fin}
+ =-\frac1{4\sqrt\pi}\int_0^\infty
+ r^{-3/2}\left(\frac{\partial_1^2}{k_1}-\frac{\partial_2^2}{k_2}\right)
+ \operatorname{Tr}_f e^{-rK(M)}\bigg|_{M=0}\,\dd r .
+\]
+This is a formula, not a numerical evaluation. It does not determine the
+kinetic logarithm or bound the full interacting Hamiltonian.
+
+\paragraph{Regularity through the exchange.}\label{par:regularcross}
+In this prescription $h_1^{\rm fin}-h_2^{\rm fin}$ is real analytic on
+$t>1$. In particular the corner in the minimum of two frequencies does
+not survive in this static difference. The low-end signs alone do not
+determine the sign of the integral.
+
+\begin{proof}
+Write $J(r,t)$ for the differentiated, normalized trace in parentheses
+acting on the heat trace above, before multiplication by $r^{-3/2}$.
+On a small closed real stretch interval about any $t_c>1$ the preceding
+proof gives $J=O(r)$ uniformly as $r\downarrow0$. Indeed all block bounds
+can use the same constants there. The two differential heat expansions
+use uniformly elliptic metrics with a common positive normal radius,
+bounded coefficient derivatives and uniform Gaussian bounds on this
+compact family. No stretch derivative of the expansion is needed.
+
+For complex stretch near $t_c$ a cruder estimate suffices. Continue the
+real-parameter matrix formulas analytically, including the formulas for
+the adjoints (do not conjugate the complex parameter). The normalized
+blocks $\Gamma/j,H/j^2,D/j^2$ are uniformly bounded and holomorphic there
+and for small complex $M$, since the spin matrices divided by $j$ are
+uniformly bounded. At $(t_c,0)$, $D/j^2$ is uniformly invertible; this
+persists on a common smaller neighbourhood by the Neumann series. Use
+the slice isometry above with initial projection at $(t_c,0)$, continuing
+the inverse square root by its series near the identity. On this fixed
+slice $K/j^2$ is uniformly holomorphic and bounded. Its Hermitian part
+is at least $cI$ after shrinking once more, by the uniform positive
+bound at the centre and uniform continuity there. Thus the heat norm
+is at most $e^{-crj^2}$ by differentiating the squared norm of a heat
+solution. Cauchy's estimate in $M$ now gives
+\[
+ |J(r,t)|\le C\sum_{j\ge1} j^2 e^{-crj^2}
+ \le\begin{cases}C' r^{-3/2}&0<r\le1,\\
+                  C'e^{-c'r}&r\ge1.\end{cases}
+\]
+In particular the trace derivatives are holomorphic for each $r>0$.
+
+Scale a smaller stretch disk to the unit disk centred at zero. In each
+half-disk apply the subharmonic maximum principle to $\log|J|$ with
+bounds $\log(Cr)$ on the diameter and $\log(Cr^{-3/2})$ on the arc.
+If $\theta$ is the harmonic measure of the arc, this gives
+$|J|\le C r^{1-5\theta/2}$ for $0<r\le1$. On a smaller disk $\theta\le1/10$
+on both sides, since it tends to zero at the centre of the diameter.
+Thus $r^{-3/2}J=O(r^{-3/4})$ there. The integral converges locally
+uniformly to a holomorphic function. Restriction to real $t$ proves
+the claim.
+\end{proof}
+
+\subsection{The free separation is exact}
+Here I use unit weights and write $v_0=1/\sqrt t$. The vacuum energy is subtracted. A fast mode means nonconstant under left translations, not necessarily high in frequency.
+
+\begin{prop}[Free isolation]\label{gap}
+In the colour-singlet, left-invariant free oscillator space, remove the full eigenspace at $2v_0$. The distance from $2v_0$ to the remaining spectrum is
+\[
+ \boxed{\delta(t)=\min\left\{\sqrt{t+8}-\sqrt t-\frac2{\sqrt t},\
+                                   \frac1{\sqrt t}\right\}>0.}
+\]
+Equality holds for the complete tower and for any symmetry-preserving cutoff containing a full lowest fast eigenspace. The lower bound holds also if that space is omitted.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{first} the lowest reduced fast frequency is
+$f=\frac12\min(\sqrt{t+8}-\sqrt t,3/\sqrt t)$, with $v_0<f\le3v_0/2$. There is no single adjoint singlet. A slow quantum paired with one fast quantum cannot be left invariant. The two-transverse-quantum singlets give the indicated eigenspace. The vacuum is $2v_0$ away. Two axial quanta and an axial with a transverse quantum are respectively $2(t-1)v_0$ and $(t-1)v_0$ away. Both distances are at least $2(f-v_0)$, since
+\[
+ (2t+1)^2-(t^2+8t)=(3t-1)(t-1)>0 .
+\]
+At least three quanta cost at least $3v_0$, and two fast quanta cost at least $2f$. Finally on a complete real lowest fast eigenspace with orthonormal creation operators $b_a^\dagger$, the nonzero state $\sum_a(b_a^\dagger)^2|0\rangle$ is invariant under its orthogonal symmetry action. It attains $2f$. Thus the distance equals $2(f-v_0)$.
+\end{proof}
+
+At $t=3$, $\delta=(\sqrt{33}-5)/\sqrt3$. The norm of the reduced free resolvent at $2v_0$ is bounded by $1/\delta(t)$ independently of the cutoff. It is not a bound on the interaction. The assertion concerns the joint symmetry sector before a further restriction to one axial charge. It is not uniform as $t$ approaches one or infinity.
+
+For $t\ge9/2$ it is still two fast quanta that attain the distance, now at $3v_0$. A putative singlet of three transverse quanta would have to contract colour with the alternating tensor $\epsilon_{abc}$. This requires three different spatial labels because creation operators commute. There are only two. The change at $9/2$ is between the two fast branches.
+
+\paragraph{The best isolated free level.}\label{par:bestgap}
+In the fixed reduced units of Proposition~\ref{gap}, the unique maximum
+of $\delta(t)$ over $t>1$ occurs at $t_0=9/2$, with
+\[
+ \delta(t_0)=\frac{\sqrt2}{3},\qquad
+ \delta'_-(t_0)=\frac{\sqrt2}{135},\qquad
+ \delta'_+(t_0)=-\frac{\sqrt2}{27}.
+\]
+Indeed on the left $p=\sqrt t\,b$ increases from $2$ to $3$, and
+\[
+ t^{3/2}\delta'(t)=1-\frac{p}{2}\sqrt{\frac{t}{t+8}}
+                 \ge 1-\frac32\frac35=\frac1{10}.
+\]
+On the right $\delta=t^{-1/2}$. This minimizes the norm of the full
+reduced free resolvent at $2v_0$, giving $3/\sqrt2$. The choice of ruler
+matters: in units of $v_0$ the distance is $\min(p-2,1)$, so the maximum
+becomes a plateau for $t\ge t_0$. Neither statement optimizes an
+interacting gap.
+
+\paragraph{Separate the charges.}\label{par:chargegap}
+In the complete free tower let $\delta_Q$ denote the distance in
+Proposition~\ref{gap} after also fixing the axial charge $Q$ of the
+two-transverse state. Then
+\[
+ \boxed{\delta_0(t)=\delta(t),\qquad
+        \delta_{+2}(t)=\delta_{-2}(t)=\tfrac12 b(t),\qquad t>1.}
+\]
+At $t_0$ the neutral distance is $\sqrt2/3$ and the charged distance
+is $\sqrt2/2$. Only the neutral distance has a corner. The nearest
+neutral level has multiplicity two there, one singlet from each branch.
+
+\begin{proof}
+The invariant contracted pair attaining the bound in Proposition~\ref{gap}
+is neutral. At the tie each fast quantum costs at least $3v_0/2$.
+An attaining pair must use two bottom modes in the same left sector.
+The $j=2,m=0$ pair has one symmetric left contraction. For $j=1$ the
+left contraction is alternating, so with symmetric colour contraction
+one needs the alternating combination of the two distinct extreme
+weights, again one neutral state. No other state attains the distance
+by the bounds and the three-quantum exclusion above.
+
+For charge $+2$ measure energy temporarily in units of $v_0$ and put
+$x=b/(2v_0)=p/2$. Then $1<x<2$ and $x<t$, the latter since
+$t/x=p/(4-p)>1$. The $j=2$ modes of weights $2$ and $0$ cost $2$ and $x$.
+Their left spin-one and colour indices can both be contracted
+symmetrically. The resulting nonzero state attains $2+x$.
+
+To exclude anything closer, neither the vacuum nor a lone quantum
+qualifies. A slow pair of this charge is already in the removed level.
+For a fast pair the left spins $\ell$ must agree. The two edge costs
+at $|m|=\ell+1,\ell$ are $\ell+1,t+\ell$, respectively. An interior
+mode costs at least $\ell$, since
+\[
+ t^2+4t\ell(\ell+1)-4(t-1)m^2-(t+2\ell)^2
+       =4(t-1)(\ell^2-m^2)\ge0 .
+\]
+For $\ell=1/2$ the only weight pair is $(3/2,1/2)$, of cost $2+t$.
+For $\ell=1$ the choices are $(2,0)$ and $(1,1)$, of cost at least
+$2+x$ and $2+2t$. For $\ell=3/2$ they are $(5/2,-1/2)$ and
+$(3/2,1/2)$, both of cost at least four. For $\ell\ge2$ the interior
+bound and the edges already give four.
+
+Three slow quanta require an axial one to give charge two, hence
+cost at least $2+t$. A single fast quantum among slow ones is excluded
+by left invariance. With at least two fast quanta the cost of three
+is at least $1+2\min(x,3/2)\ge2+x$. Four or more cost at least four.
+This proves the distance; reflection gives charge $-2$.
+\end{proof}
+
+\paragraph{Why fixed times?}
+A different degeneracy matters for the proposed ruler. The two extreme $j=2$ spatial modes have individual weights $\pm2$ and reduced frequency $2v_0$. Two with the same sign can be contracted to a left singlet (two spin-one left factors) and a colour singlet, both contractions symmetric. This gives charge $\pm4$ at $4v_0$, exactly the energy of four equal-helicity slow quanta. I will not assume a unique charge-four eigenstate or take a large-time limit.
+
+
+
+\subsection{A separate finite-cutoff theorem}
+I work with oscillator perturbation coefficients, not with an asserted continuum expansion. Take a finite set of complete vacuum fast eigenspaces respecting left translations, global colour and the Berger isometries preserving the axis as a line. These include the rotation by $\pi$ about a transverse axis, which acts as a reflection on the transverse plane. Retain the full slow space. Work on global colour singlets. Write
+\[
+ H=H_0+gV_3+g^2V_4+\cdots
+\]
+in the reduced energy units of the homogeneous model; the subscripts allow terms of lower degree. Assume the following vertex conditions:
+\begin{enumerate}[label=(\roman*)]
+ \item $H_0$ is the vacuum oscillator sum. The slow-only cubic and quartic are the unit-weight ones from Section 5 of this paper.
+ \item Besides its slow-only part, $V_3$ consists of a fast-only odd cubic and terms linear in one slow coordinate and quadratic in fast coordinates. There is no one-fast vertex. The mixed quadratic fast factors are centred in the fast vacuum.
+ \item After taking the fast-vacuum expectation of $V_4$, the terms beyond the slow quartic are an invariant scalar plus an invariant polynomial of degree at most two in slow coordinates and momenta.
+\end{enumerate}
+
+\begin{theorem}[The same second-order shift]\label{common}
+For $t>1$ and these vertices, the fast contribution to the second-order effective matrix on the two-transverse-quantum colour singlets is scalar. In particular the coefficient of $g^2$ in the neutral-minus-charge-two difference in this finite expansion is
+\[
+ \boxed{-4(1+1/t),\qquad -16/3\ \text{at }t=3.}
+\]
+There is no requirement that $AC=BD$, or that pair inertia be replaced by its zero-frequency limit.
+\end{theorem}
+
+\begin{proof}
+Subtract the free vacuum energy. The smallest quantum has reduced frequency $v=1/\sqrt t$. All fast quanta cost strictly more by Proposition~\ref{first}. The axial frequency is also higher. A single quantum has adjoint colour, not singlet colour. Thus the whole singlet eigenspace at $2v$ consists of two transverse quanta contracted in colour, with symmetric spatial indices. Its real basis is the trace and the two components of the traceless symmetric tensor. Let $P$ project onto this space and the fast vacuum. The first-order matrix vanishes by parity.
+
+At second order use $P V_4P-P V_3(H_0-2v)^{-1}_{P^\perp}V_3P$ in the singlet space. Slow-only intermediate states give the old calculation. The other intermediate states have fast quanta. The odd fast-only cubic cannot interfere with the even pair vertex and leaves the slow state unchanged, so its contribution is scalar.
+
+Write the pair term as $\sum_\alpha (a_\alpha+a_\alpha^\dagger)O_\alpha$ with the oscillator normalization absorbed in $O_\alpha$. For a fast excitation of energy $\Delta$, the denominators for removing and adding a slow quantum of frequency $\omega$ are $\Delta-\omega$ and $\Delta+\omega$. Only a transverse quantum can be removed; in particular the axial resonance of Theorem~\ref{resonance} is \emph{not} a denominator here. The two possibilities do not interfere, since their slow occupation numbers differ. The reduced resolvent may be evaluated in the product basis on these intermediate spaces: all the denominators used are nonzero and the interaction preserves the singlet space.
+
+After the second vertex, projection leaves only a scalar and terms $a_\alpha^\dagger a_\beta$ on the transverse one-particle indices. For example, the removal matrix sums $\langle0|O_\alpha P_\Delta O_\beta|0\rangle/(\Delta-v)$, where $P_\Delta$ is the fast energy projection. The addition matrix has $\Delta+v$ and a commutator constant after normal ordering. The axial addition returns only a constant. No intermediate denominator depends on how the two transverse quanta are paired.
+
+Each transverse coefficient matrix commutes with colour rotations and the full transverse $O(2)$ action. Thus it is scalar: colour gives the identity on the adjoint factor and a reflection excludes the skew generator on the plane. The remaining operator is proportional to the transverse number operator, equal to two here. The same argument applies to (iii), since pair creation and annihilation drop out between the two projections. Hence all additional contributions cancel from the difference. The slow-only result is $-2\kappa_{\rm ad}(1+1/t)$ with $\kappa_{\rm ad}=2$~\cite{origin}.
+\end{proof}
+
+\paragraph{What could turn the crossing into a splitting?}\label{par:mixcross}
+The exchange concerns the neighbours of the $2v_0$ level, not the
+ordering \emph{within} that level in Theorem~\ref{common}. In the
+finite-cutoff expansion above include both bottom branches. At $t_0$
+let $\Pi$ project onto their two neutral singlet pairs, in the order
+$b,b$ then $w,w$. Their common energy is $E_*=\sqrt2$ in reduced units.
+In the neutral left and colour singlet space put
+\[
+ M=\Pi V_4\Pi-\Pi V_3(H_0-E_*)^{-1}_{\Pi^\perp} V_3\Pi ,
+\]
+all entries evaluated at $t_0$. The inverse exists by the multiplicity
+just proved. For a smooth family with fixed retained blocks and
+$t=t_0+\xi g^2$, the formal coefficients at order $g^2$ are the
+eigenvalues of
+\[
+ M+\xi\,\diag(-\sqrt2/15,-\sqrt2/9).
+\]
+Indeed $\Pi V_3\Pi=0$ by oscillator parity. Eliminating the orthogonal
+component at first order gives $M$, and the two free pair energies are
+$b(t)$ and $w(t)$, whose derivatives give the diagonal term.
+Consequently the difference of the two coefficients is
+\[
+ \sqrt{\left(M_{bb}-M_{ww}+\frac{2\sqrt2}{45}\xi\right)^2
+                +4|M_{bw}|^2}.
+\]
+Thus a nonzero $M_{bw}$ would give an avoided crossing to this order,
+with minimum coefficient $2|M_{bw}|$. A zero entry would leave a
+shifted or unshifted crossing at this order only. Symmetry alone cannot
+decide: if $B_i^\dagger$ creates the normalized invariant bottom pair
+of branch $i$, a term proportional to
+$B_b^\dagger B_w+B_w^\dagger B_b$ obeys the stated symmetries and has
+zero fast-vacuum expectation. Its inclusion changes $M_{bw}$ without
+changing Theorem~\ref{common}. This example is not a calculation of
+the Yang--Mills vertex. The fixed-slice calculation below will decide
+this entry for the ordinary magnetic and electric terms.
+
+\subsection{Why the vertex assumptions are substantive}
+One realization is the following fixed-slice Coulomb expansion. This is an independent check on the hypotheses, not an identification of two continuum regularizations. Use co-closed fields at zero, keep the constant gauge constraint as the singlet condition, and project scalar inverses off the constant modes. Truncate to invariant finite mode spaces before taking coefficients. Use the ordinary magnetic polynomial, the determinant-weighted kinetic operator and the Coulomb form in the ordering of~\cite[Eq.~(1)]{coulomb}. The following argument uses only the polynomial terms through order two.
+\begin{itemize}
+ \item The cubic magnetic integral with two homogeneous legs and one nonhomogeneous leg vanishes by left translation invariance. The mixed cubic has zero fast expectation since a single slow adjoint index has no invariant vector. A quartic with two or more fast fields leaves at most two slow fields after expectation; odd fast monomials average to zero.
+ \item On mean-zero scalars let the finite Faddeev--Popov matrix be $L_0+gL_1(A_{\rm field})$, $L_0=\dd^*\dd>0$, with $L_1$ linear. For its determinant $J$, $\log J=\mathrm{const}+g^2 j_2+O(g^3)$, where $j_2$ is quadratic: the potential linear term vanishes by colour. Conjugating $-J^{-1}\operatorname{div}(J\nabla)/2$ to flat measure adds $\Delta\log J/4+|\nabla\log J|^2/8$. At order $g^2$ this is a constant.
+ \item The leading Coulomb form is proportional to $g^2\langle \rho',L_0^{-1}\rho'\rangle$, with $\rho'$ the nonconstant projection of the colour charge $[A_{\rm field},\Pi]$ contracted in space. A slow--slow charge density is constant and has zero such projection. Each surviving charge has at most one slow factor. Thus the product, even after reordering, has at most two. The constant charge was imposed, not inverted.
+\end{itemize}
+A symmetry-invariant quadratic counterterm also satisfies (iii). An independent order-$g^2$ slow quartic need not. For example with $a_{ia}$ transverse annihilators, $B_0=\sum_{i=2,3;\,a}a_{ia}a_{ia}$ is a singlet trace; $B_0^\dagger B_0$ acts on the trace and kills the traceless pair. Symmetry alone would allow this operator. The proof uses the degree and the number of slow legs, not just the symmetry labels.
+
+\subsection{At the exchange, the two neutral pairs do not mix at second order}
+There is a further cancellation in the specified Coulomb Hamiltonian.
+The two pairs have the same symmetry labels, but the single modes
+have opposite signed curl. The direct magnetic term sees a whole
+one-form. Exchange through a third mode subtracts its transverse part.
+Gauss' law subtracts what is left.
+
+\begin{theorem}[Opposite-curl pair cancellation]\label{paircancel}
+At $t_0=9/2$ take the fixed-slice expansion just described, with the
+ordinary unprojected magnetic square and the corresponding Gauss
+coefficient. Keep complete transverse and mean-zero scalar intermediate
+blocks $j=1,3$ as well as both external branches. With no additional
+quartic vertex, the off-diagonal entry $M_{bw}$ above is zero.
+Consequently at this order the two levels cross at detuning
+$\xi= -45(M_{bb}-M_{ww})/(2\sqrt2)$, in the reduced conventions above.
+This does not determine either diagonal entry.
+\end{theorem}
+
+\begin{proof}
+For the cancellation alone return to Yang--Mills time, volume-average
+inner products and canonical fields with coupling $\epsilon$,
+$\epsilon^2=\gamma=8g^2$. Write $L=*{\rm d}$ for vacuum curl,
+$D={\rm d}^*{\rm d}$ on mean-zero scalars, and
+$T(u,v)_i=\sum_{j,k}\epsilon_{ijk}[u_j,v_k]$ in an oriented orthonormal
+frame. The alternating symbol here is distinct from the coupling.
+The magnetic energy and the leading longitudinal electric energy are
+\[
+ \tfrac12\|L A+\tfrac{\epsilon}{2}T(A,A)\|^2,\qquad
+ \tfrac{\epsilon^2}{2}\langle\rho,D^{-1}\rho\rangle,\quad
+ \rho=\sum_i[A_i,\pi_i]\quad\text{modulo constants}.
+\]
+Indeed the leading longitudinal electric field is, up to sign,
+$\epsilon\,{\rm d}D^{-1}\rho$ by Gauss' law, orthogonal to the
+transverse field. This fixes the relative factor, as in~\cite[Eq.~(1)]{coulomb}.
+Ordering changes of lower degree cannot convert two quanta into two
+of a different branch.
+
+Choose real orthonormal spatial bases and a fixed orthonormal colour
+basis. Each invariant pair is the normalized sum of the double
+occupancies in its product basis. Take one output mode $u$ and one
+input mode $v$, each of a single colour, and write
+\[
+ Lu=\Omega u,\quad Lv=-\Omega v,\quad \Omega=\sqrt2,\qquad
+ T=T(u,v),\quad R=\sum_i[u_i,v_i].
+\]
+All four external legs are necessary. The following computation extracts
+their coefficient before summing the invariant pairs, not an assertion
+that a single product-basis occupancy is a singlet. One may extend the
+free reduced inverse by zero on the entire resonant eigenspace before
+restricting to singlets, since the free spectral projections commute
+with the symmetries.
+
+\paragraph{Magnetic terms.}
+Let $q_u,q_v$ be the oscillator coordinates and $|uu\rangle,|vv\rangle$
+the normalized double occupancies. Factor out $\epsilon^2$ and the
+common matrix element
+$\langle uu|q_u^2 q_v^2|vv\rangle=1/(2\Omega^2)$.
+Since $T(u,u)=T(v,v)=0$, the direct quartic gives $\|T\|^2/2$.
+In the product of two cubics each vertex must carry one $u$ and one
+$v$: two identical colours at one vertex give zero, and so does
+an internal contraction at a single vertex. For a real transverse
+curl mode $z$ of eigenvalue $\lambda_z$, the coefficient of
+$\epsilon q_u q_v q_z$ is
+\[
+ (\Omega-\Omega+\lambda_z)\langle z,T\rangle
+ =\lambda_z\langle z,T\rangle ,
+\]
+because $\langle z,T(u,v)\rangle$ is symmetric in all three arguments.
+The nonzero terms use a third colour. The intermediate state has one
+each of $u,v,z$, so the energy denominator above the initial level
+is $|\lambda_z|$. The internal coordinate contributes
+$1/(2|\lambda_z|)$ from creation and annihilation. The negative
+second-order term therefore gives
+\[
+ -\sum_z\frac{\lambda_z^2|\langle z,T\rangle|^2}{2|\lambda_z|^2}
+ =-\tfrac12\|P_{\rm tr}T\|^2 ,
+\]
+where $P_{\rm tr}$ is the co-closed projection. There are no harmonic
+one-forms on the three-sphere. Both $T$ and $R$ have only left spins
+$1/2,3/2$, by $1\otimes\tfrac12=\tfrac12\oplus\tfrac32$
+in spin notation. The projections preserve these sectors. This proves
+the stated intermediate cutoff suffices and $R$ has zero mean.
+
+\paragraph{Longitudinal term.}
+The relevant charge is $R(q_u p_v-q_v p_u)$, with $p$ the canonical
+momentum. In the transition coefficient $p_v$ on an annihilation
+contributes $-\mathrm i\Omega$ relative to $q_v$, and $p_u$ on a
+creation contributes $+\mathrm i\Omega$ relative to $q_u$. Both
+factors must make the same transfer. Thus the relative multiplier
+is $(-2\mathrm i\Omega)^2$, not its absolute square. The product
+rule for the divergence of a cross product gives
+\[
+ {\rm d}^*T=-\sum_i\big([(Lu)_i,v_i]-[u_i,(Lv)_i]\big)=-2\Omega R.
+\]
+Consequently the Coulomb contribution after the same factorization is
+\[
+ -\tfrac12(2\Omega)^2\langle R,D^{-1}R\rangle
+ =-\tfrac12\|(I-P_{\rm tr})T\|^2 .
+\]
+The three terms sum to zero for every such pair of basis labels.
+Summing and returning to reduced units preserves zero.
+\end{proof}
+
+If a transverse intermediate mode is omitted while the magnetic square
+and Gauss term are kept intact, the calculation leaves half the squared
+norm of the discarded transverse projection in the factored matrix
+element. A mixing term from such a truncation need not be physical.
+This calculation neither removes the cutoff in the diagonal shifts nor
+rules out mixing at a higher order.
+
+For the ordinary formal expansion the next possible mixing order is
+$g^4$. Indeed oscillator parity sends $(A,\pi)$ to $(-A,-\pi)$ and
+intertwines the Hamiltonians at $g$ and $-g$: the magnetic field
+changes sign under this simultaneous reversal of fields and coupling,
+the covariant derivative is unchanged and the charge is even. The same
+holds for the determinant and the scalar inverse on its fixed domain.
+Both pair states are even. Elimination on the complement at fixed
+spectral parameter therefore gives an even two-by-two matrix, also
+along $t=t_0+\xi g^2$. This is a statement about formal coefficients,
+not convergence.
+
+\begin{plain}
+The axial oscillator knows about a pair the transverse oscillator cannot see. But the two competitors at the origin each carry two transverse quanta. A correction that acts on one quantum at a time charges both states the same amount. To change their order at this order it must see how those two quanta are put together.
+\end{plain}

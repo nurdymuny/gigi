@@ -1,4 +1,11 @@
-# The Lowest Note, version 10
+# The Lowest Note
+
+The [25 December 2026 working revision](2026-12-25/) contains the
+[66-page manuscript](2026-12-25/the-lowest-note.pdf), its LaTeX source,
+the calibration check and a guide to the evidence. It is separate from the
+version 10 deposit and does not replace its build inputs.
+
+## Version 10
 
 Version 10 of *The Lowest Note: A Geometric Theory of the Yang–Mills Mass Gap*, a new version of
 [Zenodo DOI 10.5281/zenodo.25069376](https://doi.org/10.5281/zenodo.25069376) (version 9). It starts from the exact v9

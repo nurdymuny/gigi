@@ -1,0 +1,395 @@
+\section{A charge-four calibration of the origin comparison}\label{app:cal}
+The question is whether the neutral excitation lies below the charge-two excitation. If I define the coupling by their separation, I have used the answer to set the scale. Instead I will use a different charge. I stay in the unsourced origin chart of \S6. All radii are set to one, the stretch is $t>1$, and $g$ is in reduced units. A coordinate for the coupling is not yet a renormalization theorem.
+
+Take positive weights in the homogeneous $SU(2)$ model:
+\[
+ T=\tfrac12\{C|\dot q_1|^2+D(|\dot q_2|^2+|\dot q_3|^2)\},\qquad
+ V=\tfrac12\{A|F_1|^2+B(|F_2|^2+|F_3|^2)\},
+\]
+where $F_i=\omega_iq_i-g[q_j,q_k]$ cyclically and $\omega=(\sqrt t,1/\sqrt t,1/\sqrt t)$. Use $u=\sqrt{At/C}$, $v=\sqrt{B/(tD)}$, $p=\sqrt A/D$ and $q=\sqrt{B/(CD)}$; assume $u>v$. Denote the neutral-minus-charge-two difference by $\Delta$. Its second-order term at fixed weights is
+\begin{equation}\label{weighted}
+ \Delta_{\rm wt}=-4g^2\left(\frac{pq}{uv}+\frac{q^2}{u^2}\right)
+       =-\frac{4g^2}{D}\left(1+\frac{B}{At}\right).
+\end{equation}
+Neither summand depends on $C$. This does not remove $C$ from the Hamiltonian. The matching test $AC=BD$ and the splitting test are different. A common factor $Z$ in all four weights can be divided out by rescaling $q_{\rm rows}$ by $\sqrt Z$ and $g$ by $1/\sqrt Z$. The connection coordinates $M_i=2gq_i$ are unchanged.
+
+\begin{plain}
+The calculation tells me which quantity would remove the remaining kinetic weight: $g^2/D$. It does not give me permission to call that quantity a measured coupling. For that I need another observation.
+\end{plain}
+
+
+\textit{Derivation of~\eqref{weighted}.}
+In the kinetic coordinates of Appendix~\ref{app:vacuum}, write $X=\sqrt{2u}\,x$,
+$Y=\sqrt{2v}\,y$, $Z=\sqrt{2v}\,z$; the squared oscillator vacuum makes these independent
+standard Gaussian triples. The cubic term is $-g(up+2vq)x\cdot(y\times z)$ and the quartic is
+$g^2[p^2|y\times z|^2+q^2(|x\times y|^2+|x\times z|^2)]/2$.
+For $T=Y\times Z$ the two squared Hermite projections are
+\[
+\begin{array}{c|cc}
+ &\text{degree 2}&\text{degree 4}\\ \hline
+ T(|Y|^2+|Z|^2-6)/(2\sqrt3)&8&10\\
+ T(Y\cdot Z)/\sqrt3&0&10
+\end{array}
+\]
+Indeed $\av|T|^2=6$. Weighting by $|T|^2$ changes the radial chi-square from six to ten degrees
+of freedom, giving first-row sum 18; its degree-two part is $2T/\sqrt3$ since
+$T(|Y|^2+|Z|^2-10)$ has pure Hermite degree four. The second numerator is homogeneous harmonic,
+and conditioning on $Y$ separates the parallel and perpendicular parts of $Z$, giving
+$2\av|Y|^4/3=10$. The quartics involving the axial coordinate average to the same value.
+The other quartic contributes $p^2/v^2$ to the difference. In second order the cubic adds one
+axial quantum and the fourth-degree contributions cancel, leaving the extra degree-two route
+with denominator $u$. The coefficient is
+$[p^2-(up+2vq)^2/u^2]/v^2$, as stated.
+
+\subsection{An observable independent of the splitting}\label{sec:calobs}
+I first fix the prescription. In reduced Euclidean time $\tau$, the physical product metric is $\dd\tau^2/4+\dd s_t^2$ in radius-one units. For a smooth connection use gauge-covariant Yang--Mills gradient flow
+$\partial_s\calA_s=-\dd_{\calA_s}^* F_{\calA_s}$ on the product, for a positive flow time $s$. Here $s$ is not a source. This is a proposed finite-volume coupling in the spirit of~\cite{LuscherWeisz11,FlowBox}; the observable below is different. For definiteness I choose
+\[
+  s=1/32,\qquad \tau_1=1,\quad\tau_2=2
+\]
+and keep these numbers fixed. The algebra works for any $s>0$, $0<\tau_1<\tau_2$. I first work on smooth fields for which the flow exists, or formally about the flat field. No quantum continuum existence is assumed.
+
+\paragraph{Keeping the constant part without choosing a colour frame.}
+On a time slice let $\calB_i$ be the orthonormal spatial components of $*_3 F_{\calA_s,\rm spatial}$. Let $L_s$ be the nonnegative adjoint scalar covariant Laplacian of the spatial connection on that slice. With the first nonconstant eigenvalue $\lambda_1$ of the ordinary positive scalar Laplacian, set
+\[
+ \chi(x)=
+ \begin{cases} \exp[-x/(1-x)]&0\le x<1,\\ 0&x\ge1,\end{cases}
+ \qquad
+ Z_i=-\frac1{c_i}\chi(2L_s/\lambda_1)\calB_i,\qquad c_2=c_3=2v_0.
+\]
+Take $i=2,3$. At zero the filter is the projection onto constant colour fields. The first variation of the filter multiplies zero background curvature. In the left-invariant coframe the linearized magnetic field is $\epsilon_{ijk}e_j M_k-c_i M_i$; the average of the derivative term vanishes by invariance of volume. Thus to first order $Z_i$ is just the homogeneous row $M_i$ after linear flow. In particular there is no fast external leg at this order. A finite spectral filter on \emph{output} does not prevent nonlinear fast inputs.
+
+\paragraph{The observable.}
+Use the complex \emph{bilinear} extension of the adjoint inner product, averaged over the sphere. Define
+\[
+ Z_+=(Z_2+\mathrm i Z_3)/\sqrt2,\qquad
+ \calO_4=\left(\frac1{\Vol}\int Z_+\cdot Z_+\,\dd V\right)^2,\qquad
+ \calG(\tau)=\avg{\overline{\calO_4(\tau)}\,\calO_4(0)} .
+\]
+Covariant functional calculus gives $Z_i\mapsto\operatorname{Ad}_h Z_i$ under local gauge transformations, so the contraction is gauge invariant. Left translations preserve the integral. A transverse turn by $\theta$ multiplies $Z_+$ by $e^{\mathrm i\theta}$ in the chosen convention, hence the observable by $e^{4\mathrm i\theta}$. The conjugate is used only at the later time, not inside the dot product. A Hermitian norm in the definition of $\calO_4$ would give charge zero.
+
+The operator does not use either measured level. It need not be statistically independent of their estimators. Positive four-dimensional flow smears time, so I also do not assume an ordinary single-exponential spectral representation for the flowed correlator.
+
+
+
+\subsection{The inversion at two times}
+Keep the flow fixed by the geometry even when the oscillator weights change. Write $m=v^2$ and define
+\[
+ K_s(m,\tau)=2\int_{\R}\frac{\dd\xi}{2\pi}
+      \frac{\cos(\xi\tau)\,e^{-8s(\xi^2+v_0^2)}}{\xi^2+m}.
+\]
+A homogeneous transverse co-closed form has spatial Hodge eigenvalue $4v_0^2$: its curl is $-2v_0$ times the form, so the square acts by $4v_0^2$. On this divergence-free component the linearized flow is the heat equation. Each flow insertion therefore gives $e^{-4s(\xi^2+v_0^2)}$ in reduced time. The oscillator covariance of $q_i$ has Fourier transform $1/[D(\xi^2+m)]$. Since $M_i=2gq_i$, the cross covariance per colour of the two linearized conjugate rows is $2(g^2/D)K_s$. Same-sign contractions vanish.
+
+\begin{theorem}[Independent harmonic calibration]\label{cal}
+Use the lowest homogeneous term of $\calO_4$ with the Gaussian dynamics of the weighted model. Then
+\[
+ \calG_{\rm harm}(\tau)=120\left[2\frac{g^2}{D}K_s(m,\tau)\right]^4 .
+\]
+For $\calG_i=\calG(\tau_i)>0$, define $\widehat m>0$ by
+\begin{equation}\label{ratio}
+ \frac{K_s(\widehat m,\tau_1)}{K_s(\widehat m,\tau_2)}
+       =\left(\frac{\calG_1}{\calG_2}\right)^{1/4},\qquad
+ x=\frac{(\calG_1/120)^{1/4}}{2K_s(\widehat m,\tau_1)} .
+\end{equation}
+The root is unique when it exists. For harmonic data with $g\ne0$ it gives $\widehat m=m$ and $x=g^2/D$. The map is smooth locally about every such datum.
+\end{theorem}
+\begin{proof}
+Only cross contractions survive. Their number with colour weights is $\Delta_z^2(z\cdot z)^2=8n(n+2)=120$ in $n=3$ real colour directions, using the formal polynomial Laplacian. This gives the normalization.
+
+Insert the exponential integral for the denominator and integrate the Gaussian in $\xi$. With $a=8s$ this yields
+\[
+ K_s(m,\tau)=\frac{e^{a(m-v_0^2)}}{\sqrt\pi}
+ \int_a^\infty r^{-1/2}\exp[-mr-\tau^2/(4r)]\,\dd r .
+\]
+Normalize the integrand to a probability density. The derivative in $m$ of the logarithm of the kernel ratio is $\av_{\tau_2}r-\av_{\tau_1}r$. It is strictly positive: the second law reweights the first by the strictly increasing function $e^{-(\tau_2^2-\tau_1^2)/(4r)}$, up to normalization. Its covariance with $r$ is positive by taking two independent copies. Now apply the inverse function theorem and substitute.
+\end{proof}
+
+The kernel ratio in~\eqref{ratio} increases from $1$ to $\exp[(\tau_2^2-\tau_1^2)/(4a)]$, by the common divergent tail at $m\downarrow0$ and endpoint concentration at $m\to\infty$. Outside this open range I would withhold the calibration. In the unflowed harmonic check $K_0=e^{-v\tau}/v$. The positive-flow formula, not this last shortcut, defines the proposed ruler.
+
+\paragraph{What this does not require.}
+At harmonic order the observable inserts four transverse quanta of the same helicity. An equal-energy fast pair does not enter this leading matrix element because all four linearized rows are homogeneous. In the next order, neither this simple projection nor the Gaussian factorization is assured. Fixed times keep all contributions to the correlator rather than selecting a putative continuation of one degenerate level.
+
+
+
+\subsection{What moves at fourth order}
+Write $y=g^2$ in an initial convention and $L=4(1+1/t)$. The following expansions are coefficient statements at fixed cutoff $\Lambda$, not uniform estimates. Suppose
+\[
+ \Delta=-Ly+J_\Lambda y^2+o_\Lambda(y^2),\qquad
+ \calG_i=120[2yK_s(v_0^2,\tau_i)]^4
+             [1+h_{i,\Lambda}y+o_\Lambda(y)] .
+\]
+The second expansion requires control of relative order $y$ in the correlator: absolute order $g^{10}$, not merely its $g^8$ leading value. Write $l_i=\partial_m\log K_s(v_0^2,\tau_i)$. The derivative is evaluated at $m=v_0^2$. Theorem~\ref{cal} gives $l_1-l_2>0$. Expanding~\eqref{ratio} gives
+\[
+ \widehat m=v_0^2+y\frac{h_{1,\Lambda}-h_{2,\Lambda}}{4(l_1-l_2)}+o_\Lambda(y),
+ \quad x=y+r_\Lambda y^2+o_\Lambda(y^2),\quad
+ r_\Lambda=\frac{l_1 h_{2,\Lambda}-l_2 h_{1,\Lambda}}{4(l_1-l_2)} .
+\]
+The inversion uses the ratio after dividing out the known common leading power. At $y=0$ the raw data would be $0/0$.
+
+\begin{prop}[The subtraction to check]\label{sub}
+At fixed observable and fixed cutoff the fourth-order coefficient in $x$ is
+\[
+ \Delta=-Lx+\mathcal I_\Lambda x^2+o_\Lambda(x^2),\qquad
+ \boxed{\mathcal I_\Lambda=J_\Lambda+Lr_\Lambda.}
+\]
+It is invariant under $y=y'+z y'^2+o(y'^2)$. For a change of constant weights alone, $A=1+ay$, $B=1+by$, $C=1+cy$, $D=1+dy$ through first order, the reweighting part of $\mathcal I_\Lambda$ is $4(a-b)/t$.
+\end{prop}
+\begin{proof}
+Substitute $y=x-r_\Lambda x^2+o_\Lambda(x^2)$. A change to $y'$ shifts $J_\Lambda$ by $-Lz$ and $r_\Lambda$ by $+z$. For the harmonic reweighting,~\eqref{weighted} gives $J_{\rm wt}=Ld+4(a-b)/t$, while Theorem~\ref{cal} gives $r_{\rm wt}=-d$. Equivalently $h_{i,\rm wt}=-4d+4l_i v_0^2(b-d)$; the rate correction cancels out of $r_{\rm wt}$. The $d$ terms cancel from the sum.
+\end{proof}
+
+At $t=3$ this reads
+\[
+ \boxed{\displaystyle
+ \mathcal I_\Lambda=\frac43(a-b)+J_{\rm rest}+\frac{16}3r_{\rm rest}.}
+\]
+Here $J_{\rm rest}=J_\Lambda-J_{\rm wt}$ and $r_{\rm rest}=r_\Lambda-r_{\rm wt}$. The transverse contact in $d$ has not been set to zero. Its explicit contribution as a local inertia occurs on both sides of the calibration. A change that also alters the operator, the static curvature or nonlocal vertices can change the remaining terms. The invariant here is with respect to a coupling reparametrization, not arbitrary changes of prescription.
+
+
+\paragraph{A third time, kept out of the fit.}
+Equation~\eqref{ratio} spends two observations on two parameters. If I want to know whether this description fails, I need something I did not fit. At $\tau_3=3$ define, for positive correlators,
+\[
+ \mathcal N_\Lambda=\frac14\log\frac{\calG_3}{\calG_1}
+          -\log\frac{K_s(\widehat m,\tau_3)}{K_s(\widehat m,\tau_1)} .
+\]
+It vanishes exactly for every harmonic amplitude and frequency in Theorem~\ref{cal}. Suppressing the cutoff index on $h$,
+\[
+ \mathcal N_\Lambda=\frac y4
+ \left[h_3-h_1-\frac{l_3-l_1}{l_1-l_2}(h_1-h_2)\right]+o_\Lambda(y).
+\]
+Both a common normalization and a first-order change of harmonic frequency drop out. A nonzero residual rules out the two-parameter harmonic form at these times. It does not identify the missing interaction. Zero at three times would not establish the whole time dependence. In particular this comparison cannot detect an overall operator renormalization.
+
+
+
+\subsection{How much of the transverse response fits into two numbers?}\label{sec:pairread}
+An arbitrary change of the harmonic rate in the model used for fitting is invisible to the third
+time, with or without flow. A frequency-dependent pair correction is a different question.
+Here is the contribution of that correction alone to the \emph{linearized} observable, not a
+calculation of all its vertices.
+
+Use $m=1/t$, $s>0$, $K_i(z)=K_s(z,\tau_i)$ for $i=1,2,3$. By~\eqref{pole}, with reduced
+Euclidean frequency $\xi$, write the finite transverse sum as
+\[
+ P_2(-4\xi^2)=\sum_\nu\frac{A_\nu}{\lambda_\nu+\xi^2},\qquad
+ \lambda_\nu=\Delta_\nu^2/4>m,\quad A_\nu\ge0.
+\]
+Here $A_\nu$ is the residue in the reduced variable, not the magnetic weight. The strict
+bound follows from the fast minimum in Proposition~\ref{gap}. The inverse propagator in reduced
+units is $\xi^2+m+8y\{\HH_2/4+\xi^2[P_2(-4\xi^2)-\CC_2]\}$ to this order. Remove the local terms
+including $P_2(0)$, already counted in the weights. Expansion of the reciprocal leaves a
+\emph{positive} correction to the frequency-space propagator per unit $y$:
+\[
+ \sum_\nu \frac{8A_\nu}{\lambda_\nu}
+ \frac{\xi^4}{(\xi^2+m)^2(\xi^2+\lambda_\nu)}.
+\]
+For one term set $C_\lambda=\lambda^2/(\lambda-m)^2$, $B_\lambda=m^2/(\lambda-m)$ and
+$T_i(\lambda)=K_i(\lambda)/K_i(m)$. Partial fractions, followed by the flow kernel, give
+\begin{align}
+ p_i&=\sum_\nu\frac{8A_\nu}{\lambda_\nu}
+ [1-C_{\lambda_\nu}-B_{\lambda_\nu}l_i+C_{\lambda_\nu}T_i(\lambda_\nu)],
+ \qquad h_{i,\rm pair}=4p_i,\nonumber\\
+ r_{\rm pair}&=\frac{l_1p_2-l_2p_1}{l_1-l_2}.
+ \label{eq:rpair}
+\end{align}
+The derivative term has the minus sign because $(\xi^2+m)^{-2}=-\partial_m(\xi^2+m)^{-1}$.
+The factor four counts the four lines of the Gaussian contraction. This is the extra pair
+contribution beyond $-d$, with no Coulomb contact in it. It need not be zero. The grouped
+sums are absolutely convergent: at fixed stretch the total $A_\nu$ per large $j$ is $O(j)$
+by~\eqref{vertex}, $\lambda_\nu$ grows as $j^2$, and each bracket is $O(1/\lambda_\nu)$.
+For the last assertion use $s>0$ in the frequency integral. Thus the response subtraction
+does not require assigning a separate finite value to the divergent $P_2(0)$.
+
+\begin{prop}[A sign for the isolated pair contribution]\label{pairthird}
+At three strictly increasing positive times the coefficient of $y$ in $\mathcal N_\Lambda$
+from~\eqref{eq:rpair} is positive whenever some $A_\nu>0$. It is zero for a purely local
+Gaussian reweighting.
+\end{prop}
+\begin{proof}
+Constants and terms in $l_i$ cancel. It remains to prove that the three values $T_i(\lambda)$
+lie strictly above linear extrapolation at the third abscissa, with abscissae $-l_i$.
+In the integral of Theorem~\ref{cal}, write $a=8s$, $z=r-a$, and use the probability densities
+proportional to $r^{-1/2}e^{-mr-\tau_i^2/(4r)}$ on $(a,\infty)$. Then
+$-l_i=\av_i z$ and $T_i=\av_i e^{-(\lambda-m)z}$.
+The determinant with rows $(1,-l_i,T_i)$ is positive. To see this, expand by multilinearity,
+sort the three integration variables $r_1<r_2<r_3$, and sum their permutations. Apart from
+positive factors the integrand is the product
+\[
+ \det[e^{-\tau_i^2/(4r_j)}]_{i,j=1}^3\,
+ \det[\,1,\ z_j,\ e^{-(\lambda-m)z_j}\,]_{j=1}^3.
+\]
+The second determinant is positive by strict convexity. For the first put $x_j=-1/(4r_j)$,
+divide column $j$ by $e^{\tau_1^2x_j}$ and set $u_j=e^{(\tau_2^2-\tau_1^2)x_j}$.
+Its rows become $1,u_j,u_j^p$ with $p=(\tau_3^2-\tau_1^2)/(\tau_2^2-\tau_1^2)>1$,
+again strictly convex at increasing arguments. Dividing the original determinant by
+$l_1-l_2>0$ gives precisely the extrapolation discrepancy for $T$. Its coefficient in each
+$p_i$ is positive for $A_\nu>0$.
+\end{proof}
+The sign is not a lower bound on detectability. In particular the $T_i$ become small for
+high pairs. Operator corrections can also change the residual; this proposition neither
+estimates its total value nor bounds $r_{\rm pair}$ by it.
+
+\subsection{What the charge-four insertion changes}\label{sec:slowflow}
+Turning off the flow does not turn off the filter. I compare two measurements on the
+same homogeneous origin dynamics with unit weights. The first reads the connection rows
+alone. The second uses the magnetic field and the covariant filter of \S\ref{sec:calobs}.
+Write $u=\sqrt t$, $v_0=1/\sqrt t$ and $y=g^2$.
+
+\paragraph{The unflowed row control.}
+For $(2g)^4w^2$ alone,~\eqref{eq:amp4} gives $h_i=2\sqrt t$ at every fixed separation.
+Indeed the localized vacuum and its image have exponentially small residuals
+by~\eqref{eq:evenladder}. After subtracting $\sigma_0$, the semigroup on the latter
+differs from multiplication by $e^{-4v_0\tau}$ by an exponentially small norm error
+(integrate the residual and use $H\ge\sigma_0$). This concerns the prepared origin states,
+not an exact global vacuum. Thus $r_{\rm row}(0)=\sqrt t/2$.
+
+\begin{prop}[The magnetic insertion at fixed flow time]\label{prop:insert}
+In the homogeneous perturbation expansion at $s\ge0$, compare $\calO_4$ to
+$\calO_{\rm row}=(M_+\cdot M_+)^2$ on the \emph{same} evolved rows
+$M_+=(M_2+\mathrm iM_3)/\sqrt2$. Set
+\[
+ \lambda_1=2+1/t,\qquad A_t=v_0^{-2}+16/\lambda_1 .
+\]
+The change in the relative order-$y$ coefficient is independent of the separation:
+\[
+ \boxed{h_{\tau,\rm slow}(s)-h_{\tau,\rm row}(s)
+ =-\frac{4A_t}{u}\operatorname{erfc}(u\sqrt{8s}).}
+\]
+Consequently the change in $r$ is one quarter of this amount. It does not change the
+first correction to $\widehat m$ or to the third-time residual.
+\end{prop}
+\begin{proof}
+The scalar eigenvalues are $n(n+2)+(1/t-1)(n-2l)^2$~\cite[Theorem C.2]{curl}.
+For $t>1$ the minimum at each $n\ge1$ is $2n+n^2/t$, giving the stated $\lambda_1$.
+
+First hold the scaled rows $R_i=M_i/(2g)$ fixed. Put $a=R_1$, $b=R_+$,
+$W_b=b\cdot b$ and $S_b=|a|^2W_b-(a\cdot b)^2$. All colour products with complex
+vectors are bilinear. On homogeneous fields $L_s=-4g^2\sum_i\ad_{R_i}^2$, so
+\[
+ \frac{Z_+}{2g}=
+ \left(I+\frac{8g^2}{\lambda_1}\sum_i\ad_{R_i}^2+O(g^4)\right)
+ \left(b-\frac{\mathrm i g}{v_0}[a,b]\right).
+\]
+The bracket comes from $[R_3,R_1]+\mathrm i[R_1,R_2]=\mathrm i\sqrt2[a,b]$.
+It is orthogonal to $b$ and its square is $S_b$. Put $D_R=\sum_i\ad_{R_i}^2$ and
+$T_R=a\cdot[R_2,R_3]$. The cross-product identity gives
+\[
+ D_R b=a(a\cdot b)-|a|^2b+W_b\bar b-(\bar b\cdot b)b .
+\]
+The transverse terms cancel against $b$, but not against $[a,b]$:
+$b\cdot D_R b=-S_b$ and $[a,b]\cdot D_R b=-\mathrm i W_b T_R$.
+Thus at fixed rows
+\[
+ \frac{Z_+\cdot Z_+}{4g^2}=W_b-g^2 A_t S_b
+       -\frac{32g^3}{v_0\lambda_1} W_b T_R+O(g^4).
+\]
+The cubic term need not vanish. Squaring gives
+$\calO_4/(2g)^4=W_b^2-2g^2 A_t W_b S_b+O(g^3)$, which is all I need here.
+The operators first differ at relative order two. At that order their difference uses
+only the free law and the linearly flowed rows. The nonlinear evolution of the leading
+polynomial is common to the two measurements.
+
+The free axial row is independent of the transverse rows at both times. Its variance
+per colour after linear flow is
+\[
+ d_s=\int_{\R}\frac{\dd\xi}{2\pi}
+       \frac{e^{-8s(\xi^2+u^2)}}{\xi^2+u^2}
+     =\frac{\operatorname{erfc}(u\sqrt{8s})}{2u},
+\]
+by integrating the heat kernel from $8s$ to infinity. Conditional on the transverse
+rows, $\av S_b=(3-1)d_s W_b$. Only one end of the correlator is corrected at a time.
+Each end contributes $-4A_t d_s$ relative to the leading correlator. This proves
+the formula. A common addition to the $h_i$ cancels from their differences.
+\end{proof}
+
+\paragraph{The complete homogeneous insertion at zero flow.}
+At $s=0$ the preceding result gives
+\[
+ h_{\tau,\rm slow}(0)=2\sqrt t-\frac{4A_t}{\sqrt t}
+       =-\frac{2\sqrt t(2t+33)}{2t+1},\qquad
+ r_{\rm slow}(0)=-\frac{\sqrt t(2t+33)}{2(2t+1)} .
+\]
+Through this relative order both unflowed correlators retain the time factor
+$e^{-4v_0\tau}$. What changes is the amplitude. In particular at $t=3$,
+$J_{\rm slow}=-872/(9\sqrt3)$ by~\eqref{eq:slow4}. With $L=16/3$ the two calibrations give
+\[
+\begin{array}{lcc}
+ \text{Unflowed insertion} & r & J_{\rm slow}+Lr\\ \hline
+ \text{Leading polynomial alone}&\sqrt3/2&-800/(9\sqrt3)\\
+ \text{Magnetic field and filter}&-39\sqrt3/14&-8912/(63\sqrt3)
+\end{array}
+\]
+The correction to the ruler changes sign; the uncalibrated energy difference has
+not changed. Neither row gives the full result at $s=1/32$. At that flow time the
+known \emph{difference} $r_{\rm slow}-r_{\rm row}$ at $t=3$ is
+$-(23\sqrt3/7)\operatorname{erfc}(\sqrt3/2)$, not the entire correction.
+
+\paragraph{The remaining flowed calculation.}
+I give the expansion for both insertions so that the difference can also be checked
+inside the integral. A prime denotes $\partial_0=2\partial_\tau$. Work in initial temporal gauge, and add the gauge-damping term
+$D_\nu\partial_0 M_0$ to the flow (an infinitesimal gauge change). Write the spatial
+connection as $M_i=gL_i+g^2N_i+g^3P_i+\cdots$ and its time component as $g^2U_0+\cdots$.
+Put $c=(2\sqrt t,2/\sqrt t,2/\sqrt t)$, $c_*=\sum_i c_i$, and
+$V_4(L)=\tfrac12\sum_{\rm cyc}|[L_j,L_k]|^2$. Starting at $L_i=2q_i$ with the other
+coefficients zero, the equations, for cyclic $i,j,k$, are
+\[
+\begin{aligned}
+ (\partial_s-\partial_0^2+c_i^2)L_i&=0,\\
+ (\partial_s-\partial_0^2+c_i^2)N_i&=c_*[L_j,L_k],\\
+ (\partial_s-\partial_0^2)U_0&=-\sum_i[L_i,L_i'],\\
+ (\partial_s-\partial_0^2+c_i^2)P_i&=c_*([N_j,L_k]+[L_j,N_k])-\partial_{L_i}V_4(L)+2[U_0,L_i'] .
+\end{aligned}
+\]
+Indeed the spatial negative gradient comes from $\tfrac12\sum|-c_iM_i+[M_j,M_k]|^2$;
+in the temporal part $[M_0',M_i]$ cancels against the damping term. Each inhomogeneous
+line means convolution from 0 to $s$ with the displayed heat semigroup.
+
+On spatial constants $L_s$ of the filter acts as $-\sum_i\operatorname{ad}_{M_i}^2$.
+Using $\chi'(0)=-1$, the filtered rows through cubic order are
+\[
+ Z_i=gL_i+g^2\left(N_i-\frac{[L_j,L_k]}{c_i}\right)
+ +g^3\left(P_i-\frac{[N_j,L_k]+[L_j,N_k]}{c_i}
+ +\frac{2}{\lambda_1}\sum_a\operatorname{ad}_{L_a}^2 L_i\right)+O(g^4).
+\]
+Define $F_j$ by $\overline{\calO_4(\tau)}\calO_4(0)/g^8=F_0+gF_1+g^2 F_2+\cdots$
+using these rows. For the row control define $F_j^{\rm row}$ by the same expansion with
+$Z_i$ replaced by $M_i$. Use the free row covariance
+$\delta_{ij}\delta_{ab}e^{-\omega_i|\tau-\tau'|}/(2\omega_i)$, and put
+$S_3=-(\sum\omega_i)\int T(q)\,\dd\tau$, $S_4=\int V_4(q)\,\dd\tau$, first on a finite
+interval then with the disconnected terms subtracted. The normalized slow coefficient is
+\begin{equation}\label{eq:slowflow}
+ h_{\tau,\rm slow}=
+ \frac{\av F_2-\av(F_1 S_3)-\operatorname{Cov}(F_0,S_4)
+                +\tfrac12\operatorname{Cov}(F_0,S_3^2)}
+      {\av F_0}.
+\end{equation}
+This follows by expanding numerator and denominator of the Euclidean expectation;
+odd terms vanish by parity. Equivalently use $F_j^{\rm row}$ in~\eqref{eq:slowflow} and
+add the boxed correction in Proposition~\ref{prop:insert} once. In particular $F_0$ and
+$F_1$ agree for the two calculations. The row term still includes the time smoothing
+of the action contributions as well as the nonlinear evolution. The time integrals here are understood after Wick expansion:
+disconnected vacuum products cancel, the remaining inter-vertex covariances decay
+exponentially, and a differentiated free heat smoothing has root mean square
+$O(s^{-1/4})$ at small $s$ by its Fourier integral. The displayed convolutions are locally
+integrable. This is a finite Gaussian integral prescription at the indicated order, not an
+evaluated number or a replacement for the nonhomogeneous terms. In particular nonlinear flow
+can change the time dependence even in the slow sector.
+\subsection{Which estimate would settle the order?}
+A finite change of coupling coordinate cannot fix the normalization of an unspecified composite operator. For example, replacing $\calO_4$ by $(1+\alpha y)\calO_4$ for real $\alpha$ changes both $h_i$ by $2\alpha$, changes $r_\Lambda$ by $\alpha/2$, and thus changes $\mathcal I_\Lambda$ by $L\alpha/2$. No such rescaling is part of~\eqref{ratio}. The filter, flow, metric, operator and two times must be fixed together.
+
+\paragraph{A cutoff comparison.}
+If $J_\Lambda$ and $r_\Lambda$ admit terms proportional to $\log\Lambda$, their coefficients must obey $J_{\log}+Lr_{\log}=0$ for the corresponding term to disappear. The algebra proves this cancellation for reparametrization terms and for the explicit local inertia. It does not prove it for the remaining diagrams. They include interactions between two slow quanta, changes to the external observable from the nonlinear flow and filter, and contributions not represented by a local kinetic weight. In particular, a finite rescaling check cannot demonstrate convergence in $\Lambda$.
+
+\paragraph{An order-only target.}
+Hold $x>0$ fixed by the independent measurement as the cutoff changes, if that tuning exists. Suppose the physical levels and their identification are controlled. For ordering it suffices that
+\[
+ \limsup_{x\downarrow0}\ \limsup_{\Lambda\to\infty}
+       \frac{\Delta_\Lambda(x)+Lx}{x}<L .
+\]
+Indeed the ratio then stays below $L-\eta$ at sufficiently small $x$ and, for each such $x$, sufficiently large cutoff, for some $\eta>0$. This gives $\Delta_\Lambda(x)<-\eta x$. For the actual leading coefficient $-L$, a sufficient stronger target is that the same limit with absolute value in the numerator be zero. Neither follows from a finite fourth-order coefficient without control of the remainder. The free isolation distance controls denominators at the reference level, not the size or sum of all interaction vertices.
+
+\begin{plain}
+A correction that changes only the transverse scale changes both my ruler and my answer. I can remove that part without using the answer to calibrate the ruler. The question left is how much of the correction changes one but not the other.
+\end{plain}
+
+\paragraph{Scope.}
+Four-dimensional flow is motivated by the flat-space perturbative result of~\cite{LuscherWeisz11} and the finite-volume coupling in~\cite{FlowBox}. Neither establishes a continuum result for this filtered composite observable on the Berger cylinder. I have not proved that the regulator, the charge-four calibration and the physical gap calculation possess a common continuum limit. I do not identify the fitted $\widehat m$ with a measured pole.

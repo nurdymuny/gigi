@@ -1,101 +1,49 @@
-# What the Passage Remembers
+# What the Passage Remembers | Version 2
 
-**Reachability, capacity, rigidity and the geometry of return in the discrete cube**  
 Bee Rosa Davis | Davis Geometric | 24 December 2026
 
-This is a single manuscript with five parts. Open [passage.pdf](passage.pdf) for the
-complete text. The [verification record](VERIFICATION.md) covers both route
-tables, all eight imported figures, the limiting estimates and citation scope.
-The page references below are for this edition.
+[Full manuscript](passage.pdf) | [LaTeX master](passage.tex) | [Verification](VERIFICATION.md) | [Checksums](SHA256SUMS)
 
-| Pages | Record |
+This single 96-page manuscript includes all six parts. The article is self-contained; the original source documents in the archive are retained for comparison. The five-part [Version 1](https://doi.org/10.5281/zenodo.25620624) is a separate, immutable reference. Its DOI identifies only that edition.
+
+## Reading map
+
+| Pages | Contents |
 | --- | --- |
-| 1 | Abstract and introduction |
-| 2 | Four travelers, organization and scope |
-| 3 | Contents |
-| 4-20 | I. How Wide Is a Way Out? |
-| 21-33 | II. Where the Doubling Comes From |
-| 34-48 | III. What Comes Back? |
-| 49-60 | IV. How Many Must Stay Home? |
-| 61-72 | V. Borrowing a Corner |
-| 73-77 | Conclusions, evidence, revisions, source concordance and references |
+| 1-4 | Abstract, introduction, four travelers, scope and linked contents |
+| 5-21 | I. How Wide Is a Way Out? |
+| 22-34 | II. Where the Doubling Comes From |
+| 35-49 | III. What Comes Back? |
+| 50-61 | IV. How Many Must Stay Home? |
+| 62-73 | V. Borrowing a Corner |
+| 74-89 | VI. The Same Price, a Different Route |
+| 90 | What survives the count |
+| 91-94 | Evidence, circuit sources, source concordance and the translated trips |
+| 95-96 | References |
 
-## Results and limits
+## What changed
 
-Page 2 distinguishes deterministic proofs, high-probability statements, finite
-observations and conjectures. Page 73 compares the loss bounds for all three
-circuits. The application at density 4.2 concerns existing paths. It does not
-determine the barrier height.
+Part III asks which destinations can be prescribed. Part VI fixes two translated trips and asks whether one sequence of moves works for both. It includes the complete twelve-section argument, not an abstract of a separate paper. The opening diagram is Figure 23 on p. 74. Theorem VI.5.1 starts on p. 78 and its proof concludes on p. 82.
 
-- Pages 38-40 give the minimal two-turn blocks, the one-lap classification
-  by coordinate-permutation sign, and the nesting theorem. The sign is
-  unavoidable across realizations; a particular reading may reveal more.
-- Pages 43 and 46 prove that four travelers admit exactly eleven pairings
-  between the specified squares, and all 24 in the four-turn product with
-  one extra bit. The graph and terminals matter in both statements.
-- Pages 49-50 show that at r = 2 the minimum all-home loss is one traveler in
-  each family. Page 50 gives two four-turn packings. One visits an unused
-  terminal; the other reaches the same count without visiting one.
-- Theorem IV.3.1 (p. 52) attains the bit-error bound with one vacancy in
-  even dimensions r >= 14 (consecutive minimal) and r >= 18 (short and
-  balanced). These are sufficient dimensions, not minimum sizes. A balanced
-  group of w bits has 24w slides. The archived proof reserved four bits.
-- Pages 53-56 prove two-phase optima of 1/7, 1/10 and 1/19 in the limit.
-  Pages 57-60 distinguish reference detours, local control changes and
-  the net count for minimal circuits. The exact short-circuit optimum with
-  locally fixed controls remains open.
-- Part V proves strict improvements over 1/10 and 1/19 when temporary control
-  changes are allowed. The proof of Lemma V.2.1 (p. 63) allows a further
-  ordinary slide. Lemma V.3.1 (pp. 64-65) tracks the exchanged identities
-  and gives the exact range for its pickup rule, including both endpoints;
-  Section V.8 (pp. 70-72) bounds the cost of unfinished rows.
-- No strict improvement over 1/7 is proved for the minimal circuit. The
-  three unrestricted optima are open. The limits are not finite-size claims.
+The comparison at density 4.2 is existential with high probability for each fixed positive integer r. It uses the satisfiability input cited at [7]. A fixed archive of twelve smaller formulas has density 50/12; the 2,703 observations are price comparisons, not independent instances or a census of synchronized routes. The linear cost in Theorem VI.12.1 is for a constructed family. None of these statements gives an ordinary linear barrier at 4.2.
 
-Appendices A-C identify earlier experiments, controls, losses and corrections.
-The added circuit and routing arguments are deductions. No new experiment
-was run, and the original registrations do not extend to those arguments.
+## Rebuilding
 
-## Rebuilding the manuscript
+Run the following in the directory containing this README with a standard TeX installation including TikZ and the packages in dgstyle.tex:
 
-The editable source is [passage.tex](passage.tex), with seven inputs in
-`parts/`, the supplied `dgstyle.tex`, and eight PDF figures in `figures/`.
-Use PDFLaTeX with the packages named in the preamble and house style.
-From the directory containing the master file, in a working copy:
+    pdflatex -interaction=nonstopmode -halt-on-error passage.tex
+    pdflatex -interaction=nonstopmode -halt-on-error passage.tex
+    pdflatex -interaction=nonstopmode -halt-on-error passage.tex
 
-```text
-pdflatex -halt-on-error -interaction=nonstopmode passage.tex
-pdflatex -halt-on-error -interaction=nonstopmode passage.tex
-pdflatex -halt-on-error -interaction=nonstopmode passage.tex
-```
+The master uses local files only. No solver, data generation, remote service or external archive extraction is needed for typesetting.
 
-The first pass creates references; repeat until the contents and references
-are stable. No original archive extraction, model, endpoint, or experiment is
-required to build the paper. A different PDFLaTeX version, build timestamp
-or metadata can change the PDF bytes.
+## Evidence and historical versions
 
-## Preserved sources
+- [Version 1](archive/Version-1/passage.pdf) and its complete original distribution, including its manifest and [verification notes](archive/Version-1/VERIFICATION.md). Historical page references there are to the 77-page edition.
+- [Part VI source record](archive/Part-VI/README.md): original 16-page text, source, fixed inputs, checks and manifest. Standalone numbering and status refer to the original document. All 12 sections are typeset inside the main article.
+- [Original snapshot](archive/Sources-36784f02.zip) and the Loss bounds and Control changes folders retain the earlier proofs, registrations and data. See Appendices A-C. The snapshot need only be extracted into archive/ to explore its internal tree. For long paths on Windows, extract in a short working directory.
+- [Appendix D records](archive/Part-VI/records/): two CSVs and two JSONs. The check below uses only the local records. With Python 3.10 or newer:
 
-- `archive/Sources-36784f02.zip` is the unmodified 364-file snapshot of the
-  study materials at Git commit `36784f026b3560c32136b1a18e71bb3be2de62bf`.
-  It is a study snapshot, not a clone of the entire repository.
-- `archive/Loss bounds/` and `archive/Control changes/` are separate drafts,
-  retained with their original manifests. They are not part of that commit.
-- To read the full underlying tree, extract the nested ZIP directly inside
-  `archive/`, so that `docs/` and `research/` are siblings of the two later
-  draft directories. The original relative paths and manifest references
-  then resolve. The first three standalone manuscripts are under
-  `docs/research/sat-hessian-rewrites/{how-wide,doubling,what-comes-back}/`.
-- The original study index and registrations, failed controls, archived
-  evidence, source logs and earlier notes remain in that tree. External
-  literature is cited, not mirrored.
+    python -I -B archive/Part-VI/check_records.py
 
-## Integrity
-
-Check the top-level `SHA256SUMS` before rebuilding. It covers the PDF, all
-editable inputs, this guide, the verification record, the snapshot ZIP and
-the separate drafts. All
-364 archived members matched the extracted source copies at assembly. All
-313 entries in the ten source manifests matched, counting shared references
-where they occur. These are file checks, not a new mathematical review or
-a replay of the studies.
+Compare with [checks.txt](archive/Part-VI/checks.txt), allowing for line endings. This is a consistency check of existing evidence, not a new study.

@@ -1,0 +1,162 @@
+\clearpage
+\renewcommand{\dgshorttitle}{What the Passage Remembers}
+\phantomsection\addcontentsline{toc}{part}{What survives the count}
+\section*{What survives the count}\label{summary}
+
+At the starting line I could keep the whole list of lap lengths and lose the answer to a question about one person. The same difficulty turned up inside the construction of Part V. I knew exactly which corners were empty. I still had two names in the wrong order. In that calculation the useful record was the rank of each traveler relative to a vacancy.
+
+\paragraph{What four tickets can tell me.}
+Each passage carries all four people. The cut circuit of Lemma~\ref{iii:lap} forces a pairing. The opposite squares of Theorem~\ref{iii:eleven} allow eleven pairings. With a single extra bit in the marker construction, Theorem~\ref{iii:spare} allows all 24. Those are three different graphs. Giving me a capacity of four does not tell me which one I am in.
+
+\paragraph{What the counter cannot settle.}
+By Theorem~\ref{iii:sign}, precisely the returns of the same coordinate-permutation sign can be arranged to give identical one-lap readings. The bit bound $4mb$ is sharp in all three families (Theorem~\ref{iv:exact}). The one-vacancy packings I use to attain equality bring nobody home. Counting wrong bits and counting complete returns are different problems.
+
+\paragraph{What changing a control settles.}
+Write $\beta_r$ for the minimum unrestricted loss fraction in each circuit. With $K=2^{57}$ the results for even $r\to\infty$ are
+\[
+\begin{array}{lccc}
+ & \text{lower bound on }\liminf\beta_r & \text{upper bound on }\limsup\beta_r & \text{two-phase limit}\\\hline
+ \text{Minimal}&1/9&1/7&1/7\\
+ \text{Short}&1/13&\floor{K/10}/K&1/10\\
+ \text{Balanced}&1/25&\floor{K/19}/K&1/19
+\end{array}
+\]
+The last two strict improvements follow from Part V. The first row leaves a different question: can temporary changes help at all when each bit has only two turns? Theorem~\ref{iv:net} says what such a change would have to save. No row identifies the unrestricted optimum.
+
+\paragraph{What the order of the steps costs.}
+Corollary~\ref{iii:event} lets me prescribe a pairing once a connection exists under its hypotheses. It does not prescribe the moves. In Theorem~\ref{vi:many} both translated trips have shortest walks at price zero. The minimum peak for one sequence of instructions is exactly one. At that price the common graph carries a full linkage. The two statements concern different constraints and need not use the same faces.
+
+This distinction holds with high probability at density $4.2$ for each fixed $r$ in Part VI. The linear shared cost in Theorem~\ref{vi:linear} is a construction, not a random-model conclusion. Neither establishes a linear barrier for ordinary walks at $4.2$ or a computational lower bound.
+
+\begin{plain}
+To tell who came home, I needed the names. To tell whether I could send two travelers the same directions, I needed the order of the steps.
+\end{plain}
+
+\clearpage
+\appendix
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+\renewcommand{\dgshorttitle}{Evidence and source record}
+\section{Evidence and reproducibility}\label{i:ledger}
+The original inputs D1--D3 for Part I come from the GIGI snapshot at
+\href{\repo/tree/452f2a8b}{\texttt{452f2a8b}}. The complete commit ID and input hashes are in \texttt{data/receipt.json}. Each link below names the source behind a figure or numerical assertion.
+
+\begin{description}[style=multiline,leftmargin=2.8em,labelwidth=2.3em,font=\bfseries]
+\item[D1] \note{joint-support/evidence.json}{Joint-support records}, \note{joint-support/REGISTRATION.md}{registration} and \note{joint-support/RESULTS.md}{outcomes}. Figure~\ref{i:midpoint}: record 631701, fields \texttt{clauses}, \texttt{start}, \texttt{goal} and \texttt{proofs.B.path}. The original support prediction failed. The distance example was selected after that result.
+\item[D2] \note{flat-faces/receipt.json}{Face receipt}, \note{flat-faces/REGISTRATION.md}{registration}, \note{flat-faces/small.py}{label checks}, \note{flat-faces/replay.py}{generator} and \note{flat-faces/RESULTS.md}{outcomes}. Figure~\ref{i:partitions}: \texttt{small[].levels}. Figure~\ref{i:transportplot}A: \texttt{large[].solutions}. The new check in B uses the archived masks and the input generation only.
+\item[D3] \href{\repo/tree/452f2a8b/research/sat-widening-way-out-20261224/logs}{Widening logs} and \href{\repo/blob/452f2a8b/research/sat-widening-way-out-20261224/faces.c}{definitions}. Figures~\ref{i:walkplot} and \ref{i:coreplot}: \texttt{faces\_*} and \texttt{auxv\_*} respectively. Plotted values preserve the logged precision; no missing endpoint was reconstructed.
+\end{description}
+
+\paragraph{Checks in the evidence edition of Part I.}
+I recorded the plan locally in \texttt{protocol.md} before the checks. It has no independent timestamp. I knew the earlier outcomes. This is a verification exercise on selected inputs, not a new blinded panel. The figures use CSVs in \texttt{data/}. The follow-up in Figure~\ref{i:caps} has a separate plan and certificates in \texttt{data/supplement/chains.json}; \texttt{routes.py} checks the subsequent proof construction.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.49\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Claim & Check and scope & Data file(s)\\
+\midrule
+Lemma~\ref{i:inputs}, \eqref{i:mean} & Six interval comparisons at 42 decimal digits. The two exponents are approximately $-0.000242113$ and $-0.002397987$. & \csvfile{bounds}\\[3pt]
+Theorem~\ref{i:transport} & 827 intersections and parallel matchings on the selected endpoint edges. & \csvfile{transport}\\[3pt]
+Theorem~\ref{i:cut} & All 65,812 subsets in dimensions 1--4 satisfy the squared boundary inequality. This tests the cube input, not the random limit. & \csvfile{cube}\\[3pt]
+Lemma~\ref{i:dag} & 33,867 directed acyclic graphs in fixed topological order through six vertices; 202,013 graph--size comparisons. & \csvfile{dag}\\[3pt]
+Theorems~\ref{i:exact}, \ref{i:thick} & All twelve recorded 12-bit truth tables at three budgets; 909 size rows, 791 noncentral corner occurrences. & \csvfile{census}, \csvfile{sizes}, \csvfile{shells}\\[3pt]
+Proposition~\ref{i:one} & Every disabled subset, all settings, both pivot states through eight switches. & \csvfile{switches}\\[3pt]
+Identity \eqref{i:count} & All 64 ordered two-clause lists on three bits, including duplicates. Both sides agree exactly in 12 cells. & \csvfile{identity}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Controls and limits.}
+Removing the second edge of the first menu disconnects it. Omitting one-conflict links changes 26 partitions. Removing two-true protection erases all the all-enabled crossings. Omitting $(7/8)^2$ in \eqref{i:count} changes ten nonzero cells; the two zeros cannot detect the omission. The exact identity check uses $j=1,2,3$, $h=0,1$, and formal tolerances $t=0,1$ on the small law, not the large-$n$ prescription for $s$. For example $j=1,t=h=0$ gives $75/8$ versus $600/49$ without the factor. This checks the accounting, not decay of the first moment.
+
+\paragraph{Added after review.}
+On 24 December I added the closure-class paragraph in Section~\ref{i:definitions}, the examination of the missing estimate in Section~\ref{i:limits} and the scale remark there. Their sources are the exploratory study \cite{count} and the effective-size script cited above, not the finite checks listed above.
+
+\paragraph{Reproduction.}
+In the archived \path{how-wide} directory, with the supplied \texttt{inputs.zip}, run \texttt{python -B check.py} followed by \texttt{capacity.py}, \texttt{routes.py} and \texttt{plots.py} with the same interpreter using the versions in \texttt{requirements.txt}. The original standalone manuscript is \texttt{paper.tex}. No network, model calls or endpoint searches are needed for the checks. The accompanying guide maps data columns to the source files.
+
+\section{From the open chains to the cut circuits}\label{app:chain}
+
+The controlled experiment and its negative control belong to the same seven open chains in Figures~\ref{i:caps} and \ref{ii:comparison}. Their paths and cuts do not certify the return circuit of Part III. That distinction also matters for the counts of residual arcs: a statement about every maximum packing of one recorded graph is not a frequency estimate for a population of formulas.
+
+\subsection{Source trail for the chains}
+{\small\raggedright
+The 24 December revision after independent review added Proposition~\ref{ii:general}, Corollary~\ref{ii:walls}, the exact uniqueness check, the conserved charges and zero forcing, the comparison paragraphs, the effective sizes and the conjectures. Checks: \href{https://github.com/nurdymuny/gigi/tree/36784f026b3560c32136b1a18e71bb3be2de62bf/research/sat-doubling-review-20261224}{\path{research/sat-doubling-review-20261224}}; witness counts and closure classes: \href{https://github.com/nurdymuny/gigi/blob/36784f026b3560c32136b1a18e71bb3be2de62bf/docs/research/sat-hessian-rewrites/witness-count-k3-2026-12-24.md}{\emph{Counting Witnesses at k = 3}}.\par
+Part I, Lemma~\ref{i:inputs}, Theorems~\ref{i:transport} and \ref{i:cut}, Proposition~\ref{i:chain}. Figure~\ref{ii:comparison} uses \path{data/supplement/chains.csv}; the path and cut witnesses are in \path{data/supplement/chains.json}. Both files are in the companion \path{how-wide} directory. The controlled chains use the same recorded endpoint, not independent random formulas.\par
+Davis--Wilson, \path{validation/double_cover/reports/dc_gigi_double_cover_receipt.json}, all five rows; generator \path{dc_gigi_double_cover.py}. Archived values only.\par
+\note{joint-support/RESULTS.md}{Joint-support results}, rows A and C0 and the three controls, snapshot \texttt{452f2a8b}. Earlier geometry: \note{face-transport.md}{face transport} and \note{widening-the-way-out-2026-12-24.md}{the widening note}.\par
+\href{\repo/blob/d7a266ee/docs/papers/lift-unification/lift_unification_v2.tex\#L391-L423}{\emph{The Lift Unification}, Falsification 6};
+\href{\repo/blob/d7a266ee/docs/papers/by-enough/paper.tex\#L417-L434}{\emph{By Enough, But Not Too Much}, exact twist};
+\href{https://doi.org/10.5281/zenodo.25430518}{\emph{Which Walks Are Enough?}}, determinant twists.\par
+}
+
+\subsection{The circuit and the follow-up proofs}
+Part III uses a fixed physical closing matching. The archived source at \texttt{36784f02} cites the earlier chain results as of \href{\repo/tree/a07a678b448a54565a14cf578388373c18dc98c6}{\texttt{a07a678b}}. The two loss drafts came later and are identified separately in Appendix~\ref{app:sources}. Neither is a result of rerunning the finite panel.
+
+\paragraph{Counting correction.}
+The earlier proof of Theorem~\ref{iv:exact} used $12d$ for both groups. In the balanced case the correct total per group is $24d$. Even with the original four reserved bits, $2^{d-4}\ge24d+1$ holds for even $d\ge14$. Theorem~\ref{iv:exact} now balances the counter sizes rather than requiring equal groups. Its sufficient dimensions are not claimed minimal. The first packing in Section~\ref{iv:setup} is from \texttt{pairing\_ilp.log}. The stricter packing was supplied independently in review. Both tables are complete witnesses.
+
+\paragraph{Two hypotheses.}
+Corollary~\ref{iv:almost} records a consequence of Theorem~\ref{iv:savings} identified in review. It concerns the reference prediction, not the observation interval in Theorem~\ref{iv:local}. The example in Section~\ref{iv:counts} separates those conditions. These additions are deductions, not data from the earlier checks.
+
+\clearpage
+\section{Source concordance}\label{app:sources}
+The original records accompany this manuscript unchanged. A theorem that was numbered 3.1 in the second text is numbered II.3.1 here. Figures and equations are numbered across the whole manuscript. Version~1~\cite{versionone} ends after Part V and its closing material. Version~2 incorporates the full translation argument.
+
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}
+\toprule
+Part & Source & Location or provenance\\
+\midrule
+I & \emph{How Wide Is a Way Out?} & \arch{how-wide/paper.tex}{\path{how-wide/paper.tex}}; evidence edition\\[3pt]
+II & \emph{Where the Doubling Comes From} & \arch{doubling/paper.tex}{\path{doubling/paper.tex}}; revised chain argument\\[3pt]
+III & \emph{What Comes Back?} & \arch{what-comes-back/paper.tex}{\path{what-comes-back/paper.tex}}; cut circuits\\[3pt]
+IV & \emph{How Many Must Stay Home?} & \path{Loss bounds/loss.tex}; separate proof draft, corrected here\\[3pt]
+V & \emph{Borrowing a Corner} & \path{Control changes/controls.tex}; original proof draft, clarified here\\[3pt]
+VI & \emph{The Same Price, a Different Route} & \path{Part-VI/translation.tex}; records in Appendix~\ref{app:translation}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Archive.}
+Unpack \path{archive/Sources-36784f02.zip} inside \path{archive/}. The base directory for the first three rows is \path{docs/research/sat-hessian-rewrites/} inside that snapshot. The companion receipts and logs are in its \path{research/} tree. Parts IV--VI have separate directories next to the snapshot. The control drafts use the style in the extracted tree.
+
+\paragraph{Identity of the snapshot.}
+The Git commit is \href{\repo/tree/\snapshot}{\texttt{\snapshot}}. The local snapshot archive has SHA-256
+\begin{center}\footnotesize\ttfamily
+44fe34714a9277267f7418a7c291fe804345b6c1540d3438845dd78ea19da790
+\end{center}
+The archive identifies an edition of the sources. It does not supply an independent timestamp for a locally fixed plan. Older pins in the evidence appendix identify the inputs actually used at the time.
+
+\paragraph{Additions to the unified text.}
+The \href{\repo/tree/7f0f7cf59a101288a68382c9a568b3cfd2c9b628/docs/research/sat-hessian-rewrites/what-the-passage-remembers}{first unified edition} predates the two-turn construction and counter classification identified in review. I have included those arguments in Part III, with a six-turn identity for padding, the nesting characterization, the count of eleven and the spare-bit construction. Part IV now includes the minimal circuit in the common two-phase proof and counts double hits and misses separately. After review I clarified the possible extra slide in Lemma~\ref{v:nine}. The strict comparison in Part V rests on the proof, not on a simulation. These additions are not registered outcomes of the earlier studies.
+
+\paragraph{Building the unified edition.}
+The master file is \path{passage.tex}. Its part files, house style and eight external figure PDFs are included. Run PDFLaTeX until the contents and references are stable. The original proofs and tables can be read without executing a study or contacting a service.
+
+\clearpage
+\section{Evidence for the translated trips}\label{app:translation}
+The source for Part VI is preserved in \path{archive/Part-VI/}. Its twelve sections appear in the same order here. The four files in \path{records/} are fixed inputs, not a second sample. The links in the text identify the research tree at \href{\repo/tree/4e900c2a025c94d2029c860beaebd764f0b1c71f}{commit \texttt{4e900c2a}}. The published five-part text and its source manifest are in \path{archive/Version-1/}.
+
+\paragraph{Which record answers which question?}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.69\linewidth}@{}}
+\toprule
+File & Use in Part VI\\
+\midrule
+\path{sizes.csv} & Distinct anchors by formula, not repeated rows.\\[4pt]
+\path{census.csv} & Solution totals and sublevel information for the twelve small formulas in Section~\ref{vi:records}.\\[4pt]
+\path{evidence.json} & Clause lists, walks and cuts for seed 631711 (Figure~\ref{vi:diamonds}) and the four ring controls (Theorem~\ref{vi:rings}). Use the ordinary price record \texttt{proofs.B}.\\[4pt]
+\path{receipt.json} & Output digests for \path{sizes.csv} and \path{census.csv} from the evidence archive of Part I.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Denominators.}
+The twelve formulas have 12 variables and 50 clauses each. I counted 66 solutions by instance. Seed 631704 contributes one four-set and seed 631711 contributes 900. The three opposite-pair comparisons per set give $2{,}703$ comparisons: $2{,}643$ with both prices zero and 60 with both prices one. These are neither independent samples nor a census of shared routes. The choice of endpoint alignment matters for a common route.
+
+\paragraph{One alignment.}
+For starts 65 and 355 the complete free first moves are $\{6,9\}$ and $\{2,5,10,12\}$. No first move works for both. In one order clause 10 fails at 323; in the other, clause 33 fails at 2113. All other vertices on the two-step trips at that order are solutions. This is the finite certificate in Section~\ref{vi:orders}, separate from the probability statement of Theorem~\ref{vi:many}.
+
+\paragraph{Reproduction.}
+From \path{archive/Part-VI/}, run \texttt{python -I -B check\_records.py} and compare the output with \path{checks.txt}. The check uses the saved inputs only. The density-$4.2$ conclusion is a proof with a cited satisfiability input, not an extrapolation from $50/12$. The ring controls and the construction of Theorem~\ref{vi:linear} are not additional random instances.

@@ -1,0 +1,26 @@
+seed | solutions | zero groups | four-sets | unequal pairs of prices
+631700 | 1 | [1] | 0 | 0
+631701 | 6 | [5, 1] | 0 | 0
+631702 | 1 | [1] | 0 | 0
+631703 | 2 | [2] | 0 | 0
+631704 | 9 | [8, 1] | 1 | 0
+631705 | 2 | [2] | 0 | 0
+631706 | 0 | [] | 0 | 0
+631707 | 0 | [] | 0 | 0
+631708 | 0 | [] | 0 | 0
+631709 | 5 | [5] | 0 | 0
+631710 | 0 | [] | 0 | 0
+631711 | 40 | [36, 2, 2] | 900 | 0
+Distinct solutions counted by instance: 66
+Four-sets, pair comparisons, both prices positive: 901 2703 60
+First steps from 65 [6, 9]
+First steps from 355 [2, 5, 10, 12]
+Route [65, 97, 2145] flips [6, 12] middle failures []
+Route [355, 2403, 2371] flips [12, 6] middle failures []
+Route [355, 323, 2371] flips [6, 12] middle failures [10]
+Route [65, 2113, 2145] flips [12, 6] middle failures [33]
+A solutions 4674 saved cut size 1 mask 0x3333
+C0 solutions 5216 saved cut size 5215 mask 0x5555
+C4 solutions 5216 saved cut size 5215 mask 0x5555
+C9 solutions 5314 saved cut size 5313 mask 0xf0f
+PASS: fixed-record consistency. The general arguments are proofs, not tests.

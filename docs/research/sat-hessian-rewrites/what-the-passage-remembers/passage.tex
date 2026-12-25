@@ -22,6 +22,12 @@
 \newcommand{\half}{\tfrac12}
 \newcommand{\ceil}[1]{\lceil #1\rceil}
 \newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\base}{https://github.com/nurdymuny/gigi/blob/4e900c2a025c94d2029c860beaebd764f0b1c71f/docs/research/sat-hessian-rewrites}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\dd}{\Delta_{\rm pair}}
+\newcommand{\cost}{B^{\rm sync}}
+\newcommand{\gap}{\Gamma}
+\newcommand{\morecontents}{\clearpage\noindent{\Large Contents (continued)}\par\medskip}
 \raggedbottom
 \setlength{\emergencystretch}{1em}
 
@@ -60,24 +66,24 @@
 \title{What the Passage Remembers\\[4pt]
 {\large Reachability, capacity, rigidity and the geometry of return in the discrete cube}}
 \author{Bee Rosa Davis}
-\date{Davis Geometric \quad$\cdot$\quad 24 December 2026 \quad$\cdot$\quad Research manuscript}
+\date{Davis Geometric \quad$\cdot$\quad 24 December 2026 \quad$\cdot$\quad Version 2}
 \begin{document}
 \pdfbookmark[0]{Abstract}{abstract}
 \maketitle
 \begin{abstract}
-A linkage between two terminal sets in a subgraph of the discrete cube is a family of vertex-disjoint paths joining the sets. The maximum size of a linkage is the capacity. I study how much information about the pairing of endpoints can be recovered from capacity and path lengths. Three constructions of capacity four admit exactly one, eleven and twenty-four bijections, respectively.
+In a subgraph of the discrete cube, a linkage joins terminal sets by vertex-disjoint paths. Its maximum size is the capacity. I ask how much capacity and path lengths reveal about the pairing of endpoints. Three constructions of capacity four admit exactly one, eleven and twenty-four bijections.
 
 In a family of circuits built from successive turns between coordinate facets, cutting a fixed matching gives a unique linkage at full capacity. Restoring the matching defines a return map on the $r$ free bits. For $r\ge2$, these forced linkages realize \v{Z}ivaljevi\'c's cube-boundary holonomy group: coordinate permutations followed by an even number of bit flips. Two returns admit realizations with identical lap lengths at every labelled starting corner if and only if their coordinate permutations have the same sign.
 
 For a linkage of size $2^r-b$ in an $m$-turn circuit, the sum of the Hamming distances between the actual and forced destinations is at most $4mb$. The coefficient is sharp. When the forced return complements every bit, I ask what fraction of inputs must be omitted for all remaining paths to return to their starting corners. Under a two-phase restriction on which transported coordinates may change, the minimum fractions for three families with $2r$, $3r$ and $6r$ turns tend to $1/7$, $1/10$ and $1/19$, respectively, as $r$ tends to infinity through even integers. Temporary changes of control strictly improve the latter two bounds. The unrestricted optima remain open.
 
-A separate application concerns random 3-SAT at density $4.2$. With high probability, the following holds for all $0\le h\le10^{-4}n$. If two assignments are connected by single-bit flips with at most $h$ violated clauses at each step, then every bijection between disjoint $s$-dimensional subfaces of their designated coordinate faces is realizable by vertex-disjoint paths at the same budget, for $s\le\lfloor0.00217n\rfloor$. This implication does not establish a linear barrier.
+In random 3-SAT at density $4.2$, with high probability, connectivity at a budget $0\le h\le10^{-4}n$ permits every pairing between eligible disjoint subfaces of dimension at most $\lfloor0.00217n\rfloor$ at that budget. Requiring two translated trips to use the same sequence of flips gives a different result. For fixed $r\ge1$, with high probability one solution component contains $2^r$ faces of that full dimension and a common translation. Between distinct faces, each trip and its translate admit shortest walks at price zero, yet their least synchronized peak is one. This extra cost is for sharing instructions.
 \end{abstract}
 
 \phantomsection
 \addcontentsline{toc}{part}{Introduction}
 \section*{Introduction}
-Two distinctions motivate this paper. A point halfway between two assignments need not be reachable from either one by allowed moves. Even when disjoint paths exist and their lengths are known, those lengths need not determine which endpoints the paths join.
+A midpoint need not be reachable. Path lengths need not identify destinations. Now fix the endpoints. Can I give two travelers the same directions at no extra cost?
 
 The vertices of the discrete cube $Q_n$ are words of $n$ bits. An edge changes one bit. A coordinate face holds some bits fixed. A linkage consists of vertex-disjoint simple paths. Endpoints are distinct; an unused terminal may be an internal vertex. For disjoint terminal sets $U,W$ of equal size I keep three different records:
 \[
@@ -129,7 +135,7 @@ Did the person who started at $00$ come back to $00$?
 
 \pdfbookmark[1]{Organization and scope}{scope}
 \subsection*{Organization and scope}
-Part~\ref{i:part} asks whether a path exists. Part~\ref{ii:part} counts disjoint paths. Part~\ref{iii:part} determines the forced return. Part~\ref{iv:part} bounds the cost of changing it. Part~\ref{v:part} improves two bounds by temporarily changing the controlling coordinates.
+Part~\ref{i:part} asks whether a path exists. Part~\ref{ii:part} counts disjoint paths. Part~\ref{iii:part} determines the forced return. Part~\ref{iv:part} bounds the cost of changing it. Part~\ref{v:part} improves two bounds by temporarily changing the controlling coordinates. Part~\ref{vi:part} compares the cost of choosing two routes separately with that of sharing one sequence of flips.
 
 \paragraph{Local notation.}
 In the random model $h$ is the budget of failed clauses and $B(a,b)$ the least budget connecting $a,b$. In Theorem~\ref{ii:rigid}, $h=2^{s-1}$ counts overlap corners; in Part V it counts vacancies per period. The letter $m$ counts clauses or turns. In the circuits $b$ counts omitted travelers, not barrier height. The symbol $c$ denotes capacity, then a switch parameter, then mean positions per bit. In Parts II--III, $K$ is a face dimension, $M=2^s$ and $D$ a separator. In Part IV, $D$ counts detours; Part V uses $M=2^{24}$ clocks, group size $D$ and period $K=2^{57}$.
@@ -140,9 +146,9 @@ In the random model $h$ is the budget of failed clauses and $B(a,b)$ the least b
 \toprule
 Scope & Where to check it\\
 \midrule
-Deterministic proofs & \ref{i:flat}, \ref{i:conflict}, \ref{i:chain}, \ref{i:exact} (except its last sentence), \ref{i:trim}, \ref{i:dag} and \ref{i:one}, plus the cube results in Parts II--V.\\[3pt]
-High probability & \ref{i:inputs}, \ref{i:transport} and consequences in I.4 and I.7; the $O(\log^2 n)$ allowance in \ref{i:exact}; \ref{ii:application}, \ref{ii:walls} and \ref{iii:event}.\\[3pt]
-Observed or certified & Sections I.8 and II.3.2. Appendix~\ref{i:ledger} records controls, failed predictions and exploratory observations. Finite certificates apply only to the instances checked.\\[3pt]
+Deterministic proofs & \ref{i:flat}, \ref{i:conflict}, \ref{i:chain}, \ref{i:exact} (except its last sentence), \ref{i:trim}, \ref{i:dag} and \ref{i:one}, the cube results in II--V and the constructions in VI.4 and VI.9--12.\\[3pt]
+High probability & \ref{i:inputs}, \ref{i:transport} and consequences in I.4 and I.7; the $O(\log^2 n)$ allowance in \ref{i:exact}; \ref{ii:application}, \ref{ii:walls}, \ref{iii:event} and the random results in VI.5--8.\\[3pt]
+Observed or certified & Sections I.8, II.3.2 and~\ref{vi:records}. Appendix~\ref{i:ledger} records controls, failed predictions and exploratory observations. Finite certificates apply only to the instances checked.\\[3pt]
 Open & Section~\ref{i:limits} on separation, Section II.8 on conjectures and p.~\pageref{summary} on the minimum loss.\\
 \bottomrule
 \end{tabular}
@@ -150,12 +156,14 @@ Open & Section~\ref{i:limits} on separation, Section II.8 on conjectures and p.~
 
 \clearpage
 \phantomsection\pdfbookmark[0]{Contents}{contents}
-{\fontsize{9.3}{10.35}\selectfont\tableofcontents}
+{\fontsize{10.4}{12.4}\selectfont\tableofcontents}
 \input{parts/01-reachability}
 \input{parts/02-capacity}
 \input{parts/03-return}
+\addtocontents{toc}{\protect\morecontents}
 \input{parts/04-loss}
 \input{parts/05-controls}
-\input{parts/06-record}
+\input{parts/06-translation}
+\input{parts/07-record}
 \input{parts/references}
 \end{document}

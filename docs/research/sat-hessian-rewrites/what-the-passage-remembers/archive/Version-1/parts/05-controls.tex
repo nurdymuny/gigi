@@ -1,0 +1,314 @@
+\passagepart{Borrowing a Corner}{Can a temporary change of control improve the return?}
+\label{v:part}
+I let one traveler step out of the row so the others could move. Then I put that traveler back exactly where I found them. The vacancies were all in the right places. Two people, unfortunately, had traded tickets.
+
+The second time I borrow a corner I need to exchange those \emph{same two people}. They won't be at the same addresses. Counting the people between successive vacancies, instead of counting the distance between them, tells me where to look.
+
+\begin{mainresult}[Strict improvement]\label{v:strict}
+Let $\beta_r$ be the minimum fraction of tickets omitted when every retained traveler must return to their own physical corner in the short or the balanced full-complement circuit of Theorem~\ref{iii:masks}. Set $K=2^{57}$. As $r$ tends to infinity through even integers,
+\[
+\begin{array}{lccc}
+  & \text{lower bound on }\liminf\beta_r
+  & \text{upper bound on }\limsup\beta_r
+  & \text{fixed-half limit}\\ \hline
+\text{short} &1/13 & \floor{K/10}/K & 1/10\\
+\text{balanced} &1/25 & \floor{K/19}/K & 1/19 .
+\end{array}
+\]
+Both middle entries are strictly below the corresponding last entries. The new paths move forward through the layers. Each temporary change to a controlling bit is reversed within its own six-turn word.
+\end{mainresult}
+
+\paragraph{What changed.}
+The outside columns come from Parts III and IV. The middle column is the improvement proved here. I use the six-turn words of the short and balanced circuits throughout. I do not get an improvement for the two-turn blocks of Proposition~\ref{iii:minimal}. In the first part of the trip a traveler may now change a bit in the controlling half and change it back. The groups are unequal, but by Proposition~\ref{iv:fibre} that alone cannot give the improvement. No backward trip between layers is needed.
+
+\paragraph{Scale.}
+Since $K$ leaves remainders 2 and 8 on division by 10 and 19, the guaranteed improvements in the upper bounds are $1/(5K)$ and $8/(19K)$, respectively. Those are deliberately small. They decide whether there is a strict difference, not how much it is worth in a small circuit. I do not know the optimum. No numerical experiment enters the argument.
+
+\paragraph{How the proof fits together.}
+Lemma~\ref{v:nine} accounts for the local moves. Lemma~\ref{v:two} checks the names. Sections~\ref{v:timing} and \ref{v:cost} charge both lenders. Sections~\ref{v:clock} and \ref{v:triple} supply simultaneous phases. Section~\ref{v:finish} deals with the exceptional rows and the final destinations.
+
+\newpage
+\section{Which moves are available?}
+
+Use the transported labels of Parts III and IV. There are $N=2^r$ tickets. In these coordinates ordinary transport leaves the label alone, and the final identification complements it. The target of a retained ticket $w$ is therefore the transported label $\bar w$.
+
+Each ordered pair of controlling bits $x,y$ contributes one word $B$, or $A'B$ in the balanced circuit. A one in the following table means the active bit takes the long route.
+\[
+\begin{array}{c|cccccc}
+\text{turn}&1&2&3&4&5&6\\ \hline
+\text{active bit}&x&y&x&y&x&y\\
+ B&1-x&y&x&y&x&1-y\\
+ A'&1-x&y&1-x&1-y&x&1-y
+\end{array}
+\]
+A row fixes all the controlling bits and runs through one oriented cycle of the other, moving bits. In a turn the long row has three successive positions in the full layer; its neighbor differing in the active bit has just one, the common corner. Each then has one position in the narrow layer. A position allows simultaneous disjoint slides, each one edge forward along the moving cycle into a vacancy. Otherwise a traveler follows the matching or the prescribed turn.
+
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=1.35cm,y=.72cm]
+\draw[very thick,dgchord,->] (0,0)--(2,0)--(4,0);
+\draw[very thick,dgtan] (0,0)--(2,2)--(4,0);
+\foreach \x/\y/\lab in {0/0/first,2/0/middle,4/0/last,2/2/common}{
+\fill[dgink] (\x,\y) circle(2.5pt);
+\ifnum\y=0 \node[font=\small,below] at (\x,\y) {\lab};\else \node[font=\small,above] at (\x,\y) {\lab};\fi}
+\draw[->] (-1,0)--(-.18,0);
+\draw[->] (4.15,0)--(5,0);
+\draw[->] (.6,2)--(1.85,2);
+\draw[->] (2.15,2)--(3.4,2);
+\end{tikzpicture}
+\caption{One turn square at a fixed moving coordinate. In the opening turn I use the edge from first to common. In the closing turn I use common to last. These are different layers.}
+\end{figure}
+
+Holding the controls constant gives $16+2x+2y$ positions per short pair and $36$ per balanced pair. Write $c=9$ or $18$ for the mean per bit. The two-phase lower bound in Part IV uses both halves held fixed in turn. The construction below violates that hypothesis.
+
+\newpage
+\section{One loan changes the order}\label{v:loan}
+
+Consider a window of three turns. In the main row the route lengths in the full layers are $3,1,3$. In the lending row they are $1,1,1$. The rows differ in the bit active in the first and last turns. Counting the two intervening narrow layers gives nine positions versus five. The narrow layer following the window is outside the count.
+
+Index the main vacancies by $H_i$ in increasing order on the lifted cycle, successive gaps at least ten. The lending vacancies are at $C_i=H_i-d_i$, with $d_i\in\{7,8\}$. In particular $C_i$ and $C_i-1$ are occupied in the main row.
+
+\begin{lemma}[Nine positions]\label{v:nine}
+The lending row can finish unchanged and the main row with vacancies at $C_i-8$. The main row makes $\sum_i(d_i+8)$ forward steps per period. Its only departures from cyclic order are disjoint exchanges of the travelers originally at $C_i-1,C_i$.
+\end{lemma}
+
+\begin{proof}
+Number the nine main positions in order. At position 1 send the traveler at $C_i$ to the unused common corner in the other row. Carry that traveler straight through the other row at $C_i$ until returning from common to last in position 9. All original travelers in the lending row stay at their own moving coordinates. In the main row do the following:
+\[
+\begin{array}{ccl}
+\text{vacancy starts at}&\text{positions used}&\text{vacancy ends at}\\ \hline
+H_i&1,\ldots,d_i&C_i\\
+C_i\ \text{after departure}&2,\ldots,9&C_i-8 .
+\end{array}
+\]
+Each step of a vacancy to the left is a slide of its left neighbor to the right. Hold the first vacancy until the return when necessary.
+
+Here is the clearance check. At the start of position $t=2,\ldots,9$ the two locations are $U_i=H_i-\min(t-1,d_i)$ and $V_i=C_i-(t-2)$. Then $U_i-V_i\ge6$ and $V_i-U_{i-1}\ge 10-d_i\ge2$. At position 1 the entering cross edge at $C_i$ misses every sliding edge. At 9 the waiting vacancy at $C_i$ accepts the returning traveler and the other slides miss it. Thus every move uses separate vertices.
+
+The traveler at $C_i-1$ enters $C_i$ at position 2 and moves to $C_i+1$ when the first vacancy reaches $C_i$. This need not be the last slide. If $H_{i+1}-H_i=10$ and $(d_i,d_{i+1})=(7,8)$, then $V_{i+1}=C_i+2$ at the start of position 9 and the traveler slides there. No other traveler crosses $C_i$ before the return. Further ordinary slides preserve the exchange: the returning traveler has passed exactly one neighbor. The two vacancy tracks give the stated count.
+\end{proof}
+
+\newpage
+\section{Undoing the exchange by rank}\label{v:rank}
+
+Let a period of $K$ sites contain $h>0$ vacancies and $p=K-h$ travelers. Write $\rho=p/h=c+\varepsilon$. The application uses $K=2^{57}$ and $h=\floor{K/(c+1)}$, but the local argument needs less. Use the periodic vacancy list
+\[
+ H_i=\floor{iK/h}+\text{constant},\qquad H_{i+h}=H_i+K .
+\]
+The cycle can have many periods. An ordinary round slides everyone with a vacancy immediately ahead. The vacancies move one site back. Define $b_i$ to be the rank of the last traveler before $H_i$ on the lifted line. Then
+\[
+ b_i-b_{i-j}=H_i-H_{i-j}-j\in\{\floor{j\rho},\ceil{j\rho}\}.
+\]
+One ordinary round reduces the rank before the corresponding vacancy by one. Here and below, ranks are order positions, with the initial indexing continued along the line.
+
+\begin{lemma}[Two loans]\label{v:two}
+Take $\ell=8$ in the short case, $\ell=3$ in the balanced case. Assume $0\le\ell\varepsilon\le1$ and put $T=c\ell+1$. Starting with vacancies $H$, make a first loan with $C_i=H_i-8$, then $T-16$ ordinary rounds, then a second loan with
+\[
+                  C'_i=H_{i-\ell}+\ell-8 .
+\]
+The result on the main row, including identities, equals 16 ordinary rounds followed by translating every traveler forward $\ell$ sites. The translation describes the result; it is not a free move.
+\end{lemma}
+
+\begin{proof}
+The gaps are at least $c+1\ge10$, so Lemma~\ref{v:nine} applies. After the first loan the vacancies are $H_i-16$ and the row has taken $16h$ steps per period. Apart from the exchanged names the result is exactly 16 rounds. Indeed the occupied sites and total forward displacement determine an order-preserving correspondence: two increasing bijections on lifted lists differ by an integer shift of destination ranks, which strictly changes the sum. This works also after interchanging the names back, since that operation preserves the sum within the adjacent pairs.
+
+Before loan two the vacancies are $H_i-T$. The required distances are
+\[
+ d'_i=H_i-T-C'_i=7+(b_i-b_{i-\ell}-c\ell)\in\{7,8\}.
+\]
+Indeed, the parenthesis is either $\floor{\ell\varepsilon}$ or $\ceil{\ell\varepsilon}$. At the endpoints all distances are seven or all are eight. Conversely their mean is $7+\ell\varepsilon$, so the interval is exact for this pickup rule. The upper limit on $\varepsilon$ is $1/8$ for the short circuit and $1/3$ for the balanced one.
+
+In the first loan the higher rank of the exchanged pair for hole $i-\ell$ was $b_{i-\ell}-7$. In the second, computed in the ordinary order with the first exchanges temporarily ignored, it is
+\[
+ \boxed{\quad b_i-T-(d'_i-1)=b_{i-\ell}-7 .\quad}
+\]
+The lower ranks also agree. So the second loan swaps back every pair.
+
+\paragraph{Check by hand.}
+In the short circuit, eight gaps contain 72 or 73 travelers. For 72, the higher rank in loan two is $b_i-73-6=b_{i-8}-7$. For 73, it is $b_i-73-7=b_{i-8}-7$. The extra site changes the required pickup by one. In the balanced circuit replace $(8,72,73)$ by $(3,54,55)$.
+
+\newpage
+The ending vacancies are $H_{i-\ell}+\ell-16$. The total number of forward steps per period is
+\[
+ Th+\sum_{i=1}^{h}(d'_i+8)=16h+\ell p,
+\]
+since $\sum_i(b_i-b_{i-\ell})=\ell p$ over one period. These are the sites and the displacement in the statement. All rank comparisons are on the periodic lift, including the pair crossing a chosen origin. The order argument now applies to the actual names.
+\end{proof}
+
+\section{Where the two windows fit}\label{v:timing}
+
+Use the following consecutive cells, each with a specified main word. A lender agrees with the main word except for the bit for its own loan. Never use a lender for the other loan in this cell.
+\[
+\begin{array}{lcc}
+ &\text{short}&\text{balanced}\\ \hline
+\text{main word in pairs}&10,\ 00,\ 00,\ 00,\ 10&00,\ 10\\
+\text{first window}& B_{3:5}\text{ in pair 1}& A'_{4:6}\text{ in pair 1}\\
+\text{second window}& B_{3:5}\text{ in pair 5}& B_{3:5}\text{ in pair 2}\\
+\text{bits changed for the loans}& x_1,\ x_5 & y_1,\ x_2\\
+\text{normal start-to-start count }G&66&48\\
+\text{lender's extra positions before its window}&2,\ 2&2,\ 4\\
+T=G+7 &73&55
+\end{array}
+\]
+Each window has the $3,1,3$ versus $1,1,1$ structure. In the short cell the starts are four positions into the respective words and $G=18+3\cdot16$. In the balanced cell the first starts after ten positions, the second after $36+22$, giving $48$. For the second balanced lender the earlier $A'$ adds two positions and the prefix of $B$ adds two more. Replacing nine positions by the effect of sixteen explains the seven in $T$.
+
+Write a row's vacancies at the cell entrance as a common list minus a phase. Relative to the main phase, the required lender phases are
+\[
+ \begin{array}{c|cc}
+ &\text{first lender}&\text{second lender}\\ \hline
+ \text{short}&6&-68\\
+ \text{balanced}&6&-47
+ \end{array}
+\]
+Indeed the first lender advances its vacancies two extra steps back before the first window. For the second the required difference is $8-\ell-G-e$, where $e=2$ or $4$ is the second lender's extra count. This gives precisely the sets $C,C'$ of Lemma~\ref{v:two}, with $H$ measured at the first window.
+
+\newpage
+\section{The price of the other two rows}\label{v:cost}
+
+Record the progress in a row as $(a,t)$: $t$ ordinary rounds and a translation forward by $a$. These records add, since ordinary slides commute with simultaneous translation and both take the vacancy list to a rotation. A record is a description of the correspondence already made by legal paths. Measure its value in ordinary rounds by $t+\rho a$.
+
+\begin{center}
+\begin{tikzpicture}[x=.43cm,y=.73cm]
+\foreach \y/\lab in {2/{Lender 1},1/{Main},0/{Lender 2}}{
+ \node[anchor=east,font=\small] at (-.45,\y) {\lab};
+ \draw[thick,dgrule] (0,\y)--(21,\y);}
+\draw[dgtan,very thick] (1,1)--(1,2)--(6,2)--(6,1);
+\draw[dgtan,very thick] (14,1)--(14,0)--(19,0)--(19,1);
+\foreach \x in {1,6,14,19}{\fill[dgchord] (\x,1) circle(2pt);}
+\node[above,font=\small] at (3.5,2) {Hold five};
+\node[below,font=\small] at (16.5,0) {Hold five};
+\node[above,font=\small] at (10,1) {Ordinary slides};
+\end{tikzpicture}
+\end{center}
+
+Nine main positions in each window and the $G-9$ positions between would ordinarily contribute $G+9$. The loans instead give $16+\rho\ell$. In terms of round values the change, including the two other rows, is
+\[
+\begin{array}{lc}
+\text{main}&16+\rho\ell-(G+9)=13+\varepsilon\ell\\
+\text{first lender}&-5\\
+\text{second lender}&-5\\ \hline
+\text{total}&3+\varepsilon\ell .
+\end{array}
+\]
+All three finish on their own rows. The other positions of the cell use ordinary slides. Since the change in vacancy phase in each row is an integer determined by its role, future cells can still plan their loans if corresponding rows have matching earlier histories.
+
+\paragraph{Why the local calculation is insufficient.}
+I still owe two things. I need enough triples with these exact phase differences, not a new choice of vacant starts at each window. And I need to spend the progress on whole trips, not average an overrun in one row against a shortfall in another. The first issue is the reason for the cycle construction below. For the second I leave room at the end of each trip and stop people individually.
+
+\newpage
+\section{A clock made of cubes}\label{v:clock}
+
+Fix these constants once, independent of the eventual dimension:
+\[
+ M=2^{24},\qquad d=256M,\qquad D=Md,\qquad K=2D=2^{57}.
+\]
+I will use groups of $D$ controlling bits. They too must later travel to their complements. I need a tiling of $Q_D$ by cycles of length $K$ with complementation at half a cycle, and I need to know how particular single-bit changes affect cycle position, even when they lead to different cycles.
+
+\paragraph{A small clock.}
+In $Q_d$ take the cycle obtained by flipping bits $1,\ldots,d$ twice. The vertices at indices $0\le i<d$ are proper prefix vectors $v_i$, starting at zero. The other $d$ vertices are their complements. The vectors $v_1,\ldots,v_{d-1},\mathbf1$ form a binary basis. Send $v_i$ to $(0,\pi(i))$, using any permutation of the binary words of length $\log_2 d$ with $\pi(0)=0$, and send $\mathbf1$ to $(1,0)$. Extend linearly. Every syndrome occurs once on the cycle; translates by the kernel tile the cube. Position $u$ is the index of the syndrome on the original cycle.
+
+\begin{lemma}[A prescribed change]\label{v:offset}
+For $a=6,-68$ or $-47$ the ordering $\pi$ can be chosen so that flipping a designated bit changes $u$ by exactly $a$ as an integer on at least one third of the words with either prescribed initial value of that bit.
+\end{lemma}
+\begin{proof}
+Make the designated bit first on the prefix walk. Its change adds the vector $(0,\pi(1))$ to the syndrome. Thus within each half we may prescribe any pairing of the indices containing the pair $\{0,1\}$: assign the pairs to the pairs of binary words differing by a fixed nonzero vector, with zero matched to that vector.
+
+Partition the remaining $d-2$ indices into consecutive blocks of length $2|a|$ and a remainder. Pair the first half of each full block with its second half in order. Pair the even remainder arbitrarily. More than $d/3$ indices have the desired signed change, in each half. Conditional on either bit value the position remains uniform: otherwise that bit would be a linear functional of the syndrome. It is one on all $d-1$ nonempty proper prefixes, impossible for a linear functional on that half. Equivalently, a kernel translation toggles the bit.
+\end{proof}
+
+\newpage
+\paragraph{Joining the clocks.}
+Split $Q_D$ into $M$ small clocks with positions $u_1,\ldots,u_M$. Put $L=2d/M$ and $z=\sum_j u_j\bmod 2d$, taking residues from zero. At each step advance clock $1+\floor{z/L}$ by one. This is reversible since $z$ advances by one. In $2d$ steps each clock advances by $L$. After $D$ steps every clock advances by $d$ and the whole word is complemented. The least period is $K$: a return requires a multiple of $2d$ steps and then a multiple of $M$ such periods.
+
+An explicit index on these cycles is
+\[
+ \theta=z+2d\floor{\frac{(u_1-\min(z,L))\bmod 2d}{L}}\pmod K .
+\]
+Before the wrap of $z$, the numerator in the floor is unchanged along each step. At the wrap it increases by $L$ modulo $2d$. Thus $\theta$ advances by one. When $L\le z<2d$, changing another clock by $a$ changes $\theta$ by $a$ if $z+a$ stays in that interval. This is the purpose of the large ratio $d/M$.
+
+\section{Many compatible triples}\label{v:triple}
+
+Choose $M/2-1$ consecutive disjoint cells of the type in Section~\ref{v:timing} within a group. Assign their two designated loan bits to distinct small clocks, one per clock among $2,\ldots,M-1$. Use Lemma~\ref{v:offset} for their respective offsets. Assign all other bits of these cells to clock 1; there is room since at most $8(M/2-1)<d$ are needed. Fill out the clocks arbitrarily, leaving clock $M$ entirely outside the cells. This assigns bits to clocks, not a reordering of physical turns.
+
+For each cell, before considering $z$, take as main words those with the specified cell pattern and the two required small-clock changes. Join each such word to its two single-bit lenders. These triples are disjoint within the cell: the roles have different patterns and a lender determines its main word. Changes to the loan bits of one cell cannot affect the tests in another cell. Nonparticipating words in a cell are singletons for that cell.
+
+\newpage
+\paragraph{The wrap safeguard.}
+Replace every lender role by the corresponding main role in its own cell. Call the resulting word the representative. Its $z_0$ is the same for every combination of roles in these triples. Enable the triples only when
+\[
+                         d/2\le z_0<3d/2.
+\]
+Changing the roles moves the sum by at most $68(M/2-1)<d/2-L$. All the required changes of $\theta$ are therefore the ordinary signed changes in the table, with no carry into the large clock. Moreover the decision to enable is the same on both sides of each loan.
+
+\paragraph{Why the schedule stays aligned.}
+At entry, for a fixed moving cycle, let vacancies be a common list minus the sum of the group indices $\theta$. Before a cell, three words linked in that cell have identical earlier cell roles and identical earlier ordinary control bits. Every completed cell changes its row's vacancy list by a translation determined solely by the local word and role. By induction the relative phases on entry to the next enabled cell are still exactly the ones required in Section~\ref{v:timing}. A loan can cross between different control cycles; it is an actual bit edge and is repaid before the cell ends.
+
+\begin{proposition}[Mean progress in one group]\label{v:mean}
+On a uniform control word the mean value $V$ of the schedule through a group of $D$ bits is greater than $cD+1300$. This value depends only on that group's word.
+\end{proposition}
+\begin{proof}
+The probability of the main pattern in a given cell is at least $2^{-10}$. Conditional on the pattern, the two small-clock tests are independent, each with probability at least $1/3$. The representative's last small clock is untouched and uniform, so the wrap safeguard passes with probability $1/2$. Each enabled main word pays for two distinct lenders in that cell and earns at least three rounds net. Sum over the cells, not assuming independence between cells:
+\[
+       \E V\ \ge\ cD+\frac{3(M/2-1)}{2^{10}\cdot 9\cdot 2}
+             > cD+1300 .
+\]
+The translation argument shows that neither the starting rotation nor any earlier group affects the value.
+\end{proof}
+
+\newpage
+\section{Getting each person home}\label{v:finish}
+
+\paragraph{A stopping rule.}
+In $t$ ordinary rounds a traveler moves either $\floor{t/\rho}$ or $\ceil{t/\rho}$ times. Indeed the vacancy ranks $b_i$ differ from $\floor{i\rho}$ by a constant. A traveler of rank $b$ moves once for each $b_i$ in $[b,b+t)$. Counting integers in an interval of length $t/\rho$ gives the assertion. This counts moves on the equivalent ordinary schedule, not on an individual excursion. Thus a completed record $(a,t)$ puts every traveler within one step of $(t+\rho a)/\rho$ forward steps.
+
+If the record has not yet passed the desired distance $w$, finish with ordinary slides, stopping travelers individually at $w$. A stopped traveler cannot block a prescribed move by the one behind: on the lifted cycle its final site is at least two sites ahead of any still unfinished immediate predecessor. This uses the order restored by the second loan. In particular, if the record has value $V_0$ and $S$ ordinary positions remain, it suffices that
+\[
+                  V_0+\rho<\rho w<V_0+S-\rho .
+\]
+Every retained traveler then advances exactly $w$; the vacant set translates by $w$ as well.
+
+\paragraph{How much time to leave.}
+Write $\mu=\E V$, $\delta=400/(cD)$. Let the controlling half have $g$ groups and $u=gD$ bits, where
+\[
+ g=\floor{r/((2+\delta)D)},\qquad v=r-u.
+\]
+The other half has $v$ bits and $v/u\longrightarrow 1+\delta$. For $R=K-(c+1)h$, one has $\varepsilon=R/h$ and $0<\varepsilon D=R(c+1)D/(2D-R)<180$, since $R\le18$. Consequently
+\[
+ \ceil{\rho D}<cD+400,\qquad
+ \Lambda:=\rho(1+\delta)D<cD+600<\mu.
+\]
+For a large batch of groups with target value per group tending to $\Lambda$, use loans in a fraction $f$ of the groups, then only ordinary slides. Choose $f$ strictly between zero and one with
+\[
+                 f\mu<\Lambda<f\mu+(1-f)cD.
+\]
+Such a choice exists just below $\Lambda/\mu$. The strict margins allow both the individual stopping rule and variations between words. All constants here are fixed as $r$ grows.
+
+\newpage
+\paragraph{Fitting all even dimensions.}
+Let $W$ be the largest power of two not exceeding $r^{1/3}$. Eventually $W$ is a multiple of $K$. Write $v=qW+2j$, $0\le 2j<W$. Use $q-j$ blocks of $W$ moving bits and $j$ of $W+2$. Tile the first type as in Section~\ref{v:clock} with one small clock of size $W$. The half-cycle length is $w=W$.
+
+For the other type use the extra two bits as a square. At each base column take a square step and then a base step. Use $W/2+1$ positive and $W/2-1$ negative square steps in the first $W$ columns, then repeat. After $2W$ steps both parts are complemented. Each column uses two neighboring square vertices; translating by two around the square covers the other two. Thus these cycles tile and have half-length $w=2W$. Their total cost in half-lengths, including the ordinary blocks, is
+\[
+                        \sum w=(q+j)W=v+O(W^2).
+\]
+
+\paragraph{One choice of vacant tickets.}
+Sum the control group indices and all moving block positions modulo $K$. Omit a ticket if that sum belongs to the vacancy list $\{\floor{iK/h}:0\le i<h\}$. Every cycle has length divisible by $K$, so the omitted fraction is exactly $h/K$. Holding all other blocks fixed gives the required rotated list on each moving cycle. Complementing a whole block translates its index by its half-length and changes the rule only by a constant.
+
+\paragraph{First part of the trip.}
+Divide the $g$ successive control groups into batches, one per moving block, with batch sizes $n_w=gw/\sum w+O(1)$, by rounding cumulative totals. Thus $n_w$ is of order $W$ and $\rho w/n_w\to\Lambda$ uniformly. In each batch use the first $\floor{fn_w}$ groups with loans and the rest without. For a uniform whole control word the group values are independent, bounded random variables since the groups use disjoint bits. The means of $V_0/n_w$ and $(V_0+S)/n_w$ tend respectively to $f\mu$ and $f\mu+(1-f)cD$.
+
+\newpage
+The fraction of control words failing the stopping rule in a batch is $O(n_w^{-4})$: for independent bounded centered summands the eighth moment of their sum is $O(n_w^4)$, since any index occurring just once gives expectation zero. The strict margins require a deviation of order $n_w$ for failure. The union over $O(r/W)$ batches costs $O(r/W^5)=o(1)$. This is counting uniform words, not a trial with random data.
+
+\paragraph{Rows that do not finish.}
+For each batch plan its loan portion for \emph{all} rows from the nominal vacancy rule at that boundary. A traveler from a good row may use a bad row temporarily. Keep the entire paths from good rows, including those excursions; omit paths starting on bad rows only after planning the loans. Rows are restored before the ordinary suffix. Good rows can finish independently. At each join keep only tickets whose control words are good in every batch. Each retained path ends on its own control row at the prescribed complement of the moving block. Planning the next batch from the translated nominal rule and restricting to those same tickets is legitimate: deleting whole paths cannot introduce an intersection.
+
+\paragraph{Second part of the trip.}
+The $v$ bits now control and stay fixed at their complemented labels. Complement the original $g$ control groups one at a time using their $K$-cycles and ordinary slides. Each requires at most $\ceil{\rho D}$ positions. The mean available is $cv$, with $cv/g\to cD+400>\ceil{\rho D}$. In the balanced case the supply is constant. In the short case the variance is $v$ on a uniform word, so the fraction falling short tends to zero by Chebyshev's inequality. Exclude those tickets also, using their prescribed intermediate labels. Complementation preserves the uniform count.
+
+\begin{proof}[Conclusion of the theorem]
+Every retained ticket now has its own complemented transported label. The omissions cost at most $h/K+o(1)$ for all even $r$. Since neither 10 nor 19 divides $K$, this is a strict asymptotic improvement. The lower bounds remain those of Theorem~\ref{iii:loss} and Corollary~\ref{iii:price}.
+\end{proof}
+
+\paragraph{Scope.}
+The strict gains answer the question about changing the controls, not the question about the optimum. By Corollary~\ref{iv:almost} the construction must miss a positive fraction of the predicted detours. In the balanced circuit Theorem~\ref{iv:local} also forces a positive fraction of disturbed traveler--bit pairs. In the short circuit the local inequality alone does not imply that conclusion. This argument provides neither a practical size threshold nor a conclusion about a random model.

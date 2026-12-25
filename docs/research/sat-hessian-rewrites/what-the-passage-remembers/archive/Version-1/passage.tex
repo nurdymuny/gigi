@@ -1,0 +1,161 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.90in,bottom=0.90in]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\dgshorttitle}{What the Passage Remembers}
+\newcommand{\dgauthorshort}{B. R. Davis}
+\input{dgstyle}
+\usepackage{booktabs,tikz,graphicx,array}
+
+\newcommand{\csvfile}[1]{\texttt{#1.csv}}
+\usepackage[colorlinks=true,linkcolor=dgchord,citecolor=dgchord,urlcolor=dgchord,
+  pdftitle={What the Passage Remembers},pdfauthor={Bee Rosa Davis}]{hyperref}
+\newtheorem*{mainresult}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\src}{src}
+\newcommand{\repo}{https://github.com/nurdymuny/gigi}
+\newcommand{\note}[2]{\href{\repo/blob/452f2a8b/docs/research/sat-hessian-rewrites/#1}{#2}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\blue}[1]{\textcolor{dgchord}{#1}}
+\newcommand{\green}[1]{\textcolor{dgarc!74!black}{#1}}
+\newcommand{\cutcost}{\mathcal C}
+
+\newcommand{\snapshot}{36784f026b3560c32136b1a18e71bb3be2de62bf}
+\newcommand{\arch}[2]{\href{\repo/blob/\snapshot/docs/research/sat-hessian-rewrites/#1}{#2}}
+\newcommand{\pinlink}[2]{\href{\repo/blob/\snapshot/#1}{#2}}
+\newcommand{\PartTitle}{What the Passage Remembers}
+\newcommand{\passagepart}[2]{%
+  \clearpage
+  \refstepcounter{part}\setcounter{section}{0}\setcounter{subsection}{0}%
+  \renewcommand{\PartTitle}{#1}%
+  \renewcommand{\dgshorttitle}{\Roman{part}.\enspace #1}%
+  \addcontentsline{toc}{part}{\Roman{part}\texorpdfstring{\quad}{. }#1}%
+  \thispagestyle{plain}%
+  \noindent{\small\scshape\color{dgchord}Part \Roman{part}}\par\vspace{3pt}
+  \noindent{\LARGE #1}\par\vspace{4pt}
+  \noindent{\itshape\color{dgmuted}#2}\par
+  \vspace{4pt}\noindent\textcolor{dgrule}{\rule{\linewidth}{.5pt}}\par\smallskip
+}
+\renewcommand{\thesection}{\Roman{part}.\arabic{section}}
+\renewcommand{\theHsection}{\arabic{part}.\arabic{section}}
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{\theHsection.\arabic{theorem}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand*\l@part[2]{%
+  \addpenalty{-300}\vskip .54em\@plus 1pt
+  {\noindent\color{dgchord}\bfseries #1\hfill #2\par}\nobreak}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.9em}}
+\makeatother
+\title{What the Passage Remembers\\[4pt]
+{\large Reachability, capacity, rigidity and the geometry of return in the discrete cube}}
+\author{Bee Rosa Davis}
+\date{Davis Geometric \quad$\cdot$\quad 24 December 2026 \quad$\cdot$\quad Research manuscript}
+\begin{document}
+\pdfbookmark[0]{Abstract}{abstract}
+\maketitle
+\begin{abstract}
+A linkage between two terminal sets in a subgraph of the discrete cube is a family of vertex-disjoint paths joining the sets. The maximum size of a linkage is the capacity. I study how much information about the pairing of endpoints can be recovered from capacity and path lengths. Three constructions of capacity four admit exactly one, eleven and twenty-four bijections, respectively.
+
+In a family of circuits built from successive turns between coordinate facets, cutting a fixed matching gives a unique linkage at full capacity. Restoring the matching defines a return map on the $r$ free bits. For $r\ge2$, these forced linkages realize \v{Z}ivaljevi\'c's cube-boundary holonomy group: coordinate permutations followed by an even number of bit flips. Two returns admit realizations with identical lap lengths at every labelled starting corner if and only if their coordinate permutations have the same sign.
+
+For a linkage of size $2^r-b$ in an $m$-turn circuit, the sum of the Hamming distances between the actual and forced destinations is at most $4mb$. The coefficient is sharp. When the forced return complements every bit, I ask what fraction of inputs must be omitted for all remaining paths to return to their starting corners. Under a two-phase restriction on which transported coordinates may change, the minimum fractions for three families with $2r$, $3r$ and $6r$ turns tend to $1/7$, $1/10$ and $1/19$, respectively, as $r$ tends to infinity through even integers. Temporary changes of control strictly improve the latter two bounds. The unrestricted optima remain open.
+
+A separate application concerns random 3-SAT at density $4.2$. With high probability, the following holds for all $0\le h\le10^{-4}n$. If two assignments are connected by single-bit flips with at most $h$ violated clauses at each step, then every bijection between disjoint $s$-dimensional subfaces of their designated coordinate faces is realizable by vertex-disjoint paths at the same budget, for $s\le\lfloor0.00217n\rfloor$. This implication does not establish a linear barrier.
+\end{abstract}
+
+\phantomsection
+\addcontentsline{toc}{part}{Introduction}
+\section*{Introduction}
+Two distinctions motivate this paper. A point halfway between two assignments need not be reachable from either one by allowed moves. Even when disjoint paths exist and their lengths are known, those lengths need not determine which endpoints the paths join.
+
+The vertices of the discrete cube $Q_n$ are words of $n$ bits. An edge changes one bit. A coordinate face holds some bits fixed. A linkage consists of vertex-disjoint simple paths. Endpoints are distinct; an unused terminal may be an internal vertex. For disjoint terminal sets $U,W$ of equal size I keep three different records:
+\[
+ \begin{array}{rl}
+ \text{reachability:}&\text{does even one path join the two sets?}\\
+ \text{capacity:}&\text{how many can do so without meeting?}\\
+ \text{pairings:}&\text{which bijections }U\to W\text{ can I realize?}
+ \end{array}
+\]
+To define a \emph{return}, I fix a matching that identifies each exit with an entrance. A full linkage followed by this matching permutes the entrances. If the linkage is unique, the return is forced. How much capacity must be given up to change it?
+
+\clearpage
+\pdfbookmark[1]{Four travelers}{travelers}
+\subsection*{Four travelers}
+Two circuits constructed in Part~\ref{iii:part} agree on the length of a lap from each starting corner but disagree on where it ends.
+
+I gave four people a starting corner apiece. I counted every step each person took, including the last one across the starting line. Then I changed the circuit and did it again. Here are the two records, indexed by starting corner.
+\[
+\begin{array}{c|rrrr}
+\text{Starting corner}&00&01&10&11\\ \hline
+\text{Circuit }A&16&18&18&20\\
+\text{Circuit }B&16&18&18&20
+\end{array}
+\]
+Did the person who started at $00$ come back to $00$?
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.75cm]
+\foreach \d/\name/\ink in {0/A/dgchord,7.1/B/dgtan}{
+\begin{scope}[xshift=\d cm]
+\node[font=\small] at (2.45,4.12) {Circuit $\name$};
+\node[font=\footnotesize,text=dgmuted] at (.34,3.49) {Start};
+\node[font=\footnotesize,text=dgmuted] at (4.56,3.49) {Return};
+\foreach \i/\x in {0/00,1/01,2/10,3/11}{
+\node[font=\small] at (.34,3-\i) {$\x$};
+\node[font=\small] at (4.56,3-\i) {$\x$};
+\fill[\ink] (.87,3-\i) circle (1.9pt);
+\fill[\ink] (4.03,3-\i) circle (1.9pt);}
+\end{scope}}
+\foreach \i in {0,1,2,3}{
+\draw[->,dgchord,thick] (.87,3-\i)--(3.95,3-\i);
+\draw[->,dgtan,thick,preaction={draw=white,line width=3pt}] (7.97,3-\i)..controls (9.2,3-\i) and (9.9,\i)..(11.05,\i);}
+\end{tikzpicture}
+\caption{The same physical square is shown twice for each circuit. The lines record destinations, not paths in the graph. In $A$ everybody comes back to the same corner. In $B$ nobody does.}
+\label{iii:tickets}
+\end{figure}
+
+\noindent What if everyone takes exactly 12 steps on every lap? Even with a unique full linkage in each circuit, the answers can still differ (p.~\pageref{iii:minimal}).
+
+\pdfbookmark[1]{Organization and scope}{scope}
+\subsection*{Organization and scope}
+Part~\ref{i:part} asks whether a path exists. Part~\ref{ii:part} counts disjoint paths. Part~\ref{iii:part} determines the forced return. Part~\ref{iv:part} bounds the cost of changing it. Part~\ref{v:part} improves two bounds by temporarily changing the controlling coordinates.
+
+\paragraph{Local notation.}
+In the random model $h$ is the budget of failed clauses and $B(a,b)$ the least budget connecting $a,b$. In Theorem~\ref{ii:rigid}, $h=2^{s-1}$ counts overlap corners; in Part V it counts vacancies per period. The letter $m$ counts clauses or turns. In the circuits $b$ counts omitted travelers, not barrier height. The symbol $c$ denotes capacity, then a switch parameter, then mean positions per bit. In Parts II--III, $K$ is a face dimension, $M=2^s$ and $D$ a separator. In Part IV, $D$ counts detours; Part V uses $M=2^{24}$ clocks, group size $D$ and period $K=2^{57}$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}@{}}
+\toprule
+Scope & Where to check it\\
+\midrule
+Deterministic proofs & \ref{i:flat}, \ref{i:conflict}, \ref{i:chain}, \ref{i:exact} (except its last sentence), \ref{i:trim}, \ref{i:dag} and \ref{i:one}, plus the cube results in Parts II--V.\\[3pt]
+High probability & \ref{i:inputs}, \ref{i:transport} and consequences in I.4 and I.7; the $O(\log^2 n)$ allowance in \ref{i:exact}; \ref{ii:application}, \ref{ii:walls} and \ref{iii:event}.\\[3pt]
+Observed or certified & Sections I.8 and II.3.2. Appendix~\ref{i:ledger} records controls, failed predictions and exploratory observations. Finite certificates apply only to the instances checked.\\[3pt]
+Open & Section~\ref{i:limits} on separation, Section II.8 on conjectures and p.~\pageref{summary} on the minimum loss.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\phantomsection\pdfbookmark[0]{Contents}{contents}
+{\fontsize{9.3}{10.35}\selectfont\tableofcontents}
+\input{parts/01-reachability}
+\input{parts/02-capacity}
+\input{parts/03-return}
+\input{parts/04-loss}
+\input{parts/05-controls}
+\input{parts/06-record}
+\input{parts/references}
+\end{document}

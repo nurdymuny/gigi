@@ -1,0 +1,49 @@
+\clearpage
+\renewcommand{\dgshorttitle}{References}
+\phantomsection\addcontentsline{toc}{part}{References}
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{.36ex}
+\bibitem{ho} S. Hirahara and N. Ohsaka.
+\emph{Asymptotically Optimal Inapproximability of E$k$-SAT Reconfiguration}.
+\href{https://arxiv.org/abs/2508.00276}{arXiv:2508.00276}, 2025, \S1 (problem definition).
+\bibitem{notes} B. R. Davis. GIGI research notes:
+\note{component-size.md}{\emph{How many solutions fit in a low-violation component?}}, \S1 only;
+\note{flat-faces/PROOF.md}{\emph{Flat faces and the geometry of low-violation paths}}, \S\S1--2;
+\note{face-transport.md}{\emph{How Wide Is a Way Out?}}
+Snapshot \texttt{452f2a8b}, 2026. The earlier missing-pattern inference is not used; see the
+\note{missing-pattern-review-2026-12-24.md}{correction}.
+\bibitem{wide} B. R. Davis. \note{widening-the-way-out-2026-12-24.md}{\emph{Widening the Way Out}},
+2026. \href{\repo/tree/452f2a8b/research/sat-widening-way-out-20261224/logs}{Archived logs}
+(\texttt{faces\_*}, \texttt{auxv\_*}) and
+\href{\repo/blob/452f2a8b/research/sat-widening-way-out-20261224/faces.c}{measurement source}.
+Exploratory, unregistered observations.
+\bibitem{mcd} C. McDiarmid. On the method of bounded differences.
+\emph{Surveys in Combinatorics, 1989}.
+\href{https://doi.org/10.1017/CBO9781107359949.008}{Chapter DOI}.
+\bibitem{cek} D. Christofides, D. Ellis and P. Keevash.
+\emph{An approximate isoperimetric inequality for $r$-sets}.
+\href{https://arxiv.org/abs/1203.3699}{arXiv:1203.3699v1}, 2012, \S2, Theorem 3 (the cube).
+\bibitem{wyyz} C. Wang, Y. Yin, Y. Yu and Y. Zhang.
+\emph{Single-Variable Connectivity in Random $k$-SAT}.
+\href{https://arxiv.org/abs/2611.05981}{arXiv:2611.05981v1}, 2026, Theorem 1.4 and \S8.1.
+\bibitem{av} D. Achlioptas and F. Vorobyev. \emph{The Random $k$-SAT threshold}.
+\href{https://arxiv.org/abs/2612.21251v2}{arXiv:2612.21251v2}, 2026.
+\bibitem{joint} B. R. Davis.
+\note{joint-support/RESULTS.md}{\emph{A single violation can move between two isolated solutions}}. GIGI, 2026. Data D1.
+\bibitem{flatdata} B. R. Davis.
+\note{flat-faces/RESULTS.md}{\emph{The flat faces and the connections between them}}. GIGI, 2026. Data D2.
+\bibitem{count} B. R. Davis.
+\href{https://github.com/nurdymuny/gigi/blob/36784f026b3560c32136b1a18e71bb3be2de62bf/docs/research/sat-hessian-rewrites/witness-count-k3-2026-12-24.md}{\emph{Counting Witnesses at k = 3}}. GIGI, 2026. Witness first-moment bounds, rotations and closure classes; exploratory, unregistered.
+\bibitem{rs} N. Robertson and P. Seymour, \emph{Graph Minors. XXI. Graphs with unique linkages}, J. Combin. Theory Ser. B 99 (2009) 583--616, \href{https://doi.org/10.1016/j.jctb.2008.08.003}{doi:10.1016/j.jctb.2008.08.003}.
+\bibitem{ferrero} D. Ferrero, M. Flagg, H. T. Hall, L. Hogben, J. C.-H. Lin, S. A. Meyer, S. Nasserasr and B. Shader, \emph{Rigid linkages and partial zero forcing}, Electron. J. Combin. 26(2) (2019) P2.43, \href{https://emis.de/ft/31424\#page=8}{Theorem 2.10} and \href{https://emis.de/ft/31424\#page=9}{Corollary 2.12}. \href{https://doi.org/10.37236/8097}{doi:10.37236/8097}.
+\bibitem{lehmanron} E. Lehman and D. Ron, \emph{On disjoint chains of subsets}, J. Combin. Theory Ser. A 94 (2001) 399--404, \href{https://doi.org/10.1006/jcta.2000.3148}{doi:10.1006/jcta.2000.3148}.
+\bibitem{gv} I. Gessel and G. Viennot, \emph{Binomial determinants, paths, and hook length formulae}, Adv. Math. 58 (1985) 300--321, \href{https://doi.org/10.1016/0001-8708(85)90121-5}{doi:10.1016/0001-8708(85)90121-5}.
+\bibitem{yang} X. Yang, D. J. Evans, B. Chen, G. M. Megson and H. Lai, \emph{On the maximal connected component of hypercube with faulty vertices}, Int. J. Comput. Math. 81 (2004) 515--525, \href{https://doi.org/10.1080/00207160410001661726}{doi:10.1080/00207160410001661726}.
+\bibitem{am} D. Achlioptas and M. Molloy, \emph{The solution space geometry of random linear equations}, Random Structures Algorithms 46 (2015) 197--231, \href{https://doi.org/10.1002/rsa.20494}{doi:10.1002/rsa.20494}.
+\bibitem{pip} N. Pippenger, \href{https://doi.org/10.1137/0206022}{\emph{Superconcentrators}}, SIAM J. Comput. 6 (1977) 298--304.
+\bibitem{bulatov} A. A. Bulatov, \href{https://doi.org/10.1109/FOCS.2017.37}{\emph{A dichotomy theorem for nonuniform CSPs}}, FOCS 2017.
+\bibitem{zhuk} D. Zhuk, \href{https://doi.org/10.1145/3402029}{\emph{A proof of the CSP dichotomy conjecture}}, J. ACM 67(5) (2020).
+\bibitem{escape} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/36784f026b3560c32136b1a18e71bb3be2de62bf/docs/research/sat-hessian-rewrites/escape-or-margin-2026-12-24.md}{\emph{What Supports Cannot Block}}, 2026, \S2.3, the two-sided transfer.
+\bibitem{ziv} R. T. \v{Z}ivaljevi\'c, \emph{Combinatorial groupoids, cubical complexes, and the Lov\'asz conjecture}, \href{https://arxiv.org/pdf/math/0510204\#page=7}{Theorem 3.2, p.~7}, 2005.
+\bibitem{benes} V. E. Bene\v{s}, \href{https://doi.org/10.1002/j.1538-7305.1964.tb04103.x}{\emph{Optimal rearrangeable multistage connecting networks}}, Bell System Technical Journal 43 (1964), 1641--1656.
+\bibitem{routing} O. Baudon, G. Fertin and I. Havel, \href{https://doi.org/10.1016/S0166-218X(00)00386-3}{\emph{Routing permutations and 2--1 routing requests in the hypercube}}, Discrete Applied Mathematics 113 (2001), 43--58.
+\end{thebibliography}

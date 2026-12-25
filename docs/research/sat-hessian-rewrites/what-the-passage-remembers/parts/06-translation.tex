@@ -1,0 +1,509 @@
+\passagepart{The Same Price, a Different Route}{When can I give two travelers the same instructions?}\label{vi:part}
+In Part~\ref{iii:part} I specified a pairing and allowed the paths to differ. Here I fix two pairs of endpoints, one a translate of the other. I require the two travelers to flip the same bit at each step. I do not require their paths to be disjoint. The distinction already appears in a record from Part~\ref{i:part}.
+
+\section{The two orders}\label{vi:orders}
+Take one step at a time. The step changes one bit. Write $V(x)$ for the number of clauses false at $x$. A solution has $V=0$. The price $B(p,q)$ is the least possible peak of $V$ on any walk from $p$ to $q$. Bits on which the endpoints agree may change along the way.
+
+I took two trips from the same twelve-bit record. Each needs bits 6 and 12 changed. Both can be made in two steps at price zero. Can I give both travelers the same instructions?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},good/.style={line width=1.65pt,dgchord},bad/.style={line width=.95pt,dashed,dgtan}]
+\foreach \va/\vb/\vc/\vd/\vx/\vi in {65/97/2113/2145/0/0,355/323/2403/2371/6.35/1}{
+\begin{scope}[xshift=\vx cm]
+\ifnum\vi=0
+\draw[good] (0,0)--(2.4,1.04)--(4.8,0);
+\draw[bad] (0,0)--(2.4,-1.04)--(4.8,0);
+\else
+\draw[bad] (0,0)--(2.4,1.04)--(4.8,0);
+\draw[good] (0,0)--(2.4,-1.04)--(4.8,0);
+\fi
+\node[fill=white] at (0,0) {\va};
+\node[fill=white] at (4.8,0) {\vd};
+\node[fill=white] at (2.4,1.04) {\vb};
+\node[fill=white] at (2.4,-1.04) {\vc};
+\node[fill=white] at (1.2,.52) {6};
+\node[fill=white] at (3.6,.52) {12};
+\node[fill=white] at (1.2,-.52) {12};
+\node[fill=white] at (3.6,-.52) {6};
+\end{scope}}
+\end{tikzpicture}
+
+\captionsetup{hypcap=false}\captionof{figure}{The right diamond translates the left by mask $290$. The solid route has no failures. The dashed route fails one clause at its middle vertex. The free order reverses.}\label{vi:diamonds}
+\end{center}
+
+\paragraph{What rules out a detour.}
+The two diamonds only show the shortest routes. The full lists of legal first flips, including every bit outside the picture, are
+\[
+ 65:\ \{6,9\},\qquad 355:\ \{2,5,10,12\}.
+\]
+The lists are disjoint. No common zero-cost first step exists, however long the route. Flipping 6 first costs just one at $323$ (clause 10, $\neg x_2\vee x_6\vee x_{12}$). Flipping 12 first costs just one at $2113$ (clause 33, $x_6\vee x_9\vee\neg x_{12}$). Either order attains the lower bound.
+
+\paragraph{Source.}
+\href{\base/joint-support/evidence.json}{Seed 631711}, $n=12$, $m=50$. The numbers at vertices are decimal masks with bit 1 least significant. The displacement is $65\oplus2145=355\oplus2371=2080$. The translation is $65\oplus355=290$. They are different quantities.
+
+\newpage
+\section{Two quantities, one domain}\label{vi:domain}
+Let $S=\{z:V(z)=0\}$, $U_h=\{z:V(z)\le h\}$ and $p,q\in S$ be distinct. Throughout, $\oplus$ means bitwise addition modulo two. I compare the trip $p\to q$ with $p'\to q'$, where $p'=p\oplus t$ and $q'=q\oplus t$. The admissible translations are exactly
+\[
+ t\in\big((S\oplus p)\cap(S\oplus q)\big)\setminus\{0,p\oplus q\}.
+\]
+All four points must be distinct solutions. I do not require $S\oplus t=S$. Write $B_V$ for the minimum peak under $V$, abbreviate $B=B_V$, and put $a=B(p,q)$ and $a'=B(p',q')$. Define
+\[
+ \begin{aligned}
+ \text{price defect}\quad \Delta_t(p,q)&=|a-a'|,\\
+ W_t(z)&=\max\{V(z),V(z\oplus t)\},\\
+ \text{shared price}\quad \cost_t(p,q)&=B_{W_t}(p,q),\\
+ \text{shared-route excess}\quad \gap_t(p,q)&=\cost_t(p,q)-\max\{a,a'\}.
+ \end{aligned}
+\]
+One flip sequence means the same coordinates in the same order, including any reversals. Thus $\cost_t\le h$ exactly when $p,q$ communicate in the induced graph on $U_h\cap(U_h\oplus t)$. The two maxima over admissible comparisons are $\dd$ and $\Gamma_{\max}$. With no comparisons they are \emph{not measured}.
+
+\paragraph{What parity preserves.}
+For a consistent system $Az=b$ over $\F$, scored by the number of failed equations, $t$ must be in $\ker A$ since $p,p'$ solve it. Then $A(z\oplus t)-b=Az-b$ at \emph{every} vertex. Each walk and its translate have identical failures at every step. Consequently $\Delta_t=\gap_t=0$. The restriction matters: for $z_1=0$, flipping bit 2 at $00$ costs zero, but doing so at $10$ costs one. This second starting point is not a solution.
+
+On solutions, the operation sending $z$ to $z\oplus p\oplus p'$ is ternary XOR with two arguments fixed. Closure under this operation characterizes a nonempty affine set: translate a chosen point to zero, then use closure under addition. Preserving the cost away from solutions is stronger. A logical re-encoding need not preserve it.
+
+\paragraph{What the prices alone say.}
+For $S=p_0+L$ affine, $|S|\ge4$, $\dd=0$ exactly when at each $h$ the groups of solutions connected in $U_h$ are cosets of a common subgroup of $L$. Indeed the two excluded shifts preserve prices automatically. Translation invariance of the equivalence relation then makes the class of zero, after recentering, closed under addition: $u\sim0$ and $v\sim0$ give $u+v\sim v\sim0$. Conversely cosets are invariant as a partition, so the first joining level is invariant. This says nothing about which walks realize it.
+
+\newpage
+\section{What the archive can decide}\label{vi:records}
+\subsection*{A retrospective count, not a new panel}
+I used the distinct \texttt{anchor} values in \href{\base/how-wide/data/sizes.csv}{sizes.csv}, not the counts of rows containing them. All 66 solutions, counted by formula, satisfy their respective clauses and exhaust the counts in \href{\base/how-wide/data/census.csv}{census.csv} and the \href{\base/joint-support/evidence.json}{joint-support record}. The zero-budget components are the groups under one-bit adjacency on these lists.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrlr@{}}
+\toprule
+Seed & Solutions & Four-sets & Group sizes at zero & Separating bits\\
+\midrule
+631700, 631702 (each)&1&0&1&none\\
+631701&6&0&5, 1&6\\
+631703, 631705 (each)&2&0&2&none\\
+631704&9&1&8, 1&2\\
+631706--08, 631710 (each)&0&0&none&---\\
+631709&5&0&5&none\\
+631711&40&900&36, 2, 2&7, 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 631701 and 631704 the saved peak-one walk joins the two groups. For 631711 the recorded sublevel at one is connected. Thus every within-group price is zero and every between-group price is one. This uses the recorded census; no inference of disconnection is made from an unsuccessful search.
+
+Let $I$ be the last column, chosen after inspecting the records. The projection is constant on each group and different on different groups. Hence, for every solution pair in that row,
+\[
+ B(p,q)=\mathbf 1\{(p\oplus q)|_I\ne0\}.
+\]
+This proves the price null directly. Four-sets are unordered sets of distinct solutions with XOR zero. Each admits three comparisons of opposite pairs. Of $2{,}703$ comparisons, 60 have both prices one and the rest both zero. Only two formulas contribute; 900 of 901 sets come from one. These are not independent trials. The twelve formulas have density $50/12$, not exactly $4.2$. No frequency claim is made for other sizes.
+
+\paragraph{The two orders revisited.}
+The count is of price comparisons. For a fixed pairing of four distinct points there are two ways to align its endpoints. They give the same two separate prices but need not give the same shared price. I do not turn $2{,}703$ into a count of shared routes. For the alignment $(65,2145,290)$ the complete first-step lists in Section~\ref{vi:orders} prove
+\[
+        B(65,2145)=B(355,2371)=0,\qquad
+        \Delta_{290}=0,\qquad \Gamma_{290}=1 .
+\]
+This certifies $\Gamma_{\max}\ge1$ for seed 631711; it does not assert an upper bound for its other comparisons.
+
+\begin{plain}
+I can give a shortest route to each traveler. What I cannot give them is a single free first move. The distinction persists even if I allow either traveler to take the long way around.
+\end{plain}
+
+\newpage
+\section{Four bits separate the two questions}\label{vi:four}
+Write the bits in order $x,y,a,b$; $ab$ denotes the output word. Impose $x\oplus y\oplus a=x\oplus y\oplus b=0$ by forbidding the four odd words on each triple, one clause per word. A failed equation costs exactly one. Add two forbidden words on the ordered triple $(y,a,b)$:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Formula & Forbidden & Extra cost of one iff & $(\dd,\Gamma_{\max})$\\
+\midrule
+$\mathcal A$ & $110,010$ & $ab=10$ & $(0,1)$\\
+$\mathcal B$ & $110,101$ & $y=1,\ a\ne b$ & $(1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The edit complements all three signs in just one clause. The added clauses are redundant on solutions. Both zero sets are $S=\{0000,1011,0111,1100\}$. Of the eight words with $a=b$, four solve both equations and four fail both. The other eight fail one equation, and four pay extra in either formula. Both histograms at $0,1,2$ are $(4,4,8)$, so both partition functions are $4+4e^{-\beta}+8e^{-2\beta}$.
+
+\paragraph{Why the Hessians have to match.}
+In the \href{\base/REGISTRATION.md}{registered convention}, $s\in[-1,1]^4$ and a clause contributes $f_C(s)=\prod_{i\in C}(1-\sigma_i s_i)^2$, with $\sigma_i=1$ for a positive literal and $-1$ otherwise. The origin here is the \emph{center}, not the Boolean corner $0000$. Reversing a whole clause gives $f_C(-s)$, with identical second derivatives at zero. On its variables the diagonal is $2$ and the mixed entries are $4\sigma_i\sigma_j$. The parity clauses cancel in every mixed entry; the extra pair leaves only the $a,b$ interaction. In both cases
+\[
+ \nabla^2\Big(\sum_C f_C\Big)(0)=
+ \begin{pmatrix}16&0&0&0\\0&20&0&0\\0&0&12&-8\\0&0&-8&12\end{pmatrix}.
+\]
+Normalizing the energy at Boolean vertices divides this matrix by $64$. The gradients differ. Neither equality of the whole expansion nor equality at other points follows.
+
+\paragraph{Why the two answers reverse.}
+In $\mathcal A$, toggle either input and both outputs, moving $ab$ through $01$ and changing the input in the middle. This connects all solutions at one, and no two are adjacent. Yet on the trip $0000\to1011$ with $t=0111$, every route visits $a\ne b$. The translate complements both outputs. One traveler has $ab=10$ and pays two. No vertex costs more.
+
+In $\mathcal B$, $0000\to0010\to1010\to1011$ costs one. At either solution with $y=1$, flipping an input fails both equations and flipping an output fails one plus an extra clause. Every other distinct pair thus costs two. The translate by $0111$ gives price defect one. Every admissible comparison includes a price of two, so there is no shared excess. Neither statistic dominates the other.
+
+\newpage
+\section{A separation at density 4.2}\label{vi:random}
+Here is the question the small record left me. Is it possible, in a random formula, to have ample room to move, to need no detour in either place, and still to have no way to move together at zero cost?
+
+Take $m=\lfloor\alpha n\rfloor$, $\alpha=4.2$, independent clauses. Each uses three distinct uniformly chosen variables with independent fair signs. Triples may recur. A coordinate $d$-face fixes all but $d$ bits and includes \emph{every} choice on those bits. With high probability means with probability tending to one as $n$ tends to infinity.
+
+\begin{theorem}[One component, many incompatible orders]\label{vi:many}
+Fix any integer $r\ge1$ before taking the limit, and set $d=\lfloor0.00217n\rfloor$. With high probability one component of $S$ contains $2^r$ disjoint coordinate $d$-faces $F_b$, indexed by $b\in\{0,1\}^r$, and their translates under each of at least $2^d$ distinct masks $t$. For each such mask the $2^{r+1}$ original and translated faces are disjoint. For $b\ne c$, $p\in F_b$, $q\in F_c$:
+\begin{enumerate}
+\item Both $p\to q$ and $p\oplus t\to q\oplus t$ have zero-cost walks of Hamming-minimal length.
+\item In the common zero graph on $S\cap(S\oplus t)$ the original faces lie in distinct components. In fact
+\[
+                 \Delta_t(p,q)=0,\qquad \Gamma_t(p,q)=1 .
+\]
+\item In the common graph at budget one, $F_b$ and $F_c$ can be joined by $2^d$ vertex-disjoint paths, the maximum possible.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{How much of this is replication?}
+For two fixed faces that is at least $2^{3d}$ ordered triples $(p,q,t)$. The spare coordinates replicate the comparison; they do not give independent obstructions. The translated face as a set can even be the same for all these masks. Choosing complementary spare words at the endpoints and toggling all spare bits makes both the trip and the translation change at least $d$ coordinates.
+
+\paragraph{Input and proof plan.}
+I use one external probabilistic input: satisfiability with high probability at a fixed density strictly above $4.2$. This follows from Achlioptas and Vorobyev~\cite[Theorem~1.1(i), p.~2]{av}, using their model on p.~1 and stated threshold for $k=3$. I use that preprint as a theorem, not as a source of any connectivity assertion. The next four steps establish the obstruction, free its variables, recover spare directions and count occurrences.
+
+\paragraph{An incidence control.}
+The obstruction can be chosen on disjoint cycles with every cycle variable occurring with both signs outside the cycles. The spare bits can be chosen to occur at least twice. I do not assume persistence under any further reduction of the instance.
+
+\newpage
+\subsection{A cycle whose missing link changes places}
+Take $\ell\ge3$ and $2\ell$ distinct variables. Write the clauses, in local bit labels, as
+\[
+                  (\neg x_i\vee x_{i+1}\vee g_i),\qquad i\bmod\ell .
+\]
+The $x_i$ carry the data. Setting $g_i=1$ turns off the instruction $x_i\Rightarrow x_{i+1}$. In a signed formula this labeling is possible exactly when the two occurrences of each data variable on the cycle have opposite signs. Complement individual bits as needed. This relabeling commutes with every XOR translation.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Guards $(g_1,g_2,g_3)$ & Active implications & A free order from $000$ to $111$\\
+\midrule
+$100$ & $x_2\Rightarrow x_3\Rightarrow x_1$ & $1,3,2$\\
+$011$ & $x_1\Rightarrow x_2$ & $2,1,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the two pictures together the missing links are all put back. Even if the guards change along a shared walk, they are opposite in the two pictures at every step.
+
+\begin{lemma}[Cycle mechanism]\label{vi:mechanism}
+Remove $r$ such cycles on disjoint variables. Suppose the remaining formula has a solution face free on all their variables and on $d$ other bits $D$. Restoring the cycles gives the face and route conclusions of Theorem~\ref{vi:many} deterministically.
+\end{lemma}
+\begin{proof}
+On each cycle fix a guard word containing both values. Set every data bit of cycle $j$ to $b_j$ and let $D$ vary. This defines $F_b$. Flip all guards, no data, and any subset of $D$ to define $t$. Each phase and its translate are joined at zero by changing guards and spare bits while data are constant.
+
+For either guard setting separately the active edges form a union of directed paths and isolated vertices. To change a cycle from zeros to ones, set destinations before sources; reverse the order to go back. Change one cycle at a time and flip each differing spare once. These are shortest free walks.
+
+In a common free walk every implication must hold: one of the paired guards is always zero. This forces constant data around each cycle at every step, even outside the face. A single flip cannot change a constant phase to the other one. This rules out \emph{all} common free detours.
+
+At budget one, change consecutive data bits around one cycle at a time. There is at most one $1\to0$ edge in the whole collection, hence at most one failure per traveler. The remainder is satisfied throughout. For the packing, keep each spare word fixed and use this same phase order for every word. Distinct words separate the paths; the face size bounds their number.
+\end{proof}
+
+\newpage
+\subsection{Freeing a fixed set together}
+Being able to set each variable separately would not be enough. I need one outside assignment that works for all settings at once. Here and below a fixed set is specified independently of the random remainder.
+
+\begin{lemma}[A fixed number of pins]\label{vi:pins}
+Let $G$ have $\lfloor\alpha n\rfloor+c$ independent random clauses as in Theorem~\ref{vi:many}, and $b$ additional independent uniform signed unit clauses. For every fixed integer $c$ and fixed $b\ge0$, $G$ is satisfiable with high probability.
+\end{lemma}
+\begin{proof}
+Induct on $b$, proving the statement for each fixed $c$ at every step. For $b=0$ use the cited threshold at, for example, $4.21$, and delete excess clauses. On the event $A$ that $G$ is satisfiable, let $f$ count the coordinates constant across \emph{all} its solutions; set $f=0$ off $A$.
+
+A fresh random triple clause rejects every solution precisely when all three variables are constant and the signs oppose their fixed values. Indeed a variable attaining both values already offers a solution making its own literal true. The induction hypothesis for $b$ at shift $c+1$ gives
+\[
+ {\mathbb E}\left[{\bf1}_A\frac{\binom f3}{8\binom n3}\right]
+ ={\mathbb P}(A,\ G\text{ becomes unsatisfiable after one more triple})=o(1).
+\]
+For each fixed $\delta>0$, the ratio is bounded below away from zero on $f\ge\delta n$ for large $n$. Hence $f/n\to0$ in probability and, by boundedness, in mean. An independent signed unit kills a satisfiable instance with conditional probability $f/(2n)$ given $G$. Together with $\mathbb P(A^c)=o(1)$ this proves the next step.
+\end{proof}
+
+\begin{lemma}[A common outside assignment]\label{vi:free}
+For fixed $k,c$ and any prescribed set $U$ of $k$ variables, a formula of $\lfloor\alpha n\rfloor+c$ random triples has, with high probability, a solution face free on $U$.
+\end{lemma}
+\begin{proof}
+A clause meets two or more members of $U$ with probability $O_k(n^{-2})$, so with high probability none does. The number $J$ meeting $U$ once has bounded expectation. Condition on the hit types of all slots, with no multiple hit. From each single hit choose one of the two outside literals uniformly and independently and insist that it be true. These $J$ literals are independent uniform signed units on the $n-k$ outside variables, independent of the untouched random triples.
+
+For $J\le L$ fixed, the count of untouched triples differs from $\lfloor\alpha(n-k)\rfloor$ by one of finitely many bounded shifts. Lemma~\ref{vi:pins} applies to each possibility. A satisfying outside assignment now works for every choice on $U$. Take $n\to\infty$ first and then $L\to\infty$, using $\mathbb P(J>L)=O_k(1/L)$. Success with the extra random choices implies existence without them.
+\end{proof}
+
+\newpage
+\subsection{Enlarging the face without using absent variables}
+The following is the zero-failure specialization of the uniform estimates in Lemma~\ref{i:inputs}. I include the estimates because a bounded number of clauses has been set aside.
+
+\begin{lemma}[Spare directions]\label{vi:spare}
+In Lemma~\ref{vi:free} we may enlarge the free set to $U\cup D$ with $D$ disjoint from $U$, $|D|=d$, and each variable in $D$ occurring at least twice. No clause contains two members of $D$ or a member of each set.
+\end{lemma}
+\begin{proof}
+Join two variables if they occur in a common clause. A bit supports a clause at a given solution if its literal is the sole true one there. With high probability every solution has more than $un$ unsupported bits, $u=0.018$. To see this for all solutions at once, first use a Poisson number of clauses of mean $\tau n$, $\tau=4.4$. At a fixed assignment the failure category has probability $1/8$ and support of each specified bit has probability $3/(8n)$. These categories are disjoint. Poisson splitting gives independent failure and unsupported counts with laws
+\[
+ \operatorname{Pois}(\tau n/8),\qquad \operatorname{Bin}(n,e^{-3\tau/8}).
+\]
+Take the probability of no failure and the binomial lower tail, divide by the probability of the exact clause count and sum over assignments. By Stirling's formula the upper exponent per variable is
+\[
+ \ln 2-\tau/8-D_{\rm KL}(u\Vert e^{-3\tau/8})
+       +\alpha\ln(\alpha/\tau)+\tau-\alpha+o(1)<-0.001
+\]
+eventually. Here $D_{\rm KL}$ is Bernoulli relative entropy in nats. Fixed shifts do not change the limit.
+
+Put $p=0.0176$ and $q=\lfloor pn\rfloor$. For a fixed $q$-set, the number $Y$ of its pairs in one clause is $0,1$ or $3$. Sampling without replacement gives $\mathbb E8^Y\le1+21p^2+511p^3$. A union bound and exponential Markov inequality give upper exponent per variable for some such set spanning at least $0.0625n$ edges
+\[
+ H(p)+\alpha(21p^2+511p^3)-0.0625\ln 8+o(1)<-0.002
+\]
+eventually, with $H$ binary entropy in nats. Repeated pairs can only increase the count used in this bound.
+
+The fraction of variables of degree below two tends in probability to $13.6e^{-12.6}<0.00005$ by the binomial law and bounded differences (one slot changes the count by at most six). A binomial tail and union bound give maximum clause degree at most $\lceil\ln n\rceil$ with high probability. At one completion in Lemma~\ref{vi:free}, remove bits of degree below two, $U$ and its $O_k(\ln n)$ neighbors. Select $q$ remaining unsupported bits. In their graph with $e$ edges take vertices preceding all neighbors in a random order. The expected independent set size is $\sum_i(1+\deg i)^{-1}\ge q^2/(q+2e)$, exceeding $d$ eventually since $p^2/(p+0.125)>0.00217$. Take $d$ of them. Each clause they touch retains a fixed true literal outside $U\cup D$.
+\end{proof}
+
+\newpage
+\subsection{Finding the cycles without conditioning on a search}
+\begin{proof}[Completion of the proof of Theorem~\ref{vi:many}]
+Fix $\ell\ge3$ and $r$. First count all the cycles in Lemma~\ref{vi:mechanism} with distinct slots and $2\ell$ distinct variables per cycle, identifying rotations and reversals. With $(a)_j=a(a-1)\cdots(a-j+1)$ their count $X$ has mean
+\[
+ \mathbb E X=\frac{(n)_{2\ell}(m)_\ell}{2\ell\,{\binom n3}^{\ell}\,2^\ell}
+ \longrightarrow \lambda=\frac{(3\alpha)^\ell}{2\ell}.
+\]
+The labels specify the data cycle and its guard per edge. Every slot needs its prescribed unordered triple. The $\ell$ opposite-sign tests concern disjoint occurrences; each passes with probability $1/2$.
+
+\paragraph{An extra requirement.}
+Count in $Y$ only cycles where \emph{every data and guard variable occurs with both signs in other slots}. For any fixed $h$ distinct signed literals, a fresh clause misses all $h$ with probability $1-3h/(2n)+O_h(n^{-2})$. Across $m-O(1)$ independent slots the limit is $e^{-3\alpha h/2}$. Inclusion-exclusion over the $4\ell$ required signs therefore gives
+\[
+ \mathbb E Y\longrightarrow \mu_\ell=\lambda(1-e^{-3\alpha/2})^{4\ell}.
+\]
+For two disjoint cycles, the corresponding probability has exponent $8\ell$ instead of $4\ell$: neither contributes signs to the other. The mean number of ordered disjoint pairs before this requirement tends to $\lambda^2$ by the same falling-factorial count. Their contribution to $\mathbb E[Y(Y-1)]$ thus tends to $\mu_\ell^2$.
+
+\paragraph{Overlaps.}
+Two distinct realized cycles sharing a variable or slot have a connected incidence union with $v$ variables, $j$ clause slots and $3j$ edges. It contains two distinct simple cycles: the data and slots specify each cyclic spine, and the remaining neighbor of each slot determines the guard. Thus $3j-(v+j)+1\ge2$, or $v\le2j-1$. Each of finitely many types has $O_\ell(n^{v+j})$ labelings of probability $O_\ell(n^{-3j})$ apiece. The expected number of intersecting pairs is $O_\ell(1/n)$ even before the extra requirement. Hence $\operatorname{Var}Y\to\mu_\ell$.
+
+\paragraph{The order of conditioning.}
+For each prescribed disjoint ordered $r$-tuple expose \emph{only its slots}, without the sign requirement outside. The other $m-r\ell$ clauses are still independent uniform clauses. Lemma~\ref{vi:spare} applies with $k=2r\ell$, $c=-r\ell$ and failure probability $o(1)$ uniform by relabeling. The expected number of disjoint tuples before the extra requirement is at most $(\mathbb E X)^r$ by independence on disjoint slots. Thus the expected number of bad tuples is $o(1)$, covering also those retained in $Y$.
+
+Except with probability $o(1)$ there are no overlaps or bad tuples. For $\mu_\ell>r$, Chebyshev and Lemma~\ref{vi:mechanism} bound the limiting upper failure probability by $\mu_\ell/(\mu_\ell-r)^2$. The theorem does not prescribe $\ell$. Send $\ell$ to infinity \emph{after} the limit superior in $n$; the bound vanishes since $3\alpha(1-e^{-3\alpha/2})^4>1$.
+\end{proof}
+
+\newpage
+\section{Why the outside cannot lower the price}\label{vi:restriction}
+
+Isolating a set of clauses need not give a faithful picture of a route. Dropping clauses can make an ordinary barrier disappear. The common outside assignment gives a stronger conclusion than I needed for the cycles.
+
+\begin{proposition}[Exact restriction]\label{vi:restrict}
+Split the cost into $V(z)=P(z_U)+R(z)$, with $P,R\ge0$. Suppose $R$ vanishes on an entire coordinate face free on $U\cup D$, with $D$ disjoint from $U$. Write $i(u,w)$ for the point of this face with values $u,w$ on $U,D$. For any two such points $p=i(u,w)$, $q=i(v,w')$, and any mask $t$ supported on $U\cup D$,
+\[
+ \begin{aligned}
+ B_V(p,q)&=B_P(u,v),\\
+ B_{\max(V,V(\,\cdot\,\oplus t))}(p,q)
+ &=B_{\max(P,P(\,\cdot\,\oplus t_U))}(u,v).
+ \end{aligned}
+\]
+Here the minimum peak is defined for arbitrary endpoints. The equalities determine both defects upstairs without requiring four distinct projections downstairs.
+\end{proposition}
+\begin{proof}
+Project any walk to $U$, erasing consecutive repeats. Each remaining step flips one bit; projection commutes with translation using the restricted mask. Nonnegative $R$ makes the projected peak no larger for either cost. Conversely lift a minimizing projected walk to the face with spare bits fixed at $w$, then change them to $w'$ at $v$. Neither the lift nor its translate leaves the face. The final spare moves repeat an endpoint cost already included in the maximum. This proves both reverse inequalities.
+\end{proof}
+
+\paragraph{What has grown, and what has not.}
+The $2^r$ phases are incompatible at zero. They need only one failure in common, however many cycles differ, because one can change the cycles in succession. The $2^d$ spare words increase capacity and multiplicity, not the height of the obstruction. Theorem~\ref{vi:many} gives no rate for growing $r$, no estimate of the fraction of random pairs with this behavior, and no assertion about the global maximum of either defect at $4.2$ beyond $\Gamma_{\max}\ge1$ with high probability.
+
+\paragraph{A scale check.}
+Use a cheapest ordinary walk for the cheaper of the two trips, translating it back if necessary. This gives, with $\deg(i)$ counting clause occurrences,
+\[
+ \Delta_t+\Gamma_t=\cost_t-\min\{a,a'\}
+ \le\max_z|V(z)-V(z\oplus t)|
+ \le \sum_{i:t_i=1}\deg(i).
+\]
+Only clauses touched by the mask can change. A constant number of low-degree toggles cannot create a linear shared cost. Nor does a large mask force one: the spare toggles in Theorem~\ref{vi:many} need not change a single price.
+
+\newpage
+\section{The algebra inside the same component}\label{vi:algebra}
+Recall why three solutions of a parity system always produce another one: $A(p\oplus q\oplus z)=b\oplus b\oplus b=b$. The very cycles that separate shared walks give an exact count of failures of this operation.
+
+\begin{corollary}[A missing corner on each cycle]\label{vi:squares}
+In the construction of Theorem~\ref{vi:many} there is a coordinate $(2r+d)$-face on which the full energy, in local labels, is exactly
+\[
+                  V=\sum_{j=1}^r X_jY_j.
+\]
+Its zero set $T$ has $3^r2^d$ points, all in the same ordinary component as the original faces. If $P,Q,Z$ are independent uniform points of $T$, then
+\[
+ V(P\oplus Q\oplus Z)\ \sim\ \operatorname{Bin}(r,2/9),\qquad
+ \mathbb P(P\oplus Q\oplus Z\in S)=(7/9)^r .
+\]
+\end{corollary}
+\begin{proof}
+Choose one position $i$ on each cycle $j$. Fix the other data bits at zero and the other guards at any fixed values. Leave $X_j=x_i$ and $Y_j=1-g_i$ free. Only the outgoing clause can fail, and it fails precisely at $X_jY_j=1$. The remainder stays satisfied. Each three-corner set is connected to the all-zero data phase; there the fixed guards can be changed freely.
+
+The three allowed words on each square are $00,01,10$. Of their $27$ ordered triples exactly the six with three different entries give $11$ under XOR. Repeated entries cancel to leave the third. The squares are independent under uniform sampling from the product; the spare bits contribute no failures. Complementing a bit commutes with ternary XOR applied in all three arguments.
+\end{proof}
+
+\paragraph{The same masks, without sampling.}
+Choose the guard word on each cycle to be one only at the selected $i$. Use three parallel $d$-faces: all-zero data with those guards, all-zero data with the opposite guards, and the original guards with just $x_i=1$ on each cycle. All three lie in the same solution component. The third is reached from the first by changing the selected data bits. Take \emph{any} one point from each. XOR of the first two gives a mask from Theorem~\ref{vi:many}; applying it to the third costs exactly $r$. This gives $2^{3d}$ ordered witnesses, with no sampling assumption.
+
+\begin{plain}
+The same translation can charge $r$ at a specified intermediate word and only one on the best shared walk. A walk need not take all of those steps at once. The binomial law is for the displayed region, not for uniform solutions of the entire formula.
+\end{plain}
+
+\newpage
+\section{A control: many missing corners, no route penalty}\label{vi:control}
+An experiment that samples solutions and counts ternary failures has a confounder even if it samples perfectly. A clause on three otherwise unused variables already makes some triples fail. It cannot obstruct a common route between solutions.
+
+\begin{proposition}[Isolated clauses]\label{vi:isolated}
+Let $M$ be the number of clause slots whose three variables occur in no other clause. For the random model of Theorem~\ref{vi:many},
+\[
+                M/n\ \xrightarrow{\mathbb P}\ \alpha e^{-9\alpha}>0 .
+\]
+In any satisfiable instance, sample three solutions independently and uniformly, either from all solutions or from any one ordinary solution component. Conditional on the formula and this choice of population, the number of isolated clauses failed by their XOR has law $\operatorname{Bin}(M,6/49)$. Yet deleting all these factors and projecting endpoints and mask preserves both ordinary prices and the shared price.
+\end{proposition}
+\begin{proof}
+A specified slot is isolated with probability
+\[
+ \left(\binom{n-3}3\bigg/\binom n3\right)^{m-1}\to e^{-9\alpha}.
+\]
+For two specified slots the probability is
+\[
+ \frac{\binom{n-3}3}{\binom n3}
+ \left(\binom{n-6}3\bigg/\binom n3\right)^{m-2}\to e^{-18\alpha}.
+\]
+The second moment gives the claimed concentration. At $4.2$ the limiting fraction is extremely small; this is an asymptotic control.
+
+Relabel each isolated triple so its forbidden word is $000$. Its seven allowed words are connected. Both the solution set and each solution component split as products with these seven-point factors. In any factor, two different nonzero words have a nonzero XOR. The third must equal that XOR for the clause to fail. The probability is $(6/7)(1/7)=6/49$, independently across factors.
+
+For a shared walk the factor excludes at most two vertices: $000$ and its translate. The three-cube remains connected. Indeed, choose a coordinate where the two deleted words differ; each square layer loses one point and at least two joining edges remain. With one deletion the conclusion is immediate. Thus one can first adjust all isolated factors, one at a time, at zero cost for both travelers, then hold them at their final values along any projected walk. Projection cannot increase either cost. This proves equality, also for ordinary walks by setting the mask to zero.
+\end{proof}
+
+\paragraph{The distinction.}
+For every component the conditional chance of global ternary closure on one triple is at most $(43/49)^M$, simultaneously. This bound can vanish for reasons wholly unrelated to the route penalty. The cycle proof still works after these isolated clauses are removed: its variables occur elsewhere, and its lower bound uses only the retained cycle clauses.
+
+\newpage
+\section{Where the price itself changes}\label{vi:ringssec}
+The one-sided controls in the \href{\base/joint-support/REGISTRATION.md}{joint-support registration} give the opposite answer. They are structured formulas, not additional random draws. Put a bit $u_i$ at each position of a ring, with indices starting at zero modulo $n$. The $i$th clause is
+\[
+                 \neg u_i\ \vee\ u_{i+s}\ \vee\ u_{i+t}.
+\]
+For $A$ complement all the original bits first. For the other three, take $i$ to be the position of the negative literal. In this section $s,t$ are offsets.
+\begin{center}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Control & $s$ & $t$ & Repeated bits & Mask at 16 & Solutions at 16\\
+\midrule
+$A$ & 1 & 3 & $1100$ & \texttt{3333} & 4,674\\
+$C_0$ & 4 & 9 & $10$ & \texttt{5555} & 5,216\\
+$C_4$ & $-4$ & 5 & $10$ & \texttt{5555} & 5,216\\
+$C_9$ & $-9$ & $-5$ & $11110000$ & \texttt{0F0F} & 5,314\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read the repeated bits from position zero upward. Masks are hexadecimal. Complementing all bits only exchanges the members of either complementary pair.
+
+\begin{theorem}[Four rings]\label{vi:rings}
+For each row and every $n=2^j$, $j\ge4$, the solution graph consists of the isolated zero word and one connected group of all other solutions in the $u$ coordinates. The maximum price defect is exactly one.
+\end{theorem}
+\begin{proof}
+A nonempty support is legal precisely when every occupied site has an occupied successor of at least one of the two kinds. At least one offset is odd, so the corresponding directed edges alone form one cycle. Starting at any occupied vertex of a legal support, adjoin predecessors around that cycle, skipping those already present. Every addition has its own successor present and cannot spoil an earlier support. This joins the word to all ones at zero cost.
+
+The first step from zero fails one clause. Keep the first occupied vertex and add its predecessors as above. No site except possibly the first can lack a successor, so the price of leaving zero for all ones is exactly one.
+
+For the displayed mask $w$, the two successors at every site have opposite bits. This follows from their separation $2,5,9,4$, respectively, and the indicated periods. Thus $w$ and its complement are both nonempty solutions. The pair $0,\mathbf1$ costs one, while $w,\mathbf1\oplus w$ costs zero. Both displacements are $\mathbf1$ and no price exceeds one.
+\end{proof}
+
+\paragraph{What was saved.}
+The original $n=16$ walks from all true to all false have peak one. The saved cuts contain $1$, $5{,}215$, $5{,}215$ and $5{,}313$ masks, respectively. The complementary comparisons and the proof for the larger rings are deductions, not registered outcomes. No assertion here concerns the conjunctions $A\land C_j$.
+
+\begin{plain}
+The price statistic can give a positive answer. Its silence in the small random records is a fact about those records, not a general identity of cube walks.
+\end{plain}
+\newpage
+\section{What the pair test misses}\label{vi:extension}
+If I tell you that one displacement is cheap in one place and another displacement is cheap somewhere else, can their sum be expensive? A translation-invariant model of the prices cannot allow it. For walks between solutions the triangle inequality takes the stronger form
+\[
+ B(p,r)\le \max\{B(p,q),B(q,r)\},
+\]
+by concatenation. But that argument requires the two walks to meet. Cheaper examples elsewhere in the cube need not meet at all.
+
+\paragraph{A precise extension test.}
+Let $e$ run over the unordered distinct pairs of a finite solution set $S$ of size at least two. Write $v_e=p\oplus q$ and $b_e=B(p,q)$. A displacement model on $\F^n$ is a nonnegative function $w$ with $w(0)=0$ and $w(u+v)\le\max\{w(u),w(v)\}$. I allow zero between distinct points. Set
+\[
+ L_h=\operatorname{span}_{\F}\{v_e:b_e\le h\},\qquad
+ b^-_e=\min\{h\ge0:v_e\in L_h\},\qquad
+ \eta=\max_e(b_e-b^-_e).
+\]
+
+\begin{proposition}[Subdominant prices]\label{vi:subdominant}
+The greatest displacement model on the observed pairs lying below their prices is $b^-$. The least possible worst absolute error of a real-valued displacement model is $\eta/2$. In particular, exact extension is possible precisely when $\eta=0$. Where the opposite-pair test is defined, $\dd\le\eta$.
+\end{proposition}
+\begin{proof}
+Membership in the nested subspaces defines a first level for each vector in their union, with level zero at zero. Give all vectors outside the union the maximum recorded price. This is a displacement model because each sublevel is a subspace. Its restriction is $b^-$.
+
+If $v_e$ is a sum of vectors with prices at most $h$, every model below the data assigns $v_e$ at most $h$. This proves maximality. If a model instead has error at most $a$, it assigns $v_e$ at most $b^-_e+a$, but at least $b_e-a$. Thus $2a\ge\eta$. Adding $\eta/2$ to the first-level model at every nonzero vector attains this error and preserves the strong triangle inequality. Finally, equal displacements enter the span at the same time, no later than their cheaper price.
+\end{proof}
+
+\paragraph{Credit and interpretation.}
+This is the binary vector case of the subdominant matroid ultrametric construction of Ardila~\cite[Sections~3--5]{ardila}. The ground elements are solution pairs, with parallel elements for equal displacements. The pair test sees only the two-element dependencies. The extension test sees all of them. It is not a claim to a new approximation theorem.
+
+At zero budget $L_0$ is just the span of the single-bit directions used anywhere on a solution edge: decompose any zero walk into its steps. In Section~\ref{vi:records} the displayed bit projection is already a displacement model. Even this stronger price test therefore gives $\eta=0$ in each row with at least two solutions.
+
+\newpage
+\section{An exact separation between the two price tests}\label{vi:hidden}
+Take $n\ge6$ and choose a set $A$ of $\ell$ coordinates, $2\le\ell\le n-4$. For every unordered pair $\{i,j\}$ not contained in $A$ and every $k$ different from both, take the clause
+\[
+             \neg x_i\vee\neg x_j\vee x_k .
+\]
+This is a dense family. Its role is to test an implication between measurements, not to model the random panel.
+
+\begin{theorem}[A hidden additive obstruction]\label{vi:additive}
+The pair test gives $\dd=0$, but
+\[
+ \eta=H=\max_{\ell\le j\le n}
+ \left(\binom{j}{2}-\binom{\ell}{2}\right)(n-j)>0.
+\]
+In particular the discrepancy can grow even with exponentially many equal-displacement comparisons when $\ell=\lfloor n/2\rfloor$ and $n$ is large.
+\end{theorem}
+\begin{proof}
+Identify a word with its support $X$. Its cost is exactly
+\[
+ V(X)=\left(\binom{|X|}{2}-\binom{|X\cap A|}{2}\right)(n-|X|).
+\]
+The solutions are the cube of subsets of $A$, the singleton supports outside $A$, and the full set. All but the full set form one zero component: remove bits to reach the empty set. The full set is isolated.
+
+A walk from the full set to the empty set visits every size $j$. At fixed size the cost is smallest with as many positions of $A$ occupied as possible. Deleting the outside bits first realizes these minima simultaneously. Thus the price is exactly $H$, also the price from the full set to any solution in the other component, by zero-cost concatenation. The term at $j=n-1$ is positive.
+
+A displacement within the large component changes at most two outside bits. A displacement from the isolated solution changes at least $n-\ell-1\ge3$. So equal displacements never have different prices. Yet each coordinate occurs as an edge from the empty set to a singleton, making $L_0=\F^n$. The subdominant model assigns zero to the expensive trip too. This proves the formula for $\eta$.
+
+For $\ell=\lfloor n/2\rfloor$ and large $n$, even a fixed two-dimensional square on two bits of $A$ has $2^{\ell-2}$ distinct copies. Taking $j=\lfloor 3n/4\rfloor$ shows $H$ has order $n^3$.
+\end{proof}
+
+\paragraph{Is the missing comparison the whole explanation?}
+Every positive-price displacement above comes from a pair with the isolated solution and occurs only once. If desired, take the product with one unused bit. Every old displacement then occurs twice. More generally each nonzero full displacement that occurs has at least two unordered representatives, by translating the unused bit (for that bit alone, use two different base solutions). Projection and lifting preserve every price, including zero. The same $\dd=0$ and $\eta=H$ persist. The extra bit is a replication control, not a new source of rigidity.
+
+\newpage
+\section{How expensive can a common route be?}\label{vi:scale}
+
+In this final construction the data variables collectively make a common route expensive, even when \emph{all} prices between solutions are zero. For fixed $t$, write $U_h=\{V\le h\}$. Two separately affordable trips have a common route at $h$ exactly when their first pair of endpoints is joined in the induced graph on
+\[
+ U_h\cap(U_h\oplus t).
+\]
+Indeed every intermediate word must be affordable together with its translate. For parity equations $Az=b$ scored by failed equations, an admissible $t$ has $At=0$. Translation preserves every failed equation, so $\gap_t=0$. This statement uses the energy, not just the set of solutions.
+
+\begin{theorem}[A linear cost for the same instructions]\label{vi:linear}
+There are connected, bounded-occurrence 3-CNF formulas on $n$ variables with no repeated variable triples, pure literals or redundant clauses, with a connected solution graph and $\dd=\eta=0$, but with an admissible comparison having $\gap_t\ge c n$ for an absolute $c>0$.
+\end{theorem}
+\begin{proof}
+Let $G$ be a simple connected cubic graph on $N$ vertices. Orient each edge arbitrarily for notation. Use a data bit $x_i$ per vertex and two private bits $a_e,b_e$ per edge. For $e=(i,j)$ impose
+\[
+ (\neg x_i\vee x_j\vee a_e),\qquad
+ (x_i\vee\neg x_j\vee b_e),\qquad
+ (\neg a_e\vee\neg b_e\vee x_i).
+\]
+There are $n=4N$ bits and $9N/2$ clauses. The incidence graph is connected, the triples are distinct, every bit occurs with both signs and at most nine times in total.
+
+For fixed data the allowed selector pairs $a_eb_e$ are
+\[
+\begin{array}{c|cccc}
+x_ix_j&00&01&10&11\\\hline
+a_eb_e&00,01,10&01&10,11&00,01,10,11 .
+\end{array}
+\]
+Each clause is essential. On a chosen edge use $(x_ix_j,a_eb_e)=(10,00),(01,00),(00,11)$ to fail only the first, second or third clause, respectively. Every other edge admits selectors for any fixed data.
+
+Each list is connected by single-bit moves and the lists for any two adjacent data patterns intersect. Thus for any one data flip, set the incident selectors to shared values independently, then flip the bit. Each fixed-data fiber is connected, so all solutions communicate at zero cost.
+
+Take the trip from all-zero data to all-one data with every selector initially and finally $10$. Translate by toggling all selector bits and no data bits, so the other trip uses $01$ at both ends. These are four distinct solutions. At any shared step, each edge with unequal data requires $a_e=1$ for $10$ or $b_e=1$ for $01$. Exactly one traveler fails that particular clause, whatever the selector settings. Thus $V(z)+V(z\oplus t)\ge|\partial X|$, the number of edges leaving the current set $X$ of data ones.
+
+Every route reaches $|X|=N/2$. For the unnormalized Laplacian gap $\lambda_2$, the centered indicator of $X$ gives $|\partial X|\ge\lambda_2 N/4$. One traveler therefore pays at least $\lambda_2 N/8=\lambda_2 n/32$. Use the infinite cubic bipartite Ramanujan family of Marcus, Spielman and Srivastava~\cite[Theorem~5.5]{mss}, for which $\lambda_2\ge3-2\sqrt2$.
+\end{proof}
+
+\begin{plain}
+The linear price here is for following the same instructions. The ordinary price is zero. Even finding one solution is immediate: set every bit to zero. A large shared-route excess alone cannot certify computational hardness.
+\end{plain}

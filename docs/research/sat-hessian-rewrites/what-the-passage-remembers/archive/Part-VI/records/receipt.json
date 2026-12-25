@@ -1,0 +1,24 @@
+{
+  "check": "a5b1b63da6f6a26b059b44071b4fbade19af19ca419b23d3332eb081690c4a31",
+  "inputs": "0ce2646e92599f44c5e474f509c292805c11168657fb4d13ec57eaee8c951180",
+  "outputs": {
+    "auxv.csv": "dabb5ef3b435b2c7df714ea552eda966c3a59d62f736a6d5a0d78bb5b349d240",
+    "bounds.csv": "016bbc5cc51331791b50d247db1cdc5e43f799741bf7d25da651889bde0ac8ab",
+    "census.csv": "c573a45938baea5e8b51a1c2ec61c6574c7c716abaf8bd3961ad061b1dfc5366",
+    "cube.csv": "dc0826cdc11ab9e6c6d0a7e63f7226ce2d2577c7ad4c43c5d1579ee550eaae9c",
+    "dag.csv": "fa66d2a79abab1abab6721647c4ad50921b63f2be286a2aedfae759214300e8c",
+    "endpoints.csv": "95ce437d730744f9027957018a3556522912e41d82468908c1bdb3b779ce53f0",
+    "faces.csv": "f23e487af510f540e03fd85aacf9d25b23451d3b427a51c0726602c2a2865719",
+    "identity.csv": "3e1d0f23c7e0b158cce3b70d248fbbf04a20ed73ea1f59f0ad3ce04662048e0e",
+    "midpoint.csv": "78a10441beee72b7a220cbc1466bd834af8d22f1d96518451befab9093112535",
+    "registered.csv": "09a67f3b83e34f25d461ccc38b32a2b316057ce285fc43092a61f8f9a3fd0c23",
+    "shells.csv": "cb5fe9427b600c5179d02f795ec81f19a26943cbbdcdd4fddb8a5de875823b5c",
+    "sizes.csv": "163d48ff9c692b779459c486ce875e907e737caf8f5c4fc213983934aa52a1ba",
+    "switches.csv": "f81b886c8cb2988e88faa93f7b04e141b408a7ca5df48ef579cc91b13048b1be",
+    "transport.csv": "f4937e75b751e516e18f4d4a8ac0483be79f435cf955b454f6b0c35812f7b5e4"
+  },
+  "pin": "452f2a8b736cb2c53e83701af7ddd6aa63dd218c",
+  "protocol": "7feca3393394b989db13b7d9e86e1f8c6008788f51d1d62fdeb21938f9514665",
+  "reference_budgets": 198,
+  "transport_pass": 827
+}

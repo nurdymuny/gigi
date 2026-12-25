@@ -39,7 +39,7 @@ I work in the reduced homogeneous SU(2) model of [The Lowest Note](../papers/ym-
 radius one with stretch $t>1$. Units are reduced: frequencies are half the Yang–Mills ones. The three rows
 $q_1$ (axial) and $q_2,q_3$ (transverse) are colour vectors in $\mathbb R^3$, the bracket is the cross product, and
 
-$$F_i=\omega_i q_i-g\,q_j\times q_k\ \ \text{(cyclic)},\qquad \omega=\Big(\sqrt t,\ \tfrac1{\sqrt t},\ \tfrac1{\sqrt t}\Big),\qquad H=-\tfrac12\Delta+\tfrac12\sum_i\lvert F_i\rvert^2$$
+$$F_i=\omega_i q_i-g\thinspace q_j\times q_k\ \ \text{(cyclic)},\qquad \omega=\Big(\sqrt t,\ \tfrac1{\sqrt t},\ \tfrac1{\sqrt t}\Big),\qquad H=-\tfrac12\Delta+\tfrac12\sum_i\lvert F_i\rvert^2$$
 
 on colour singlets. At the origin two pair states share the harmonic energy $2v$, $v=1/\sqrt t$: **Helike**, the
 charge-two pair built from $q_+\cdot q_+$ with $q_+=(q_2+iq_3)/\sqrt2$, and the **neutral breathing pair**. Write
@@ -61,7 +61,7 @@ $$u=\sqrt{At/C},\qquad v=\sqrt{B/(tD)},\qquad p=\sqrt A/D,\qquad q=\sqrt{B/(CD)}
 Working note: [What Survives the Projection?](what-survives-the-projection-2026-12-24.pdf) (12 pages).
 
 - **Weighted chord decomposition (Theorem 2.1). PROVED; COMPUTED.** For a unitary product $W=U_1\cdots U_m$ with
-  partial products $P_i$, chords $D_i=P_i-P_{i-1}$, cost $w(U)=1-N^{-1}\mathrm{Re\,tr}\,U$ and weights
+  partial products $P_i$, chords $D_i=P_i-P_{i-1}$, cost $w(U)=1-N^{-1}\mathrm{Re\thinspace tr}\thinspace U$ and weights
   $\alpha_i>0$, $\sum\alpha_i=1$,
 
   $$w(W)=\sum_i\frac{w(U_i)}{\alpha_i}-\frac1{2N}\sum_{i<j}\alpha_i\alpha_j\Big\lVert\frac{D_i}{\alpha_i}-\frac{D_j}{\alpha_j}\Big\rVert_F^2 .$$
@@ -74,7 +74,7 @@ Working note: [What Survives the Projection?](what-survives-the-projection-2026-
   tail note, a local working note, not a theorem of The Lowest Note.
 - **Best reciprocal fit (Proposition 5.1). PROVED.** $\min_{K=K^T}\lVert KQ-Y\rVert_F=\lVert\tfrac12(Q^TY-Y^TQ)\rVert_F$.
 - **Matching (Section 6). PROVED.** In kinetic coordinates $V=\tfrac12\lvert f\rvert^2$ with
-  $f_1=ux-gp\,y\times z$, $f_2=vy-gq\,z\times x$, $f_3=vz-gq\,x\times y$, and $f$ is a gradient exactly when $p=q$,
+  $f_1=ux-gp\thinspace y\times z$, $f_2=vy-gq\thinspace z\times x$, $f_3=vz-gq\thinspace x\times y$, and $f$ is a gradient exactly when $p=q$,
   that is $AC=BD$. The mismatch is $d=(p-q)^2/(pq)$.
 - **The local carrier at the Maurer–Cartan well (Theorem 7.1). PROVED; COMPUTED.** With $L=\sqrt{u^2+2uvd}$ and
   $J=(u+v)^2+uvd$, the six frequencies there are $c_\mp=(\sqrt{L^2+8uv}\mp L)/2$ (neutral), $\sqrt J$ twice
@@ -83,7 +83,7 @@ Working note: [What Survives the Projection?](what-survives-the-projection-2026-
   about $10^{-9}$.
 - **The origin coefficients (Theorem 8.1). PROVED; COMPUTED.** With $\kappa_{\rm ad}=2$,
 
-  $$\delta_H=\frac{\kappa_{\rm ad}(p-q)^2}{2v(u+2v)},\qquad \delta_H-\delta_C=\frac{2\kappa_{\rm ad}\,q}{uv}\Big(p+\frac vu\,q\Big)>0 .$$
+  $$\delta_H=\frac{\kappa_{\rm ad}(p-q)^2}{2v(u+2v)},\qquad \delta_H-\delta_C=\frac{2\kappa_{\rm ad}\thinspace q}{uv}\Big(p+\frac vu\thinspace q\Big)>0 .$$
 
   At unit weights $\delta_H=0$ and the splitting is $4(1+1/t)$, so $16/3$ at $t=3$. Both discrepancies, $Z-c_-$ and
   $\delta_H$, vanish exactly at matching.
@@ -100,8 +100,8 @@ Working note: [Does the Matching Survive?](does-the-matching-survive-2026-12-25.
   eigenvalue matches the list to $1.6\times10^{-14}$. In the extreme $j=1$ doublet the axial weight is 2 and the
   transverse weight is 0, giving $\mathcal W_1=32(t+3)^2/t$ and $\mathcal W_2=0$, and the vertex of the bottom $b$
   branch vanishes.
-- **An axial pole (Theorem 4.1). PROVED.** The first nonzero pair pole in the axial response sits at $\zeta_*=36/t$
-  (squared Yang–Mills frequency), with residue $4\sqrt t(t+3)^2/27$. At $t=3$, $\zeta_*=12=k_1$: the bare axial
+- **An axial pole (Theorem 4.1). PROVED.** The first nonzero pair pole in the axial response sits at $\zeta_\ast=36/t$
+  (squared Yang–Mills frequency), with residue $4\sqrt t(t+3)^2/27$. At $t=3$, $\zeta_\ast=12=k_1$: the bare axial
   coordinate is exactly resonant with a fast pair.
 - **Matching is not an identity of the shells (Theorems 5.1, 6.1). PROVED.** With proper-time kernels the matching
   defect is never constant on an interval of cutoffs for $t>1$. At $t=3$ its sign at large proper time is negative
@@ -125,10 +125,10 @@ protection is second order, since at $g^4$ a fast loop can connect two different
 **PROVED; COMPUTED.** In the colour-singlet, left-invariant free oscillator space, remove the eigenspace at $2v_0$
 ($v_0=1/\sqrt t$). The rest of the spectrum keeps the distance
 
-$$\delta(t)=\min\Big\{\sqrt{t+8}-\sqrt t-\frac2{\sqrt t},\ \frac1{\sqrt t}\Big\}>0,\qquad \delta(3)=\frac{\sqrt{33}-5}{\sqrt3}\approx0.430 .$$
+$$\delta(t)=\min\Big\lbrace \sqrt{t+8}-\sqrt t-\frac2{\sqrt t},\ \frac1{\sqrt t}\Big\rbrace >0,\qquad \delta(3)=\frac{\sqrt{33}-5}{\sqrt3}\approx0.430 .$$
 
 The vacuum is $2v_0$ away, two axial quanta $2(t-1)v_0$, an axial and a transverse quantum $(t-1)v_0$, three or more
-quanta at least $v_0$, and two fast quanta at least $2(f-v_0)$ with $f=\tfrac12\min(\sqrt{t+8}-\sqrt t,\,3/\sqrt t)$.
+quanta at least $v_0$, and two fast quanta at least $2(f-v_0)$ with $f=\tfrac12\min(\sqrt{t+8}-\sqrt t,\thinspace 3/\sqrt t)$.
 The comparison uses $(2t+1)^2-(t^2+8t)=(3t-1)(t-1)>0$. A single slow quantum with a single fast one cannot be left
 invariant. The bound is attained by two fast quanta, and for $t\ge9/2$ by two $j=1$ quanta at $3v_0$. The free
 reduced resolvent at $2v_0$ is therefore bounded by $1/\delta(t)$ whatever the cutoff. That controls denominators, not
@@ -152,7 +152,7 @@ $$\Delta_{\rm wt}=-4g^2\Big(\frac{pq}{uv}+\frac{q^2}{u^2}\Big)=-\frac{4g^2}{D}\B
 The axial kinetic weight $C$ drops out exactly. A common factor $Z$ in all four weights is absorbed by
 $g_R^2=g_0^2/Z$ (rescale the rows by $\sqrt Z$). With the residual weights $A=1+ag_R^2$, and so on,
 
-$$\Delta=-\frac{16}{3}g_R^2+\frac43\,(4d+a-b)\,g_R^4+O(g_R^6)\qquad(t=3).$$
+$$\Delta=-\frac{16}{3}g_R^2+\frac43\thinspace (4d+a-b)\thinspace g_R^4+O(g_R^6)\qquad(t=3).$$
 
 The splitting and the matching are different measurements: $AC/BD$ against $D^{-1}(1+B/(At))$. Two cautions kept me
 honest here.
@@ -172,7 +172,7 @@ $Z_i=-c_i^{-1}\chi(2L_s/\lambda_1)\mathcal B_i$ for $i=2,3$, with $c_2=c_3=2v_0$
 $\chi(x)=e^{-x/(1-x)}$ on $[0,1)$, zero beyond. To first order $Z_i$ is the homogeneous row $M_i=2gq_i$ after linear
 flow. With $Z_+=(Z_2+iZ_3)/\sqrt2$ and the complex bilinear adjoint product,
 
-$$\mathcal O_4=\Big(\frac1{\mathrm{Vol}}\int Z_+\cdot Z_+\,dV\Big)^2,\qquad \mathcal G(\tau)=\big\langle\overline{\mathcal O_4(\tau)}\,\mathcal O_4(0)\big\rangle .$$
+$$\mathcal O_4=\Big(\frac1{\mathrm{Vol}}\int Z_+\cdot Z_+\thinspace dV\Big)^2,\qquad \mathcal G(\tau)=\big\langle\overline{\mathcal O_4(\tau)}\thinspace \mathcal O_4(0)\big\rangle .$$
 
 It is gauge invariant, carries axial charge four, and uses neither of the two levels being ordered. Times are fixed,
 with no large-time limit, because two extreme $j=2$ fast quanta of equal sign make a charge $\pm4$ singlet at exactly
@@ -180,7 +180,7 @@ $4v_0$, the energy of four equal-helicity slow quanta.
 
 **Theorem 4.1 (independent harmonic calibration). PROVED; COMPUTED.** With
 
-$$K_s(m,\tau)=2\int_{\mathbb R}\frac{d\xi}{2\pi}\,\cos(\xi\tau)\,\frac{e^{-8s(\xi^2+v_0^2)}}{\xi^2+m},\qquad \mathcal G_{\rm harm}(\tau)=120\Big[2\,\frac{g^2}{D}\,K_s(m,\tau)\Big]^4,\quad m=v^2,$$
+$$K_s(m,\tau)=2\int_{\mathbb R}\frac{d\xi}{2\pi}\thinspace \cos(\xi\tau)\thinspace \frac{e^{-8s(\xi^2+v_0^2)}}{\xi^2+m},\qquad \mathcal G_{\rm harm}(\tau)=120\Big[2\thinspace \frac{g^2}{D}\thinspace K_s(m,\tau)\Big]^4,\quad m=v^2,$$
 
 the equation $K_s(\hat m,\tau_1)/K_s(\hat m,\tau_2)=(\mathcal G_1/\mathcal G_2)^{1/4}$ has at most one root, because
 the kernel ratio increases strictly in $m$, from 1 to $\exp[(\tau_2^2-\tau_1^2)/(32s)]=e^3$. For harmonic data the
@@ -199,12 +199,12 @@ $C$ dropped out with the algebra, and $D$ drops out with the calibration. My che
 $\Delta=-Ly+J_\Lambda y^2+o(y^2)$, relative corrections $h_{i}y$ to $\mathcal G(\tau_i)$ and
 $l_i=\partial_m\log K_s(v_0^2,\tau_i)$. Then
 
-$$\Delta=-Lx+\mathcal I_\Lambda x^2+o(x^2),\qquad \mathcal I_\Lambda=J_\Lambda+L\,r_\Lambda,\qquad r_\Lambda=\frac{l_1h_2-l_2h_1}{4(l_1-l_2)},$$
+$$\Delta=-Lx+\mathcal I_\Lambda x^2+o(x^2),\qquad \mathcal I_\Lambda=J_\Lambda+L\thinspace r_\Lambda,\qquad r_\Lambda=\frac{l_1h_2-l_2h_1}{4(l_1-l_2)},$$
 
 which is unchanged by $y=y'+zy'^2$. For constant reweightings $r_{\rm wt}=-d$ and $\mathcal I_{\rm wt}=4(a-b)/t$, so at
 $t=3$
 
-$$\mathcal I_\Lambda=\frac43(a-b)+J_{\rm rest}+\frac{16}3\,r_{\rm rest}.$$
+$$\mathcal I_\Lambda=\frac43(a-b)+J_{\rm rest}+\frac{16}3\thinspace r_{\rm rest}.$$
 
 A third time $\tau_3=3$, kept out of the fit, gives a residual $\mathcal N_\Lambda$ that vanishes for every harmonic
 datum. Rescaling the observable by $1+\alpha y$ shifts $\mathcal I_\Lambda$ by $L\alpha/2$, so the filter, flow,
@@ -219,12 +219,12 @@ This is the present.
 
 **Proposition. PROVED (to all orders in $g$); COMPUTED.** Let
 
-$$\Phi=\tfrac12\sum_i\omega_i\lvert q_i\rvert^2-g\,\det(q_1,q_2,q_3),\qquad w=q_+\cdot q_+ .$$
+$$\Phi=\tfrac12\sum_i\omega_i\lvert q_i\rvert^2-g\thinspace \det(q_1,q_2,q_3),\qquad w=q_+\cdot q_+ .$$
 
 Then $\nabla\Phi=(F_1,F_2,F_3)$, so $V=\tfrac12\lvert\nabla\Phi\rvert^2$, and $\Delta\Phi=3(t+2)/\sqrt t$ is a
 constant. For every $n\ge0$,
 
-$$H\big(w^n e^{-\Phi}\big)=\big(E_0+2nv\big)\,w^n e^{-\Phi},\qquad E_0=\tfrac12\Delta\Phi=\tfrac12(3u+6v).$$
+$$H\big(w^n e^{-\Phi}\big)=\big(E_0+2nv\big)\thinspace w^n e^{-\Phi},\qquad E_0=\tfrac12\Delta\Phi=\tfrac12(3u+6v).$$
 
 *Proof.* For $\psi=fe^{-\Phi}$, $H\psi=e^{-\Phi}\big(-\tfrac12\Delta f+\nabla\Phi\cdot\nabla f+\tfrac12(\Delta\Phi)f\big)$.
 The function $w$ is harmonic and null ($\nabla w\cdot\nabla w=0$), so $\Delta w^n=0$. The quadratic part of
@@ -294,8 +294,8 @@ and cancel. This needs checking on the Berger tower.
 The third time is weak exactly where it is needed.
 - **Without flow it sees nothing.** $\mathcal N$ is identically blind to any log-linear change, that is, to a shifted
   decay rate.
-- **At $s=1/32$ it sees very little.** A rate change $h(\tau)=-e\tau$ that shifts $x$ by a relative $0.484\,e\,y$
-  moves $\mathcal N$ by only $0.034\,e\,y$, about fourteen times weaker.
+- **At $s=1/32$ it sees very little.** A rate change $h(\tau)=-e\tau$ that shifts $x$ by a relative $0.484\thinspace e\thinspace y$
+  moves $\mathcal N$ by only $0.034\thinspace e\thinspace y$, about fourteen times weaker.
 - **What it misses is what matters.** After Section 7, the only rate-changing effect left at this order is the frequency
   dependence of the one-loop transverse self-energy, and that is what could spoil the cancellation of $d$.
 
@@ -313,7 +313,7 @@ cancellation holds for the actual self-energy, not only for constant weights.
 | $Z\ge c_-$ at the well, equality exactly at matching | PROVED; COMPUTED | Projection, Thm 7.1 |
 | Origin coefficients $\delta_H$, $\delta_C$ | PROVED; COMPUTED | Projection, Thm 8.1 |
 | Berger blocks, $\mathcal W_1=32(t+3)^2/t$, $\mathcal W_2=0$ | COMPUTED | Matching, §3 |
-| Axial pair pole $\zeta_*=36/t$, resonance at $t=3$ | PROVED | Matching, Thm 4.1 |
+| Axial pair pole $\zeta_\ast=36/t$, resonance at $t=3$ | PROVED | Matching, Thm 4.1 |
 | Matching not an identity of shells; large-σ sign regulator-sensitive | PROVED | Matching, Thms 5.1, 6.1 |
 | $-4(1+1/t)$ survives the fast modes at second order | PROVED under (i)–(iii) | Matching, Thm 7.1 |
 | Free isolation $\delta(t)$, cutoff-independent | PROVED; COMPUTED | Ruler, Prop 2.1; §4 here |

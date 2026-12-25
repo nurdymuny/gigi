@@ -4,7 +4,9 @@
 Bee Rosa Davis | Davis Geometric | 24 December 2026
 
 This is a single manuscript with five parts. Open [passage.pdf](passage.pdf) for the
-complete text. The page references below are for this edition.
+complete text. The [verification record](VERIFICATION.md) covers both route
+tables, all eight imported figures, the limiting estimates and citation scope.
+The page references below are for this edition.
 
 | Pages | Record |
 | --- | --- |
@@ -32,8 +34,8 @@ determine the barrier height.
   between the specified squares, and all 24 in the four-turn product with
   one extra bit. The graph and terminals matter in both statements.
 - Pages 49-50 show that at r = 2 the minimum all-home loss is one traveler in
-  each family. The table gives the entire four-turn witness. An omitted port
-  can still be an internal vertex.
+  each family. Page 50 gives two four-turn packings. One visits an unused
+  terminal; the other reaches the same count without visiting one.
 - Theorem IV.3.1 (p. 52) attains the bit-error bound with one vacancy in
   even dimensions r >= 14 (consecutive minimal) and r >= 18 (short and
   balanced). These are sufficient dimensions, not minimum sizes. A balanced
@@ -91,7 +93,8 @@ or metadata can change the PDF bytes.
 ## Integrity
 
 Check the top-level `SHA256SUMS` before rebuilding. It covers the PDF, all
-editable inputs, this guide, the snapshot ZIP and the separate drafts. All
+editable inputs, this guide, the verification record, the snapshot ZIP and
+the separate drafts. All
 364 archived members matched the extracted source copies at assembly. All
 313 entries in the ten source manifests matched, counting shared references
 where they occur. These are file checks, not a new mathematical review or

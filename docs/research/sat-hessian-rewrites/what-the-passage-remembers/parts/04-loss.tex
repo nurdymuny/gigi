@@ -33,7 +33,7 @@ I can attain the bit-error bound in all three circuit families. How many people 
 \]
 The last column is exact under that restriction. I prove it once for all three in Theorem~\ref{iv:upper}. Part V beats the last two entries by relaxing the restriction. The unrestricted optima remain open.
 
-\paragraph{The smallest case.}
+\paragraph{The smallest case.}\phantomsection\label{iv:sixslides}
 For $r=2$, one missing traveler is necessary and sufficient in all three circuits. With nobody missing, the forced return complements both bits. For the short and balanced circuits, label each port by the start that reaches it under forced transport. Leave $00$ vacant. In six successive narrow layers slide the next traveler into the vacancy, moving the vacancy along
 \[
  00\to01\to11\to10\to00\to01\to11.
@@ -43,11 +43,11 @@ Each traveler moves two edges against the vacancy, reaching the opposite label. 
 \newpage
 \section{Counting the places where a label can move}\label{iv:setup}
 
-Let $r\ge2$ be even, $N=2^r$. Use exactly the cut circuits of Part III. A full layer is $Q_{r+1}$, the bit cube with single-bit edges. Its incoming and outgoing facets fix different bits. A narrow layer is a copy of the outgoing $Q_r$. There are $m$ full layers, each followed by a narrow one; neighboring layers communicate by data-preserving matching edges. Cut the last matching and use its endpoints as terminals. A lap includes this matching when reading the final position. The only identification across it is equality of data words.
+Take the cut circuits of Part III with even $r\ge2$, $N=2^r$. Each of $m$ full cubes $Q_{r+1}$ has incoming and outgoing facets fixing different bits. A narrow copy of the outgoing $Q_r$ follows it. Matching edges preserve data words. Cut the last matching and use its endpoints as terminals. Paths may use unused terminals internally; the counting bounds also hold if this is forbidden.
 
-Write every port in the coordinates of the initial port by inverting the preceding forced turns. I call these the \emph{transported labels}. In each full layer, complete the labels on its interior as in Theorem~\ref{iii:loss}. For a single active bit and fixed other labels, one label occupies the common corner, the other the three corners of the remaining two-edge route. Moving along this route preserves the label; an edge to the common corner changes the active label bit. All other data edges change one ordinary label bit. Marker edges cost no label change.
+Invert the forced turns to express every port in initial coordinates (\emph{transported labels}). Extend labels inside each full layer as in Theorem~\ref{iii:loss}. For fixed other bits, one label occupies the common corner, the other the three-corner detour. Detour and marker edges preserve labels. Edges to the common corner change the active bit; other data edges change one ordinary bit.
 
-For a pair of transported bits $(x,y)$ the following words say when the active bit takes the three-corner route. Read a $1$ as a detour and a $0$ as a common corner.
+For transported bits $(x,y)$, read $1$ as a detour and $0$ as a common corner.
 \[
 \begin{array}{c|cccccc}
 \text{active bit}&x&y&x&y&x&y\\ \hline
@@ -55,10 +55,10 @@ For a pair of transported bits $(x,y)$ the following words say when the active b
  A'&\bar x&y&\bar x&\bar y&x&\bar y
 \end{array}
 \]
-Here $\bar x=1-x$. The short circuit uses $B$ on each successive pair, so $m=3r$. The balanced one uses the reflected identity $A'$ then $B$ on each pair, so $m=6r$. In the minimal circuit each bit has two consecutive turns with opposite detour indicators. All three have forced physical return $H(x)=\bar x$ on whole words. Returning home therefore means reaching the transported label $\bar x$ from label $x$.
+Here $\bar x=1-x$. Each pair uses $B$ in the short circuit ($m=3r$), $A'$ then $B$ in the balanced one ($m=6r$). In the minimal circuit each bit has consecutive turns with opposite indicators. All three force $H(x)=\bar x$ on whole words: to get home from $x$, reach transported label $\bar x$.
 
 \paragraph{The four-turn witness.}
-For $r=2$ in the consecutive minimal circuit, the complete packing from the integer programming check is given below in \emph{physical} words $XYZ$. Read each column down, moving left to right within an entry. The omitted start is $10$.
+At $r=2$ omit $10$ in the minimal circuit. Read each column down in \emph{physical} words $XYZ$, left to right within each entry.
 \[
 \begin{array}{c|ccc}
 \text{Marker}&00&01&11\\ \hline
@@ -72,7 +72,19 @@ For $r=2$ in the consecutive minimal circuit, the complete packing from the inte
 7&000&010&100,110
 \end{array}
 \]
-Within a row, successive words in each entry differ in one bit and no word repeats. At markers $1,3,5,7$ the words satisfy $X=0,Z=1,Y=0,Z=0$, respectively. Each change of marker preserves the data word. The three paths use $9,13,13$ edges before closing and end with their initial words. An omitted port remains available as an internal vertex, as at $7{:}100$. This settles $N=4$, not the asymptotic loss.
+No row repeats a word. Each step flips one bit or changes marker with the word fixed. Markers $1,3,5,7$ require $X=0,Z=1,Y=0,Z=0$, respectively. All three get home in $9,13,13$ edges before closing. The last path uses the omitted port $7{:}100$.
+
+\paragraph{Stricter convention.}
+Omit $00$ and forbid unused terminals. Read each path across. A digit encodes $XYZ$ as $4X+2Y+Z$, so $451$ means $100,101,001$.
+\[
+\begin{array}{c|cccccccc}
+\text{Start}&0&1&2&3&4&5&6&7\\ \hline
+01&2&2&267&7&76204&40&02&2\\
+10&451&10&045&5&5&5&54&4\\
+11&673&3&31&1&1&1&1376&6
+\end{array}
+\]
+Only starts have $Z=0$ at marker zero; only ends appear at marker seven.
 
 \newpage
 \section{A refinement valid with backtracking}\label{iv:refinement}
@@ -335,7 +347,7 @@ For the short circuit even the locally undisturbed problem remains between $1/11
 \subsection{Why the two counts differ}\label{iv:counts}
 The word on arrival at a block need not be the reference word. A bit can have changed before its observation interval even if it never changes during that interval. The following example separates the hypotheses; it is not an improvement in loss.
 
-Take $r=4j$ and index the $2j$ pairs cyclically. Give the four words of each pair the indices $0,1,2,3$ in the Gray order $00,01,11,10$. Leave vacant the words whose index sum is zero modulo four. While pair $i$ controls, advance pair $i+1$ by two on its square, taking the last pair's successor to be the first. Use just six narrow positions: one vacancy in each square takes six successive backward steps, moving each of the three travelers forward twice. Holding the other pairs fixed, this is the six-slide example of Section~\ref{iv:setup}. After a block the rule for the vacant sum shifts by two. It still leaves one vacancy per square.
+Take $r=4j$ and index the $2j$ pairs cyclically. Give the four words of each pair the indices $0,1,2,3$ in the Gray order $00,01,11,10$. Leave vacant the words whose index sum is zero modulo four. While pair $i$ controls, advance pair $i+1$ by two on its square, taking the last pair's successor to be the first. Use just six narrow positions: one vacancy in each square takes six successive backward steps, moving each of the three travelers forward twice. Holding the other pairs fixed, this is the six-slide example on p.~\pageref{iv:sixslides}. After a block the rule for the vacant sum shifts by two. It still leaves one vacancy per square.
 
 Every traveler finishes complemented and no controlling pair changes during its own block. Thus $C=0$. But pairs $2,\ldots,j$ have already been complemented when they control. Relative to the initial reference, every detour indicator there has reversed. At least two predicted detours per such pair are missed in either circuit. Hence $A\ge 2(j-1)(3N/4)$, not $o(rN)$. The loss here is $1/4$. This distinguishes the hypotheses without deciding the short-circuit optimum for $C=0$.
 

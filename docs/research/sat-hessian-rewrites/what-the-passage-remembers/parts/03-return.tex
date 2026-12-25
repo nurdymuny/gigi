@@ -171,7 +171,7 @@ Start with $Z=0$. With a single marker cycle throughout, concatenate blocks of t
 \[
        (Z=f)\longrightarrow (X_i=g)\longrightarrow (Z=1-f).
 \]
-Write $x_i$ for the value on $X_i$ at the start of this block. The intermediate value on $Z$ is $x_i\oplus f\oplus g$. The detour indicators are $x_i\oplus g$ and its opposite. Counting the four marker steps, every traveler spends six steps, leaves $1-x_i$ on $X_i$ and changes no other free bit. Use one block for every requested flip, filling the remaining places up to $r$ blocks with identical-axis pairs. The fixed value on $Z$ returns to zero, having started there.
+Write $x_i$ for the value on $X_i$ at the start of this block. The intermediate value on $Z$ is $x_i\oplus f\oplus g$. The detour indicators are $x_i\oplus g$ and its opposite. Counting the four marker steps, every traveler spends six steps, leaves $1-x_i$ on $X_i$ and changes no other free bit. Use one block per requested flip. Fill the remaining $r-|a|$ places with pairs of blocks on a common axis: the two flips cancel. The fixed value on $Z$ returns to zero, having started there.
 
 A complemented bit ending on its original axis must move at least twice. Each turn moves just one bit. Also every turn detours for half of the inputs, since the preceding turns are bijections. Hence $m\ge2r$ for complementation and the mean lap is always $3m$.
 \end{proof}
@@ -198,7 +198,7 @@ Minimality concerns the number of turns and the constant reading for a full comp
 Take the entire function $L$, with the starting corners still attached. Which different returns can I arrange to have the same record? This asks whether a common reading is possible, not whether it is inevitable.
 
 \begin{theorem}[One-lap classification]\label{iii:sign}
-For $r\ge2$ the forced returns are precisely $H(x)=\pi x\oplus a$ with $\pi$ a permutation of the coordinate slots and $|a|$ even. Two such returns admit realizations with identical one-lap functions on the labelled inputs if and only if their coordinate permutations have the same sign. A constant reading is possible exactly for even $\pi$.
+For $r\ge2$ the forced linkages realize the cube-boundary holonomy group of \v{Z}ivaljevi\'c \cite[Theorem~3.2]{ziv}: $H(x)=\pi x\oplus a$ with $\pi$ a coordinate permutation and $|a|$ even. Two such returns admit realizations with identical one-lap functions on the labelled inputs if and only if their coordinate permutations have the same sign. A constant reading is possible exactly for even $\pi$.
 \end{theorem}
 \begin{proof}
 Each move exchanges the fixed slot and one free bit. The fixed slot comes home. Thus $\operatorname{sgn}\pi=(-1)^m$. The number of bit inversions is even modulo two because the changes $f\oplus g$ telescope around the closed row. Conversely the all-zero fixed values on $Z,X_i,X_j,Z$ transpose $i,j$. Two blocks from Proposition~\ref{iii:minimal} on distinct bits flip that pair. These operations generate all claimed returns.

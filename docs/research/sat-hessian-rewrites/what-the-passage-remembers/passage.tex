@@ -67,7 +67,7 @@
 \begin{abstract}
 A linkage between two terminal sets in a subgraph of the discrete cube is a family of vertex-disjoint paths joining the sets. The maximum size of a linkage is the capacity. I study how much information about the pairing of endpoints can be recovered from capacity and path lengths. Three constructions of capacity four admit exactly one, eleven and twenty-four bijections, respectively.
 
-In a family of circuits built from successive turns between coordinate facets, cutting a fixed matching gives a unique linkage at full capacity. Restoring the matching defines a return map on the $r$ free bits. For $r\ge2$, the possible returns are precisely the coordinate permutations followed by an even number of bit flips. Two returns admit realizations with identical lap lengths at every labelled starting corner if and only if their coordinate permutations have the same sign.
+In a family of circuits built from successive turns between coordinate facets, cutting a fixed matching gives a unique linkage at full capacity. Restoring the matching defines a return map on the $r$ free bits. For $r\ge2$, these forced linkages realize \v{Z}ivaljevi\'c's cube-boundary holonomy group: coordinate permutations followed by an even number of bit flips. Two returns admit realizations with identical lap lengths at every labelled starting corner if and only if their coordinate permutations have the same sign.
 
 For a linkage of size $2^r-b$ in an $m$-turn circuit, the sum of the Hamming distances between the actual and forced destinations is at most $4mb$. The coefficient is sharp. When the forced return complements every bit, I ask what fraction of inputs must be omitted for all remaining paths to return to their starting corners. Under a two-phase restriction on which transported coordinates may change, the minimum fractions for three families with $2r$, $3r$ and $6r$ turns tend to $1/7$, $1/10$ and $1/19$, respectively, as $r$ tends to infinity through even integers. Temporary changes of control strictly improve the latter two bounds. The unrestricted optima remain open.
 
@@ -79,7 +79,7 @@ A separate application concerns random 3-SAT at density $4.2$. With high probabi
 \section*{Introduction}
 Two distinctions motivate this paper. A point halfway between two assignments need not be reachable from either one by allowed moves. Even when disjoint paths exist and their lengths are known, those lengths need not determine which endpoints the paths join.
 
-The vertices of the discrete cube $Q_n$ are words of $n$ bits. An edge changes one bit. A coordinate face holds some bits fixed. A linkage is a collection of paths that do not share vertices, including their endpoints. For disjoint terminal sets $U,W$ of equal size I keep three different records:
+The vertices of the discrete cube $Q_n$ are words of $n$ bits. An edge changes one bit. A coordinate face holds some bits fixed. A linkage consists of vertex-disjoint simple paths. Endpoints are distinct; an unused terminal may be an internal vertex. For disjoint terminal sets $U,W$ of equal size I keep three different records:
 \[
  \begin{array}{rl}
  \text{reachability:}&\text{does even one path join the two sets?}\\
@@ -125,13 +125,14 @@ Did the person who started at $00$ come back to $00$?
 \label{iii:tickets}
 \end{figure}
 
-\noindent I can make the question harder. I can build two smaller circuits where every traveler takes exactly 12 steps, every lap. I can even tell you that in each circuit there is only one way to carry all four people at once. Does the new counter tell me who came home? The two answers are still different (p.~\pageref{iii:minimal}).
+\noindent What if everyone takes exactly 12 steps on every lap? Even with a unique full linkage in each circuit, the answers can still differ (p.~\pageref{iii:minimal}).
 
 \pdfbookmark[1]{Organization and scope}{scope}
 \subsection*{Organization and scope}
-Part~\ref{i:part} studies reachability. Part~\ref{ii:part} asks how many disjoint paths a given walk can support. Part~\ref{iii:part} identifies the two ends and determines the forced return. Part~\ref{iv:part} bounds the cost of changing that return. Part~\ref{v:part} improves two of the bounds by temporarily changing the controlling coordinates.
+Part~\ref{i:part} asks whether a path exists. Part~\ref{ii:part} counts disjoint paths. Part~\ref{iii:part} determines the forced return. Part~\ref{iv:part} bounds the cost of changing it. Part~\ref{v:part} improves two bounds by temporarily changing the controlling coordinates.
 
-In Part I the budget $h$ limits the number of clauses that may fail at any one time. The barrier $B(a,b)$ is the least such budget permitting a walk. In the circuits, the loss $b$ counts omitted travelers. Neither that loss nor the capacity estimates the height of the barrier. The letter $m$ counts clauses in Part I and turns in the circuits.
+\paragraph{Local notation.}
+In the random model $h$ is the budget of failed clauses and $B(a,b)$ the least budget connecting $a,b$. In Theorem~\ref{ii:rigid}, $h=2^{s-1}$ counts overlap corners; in Part V it counts vacancies per period. The letter $m$ counts clauses or turns. In the circuits $b$ counts omitted travelers, not barrier height. The symbol $c$ denotes capacity, then a switch parameter, then mean positions per bit. In Parts II--III, $K$ is a face dimension, $M=2^s$ and $D$ a separator. In Part IV, $D$ counts detours; Part V uses $M=2^{24}$ clocks, group size $D$ and period $K=2^{57}$.
 
 \begin{center}
 \small
@@ -139,8 +140,8 @@ In Part I the budget $h$ limits the number of clauses that may fail at any one t
 \toprule
 Scope & Where to check it\\
 \midrule
-Deterministic proofs & The cube results in Parts II--V require no random hypothesis. Sections~\ref{ii:random} and \ref{iii:random} give separate applications to Part I.\\[3pt]
-High probability & Lemma~\ref{i:inputs}, Theorem~\ref{i:transport} and its consequences in Sections I.4 and I.7; Theorem~\ref{ii:application}, Corollaries~\ref{ii:walls} and \ref{iii:event}.\\[3pt]
+Deterministic proofs & \ref{i:flat}, \ref{i:conflict}, \ref{i:chain}, \ref{i:exact} (except its last sentence), \ref{i:trim}, \ref{i:dag} and \ref{i:one}, plus the cube results in Parts II--V.\\[3pt]
+High probability & \ref{i:inputs}, \ref{i:transport} and consequences in I.4 and I.7; the $O(\log^2 n)$ allowance in \ref{i:exact}; \ref{ii:application}, \ref{ii:walls} and \ref{iii:event}.\\[3pt]
 Observed or certified & Sections I.8 and II.3.2. Appendix~\ref{i:ledger} records controls, failed predictions and exploratory observations. Finite certificates apply only to the instances checked.\\[3pt]
 Open & Section~\ref{i:limits} on separation, Section II.8 on conjectures and p.~\pageref{summary} on the minimum loss.\\
 \bottomrule

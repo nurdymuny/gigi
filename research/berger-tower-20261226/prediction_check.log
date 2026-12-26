@@ -1,0 +1,21 @@
+5 predictions read from approach_rate.log
+t = 50: U = +0.002644 (fit spread 1.8e-04); small-cutoff rule +0.002626 (spread 5.8e-05)
+   from t >= 8  by (a log t + b)/t                        predicted +0.00290; predicted - computed = +0.000256 (+1.43 fit spreads)
+   from t >= 8  by (a log t + b)/t + (c log t + d)/t^2    predicted +0.00265; predicted - computed = +0.000006 (+0.03 fit spreads)
+   from t >= 10 by (a log t + b)/t                        predicted +0.00291; predicted - computed = +0.000266 (+1.49 fit spreads)
+   from t >= 10 by (a log t + b)/t + (c log t + d)/t^2    predicted +0.00265; predicted - computed = +0.000006 (+0.03 fit spreads)
+   from t >= 12 by (a log t + b)/t                        predicted +0.00288; predicted - computed = +0.000236 (+1.32 fit spreads)
+t = 100: U = +0.001735 (fit spread 3.1e-04); small-cutoff rule +0.001699 (spread 1.3e-04)
+   from t >= 8  by (a log t + b)/t                        predicted +0.00210; predicted - computed = +0.000365 (+1.19 fit spreads)
+   from t >= 8  by (a log t + b)/t + (c log t + d)/t^2    predicted +0.00173; predicted - computed = -0.000005 (-0.02 fit spreads)
+   from t >= 10 by (a log t + b)/t                        predicted +0.00211; predicted - computed = +0.000375 (+1.23 fit spreads)
+   from t >= 10 by (a log t + b)/t + (c log t + d)/t^2    predicted +0.00172; predicted - computed = -0.000015 (-0.05 fit spreads)
+   from t >= 12 by (a log t + b)/t                        predicted +0.00209; predicted - computed = +0.000355 (+1.16 fit spreads)
+F = t U and dF/dlog t, scan rule:
+   t = 20 to 30: F = +0.0592 to +0.0945; slope +0.0872 +- 0.0097
+   t = 30 to 50: F = +0.0945 to +0.1322; slope +0.0737 +- 0.0232
+   t = 50 to 100: F = +0.1322 to +0.1735; slope +0.0596 +- 0.0570
+F = t U and dF/dlog t, small-cutoff rule:
+   t = 20 to 30: F = +0.0591 to +0.0943; slope +0.0868 +- 0.0022
+   t = 30 to 50: F = +0.0943 to +0.1313; slope +0.0725 +- 0.0071
+   t = 50 to 100: F = +0.1313 to +0.1699; slope +0.0557 +- 0.0235

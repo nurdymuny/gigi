@@ -9,12 +9,19 @@ the current proofs of The Lowest Note do not reach: past 289/64 (t = 5, 5.5, 7, 
   python3 -I. Run times are in the first line of each `sums_t*.log`.
 - **Reading.** `scripts/lowest_note_berger_tower_large.py` gives D(t) with the scan's extrapolation, D/t^(3/2),
   U = K + D/t^(3/2) with K = A_* + I_* = 0.159631 (A_* = (zeta(2) - zeta(3) - 1/8)/2, I_* from its d_k series), and
-  optionally the 36-term certified series of the current revision with a crude tail bound. The coefficient file is not part
-  of this repository. Output: `large.log` (all 25 stretches through t = 30, with the series columns). `approach.log`
-  compares two extrapolation rules for U at t >= 6 and fits two simple forms for its approach. Those fits are descriptive
-  only. Their predictions for t >= 30 were not borne out at t = 30.
+  optionally the 36-term certified series of the current revision with the envelope 4 s^37/(1-s). That envelope is not a
+  bound: it assumes |c_n| <= 4 beyond n = 36, which cannot hold, since it grows like t and the omitted tail like t^(3/2).
+  The coefficient file is not part of this repository. Output: `large.log` (all 25 stretches through t = 30, with the
+  series columns).
+- **The approach.** `approach.log` (`scripts/lowest_note_berger_tower_approach.py` on the records with t <= 30) compares
+  two extrapolation rules for U at t >= 6, then fits two forms that lead with t^(-1/2). Those forms contradict the rate the
+  current revision proves, D(t) = -K t^(3/2) + O(sqrt(t) log t), that is U = O(log t / t); they are kept only as a record.
+  Fitted through t = 20 they had predicted U(30) = 0.0037 to 0.0041; the run gave 0.00315. `approach_rate.log`
+  (`scripts/lowest_note_berger_tower_rate_fit.py` on the same records) fits (a log t + b)/t, and that plus
+  (c log t + d)/t^2, on t >= 8, 10, 12, and predicts U(50) = 0.00265 to 0.00291 and U(100) = 0.00172 to 0.00211, with the
+  fitted peak near t = 27 to 29. It was written before the t = 50 and t = 100 runs finished. These fits are descriptive.
 - **What the records show.** D < 0 at every sampled t > 1, by many spreads. U crosses zero near t = 11 and is positive through
-  t = 30 (+0.00315), rising ever more slowly. The approach of D/t^(3/2) to its limit is not observed in this range.
+  t = 30 (+0.00315), rising ever more slowly. By the proved rate U must come back down; the turn is not visible by t = 30.
 - **Still running.** t = 50 and t = 100, with `scripts/lowest_note_berger_tower_chunked.py` (the same block function summed
   over consecutive spin ranges in parallel; it reproduces the archived t = 3 record to 2e-14). They will be added here.
 
@@ -22,9 +29,12 @@ the current proofs of The Lowest Note do not reach: past 289/64 (t = 5, 5.5, 7, 
 | --- | --- |
 | `scripts/lowest_note_berger_tower.py` | `34b15be12b2bf2450e2fb909dbb81c543b900ddfb0508f89eca40575c03856b8` |
 | `scripts/lowest_note_berger_tower_chunked.py` | `32e20769cbcfb456b1483ee3f2ff08b1435434eb4e2a337fe752c02b6a33f7c3` |
-| `scripts/lowest_note_berger_tower_large.py` | `ef1383566d3db0a860d7dc66b62616cb67035a14fb62f171c10e1966843a9f3e` |
-| `research/berger-tower-20261226/approach.log` | `c9ba853fd1cf15072c11d9df008ce00afe83877fd76eab5265dd249cec2f8b36` |
-| `research/berger-tower-20261226/large.log` | `290775e64a2467ba41522a175b714caca8708ba3f44d045b04095ab98f04fe7f` |
+| `scripts/lowest_note_berger_tower_large.py` | `c73016e5a10f0704d72711f22b336ee0196e7e12047a81315748e8c513ef8921` |
+| `scripts/lowest_note_berger_tower_approach.py` | `780697b04d9a564dc8a93f5a61f029315be8cb787f8f98bf6d997b0dc44077c5` |
+| `scripts/lowest_note_berger_tower_rate_fit.py` | `786ea65b7c93f798c85b5f3987ad44b92eee9a53c633bc684eae3f137082a112` |
+| `research/berger-tower-20261226/approach.log` | `b745b1c03c109f474bf3d2583c410fb86c8544c37e885b3c014ebbf050f0dbdd` |
+| `research/berger-tower-20261226/approach_rate.log` | `fc8f39d4e0356b7740b538b333f96d7f53b065c7229259cb657cd8edbd235fe5` |
+| `research/berger-tower-20261226/large.log` | `4217fe22716c83a98da657cf9f218790ca0b1f0119ccbda45bbe8351024f57df` |
 | `research/berger-tower-20261226/sums_t12.log` | `1cc51dbf4280b36a626cc489c146ada416362d4bd3e10489205a6b15c8d3277e` |
 | `research/berger-tower-20261226/sums_t15.log` | `a1eac6e8245d825c051d08d9e26956110fb4d1c8077d3e48ea7e93fe6e74583a` |
 | `research/berger-tower-20261226/sums_t20.log` | `fc57a781bd82ebf1abab9c3a665ca8208b9508a6cd61e396f20931ab05941ff8` |

@@ -4,9 +4,11 @@
 Usage:  python3 -I lowest_note_berger_tower_large.py [COEFFICIENTS.txt] tower_t*.json
 COEFFICIENTS.txt is optional: the 36 outward coefficient enclosures from the manuscript's checker package (not part of
 this repository). Without it the series columns are omitted.
-The extrapolation is the one in lowest_note_berger_tower_scan.py (fits with 4 and 5 terms in sqrt(sigma) on the 5-7
-smallest cutoffs; mean and spread). K = A_* + I_* with A_* = (zeta(2) - zeta(3) - 1/8)/2 and I_* from its d_k series.
-No fitted constant enters U; the series is the certified one, not a fit to these readings."""
+The extrapolation is the one in lowest_note_berger_tower_scan.py (fits with 4 terms in sqrt(sigma) on the 4-7 smallest
+cutoffs and with 5 terms on the 5-7 smallest; mean and spread). K = A_* + I_* with A_* = (zeta(2) - zeta(3) - 1/8)/2 and I_* from its d_k series.
+No fitted constant enters U; the series is the certified one, not a fit to these readings. The last column, 4 s^37/(1-s),
+is an envelope that assumes |c_n| <= 4 beyond n = 36. It is not a proved tail bound, and it must fail at large stretch: it
+grows like t, while the true omitted tail grows like t^(3/2)."""
 import sys, json
 import numpy as np
 import mpmath as mp
@@ -35,7 +37,7 @@ def extrapolate(path):
 
 rows = sorted(extrapolate(p) for p in args)
 print(f"K = A_* + I_* = {K:.6f}  (I_* = {float(I_star):.6f})")
-print("   t       D(t)          spread    D/t^1.5      U = K + D/t^1.5   (spread in U)" + ("   36-term series   tail bound" if c is not None else ""))
+print("   t       D(t)          spread    D/t^1.5      U = K + D/t^1.5   (spread in U)" + ("   36-term series   envelope (not a bound)" if c is not None else ""))
 for t, D, sp, _ in rows:
     if t == 1: continue
     s = (t - 1) / (t + 1); R = D / t ** 1.5

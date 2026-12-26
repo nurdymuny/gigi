@@ -1,4 +1,4 @@
-U = K + D/t^1.5 at large stretch; scan rule (fits on the 5-7 smallest cutoffs) and small-cutoff rule (5-6 smallest)
+U = K + D/t^1.5 at large stretch; scan rule (4-term fits on the 4-7 smallest cutoffs, 5-term on the 5-7) and small-cutoff rule (at most the 6 smallest)
    t = 6     U(scan) = -0.008426 (+-5e-06)   U(small) = -0.008425 (+-4e-06)
    t = 7     U(scan) = -0.005633 (+-4e-06)   U(small) = -0.005632 (+-4e-06)
    t = 8     U(scan) = -0.003543 (+-5e-06)   U(small) = -0.003543 (+-4e-06)

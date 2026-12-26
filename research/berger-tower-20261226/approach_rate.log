@@ -1,0 +1,6 @@
+K = 0.159631; stretches used: [8.0, 10.0, 12.0, 15.0, 20.0, 30.0]
+t >= 8  (a log t + b)/t                        max residual 6.8e-05   predicts U(50) = +0.00290, U(100) = +0.00210; peak 0.00322 at t = 29
+t >= 8  (a log t + b)/t + (c log t + d)/t^2    max residual 1.4e-06   predicts U(50) = +0.00265, U(100) = +0.00173; peak 0.00318 at t = 27
+t >= 10 (a log t + b)/t                        max residual 7.8e-05   predicts U(50) = +0.00291, U(100) = +0.00211; peak 0.00323 at t = 29
+t >= 10 (a log t + b)/t + (c log t + d)/t^2    max residual 4.4e-07   predicts U(50) = +0.00265, U(100) = +0.00172; peak 0.00318 at t = 27
+t >= 12 (a log t + b)/t                        max residual 5.8e-05   predicts U(50) = +0.00288, U(100) = +0.00209; peak 0.00321 at t = 29

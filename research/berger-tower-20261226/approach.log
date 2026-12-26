@@ -1,0 +1,11 @@
+U = K + D/t^1.5 at large stretch; scan rule (fits on the 5-7 smallest cutoffs) and small-cutoff rule (5-6 smallest)
+   t = 6     U(scan) = -0.008426 (+-5e-06)   U(small) = -0.008425 (+-4e-06)
+   t = 7     U(scan) = -0.005633 (+-4e-06)   U(small) = -0.005632 (+-4e-06)
+   t = 8     U(scan) = -0.003543 (+-5e-06)   U(small) = -0.003543 (+-4e-06)
+   t = 10    U(scan) = -0.000787 (+-1e-05)   U(small) = -0.000787 (+-3e-06)
+   t = 12    U(scan) = +0.000819 (+-2e-05)   U(small) = +0.000818 (+-2e-06)
+   t = 15    U(scan) = +0.002115 (+-3e-05)   U(small) = +0.002114 (+-3e-06)
+   t = 20    U(scan) = +0.002959 (+-5e-05)   U(small) = +0.002955 (+-9e-06)
+   t = 30    U(scan) = +0.003151 (+-1e-04)   U(small) = +0.003143 (+-2e-05)
+   fit U = a t^-1/2 + b t^-1 on t = 6..30: coefficients [0.05405, -0.18158], max residual 6.7e-04, peak 0.00402 at t = 45
+   fit U = a t^-1/2 + b t^-1 + c t^-3/2 on t = 6..30: coefficients [0.03432, -0.04894, -0.21232], max residual 2.0e-04, peak 0.00338 at t = 36

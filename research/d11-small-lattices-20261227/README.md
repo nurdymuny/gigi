@@ -1,10 +1,12 @@
 # D.11 on small lattices: run logs (27 Dec 2026)
 
-Logs of every run quoted in docs/research/the-signed-comparison-on-small-lattices-2026-12-27.md.
+Logs of every run quoted in docs/research/the-signed-comparison-on-small-lattices-2026-12-27.md and
+docs/research/the-shell-form-of-the-signed-comparison-2026-12-27.md.
 Reproduce with python3 -I scripts/lowest_note_d11_lattice.py stage1|stage2|stage2b|explicit,
 python3 -I scripts/lowest_note_d11_two_chord.py check|converge|run disk|run sphere|refine disk|refine sphere,
-and python3 -I scripts/lowest_note_d11_pert.py check (validation and the tetrahedron gauge-fixing check).
-pert_explicit_time.log is python3 -I scripts/lowest_note_d11_pert.py explicit (the explicit-time constant on those second-order spectra).
+python3 -I scripts/lowest_note_d11_pert.py check (validation and the tetrahedron gauge-fixing check),
+python3 -I scripts/lowest_note_d11_pert.py explicit (pert_explicit_time.log), and
+python3 -I scripts/lowest_note_d11_shells.py (shells_cell_family.log).
 
 | file | sha256 |
 |---|---|
@@ -17,9 +19,11 @@ pert_explicit_time.log is python3 -I scripts/lowest_note_d11_pert.py explicit (t
 | `refine_sphere.log` | `f801358757c7b00c0fbc42cfce2f4058f2795ba0fc07fc19ce8f9bcab4c59626` |
 | `run_disk.log` | `cedbd684441d7b1ca37423d10602d45538fd80bec1112cddce1352de04fd54e3` |
 | `run_sphere.log` | `40e53447e8e6e73e514210c34c5236ae9fc8e62e7a1457489c6feeecd43734cb` |
+| `shells_cell_family.log` | `d8076a537b2886b3a1fe34998eae07777f9bbabaa6f70aa5697ad1b40cc0ce1a` |
 | `stage1_one_plaquette.log` | `79a8bb03b3fe0f9634f1d7d393ec9b90bdd18d953c96f282a9dd4f486e8f7ed5` |
 | `stage2_separate_cells.log` | `d98252736d9ce8ea2410ff2955583312fd9c3aced4a6dbf8a322ec5d91e363a0` |
 | `stage2b_drifting_width.log` | `d171f0ae2f6144fdb4e0dc88c66e596839b5f8bc64c137dbb2ea538ee3ece7cf` |
 | `scripts/lowest_note_d11_lattice.py` | `adc7d4f556bab6bc7e9b3ab3bd9deda222a9465e68bb56926dbf574357cba344` |
 | `scripts/lowest_note_d11_pert.py` | `0c3ef151f667f1f4a988b775e36c7dac7770b435653a71c2c7bc766abe55ee27` |
+| `scripts/lowest_note_d11_shells.py` | `8d18e690c7b48737c31bbb769e5fb3b6d179f66512c5b5ba503eb7b801c60646` |
 | `scripts/lowest_note_d11_two_chord.py` | `a8e07871cbbf67a9d9ce910de4ae3dac6626849c30341e7527ec94025eca0ec7` |

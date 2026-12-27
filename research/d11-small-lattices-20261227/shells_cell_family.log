@@ -1,0 +1,21 @@
+all lambda = 1 (D.14/D.15 regime): cells (omega, lambda) = [(1.0, 1.0), (1.0, 1.0), (1.3722813232690143, 1.0), (1.5, 1.0), (2.0, 1.0), (2.5, 1.0), (3.0, 1.0), (4.0, 1.0), (5.0, 1.0)]
+   y=0.05  X(two slow cells) = -1.858e-25; shell increments +3.1e-30, +9.5e-32, +1.1e-37, +2.3e-41, +0.0e+00, +0.0e+00, +0.0e+00
+   y=0.1   X(two slow cells) = -5.173e-25; shell increments +5.7e-30, +1.7e-31, +1.9e-37, -9.2e-41, +0.0e+00, +0.0e+00, +0.0e+00
+   y=0.2   X(two slow cells) = -3.453e-24; shell increments +7.5e-30, +2.2e-31, +2.2e-37, +0.0e+00, +0.0e+00, +0.0e+00, +0.0e+00
+   y=0.3   X(two slow cells) = -3.664e-23; shell increments +4.6e-30, +1.3e-31, +9.4e-38, +1.2e-38, -5.9e-39, +0.0e+00, +0.0e+00
+   tau * int_0^0.3 [Delta X_m]_- dy per shell: 0.00e+00, 0.00e+00, 0.00e+00, 1.40e-39, 2.58e-39, 0.00e+00, 0.00e+00
+   the same in units of the whole (D.13) allowance a*/4 = 2^-90: 0, 0, 0, 1.7e-12, 3.2e-12, 0, 0
+drifting width lambda = 4 on the cell at f = 1.3723 (D.16 mechanism): cells (omega, lambda) = [(1.0, 1.0), (1.0, 1.0), (1.3722813232690143, 4.0), (1.5, 1.0), (2.0, 1.0), (2.5, 1.0), (3.0, 1.0), (4.0, 1.0), (5.0, 1.0)]
+   y=0.05  X(two slow cells) = -1.858e-25; shell increments +2.4e-29, +9.5e-32, +1.1e-37, +0.0e+00, +0.0e+00, +0.0e+00, +0.0e+00
+   y=0.1   X(two slow cells) = -5.173e-25; shell increments -1.4e-29, +1.7e-31, +1.9e-37, -9.2e-41, +9.2e-41, +0.0e+00, +0.0e+00
+   y=0.2   X(two slow cells) = -3.453e-24; shell increments +7.0e-33, +2.2e-31, +2.2e-37, +0.0e+00, +0.0e+00, +0.0e+00, +0.0e+00
+   y=0.3   X(two slow cells) = -3.664e-23; shell increments +0.0e+00, +1.3e-31, +1.0e-37, +5.9e-39, +0.0e+00, +0.0e+00, +0.0e+00
+   tau * int_0^0.3 [Delta X_m]_- dy per shell: 2.21e-26, 0.00e+00, 0.00e+00, 1.43e-39, 8.00e-40, 0.00e+00, 0.00e+00
+   the same in units of the whole (D.13) allowance a*/4 = 2^-90: 27, 0, 0, 1.8e-12, 9.9e-13, 0, 0
+drifting width lambda = 16 on the cell at f = 1.3723 (D.16 mechanism): cells (omega, lambda) = [(1.0, 1.0), (1.0, 1.0), (1.3722813232690143, 16.0), (1.5, 1.0), (2.0, 1.0), (2.5, 1.0), (3.0, 1.0), (4.0, 1.0), (5.0, 1.0)]
+   y=0.05  X(two slow cells) = -1.858e-25; shell increments +2.8e-32, +9.5e-32, +1.1e-37, +2.3e-41, -2.3e-41, +0.0e+00, +0.0e+00
+   y=0.1   X(two slow cells) = -5.173e-25; shell increments +0.0e+00, +1.7e-31, +1.9e-37, +0.0e+00, +0.0e+00, +0.0e+00, +0.0e+00
+   y=0.2   X(two slow cells) = -3.453e-24; shell increments +0.0e+00, +2.2e-31, +2.2e-37, +7.3e-40, -7.3e-40, +0.0e+00, +0.0e+00
+   y=0.3   X(two slow cells) = -3.664e-23; shell increments +0.0e+00, +1.3e-31, +1.0e-37, +5.9e-39, +0.0e+00, +0.0e+00, +0.0e+00
+   tau * int_0^0.3 [Delta X_m]_- dy per shell: 3.18e-26, 0.00e+00, 0.00e+00, 2.07e-39, 1.23e-40, 0.00e+00, 0.00e+00
+   the same in units of the whole (D.13) allowance a*/4 = 2^-90: 39, 0, 0, 2.6e-12, 1.5e-13, 0, 0

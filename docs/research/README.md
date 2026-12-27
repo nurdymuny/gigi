@@ -33,6 +33,12 @@ By the slope identity, the hypothesis says that the low excitations must not bec
 It fails only through a low mode with a large coupling of its own (Theorem D.16).
 Pair creation does not change this: on the tetrahedron surface, the smallest complex with the genuine cubic vertex, the exact weak-coupling slope is 17/24.
 That is in the same band per unit of face fluctuation, from second-order perturbation theory checked against every exact model and against a second gauge fixing.
+
+[The shell form of the signed comparison](the-shell-form-of-the-signed-comparison-2026-12-27.md)
+writes the open input of D.11 shell by shell. It is one number per shell: how much adding the shell can lower the thermal excess of electric over magnetic energy
+between the two temperatures of (D.13). Only drops count, and small summed drops give (D.13) through the shell inequality after Proposition D.9.
+A running speed of light costs nothing (it is a common dilation). The form holds at second order by Theorem D.10, and in the cell family
+it reproduces D.14–D.16 exactly. It is also the one-sided form of what the refinement route (D.57)–(D.58) needs, so both routes stop at one shared estimate.
 Receipts in [`research/d11-small-lattices-20261227/`](../../research/d11-small-lattices-20261227/README.md).
 
 ## 24–25 December 2026: what the square root keeps

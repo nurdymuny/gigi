@@ -1,0 +1,11 @@
+# Preserve the source and archived evidence exactly as listed in SHA256SUMS.
+.gitattributes text eol=lf
+source/** -text whitespace=cr-at-eol
+checks/** -text whitespace=cr-at-eol
+evidence/** -text whitespace=cr-at-eol
+# Keep the terminal blank line and the original scan's final space.
+checks/partial_sums.py whitespace=cr-at-eol,-blank-at-eof
+evidence/research/berger-tower-20261225/scan.log whitespace=cr-at-eol,-blank-at-eol
+the-lowest-note.pdf binary
+README.md text eol=lf
+SHA256SUMS text eol=lf

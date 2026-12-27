@@ -1,0 +1,333 @@
+\clearpage
+\subsection{What thirty-six coefficients decide about the next fourteen}
+\label{sec:binomial}
+
+I want to know whether the first unknown term can undo the
+comparison in Proposition~\ref{ordmajor}. The answer depends on
+which coefficient I call unknown. In the $w$ coordinate the
+uncertainty looks large. In the $x$ coordinate the first new
+coefficient enters with a factor of $4^{-37}$. I can use the
+same circle for several more orders, provided I keep track of
+how that factor changes.
+
+\begin{prop}[A smaller circle norm]\label{bincircle}
+Keep $J(w)=\sum_{m\ge1}j_mw^m$, $w=(\sqrt t-1)/(\sqrt t+1)$
+and set $\rho=9/10$, $D_1=6.47\cdot10^{11}$. Then
+\begin{equation}\label{binmean}
+ \sum_{m\ge1}|j_m|^2\rho^{2m}<D_1^2,\qquad
+ \mathcal D(t)<0\quad\left(1<t\le(179/71)^2\right).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+I retain two weights that were discarded in~\eqref{ordcircle}.
+Use $a,b$ for the circle parameters of~\eqref{crossangles},
+and $\nu$ for the starting helicity. Put
+\[
+ \lambda_i=\frac{2}{b|\kappa_i|},\qquad
+ \{\lambda_1,\lambda_2\}=\{1,b^{-2}\},\qquad
+ g=\frac{1+b^{-4}}2 .
+\]
+Here the braces record both entries even when equal.
+The cost $|k_i|^{-1}$ is $b^2\lambda_i^2/4$. In the single
+term of Theorem~\ref{firstpartials}, $e_i(\nu)+b_i(\nu)=1$
+with both terms nonnegative. In the ordered pair
+\eqref{pspair}, only two starting helicities contribute for
+direction one because of the factor $\nu$.
+For direction two there are four allowed starting
+helicity--step pairs, each of weight $1/2$. For each pair the
+sum over intermediate helicity is bounded by the product of
+projector norms as before. Thus the factor three for starts
+can be replaced by two for pairs, separately in each direction.
+This count also holds for the local integrand: projection to the
+three frame entries is unchanged by continuation of the scalar slot.
+
+\textit{True blocks.}
+In the single bound $U_1$ of Theorem~\ref{throughcrossing},
+use the maximum of $|W|^{-1}$ and $|W|/|d|$ instead of their
+sum. Before projection this costs at most
+\[
+ b^3\left(\tfrac23 a\lambda_i^2+\tfrac{16}3 h^2a^2\right).
+\]
+For the pair bounds of Theorem~\ref{avgdisk}, multiply only the
+part independent of $h^2$ by $\lambda_i^2$: the squared
+$h\kappa_i$ cancels the direction weight. With $H=1/(400b)$,
+the same sums in units of $H^{-2}$ give a single factor
+$0.527g+0.004$ and pair factors
+$0.033g+0.025$ and $0.4345g+0.0275$ before reducing the start count.
+For instance, the single residual costs at most
+$(16/3)10a/400^2$, and the two pair residuals cost at most
+$40a^2/400^2$ and $44a^2/400^2$, since $a\le10$.
+The two directions use the same bounds on their projectors.
+\newpage
+
+\textit{Local terms.}
+In units of $\lambda_i^2 b^2/|R_0|$ the local single cost
+is bounded by
+\[
+ \max\left\{\frac1{4(0.64)},\
+       \frac{1.36}{4(0.89)}+\frac{2(0.05)^2}{0.64(0.89)}
+     \right\}<0.4.
+\]
+Indeed $|h|/(b\lambda_i|R_0|)\le H b/|R_0|\le0.05$.
+The local pair bound remains one in these units by the
+equal- and opposite-sign estimates of Theorem~\ref{longersign}:
+the bound $|h\kappa_i/R_0|\le0.1$ already holds for either
+direction. The logarithmic multipliers, Cauchy radii and
+midpoint errors are unchanged. This uses the absolute bounds
+on the kernels for the subtractions, not cancellation of the
+directional residues separately.
+
+With $p,p_s,L$ as in the proof of Theorem~\ref{ordrange},
+the replacement for $G$ in~\eqref{ordcircle} is therefore
+\begin{align*}
+ \frac{G_1(a,b)}{6(0.19)^3\,400^2}
+ &= (0.527g+0.004)p\,a^{11/2}b^5\\
+ &\quad+\tfrac23\left[(0.033g+0.025)p^2+
+          (0.4345g+0.0275)p_s^2\right]a^8 b^5\\
+ &\quad+7.2(1.58)g\,a^{7/2}b^4 L(0.4+\tfrac23 L).
+\end{align*}
+It is $b^4g$ and $b^5g$ that increase, not $g$.
+All monomials after expansion have nonnegative exponents.
+The same 1,024 upper rectangles in~\eqref{ordcircle} give a
+root mean square below $D_1$. The arithmetic uses upward
+rounding of square roots on the $10^{-10}$ grid and of the
+majorant and each weighted square to integers.
+
+\textit{Real sign.}
+Put $W=0.432$ and $v=w/W$. On $0\le v\le1$,
+$J_{36}(Wv)\le-1.25v^3$ by the degree-36 Bernstein
+comparison in Theorem~\ref{ordrange} at this new endpoint.
+The absolute tail is at most
+\[
+ \frac{D_1(W/\rho)^{37}}{\sqrt{1-(W/\rho)^2}}v^{37}
+       <1.25v^{37}\qquad(0<v\le1).
+\]
+Now $(1+W)/(1-W)=179/71$. This proves~\eqref{binmean}.
+\end{proof}
+
+\begin{plain}
+In the first count I allowed each of three starting entries to
+contribute the largest possible amount in both directions.
+One direction actually loses the middle start. In the other
+direction each end can step only one way. The same correction
+applies before and after the large-spin subtraction. No further
+mode values enter the estimate.
+\end{plain}
+
+
+\clearpage
+\begin{theorem}[Binomial transfer]\label{bintransfer}
+For $S_n$ and $B=S_{36}$ in Propositions~\ref{budgetgram}
+and~\ref{ordmajor}, the following hold:
+\begin{align*}
+ -0.000069481&<a_{37}<-0.000069477,\\
+ a_n&<0 &&(37\le n\le42),\\
+ nS_n&<(n-1)S_{n-1} &&(37\le n\le41),\\
+ nS_n&<36B &&(37\le n\le43).
+\end{align*}
+In particular~\eqref{ordquarter} holds with $C=36$ through
+$n=49$ and with $C=48$ through $n=50$.
+\end{theorem}
+\begin{proof}
+Use $x=4w/(1+w)^2$ and $1-x=(1-w)^2/(1+w)^2$. The
+identity $A(x)-K_*=J(w)/(1+w)^6$ gives for every $n\ge3$
+\begin{align}
+ S_n-K_*&=4^{-n}[w^n]\frac{(1+w)^{2n-5}}{1-w}J(w)
+          =\sum_{m=1}^n L_{nm}j_m,\notag\\
+ L_{nm}&=4^{-n}\sum_{k=0}^{n-m}\binom{2n-5}{k} .
+ \label{binrow}
+\end{align}
+Here $L_{nm}=0$ for $m>n$. Indeed in the residue for
+$[x^n](A-K_*)/(1-x)$ the change of variable contributes
+$\dd x/x=(1-w)\dd w/((1+w)w)$. This accounts for both
+the exponent $2n-5$ and the single remaining $1-w$.
+In particular the only unrecorded coefficient in $a_{37}$
+is $j_{37}$ with multiplier $4^{-37}$.
+
+For a linear combination $\sum_n \alpha_n(S_n-B)$ put
+$z_m=\sum_n\alpha_n(L_{nm}-L_{36,m})$. By~\eqref{binmean}
+the entire unrecorded part costs at most
+\begin{equation}\label{binprice}
+ D_1\left(\sum_{m\ge37} z_m^2\rho^{-2m}\right)^{1/2}.
+\end{equation}
+For the recorded part combine the multipliers of each $c_k$
+\emph{before} using its interval in Theorem~\ref{firstpartials}:
+\[
+ \sum_{m=1}^{36}z_m j_m
+ =\sum_{k=1}^{36} c_k
+    \sum_{m=k}^{36} z_m [w^m](1-w^2)^3
+                      \left(\frac{2w}{1+w^2}\right)^k .
+\]
+These coefficients vanish for $m-k$ odd. At $m=k+2j$ they are
+$2^k(-1)^j\sum_{i=0}^{\min(j,3)}
+ \binom3i\binom{k+j-i-1}{j-i}$.
+With the single row $L_{36,m}$ in place of $z_m$
+this gives $S_{36}-K_*<-0.15834$. Hence $B<0.00151$
+since $K_*<0.15985$ by Proposition~\ref{signedcost}.
+\newpage
+
+The rows for $a_n$, $nS_n-(n-1)S_{n-1}$ and $nS_n-36B$
+use $(\alpha_n,\alpha_{n-1})$ equal to $(1,-1)$, $(n,1-n)$
+and $(n,0)$, respectively; add back $0,B,(n-36)B$.
+Using~\eqref{binprice}, rounded upwards to the next
+$10^{-14}$, gives the stated signs and the following strict
+upper bounds on the last comparison:
+\[
+\begin{array}{c|rrrrrrrr}
+ n&37\text{--}43&44&45&46&47&48&49&50\\ \hline
+ nS_n-36B\ \text{below}&0&0.014&0.056&0.165&0.435&1.06&2.43&5.27
+\end{array}
+\]
+For a tabulated bound $p$, compare $(1+(p-2)/C)^4$ with
+$n/36$. This proves both finite ranges. All rational comparisons
+in this subsection are in \texttt{checks/binomial\_transfer.py}.
+\end{proof}
+
+\paragraph{What the circle norm cannot give.}
+There is a specific obstruction to continuing this calculation
+with just the head, the aggregate norm in~\eqref{binmean} and
+the sector rate in~\eqref{budgetsectorbound}. In that class
+the next inequality, at $51$, can fail. Even the sign at
+$t=9$ can fail. This is a comparison of analytic functions,
+not a counterexample to the spectral claim.
+
+Indeed, keep the actual first thirty-six coefficients and set
+\[
+ J^\circ(w)=J_{36}(w)+6.4\cdot10^{11}(w/\rho)^{37}.
+\]
+The three strict inequalities below follow from the same
+finite rows and intervals:
+\begin{align*}
+ \sum_{m=1}^{36}|j_m|^2\rho^{2m}+(6.4\cdot10^{11})^2&<D_1^2,\\
+ 51 S_{51}^\circ-36B&>7>2+48[(51/36)^{1/4}-1],\\
+ J^\circ(1/2)&>0.
+\end{align*}
+Here and below the associated $A^\circ$ is
+$K_*+J^\circ/(1+w)^6$. To enforce the endpoint rate as well,
+add $u_Lw^L+v_L w^{L+1}$, $L>51$, to $J^\circ$.
+Require $J^\circ+K_*(1+w)^6$ after this addition to vanish
+together with its derivative at one. The two rows of this
+linear system are $(1,1)$ and $(L,L+1)$, so the coefficients
+are $O(L)$. Their cost tends to zero on $|w|=\rho$ and at
+$w=1/2$, and the first 51 rows are unchanged. For large $L$
+all three strict comparisons survive. The completed function
+has $A^\circ=O((1-w)^2)=O(|1-x|)$ near the endpoint in the
+stated sector, and $w=1/2$ means $t=9$.
+
+The obstruction concerns the \emph{aggregate} squared norm.
+It does not impose the pointwise angular bounds or the
+block formula~\eqref{globalD} on the comparison function.
+
+
+\clearpage
+\subsection{Charging an excursion on both sides}\label{sec:binbridge}
+
+The radius estimate loses information at large orders.
+There is a different restriction on the coefficients: a rise
+above the comparison must be followed by a return, since
+$S_n\to0$. I use that return as a second constraint.
+
+\begin{prop}[A two-ended estimate]\label{binbridge}
+Put $m=47$, $r_j=j^{-3/2}$ and $\delta_j=r_{j-1}-r_j$.
+Define
+\[
+ E=\sum_{j>m}\frac{|a_j|^2}{\delta_j},\qquad
+ E_0=E-\frac{S_m^2}{r_m}.
+\]
+These quantities are finite, $E_0\ge0$, and for every $n>m$,
+\begin{equation}\label{binbridgeeq}
+ \left|nS_n-\sqrt{m/n}\,mS_m\right|
+ \le \sqrt{E_0}\,n^{1/4}\sqrt{1-(m/n)^{3/2}} .
+\end{equation}
+The constant is sharp for sequences with the prescribed
+$S_m$, limit zero and no further constraints.
+Each of the following inequalities implies~\eqref{ordquarter}
+for every $n\ge37$ with $C=48$, hence $\mathcal D(t)<0$
+for every $t>1$:
+\begin{align}
+ E_0&\le25,\label{binenergy}\\
+ \mathcal A_{\rm out}:=\frac1\pi
+ \int_{9/10<|x|^2<1}
+       |A''(x)|^2\sqrt{1-|x|^2}\,\dd\mathrm{Area}(x)
+       &\le31 . \label{binannulus}
+\end{align}
+Here $A''$ denotes two derivatives in the complex $x$ coordinate.
+Neither numerical hypothesis is established.
+\end{prop}
+\begin{proof}
+By Theorem~\ref{budgetsector}, $S_n\to0$ and
+$a_j=O((1+\log j)/j^2)$. Since
+$\delta_j\ge(3/2)j^{-5/2}$, this proves convergence of $E$.
+Subtract the sequence of least cost having the same total:
+\[
+ b_j=a_j+S_m\delta_j/r_m,\qquad
+ \sum_{j>m}b_j=0,\qquad
+ \sum_{j>m}b_j^2/\delta_j=E_0 .
+\]
+If $p=\sum_{m<j\le n}b_j=S_n-r_n S_m/r_m$, the rest must sum
+to $-p$. Cauchy--Schwarz on each piece gives
+\[
+ E_0\ge \frac{p^2}{r_m-r_n}+\frac{p^2}{r_n}.
+\]
+Solving for $|p|$ proves~\eqref{binbridgeeq}. Equality holds
+when $b_j/\delta_j$ is constant on each of the two pieces
+with the indicated sums. This proves sharpness only for the
+sequence problem.
+\newpage
+
+Suppose first that $E_0\le25$. Use
+$mS_m<36B+0.44$ from Theorem~\ref{bintransfer} and $B>0$.
+For $n>m$ set $u=(m/n)^{1/4}$. After multiplication by $u$,
+a sufficient comparison is
+\[
+ 46u+0.44u^3+5m^{1/4}\sqrt{1-u^6}
+              <48(m/36)^{1/4}.
+\]
+The left side is at most $46.44u+13.1\sqrt{1-u^6}$.
+The right side exceeds $51.3$. To check the intervening
+inequality on $[0,1]$, majorize the concave square root by
+its tangent at $z=0.93$:
+\[
+ 46.44u+13.1\frac{1-z^6-3z^5(u-z)}{\sqrt{1-z^6}}<51.3 .
+\]
+This is affine in $u$ and the inequality holds at zero and
+one by squaring. The earlier indices were covered in
+Theorem~\ref{bintransfer}.
+
+\textit{Why only the outer ring is needed.}
+With $v=|x|^2$, angular orthogonality gives
+\[
+ \mathcal A_{\rm out}=\sum_{j\ge2}j^2(j-1)^2 |a_j|^2
+          \int_{0.9}^1 v^{j-2}\sqrt{1-v}\,\dd v .
+\]
+The full radial integral is
+$\Gamma(j-1)\Gamma(3/2)/\Gamma(j+1/2)$, of order $j^{-3/2}$.
+This and Theorem~\ref{budgetsector} give finiteness, not a size
+estimate. By Cauchy--Schwarz in the gamma integral,
+$\Gamma(j+1/2)\le\sqrt j\,\Gamma(j)$, so the full integral
+exceeds $0.886/((j-1)\sqrt j)$. On the omitted interval
+$\sqrt{1-v}\le\sqrt{10}(1-v)$. Its cost multiplied by
+$(j-1)\sqrt j$ is therefore at most
+\[
+ \sqrt{10}(0.9)^{j-1}\frac{1+(j-1)/10}{\sqrt j}<0.026
+ \qquad(j\ge48),
+\]
+by checking 48 and taking the ratio of consecutive bounds.
+Consequently
+\[
+ \mathcal A_{\rm out}\ge 0.86\,\frac{47}{48}
+             \sum_{j\ge48} j^{5/2}|a_j|^2
+        \ge 0.86\,\frac{47}{48}\,\frac32 E.
+\]
+The last factor multiplying $E$ exceeds $31/25$.
+Thus~\eqref{binannulus} implies~\eqref{binenergy}, as claimed.
+\end{proof}
+
+\begin{plain}
+The first undecided index in the $C=48$ test is now 51.
+A failure would force a definite cost in the outer ring.
+The converse does not follow: a large cost need not be spent
+on an upward excursion. The sign on
+$((179/71)^2,5\cdot10^{303})$ remains open.
+\end{plain}

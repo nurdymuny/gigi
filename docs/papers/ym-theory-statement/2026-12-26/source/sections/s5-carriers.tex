@@ -1,0 +1,600 @@
+% s5: who carries the note (points 1-3 of the theory).
+\section{Who carries the note}
+
+The Hamiltonian commutes with the room's circle of symmetry, so it never mixes charges. Helike has charge $\pm2$ (the
+$m=\pm2$ part of a spin-2, tensor-like object); her competitor has charge 0 (scalar-like).
+Charge 0 alone does not imply spin 0: a spin-2 multiplet also has a charge-0 component. The identification with
+infinite-volume $J^{PC}$ needs the symmetry and parity information, not just the circle charge.
+
+\begin{claim}{PROVED}{Different charges cross exactly}\label{b:cross}
+Helike and the competitor lie in different invariant sectors of the Berger circle. \emph{If} their eigenvalues meet,
+symmetry forbids an avoided crossing between them. Symmetry alone proves neither that they meet nor that only these
+two channels compete. Isolated pairwise crossings can be counted on a compact interval of analytic branches;
+identically degenerate branches and accumulation at a limit require separate treatment.
+\evidence{The circle commutes with the Hamiltonian at every $s$ and $g$; analytic perturbation theory per
+sector~\cite{Kato}.}
+\lines{17}
+\end{claim}
+
+\spine{2} My proposed reason for the ordering is the meeting of topology, geometry and quantum dynamics. With the
+sources off, the reduced potential is the squared slope of Chern--Simons, measured in the reduced field-space metric.
+Witten's factorization~\cite{Witten82} makes the connection explicit: the critical points and their downhill directions
+organize the weak-coupling states, while the sizes of the Hessian eigenvalues and the kinetic term set their energies.
+Counting downhill directions alone does not rank the quantum levels.
+
+\begin{claim}{PROVED}{The Chern--Simons landscape and its softest local direction}\label{b:susy}
+Let $\omega=(\sqrt t,t^{-1/2},t^{-1/2})$, $S=\sum_k\omega_k$ and $W(q)=\tfrac12\sum_k\omega_k\|q_k\|^2-g\det q$. Then
+$V_0=\tfrac12|\nabla W|^2$, $W=CS/(2\sqrt t\,g^2)$ on homogeneous fields, and $H=\tfrac12\sum_ia_i^*a_i+\tfrac32S$
+exactly, $a_i=\partial_i+\partial_iW$; hence the vacuum energy is at least $\tfrac32S$. A localized $e^{-W}$ trial
+state gives an exponentially accurate upper bound in the weak-coupling limit; $e^{-W}$ itself is not globally normalizable. Zero field is
+a local minimum of $W$; $q_{\rm MC}$ is a saddle of $W$ with one downhill direction, and that direction is the competitor,
+pointing initially downhill toward the other winding vacuum. Its frequency
+$\omega_C=\tfrac12(\sqrt{t+8}-\sqrt t)$ ($0.7923$ at $t=3$) lies below Helike's $\omega_H=2/\sqrt t$ ($1.1547$) and every
+other physical normal mode at that well, for every $t>0$.
+\evidence{$\partial\det q/\partial q_{kc}=\mathrm{cof}(q)_{kc}$ and exact Hessian blocks~\cite{ClosedSet,Witten82}.
+These are identities and harmonic statements at $s=1$, not a finite-$g$ spectral-ordering theorem.}
+\lines{8, 18}
+\end{claim}
+
+\textbf{Where the cost comes from.} Near a stable stationary field, write a small physical displacement as $\xi$,
+with gauge directions removed. Its quadratic Lagrangian uses a positive kinetic metric $G_{\rm kin}$ and the
+potential Hessian $K_{\rm pot}$:
+\begin{equation}\label{eq:oscillation}
+ L^{(2)}=\tfrac12\dot\xi^T G_{\rm kin}\dot\xi-\tfrac12\xi^T K_{\rm pot}\xi,
+ \qquad K_{\rm pot}v=\omega^2G_{\rm kin}v.
+\end{equation}
+So a frequency measures stiffness relative to the kinetic ruler, not curvature without a ruler. In the orthonormal
+reduced $q$ coordinates, at a critical point $q_*$ of $W$, differentiating $V_0=\tfrac12|\nabla W|^2$ gives
+\begin{equation}\label{eq:hessian}
+ \left.\nabla^2V_0\right|_{q_*}=\bigl(\left.\nabla^2W\right|_{q_*}\bigr)^2,
+ \qquad \left.\nabla^2W\right|_{q_*}v=\mu v\ \Longrightarrow\ \omega=|\mu|.
+\end{equation}
+The downhill sign in $W$ is therefore compatible with a positive oscillation cost in $V_0$. The local competitor
+is soft because the magnitude of that Hessian eigenvalue is small, not merely because its sign is negative.
+
+If I could put one geometric observation first it would be this: the softest local direction at $q_{\rm MC}$ is the
+downhill direction of Chern--Simons. For $t\ne1$ it is not the tangent to the straight Maurer--Cartan line, but a
+candidate departure direction for a curved transition path. This suggests a mechanism for the ordering seen in
+glueball simulations~\cite{MorningstarPeardon99}; it does not yet identify their scalar with this local mode.
+
+\textbf{What I mean by leaning.} The quantum vacuum is not one classical field sitting still at the bottom of a well.
+Its wavefunctional assigns amplitudes across field configurations; an excitation is a different physical state,
+orthogonal to it. A local mode describes a direction near one configuration. My proposal is that such a direction
+can organize the shape of the extended quantum state. It need not complete a change of winding to feel the geometry
+of a winding-changing route. The excitation energy is measured above the quantum vacuum, not read off as the height
+of a classical barrier. In a sector with a unique normalized vacuum $\Omega$ of energy $E_{\rm vac}$, the variational description is
+\begin{equation}\label{eq:gap}
+ \Delta=\inf_{\substack{\|\Psi\|=1\\ \langle\Omega,\Psi\rangle=0}}
+ \bigl(\langle\Psi,H\Psi\rangle-E_{\rm vac}\bigr),
+\end{equation}
+over physical states in the energy-form domain, with the expectation read as a quadratic form~\cite{ReedSimonIV}.
+If the vacuum is degenerate, orthogonality is to its entire eigenspace, not just one chosen vector.
+That is where all three parts meet: topology enters the global identifications and allowed states, geometry enters
+the operator and inner product, and quantum dynamics sets the energy above the vacuum. The local shape gives me a
+way to recognize a candidate carrier inside that larger description.
+
+There is a second distinction. In the \emph{whole} undressed two-well model at $s=1$, the leading charge-0 excitation
+for $t>1$ is the other well's ground state, not one competitor quantum above that well. Its harmonic offset happens
+to equal $\omega_C$ because $\operatorname{tr}\nabla^2W=3S$. Those are equal numbers but different states.
+I can now make a finite-coupling statement about that room. In the undressed $SU(2)$ model at $t=3$, $s=1$,
+\emph{Six Shapes} proves $E_{1,0}<\inf_{m\ne0}E_{0,m}$ at $g^2=0.002,0.004,0.03,0.05,0.07$~\cite{SixShapes}.
+The geometry bounds every nonzero charge from below by $5.2041649986$; the largest of the five certified
+upper endpoints for $E_{1,0}$ is $5.12221$. The comparison names the charge, not the well. It says nothing
+between the five couplings, about the finite-$g$ sourced switch, or about the dressed theory.
+
+At the zero-field well the two candidates tie at harmonic
+order, and second order splits them in the scalar's favour.
+
+\begin{claim}{PROVED}{Through second order the scalar stays below Helike at the origin}\label{b:origin}
+In the unsourced reduced model ($s=1$, $t>1$, every compact simple colour algebra), write $\kappa_{\rm ad}$ for the
+adjoint Casimir in the model's normalization ($\kappa_{\rm ad}=2$ for $SU(2)$). The charge-$\pm2$ pair at the
+zero-field well stays at excitation $2/\sqrt t$ to every perturbative order locally: on $e^{-W}$ the perturbation is
+$-\nabla\det q\cdot\nabla$, and cofactor expansion along rows 2 and 3 annihilates both members of the pair. The
+charge-0 two-quantum level moves by $-2\kappa_{\rm ad}(1+1/t)\,g^2$, which is $-\tfrac{16}{3}g^2$ for $SU(2)$ at $t=3$.
+Quasimodes place spectrum within $O(g^3)$ of these values; counting and assignment to this well use the cited
+localization.
+\evidence{Proof with exact $SU(2)$ and $SU(3)$ checks and Lean declarations: \texttt{h8-origin-splitting-proof}. An
+independent Rayleigh--Schr\"odinger calculation in a Fock basis reproduces $-2\kappa_{\rm ad}(1+1/t)$ at
+$t=1.5,2,3,5$ and a zero shift for the pair (\texttt{check\_h8\_origin\_fock.py})~\cite{ClosedSet}.}
+\lines{18}
+\end{claim}
+
+Thus both charge-0 candidates in the reduced model, the other well's ground state at $\omega_C$ and the origin's
+breathing level, lie below Helike's pair through $O(g^2)$. The vacuum itself sits strictly above its harmonic floor.
+
+\begin{claim}{PROVED}{The vacuum lies strictly above the floor}\label{b:vacfloor}
+For the unsourced reduced operator, every $t>0$, $g>0$ and compact simple colour algebra of dimension $n$:
+$E_0>nS/2$. Equality would need the state to be a multiple of $e^{-W}$, and $e^{-W}=e^{-W_0+g\det q}$ is not
+normalizable on the cone where the cubic wins. At $g=0$ the Gaussian attains the floor.
+\evidence{From the exact factorization $H-nS/2=\tfrac12\sum a_i^*a_i$: \texttt{h8-vacuum-floor-proof}~\cite{ClosedSet}.}
+\lines{8, 9}
+\end{claim}
+
+\subsection{What is exact at the origin}\label{sec:origin4}
+
+I can take the origin calculation further. I first distinguish an exact differential identity from an exact
+state. In this subsection take the unsourced $SU(2)$ model at fixed $t>1$, and write
+\[
+ (x,y,z)=(q_1,q_2,q_3),\qquad u=\sqrt t,\quad v=1/\sqrt t,\quad
+ T=x\cdot(y\times z),\quad \sigma_0=3(u+2v)/2.
+\]
+The metric in the dot product is extended bilinearly, not sesquilinearly. With $W$ as in
+Statement~\ref{b:susy}, put $\mathcal D=\nabla T\cdot\nabla$ and
+$L_0=-\Delta/2+ux\cdot\partial_x+v(y\cdot\partial_y+z\cdot\partial_z)$. Then
+\[
+ (H-\sigma_0)e^{-W}P=e^{-W}(L_0-g\mathcal D)P .
+\]
+
+\textbf{Exact identity and localized states.}
+Let $w=(y+\mathrm i z)\cdot(y+\mathrm i z)/2$. For every fixed integer $n\ge0$,
+\begin{equation}\label{eq:evenladder}
+ H(w^ne^{-W})=(\sigma_0+2nv)w^ne^{-W}.
+\end{equation}
+Indeed $\Delta w=\nabla w\cdot\nabla w=\mathcal D w=0$: the first two use $1+\mathrm i^2=0$,
+the third uses $(y+\mathrm i z)\cdot[x,y+\mathrm i z]=0$. The linear drift counts degree.
+Conjugation gives the opposite charge. This includes the charge-two state and the charge-four
+calibration below. For $g>0$ none of these expressions is in $L^2$ on the whole space: on an open
+cone $T$ is positive of cubic size and $w$ can be kept away from zero on its unit directions.
+This agrees with Statement~\ref{b:vacfloor}; $\sigma_0$ is not the exact interacting vacuum energy.
+
+Take a smooth radial cutoff equal to one on $|q|\le\epsilon/(2g)$ and zero beyond $\epsilon/g$.
+For $\epsilon$ small, $W\ge v|q|^2/4$ on its support. The commutator with the kinetic term is supported
+in the intervening annulus and costs a polynomial times a Gaussian. Thus the normalized cutoff states
+have residual $O(e^{-c/g^2})$ for some $c>0$. Each gives spectral proximity in its own charge,
+not multiplicity, global assignment or an exact correlation function. The identity protects every
+power-series coefficient of these origin quasimodes.
+
+\textbf{Fourth order in the neutral channel (reduced model, proved).}
+For the origin pair I obtain the following neutral-minus-charge-two difference of quasimode centres:
+\begin{equation}\label{eq:slow4}
+ \boxed{\displaystyle
+ -4(1+1/t)g^2-\frac{t+1}{\sqrt t}
+ \left(22+\frac4t-\frac4{t^2}+\frac8{t(t-1)}\right)g^4+O_t(g^6).}
+\end{equation}
+In particular the coefficients at $t=3$ are $-16/3$ and $-872/(9\sqrt3)$. The fourth-order term
+has the same sign for every fixed $t>1$. The pole as $t\downarrow1$ warns against using this
+nondegenerate calculation at the round sphere. These are not the finite-coupling enclosures
+for the two-well problem.
+
+\textit{Proof.} Use Gaussian expectation $\langle\cdot\rangle$ for three independent rows of
+coordinate variances $\alpha=1/(2u)$, $\beta=1/(2v)$, $\beta$. Define
+\[
+ X=|x|^2,\quad R=|y|^2+|z|^2,\quad r=R-6\beta,\quad
+ U=|y\times z|^2,\quad V=|x\times y|^2+|x\times z|^2 .
+\]
+In the neutral singlets the kernel of $L_0-2v$ is spanned by $r$: the only other possible
+row degree, one axial quantum at $t=2$, is not a singlet. Seek a polynomial series
+$\phi=r+g\phi_1+g^2\phi_2+\cdots$ of energy $2v+e_2g^2+e_4g^4+\cdots$ after subtracting
+$\sigma_0$. With $\phi_0=r$ and negative subscripts zero, the recurrence is
+\begin{equation}\label{eq:slowrec}
+ (L_0-2v)\phi_j=\mathcal D\phi_{j-1}
+      +\sum_{1\le k\le j/2}e_{2k}\phi_{j-2k}.
+\end{equation}
+Odd orders have odd total parity. Here $\mathcal D r=4T$, $\mathcal D T=U+V$,
+$\mathcal D X=2T$, $\mathcal D U=2TR$, and $\mathcal D V=2T(R+2X)$.
+Also $(L_0-2v)U=2vU-2R$, $(L_0-2v)V=2uV-2R-4X$. Matching coefficients gives
+\[
+ \begin{aligned}
+ \phi_1&=4T/u,&\phi_2&=aU+bV+pX+h,\\
+ a&=2/(uv),& b&=2/u^2,\qquad p=2b/(u-v),\\
+ e_2&=-2(a+b),& h&=(3e_2/v-3p)/(2v).
+ \end{aligned}
+\]
+I have set the explicit $R$ coefficient in $\phi_2$ to zero, not its projection onto $r$.
+The distinction affects the fourth-order subtraction. Using
+$(L_0-2v)(TR)=(u+2v)TR-10T$ and $(L_0-2v)(TX)=3uTX-5T$ gives
+\[
+ \phi_3=T(mR+nX+j_0),\qquad
+ m=\frac{2(a+b)}{u+2v},\quad n=\frac{4b}{3u},\quad
+ j_0=\frac{2p+4e_2/u+10m+5n}{u}.
+\]
+For a polynomial $P$ let $\pi P=\langle rP\rangle/\langle r^2\rangle$.
+Equivalently $\pi P=\partial_\beta\langle P\rangle/6$ holding $P$ fixed.
+The needed Gaussian averages are
+\[
+ \begin{array}{c|l}
+ P&\langle P\rangle\\ \hline
+ U+V&6\beta^2+12\alpha\beta\\
+ R(U+V)&60\beta^3+96\alpha\beta^2\\
+ X(U+V)&18\alpha\beta^2+60\alpha^2\beta\\
+ T^2&6\alpha\beta^2
+ \end{array}
+\]
+They follow by averaging one cross product at a time and counting its radial degree.
+At order four, projection of~\eqref{eq:slowrec} gives
+\[
+ \begin{aligned}
+ -e_4&=\pi(\mathcal D\phi_3)+e_2\pi\phi_2\\
+ &=m(30\beta^2+40\alpha\beta)+10n(\alpha\beta+\alpha^2)
+       +2j_0(\alpha+\beta)+2e_2(a\beta+b\alpha).
+ \end{aligned}
+\]
+Substitution gives~\eqref{eq:slow4}. With this projection removed, the fourth equation has
+a polynomial solution by Hermite expansion. The fifth is odd and solvable as well.
+Cut off $e^{-W}\sum_{j=0}^5g^j\phi_j$ as above. Its norm stays bounded below and its residual
+is $O_t(g^6)$ by the Gaussian bound. This proves the claimed accuracy.
+
+\textbf{A second calculation.}
+The Rayleigh quotient of $e^{-W}(r+g\phi_1+g^2\phi_2)$ with the same cutoff gives, by expanding
+$e^{2gT}$, the fourth-order coefficient
+\[
+ -e_2\pi\phi_2-
+ \frac{\langle (\phi_1+2Tr)(\mathcal D\phi_2+e_2\phi_1)\rangle}{12\beta^2}.
+\]
+The second numerator has a factor $T^2$. After weighting by $T^2$ and normalizing,
+$X/\alpha$ and $R/\beta$ are independent chi-squares with 5 and 10 degrees of freedom,
+by separate homogeneity. The second fraction is therefore
+$(t+1)t^{-1/2}[30+4/t+4/t^2+8/(t(t-1))]$.
+This reproduces the coefficient without solving for $\phi_3$.
+
+\textbf{A check on the amplitude, not just the exponent.}
+Take only the leading unflowed observable $(2g)^4w^2$. On the cutoff origin vacuum it creates
+the charge-four quasimode. In the normalized squared amplitude the first relative correction is
+\begin{equation}\label{eq:amp4}
+ \frac{\langle |w|^4 e^{2gT}\rangle_{\rm loc}}
+ {\langle |w|^4\rangle\langle e^{2gT}\rangle_{\rm loc}}
+ =1+16\alpha\beta^2 g^2+O_t(g^4)=1+2\sqrt t\,g^2+O_t(g^4).
+\end{equation}
+Here the local brackets insert the square of the cutoff, never an integral of $e^{-2W}$ over
+the entire space. Expand before removing the cutoff from each Gaussian coefficient.
+Conditioning on $y,z$ gives $\langle T^2\mid y,z\rangle=\alpha U$.
+Since $U=R^2/4-|w|^2$, weighting by $|w|^4$ changes its mean from $6\beta^2$ to
+$(56-42)\beta^2$: the weighted $R/\beta$ is chi-square with 14 degrees of freedom and
+$\langle|w|^{2k}\rangle=4^k k!(3/2)_k\beta^{2k}$ by pair contraction, with the rising factorial.
+This proves~\eqref{eq:amp4}. It concerns a fixed-time local expansion, not an all-time
+claim about the global vacuum. The magnetic field and filter already change this amplitude
+at zero flow; Proposition~\ref{prop:insert} separates their contribution from the evolution.
+
+\subsection{Turning on the sources}
+\spine{3} Tensor and scalar trade places at a calculable point. Turn the sources on ($s>1$): Helike's frequency
+$\omega_H(s)^2=2s(1+2/t-s)$ falls toward the competitor's, and the order reverses.
+
+\begin{claim}{PROVED}{The harmonic switch}\label{b:switch0}
+At harmonic order the tensor-like (charge $\pm2$) and scalar-like (charge 0) frequencies trade places at
+$s_0^*(t)=(t+2)(\sqrt{t+8}-\sqrt t)/(4\sqrt t)$, which is $(5\sqrt{33}-15)/12=1.1436$ at $t=3$ and lies inside Theorem
+A's window exactly when $t>1$.
+\evidence{Closed-form root of the charge-0 secular equation~\cite{ClosedSet}.}
+\lines{18}
+\end{claim}
+
+\begin{claim}{CONJECTURE}{One switch at the larger registered couplings}\label{b:switch}
+In the undressed $t=3$ model I predict a single switch of the first excitation on $1\le s<5/4$,
+from charge 0 to charge $\pm2$, at each of $g^2=0.03$, $0.05$, $0.07$. The respective
+registered estimates $1.1674$, $1.1809$, $1.1931$ rise from $s_0^*$ as the coupling grows.
+\evidence{These are anharmonic predictions, not exact roots~\cite{ClosedSet}. The small-coupling
+theorem below gives neither a numerical coupling range nor monotonicity in $g$.}
+\lines{18}
+\end{claim}
+
+\begin{claim}{PROVED}{A crossing at each of the two controls}\label{b:ivt}
+Write $E_{j,m}$ for the ordered natural colour-singlet energies in circle charge $m$,
+starting at $j=0$. At $t=3$ and each of $g^2=0.002,0.004$, some $1<s<1.15$
+has $E_{1,0}=E_{0,2}=E_{0,-2}$ in the reduced model.
+\evidence{At $s=1$, the registered neutral-first theorem of \emph{Six Shapes}~\cite{SixShapes}
+gives $E_{1,0}\le5.12221<5.2041649986\le E_{0,2}$. At $1.15$ the sign is reversed
+by Statement~\ref{b:order}. Apply Statement~\ref{b:bridge} and complex conjugation.
+This proves a pair crossing, not uniqueness or exclusion of a third channel there.
+The estimate $g^2\approx0.0075$ is not a certified cutoff.}
+\lines{18, 12}
+\end{claim}
+
+The next question is different. Can I follow the \emph{first} excitation for an entire
+range of sources, without assuming in advance which pair to watch? The difficult end
+is $s=1$. If the source is as small as $g^2$, the ground state of the second well
+can compete with a vibration of the first.
+
+\begin{claim}{PROVED}{One switch at sufficiently small coupling, reduced model}\label{b:smallg}
+For the natural, undressed $SU(2)$ model at $t=3$ there is a $g_0>0$ such that
+for every $0<g<g_0$ there is exactly one $s_*(g)$ in $1\le s<5/4$ with
+$E_{1,0}=E_{0,2}$. It lies in $(1,1.15)$ and tends to $(5\sqrt{33}-15)/12$.
+The first excitation has charge 0 below it, charge $\pm2$ above it, and just
+these channels tie there. The crossing is transverse. The limiting neutral and
+charge-two gaps are respectively $(\sqrt{11}-\sqrt3)/2$ and $2/\sqrt3$ at $s=1$,
+and approximately $1.1067$ and $1.0901$ at $s=1.15$.
+\lines{18, 19}
+\end{claim}
+
+\subsection{Following the first excitation through the switch}\label{sec:smallproof}
+
+\begin{proof}
+I compare energies after subtracting the same classical minimum $m_s/h$ in all
+channels. In the $p$ variables of~\eqref{eq:heldU} the operator is
+\[
+ K_{h,s}=-\tfrac h2\Delta_p+(U_s-m_s)/h,\qquad h=g^2 .
+\]
+Its ground state is simple, positive and invariant: the scalar Schr\"odinger
+semigroup on the connected Cartesian space improves positivity~\cite{ReedSimonIV},
+and the symmetries preserve the normalized positive state. I work over the complex
+numbers so the two signs of a nonzero charge are separate sectors.
+
+\textbf{1. The six normal oscillators.}
+At $D_s$ the directions $D_s K$ for skew $K$ are colour rotations. On their
+orthogonal complement the Hessian of $U_s$ has the following blocks. In the
+neutral orthonormal basis $E_{11},(E_{22}+E_{33})/\sqrt2$ it is
+\begin{equation}\label{eq:heldneutral}
+ M(s)=\begin{pmatrix}
+  5s & -\sqrt{2/3}\,s(5-2s)\\
+  -\sqrt{2/3}\,s(5-2s)&2s^2
+ \end{pmatrix}.
+\end{equation}
+Write its eigenvalues as $c^2<d^2$, taking positive square roots. The two
+charge-$\pm2$ directions have squared frequency $b^2$, and the two charge-$\pm1$
+directions have squared frequency $a^2$, where
+\[
+ b^2=2s(5/3-s),\qquad a^2=4s(5-s)/3 .
+\]
+Here $c=\omega_C$, $b=\omega_H$. To see the blocks, restrict~\eqref{eq:heldU}
+to $\diag(x,y,y)$, with metric $dx^2+2dy^2$, and differentiate at $(s/\sqrt3,s)$.
+The traceless transverse diagonal variation gives $b^2$ and rotates into the
+symmetric off-diagonal one. In the pair $(E_{1j},E_{j1})$, $j=2,3$, the diagonal
+entries are $\alpha+s^2,\beta+s^2$ with one orbit zero, giving trace $a^2$.
+The last orbit zero is the transverse skew direction. Spatial rotations about
+axis 1 act on the slice by conjugation after a compensating colour rotation;
+this gives the indicated charges.
+
+On the closed comparison interval $1\le s\le5/4$,
+$\det M=2s^2[5s-(5-2s)^2/3]>0$. Also $c^2\le2s^2<4b^2$,
+$d^2\ge5s$ and $a^2>\max(c^2,b^2)$. Thus the lowest oscillator excitation
+is the lesser of $c$ and $b$, and the first neutral excitation costs $c$:
+two charged quanta cannot undercut it. The sign of $c-b$ is the sign of
+\begin{equation}\label{eq:heldcross}
+ \det(M-b^2 I)=\tfrac89 s^2(6s^2+15s-25).
+\end{equation}
+It changes once, with strictly positive slope at the zero, since
+$(c+b)(d^2-b^2)>0$. Denote the orbit oscillator ground energy by
+$\Omega_s=(c+d+2a+2b)/2$.
+
+\textbf{2. Why the oscillators count the low levels.}
+Here are the localization details. They are needed because one minimum is a
+whole orbit and the other can enter the energy window as $s$ varies. I use the
+quadratic comparison method of~\cite{Simon83,Helffer19}, not a nondegenerate
+point-well theorem on the quotient.
+
+Take any sequence $h\downarrow0$, $s\to\bar s$ in the indicated window,
+allowing the limit $5/4$ from below. If $\bar s>1$, keep just the orbit tube.
+If $\bar s=1$, keep also a ball about zero, with offset
+\[
+ \ell_h=-m_s/h\ge0 .
+\]
+Pass to a subsequence on which $\ell_h\to\ell\in[0,\infty]$ in the second case.
+The limiting comparison is the orbit oscillator at $\bar s$, and, when retained
+with $\ell<\infty$, the nine-dimensional oscillator at the origin at $s=1$
+restricted to colour singlets, shifted up by $\ell$. This is a direct sum,
+not a tensor product.
+
+First, outside fixed small neighborhoods of the retained sets, $U_s-m_s$ is
+bounded below by a positive constant along the sequence. On compact parameter
+intervals below $5/4$ this follows from uniform coercivity and
+Proposition~\ref{prop:held}. Even for $\bar s=5/4$, a sequence with $U_s-m_s\to0$
+would have $w-s^2\to0$, $x-s/\sqrt3\to0$, $z\to0$ by~\eqref{eq:heldsquare}.
+Then $\beta+x^2$ stays positive and $L-2w\to0$. The rows are bounded and
+every limit point lies on the limiting orbit. This rules out escape even as
+$\beta$ falls to zero. No spectral assertion at $s=5/4$ is required.
+
+For the orbit use the Euclidean normal space
+$N=\{\xi:D_s^T\xi\ \text{is symmetric}\}$, independent of $s$ since $D_s=sD_1$.
+In a tube,
+\[
+ (\xi,O)\longmapsto(D_s+\xi)O,\qquad \xi\in N,\quad O\in SO(3)
+\]
+is one-to-one with smooth inverse: the nearest point on the compact orbit
+is unique there and the right action is free. The tube radius can be chosen
+uniformly by dilation. Singlets are independent of $O$. Integrating over
+normalized Haar measure leaves a density $J_s(\xi)$ and an inverse metric
+block $G_s(\xi)$ for their derivatives. At $\xi=0$ normal and orbit
+directions are orthogonal, so for $|\xi|\le 2r$,
+\[
+ J_s(\xi)/J_s(0)=1+O(r),\qquad G_s(\xi)=I+O(r).
+\]
+These estimates are uniform by smoothness and compactness. In particular there
+is no extra oscillator or kinetic energy of order one along the orbit. At the
+origin use the original nine Cartesian variables with the singlet condition;
+there is no free-action assumption at zero.
+
+Set $r=h^{2/5}$. A smooth invariant partition with sum of squares one
+localizes to the balls or tubes of radius $2r$ and their exterior (outside
+radius $r$), with gradients $O(1/r)$. The product rule in the kinetic
+form costs at most $O(h/r^2)=o(1)$ in this partition. On the exterior the
+potential term is at least $C r^2/h\to\infty$: use the fixed-neighborhood
+bound above and uniform positive normal Hessians inside, including
+$\diag(\alpha,\beta,\beta)$ on rows near the origin when $s\to1$.
+In fact both $r^3/h$ and $h/r^2$ are $h^{1/5}$.
+On each inner piece Taylor's remainder divided by $h$ is $O(r^3/h)=o(1)$.
+Scaling the local variables by $\sqrt h$ gives the stated oscillators, with
+form and norm errors $O(r)$ relative to the nonnegative quadratic forms
+and norms, plus the indicated additive $o(1)$. At zero keep the constant
+$\ell_h$ exactly.
+
+For the upper comparison cut off finitely many oscillator eigenfunctions
+inside radius $r$; $r/\sqrt h\to\infty$, so their norms and energy matrices
+converge. For the lower comparison take any fixed number of lowest states of
+bounded energy. Every unit vector in their span has exterior squared norm
+$O(h/r^2)$ after localization. Map to the tuple of inner cutoffs, extended
+by zero in the scaled coordinates with the constant volume factors absorbed.
+This map preserves norms up to $o(1)$, hence dimension, and the oscillator
+form of the tuple is at most the original energy plus $o(1)$. Indeed the
+localized nonnegative energies are bounded in sum, so the relative errors
+above tend to zero. If $\ell_h\to\infty$ the origin piece has vanishing
+norm as well and may be dropped. Min--max now gives convergence with
+multiplicities. The maps intertwine circle rotations and preserve singlets. For any set of
+charges, localize the whole orthogonal sum at once: all the form estimates are
+independent of the charge. In particular the comparison for $m\ne0$ or for
+$m\notin\{0,2,-2\}$ cannot miss a lower state of increasing charge.
+
+\textbf{3. Which well supplies the neutral level?}
+If $\bar s>1$, the limiting neutral gap is $c(\bar s)$ and the least charged gap
+is $b(\bar s)$, attained only at charges $\pm2$. The first two neutral energies
+converge to $\Omega_{\bar s},\Omega_{\bar s}+c(\bar s)$.
+At $\bar s=1$ put $v=1/\sqrt3$, $c_1=(\sqrt{11}-\sqrt3)/2$ and
+$\sigma=3(\sqrt3+2v)/2$. The origin vacuum costs $\sigma$; a single
+quantum is a colour vector, not a singlet. The least charged singlet costs
+$\sigma+2v$, attained by contracting two transverse quanta of the same
+charge. The orbit vacuum costs $\Omega_1=\sigma+c_1$ by the six frequencies.
+Subtracting $\sigma$ from both lists gives
+\[
+ \begin{array}{c|cc}
+ &\text{first two neutral energies}&\text{least charged energy}\\ \hline
+ \text{origin}&\ell,\ \ell+2v&\ell+2v\\
+ \text{orbit}&c_1,\ 2c_1&c_1+2v .
+ \end{array}
+\]
+The origin's second neutral entry uses a pair of opposite transverse charges.
+Omit its row if $\ell=\infty$. If $\ell\le c_1$, the second neutral entry of
+the union is $c_1$, below $\ell+2v$. If $\ell\ge c_1$, it is at most
+$2c_1<c_1+2v$. Even at $\ell=c_1$, where the two lowest neutral limits
+coincide, the separation from the charged floor is at least $2v-c_1>0$.
+At $s=1$ itself $\ell=0$. The neutral excitation then comes from the
+other well's vacuum, not a vibration above that vacuum.
+
+Suppose the ordering failed outside a fixed neighborhood of $s_0^*$ for
+arbitrarily small $g$. A subsequence would contradict one of the strict
+comparisons just obtained. At the root the oscillator cluster consists of
+one neutral state and one state of each charge $\pm2$, separated from
+the rest. The same count holds in a small closed neighborhood for small
+$g$, by the comparison with multiplicities. Thus a crossing exists there
+by continuity. Uniform convergence of the energies alone would not prove
+uniqueness.
+
+\textbf{4. Controlling the slope without differentiating an error term.}
+Take an interval $I$ about the root with closure in $(1,1.15)$ on which
+the preceding cluster is isolated. Dilate once more by $p=s y$ so the
+orbit no longer moves. The unitarily equivalent form of $K_{h,s}$ is
+\begin{equation}\label{eq:fixorbit}
+ q_{h,s}[f]=\frac{h}{2s^2}\|\nabla f\|^2+
+ \frac{s^3}{h}\int B_s(y)|f(y)|^2\,dy,\qquad
+ B_s(y)=\frac{U_s(sy)-m_s}{s^3}.
+\end{equation}
+The important fact is that $B_s$ is \emph{affine in $s$}. Indeed, in
+$2B_s$ the row coefficients are $5-2s$ and $(5-4s)/3$, the determinant
+coefficient is $-2S$, the quartic coefficient is $s$ and the constant is
+$5(s-1)/3$. Proposition~\ref{prop:held} makes this affine function
+nonnegative throughout the window for every $y$.
+For fixed small $\delta>0$ with $s\pm\delta$ still in the window on
+$\overline I$, nonnegativity at both ends gives
+$|\partial_s B_s|\le B_s/\delta$ pointwise. Thus the form domains agree
+and $|\partial_s^j q_{h,s}[f]|\le C_I q_{h,s}[f]$ for $j=1,2$,
+independently of $h$. In particular nearby forms are uniformly comparable.
+
+Let $F_h$ be any of three functions: the sum of the first two neutral
+energies of $K_{h,s}$, its first neutral energy, or its first charge-$+2$
+energy. Each converges uniformly on $\overline I$ to its smooth oscillator
+counterpart $F$ by the sequence argument. For fixed small $h$ the relevant
+eigenvalues are simple within their respective sectors, so $F_h$ is
+differentiable by analytic form perturbation~\cite{Kato}. Freeze an orthonormal
+minimizing frame for the sum at $s$. Its form trace at $s+u$ is an upper
+bound for $F_h(s+u)$ by the variational principle for sums, with equality
+and hence the same derivative at $u=0$. Its second derivative is bounded
+independently of $h$ by the form estimate and boundedness of $F_h(s)$.
+Thus, for both signs of $u$,
+\[
+ F_h(s+u)\le F_h(s)+uF_h'(s)+C u^2 .
+\]
+On any smaller closed interval the forward and backward quotients therefore
+trap $F_h'$ within $2\|F_h-F\|_\infty/|u|+O(|u|)$ of $F'$. First let
+$h\to0$, then $|u|\to0$. Subtracting the last two functions from the
+first gives $E_{1,0}-E_{0,2}\to c-b$ in $C^1$ there. By~\eqref{eq:heldcross}
+the limiting derivative is positive near the root. The difference is
+strictly increasing there for small $g$, so the crossing is unique and
+transverse. The endpoint gaps follow from the table and~\eqref{eq:heldneutral}.
+\end{proof}
+
+This proves a change of \emph{charge}. It does not follow a particular
+neutral eigenvector through the near-degeneracy of the two wells.
+Nor does it identify a numerical $g_0$ with either control coupling.
+
+The sources are scaffolding; the physical room has none. Their removal is continuous within the reduced operator,
+but does not by itself restore the full gauge identifications or justify the fast-mode approximation.
+
+\begin{claim}{PROVED}{The source bridge $s\to1^+$ (by deduction, reduced model)}\label{b:bridge}
+Ordered eigenvalues of the reduced operator are continuous on $[1,s_1]$ for any $s_1$ in the window.
+Spectral projections are continuous for isolated clusters separated from the rest of the spectrum, not necessarily for
+an individually energy-ordered level at a crossing.
+\evidence{For fixed $g>0$ the forms~\eqref{eq:heldU} have common domain
+$H^1\cap L^2((|p|^2+|\mathrm{cof}\,p|^2)\,dp)$ and analytic coefficients.
+Indeed $|\det p|\le 3^{-3/4}|\mathrm{cof}\,p|^{3/2}$, so the cubic is
+infinitesimally bounded by the quartic, and the row coefficients are uniformly
+positive on this interval. Analytic form perturbation~\cite{Kato} gives the assertions.}
+\lines{19}
+\end{claim}
+
+There are two different scales here. If $s=1+\rho g^2$ with $\rho\ge0$ fixed,
+the table in \S\ref{sec:smallproof} gives $\ell=5\rho/6$. The two \emph{neutral}
+vacuum levels coincide to leading order at $\rho=6c_1/5\simeq0.95$,
+the scale in~\cite{ClosedSet}. This does not determine the finite-$g$ splitting
+of those two states. The change of \emph{charge} occurs instead near $s_0^*$.
+
+\textbf{The honest catch.} All of this is about the undressed reduced operator. In full Yang--Mills $q_{\rm MC}$ is a
+gauge copy of $q=0$, so the two wells are one point; near $q=0$ the charge-0 and charge-$\pm2$ two-quantum states tie at
+$2/\sqrt t$. Their splitting starts at order $g^2$, where the kinetic contribution of the fast modes also enters (\S6).
+
+\begin{claim}{OPEN}{H8 in the physical theory}\label{b:h8}
+At $s=1$ the lowest physical excitation has charge 0. In the undressed two-well reduction, $0.3624$ at $t=3$ is the
+\emph{harmonic} margin, not a certified finite-coupling margin. In the physical vacuum chart the competing channels tie
+at harmonic order; their ordering requires the complete $O(g^2)$ effective Hamiltonian, including Statement~\ref{b:kinetic},
+and a smaller remainder. A missing kinetic contribution is not a theorem that it alone decides the sign.
+The undressed origin contributes $-16/3$ to the coefficient of the neutral-minus-charge-two difference at $t=3$,
+by Statement~\ref{b:origin}. Theorem~\ref{common} excludes a reversal from the specified finite fast terms alone. This sign survives at leading order only if the sum of the remaining matched
+contributions to that coefficient is less than $16/3$; equality leaves the leading order undecided.
+\evidence{H8 and H2b in~\cite{ClosedSet}. The reduced margin divided by $0.07$ gives $5.18$, a candidate remainder budget
+for that two-well model only; it is not a budget for the physically degenerate pair.}
+\lines{18, 16}
+\end{claim}
+
+Every non-zero charge also pays a geometric price, which turns the charge competition into a finite list.
+
+\begin{claim}{PROVED}{Each unit of charge pays a horizontal toll}\label{b:chargetail}
+At every field (every rank stratum, both determinant sheets), every $g$ and every compact simple colour algebra,
+$|\nabla W|^2\ge|X_{\rm hor}|^2/t$, where $X_{\rm hor}$ is the circle generator with its colour-gauge part removed.
+The bound is sharp. With the zero-point inequality it gives $\inf\operatorname{spec}H|_m\ge\sigma+m^2/(4t\sigma)$,
+$\sigma=nS/2$. At $t=3$ in the unsourced $SU(2)$ reduction, an upper bound below $5.2731$
+on the second neutral energy excludes every $|m|\ge7$. The five bounds in
+\emph{Six Shapes}~\cite{SixShapes} meet this test; the stronger comparison there
+excludes all nonzero charges at those couplings.
+\evidence{An exact identity after rotating colour about $X_1$: \texttt{h8-charge-tail-proof}, with exact $SU(2)$ and
+$SU(3)$ checks and Lean declarations~\cite{ClosedSet}.}
+\lines{18}
+\end{claim}
+
+\textbf{Theta and tunnelling.} The degree-one gauge map shifts the Chern--Simons number by one, so the vacuum angle
+$\theta$ is a Bloch phase~\cite{JackiwRebbi76,CallanDashenGross76}, and tunnelling between windings is set by the Agmon
+distance~\cite{Agmon82,Simon83}.
+
+\begin{claim}{PROVED}{The tunnelling length links winding to geometry}\label{b:agmon}
+In variables $q=p/g$ the Agmon distance from zero field to the winding-one orbit satisfies
+$1/(2\sqrt t)\le d\le\sqrt{(t+2)(2t+1)}/(6t)$ ($0.2887\le d\le0.3287$ at $t=3$).
+The lower bound is Bogomolny's: $\int|\nabla W_1|\,|dp|\ge\Delta W_1$, where $W_1$ is the scaled superpotential.
+These bounds alone are not a level-shift theorem. Semiclassically, an amplitude has scale $e^{-d/g^2}$;
+off-resonant shifts may be second order in it, while a resonant avoided-crossing splitting is first order.
+\evidence{The analogue of the instanton bound $8\pi^2|\Delta CS|/g^2$~\cite{BPST75,tHooft76}; the upper bound is the
+straight path~\cite{ClosedSet}.}
+\lines{18, 19}
+\end{claim}
+
+The lower end of that interval is attained: the gradient line exists.
+
+\begin{claim}{PROVED}{The inter-well action is exactly the Chern--Simons step}\label{b:interwell}
+For the unsourced reduced potential and every $t>0$, the inward gradient branch in $\mathrm{diag}(x,y,y)$ joins the
+winding-one orbit to zero field, with the inherited metric $dx^2+2\,dy^2$. Its action is exactly $d=1/(2\sqrt t)$ in
+$p=gq$ variables, so the Bogomolny bound of Statement~\ref{b:agmon} is sharp. The straight path exceeds it by
+$d_{\rm line}^2-d^2=(1-1/t)^2/18$. Through each injective $\mathfrak{su}(2)$ embedding the path extends to every
+compact simple colour algebra, and extra colour directions cannot lower the action to that endpoint orbit.
+\evidence{\texttt{h8-interwell-proof} and \texttt{h8-group-transport-proof}; Lean checks the local algebra and
+calculus~\cite{ClosedSet}.}
+\lines{8, 18}
+\end{claim}
+
+I conjecture that theta barely moves the note, $|\Delta(\theta)-\Delta(0)|\le C\,e^{-8\pi^2/g^2}$ by tight binding over
+the chain of vacua~\cite{tHooft76}; nothing in the theory uses it at $\theta=0$.
+
+If the switch rises with the coupling, and a larger coupling is a larger room, the scalar's territory grows with the room.
+
+\begin{claim}{CONJECTURE}{The small-room order is the glueball order}\label{b:glueball}
+$s^*$ keeps rising along the growing room, and the small-room order, charge 0 below charge 2, becomes
+$m(0^{++})<m(2^{++})$ in infinite volume.
+\evidence{Lattice order~\cite{MorningstarPeardon99}. The rise is first order only, and continuing circle charges to
+$J^{PC}$ needs an argument I do not have. I quote no mass ratios.}
+\lines{18, 20}
+\end{claim}
+
+The candidate carriers are named, the Chern--Simons landscape orders their local frequencies, and their harmonic
+switch is a point I can write down, all read from nine slow numbers. What of the infinitely many fast modes left out?

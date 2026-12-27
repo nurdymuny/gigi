@@ -1,0 +1,526 @@
+\clearpage
+\subsection{What contributes to the bending cost?}\label{sec:bend}
+
+The number $8.6$ in Proposition~\ref{ratebend} is a sufficient
+ceiling, not an observed cost. I want an upper bound. I will
+separate three questions: how much of that cost is present in
+a particular polynomial fixed by the existing coefficients,
+what can be removed from the actual infinite tower, and what
+is still needed of the rest. These are two different
+decompositions of the same response. Their bounds must not
+be counted twice.
+
+\paragraph{Change the derivative.}
+For $a=1/3\le w<1$ put
+\[
+ u=\frac{1-w}{1+w},\qquad \eta=u^2=1/t,\qquad
+ x=1-\eta,\qquad A(x)=K_*+t^{-3/2}\mathcal D(t)=U(w).
+\]
+Here $3/4\le x<1$. I use the following operator and norm:
+\begin{align}
+ \mathcal B A&=(1-x)A_{xx}
+ =t^{-1/2}(\mathcal E-3/2)(\mathcal E-1/2)\mathcal D(t),
+ \qquad\mathcal E=t\,\partial_t,\label{bendoperator}\\
+ \|b\|_\mu^2&=\frac12\int_0^{1/2}(1+u)^6
+                   |b(1-u^2)|^2\,\dd u .\label{bendmeasure}
+\end{align}
+The first equality with the stretch derivatives follows from
+$\eta\partial_\eta^2=\eta^{-1}\mathcal E(\mathcal E+1)$.
+Both powers $t^{3/2}$ and $\sqrt t$ disappear exactly. This is
+a statement about the differentiated, normalized response, not
+permission to remove any divergent series before subtraction.
+
+\begin{prop}[An upper identity]\label{bendidentity}
+For the full response,
+\[
+ M_2^2=\|\mathcal B A\|_\mu^2+
+      \frac{15}{4}|U'(a)|^2-
+      \int_a^1 x'x''' |A_x(x(w))|^2\,\dd w .
+\]
+The integral subtracted is nonnegative. The same formula holds
+with $A$ replaced by $A$ minus any polynomial in $x$ and $U$
+changed correspondingly.
+\end{prop}
+\begin{proof}
+Primes on $x,U$ mean $w$ derivatives. Directly
+\[
+ x'=u(1+u)^2,\quad x''=-(1+u)^3(1+3u)/2,\quad
+ x'''=3(1+u)^4(1+2u)/2 .
+\]
+Square $U''=x'^2 A_{xx}+x''A_x$. Integrating the cross term
+$x'x'' (A_x^2)'$ by parts cancels the $x''^2 A_x^2$ term.
+The first square gives~\eqref{bendmeasure} by the change of
+variable. At $a$, $-x''/x'=15/4$. At the other end
+$A_x=O((1+|\log u|)^2)$ by Proposition~\ref{realcost}, so
+$x'x'' A_x^2\to0$. Also $\mathcal B A=O((1+|\log u|)^3)$
+by the same proposition. All these passages are integrable
+and the endpoint estimates are unchanged by a polynomial.
+\end{proof}
+
+\paragraph{What the thirty-six coefficients actually fix.}
+Since $s=x/(2-x)$ and $t=1/(1-x)$, the holomorphic expansion is
+\[
+ A(x)=K_*+\sum_{n\ge1}a_n x^n,\qquad
+ a_n=\sum_{j=1}^n\frac{(-1)^{n-j}}{2^j}
+    \binom{3/2}{n-j}\sum_{k=1}^j\binom{j-1}{k-1}c_k .
+\]
+This converges for $|x|<1$ by Theorem~\ref{globalseries}.
+Let $P(x)=K_*+\sum_{n=1}^{36}a_n x^n$ and $T=A-P$.
+Here $P$ is the Taylor polynomial of the normalized response,
+not the previous polynomial in $s$ divided by $t^{3/2}$.
+Use a dot for differentiation of a composite with $x(w)$.
+
+\begin{prop}[A finite bending calculation]\label{bendhead}
+With the outward coefficient enclosures in
+Theorem~\ref{firstpartials},
+\begin{align*}
+ 0.04274 &<\int_a^1|\ddot P|^2\,\dd w<0.04276,\qquad
+             \|\ddot P\|_2<0.207,\\
+ |U'(a)|&<0.492,\qquad |\dot T(a)|<0.410 .
+\end{align*}
+The integral is not a lower bound for the full cost: the tail
+need not be orthogonal to the polynomial. Of the first thirty-six
+$a_n$, only $a_2,a_3,a_4$ are positive.
+\end{prop}
+
+\begin{proof}
+The finite arithmetic below is rational and uses only the archived
+enclosures. For a reproducible integer recursion put $p_0=1$,
+$p_i=(4i-10)p_{i-1}/i$ and
+\[
+ 4^n a_n=\sum_{k=1}^n c_k
+      \sum_{j=k}^n 2^j\binom{j-1}{k-1}p_{n-j}.
+\]
+Form each inner sum before multiplying the two endpoints of
+$c_k$, reversing their order for negative multipliers.
+For orientation, the first five $a_n$, each to within $10^{-6}$,
+are
+\[
+ (-0.459280,\ 0.144378,\ 0.196496,\ 0.048107,\ -0.011915).
+\]
+Let $m_n,e_n$ be midpoint and half width of the resulting
+intervals. Write $Q(u)=\sum m_n(1-u^2)^n$ and
+$J=(1+u)^2((1+u)Q''+2Q')$, now using $u$ derivatives.
+Squaring and integrating the polynomial gives
+\[
+ 0.04274921<
+ \frac18\sum_{j\ge0}\frac{[u^j]J^2}{2^{j+1}(j+1)}
+ <0.04274922,\qquad \sum n^2 e_n<0.00000331 .
+\]
+Indeed the midpoint second derivative in $w$ is $(1+u)J/4$
+and $\left|\dd w/\dd u\right|=2/(1+u)^2$. Independently the
+second derivative of $x^n$ for $n\ge2$ is
+\[
+ \tfrac n2(1+u)^4 (1-u^2)^{n-2}
+       ((2n+1)u^2-2u-1).
+\]
+On $[a,1]$ one has $\| (x^n)''\|_2\le 4 n^2$ by the
+two displayed derivatives of $x$ and the interval length $2/3$.
+The triangle inequality, applied before squaring, gives the
+stated enclosure. The same intervals give
+$0.08218<\dot P(a)<0.08221$ by summing
+$(9/8)n a_n(3/4)^{n-1}$.
+
+For the unknown slope use $J_{\rm disk}=(1-w^2)^3\mathcal D(t)$
+from~\eqref{crosscircle}, with coefficients $j_m$ in $w$.
+Then $U=K_*+J_{\rm disk}/(1+w)^6$. Through degree 36 use
+\[
+ j_m=\sum_{k+2v=m,\ k\ge1} 2^k c_k(-1)^v
+    \sum_{i=0}^{\min(3,v)}\binom3i\binom{k+v-i-1}{v-i}.
+\]
+The contribution to $U'(a)$ from these terms lies between
+$0.08218$ and $0.08221$, collecting each $c_k$ once before
+interval evaluation. The multiplier on $j_m$ is
+$(3m-9/2)3^{-m}(3/4)^6$. Parseval on $|w|=9/10$ and
+Cauchy--Schwarz bound the rest by
+\[
+ 1.8\cdot10^{14}(3/4)^6(10/27)^{37}
+ \left(\sum_{i\ge0}(106.5+3i)^2(10/27)^{2i}\right)^{1/2}
+ <0.408 .
+\]
+The square root is less than $116$ by twice differentiating
+the geometric series. This proves both slope bounds.
+\end{proof}
+
+\begin{prop}[An upper bound with one remaining constant]\label{bendtail}
+Put $L(t)=1+(\log t/30)^3$ and
+\[
+ C_T=\sup_{3/4\le x<1}
+    \frac{|(1-x)T_{xx}(x)|}{x^{35}L(1/(1-x))}.
+\]
+Then $C_T<\infty$ and
+\[
+ \boxed{\displaystyle
+ M_2\le 0.207+\sqrt{0.631+0.0835\,C_T^2}.}
+\]
+In particular $C_T\le9$ would give $M_2^2<8.6$.
+A sufficient coefficient bound for this is
+$n(n-1)|a_n|\le9$ for all $n\ge37$.
+Neither of these two upper hypotheses has been proved.
+\end{prop}
+\begin{proof}
+Finiteness follows from Proposition~\ref{bendidentity} and its
+endpoint estimates. The quantity before division by $L$ is
+the absolute value of an average:
+\[
+ \frac{(1-x)T_{xx}}{x^{35}}
+   =(1-x)\sum_{j\ge0}(j+37)(j+36)a_{j+37}x^j.
+\]
+The weights sum to one. I only require the bound on the average,
+not the bound on every summand.
+
+In the norm~\eqref{bendmeasure} one has
+$\|x^{35}L\|_\mu^2<0.0835$.
+Indeed $(1-u^2)^{70}\le e^{-70u^2}$, and
+\[
+ \int_0^\infty (1+u)^6 e^{-70u^2}\,\dd u<0.1626.
+\]
+For the Gaussian moments start with $I_0=\sqrt{\pi/70}/2<0.106$,
+$I_1=1/140$, $I_k=(k-1)I_{k-2}/140$. In the terms involving
+logarithms use $(1+u)^6 e^{-70u^2}\le e^{9/70}<1.14$ and
+$\int_0^1(-\log u)^j\,\dd u=j!$. The extra contribution before
+the factor $1/2$ is bounded by
+$1.14(96/30^3+46080/30^6)<0.0042$.
+
+Now use Proposition~\ref{bendidentity} for $T$ alone. Its
+boundary charge is at most $(15/4)(0.410)^2<0.631$.
+The displayed estimate follows by the triangle inequality for
+the two second derivatives, not by adding their squared norms.
+At nine the radicand is below $7.4$ and
+$(0.207+2.721)^2<8.6$.
+\end{proof}
+
+\paragraph{A separate one-sided observation.}
+For a proof of the sign alone, the coefficient signs in
+Proposition~\ref{bendhead} give more room. The same rational
+endpoints give $\sum_{n=1}^4 a_n<-0.0702$ and
+$\sum_{n=1}^{36}a_n<-0.1583$. Thus
+\[
+ P(x)-K_*\le x\sum_{n=1}^4a_n+\sum_{n=5}^{36}a_n x^n
+ \le x^{37}\sum_{n=1}^{36}a_n<-0.1583 x^{37}
+ \quad(0<x<1).
+\]
+Consequently $\sum_{n\ge37}(a_n)_+\le0.1583$ would suffice.
+There is also a test without taking absolute values or positive
+parts of coefficients. If $(1-x)T_{xx}/x^{35}\le5.69$ on
+the whole interval $0<x<1$, then $T(0)=T_x(0)=0$ gives
+\[
+ T(x)\le5.69 x^{37}\int_0^1\frac{1-y}{1-xy}y^{35}\,\dd y
+ \le\frac{5.69}{36}x^{37}<0.1583 x^{37}.
+\]
+Either test gives $\mathcal D(t)<0$ for $t>1$. These are
+sufficient conditions, not conclusions about the unknown tail.
+
+\subsection{A uniform bound on the axial poles}\label{sec:bendpoles}
+
+I now return to the tower. This is not a bound on the same
+tail $T$. Here I remove an explicit infinite part from the full
+response. No fitted value and no assumption on $a_n$ enters.
+
+\begin{prop}[Interior axial poles]\label{bendpoles}
+Use the weights of Theorem~\ref{stretchlimit}, including the
+left multiplicity $N$ once. In the normalized response
+$R=\mathcal D(t)/t^{3/2}$ one may extract the summable term
+\begin{equation}\label{polepart}
+ P_{\rm ax}(\eta)=-\frac1{32}
+ \sum_{\ell,m\ {\rm interior}}N m^2
+   \left(\frac1{(Q_m+\eta m^2)^5}
+         +\frac{\eta}{(Q_m+\eta m^2)^4}\right).
+\end{equation}
+It has limit $-I_*$ at $\eta=0$. For $\eta>0$ put
+$b_{\rm ax}=\eta\partial_\eta^2 P_{\rm ax}$, equivalently
+$\mathcal B P_{\rm ax}$ with $x=1-\eta$. Then
+\[
+ |b_{\rm ax}|<0.039,\qquad
+ \|b_{\rm ax}\|_\mu<0.042,\qquad
+ \lim_{\eta\downarrow0} b_{\rm ax}=\frac{Z_4-5Z_6}{4}>0,
+\]
+where $Z_j$ sums the inverse $j$th powers of the odd integers
+starting at three.
+\end{prop}
+\begin{proof}
+\textit{Which part of the trace?}
+The two extremes in Proposition~\ref{signededge} contribute,
+per spin to the raw normalized response,
+$-\eta N/(N+1)^2-N/(2(N+1)^3)$. The second derivative of
+this affine expression is zero. Only the constant part has
+been extracted there; the linear term is not separately summable.
+
+In one interior slot use the scaled frequencies of
+Theorem~\ref{stretchlimit}, now without a low cutoff.
+Write $d=4\eta(Q_m+\eta m^2)$ and $r=\sqrt{1+d}$. The signed
+frequencies are $r-1$ and $-(r+1)$. The axial expectations
+are $-2\eta m/(r-1)$ and $2\eta m/(r+1)$, by the projector
+calculation in Theorem~\ref{realrate} and their sum $-4\eta m/d$.
+In the zero-regulator ordered kernel~\eqref{pspair}, take just
+the pairs of a state with itself in direction one. Equivalently,
+use the diagonal expression before~\eqref{axiallarge} with
+the second derivative of $\sqrt\mu$ in each finite block.
+Together these pairs give
+\[
+ -N\eta^5m^2
+ \left(\frac{(r-2)^2}{(r-1)^5}
+              +\frac{(r+2)^2}{(r+1)^5}\right)
+ =-N\eta^5m^2\frac{2r(d^3-3d^2-4d+16)}{d^5}.
+\]
+The first two numerator terms at $d=0$ are $32+8d$.
+Keeping just these gives~\eqref{polepart} identically, by
+adding and subtracting them in every actual block.
+This does not authorize summing the raw diagonal pairs alone.
+
+\textit{The uniform estimate.}
+Terms with $m=0$ vanish. Set $y=|m|=1/2,1,\ldots$,
+$k=\ell-y\ge1$ an integer, $p=2k+1$, $q=k(k+1)$, and
+$L=Q_m+\eta m^2=py+q+\eta y^2$. Then $N=2y+p$.
+There are two signs for $m$, and the spacing of $y$ is $1/2$.
+For the second term of~\eqref{polepart}, before multiplication
+by $-1/32$, use the separate bound
+\[
+ \frac{\eta N y^2}{L^4}\le\frac{N}{Q_m^3}.
+\]
+This last bound is summable as in Theorem~\ref{stretchlimit};
+the first term is bounded by $N y^2/Q_m^5$. Thus dominated
+convergence gives the limit and extraction does not change the
+subtractions in~\eqref{globalD}.
+
+Twice differentiating gives
+\[
+ b_{\rm ax}=-\frac{\eta}{32}\sum_{\ell,m\ {\rm interior}}N
+ \left(\frac{30y^6}{L^7}
+      +\frac{y^4}{L^5}\left(20\frac{\eta y^2}{L}-8\right)\right).
+\]
+Termwise differentiation on compact positive intervals is valid:
+each logarithmic derivative through order two has the original
+summable majorants times a constant, since $\eta y^2/L\le1$.
+For $j=4,6$,
+\[
+ \frac{N y^j}{L^{j+1}}
+ =\frac{2+p/y}{(p+q/y+\eta y)^{j+1}}
+ \le \frac{9}{2p}(p+\eta y)^{-j}
+\]
+by $p^2/q\le9/2$. Comparing the right rectangles with the
+integral starting at zero gives
+\[
+ \eta\sum_{\ell,m\ {\rm interior}}\frac{N y^j}{L^{j+1}}
+    \le\frac{18}{j-1} Z_j.
+\]
+For $Z_4<0.015$ and $Z_6<0.0015$ retain $3,5,7$ and
+bound the rest by $\int_7^\infty v^{-j}\,\dd v/2$.
+The absolute value in parentheses after $y^4/L^5$ is at most
+$12$. Hence the bound on $|b_{\rm ax}|$ is
+\[
+ \frac{30(18/5)(0.0015)+12(18/3)(0.015)}{32}<0.039.
+\]
+Since $\|1\|_\mu^2=((3/2)^7-1)/14$, the norm bound follows.
+
+\textit{The limit.}
+For fixed $k$ use $v=\eta y$. The preceding integrable majorant
+works also on cells, replacing $v$ by the right endpoint in
+the decreasing bound. The two signs and the half steps give
+a factor four. As $\eta\downarrow0$ the numerator $2+p/y$
+tends to two at every $v>0$. Consequently the limit is
+\[
+ -\frac14\sum_{p=3,5,\ldots}\int_0^\infty
+  \left(\frac{30}{(p+v)^7}+\frac{12v-8p}{(p+v)^6}\right)\dd v
+   =\frac14(Z_4-5Z_6).
+\]
+It is positive term by term after integration since $p^2>5$.
+\end{proof}
+
+One consequence concerns the direction of approach. Put
+$c_*=(Z_4-5Z_6)/4$. Integration of the last limit, first from
+a fixed positive point to $\eta$ and then from zero, gives
+\[
+ P_{\rm ax}(\eta)=-I_*+c_*\,\eta\log\eta
+                       +o(\eta|\log\eta|).
+\]
+Indeed the error in the first derivative is $o(|\log\eta|)$,
+by bounding the error in $b_{\rm ax}$ by an arbitrary positive
+constant near zero. Thus this part approaches its limit from
+below. It does not give the side of approach for the full trace.
+
+\begin{prop}[What remains after removing the poles]\label{bendrest}
+For $0<\eta\le1/4$ define
+\[
+ Y(\eta)=A(1-\eta),\qquad
+ b_{\rm rest}=\eta\partial_\eta^2(Y-P_{\rm ax}).
+\]
+In the norm~\eqref{bendmeasure} a function of $\eta$ is evaluated
+at $u^2$. Then
+\[
+ \boxed{ M_2^2 < 0.908 + \big(\|b_{\rm rest}\|_\mu+0.042\big)^2 .}
+\]
+Thus $\|b_{\rm rest}\|_\mu\le2.72$ would prove $M_2^2<8.6$.
+For the sign alone it would instead suffice that
+\begin{equation}\label{bendonesided}
+ b_{\rm rest}(\eta)\ge-\tfrac53 L(1/\eta)
+ \quad\text{whenever }0<\eta<1/4\text{ and }Y(\eta)>0 .
+\end{equation}
+Neither hypothesis is asserted.
+\end{prop}
+\begin{proof}
+The norm is finite by Propositions~\ref{realcost}
+and~\ref{bendpoles}. Use Proposition~\ref{bendidentity},
+$(15/4)(0.492)^2<0.908$ and the triangle inequality.
+Then $0.908+2.762^2<8.6$. For example the pointwise bound
+$|b_{\rm rest}|\le2.5L$ on the full interval would suffice:
+$\|L\|_\mu^2<1.171$ by bounding the logarithmic terms as in
+Proposition~\ref{bendtail}, replacing $1.14$ by $(3/2)^6$.
+
+For the second claim let $h=1/4$. The endpoints are
+$Y(0)=0$, $Y(h)=U(a)<0$. The Green kernel of the negative
+second derivative with zero values at $0,h$ is
+\[
+ G(\eta,s)=\min(\eta,s)(h-\max(\eta,s))/h\le s.
+\]
+Compare $Y$ to the nonnegative function
+\[
+ W(\eta)=1.71\,\eta\log(h/\eta)+
+ \frac5{3\cdot30^3}\int_0^h G(\eta,s)
+                                  \frac{|\log s|^3}{s}\,\dd s .
+\]
+It is continuous with zero endpoint values by domination,
+and $-\eta W''=1.71+5|\log\eta|^3/(3\cdot30^3)$ in the
+interior. On every component of $Y>0$,~\eqref{bendonesided}
+and $|b_{\rm ax}|<0.039$ imply $(Y-W)''\ge0$.
+At its two ends $Y-W\le0$. Hence $Y\le W$ everywhere, including
+when there are infinitely many components. In particular
+\[
+ \max Y\le\frac{1.71}{4e}
+      +\frac5{3\cdot30^3}\int_0^{1/4}|\log s|^3\,\dd s
+ <0.1589<K_* .
+\]
+Use $e>2.7$ and the last integral $<6$, by three integrations
+by parts and $\log4<1.4$. This proves the sign for $t\ge4$;
+Theorem~\ref{throughcrossing} covers the rest.
+\end{proof}
+
+\begin{plain}
+The two one-sided tests point in opposite directions for a
+reason. I integrate the polynomial error forward from two
+initial data. I compare the tower with a curve pinned at both
+ends. In the latter case only downward bending where the
+response is positive can force a high excursion.
+\end{plain}
+
+Here $b_{\rm rest}$ includes the transverse response, the
+remaining axial terms and the finite parts in~\eqref{globalD}.
+The subtraction is made from the full renormalized function,
+not from $T$. An overshoot of the limiting value of
+$\mathcal D(t)/t^{3/2}$ only asks that $Y>0$. A reversal of the
+ordering asks that $Y$ reach $K_*$. The two questions differ.
+
+\subsection{A cancellation required by the upper bound}\label{sec:bendsubtract}
+
+There is a difficulty with estimating the rest one term at a
+time. It occurs even in the leading subtraction, before taking
+a single high-spin remainder estimate.
+
+\begin{prop}[The singular part of the leading subtraction]\label{bendbeta}
+With $u=\sqrt\eta$ and $t=1/\eta$ as before, write
+\[
+ F_0(\eta)=-\frac{13}{12}\eta^{3/2}\beta_0(t,0)
+          =\frac{13\pi}{96}\sqrt\eta+H_0(\eta).
+\]
+On $0<\eta\le1/4$ the regular part satisfies
+\[
+ |\eta H_0''|<0.321,\qquad \|\eta H_0''\|_\mu<0.217 .
+\]
+In contrast, $\eta F_0''$ has infinite norm in this measure.
+\end{prop}
+\begin{proof}
+Write $\rho=(\sqrt\eta,1,1)$ and
+$S(v)=|\diag(\rho)v|$. Let $\langle\cdot\rangle_S$ denote
+probability area on the unit two-sphere. In~\eqref{betadef}
+the zero-spacing, zero-regulator trace difference at field
+$\xi$ in direction $i$ is twice the azimuthal mean of
+$|\diag(\rho)v+\xi e_i|$, with $v_1$ fixed. Indeed at spacing
+zero the two links are constant shifts times
+$\sqrt{1-v_1^2}$; the diagonal selects the constant Fourier
+coefficient in the angle. Through field order two no shift
+reaches the boundary of the window. The three identical
+components in~\eqref{scaledA} minus the scalar leave two.
+Averaging in $v_1$ now gives the whole sphere.
+
+The second field derivative at zero is
+$\rho_i^{-2}\partial_{v_i}^2 S$. By integrating on the unit
+ball, homogeneity of degree $-1$ of the second derivative gives
+\[
+ \langle\partial_{v_i}^2 S\rangle_S
+ =2\langle v_i\partial_{v_i} S\rangle_S
+ =2\rho_i^2\langle v_i^2/S\rangle_S .
+\]
+The inner boundary of an excised ball contributes zero in the
+limit because the first derivative is bounded. Using
+$k_1=4/\eta$, $k_2=4\eta$ in~\eqref{blockB} gives
+\begin{align*}
+ \eta^{3/2}\beta_0(t,0)&=\eta^{5/2} I_1(\eta)
+                            -\sqrt\eta\, I_2(\eta),\\
+ I_1&=\int_0^1\frac{z^2\,\dd z}{\sqrt{1-z^2+\eta z^2}},
+ &I_2&=\frac12\int_0^1\frac{(1-z^2)\,\dd z}
+                                  {\sqrt{1-z^2+\eta z^2}} .
+\end{align*}
+Since $I_2(0)=\pi/8$, setting $J_2=I_2(0)-I_2$ yields
+\[
+ H_0=-\frac{13}{12}\left(\eta^{5/2}I_1+\sqrt\eta\,J_2\right).
+\]
+
+For $I=I_1,I_2$ differentiation inside the integral gives
+$0\le-\eta I'\le I/2$ and $0\le\eta I''\le-3I'/2$.
+Consequently
+\[
+ 0\le\eta(\eta^{5/2}I_1)''
+     \le\tfrac{15}{4}\eta^{3/2} I_1
+     \le\tfrac89\,\eta .
+\]
+For the last step $\sqrt\eta I_1$ is increasing and at $1/4$
+equals $2\pi/(9\sqrt3)-1/6<0.237$, by the sine substitution.
+Also $0\le J_2'\le J_2/\eta\le J_2'(0)=\pi/16$, where the
+derivative at zero follows by domination. Thus
+\[
+ |\eta(\sqrt\eta J_2)''|
+ =\sqrt\eta\,| -J_2/(4\eta)+J_2'+\eta J_2'' |
+ \le \tfrac{3\pi}{64}\sqrt\eta .
+\]
+Indeed $-3J_2'/2\le\eta J_2''\le0$. In total
+\[
+ |\eta H_0''|\le\frac{13}{12}
+              \left(\frac89 u^2+\frac{3\pi}{64}u\right).
+\]
+At $u=1/2$ this is below $0.321$. Its squared norm is below
+$0.04702<0.217^2$ by squaring, using $\pi<22/7$ and integrating
+$u^j$ against $(1+u)^6\,\dd u/2$ on $[0,1/2]$.
+In contrast the omitted term has weighted second derivative
+$-13\pi/(384u)$, not square integrable at zero.
+\end{proof}
+
+\paragraph{The signed combination to estimate.}
+Write $P_{\rm ax}=\sum_{N\ge2}P_{{\rm ax},N}$ by spin and put
+\begin{align*}
+ W_{\rm rem}(\eta)={}&\frac{13\pi}{96}\sqrt\eta
+             +\frac{\eta^{3/2}}2\partial_z\beta_2(t,0)\\
+ &+\sum_{N\ge2}\left[
+ \eta^{3/2}N\{B_N(t,0)-\beta_0(t,0)\}-P_{{\rm ax},N}(\eta)
+ \right].
+\end{align*}
+This is a regrouping of~\eqref{globalD}, with the same
+subtractions. In particular $Y=K_*+P_{\rm ax}+H_0+W_{\rm rem}$.
+The derivatives are of the combined function on the open
+interval. No absolute derivative estimate at infinity for the
+individual spin terms is being assumed.
+
+Writing $b_{\rm rem}=\eta W_{\rm rem}''$, I obtain the following
+two independent sufficient conditions:
+\begin{align*}
+ \|b_{\rm rem}\|_\mu\le 2.50
+    &\ \Longrightarrow\ M_2^2<8.6,\\
+ b_{\rm rem}\ge-\tfrac43 L(1/\eta)\quad\text{on }Y>0
+    &\ \Longrightarrow\ \mathcal D(t)<0\quad(t>1).
+\end{align*}
+Indeed $2.50+0.217<2.72$ and $4/3+0.321<5/3$ in
+Proposition~\ref{bendrest}. Finiteness of the norm follows,
+but its numerical bound and the one-sided inequality remain
+open. The explicit square root is essential here: deleting it
+from $W_{\rm rem}$ would make the proposed norm infinite.
+This obstruction concerns the norm~\eqref{bendmeasure}, not
+the original $w$ derivative of a square root of $\eta$.

@@ -1,0 +1,35 @@
+l=0.5: |curl grad| = 0.0e+00;  Gamma^dag Gamma = 4[l(l+1)-(1-1/t)r^2]: True
+   direction 1: gauge covariance H(M)Gamma(M) = [k_i e U_i, .] at e = 0.37, max error 2.7e-15
+   direction 2: gauge covariance H(M)Gamma(M) = [k_i e U_i, .] at e = 0.37, max error 8.9e-16
+l=1.0: |curl grad| = 6.7e-16;  Gamma^dag Gamma = 4[l(l+1)-(1-1/t)r^2]: True
+   direction 1: gauge covariance H(M)Gamma(M) = [k_i e U_i, .] at e = 0.37, max error 5.3e-15
+   direction 2: gauge covariance H(M)Gamma(M) = [k_i e U_i, .] at e = 0.37, max error 5.3e-15
+l=2.5: |curl grad| = 3.6e-15;  Gamma^dag Gamma = 4[l(l+1)-(1-1/t)r^2]: True
+   direction 1: gauge covariance H(M)Gamma(M) = [k_i e U_i, .] at e = 0.37, max error 2.2e-14
+   direction 2: gauge covariance H(M)Gamma(M) = [k_i e U_i, .] at e = 0.37, max error 2.5e-14
+brute force on the moving slice against eqs. (3) and (7):
+  t=3.0 l=0.5 sigma=0.0: H1 brute -2.403868455 formula -2.403868456 | H2 brute +0.075038019 formula +0.075038016
+  t=3.0 l=0.5 sigma=0.01: H1 brute -2.220238423 formula -2.220238424 | H2 brute -0.122030330 formula -0.122030330
+  t=3.0 l=1.5 sigma=0.0: H1 brute -0.181239685 formula -0.181239681 | H2 brute +0.565156867 formula +0.565156870
+  t=3.0 l=1.5 sigma=0.01: H1 brute -0.454473939 formula -0.454473938 | H2 brute +0.180931525 formula +0.180931525
+  t=3.0 l=5.5 sigma=0.0: H1 brute +0.757665418 formula +0.757665433 | H2 brute +0.710338028 formula +0.710338082
+  t=3.0 l=5.5 sigma=0.01: H1 brute -0.073085146 formula -0.073085147 | H2 brute -0.033686372 formula -0.033686376
+  t=1.0 l=0.5 sigma=0.0: H1 brute -0.139917698 formula -0.139917695 | H2 brute -0.139917693 formula -0.139917695
+  t=1.0 l=0.5 sigma=0.01: H1 brute -0.297642855 formula -0.297642855 | H2 brute -0.297642856 formula -0.297642855
+  t=1.0 l=1.5 sigma=0.0: H1 brute +0.436635403 formula +0.436635391 | H2 brute +0.436635402 formula +0.436635391
+  t=1.0 l=1.5 sigma=0.01: H1 brute +0.068012857 formula +0.068012857 | H2 brute +0.068012858 formula +0.068012857
+  t=1.0 l=5.5 sigma=0.0: H1 brute +0.641173775 formula +0.641173703 | H2 brute +0.641173775 formula +0.641173703
+  t=1.0 l=5.5 sigma=0.01: H1 brute -0.043386195 formula -0.043386193 | H2 brute -0.043386196 formula -0.043386193
+sector code against the dense formula:
+  t=3.0 l=0.5 sigma=0.0: sector -9.6154738234 +0.3001520624 | dense -9.6154738234 +0.3001520624
+  t=3.0 l=0.5 sigma=0.01: sector -8.8809536966 -0.4881213191 | dense -8.8809536966 -0.4881213191
+  t=3.0 l=2.5 sigma=0.0: sector +4.5925810529 +7.9212045401 | dense +4.5925810529 +7.9212045401
+  t=3.0 l=2.5 sigma=0.01: sector -1.3529793814 +1.4886123576 | dense -1.3529793814 +1.4886123576
+  t=3.0 l=12.5 sigma=0.0: sector +44.7638146378 +37.5628758144 | dense +44.7638146378 +37.5628758144
+  t=3.0 l=12.5 sigma=0.01: sector -1.2211422156 -0.2220060210 | dense -1.2211422156 -0.2220060210
+  t=1.7 l=0.5 sigma=0.0: sector -3.1594663833 +0.0153125027 | dense -3.1594663833 +0.0153125027
+  t=1.7 l=0.5 sigma=0.01: sector -3.3736303431 -0.7240982089 | dense -3.3736303431 -0.7240982089
+  t=1.7 l=2.5 sigma=0.0: sector +6.6551237684 +7.4180989749 | dense +6.6551237684 +7.4180989749
+  t=1.7 l=2.5 sigma=0.01: sector +0.3454463735 +1.0504774572 | dense +0.3454463735 +1.0504774572
+  t=1.7 l=12.5 sigma=0.0: sector +39.6307145201 +36.1135710929 | dense +39.6307145201 +36.1135710929
+  t=1.7 l=12.5 sigma=0.01: sector -0.3122744108 -0.1076710570 | dense -0.3122744108 -0.1076710570

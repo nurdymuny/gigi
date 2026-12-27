@@ -1,5 +1,10 @@
 # The Lowest Note
 
+The [26 December 2026 working revision](2026-12-26/) contains the
+[157-page manuscript](2026-12-26/the-lowest-note.pdf), source, arithmetic
+checks and archived evidence. Appendix B proves the weaker partial-sum
+comparison through order 50. The global static sign remains open.
+
 The [25 December 2026 working revision](2026-12-25/) contains the
 [66-page manuscript](2026-12-25/the-lowest-note.pdf), its LaTeX source,
 the calibration check and a guide to the evidence. It is separate from the

@@ -1,0 +1,530 @@
+\clearpage
+\subsection{What survives at large stretch?}\label{sec:stretchlimit}
+
+The necessary condition above gives a definite test. At the
+extreme weights I found a term of order $t^{3/2}$. Is it the
+whole answer at that order? The bottom interior branch at $m=0$
+cannot contribute through its diagonal axial vertex. But the
+interior branch is not confined to $m=0$.
+
+\begin{theorem}[An interior contribution at large real stretch]\label{stretchlimit}
+Use the proper-time difference $\mathcal D$ at the unsourced
+origin, with every $j\ge1$ included. Put
+\[
+ N=j+1,\quad \ell=j/2,\quad Q_m=\ell(\ell+1)-m^2,\qquad
+ I_*=\frac1{32}\sum_{j\ge1}N
+       \sum_{m=-\ell+1}^{\ell-1}\frac{m^2}{Q_m^5}.
+\]
+The inner sum proceeds in unit steps and is empty when $\ell<1$.
+Then, on the positive real axis,
+\[
+ \boxed{\displaystyle\lim_{t\to\infty} t^{-3/2}\mathcal D(t)
+        =-A_*-I_*},\qquad
+ \frac{2}{16807}< I_* < \frac1{64}.
+\]
+Here $A_*$ is the extreme term in Proposition~\ref{signededge}.
+In particular the unmodified $G$ in Proposition~\ref{psnorm}
+has neither finite supremum norm nor square-summable coefficients.
+\end{theorem}
+
+The proof below separates three operations. I fix the length
+scale on which the structure constants stay bounded, remove the
+smooth part of the response at that scale, and only then take the
+limit of the low frequencies. A sum of the limits of the raw
+spin blocks would not justify the assertion.
+
+\paragraph{The scale and the trace.}
+In this proof only, let $\eta=1/t$ and multiply the metric by
+$t$. Write $V=\eta^{-2}$, so the new volume is $2\pi^2 V$.
+Use $0<\eta<1/10$. The new orthonormal frame has structure
+constants $c_1=2$, $c_2=c_3=2\eta$, and $k_i=c_i^2$.
+Take a single charged copy, with $x$ the real background amplitude
+in the new unit frame in direction $i$. The two charged copies
+have equal second derivatives and cancel the $1/2$ in the energy.
+In a right block put
+\[
+ T=(2\eta J_1,2\sqrt\eta J_2,2\sqrt\eta J_3)^{\mathsf T}+xE_i,
+ \quad D=T^*T,\quad C=-\diag(c_a)-\sum_a S_aT_a,
+ \quad P=1-TD^{-1}T^* .
+\]
+Here $E_i$ inserts a scalar into component $i$. Let
+$H=C^2+c_i x S_i$, $K=PHP|_{\operatorname{ran}P}$ and
+$L=H+TT^*$. In this proof $H,L$ denote operators, not the
+scalar functions of Proposition~\ref{psreadings}. Primes on
+operators or traces now mean $x$ derivatives at zero.
+Traces labelled $f$ omit $j=0$ and include the left multiplicity.
+In subsequent estimates $O$ constants are independent of $\eta$;
+a subscript allows dependence on a fixed test function or cutoff.
+
+Let $\mathfrak D$ be the normalized difference computed in this
+metric. Frequencies are multiplied by $\sqrt\eta$ and the new
+background $x$ corresponds to $x/\sqrt\eta$ in the old frame.
+The new $k_i$ is $\eta$ times the old one. Changing variables in
+the convergent difference integral after Theorem~\ref{movlog} gives
+\[
+ \mathfrak D=\eta^{-3/2}\mathcal D(t),\qquad
+ t^{-3/2}\mathcal D(t)=\eta^3\mathfrak D .
+\]
+No direction-dependent finite subtraction has been introduced.
+
+\paragraph{Counting and adjacency.}
+The scalar eigenvalues at zero are $d_m=4\eta(Q_m+\eta m^2)$
+for $|m|\le\ell$. Call the following frequencies light branches,
+using the word for the branch, not a cutoff on its value:
+\[
+ w_m=\sqrt{1+d_m}-1 \quad (|m|\le\ell-1),\qquad
+ w_e=2\eta(\ell+1)\quad (|m|=\ell+1).
+\]
+The first has positive curl, the second negative. The other
+frequencies are $2+w_m$ in the interior and $2+2\eta\ell$
+at $|m|=\ell$, both with negative curl. The $d_m$ at $|m|=\ell$
+refer only to scalar states.
+
+For $0<u\le1$ there are at most $O(Vu^2)$ scalar states with
+$d_m\le u$ and at most $O(Vu^2)$ physical states with frequency
+$w\le u$. Both counts vanish below a constant times $\eta$.
+Indeed, with $r=\ell-|m|$ one has $Q_m\ge\ell(1+r)$, so for
+each $r$ sum $N$ up to $\ell\le C u/(\eta(1+r))$, then sum
+$(1+r)^{-2}$. Use $d_m=w_m(2+w_m)$ in the interior and count
+the two extremes directly. For $R\ge1$ the number with
+$d_m\le R^2$ or $w\le R$ is $O(VR^3)$: for
+$\ell\le C R/\sqrt\eta$ count all weights, and beyond this
+range $|m|\ge\ell/2$ is necessary, $\ell\le C'R/\eta$, and
+there are at most $O(R^2/(\eta\ell))$ weights per spin.
+The extreme count also satisfies this bound.
+
+An insertion in direction one preserves total weight, and one
+in direction two shifts it by one in either direction. The scalar
+denominators at neighbouring allowed weights are comparable:
+use $Q_m=\ell+r(2\ell-r)$ and $|m|\le\ell$.
+For a light state of frequency $w\le1$, every scalar slot it
+can meet has $d\asymp w$, including $d_\ell$ for an extreme.
+Two adjacent light interior frequencies are comparable. For
+large scalar $d$, any coupled physical frequency satisfies
+$w^2\asymp d$, by the same list. All these comparisons have
+absolute constants. In particular, for fixed $0<\delta<1/8$,
+dyadic summation gives
+\begin{align}
+ \sum_{w\le\delta}' w^{-p}&\le C_p V\delta^{2-p}\quad(0\le p<2),
+ &\sum_{w\le\delta}'w^{-2}&\le C V(1+|\log\eta|).
+ \label{lightcount}
+\end{align}
+Here and below a primed sum in this proof includes $N$ once
+and no colour factor. The same bounds hold with $d$ instead of
+$w$.
+
+\paragraph{Uniform smooth traces.}
+Here is the locality estimate needed to remove the smooth part.
+In addition to $L,D$ consider the self-adjoint first-order system
+\[
+ {\cal Q}(x)=\begin{pmatrix} C&T\\T^*&0\end{pmatrix}.
+\]
+On the full group these are local differential operators. The
+principal symbol of $\cal Q$ squares to $|\xi|^2 I$; at zero
+$\mathcal Q^2=L\oplus D$. For a fixed Schwartz function $a$,
+\begin{equation}\label{localsmooth}
+ |(\operatorname{Tr} a({\cal Q}))''|
+ +|(\operatorname{Tr} a(L))''|+|(\operatorname{Tr} a(D))''|
+       \le C_a V c_i^2 .
+\end{equation}
+For the heat traces of $L,D$ the local expansion through the
+term in $r^{1/2}$ has second derivative remainder
+$O(V c_i^2 r^{3/2})$ for $0<r\le1$. In particular the scalar
+second derivative is $O(V c_i^2 r^{1/2})$. It is essential here
+to gain $c_2^2$, not just to have bounded coefficients.
+
+In Lie exponential coordinates about any point, expressed in
+the scaled orthonormal basis, the metric and its inverse have
+uniformly bounded derivatives on a fixed small ball. Indeed the
+differential of the exponential in the left frame is the power
+series of $(1-e^{-\ad X})/\ad X$, with uniformly bounded
+brackets, and the ordinary group exponential is injective there
+since the unscaled coordinate lengths only decrease. This gives
+uniform local Sobolev and elliptic estimates, also globally by
+a cover of bounded overlap (use disjoint smaller balls and the
+local volume bounds). The bundles have fixed rank.
+
+For direction two use unit quaternions $q=(q_0,q_1,q_2,q_3)$
+centred at the point of the diagonal kernel. In $q^{-1}\dd q$
+the components are $\eta\alpha_1,\sqrt\eta\alpha_2,\sqrt\eta\alpha_3$
+in terms of the left coframe. Remove the exact form
+$\dd(q_2/\sqrt\eta)$ by a scalar phase:
+\begin{equation}\label{transphase}
+ \alpha_2-\dd(q_2/\sqrt\eta)
+  =(1-q_0)\alpha_2-\sqrt\eta\,q_3\alpha_1+q_1\alpha_3 .
+\end{equation}
+The diagonal trace does not change. On a ball of radius $R\ge1$
+the right side and each fixed number of frame derivatives are
+$O(\eta(1+R)^2)$. Along a unit-speed path from the centre the
+round speed is at most $\sqrt\eta$, so $1-q_0\le\eta R^2/2$
+and $|q_2|,|q_3|\le\sqrt\eta R$. Integrating
+$\dd q=q(q^{-1}\dd q)$ gives $|q_1|\le C\eta(R+R^2)$;
+the same formula gives the derivative bounds. For direction
+one no phase is needed. The algebraic magnetic term in $L$
+already has a factor $c_i$. Thus after this phase the first and
+second variations of the operators have coefficients bounded
+by $c_i$ and $c_i^2$, respectively, times polynomials in the
+radius. Their differential orders are zero for the first-order
+system, and at most one and zero for the Laplace-type systems.
+
+Here are details passing from local bounds to traces. Use the
+Fourier representation with $e^{\mathrm i u{\cal Q}}$, or the
+cosine family for a Laplace-type operator $A$, shifting $A$ by
+one and using the even test $v\mapsto a(v^2-1)$. Only derivatives
+at zero are needed. The wave kernels have speed at most one
+by the energy estimate (for Dirac operators see
+\cite[Lemma 3]{wavebar}). Split Fourier time smoothly into
+intervals of bounded length about integers $k$. At a chosen
+diagonal point one can cut off the variations outside radius
+$|k|+4$ without changing the differentiated kernels there, by
+Duhamel's formula and finite propagation. Cutoffs with bounded
+derivatives follow from the same uniform chart partition.
+
+On each fixed Sobolev space the zero-field groups and cosines
+are uniformly bounded by the graph norms of $1+{\cal Q}^2$
+or $1+A$. In the second-order wave equation the sine propagator
+divided by frequency gains one derivative, compensating the
+order-one variation. Thus one or two Duhamel insertions cost
+at most $c_i$ or $c_i^2$ times a polynomial in $1+|k|$.
+To bound a diagonal kernel apply sufficiently many elliptic
+powers to the time integral. Transfer them to the time weight
+using the wave equation. Differentiating this identity gives
+additional terms with derivatives on the elliptic powers and
+lower variations of the integral. By induction on the number
+of variations, the product rule and elliptic regularity, the
+integral thus maps $H^{-2}$ to $H^2$ with the same variation
+factors times a polynomial in $1+|k|$ times finitely many
+suprema of derivatives of the time weight on the interval.
+Indeed one may use two powers of a positive second-order
+operator for this gain, with the lower-variation terms already
+bounded into $H^2$. Sobolev embedding in dimension three now
+bounds the diagonal. Schwartz decay sums the bounds; integrating
+over the base gives~\eqref{localsmooth}.
+
+For heat time $r\le1$ the Fourier weight is Gaussian. Outside
+a fixed small time interval its derivatives give $O_M(r^M)$
+for every fixed $M$ after the same summation. Inside, use the
+phase on a fixed ball. The local heat parametrix used in
+Theorem~\ref{movlog} is uniform there: the metric jets, ellipticity,
+chart size and required coefficient bounds are uniform also
+after two derivatives in the parameter $c_i x$ at zero. More
+explicitly, extend the chart coefficients to a fixed larger
+coordinate torus, preserving ellipticity with a cutoff; the
+kernel difference to the required order is covered by the
+Gaussian wave tail. The transport equations bound the
+differentiated coefficients by the same finite jet bounds.
+Truncation beyond the desired order and convolution of the
+residual as in Theorem~\ref{movlog} give the differentiated
+remainder. Deleting $j=0$ costs $O_a(1)$ for smooth traces and
+$O(r)$ for the second heat variation, since these matrices
+and derivatives are bounded. Both are affordable since
+$V c_i^2\ge4$.
+
+\paragraph{Moving from local operators to the slice.}
+Use the decomposition of $L$ in Theorem~\ref{movlog}. On the
+fast space $HT=c_i^2 x E_i$, so
+\[
+ X=c_i^2 x P E_i D^{-1/2},\qquad
+ Y=c_i^2 x D^{-1/2}T_i D^{-1/2}.
+\]
+Isometric identifications of the varying slice are understood.
+In the trace of $a(L)$ relative to $a(K)\oplus a(D)$ the term
+linear in the block perturbation is
+\[
+ c_i^2 x\operatorname{Tr}_f\big(T_i a'(D)/D\big),
+\]
+retaining the $x$ dependence of $T_i,D$. At second variation
+the only other term is the divided-difference quadratic form
+of $a'$ in $X',Y'$ at zero. This follows by expansion in a scalar
+multiplying the block perturbation, which vanishes at $x=0$.
+
+For a fixed Schwartz test the linear term costs $O_a(c_i^2 V)$
+after two derivatives. Indeed for $g(d)=a'(d)/d$, differentiating
+$\operatorname{Tr}T_i g(D)$ gives the trace of $g(D)$ and a sum
+with entries $2|(T_i)_{mn}|^2 g^{[1]}(d_m,d_n)$, where the
+superscript denotes a first divided difference. Use $T_i^2\le D$
+at zero, neighbouring comparability and $|g'|\le C_a/d^2$ at
+zero with rapid decay at infinity. The quadratic term costs
+$O_a(c_i^4 V)$: for each scalar column the squared norms of
+$X',Y'$ are at most $C c_i^4/d$, with coupled eigenvalues
+comparable at high frequency. Use~\eqref{lightcount} and the
+high-frequency count.
+
+For $a(d)=e^{-rd}$ the linear term after two derivatives is
+\[
+ r c_i^2\int_r^\infty
+       \big(\operatorname{Tr}_f e^{-pD}\big)''\,\frac{\dd p}{p}.
+\]
+The integral is $O(V)$: at small $p$ use the scalar heat estimate
+above, and for $p\ge1$ use
+$|(\operatorname{Tr}_f e^{-pD})''|\le C p\operatorname{Tr}_f e^{-pD/2}$.
+The latter follows by convexity of the exponential on the
+Duhamel segment and $T_i^2\le D$; integration uses
+$\sum' d^{-1}e^{-d/2}=O(V)$. The quadratic term is
+$O(c_i^4 V r^{3/2})$, since the heat divided difference of the
+derivative costs $r^2$ times an exponential and
+$\sum' d^{-1} e^{-c r d}=O(V r^{-1/2})$ for $r\le1$.
+All expansions can first be made on finite sums with absolute
+estimates on these correction terms.
+
+Consequently the smooth trace of $K$ has second derivative
+$O_a(V c_i^2)$. For the heat trace, after division by $c_i^2$,
+the common leading term of Theorem~\ref{movlog} cancels between
+directions and the difference is $O(Vr)$ for $r\le1$. These
+bounds use the local traces before removing the regulator,
+not a sharp cutoff on the left spins.
+
+\paragraph{The low-frequency reduction.}
+Take a real smooth even $\chi$ equal to one on $[-1/2,1/2]$
+and zero outside $(-1,1)$. Fix $0<\delta<1/8$ and put
+\[
+ f(v)=v\chi(v/\delta),\qquad
+ a_\delta(\mu)=\sqrt\mu\,\chi(\sqrt\mu/\delta),\qquad
+ Z_i=(\operatorname{Tr}_f a_\delta(K))'' .
+\]
+In this proof the trace subscript always means the fast space.
+The exact reduction is
+\begin{equation}\label{softreduction}
+ \mathfrak D=Z_1/4-Z_2/(4\eta^2)+O_\delta(V).
+\end{equation}
+Indeed integrate the heat difference up to time one using
+$O(Vr)$ above. For the remaining times the scalar function
+\[
+ -\frac1{2\sqrt\pi}\int_1^\infty r^{-3/2}e^{-r\mu}\,\dd r
+      -a_\delta(\mu)
+\]
+is smooth at zero and rapidly decreasing at infinity, so admits
+a Schwartz extension. To see smoothness subtract the value at
+zero and use the full integral of $e^{-r\mu}-1$ with this
+weight, which gives $\sqrt\mu$. The coefficient is for one
+charged trace, as explained above. Apply the smooth trace bound.
+First let $\eta\downarrow0$ at fixed $\delta$. No estimate
+uniform in $\delta$ of the smooth remainder is being assumed.
+
+\paragraph{The axial contribution.}
+For $i=1$ a physical first derivative preserves $m$. At most
+one light state occurs at each $m$. In the second derivative
+of the trace the single insertion is bounded at a light state
+by $C w^{-2}$ by~\eqref{motion}: its scalar inverse costs
+$O(w^{-1})$ and $a_\delta'(w^2)=O(w^{-1})$. A light-heavy
+pair costs $O(w^{-1})$ since the heavy frequency is bounded
+and at least two here, with bounded vertex. Both sums vanish
+after multiplication by $\eta^3$, by~\eqref{lightcount}.
+It remains to take the diagonal light-light term
+\[
+ \frac{\eta^3}4
+ \sum_{a\ {\rm light}}'
+ a_\delta''(w_a^2)(2-2\lambda_a)^2
+             |\langle a,S_1 a\rangle|^2 ,
+\]
+where $\lambda_a$ is the signed curl frequency. For $w<\delta/2$
+the second derivative of the test is $-1/(4w^3)$, and throughout
+the support its modulus is at most $C/w^3$. For the extremes
+the spin expectation has modulus one and $w_e=\eta(N+1)$,
+giving the limit $-A_*$ by summable domination.
+
+For a fixed interior slot the axial middle component of the
+curl eigenvector tends to zero. Eliminate that component using
+the denominator $2+w_m$ and divide the remaining eigenvalue
+equation by $\eta$. The limiting matrix on the outer components
+and its nonzero eigenvalue are
+\[
+ \begin{pmatrix}
+ Q_m-m&\sqrt{Q_m^2-m^2}\\
+ \sqrt{Q_m^2-m^2}&Q_m+m
+ \end{pmatrix},
+ \qquad 2Q_m=\lim_{\eta\downarrow0}w_m/\eta .
+\]
+Indeed the two squared links are $2\eta(Q_m\pm m)$ and the
+outer diagonal is $(-2\eta m,2\eta m)$. The matrix is rank one;
+divide it by $2Q_m$ to get the limiting projector. The difference
+of its two diagonal entries is $-m/Q_m$. Thus this slot contributes
+$-N m^2/(32Q_m^5)$ in the limit. On the light support
+$w_m\ge c\eta Q_m$, so $C N/Q_m^3$ dominates the slot,
+summably by $Q_m\ge\ell(1+r)$. This proves
+\begin{equation}\label{axiallarge}
+ \lim_{\eta\downarrow0}\eta^3 Z_1/4=-A_*-I_* .
+\end{equation}
+The two slots at $\ell=3/2$, $m=\pm1/2$ give $2/16807$ in
+$I_*$. Further terms are positive. For the upper bound use
+$N\le8\ell/3$ for $\ell\ge3/2$ and $|m|\le\ell$:
+\[
+ I_*\le\frac16\sum_{j\ge3}\frac4{j^2}
+                 \sum_{r\ge1}\frac1{(1+r)^5}
+       <\frac16\cdot2\cdot\frac3{64}=\frac1{64}.
+\]
+The two sum estimates follow by comparison with integrals.
+
+\paragraph{The transverse contribution: use a signed trace first.}
+The apparent size of a transverse single insertion is misleading.
+Its leading part cancels against coupling to the heavy branch.
+For this paragraph $i=2$, $c=2\eta$, $E=E_2$, $S=S_2$.
+Use a parallel frame of the slice, write $B=PCP$ on it and
+$S_P=PSP$ in that frame. Since $CT=-c x E$,
+\begin{equation}\label{signedcompression}
+ K=B^2+c x S_P+c^2 x^2 P E D^{-1}E^*P .
+\end{equation}
+In particular $B'=-S_P$ at zero since $CT=0$ there and the
+frame is parallel. I first claim
+\begin{equation}\label{softcurl}
+ \big|(\operatorname{Tr}_f f(B))''\big|
+       \le C c V\delta^2+C_\delta c^2 V .
+\end{equation}
+Decompose $\cal Q$ into the slice, the image of $TD^{-1/2}$
+and the scalar summand. The resulting matrix is
+\[
+ \begin{pmatrix}
+ B & -cx P E D^{-1/2}&0\\
+ -cx D^{-1/2}E^*P&-cx D^{-1/2}T_2D^{-1/2}&\sqrt D\\
+ 0&\sqrt D&0
+ \end{pmatrix}.
+\]
+Without the explicit $cx$ entries the second and third summands
+cancel in the trace of the odd function $f$, for every $x$.
+The linear trace correction is
+$-cx\operatorname{Tr}_f(T_2 f'(\sqrt D)/D)$ because $f'$ is even.
+In the preceding scalar derivative estimate use
+$|f'(\sqrt d)/d|\le C/d$ and
+$|(\partial_d)(f'(\sqrt d)/d)|\le C/d^2$, with constants
+independent of $\delta$. The derivative involves only
+$d\le C\delta^2$, by adjacency, so costs $O(c V\delta^2)$
+by~\eqref{lightcount}. Quadratic terms cost $O_\delta(c^2 V)$:
+the divided differences of $f'$ are bounded for fixed $\delta$
+and a contributing column has $d\le C$, by the spectral list.
+Sum $1/d$ there. Apply~\eqref{localsmooth} to $\cal Q$ and
+delete the fixed block to obtain~\eqref{softcurl}.
+
+\paragraph{Restoring the magnetic term.}
+In each finite fast block attach the sign of the vacuum curl
+to the corresponding frequency in $\operatorname{Tr}a_\delta(K)$,
+and denote the resulting second derivative, summed over blocks,
+by $Z_2^{\rm s}$. This is a local definition by spectral clusters:
+replicas at the same frequency have the same sign on the low
+support. In fact equality $w_m=w_e$ would require
+$\eta=(Q_m-\ell-1)/(Q_m+\ell+1)$, which is zero for
+$\ell=1,m=0$ and at least $1/6$ for $\ell\ge3/2$.
+Different left blocks do not interact. Only finitely many
+blocks meet the support at each fixed $\eta$.
+
+Put $l_a=f'(\lambda_a)/(2\lambda_a)$ and
+$q_a=\langle a,E D^{-1}E^*a\rangle$ at zero.
+The signed trace for $B^2$ gives exactly the trace of $f(B)$.
+The difference of second derivatives, by~\eqref{signedcompression},
+is
+\begin{align}
+ Z_2^{\rm s}-(\operatorname{Tr}_f f(B))''
+  ={}&2c\sum_a' l_a (S_P')_{aa}
+      +2c^2\sum_a' l_a q_a \nonumber\\
+   &+\sum_{a,b}'\frac{l_a-l_b}{w_a^2-w_b^2}
+    \big(c^2-2c(\lambda_a+\lambda_b)\big)
+                    |(S_P)_{ab}|^2 . \label{signeddiff}
+\end{align}
+Indeed $(B^2)'_{ab}=-(\lambda_a+\lambda_b)(S_P)_{ab}$.
+Use the derivative limit at repeated eigenvalues. The pair sum
+is ordered, with multiplicity $N$ once.
+
+For $w\le\delta$, $|l_a|\le C/w$, $q_a\le C/w$ and
+$|(S_P')_{aa}|\le2\sqrt{q_a}$ by the frame derivative
+in~\eqref{motion}. Thus the single terms cost at most
+$C c V\sqrt\delta+C c^2 V(1+|\log\eta|)$.
+A contributing light-heavy pair costs $C c/w$. For two
+coupled light states both must be interior and their frequencies
+comparable: a transverse insertion from an extreme goes only
+to $|m|=\ell$. For two such interior states of scale $w$,
+the divided difference is $O(w^{-3})$ even on the transition
+of $\chi$, and $|(S_P)_{ab}|\le C\sqrt w$. To see the latter,
+the middle component of each light eigenvector is bounded by
+the norm of the links divided by $2+w$, hence by
+$C\sqrt{\eta Q_m}\le C'\sqrt w$. The transverse spin connects
+only a middle to an outer component. Since $c\le C w$, the
+pair costs $O(c/w)$ again. Summing costs $O(c V\delta)$.
+The constants in these estimates are independent of $\delta$.
+
+\paragraph{Removing the signs on the extremes.}
+The only low frequencies still counted with a minus sign are
+the two extremes in each block. Put $z=2\eta\ell$, $w=z+c$,
+$v=2+z$. Their first derivatives vanish. The diagonal transverse
+spin square is $1/2$, $q_a=1/(2zv)$, and each extreme couples
+to just one physical neighbour, of frequency $v$, with squared
+spin element $1/v$. Indeed the middle component of that unit
+neighbour has squared modulus $2/v$ by the two-slot curl
+matrix. Opposite extremes are at least three weight steps
+apart. Thus the second derivative of the squared frequency is
+\[
+ 1+\frac{w^2-2c^2}{zv}
+       -\frac{2(w+v+c)^2}{v(v^2-w^2)}.
+\]
+Here the last term uses~\eqref{vertex} and both orders of the
+coupling, and the other terms use~\eqref{motion}. At $w=z$,
+$c=0$ this expression is exactly zero, since $v-z=2$. On
+$w\le\delta$ we have $c\le2z$; expanding $w=z+c$ in the
+middle term and using the gap to $v$ in the last term bounds
+the expression by $C c$ in absolute value. Reversing these
+signs therefore costs at most $C c\sum_{w_e\le\delta}'1/w_e
+\le C' c V\delta$.
+
+Combining~\eqref{softcurl} and~\eqref{signeddiff} with this last
+estimate gives
+\[
+ \limsup_{\eta\downarrow0}\eta |Z_2|\le C\sqrt\delta .
+\]
+The constants depending on $\delta$ have disappeared because
+$\eta c^2 V=4\eta$. In~\eqref{softreduction} multiply by
+$\eta^3$, use~\eqref{axiallarge}, then send $\delta\downarrow0$.
+This proves the limit in Theorem~\ref{stretchlimit}.
+The necessary real-axis condition following
+Proposition~\ref{psreadings} fails because $I_*>0$.
+It follows that $\|G\|_2=\infty$ and hence also
+$\|G\|_\infty=\infty$.\hfill$\square$
+
+\paragraph{A second expression for the constant.}
+The new term can be checked without diagonalizing any block.
+Write $a=2(\ell-m)+1$, $b=2(\ell+m)+1$. The interior slots
+are in bijection with ordered pairs of odd integers $a,b\ge3$.
+Then $N=(a+b)/2$, $m=(b-a)/4$, $Q_m=(ab-1)/4$, and hence
+\[
+ I_*=\sum_{\substack{a,b\ge3\\a,b\ {\rm odd}}}
+              \frac{(a+b)(b-a)^2}{(ab-1)^5}.
+\]
+For $Z_p=(1-2^{-p})\zeta(p)-1$, equivalently
+\[
+ I_*=\sum_{k=0}^\infty d_k,\qquad
+ d_k=2\binom{k+4}{4}
+     \big(Z_{k+2}Z_{k+5}-Z_{k+3}Z_{k+4}\big).
+\]
+Indeed expand $(1-1/(ab))^{-5}$ before expanding the numerator.
+Each coefficient is positive by the squared difference in the
+first sum. Nonzero terms have $ab\ge15$, so
+$d_{k+1}/d_k\le(k+5)/(15(k+1))\le1/3$. In particular, after
+keeping terms through $k=M$ the omitted sum is at most
+$3d_{M+1}/2$. This checks the conversion and bounds the constant,
+not the interchange of spectral limits in the proof.
+
+\paragraph{What changes in the sign question.}
+The limit gives strict negativity for all sufficiently large real
+$t$, without an explicit onset. It does not bridge the interval
+from the finite interval of Theorem~\ref{throughcrossing} to that
+onset. The two full-norm targets for the old
+remainder are ruled out; the one-sided test~\eqref{parityallow}
+is not. In fact the missing coefficient has the helpful sign.
+If
+\[
+ \widetilde H(t)=\mathcal D(t)+(A_*+I_*)t^{3/2},\qquad
+ \widetilde G(s)=\frac{t^2}{(1+t)^3}\widetilde H(t),
+\]
+then $[s^n]\widetilde G=g_n+I_*b_n/8$ with $b_n>0$ from
+Theorem~\ref{pshead}. A bound of $(0.2064)^2$ on the sum of
+squares of the coefficients of $\widetilde G$ after degree 36
+would therefore imply~\eqref{parityallow} for $G$. I have not
+proved that bound or even square summability for this new
+remainder. A real leading asymptotic does not give a complex
+endpoint bound.
+
+\begin{plain}
+The two extreme weights are not alone. The interior state
+at zero weight is silent in this calculation, but its neighbours
+are not. Each surviving term is a squared axial expectation
+with the same negative sign. This is a result about the static
+curvature on the moving slice. It is not a comparison of the
+full interacting energy levels or a mass-gap estimate.
+\end{plain}

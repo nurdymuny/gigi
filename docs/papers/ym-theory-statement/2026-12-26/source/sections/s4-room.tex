@@ -1,0 +1,225 @@
+% s4: the small room.
+\section{The small room}
+
+Asymptotic freedom makes small rooms weakly coupled: on a space of size $R$ the effective coupling $g^2(R)$ goes to zero
+as $R$ shrinks~\cite{GrossWilczek73,Politzer73}. So a small closed space is where the field can be solved, the finite-volume programme of L\"uscher on the torus~\cite{Luscher83}, of Koller and
+van Baal~\cite{KollerVanBaal88}, and of van Baal and van den Heuvel on the three-sphere~\cite{vanBaalvandenHeuvel94,vanBaal00}.
+
+\textbf{The room and its slowest modes.} The three-sphere is the group $SU(2)$, with three left-invariant directions
+$\sigma^1,\sigma^2,\sigma^3$. The Berger sphere $S^3_t$ has metric $t(\sigma^1)^2+(\sigma^2)^2+(\sigma^3)^2$: round at
+$t=1$, stretched along the circles of $\sigma^1$ otherwise; my controls use $t=3$. Stretching leaves one circle of
+rotations, and its integer charge $m$ labels states as spin does on the round sphere. The slowest fields are the
+homogeneous ones, $A=q_{ka}\theta^kT_a$, with $\theta^k$ the orthonormal coframe and $q$ a constant $3\times3$ matrix
+(rows: space; columns: colour). Only constant colour rotations preserve the \emph{entire} homogeneous ansatz.
+Nonconstant gauge maps can still identify particular homogeneous fields, including the two flat fields below.
+
+\begin{claim}{PROVED}{The slow space}\label{b:slow}
+Homogeneous fields modulo \emph{constant} colour gauge transformations form $\mathbb R^9/SO(3)$, $q\mapsto qO^T$.
+This is not the restriction of the full gauge quotient: it retains some large-gauge copies. On a nonsingular local
+signed-polar chart $q=PO$, the measure is proportional to $\prod_{i<j}|\lambda_i+\lambda_j|\,dP\,dO$.
+Unrestricted symmetric $P$ has multiple representatives; chart multiplicities matter in a global integral.
+\evidence{Residual gauge group and polar Jacobian~\cite{HelikeReport}; the quotient picture of~\cite{Singer78,Gribov78}.}
+\lines{7}
+\end{claim}
+
+The quotient has a fold: the colour-blind shape $qq^T$ does not see the sign of $\det q$, so the slow space is a drum
+folded over on itself, two sheets glued where $q$ loses rank. The physical operator crosses the fold freely (the
+\emph{natural} realization); a basis that vanishes there sees a wall (the \emph{Dirichlet} realization).
+
+\textbf{The line between two windings.} On $S^3=SU(2)$ the Maurer--Cartan form $x^{-1}dx$ is a flat connection of winding
+one, gauge equivalent to $A=0$, and it is homogeneous: the point $q_{\rm MC}=\mathrm{diag}(t^{-1/2},1,1)/g$. The line
+$\lambda q_{\rm MC}$ joins winding zero to winding one, the finite image of the vacuum periodicity of Jackiw--Rebbi and
+Callan--Dashen--Gross~\cite{JackiwRebbi76,CallanDashenGross76}.
+
+\begin{claim}{PROVED}{Topology on the Maurer--Cartan line}\label{b:mc}
+Along the line $CS(\lambda)=3\lambda^2-2\lambda^3$ and $V=(1+2/t)(\lambda-\lambda^2)^2/(2g^2)$: a double well with zeros
+at the two vacuum representatives and a \emph{path maximum} at $\lambda=CS=\tfrac12$. This is a sphaleron of the
+full reduced potential on the round sphere, but not generally on a stretched sphere: at $t=3,g=1$ the full diagonal
+gradient there is $(\sqrt3/6,-1/12,-1/12)\ne0$. My controls hold the background $q_{\rm bg}=s\,q_{\rm MC}$
+just past the winding-one vacuum, with sources that vanish at $s=1$.
+\evidence{$d\Omega=-\Omega^2$ and a diagonal computation, confirmed to $10^{-13}$~\cite{HelikeReport,ClosedSet}; the
+sphaleron is the finite analogue of Klinkhamer--Manton's~\cite{KlinkhamerManton84}.}
+\lines{8}
+\end{claim}
+
+The sources are my own departure. They live in the reduced model only, with no gauge-invariant lift yet, and they are
+scaffolding that \S5 removes.
+
+\begin{claim}{PROVED}{Theorem A: the spectrum is discrete}\label{b:thmA}
+For $t\ge1$ and $0<s<(t+2)/(t+1)$, $V\ge\tfrac\kappa2\|q\|^2-S^4/(2g^2)$ with $\kappa>0$ and $S=\sqrt t+2/\sqrt t$. The
+reduced Hamiltonian is essentially self-adjoint with compact resolvent: its spectrum is discrete in every charge sector.
+\evidence{Expand the square, bound $\|\mathrm{cof}\,q\|^2\ge3|\det q|^{4/3}$, then~\cite{ReedSimonIV}.}
+\lines{9}
+\end{claim}
+
+\textbf{Helike and her competitor.}\ \spine{1} My candidate carriers have names. In this section's axis convention,
+Helike's homogeneous real doublet is $(E_{22}-E_{33},E_{23}+E_{32})$: frame and colour turn together, at the
+largest charge of this homogeneous tensor block, not the largest charge in the whole Hilbert space.
+Her competitor is a charge-0 \emph{breathing} mode in the plane $\mathrm{diag}(x,y,y)$, linked in \S5 to the Chern--Simons landscape.
+
+\begin{claim}{PROVED (CITED)}{Helike is an exact eigenvector and the floor}\label{b:helike}
+For every $t$, every circle-symmetric homogeneous background $(x,y)$ and every harmonic $j$, Helike is an exact
+gauge-orthogonal eigenvector of the Yang--Mills Hessian, alone in her maximal-charge block, with eigenvalue
+$(x+(j+2)/\sqrt t)^2+2\sqrt t\,x-y^2$, with $j$ twice the orbital spin. The cited floor theorem covers the Berger
+field for $t\in[2.75,10]$ and the stated field domain in those papers, \emph{not} every $(x,y)$.
+The sourced controls have $x>0$ and are outside that floor claim. What transfers exactly is the doublet;
+its sourced reduced frequency is $\omega_H^2=2s(1+2/t-s)$.
+\evidence{My papers \emph{By Enough, But Not Too Much} and the Floor Theorem v3.3~\cite{ByEnough,Floor}, not yet
+refereed; the reduced formula in~\cite{HelikeReport}.}
+\lines{10}
+\end{claim}
+
+At the controls ($t=3$, $s=1.15$) the two are close, $\omega_H=1.0901$ against $\omega_C=1.1067$. Ordering the true
+quantum levels needs a count: in charge 0, no third level may hide below a threshold $\rho_C$.
+
+\begin{claim}{PROVED}{H1 ($S_C$): at most two charge-0 levels below $\rho_C$}\label{b:sc}
+At each control, the natural realization has at most two charge-0 colour-singlet eigenvalues below
+$\rho_C=E_0^c+2\omega_H-\omega_{\min}/4$, for all four frozen thresholds at $g^2=0.002,0.004$ and $M_q=6,8$.
+\evidence{Neumann bracketing separates the tube around the background orbit from its outside. Relative to $V_{\rm bg}$,
+the interval Lehmann bounds~\cite{Lehmann} for the inside fifth level are at least $7.547907$ and $7.503461$,
+respectively. They exceed the frozen thresholds $\tau=\rho_C-V_{\rm bg}$ by about $0.23$ and $0.19$ \emph{inside}.
+Outside, the potential is certified at $\rho_C$ itself. Thus the full operator satisfies
+$\lambda_5(H)\geq\rho_C$; two Helike levels and two charge-0 levels already lie below $\rho_C$, so a third
+charge-0 level cannot lie there. The first frozen O2 runs stopped at $10^6$ cells. Under the amended $4\times10^6$
+budget all four reruns closed (at most $1{,}482{,}613$ cells). See the pinned R2 record in Data and code availability.}
+\lines{11}
+\end{claim}
+
+\begin{claim}{PROVED}{Helike below the charge-0 competitor at the controls}\label{b:order}
+At $t=3$, $s=1.15$, Helike's level lies strictly below the second charge-0 level at both couplings in the reduced
+model. Three certificates $(g^2,M_q)$ establish this, with margins about $+0.01004$ at $(0.002,6)$, $+0.01206$ at
+$(0.002,8)$ and $+0.00718$ at $(0.004,8)$. The $(0.004,6)$ certificate cannot resolve the ordering on its own.
+\evidence{Min--max and Kato--Temple bounds~\cite{Kato49} with outward rounding; every verdict matched a prediction
+registered in advance~\cite{HelikeReport}.}
+\lines{12}
+\end{claim}
+
+\subsection{What it costs to put a wall at the fold}\label{sec:wall}
+
+The natural operator lets the field pass from one determinant sheet to the other. How much
+would I change a low note by making the wavefunction vanish at their meeting place?
+I first need to know where \emph{all} the lowest points of the potential are. A stationary
+point with six positive normal frequencies would not answer that question.
+
+I use the sourced $SU(2)$ Hamiltonian of~\cite{HelikeReport}, in Cartesian coordinates
+before taking colour singlets. Write $h=g^2$, $p=gq$, $S=(t+2)/\sqrt t$ and put
+\[
+ \alpha=s(t+2-2s),\qquad \beta=s[t+2-(t+1)s]/t .
+\]
+These are the squared row frequencies \emph{after} subtracting the quadratic sources
+$(1-s)(t-2s)$ and $(1-s)((1-s)/t-s)$, respectively. Unitary dilation gives
+\begin{equation}\label{eq:heldU}
+ \begin{split}
+ hH&=-\tfrac12 h^2\Delta_p+U_s(p),\\
+ 2U_s&=\alpha |p_1|^2+\beta(|p_2|^2+|p_3|^2)
+       -2S\det p+\sum_{i<j}|p_i\times p_j|^2 .
+ \end{split}
+\end{equation}
+Here $p_i$ are the rows. In the rest of this section $t\ge1$ and
+$1\le s<(t+2)/(t+1)$. Both quadratic coefficients are positive.
+
+\begin{prop}[The whole minimum set]\label{prop:held}
+Let $D_s=\diag(s/\sqrt t,s,s)$ and $\mathcal M_s=D_s SO(3)$. Then
+\[
+ m_s:=\min U_s=-\frac{t+2}{2t}s^3(s-1).
+\]
+For $s>1$ the minimum set is exactly $\mathcal M_s$. At $s=1$ it is
+$\mathcal M_1\cup\{0\}$. On the entire sheet $\det p\le0$, $U_s\ge0$.
+\end{prop}
+\begin{proof}
+Use the area $w=|p_2\times p_3|$. Write $p_1=x\nu+z$, where $\nu$ is the oriented
+unit normal to those rows and $z\perp\nu$. If $w=0$, choose any unit vector perpendicular
+to both. Then $\det p=xw$. Put $L=|p_2|^2+|p_3|^2\ge2w$. The terms
+$x\nu\times p_i$ and $z\times p_i$ are orthogonal for $i=2,3$. Thus
+\[
+ 2U_s=(\alpha+2w)x^2-2Swx+2\beta w+w^2+\mathcal E,\qquad
+ \mathcal E=\alpha|z|^2+(\beta+x^2)(L-2w)+\sum_{i=2,3}|z\times p_i|^2 .
+\]
+Complete the square in $x$. Using $\alpha+2s^2=s(t+2)$ gives the exact identity
+\begin{equation}\label{eq:heldsquare}
+ 2(U_s-m_s)=\mathcal E+
+ (\alpha+2w)\left(x-\frac{Sw}{\alpha+2w}\right)^2+
+ (w-s^2)^2\left(1-\frac{\alpha^2}{ts^2(\alpha+2w)}\right).
+\end{equation}
+The last parenthesis is at least $1-\alpha/(ts^2)=(t+2)(s-1)/(ts)$.
+For $s>1$, equality in the minimum therefore requires $w=s^2$, $x=s/\sqrt t$,
+$z=0$ and $L=2w$. The last two rows are perpendicular with equal length $s$;
+the first has the positive orientation. Conversely every point of this orbit attains
+the bound. At $s=1$ the extra possibility $w=0$ forces all three rows to vanish.
+The sheet assertion follows directly from~\eqref{eq:heldU}.
+\end{proof}
+
+\begin{claim}{PROVED}{The fold costs only tunnelling}\label{b:fold}
+Fix $t\ge1$ and $1<s<(t+2)/(t+1)$. Let $H_D$ impose Dirichlet data on
+$\Sigma=\{\det p=0\}$, keeping both sheets, and $H$ be the natural operator.
+In the colour-singlet space, or in any one fixed circle charge there, for each
+fixed level $k$ counted with multiplicity, $0<\epsilon<d_0$ and sufficiently small $g>0$,
+\begin{equation}\label{eq:wallcost}
+ 0\le\lambda_k(H_D)-\lambda_k(H)
+ \le C_{t,s,k,\epsilon}\exp\{-2(d_0-\epsilon)/g^2\}.
+\end{equation}
+Here $d_0>0$ is the distance from $\mathcal M_s$ to $\Sigma$ with length element
+$\sqrt{2(U_s-m_s)}\,|dp|$. The same estimate holds if only the positive sheet is kept.
+\lines{9, 11}
+\end{claim}
+
+\begin{proof}
+Write $W_s=U_s-m_s$, $P=hH-m_s$ and let $Q$ be its form. I take the Dirichlet
+form closure of smooth functions compactly supported off $\Sigma$ (in the positive
+sheet for the one-sheet version), then restrict by symmetry. Extension by zero gives
+a subspace of the natural form domain, proving the lower bound by min--max.
+This definition needs no smoothness at the lower rank strata.
+
+Let $d(p)$ be the infimum of lengths from $\mathcal M_s$. The orbit is compact,
+disjoint from $\Sigma$, and is the entire zero set of $W_s$. Crossing a fixed small
+closed annulus around it costs a positive amount. Thus $d_0=\inf_\Sigma d>0$.
+By Statement~\ref{b:thmA}, $W_s$ grows at infinity, so $d$ has compact sublevel sets.
+It is invariant, locally Lipschitz and $|\nabla d|^2/2\le W_s$ almost everywhere
+by appending a short straight segment.
+
+The first $k$ eigenvalues of $P$ tend to zero. Indeed, in any tube with $W_s<\delta$
+choose $k$ independent smooth singlet functions of compact support there, in the
+specified charge if required. For example, take disjoint shells in $|p|$ near $|D_s|$,
+localize by an invariant bump around the orbit, and multiply by the required power
+of $p_1\cdot(p_2+i p_3)$ or its conjugate. This charge-one coordinate is not
+identically zero on any open shell. On their fixed span the kinetic cost is
+$O_\delta(h^2)$; now let $\delta$ decrease.
+
+For completeness I give the localization estimate, following the weighted identity
+of Agmon~\cite{Agmon82,Helffer19}. For $Pu=Eu$, $\|u\|=1$, use
+$\phi=(1-\eta)\min(d,M)$, $0<\eta<1$, $M>d_0$. Testing against $e^{2\phi/h}u$ gives
+\[
+ \tfrac12 h^2\|\nabla(e^{\phi/h}u)\|^2+
+ \int (W_s-E-\tfrac12|\nabla\phi|^2)e^{2\phi/h}|u|^2\,dp=0 .
+\]
+The bounded Lipschitz multiplier is admissible. On $d\ge a>0$ the parenthesis is
+at least $(2\eta-\eta^2)\inf_{d\ge a}W_s-E$, positive uniformly for these $k$
+levels when $h$ is small. On $d<a$ its negative part is at most $E$.
+Consequently for $a<b<d_0$,
+\[
+ \|{\bf1}_{d\ge b}u\|\le C\exp\{-(1-\eta)(b-a)/h\}.
+\]
+Choose $a,\eta$ small and $b$ close enough to $d_0$ that
+$D=(1-\eta)(b-a)>d_0-\epsilon$. The same tail bound, with a fixed factor,
+holds for every unit vector $v$ in the first $k$ eigenvectors' span and for $Pv$,
+by expansion in that orthonormal basis.
+
+Take $\chi(d)$ between zero and one, equal to one through $b$ and zero from $b'\in(b,d_0)$ on,
+with bounded derivative. Its support lies in the positive sheet: every path to
+the other sheet meets $\Sigma$. The cut vectors belong to the Dirichlet form
+domain by interior approximation and symmetry projection. Uniformly on this span,
+\[
+ \|\chi v\|^2=1-O(e^{-2D/h}),\qquad
+ Q[\chi v]=\Re\langle\chi^2 v,Pv\rangle+\tfrac12h^2\|v\nabla\chi\|^2
+ \le \lambda_k(P)+O(e^{-2D/h}).
+\]
+Both factors in $\langle(1-\chi^2)v,Pv\rangle$ are small on the discarded region.
+This is where the factor two enters. Cutting preserves dimension, so min--max
+gives the upper bound for $P$. Dividing by $h$ costs only the slack
+$D-(d_0-\epsilon)>0$ in the exponent.
+\end{proof}
+
+This is an upper bound on a level shift, not its leading asymptotic. The fold is
+not a winding boundary. At $s=1$ the origin itself lies on it and the distance
+from the full minimum set is zero. I do not take that limit in~\eqref{eq:wallcost}.
+The next section keeps both wells and uses the natural operator throughout.

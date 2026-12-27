@@ -1,0 +1,516 @@
+\clearpage
+\subsection{A rate for the corrected real remainder}\label{sec:realrate}
+
+The limit alone leaves a loophole. A function can tend to zero
+and spend an infinite amount of squared derivative getting there.
+To close that loophole I keep the cutoff in the proof of
+Theorem~\ref{stretchlimit} fixed. Two terms of first order in the
+transverse structure constant must then be put back together.
+An exact change of frame estimates their sum.
+
+\begin{theorem}[A real remainder estimate]\label{realrate}
+In the prescription and with the two constants of
+Theorem~\ref{stretchlimit}, put $K_*=A_*+I_*$. On the real axis
+\[
+ \boxed{\displaystyle
+ \mathcal D(t)=-K_*t^{3/2}+O(\sqrt t\log t)\qquad(t\to\infty).}
+\]
+In particular $\widetilde G(s)=O(t^{-1/2}\log t)$ as
+$s=(t-1)/(t+1)\uparrow1$. This is not a bound on the circle.
+\end{theorem}
+
+Use the rescaled metric, $V=\eta^{-2}$, $\eta=1/t$, the operators
+$K,B,\mathcal Q$, and the fast trace of Theorem~\ref{stretchlimit}.
+Here $K$ is the slice operator, not $K_*$. Fix one sufficiently
+small $\delta>0$ in~\eqref{softreduction}. All constants may now
+depend on that choice. Write $L_\eta=1+|\log\eta|$. The reduction
+and the smooth-trace estimates already proved give
+\begin{equation}\label{ratedecomp}
+ R(t):=\mathcal D(t)/t^{3/2}
+   =\eta^3 Z_1/4-\eta Z_2/4+O(\eta).
+\end{equation}
+I need $O(\eta L_\eta)$ after removing the two axial sums and
+$Z_2=O(L_\eta)$ before multiplying the transverse term by $\eta$.
+I do not use a derivative of the error in~\eqref{ratedecomp}.
+
+\paragraph{The axial rate.}
+The spin expectation in a positive light interior state has a
+simple expression at every stretch:
+\[
+ \langle S_1\rangle=-2\eta m/w_m.
+\]
+Indeed the physical projector in the slot is $P$ and the
+positive projector is $(P+(C+P)/(1+w_m))/2$.
+The differences of the two outer diagonal entries of $P,C$ are
+$-4\eta m/d_m,-4\eta m$, respectively, by the two squared links.
+Use $d_m=w_m(2+w_m)$ to obtain the formula.
+
+By~\eqref{lightcount} the single and light-heavy terms of the
+axial calculation cost $O(\eta L_\eta)$ after scaling. For
+$w_m<\delta/2$ the interior diagonal term including multiplicity
+is exactly
+\[
+ -\frac{N m^2}{32Q_m^5}
+       (1-w_m)^2\left(\frac{2\eta Q_m}{w_m}\right)^5 .
+\]
+For $\eta Q_m$ sufficiently small the multiplier differs from
+one by $O(\eta Q_m)$: rationalize $w_m$ and use $|m|\le Q_m$.
+Elsewhere use the summable majorant in the axial proof, also
+for the omitted part of the limiting sum. The total error is
+bounded by a constant times
+\[
+ \sum_{\ell,m\ {\rm interior}}\frac{N}{Q_m^3}
+                   \min(1,\eta Q_m)=O(\eta L_\eta).
+\]
+Indeed for $\ell\le 1/\eta$ use $\eta N/Q_m^2$ and for larger
+$\ell$ use $N/Q_m^3$, summing first in $\ell-|m|$.
+The same comparison on the two extremes uses
+$N(N+1)^{-3}\min(1,\eta(N+1))$, since $w_e=\eta(N+1)$.
+This proves $\eta^3 Z_1/4=-K_*+O(\eta L_\eta)$.
+
+\paragraph{Which transverse trace?}
+Write $c=2\eta$, $S=S_2$, $E=E_2$, and retain the odd
+$f(y)=y\chi(y/\delta)$. Define
+\[
+ h(y)=f'(y)/y\quad(y\ne0),\qquad h(0)=0,\qquad
+ M=\begin{pmatrix}S&E\\E^*&0\end{pmatrix},\qquad
+ F_i=\begin{pmatrix}-S_i&E_i\\ E_i^*&0\end{pmatrix}.
+\]
+The convention at zero is used only for undifferentiated full
+traces. All derivatives with $h$ are on invertible fast blocks.
+In particular $\mathcal Q(x)=\mathcal Q(0)+xF_2$.
+Let $\mathcal Q_d(x)$ denote the operator with the explicit $cx$
+entries deleted in the three-summand display following
+\eqref{softcurl}, expressed back in the original space.
+The splitting itself moves with $x$.
+
+I claim that the signed response satisfies
+\begin{equation}\label{ratelinear}
+ Z_2^{\rm s}=c\,\partial_x\operatorname{Tr}_f
+                 M h(\mathcal Q_d(x))\big|_{x=0}
+                        +O(c^2 V L_\eta).
+\end{equation}
+First, the linear trace correction in that display gives
+\[
+ (\operatorname{Tr}_f f(B))''
+ =2c\,\partial_x\operatorname{Tr}_f
+       \big(T_2 f'(\sqrt D)/D\big)\big|_0+O(c^2 V).
+\]
+This retains the linear term instead of bounding it in absolute
+value. The smooth $\mathcal Q$ trace and the quadratic terms are
+$O(c^2V)$ as in the proof there. Second, the terms linear in
+$c$ in~\eqref{signeddiff} are exactly
+\[
+ c\,\partial_x\operatorname{Tr}_f(S_P h(B))\big|_0.
+\]
+Indeed $h(\lambda_a)=2l_a$ and $B'=-S_P$. The divided difference
+in the signed eigenvalues results from cancelling
+$\lambda_a+\lambda_b$; the equal-eigenvalue case is the derivative.
+For the terms quadratic in $c$ the estimates following
+\eqref{signeddiff} give $O(c^2 V L_\eta)$: a light-light entry
+costs at most $C c^2/w^2$ because the transverse spin square
+between these states costs $O(w)$. The frame term uses
+$q_a=O(1/w)$; the heavy partner costs only $O(c^2/w)$.
+
+Finally $h$ is odd. In the gradient and scalar pair, $h$ of the
+two-by-two block with off-diagonal $\sqrt D$ has zero diagonal
+and off-diagonal $f'(\sqrt D)/\sqrt D$. Inserting the gradient
+isometry $TD^{-1/2}$ gives
+\[
+ \operatorname{Tr}_f M h(\mathcal Q_d)
+ =\operatorname{Tr}_f S_P h(B)
+      +2\operatorname{Tr}_f T_2 f'(\sqrt D)/D .
+\]
+This proves~\eqref{ratelinear}, including the sign of the scalar
+term. In particular the test matrix is $M$, not $F_2$.
+
+\paragraph{Weights for inverses.}
+Put $Q=\mathcal Q(0)$. Split into slots of total axial weight
+$m$ in right spin $\ell$. The scalar has helicity zero. Use the
+positive size
+\[
+ b=b_{\ell m}=\eta(\ell+1)(1+(\ell-|m|)_+)+\eta^2(\ell+1)^2
+             \qquad (|m|\le\ell+1).
+\]
+Sizes are comparable under a bounded number of unit or half-unit
+changes in the two labels. On scalar slots of positive spin
+$b\asymp d_m$: use $Q_m\asymp\ell(1+\ell-|m|)$ and split at
+$|m|=\ell/2$ for the last term. For every fixed $B_0$,
+\begin{equation}\label{ratecount}
+ \sum_{b\le B_0}'1=O(V),\qquad
+ \sum_{b\le B_0}' b^{-2}=O(V L_\eta).
+\end{equation}
+Indeed $\ell+1\le C/\eta$ there, and at fixed spin the sum
+of $(1+(\ell-|m|)_+)^{-2}$ is bounded. This proves the second
+estimate including $N$; the first follows from the count before
+\eqref{lightcount} (the two extra slots have $\ell=O(1/\eta)$).
+
+Keep the two transverse form components together and put
+the axial component and extra scalar together. With respect to
+this division put $D_b=\diag(\sqrt b,\sqrt b,1,1)$, restricted
+to the existing components. For small $b$ and $\ell>0$,
+\begin{equation}\label{rateinverse}
+ \|D_b Q^{-1}D_b\|\le C.
+\end{equation}
+This is a bound on a matrix, not on its separate spectral terms.
+In fact the form block of the inverse is the inverse curl on
+the physical space extended by zero. A physical light vector has
+frequency of magnitude comparable to $b$, with axial component
+$O(\sqrt b)$ by the middle row, or zero at an extreme. The heavy
+inverse is bounded. The off-diagonal column of the inverse is
+$TD^{-1}$, whose transverse entries are $O(b^{-1/2})$ and whose
+axial entry is $O(1)$ since $2\eta |m|\le Cb$. The scalar diagonal
+is zero. This last zero uses both signs of the gradient-scalar pair.
+
+In a linked product the sizes at adjacent slots are comparable.
+With $D_b^{-1}$ on both sides of an insertion, using the respective
+slot sizes, the bounds are
+\begin{equation}\label{rateinserts}
+  M,F_2,F_3:\ O(b^{-1/2}),\qquad F_1:\ O(b^{-1}).
+\end{equation}
+The transverse insertions connect the two groups of components,
+never two transverse components. All these matrices move the
+axial label by at most one. Also
+$\Delta=\mathcal Q'(0)-\mathcal Q_d'(0)$ has ordinary norm
+$O(c/\sqrt b)$ on each linked pair by the deleted blocks:
+$TD^{-1/2}$ is an isometry and $D^{-1/2}$ costs $O(b^{-1/2})$.
+The derivative of the moving frame makes no additional term in
+this difference because the deleted blocks vanish at zero.
+Thus the weighted insertion costs $O(c b^{-3/2})$.
+
+Here and below write $\mathrm dh_Q[A]$ for the matrix derivative
+with insertion $A$. On small slots write
+$h(y)=1/y+g(y)$ with $g=(f'-1)/y$ extended smoothly by zero
+at zero. Its derivatives are bounded. The inverse part of
+$\operatorname{Tr}_f M\,\mathrm dh_Q[\Delta]$ costs
+$O(c b^{-2})$ per starting slot before left multiplicity:
+cycle $-M Q^{-1}\Delta Q^{-1}$ and use
+\eqref{rateinverse}--\eqref{rateinserts}. The smooth part costs
+$O(c/\sqrt b)$ by the ordinary first divided difference.
+Away from small slots only a bounded range of $b$ enters:
+all eigenvalues in absolute value grow without bound with $b$,
+by the list for $Q$; neighbouring sizes remain comparable.
+There $h$ can be extended smoothly across a fixed gap about
+zero and the cost is $O(c)$. Consequently
+\begin{equation}\label{ratedeleted}
+ \left|\partial_x\operatorname{Tr}_f M h(\mathcal Q_d(x))\big|_0
+       -\operatorname{Tr}_f M\,\mathrm dh_Q[F_2]\right|
+       \le C c V L_\eta.
+\end{equation}
+
+\paragraph{An exact change of frame.}
+The remaining first derivative looks too large if estimated on
+each slot separately. I add an auxiliary two-dimensional factor.
+Use Pauli matrices $\sigma_i$ with the same orientation as $J_i$,
+and write
+\[
+ Q^+= Q\otimes I+W,\qquad
+ W=\eta F_1\otimes\sigma_1+
+    \sqrt\eta(F_2\otimes\sigma_2+F_3\otimes\sigma_3).
+\]
+This is the replacement $J_i\mapsto J_i+\sigma_i/2$. On the
+\emph{full} group it is a change of frame. In the convention
+$J_i=-\mathrm i\,\partial_{g\exp(\mathrm i s\sigma_i/2)}|_{s=0}$
+multiplication by the fundamental matrix $g$ conjugates $J_i$
+to this sum by the product rule. Equivalently one can use the
+unitarily equivalent spin convention for the right blocks.
+Writing $Q$ also for $Q\otimes I$, this gives
+\begin{equation}\label{rateward}
+ \operatorname{Tr}_{\rm all}
+       (M\otimes\sigma_2)\big(h(Q^+)-h(Q)\big)=0 .
+\end{equation}
+Indeed $h(Q)$ has finite rank at each $\eta>0$ and its diagonal
+kernel is the identity on the auxiliary factor times a matrix on
+the other components. Conjugation leaves this diagonal unchanged.
+Deleting the constant spin before this step would not be justified.
+
+In fixed original spin $\ell$, $Q^+$ decomposes as $Q$ in spins
+$\ell\pm1/2$, omitting a negative spin. This follows by splitting
+the tensor product of the degree $2\ell$ symmetric power with the
+defining representation into its symmetric part and the contraction
+with the alternating tensor. Total axial weight including the
+auxiliary spin is preserved. Thus its slots use comparable $b$,
+and the change of basis acts only on the representation and
+auxiliary indices. In particular~\eqref{rateinverse} holds for
+$(Q^+)^{-1}$ as well when $\ell\ge1$. The neighbouring weights
+used in this comparison differ by at most one. In products of
+fixed length there are only a bounded number of slots and
+components reachable from each starting entry; the original left
+multiplicity is still $N$.
+
+\paragraph{Extract one derivative, not a finite difference approximation.}
+Consider first the spins $\ell\ge1$. Take the linear and quadratic
+terms at $Q$ in the matrix difference in~\eqref{rateward}.
+After the trace against $M\otimes\sigma_2$ the linear term is
+\[
+ 2\sqrt\eta\,\operatorname{Tr}_{\ell\ge1}
+                         M\,\mathrm dh_Q[F_2].
+\]
+In the quadratic term only one axial and one transverse insertion
+can remain, since $\tr(\sigma_2\sigma_i\sigma_j)=0$ unless all
+three indices differ. This trace is taken before any absolute
+values. In particular no term with two transverse factors needs
+to be estimated.
+
+For small starting $b$ the inverse part is an exact identity:
+\[
+ (Q^+)^{-1}-Q^{-1}
+ =-Q^{-1}WQ^{-1}+Q^{-1}WQ^{-1}WQ^{-1}
+       -Q^{-1}WQ^{-1}WQ^{-1}W(Q^+)^{-1}.
+\]
+In the surviving quadratic term the bound with the test insertion
+is $C b^{-1/2}(\eta/b)\sqrt{\eta/b}=C\eta^{3/2}b^{-2}$.
+In the last term each $W$ costs at most $C\sqrt{\eta/b}$
+because $b\ge\eta$. This gives the same bound. The estimate
+uses inverses at the two ends only. No gap along an interpolating
+line of operators is assumed.
+
+For clarity the smooth part requires just the following finite
+matrix formula. For real symmetric or Hermitian $A,A+W$ with
+spectral projections $P_\alpha,P^+_\alpha$ respectively, the
+term of degree $k=1,2$ in $g(A+W)-g(A)$ is
+\[
+ \sum_{\alpha_0,\ldots,\alpha_k}
+ g^{[k]}(\alpha_0,\ldots,\alpha_k)
+ P_{\alpha_0} W P_{\alpha_1}\cdots W P_{\alpha_k}.
+\]
+The exact remainder has the same expression at $k=3$ with
+only the last spectral resolution replaced by that of $A+W$.
+Indeed insert the two identities in the first difference, use
+$P_\alpha W P^+_\beta=(\beta-\alpha)P_\alpha P^+_\beta$,
+then repeat the divided-difference recursion at the last slot.
+Repeated arguments use continuous limits. The scalar bound is
+$\|g^{(k)}\|_\infty/k!$ by iterated integration. Resolve the
+projections within the conserved slots even at degeneracy.
+Thus the smooth quadratic term after the Pauli trace and the
+cubic remainder are each $O(\eta^{3/2})$ per starting slot.
+For starting sizes bounded away from zero use this argument
+directly for $h$, smoothed only in an interval missing all
+reachable spectra. For sufficiently large $b$ all characteristic
+values reached lie outside the support of $h$ and these divided
+differences vanish, including at repeats. The split according to
+starting size does not depend on the auxiliary index.
+
+Two spins require separate treatment. At $\ell=0,1/2$ in the
+full trace~\eqref{rateward}, the tested difference is
+$O(\eta^{-1/2})$ in total. In positive spins of bounded size
+this follows from~\eqref{rateinverse}--\eqref{rateinserts} and
+the smooth part of $h$. In spin zero the transverse entries of
+$h(Q)$ are $O(\eta^{-1})$, but they are diagonal, the scalar
+entry is zero by convention and $M$ has no transverse-transverse
+block. The same estimate survives the tensor decomposition,
+since it preserves the division of form components. The missing
+linear trace at $\ell=1/2$ costs $O(\eta^{-1})$ before
+multiplication by $\sqrt\eta$, using the two transverse insertions
+with $Q^{-1}$. There is no derivative at the scalar zero mode.
+
+Sum by~\eqref{ratecount} and divide~\eqref{rateward} by
+$2\sqrt\eta$. Since $\eta^{-1}=\eta V$, this proves
+\[
+ \left|\operatorname{Tr}_f M\,\mathrm dh_Q[F_2]\right|
+   \le C\big(\eta^{-1}+\eta V L_\eta\big).
+\]
+By~\eqref{ratedeleted} and~\eqref{ratelinear},
+$Z_2^{\rm s}=O(c^2 V L_\eta)=O(L_\eta)$.
+
+\paragraph{The price of removing the signs.}
+It is important to retain the cutoff derivative at the extremes.
+Write $z=2\eta\ell$, $v=2+z$, $w=z+c$. The squared-frequency
+second derivative from the proof of Theorem~\ref{stretchlimit}
+satisfies, on $w\le\delta$,
+\[
+ 1+\frac{w^2-2c^2}{zv}-\frac{2(w+v+c)^2}{v(v^2-w^2)}
+       =-c+O(c^2/z).
+\]
+Indeed the value at $c=0$ is zero, the derivative at fixed $z$
+is $(2-4-z)/v=-1$, and the second derivative costs $O(1/z)$.
+Reversing the sign multiplies this expression by $f'(w)/w$ per
+extreme, since the first variation vanishes. The error costs
+$O(c^2 V L_\eta)$ by $w\le 3z$ and~\eqref{lightcount}.
+For the main term sum first, using $w=\eta(N+1)$:
+\[
+ \sum_{N\ge2} N\frac{f'(w)}w
+ =\eta^{-1}\sum_{N\ge2} f'(\eta(N+1))
+       -\sum_{N\ge2}\frac{f'(\eta(N+1))}{\eta(N+1)}
+ =O(\eta^{-1}L_\eta).
+\]
+The first sum before its factor is $O(1)$ by the rectangle
+rule with bounded variation and $\int_0^\infty f'=0$.
+The second is bounded by the harmonic sum. Multiplication by
+$2c$ therefore gives $O(L_\eta)$, not a term of order $1/\eta$.
+This proves $Z_2=O(L_\eta)$ and finishes the proof of
+Theorem~\ref{realrate} by~\eqref{ratedecomp}.\hfill$\square$
+
+\begin{plain}
+There are two cancellations here. I keep the scalar and physical
+terms together while I change frame. I also keep all the extreme
+weights together while I remove the cutoff signs. Estimating
+each term first would lose the rate in both places.
+\end{plain}
+
+\subsection{The real cost is finite}\label{sec:realcost}
+
+\begin{prop}[Endpoint control for the square-integral test]\label{realcost}
+Use $a=1/3$ and $U(w)=K_*+R(t)$ from
+Proposition~\ref{realreturn}. For $y=1-w\downarrow0$,
+\[
+ U=O(y^2(1+|\log y|)),\quad
+ U'=O(y(1+|\log y|)^2),\quad
+ U''=O((1+|\log y|)^3).
+\]
+Thus $U(1)=U'(1)=0$, $U\in H^2([a,1])$, and
+\begin{equation}\label{ratecost}
+ \int_T^\infty\sqrt t(1+\sqrt t)^2 |R'(t)|^2\,\dd t
+      =O(T^{-3/2}(1+\log T)^4)\qquad(T\to\infty).
+\end{equation}
+In particular the unrestricted integral and the positive-part
+integral of Proposition~\ref{realreturn} are both finite.
+\end{prop}
+\begin{proof}
+Put $A(z)=K_*+e^{-3z/2}\mathcal D(e^z)$. It is holomorphic
+for $|\Im z|<\pi/2$. The polynomial growth bound in the proof
+of Proposition~\ref{psreadings} gives $|A(x+u+\mathrm i v)|
+\le C e^{p x}$ for $x\ge2$, $|u|,|v|\le1$, with fixed $p>0$.
+Theorem~\ref{realrate} gives the much smaller bound
+$C x e^{-x}$ on the real diameter. One cannot differentiate
+this last inequality.
+
+On the upper half of this rectangle the harmonic polynomial
+$u^2-v^2+2v$ is nonnegative along the bottom and at least one
+on the other three sides. Consequently
+\[
+ |A(x+u+\mathrm i v)|\le C x e^{-x}
+     \exp\big((p+1)x(u^2-v^2+2v)\big)
+\]
+by the maximum principle, or by absorbing the exponential in
+a holomorphic multiplier. Reflect for the lower half.
+On the circle of radius $1/x$ about $x$ the exponential is
+bounded independently of $x$. Hence for each fixed $j$,
+\[
+ |A^{(j)}(x)|\le C_j x^{j+1}e^{-x}.
+\]
+Now $x=2\log((1+w)/(1-w))$, $x'=4/(1-w^2)$ and
+$x''=8w/(1-w^2)^2$. This proves all three estimates by the
+chain rule. The second derivative is square integrable at the
+endpoint; the first derivative extends absolutely continuously
+by integration. For~\eqref{ratecost} use the change of variable
+in Proposition~\ref{realreturn} and $1-w(T)=2/(1+\sqrt T)$.
+\end{proof}
+
+\paragraph{One finite comparison, with its error term.}
+Write $M_2=\|U''\|_{L^2(a,1)}<\infty$. On a partition
+$a=w_0<\cdots<w_m=1$ of mesh $\epsilon$, set
+\[
+ P=\sum_i\frac{(U(w_{i+1})-U(w_i))^2}{w_{i+1}-w_i}.
+\]
+The endpoint is known exactly. For the full cost $E$ one has
+\[
+ 0\le E-P\le(\epsilon M_2/\pi)^2.
+\]
+Indeed each secant slope is the mean of $U'$ in its cell;
+subtract the mean and apply the interval Poincar\'e inequality
+to the remainder. The constant follows by the cosine expansion
+on a cell of length $h$, whose nonconstant frequencies start at
+$\pi/h$.
+
+The same partition also controls the smaller test, even if
+the locations of the crossings are unknown. For
+$0\le\lambda<K_*$ write $V_\lambda=(U-\lambda)_+$, and put
+\[
+ P_\lambda=\sum_i
+   \frac{(U(w_{i+1})-U(w_i))(V_\lambda(w_{i+1})-V_\lambda(w_i))}
+        {w_{i+1}-w_i},\qquad d=\epsilon M_2/\pi .
+\]
+The mixed product matters: $E_\lambda=\int U' V_\lambda'
+=\int |V_\lambda'|^2$. Thus Cauchy--Schwarz on the same
+mean-zero error gives
+\[
+ |E_\lambda-P_\lambda|\le d\sqrt{E_\lambda},\qquad
+ \sqrt{E_\lambda}\le\frac{d+\sqrt{d^2+4P_\lambda}}2 .
+\]
+In particular, for $\lambda=K_*/2$ it would suffice that
+\[
+ P_{K_*/2}+d\sqrt{3/2}\,K_*\le\tfrac32 K_*^2 .
+\]
+This comparison is valid on every partition, including the last
+cell at infinity. I have proved that $M_2$ is finite, not a
+numerical upper bound for it. A fit to the real values is not an
+upper bound for either the integral or the interpolation error.
+
+\paragraph{Only downward bending above the level.}
+There is also a direct upper bound on the quantity in
+Proposition~\ref{realreturn}. For $0\le\lambda<K_*$ put
+$B_\lambda=\int_{\{a<w<1:\,U>\lambda\}}(-U'')_+^2\,\dd w$.
+The endpoint values of $V_\lambda$ vanish, so
+\[
+ E_\lambda=-\int_a^1 V_\lambda U''\,\dd w
+ \le \sqrt{B_\lambda}\,\|V_\lambda\|_2
+ \le \frac{2}{3\pi}\sqrt{B_\lambda E_\lambda}.
+\]
+The last step is the Dirichlet interval inequality, by the sine
+expansion. This is valid even if there are infinitely many
+components at level zero: $V_\lambda$ is absolutely continuous
+and no second derivative of the clipped function was taken.
+In particular
+\[
+ E_\lambda\le\frac4{9\pi^2}B_\lambda,\qquad
+ B_\lambda\le\frac{27\pi^2}{2}(K_*-\lambda)^2
+ \ \Longrightarrow\ \mathcal D(t)<0\quad(t>1).
+\]
+The implication follows from the strict lower bound in the
+excursion argument. This charges neither upward bending nor
+the part of the curve below the level. I do not yet know that
+the hypothesis holds, even at one level.
+
+\begin{prop}[The cost in the second derivative]\label{ratebend}
+A tie or reversal anywhere above the round sphere requires
+\[
+ \boxed{\displaystyle
+ M_2^2>\frac{81}{8}(1+\sqrt2)^4 K_*^2>8.6 .}
+\]
+The coefficient is best possible for the abstract conditions
+$U(a)<0$, $U(1)=U'(1)=0$, $\max U\ge K_*$ in $H^2([a,1])$.
+\end{prop}
+\begin{proof}
+Take a point $p$ of maximum. By Theorem~\ref{throughcrossing}
+and the endpoint conditions this is an interior point with
+$U(p)\ge K_*$ and $U'(p)=0$. Integration by parts gives
+\[
+ \int_a^p (s-a)U''(s)\,\dd s=U(a)-U(p),\qquad
+ \int_p^1 \left(s-\frac{p+1}{2}\right)U''(s)\,\dd s=U(p).
+\]
+The centring on the right is free because both slopes vanish.
+The squared norms of the two weights are $(p-a)^3/3$ and
+$(1-p)^3/12$. Hence
+\[
+ M_2^2>K_*^2\left(\frac{3}{(p-a)^3}+\frac{12}{(1-p)^3}\right)
+ \ge\frac{3(1+\sqrt2)^4}{(1-a)^3} K_*^2 .
+\]
+The minimizing lengths satisfy $(1-p)/(p-a)=\sqrt2$.
+Use $K_*>A_*>0.1589$ for the last numerical bound.
+
+For sharpness in this class, take the minimizing lengths,
+$U(p)=K_*$ and $U'(p)=0$. Prescribe $U''$ equal to the first
+weight times $-3(K_*+\varepsilon)/(p-a)^3$ on the left and
+the second weight times $12K_* /(1-p)^3$ on the right.
+Integrating from $p$ gives $U(a)=-\varepsilon$ and the two
+zero data at one. These functions are in $H^2$; send
+$\varepsilon\downarrow0$. This does not assert spectral sharpness.
+\end{proof}
+
+\begin{plain}
+The corrected response comes back to zero with zero slope.
+The cost of the return is finite even before clipping. To exclude
+a tie I still need an upper estimate: for instance $M_2^2\le8.6$
+would suffice, or the comparison with the mixed
+products on a fine partition. None of these upper estimates follows
+from the rate alone.
+\end{plain}
+
+Indeed the perturbation after Proposition~\ref{realreturn}
+still works if the factor $(1-w)/(1-w_0)$ is squared. It then
+vanishes to second order at one, preserving the new real
+remainder estimate and the zero endpoint slope, while retaining
+the prescribed height at $w_0$. The same exponential smallness
+on $|w|\le9/10$ holds with a different constant. A bound on
+the size of the actual spectral response is essential.

@@ -31,6 +31,8 @@ Its constant vanishes linearly at weak coupling (slope 0.31 to 0.63) and falls w
 Per unit of face fluctuation, shared links do not raise it, and its total over all couplings is at most 0.36 against the allowed log 2.
 By the slope identity, the hypothesis says that the low excitations must not become much more magnetic than the vacuum.
 It fails only through a low mode with a large coupling of its own (Theorem D.16).
+Pair creation does not change this: on the tetrahedron surface, the smallest complex with the genuine cubic vertex, the exact weak-coupling slope is 17/24.
+That is in the same band per unit of face fluctuation, from second-order perturbation theory checked against every exact model and against a second gauge fixing.
 Receipts in [`research/d11-small-lattices-20261227/`](../../research/d11-small-lattices-20261227/README.md).
 
 ## 24–25 December 2026: what the square root keeps

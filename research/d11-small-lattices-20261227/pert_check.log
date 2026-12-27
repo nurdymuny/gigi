@@ -1,0 +1,42 @@
+vector fields: exact formula vs finite differences max err 2.7e-10; series remainder / r^4 <= 0.013
+quaternion convention vs matrices, three-chord words: max |tr(UaUbUc)/2 - Re| = 2.2e-16
+plaquette: free frequencies [1.0]; Fock Nmax=6 (dim 84); ground shift -0.328125
+   free gap 2.000000: 1 singlet(s), gap shifts Delta = [-0.3125]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.312500
+   exact runs: -0.3125 (exact: -(1/12) <q^4> difference, 60/16 / 12)
+plaquette: free frequencies [1.0]; Fock Nmax=8 (dim 165); ground shift -0.328125 (quartic -0.328125, cubic +0.000000)
+   free gap 2.000000: 1 singlet(s), gap shifts Delta = [-0.3125]; quartic part [-0.3125], cubic part [0.0]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.312500
+   exact runs: -0.3125 (exact: -(1/12) <q^4> difference, 60/16 / 12)
+disk: free frequencies [1.0, 1.2909944487]; Fock Nmax=6 (dim 924); ground shift -2.546428
+   free gap 2.000000: 1 singlet(s), gap shifts Delta = [-0.613987]
+   free gap 2.290994: 1 singlet(s), gap shifts Delta = [-1.177772]
+   free gap 2.581989: 1 singlet(s), gap shifts Delta = [-0.926487]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.613987
+   exact runs: lowest -0.6138, second -1.177
+disk: free frequencies [1.0, 1.2909944487]; Fock Nmax=8 (dim 3003); ground shift -2.546428 (quartic -2.546428, cubic +0.000000)
+   free gap 2.000000: 1 singlet(s), gap shifts Delta = [-0.613987]; quartic part [-0.613987], cubic part [-0.0]
+   free gap 2.290994: 1 singlet(s), gap shifts Delta = [-1.177772]; quartic part [-1.177772], cubic part [-0.0]
+   free gap 2.581989: 1 singlet(s), gap shifts Delta = [-0.926487]; quartic part [-0.926487], cubic part [-0.0]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.613987
+   exact runs: lowest -0.6138, second -1.177
+sphere: free frequencies [1.0]; Fock Nmax=6 (dim 924); ground shift -1.187500
+   free gap 2.000000: 3 singlet(s), gap shifts Delta = [-0.708333, -0.4375, -0.4375]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.527778
+   exact runs: singlet -0.7084, doublet -0.4376
+sphere: free frequencies [1.0]; Fock Nmax=8 (dim 3003); ground shift -1.187500 (quartic -1.187500, cubic -0.000000)
+   free gap 2.000000: 3 singlet(s), gap shifts Delta = [-0.708333, -0.4375, -0.4375]; quartic part [-0.708333, -0.4375, -0.4375], cubic part [-0.0, -0.0, -0.0]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.527778
+   exact runs: singlet -0.7084, doublet -0.4376
+gauge-fixing check: the tetrahedron surface with two different spanning trees
+tetrahedron: free frequencies [1.0]; Fock Nmax=7 (dim 11440); ground shift -2.609375 (quartic -1.828125, cubic -0.781250)
+   free gap 2.000000: 6 singlet(s), gap shifts Delta = [-1.145833, -0.770833, -0.770833, -0.770833, -0.395833, -0.395833]; quartic part [-0.4375, 0.061699, 0.276937, 0.411364, 0.125, 0.125], cubic part [-0.708333, -0.832532, -1.04777, -1.182198, -0.520833, -0.520833]
+   free gap 3.000000: 1 singlet(s), gap shifts Delta = [-0.71875]; quartic part [1.6875], cubic part [-2.40625]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.708333
+   exact runs: no exact run; must agree with tetrahedron_path (another spanning tree) in every physical shift
+tetrahedron_path: free frequencies [1.0]; Fock Nmax=7 (dim 11440); ground shift -2.609375 (quartic -2.578125, cubic -0.031250)
+   free gap 2.000000: 6 singlet(s), gap shifts Delta = [-1.145833, -0.770833, -0.770833, -0.770833, -0.395833, -0.395833]; quartic part [-1.104167, -0.75, -0.75, -0.75, 0.009008, -0.092342], cubic part [-0.041667, -0.020833, -0.020833, -0.020833, -0.404842, -0.303492]
+   free gap 3.000000: 1 singlet(s), gap shifts Delta = [-0.71875]; quartic part [-0.3125], cubic part [-0.40625]
+   D.11 slope at the explicit time (lowest cluster, equal weights as z -> 0): kappa = 0.708333
+   exact runs: no exact run; must agree with tetrahedron (star tree) in every physical shift
+   max difference of physical shifts between the two trees: 4.4e-15

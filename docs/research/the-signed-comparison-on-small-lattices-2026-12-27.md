@@ -10,6 +10,7 @@ Map 03 offers three routes to the open upper trace bound (D.13). Proposition D.1
 - It does not grow with the number of separate cells; it falls.
 - Measured per unit of each face's own vacuum fluctuation, sharing links does not raise it.
 - Even at the worst coupling, the total compression stays at or below $A=0.36$, about half of the $\log 2$ that D.11 allows.
+- Pair creation does not change this. On the tetrahedron surface, the smallest complex with the genuine Yang–Mills cubic vertex, the weak-coupling slope is exactly $\kappa=17/24$. That is the same range, per unit of face fluctuation, as the complexes without the vertex. I found it by exact second-order perturbation theory, checked against every exactly solved model and against a second gauge fixing.
 
 The only way I found to break the hypothesis is the paper's Theorem D.16: one low mode carrying a large coupling of its own.
 
@@ -106,16 +107,50 @@ The constant becomes large not because of the number of modes, but because one l
    - The refinement route of D.18–D.49 in the same revision ends at the same place: it bounds the summed second-order costs (D.58) and needs one nonzero physical coupling that works on all meshes. Exact lattices are where that regime can be computed outright, at least on small complexes.
 3. **The failure mode is isolated.**
    - The constant is large only when a low mode has a large coupling of its own: Theorem D.16, and the calibration above.
-   - Single insertions that change two cells did not produce it here, at the quartic order these complexes carry (see the caveat below).
+   - Single insertions that change two cells did not produce it here. Neither did the genuine cubic (pair-creation) vertex of the tetrahedron surface, treated in the next section.
 4. **The open input, in physical terms.**
    - Through $\partial_zH=(2/z)(K-P)$, D.11 asks for a one-sided bound on how much more magnetic than electric energy the low excitations carry, relative to the vacuum.
    - On the physical family the same identity holds at each cutoff, $\partial_yH=2(\partial_yz/z)(K-P)$, whenever the prescribed running acts through the bare coupling alone.
    - *Remark (heuristic, not used anywhere):* in the continuum this combination is the trace anomaly divided by the beta function. D.11 then asks that the low notes, measured in units of $1/R$, not fall faster than an integrable rate in the coupling as the sphere grows.
 
-**Caveat: no pair creation yet.**
-- Neither two-chord complex has a cubic vertex on the singlet sector. With two chords, every face's cubic term is a triple product of two vectors, $X\cdot[X,Y]=0$. The cubic part of the shared-link Casimir is the total momentum times the generator of global rotations, which annihilates singlets.
-- The Yang–Mills pair-creation vertex first appears when one face carries three independent chords.
-- The smallest such complex is the tetrahedron surface. With a star tree, its fourth face has holonomy $U_aU_bU_c$. It is the natural next exact test.
+## Pair creation: the tetrahedron surface
+
+**Why the complexes above have no pair creation.** Neither two-chord complex has a cubic vertex on the singlet sector.
+- With two chords, every face's cubic term is a triple product of two vectors, $X\cdot[X,Y]=0$.
+- The cubic part of the shared-link Casimir is the total momentum times the generator of global rotations, which annihilates singlets.
+
+The Yang–Mills pair-creation vertex first appears when one face carries three independent chords. The smallest such complex is the surface of a tetrahedron: four triangles, six links, unit weights, face weight $b=1/2$.
+- With a star tree at one vertex, the chords are the three links of the opposite triangle.
+- The electric term is $T=3(J_a^2+J_b^2+J_c^2)-2(L_a\cdot R_c+L_b\cdot R_a+L_c\cdot R_b)$.
+- The fourth face has holonomy $U_aU_bU_c$, whose cubic term is the triple product $x_a\cdot(x_b\times x_c)$.
+- All three free frequencies are $1$. The first excited singlet level is sixfold at gap $2$, and one singlet sits at gap $3$ (the antisymmetric product of the three adjoint oscillators).
+
+**Method.** With three chords the spin-network basis grows like the sixth power of the spin cutoff, so exact diagonalization cannot reach weak coupling. The slope $\kappa$ is a weak-coupling quantity, though, and second-order perturbation theory gives it exactly as $z\to0$.
+- *Exact ingredients.* I use the exact left and right vector fields of $SU(2)$ in exponential coordinates. They preserve Haar measure, so the electric term becomes a sum of Weyl-symmetrized squares in flat space with no separate measure potential. The faces are expanded through the quaternion product.
+- *Expansion.* With $x=zq$, the Hamiltonian is $H_0+zH_1+z^2H_2$. Here $H_1$ is cubic (pair creation), and $H_2$ is quartic plus curvature.
+- *Second order.* On the singlet part of each free level, the shifts are the eigenvalues of $PH_2P-PH_1Q(H_0-E)^{-1}QH_1P$.
+
+**Checks of the method.**
+- It reproduces every exactly solved model: one plaquette $-5/16$ (also a one-line hand computation); disk $-0.61399$ and $-1.17777$ against $-0.6138$ and $-1.177$; sphere $-17/24$ and $-7/16$ against $-0.7084$ and $-0.4376$.
+- The same tetrahedron with a different spanning tree (a path instead of a star) has a completely different split between kinetic and magnetic cubic terms. Every physical shift still agrees to $4\times10^{-15}$.
+- The vector fields agree with finite differences of the group law, and the quaternion convention agrees with matrix products.
+
+The gauge-fixing check caught one slip on the way. A sign in the quaternion cross product matters only for words with three chords, and it first produced a spurious very large compression ($-3.5$). The two trees disagreed until it was fixed.
+
+**Result.** These are the second-order gap shifts, $G=G_0+\Delta z^2$, exact as $z\to0$.
+
+| complex | cubic vertex on singlets | lowest cluster: $\Delta$ | $\kappa$ (cluster, explicit time, $z\to0$) | lowest state's rate | $\langle\theta_p^2\rangle/z^2$ | per unit fluctuation (cluster / lowest) |
+|---|---|---|---|---|---|---|
+| one plaquette | none | $-5/16$ | $0.3125$ | $0.3125$ | $0.75$ | $0.42$ / $0.42$ |
+| disk | cancels | $-0.6140$ | $0.6140$ | $0.6140$ | $2.58$ | $0.24$ / $0.24$ |
+| sphere | cancels | $-17/24$, $-7/16$ ($\times2$) | $19/36=0.528$ | $17/24=0.708$ | $1.50$ | $0.35$ / $0.47$ |
+| tetrahedron surface | present | $-55/48$, $-37/48$ ($\times3$), $-19/48$ ($\times2$) | $17/24=0.708$ | $55/48=1.146$ | $2.25$ | $0.31$ / $0.51$ |
+
+The sixfold level splits $1+3+2$, as the tetrahedral symmetry allows. The singlet at gap $3$ shifts by $-23/32$.
+
+At the explicit time the cluster's splitting soon favours its lowest state. The effective slope $c_{\min}/z$ therefore grows from $0.709$ at $z=0.02$ to $0.73$ at $z=0.1$ and $0.91$ at $z=0.3$ (from the same second-order spectrum). By the same computation the disk gives $0.625$ at $z=0.1$, against $0.632$ from its exact run, and the sphere $0.534$ against $0.536$.
+
+How the shifts divide between cubic and quartic parts depends on the gauge fixing; only the totals are physical. So "how much is pair creation" has no gauge-free answer. What does have one is the comparison: with the genuine cubic vertex present, the compression per unit of local fluctuation stays in the band set by the complexes without it.
 
 ## Scope
 
@@ -127,4 +162,5 @@ What the computation shows is that the constant is set by the anharmonicity of t
 
 - `scripts/lowest_note_d11_lattice.py`: one plaquette, separate cells, the drifting-width calibration and the explicit-time constants (`stage1`, `stage2`, `stage2b`, `explicit`).
 - `scripts/lowest_note_d11_two_chord.py`: the coupled complexes (`check`, `converge`, `run disk|sphere`, `refine disk|sphere`).
+- `scripts/lowest_note_d11_pert.py`: exact second-order shifts for any chord model, with the validation and gauge-fixing checks (`check`, `all`, or a model name). Its logs are `pert_check.log` and `pert_explicit_time.log`.
 - `research/d11-small-lattices-20261227/`: the log of every run quoted here, with SHA-256 hashes in its README.

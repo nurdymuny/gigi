@@ -1,0 +1,5 @@
+D.11 constant at the explicit time tau = 27.7259 from the second-order spectra (valid as z -> 0); kappa_eff = c_min/z
+   plaquette    z=0.02: 0.3125, z=0.05: 0.3126, z=0.1: 0.3130, z=0.2: 0.3145, z=0.3: 0.3170   (cluster mean 0.3125, lowest state 0.3125)
+   disk         z=0.02: 0.6224, z=0.05: 0.6229, z=0.1: 0.6249, z=0.2: 0.6331, z=0.3: 0.6487   (cluster mean 0.6140, lowest state 0.6140)
+   sphere       z=0.02: 0.5280, z=0.05: 0.5293, z=0.1: 0.5338, z=0.2: 0.5527, z=0.3: 0.5868   (cluster mean 0.5278, lowest state 0.7083)
+   tetrahedron  z=0.02: 0.7092, z=0.05: 0.7136, z=0.1: 0.7295, z=0.2: 0.7959, z=0.3: 0.9112   (cluster mean 0.7083, lowest state 1.1458)

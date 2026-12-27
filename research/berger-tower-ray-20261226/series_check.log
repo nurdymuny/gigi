@@ -1,0 +1,9 @@
+against the certified 36-term s-series (its own truncation is about 4 |s|^37):
+   t = 3.0000+0.0000j: block series D = -0.932645338+0.000000000j (window spread 5.6e-08);  36-term s-series = -0.932645424+0.000000000j (|s| = 0.500);  diff 8.6e-08
+   t = 1.4142-1.4142j: block series D = -0.254748623+0.651622193j (window spread 1.6e-07);  36-term s-series = -0.254748517+0.651622155j (|s| = 0.527);  diff 1.1e-07
+   t = 1.7634-2.4271j: block series D = -0.388215613+0.989411642j (window spread 2.8e-07);  36-term s-series = -0.388218570+0.989405118j (|s| = 0.692);  diff 7.2e-06
+   t = 0.4635+1.4266j: block series D = 0.076384419-0.862832284j (window spread 7.0e-08);  36-term s-series = 0.076440145-0.862864191j (|s| = 0.746);  diff 6.4e-05
+against the deep tower readings on the real axis:
+   t = 10: block series D = -5.072789 (window spread 4.9e-08);  deep tower -5.072787;  diff 2.2e-06
+   t = 30: block series D = -25.711490 (window spread 1.4e-03);  deep tower -25.713638;  diff 2.1e-03
+   t = 100: block series D = -157.918768 (window spread 1.3e+00);  deep tower -157.960356;  diff 4.2e-02

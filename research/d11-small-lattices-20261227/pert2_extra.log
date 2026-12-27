@@ -1,0 +1,7 @@
+tetrahedron, unequal weights (cubic vertex present): Fock engine -0.82495671 (of which the gauge-dependent cubic part -0.758493); new engine -0.82495671
+grid n=3, tree comb            : second-order shift +0.0118329494
+grid n=3, tree bfs, far corner : second-order shift +0.0118329494
+grid n=3, tree bfs, centre     : second-order shift +0.0118329494
+grid n=4, tree comb            : second-order shift +0.1441090317
+grid n=4, tree bfs, far corner : second-order shift +0.1441090317
+grid n=4, tree bfs, centre     : second-order shift +0.1441090317

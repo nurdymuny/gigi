@@ -1,0 +1,10 @@
+n=1: modes 3, lowest free frequency 2.000000, lowest singlet gap 4.000000, second-order shift -1.250000; checks 0.0e+00/0.0e+00/0.0e+00; 0.0s
+n=2: modes 12, lowest free frequency 1.414214, lowest singlet gap 2.828427, second-order shift -0.260911; checks 6.4e-16/6.7e-16/0.0e+00; 0.2s
+n=3: modes 27, lowest free frequency 1.082392, lowest singlet gap 2.164784, second-order shift +0.011833; checks 6.6e-16/1.1e-15/0.0e+00; 0.7s
+n=4: modes 48, lowest free frequency 0.874032, lowest singlet gap 1.748064, second-order shift +0.144109; checks 1.9e-15/2.0e-15/0.0e+00; 2.0s
+n=5: modes 75, lowest free frequency 0.732051, lowest singlet gap 1.464102, second-order shift +0.222241; checks 2.2e-15/3.7e-15/0.0e+00; 5.8s
+n=6: modes 108, lowest free frequency 0.629384, lowest singlet gap 1.258768, second-order shift +0.273864; checks 2.0e-15/3.1e-15/0.0e+00; 16.6s
+n=7: modes 147, lowest free frequency 0.551799, lowest singlet gap 1.103598, second-order shift +0.310530; checks 2.5e-15/6.4e-15/0.0e+00; 48.4s
+n=8: modes 192, lowest free frequency 0.491151, lowest singlet gap 0.982302, second-order shift +0.337924; checks 2.4e-15/4.1e-15/0.0e+00; 131.6s
+n=9: modes 243, lowest free frequency 0.442463, lowest singlet gap 0.884927, second-order shift +0.359171; checks 2.3e-15/1.8e-15/0.0e+00; 293.6s
+n=10: modes 300, lowest free frequency 0.402527, lowest singlet gap 0.805054, second-order shift +0.376132; checks 2.6e-15/4.9e-15/0.0e+00; 665.2s

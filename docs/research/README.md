@@ -39,6 +39,8 @@ writes the open input of D.11 shell by shell. It is one number per shell: how mu
 between the two temperatures of (D.13). Only drops count, and small summed drops give (D.13) through the shell inequality after Proposition D.9.
 A running speed of light costs nothing (it is a common dilation). The form holds at second order by Theorem D.10, and in the cell family
 it reproduces D.14–D.16 exactly. It is also the one-sided form of what the refinement route (D.57)–(D.58) needs, so both routes stop at one shared estimate.
+A genuine 2+1-dimensional refinement test (one square subdivided up to 10 x 10, a validated second-order engine) shows that every refinement shell
+adds a rise, not a drop, to the lowest singlet. The rises shrink like 2^-m per dyadic shell, the budget's form.
 Receipts in [`research/d11-small-lattices-20261227/`](../../research/d11-small-lattices-20261227/README.md).
 
 ## 24–25 December 2026: what the square root keeps

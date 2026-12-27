@@ -1,0 +1,7 @@
+n=1, tree comb                    : chords 1, free frequencies [2.0]..., lowest singlet gap 4.000000, second-order shift [-1.25]
+n=1, tree bfs from a corner       : chords 1, free frequencies [2.0]..., lowest singlet gap 4.000000, second-order shift [-1.25]
+n=1, tree bfs from the far corner : chords 1, free frequencies [2.0]..., lowest singlet gap 4.000000, second-order shift [-1.25]
+n=2, tree comb                    : chords 4, free frequencies [1.414214, 2.0, 2.44949]..., lowest singlet gap 2.828427, second-order shift [-0.260911]
+n=2, tree bfs from a corner       : chords 4, free frequencies [1.414214, 2.0, 2.44949]..., lowest singlet gap 2.828427, second-order shift [-0.260911]
+n=2, tree bfs from the far corner : chords 4, free frequencies [1.414214, 2.0, 2.44949]..., lowest singlet gap 2.828427, second-order shift [-0.260911]
+n=2, tree bfs from the centre     : chords 4, free frequencies [1.414214, 2.0, 2.44949]..., lowest singlet gap 2.828427, second-order shift [-0.260911]

@@ -10,6 +10,7 @@ Written shell by shell, the open input of Proposition D.11 is **one number per s
 - **A running speed of light costs nothing.** It enters as a common dilation of the spectrum, which D.11 pays for with a change of time.
 - **At second order it holds**, from the summable coefficient changes of Theorem D.10.
 - **In the paper's cell family it reproduces D.14–D.16.** With bounded widths, every shell's drop is at most $3\times10^{-12}$ of the whole (D.13) allowance. D.16's drifting width puts 27 to 39 times the whole allowance into its own shell, and nothing anywhere else.
+- **Genuinely coupled shells fall off at the budget's rate.** In a genuine $2+1$-dimensional refinement, every shell adds a rise, not a drop, to the low singlet at second order. The rises shrink like $2^{-m}$ per dyadic shell (below).
 - **The refinement route needs the same estimate.** D.18–D.49 asks for the same thing in two-sided form. Downward displacement of the three levels, leakage, and a complement level coming down all lower the excess; upward displacement does not. Both routes stop at one shared input: the drop per shell at one nonzero coupling, uniformly in the shells.
 
 ## The identity
@@ -99,6 +100,45 @@ In words: at a fixed nonzero coupling, adding a shell, with the bare coupling re
 
 What the small lattices add is size, not uniformity. In every complex I can solve, the total drop over all modes is of order $\kappa z$ with $\kappa\le0.71$ for the cluster, pair creation included. A per-shell budget of that form is consistent with all of them.
 
+## Do genuinely coupled shells fall off? A refinement test
+
+**Why not a single high cell.** A single high cell coupled to a low one cannot answer this, because its result is set by a choice. If the coupling between the scales is held fixed while the high cell stiffens, its drop falls like the inverse of its frequency automatically, as any weak, fixed coupling to a stiff mode does. Other choices give other answers. A genuine refinement makes no such choice: the lattice fixes every coupling between coarse and fine modes.
+
+**The test.**
+- One square, subdivided $n\times n$, with Kogut–Susskind weights: every link $1$, every face $2$, in units of the inverse spacing.
+- In $2+1$ dimensions the coupling does not run. At fixed size $L=1$ the lattice coupling is $z^2\propto g^2/n$, and the physical lowest singlet gap is $G=n\thinspace G_0(n)+g^2\Delta(n)+O(g^4)$.
+- Here $\Delta(n)$ is the second-order coefficient in lattice units, so the refinement shell $n\to n'$ contributes $\Delta(n')-\Delta(n)$ to the second-order drop. Nothing has to be subtracted first.
+- The lowest singlet is two quanta of the lowest spatial mode, colour-locked and non-degenerate.
+
+**Method.** A full Fock basis is out of reach beyond $n=2$, so I wrote a second-order engine that keeps only the vertex pieces touching the low mode: slices of the cubic vertex with one low leg, and low-mode expectations of the quartic. It never forms Fock matrices.
+- *Agreement with the Fock engine.* It matches on every model both can run: the plaquette, the disk, the $1\times1$ and $2\times2$ grids with two spanning trees each, and a tetrahedron with unequal weights. In that tetrahedron the cubic vertex carries most of the shift, and the two engines agree in all eight printed digits ($-0.82495671$).
+- *Tree independence.* Three different spanning trees agree to ten digits at $n=3$ and $n=4$.
+
+| $n$ | modes | $n\thinspace G_0(n)$ | $\Delta(n)$ | shell increment $\Delta(n)-\Delta(n-1)$ |
+|---|---|---|---|---|
+| 1 | 3 | 4.000 | $-1.2500$ | |
+| 2 | 12 | 5.657 | $-0.2609$ | $+0.989$ |
+| 3 | 27 | 6.494 | $+0.0118$ | $+0.273$ |
+| 4 | 48 | 6.992 | $+0.1441$ | $+0.132$ |
+| 5 | 75 | 7.321 | $+0.2222$ | $+0.078$ |
+| 6 | 108 | 7.553 | $+0.2739$ | $+0.052$ |
+| 7 | 147 | 7.725 | $+0.3105$ | $+0.037$ |
+| 8 | 192 | 7.858 | $+0.3379$ | $+0.027$ |
+| 9 | 243 | 7.964 | $+0.3592$ | $+0.021$ |
+| 10 | 300 | 8.051 | $+0.3761$ | $+0.017$ |
+
+- **Every refinement shell is a rise.** Only the coarse lattices compress ($n=1,2$, single-plaquette behaviour). From $n=3$ on, the coupling widens the lowest singlet gap, so its D.11 drop is zero at second order.
+- **The rises shrink like $n^{-2}$.** The increments' log-log slope is $-2.06$. $\Delta(n)=0.527-1.49/n-0.15/n^2$ fits $n=4,\dots,10$ to $10^{-5}$; the fits with leading powers $n^{-3/2}$ and $n^{-2}$ are 50 to 100 times worse. The continuum coefficient is about $+0.53$: in the continuum the coupling widens the lowest singlet gap.
+- **Dyadic shells.** Each dyadic shell $n\to2n$ contributes about $1.49/(2n)$, which halves from one shell to the next: the $2^{-m}$ form of the budget. The changes are $+0.99$ ($1\to2$), $+0.41$ ($2\to4$) and $+0.19$ ($4\to8$).
+
+**What this does and does not show.** In a genuine refinement, with all couplings fixed by the lattice and the cubic vertex present, the coupled shells contribute no second-order drop to the low singlet. Their contributions fall off at the budget's rate. The test does not see three things:
+- the running of the coupling, in any dimension. The free frequencies of $z^2T+z^{-2}W$ do not depend on $z$, so in $3+1$ dimensions the running of $1/g^2$ enters the gap only at fourth order, multiplied by the second-order coefficient. Each shell's constant contribution there has to be absorbed by the bare coupling before any remainder can fall off;
+- anything beyond second order;
+- geometries other than this square.
+
 ## Files
 
 - `scripts/lowest_note_d11_shells.py`: the cell-family drops. Its log is `research/d11-small-lattices-20261227/shells_cell_family.log`, with hashes in that folder's README.
+- `scripts/lowest_note_d11_refine.py`: builds the gauge-fixed model of any graph from any spanning tree (`check`: $n=1,2$ with several trees, Fock engine).
+- `scripts/lowest_note_d11_pert2.py`: the scalable second-order engine (`check`, `extra`, `grid N`). Its logs are `pert2_check.log`, `pert2_extra.log` and `refine_grid.log`.
+- `refine_trees_fock.log` (from `lowest_note_d11_refine.py check`) and `refine_fit.log` (from `lowest_note_d11_refine.py fit refine_grid.log`).

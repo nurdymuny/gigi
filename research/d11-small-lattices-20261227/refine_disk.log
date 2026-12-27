@@ -1,0 +1,22 @@
+   z=0.20: c_min(explicit) 0.1328; lowest gap 1.97486; fifth state 3.93401
+   z=0.25: c_min(explicit) 0.1732; lowest gap 1.96014; fifth state 3.89498
+   z=0.30: c_min(explicit) 0.2204; lowest gap 1.94145; fifth state 3.84486
+   z=0.35: c_min(explicit) 0.2787; lowest gap 1.91815; fifth state 3.78094
+   z=0.40: c_min(explicit) 0.3556; lowest gap 1.88919; fifth state 3.69710
+   z=0.45: c_min(explicit) 0.4634; lowest gap 1.85279; fifth state 3.58000
+   z=0.50: c_min(explicit) 0.5942; lowest gap 1.80678; fifth state 3.44441
+   z=0.55: c_min(explicit) 0.6032; lowest gap 1.75496; fifth state 3.39578
+   z=0.60: c_min(explicit) 0.2714; lowest gap 1.71821; fifth state 3.50219
+   z=0.65: c_min(explicit) 0.0000; lowest gap 1.72466; fifth state 3.66095
+   z=0.70: c_min(explicit) 0.0000; lowest gap 1.78845; fifth state 3.82438
+   z=0.75: c_min(explicit) 0.0000; lowest gap 1.90758; fifth state 4.09775
+   z=0.80: c_min(explicit) 0.0000; lowest gap 2.07293; fifth state 4.46694
+   z=0.85: c_min(explicit) 0.0000; lowest gap 2.27511; fifth state 4.91247
+   z=0.90: c_min(explicit) 0.0000; lowest gap 2.50688; fifth state 5.41966
+   z=0.95: c_min(explicit) 0.0000; lowest gap 2.76329; fifth state 5.97859
+   z=1.00: c_min(explicit) 0.0000; lowest gap 3.04110; fifth state 6.58283
+   z=1.05: c_min(explicit) 0.0000; lowest gap 3.33821; fifth state 7.22817
+   z=1.10: c_min(explicit) 0.0000; lowest gap 3.65325; fifth state 7.91190
+   z=1.15: c_min(explicit) 0.0000; lowest gap 3.98532; fifth state 8.63220
+   z=1.20: c_min(explicit) 0.0000; lowest gap 4.33381; fifth state 9.38786
+   int_0.2^1.2 c_min = 0.1513; lowest gap minimum 1.71821 at z=0.60 (log(2/min) = 0.1519); fifth state minimum 3.39578

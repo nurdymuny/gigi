@@ -24,6 +24,15 @@ follows the static sign estimates through B.90 and the coupled physical
 refinement through D.49. The matched change is summable at second order.
 Uniform control at one nonzero physical coupling remains open.
 
+[The signed comparison D.11 on lattices I can solve exactly](the-signed-comparison-on-small-lattices-2026-12-27.md)
+goes back to the route to Statement 35. It tests the one open hypothesis of Proposition D.11 (the route to the upper trace bound (D.13))
+on one plaquette, any number of separate cells, and two complexes whose cells share links, with exact 6j matrix elements.
+Its constant vanishes linearly at weak coupling (slope 0.31 to 0.63) and falls with the number of separate cells.
+Per unit of face fluctuation, shared links do not raise it, and its total over all couplings is at most 0.36 against the allowed log 2.
+By the slope identity, the hypothesis says that the low excitations must not become much more magnetic than the vacuum.
+It fails only through a low mode with a large coupling of its own (Theorem D.16).
+Receipts in [`research/d11-small-lattices-20261227/`](../../research/d11-small-lattices-20261227/README.md).
+
 ## 24–25 December 2026: what the square root keeps
 
 | date | note |

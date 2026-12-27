@@ -1,0 +1,6 @@
+explicit time tau = 27.7259
+   z=0.1: kappa = c_min/z, separate cells: n=1: 0.3138, n=2: 0.1786, n=3: 0.1069, n=4: 0.0626, n=8: 0.0000
+   z=0.2: kappa = c_min/z, separate cells: n=1: 0.3178, n=2: 0.2121, n=3: 0.1468, n=4: 0.1024, n=8: 0.0117
+   z=0.3: kappa = c_min/z, separate cells: n=1: 0.3246, n=2: 0.2586, n=3: 0.2091, n=4: 0.1707, n=8: 0.0761
+   one plaquette, fine grid: max c_min 0.4661 at z = 0.97; A(inf) = 0.2530; lowest gap minimum 1.55299 at z = 1.18 (log(2/min) = 0.2530)
+   (D.44) check: radial gap at u* (z = 2u* = 1.07457) = 1.584739 < 133/(48 sqrt 3) = 1.599741

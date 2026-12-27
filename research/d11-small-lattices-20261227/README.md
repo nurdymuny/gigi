@@ -1,0 +1,20 @@
+# D.11 on small lattices: run logs (27 Dec 2026)
+
+Logs of every run quoted in docs/research/the-signed-comparison-on-small-lattices-2026-12-27.md.
+Reproduce with python3 -I scripts/lowest_note_d11_lattice.py stage1|stage2|stage2b|explicit and
+python3 -I scripts/lowest_note_d11_two_chord.py check|converge|run disk|run sphere|refine disk|refine sphere.
+
+| file | sha256 |
+|---|---|
+| `check_two_chord.log` | `d4d47d769731e5e2ad142915237606227acc98737bdff108bc17591defa850f2` |
+| `converge_two_chord.log` | `2ac2170f7076ecf514195377530331620e5cad4e6f9e0378627d9932c9ae779e` |
+| `explicit_time_cells.log` | `739b1a84d0127164ded6d99ebbfdb4a04f436a7c27839323ce8b4539049c3629` |
+| `refine_disk.log` | `3f4621006a6db6b67632da49518650af0c3a394536f1aeabbf228b4cf40a4dc7` |
+| `refine_sphere.log` | `f801358757c7b00c0fbc42cfce2f4058f2795ba0fc07fc19ce8f9bcab4c59626` |
+| `run_disk.log` | `cedbd684441d7b1ca37423d10602d45538fd80bec1112cddce1352de04fd54e3` |
+| `run_sphere.log` | `40e53447e8e6e73e514210c34c5236ae9fc8e62e7a1457489c6feeecd43734cb` |
+| `stage1_one_plaquette.log` | `79a8bb03b3fe0f9634f1d7d393ec9b90bdd18d953c96f282a9dd4f486e8f7ed5` |
+| `stage2_separate_cells.log` | `d98252736d9ce8ea2410ff2955583312fd9c3aced4a6dbf8a322ec5d91e363a0` |
+| `stage2b_drifting_width.log` | `d171f0ae2f6144fdb4e0dc88c66e596839b5f8bc64c137dbb2ea538ee3ece7cf` |
+| `scripts/lowest_note_d11_lattice.py` | `adc7d4f556bab6bc7e9b3ab3bd9deda222a9465e68bb56926dbf574357cba344` |
+| `scripts/lowest_note_d11_two_chord.py` | `a8e07871cbbf67a9d9ce910de4ae3dac6626849c30341e7527ec94025eca0ec7` |

@@ -1,11 +1,12 @@
-"""Check the predictions recorded in approach_rate.log against the tower records at t = 50 and t = 100.
+"""Check predictions recorded by lowest_note_berger_tower_rate_fit.py against later tower records.
 
-Usage:  python3 -I lowest_note_berger_tower_check_prediction.py approach_rate.log tower_t*.json
-approach_rate.log was written from the records through t = 30 before the runs at t = 50 and t = 100 finished. This script
-reads each prediction in it, extrapolates D(t) with the scan's rule (4-term fits in sqrt(sigma) on the 4-7 smallest cutoffs,
-5-term on the 5-7 smallest) and with the small-cutoff rule (at most the 6 smallest), and prints U = K + D/t^(3/2), its fit
-spread, and each predicted value minus the computed one. It then prints F = t U and the slope dF/dlog t between neighbouring
-records with t >= 20, with the spread-based uncertainty of each slope. These are extrapolations, not enclosures."""
+Usage:  python3 -I lowest_note_berger_tower_check_prediction.py PREDICTIONS.log tower_t*.json
+approach_rate.log was written from the records through t = 30 before the runs at t = 50 and t = 100 finished; the script
+works for any predicted stretches in such a log. It reads each prediction, extrapolates D(t) with the scan's rule (4-term
+fits in sqrt(sigma) on the 4-7 smallest cutoffs, 5-term on the 5-7 smallest) and with the small-cutoff rule (at most the
+6 smallest), and prints U = K + D/t^(3/2), its fit spread, and each predicted value minus the computed one. It then prints
+F = t U and the slope dF/dlog t between neighbouring records with t >= 20, with the spread-based uncertainty of each
+slope. These are extrapolations, not enclosures."""
 import sys, re, json
 import numpy as np
 
@@ -23,14 +24,14 @@ def ext(p, top):
 log, *recs = sys.argv[1:]
 preds = []
 for line in open(log):
-    m = re.match(r"t >= (\d+)\s+(.+?)\s+max residual.*U\(50\) = ([+-][\d.]+), U\(100\) = ([+-][\d.]+)", line)
+    m = re.match(r"t >= (\d+)\s+(.+?)\s+max residual", line)
     if m:
-        preds.append((int(m.group(1)), m.group(2), {50.0: float(m.group(3)), 100.0: float(m.group(4))}))
+        preds.append((int(m.group(1)), m.group(2), {float(a): float(b) for a, b in re.findall(r"U\((\d+)\) = ([+-][\d.]+)", line)}))
 print(f"{len(preds)} predictions read from {log.split('/')[-1]}")
 rows = {}
 for p in recs:
     t, U, sp = ext(p, 8); _, Us, sps = ext(p, 7); rows[t] = (U, sp, Us, sps)
-for t in (50.0, 100.0):
+for t in sorted({s for _, _, pr in preds for s in pr}):
     if t not in rows: continue
     U, sp, Us, sps = rows[t]
     print(f"t = {t:g}: U = {U:+.6f} (fit spread {sp:.1e}); small-cutoff rule {Us:+.6f} (spread {sps:.1e})")

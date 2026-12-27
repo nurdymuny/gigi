@@ -1,0 +1,16 @@
+t = 1.02: largest relative difference 1.6e-11
+t = 1.7: largest relative difference 4.7e-13
+t = 3: largest relative difference 2.6e-13
+t = 10: largest relative difference 9.7e-13
+t = 100: largest relative difference 8.7e-14
+t = 500: largest relative difference 1.3e-13
+block_values_fast agrees with block_values to 1e-10: True
+end-to-end, fast pass (standard record) against the archived record:
+t = 8: largest relative difference over 7 cutoffs x 2 responses: 1.2e-13
+t = 10: largest relative difference over 7 cutoffs x 2 responses: 1.5e-13
+t = 12: largest relative difference over 7 cutoffs x 2 responses: 8.8e-14
+t = 15: largest relative difference over 7 cutoffs x 2 responses: 7.5e-14
+t = 20: largest relative difference over 7 cutoffs x 2 responses: 2.0e-13
+t = 30: largest relative difference over 7 cutoffs x 2 responses: 5.8e-13
+t = 50: largest relative difference over 7 cutoffs x 2 responses: 7.4e-13
+t = 100: largest relative difference over 7 cutoffs x 2 responses: 1.1e-12

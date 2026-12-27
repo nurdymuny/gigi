@@ -1,0 +1,21 @@
+t = 8.0: one pass over blocks up to l = 3135.0 in 123s (12 chunks)
+ standard record: blocks up to l = 783.5, cutoffs k = 0..6; largest block term near the cut 2.0e-19
+  sigma=1.0000e-02: H1/k1 = -11.38363525  H2/k2 = -7.77495710  diff = -3.60867814  | minus (11 sqrt(t)/12) log sigma: +0.556304, +4.164982
+  sigma=5.0000e-03: H1/k1 = -13.19297986  H2/k2 = -9.58765489  diff = -3.60532498  | minus (11 sqrt(t)/12) log sigma: +0.544099, +4.149424
+  sigma=2.5000e-03: H1/k1 = -15.02760227  H2/k2 = -11.41625373  diff = -3.61134854  | minus (11 sqrt(t)/12) log sigma: +0.506617, +4.117965
+  sigma=1.2500e-03: H1/k1 = -16.86812511  H2/k2 = -13.24479015  diff = -3.62333496  | minus (11 sqrt(t)/12) log sigma: +0.463234, +4.086569
+  sigma=6.2500e-04: H1/k1 = -18.70514858  H2/k2 = -15.06818063  diff = -3.63696795  | minus (11 sqrt(t)/12) log sigma: +0.423350, +4.060318
+  sigma=3.1250e-04: H1/k1 = -20.53532773  H2/k2 = -16.88569154  diff = -3.64963619  | minus (11 sqrt(t)/12) log sigma: +0.390311, +4.039947
+  sigma=1.5625e-04: H1/k1 = -22.35831942  H2/k2 = -18.69805812  diff = -3.66026129  | minus (11 sqrt(t)/12) log sigma: +0.364459, +4.024721
+ deep record: blocks up to l = 3135.0, cutoffs k = 0..10; largest block term near the cut 6.2e-19
+  sigma=1.0000e-02: H1/k1 = -11.38363525  H2/k2 = -7.77495710  diff = -3.60867814  | minus (11 sqrt(t)/12) log sigma: +0.556304, +4.164982
+  sigma=5.0000e-03: H1/k1 = -13.19297986  H2/k2 = -9.58765489  diff = -3.60532498  | minus (11 sqrt(t)/12) log sigma: +0.544099, +4.149424
+  sigma=2.5000e-03: H1/k1 = -15.02760227  H2/k2 = -11.41625373  diff = -3.61134854  | minus (11 sqrt(t)/12) log sigma: +0.506617, +4.117965
+  sigma=1.2500e-03: H1/k1 = -16.86812511  H2/k2 = -13.24479015  diff = -3.62333496  | minus (11 sqrt(t)/12) log sigma: +0.463234, +4.086569
+  sigma=6.2500e-04: H1/k1 = -18.70514858  H2/k2 = -15.06818063  diff = -3.63696795  | minus (11 sqrt(t)/12) log sigma: +0.423350, +4.060318
+  sigma=3.1250e-04: H1/k1 = -20.53532773  H2/k2 = -16.88569154  diff = -3.64963619  | minus (11 sqrt(t)/12) log sigma: +0.390311, +4.039947
+  sigma=1.5625e-04: H1/k1 = -22.35831942  H2/k2 = -18.69805812  diff = -3.66026129  | minus (11 sqrt(t)/12) log sigma: +0.364459, +4.024721
+  sigma=7.8125e-05: H1/k1 = -24.17500574  H2/k2 = -20.50634571  diff = -3.66866002  | minus (11 sqrt(t)/12) log sigma: +0.344913, +4.013573
+  sigma=3.9063e-05: H1/k1 = -25.98660702  H2/k2 = -22.31154766  diff = -3.67505936  | minus (11 sqrt(t)/12) log sigma: +0.330452, +4.005511
+  sigma=1.9531e-05: H1/k1 = -27.79429481  H2/k2 = -24.11447409  diff = -3.67982072  | minus (11 sqrt(t)/12) log sigma: +0.319904, +3.999725
+  sigma=9.7656e-06: H1/k1 = -29.59905497  H2/k2 = -25.91574719  diff = -3.68330778  | minus (11 sqrt(t)/12) log sigma: +0.312284, +3.995591

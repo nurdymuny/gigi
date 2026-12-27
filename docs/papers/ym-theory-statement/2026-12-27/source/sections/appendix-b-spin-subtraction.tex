@@ -1,0 +1,141 @@
+\clearpage
+\subsection{The two subtractions without a fit}\label{sec:subclose}
+
+To use Proposition~\ref{rootjoin} I need a bound on the trace, not
+a small change between two fits to the trace. The coefficient
+$\beta_0$ is subtracted in every spin. The other coefficient,
+$\partial_z\beta_2/2$, enters only once, but grows as the endpoint
+is approached. Both can be evaluated before any spin is summed.
+
+In this subsection write $e=\eta=1/t$, $\xi=\sqrt e$ and
+\[
+ L(e)=\int_0^1\frac{\dd v}{e+(1-e)v^2}
+     =\frac{\arccos\xi}{\xi\sqrt{1-e}},\quad
+ P(e)=3+17e-22e^2+38e^3,\quad
+ Q_0(e)=-1+15e-72e^2+22e^3.
+\]
+Use the integral to specify the continuation on the slit plane.
+The letters $P,Q_0$ here denote only these two cubics.
+
+\begin{theorem}[Closed finite part]\label{poleclosed}
+In the normalization of~\eqref{globalD},
+\begin{align}
+ e\beta_0(1/e,0)
+   &=\frac{\xi}{4(1-e)}
+    \left\{(2e^2+2e-1)L(e)-(2e^2+1)\right\},\label{betaclosed}\\
+ \Pi(e):=\frac{e^{3/2}}{2}\partial_z\beta_2(1/e,0)
+   &=\frac{P(e)L(e)+Q_0(e)}{24(e-1)} .\label{betapoleclosed}
+\end{align}
+Both values at $e=1$ are removable and zero. In particular,
+uniformly as $e\to0$ in $|\arg e|\le2\pi/3$,
+\begin{equation}\label{polesingular}
+ e\beta_0=-\frac{\pi}{8}+O(e),\qquad
+ \frac{\Pi(e)}{\xi}=-\frac{\pi}{16e}+\frac1{6\xi}
+              -\frac{43\pi}{96}+\frac{\xi}{3}+O(e).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take $0<e<1$. The two integrals in
+Proposition~\ref{bendbeta} have
+$I_1=\xi(L-1)/(2(1-e))$ and $I_2=(\xi L-I_1)/2$
+by substitution. This gives~\eqref{betaclosed}.
+
+For the finite part put $h=1/N$, $g=e-1$, $d=1+gu^2$,
+$q=1/2-z$, $\lambda=q-2$ and $F(d)=d^q$. I use the
+local expansion in~\eqref{scaledA} at fixed $e$.
+First take the two field derivatives, then keep the coefficient
+of $h^2$. The field parameter in this calculation is the $x$ of
+Theorem~\ref{globalseries}. It is not a change in stretch.
+
+\newpage
+\textit{The scalar terms.}
+Write $p_1=eu^2$, $p_2=(1-u^2)/2$. For one scalar trace
+$\operatorname{Tr}F(D)$ the diagonal contributions to its
+second derivative, after cyclic summation, start with
+$G_i=2F'+4p_iF''$. At order $h^2$, before the midpoint
+correction, they are
+\begin{align*}
+ U_1&=-2F''-4p_1 F''',\\
+ U_2&=-4F''+\{(4g-2)(1-u^2)-8gu^2\}F'''
+             +\tfrac{16}3g^2u^2(1-u^2)F'''' .
+\end{align*}
+Indeed the axial argument is $d-h^2+2x\sqrt e\,u+x^2$.
+In the transverse case the diagonal term is $2F'(d-h^2)$
+and the other terms are
+\[
+ \sum_{\pm}(1-(u\pm h)^2)
+   (F')^{[1]}(d-h^2,d-h^2\pm4guh+4gh^2).
+\]
+The absent links have coefficient zero. Expanding the divided
+difference gives the displayed $U_2$. The scalar part occurs twice:
+three form components less one scalar. Thus the boundary term
+from~\eqref{betadef} is $-G_i'(1)/3$, where this prime means
+differentiation in $u$.
+
+\textit{The other terms.}
+At spacing zero use $p=(\sqrt e\,u,\sqrt{1-u^2}\cos\phi,
+\sqrt{1-u^2}\sin\phi)$, averaging over $\phi$. Its mean squared
+components in directions one and two are the $p_i$ above; below
+write $p^{\rm vec}_i$ for the unsquared component. Put
+\[
+ C_0=4/e+8e,\quad c=2/\sqrt e+4\sqrt e,\quad
+ b_1=4\sqrt e-2/\sqrt e,\quad b_2=b_3=2/\sqrt e,\quad
+ B_0=\sum_a b_a^2(p^{\rm vec}_a)^2 .
+\]
+Here $c$ denotes the sum of structure constants. The term with a
+single spin matrix has zero frame trace even at nonzero spacing.
+For the terms already carrying $h^2$ all remaining factors may be
+taken at spacing zero. With $D_x=d+2xp^{\rm vec}_i+x^2$,
+their trace coefficient before the field derivatives is
+\[
+ F'(D_x)\left(C_0-k_i x\,\frac{p^{\rm vec}_i+x}{D_x}\right)
+ +F''(D_x)\sum_a(b_a p^{\rm vec}_a+xc\,\delta_{ai})^2 .
+\]
+The fraction comes from tracing all three moving-slice terms in
+\eqref{scaledA}. The last square uses $\tr(S_aS_b)=2\delta_{ab}$.
+Indeed at spacing zero the shifts commute and the zero Fourier
+coefficient selects the diagonal, as in Proposition~\ref{bendbeta}.
+
+\newpage
+After two field derivatives and the azimuthal average this gives
+\begin{align*}
+ V_i={}& C_0(2F''+4p_iF''')
+ -2k_i\{F'/d+2p_i(F''/d-F'/d^2)\}\\
+ &+B_0(2F'''+4p_iF'''')+8p_i c b_i F'''+2c^2 F'' .
+\end{align*}
+All functions on the right are evaluated at $d$.
+Use $k_1=4/e,k_2=4e$ and change variables to
+$v=\xi u/\sqrt d$. Now $d=e/U$, $U=e+(1-e)v^2$,
+$\dd v=\xi d^{-3/2}\dd u$, and $p_1/d=v^2$, $p_2/d=(1-v^2)/2$.
+Define
+\[
+ R=\frac{e^2(2U_1+V_1)-(2U_2+V_2)}{4F''(d)},\qquad
+ H=\frac{e(4g+8e+8g\lambda)-(4g-4)/e}{12}.
+\]
+Using $B_0/d=4/e+16gv^2$ and the boundary term just found,
+\[
+ e^{3/2}\beta_2(1/e,z)
+  =q(q-1)e^{-z}\left\{\int_0^1 R\,U^z\,\dd v-H\right\}.
+\]
+Here $e^{-z}$ means the power of the inverse stretch $e$.
+To show the algebra, put $R_0=R|_{z=0}$, $D(v)=\int_0^v R_0(s)\,\dd s$.
+Substitution gives
+\begin{align*}
+ D(1)&=H|_{z=0}=(2e^2-e+2)/(3e),\\
+ \left.\partial_z\left(\int_0^1 R\,\dd v-H\right)\right|_0
+   &=-\frac{2(e-1)(72e^3+270e^2+158e+13)}{45e}=:J_1 .
+\end{align*}
+In particular differentiation of the prefactor contributes zero.
+The other term is $\int R_0\log U$. Integrate by parts using
+$U(1)=1$, and divide $-2(1-e)vD(v)$ by $U$. The remainder is
+$-P(e)/(3(e-1))$ and the integral of the polynomial quotient is
+$-J_1-Q_0(e)/(3(e-1))$. Multiplication by $-1/8$ gives
+\eqref{betapoleclosed}. These polynomial identities are also
+checked in \texttt{checks/spin\_subtraction.py}.
+
+Since $L(1)=1$ and $L'(1)=-2/3$, the numerator in
+\eqref{betapoleclosed} vanishes to second order at one.
+The formulas continue by Theorem~\ref{throughcrossing}.
+Expansion of $\arccos\xi=\pi/2-\arcsin\xi$ gives
+\eqref{polesingular}.
+\end{proof}

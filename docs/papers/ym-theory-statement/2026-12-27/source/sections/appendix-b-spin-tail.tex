@@ -1,0 +1,182 @@
+\clearpage
+\subsection{What a growing spin cutoff leaves behind}\label{sec:missingspins}
+
+Use $\xi=\sqrt\eta$, $\omega=\exp(2\pi\mathrm i/3)$,
+$c=13\pi/96$ and $\Pi$ from Theorem~\ref{poleclosed}.
+Write $A_N=N/(2(N+1)^3)$, so $\sum_{N\ge2}A_N=A_*$.
+Keep the pole extraction of Proposition~\ref{bendpoles} in the
+same spin as the response. Put
+\begin{align}
+ G_N(\eta)&=\eta N\{B_N(1/\eta,0)-\beta_0(1/\eta,0)\}
+                  +\frac{A_N-P_{{\rm ax},N}(\eta)}{\xi},
+                \label{singlespin}\\
+ \Sigma(\eta)&=\sum_{N\ge2}G_N(\eta),\qquad
+ \Phi(\eta)=\Pi(\eta)/\xi+\Sigma(\eta).\label{rawspin}
+\end{align}
+This is~\eqref{rootphi}, with no new prescription. In particular,
+by Theorem~\ref{budgetsector}, Proposition~\ref{raypieces} and
+\eqref{polesingular}, on the ray $\eta=\omega r$,
+\begin{equation}\label{spinsumrule}
+ \Sigma(\eta)=\frac{\pi}{16\eta}-\frac1{6\xi}+\frac{5\pi}{16}
+                 +O(\sqrt r(1+|\log r|)).
+\end{equation}
+The first three terms are fixed by the limiting condition
+$\Phi\to-c$. This calculation fixes their sum, not which spins
+supply it.
+
+\begin{theorem}[The missing part at the square-root scale]\label{spincut}
+Let $\eta=\omega r$, $\xi=\alpha\sqrt r$, $\alpha=\exp(\mathrm i\pi/3)$.
+For every fixed $T>0$, set $z=\alpha T$. Then
+\begin{equation}\label{missingspins}
+ \lim_{r\downarrow0}\eta
+       \sum_{N>T/\sqrt r}G_N(\eta)
+ =\frac18\int_0^1 (1+s^2)\frac{z}{z^2+s^2}\,\dd s .
+\end{equation}
+The real part on the right is strictly positive. In particular,
+even with both subtraction coefficients exact, the cutoff
+$T\sqrt{|t|}$ misses a term of order $1/r$ in $\Phi$ if the
+remainder of the sum is discarded. The same formula holds on
+the positive real ray with $\alpha=1$.
+\end{theorem}
+
+\begin{plain}
+The factor $T$ may be chosen as large as desired before the
+limit. The theorem does not concern a cutoff proportional to
+$|t|$, or a calculation which estimates the omitted part. It
+concerns the order in which a spin limit and a stretch limit can
+be taken.
+\end{plain}
+
+\newpage
+\begin{proof}
+\textit{Uniform bounds on the retained range.}
+Work at $N\sqrt r\le T$ in the metric of
+Theorem~\ref{stretchlimit}. Write $Z_{i,N}$ for the second field
+derivative of the positive frequency trace in one right block,
+without its left multiplicity, at zero regulator. Then
+\[
+ \frac{G_N}{N}
+ =-\eta\beta_0-\frac{\xi}{4} Z_{2,N}
+ +\frac1{\xi}\left\{\frac{\eta^3}{4}Z_{1,N}
+           +\frac{A_N-P_{{\rm ax},N}}{N}\right\}.
+\]
+All estimates in this proof may depend on $T$. In a scalar slot
+put $p=rQ_m$ and at an extreme put $p=rN$. Adjacent sizes are
+comparable, $p$ is bounded and $r\lesssim p$. Since
+$r m^2/Q_m\le r\ell=O_T(\sqrt r)$, the scalar denominator is
+$4\omega p(1+O_T(\sqrt r))$ on the complex ray. Thus the light
+frequencies have size comparable to $p$ and the heavy ones to
+one. The projections are bounded as in Theorem~\ref{budgetsector}.
+When $p$ is small, an interior light state has axial component
+$O(\sqrt p)$ and a heavy state has transverse components
+$O(\sqrt p)$. The first estimate follows from the middle row of
+curl and the second from the outer rows: the links are
+$O(\sqrt p)$ and the outer diagonal entries are $O(p)$. These
+component bounds apply on both sides of the algebraic projections.
+At an extreme the light state is purely transverse.
+
+The last braces in the display cost $O_T(r^3\sum_m p^{-2})$.
+Indeed the interior diagonal light term has its two poles
+removed by~\eqref{polepart}; the remaining numerator in
+Proposition~\ref{bendpoles} is $O(p^2)$ and $r|m|\lesssim p$.
+At the extremes the constant was removed by $A_N$ and the
+remaining term is $-\eta/(N+1)^2$ for the two together.
+For the axial single terms and the other pairs use the
+single kernel and~\eqref{pspair}: the scalar inverse and the
+light inverse each cost at most $O(1/p)$, and an axial
+insertion preserves the weight. For sizes bounded away from
+zero all these estimates follow by compactness, using the
+frequency sector to bound the sums in the denominators.
+Since $Q_m\ge\ell(1+\ell-|m|)$, division by $\xi$ leaves
+$O_T(\sqrt r/N^2)$.
+
+\newpage
+\textit{The transverse cancellation.}
+I claim $Z_{2,N}=O_T(N)$, including the ends. For a light state
+of frequency $w$ at small $p$, the single insertion of the
+spin square gives $1/(2w)+O(1)$, since $S_2^2$ has transverse
+diagonal $1/2$ and the two outer components in this slot have
+different scalar weights. The moving term is $O(1)$ because
+$(w^2-2(2\eta)^2)/w=O(p)$ and its scalar inverse is $O(1/p)$.
+For a heavy state the transverse component square supplies $O(p)$
+against that inverse. Heavy single terms and heavy pairs are
+therefore bounded.
+
+Between two linked light states the spin product is $O(p)$,
+since $S_2$ interchanges axial and transverse components.
+The squared vertex factor is $O(p^2)$ and the three frequency
+denominators together cost $O(p^{-3})$. For a mixed pair,
+group both orders at the light state. The multiplier of the
+spin product in~\eqref{pspair} is $-1/w+O(1)$, since the
+heavy frequency is $2+O(p)$ and $2\eta=O(p)$.
+Summed over the neighbouring heavy states the spin product is
+$1/2+O(p)$. Indeed their projections, on the axial components
+reached by the light state, have axial diagonal $1+O(p)$,
+mixed entries $O(\sqrt p)$ and transverse entries $O(p)$.
+Every reached axial component has a heavy partner, including
+the boundary slot $|m|=\ell$. This cancels $1/(2w)$.
+All statements concern products of algebraic entries under
+continuation, not Hermitian squares at complex stretch.
+The bounds away from small $p$ again follow by compactness.
+There are boundedly many neighbours per slot.
+
+\textit{The profile.}
+Let $N\to\infty$ with $\xi N\to y=\alpha v$, $0<v\le T$.
+On each closed interior interval of $u=2m/N\in(-1,1)$
+the scaled gradient symbol becomes
+\[
+ (0,y\sqrt{1-u^2}\cos\phi,y\sqrt{1-u^2}\sin\phi).
+\]
+Indeed the axial entries are $O(rN)$ and the transverse ladder
+coefficients converge after multiplication by $\xi$.
+All bounded shifts have the same limit. The diagonal is the
+azimuthal average: through field order two only finitely many
+shifted charge slots enter, as in Theorem~\ref{globalseries}.
+On the indicated interval their scalar denominators and
+physical frequencies stay away from zero. Hence the field
+derivatives pass to the limit there. The uniform transverse
+bound just proved permits deletion and restoration of arbitrarily
+short end intervals, including the extra end slots.
+
+\newpage
+In this limit the structure constants are $(2,0,0)$.
+For a transverse field $x$, write $a=y\sqrt{1-u^2}$.
+The two nonzero curl eigenvalues are
+$-1\pm\sqrt{1+a^2+2ax\cos\phi+x^2}$. The magnetic insertion
+vanishes and the gradient is the zero direction. Thus the
+positive frequency sum, continued from real $y$, is twice the
+square root. With $R=\sqrt{1+y^2(1-u^2)}$, its averaged second
+derivative is $2/R-a^2/R^3=1/R+1/R^3$. Consequently
+\begin{align*}
+ \lim\frac{Z_{2,N}}N
+  &=\int_0^1\left(\frac1R+\frac1{R^3}\right)\dd u
+    =\frac{\arctan y}{y}+\frac1{1+y^2},\\
+ \lim\frac{G_N}{N}
+  &=\frac14\left(\frac\pi2-\arctan y-\frac{y}{1+y^2}\right)
+    =:\Delta(y).
+\end{align*}
+The integral is elementary for positive $y$ and continues to
+$\Re y>0$. In particular $\Delta'(y)=-1/(2(1+y^2)^2)$.
+The uniform bound on $G_N/N$ now permits a Riemann sum:
+\[
+ \lim_{r\downarrow0}\eta\sum_{2\le N\le T/\sqrt r}G_N
+      =\int_0^{\alpha T}y\Delta(y)\,\dd y .
+\]
+One can first delete $N\sqrt r<\epsilon$, at a cost $O_T(\epsilon^2)$.
+By~\eqref{spinsumrule} the full limit is $\pi/16$; on the positive
+axis use Theorem~\ref{realrate} and~\eqref{polepart} instead of the
+sector estimate. Subtracting the last display from $\pi/16$ gives
+\[
+ \frac18\{z+(1-z^2)(\pi/2-\arctan z)\}.
+\]
+This follows by differentiation and the value at zero. Inserting
+$\pi/2-\arctan z=\int_0^1 z/(z^2+s^2)\,\dd s$ gives
+\eqref{missingspins}. Finally
+$z/(z^2+s^2)=((z-\mathrm i s)^{-1}+(z+\mathrm i s)^{-1})/2$
+has positive real part.
+\end{proof}
+
+In particular $\int_0^{\alpha\infty}y\Delta(y)\,\dd y=\pi/16$.
+The missing coefficient is $1/(6z)+O(|z|^{-3})$ as $T\to\infty$.
+These are iterated limits. The proof uses no uniform error estimate
+as $T$ grows with the stretch.

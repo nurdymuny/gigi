@@ -1,0 +1,222 @@
+\clearpage
+\subsection{Removing the weight on a moving band}\label{sec:linrate}
+
+The last estimate in Corollary~\ref{bothscales} still permits
+an error of order one on a fixed band of the second scale.
+To remove the factor $\sqrt r$ I need one more cancellation.
+There is a contribution here from the axial response even
+though it did not enter~\eqref{linlimit}.
+
+\begin{theorem}[Absolute control on each fixed band]\label{linrate}
+Uniformly on compact subintervals of either open ray, with
+$z=N\eta$,
+\[
+ \frac{G_N-N\Delta(N\xi)}{\xi}
+       =\mathcal P'(z)+O\left(\frac{1+\log N}{N}\right).
+\]
+Consequently for $0<\epsilon<L<\infty$,
+\begin{equation}\label{linband}
+ \sum_{\epsilon/r\le N\le L/r}|G_N-\widehat C_N|
+   =O_{\epsilon,L}(\sqrt r(1+|\log r|)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Keep the notation of Theorem~\ref{linscale}. I first sharpen
+the error in the heavy correction. Write $k=\ell-|m|$ at either
+end and $q=1+k$. For large $q$,
+\begin{equation}\label{linLtail}
+ L_m=\tfrac12(4zk(1-k/N))^{-3/2}+O(q^{-2}) .
+\end{equation}
+Indeed $f_a(d)=1/d-d^{-3/2}+O(q^{-2})$,
+$g_a(d)=O(q^{-3/2})$, and each differentiation gains one
+inverse power of $q$. In the term with $g_a$ the opposite
+products satisfy $\sum_{n\sim m}d^*_{mn}=O(1)$ by the
+commutator of the two transverse generators and the vanishing
+diagonal of their anticommutator. Replacing the divided
+differences by the derivatives thus leaves
+$f_a(d_m)+d_m f_a'(d_m)+O(q^{-2})$. This gives~\eqref{linLtail}
+since $d_m=4zk(1-k/N)+O(1)$.
+
+To compare the remainder with its limiting end value, write
+$\tau=1/N$ with $k$ fixed. All entries in~\eqref{linres}
+use only squared links or mixed products. For example
+$a=\pm z(1-(2k+1)\tau)$ and the two squares are
+$z(k+1)(1-(k+1)\tau)$ and $zk(1-k\tau)$.
+These formulas give the same $O(q^{-2})$ remainder on
+complex disks of radius $\delta/q$ about the real segment
+$0\le\tau\le1/N$, with $\delta>0$ small on the compact band.
+
+\newpage
+Indeed for large $k$ the factor $1-k\tau$ remains close to
+$[1/2,1]$, $d_m$ has size comparable to $q$ away from the
+square-root cut, and the neighbouring differences remain
+bounded. At bounded $k$ use analyticity at $\tau=0$ and
+the nonvanishing denominators from Proposition~\ref{linheavy}.
+Cauchy's estimate bounds the derivative of the remainder by
+$O(q^{-1})$. Thus its total change is $O((1+\log N)/N)$;
+the discarded tails of the limiting remainders cost $O(1/N)$.
+The $k=0$ slots are compared separately by analyticity.
+
+For the leading term use
+\[
+ \sum_{k=1}^{N-1}\{k(1-k/N)\}^{-3/2}
+          =2\zeta(3/2)+O(N^{-1}).
+\]
+The difference from the actual central division of the two
+ends costs only $O(N^{-3/2})$ by changing at most two terms.
+For the identity subtract $k^{-3/2}+(N-k)^{-3/2}$. The remaining
+sum is $N^{-3/2}\sum_{k=1}^{N-1}g(k/N)$ with
+\[
+ g(s)=(s(1-s))^{-3/2}-s^{-3/2}-(1-s)^{-3/2}.
+\]
+Its integral is four, by the primitive
+$2(2s-1)/\sqrt{s(1-s)}+2/\sqrt s-2/\sqrt{1-s}$.
+The error in the mean is $O(N^{-1/2})$: bound the end cells
+by the inverse square root and integrate $|g'|$ on the rest.
+The resulting $4/\sqrt N$ cancels the two omitted zeta tails.
+Thus the sum of $L_m$ differs from $1/(2z)$ by
+$O((1+\log N)/N)$. By~\eqref{linres} and the signed and
+extreme estimates this gives
+\begin{equation}\label{linheavyerror}
+ Z_{2,N}=(\tr 2\sqrt{1+D_x})''+O((1+\log N)/N^2).
+\end{equation}
+
+\textit{One more midpoint term.}
+For the central partition write $g=f_c$ and $l(v)=v^{-1}-v$.
+In addition to $2g-lg'/(1-\eta)$ the next term in the
+scalar stencil is
+\[
+ -\frac{h^2}{1-\eta}
+   \left(\tfrac12 l''g'+l'g''+\tfrac23 lg'''\right).
+\]
+This follows by expanding
+$\sum_\pm l(v\pm h)(g(v\pm2h)-g(v))/(\pm4h)$.
+At zero take the removable limit, or expand the original
+divided differences in $v^2$, which are smooth there.
+
+\newpage
+The per-slot remainder is $O(h^4 N^{-1/2})$; the integrated
+midpoint errors have the same order in the mean by evenness
+and compact support. Three integrations by parts turn the
+integral of the parentheses into $\operatorname{fp}\int g/v^4$,
+since $-l'''/6=v^{-4}$. Boundary terms at zero have no constant
+part by evenness. Here the finite part discards all divergent
+powers at the lower limit.
+
+On the edge keep the next term $-h^2 f_e/((1-\eta)v^4)$
+in the exact coefficient. Its sum may be replaced by its
+integral up to $u=1-2/N$ at cost $O(N^{-2})$ including
+the outer cells: $f_e/v^4$ is bounded and has bounded
+variation uniformly, from the derivative estimates in $p$.
+Combining the two corrections therefore gives
+\[
+ -\frac{Nh^2}{1-\eta}\operatorname{fp}\int_0^u
+            \frac{\dd v}{v^4\sqrt{C_0-D_0v^2}}=O(N^{-2}).
+\]
+Indeed the primitive is $-(s^3/3+D_0s)/C_0^2$,
+$s=\sqrt{C_0-D_0v^2}/v$, with zero constant at zero and
+value $O(1/N)$ at $u$.
+
+The leading midpoint error on the edge also needs a rate.
+Denote its scaled integrand by
+$g_N(p)=N(1-2\eta-v^{-2}) f_e(v)/(1-\eta)$ and put
+$g_\infty=-2\varphi$. For $0\le j\le4$, $p\ge2$,
+\[
+ |(g_N-g_\infty)^{(j)}(p)|
+      \le C N^{-1}(1+p)^{3/2-j}.
+\]
+To verify it where the cutoff equals one, use $v=1-p\tau$:
+\[
+ C_0-D_0v^2=1-z\tau+z^2+z(1-z\tau)(2p-p^2\tau).
+\]
+Along $0\le\tau\le1/N$ the inverse square root costs
+$O((1+p)^{-1/2})$. Its $\tau$ derivative costs one extra
+factor $1+p$, and each $p$ derivative gains one inverse
+factor. The rational prefactor, with its removable value
+at $\tau=0$, obeys the same rules starting at $O(1+p)$.
+Use the mean value integral in $\tau$. In the cutoff and
+zero regions $p\gtrsim N$ the separate bounds suffice.
+
+\newpage
+Subtract the endpoint first derivative correction on each
+cell as in Theorem~\ref{linscale}. Its sum for $g_N-g_\infty$
+is $O(1/N)$ by the bound at two. The remaining cell functional
+annihilates cubics by symmetry, so its sum costs at most a
+constant times $\int_2^\infty |(g_N-g_\infty)^{(4)}|=O(1/N)$.
+Thus after unscaling the error is $O(N^{-2})$. The two first
+midpoints have ordinary expansions in $1/N$.
+
+\textit{The half power.}
+The rational and arctangent terms of $I_N$ after extraction
+of $\pi/2$ are analytic in $1/N$ at zero: use the odd power
+series in $R/(u\sqrt{D_0})$ after multiplying by $1/\sqrt{D_0}$.
+Only its elementary part needs to be retained one order longer:
+\[
+ \frac{\pi}{2\xi}\frac{1-2\eta}{(1-\eta)^{3/2}}
+ =\frac{\pi}{2\xi}\left(1-\eta/2-9\eta^2/8+O(|\eta|^3)\right).
+\]
+For the axial kernel,
+\[
+ Z_{1,N}=\sum_{|m|\le\ell}\frac{2}{\sqrt{d_m}}
+          +O(1+\log N)=\frac{\pi\sqrt N}{\sqrt z}+O(1+\log N).
+\]
+For the first equality divide the local gradient and field
+by $\sqrt{d_m}$. At large $q$ the axial component and the
+rescaled structure constants are $O(q^{-1/2})$; the squared
+transverse links agree with their constant symbol values
+to $O(q^{-1})$. The extended slice and scalar squares are
+identity plus $O(q^{-1/2})$ at zero field on the linked slots,
+by~\eqref{scaledA} with the local normalization. Hence the
+rescaled second derivative equals the derivative of
+$2\sqrt{1+x^2}$ at zero up to $O(q^{-1/2})$. This uses only
+the trace through field degree two, with no division by a
+difference of physical eigenvalues. Undoing the scale costs
+$d_m^{-1/2}$; the error sums as $1/q$. For the second equality
+replace $d_m$ by $4zk(1-k/N)$ away from the first slots at
+cost $O(\sum_{k\ge1}k^{-3/2})$. Use the integral of
+$(s(1-s))^{-1/2}$ and the same end-cell estimate as above.
+
+\newpage
+In $(G_N-N\Delta(N\xi))/\xi$ the axial term is
+$N\eta^2 Z_{1,N}/4$. The pole extraction and $A_N$ divided
+by $\eta$ cost $O(1/N)$. The remaining expansion follows
+from~\eqref{betaclosed}:
+\[
+ \eta\beta_0=-\frac\pi8+\frac{\pi\eta}{16}
+                   -\frac{\xi^3}3+\frac{25\pi}{64}\eta^2
+                   +O(|\eta|^{5/2}).
+\]
+Thus the coefficient of $\pi z^{3/2}/\sqrt N$ is, in order
+from the axial kernel, the scalar transverse term and the
+subtraction,
+\[
+ \boxed{\frac14+\frac9{64}-\frac{25}{64}=0.}
+\]
+Together with~\eqref{linheavyerror} this proves the rate.
+The cell average differs from $\mathcal P'(N\eta)$ by $O(1/N)$
+on the fixed band; $B(N\xi)=O(1/N)$ there as well.
+Multiplication by $\xi$ and summation gives~\eqref{linband}.
+\end{proof}
+
+\begin{plain}
+The signed mass is no longer the only comparison available
+on the second scale. The absolute error summed across each
+fixed band there tends to zero, without rescaling that sum.
+The constants may depend on both edges of the band.
+\end{plain}
+
+\paragraph{Where the estimates stop.}
+Put $u=\sqrt r$. For each fixed $T,\epsilon,L>0$ with
+$\epsilon<L$, I now have absolute error estimates up to $T/u$
+and on $[\epsilon/r,L/r]$. The interval between $T/u$ and
+$\epsilon/r$ grows for every such choice. Above $L/r$ there
+is also an infinite tail. The two estimates cannot simply be
+joined by choosing $T$ or $L$ to grow, or $\epsilon$ to shrink,
+without controlling their constants. Moreover the asymptotic
+rates alone give no uniform numerical bound through $r=3/250$.
+The first test in Proposition~\ref{rootjoin} thus remains open,
+as does the separate finite inequality in Proposition~\ref{spinfinite}.
+The exact reductions and rational comparisons in these sections
+are accompanied by \texttt{checks/moving\_spins.py}; that check
+does not estimate the tower.

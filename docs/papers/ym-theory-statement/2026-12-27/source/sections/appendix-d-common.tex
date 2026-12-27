@@ -1,0 +1,764 @@
+\clearpage
+\subsection{The common shift: what can be fixed away from the three levels?}
+\label{sec:csprobe}
+
+I return to the actual spatial operator~\eqref{bgham} on
+the Berger meshes at $t=3$. All frequencies in this section
+are reduced unless marked otherwise. The question is whether
+the mean shift has finite total variation under refinement.
+An arbitrary change of the clock can plainly spoil that
+property. I give the clock a separate test: drive the
+homogeneous background at two prescribed rates \emph{below}
+its natural frequency. Compare the fast responses there.
+What does that determine at the natural frequency?
+
+The answer at degree two is a summable estimate. The
+substantial point is a uniform comparison of a function of
+frequency, not a choice of two constants. In particular,
+after removing its affine part in squared frequency, the
+mesh response will converge at a power rate
+\emph{before} any speed matching. The remaining bare
+affine coefficient is a separate question.
+
+\paragraph{Prescription and scope.}
+I use the slice, Haar density, operator ordering, split
+into all nine homogeneous directions and their complement,
+and the symmetric transport rule of
+Section~\ref{sec:bgoperator}. The reference for the two
+background readings is the proper-time prescription of
+Proposition~\ref{shcoeff}, at $\sigma=h^2$. The two
+squared frequencies, in radius-one reduced units, are
+\[
+             x_1=1/16,\qquad x_2=1/9 .
+\]
+Neither is $v^2=1/3$. This is a background-field
+renormalization condition in the specified chart. It
+requires no interacting excitation data. It is not a
+claim that an isolated coloured oscillator is a physical
+state, or that a laboratory clock or the observable in
+Appendix~\ref{app:cal} implements this condition.
+
+The analysis is of the coefficient at each fixed mesh
+followed by its limit. It uses the results on the spatial
+discretization in Sections~\ref{sec:bgmesh}--\ref{sec:bgcost}.
+All estimates below are for sufficiently small $h$.
+Constants in estimates uniform in $h$ need not be effective.
+
+\newpage
+\paragraph{A finite response including the velocity vertex.}
+Fix a real unit transverse row $U$, say $\theta^2$ times a
+unit colour generator. Write $q,p$ for its oscillator
+variables. I use one index to read a scalar tensor; the
+same scalar is obtained by averaging over the six indices.
+Write the part of the first coefficient $H_1$ with this
+entry and two fast entries as
+\[
+                         q L+p J .
+\]
+Take symmetric ordering. In a real fast oscillator basis,
+$L$ has position-position and momentum-momentum terms,
+$J$ has position-momentum terms. Internal cubic
+contractions vanish by the colour argument in
+Theorem~\ref{bgone}. For normalized real two-fast states
+$n$ of energy $\Delta_n$ above the fast vacuum, put
+\[
+ \ell_n=\langle n|L|0\rangle,\qquad
+ \mathrm i k_n=\langle n|J|0\rangle,
+ \qquad \ell_n,k_n\in\mathbb R .
+\]
+Take $c_q q^2+c_p p^2$ from $H_2$ by contracting exactly
+two fast legs in the fast vacuum, keeping two copies of
+the chosen external label. This includes the inverse metric
+and the term from eliminating nonconstant gauge directions.
+There is no symmetrized $qp$ term by reality under momentum
+reversal. Constants from reordering and the scalar density
+potential do not enter the occupation difference.
+
+For $x=\nu^2$ use $q(t')=\sqrt2\cos(\nu t')$ and
+$p(t')=-\sqrt2\,\nu\sin(\nu t')$ as classical inputs.
+Define the fast response by the direct period average
+and the virtual quadratic response of the fast vacuum:
+\begin{equation}\label{csresponse}
+ r_h(x)=c_q+x c_p-\frac12\sum_n
+ \left\{\frac{(\ell_n+\nu k_n)^2}{\Delta_n-\nu}
+       +\frac{(\ell_n-\nu k_n)^2}{\Delta_n+\nu}\right\}.
+\end{equation}
+Indeed the two Fourier components on $n$ are
+$(\ell_n\pm\nu k_n)/\sqrt2$ at time factors
+$e^{\mp\mathrm i\nu t'}$. Solve the inhomogeneous equation
+with operator $K_{\rm fast}-\mathrm i\partial_{t'}$
+on these components, with $K_{\rm fast}$ measured from
+its vacuum, and subtract the resulting quadratic form.
+No inverse on other time harmonics is used. At zero use
+the continuous limit. Throughout $0\le x\le v^2$,
+$\Delta_n>8v/3$.
+
+\newpage
+\begin{prop}[Reading the common shift]\label{csread}
+For the bare coefficient of Theorem~\ref{bgscalar},
+\begin{equation}\label{csalpha}
+            \alpha_h=\frac{2}{v}r_h(v^2)+O(h).
+\end{equation}
+On the entire indicated frequency interval one has
+\begin{align}
+ r_h(x)&=u_h+x w_h-x^2 T_h(x),\label{csseparate}\\
+ u_h&=c_q-\sum_n\ell_n^2/\Delta_n,\qquad
+ w_h=c_p-\sum_n(k_n+\ell_n/\Delta_n)^2/\Delta_n,\nonumber\\
+ T_h(x)&=\sum_n\frac{(\ell_n+\Delta_n k_n)^2}
+               {\Delta_n^3(\Delta_n^2-x)}\ge0 .\label{cstail}
+\end{align}
+\end{prop}
+\begin{proof}
+For the occupation change by one, the direct term is
+$c_q/v+v c_p$. In the removal vertex the external
+momentum contributes $-\mathrm i v$ relative to position;
+in the addition vertex it contributes $+\mathrm i v$.
+The squared ladder factors are the occupation and the
+occupation plus one. Subtracting the vacuum removes the
+extra one but does not remove the addition denominator.
+Thus the exchange per occupied quantum is the last term
+of~\eqref{csresponse} at $v^2$ divided by $v$.
+
+By colour and the two spatial symmetries the resulting
+number-conserving matrix is scalar on the six transverse
+labels. The singlet pair reads it twice. This contraction
+can be performed before restricting the external labels
+to a singlet; the sum of the vertices is invariant and
+the product-basis inverse agrees there with the physical
+one. The pure-fast part cancels. The one-fast term costs
+$O(h^2)$ by Theorem~\ref{bgone}. The purely homogeneous
+vacuum-subtracted matrix is $S_{\rm hom}+O(h)$, including
+its trace: all its vertices converge on a fixed oscillator
+space as in Theorem~\ref{bgscalar}, and density constants
+cancel. This proves~\eqref{csalpha}.
+
+For a single pair the half sum in braces equals
+$\ell^2/\Delta+x\Delta(k+\ell/\Delta)^2/(\Delta^2-x)$.
+Separating its linear term gives the two remaining
+identities. In particular the velocity vertex must enter
+\emph{inside} the square.
+\end{proof}
+
+\newpage
+\paragraph{The reference and the clock.}
+Use the notation of~\eqref{dressdynamic} and
+Corollary~\ref{dresscluster}. For $0\le x\le v^2$ put
+\begin{equation}\label{csref}
+ r_\sigma^{\,*}(x)=4v^2 b_\sigma-
+     4x\big\{d_\sigma+
+         \PP_2(\sigma,4x)-\PP_2(\sigma,0)\big\}.
+\end{equation}
+The static and momentum coefficients are those of the
+quadratic local Hamiltonian divided by $g^2$, since
+$\gamma=8g^2$ there. The argument of the inertia is $4x$
+in Yang--Mills units. In particular
+$2r_\sigma^{\,*}(v^2)/v=8vG_\sigma$ in~\eqref{shformula};
+this identity will be used for comparison, not to set
+the scale.
+
+Let $\mathcal I$ denote straight-line interpolation at
+$x_1,x_2$, including evaluation beyond the interval
+between them. Before considering any cluster data, set
+\begin{align}
+ A_h+B_h x&=\mathcal I(r_{h^2}^{\,*}-r_h)(x),\label{csline}\\
+ \xi_h&=A_h/v^2+B_h,\qquad
+ \rho_h=\tfrac12(A_h/v^2-B_h).\label{csclock}
+\end{align}
+To see the two conventions separately, multiply the
+Hamiltonian by $1+\xi_h g^2$ to this order, and express
+the transverse input in the canonical coordinates
+$q=(1+\rho_h g^2)q'$, $p=(1-\rho_h g^2)p'$ to the same
+order. In the free quadratic their period averages change
+the degree-two reading by
+\[
+        \tfrac12\xi_h(v^2+x)+\rho_h(v^2-x)=A_h+B_h x .
+\]
+The coordinate convention changes no energy. It only
+specifies the normalization of the external test. It
+leaves the reading at $x=v^2$ unchanged by itself.
+Only the speed multiplies the whole physical Hamiltonian.
+One can use exponentials for positive finite-mesh scale
+factors with these Taylor coefficients.
+
+The matched response coefficient is therefore
+$\widehat r_h=r_h+\mathcal I(r_{h^2}^{\,*}-r_h)$.
+It agrees at the two inputs by definition. Agreement
+anywhere else has to be proved. In particular this
+construction does not bound $\xi_h$ or $\rho_h$ as
+$h\downarrow0$.
+
+\clearpage
+\subsection{A uniform tail for pairs of fast fields}
+\label{sec:cstail}
+
+I keep the mass matrix of~\eqref{bgham}. In particular
+I do not replace its high modes by continuum harmonics
+of equal index. Write $F$ for the positive fast frequency
+operator, with eigenvalues $f_i$ in reduced units, and
+use $X=I_1 x',Y=I_1 y'$ to identify tangent cochains with
+forms. In this section $X,Y$ are test fields, not the
+cluster blocks of~\eqref{shmatch}. The norm is the spatial
+$L^2$ norm and $N(X)^2=\|X\|^2+\|\dd X\|^2$.
+
+For fast position and momentum columns $Q,P_f$ write
+\begin{equation}\label{csblocks}
+ L=\tfrac12 Q^t V_h Q+\tfrac12 P_f^t K_h P_f,\qquad
+ J=\tfrac12\sum_{ij}(D_h)_{ij}
+                    (Q_i P_{f,j}+P_{f,j}Q_i).
+\end{equation}
+Here $K_h$ denotes just a vertex. The two matrices in
+$L$ are symmetric. Let $\mathcal B(X,Y)=X\wedge Y+Y\wedge X$
+and put
+\begin{equation}\label{cscontinuum}
+ V(X,Y)=\tfrac12\big\{
+ \langle\dd U,\mathcal B(X,Y)\rangle+
+ \langle\dd X,\mathcal B(U,Y)\rangle+
+ \langle\dd Y,\mathcal B(U,X)\rangle\big\}.
+\end{equation}
+All spatial pairings use normalized volume.
+
+\begin{prop}[Two fast inputs]\label{csvertex}
+Uniformly on the discrete fast space,
+\begin{align}
+ \|K_h\|+\|D_h\|&\le Ch,\label{cselecbound}\\
+ |V_h(X,Y)|&\le C(N(X)\|Y\|+\|X\|N(Y)),\label{csorder}\\
+ |V_h(X,Y)-V(X,Y)|&\le Ch\,N(X)N(Y).\label{csconsist}
+\end{align}
+In the second and third lines the notation for $V_h$
+uses the cochains corresponding to $X,Y$.
+\end{prop}
+
+\newpage
+\begin{proof}
+At the origin the first derivative of the subtraction in
+\eqref{bgschur} vanishes. For $K_h$ apply~\eqref{bgkinone}
+to the inverse metric. For $D_h$, one metric slot is a
+homogeneous momentum, the other a fast momentum and the
+metric variation is a fast position. On a patch the
+differentiated metric is bounded by $Ch$ times the product
+of the three Euclidean patch norms, as in
+Proposition~\ref{bgkin}. The homogeneous norm costs
+another $Ch$. Summing by Cauchy--Schwarz and using
+\eqref{bgell} gives $Ch\|X\|\|Y\|$. At zero the inverse
+derivative changes only the sign in mass-orthonormal
+coordinates.
+
+Let $\mathcal B_h(X,Y)=\mathcal F_h''(0)(x',y')$,
+with the output in the transported sum. The coefficient
+of $z$ in the potential is
+$\langle\dd X,\mathcal B_h(X,X)\rangle/4$ on a general
+field $X$. Thus~\eqref{cscontinuum} with $\mathcal B_h$
+in place of $\mathcal B$ is exactly $V_h$. The derivative
+at zero in~\eqref{bgtest} gives
+\[
+ \|\mathcal B_h(U,Y)-\mathcal B(U,Y)\|\le Ch N(Y).
+\]
+This controls two of the three terms. For the remaining
+one I need the estimate in $L^1$, not a uniform $L^2$
+product estimate on two rough inputs:
+\begin{equation}\label{cslone}
+ \|\mathcal B_h(X,Y)-\mathcal B(X,Y)\|_1
+                      \le Ch\,N(X)N(Y).
+\end{equation}
+Here are details of the local scaling. On a chord cell
+let $X_0=W_1 x'$, $Y_0=W_1 y'$, and
+$m_K(X)=h^{-3/2}N_K(X_0)$, with the analogous definition
+for $Y$. On enlarged patches replace $m_K$ by the sum
+of these numbers on the patch. The weighted square sums
+with weights $h^3$ are bounded by $C N(X)^2,C N(Y)^2$.
+
+\newpage
+On each of the four faces, freezing $X_0,Y_0$ at the
+cell centre changes each edge integral by at most
+$Ch^2 m_K$ for its field. The original integrals are
+$O(h m_K)$, and the oriented sum on a face is
+$O(h^2 m_K)$. The polarized triangle bracket from
+Theorem~\ref{bgforce} thus differs from the face
+integral of the frozen product by at most
+$Ch^3 m_K(X)m_K(Y)$. Products of two oriented sums
+cost $O(h^4 m_K(X)m_K(Y))$. A differentiated transport
+costs a path sum times an oriented sum, again at most
+$Ch^3 m_K(X)m_K(Y)$ with patch norms. This includes
+all second derivatives since the constant face
+difference vanishes.
+
+The Whitney face reconstruction has sup norm cost
+$Ch^{-2}$ and reproduces the frozen product. The
+correction from $\dd T$ has sup norm cost $Ch^{-1}$
+on inputs of size $Ch^2 m_K(X)m_K(Y)$, using the
+patch estimate of Proposition~\ref{bglocal}. Unfreezing
+the product costs $Ch m_K(X)m_K(Y)$ on the cell.
+Integrating and applying Cauchy--Schwarz proves the
+claim with $X_0,Y_0$ in the continuum product. Replacing
+them by $X,Y$ costs at most $Ch\|X\|\|Y\|$ in $L^1$
+by~\eqref{bgsmall}. This proves~\eqref{cslone}.
+
+Pair with the bounded $\dd U$ to get~\eqref{csconsist}.
+The continuum form has the bound~\eqref{csorder} by
+Cauchy--Schwarz. The inverse estimate
+$h N(X)\le C\|X\|$ follows from Whitney scaling and
+\eqref{bgcomm}--\eqref{bgsmall}. This absorbs the error
+and gives~\eqref{csorder} itself.
+\end{proof}
+
+\paragraph{An operator expression.}
+For either the finite mesh or a finite frequency block of
+the continuum fast space set
+\[
+ \mathcal L_F Z=FZ+ZF,\qquad
+ B=V_h-FK_hF+\mathcal L_F(D_h F+F D_h^t).
+\]
+In the continuum take $V_h=V$ and $K_h=D_h=0$.
+These are the continuum vertices at degree one: the
+ambient kinetic metric is constant and the first
+variation of the orbit subtraction at zero vanishes.
+
+\newpage
+The normalized unordered pair $(i,j)$ has
+\begin{equation}\label{csmatrix}
+ \ell_{ij}+\Delta_{ij} k_{ij}
+  =\frac{B_{ij}}{2\sqrt{f_i f_j(1+\delta_{ij})}},
+ \qquad \Delta_{ij}=f_i+f_j .
+\end{equation}
+Indeed on the vacuum a momentum contributes $\mathrm i f_i$
+times its position. For a diagonal pair the two equal
+creations have norm $\sqrt2$, while the quadratic in $L$
+has a half. Thus the ordered expression is
+\begin{align}
+ T_h(x)&=\tfrac18\sum_{ij}
+         \frac{|B_{ij}|^2}{f_i f_j\Delta_{ij}^3
+                                      (\Delta_{ij}^2-x)}
+                     \label{csordered}\\
+ &=\tfrac18\left\|
+   \mathcal L_F^{-3/2}(\mathcal L_F^2-x)^{-1/2}
+        (F^{-1/2}B F^{-1/2})\right\|_{\rm HS}^2 .\nonumber
+\end{align}
+On the second line the functions of $\mathcal L_F$
+act on the Hilbert space of matrices. Restricting both
+indices to a spectral subspace just compresses each
+vertex in the formula. Write $T_\infty$ for the
+continuum sum.
+
+\begin{prop}[Uniform removal of the high pairs]\label{cshigh}
+In either sum the contribution with $\max(f_i,f_j)\ge R$
+is at most $C R^{-2}$ for $R\ge 2$, uniformly on
+$0\le x\le v^2$.
+\end{prop}
+\begin{proof}
+The number of frequencies at most $s$ is at most
+$C(1+s)^3$. In the continuum the list preceding
+Proposition~\ref{first} gives $j\le C(1+s)$ since
+$t=3$ is fixed, and each sector has dimension
+$O((j+1)^2)$ including all multiplicities. For mesh
+modes in this band,~\eqref{bggrad} bounds the exact
+gradient part by $Ch(1+s)$ times the field norm.
+If this is small, continuous coexact projection is
+injective there with a bounded inverse on its image.
+The image has Rayleigh frequencies at most $2s$ since
+projection preserves the exterior derivative. Apply
+continuum min--max. Otherwise the entire mesh has
+dimension $O(h^{-3})=O((1+s)^3)$.
+
+\newpage
+Use dyadic frequency bands of sizes $s\le L$,
+starting at a fixed positive lower bound. On the
+rectangular block between them the operator norm of
+$V_h$ is at most $CL$, by~\eqref{csorder}. The electric
+terms in $B$ cost at most $Ch L^2\le CL$, since every
+mesh frequency is at most $C/h$ by the inverse estimate.
+The continuum bound uses~\eqref{cscontinuum} alone.
+Consequently the squared Hilbert--Schmidt norm of the
+block is bounded by $CL^2 s^3$, using the dimension of
+the smaller side. The weight in~\eqref{csordered} is
+bounded by $C/(s L^6)$, so the block costs at most
+\[
+                         C s^2/L^4 .
+\]
+Summing over dyadic $s\le L$ costs $C/L^2$, and summing
+over $L\ge R/2$ proves the claim, including both orders.
+\end{proof}
+
+\begin{plain}
+The trace estimate uses a rank on one side of the pair,
+not the product of the two mode counts. The other saving
+is the two extra powers of the pair energy in the
+denominator after the static and velocity terms have
+been separated. Neither estimate bounds those two
+terms separately.
+\end{plain}
+
+\paragraph{What is still needed.}
+A common tail and convergence of each fixed set of modes
+would give a limit, not necessarily finite variation. To
+obtain the latter I compare a growing finite part, with
+a polynomial loss in its last frequency. The cutoff in
+this comparison is a tool in a proof about the mesh;
+it is not the spatial regulator.
+
+\clearpage
+\subsection{Comparing the growing part without pairing eigenvectors}
+\label{sec:cslow}
+
+All spaces in this comparison are the real fast spaces,
+with colour, identified by $I_1$ on the mesh. In the
+continuum take the coexact complement of all homogeneous
+rows. I compare entire bands even if a frequency inside
+them has high multiplicity.
+
+\begin{prop}[Transport below a moving cut]\label{csband}
+Let $R\ge 2$. If $h R^{20}$ is sufficiently small, there
+is a cut $b\in[R,2R]$ with the following properties.
+The continuum and mesh fast spaces below $b$ have the
+same dimension. There is an $L^2$ isometry $J$ from
+the first onto the second with
+\begin{equation}\label{csbandbounds}
+ N(Ju-u)\le Ch R^{12}\|u\|,\qquad
+ \|J^*F_h J-F_\infty\|\le Ch R^{13}
+\end{equation}
+on these spaces. Here $F_h,F_\infty$ denote the
+corresponding reduced frequency operators.
+\end{prop}
+\begin{proof}
+By the count above, remove intervals of radius
+$\epsilon=c R^{-2}$ around the two lists of frequencies
+up to $3R$. For a sufficiently small fixed $c$ their
+total length is less than $R$. Take a remaining point
+$b$. Only this single cut needs a gap.
+
+For the upper dimension bound, project the mesh band onto
+the continuum coexact space. The image is still orthogonal
+to all homogeneous rows. By~\eqref{bggrad} the loss in
+squared norm on a unit vector is at most $Ch^2 R^2$.
+The maximum frequency quotient (square root of the
+Rayleigh quotient divided by two) on the image is at most
+\[
+              (b-\epsilon)(1-Ch^2 R^2)^{-1/2}<b .
+\]
+Use min--max in the fast space. This also proves that
+the projection loses no dimension.
+
+For the other direction I first approximate a continuum
+unit eigenform $u$ in the band. Its $C^2$ norm is at most
+$C R^4$. To see this, the vacuum list confines the form
+components in the invariant frame to $j\le CR$.
+On normalized matrix coefficients, a frame derivative
+in sector $j$ costs $C(1+j)$ in $L^2$.
+
+\newpage
+For functions in these sectors, evaluation costs
+$C R^{3/2}$ times the $L^2$ norm: the sum of the squares
+of an orthonormal basis at a point is constant by left
+invariance and integrates to the dimension. Applying
+this after up to two derivatives proves the stated
+bound, including the smooth frame changes.
+
+Start at $I_1R_1 u$. On a cell, constant reproduction
+and bounded reference interpolation for $W_1,W_2$
+give sup norm errors $Ch\|u\|_{C^2}$ for $u$ and
+$\dd u$ respectively. Use Stokes and
+\eqref{bgcomm}--\eqref{bgsmall} to obtain the same
+order in $N$ with the corrected reconstruction.
+Subtract the discrete gradient projection and the
+homogeneous projection. These two spaces are orthogonal,
+$u$ is orthogonal to both, and on either space the
+$N$ norm is at most a fixed constant times the $L^2$
+norm. The resulting mesh fast vector $w$ satisfies
+\[
+                        N(w-u)\le Ch R^4 .
+\]
+Let $q(Y,Z)=\langle\dd Y,\dd Z\rangle/4$.
+For frequency $f$ of $u$ and every mesh fast test $Y$,
+\[
+ |q(w,Y)-f^2\langle w,Y\rangle|\le Ch R^6 N(Y).
+\]
+Here the weak continuum eigen-equation holds against
+the conforming $Y$ even if $Y$ has a continuous gradient
+component. For every discrete frequency $d$ above the cut,
+\[
+               \frac{d^2-f^2}{1+4d^2}\ge c'R^{-3}.
+\]
+Indeed for $d\le 4R$ the numerator is at least
+$4 b\epsilon$ and for $d>4R$ the quotient is bounded
+below by a constant. Testing on the upper projection
+of $w$ bounds its $N$ norm by $Ch R^9$.
+
+Do this on an orthonormal basis of the continuum band
+and extend the lower projections linearly as $J_0$.
+There are at most $CR^3$ columns, so
+$N((J_0-1)u)\le Ch R^{11}\|u\|$ on the whole band.
+This proves injectivity and therefore equality of
+dimensions. The positive inverse square root of the
+Gram matrix differs from the identity by $O(hR^{11})$.
+
+\newpage
+Multiplying by this inverse square root gives $J$ and
+costs one further factor of $R$ in $N$.
+Comparing $q$ on the two bands gives
+$\|(J^*F_h J)^2-F_\infty^2\|\le ChR^{13}$. To take
+square roots in operator norm, put $A=J^*F_h J$,
+$B=F_\infty$. The equation $A X+X B=A^2-B^2$ has
+solution $X=A-B$, with norm bounded by a fixed multiple
+of the right side by integration against $e^{-sA}$
+and $e^{-sB}$. Both frequencies are bounded away from
+zero. No gap inside the band has entered.
+\end{proof}
+
+\begin{theorem}[Convergence of the subtracted response]\label{csconvergence}
+For the entire interval of squared frequencies,
+\begin{equation}\label{csrate}
+               \sup_{0\le x\le v^2}|T_h(x)-T_\infty(x)|
+                      \le C h^{1/10}.
+\end{equation}
+This is a statement about~\eqref{bgham} before speed
+matching. The power is a sufficient one.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{csband} to move the mesh band
+to the continuum band. For unit inputs in the latter,
+\eqref{csconsist} costs $ChR^2$ on their images.
+Replacing the images by the original fields in
+\eqref{cscontinuum} costs at most $ChR^{13}$ by
+\eqref{csbandbounds} and the bound on $N$ on each band.
+The terms with $K_h,D_h$ in $B$ are $O(hR^2)$ in
+operator norm. Thus the two numerator matrices in
+\eqref{csordered} have norms at most $CR$ and differ
+by at most $ChR^{13}$, all in operator norm.
+
+Write $d\le CR^3$ for the common dimension. On matrices
+with the Hilbert--Schmidt norm define
+\[
+ \mathcal A_{F,x} Z =
+  \mathcal L_F^{-3/2}
+  (\mathcal L_F-\sqrt x)^{-1/2}
+  (\mathcal L_F+\sqrt x)^{-1/2}
+                  (F^{-1/2} Z F^{-1/2}).
+\]
+The norm and Lipschitz constant in $F$ are bounded
+independently of $R,d,x$. All inverse powers are
+evaluated above a fixed positive lower bound.
+
+\newpage
+For example $A^{-1/2}=\pi^{-1}\int_0^\infty
+s^{-1/2}(A+s)^{-1}\,\dd s$ by scalar integration and
+the spectral theorem. The resolvent identity bounds
+its difference by $C\|A-A'\|$ under that lower
+bound. The other factors follow by products and
+$\|\mathcal L_F-\mathcal L_{F'}\|\le 2\|F-F'\|$.
+This avoids differentiating a sorted eigenbasis.
+
+It follows that the two weighted matrices have
+Hilbert--Schmidt norm at most $C\sqrt d R$ and their
+difference has Hilbert--Schmidt norm at most
+$C\sqrt d h R^{14}$. The difference of the two
+squared norms divided by eight is bounded by
+$C d h R^{15}\le ChR^{18}$. Add the two discarded
+parts using Proposition~\ref{cshigh}. The result is
+\[
+             C(R^{-2}+h R^{18}).
+\]
+Take $R=c_0 h^{-1/20}$ with a sufficiently small
+fixed $c_0>0$ and $h$ sufficiently small.
+\end{proof}
+
+\paragraph{Identifying the limit and the factors of two.}
+In the continuum $V$ of~\eqref{cscontinuum} is half the
+matrix $K'_U$ in the Yang--Mills convention of
+\eqref{vertex}. Indeed the magnetic Hessian differentiates
+$\|F_A\|^2/2$; its derivative has precisely the three
+terms in~\eqref{cscontinuum} without the half. At the
+flat connection the longitudinal kernel makes the
+parallel-frame compression agree with that restriction.
+Use $\Omega_i=2 f_i$ and
+$\Delta_{ij}^{\rm YM}=\Omega_i+\Omega_j$. The ordered
+formula now gives
+\begin{equation}\label{csunits}
+ T_\infty(x)=4\sum_{ij}'
+ \frac{|(K'_U)_{ij}|^2}
+ {\Omega_i\Omega_j(\Delta_{ij}^{\rm YM})^3
+             ((\Delta_{ij}^{\rm YM})^2-4x)} .
+\end{equation}
+The prime counts each left copy and colour once, as in
+\eqref{dressdynamic}. Equivalently the prefactor is
+$2^7/(8\cdot4)$: seven frequency powers convert to
+Yang--Mills units, eight comes from ordered pairs, and
+four from the squared half-vertex.
+
+\newpage
+By~\eqref{dressdynamic}, uniformly in the same interval,
+\begin{align}
+ 4\{\PP_2(\sigma,4x)-\PP_2(\sigma,0)\}
+     &=x T_\infty(x)+O(\sigma x),\label{csdynam}\\
+ r_\sigma^{\,*}(x)
+     &=4 v^2 b_\sigma-4x d_\sigma
+            -x^2 T_\infty(x)+O(\sigma x^2).\nonumber
+\end{align}
+This comparison uses the convergent difference in inertia.
+It has not assigned a value to a divergent unregulated
+tadpole. The static and linear terms have still to be
+accounted for. In particular it would be incorrect to
+conclude that~\eqref{csrate} estimates the bare expression
+$r_h(v^2)$.
+
+\paragraph{An overdetermined check.}
+For any two distinct fixed inputs in $[0,v^2)$, the
+interpolation operator has bounded norm on the fixed
+frequency interval. It fixes every affine function of
+$x$. Subtraction of the two responses before matching
+gives
+\[
+ r_h(x)-r_{h^2}^{\,*}(x)=
+ u_h-4v^2 b_{h^2}+x(w_h+4d_{h^2})
+       -x^2(T_h(x)-T_\infty(x))+O(h^2 x^2).
+\]
+Applying $1-\mathcal I$ therefore gives
+\begin{equation}\label{cswhole}
+ \sup_{0\le x\le v^2}
+       |\widehat r_h(x)-r_{h^2}^{\,*}(x)|\le Ch^{1/10}.
+\end{equation}
+Only the constant depends on which two fixed distinct
+inputs were used. The same conclusion holds for matching
+the value and derivative at zero instead, directly from
+\eqref{csseparate} and~\eqref{csdynam}.
+
+\begin{plain}
+The two calibration points are not a test of the proof.
+All other points are. Two different meshes with the
+same calibrated readings could have differed at the
+oscillation rate by an arbitrary quadratic term in $x$
+had the pair estimate failed. The bound on that term is
+the part supplied by the field calculation.
+\end{plain}
+
+\clearpage
+\subsection{The second-order budget on the matched meshes}
+\label{sec:csfinal}
+
+I can now state the conclusion for~\eqref{shmatch}.
+Use the physical Hamiltonian~\eqref{bgham}, the lift
+in Corollary~\ref{bgvariation}, $h_m=h_0 2^{-m}$
+starting sufficiently fine, and the independent
+background prescription~\eqref{csline}--\eqref{csclock}.
+Use $z_h(g)=g+O_h(g^3)$ as before. All limits defining
+coefficients take $g$ to zero at fixed $m$ first.
+
+\begin{theorem}[Summable common motion at degree two]\label{cssum}
+In this prescription the coefficient matrices satisfy
+\begin{align}
+ \gamma_h&=8 vG_{h^2}+O(h^{1/10}),\label{cscommon}\\
+ \widetilde S_h&= S_{\rm hom}+8vG_{h^2}I_3+O(h^{1/10}).
+                                                       \label{csall}
+\end{align}
+In particular
+\begin{equation}\label{csbudget}
+ \sum_{m\ge M}|\gamma_{h_{m+1}}-\gamma_{h_m}|
+          \le \sum_{m\ge M} d_m^{(2)}
+          \le C h_M^{1/10}.
+\end{equation}
+At this order only, the adjacent comparison has total
+cost $O(g^2)$, with no restriction on the last dyadic
+level.
+\end{theorem}
+\begin{proof}
+The common speed multiplies an excitation of free energy
+$a=2v$ by $1+\xi_hg^2$ to this order. From~\eqref{csalpha}
+and~\eqref{csclock},
+\[
+ \gamma_h=\alpha_h+2v\xi_h
+   =\frac{2}{v}\{r_h(v^2)+A_h+B_hv^2\}+O(h)
+   =\frac{2}{v}\widehat r_h(v^2)+O(h).
+\]
+Use~\eqref{cswhole} and~\eqref{csref}.
+Theorem~\ref{bgscalar} then gives~\eqref{csall}.
+
+\newpage
+From~\eqref{dressrate} and~\eqref{dressdynamic},
+$G_{h^2}=G_0+O(h)$, where $G_0$ denotes the finite
+proper-time limit of the combination in
+Proposition~\ref{shcoeff}. Thus both adjacent matrices
+are within $Ch_m^{1/10}$ of the same matrix
+$S_{\rm hom}+8vG_0 I_3$. Use~\eqref{bgpaircost} and
+the normalized trace bound~\eqref{bgvariationeq};
+sum the geometric series with ratio $2^{-1/10}$.
+\end{proof}
+
+\paragraph{What about the original unit speed?}
+The same calculation gives an exact criterion for any
+other choice of speed coefficient $\xi'_h$. Write
+$\operatorname{TV}(s)=\sum_m|s_{h_{m+1}}-s_{h_m}|$.
+The change of the common coefficient is $2v(\xi'_h-\xi_h)$.
+Consequently
+\begin{equation}\label{csbare}
+ \operatorname{TV}(\alpha+2v\xi')<\infty
+       \quad\Longleftrightarrow\quad
+ \operatorname{TV}(\xi'-\xi)<\infty .
+\end{equation}
+In particular, for bare unit speed the remaining test is
+\[
+                 \operatorname{TV}(u_h/v^2+w_h)<\infty .
+\]
+Indeed~\eqref{csseparate} and~\eqref{csrate} show that
+$\alpha_h=2v(u_h/v^2+w_h)-2v^3T_\infty(v^2)
++O(h^{1/10})$. Equivalently this test can be expressed
+entirely at the two off-resonant inputs by~\eqref{csline}
+and~\eqref{csbare}. I have not proved this bare bound.
+In particular the clock cannot be discarded just because
+the two proper-time logarithms agree.
+
+The changes of coupling allowed here do not alter the
+coefficient. A change of time unit does. Matching a
+different pair of fixed probe frequencies to the same
+reference gives a change of speed coefficient
+$O(h^{1/10})$ by~\eqref{cswhole} and the fixed linear
+system, hence one of finite variation. This is stability
+within the stated family of prescriptions, not a proof
+that arbitrary physical normalizations agree.
+
+\newpage
+\paragraph{The order of the limits.}
+For the actual nonnegative shell costs the proof gives
+\begin{equation}\label{csorderlimits}
+ \sup_{N\ge M}\lim_{g\downarrow0}
+       \sum_{m=M}^N d_m(g)/g^2\le C h_M^{1/10}.
+\end{equation}
+The desired bound in Theorem~\ref{shstep} would have to
+control every $N$ at the \emph{same nonzero} $g$. These
+statements have distinct quantifiers. For example a
+sequence of costs $g^2{\bf1}_{\{m\ge 1/g\}}$ has zero
+coefficient at each fixed $m$ but infinite sum at every
+$g>0$. This example only illustrates the logic.
+
+In the present proof the fixed-mesh vacuum charts and
+the Taylor residual bounds may deteriorate. Neither
+$g^2\xi_h$ nor the dressed state norm has been shown
+small uniformly in $h$. The drift of the common term at
+degree two cannot be used to assume that the interacting
+complement remains high. Nor does matching a transverse
+background response establish the continuum limit of the
+other fields or a gauge-invariant spectral regulator.
+
+\paragraph{Position relative to Statement~\ref{b:m3}.}
+The following distinction matters for the next estimate.
+\begin{itemize}
+ \item The mesh and the transverse background matching
+ give~\eqref{csbudget} for the \emph{coefficient} of
+ \eqref{shmatch}. The nonlocal two-fast contribution has
+ been compared uniformly over the displayed frequency
+ interval. The bare local contribution has been isolated,
+ not bounded.
+ \item The remaining direct route needs a family of
+ physically normalized Hamiltonians and dressed lifts valid
+ at fixed small $g$ through all refinements, with uniform
+ exclusion~\eqref{shrest} and an upper bound on the
+ accumulated cost beyond this coefficient. A choice of
+ all-order calibration and its stability are part of that
+ question. Transfer to the target in Statement~\ref{b:m3}
+ is still required.
+\end{itemize}
+
+\begin{plain}
+The comparison now follows the mean as well as the
+differences between the three energies. Its limitation is
+no longer a missing frequency in the degree-two calculation.
+It is the passage from a derivative at zero coupling on each
+mesh to an estimate at one common nonzero coupling.
+\end{plain}

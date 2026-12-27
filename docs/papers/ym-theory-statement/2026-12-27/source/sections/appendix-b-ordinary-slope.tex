@@ -1,0 +1,425 @@
+\clearpage
+\subsection{The ordinary slope and the sign through six}\label{sec:ordrange}
+
+The derivative in Proposition~\ref{signedcost} is with respect
+to stretch. A bounded log slope would ask for the wrong thing.
+Indeed, using $x=1-1/t$ and $\eta=1/t$, I have
+\begin{equation}\label{ordidentity}
+ f'(t)=Y-\Theta Y-P(x)-\eta P'(x)
+      =-\eta\Theta F-P(x)-\eta P'(x),\qquad F=Y/\eta .
+\end{equation}
+By~\eqref{enddiff}, $f'(t)=-B+O(1/t)$, so
+$\dd f/\dd\log t=-Bt+O(1)$. Its divergence is compatible
+with a negative ordinary slope. Secant slopes between selected
+stretches do not give a pointwise upper bound on either derivative.
+
+\begin{theorem}[Two ranges for each question]\label{ordrange}
+With the static prescription of Theorem~\ref{globalseries},
+the near-end estimates are
+\[
+ |f'(t)|<0.158\quad(1\le t\le5),\qquad
+ \mathcal D(t)<0\quad(1<t\le6).
+\]
+At the far end, using Theorem~\ref{effectiveend},
+\[
+ \begin{array}{ll}
+ f'(t)<0.141 & (t\ge 10^{304}),\\
+ f'(t)<0     & (t\ge 2\cdot10^{306}),\\
+ \mathcal D(t)<0 & (t\ge 5\cdot10^{303}).
+ \end{array}
+\]
+Neither range uses the complex sector estimate of
+Theorem~\ref{budgetsector}.
+\end{theorem}
+
+\begin{proof}
+For the far end note that $\sum_{n=2}^{36} n(n-1)|a_n|<100$
+from the archived intervals. Taylor's formula at $x$ gives
+$|P(x)+\eta P'(x)-B|\le50\eta^2$. Therefore
+\[
+ f'(t)\le 2\cdot10^{300}(1+\log t)/t-B+50/t^2
+\]
+in the range of~\eqref{effbound}. Use $B>0.0009$,
+$\log 10<2.31$ and monotonicity of $(1+\log t)/t$.
+For the sign, $|Y|<0.141<K_*$ already from $5\cdot10^{303}$
+onwards by the value estimate alone.
+
+\textit{Retaining the angular dependence.}
+Write $w=(\sqrt t-1)/(\sqrt t+1)$,
+$J(w)=(1-w^2)^3\mathcal D(t)=\sum j_m w^m$ as in
+Theorem~\ref{throughcrossing}. I need a bound for the mean
+square on $|w|=9/10$. The separate maxima used in
+Theorem~\ref{avgdisk} do not occur at every angle.
+Put $w=(9/10)e^{\mathrm i\phi}$,
+$c=(180/181)|\cos\phi|$. Then
+\[
+ a=\frac{181}{19}\sqrt{1-c^2},\qquad
+ b=\sqrt{\frac{1+c}{1-c}}
+\]
+by the definitions in~\eqref{crossangles}. Before maximizing,
+the single, pair and local estimates in Theorem~\ref{avgdisk}
+give $|J(w)|\le G(a,b)$, where
+\begin{align*}
+ \frac{G(a,b)}{6(0.19)^3\,400^2}
+   & = p(a)a^{11/2}b^5+
+      \big(0.058p(a)^2+0.463p_s(a)^2\big)a^8 b^5\\
+   &\quad +7.2(1.58)a^{7/2}b^4 L(1+L),\\
+ p(a)&=a^{-1/2}+(1+3/a)/0.93,\quad
+ p_s(a)=a^{-1/2}+2.22/a,\quad L=3a+4.6 .
+\end{align*}
+Here $L$ denotes only this local projector bound. For the
+single term retain $p(a)$ in place of $5.31$; the projector
+estimate with $p(a)$ applies over both true-block ranges.
+The factor $(0.19a)^3$ is exact.
+
+Every monomial of $G$ after expansion has nonnegative
+exponents and positive coefficient. On $0\le\phi\le\pi/2$,
+$a$ increases and $b$ decreases. Put $u=\tan(\phi/2)$,
+$u_i=i/1024$ and regard $a,b$ as functions of $u$, so that
+$c=(180/181)(1-u^2)/(1+u^2)$. By symmetry of the majorant,
+\begin{equation}\label{ordcircle}
+ \sum_m |j_m|^2(9/10)^{2m}
+ \le \frac{4}{1024\pi}\sum_{i=0}^{1023}
+     \frac{G(a(u_{i+1}),b(u_i))^2}{1+u_i^2}
+ < (1.78\cdot10^{12})^2 .
+\end{equation}
+This is an upper sum over whole intervals, not a quadrature
+of spectral data. The rational check rounds square roots up
+to the next $10^{-10}$, using $\sqrt a/a$ for $a^{-1/2}$
+after $a$ has been replaced by its upper bound. It uses
+$\pi>3.14$. Denote the norm bound by $D_0=1.78\cdot10^{12}$.
+
+\textit{The value.}
+Set $w_0=0.421$, $v=w/w_0$ and $q_0=(w_0/0.9)^2$.
+On $0\le v\le1$, the degree-36 head satisfies
+$J_{36}(w_0 v)\le-1.25v^3$. For the remaining terms use
+Cauchy--Schwarz in~\eqref{ordcircle}:
+\[
+ |J(w)-J_{36}(w)|\le
+ D_0 q_0^{37/2}v^{37}/\sqrt{1-q_0}<1.25v^{37}
+ \qquad (0<v\le1).
+\]
+This proves the strict sign through six, since
+$((1+w_0)/(1-w_0))^2>6$.
+
+\textit{The slope.}
+Now $x=4w/(1+w)^2$, and the operator taking $T$ to $f'$
+is $1+(1-w^2)\partial_w/4$. It acts on $T$ written as
+\[
+ \frac{J(w)}{(1+w)^6}-\sum_{n=1}^{36}a_n x^n .
+\]
+The contribution of $j_m$ to $f'$ is $j_m$ times
+\[
+ b_m(w)=\frac{w^{m-1}}{4(1+w)^6}
+       \big[m-2w+(6-m)w^2\big] .
+\]
+The bracket is positive for $m\ge1$ on $[0,1]$.
+Set $w_1=0.382$, which lies beyond $w(5)$. For
+$0\le w\le w_1$ the finite part satisfies
+\[
+ \left|\sum_{m=1}^{36} j_m b_m(w)
+       -\sum_{m=1}^{36}a_m x^{m-1}\big[x+m(1-x)\big]\right|<0.001 .
+\]
+For $m\ge37$, $b_m$ increases there: split the bracket into
+$m(1-w^2)$ and $6w^2-2w$, or use the logarithmic derivative.
+Indeed the bracket is at least $0.8m$, its derivative has
+absolute value at most $m$, and $(m-1)/w-6/(1+w)>80$.
+With $q=(w_1/0.9)^2$, $d=(1-w_1^2)/(4w_1)$ and
+$e=37d+(3w_1-1)/2$, the square of the absolute remainder
+is bounded by
+\[
+ \frac{D_0^2 q^{37}}{(1+w_1)^{12}}
+ \left(\frac{e^2}{1-q}+\frac{2edq}{(1-q)^2}
+             +\frac{d^2q(1+q)}{(1-q)^3}\right)<0.157^2
+\]
+by~\eqref{ordcircle} and the geometric sum of $(e+dj)^2q^j$.
+
+For reproducibility, the two head comparisons use the
+intervals of Theorem~\ref{firstpartials}. In the value
+comparison add $1.25v^3$ to the upper polynomial and use
+degree 36. For the derivative compare each sign separately,
+multiply by $(1+w)^{72}$ and use degree 103.
+Select upper endpoints after accounting for the sign of each
+multiplier. For a polynomial $\sum_i h_i w^i$ on $[0,W]$,
+check the Bernstein coefficients
+$\sum_{i\le k} h_i W^i\binom ki/\binom Ni$ at the stated
+degree $N$. The finite inequalities here and in the next
+proposition are recorded in \texttt{checks/ordinary\_slope.py}.
+\end{proof}
+
+\subsection{How much upward motion is enough?}\label{sec:ordmajor}
+
+The slope asks about the \emph{changes} in $nS_n$. A decrease
+can cancel a later increase before either affects the answer.
+The following criterion preserves that cancellation. In particular,
+it need not bound every new coefficient separately.
+
+\begin{prop}[A one-sided comparison for the ordinary slope]\label{ordmajor}
+Let $B=S_{36}$ and $S_n$ be the sums in
+Proposition~\ref{budgetgram}. Suppose real numbers $e_j$,
+$j\ge1$, satisfy
+\begin{equation}\label{ordprefix}
+ n S_n-36B \ \le\ \sum_{j=1}^{n-36} e_j
+ \qquad (n\ge37),\qquad L^2=\sum_{j\ge1} e_j^2<\infty.
+\end{equation}
+Then
+\[
+ \begin{array}{lll}
+ L\le3.13 &\Longrightarrow&
+       f'(t)<0.1583\quad(t\ge1),\\
+ L\le3.68 &\Longrightarrow&
+       \mathcal D(t)<0\quad(t>1).
+ \end{array}
+\]
+In particular, consider the single family of inequalities
+\begin{equation}\label{ordquarter}
+ \boxed{\displaystyle n S_n\le36B+2+
+       C\left[(n/36)^{1/4}-1\right]\qquad(n\ge37).}
+\end{equation}
+The choice $C=36$ suffices for both conclusions; $C=48$
+suffices for the sign. For either choice the inequality
+holds for all sufficiently large $n$ by
+Theorem~\ref{budgetsector}. No starting index is asserted.
+\end{prop}
+
+\begin{proof}
+Let $d_n=nS_n-(n-1)S_{n-1}$ for $n\ge37$.
+Differentiating the power series inside the open disk gives
+\begin{align}
+ f'(t)&=(1-x)^2\sum_{n\ge37}n(S_n-B)x^{n-1}\notag\\
+      &=x^{36}\left[-B+(1-x)\sum_{j\ge1}d_{36+j}x^{j-1}\right].
+      \label{ordaverage}
+\end{align}
+The first line follows from $f(t)=\sum_{n\ge37}(S_n-B)x^n$.
+For the second, the first coefficient in the difference of
+the series for $nS_n$ is $37S_{37}$, not $d_{37}$; the
+extra $36B$ is needed. The same identity follows by
+differentiating $T$ directly. In the first line the weights
+$(1-x)^2 n x^{n-1}$ sum to one over $n\ge1$, with the
+first 36 entries of the averaged sequence set to zero.
+Thus even the simple test $S_n-B\le0.1583$ for all
+$n\ge37$ suffices for the slope. This test is independent of
+the choice of comparison in~\eqref{ordprefix}.
+
+By~\eqref{ordprefix} the coefficients of
+$\sum_{j\ge1}(e_j-d_{36+j})x^{j-1}/(1-x)$ are nonnegative.
+Hence on $0\le x<1$ I may replace $d_{36+j}$ by $e_j$ for
+an upper bound in~\eqref{ordaverage}. Cauchy--Schwarz gives
+\begin{equation}\label{ordpoint}
+ f'(t)\le -Bx^{36}+L h(t),\qquad
+ h(t)=x^{36}\sqrt{\frac{1-x}{1+x}}
+     =\frac{(1-1/t)^{36}}{\sqrt{2t-1}} .
+\end{equation}
+Since $1+x\ge2\sqrt x$, the square of $h$ is at most
+$x^{143/2}(1-x)/2$, of maximum $(143/145)^{143/2}/145$.
+This proves the first assertion.
+
+\textit{The value does not need the maximum slope.}
+For $t>1$ I claim
+\begin{equation}\label{ordmean}
+ \frac{1}{t-1}\int_1^t h(u)\,\dd u <0.043 .
+\end{equation}
+Put $r=\sqrt{2u-1}$ and $\chi(r)=((r^2-1)/(r^2+1))^{36}$.
+Then $h(u)=\chi(r)/r$ and $h(u)\,\dd u=\chi(r)\,\dd r$.
+The function $\chi(r)/r$ increases then decreases, turning
+at $r^4-144r^2-1=0$. At 19 it lies between $0.043$
+and $0.0432$, and at 20 it is below $0.043$.
+The increasing function $\chi$ gives the rational upper sum
+\[
+ \int_1^{19}\chi(r)\,\dd r\le
+ \frac{18}{256}\sum_{j=1}^{256}\chi(1+18j/256)<7.73 .
+\]
+Thus the integral of $h-0.043$ from $u=1$ to $r=19$
+is below $7.73-180(0.043)=-0.01$.
+Before that endpoint it first decreases and then increases
+and so remains negative away from one. From $r=19$ to 20 the
+possible gain is at most $19.5(0.0002)$, and thereafter
+the integral decreases. This proves~\eqref{ordmean}.
+Integrating~\eqref{ordpoint} now gives
+\[
+ \frac{T(x)}{x}=\frac{f(t)}{t-1}
+ \le L\,\frac{1}{t-1}\int_1^t h(u)\,\dd u
+ <0.1583\qquad (L\le3.68).
+\]
+Use~\eqref{budgethead} for $t\ge5$ and Theorem~\ref{ordrange}
+below five.
+
+\textit{An explicit comparison sequence.}
+In~\eqref{ordprefix} take
+\[
+ e_j=2\,\mathbf 1_{\{j=1\}}+
+            \frac{C}{4\cdot36^{1/4}}(35+j)^{-3/4}.
+\]
+The sum uses the left rectangle at each integer from 36
+through $n-1$, and therefore dominates the integral from
+36 to $n$. This gives~\eqref{ordprefix} under~\eqref{ordquarter}.
+By bounding the sum of the powers $m^{-3/2}$ from 36
+by its first term plus the integral from 36,
+\[
+ L^2\le 4+\frac{C}{36}+\frac{73 C^2}{16\cdot36^2}.
+\]
+This is below $3.13^2$ and $3.68^2$ for 36 and 48,
+respectively. Finally $n S_n=O(1+\log n)$ by
+Theorem~\ref{budgetsector}, which is eventually smaller
+than either positive quarter-power majorant.
+\end{proof}
+
+\paragraph{An exact accounting identity.}
+One choice is $e_j=d_{36+j}$; another is its positive part.
+For the former the squared cost is
+\[
+ \sum_{n\ge37} d_n^2
+       =\sum_{n\ge37} n(n-1)a_n^2-36B^2 .
+\]
+Indeed $d_n^2=n(n-1)a_n^2+n S_n^2-(n-1)S_{n-1}^2$.
+The boundary term at infinity vanishes by
+Theorem~\ref{budgetsector}. The coefficient $36$ is also the
+one obtained by subtracting the mean in the weights
+$1/(n(n-1))$, whose sum is $1/36$. The test in
+\eqref{ordprefix} can cost less than either choice: a previous
+decrease need not be paid back until the prefix rises above
+its comparison.
+
+The sign is now undecided only on $6<t<5\cdot10^{303}$.
+A reversal there would require a violation of~\eqref{ordquarter}
+with $C=48$ at some finite index. Failure of that comparison
+would not prove a reversal. I have neither an effective
+index beyond which the comparison is guaranteed nor a bound
+on all the intervening sums.
+
+\clearpage
+\subsection{A finite alternative to an unknown starting index}
+\label{sec:ordfinite}
+
+How narrow a positive peak could the analytic continuation hide?
+I give a finite test in the stretch variable. The point of the
+large integer in it is that it is explicit. This is not a
+recommendation to evaluate a million towers.
+
+\begin{prop}[A finite comparison on log stretch]\label{ordfinite}
+Let $N=700000$, $m=3N$,
+\[
+ t_j=\exp\big(351+350\cos(2\pi j/m)\big),\qquad
+                    0\le j\le m/2 .
+\]
+Use either of the functions
+\[
+ H_1(t)=f'(t),\qquad H_0(t)=T(1-1/t)/(1-1/t).
+\]
+For $H$ the chosen function, put $U=\max_j H(t_j)$ and
+$V=\min_j H(t_j)$. Then
+\begin{equation}\label{ordmesh}
+ \sup_{e\le t\le e^{701}} H(t)\le 2U-V+10^{-90}.
+\end{equation}
+In particular, using Theorem~\ref{ordrange}, either of the
+following conditions suffices for $\mathcal D(t)<0$ for all
+$t>1$:
+\begin{enumerate}
+\item $|H_1(t_j)|\le0.05$ at every node. This also gives the
+      ordinary slope bound.
+\item $|H_0(t_j)|\le0.05$ at every node. This only asks
+      for values, not derivatives.
+\end{enumerate}
+These are alternative hypotheses, not computed enclosures.
+\end{prop}
+
+\begin{proof}
+\textit{Scale of the analytic bound.}
+Work first in the rectangle
+$0.9\le\Re l\le702$, $|\Im l|\le1.5$, $t=e^l$.
+I record an intentionally coarse uniform estimate
+\begin{equation}\label{ordrect}
+                 |\mathcal D(e^l)|<10^{1095}.
+\end{equation}
+Here are the constants for applying the proof of
+Theorem~\ref{throughcrossing} outside its small circle.
+In that notation $z=e^{l/2}$, $a<2$ and $1\le b=|z|<10^{153}$.
+Use $H_*=10^{-310}$ in place of both local radii, and
+$N_0=2/H_*$. The true-slot bounds there depend only on
+the right half-plane before imposing~\eqref{crossangles}:
+the sum of the projector norms is below 20 and both
+$U_1,U_2$ are below $10^3 b^3$. Thus each true
+$|B_N(t,0)|$ is below $10^{466}$, including the six
+starting choices. The low sum of $N$ is below $2H_*^{-2}$.
+
+For the local estimates, $D_*\ge b^{-2}$,
+$|D_0|\ge D_*/2$, $|R_0|\le1$, and
+\[
+ \frac{|1-1/z^2|}{|D_0|}\le4\cdot10^{306},\qquad
+ \frac{|z^2-1|}{|D_0|}\le4\cdot10^{612}.
+\]
+The first ratio times $5H_*(2+5H_*)$, plus the second times
+$H_*^2$, is below $0.005$. The $d$ estimates use
+$H_*^2/|D_0|\le2\cdot10^{-314}$ in place of the second
+term. Also $H_* b/|R_0|<0.001$ and
+$6H_*(2+6H_*)/D_*<0.002$. Thus the local projector bounds
+there still apply: for the shifted diagonal use
+$5H_*/|z|+2H_*b<0.001\sqrt{D_*}$.
+In the single cost the term $800H^2$ in the former
+majorant is replaced by $2H_*^2/|D_0|$, which is smaller
+than $4\cdot10^{-314}$; the pair estimate is unchanged.
+The local bound is therefore at most
+$820a^{5/2}b^3<10^{464}=:M_*$. On the same disks
+$|\log W|<400$, since $0.64|R_0|\le|W|\le1.36|R_0|$
+and the argument stays within two radians.
+The divided difference still costs at most $1.36/0.64$
+after multiplication by the second frequency. Thus
+$1000M_*$ suffices for the half derivative in~\eqref{pslog}.
+
+Since $h/H_*\le1/2$ in the high sum, the midpoint error
+and the two subtractions in~\eqref{globalD} have combined
+cost bounded by
+\[
+ \frac{2 M_*H_*^{-4}}{(N_0-1)^2}
+ +2 M_* H_*^{-2}+\frac{13}{12}M_*
+ +1000M_*(1+1/3)H_*^{-2}.
+\]
+Together with the low true sum this proves~\eqref{ordrect}.
+This argument uses the continued subtracted trace, not
+complex heat flow.
+
+\textit{Polynomial comparison.}
+Set $l=351+350(\zeta+\zeta^{-1})/2$ and $\rho=1.004$.
+For $\rho^{-1}\le|\zeta|\le\rho$ the image, even enlarged by
+a disk of radius $0.01$, lies in the rectangle. There
+$1/2<|1-e^{-l}|<2$; the polynomial without its constant
+is bounded by $\sum_{n=1}^{36}2^n|a_n|<10^{15}$.
+Since $T=e^{-3l/2}\mathcal D(e^l)-(P-K_*)$ and
+$H_1=T+\partial_l T$, Cauchy's estimate gives the bound
+$10^{1100}$ for either function on the annulus.
+The Laurent polynomial $p$ keeping $|k|\le N$ therefore
+has error at most
+\[
+ \delta=2\cdot10^{1100}\rho^{-N}/(\rho-1)<10^{-92}
+\]
+on $|\zeta|=1$. Indeed $\log\rho\ge0.004-0.004^2/2$
+and $\log10<2.305$.
+
+For completeness put $K_q(\theta)=q^{-1}
+|\sum_{k=0}^{q-1}e^{\mathrm i k\theta}|^2$.
+The coefficients of $2K_{2N}-K_N$ are one through
+absolute frequency $N$ and vanish from $2N$ onwards.
+For $\theta_j=2\pi j/m$ one has exactly
+\[
+ p(e^{\mathrm i\theta})=\frac1m\sum_{j=0}^{m-1}
+ p(e^{\mathrm i\theta_j})(2K_{2N}-K_N)(\theta-\theta_j).
+\]
+Indeed in the product no nonzero difference of frequencies
+can be a multiple of $m$: its magnitude is at most $3N-1$.
+Each kernel separately has discrete mean one and is
+nonnegative. The symmetry in $\theta$ duplicates only the
+interior nodes of the stated list. Hence
+$p\le2(U+\delta)-(V-\delta)$, proving~\eqref{ordmesh}
+after one last error allowance. The interval contains
+$[5,10^{304}]$. Apply Proposition~\ref{signedcost} for the
+slope test, or~\eqref{budgethead} directly for the value
+test, with Theorem~\ref{ordrange} outside the interval.
+\end{proof}
+
+\begin{plain}
+A list of negative values at selected stretches cannot by
+itself rule out a peak between them. The finite comparison
+specifies where bounds would be needed and how error between
+those places is paid for. No such list of certified values is
+claimed here. The global sign remains open.
+\end{plain}

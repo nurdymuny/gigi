@@ -1,0 +1,217 @@
+\clearpage
+\subsection{Joining the two moving scales}\label{sec:join}
+
+What happens to the error between the last spin of one
+estimate and the first spin of the next? I keep both variables
+in the same calculation. The two small quantities in the
+overlap are not independent. Their product is the inverse
+stretch itself.
+
+As before let $\eta=\omega r$, $\xi=\sqrt\eta$, with
+$\omega=1$ or $\exp(2\pi\mathrm i/3)$. Write
+\[
+ y=N\xi,\quad Y=y^2,\quad z=N\eta,\quad s=|z|,\quad
+ w=1/Y,\quad Z=z^2,\qquad wZ=\eta .
+\]
+Use the two profiles $B$ and $\mathcal P$ from
+\eqref{movingB} and~\eqref{linprimitive}. Put
+\[
+ X_N=\frac{G_N-N\Delta(y)}{\xi},\qquad
+ U_N=G_N-\widehat C_N=\xi\{X_N-B(y)-D_N\}
+\]
+as in Corollary~\ref{bothscales}. All constants below are
+independent of the spin unless a dependence is specified.
+
+\begin{theorem}[The overlap estimate]\label{join}
+For fixed sufficiently large $Y_0$ and fixed sufficiently
+small $s_0>0$, uniformly on $|Y|\ge Y_0$, $0<s\le s_0$,
+\begin{equation}\label{joinpoint}
+ X_N=B(y)+\mathcal P'(z)
+          +O\left(\frac{1+s\log N}{N}\right).
+\end{equation}
+Consequently for every fixed $L>0$,
+\begin{equation}\label{joinupto}
+ \sum_{2\le N\le L/r}|U_N|
+       =O_L\big(\sqrt r(1+|\log r|)\big)
+                 \quad(r\downarrow0).
+\end{equation}
+\end{theorem}
+
+In particular, if $N\sqrt r\to\infty$ and $Nr\to0$, then
+$X_N\to-1/6$. A limit along individual sequences would not
+prove~\eqref{joinupto}. The factor $s$ on the logarithm in
+\eqref{joinpoint} saves a second logarithm in the sum.
+
+\newpage
+\paragraph{Which estimates must be uniform?}
+In this subsection put $\rho_N=1+s\log N$.
+I use the scaled right blocks of Theorem~\ref{stretchlimit}.
+At either end set $k=\ell-|m|$, $q=1+k$, $p=sq$, $J=1+p$.
+Then $1/N\le s/Y_0$, $r=s/N$ and
+\[
+ d_m=Y(1-v^2)+z^2v^2-\eta,\qquad v=2m/N .
+\]
+Thus $|d_m|\asymp p$, $|1+d_m|\asymp J$ and adjacent
+differences are $O(s)$. Indeed $Y(1-v^2)$ has magnitude
+comparable to $p$ and argument $\arg\omega$, and the other
+terms cost $O(s^2)$. The same bounds hold on linked slots
+and their intervening segments. Choose $s_0$ small enough
+throughout. In particular the adjacent square roots differ
+by $O(s/\sqrt J)$. The scaled axial entries $a=2\eta m$ are
+$O(s)$, the transverse links $O(\sqrt p)$.
+
+\begin{prop}[Uniform physical corrections]\label{joinphysical}
+In the overlap, with $S_N=(\tr 2\sqrt{1+D_x})''$ in the
+transverse field, one has
+\begin{align}
+ Z_{2,N}&=S_N-\frac4{N(1+Y)}+O(\rho_N/N^2),\label{joinheavy}\\
+ \frac{N\eta^2}{4}Z_{1,N}+\frac{A_N-P_{{\rm ax},N}}{\eta}
+   &=\frac{\pi N\xi^3}{4}+O(\rho_N/N).\label{joinax}
+\end{align}
+\end{prop}
+\begin{proof}
+The distinction is between $p$ small and $p$ large, not
+between two fixed lists of spins. The sum used for the
+signed trace and the magnetic and deletion errors is
+\[
+ |c|^2\sum_m (p^{-2}+p^{-1})=O(\rho_N/N^2),\qquad c=2\eta,
+\]
+with $p=s$ at an extreme. For small $p$ the light inverse
+costs $O(p^{-1})$ and its axial row gains $\sqrt p$.
+The estimates of Proposition~\ref{signedspin} therefore
+apply, including the two boundary terms: the braces in
+the edge identity are $O(p^2)$ since $s\le p$. For large
+$p$ the inverse costs $O(p^{-1/2})$, the braces are $O(p)$,
+and the estimates of Proposition~\ref{linheavy} apply with
+$p$ in place of $q$.
+
+\newpage
+For bounded $p$ away from zero all the bounds are uniform:
+the heavy roots are separated from zero and from the
+opposite roots by the square-root bounds above. In the
+opposite-sign frequency difference the constant two
+dominates the adjacent difference. The heavy contour at
+bounded $p$ is separated also from the transverse poles,
+which are $O(s)$. At large $p$ use a circle of radius
+comparable to $\sqrt p$ as in~\eqref{linres}. The heavy
+resolvents are bounded at small $p$; each omitted gradient
+column there costs $O(|c|/\sqrt p)$. These give the stated
+common sum without a constant depending on the lower
+endpoint of a band. The extreme correction is
+$-4/N+O(N^{-2})$, by its rational expression with
+$|2\eta\ell|\asymp s$. It remains to sum $4c L_m$ from
+\eqref{linres}.
+
+\textit{The heavy midpoint sum.}
+Subtract from $L_m$ the smooth expression
+\[
+ H_m=\tfrac12(1+Y(1-v^2))^{-3/2}.
+\]
+I shall compare the remainder to its two infinite end
+sequences at the \emph{same} $z$. Use a superscript $\infty$
+for the end expression obtained by setting $\tau=1/N=0$
+at fixed $z,k$ on one side. Thus $H_k^\infty=
+(1+2z(2k+1))^{-3/2}/2$. The following estimate holds:
+\begin{equation}\label{joinL}
+ \left|\sum_m (L_m-H_m)
+     -\sum_{\rm ends}\sum_{k\ge0}(L_k^\infty-H_k^\infty)\right|
+        \le C\frac{1+\log N}{N}.
+\end{equation}
+Here are the details of the gain that makes this uniform.
+For $0\le\tau\le1/N$ allow a complex disk of radius
+$\delta/q$ about $\tau$. In the end formulas use
+$v=\pm(1-(2k+1)\tau)$,
+$Y(1-v^2)=z(2k+1)(2-(2k+1)\tau)$,
+$\eta=z\tau$. With $\delta$ sufficiently small,
+$|1+d_m|\asymp J$ still holds and the square roots stay
+on the same sheet, also on the neighbouring arguments.
+For $k=0$ a missing link is omitted. The error of $d_m$
+from $Y(1-v^2)$ is $O(s^2+s/q)$ on these disks.
+
+\newpage
+In the notation of~\eqref{linres} write
+$f_0(d)=1/(\sqrt{1+d}(1+\sqrt{1+d}))$ here for the
+multiplier at $a=c=0$. From the explicit $j_a,\tilde j_a$,
+\[
+ f_a-f_0=O((s^2+s/q)J^{-2}),\qquad
+ g_a=O(sJ^{-3/2}).
+\]
+Each $d$ derivative gains $J^{-1}$; the denominators
+$l^2-a^2$ have magnitude comparable to $J$. In the
+divided differences, $\sum b_{mn}=O(p)$ and each
+$d_n-d_m=O(s)$. More precisely
+\[
+ \sum b_{mn}(d_n-d_m)=O(s^2),\qquad
+ \sum d^*_{mn}=O(s).
+\]
+Indeed the two squares differ by $O(s)$, the opposite
+increments sum to $O(s/q)$, and the mixed products
+are opposite imaginary multiples of the two squares.
+Taylor expansion through the first displacement in the
+$f_0$ divided difference and through the constant in the
+$g_a$ difference now gives
+\[
+ L_m-H_m=O((s^2+s/q)J^{-2}).
+\]
+Here $2\sum b_{mn}=d_m-a^2$ and
+$f_0(d)+df_0'(d)=(1+d)^{-3/2}/2$.
+Cauchy's estimate bounds the $\tau$ derivative by
+$C(qs^2+s)J^{-2}$. This sums up to $N$ as
+$O(1+\log N)$. The omitted end tails of the remainder
+cost $O(1/N)$ by the same undifferentiated bound.
+This proves~\eqref{joinL}, with a middle slot counted
+only once.
+
+For the smooth expressions compare midpoint errors, not
+sums. On $0\le a\le2N$ the integrand in the end variable
+$a=N(1-v)$ is
+\[
+ H(a)=\tfrac12(1+z(2a-a^2/N))^{-3/2}
+\]
+with mesh two. Split it by a smooth partition
+$\chi(a/N)+\chi(2-a/N)=1$, $\chi=1$ near zero and
+$\chi=0$ past $3/2$. Compare each end with
+$H_\infty(a)=(1+2za)^{-3/2}/2$. The integral of the
+absolute second derivative of the difference is $O(1/N)$.
+
+\newpage
+Indeed where the cutoff is one, interpolate $1/N$ from
+zero and differentiate twice in $a$. The derivative in
+the interpolation parameter is a constant times
+$za^2(1+z(2a-\tau a^2))^{-5/2}$; its second derivative
+in $a$ is bounded by $Cs(1+sa)^{-5/2}$.
+On the transition and beyond, separate estimates give
+$C a^{-2}(1+sa)^{-3/2}$. Integration gives the claim.
+The midpoint discrepancy of each difference is bounded by
+a constant times this integral. The continuous sums, with
+mesh factor $1/2$, are $N/(2(1+Y))$ for the finite
+interval and $1/(2z)$ for the two half-lines together.
+The infinite sum of $L_k^\infty$ is exactly $1/(2z)$
+by the telescope of Proposition~\ref{linheavy}, for each
+nonzero $z$ separately. We conclude
+\[
+ \sum_m L_m=\frac{N}{2(1+Y)}
+                  +O((1+\log N)/N).
+\]
+Multiplication by $4c$ and addition of the extreme
+correction gives~\eqref{joinheavy}.
+
+\textit{The axial response.}
+After the extraction the small slots together cost
+$O(Nr^2\sum p^{-2})=O(1/N)$ as in Theorem~\ref{spincut}.
+At $p$ bounded below, the leading term per scalar slot
+in $Z_{1,N}$ is $2/\sqrt{d_m}$ with error $O(1/p)$ by
+the local normalization in Theorem~\ref{linrate}. This is
+uniform since $a=O(s)$ and the squared links in units of
+$d_m$ differ from the constant symbol by $O(1/p)$.
+The extracted interior terms in this range cost at most
+\[
+ C\sum_{q\gtrsim1/s}\left(\frac1{sNq^5}+\frac1{Nq^4}\right).
+\]
+Replacing $d_m$ by $Y(1-v^2)$ changes the large-slot
+error by at most the same $O(1/p)$ per slot. Restoring the
+small slots of this leading term costs $O(1/s)$ before
+multiplication by $Nr^2$. Its full midpoint sum is
+$\pi/\xi+O(s^{-1/2})$ by the inverse square-root end-cell
+estimate. Since $Nr^2=s^2/N$, this proves~\eqref{joinax}.
+\end{proof}

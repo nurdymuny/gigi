@@ -1,0 +1,2598 @@
+\section{What the vacuum fast modes can distinguish}\label{app:vacuum}
+This appendix supplies the calculations behind \S\ref{sec:vacupdate}. The curvature reweighting,
+the one-loop response and the finite oscillator theorem have different hypotheses. I do not assume
+the effective action is a four-parameter family.
+\subsection{Which gradient?}
+If two rulers agreed before I put the fine structure back, what would make them keep agreeing? I work in the coordinates of \S6. I use its unsourced origin $M=0$, not the held field at $s=1.15$. The flat endpoint at winding one will enter only as a check on what a potential can represent.
+
+Let $t>0$ and let the three homogeneous rows $q_i$ take values in $\su(2)$ with orthonormal generators and cross-product bracket. Set $\omega=(\sph,1/\sph,1/\sph)$ and $F_i=\omega_iq_i-g[q_j,q_k]$ cyclically. The constant four-weight family is
+\[
+ V=\tfrac12(A|F_1|^2+B|F_2|^2+B|F_3|^2),\qquad
+ T=\tfrac12(C|\dot q_1|^2+D|\dot q_2|^2+D|\dot q_3|^2).
+\]
+All four weights are positive. Write $(x,y,z)=(\sqrt Cq_1,\sqrt D q_2,\sqrt D q_3)$. Then $V=|f|^2/2$ with
+\[
+ f=(ux-gp[y,z],\,vy-gq[z,x],\,vz-gq[x,y]),
+ \qquad
+ \begin{array}{ll}
+ u^2=At/C,&v^2=B/(tD),\\
+ p=\sqrt A/D,&q=\sqrt{B/(CD)} .
+ \end{array}
+\]
+Here $q$ without a subscript is a coefficient. For an $x$ variation $h$ and a $y$ variation $k$,
+\[
+ \dd(f^\flat)(h,k)=g(p-q)\langle h,[k,z]\rangle .
+\]
+Thus for $g\ne0$ this particular one-form is closed on an open set exactly when $p=q$, or $AC=BD$. In that case a primitive is $(u|x|^2+v|y|^2+v|z|^2)/2-gp\langle x,[y,z]\rangle$.
+
+
+The physical force in these coordinates is $-(Df)^Tf=-\nabla V$ for \emph{all} the weights. Its Jacobian is symmetric even at $A=4$, $B=C=D=1$. The skew part of the true force derivative therefore cannot detect that mismatch. Even $Df$ itself is symmetric at the origin. One must retain the bracket term or know how the two quadratic forms were identified.
+
+\paragraph{What exact static elimination preserves.}
+For a smooth energy $U(x,w)$ and a branch $U_w=0$ with invertible fast Hessian, the Hessian of the restricted energy is
+$U_{xx}-U_{xw}U_{ww}^{-1}U_{wx}$. For a fixed measure and a differentiable Gibbs integral the Hessian of $-\beta^{-1}\log\int e^{-\beta U}\dd w$ is
+$\langle U_{xx}\rangle-\beta\,\operatorname{Cov}(U_x,U_x)$. Both are symmetric. Neither identity enforces a relation with the kinetic metric.
+
+For an exact counterexample, start at unit weights and adjoin a real fast oscillator of frequency $\Omega+\lambda|F_1|^2$, with $\Omega,\lambda>0$. Freezing the slow variables and taking the fast ground energy adds precisely $\lambda |F_1|^2/2$ after a constant subtraction. The static surface with the original metric has $A=1+\lambda$, $B=C=D=1$. Even the first derivative of the oscillator frequency vanishes at zero. This is a static example, not a calculation of the Berger modes.
+
+\subsection{The quantity I can actually match}
+Use Yang--Mills frequency units, twice the reduced frequencies, and the same background $M=2gq_{\rm rows}$ as in \S6. For a fixed unit colour $T_0$ let $U_i=e_i\otimes T_0$. Index $1$ means axial and $2$ either one transverse direction. Put
+\[
+ c_1=2\sph,\quad c_2=c_3=2/\sph,\quad
+ k_i=c_i^2,\qquad \gamma=g_{\rm YM}^2/\Vol=8g^2.
+\]
+Hold these coordinates and the time normalization fixed. In this chart write the dressed inverse quadratic response through first order in $\gamma$ and through two time derivatives as
+\[
+ k_i+\gamma\HH_i-\zeta\{1+\gamma(\PP_i-\CC_i)\},
+ \qquad \zeta=\text{squared external Yang--Mills frequency}.
+\]
+Here $\HH$ is the curvature of the fast zero-point energy in $M$, $\PP$ the pair inertia and $\CC$ the Gauss contact, with the volume absorbed into $\gamma$. The sign is that of the \emph{Lagrangian} inertia. In Section 6 the inverse kinetic metric in the Hamiltonian has the opposite first variation. In reduced units $\gamma\HH_i/4=2g^2\HH_i$, as required.
+
+At this order define the four weights by fitting these quadratic coefficients: $A=1+\gamma\HH_1/k_1$, $B=1+\gamma\HH_2/k_2$, $C=1+\gamma(\PP_1-\CC_1)$, $D=1+\gamma(\PP_2-\CC_2)$. The signed test is
+\begin{equation}\label{test}
+ \log\frac{AC}{BD}=\gamma\,\mathcal L+O(\gamma^2),\qquad
+ \boxed{\mathcal L=\frac{\HH_1}{k_1}-\frac{\HH_2}{k_2}
+       +\PP_1-\PP_2-\CC_1+\CC_2.}
+\end{equation}
+A common fractional stiffness and a common inertia shift cancel separately. A frequency shift alone measures a difference of stiffness and inertia corrections, not this sum. A quadratic fit does not identify cubic and quartic vertices. Nor is this a test invariant under independent redefinitions of the original rows.
+
+\paragraph{Two exact controls.}
+At the round origin, with a symmetry-preserving prescription, rotation symmetry equates the two directions term by term. In contrast, even there the \emph{global} fast potential cannot be a constant plus a reweighting of the three curvature squares. Here is the obstruction for any $t$.
+
+\begin{prop}[Flat endpoints]\label{flat}
+The difference in the reduced fast harmonic zero-point sums, winding one minus zero, after removing a common spectral regulator is
+\[
+ -c_-=-\frac{\sqrt{t+8}-\sqrt t}{2}.
+\]
+\end{prop}
+\begin{proof}
+Gauge transport by the group coordinate intertwines the full physical slice spectra at the two flat endpoints~\cite{rungs}. The difference of fast traces is therefore the negative of the difference of omitted homogeneous traces. Put $u=\sqrt t$, $v=1/\sqrt t$. The reduced origin frequencies are $u$ three times and $v$ six times. At winding one the six normal frequencies are $c_-$, $c_-+u$, twice $u+v$ and twice $2v$. These also follow from the absolute eigenvalues of the neutral block $\left(\begin{smallmatrix}u&-\sqrt2\\-\sqrt2&0\end{smallmatrix}\right)$, two rank-one blocks $\left(\begin{smallmatrix}u&1\\1&v\end{smallmatrix}\right)$ and the two tensor entries $2v$. Half the difference of the finite sums is $c_-$. Use a common spectral multiplier tending to one, so the full traces cancel before it is removed.
+\end{proof}
+At $t=1$ this gives $-1$ in reduced units, or $-2$ in Section 6's $E_0$. Every $F_i$ vanishes at both endpoints. The fast correction compensates the change of split; it is not a physical energy difference of gauge-equivalent vacua. No continuation through a rank-changing slice was assumed.
+
+\subsection{A fast pair that distinguishes the directions}
+I need both the frequencies and the matrix elements. The spectrum itself is classical; compare Capoferri and Vassiliev~\cite[Theorem D.1, crediting Gibbons]{curl} with $a=\sqrt t$ and the opposite curl orientation. I give the block argument to fix the polarization and multiplicity.
+
+\paragraph{Vacuum blocks.}
+In left sector $j\ge1$ put $\ell=j/2$, $S_i=\mathrm i(e_i\times\,\cdot\,)$ and let $J_i$ be the spin-$\ell$ matrices. Suppress colour and the left multiplicity $j+1$. The vacuum curl is
+\[
+ L=-\diag(c_i)-2(S_1J_1/\sph+S_2J_2+S_3J_3).
+\]
+The Hessian on the slice is the restriction of $L^2$ to the nonzero curl eigenspaces. With $m=S_1+J_1$ denoting the total weight, order the form components $+1,0,-1$. For $|m|\le\ell-1$ the diagonal is $(-2m/\sqrt t,-2\sqrt t,2m/\sqrt t)$. The upper and lower links have entries $-\sqrt{2(\ell(\ell+1)-m(m\mp1))}$ respectively. The remaining corner entry is zero. One eigenvalue is longitudinal zero. Taking the trace and the sum of principal minors gives the following list, with absent rows deleted at the ends:
+\[
+\begin{array}{cl}
+ |m|=\ell+1&-(2\ell+2)/\sqrt t\\
+ |m|=\ell&-2\sqrt t-2\ell/\sqrt t\\
+ |m|\le\ell-1&-\sqrt t\ \pm\sqrt{t+4[\ell(\ell+1)-(1-1/t)m^2]} .
+\end{array}
+\]
+
+
+\begin{prop}[Bottom frequencies and a selection rule]\label{first}
+For $t>1$ the only candidate fast frequencies at or below $w=3/\sqrt t$ are the two $j=1$ extremes at $w$ and the $j=2,m=0$ branch at $b=\sqrt{t+8}-\sqrt t$ when $b\le w$. The fast minimum is exactly $\min(b,w)$. Let $K$ be the slice Hessian, and let $K'_i$ be its derivative along $U_i$ in a parallel orthonormal slice frame. The compression of the derivative to the $b$ branch vanishes. Inside the two extreme $w$ modes the squared Hilbert--Schmidt norms, including colour and left multiplicity, are
+\begin{equation}\label{strength}
+ \W_1=8(2w+c_1)^2=\frac{32(t+3)^2}{t},\qquad \W_2=0.
+\end{equation}
+\end{prop}
+\begin{proof}
+For $\ell\ge3/2$ the interior radicand satisfies
+\[
+ t[\ell(\ell+1)-(1-1/t)m^2]\ge t(3\ell-1)+(\ell-1)^2
+ \ge 7t/2+1/4>3t/2+9/4 .
+\]
+This is precisely the strict comparison of the smaller absolute interior eigenvalue with $w$. The other edges follow directly from the list. The two candidate branches meet at $t=9/2$ and cannot mix across $j$.
+
+Let $\Gamma$ be the gauge derivative, $H$ the full spatial Hessian and $W_i=(e_i\times\,\cdot\,)\otimes\ad_{T_0}$, with identity on the right spin. At zero, $H\Gamma=0$, so differentiating the moving slice contributes nothing at first order in a parallel frame. From $B_i=-c_i M_i+[M_j,M_k]$ cyclically and $H=L_M^2+*[B,\,\cdot\,]$ in component notation one gets
+\begin{equation}\label{vertex}
+ \langle a,K'_i d\rangle=(\lambda_a+\lambda_d-c_i)\langle a,W_i d\rangle
+\end{equation}
+for signed curl eigenvalues. Indeed the two curl factors give the first two terms and the magnetic Hessian contributes $-c_i W_i$.
+
+The $m=0$ spatial state has equal outer amplitudes. Its $S_1$ expectation is zero and the other two generators change weight. In the extreme doublet the weights differ by three, so neither transverse generator connects them or has a diagonal entry. The axial generator has eigenvalues $\pm1$. There are two extreme weights, two left copies and $\|\ad_{T_0}\|_F^2=2$, giving~\eqref{strength}. This trace uses the complexification of a real block, not a further doubling.
+\end{proof}
+
+\paragraph{A useful comparison.}
+Both $b$ and $w$ exceed $2/\sqrt t$ strictly for $t>1$. For $b$, square $\sqrt{t+8}>\sqrt t+2/\sqrt t$. Thus the smallest reduced fast quantum costs more than one transverse slow quantum. This fact will matter for the physical singlets, though it gives no such guarantee for a single axial coordinate.
+
+\subsection{What the pair does at nonzero frequency}
+Let $\mu_a=\Omega_a^2$ denote the positive slice eigenvalues and $\Delta_{ad}=\Omega_a+\Omega_d$. In sums over ordered indices $a,d$ within a right block, include colour and multiply by $j+1$ once; write this convention as $\sum'$. For a single sum it has the same meaning. The Gaussian pair response after static subtraction is
+\begin{equation}\label{pole}
+ P_i(\zeta)=\frac14\sum_{a,d}'\frac{|(K'_i)_{ad}|^2}
+ {\Omega_a\Omega_d\Delta_{ad}(\Delta_{ad}^2-\zeta)} .
+\end{equation}
+Use complete finite blocks first, including the two bottom branches. The oscillator vertex $y^TK'_iy/2$ creates an unordered normalized pair with amplitude $(K'_i)_{ad}/(2\sqrt{\Omega_a\Omega_d}\sqrt{1+\delta_{ad}})$ in a real basis. Multiply its square by $2\Delta_{ad}/(\Delta_{ad}^2-\zeta)$, subtract the value at zero, divide by $\zeta$ and convert to ordered pairs. This gives~\eqref{pole}, including the identical-pair factor. The uncut value per block at zero is precisely the pair inertia of~\cite{kinetic} in the $\gamma$ convention. The static contribution must not be added twice.
+
+\begin{theorem}[An axial pole]\label{resonance}
+For $t>1$ the first nonzero pair pole in the axial response is at $\zeta_*=36/t$. In a neighbourhood of it,
+\[
+ P_1(\zeta)-P_2(\zeta)
+ =\frac{R_t}{\zeta_*-\zeta}+\text{regular part},\qquad
+ R_t=\frac{\W_1}{8w^3}=\frac{4\sqrt t(t+3)^2}{27}.
+\]
+The coefficient is unchanged in the once-subtracted difference $[P_1(\zeta)-P_1(0)]-[P_2(\zeta)-P_2(0)]$ for the infinite tower.
+\end{theorem}
+\begin{proof}
+The only lower candidate is the $b,b$ pair, whose vertex is zero. A mixed pair involving $b$ must stay in $j=2$. The next frequency there is at least $4/\sqrt t$, by the list, and $b>2/\sqrt t$. Hence such a pair is strictly above $2w$. Proposition~\ref{first} leaves just the two extremes, with the stated coefficient. At fixed $t$ the block frequencies grow as $j$, the squared norm of the vertex with left multiplicity is $O(j^4)$ by~\eqref{vertex}, and subtraction gives a denominator of order $j^7$ on compact sets away from poles. The remainder converges normally. A constant contact cannot cancel the pole.
+\end{proof}
+
+At $t=3$, $\zeta_*=k_1=12$ and $R_3=16/\sqrt3$. Thus the \emph{bare axial coordinate} is exactly resonant with a fast pair in this response. If the regular part is finite and analytic there, multiplying the axial equation by $\zeta-12$ gives
+\[
+ (\zeta-12)^2=12\gamma R_3+O(\gamma|\zeta-12|),
+ \qquad \zeta_\pm=12\pm\sqrt{12\gamma R_3}+O(\gamma)
+\]
+in the one-loop pole equation. The two roots follow by rescaling $\zeta-12$ by $\sqrt\gamma$; each limiting root is simple. These are not two physical singlet masses. This conclusion does not assign a value to the static finite part.
+
+
+\subsection{A scale-by-scale test at zero external frequency}
+A pole does not settle a static matching question. I now use the actual proper-time kernels of~\cite{proper}, evaluated at the unsourced origin. Write $\sigma>0$ for the lower proper-time cutoff, not the source. Use the transported slice $K$ and
+\[
+ Q_{i,a}=\langle\Gamma_i'{}^*a,(\Gamma^*\Gamma)^{-1}\Gamma_i'{}^*a\rangle,\qquad
+ E_\sigma(M)=-\frac{1}{4\sqrt\pi}\int_\sigma^\infty
+       r^{-3/2}\tr_{\rm fast}e^{-rK(M)}\,\dd r .
+\]
+The inverse is on $j\ge1$, and the fast trace includes left multiplicity. Define $\HH_i=\partial_i^2 E_\sigma(0)$ and
+\begin{align*}
+ \PP_i&=\frac{1}{4\sqrt\pi}\int_\sigma^\infty r^{3/2}
+ \sum_{a,d}' |(K'_i)_{ad}|^2\int_0^1 x(1-x)e^{-r[x\mu_a+(1-x)\mu_d]}\dd x\,\dd r,\\
+ \CC_i&=\frac32\sum_a'Q_{i,a}\frac{\operatorname{erfc}(\sqrt{\sigma\mu_a})}{\sqrt{\mu_a}}.
+\end{align*}
+This fixes the regulator, including the contact profile. It is a mathematical prescription, not a proof that a unique continuum matching scheme has this profile. In particular I do not splice a heat-weighted energy to a proper-time contact. The kinetic integral at $\sigma=0$ on a finite block agrees with~\eqref{pole} at zero: the inner integral after the $r$ integration uses
+$\int_0^1 x(1-x)[x u^2+(1-x)v^2]^{-5/2}\dd x=4/[3uv(u+v)^3]$, by direct substitution.
+
+\begin{theorem}[Matching is not an identity of the shells]\label{shell}
+Let $\mathcal L_t(\sigma)$ be~\eqref{test} for these three kernels. For each $t>1$ neither $\mathcal L_t$ nor its logarithmic derivative vanishes identically on any open cutoff interval. In particular a single common rescaling cannot preserve matching at every scale. At $t=1$ the difference is identically zero.
+\end{theorem}
+
+\begin{proof}
+Use the normalized contribution of a shell
+\[
+ F_t(\sigma)=\frac{4\sqrt\pi}{\sqrt\sigma}
+ \left(-\frac{\dd}{\dd\log\sigma}\mathcal L_t(\sigma)\right).
+\]
+For $\delta=|\mu_a-\mu_d|$ put $y=\sigma\delta$, $\psi(y)=(1-e^{-y})/y$, and
+$\phi(y)=[(y-2)+(y+2)e^{-y}]/y^3$, extended at zero by $1$ and $1/6$. The functions are the integrals of $e^{-xy}$ and $x(1-x)e^{-xy}$ on $[0,1]$. Write $F_t=F_{t,1}-F_{t,2}$. Differentiating the lower endpoints and taking two derivatives of the heat trace yields
+\begin{align}
+ F_{t,i}={}&\sum_a'\left(\frac{(K_i'')_{aa}}{k_i}-6Q_{i,a}\right)e^{-\sigma\mu_a}\nonumber\\
+ &+\sum_{a,d}' |(K'_i)_{ad}|^2 e^{-\sigma\min(\mu_a,\mu_d)}
+ \left[\sigma^2\phi(y)-\frac{\sigma}{k_i}\psi(y)\right].\label{flow}
+\end{align}
+Indeed the heat trace has second derivative $-\sigma\tr K_i''e^{-\sigma K}$ plus $\sigma^2\int_0^1\tr K_i'e^{-x\sigma K}K_i'e^{-(1-x)\sigma K}\dd x$. This accounts for the minus sign on the static mixing term. The $-6$ is the derivative of the stated contact with the same normalization.
+
+For different eigenvalues, the bracket times the exponential in~\eqref{flow} is exactly
+\begin{equation}\label{divided}
+ e^{-\sigma\mu_<}\left(\frac1{\delta^2}-\frac{2}{\sigma\delta^3}-\frac1{k_i\delta}\right)
+ +e^{-\sigma\mu_>}\left(\frac1{\delta^2}+\frac{2}{\sigma\delta^3}+\frac1{k_i\delta}\right).
+\end{equation}
+For equal eigenvalues it is $e^{-\sigma\mu}(\sigma^2/6-\sigma/k_i)$. Thus only an internal matrix element within one eigenspace can produce a quadratic power multiplying the exponential.
+
+At $\mu_*=9/t$ the coefficient of $\sigma^2 e^{-\sigma\mu_*}$ in $F_t$ is exactly $\W_1/6>0$ by~\eqref{strength}, even at $t=9/2$. If $b^2<\mu_*$ the only lower exponential has coefficient $a_0+a_1/\sigma$, since its internal vertex vanishes. If this coefficient is nonzero it dominates at large $\sigma$; otherwise the positive quadratic term dominates. No other contribution can cancel it identically.
+
+For clarity, these comparisons need no uniform gaps between large eigenvalues. Use~\eqref{divided} only for the finitely many blocks meeting the two low branches. The original integral forms bound the high blocks by a polynomial in $j$ and $|\sigma|$ times $\exp(-c j^2\operatorname{Re}\sigma)$ for sufficiently large $j$ on compact subsets of the right half-plane. Indeed $\Gamma^*\Gamma$ grows as $j^2$, $\Gamma'$ is bounded, $H=O(j^2)$, $H'=O(j)$, and differentiation of the slice projection gives polynomial bounds. This also justifies the trace derivatives locally at the vacuum. The sum is real analytic for positive $\sigma$. Nonvanishing somewhere therefore excludes an interval of zeros. The round case follows from symmetry, not by taking the isolated residue alone at $t=1$.
+\end{proof}
+
+\paragraph{Finite steps, not just an infinitesimal test.}
+For any fixed $a>1$, $\mathcal L_t(\sigma)-\mathcal L_t(a\sigma)$ cannot vanish on an interval when $t>1$. Otherwise analyticity and iteration would give $\mathcal L_t(\sigma)=\lim_{n\to\infty}\mathcal L_t(a^n\sigma)=0$ at every $\sigma$. Thus even equal-ratio proper-time steps fail to preserve matching except possibly at isolated scales. This statement is about the first-order coefficient.
+
+At $t=3$ the exact coefficient of $e^{-3\sigma}$ in~\eqref{flow} is
+$64\sigma^2-32\sigma+a_2+a_3/\sigma$. Its quadratic term is a second way to see the very same matrix element as the pole. It is \emph{not} the leading exponential. To get the sign one must keep the lower mode and the moving slice.
+
+
+\subsection{Which branch the measurement sees}\label{sec:crossing}
+At $t_0=9/2$ the signed curl eigenvalues are $+\sqrt2$ and $-\sqrt2$.
+It is their \emph{absolute values} that meet. Write
+$\mu=b^2$, $\nu=w^2=9/t$ and $\Delta=\nu-\mu$. Then
+\[
+ \mu(t_0)=\nu(t_0)=2,\qquad
+ \mu'(t_0)=-4/15,\quad \nu'(t_0)=-4/9,\quad \Delta'(t_0)=-8/45 .
+\]
+The bottom changes from $j=2$ to $j=1$. Yet the first axial pole in
+Theorem~\ref{resonance} follows $j=1$ on \emph{both} sides. At the tie
+$\W_1=400$, $\W_2=0$, $\zeta_*=8$ and $R_{t_0}=25/\sqrt2$.
+The extra states add no weight to this pole: the internal $b$ vertex is
+zero and the mixed vertex is forbidden by left translations. This is a
+selection rule for a one-particle matrix element. It does not forbid mixing
+of two different pairs that are both singlets.
+
+To compare the static calculation with matching, put
+\[
+ D_t^{\rm st}=\HH_1/k_1-\HH_2/k_2,\qquad
+ G_t=\frac{4\sqrt\pi}{\sqrt\sigma}
+       \left(-\frac{\dd D_t^{\rm st}}{\dd\log\sigma}\right).
+\]
+Thus $G_t$ keeps just the static terms of $F_t$. Large $\sigma$ selects
+the low end of the spectrum; removing the cutoff means the opposite limit.
+
+\begin{theorem}[Signs at the low end]\label{sign}
+In the prescription of Theorem~\ref{shell}, for each fixed $t>1$ and all
+sufficiently large $\sigma$,
+\[
+ \operatorname{sgn} F_t=\operatorname{sgn}\mathcal L_t
+ =\begin{cases}-1&1<t<t_0,\\+1&t\ge t_0,\end{cases}
+ \qquad G_t<0,\qquad D_t^{\rm st}<0 .
+\]
+\end{theorem}
+\begin{proof}
+The $w$ branch contributes a leading positive quadratic power to $F_t$
+but a negative linear power to $G_t$. To compare these with the constant
+term from $b$ I need the motion of the slice.
+
+\paragraph{Moving the slice.}
+Let $a$ be a unit eigenvector of $H(0)$ with eigenvalue $\mu>0$ and write $\Gamma=\Gamma(0)$. Its derivative in a parallel slice frame is $a'=-\Gamma(\Gamma^*\Gamma)^{-1}\Gamma_i'{}^*a$. This is frame transport, not differentiation of individual eigenvectors of $K$. Hence $\|a'\|^2=Q_{i,a}$. Gauge covariance gives
+\[
+ H(M)\Gamma(M)\xi=[\nabla E_{\rm mag}(M),\xi],\qquad
+ H'_i\Gamma+H\Gamma'_i=k_i\Gamma'_i
+\]
+at the derivative step, since the homogeneous magnetic Hessian acts by $k_i$ on $U_i$. The first identity follows by differentiating the covariant gradient along a gauge orbit. In the rank-one direction $U_i$ the second magnetic-field derivative is zero, so $H_i''=2W_i^2$. Differentiate $\langle a,H a\rangle$ twice. The frame acceleration contributes $-2\mu Q_{i,a}$, the cross term $-4(k_i-\mu)Q_{i,a}$ and $\langle a',H a'\rangle=0$. Thus
+\begin{equation}\label{motion}
+ (K_i'')_{aa}=2\|W_i a\|^2+(2\mu-4k_i)Q_{i,a}.
+\end{equation}
+In particular differentiating a fixed compression twice would give the wrong account.
+
+\paragraph{The bottom branch.}
+Use the $j=2$, $m=0$ spatial eigenvector $(h,l,h)$, with
+\[
+ l=-bh/2,\qquad h^2=\frac4{8+b^2},\qquad
+ \mu=b^2,\qquad \delta=(2\sqrt t+2/\sqrt t)^2-\mu .
+\]
+Factor out the three left copies and the colour trace $2$. Define $R_i$ as the remaining squared norm of $W_i$ on the spatial state, $q_i^*$ as the remaining contact, and $T_i$ as the summed squared off-diagonal vertex to the other physical modes. Directly,
+\[
+\begin{array}{c|ccc}
+ i&R_i&q_i^*&T_i\\ \hline
+ 1&2h^2&l^2/8&0\\[2pt]
+ 2&1-h^2&h^2/[4(1+1/t)]&
+ (b-2\sqrt t-4/\sqrt t)^2(l+\sqrt t\,h)^2/(1+t)
+\end{array}
+\]
+To see the contact, the scalar gauge Laplacian at right weight $r$ is $4[2-(1-1/t)r^2]$. Extracting the axial row selects $r=0$; a real transverse row selects $r=\pm1$ with total squared amplitude $h^2$. The axial spin generator takes the symmetric outer components to the antisymmetric longitudinal direction. The transverse generator sends them into $m=\pm1$: in each block its amplitudes are $(l,h)/\sqrt2$ up to an overall phase, in the order (outer, axial). The physical unit vector is $(1,\sqrt t)/\sqrt{1+t}$. Projecting and using~\eqref{vertex} gives $T_2$. These statements use consistent positive ladder phases in the curl block.
+
+From~\eqref{flow}--\eqref{motion}, the constant coefficient of $e^{-\sigma\mu}$ for each direction, divided by six, is
+\begin{equation}\label{low}
+ A_i^*=\frac{2R_i}{k_i}
+  +\left(\frac{2\mu}{k_i}-10\right)q_i^*
+  +2T_i\left(\frac1{\delta^2}-\frac1{k_i\delta}\right).
+\end{equation}
+The factor two in the last term counts both ordered entries. For the static
+shell the corresponding coefficient is
+$A_i^{\rm st}=A_i^*+6q_i^*-2T_i/\delta^2$:
+remove the contact and the pair inertia in~\eqref{flow}.
+
+\paragraph{A rational sign test.}
+On $1<t\le t_0$ put $p=\sqrt t\,b=8/(1+\sqrt{1+8/t})$ and $y=p-2$.
+Then $0<y\le1$, $t=p^2/[2(4-p)]$, $\mu=2(4-p)$ and $h^2=2/(8-p)$.
+Writing $N=p^2-2p+8$, substitution gives
+\[
+ q_1^*=\frac{4-p}{8(8-p)},\quad q_2^*=\frac{p^2}{2(8-p)N},
+ \qquad A_1^*=-\frac{(4-p)(p-2)(p+4)}{(8-p)p^2}<0 .
+\]
+Here $q_2^*>q_1^*$: they agree at $p=2$, then the first decreases
+and the second increases ($p^2/N$ increases). Let $U_2$ be $A_2^*$ with
+the $T_2$ term omitted. Then
+\[
+ U_2=\frac{p^2(p-2)(12-y^2)}{2(8-p)(4-p)N}>0,\qquad
+ \frac{2T_2}{k_2\delta U_2}
+ =\frac{4y(4+y^2)^2}{(y^2+y+2)(6+y)(12-y^2)}
+ \le\frac{25}{66}<1 .
+\]
+Indeed $\delta=8(p^2-3p+4)(p+4)/[(4-p)p^2]$ and
+$T_2=64(p^2-4p+8)^2(p-2)^2/[(4-p)p^2(8-p)N]$;
+use $y^2+y+2\ge4y$. Thus $A_2^*\ge U_2-2T_2/(k_2\delta)>0$, and
+\[
+ A_1^{\rm st}-A_2^{\rm st}
+ =A_1^*-\left(U_2-\frac{2T_2}{k_2\delta}\right)+6(q_1^*-q_2^*)<0 .
+\]
+This settles the leading coefficients when $\mu<\nu$. When $\nu\le\mu$,
+the $w$ terms dominate, even at equality, by~\eqref{flow}:
+\[
+ F_t\sim\frac{\W_1}{6}\sigma^2 e^{-\nu\sigma},
+ \qquad G_t\sim-\frac{\W_1}{k_1}\sigma e^{-\nu\sigma}.
+\]
+Finally all the regulated terms vanish at infinity, so
+\[
+ (\mathcal L_t,D_t^{\rm st})(\sigma)=\frac1{4\sqrt\pi}
+ \int_\sigma^\infty r^{-1/2}(F_t,G_t)(r)\,\dd r .
+\]
+Integration preserves each eventual sign.
+\end{proof}
+
+\paragraph{Two distinct changes of sign.}\label{par:tworoots}
+Fix any compact stretch interval in $(1,\infty)$ with $t_0$ in its interior.
+For all sufficiently large $\sigma$, the shell $F_t(\sigma)$ and its
+integrated tail $\mathcal L_t(\sigma)$ each have exactly one zero in this
+interval, denoted by $t_F$ and $t_{\mathcal L}$ respectively. Put
+$A(t)=6(A_1^*-A_2^*)$, $B(t)=\W_1/6$. For either zero,
+\[
+ t_\bullet=t_0-\frac{45}{8\sigma}
+ \left(2\log\sigma+\log\frac{B(t_0)}{-A(t_0)}+o(1)\right).
+ \qquad
+ t_{\mathcal L}-t_F=\frac{45}{8}\frac{\log\sigma}{\sigma^2}
+                       +O(\sigma^{-2}) .
+\]
+In particular the shell is already positive on a short interval where
+the integrated tail is still negative.
+
+\begin{proof}
+On a small fixed interval about $t_0$, the two leading terms are
+\[
+ F_t=e^{-\mu\sigma}\big[A(t)+O_{C^1}(\sigma^{-1})\big]
+     +e^{-\nu\sigma}\sigma^2\big[B(t)+O_{C^1}(\sigma^{-1})\big].
+\]
+The error notation controls one $t$ derivative \emph{inside} the brackets.
+Use~\eqref{divided} in the bottom blocks: all other eigenvalues there
+stay separated from the two low ones and no denominator uses $\Delta$.
+Absorb the remaining exponentially smaller terms into the first bracket.
+For high blocks a stretch derivative in the heat integrals costs only
+polynomial factors in $j,\sigma$ by Duhamel's formula, since the block
+derivative is $O(j^2)$ and the heat bound is uniform nearby. On compact
+subintervals away from $t_0$ the sign argument above is uniform by the
+strict gap from the leading branch and the same high-block estimate.
+
+For $4\sqrt{\pi\sigma}\mathcal L_t$ the same formula holds with $A,B$
+replaced by $A/\mu,B/\nu$. Indeed put $r=\sigma+u$ in the integral;
+the residual factors $(1+u/\sigma)^{-1/2}$ and $(1+u/\sigma)^{3/2}$
+may be replaced by one at cost $O_{C^1}(1/\sigma)$ after integration
+against the decaying exponentials in $u$. Thus each zero solves
+\[
+ \sigma\Delta(t)=2\log\sigma+\log\frac{B(t)}{-A(t)}
+                  +\eta(t)+O_{C^1}(\sigma^{-1}),
+ \qquad
+ \eta=\begin{cases}0&\text{shell},\\
+                 \log(\mu/\nu)&\text{tail}.\end{cases}
+\]
+The derivative of the left side is negative of order $\sigma$; that
+of the right side is bounded. The endpoint signs prove existence and
+uniqueness. Taylor expansion first gives $|t_\bullet-t_0|=O(\log\sigma/\sigma)$,
+then the stated common location since $\eta(t_0)=0$. At $t_{\mathcal L}$,
+$\log(\mu/\nu)=-\Delta/\nu+O(\Delta^2)=-(\log\sigma)/\sigma+O(1/\sigma)$.
+Subtracting the equations and using
+$\Delta'=-8/45+O(\log\sigma/\sigma)$ between the roots gives their separation.
+\end{proof}
+
+The static shell has no such zero near $t_0$. Its two terms have leading
+coefficients $6(A_1^{\rm st}-A_2^{\rm st})$ and $-\sigma\W_1/k_1$,
+both negative there. At $t_0$ these are $-3061/462$ and $-200\sigma/9$.
+Their magnitudes become comparable when $\sigma\Delta=\log\sigma+O(1)$,
+not $2\log\sigma+O(1)$. Neither comparison is a phase transition.
+
+
+\paragraph{A regulator sensitivity, not a second physical prediction.}
+There is a choice in the contact prescription explicitly raised in~\cite{proper}. Replace only $\operatorname{erfc}(\sqrt x)$ by the normalized upper incomplete gamma function
+\[
+ \frac{\Gamma(3/2,x)}{\Gamma(3/2)}
+ =\operatorname{erfc}(\sqrt x)+\frac{2\sqrt{x}}{\sqrt\pi}e^{-x},
+ \qquad x=\sigma\mu_a .
+\]
+The $-6Q_{i,a}$ in~\eqref{flow} becomes $-12\sigma\mu_a Q_{i,a}$. No quadratic power is introduced, so the nonidentity proof still works. But at $t=3$ the leading term of $F_3$ is now
+$72\sigma b^2(q_2^*-q_1^*)e^{-\sigma b^2}>0$, since $q_2^*>9/128$ and $q_1^*<1/32$. The low-end sign reverses. This one-term change is a sensitivity comparison, not a derivation of a second consistent action. A physical interpretation of that sign requires the regulator of the contact to be fixed together with the other terms.
+
+
+\subsection{The static logarithm on a moving slice}\label{sec:movlog}
+The numerical agreement of two fitted slopes does not justify differentiating an on-shell
+identity off shell. Here I can bound that error for the proper-time static curvature at the origin.
+This calculation is at fixed $t$, for the $SU(2)$ magnetic Hessian, with all $j\ge1$ included.
+
+\begin{theorem}[Common static divergence]\label{movlog}
+For the proper-time energy $E_\sigma$ above and the two vacuum directions,
+\[
+ \frac{\HH_i(\sigma)}{k_i}
+ =\frac{(22/3)\Vol}{16\pi^2}\log\sigma+h_i^{\rm fin}+O_t(\sqrt{\sigma})
+ \qquad (\sigma\downarrow0).
+\]
+In particular the difference of the normalized static curvatures has an absolutely convergent
+proper-time integral after subtracting the two integrands, with no logarithm left to fit.
+\end{theorem}
+\begin{proof}
+Take a small fixed neighbourhood of zero among homogeneous backgrounds $M$. Write
+$\Gamma=d_M$ on adjoint scalars, $D=\Gamma^*\Gamma$, $H$ for the unreduced magnetic Hessian,
+$L=H+\Gamma\Gamma^*$ on one-forms, $P$ for projection off $\operatorname{im}\Gamma$, and
+$K=PHP$ on that slice. All inverse powers in the block argument are on the fast subspace.
+Let $E$ denote the covariant magnetic gradient, not the energy. Gauge covariance gives the
+off-shell identity $H\Gamma=\Gamma'_E$, where $\Gamma'_E\xi=[E,\xi]$.
+In the orthogonal decomposition into the slice and the range of the isometry $\Gamma D^{-1/2}$,
+\[
+ L=\begin{pmatrix}K&X\\X^*&D+Y\end{pmatrix},\qquad
+ X=P\Gamma'_E D^{-1/2},\qquad
+ Y=D^{-1/2}\Gamma^*\Gamma'_E D^{-1/2}.
+\]
+They are small in high sectors, not identically zero.
+
+\paragraph{The trace comparison.}
+Let $\operatorname{Tr}_f$ include all fast multiplicities. For heat time $r\downarrow0$,
+\begin{equation}\label{eq:heatcomp}
+ \operatorname{Tr}_f e^{-rK}
+ =\operatorname{Tr}_f e^{-rL}-\operatorname{Tr}_f e^{-rD}
+    +r\operatorname{Tr}_f(Y e^{-rD})+O_{C^2}(r^{3/2}) .
+\end{equation}
+The norm here includes two background derivatives. For details, in sector $j$ the two
+diagonal unperturbed blocks are bounded below by $c j^2$ on a sufficiently small neighbourhood.
+At zero this follows from the scalar Casimir and the curl list; perturbation is $O(j|M|+|M|^2)$
+in bounded coordinates, including the slice rotation. Indeed $\Gamma/j$ and $D/j^2$ have
+uniformly bounded derivatives and $D/j^2$ is uniformly invertible. Thus $D^{-1/2}=O(1/j)$,
+$P'=O(1/j)$, and one may use the isometry $P(M)P(0)[P(0)P(M)P(0)]^{-1/2}$
+on the initial slice. This gives $O(j)$ bounds for the first two derivatives of the diagonal
+blocks and $O(1/j)$ for $X,Y$ including those derivatives. Decrease the neighbourhood for the
+finitely many low sectors.
+
+Expand the heat trace about $\operatorname{diag}(K,D)$ once by Duhamel's formula.
+Only $Y$ contributes to the linear trace. The remainder has two insertions of the block
+perturbation and a time simplex of area $r^2/2$. Two more background derivatives can hit
+the insertions or the heat factors; differentiating a heat factor costs at most a constant
+times $rj$ per insertion. With dimension $O(j^2)$ including multiplicity, the bound is
+\[
+ C r^2\sum_{j\ge1}j^2 j^{-2}(1+rj)^2 e^{-c r j^2}=O(r^{3/2}).
+\]
+This proves~\eqref{eq:heatcomp} without differentiating individual eigenvectors at a crossing.
+
+\paragraph{The linear trace cannot be discarded.}
+Taking real traces, using $D'_E=\Gamma^*\Gamma'_E+(\Gamma'_E)^*\Gamma$ and cycling the
+trace gives
+\[
+ \operatorname{Tr}_f(Y e^{-rD})
+ =-\frac12\int_r^\infty
+        \frac{\partial_E\operatorname{Tr}_f e^{-pD}}p\,\dd p .
+\]
+Here $\partial_E$ differentiates the background in the direction $E(M)$ at the given $M$.
+The scalar connection Laplacian has no connection dependence in its first two integrated
+heat coefficients. In dimension three the derivative of its full heat trace is therefore
+$O_{C^2}(p^{1/2})$ near zero. Deleting $j=0$ changes this derivative by $O_{C^2}(p)$:
+its matrix has fixed dimension before compression. At infinity the fast trace derivatives
+decay exponentially. Thus the linear trace is bounded with two derivatives, and its
+contribution in~\eqref{eq:heatcomp} is $O_{C^2}(r)$, smaller than the $r^{1/2}$ term sought.
+
+For these ordinary differential Laplacians the heat expansion is used with finitely many
+parameter derivatives. The metric and principal symbol are fixed; the local Gaussian
+parametrix has the same distance function for every $M$. Its transport equations have smooth
+coefficients with bounded derivatives on a compact parameter ball. Taking three derivatives
+of a sufficiently long truncation leaves a uniformly integrable remainder of the required
+order by convolution with the heat kernel (derivatives of the operator have order at most
+one). This use of the local expansion is for $L,D$, not an assumption that $K$ is local.
+
+\paragraph{The coefficient.}
+In the full traces of $L$ and $D$, the gauge-dependent coefficient at $r^{1/2}$ follows from
+the Laplace-type heat formula~\cite[Eqs.~(4.26)--(4.28)]{HeatManual}. For clarity, set
+$S_F=\sum_{i,j}|F_{ij}|^2$ with ordered indices for the background curvature, so
+$S_F=4E_{\rm mag}$ for magnetic energy density. The one-form Laplacian has the Ricci
+term and the gauge endomorphism with entries $-2\operatorname{ad}F_{ij}$, from commuting
+covariant derivatives and the magnetic Hessian. Its squared gauge trace is $4\kappa_{\rm ad}S_F$.
+The connection-curvature trace in the one-form minus scalar difference is
+$-(3-1)\kappa_{\rm ad} S_F$. Cross terms vanish by the colour trace, and integrated
+divergences vanish on the closed sphere. Thus the gauge-dependent density, before
+the factor $(4\pi)^{-3/2}$, is
+\[
+ \left(\frac{4}{2}-\frac{3-1}{12}\right)\kappa_{\rm ad} S_F
+   =\frac{44}{3}E_{\rm mag}
+ \qquad(\kappa_{\rm ad}=2).
+\]
+The connection-independent terms drop out of the second derivative; deleting the
+two full $j=0$ blocks again costs only $O(r)$ after differentiation. Since
+$\partial_i^2 E_{\rm mag}(0)=k_i$,~\eqref{eq:heatcomp} gives
+\[
+ \partial_i^2\operatorname{Tr}_f e^{-rK}\big|_{0}
+ =\frac{44\Vol}{3(4\pi)^{3/2}}k_i\,r^{1/2}+O_t(r).
+\]
+Integrating with $-r^{-3/2}/(4\sqrt\pi)$ proves the assertion including its sign.
+\end{proof}
+
+With $\sigma=(\Lambda_{\rm cut}R)^{-2}$, the coefficient of $\log(\Lambda_{\rm cut}R)$
+per unit volume in the normalized curvature is $-(22/3)/(8\pi^2)$. This gives the
+one-loop $SU(2)$ value $b_0=11C_A/3$ with $C_A=2$~\cite{GrossWilczek73,Politzer73}
+without using the fit in Statement~\ref{b:b0}. The calculation is local to the origin.
+
+An exact expression for the remaining number in this prescription is therefore
+\[
+ h_1^{\rm fin}-h_2^{\rm fin}
+ =-\frac1{4\sqrt\pi}\int_0^\infty
+ r^{-3/2}\left(\frac{\partial_1^2}{k_1}-\frac{\partial_2^2}{k_2}\right)
+ \operatorname{Tr}_f e^{-rK(M)}\bigg|_{M=0}\,\dd r .
+\]
+I evaluate its first variation at the round sphere in
+Theorem~\ref{roundslope}. This integral does not determine the
+kinetic logarithm or bound the full interacting Hamiltonian.
+
+\paragraph{Regularity through the exchange.}\label{par:regularcross}
+In this prescription $h_1^{\rm fin}-h_2^{\rm fin}$ is real analytic on
+$t>1$. In particular the corner in the minimum of two frequencies does
+not survive in this static difference. The low-end signs alone do not
+determine the sign of the integral.
+
+\begin{proof}
+Write $J(r,t)$ for the differentiated, normalized trace in parentheses
+acting on the heat trace above, before multiplication by $r^{-3/2}$.
+On a small closed real stretch interval about any $t_c>1$ the preceding
+proof gives $J=O(r)$ uniformly as $r\downarrow0$. Indeed all block bounds
+can use the same constants there. The two differential heat expansions
+use uniformly elliptic metrics with a common positive normal radius,
+bounded coefficient derivatives and uniform Gaussian bounds on this
+compact family. No stretch derivative of the expansion is needed.
+
+For complex stretch near $t_c$ a cruder estimate suffices. Continue the
+real-parameter matrix formulas analytically, including the formulas for
+the adjoints (do not conjugate the complex parameter). The normalized
+blocks $\Gamma/j,H/j^2,D/j^2$ are uniformly bounded and holomorphic there
+and for small complex $M$, since the spin matrices divided by $j$ are
+uniformly bounded. At $(t_c,0)$, $D/j^2$ is uniformly invertible; this
+persists on a common smaller neighbourhood by the Neumann series. Use
+the slice isometry above with initial projection at $(t_c,0)$, continuing
+the inverse square root by its series near the identity. On this fixed
+slice $K/j^2$ is uniformly holomorphic and bounded. Its Hermitian part
+is at least $cI$ after shrinking once more, by the uniform positive
+bound at the centre and uniform continuity there. Thus the heat norm
+is at most $e^{-crj^2}$ by differentiating the squared norm of a heat
+solution. Cauchy's estimate in $M$ now gives
+\[
+ |J(r,t)|\le C\sum_{j\ge1} j^2 e^{-crj^2}
+ \le\begin{cases}C' r^{-3/2}&0<r\le1,\\
+                  C'e^{-c'r}&r\ge1.\end{cases}
+\]
+In particular the trace derivatives are holomorphic for each $r>0$.
+
+Scale a smaller stretch disk to the unit disk centred at zero. In each
+half-disk apply the subharmonic maximum principle to $\log|J|$ with
+bounds $\log(Cr)$ on the diameter and $\log(Cr^{-3/2})$ on the arc.
+If $\theta$ is the harmonic measure of the arc, this gives
+$|J|\le C r^{1-5\theta/2}$ for $0<r\le1$. On a smaller disk $\theta\le1/10$
+on both sides, since it tends to zero at the centre of the diameter.
+Thus $r^{-3/2}J=O(r^{-3/4})$ there. The integral converges locally
+uniformly to a holomorphic function. Restriction to real $t$ proves
+the claim.
+\end{proof}
+
+\subsection{The free separation is exact}
+Here I use unit weights and write $v_0=1/\sqrt t$. The vacuum energy is subtracted. A fast mode means nonconstant under left translations, not necessarily high in frequency.
+
+\begin{prop}[Free isolation]\label{gap}
+In the colour-singlet, left-invariant free oscillator space, remove the full eigenspace at $2v_0$. The distance from $2v_0$ to the remaining spectrum is
+\[
+ \boxed{\delta(t)=\min\left\{\sqrt{t+8}-\sqrt t-\frac2{\sqrt t},\
+                                   \frac1{\sqrt t}\right\}>0.}
+\]
+Equality holds for the complete tower and for any symmetry-preserving cutoff containing a full lowest fast eigenspace. The lower bound holds also if that space is omitted.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{first} the lowest reduced fast frequency is
+$f=\frac12\min(\sqrt{t+8}-\sqrt t,3/\sqrt t)$, with $v_0<f\le3v_0/2$. There is no single adjoint singlet. A slow quantum paired with one fast quantum cannot be left invariant. The two-transverse-quantum singlets give the indicated eigenspace. The vacuum is $2v_0$ away. Two axial quanta and an axial with a transverse quantum are respectively $2(t-1)v_0$ and $(t-1)v_0$ away. Both distances are at least $2(f-v_0)$, since
+\[
+ (2t+1)^2-(t^2+8t)=(3t-1)(t-1)>0 .
+\]
+At least three quanta cost at least $3v_0$, and two fast quanta cost at least $2f$. Finally on a complete real lowest fast eigenspace with orthonormal creation operators $b_a^\dagger$, the nonzero state $\sum_a(b_a^\dagger)^2|0\rangle$ is invariant under its orthogonal symmetry action. It attains $2f$. Thus the distance equals $2(f-v_0)$.
+\end{proof}
+
+At $t=3$, $\delta=(\sqrt{33}-5)/\sqrt3$. The norm of the reduced free resolvent at $2v_0$ is bounded by $1/\delta(t)$ independently of the cutoff. It is not a bound on the interaction. The assertion concerns the joint symmetry sector before a further restriction to one axial charge. It is not uniform as $t$ approaches one or infinity.
+
+For $t\ge9/2$ it is still two fast quanta that attain the distance, now at $3v_0$. A putative singlet of three transverse quanta would have to contract colour with the alternating tensor $\epsilon_{abc}$. This requires three different spatial labels because creation operators commute. There are only two. The change at $9/2$ is between the two fast branches.
+
+\paragraph{The best isolated free level.}\label{par:bestgap}
+In the fixed reduced units of Proposition~\ref{gap}, the unique maximum
+of $\delta(t)$ over $t>1$ occurs at $t_0=9/2$, with
+\[
+ \delta(t_0)=\frac{\sqrt2}{3},\qquad
+ \delta'_-(t_0)=\frac{\sqrt2}{135},\qquad
+ \delta'_+(t_0)=-\frac{\sqrt2}{27}.
+\]
+Indeed on the left $p=\sqrt t\,b$ increases from $2$ to $3$, and
+\[
+ t^{3/2}\delta'(t)=1-\frac{p}{2}\sqrt{\frac{t}{t+8}}
+                 \ge 1-\frac32\frac35=\frac1{10}.
+\]
+On the right $\delta=t^{-1/2}$. This minimizes the norm of the full
+reduced free resolvent at $2v_0$, giving $3/\sqrt2$. The choice of ruler
+matters: in units of $v_0$ the distance is $\min(p-2,1)$, so the maximum
+becomes a plateau for $t\ge t_0$. Neither statement optimizes an
+interacting gap.
+
+\paragraph{Separate the charges.}\label{par:chargegap}
+In the complete free tower let $\delta_Q$ denote the distance in
+Proposition~\ref{gap} after also fixing the axial charge $Q$ of the
+two-transverse state. Then
+\[
+ \boxed{\delta_0(t)=\delta(t),\qquad
+        \delta_{+2}(t)=\delta_{-2}(t)=\tfrac12 b(t),\qquad t>1.}
+\]
+At $t_0$ the neutral distance is $\sqrt2/3$ and the charged distance
+is $\sqrt2/2$. Only the neutral distance has a corner. The nearest
+neutral level has multiplicity two there, one singlet from each branch.
+
+\begin{proof}
+The invariant contracted pair attaining the bound in Proposition~\ref{gap}
+is neutral. At the tie each fast quantum costs at least $3v_0/2$.
+An attaining pair must use two bottom modes in the same left sector.
+The $j=2,m=0$ pair has one symmetric left contraction. For $j=1$ the
+left contraction is alternating, so with symmetric colour contraction
+one needs the alternating combination of the two distinct extreme
+weights, again one neutral state. No other state attains the distance
+by the bounds and the three-quantum exclusion above.
+
+For charge $+2$ measure energy temporarily in units of $v_0$ and put
+$x=b/(2v_0)=p/2$. Then $1<x<2$ and $x<t$, the latter since
+$t/x=p/(4-p)>1$. The $j=2$ modes of weights $2$ and $0$ cost $2$ and $x$.
+Their left spin-one and colour indices can both be contracted
+symmetrically. The resulting nonzero state attains $2+x$.
+
+To exclude anything closer, neither the vacuum nor a lone quantum
+qualifies. A slow pair of this charge is already in the removed level.
+For a fast pair the left spins $\ell$ must agree. The two edge costs
+at $|m|=\ell+1,\ell$ are $\ell+1,t+\ell$, respectively. An interior
+mode costs at least $\ell$, since
+\[
+ t^2+4t\ell(\ell+1)-4(t-1)m^2-(t+2\ell)^2
+       =4(t-1)(\ell^2-m^2)\ge0 .
+\]
+For $\ell=1/2$ the only weight pair is $(3/2,1/2)$, of cost $2+t$.
+For $\ell=1$ the choices are $(2,0)$ and $(1,1)$, of cost at least
+$2+x$ and $2+2t$. For $\ell=3/2$ they are $(5/2,-1/2)$ and
+$(3/2,1/2)$, both of cost at least four. For $\ell\ge2$ the interior
+bound and the edges already give four.
+
+Three slow quanta require an axial one to give charge two, hence
+cost at least $2+t$. A single fast quantum among slow ones is excluded
+by left invariance. With at least two fast quanta the cost of three
+is at least $1+2\min(x,3/2)\ge2+x$. Four or more cost at least four.
+This proves the distance; reflection gives charge $-2$.
+\end{proof}
+
+\paragraph{Why fixed times?}
+A different degeneracy matters for the proposed ruler. The two extreme $j=2$ spatial modes have individual weights $\pm2$ and reduced frequency $2v_0$. Two with the same sign can be contracted to a left singlet (two spin-one left factors) and a colour singlet, both contractions symmetric. This gives charge $\pm4$ at $4v_0$, exactly the energy of four equal-helicity slow quanta. I will not assume a unique charge-four eigenstate or take a large-time limit.
+
+
+
+\subsection{A separate finite-cutoff theorem}
+I work with oscillator perturbation coefficients, not with an asserted continuum expansion. Take a finite set of complete vacuum fast eigenspaces respecting left translations, global colour and the Berger isometries preserving the axis as a line. These include the rotation by $\pi$ about a transverse axis, which acts as a reflection on the transverse plane. Retain the full slow space. Work on global colour singlets. Write
+\[
+ H=H_0+gV_3+g^2V_4+\cdots
+\]
+in the reduced energy units of the homogeneous model; the subscripts allow terms of lower degree. Assume the following vertex conditions:
+\begin{enumerate}[label=(\roman*)]
+ \item $H_0$ is the vacuum oscillator sum. The slow-only cubic and quartic are the unit-weight ones from Section 5 of this paper.
+ \item Besides its slow-only part, $V_3$ consists of a fast-only odd cubic and terms linear in one slow coordinate and quadratic in fast coordinates. There is no one-fast vertex. The mixed quadratic fast factors are centred in the fast vacuum.
+ \item After taking the fast-vacuum expectation of $V_4$, the terms beyond the slow quartic are an invariant scalar plus an invariant polynomial of degree at most two in slow coordinates and momenta.
+\end{enumerate}
+
+\begin{theorem}[The same second-order shift]\label{common}
+For $t>1$ and these vertices, the fast contribution to the second-order effective matrix on the two-transverse-quantum colour singlets is scalar. In particular the coefficient of $g^2$ in the neutral-minus-charge-two difference in this finite expansion is
+\[
+ \boxed{-4(1+1/t),\qquad -16/3\ \text{at }t=3.}
+\]
+There is no requirement that $AC=BD$, or that pair inertia be replaced by its zero-frequency limit.
+\end{theorem}
+
+\begin{proof}
+Subtract the free vacuum energy. The smallest quantum has reduced frequency $v=1/\sqrt t$. All fast quanta cost strictly more by Proposition~\ref{first}. The axial frequency is also higher. A single quantum has adjoint colour, not singlet colour. Thus the whole singlet eigenspace at $2v$ consists of two transverse quanta contracted in colour, with symmetric spatial indices. Its real basis is the trace and the two components of the traceless symmetric tensor. Let $P$ project onto this space and the fast vacuum. The first-order matrix vanishes by parity.
+
+At second order use $P V_4P-P V_3(H_0-2v)^{-1}_{P^\perp}V_3P$ in the singlet space. Slow-only intermediate states give the old calculation. The other intermediate states have fast quanta. The odd fast-only cubic cannot interfere with the even pair vertex and leaves the slow state unchanged, so its contribution is scalar.
+
+Write the pair term as $\sum_\alpha (a_\alpha+a_\alpha^\dagger)O_\alpha$ with the oscillator normalization absorbed in $O_\alpha$. For a fast excitation of energy $\Delta$, the denominators for removing and adding a slow quantum of frequency $\omega$ are $\Delta-\omega$ and $\Delta+\omega$. Only a transverse quantum can be removed; in particular the axial resonance of Theorem~\ref{resonance} is \emph{not} a denominator here. The two possibilities do not interfere, since their slow occupation numbers differ. The reduced resolvent may be evaluated in the product basis on these intermediate spaces: all the denominators used are nonzero and the interaction preserves the singlet space.
+
+After the second vertex, projection leaves only a scalar and terms $a_\alpha^\dagger a_\beta$ on the transverse one-particle indices. For example, the removal matrix sums $\langle0|O_\alpha P_\Delta O_\beta|0\rangle/(\Delta-v)$, where $P_\Delta$ is the fast energy projection. The addition matrix has $\Delta+v$ and a commutator constant after normal ordering. The axial addition returns only a constant. No intermediate denominator depends on how the two transverse quanta are paired.
+
+Each transverse coefficient matrix commutes with colour rotations and the full transverse $O(2)$ action. Thus it is scalar: colour gives the identity on the adjoint factor and a reflection excludes the skew generator on the plane. The remaining operator is proportional to the transverse number operator, equal to two here. The same argument applies to (iii), since pair creation and annihilation drop out between the two projections. Hence all additional contributions cancel from the difference. The slow-only result is $-2\kappa_{\rm ad}(1+1/t)$ with $\kappa_{\rm ad}=2$~\cite{origin}.
+\end{proof}
+
+\paragraph{What could turn the crossing into a splitting?}\label{par:mixcross}
+The exchange concerns the neighbours of the $2v_0$ level, not the
+ordering \emph{within} that level in Theorem~\ref{common}. In the
+finite-cutoff expansion above include both bottom branches. At $t_0$
+let $\Pi$ project onto their two neutral singlet pairs, in the order
+$b,b$ then $w,w$. Their common energy is $E_*=\sqrt2$ in reduced units.
+In the neutral left and colour singlet space put
+\[
+ M=\Pi V_4\Pi-\Pi V_3(H_0-E_*)^{-1}_{\Pi^\perp} V_3\Pi ,
+\]
+all entries evaluated at $t_0$. The inverse exists by the multiplicity
+just proved. For a smooth family with fixed retained blocks and
+$t=t_0+\xi g^2$, the formal coefficients at order $g^2$ are the
+eigenvalues of
+\[
+ M+\xi\,\diag(-\sqrt2/15,-\sqrt2/9).
+\]
+Indeed $\Pi V_3\Pi=0$ by oscillator parity. Eliminating the orthogonal
+component at first order gives $M$, and the two free pair energies are
+$b(t)$ and $w(t)$, whose derivatives give the diagonal term.
+Consequently the difference of the two coefficients is
+\[
+ \sqrt{\left(M_{bb}-M_{ww}+\frac{2\sqrt2}{45}\xi\right)^2
+                +4|M_{bw}|^2}.
+\]
+Thus a nonzero $M_{bw}$ would give an avoided crossing to this order,
+with minimum coefficient $2|M_{bw}|$. A zero entry would leave a
+shifted or unshifted crossing at this order only. Symmetry alone cannot
+decide: if $B_i^\dagger$ creates the normalized invariant bottom pair
+of branch $i$, a term proportional to
+$B_b^\dagger B_w+B_w^\dagger B_b$ obeys the stated symmetries and has
+zero fast-vacuum expectation. Its inclusion changes $M_{bw}$ without
+changing Theorem~\ref{common}. This example is not a calculation of
+the Yang--Mills vertex. The fixed-slice calculation below will decide
+this entry for the ordinary magnetic and electric terms.
+
+\subsection{Why the vertex assumptions are substantive}
+One realization is the following fixed-slice Coulomb expansion. This is an independent check on the hypotheses, not an identification of two continuum regularizations. Use co-closed fields at zero, keep the constant gauge constraint as the singlet condition, and project scalar inverses off the constant modes. Truncate to invariant finite mode spaces before taking coefficients. Use the ordinary magnetic polynomial, the determinant-weighted kinetic operator and the Coulomb form in the ordering of~\cite[Eq.~(1)]{coulomb}. The following argument uses only the polynomial terms through order two.
+\begin{itemize}
+ \item The cubic magnetic integral with two homogeneous legs and one nonhomogeneous leg vanishes by left translation invariance. The mixed cubic has zero fast expectation since a single slow adjoint index has no invariant vector. A quartic with two or more fast fields leaves at most two slow fields after expectation; odd fast monomials average to zero.
+ \item On mean-zero scalars let the finite Faddeev--Popov matrix be $L_0+gL_1(A_{\rm field})$, $L_0=\dd^*\dd>0$, with $L_1$ linear. For its determinant $J$, $\log J=\mathrm{const}+g^2 j_2+O(g^3)$, where $j_2$ is quadratic: the potential linear term vanishes by colour. Conjugating $-J^{-1}\operatorname{div}(J\nabla)/2$ to flat measure adds $\Delta\log J/4+|\nabla\log J|^2/8$. At order $g^2$ this is a constant.
+ \item The leading Coulomb form is proportional to $g^2\langle \rho',L_0^{-1}\rho'\rangle$, with $\rho'$ the nonconstant projection of the colour charge $[A_{\rm field},\Pi]$ contracted in space. A slow--slow charge density is constant and has zero such projection. Each surviving charge has at most one slow factor. Thus the product, even after reordering, has at most two. The constant charge was imposed, not inverted.
+\end{itemize}
+A symmetry-invariant quadratic counterterm also satisfies (iii). An independent order-$g^2$ slow quartic need not. For example with $a_{ia}$ transverse annihilators, $B_0=\sum_{i=2,3;\,a}a_{ia}a_{ia}$ is a singlet trace; $B_0^\dagger B_0$ acts on the trace and kills the traceless pair. Symmetry alone would allow this operator. The proof uses the degree and the number of slow legs, not just the symmetry labels.
+
+\subsection{At the exchange, the two neutral pairs do not mix at second order}
+There is a further cancellation in the specified Coulomb Hamiltonian.
+The two pairs have the same symmetry labels, but the single modes
+have opposite signed curl. The direct magnetic term sees a whole
+one-form. Exchange through a third mode subtracts its transverse part.
+Gauss' law subtracts what is left.
+
+\begin{theorem}[Opposite-curl pair cancellation]\label{paircancel}
+At $t_0=9/2$ take the fixed-slice expansion just described, with the
+ordinary unprojected magnetic square and the corresponding Gauss
+coefficient. Keep complete transverse and mean-zero scalar intermediate
+blocks $j=1,3$ as well as both external branches. With no additional
+quartic vertex, the off-diagonal entry $M_{bw}$ above is zero.
+Consequently at this order the two levels cross at detuning
+$\xi= -45(M_{bb}-M_{ww})/(2\sqrt2)$, in the reduced conventions above.
+This does not determine either diagonal entry.
+\end{theorem}
+
+\begin{proof}
+For the cancellation alone return to Yang--Mills time, volume-average
+inner products and canonical fields with coupling $\epsilon$,
+$\epsilon^2=\gamma=8g^2$. Write $L=*{\rm d}$ for vacuum curl,
+$D={\rm d}^*{\rm d}$ on mean-zero scalars, and
+$T(u,v)_i=\sum_{j,k}\epsilon_{ijk}[u_j,v_k]$ in an oriented orthonormal
+frame. The alternating symbol here is distinct from the coupling.
+The magnetic energy and the leading longitudinal electric energy are
+\[
+ \tfrac12\|L A+\tfrac{\epsilon}{2}T(A,A)\|^2,\qquad
+ \tfrac{\epsilon^2}{2}\langle\rho,D^{-1}\rho\rangle,\quad
+ \rho=\sum_i[A_i,\pi_i]\quad\text{modulo constants}.
+\]
+Indeed the leading longitudinal electric field is, up to sign,
+$\epsilon\,{\rm d}D^{-1}\rho$ by Gauss' law, orthogonal to the
+transverse field. This fixes the relative factor, as in~\cite[Eq.~(1)]{coulomb}.
+Ordering changes of lower degree cannot convert two quanta into two
+of a different branch.
+
+Choose real orthonormal spatial bases and a fixed orthonormal colour
+basis. Each invariant pair is the normalized sum of the double
+occupancies in its product basis. Take one output mode $u$ and one
+input mode $v$, each of a single colour, and write
+\[
+ Lu=\Omega u,\quad Lv=-\Omega v,\quad \Omega=\sqrt2,\qquad
+ T=T(u,v),\quad R=\sum_i[u_i,v_i].
+\]
+All four external legs are necessary. The following computation extracts
+their coefficient before summing the invariant pairs, not an assertion
+that a single product-basis occupancy is a singlet. One may extend the
+free reduced inverse by zero on the entire resonant eigenspace before
+restricting to singlets, since the free spectral projections commute
+with the symmetries.
+
+\paragraph{Magnetic terms.}
+Let $q_u,q_v$ be the oscillator coordinates and $|uu\rangle,|vv\rangle$
+the normalized double occupancies. Factor out $\epsilon^2$ and the
+common matrix element
+$\langle uu|q_u^2 q_v^2|vv\rangle=1/(2\Omega^2)$.
+Since $T(u,u)=T(v,v)=0$, the direct quartic gives $\|T\|^2/2$.
+In the product of two cubics each vertex must carry one $u$ and one
+$v$: two identical colours at one vertex give zero, and so does
+an internal contraction at a single vertex. For a real transverse
+curl mode $z$ of eigenvalue $\lambda_z$, the coefficient of
+$\epsilon q_u q_v q_z$ is
+\[
+ (\Omega-\Omega+\lambda_z)\langle z,T\rangle
+ =\lambda_z\langle z,T\rangle ,
+\]
+because $\langle z,T(u,v)\rangle$ is symmetric in all three arguments.
+The nonzero terms use a third colour. The intermediate state has one
+each of $u,v,z$, so the energy denominator above the initial level
+is $|\lambda_z|$. The internal coordinate contributes
+$1/(2|\lambda_z|)$ from creation and annihilation. The negative
+second-order term therefore gives
+\[
+ -\sum_z\frac{\lambda_z^2|\langle z,T\rangle|^2}{2|\lambda_z|^2}
+ =-\tfrac12\|P_{\rm tr}T\|^2 ,
+\]
+where $P_{\rm tr}$ is the co-closed projection. There are no harmonic
+one-forms on the three-sphere. Both $T$ and $R$ have only left spins
+$1/2,3/2$, by $1\otimes\tfrac12=\tfrac12\oplus\tfrac32$
+in spin notation. The projections preserve these sectors. This proves
+the stated intermediate cutoff suffices and $R$ has zero mean.
+
+\paragraph{Longitudinal term.}
+The relevant charge is $R(q_u p_v-q_v p_u)$, with $p$ the canonical
+momentum. In the transition coefficient $p_v$ on an annihilation
+contributes $-\mathrm i\Omega$ relative to $q_v$, and $p_u$ on a
+creation contributes $+\mathrm i\Omega$ relative to $q_u$. Both
+factors must make the same transfer. Thus the relative multiplier
+is $(-2\mathrm i\Omega)^2$, not its absolute square. The product
+rule for the divergence of a cross product gives
+\[
+ {\rm d}^*T=-\sum_i\big([(Lu)_i,v_i]-[u_i,(Lv)_i]\big)=-2\Omega R.
+\]
+Consequently the Coulomb contribution after the same factorization is
+\[
+ -\tfrac12(2\Omega)^2\langle R,D^{-1}R\rangle
+ =-\tfrac12\|(I-P_{\rm tr})T\|^2 .
+\]
+The three terms sum to zero for every such pair of basis labels.
+Summing and returning to reduced units preserves zero.
+\end{proof}
+
+If a transverse intermediate mode is omitted while the magnetic square
+and Gauss term are kept intact, the calculation leaves half the squared
+norm of the discarded transverse projection in the factored matrix
+element. A mixing term from such a truncation need not be physical.
+This calculation neither removes the cutoff in the diagonal shifts nor
+rules out mixing at a higher order.
+
+For the ordinary formal expansion the next possible mixing order is
+$g^4$. Indeed oscillator parity sends $(A,\pi)$ to $(-A,-\pi)$ and
+intertwines the Hamiltonians at $g$ and $-g$: the magnetic field
+changes sign under this simultaneous reversal of fields and coupling,
+the covariant derivative is unchanged and the charge is even. The same
+holds for the determinant and the scalar inverse on its fixed domain.
+Both pair states are even. Elimination on the complement at fixed
+spectral parameter therefore gives an even two-by-two matrix, also
+along $t=t_0+\xi g^2$. This is a statement about formal coefficients,
+not convergence.
+
+\begin{plain}
+The axial oscillator knows about a pair the transverse oscillator cannot see. But the two competitors at the origin each carry two transverse quanta. A correction that acts on one quantum at a time charges both states the same amount. To change their order at this order it must see how those two quanta are put together.
+\end{plain}
+
+\subsection{Which direction moves first at the round sphere?}\label{sec:roundslope}
+
+At the round sphere I can interchange the two axes. Thus the two normalized
+static curvatures agree. Symmetry gives me the value of their difference,
+but does it also give me a horizontal tangent? To answer that question I
+keep the whole fast tower, including the motion of the gauge slice. Write
+\[
+ \mathcal D(t)=h_1^{\rm fin}(t)-h_2^{\rm fin}(t)
+   =\lim_{\sigma\downarrow0}\big(A_1(t,\sigma)-A_2(t,\sigma)\big),
+ \qquad A_i(t,\sigma)=\HH_i(\sigma)/k_i .
+\]
+Here $A_i$ is a normalized static response, not one of the four weights.
+The stretch is the \emph{squared} axial length in the radius-one convention.
+
+\begin{theorem}[First variation of the static difference]\label{roundslope}
+In the proper-time prescription of Theorem~\ref{movlog},
+\[
+ \boxed{\displaystyle
+ \mathcal D(t)=
+ \left(\frac{41}{96}+\zeta(5)-\frac85\zeta(3)\right)(t-1)
+       +O((t-1)^2).}
+\]
+Here $\zeta$ is the Riemann zeta function. The coefficient is strictly
+negative. In particular for some $\eta>0$ the transverse response exceeds
+the axial one whenever $1<t<1+\eta$.
+\end{theorem}
+
+\begin{proof}
+\textit{What can be differentiated.}
+The proof of regularity following Theorem~\ref{movlog} extends across
+$t=1$. The scalar and physical fast blocks there have eigenvalues
+$N^2-1$ and $(N\pm1)^2$, respectively, with $N=j+1\ge2$ and absent
+bands omitted. Both lower bounds are uniform after division by $j^2$.
+The same fixed-slice argument therefore gives a common complex
+neighbourhood, and the real heat expansion is uniform on a small interval
+straddling one. In particular the integrable bound on $r^{-3/2}J(r,t)$
+there gives locally uniform convergence of the cut differences. Cauchy's
+formula permits one stretch derivative before sending $\sigma$ to zero.
+This needs no isolation of the \emph{two-particle} level at the round sphere.
+
+\textit{One direction suffices.}
+A dot denotes $\partial_t$ at one. Put $A=A_1(1,\sigma)=A_2(1,\sigma)$
+and $Z=-\sigma\partial_\sigma$. Allow all three squared lengths to vary.
+If they are all multiplied by $u$, the operator scales as
+$K(M)\mapsto u^{-1}K(\sqrt u M)$ in orthonormal components,
+and $k_i\mapsto k_i/u$. The projected slice scales with the same
+rescaled field since the gradient scales by $u^{-1/2}$. Hence the
+normalized response on this ray is $u^{3/2}A(\sigma/u)$. Permutation of the axes at one
+gives $\dot A_1+2\dot A_2=(3/2+Z)A$. Thus
+\begin{equation}\label{roundscale}
+ (\dot A_1-\dot A_2)(\sigma)=\tfrac32\dot A_1-(\tfrac34+\tfrac12 Z)A.
+\end{equation}
+The cutoff derivative in this formula cannot be omitted.
+
+\textit{The two curl bands.}
+Use spin $\ell=j/2$, $N=2\ell+1$, form spin $S_i=\mathrm i(e_i\times
+\cdot)$ and scalar spin $J_i$. Put $S=S_1$. In a sector $J_1+S=m$
+the curl and its derivative are
+\[
+ L=-\diag(2\sqrt t,2/\sqrt t,2/\sqrt t)
+   -2(S_1J_1/\sqrt t+S_2J_2+S_3J_3),\qquad
+ \dot L=-I+S^2+mS .
+\]
+At one, $L=\ell(\ell+1)I-(J+S_{\rm form})^2$, with
+$S_{\rm form}=(S_1,S_2,S_3)$. Index a physical band by the signed
+integer $p=-\lambda$, where $\lambda$ is its round curl eigenvalue.
+The possibilities, besides the spin-$\ell$ gradient band, are
+\[
+ \begin{array}{c|c|c|c}
+ \text{total spin }h &p&\#\{m\}&\text{range}\\ \hline
+ \ell+1&N+1&N+2&N\ge2\\
+ \ell-1&1-N&N-2&N\ge3 .
+ \end{array}
+\]
+In either row $H=h(h+1)=p(p+2)/4$. Set $d=p-1$, $D_0=d^2-1$.
+For a unit state in that row put $s=\avg{S}$, $P=\avg{S^2}$,
+$B=1-P$. The round entries are
+\begin{equation}\label{roundspin}
+ s=\frac{2m}p,\qquad B=\frac{p^2-4m^2}{2p(p-1)},\qquad
+ s_0=\frac{4m}{D_0},\qquad V=P-s^2 .
+\end{equation}
+Indeed the spin projection of $S$ within spin $h>0$ has diagonal
+$m[H+2-\ell(\ell+1)]/(2H)$; for $h=0$ the diagonal is zero.
+The same projection at spin $\ell$ gives $s_0$. For $B$ take the
+$S=0$ component of the band projector $L(L-(p-2)I)/(2p(p-1))$:
+the corresponding diagonal entries of $L,L^2$ are $-2$ and
+$4+4(\ell(\ell+1)-m^2)$. At the extreme weights this component is
+absent and $B=0$.
+
+The form spin is a vector under total rotations, so it cannot connect
+the two physical spins, which differ by two. Consequently $V$ is
+the squared coupling of $S$ to the gradient state. The squared
+coupling of $S^2$ to the other physical state is
+$P-P^2-V(s+s_0)^2$, by $S^4=S^2$. Differentiating the eigenvector
+within fixed $m$ now gives
+\begin{align*}
+ \dot\lambda&=-B+ms,&
+ \dot s&=\frac{2V(s+s_0+m)}{\lambda},\\
+ \dot P&=\frac{2V(s+s_0)(s+s_0+m)}{\lambda}
+        -\frac{P-P^2-V(s+s_0)^2}{d}.
+\end{align*}
+The last denominator uses the signed eigenvalue separation $-2d$;
+terms for missing neighbours vanish. This calculation uses the
+gradient state in the variation of the curl basis, not as a physical
+oscillator.
+
+\textit{The trace with its moving slice.}
+For one charged colour the axial vertex is $-S$. The other charged
+colour gives the same trace; the neutral one contributes zero.
+In the following formulas let $\lambda,s,P$ continue with $t$ in
+the given sector. By the moving-frame formula above, the diagonal
+second field derivative and the square of the diagonal first one are
+\begin{align*}
+ Q&=\frac{1-P}{D_0-4(1-1/t)m^2},&
+ \dot Q&=-\frac{\dot P}{D_0}+\frac{4m^2 B}{D_0^2},\\
+ T&=2P+(2\lambda^2-16t)Q,&
+ C&=(2\lambda-2\sqrt t)^2s^2 .
+\end{align*}
+Use $Q=0$ for an absent axial component. The off-diagonal entry
+between the physical bands vanishes at one by the vector rule.
+It enters the differentiated trace as a squared modulus times a
+smooth divided difference. Its first stretch variation therefore
+vanishes as well. The axial vertex preserves $m$.
+
+Write $G(x)=\operatorname{erfc}(x)$, $x=|\lambda|\sqrt\sigma$, so
+$Z=-x\partial_x/2$ on this profile. For the proper-time energy
+function of $\mu=\lambda^2$ its first two derivatives are
+$G(x)/(4|\lambda|)$ and $-(1+2Z)G(x)/(8|\lambda|^3)$.
+Use a formal variable $z$ for $Z$ and put
+\[
+ R(z)=T-(1+2z)\frac{C}{2\lambda^2}.
+\]
+Up to terms with zero value and derivative at one, the summand of
+$A_1$ is $N R(Z)G(x)/(8t|\lambda|)$, including the two colours
+and $N$ left copies. A stretch derivative of $G(x)/|\lambda|$
+brings down $-(1+2Z)\dot\lambda/\lambda$. With $w=|p|$, the band
+contribution to~\eqref{roundscale} is $F(p,Z)G(w\sqrt\sigma)/w$,
+where
+\begin{equation}\label{roundband}
+ F(p,z)=\frac{p^2-1}{16}
+ \av_m\!\left[3\dot R-
+ \left(\frac92+z+3(1+2z)\frac{\dot\lambda}{\lambda}\right)R\right].
+\end{equation}
+Here $\av_m$ is the uniform average, since $N(2h+1)=p^2-1$.
+
+\textit{Pair by frequency, not by left spin.}
+Frequency two has only $p=-2$; its partner is the excluded constant
+block. All integer $w\ge3$ have both signs. For transparency the
+entire rational reduction is as follows. Use
+$\av_m m^2=H/3$, $\av_m m^4=H(3H-1)/15$ in~\eqref{roundband};
+there are no higher powers. For
+$L_a(w)=1/(w-a)+1/(w+a)-2/w$, collecting fractions gives
+\begin{align}
+ \frac{F(-2,z)}2&=-\frac{17}{32},\nonumber\\
+ \frac{F(w,z)+F(-w,z)}w
+  &=w\,U(z)+\frac{V_1(z)}w+E(w,z),\label{roundrational}\\
+ U(z)&=-\frac{(2z-9)(z-1)}{15},\qquad
+ V_1(z)=-\frac{32z^2+50z}{15},\nonumber\\
+ E(w,z)&=\frac{20z+9}{40}L_2(w)-\frac65L_1(w)
+ +\frac{22z^2-13z-24}{15w^3}
+ +\frac{(2z+1)(2z+5)}{5w^5}.\nonumber
+\end{align}
+At fixed cutoff all these rearrangements are absolutely convergent.
+Two checks are $U(1)=0$ and $V_1(0)=0$: neither a power term nor a
+logarithm may remain in this difference.
+
+\textit{What survives the cutoff.}
+Put $b=\sqrt\sigma$. For $f(x)=x U(Z)G(x)$, integration by parts
+gives $\int_0^\infty f(x)\,\dd x=U(1)\int_0^\infty xG(x)\,\dd x=0$.
+Euler--Maclaurin, with $f(0)=0$, $f'(0)=U(0)$ and rapidly decaying
+derivatives, gives
+\[
+ \sum_{w\ge3}w\,U(Z)G(bw)
+  =-\left(\tfrac1{12}+1+2\right)U(0)+o(1)=\frac{37}{20}+o(1).
+\]
+The $1/w$ term is more delicate. Every summand tends to zero, yet
+their sum does not. Since $V_1(0)=0$, $V_1(Z)G(x)/x$ extends
+continuously to zero and decays rapidly. Its Riemann sums give
+\[
+ \lim_{b\downarrow0}\sum_{w\ge3}\frac{V_1(Z)G(bw)}w
+  =\int_0^\infty V_1(Z)G(x)\,\frac{\dd x}x
+  =\frac{V_1'(0)}2=-\frac53 .
+\]
+Indeed the integral of $ZG$ against $\dd x/x$ is $1/2$, while
+that of $Z^2G$ vanishes by the endpoint values of $ZG$.
+
+Each coefficient of $E(w,z)$ is $O(w^{-3})$ and $G,ZG,Z^2G$ are
+bounded, so this last sum passes directly to $z=0$. Telescoping
+gives $\sum_{w\ge3}L_1(w)=1/6$ and $\sum_{w\ge3}L_2(w)=11/12$.
+Consequently
+\begin{align*}
+ \mathcal D'(1)
+ &=-\frac{17}{32}+\frac{37}{20}-\frac53
+   +\frac9{40}\frac{11}{12}-\frac65\frac16
+   -\frac85\left(\zeta(3)-\frac98\right)
+   +\zeta(5)-\frac{33}{32}\\
+ &=\frac{41}{96}+\zeta(5)-\frac85\zeta(3)<0 .
+\end{align*}
+For the sign alone, $\zeta(5)<\zeta(3)$ and $\zeta(3)>1$ suffice.
+Axis symmetry gives $\mathcal D(1)=0$, and analyticity gives the
+stated remainder.
+\end{proof}
+
+\begin{plain}
+The axes agree at one, but they separate to first order. A term
+that vanishes in every fixed frequency still contributes $-5/3$
+when I include the entire tower. Leaving it out would reverse the
+answer.
+\end{plain}
+
+\paragraph{Comparison with the archived calculation (computed).}
+For $t=1.02,1.05,1.10,1.20$ form the secants
+$\mathcal D(t)/(t-1)$ from the archived extrapolations~\cite{towerstatic}.
+The cubic through these four secants, evaluated at one, gives
+$-0.459286$ against the exact slope rounded to $-0.459280$.
+This is an extrapolation, not an enclosure. The full \texttt{scan.log}
+reports $-0.932657$ at $3$ and $-1.660158$ at $9/2$. At $3$ the range
+of the seven fitted intercepts is $3.3\times10^{-5}$, not an error
+bound. All sixteen sampled stretches above one give a negative
+difference. The slope alone does not extend to those samples.
+Theorem~\ref{throughcrossing} below reaches both $3$ and $9/2$ by a
+separate argument. Another zero farther out is not excluded.
+
+In the calibration of Appendix~C the explicit static reweighting
+is $32\mathcal D(t)/t$, about $-9.95$ at $3$ in this calculation.
+Its first derivative at one is $32\mathcal D'(1)$. This is a
+derivative of that coefficient, not of an isolated physical energy
+at one. The kinetic terms and the complete calibrated splitting are
+separate questions.
+
+\begin{prop}[The round control at finite cutoff]\label{roundcontrol}
+With the same omission of the constant block, put $b=\sqrt\sigma$.
+For either direction at $t=1$, with Euler's constant $\gamma_{\rm E}$,
+\begin{align*}
+ A_i(1,\sigma)-\frac{11}{12}\log\sigma
+ &=h_{\rm rd}+\frac{b}{2\sqrt\pi}-\frac{17}{6}b^2+O(b^3),\\
+ h_{\rm rd}
+ &=\frac{11}{144}+\frac{11}{6}
+       \left(\log 2-\frac{\gamma_{\rm E}}2\right)+\frac56\zeta(3).
+\end{align*}
+\end{prop}
+
+\Needspace{10\baselineskip}
+\begin{proof}
+This time I want the common reading itself. Keep the notation in
+Theorem~\ref{roundslope}. At one the averages of $B$ and $s^2$ are
+$1/3$ and $(p+2)/(3p)$. Pairing the two signs in
+$(p^2-1)\av_m R(Z)/(8w)$ therefore gives
+\begin{align*}
+ A_i(1,\sigma)=\frac3{16}G(2b)+\sum_{w\ge3}
+ \left[\frac{1-Z}3 w-\frac14 L_2(w)
+ -\frac{11/6+4Z/3}{w}+\frac{5(1+2Z)}{6w^3}\right]G(bw).
+\end{align*}
+Here $Z=-b\partial_b/2$ acts on the profile, not on the frequency.
+Write $g_1=G'(0)=-2/\sqrt\pi$.
+
+First set $J_1(b)=\sum_{w\ge3}G(bw)/w$. Differentiation and
+Euler--Maclaurin on the Gaussian give
+$J_1'(b)=-1/b-5g_1/2+O(b^2)$: remove the first two indices after
+including the half-endpoint correction. The integration constant
+can be found without differentiating. With all positive indices,
+the sum is the integral of $H_{\lfloor x/b\rfloor}$ against
+$2e^{-x^2}\dd x/\sqrt\pi$, where $H_j$ is the harmonic number
+and $H_0=0$. After adding $\log b$ the integrand tends to
+$\log x+\gamma_{\rm E}$ and is bounded by $C+|\log x|$ for
+$0<b<1$. The Gaussian average of $\log x$ is
+$\Gamma'(1/2)/(2\Gamma(1/2))=-\gamma_{\rm E}/2-\log2$
+by the duplication formula. Thus
+\[
+ J_1(b)=-\log b+\frac{\gamma_{\rm E}}2-\log2-\frac32
+        -\frac52g_1 b+O(b^3).
+\]
+Use the derivative formula for $ZJ_1$. The positive-power sum
+with coefficient $(1-Z)/3$ is $-37/36-5g_1 b/2+O(b^3)$ by the
+same Euler--Maclaurin argument as before: the would-be $b^2$
+term is zero since $G''(0)=0$.
+
+For the two remaining sums, let $f$ be $G$ or $(1+2Z)G$.
+Subtract its constant and linear terms. Then
+\[
+ \sum_{w\ge3}\frac{f(bw)-f(0)-bw f'(0)}{w^3}
+ =b^2\int_0^\infty\frac{f(x)-f(0)-xf'(0)}{x^3}\,\dd x+O(b^3).
+\]
+The quotient extends smoothly to zero and has integrable derivative,
+giving the stated Riemann-sum error. The integral is $1$ for $G$
+by two integrations by parts, and $-1$ for $(1+2Z)G=G-xG'$
+by one more integration by parts. Also
+$L_2(w)=8/w^3+O(w^{-5})$; the latter remainder after subtraction
+costs $O(b^3)$ by Taylor's bound. Use
+$\sum_{w\ge3}wL_2(w)=25/6$ by telescoping.
+The linear coefficient in units of $g_1$ is
+$3/8-5/2-25/24+35/12=-1/4$.
+The quadratic coefficient is $-8/4-5/6=-17/6$.
+Collecting the constants gives $h_{\rm rd}$.
+\end{proof}
+
+The limit is approximately $1.819758$. At the smallest archived
+cutoff $\sigma=1/6400$, the expansion through order $\sigma$
+gives about $1.822842$, compared with the recorded $1.822836$
+after log subtraction~\cite{towerstatic}. This is a comparison
+at one cutoff, not a bound on the remainder. Agreement of the
+two axes at each cutoff would not by itself test the common value.
+
+There is a second way to check the algebra in both reductions.
+In the helicity basis the three diagonal entries of $L$ are
+$-2m/\sqrt t,-2\sqrt t,2m/\sqrt t$. Put $L_0=\ell(\ell+1)$.
+The squares of the two adjacent couplings are
+$2(L_0-m^2+m)$ and $2(L_0-m^2-m)$. Taking the characteristic
+polynomial and the diagonal of the spectral projector gives
+\[
+ \lambda^2+2\sqrt t\,\lambda=4L_0-4(1-1/t)m^2,\qquad
+ B=\frac{\lambda^2-4m^2/t}{2\lambda(\lambda+\sqrt t)},\qquad
+ s=-\frac{2m}{\sqrt t\,\lambda}.
+\]
+These identities are local to the round point for each physical
+band. At $|m|=\ell,\ell+1$ delete the absent rows first; the
+surviving eigenvalues obey the same identities, but do not count an
+extra root. Differentiating these expressions gives the algebraic
+check in \texttt{checks/round\_slope.py}. It uses no tower readings.
+
+\subsection{One Gaussian sum controls both cutoff corrections}\label{sec:gaussround}
+
+At one, swapping axes tells me nothing about an error common to both.
+There is a more demanding test. Subtract the terms in
+Proposition~\ref{roundcontrol} at each cutoff and divide by $b^3$.
+Can I predict where those seven readings are heading without fitting
+a single coefficient?
+
+\begin{prop}[Cutoff terms at the round sphere]\label{gaussround}
+Let $b=\sqrt\sigma>0$ and set
+\[
+ R_0(b)=A_i(1,b^2)-\tfrac{11}{12}\log(b^2),\qquad
+ R_1(b)=(\dot A_1-\dot A_2)(b^2).
+\]
+For $j=0,1$ there is an entire function $P_j$ of $b$ such that
+$R_j(b)-P_j(b)=O_c(e^{-c/b^2})$ as $b\downarrow0$ for every
+$0<c<\pi^2$. In particular,
+\begin{align*}
+ R_0(b)&=h_{\rm rd}+\frac{b}{2\sqrt\pi}-\frac{17}{6}b^2
+             -\frac{17}{3\sqrt\pi}b^3+\frac83 b^4+O(b^5),\\
+ R_1(b)&=\mathcal D'(1)
+     +\frac{2}{\sqrt\pi}\left(\frac45\zeta(2)-1\right)b
+     -\frac{58}{15}b^2+O(b^3).
+\end{align*}
+These statements concern the cutoff at the round metric, not the
+radius of convergence in the stretch $t$.
+\end{prop}
+
+\begin{proof}
+Use $G(x)=\operatorname{erfc}(x)$, $g_1=-2/\sqrt\pi$ and
+$Z=-b\partial_b/2$ as before. Define
+\[
+ J_\nu=\sum_{w\ge3}\frac{G(bw)}{w^\nu}\quad(\nu=1,3,5),\qquad
+ W=\sum_{w\ge3}wG(bw),\qquad
+ T_a=\sum_{w\ge3}L_a(w)G(bw)\quad(a=1,2).
+\]
+The two frequency reductions in~\eqref{roundrational} and
+Proposition~\ref{roundcontrol} use only these six functions,
+their $Z$ derivatives and the exceptional $G(2b)$.
+
+\textit{Start with the harmonic sum.}
+Primes here denote $b$ derivatives. Periodize the Gaussian
+$e^{-b^2 x^2}$ on the real line; its Fourier coefficient at $n$
+is $\sqrt\pi\,e^{-\pi^2n^2/b^2}/b$ by the Gaussian integral.
+Evaluate the Fourier series at zero, remove $w=0,\pm1,\pm2$
+and divide by two. This gives
+\begin{equation}\label{gaussone}
+ J_1'=-\frac1b-g_1\left(\frac12+e^{-b^2}+e^{-4b^2}\right)
+       -\frac2b\sum_{n\ge1} e^{-\pi^2n^2/b^2}.
+\end{equation}
+The last term, with any fixed number of derivatives, is
+$O_c(e^{-c/b^2})$ for every $c<\pi^2$, $c>0$: powers of $n$
+and $1/b$ are absorbed by a strictly smaller exponent before
+summing. Thus $J_1+\log b$ is an entire primitive plus this
+order of error. Its constant was fixed in Proposition~\ref{roundcontrol}.
+
+\textit{Recover the other five.}
+Termwise differentiation is valid on compact positive $b$ intervals.
+Use $G''(x)=-2xG'(x)$ and
+$(w^2-a^2)L_a(w)=2a^2/w$ to obtain
+\begin{equation}\label{gaussrecur}
+ W'=-\frac{J_1''}{2b},\qquad
+ J_{\nu+2}''=-2bJ_\nu'\quad(\nu=1,3),\qquad
+ T_a''+2a^2 b T_a'=-4a^2 bJ_1'.
+\end{equation}
+The constants for $W$ and $J_1$ are
+\[
+ \lim_{b\downarrow0}\left(W-\frac1{4b^2}\right)=-\frac{37}{12},
+ \qquad
+ \lim_{b\downarrow0}(J_1+\log b)=\frac{\gamma_{\rm E}}2-\log2-\frac32 .
+\]
+The first follows by Euler--Maclaurin on $xG(x)$, whose integral
+is $1/4$, deleting indices one and two. For $\nu=3,5$,
+$J_\nu(0)=\zeta(\nu)-1-2^{-\nu}$ and
+$J_\nu'(0)=g_1(\zeta(\nu-1)-1-2^{1-\nu})$ by dominated convergence.
+
+For the two shifted sums, telescoping gives the four starting values
+\[
+ (T_1(0),T_2(0))=(1/6,11/12),\qquad
+ (T_1'(0),T_2'(0))=g_1(5/6,25/6).
+\]
+
+The regular part of $J_1'$ in~\eqref{gaussone} is even, so after
+removing $-1/(2b^3)$ from $W'$ the apparent pole is removable
+in the entire part. The factors $b$ in~\eqref{gaussrecur} remove
+the pole of $J_1'$ in the other equations. Use the integrating
+factor $e^{a^2b^2}$ for $T_a'$. Integrating from zero preserves
+the stated error, and the recurrences give the same property for
+the finitely many derivatives needed here. The $b^{-2}$ terms
+in $W$ are killed by $1-Z$ and $U(Z)$ respectively. The only
+logarithm in the common reading has been subtracted in $R_0$;
+$V_1(0)=0$ removes it in $R_1$. This constructs $P_0,P_1$.
+
+\textit{First coefficients.}
+For example $J_1'=-1/b-5g_1/2+5g_1 b^2-17g_1 b^4/2+O(b^6)$.
+The recurrences give the following coefficients of $b^3,b^4$:
+\[
+ \begin{array}{c|rrrrr}
+ &G(2b)&W&J_1&T_2&J_3\\ \hline
+ {[b^3]}/g_1 &-8/3&17/3&5/3&10/9&5/6\\
+ {[b^4]}&0&0&0&-32/3&0
+ \end{array}
+\]
+Since $Z b^q=-qb^q/2$, substitution in the common reading gives
+$17g_1/6$ and $8/3$. For the slope use~\eqref{roundrational}.
+In units of $g_1$ the linear terms, in the order $G(2b),W,J_1,
+T_2,T_1,J_3,J_5$, sum to
+\[
+ -\frac{17}{16}+5-\frac{17}6-\frac5{48}-1
+ -\frac45\left(\zeta(2)-\frac54\right)+0
+ =1-\frac45\zeta(2).
+\]
+Only $T_2,T_1,J_3$ contribute at order two, giving
+$-11/5-12/5+11/15=-58/15$.
+\end{proof}
+
+\paragraph{Seven readings, no fitted constants (computed).}
+Let $Q(b)=(R_0(b)-h_{\rm rd}-b/(2\sqrt\pi)+17b^2/6)/b^3$.
+For $\sigma=10^{-2}2^{-k}$ the first row below uses the axial
+entries of \texttt{tower\_t1.json}~\cite{towerstatic}, not the
+rounded log. The second uses just the two new coefficients:
+\[
+ \begin{array}{c|rrrrrrr}
+ k&0&1&2&3&4&5&6\\ \hline
+ Q(b)&-2.861&-2.973&-3.046&-3.094&-3.126&-3.148&-3.163\\
+ -17/(3\sqrt\pi)+8b/3&-2.930&-3.009&-3.064&-3.103&-3.130&-3.150&-3.164
+ \end{array}
+\]
+In particular the predicted limit is $-17/(3\sqrt\pi)\simeq-3.19707$.
+The difference between the rows is $O(b^2)$ by the proposition;
+the seven readings illustrate this, not a uniform error bound.
+It is the pairing by integer frequency that made this reduction
+possible at one. It is not available as stated at arbitrary stretch.
+
+\paragraph{How far does the sign persist?}
+Take $r>0$ with $\mathcal D$ holomorphic on a neighbourhood of
+$|t-1|\le r$. Put $a=-\mathcal D'(1)>0$. Then
+\[
+ M_r=\frac1{2\pi}\int_0^{2\pi}
+       |\mathcal D(1+r e^{\mathrm i\theta})|\,\dd\theta
+ \quad\Longrightarrow\quad
+ \mathcal D(t)<0\quad\text{for real }1<t<1+\frac{ar^2}{M_r}.
+\]
+Indeed $F(z)=\mathcal D(1+rz)$ has $F(0)=0$, $|F'(0)|=ar\le M_r$
+by Cauchy's formula. If $F(u)=0$ with $0<|u|<1$, then
+$F(z)(1-\bar u z)/(z(z-u))$ extends holomorphically, has boundary
+modulus $|F(z)|$ and has modulus $ar/|u|$ at zero. The mean-value
+inequality gives $ar/|u|\le M_r$. No second zero lies closer than
+$ar^2/M_r$ to one in the $t$ plane, so the initial sign persists.
+The heat bound after Theorem~\ref{movlog} gives existence;
+Proposition~\ref{stretchbudget} below supplies numerical bounds.
+
+\subsection{A single expansion for every finite stretch}\label{sec:wholestretch}
+
+The lowest pair changes at $9/2$. To study the sign of $\mathcal D$
+I want a formula that never asks which pair is lowest. There is a
+second difficulty: even a calculation with all the right modes can
+lose a finite term by summing them in the wrong order. I shall keep
+a complex exponent until the subtraction is finished.
+
+\begin{theorem}[Subtraction by left spin]\label{globalseries}
+The proper-time static difference $\mathcal D$ extends holomorphically
+to $\Re t>0$. There are explicitly defined block functions
+$B_N(t,z)$, $N\ge2$, and two coefficients $\beta_0(t,z),\beta_2(t,z)$
+such that on this half-plane
+\begin{align}
+ B_N&=\beta_0+N^{-2}\beta_2+O(N^{-4}),\qquad \beta_2(t,0)=0,
+       \label{betatwo}\\
+ \mathcal D(t)&=-\frac{13}{12}\beta_0(t,0)
+       +\frac12\partial_z\beta_2(t,0)
+       +\sum_{N=2}^{\infty}N\big\{B_N(t,0)-\beta_0(t,0)\big\}.
+       \label{globalD}
+\end{align}
+The estimate is uniform on compact sets of $(t,z)$ with $z\in\mathbb C$.
+The series in~\eqref{globalD} converges absolutely and locally uniformly.
+In particular the Taylor expansion at zero of
+$\mathcal D((1+s)/(1-s))$ converges for $|s|<1$, covering every
+real $t>0$ with $s=(t-1)/(t+1)$.
+\end{theorem}
+
+\begin{proof}
+\textit{Replace the moving space, not its motion.}
+Write $N=2\ell+1=j+1$, $h=1/N$, $X_a=2J_a/N$ and
+$\rho=(1/\sqrt t,1,1)$, with the principal square root.
+In direction $i=1,2$ put $x=\varepsilon/N$ for the field and
+work in one charged colour. The column $T$, scalar matrix $D$ and
+constant column $E_i$ are
+\[
+ T_a=\rho_a X_a+x\delta_{ai},\qquad
+ D=T^\flat T=1-h^2+(t^{-1}-1)X_1^2+2x\rho_i X_i+x^2,\qquad
+ (E_i)_a=\delta_{ai}I .
+\]
+Here $T^\flat$ is the row of the same entries: it continues the real
+parameter adjoint without conjugating $t$ or $x$. All operators in
+this proof are scaled by $N$ per derivative. Thus the gradient is
+$-\mathrm iT$, the covariant curl is
+$-hC-\sum_a S_aT_a$, $C=\diag(c_a)$, and the magnetic Hessian $H$
+is the square of that curl plus $h c_i x S_i$.
+
+Let $P=I-TD^{-1}T^\flat$ and $A=PHP+TT^\flat$.
+The longitudinal restriction of $A$ is similar to $D$ and the
+other restriction is the desired slice operator. The off-shell
+identity on this rank-one ray is $HT=h^2 k_i x E_i$:
+the magnetic gradient is exactly $k_i\varepsilon U_i$, since
+all brackets of the background vanish and the term linear in its
+curl has the same colour. Hence, with $b_a=c_j+c_k-c_a$ for the
+two other axes $j,k$,
+\begin{align}
+ A={}&D I_3+h\sum_a b_a S_a\rho_aX_a
+       +h x(c_1+c_2+c_3)S_i+h^2 C^2 \nonumber\\
+    &-h^2 k_i x\left(E_iD^{-1}T^\flat+TD^{-1}E_i^\flat
+             -TD^{-1}T_iD^{-1}T^\flat\right).
+             \label{scaledA}
+\end{align}
+Indeed in $H+TT^\flat$ the quadratic spin product leaves
+$[T_j,T_k]=\mathrm i h c_a(T_a-x\delta_{ai})$ for cyclic $(a,j,k)$.
+The second line is $PHP-H$. It would be absent if I kept only the
+ordinary gauge-fixed difference of traces.
+
+For $q=1/2-z$ define
+\begin{equation}\label{blockB}
+ B_N(t,z)=2\sum_{i=1,2}\frac{(-1)^{i+1}}{k_i}
+ [x^2]\,\frac1N\left(\operatorname{Tr} A^q-\operatorname{Tr}D^q\right).
+\end{equation}
+The notation $[x^2]$ takes a Taylor coefficient. The displayed
+factor two converts it to the second derivative: the two charged
+colours already cancel the $1/2$ in the energy. One left multiplicity
+$N$, two field derivatives $N^{-2}$, the spectral factor $N^{2q}$
+and the $N$ removed in the normalized trace leave $N^{1-2z}$.
+
+\textit{Where the powers are defined.}
+At zero field the scalar eigenvalues before scaling are
+$4(\ell(\ell+1)-m^2)+4m^2/t$ for $|m|\le\ell$ and have positive
+real part. The physical squared frequencies avoid the nonpositive
+real axis throughout the half-plane. To see this, the two edge
+frequencies in the vacuum list have positive real part. In the
+interior put $a=4(\ell(\ell+1)-m^2)$ and $b=4m^2$.
+Then $a\ge4(3\ell-1)>\sqrt b$ since $|m|\le\ell-1$. The only
+comparison needed is
+\[
+ \Re\sqrt{t+a+b/t}>\Re\sqrt t .
+\]
+If $|t|\le a$, the left side is at least
+$\sqrt{\Re(t+a+b/t)}>\sqrt a$.
+Otherwise $|t+a+b/t|\ge |t+a|-b/|t|>|t|-a$.
+Use $2(\Re\sqrt v)^2=|v|+\Re v$ to conclude.
+The eigenvalue list continues by the characteristic polynomial;
+no eigenvectors are being continued. Thus principal powers are
+holomorphic near $x=0$ for each finite block, including at a
+crossing. The trace in~\eqref{blockB} is entire in $z$.
+
+
+\textit{A local formula for the coefficient.}
+The normalized trace is a midpoint average over the scalar weights
+$u=2m/N=-1+h,-1+3h,\ldots,1-h$. The following small matrices
+define a function $f(u,h;t,z)$ near $[-1,1]\times\{0\}$.
+Use nine scalar slots $-4\le n\le4$, with
+\[
+ X_1|n\rangle=(u+2nh)|n\rangle,\qquad
+ X_+|n\rangle=\sqrt{1-(u+(2n+1)h)^2}\,|n+1\rangle .
+\]
+Omit the outgoing link at $4$; set $X_-=X_+^{\mathsf T}$,
+$X_2=(X_++X_-)/2$, $X_3=(X_+-X_-)/(2\mathrm i)$.
+Use the \emph{expanded} formula for $D$ and~\eqref{scaledA}, not a
+new Casimir identity on the nine slots. In~\eqref{blockB} replace the
+normalized traces by the diagonal at $n=0$, tracing all three form
+components for $A$. This defines $f$.
+
+Here is why the window suffices. Give a scalar slot charge $n$ and
+a form slot charge $n+s$ for helicity $s=0,\pm1$. At $x=0$ all
+maps preserve charge. The order-$k$ coefficient in each map changes
+it by at most $k$, since each inserted field has helicities of
+absolute value at most one. This property passes to inverses by
+the resolvent expansion and to powers by the holomorphic calculus.
+Starting at slot zero, no term with two insertions can leave
+$|n+s|\le3$, hence none needs $|n|>4$. At a true spin endpoint
+the outgoing link is zero. Thus for sufficiently large $N$ the
+finite formula gives exactly
+\[
+ B_N=\frac1N\sum_{m=-\ell}^{\ell} f(2m/N,1/N;t,z).
+\]
+
+At $h=x=0$ both local matrices are scalar with value
+$1+(t^{-1}-1)u^2$, of positive real part for real $|u|\le1$.
+There are common complex neighbourhoods of these $u$ and of
+$h=x=0$ on compact subsets of the stretch half-plane. One may
+first let the finitely many link amplitudes be independent bounded
+variables. Changing a single sign is conjugation by the diagonal
+sign change on one side of that link. The local diagonal is therefore
+even in every amplitude and is holomorphic in their squares, also
+where a link vanishes. This justifies the square roots at the ends.
+
+Moreover $f(u,-h;t,z)=f(u,h;t,z)$. Indeed reflection $n\mapsto-n$
+interchanges raising and lowering when $h$ changes sign. It leaves
+$X_1,X_2$ fixed and negates $X_3$. The form reflection
+$\diag(1,1,-1)$ sends $(S_1,S_2,S_3)$ to $(-S_1,-S_2,S_3)$.
+Together they conjugate~\eqref{scaledA} to itself with the changed
+parameter, since the field is in direction one or two. No symmetry
+of this kind is required between the two responses themselves.
+
+\textit{Average first.}
+Write $f_j=[h^j]f$ and $\langle v\rangle=\frac12\int_{-1}^1v(u)\,\dd u$.
+Midpoint integration gives~\eqref{betatwo} with coefficients
+\begin{equation}\label{betadef}
+ \beta_0=\langle f_0\rangle,\qquad
+ \beta_2=\langle f_2\rangle-\frac{f_0'(1)-f_0'(-1)}{12}.
+\end{equation}
+Primes here mean $u$ derivatives. Indeed the mean on a cell of
+half-width $h$ is its central value plus $h^2 f''/6+O(h^4)$.
+Uniformity follows from the local holomorphic bounds. The same
+argument, or midpoint Euler--Maclaurin to arbitrary order, gives
+only even powers at every order.
+
+\textit{Keep the finite part of the pole.}
+For real $t>1$ use the differentiated heat trace $J(r,t)$ in the
+proof following Theorem~\ref{movlog}. The function
+\[
+ \frac{1}{2\Gamma(-q)}\int_0^\infty r^{-q-1}J(r,t)\,\dd r
+\]
+is holomorphic for $\Re z>-1/2$ by the $O(r)$ cancellation and
+equals $\mathcal D(t)$ at zero. For $\Re z>2$ termwise integration
+is justified by the absolute heat bound there. The result is
+$\sum_{N\ge2}N^{1-2z} B_N$. Subtracting the two leading terms gives
+the continuation
+\begin{align*}
+ &\beta_0\big(\zeta(2z-1)-1\big)
+       +\beta_2\big(\zeta(1+2z)-1\big)\\
+ &\hspace{10mm}+\sum_{N\ge2}N^{1-2z}
+    \big(B_N-\beta_0-N^{-2}\beta_2\big).
+\end{align*}
+The remainder converges normally for $\Re z>-1$.
+The pole at zero must be removable, so $\beta_2(t,0)=0$.
+By holomorphy in $t$ this holds on the whole right half-plane.
+The residue $1/2$ in the $z$ variable gives the derivative
+term in~\eqref{globalD}; $\zeta(-1)-1=-13/12$ gives the other
+constant. This proves the formula by continuation from real
+$t>1$. It does not require the original heat operator to be
+accretive at every complex stretch.
+\end{proof}
+
+
+\begin{prop}[Arithmetic of the stretch coefficients]\label{stretchcoeff}
+Each Taylor coefficient of $\mathcal D(1+y)$ at zero is a finite
+rational linear combination of $1,\zeta(3),\zeta(5),\ldots$.
+The same holds in the disk coordinate $s$. No assertion about
+independence of these constants is needed.
+\end{prop}
+
+\begin{proof}
+Fix the order $n$ in $y$. In~\eqref{betadef}, the coefficients
+through $h^2$ require only finitely many products: at
+$x=h=y=0$ the matrices are the identity. A term of any fixed
+total order in the binomial series for the power is polynomial in
+$q$. The link signs cancel in closed products, leaving polynomials
+in $u$ with rational coefficients after the real trace. Thus
+$[y^n]\beta_0(t,0)$ and $[y^n]\partial_z\beta_2(t,0)$ are rational.
+
+For the exact finite block set $r_n(h)=[y^n]B_N(1+y,0)$,
+where $h=1/N$. I claim that these values are given by one even
+rational function of $h$, with possible poles only at $\pm1$.
+At $x=y=0$ the three squared levels of $A$ are
+\[
+ p_+=(1+h)^2,\qquad p_-=(1-h)^2,\qquad p_g=1-h^2 .
+\]
+Use the three Lagrange spectral projectors, taking the projector
+of an absent level to be zero. The resolvent of the round matrix
+is the sum of these projectors divided by $\xi-p_j$.
+Expand the resolvent to order $x^2y^n$ by insertion of the
+matrix perturbation. This is finite. The inverses in the matrix
+itself have denominators that are powers of $1-h^2$.
+
+In the contour for the trace difference, discard the contour
+about $p_g$ \emph{before} taking residues. For fixed $N$ in
+a small neighbourhood of the round point the longitudinal
+restriction is similar to $D$ and no physical eigenvalue enters
+that contour. Its contribution cancels identically. Only derivatives
+of $\sqrt\xi$ at $p_+$ and $p_-$ remain; they use the rational
+square roots $1+h,1-h$. Differences of the three levels can vanish
+only at $h=0,\pm1$. The contour radius need not be uniform in $N$
+for this algebraic identity.
+
+Normalized traces of words in the $X_i$ are polynomials in $h$
+over $\mathbb Q[\mathrm i]$. Indeed permute the factors to
+symmetrize, reducing commutators by
+$[X_a,X_b]=2\mathrm i h\sum_c\epsilon_{abc}X_c$ to shorter words.
+The symmetrized trace is recovered by polarization from the moments
+of $v\cdot X$. Rotation reduces these to the moments of $X_1$,
+whose normalized power sums on the midpoint grid are polynomials
+in $h$ by finite summation. Reality removes the imaginary parts.
+This proves rationality with the stated three possible pole locations.
+Boundedness removes the pole at zero. The even expansion to every
+order proved above also holds coefficientwise in $y$ by Cauchy's
+formula. It forces every odd Taylor coefficient of the rational
+function at zero to vanish, so the function is even.
+
+Consequently
+\[
+ N\{r_n(1/N)-r_n(0)\}
+\]
+is an odd rational function of $N$, of order $O(N^{-3})$ by
+$\beta_2(t,0)=0$, with poles only at $0,\pm1$. At the origin
+only odd reciprocal powers occur. At the other two poles the
+partial fractions pair as
+$(N-1)^{-k}+(-1)^{k+1}(N+1)^{-k}$. Even $k$ telescope, odd
+$k>1$ give odd zeta values and rational endpoints, and the
+combined simple poles sum to a rational number since the harmonic
+divergence cancels. Extracting the coefficient in~\eqref{globalD}
+is justified by normal convergence. Finally $y=2s/(1-s)$ has
+rational Taylor coefficients and zero constant term.
+\end{proof}
+
+\paragraph{How many blocks determine a coefficient?}
+Here is a degree bound for the rational function in the proof.
+Set $m=n+2$, the total order in $y,x$. Then
+\begin{equation}\label{interpolatespin}
+ r_n(h)=\frac{Q_n(h^2)}{(1-h^2)^{4m+3}},\qquad
+ Q_n\in\mathbb Q[v],\qquad \deg Q_n\le5m+3 .
+\end{equation}
+The bound is deliberately loose. In the resolvent expansion let
+$k\le m$ count perturbation factors. There are $k+1$ round
+projectors. Each has at most a simple pole at either $h=1$ or
+$h=-1$, by its two level differences. In~\eqref{scaledA} inverse
+scalar factors occur only in terms carrying an explicit $x$.
+There can be at most two such insertions. Each starts with at most
+two inverse factors, and each further order of perturbation adds
+at most one per order in the product. Thus the total pole order
+from the insertions is at most $m+2$: an insertion of total order
+$d$ contributes at most $2+(d-1)$. In a residue at a physical
+level, if $j$ derivatives fall on $\sqrt\xi$, its pole order is
+at most $2j$ and there are $k-j$ remaining inverse level gaps,
+counting multiplicity. These gaps contribute at most $k-j$.
+This gives at most $(k+1)+(m+2)+2k\le4m+3$ at each endpoint.
+
+For growth at infinity give $h$ and each $X_i$ weight one.
+Normalized trace never increases weight, by the power-sum argument
+above. A field-order $a$ coefficient of $D$ has weight at most
+$2-a$ and one of $D^{-1}$ at most $-2-a$ by the inverse expansion.
+Thus in~\eqref{scaledA} a field-order $a$ coefficient has weight
+at most $2-a$ too, even on the second line. Stretch differentiation
+does not raise weight. The $k$ perturbations contribute at most
+$2k-2$ in total. Each projector has weight at most one: its
+numerator has weight at most four and its denominator degree at
+least three. The scalar residue has weight at most
+$1-2j-(k-j)\le1-k$ since each level gap grows at least linearly.
+The total is at most $2k$. Clearing the two poles and using
+evenness proves~\eqref{interpolatespin}.
+
+For $n\le15$ this needs at most $89$ distinct interpolation nodes.
+For example $N=2,\ldots,90$ suffice, using exact derivatives at
+the round point, not measured values at nearby stretches.
+The reconstructed rational function sums the \emph{whole} tower.
+The separate $\partial_z\beta_2/2$ term in~\eqref{globalD}
+must still be computed from~\eqref{betadef}. Neither interpolation
+nor the change of coordinate forces any coefficient sign.
+
+
+\begin{prop}[An explicit disk and a finite sign test]\label{stretchbudget}
+In the closed disk $|t-1|\le1/8$ one has
+$|\mathcal D(t)|<3.5\times10^8$. In particular
+\[
+ \mathcal D(t)<0 \quad (1<t\le 1+2\times10^{-11}).
+\]
+Let $P_{15}(y)$ be the Taylor polynomial of $\mathcal D(1+y)$
+through degree fifteen, including the zero constant term. Then
+\begin{equation}\label{shorttest}
+ \left|\frac{\mathcal D(1+y)-P_{15}(y)}{y}\right|
+       <0.004 \qquad (0<y\le 1/50).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+I give conservative bounds so the disk is reproducible without
+evaluating a single block. Throughout it,
+$|t^{-1}-1|\le1/7$, $|t^{\pm1/2}-1|<0.07$ by the binomial series,
+$|k_i|\le32/7$, and $1/|k_i|\le2/7$.
+In~\eqref{scaledA} the three $b_a\rho_a$ are
+$4/t-2,2\sqrt t,2\sqrt t$. The spin-one matrices have norm one.
+
+\textit{Actual blocks.}
+Use $|x|\le1/100$. Since $\|X_a\|\le1-h$,
+$\|D-I\|\le h^2+1/7+0.0215<0.42$ and $\|D^{-1}\|<1.75$.
+Both the row and column $T$ have norm at most $1.08$, by
+comparison with the round column of norm $\sqrt{1-h^2}$.
+Write $A_*$ for the round zero-field matrix. The variation at
+zero field is bounded by
+\[
+ \|A(t,0)-A_*\|
+ \le (1-h)^2/7+(4/7+0.28)h(1-h)+4h^2/7 .
+\]
+The right side is increasing for $0\le h\le1/2$.
+The additional field variation is at most
+\[
+ 0.0215+0.0642h+
+ \frac{32h^2}{700}
+   \left(2(1.08)(1.75)+(1.08)^3(1.75)^2\right)
+ \le 0.0215+0.0642h+0.36h^2 .
+\]
+The total is less than $0.42$ for $h\le1/3$, and less than
+$0.55$ for $h=1/2$. The corresponding lower eigenvalue bounds
+of $A_*$ are $4/9$ and $3/4$, respectively, the latter because
+the low physical band is absent. Thus both matrices are accretive
+and have norm less than three. At $z=0$ bound their traces by
+the sums of the absolute values of the square roots of their
+eigenvalues. Cauchy's formula in $x$ gives
+\[
+ |B_N(t,0)|\le (8/7)\cdot 8\cdot10^4<10^5 .
+\]
+
+\textit{Local matrices.}
+For the nine-slot formula take
+\[
+ \operatorname{dist}(u,[-1,1])\le U=1/4,\qquad
+ |h|\le H=1/32,\qquad |x|\le1/32,\qquad |z|\le1/2 .
+\]
+Then $\|X_1\|\le1.5$, $\|X_2\|,\|X_3\|<1.85$ by the link
+formula, and both $T$ norms are less than $3.2$.
+From the expanded scalar formula,
+$\|D-I\|\le 2/32^2+1.5^2/7+2(1.85)/32<0.44$.
+Thus $\|D^{-1}\|<1.8$. Equation~\eqref{scaledA} gives
+\begin{align*}
+ \|A-I\| &\le 0.44+
+ \frac{(2+4/7)1.5+4.28(1.85)+6.42/32}{32}
+ +\frac{32/7}{32^2}\\
+ &\hspace{5mm}+\frac{32/7}{32^3}
+      \big(2(3.2)(1.8)+(3.2)^3(1.8)^2\big)<7/8 .
+\end{align*}
+Since $|q|\le1$, each binomial coefficient has modulus at most
+one. Hence both matrix powers have norm at most eight. The
+three form diagonals and one scalar diagonal, with Cauchy's
+formula in $x$, give
+\[
+ |f|\le(8/7)\cdot 4\cdot 8\cdot32^2<4\times10^4=:M .
+\]
+
+\textit{Total bound.}
+Equations~\eqref{betadef} and Cauchy's estimate imply
+$|\beta_0|\le M$ and
+$|\beta_2|\le M(H^{-2}+U^{-2}/3)<4.2\times10^7$.
+This last bound also applies to
+$|\partial_z\beta_2(t,0)|/2$ by the $z$ radius.
+For $N\ge64$ the even Taylor tail from order four is at most
+$4M h^4/(3H^4)$. For a cell mean the error after the central
+value and second derivative is at most
+$h^4\|f_0^{(4)}\|_\infty/120$.
+Replacing the average of the sampled second derivatives by
+its integral costs at most another $h^4\|f_0^{(4)}\|_\infty/36$.
+The $h^2 f_2$ contribution costs at most
+$h^4\|f_2''\|_\infty/6$. Using $U$ for the $u$ derivatives gives
+\[
+ |B_N-\beta_0-h^2\beta_2|\le
+ M h^4\left(\frac4{3H^4}+\frac1{3H^2U^2}
+                   +\frac{13}{15U^4}\right)<6\times10^{10} h^4 .
+\]
+At zero exponent parameter $z=0$, substitute these bounds
+in~\eqref{globalD}. Since $\sum_{N=2}^{63}N=2015$,
+\[
+ |\mathcal D(t)|\le
+ \frac{13}{12}M+4.2\times10^7
+ +2015(10^5+M)+\frac{6\times10^{10}}{2\cdot63^2}
+ <3.5\times10^8 .
+\]
+For the initial slope, $a=-\mathcal D'(1)>0.45$ follows from
+$\zeta(3)>\sum_{j=1}^4 j^{-3}+1/50$ and
+$\zeta(5)<\sum_{j=1}^3 j^{-5}+1/324$ by integral comparison.
+The preceding second-zero bound now gives the stated interval.
+Finally, on $0<y\le1/50$ the Cauchy tail divided by $y$ is at most
+\[
+ 8(3.5\times10^8)\frac{(4/25)^{15}}{1-4/25}<0.004 .
+\]
+\end{proof}
+
+\paragraph{Two different sign tests.}
+The explicit sign interval is tiny. Its endpoint measures the
+loss in my estimates, not a change in the physics.
+
+\textit{Up to the first sampled stretch above one.}
+Write $P_{15}(y)=\sum_{j=1}^{15}a_j y^j$.
+It suffices by~\eqref{shorttest} to show
+$P_{15}(y)/y\le-0.004$ on $[0,1/50]$, using its continuous value
+at zero. One sufficient test uses just fifteen numbers:
+\[
+ d_k=\sum_{j=0}^k
+     \frac{\binom{k}{j}}{\binom{14}{j}}\frac{a_{j+1}}{50^j}
+     \le-0.004\qquad (0\le k\le14).
+\]
+Indeed, for $x=50y$ the quotient is
+$\sum_{k=0}^{14}d_k\binom{14}{k}x^k(1-x)^{14-k}$ by the binomial
+identity. This is a convex combination. Failure of the coefficient
+test alone would not refute the sign. I evaluate these fifteen
+numbers in the proof of Theorem~\ref{firstpartials}.
+
+\textit{For every finite stretch above one.}
+Now use the disk coordinate, not $y$. Write
+$\mathcal D((1+s)/(1-s))=\sum_{n\ge1} c_n s^n$ and
+$C_n=\sum_{j=1}^n c_j$. Then
+\[
+ \mathcal D\left(\frac{1+s}{1-s}\right)
+      =(1-s)\sum_{n\ge1}C_n s^n,\qquad 0<s<1.
+\]
+This follows by absolute convergence inside the disk. Since
+$C_1=2\mathcal D'(1)<0$, it would suffice to prove
+$C_n\le0$ for every $n$. This is weaker than requiring all the
+$c_n$ to be nonpositive. It is a sufficient condition, not a
+consequence of the analytic continuation.
+
+\begin{plain}
+The first question is finite. The second needs an argument that
+survives arbitrarily high order. Neither the sixteen negative
+readings nor any fixed number of coefficients rules out a
+later change of sign without a bound on what is left.
+\end{plain}
+
+\subsection{The first partial sums and an interval of strict sign}\label{sec:partials}
+
+There are two distinct questions. How many coefficients can I
+certify without sampling a stretch? And how much of the positive
+axis does that buy when I charge the whole remaining series against
+the answer? Here I use the variable $s=(t-1)/(t+1)$ throughout,
+except for the explicit comparison with~\eqref{shorttest}.
+Write $F(s)=\mathcal D((1+s)/(1-s))=\sum_{n\ge1}c_ns^n$.
+In this subsection $c_n$ denotes a Taylor coefficient. I write
+$\kappa_i$ for the structure constants.
+
+\begin{theorem}[A finite coefficient certificate]\label{firstpartials}
+For $1\le n\le36$, $c_n<0$. In particular all the corresponding
+partial sums $C_n$ are strictly negative and decreasing. The first
+three coefficients are
+\begin{align*}
+ c_1&=\frac{41}{48}-\frac{16}5\zeta(3)+2\zeta(5),\\
+ c_2&=-\frac{1527}{80}+\frac{78}{35}\zeta(3)+\frac{1534}{105}\zeta(5),\\
+ c_3&=-\frac{38807}{10080}-\frac{6322}{105}\zeta(3)
+                 -\frac{4549}{105}\zeta(5)+120\zeta(7).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+This is a computer-assisted proof by exact polynomial and rational
+arithmetic. The finite identities and the sign enclosures are in
+\texttt{checks/partial\_sums.py}. There is no input data. I give the
+reduction in detail since a vector of signs alone does not tell me
+which trace was summed.
+
+\textit{Stay in the spin variable.}
+Retain $h=1/N$ and the scaled operators of~\eqref{blockB}.
+In a total-weight slot $u$ (twice the total weight divided by $N$)
+write
+\[
+ \delta=1-h^2,\quad d(u)=\delta-(1-1/t)u^2,\quad
+ R(u)=\sqrt{t h^2+d(u)},\quad W_p(u)=R(u)+ph\sqrt t,\quad p=\pm1 .
+\]
+Near the round point the physical signed curl is $-pW_p$.
+For the scaled curl $L$ restricted to this slot its projector is
+\begin{equation}\label{psprojector}
+ P_p(u)=\frac{L^2-p W_{-p}L}{2R W_p}.
+\end{equation}
+Indeed $L$ has roots $0,-W_+,W_-$ in a full slot. At an end take
+the restriction to the actual states. The same polynomial selects
+the surviving state near one. In the helicity basis $a=1,0,-1$,
+$L$ has diagonal $(-u/\sqrt t,-2h\sqrt t,u/\sqrt t)$ and the
+two squared links are $(1-(u\mp h)^2)/2$, in that order.
+
+The checker takes the upper links to be $-1$ and the reverse
+links to be minus the squared links. This is a diagonal similarity
+on interior scalar slots: give the scalar lowering operator unit
+entries, its reverse the squared entries, and the form raising
+and lowering operators entries two and one. A closed product
+crossing an absent scalar link has a zero factor on return.
+Equivalently one can use symmetric links throughout. Take the
+diagonal at starting helicity $a$, then put $u=v+2ah$ for the
+midpoint scalar slot $v$. The shift is made \emph{after} forming
+the products.
+
+\textit{Single and pair terms.}
+Use the difference of directions, multiplied by $+1/k_1$ and
+$-1/k_2$, respectively. Denote the positive frequency by
+$W=W_p(u)$. For an insertion of the second derivative, the
+summand in direction $i$ before this multiplier is
+\[
+ \frac{(P_p)_{aa}}{2W}
+ \left[2e_i(a)+(2W^2-4h^2 k_i)
+       \frac{b_i(a)}{d(u-2ah)}\right],
+\]
+where $e_1=a^2$, $e_2=1-a^2/2$, $b_1=1-a^2$, $b_2=a^2/2$.
+These are the diagonal spin squares and component weights in
+the moving-frame term~\eqref{motion}. For two first derivatives,
+take $V=W_q(u+2jh)$, $p,q=\pm1$, and $j=0$ for direction one
+or $j=\pm1$ for direction two. With $\kappa_1=2\sqrt t$ and
+$\kappa_2=2/\sqrt t$, use the ordered term
+\begin{equation}\label{pspair}
+ -\frac{(p W+q V+h\kappa_i)^2}{2WV(W+V)}
+ \sum_b (P_p(u))_{ab}(P_q(u+2jh))_{b+j,a+j}\,w_i(a,b).
+\end{equation}
+Here $w_1(a,b)=ab$, $w_2(a,b)=1/2$, and all helicities must
+exist. This follows from~\eqref{vertex} and the divided difference
+of $1/(2\sqrt\mu)$. The factor $1/2$ in both kernels is required:
+$2[x^2]$ in~\eqref{blockB} has already taken the second derivative.
+Sum over the bands, steps and starting helicities, then average
+over the $N$ scalar slots. This gives $B_N(t,0)$.
+
+\textit{The term that is not a sum of the individual limits.}
+The same kernels give $\partial_z B_N(t,0)/2$ on multiplying
+the single term by $-1-\log W$ and the ordered pair by
+\begin{equation}\label{pslog}
+ -1-\log V+V\,\frac{\log W-\log V}{W-V}
+ =-\log V-\frac{\xi}{2}+\frac{\xi^2}{3}+O(h^3),
+ \qquad \xi=\frac{W-V}{V}.
+\end{equation}
+This is obtained by differentiating the scalar derivative
+$(1/2-z)\mu^{-1/2-z}$ and its divided difference. Use the limit
+at equality. Both frequencies agree at $h=0$ for each midpoint,
+so $\xi=O(h)$. For this correction alone retain through $h^2$
+and take the $h^2$ coefficient \emph{after} midpoint averaging.
+It is precisely $\partial_z\beta_2(t,0)/2$ by~\eqref{betatwo}.
+The kernel here may redistribute terms among diagonal slots; it is
+their normalized trace that agrees with~\eqref{blockB}.
+
+
+\textit{Clear denominators before expanding.}
+Substitute $s=\delta y$ temporarily. The coefficients of $R$,
+$W_p$, $\sqrt t$ and their unscaled polynomial products are
+polynomials in $h,v$ over the rationals in the chosen basis,
+since $R(0)=1$ at zero deformation. Each positive-order
+coefficient carries a factor $\delta$. The inverses needed
+in the calculation can also be kept polynomial:
+\[
+ \frac{\delta}{d},\qquad \frac{\delta}{W_p},\qquad
+ \frac{\delta}{W+V}.
+\]
+For example $W_p/(1+ph)$ has constant term one and polynomial
+higher coefficients since $1+ph$ divides $\delta$. The half-sum
+$(W+V)/2$ has constant term either one or $1+ph$.
+The two projectors in~\eqref{pspair} use two factors of $\delta$
+and the three remaining denominators use at most three. Thus the
+order-$n$ slot average is of the form
+\[
+ [s^n]B_N(t(s),0)=\frac{P_n(h)}{(1-h^2)^{n+5}},
+ \qquad P_n(h)=[y^n]\left(\delta^5 B_N(t(\delta y),0)\right).
+\]
+The $P_n$ are even polynomials. This avoids interpolation completely.
+
+For reproducibility, the mean $M_k$ of the $k$th powers of the scalar
+midpoints is zero for odd $k$, $M_0=1$, and for even $k>0$ it is
+\[
+ M_k=\frac{1}{k+1}
+    -\sum_{\substack{2\le j\le k\\j\ {\rm even}}}
+       \binom{k}{j}\frac{h^j M_{k-j}}{j+1},
+\]
+by integrating the monomial over the cells. If $J_n$ denotes the
+same cleared polynomial for the half derivative, only through $h^2$,
+its contribution is $[h^2]J_n+(n+5)J_n(0)$. In particular the
+temporary rescaling of $s$ must be undone even in this term.
+
+Apply~\eqref{globalD} to each coefficient. With $d=n+5$ the remaining
+rational function to sum is
+\[
+ N\left(\frac{P_n(1/N)}{(1-N^{-2})^d}-P_n(0)\right).
+\]
+The checker verifies $[h^2]P_n+dP_n(0)=0$, reconstructs the principal
+parts at $0,1,-1$, verifies the partial fractions by clearing their
+denominators, and checks cancellation of the harmonic term.
+The rational endpoints are those for $N$ starting at two. Finally
+add $-13P_n(0)/12$ and the half derivative just computed.
+
+\textit{Certify the signs.}
+For each odd $m\ge3$ use
+\[
+ (1-2^{1-m})\zeta(m)=
+ \sum_{k=0}^{K-1}\frac1{2^{k+1}}\sum_{j=0}^k
+   \frac{(-1)^j\binom{k}{j}}{(j+1)^m}+E_K,
+ \qquad 0\le E_K\le 2^{-K}.
+\]
+Indeed the inner sum is the integral of $(1-x)^k$ against the
+probability density $(-\log x)^{m-1}/(m-1)!$ on $(0,1)$.
+The infinite geometric sum inside that integral is $1/(1+x)$,
+whose integral is the alternating zeta series. Thus all comparisons
+are rational, using $K=320$. As checks, the constant coefficient
+vanishes, $c_1$ is twice the slope in Theorem~\ref{roundslope},
+and the first fifteen coefficients, converted by $s=y/(2+y)$,
+give all fifteen Bernstein bounds following~\eqref{shorttest}
+strictly below $-0.459$. Of these thirty-six Taylor coefficients
+the closest to zero is $c_3<-0.14692$. The outward enclosures in
+\texttt{checks/partial\_sums.txt} give
+$-72.87315475<C_{36}<-72.87315474$.
+\end{proof}
+
+\begin{plain}
+An individual coefficient is not a measurement of a single
+frequency. Every coefficient above includes both polarizations,
+all left spins and the finite term from the pole.
+\end{plain}
+
+\begin{prop}[A disk for the finite certificate]\label{largedisk}
+For $|s|\le4/5$ one has $|F(s)|<2\times10^{12}$.
+\end{prop}
+
+\begin{proof}
+Here $1/9\le |t|\le9$, $\Re t,\Re(1/t)\ge1/9$, and
+$|\arg t|<\pi/2$. I use the frequency kernels of
+Theorem~\ref{firstpartials} both for true finite blocks and for
+the local expansion. For norm estimates use symmetric links, not
+the polynomial similarity.
+
+\textit{Finite blocks.}
+In an interior slot, write $X=1-h^2-u^2$. Then
+$|u|\le1-3h$, $h\le1/3$, $X\ge8h^2$ and
+$d=X+u^2/t$, $R^2=d+t h^2$. Both frequencies have modulus
+at most $\sqrt{10}+1<5$. To bound their real parts put
+$z_0=\Re t$. The smaller real part is at least
+\[
+ \sqrt{1-h^2-\tfrac89(1-3h)^2+z_0 h^2}
+           -h\sqrt{(9+z_0)/2}.
+\]
+This is concave in $h$ on $[0,1/3]$ since $z_0\le9$.
+The endpoint values are $1/3$ and
+$(\sqrt{8+z_0}-\sqrt{(9+z_0)/2})/3$, the latter increasing
+for $z_0\ge0$ and greater than $1/6$ at zero. The true edge
+frequencies $(1+h)/\sqrt t$ and $2h\sqrt t+(1-h)/\sqrt t$
+have real parts at least $1/3$ and moduli at most $9/2$.
+
+In the interior $|R|\ge\sqrt X$,
+$|h\sqrt t|\le\sqrt{9/8}|R|$, and
+$|u/\sqrt t|^2\le|d|\le(17/8)|R|^2$. The norm of the
+off-diagonal part of $L$ is $\sqrt X$, hence
+$\|L\|<3.13|R|$. The arguments of $R,\sqrt t$ are in
+$(-\pi/4,\pi/4)$, so $|W_+|\ge |R|$ and
+$|W_-|\le\sqrt{17/8}|R|$. Thus~\eqref{psprojector} gives
+$\|P_+\|<7.2$. The gradient projector has norm at most
+$(X+|u^2/t|)/|d|\le\sqrt2$. Since $P_-$ is the complementary
+projector after these two, $\sum_p\|P_p\|<18$.
+At $|m|=\ell$ use just the complement of the gradient;
+at $|m|=\ell+1$ use the identity. This avoids fictitious roots
+outside the physical slots. For every actual scalar denominator
+$|d|^{-1}\le12$ since $1-h^2\ge3/4$.
+
+\textit{Complex neighbourhood for the midpoint estimate.}
+Use $|h|\le H=1/256$, scalar weight $v$ with
+$|v-v_0|\le U=1/128$, $v_0\in[-1,1]$. A total weight in either
+factor has $|u-v_0|\le U+4H=3/128$. Define
+\[
+ d_0=1-(1-1/t)v_0^2,\qquad R_0=\sqrt{d_0}.
+\]
+Here $1/3\le|R_0|\le3$, and
+$\Re R_0\ge\sqrt{25/41}|R_0|>0.78|R_0|$ because
+$|\cos(\arg t)|\ge9/41$ and $d_0$ lies between $1$ and $1/t$.
+From $d_0=(1+(1-2v_0^2)s)/(1+s)$ one has
+$|1-1/t|/|d_0|\le8$ and $|1/\sqrt t|\le3|R_0|$.
+Consequently
+\[
+ |R^2-d_0|/|d_0|
+ \le 8(3/128)(2+3/128)+72H^2<0.39 .
+\]
+Take the square root from the centre. Then
+$|R-R_0|<0.22|R_0|$, and $|h\sqrt t|\le9H|R_0|$.
+In particular
+\[
+ \Re W_p>0.52|R_0|>1/6,\qquad
+ 0.74|R_0|<|W_p|<1.26|R_0|<5 .
+\]
+Also $|d(v)-d_0|/|d_0|\le8U(2+U)+9H^2<1/4$.
+For the diagonal of $L$ use
+$|v_0/\sqrt t|\le|R_0|$ and $|u-v_0|\le3/128$;
+its norm is at most $1.08|R_0|$. The squared norm of the
+symmetric off-diagonal part is the sum of the squared link
+moduli, bounded by $1-v_0^2+7H(2+7H)<1.23^2 |R_0|^2$.
+Therefore $\|L\|<2.31|R_0|$ and~\eqref{psprojector} gives
+$\|P_p\|<8$ for each sign. Link square roots cancel in the
+closed products as in Theorem~\ref{globalseries}.
+
+
+\textit{One bound for both calculations.}
+In either case $|h\kappa_i|\le3$. Before the direction
+multiplier and projector norms, the single kernel is bounded by
+\[
+ 2\cdot6+12(2\cdot5+4\cdot9\cdot6)=2724 ,
+\]
+even dropping the denominator two. For the pair kernel first
+bound the squared numerator divided by $|WV|$ by
+$60+2+72+324=458$, expanding $(|W|+|V|+3)^2$.
+Since $|W+V|\ge1/3$, use $1374$ for this kernel, again before
+the factor $1/2$. A diagonal of a product is bounded by the
+product of the norms. In the transverse direction the two
+shift maps each have squared norm $1/2$, so the sum over
+steps costs no additional factor. The direction factors satisfy
+$\sum_i 1/(2|k_i|)\le41/36$. Thus both the normalized true
+block and its local midpoint integrand at $z=0$ are bounded by
+\[
+ 3\frac{41}{36}\big(2724\cdot18+1374\cdot18^2\big)
+       <2\times10^6=:M .
+\]
+For the half derivative in the local formula use
+$|\log W|,|\log V|<4$ and integrate $1/z$ on the straight
+segment from $V$ to $W$. The last term on the left
+of~\eqref{pslog} has modulus at most $1.26/0.52<3$,
+so $8M$ suffices. These estimates apply to the local traces
+built from the kernels above. Their midpoint averages agree
+with the actual traces for all sufficiently large $N$ and their
+even coefficients therefore give the same $\beta_0,\beta_2$.
+Evenness follows also by negating the helicities, step, band
+labels and $h$ together. Reversing the helicities interchanges the
+links; conjugating by $\diag(1,-1,1)$ then changes the transformed
+curl to $-L$. This exchanges the two projectors and leaves the
+closed products unchanged after relabelling.
+
+The midpoint estimate of Proposition~\ref{stretchbudget} now
+applies for $N\ge512$. With
+$K=4/(3H^4)+1/(3H^2U^2)+13/(15U^4)$,~\eqref{globalD} gives
+\[
+ |F(s)|\le
+ \frac{13}{12}M+8M(H^{-2}+U^{-2}/3)
+       +2M\sum_{N=2}^{511}N+\frac{MK}{2\cdot511^2}
+       <2\times10^{12}.
+\]
+The constants are intentionally coarse. The point of the
+larger disk is the geometric decay of the coefficient tail.
+\end{proof}
+
+\begin{theorem}[Two-sided static ordering and the only zero]\label{twicestretch}
+In the closed disk $|t-5/4|\le3/4$ the only zero of $\mathcal D$
+is the simple zero at the round sphere. More precisely, for
+$s=(t-1)/(t+1)$, with the quotient continued at zero,
+\[
+ \Re\frac{F(s)}{s}<-\frac{31}{100}\qquad (|s|\le1/3).
+\]
+On the real diameter this gives
+\[
+ \mathcal D(t)>\frac{31}{100}\frac{1-t}{1+t}>0
+ \qquad(1/2\le t<1).
+\]
+On the other side I obtain the stronger estimate, for $1<t\le2$,
+\[
+ \boxed{\displaystyle
+ \mathcal D(t)<-\frac{41}{50}\frac{t-1}{t+1}<0 .}
+\]
+\end{theorem}
+\begin{proof}
+The equivalence $|t-5/4|\le3/4\iff |s|\le1/3$ follows by
+squaring $3|t-1|\le |t+1|$. By Proposition~\ref{largedisk} and
+Cauchy's formula, throughout this complex disk,
+\[
+ \left|\frac{F(s)}s-\sum_{n=1}^{36}c_ns^{n-1}\right|
+ \le \frac{2\times10^{12}}{4/5}\,
+     \frac{(5/12)^{36}}{1-5/12}<0.09 .
+\]
+I no longer have the signs of the powers of $s$. Instead,
+the enclosures of Theorem~\ref{firstpartials} give $c_1<-0.918$
+and bounds $1.26,0.147,1.41,3.77$ for $|c_n|$ on the four
+groups $n=2$, $n=3$, $4\le n\le8$, $9\le n\le36$, respectively.
+Extending the last two geometric majorants separately gives
+\[
+ \left|\frac{F(s)}s-c_1\right|
+ <\frac{1.26}3+\frac{0.147}9+
+    \frac{1.41}{18}+\frac{3.77}{4374}+0.09<0.606.
+\]
+Thus the quotient stays strictly in the left half-plane,
+including at zero. Since $s$ has a simple zero at $t=1$,
+there cannot be another zero in the disk. For real $s<0$
+multiply by $s$, reversing the inequality. For real $s>0$
+the finite sum is at most $c_1<-0.91$ by
+Theorem~\ref{firstpartials}, so the same tail gives the sharper bound.
+\end{proof}
+
+\begin{plain}
+The two normalized static curvatures exchange order precisely
+once on this diameter. This concerns the static response, not
+the identity of the lowest excitation. The tower is not
+truncated at order 36. The number 36 counts derivatives in the
+stretch coordinate. The remaining derivatives have all been
+charged against the sign. At larger stretches their bound
+eventually becomes too large. I have not proved that all the
+partial sums stay negative, or that the response stays negative
+for every stretch.
+\end{plain}
+
+\subsection{One contribution has the desired sign at every order}\label{sec:partialedge}
+
+The first thirty-six signs invite an induction. Instead I want to
+know what part of a partial sum has a reason to be negative, however
+large the index. There is one such part at the two extreme weights.
+It matters here that I take a summable term, not a divergent sector
+on its own.
+
+\begin{prop}[Extreme axial contribution]\label{signededge}
+Put
+\[
+ A_*=\frac12\left(\zeta(2)-\zeta(3)-\frac18\right)>0.
+\]
+In~\eqref{globalD} one can extract the term $-A_*t^{3/2}$ without
+any change to the subtractions. Its contribution to $C_n$ is
+\[
+ -A_*[s^n]\frac{(1+s)^4}{(1-s^2)^{5/2}}<0
+ \qquad(n\ge0).
+\]
+Here the extracted part includes its constant, which the rest
+cancels in the full $F$.
+\end{prop}
+
+\begin{proof}
+Return to unscaled frequencies. At $|m|=\ell+1$ the unsigned
+frequency is $w=(N+1)/\sqrt t$. The axial spin square is one,
+the moving-frame term is zero and the axial vertex stays in this
+one-dimensional slot. Write $\kappa=2\sqrt t$. In the raw
+$N B_N(t,0)$ of~\eqref{globalD} the two extremes together contribute
+in direction one
+\[
+ \frac{2N}{\kappa^2}\left(\frac1w-
+                  \frac{(2w+\kappa)^2}{4w^3}\right)
+ =-\sqrt t\,\frac{N}{(N+1)^2}
+  -\frac{t^{3/2}}2\frac{N}{(N+1)^3}.
+\]
+Leave the first term where it is. It is not summable. The second
+is absolutely summable from $N=2$, with the stated sum. Extraction
+changes no counterterm: this is an identity in the already
+subtracted expression, not a separate regularization of an axial
+sector. Divide by $1-s$ to take partial sums. Then
+$t^{3/2}/(1-s)=(1+s)^4/(1-s^2)^{5/2}$, whose coefficients are
+strictly positive by the binomial series.
+\end{proof}
+
+\paragraph{Which boundary points matter?}
+In fact $F$ extends across every point of its unit circle except
+possibly $s=1,-1$. To see this, consider $t$ purely imaginary
+and nonzero. The finite-block scalar real part is still strictly
+positive. The edge frequencies have positive real part. In the
+interior the comparison in Theorem~\ref{globalseries} stays
+strict: for $|t|\le a$ use
+$\Re\sqrt{t+a+b/t}\ge\sqrt a>\Re\sqrt t$, and for
+$|t|>a$ use the same modulus inequality. The local matrix
+argument there requires only that $1-u^2+u^2/t$ avoid the
+nonpositive real axis, which it does even at $u=\pm1$.
+By compactness in $u$ the high-block expansion persists on a
+complex neighbourhood of this $t$; shrink it for the finitely many
+remaining blocks. The pole cancellation continues by identity.
+Thus a compact arc away from the two endpoints cannot produce
+unbounded growth of the generating function.
+
+\begin{prop}[An endpoint test for eventual negativity]\label{eventual}
+Define the remainder $H(t)=\mathcal D(t)+A_*t^{3/2}$, on the
+principal branch. Suppose the following two estimates hold
+\emph{uniformly in the right half-plane}:
+\[
+ \limsup_{|t|\to\infty}\frac{|H(t)|}{|t|^{3/2}}\le\frac{A_*}{2},
+ \qquad
+ H(t)=O(|t|^{-b})\quad(t\to0),\qquad 0\le b<5/2 .
+\]
+Then $C_n<0$ for all sufficiently large $n$.
+\end{prop}
+
+\begin{proof}
+The coefficient of $t^{3/2}/(1-s)$ is asymptotic to
+$2^{3/2}n^{3/2}/\Gamma(5/2)$. Indeed replace $(1+s)^{3/2}$
+in $(1+s)^{3/2}(1-s)^{-5/2}$ by $2^{3/2}$ and use the binomial
+coefficient formula and Stirling's estimate. The error is
+$O(|1-s|^{-3/2})$ near one and bounded elsewhere on the disk,
+so its coefficient is $O(n^{1/2})$ by Cauchy's formula on
+$r=1-1/n$ and integration in the angle.
+
+Use that circle also for $H(t(s))/(1-s)$. Near $s=-1$ the
+angular integral is $O(1+\log n+n^{b-1})=o(n^{3/2})$ since
+$|1+re^{\mathrm i\theta}|$ is comparable there to
+$n^{-1}+|\theta-\pi|$. The compact arcs away from both ends
+give $O(1)$. Given $\varepsilon>0$, on a sufficiently small
+arc near one bound the modulus by
+$(A_*/2+\varepsilon)2^{3/2}|1-s|^{-5/2}$. The full-circle
+average of $|1-s|^{-5/2}$ is at most
+$(1-r)^{-1/2}/(1-r^2)$ by the geometric series for
+$|1-s|^{-2}$. Since $r^{-n}\to e$, letting $\varepsilon\downarrow0$
+gives
+\[
+ \limsup_{n\to\infty}\frac{C_n}{2^{3/2}A_* n^{3/2}}
+ \le -\frac1{\Gamma(5/2)}+\frac e4<0.
+\]
+\end{proof}
+
+\begin{plain}
+The sign of the extracted contribution is unconditional. The two
+bounds on the rest are not proved here. They concern complex
+stretches, not just values on the positive axis. Even if established,
+an eventual statement would still need an effective starting index
+and a check of any gap after order 36.
+\end{plain}
+
+\subsection{A single bound that would suffice from order 37}\label{sec:onemissing}
+
+There is a way to avoid an unknown starting index. I keep the
+extreme term just extracted and put
+\[
+ G(s)=\frac{t^2}{(1+t)^3}H(t),\qquad t=\frac{1+s}{1-s}.
+\]
+This choice puts the two ends of the disk on the same footing:
+\begin{equation}\label{pstransfer}
+ \frac{F(s)}{1-s}=-A_*\frac{(1+s)^4}{(1-s^2)^{5/2}}
+                       +\frac{8G(s)}{(1-s^2)^2}.
+\end{equation}
+The denominator of the remainder now has an integral power.
+That makes it possible to bound a single coefficient by a finite
+sum, without estimating a Cauchy radius for each $n$.
+
+\begin{prop}[A uniform bound and a first norm estimate]\label{psnorm}
+Define the two norms, allowing infinity, by
+\[
+ \|G\|_\infty=\sup_{|s|<1}|G(s)|,\qquad
+ \|G\|_2^2=\sum_{j\ge0}|[s^j]G|^2.
+\]
+The bound $\|G\|_\infty\le9/20$ would imply
+$C_n<0$ for every $n\ge1$, hence $\mathcal D(t)<0$
+for every real $t>1$. Finiteness of $\|G\|_2$ alone would imply
+eventual negativity. A direct estimate using the whole sum of
+squares gives a sufficient threshold of $1/6$ for $\|G\|_2$,
+but Theorem~\ref{pshead} below rules out that threshold.
+\end{prop}
+
+\begin{proof}
+First, $A_*>3/20$: retain the summands $(j-1)/j^3$ for
+$j=3,4,5$ in $2A_*$ and bound the rest below by the integral
+from six to infinity. Write $p_m=[x^m](1-x)^{-5/2}$.
+The sequence $p_m/(m+1)^{3/2}$ decreases to
+$4/(3\sqrt{\pi})>3/4$. Indeed the successive ratio is
+$(1+3u/2)/(1+u)^{3/2}$ for $u=1/(m+1)$, and the limit follows
+from Stirling's formula. For $n=2m$ the positive coefficient
+multiplying $A_*$ in~\eqref{pstransfer} is
+$p_m+6p_{m-1}+p_{m-2}$; for $n=2m+1$ it is
+$4(p_m+p_{m-1})$. By convexity of $x^{3/2}$ both are at least
+$6(n/2)^{3/2}$ for $n\ge4$. Thus the magnitude of the negative
+term exceeds $9n^{3/2}/(20\sqrt2)$.
+
+For either parity set $m=\lfloor n/2\rfloor$ and
+$P(s)=1+s^2+\cdots+s^{2m}$. The $n$th coefficient in the
+positive-sign term of~\eqref{pstransfer} equals $8[s^n]GP^2$.
+On a circle of radius $r<1$ the average of $|P|^2$ is at most
+$m+1$. Take $r\uparrow1$ in Cauchy's inequality to obtain
+\[
+ \left|8[s^n]GP^2\right|\le 8(m+1)\|G\|_\infty
+                         \le 4(n+2)\|G\|_\infty .
+\]
+Alternatively the same coefficient is
+$8\sum_{j=0}^m(j+1)[s^{n-2j}]G$. By Cauchy--Schwarz,
+\[
+ \left|8[s^n]GP^2\right|
+ \le 8\|G\|_2\sqrt{(m+1)(m+2)(2m+3)/6}
+ \le 8\|G\|_2\sqrt{(n+3)^3/24}.
+\]
+Inserting $9/20$ and $1/6$ respectively and dividing by $n^{3/2}$ leaves
+decreasing bounds. At $n=37$ both are already strictly smaller
+than $9/(20\sqrt2)$, as is seen by squaring. Theorem~\ref{firstpartials}
+handles $1$ through $36$. For the last assertion split $G$ into
+a fixed polynomial and a tail of arbitrarily small coefficient
+norm. The polynomial costs $O(n)$ and the second estimate applies
+to the tail. Thus the remainder contributes $o(n^{3/2})$.
+\end{proof}
+
+The estimate by a single norm forgets which coefficients have
+already been paid for. In particular it charges the fourth
+coefficient even in the odd comparisons where it cannot enter.
+The correction is to keep the
+known part of each parity as a signed sum.
+
+\begin{theorem}[The fourth coefficient and the remaining allowance]\label{pshead}
+Write $g_n=[s^n]G(s)$ in this subsection. Then
+\[
+ 0.2008<g_4<0.201,\qquad
+ 0.06853<\sum_{n=0}^{36}g_n^2<0.06854 .
+\]
+In particular $\|G\|_2\le1/6$ is impossible. For each
+$j\in\{35,36\}$ define
+\[
+ E_j^+=\sum_{u=1}^\infty \max(g_{j+2u},0)^2 .
+\]
+A sufficient condition for $C_n<0$ for every $n\ge1$ is
+\begin{equation}\label{parityallow}
+ E_{35}^+,E_{36}^+\le(0.2064)^2 .
+\end{equation}
+In particular, the single bound $\boxed{\|G\|_2\le 1/3}$
+would suffice. The one-sided condition is open. The full-norm
+condition will be ruled out in Theorem~\ref{stretchlimit}.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+ b_n=[s^n]\frac{(1+s)^4}{(1-s^2)^{1/2}},\qquad
+ B_n^*=[s^n]\frac{(1+s)^4}{(1-s^2)^{5/2}} .
+\]
+Take $C_n=0$ for $n\le0$. Multiplying~\eqref{pstransfer} by
+$(1-s^2)^2$ gives the exact second difference
+\[
+ 8g_n=C_n-2C_{n-2}+C_{n-4}+A_*b_n .
+\]
+For instance $8g_4=C_4-2C_2+35A_*/8$. Even the coarse
+bound $A_*>3/20$ and the two enclosures in
+Theorem~\ref{firstpartials} give $8g_4>4/3$.
+
+\textit{The cost of the part already known.}
+Put $L_n=C_n+A_*B_n^*$. In each parity, the contribution
+of the known coefficients to $L_{j+2k}$ is affine in $k$:
+\[
+ L_{j+2k}=L_j+k(L_j-L_{j-2})
+             +8\sum_{u=1}^k(k+1-u)g_{j+2u}.
+\]
+This is the coefficient formula for $(1-s^2)^{-2}$. The
+enclosures for $g_4$ and the partial energy in the statement,
+together with
+\[
+ |L_j|<4,\qquad |L_j-L_{j-2}|<1/4 \quad(j=35,36),
+\]
+follow by rational interval operations in
+\texttt{checks/remainder.py}. For clarity, sum $(i-1)/i^3$
+from $3$ through $200$ in $2A_*$ and enclose the remaining sum
+between the integrals from $201$ and $200$. This gives
+$0.1589<A_*<0.159$. For $b_n$ convolve $1,4,6,4,1$ with the
+even sequence $\binom{2m}{m}/4^m$ at index $2m$; for $B_n^*$
+multiply that sequence by $(2m+1)(2m+3)/3$ before convolution.
+Use the outward bounds for $c_1,\ldots,c_{36}$ and sum them
+before taking the differences. No further tower terms are needed.
+
+\textit{What is left to pay for.}
+Let $k\ge1$, $x=\sqrt{k+1}$ and $n=j+2k$.
+Use the limiting constant $4/(3\sqrt\pi)$, not $3/4$, in the
+convexity argument of Proposition~\ref{psnorm}. Since
+$n/2\ge x^2+16$ and $\pi<22/7$,
+\[
+ A_*B_n^*\ge\frac{32A_*}{3\sqrt\pi}(n/2)^{3/2}
+   >0.956(x^2+16)^{3/2}\ge0.956(x^3+24x).
+\]
+All weights in the unknown sum are positive. Its upper bound
+under~\eqref{parityallow} is therefore
+\[
+ 8\sqrt{E_j^+}\sqrt{k(k+1)(2k+1)/6}
+ \le\frac{8(0.2064)}{\sqrt3}x^3<0.954x^3 .
+\]
+Subtract the two bounds. Since $x\ge1$,
+\[
+ -C_n>0.002x^3+22x-4-k/4
+       \ge x(0.002x^2-x/4+18)>0
+\]
+by the negative discriminant. This covers every index after
+$36$. Finally $1/9-0.06853<(0.2064)^2$, which proves the
+assertion about the full norm.
+\end{proof}
+
+\begin{plain}
+The failed estimate is a failure of the proposed test, not a
+change of sign of $\mathcal D$. In the corrected test the
+first 37 coefficients, including the constant, enter through
+two straight lines. The only coefficients still capable of
+defeating the sign are positive terms in the same parity as
+the partial sum being tested.
+\end{plain}
+
+\subsection{Where to look for the remaining sum of squares}\label{sec:psnormreal}
+
+A norm on series coefficients looks like a request for ever more
+derivatives at the round sphere. There are two other ways of
+reading the very same number. One integrates along the imaginary
+stretch axis. The other uses the values and derivatives on the
+real stretch axis, but needs every scale.
+
+\begin{prop}[Three readings of the norm]\label{psreadings}
+For $-\pi/2<\Im w<\pi/2$ put
+\[
+ s(w)=\tanh(w/2),\qquad
+ L(w)=\frac{e^{w/2}}{1+e^w}G(s(w))
+     =\frac{e^{5w/2}}{(1+e^w)^4}H(e^w).
+\]
+With $D_x$ ordinary differentiation in $x=\log t$, one has,
+including the possibility of infinity,
+\begin{align}
+ \|G\|_2^2
+ &=\frac2\pi\int_0^\infty
+        \frac{y^4}{(1+y^2)^4}|H(\mathrm i y)|^2\,\dd y
+        \label{psimag}\\
+ &=\frac2\pi\sum_{m\ge0}\frac{\pi^{2m}}{(2m)!}
+               \int_{\mathbb R}|D_x^m L(x)|^2\,\dd x .\label{psreal}
+\end{align}
+The same identities hold with $G$ replaced by its remainder
+after degree 36, replacing $H(t)$ by
+$H(t)-(1+t)^3 t^{-2}\sum_{n=0}^{36}g_ns^n$ and $L$ accordingly.
+\end{prop}
+
+\begin{proof}
+\textit{Excluding hidden endpoint growth.}
+What needs proof in~\eqref{psimag} is that no norm is lost at
+$s=\pm1$. First I show a coarse polynomial bound in
+$K=1+|t|+|t|^{-1}$ throughout $\Re t>0$. This bound alone
+is not an integrability estimate.
+
+In an interior slot in Proposition~\ref{largedisk} put
+$X=1-h^2-u^2$, $T=h^2|t|$, $U=u^2/|t|$.
+Then $X\ge(8/3)h$, $TU\le9X^2/64$, and
+$|d|\ge\max(X,U)\ge c/K$ with an absolute $c>0$.
+The real-part comparison is quantitative:
+\[
+ 2\big((\Re R)^2-h^2(\Re\sqrt t)^2\big)
+     = |R^2|-T+\Re d .
+\]
+If $T\le|d|/4$ the right side is at least $|d|/2$.
+Otherwise $h\ge c'/K$. In this case if $T\le X/2$ the
+right side is at least $X/2$; if $T>X/2$, use
+$|R^2|\ge T-U$ (since $\Re t\ge0$) and $U\le9X/32$.
+Hence $\Re W_-\ge c''K^{-3/2}$, dividing by a quantity of
+order at most $\sqrt K$. Also $\Re W_+\ge\Re W_-$.
+The edge frequencies are positive combinations of $\sqrt t$
+and $1/\sqrt t$ as before; their real parts are bounded below
+by a constant times $K^{-1/2}$. Every true scalar denominator
+has modulus at least a constant times $K^{-1}$. Thus the
+projectors and both kernels, including their frequency sums in
+the denominators, are bounded by fixed powers of $K$ uniformly
+in $N$. The normalized trace costs no further power of $N$.
+
+For the local midpoint argument take both neighbourhood radii
+to be $\eta=c_0 K^{-3}$, with $c_0>0$ sufficiently small.
+Indeed $d_0=1-v_0^2+v_0^2/t$ satisfies
+$|d_0|\ge c/K$ and $\Re\sqrt{d_0}\ge\sqrt{|d_0|/2}$.
+The variations in $d$ and $R^2$ are $O(K\eta)$ for
+$|u-v_0|\le5\eta$; the extra frequency shift is
+$O(\sqrt K\eta)$. Thus $\Re W_p$ stays bounded below by a
+constant times $K^{-1/2}$ locally. As in
+Proposition~\ref{largedisk}, the link signs cancel and the
+logarithmic divided difference is bounded by integrating along
+the segment between the two frequencies. Local kernel bounds
+and Cauchy estimates for the finitely many derivatives therefore
+cost only powers of $K$. Split~\eqref{globalD} at $N=2/\eta$.
+Below it sum the polynomial bounds just obtained; above it the
+midpoint remainder costs at most a polynomial times $N^{-3}$
+including the factor $N$, since $\beta_2(t,0)=0$. This proves
+the claimed polynomial growth of $\mathcal D$, hence also of
+$G$.
+
+\textit{Boundary integral.}
+By the continuation after Proposition~\ref{signededge},
+the only possible exceptional boundary points are the two ends.
+Multiply $G$ by $\exp(-\varepsilon(\log t)^2)$ with
+$\varepsilon>0$ and the principal logarithm. The product now
+extends continuously by zero at both ends. Its sum of squared
+coefficients equals its mean square on the circle by integrating
+first at radius $r<1$ and letting $r\uparrow1$.
+As $\varepsilon\downarrow0$ the coefficients converge individually.
+The squared multiplier is bounded in modulus by
+$e^{\varepsilon\pi^2/2}$ throughout the disk. Thus the norms
+converge by the lower bound from finite coefficient sums and
+the upper bound from the radial means, also when the limit is
+infinite. On the circle the squared modulus of the multiplier
+is $e^{\varepsilon\pi^2/2}e^{-2\varepsilon(\log|t|)^2}$, so use
+monotone convergence after pulling out the first factor.
+Finally $t=\mathrm i\cot(\theta/2)$ for $s=e^{\mathrm i\theta}$.
+The two semicircles give equal integrals by conjugation.
+This proves~\eqref{psimag}, equivalently
+$\|G\|_2^2=(2/\pi)\int_{\mathbb R}|L(x+\mathrm i\pi/2)|^2\,\dd x$.
+
+\textit{Real derivatives.}
+First take a real polynomial in place of $G$. The corresponding
+$L$ and all its derivatives decay exponentially as $|x|\to\infty$
+on each closed substrip of $|\Im w|<\pi$. The function
+\[
+ I(v)=\int_{\mathbb R} L(x+\mathrm i v)L(x-\mathrm i v)\,\dd x
+\]
+is even and holomorphic for $|v|<\pi$. Differentiation and
+integration by parts give
+$I^{(2m)}(0)=2^{2m}\int_{\mathbb R}|D_x^mL|^2\,\dd x$:
+in each product move derivatives until both factors have
+order $m$, cancelling the signs from the two shifts.
+Evaluate the Taylor series at $v=\pi/2$.
+
+If $\|G\|_2<\infty$, approximate by its real Taylor polynomials.
+The polynomial identity for differences makes their derivative
+lists Cauchy in the weighted direct sum of $L^2$ spaces in
+\eqref{psreal}. Local uniform convergence of every derivative
+identifies its limit. Conversely, if the series on the right is
+finite, the Taylor series of $L(x+\mathrm iv)$ converges absolutely
+in $L^2(\mathbb R)$ for $|v|<\pi/2$ by Cauchy--Schwarz and
+$\sum_m\binom{2m}{m}(v/\pi)^{2m}<\infty$. Its limit is the
+given function by local analyticity. Multiply the two series
+and integrate. The same integrations by parts are valid since
+all the derivatives are square integrable (or insert smooth
+cutoffs and pass to the limit). Thus $I(v)$ for real $v$ has
+the nonnegative even expansion above. Fatou's inequality at
+$\pi/2$ now bounds the boundary integral by the finite series,
+so~\eqref{psimag} gives a finite norm and the preceding argument
+applies. Subtracting a polynomial affects none of the hypotheses.
+\end{proof}
+
+\paragraph{What would rule out this route?}
+Even $\|G\|_2<\infty$ forces, along the positive real axis,
+\[
+ \lim_{t\to\infty}\frac{\mathcal D(t)}{t^{3/2}}=-A_*,
+ \qquad \lim_{t\downarrow0} t^{5/2}\mathcal D(t)=0 .
+\]
+Indeed for $-1<s<1$,
+\[
+ \sqrt{1-s^2}\,G(s)=\frac{2t^{5/2}}{(1+t)^4}H(t).
+\]
+The left side tends to zero at either end: a fixed polynomial
+has that property, and Cauchy--Schwarz bounds the contribution
+of its Taylor remainder by the norm of that remainder. Thus if a
+second term of order $t^{3/2}$ survives in $H$ at infinity with
+nonzero limiting coefficient, no finite whole-norm argument of
+this kind can work. This would not refute the sign or the
+one-sided parity test~\eqref{parityallow}.
+
+\paragraph{What would suffice?}
+For example, suppose $|H(\mathrm i y)|\le a y^{-5/2+\alpha}$
+on $0<y<\eta$ and $|H(\mathrm i y)|\le b y^{3/2-\beta}$
+on $y>Y$, with $0<\eta<1<Y$ and $\alpha,\beta>0$.
+These estimates are not established here. They would ensure
+finiteness, and the combined contribution of the two omitted
+ends to the integral in~\eqref{psimag}, before its factor $2/\pi$,
+would be at most
+\[
+ \frac{a^2\eta^{2\alpha}}{2\alpha}
+       +\frac{b^2Y^{-2\beta}}{2\beta}.
+\]
+This follows by bounding the weight by $y^4$ at zero and
+$y^{-4}$ at infinity. The remaining interval is compact.
+
+\begin{plain}
+The whole-norm test would ask for an upper bound of $\pi/18$
+before the factor $2/\pi$ in~\eqref{psimag} or~\eqref{psreal}.
+Any finite list in the latter gives a lower bound, not an
+upper bound. In the next subsection I test the necessary
+real-axis condition first.
+\end{plain}

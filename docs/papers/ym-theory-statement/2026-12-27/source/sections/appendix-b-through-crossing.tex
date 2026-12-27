@@ -1,0 +1,475 @@
+\clearpage
+\subsection{Past the exchange of the fast branches}\label{sec:throughcrossing}
+
+At $t=3$ and $t=9/2$ I have numerical values, but I want to know
+whether I can decide the sign without using either value. The
+first disk in Theorem~\ref{twicestretch} stops at two. I keep
+the same thirty-six coefficients and change the disk.
+
+\begin{theorem}[Static ordering through the exchange]\label{throughcrossing}
+In the prescription of Theorem~\ref{globalseries},
+\[
+ \boxed{\mathcal D(t)<0\qquad (1<t\le 289/64).}
+\]
+In particular the two normalized static curvatures do not
+exchange order at the exchange of the lowest fast branches.
+Moreover, with $K=A_*+I_*$ as defined in
+Proposition~\ref{signededge} and Theorem~\ref{stretchlimit},
+\[
+ \mathcal D(4)<-1.31,\qquad \mathcal D(4)+8K<0 .
+\]
+These finite statements use the series for the two constants,
+not the large-stretch limit.
+\end{theorem}
+
+\paragraph{Which disk?}
+In this subsection only I use $z$ for the square root of stretch,
+not the exponent regulator. Put
+\[
+ z=\sqrt t=\frac{1+w}{1-w},\qquad
+ s=\frac{2w}{1+w^2},\qquad
+ J(w)=(1-w^2)^3\mathcal D(z^2).
+\]
+For the corrected remainder the same weight gives
+\[
+ (1-w^2)^3\widetilde H(z^2)=J(w)+K(1+w)^6.
+\]
+Thus the entire correction is a polynomial of degree six.
+It does not change a single unknown coefficient in this coordinate.
+This observation alone buys no sign. What buys the extension
+is that the frequency formula continues all the way to $\Re z>0$,
+not just $\Re(z^2)>0$. I will prove the explicit bound
+\begin{equation}\label{crosscircle}
+ |J(w)|<1.8\cdot10^{14}\qquad (|w|=9/10).
+\end{equation}
+
+\paragraph{The true frequencies on the slit plane.}
+Use the kernels of Theorem~\ref{firstpartials} at zero exponent
+regulator. In an interior slot put
+\[
+ X=1-h^2-u^2,\quad d=X+u^2/z^2,\quad
+ R^2=d+h^2z^2,\qquad W_\pm=R\pm hz .
+\]
+Here $h=1/N\le1/3$, $|u|\le1-3h$ and $X\ge 6h-10h^2> 6h|u|$.
+For $z=r e^{\mathrm i\theta}$ with $\Re z>0$, the root from the
+positive axis satisfies $\Re R>h\Re z$. In fact, writing $Y=R^2$
+and $p=h\Re z$, the test is
+\[
+ \Re Y+\frac{(\Im Y)^2}{4p^2}-p^2
+ =X+\frac{u^2}{r^2}(1-4\sin^2\theta)
+        +\frac{u^4}{h^2r^6}\sin^2\theta>0 .
+\]
+It is affine in $\sin^2\theta$. At zero it is positive; at one
+it is $X+h|u|(v^3-3v)$ for $v=|u|/(hr^2)$, and $v^3-3v\ge-2$.
+This excludes the square-root cut and proves the test by writing
+$Y$ as a square. Both frequencies therefore have positive real
+part. The two types at the ends are $(1+h)/z$ and
+$2hz+(1-h)/z$, with the same property. In particular a sum
+of two frequencies in~\eqref{pspair} never vanishes.
+
+For each such frequency $W$ we also have
+\[
+ \Re W\ge |W|/a,\qquad
+ a=1/\cos\theta,\qquad b=\max(r,1/r).
+\]
+Indeed the half-plane Schwarz--Pick inequality applied to
+$z,\bar z$ gives $|\Im W|/|W|\le|\Im z|/|z|$ by conjugation
+symmetry. Equivalently, map the second point and its image to zero
+by the two half-plane to disk maps and use Schwarz's lemma.
+On $|w|\le9/10$,
+\begin{equation}\label{crossangles}
+ a(b+1/b)=\frac{2(1+|w|^2)}{1-|w|^2}<20,\qquad
+ 1\le a\le10,\quad ab\le20 .
+\end{equation}
+
+\paragraph{True blocks.}
+All frequencies obey
+\[
+ |W|\le 2b,\qquad |W|^{-1}\le 2ab,\qquad
+ |d(v)|^{-1}\le \tfrac43 ab^2
+\]
+where the last bound refers to any actual scalar slot $v$.
+Indeed $|X+u^2/z^2|\ge (X+u^2/r^2)/a$ by projecting onto
+the bisector. Put $R_r^2=X+u^2/r^2+h^2r^2\le b^2$.
+For either interior frequency use $W_- W_+=d$ and
+\[
+ \frac{R_r+hr}{X+u^2/r^2}
+ \le \frac{1}{\sqrt{X+u^2/r^2}}+\frac{2hr}{X}
+ \le (3/\sqrt8+3/4)b .
+\]
+Here $|W_\pm|\le R_r+hr$; the end cases follow directly
+from their formulas.
+
+The scalar denominator in the single term can be in a
+\emph{different} slot. For $u=v+2\nu h$, $\nu=0,\pm1$,
+$|v|\le1-h$, I claim
+\begin{equation}\label{crossshifted}
+ \frac{|W(u)|}{|d(v)|}\le 2ab .
+\end{equation}
+Put $\lambda=r^{-2}$, $g(v)=1-h^2+(\lambda-1)v^2$.
+Then $|d(v)|\ge g(v)/a$. If $r\le1$, all frequencies have
+modulus at most $(1+h)/r$ and $g(v)\ge1-h^2$, which suffices
+since $h\le1/2$. If $r\ge1$, use
+\[
+ g(v)\ge2h(1-h)+(1-h)^2\lambda .
+\]
+Thus $2g(v)\ge2h+(1-h)\lambda\ge(1+h)\lambda$,
+covering $|W|/r$ at both types of end.
+In the interior $h\le1/3$ and
+$v^2-u^2\le4h(1-2h)$. Hence
+\[
+ \frac{g(u)}{g(v)}\le\frac{3-5h}{1-h}
+ \le4(1-h-h^2),\qquad g(v)-h\ge\lambda(1-h-h^2).
+\]
+The middle comparison is $1-3h+4h^3\ge0$; the last leaves
+$(1-\lambda)h(1-2h)\ge0$. Consequently
+$\lambda g(u)\le4g(v)(g(v)-h)$ and
+$|W|/r\le\sqrt{\lambda g(u)+h^2}+h\le2g(v)$.
+This proves~\eqref{crossshifted} without identifying the two slots.
+
+For the projectors we need a separate bound.
+Expansion gives
+\[
+ |R^2|^2=\cos^2\theta\,R_r^4+\sin^2\theta
+  \left[(X-h^2r^2-u^2/r^2)^2-16h^2u^2\cos^2\theta\right].
+\]
+Since $R_r^2\ge 8h|u|$, $|R|>0.93 R_r/\sqrt a$.
+If the two symmetric links of $L$ are $\alpha,\beta$, a
+null vector is $(\alpha,u/z,-\beta)^{\mathsf T}$, with
+$\alpha^2+\beta^2=X$ and $\alpha^2-\beta^2=2hu$.
+The physical projector $P$ is the complement of the rank-one
+gradient projector. Its norm is at most $a$: the squared
+Hermitian norm of the gradient column is $X+u^2/r^2$, and
+the algebraic denominator is $d$. Here a nontrivial oblique
+projection and its complement have the same norm, as is seen
+by writing the projection in orthogonal range coordinates as
+$\left(\begin{smallmatrix}I&B\\0&0\end{smallmatrix}\right)$.
+The curl matrix $L$ has norm at most $3R_r$ by its diagonal
+and links. Thus
+\[
+ P_\pm=\tfrac12\left(P\mp\frac{L+hzP}{R}\right),\qquad
+ \sum_\pm\|P_\pm\|
+ \le a+(3+a)\sqrt a/0.93\le p_a a^{3/2},
+\]
+where $p_a=6$ for $a<4$ and $p_a=3$ otherwise. At the ends
+use the complement of the gradient or the identity directly.
+
+After the factor $1/k_i$, but before projection, the absolute
+single and ordered pair costs are at most, respectively,
+\begin{align*}
+ U_1&=\left(\tfrac76 a+\tfrac{16}3 h^2a^2\right)b^3,\\
+ U_2&=(a^2+4 h^2a^4)b^3 .
+\end{align*}
+Indeed $|k_i|^{-1}\le b^2/4$ and the single cost is bounded by
+$(|W|^{-1}+|W|/|d|)/|k_i|+2h^2/|Wd|$.
+For the pair use $|W+V|\ge(|W|+|V|)/a$ and
+$(|W|+|V|+h|\kappa_i|)^2\le
+2(|W|+|V|)^2+2h^2|k_i|$. The two transverse shifts each
+cost $1/2$ in the spin product. The sum over the intermediate
+helicity is bounded by the two projector norms by row-column
+Cauchy--Schwarz. The starting helicity and direction cost
+$3\cdot2$ in total.
+
+Set $H=1/(400b)$ and $N_0=\lceil500b\rceil$. For $2\le N<N_0$,
+$\sum N\le0.79 H^{-2}$ and $\sum Nh^2\le10$ by integral
+comparison. Consequently
+\[
+ \sum_{2\le N<N_0}N |B_N(t,0)|
+ \le 6(p_a+0.82p_a^2)a^5 b^3 H^{-2}.
+\]
+Indeed in the sums of $NU_1$ and $NU_2$ the normalized factors
+are at most $7(0.79)/6+1600/(3\cdot160000)<1$ and
+$0.79+4000/160000<0.82$ respectively.
+
+\paragraph{The local expansion for the infinite remainder.}
+Use the midpoint integrand of Theorem~\ref{firstpartials}, not
+the absolute values of unsubtracted true blocks.
+Take $|h|\le H$, $|v-v_0|\le H$ for real $|v_0|\le1$.
+The two total weights satisfy $|u-v_0|\le5H$, and the link
+arguments differ from $v_0$ by at most $6H$. Put
+\[
+ D_*=1-v_0^2+v_0^2/r^2,\quad
+ D_0=1-v_0^2+v_0^2/z^2,\quad R_0=\sqrt{D_0}.
+\]
+Then $D_*\le a|D_0|$, $1/20\le |R_0|\le20$,
+$|1-1/z^2|/|D_0|\le a(1+b^2)\le20b$ and
+$|z^2-1|/|D_0|\le20b^3$.
+Direct substitution gives
+\begin{align*}
+ |R^2/D_0-1|&\le20b(5H)(2+5H)+20b^3 H^2<0.51,\\
+ |d(u)/D_0-1|&<0.51,\qquad |d(v)/D_0-1|<0.11 .
+\end{align*}
+For the last two bounds use $H^2/|D_0|\le400H^2$ and the
+appropriate shift. Take the square root from $R_0$. Then
+$|R/R_0-1|<0.31$, $|hz/R_0|\le0.05$ and
+\[
+ |W/R_0-1|\le0.36,\qquad |(W+V)/R_0|\ge1.28 .
+\]
+
+Here are the local projector bounds, including the possible
+endpoints of the integration interval. Use symmetric links.
+The squared norm of the off-diagonal part of $L$ is bounded by
+\[
+ 1-v_0^2+6H(2+6H)\le 1.61 D_* .
+\]
+The diagonal norm is at most $1.013\sqrt{D_*}$, using
+$5H/r\le0.0125\sqrt{D_*}$ and $2Hb\le0.1\sqrt{D_*}$.
+Thus $\|L\|<2.3\sqrt a\,|R_0|$.
+For the complex gradient projector the absolute numerator is
+at most $1-v_0^2+6H(2+6H)+|u/z|^2\le1.64 D_*$,
+since $|u/z|^2\le v_0^2/r^2+0.026 D_*$.
+It follows that $\|P\|\le 1.64a/0.49$. The same projector
+formula therefore gives
+\[
+ \sum_\pm\|P_\pm\|
+ \le (1+0.05/0.69)\frac{1.64a}{0.49}
+       +\frac{2.3\sqrt a}{0.69}<8a .
+\]
+These are algebraic projectors obtained by continuation.
+The local closed products are even in each link amplitude,
+so the diagonal trace kernels are holomorphic even at a zero link.
+
+For the local single and pair costs including the direction weights
+the bounds are $b^2/|R_0|$ and $2b^2/|R_0|$. In units of
+$b^2/|R_0|$ their respective majorants are
+\[
+ \tfrac14(1/0.64+1.36/0.89)+\frac{800H^2}{0.64\cdot0.89}<1,
+ \qquad
+ \frac{(2\cdot1.36+0.1)^2}{8(0.64)^2(1.28)}<2 .
+\]
+Thus the local integrand at zero regulator has bound
+\[
+ 6\big(8a+2(8a)^2\big)b^2/|R_0|
+ \le 820 a^{5/2} b^3=:M .
+\]
+The half derivative in~\eqref{pslog} costs at most $8M$.
+Indeed $|\log W|<4$ from $0.032\le|W|\le27.2$ and
+$|\arg W|<2$; the whole segment from $V$ to $W$ stays in
+the same disk about $R_0$, so the logarithmic divided difference
+multiplied by $V$ costs at most $1.36/0.64$.
+
+\paragraph{Continue the subtracted trace.}
+The argument works locally on every compact subset of $\Re z>0$,
+enlarging the constants in~\eqref{crossangles} and reducing the
+two local radii when needed. At positive $z$ the midpoint
+kernels and their half derivatives give the true traces for
+$N\ge N_0$ by the endpoint deletion and closed products in
+Theorem~\ref{firstpartials}. For complex $z$ one can continue
+from $r$ along the arc to $z$: $b$ stays fixed and $a$ only
+increases. The true frequencies remain in the right half-plane.
+Local logarithms are the continuations from $R_0$, so the two
+computations agree by the identity theorem. The evenness in $h$
+is the reflection used in Proposition~\ref{largedisk}.
+Consequently the coefficient $\beta_2(t,0)$ is still zero
+by continuation. The same argument applied to the half derivative
+continues the finite pole term, with no need to continue the
+proper-time semigroup. The estimates below give normal convergence
+on compact subsets by the same choice of smaller radii. In
+particular $J$ is holomorphic in $|w|<1$.
+
+On the stated disk the midpoint estimate in
+Proposition~\ref{stretchbudget} applies with both radii $H$.
+For $N\ge N_0$, $h/H\le4/5$, hence
+\[
+ |B_N(t,0)-\beta_0(t,0)|
+ \le M(h/H)^4\left(\frac1{1-(4/5)^2}+\frac13+\frac{13}{15}\right)
+ <4M(h/H)^4 .
+\]
+The $N$-weighted sum of this tail is at most
+$2MH^{-4}/(N_0-1)^2<1.3MH^{-2}$. The low-block subtractions
+cost at most $0.79MH^{-2}$, and the two explicit terms in
+\eqref{globalD} at most $13M/12+8M(1+1/3)H^{-2}$. Thus
+\[
+ |\mathcal D(z^2)|
+ \le H^{-2}\left[6(p_a+0.82p_a^2)a^5 b^3+13M\right].
+\]
+On $|w|=9/10$, $|1-w^2|^3=(0.19a)^3<0.007a^3$.
+For $a<4$ use $a^8 b^5\le4^3 20^5$. For $a\ge4$ use
+\[
+ a^8 b^5\le10^8 b^5\left(\frac{2b}{1+b^2}\right)^8
+ <6\cdot10^8 ,
+\]
+by maximizing at $b^2=13/3$. The first term after weighting
+is therefore less than $5\cdot10^{13}$ in either case.
+For the second use $a^{11/2} b^5\le\sqrt{10}\,20^5$;
+its weighted cost is less than $1.22\cdot10^{14}$.
+This proves~\eqref{crosscircle}.
+
+\paragraph{Pay for the change of variable.}
+Put $w_*=9/25$ and
+\[
+ P(w)=(1-w^2)^3\sum_{n=1}^{36}c_n
+                \left(\frac{2w}{1+w^2}\right)^n .
+\]
+Its Taylor polynomial through degree 36 is exactly that of $J$.
+For $0\le w\le w_*$, the error for $J$ after that degree is at most
+\[
+ \frac{1.8\cdot10^{14}(2/5)^{37}}{1-2/5}
+       (w/w_*)^{37}<0.57(w/w_*)^{37}
+\]
+for positive $w$, by Cauchy's formula. I must also pay for the
+tail of $P$ itself. It is not a polynomial in $w$.
+
+For a fixed $n$ expand $(1-y)^3/(1+y)^n$ in $y=w^2$
+through $\lfloor(36-n)/2\rfloor$. On $[0,1)$ its derivatives
+alternate in sign and decrease in absolute value as $y$ increases,
+by the product rule. Taylor's theorem bounds the error by the
+first omitted term in absolute value. After multiplication by
+$(2w)^n$ these terms occur only at degrees 37 and 38.
+Using $|c_n|<4$ from the enclosures of
+Theorem~\ref{firstpartials}, their sum is majorized at those
+degrees by four times the coefficients of
+\[
+ (1+w^2)^3\sum_{n\ge1}\left(\frac{2w}{1-w^2}\right)^n
+   =(1+w^2)^3\frac{2w}{1-2w-w^2}.
+\]
+For $\lambda=1+\sqrt2$ the coefficients of the last fraction
+are at most $\lambda^j$ at degree $j$, by its recurrence.
+Multiplication by the polynomial costs a factor at most
+$(1+\lambda^{-2})^3<2$. Since $\lambda w_*<0.87$, the tail
+costs at most $8(1+0.87)(0.87)^{37}(w/w_*)^{37}$.
+In all,
+\begin{equation}\label{crosspaid}
+ |J(w)-P(w)|\le0.66(w/w_*)^{37}\qquad(0\le w\le w_*).
+\end{equation}
+
+All $c_n$ used here are negative. With $u=w/w_*$,
+$s\ge0.63u$ and $(1-w^2)^3>0.65$, so the first two alone give
+\[
+ -P(w)\ge0.65\big(0.91\cdot0.63u+1.25(0.63u)^2\big)
+ \ge0.69u^2 .
+\]
+Subtracting~\eqref{crosspaid} leaves the strict sign.
+At $w=w_*$ the stretch is $(17/8)^2$.
+
+At $w=1/3$, $t=4$, $s=3/5$. For clarity, lower bounds for
+$-c_1,\ldots,-c_{10}$ from the same rational enclosures are
+\[
+ (0.91,1.25,0.14,1.11,1.02,1.03,1.40,1.19,1.62,1.35).
+\]
+Their weighted sum with weights $(3/5)^n$ exceeds $1.375$.
+The error in $\mathcal D(4)$ is at most
+$0.66(25/27)^{37}/(8/9)^3<0.058$.
+For $I_*$ the odd series on the preceding pages gives
+$I_*\le 3Z_2 Z_5$, where
+$Z_2=\pi^2/8-1<0.24$ and
+$Z_5\le 3^{-5}+\int_1^\infty(2x+1)^{-5}\dd x<0.006$.
+Together with $A_*<0.159$ this gives $K<0.16332$,
+hence $8K<1.31$. This completes the proof.\hfill$\square$
+
+\begin{plain}
+The switch in the lowest fast frequency at $9/2$ is real.
+It is not a reversal of the static ordering. I can decide that
+without treating the extrapolated values at $3$ and $9/2$ as
+certificates. I have used the same thirty-six derivatives, now
+with a different control of the remaining orders.
+\end{plain}
+
+\subsection{What a reversal would cost on the real axis}\label{sec:returncost}
+
+The new subtraction gives the corrected remainder a useful
+endpoint value. I want to ask only how far up it can go, not
+how large it can be in absolute value on every complex stretch.
+For $a=1/3\le w<1$ put
+\[
+ U(w)=\frac{\widetilde H(t)}{t^{3/2}}
+     =K+\frac{J(w)}{(1+w)^6},\qquad
+ t=\left(\frac{1+w}{1-w}\right)^2 .
+\]
+Then $U(a)<0$ by Theorem~\ref{throughcrossing}.
+Theorem~\ref{stretchlimit} supplies the other endpoint $U(1)=0$
+by continuity, without asserting any derivative bound there.
+The forbidden height is $K$, not zero.
+
+\begin{prop}[A real square-integral test]\label{realreturn}
+If $\mathcal D(t)\ge0$ anywhere on $1<t<\infty$, then
+\[
+ \int_a^1 \big|(\max(U,0))'(w)\big|^2\,\dd w
+      >6K^2 .
+\]
+Thus an upper bound $6K^2$ would prove the global strict sign.
+The threshold is sharp for the abstract positive excursion with
+the given zero endpoints, not claimed sharp for this particular
+spectral function.
+\end{prop}
+\begin{proof}
+Write $V=\max(U,0)$. By the finite theorem any such point maps
+to $w_0>a$ with $V(w_0)\ge K$. The function $V$ vanishes on
+a nonempty interval $[a,c]$, with $a<c<w_0$. It is locally
+absolutely continuous for $w<1$. Apply Cauchy--Schwarz first
+from $c$ to $w_0$, then from $w_0$ to $v<1$ and let $v\uparrow1$.
+Even allowing infinite cost, this gives
+\[
+ \int_a^1 |V'|^2\ge
+ K^2\left(\frac1{w_0-c}+\frac1{1-w_0}\right)
+ \ge \frac{4K^2}{1-c}>6K^2 .
+\]
+A piecewise linear tent of height $K$ centred on $[c,1]$
+has cost $4K^2/(1-c)$, tending to $6K^2$ as $c\downarrow a$.
+\end{proof}
+
+Equivalently, with $R(t)=\mathcal D(t)/t^{3/2}$,
+the integral to bound is
+\[
+ \int_{\{t\ge4:\ R(t)>-K\}}
+      \sqrt t(1+\sqrt t)^2\,|R'(t)|^2\,\dd t .
+\]
+This follows by differentiating $w=(\sqrt t-1)/(\sqrt t+1)$.
+The larger integral without the restriction also suffices.
+A separate sufficient test, not requiring the endpoint at infinity,
+is $\int_a^1 \max(U',0)^2\le 3K^2/2$, by the first
+Cauchy--Schwarz step starting at $a$. Neither bound is established.
+Proposition~\ref{realcost} below proves finiteness of the full cost.
+
+\paragraph{A finite cost even without a rate at infinity.}
+I can remove the derivative at the far end from the question
+altogether. For a fixed $0<\lambda<K$ let
+\[
+ E_\lambda=\int_{\{a<w<1:\ U(w)>\lambda\}}|U'(w)|^2\,\dd w .
+\]
+This integral is finite: the closure of its domain is compactly
+contained in $(a,1)$ by the two endpoint values. In fact its
+domain is a finite union of intervals since $U-\lambda$ is real
+analytic there and not identically zero. If a reversal or even
+a tie occurs, the component $(l,r)$ containing that point must
+by itself contribute at least
+\[
+ (K-\lambda)^2\left(\frac1{w_0-l}+\frac1{r-w_0}\right)
+ \ge\frac{4(K-\lambda)^2}{r-l}>6(K-\lambda)^2.
+\]
+This is the same two estimates, now between two actual crossings
+of $\lambda$. At $\lambda=K/2$ it would suffice to prove
+\[
+ \boxed{\displaystyle
+ \int_{\{t\ge4:\ R(t)>-K/2\}}\sqrt t(1+\sqrt t)^2
+        |R'(t)|^2\,\dd t\le \tfrac32 K^2 .}
+\]
+Finiteness follows from Theorem~\ref{stretchlimit}; the displayed
+upper bound does not. Neither the extent of the set nor an upper
+bound on its cost has been obtained. In particular I have not
+differentiated an asymptotic equivalence.
+
+\paragraph{Why endpoint agreement is not enough.}
+Even knowing the first thirty-six derivatives, both leading
+constants, the sign through the exchange and the limit at
+infinity does not by itself settle the remaining sign.
+Even the circle estimate~\eqref{crosscircle} can be kept.
+Take $w_0=19/20$ and add to $U$ the polynomial
+\[
+ B\left(\frac{w}{w_0}\right)^m
+      \frac{1-w}{1-w_0}
+\]
+with $m>36$ an integer. Take $B$ positive and large enough
+to lift $U(w_0)$ above $K$, then $m$ large enough to keep
+the perturbation below the strict finite margin for $0<w\le w_*$.
+Indeed it is bounded there by $20B(w_*/w_0)^m(w/w_*)^m$,
+whereas the margin in $U$ is at least
+$0.03(w/w_*)^2/(1+w_*)^6$. Here the formula for $U$ is
+continued back to $w=0$. The change in $J$ on $|w|=9/10$ is at
+most $1.9^7\cdot20B(18/19)^m$, tending uniformly to zero.
+The bound~\eqref{crosscircle} has strict slack on that circle,
+so it too survives for large $m$. The Taylor data and real
+leading asymptotic are unchanged. The perturbation need not satisfy
+the tower identities; it is not a counterexample to the spectral
+conjecture. It shows why a further estimate on the actual tower
+is necessary.

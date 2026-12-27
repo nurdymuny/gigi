@@ -1,0 +1,375 @@
+\clearpage
+\subsection{How much of the outer ring is still at issue?}\label{sec:outerarc}
+
+The number 31 in Proposition~\ref{binbridge} asks for a bound
+on the whole ring. I first separate the part where the recorded
+coefficients suffice. The rest is close to $x=1$, not close to
+the entire boundary. Its area alone does not tell me its cost.
+
+Write $\eta=1-x$, $w=(1-\sqrt\eta)/(1+\sqrt\eta)$, and put
+\[
+ \Omega=\{9/10<|x|^2<1\},\quad
+ C=\{x\in\Omega:|w|>9/25\},\quad
+ \dd\nu=\pi^{-1}\sqrt{1-|x|^2}\,\dd\mathrm{Area}(x).
+\]
+In this subsection $\|f\|_C^2=\int_C|f|^2\,\dd\nu$.
+The charge for the whole ring is $\mathcal A_{\rm out}
+=\int_\Omega |A''(x)|^2\,\dd\nu$.
+
+\begin{theorem}[The part away from one]\label{outerarc}
+In the static prescription of Theorem~\ref{globalseries},
+\[
+ \int_{\Omega\setminus C}|A''(x)|^2\,\dd\nu<0.77,\qquad
+ C\subset\{|1-x|<128/225,\ |\arg x|<\pi/5\}.
+\]
+Thus the estimate covers more than four fifths of the ring by
+area and also by $\nu$-measure.
+\end{theorem}
+\begin{proof}
+For $p=|w|$ the two identities for $x,\eta$ give
+\begin{equation}\label{outerlocation}
+ 1+|\eta|=\tfrac12|x|(p+p^{-1}),\qquad
+ |\eta|\le (1-p)^2/(2p)\quad (|x|\le1).
+\end{equation}
+For $p>9/25$ this last bound is below $\sin(\pi/5)$,
+so the disk about one lies within the indicated angle. Already
+$p>0.33$ gives $|\arg x|<\pi/4$ by the same argument.
+
+\textit{The second derivative.}
+For $J$ of Proposition~\ref{bincircle} put
+\[
+ H=(1-w)^3(1+w)^2,\quad f=(1+w)J'-6J,\quad
+ G=(1-w^2)f'+(5w-3)f.
+\]
+Differentiating $A-K_*=J/(1+w)^6$ gives
+$A''(x)=G(w)/(16H(w))$. In particular the contribution of
+$w^m$ in $J$ to $G$ is
+\begin{align*}
+ G_m={}& m(m-1)w^{m-2}+m(m-9)w^{m-1}\\
+       &+(18+3m-m^2)w^m-(m-5)(m-6)w^{m+1}.
+\end{align*}
+The first term is absent at $m=1$.
+On $|w|\le q=9/25$ we have $|H|\ge h=(1-q)^3(1+q)^2$:
+use $H=(1-w)(1-w^2)^2$.
+
+\newpage
+\textit{Keeping the cancellations in the finite part.}
+Write $G_{\rm lo}=\sum_{m=1}^{36}j_mG_m$, and take the
+unique polynomial $P_0$ of degree at most 37 such that
+$H P_0-G_{\rm lo}=R_0$ starts at degree 38.
+This division keeps cancellation with the denominator before
+taking any absolute values. For $|P|_q=\sum |[w^k]P|q^k$,
+the intervals in Theorem~\ref{firstpartials} give
+\[
+                 (|P_0|_q+|R_0|_q/h)/16<5.02.
+\]
+Explicitly, if $v_k=[w^k]P_0$ and negative subscripts mean
+zero, take
+\[
+ v_k=[w^k]G_{\rm lo}+v_{k-1}+2v_{k-2}-2v_{k-3}-v_{k-4}+v_{k-5}.
+\]
+Use the five remaining coefficients of $HP_0$ for $R_0$.
+Each entry is a linear form in the $j_m$. Combine its
+multipliers of each $c_i$ as in Theorem~\ref{bintransfer}
+before using the input intervals.
+
+For $m\ge37$ all four coefficients of $G_m$ are at most
+$m^2$ in magnitude. By~\eqref{binmean}, for $p\le q$
+the remaining contribution to $|A''|$ is bounded by
+\[
+ \frac{D_1(1+q+q^2+q^3)}{16h}
+ \frac{37^2(q/\rho)^{37}}{q^2
+ \sqrt{1-(38/37)^4(q/\rho)^2}}\,(p/q)^{35}
+ \ \le\ 2.95(p/q)^{35}.
+\]
+Indeed the successive squared multipliers in Cauchy--Schwarz
+at $q$ have ratio at most $(38/37)^4(q/\rho)^2$.
+This gives $|A''|<8$ on $p\le q$ and $|A''|<5.2$ on
+$p\le0.33$.
+
+Now $\nu(\Omega)=1/(15\sqrt{10})$. At most a quarter
+of the ring lies in the larger angle $|\arg x|<\pi/4$.
+Outside this angle use the smaller bound. Consequently
+\[
+ \int_{\Omega\setminus C}|A''|^2\,\dd\nu
+ \le\frac{(3/4)(5.2)^2+(1/4)8^2}{15\sqrt{10}}<0.77 .
+\]
+\end{proof}
+
+\begin{plain}
+The step from a bound on the function to one on its second
+derivative costs two powers of the radius. The unknown tail
+still carries a factor $(p/q)^{35}$. That is the reason I
+can pay for a whole region without sampling it.
+\end{plain}
+
+
+\clearpage
+\subsection{Two parts of the actual trace on the cap}\label{sec:outercap}
+
+I now use the tower, not a polynomial approximation to it.
+Write $Y(\eta)=A(1-\eta)$ and keep the decomposition after
+Proposition~\ref{bendbeta}:
+\[
+ Y=K_*+P_{\rm ax}+H_0+W_{\rm rem}.
+\]
+Here $W_{\rm rem}$ retains the square root from the leading
+subtraction, the finite pole derivative and the subtracted
+spin sum. It is the \emph{combined} remainder. All four
+functions are continued from $\eta>0$ into $\Re\eta>0$.
+For the last one this follows by subtraction, without
+differentiating any divergent series.
+
+\begin{prop}[The axial and regular terms]\label{outercap}
+With derivatives in $\eta$ evaluated at $\eta=1-x$,
+\[
+ \|P_{\rm ax}''\|_C<0.076,\qquad
+ \|H_0''\|_C<0.194,\qquad
+ \boxed{\mathcal A_{\rm out}<0.77+
+                \big(\|W_{\rm rem}''\|_C+0.27\big)^2.}
+\]
+In particular $\|W_{\rm rem}''\|_C^2\le27$ suffices for
+$\mathcal A_{\rm out}<31$. So would
+$|\eta W_{\rm rem}''|\le6.5$ throughout $C$.
+These are sufficient conditions on the remainder.
+\end{prop}
+\begin{proof}
+\textit{The infinite interior axial sum.}
+Use $s=|\eta|$, $y=|m|$, $p=2k+1$, $q=k(k+1)$,
+$N=2y+p$ and $L=py+q+\eta y^2$ as in
+Proposition~\ref{bendpoles}. The series~\eqref{polepart}
+is normally convergent on compact subsets of $\Re\eta>0$:
+there $|L|\ge py+q+(\Re\eta)y^2$ and $s/\Re\eta$ is bounded.
+This justifies the continued formula
+\[
+ \eta P_{\rm ax}''=-\frac{\eta}{32}
+ \sum_{\ell,m\ {\rm interior}}N\left[
+ \frac{30y^6}{L^7}+\frac{y^4}{L^5}
+                    \left(20\frac{\eta y^2}{L}-8\right)\right]
+\]
+with zero weight at $m=0$. The ratio $\eta y^2/L$ lies in
+the closed disk with diameter $[0,1]$, so the last parenthesis
+has modulus at most 12. For $j=4,6$,
+\[
+ \frac{Ny^j}{|L|^{j+1}}
+ \le\frac{9}{2p}(p^2+s^2 y^2)^{-j/2}.
+\]
+Indeed $(2+p/y)/(p+q/y)\le9/(2p)$ and the real part
+of $\eta$ is positive. Keeping the two squares here avoids a
+loss raised to the sixth power.
+\newpage
+
+With the two signs of $m$ and the half-step in $y$, right
+rectangles give
+\[
+ s\sum_{\ell,m\ {\rm interior},\,m\ne0}\frac{Ny^j}{|L|^{j+1}}
+ \le 18Z_j\int_0^\infty(1+u^2)^{-j/2}\,\dd u .
+\]
+The integrals are $\pi/4$ and $3\pi/16$ respectively, by
+$u=\tan\theta$. With the bounds on $Z_4,Z_6$ from
+Proposition~\ref{bendpoles} this gives $|\eta P_{\rm ax}''|<0.095$.
+
+\textit{The regular subtraction.}
+Retain $I_1,I_2,J_2$ of Proposition~\ref{bendbeta}.
+Put $a=1-v^2+\eta v^2$ and $z=\eta v^2/a$ in their
+integrands. Again $z$ lies in the disk with diameter $[0,1]$.
+In $\eta(\eta^{5/2}a^{-1/2})''$ the multiplier of
+$\eta^{3/2}a^{-1/2}$ is
+\[
+ \tfrac{15}4-\tfrac52 z+\tfrac34 z^2
+   =(43-14u+3u^2)/16,\qquad u=2z-1 .
+\]
+Its modulus is at most $15/4$. Since $|a|\ge s v^2$,
+the absolute integral of $\sqrt\eta\,v^2/\sqrt a$ is at
+most $1/2$. Also $|J_2'|,|J_2'+\eta J_2''|\le\pi/16$:
+use $|a|\ge1-v^2$ in the first derivative and
+$|1-3z/2|\le1$ for the second combination.
+Integration along a radius gives $|J_2/\eta|\le\pi/16$.
+The same integrable majorant justifies the limit at zero.
+Consequently
+\[
+ |\eta H_0''|\le \frac{13}{12}
+          \left(\frac{15}{8}s+\frac{5\pi}{64}\sqrt s\right).
+\]
+
+\textit{What the cap weighs.}
+Set $\dd\mu_C=\mathbf1_C\,s^{-2}\dd\nu$. The circular mean
+of $|1-x|^{-2}$ at radius $r$ is $(1-r^2)^{-1}$, so
+$\mu_C(C)\le2/\sqrt{10}$. Also
+$\int s^2\,\dd\mu_C=\nu(C)<1/(75\sqrt{10})$ by
+Theorem~\ref{outerarc}. Thus the $L^2(\mu_C)$ norms of
+$1,s,\sqrt s$ are below $0.796,0.065,0.228$, respectively,
+the last by Cauchy--Schwarz. Applying these to the two
+pointwise bounds proves both claims. The triangle inequality
+is used only on $C$; the disjoint complement adds in squares.
+Finally $(6.5\cdot0.796)^2<27$ and $0.77+(\sqrt{27}+0.27)^2<31$.
+\end{proof}
+
+
+\clearpage
+\subsection{Paying for the sign without paying for every partial sum}
+\label{sec:outersign}
+
+\begin{theorem}[A direct price for a tie]\label{outersign}
+If $\mathcal A_{\rm out}\le128$, then $\mathcal D(t)<0$
+for every $t>1$. In particular $\|W_{\rm rem}''\|_C\le11$
+would suffice. These tests do not assert the comparison
+\eqref{ordquarter} at each index.
+\end{theorem}
+\begin{proof}
+Write
+\[
+ \omega_j=j^2(j-1)^2\int_{0.9}^1 v^{j-2}\sqrt{1-v}\,\dd v,
+ \qquad \mathcal A_{\rm out}=\sum_{j\ge2}\omega_j |a_j|^2.
+\]
+The estimate at the end of Proposition~\ref{binbridge}
+gives $\omega_j>0.83j^{5/2}$ already at $j\ge43$:
+the omitted integral in the same units is at most
+$\sqrt{10}(0.9)^{42}(5.2)/\sqrt{43}<0.031$,
+and $(0.886-0.031)42/43>0.83$.
+
+Take $0<x<1$. The rows in~\eqref{binrow}--\eqref{binprice}
+give $S_{42}-B>-0.0009$, hence $S_{42}>0$.
+By Theorem~\ref{budgetsector}, $\sum_{j\ge43}a_j=-S_{42}$.
+For any real $c>0$ I may therefore write
+\[
+ \sum_{j\ge43}a_j x^{j-1}
+ =-S_{42}x^c+\sum_{j\ge43}a_j(x^{j-1}-x^c).
+\]
+The first term helps the sign. For the second,
+$|x^k-x^c|\le|\log(k/c)|/e$, since the absolute derivative
+of $x^k$ in $\log k$ is $u e^{-u}$ with $u=-k\log x$.
+Thus the square of the second term is bounded by
+\[
+ \frac{\mathcal A_{\rm out}}{0.83e^2}
+      \sum_{k\ge42} k^{-5/2}\log^2(k/c).
+\]
+Put $c=41\exp(2/3)$. The integral of this summand from 41 to
+infinity is $41^{-3/2}(8/27)$ by $k=41e^v$.
+Below $c$ the summand decreases. Above $c$ it has a single
+peak of height $(16/25)e^{-2}c^{-5/2}$. Right rectangles
+therefore cost at most the integral plus this peak (split at
+$c$ by extending each piece by zero). At $\mathcal A_{\rm out}\le128$
+the last display is at most
+\[
+ \frac{128}{0.83(2.7)^2\,41^{3/2}}
+ \left(\frac8{27}+\frac{16}{25(2.7)^2\,41}\right)<0.1583^2.
+\]
+For $x\ge4/5$ combine~\eqref{budgethead} with
+$a_{37},\ldots,a_{42}<0$. This gives $A(x)-K_*<0$.
+Smaller positive $x$ are covered by Proposition~\ref{bincircle}.
+Finally $0.77+(11+0.27)^2<128$.
+\end{proof}
+
+
+\clearpage
+\subsection{An estimate that uses no derivatives of the tower}
+\label{sec:outerray}
+
+Can I ask for values rather than second derivatives? A real
+interval does not control an arbitrary holomorphic function
+off that interval. I use instead the same complex ray on
+which Theorem~\ref{budgetsector} controls the order of growth.
+Put
+\[
+ Q(s)=\frac{\int_s^\infty v^{1/2}e^{-v}\,\dd v}{\Gamma(3/2)},
+ \qquad
+ \mathcal R=\int_0^{3/4}
+ \left|Y\big(r e^{2\pi\mathrm i/3}\big)\right|^2
+            Q(21r)\,\frac{\dd r}{r^{5/2}} .
+\]
+In particular $0<Q\le1$. The sector estimate gives
+$\mathcal R<\infty$, because $r^{-1/2}(1+|\log r|)^2$
+is integrable at zero.
+
+\begin{prop}[One ray for the outer ring]\label{outerray}
+For the full subtracted trace,
+\begin{equation}\label{outerrayprice}
+ \boxed{\mathcal A_{\rm out}<
+       0.094+\big(0.025+\sqrt{0.912\,\mathcal R}\big)^2 .}
+\end{equation}
+Thus $\mathcal R\le33$ implies $\mathcal A_{\rm out}<31$.
+The weaker $\mathcal R\le139$ suffices for the global sign.
+Neither bound on $\mathcal R$ is proved.
+\end{prop}
+\begin{proof}
+First separate the Taylor orders, which are orthogonal for
+the ring norm. The contribution from $2\le j\le42$ is below
+$0.094$: use
+\[
+ \omega_j\le j^2(j-1)^2/(15\sqrt{10})
+\]
+and the coefficient intervals in Proposition~\ref{bendhead}
+and Theorem~\ref{bintransfer}, using the individual bounds
+from~\eqref{binprice}. For $j\ge43$ use instead
+$\omega_j\le\Gamma(3/2)j^{5/2}$. Indeed extend the radial
+integral to zero and use
+$\Gamma(j+1/2)/\Gamma(j-1)\ge(j-1)^{3/2}$
+by convexity of $u^{3/2}$ under the gamma density of
+shape $j-1$ and rate one.
+
+Deform the coefficient contour to the two rays
+$x=1-r e^{\pm2\pi\mathrm i/3}$, $0<r\le3/4$, and the long
+arc of $|x|=L=\sqrt{37}/4$ joining their outer ends through
+$-L$. The small connecting arc about one tends to zero for
+each fixed coefficient by~\eqref{budgetsectorbound}.
+The slit-plane continuation in Theorem~\ref{throughcrossing}
+justifies the deformation. Write $a_j=u_j+v_j$ for the
+outer arc and the two rays, respectively. Their norms, unlike
+those of separate Taylor orders, must be added before squaring.
+
+\newpage
+\textit{The outer arc.}
+Here $3/4\le|1-x|\le1+L$, so $|w|<0.583$ by the equality
+in~\eqref{outerlocation} and $|w|<1$. Also
+$|1+w|=2/|1+\sqrt\eta|>3/4$.
+Combining the input multipliers in the first 36 coefficients
+as in Theorem~\ref{bintransfer} gives
+$\sum_{m=1}^{36}|j_m|(0.583)^m<14$.
+The rest of $J$ costs less than $130000$ by~\eqref{binmean}
+and the geometric sum with ratio $(0.583/\rho)^2$.
+Retain the exact factor $|1+w|^{-6}=(|w|/L)^3$ on this
+last term. Then
+\[
+ |A|<1+14(4/3)^6+130000(0.583/1.52)^3<8000 .
+\]
+Therefore $|u_j|\le8000L^{-j}$, and
+$\sum_{j\ge43}\omega_j |u_j|^2<0.025^2$:
+in the majorant $8000^2 j^{5/2} L^{-2j}$ consecutive
+terms have ratio below $0.46$.
+
+\textit{The two sides of the slit contour.}
+Set $y(r)=|Y(r e^{2\pi\mathrm i/3})|$. Reflection allows
+one ray to bound both. Since $\log(1+r+r^2)\ge r$ on
+$[0,3/4]$ by differentiation,
+\[
+ |v_j|\le\frac1\pi\int_0^{3/4} y(r)e^{-jr/2}\,\dd r,\qquad
+ |v_j|^2\le\frac4{\pi^2 j^2}
+           \int_0^{3/4}y(r)^2 e^{-jr/2}\,\frac{\dd r}{r}.
+\]
+The second inequality uses $\int_0^\infty r e^{-jr/2}\dd r=4/j^2$.
+For $s\in[j-1,j]$, $j\ge43$, compare each exponential with
+$e^{-sr/2}$ and each square root with $\sqrt{43s/42}$. Hence
+\[
+ \sum_{j\ge43}\sqrt j\, e^{-jr/2}
+ \le \sqrt{43/42}\,(2/r)^{3/2}\Gamma(3/2)\,Q(21r).
+\]
+All majorants are nonnegative. Interchanging sum and integral
+now yields
+\[
+ \sum_{j\ge43}\omega_j|v_j|^2
+ \le\frac{2\sqrt{2}}{\pi}\sqrt{43/42}\,\mathcal R
+ \le0.912\,\mathcal R .
+\]
+The triangle inequality in the weighted sequence norm proves
+\eqref{outerrayprice}. The arithmetic in these four results
+is recorded in \texttt{checks/outer\_ring.py}.
+\end{proof}
+
+\begin{plain}
+The ray is a different question about the same trace. For
+example, $|Y|\le r(1-\log r)$ there would give
+$\mathcal R\le\int_0^1 r^{-1/2}(1-\log r)^2\,\dd r=26$.
+Theorem~\ref{budgetsector} gives the order near zero, not
+that constant or that interval. The global sign remains open.
+\end{plain}

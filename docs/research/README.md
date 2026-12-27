@@ -17,6 +17,13 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 27 December 2026: refining the Berger fields
+
+[What the finer fields cost](what-the-finer-fields-cost-2026-12-27.md)
+follows the static sign estimates through B.90 and the coupled physical
+refinement through D.49. The matched change is summable at second order.
+Uniform control at one nonzero physical coupling remains open.
+
 ## 24–25 December 2026: what the square root keeps
 
 | date | note |

@@ -1,0 +1,169 @@
+\clearpage
+\subsection{Radii for the coefficient and the remainder}\label{sec:epdisks}
+
+I need two different estimates. For each moment I may use
+the polynomial on a fixed circle in $e$. For the remainder
+I keep the actual mesh on the ray. In both cases use the
+single and pair kernels before and in~\eqref{pspair},
+with the scalar starting slot fixed. Use the even part in
+spacing, averaging also over the two reflected weights if
+necessary. This preserves the mean: reversing the spacing
+reverses slot order under the reflection in the local trace
+proof. Equivalently the local projector terms at $(-v,-h)$
+have the same squared links as at $(v,h)$, with curl and
+band signs interchanged after changing the signs of alternate
+helicity components. Thus the odd-in-spacing mean vanishes.
+
+\begin{prop}[Two disk bounds]\label{epdisks}
+Put
+\[
+ C_j=1+\frac1{10}\sum_{m=1}^j (2m-1)!(40/96)^{2m}.
+\]
+On $|e|\le3/250$,
+\begin{equation}\label{epcoefbound}
+ |b_j(e)-b_j(0)-e b_j'(0)|
+ \le 10^4 C_j\,32^{2j}|e|^2,\qquad j\ge1.
+\end{equation}
+For the remainder use the normalized end kernels of
+Proposition~\ref{joinradii} with the projector convention.
+For $0\le r\le3/250$, $0\le rx\le1$, $X=1+x$, they
+are bounded by $10^5 X^{-1/2}$ on the simultaneous disks
+about $(x,0,r)$ in end coordinate, spacing and radius of sizes
+\begin{equation}\label{epdisksizes}
+ X/32,\qquad \sqrt X/80,\qquad 1/(24X).
+\end{equation}
+These claims hold for $\omega=1$ and $\omega=\exp(2\pi
+\mathrm i/3)$ in $e=\omega r$.
+\end{prop}
+
+\begin{proof}
+In the projector calculation the two total weights are
+shifted by at most four original half steps from $v$;
+a link argument is shifted by at most five. Use symmetric
+links for norms. Their signs cancel in the products, also
+when a link vanishes. The scalar in the single term is
+evaluated at the starting scalar slot.
+
+\newpage
+\textit{The coefficient circle.}
+On $|e|=1/3$, take $|l|\le1/32$ for the angular kernel
+$g$ with real $|p|\le1$. For the boundary terms instead put
+$v=\pm(1-e x)$, $h=e\lambda$, $|x|\le1/40$,
+$|\lambda|\le1/32$ and divide squared matrices by $e$.
+Here the kernel under estimation is $e^{3/2} f$ and the
+angular gradient entries become
+$\pm(1-e b)$ and squared links $2b-e b^2$, with
+$b=x\mp j\lambda$. The normalized scalar square is
+$1+(1-e)(2b-e b^2)-e\lambda^2$ at a shifted weight.
+In both calculations the direction weights are as above.
+
+Write $d_0$ for the normalized scalar entry and $R$ for
+the normalized root before the band shift, so that
+$R^2=d_0+l^2$ or $d_0+\lambda^2$. Both $d_0$ and $R^2$
+are within $0.42$ of one. For the angular calculation use
+$|n|\le2$ in the scalar polynomial. For the boundary case
+use $|b|\le1/40+4/32$ and
+\[
+ \tfrac43(2|b|+|b|^2/3)+\tfrac43/32^2<0.42 .
+\]
+The axial entries cost at most $1.05$, the squared links
+at most $1.34$. Thus $|R|\ge0.76$, the band frequencies
+have modulus at most $1.23$ and real part at least $0.72$.
+
+For clarity the following norm rule is used here and on the
+next page. In units in which the axial bound is $a$, the
+squared link bound $L$, the scalar lower bound $d_-$, the
+root lower bound $R_-$ and the half band shift at most $h_*$,
+\[
+ \sum_\pm\|P_\pm\|
+ \le (1+h_*/R_-)(a^2+L)/d_-+(a+\sqrt L)/R_- .
+\]
+Indeed the null column gives the norm of the complementary
+projection, and the curl norm costs $a+\sqrt L$ when
+$2h_*\le a$. Now use the two-band expression following
+\eqref{crossshifted}. The sum is below eight here.
+
+\newpage
+If the moduli are at most $H$ and the moduli and half
+pair sums are bounded below by $l_*$, the single and pair
+costs before projections, with the direction weights, are
+at most
+\[
+ U_1=\tfrac14(1/l_*+H/d_-+8h_*^2/(l_*d_-)),\qquad
+ U_2=(2H+2h_*)^2/(16l_*^3).
+\]
+The shift in the magnetic vertex costs at most $2h_*$.
+For projector sum $P$ the total costs at most
+$6(PU_1+P^2U_2)$, by the row and column bound of
+Theorem~\ref{throughcrossing}. With $h_*=1/32$, $d_-=0.58$
+this is less than $1000$ in both calculations.
+
+Since $|E|\le1$ on the angular integration segment,
+the integral term in~\eqref{epmoment} costs at most
+$1000\cdot32^{2j}$. At the boundary $e\partial_v$ is up
+to sign $\partial_x$. Cauchy's formula in $x,\lambda$
+therefore adds at most
+\[
+ 1000\sum_{m=1}^j\frac4{3^{2m}}(2m-1)!\,
+              40^{2m-1}32^{2j-2m}.
+\]
+Here $|c_m|\le4/\pi^{2m}$ by the Bernoulli Fourier series.
+The two costs give $1000 C_j 32^{2j}$. The angular
+projector formula is obtained first at positive $e$; the
+same local expansions continue on the circle since the
+normalized denominators above are separated from zero
+throughout $|e|\le1/3$. The radial Taylor remainder now
+costs the additional factor $9|e|^2/(1-3|e|)$.
+This proves~\eqref{epcoefbound}.
+
+\textit{The disks on the ray.}
+Divide squared matrices by the perturbed radius $\rho$,
+with $|\rho-r|\le1/(24X)$. The squared root before the
+band shift at the centre of the disks is
+\[
+ d_*=2x-rx^2+\omega(1-rx)^2,\qquad
+       0.494X\le |d_*|\le2X .
+\]
+For the lower bound use the bisector and
+$1+(1-r)(2x-rx^2)\ge (1-r)X$.
+
+\newpage
+At a shifted slot put $b=x'+j\lambda$, $|j|\le4$.
+The normalized scalar entry is
+\[
+ (1-\omega\rho)(2b-\rho b^2)+\omega-\rho\lambda^2
+\]
+and the additional term in $R^2$ is $\lambda^2/\omega$.
+Put $u=1/32+4/80$, $v=u+1/80$, $a_0=3/250$, $d_0'=1/24$.
+Then $|b-x|\le uX$. Both changes from $d_*$ are below
+$0.23X$: a bound divided by $X$ is
+\[
+ (1+a_0)u(2+u)+d_0'(1+u)^2(1+2d_0')
+                 +(1+a_0+d_0')/80^2 .
+\]
+Indeed first change $x$ at fixed $r$, then vary $\rho$.
+In the second step use
+$|b|^2+2|b|(1+u+d_0'(1+u))\le
+(1+u)^2 X^2(1+2d_0')$,
+by $|b|\le(1+u)X-1$. The axial entries cost less than
+$1.14\sqrt X$. Using $v$ for the five-step link change
+bounds the squared links by
+$(2+v(2+v)+d_0'(1+v)^2)X<2.4X$.
+
+In units of $\sqrt X$, the normalized roots have modulus
+above $0.50$ and below $1.5$. After rotating by half the
+negative argument of $d_*$ the real part is at least $0.50$
+before the band shift, since the squared root lies in the
+stated disk. The two members of a pair use the same rotation.
+Take $h_*=1/80$, $l_*=0.47$, $H=1.6$, $d_-=0.25$ in
+these units. The projection sum is below $24$ and the total
+kernel bound is below $10^5 X^{-1/2}$, the last power
+coming from the two field derivatives of a root. The
+direction weights have moduli at most $1/4$ after the
+factor $e^{3/2}$, with a common phase of modulus one.
+All formulas are regular at $\rho=0$ in these variables.
+The same separation holds along rotation from the positive
+axis; thus at actual mesh points we have the continued
+physical trace, with zero links omitted, not an independent
+choice of branches.
+\end{proof}

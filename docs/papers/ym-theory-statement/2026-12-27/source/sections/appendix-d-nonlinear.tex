@@ -1,0 +1,735 @@
+\clearpage
+\subsection{Which part of the nonlinear adjustment costs a shell?}
+\label{sec:nradjust}
+
+For the physical Hamiltonian, the two tests in~\eqref{faend}
+have different answers. Given the input floor in
+Theorem~\ref{faadjust}, I can meet the flux budget uniformly.
+That still leaves a signed matrix to estimate. I first
+separate these two conclusions without expanding the field.
+I then work out a change of resolution with new physical loops
+and a choice of how the magnetic energy is shared between
+them. It gives both a mechanism of cancellation and a
+failure of that mechanism.
+
+\begin{prop}[Finite relaxation of the exact physical force]\label{nrrelax}
+Use the link setting of Proposition~\ref{faflux} with
+$C\ge\beta I$ as in Theorem~\ref{faadjust}. At any of the
+three old energies $e$ and any $s\ge0$ put
+\[
+ W_e(s)=-\int_0^s e^{-u(C-e)} B\,\dd u,\qquad
+ \Xi_e(s)=\partial_k C^{-1}e^{-s(C-e)} B .
+\]
+The inverse acts in the complement, and the gradient is
+taken after inclusion in the full space. This flux satisfies
+\eqref{fafluxeq}. With $T_e(s)$ as in Proposition~\ref{faflux},
+\begin{align}
+ \|\Xi_e(s)\|^2 &\le \|A\|e^{-2s(\beta-e)},\label{nrflux}\\
+ T_e(s)&= A-eI-\int_0^{2s}B^*e^{-u(C-e)}B\,\dd u,\label{nrtime}\\
+ 0\le T_e(s)-F_e&\le
+       \frac{\beta}{\beta-e}e^{-2s(\beta-e)} A .\nonumber
+\end{align}
+\end{prop}
+\begin{proof}
+Positivity of $K$ gives $B^*C^{-1}B\le A$ by completing
+the square at zero. The complement residual is
+$B+(C-e)W_e(s)=e^{-s(C-e)}B$. For $h$ in the complement
+the pairing of $\partial_k h$ with the stated flux is
+exactly the pairing of $h$ with this residual, by the
+restricted form of $C$. The squared flux matrix is
+$B^*C^{-1}e^{-2s(C-e)}B$. The excess of the shifted form
+is $B^*(C-e)^{-1}e^{-2s(C-e)}B$. The two bounds now follow
+by functional calculus, and subtracting the excess from the
+full response gives the upper integration limit $2s$.
+\end{proof}
+
+\newpage
+In particular, assuming $C_m\ge\beta_m I$ at each step,
+for $g>0$ choose
+\begin{equation}\label{nrstop}
+ s_m=\frac{\log(1+2^m\|A_m\|/g^2)}
+                 {2(\beta_m-e_{\max})},\qquad
+ \beta_m=b_m-0.03v\,2^{-m}.
+\end{equation}
+The denominator is at least $0.30v$ in the induction window.
+The squared flux is at most $g^2 2^{-m}$ for every old energy.
+This statement is uniform in the size of the matrix elements
+of the force. The relaxation time is allowed to grow; no
+bound on the cost of evaluating its semigroup is asserted.
+
+For this choice the matrix assembled from~\eqref{nrtime}
+differs from $R$ in~\eqref{fares} by at most
+$15\sqrt3\,g^2 2^{-m}$. Consequently the remaining test is
+exactly a bound, up to this summable error, on the columns
+\[
+ (A_m-D_m){\bf e}_i-
+       \int_0^{2s_m} B_m^*e^{-u(C_m-e_i)}B_m{\bf e}_i\,\dd u .
+\]
+Each response at a fixed argument is positive. Its size
+cannot be inferred from the rate at which the integral
+saturates. Nor need the matrix built at the three arguments
+be Hermitian.
+
+\paragraph{A useful check on what is left.}
+Even with arbitrary trial corrections in~\eqref{faend},
+Proposition~\ref{faflux} makes a summable $r_m=\|R_m\|$
+necessary for that test. Conversely, given the same initial
+complement floor,~\eqref{nrstop} makes it sufficient. Thus
+improving the approximation to the minimizing field alone
+cannot settle the physical question.
+
+This is not an abstract freedom to rescale the energy.
+Multiplication of the fine Hamiltonian by a speed factor
+leaves its vacuum probability unchanged and scales every
+excitation. The speed must have a meaning independent of
+the three levels. In the following comparison I hold the
+old coefficients fixed and change the graph. No scale is
+chosen by fitting the answer.
+
+\begin{plain}
+The question to ask of a spatial refinement is whether the
+force from the added loops pays for the excess electric
+energy of the lift. There is no reason to expect that from
+the number of new degrees of freedom alone.
+\end{plain}
+
+\clearpage
+\subsection{A coupled refinement with three new loops per edge}
+\label{sec:nrpaths}
+
+Start from any finite link operator~\eqref{dvlink} with
+simple face boundaries. Write it before gauge restriction as
+\[
+ H_-=\mathcal T+V,\qquad
+ \mathcal T=\sum_{e=1}^n k_e(-\Delta_e),\qquad
+ V=\sum_p u_p(1-\tfrac12\tr U_p).
+\]
+The parameters include the coupling and are in reduced
+units. Let $E_-$ be the ground energy. Assume the old
+physical excitation bounds of Theorem~\ref{shstep} at step
+$m$: three in $[1.95v,2.05v]$ and the rest at least $b_m$,
+where $v=1/\sqrt3$. The old spatial metric may enter all
+the coefficients. The old graph has at least one link.
+
+Replace each edge by four parallel paths with the same end
+vertices. Each can consist of two links of weight $2k_e$,
+with the bivalent gauge vertices eliminated exactly as after
+Theorem~\ref{faadjust}. Write $U_{er}$ for the resulting
+four products, $1\le r\le4$, and $U_r$ for the whole copy
+with index $r$. For nonnegative $p_r$ with $\sum p_r=1$ set
+\begin{align}
+ H_+={}&\sum_e H_e^{\rm path}+\sum_{r=1}^4 p_r V(U_r),\label{nrmodel}\\
+ H_e^{\rm path}={}&4k_e\sum_{r=1}^4(-\Delta_{er})+
+   \frac{k_e}{\eta^2}\sum_{r<s}
+       (1-\tfrac12\tr(U_{er}^{-1}U_{es})).\nonumber
+\end{align}
+All paths have the same two endpoint gauge actions. There
+are three independent relative group variables per edge
+before the residual gauge constraint. The extra faces are
+Wilson loops, and the old faces still couple different
+edges. The physical Hamiltonian does not separate into edge
+Hamiltonians. One can take all $p_r>0$. Zero-weight faces
+are simply omitted. The relative faces identify the paths
+up to homotopy, so the new complex is simply connected when
+the old one is.
+
+The parameter $\eta$ sets the strength of the new faces.
+It is an independent parameter of this family, not a
+consequence of $t=3$. In particular, the comparison below
+does not identify this graph with the dyadic mesh of a
+Berger sphere. A spatial refinement must earn that
+identification and its prescribed weights separately.
+
+\newpage
+\paragraph{Uniformity and its cost.}
+Put
+\[
+ \mathcal N=1+2\sum_p u_p+\max_e k_e+(\min_e k_e)^{-1},
+ \qquad \delta=n^2 \mathcal N^2\eta .
+\]
+All constants below are independent of the number of links,
+weights and $p_r$ after the displayed dependence on $n,\mathcal N$.
+The group metric and $v$ are fixed.
+
+\begin{theorem}[Nonlinear cancellation for sufficiently strong relative faces]
+\label{nrbundle}
+For~\eqref{nrmodel} and sufficiently small $\delta$, there
+is a lift $\Phi$ made from the first path, the old states
+and vacuum data for which
+\begin{equation}\label{nrbounds}
+ C\ge(b_m-c_1\delta)I,\qquad
+ \|\widehat R\|\le c_2\delta,\qquad
+ \max_i\|\Xi_{e_i}\|\le c_3\sqrt\delta .
+\end{equation}
+Here $C$ is the initial complement in
+Theorem~\ref{faadjust}; the last two quantities use an
+explicit adjusted trial space as in Proposition~\ref{faflux}.
+In particular, with $\delta_m\le g^2 2^{-m}$, for $g$
+sufficiently small these bounds imply~\eqref{faend},
+\eqref{shrest} and~\eqref{shmatch} along this family,
+provided the initial count and cluster bounds hold.
+There is no expansion of the plaquette potential in this
+assertion.
+\end{theorem}
+
+\paragraph{A single group of paths.}
+Let $\psi_e$ be the positive normalized ground state of
+$H_e^{\rm path}$ and $\lambda_e$ its energy. By simultaneous
+left and right invariance and simplicity, $\psi_e$ depends
+only on the three relative products $U_{e1}^{-1}U_{er}$,
+$r>1$, and is invariant under their common conjugation.
+Use the probability $\mu_e=\psi_e^2\,\dd H$ with normalized
+Haar measure on the four factors. Define
+\[
+ d_e^2=\sum_{r<s}|U_{er}-U_{es}|^2
+\]
+in unit quaternion coordinates. For uniformly small $\eta$,
+\begin{equation}\label{nrinternal}
+ \int d_e^2\,\dd\mu_e\le c\eta,\qquad
+ \int |h-\mathbb E_{\mu_e}(h\mid U_{er})|^2\,\dd\mu_e
+       \le c\eta\int\sum_s|\nabla_{es}h|^2\,\dd\mu_e
+\end{equation}
+for any fixed $r$. The conditioning leaves an entire group
+coordinate free, not a pinned gauge.
+
+\newpage
+\paragraph{Proof of~\eqref{nrinternal}.}
+Divide by $k_e$ and first restrict to functions of the
+three relative variables alone. Haar is product Haar in
+these coordinates and the reference link. The restricted
+kinetic form is uniformly elliptic: the other three
+derivatives give the product metric, while that of the
+reference link adds a square bounded by three times their
+sum. The potential before its factor $\eta^{-2}$ is
+$d_e^2/2$, with a single nondegenerate minimum at the
+identity triple, comparable globally to the sum of squared
+distances there. A bump of width $\sqrt\eta$ bounds the
+ground energy by $c/\eta$ and gives the first inequality.
+
+For precision, on this fixed nine-dimensional relative
+space the first two eigenvalues after multiplication by
+$\eta$ converge to those of the positive harmonic oscillator
+at the minimum. In normal coordinates $x=\sqrt\eta\,y$ the
+scaled coefficients tend on compact sets to the constant
+kinetic tensor and positive quadratic potential. Cut off
+the first two oscillator states for the upper bounds. For
+the lower bounds, a scaled energy bound gives mass outside
+$|x|\le A\sqrt\eta$ at most $c/A^2$ by the potential,
+including outside the chart. On each fixed rescaled ball it
+gives an $H^1$ bound. Local compactness, the tail bound and
+lower semicontinuity on growing balls preserve the two
+orthonormal limits and bound their form on every linear
+combination. Min--max gives the lower bounds. The oscillator
+ground state is simple, so the unscaled relative gap is at
+least $c'/\eta$.
+
+The full path ground state is already in the relative
+space. Its ground-state transform therefore gives a weighted
+Poincar\'e inequality for the relative probability with
+constant $c\eta$ in the ordinary product gradient. The
+reference coordinate is independent Haar and the inequality
+applies at each fixed value of it. By permutation symmetry
+any path can be the reference. This proves~\eqref{nrinternal}.
+
+\paragraph{Removing only the internal vacua.}
+Conjugate $H_+$ by $\prod_e\psi_e$ and subtract
+$\sum_e\lambda_e+E_-$. Denote the result by $G$ in product
+probability $\mu=\prod_e\mu_e$. This is not yet conjugation
+by the true fine vacuum. Write $J_r f=f(U_r)$ and
+$P_r=J_rJ_r^*$. Each $J_r$ is isometric and equivariant.
+Conditional expectations preserve physical invariance.
+
+\newpage
+\paragraph{A lower bound that keeps the coupling.}
+Use derivatives $D_{er}$ for left multiplication of the
+corresponding link by $\exp(sX)$, in one common orthonormal
+Lie algebra frame, and $D_e=\sum_r D_{er}$. Pointwise,
+\begin{equation}\label{nrvariance}
+ 4k_e\sum_r |D_{er}h|^2
+  = k_e |D_e h|^2+4k_e\sum_r|D_{er}h-D_eh/4|^2 .
+\end{equation}
+Denote the integral of the second terms, summed over edges,
+by $\mathfrak v[h]$. At fixed relative products, simultaneous
+left multiplication changes precisely the chosen reference
+link coordinate. Thus the first terms together with
+$V(U_r)-E_-$ act as the old operator above its ground,
+with the relative coordinates as spectators. This operator
+is nonnegative even without the Gauss restriction: the
+unrestricted positive ground state is invariant by
+uniqueness. Each $P_r$ reduces its corresponding operator.
+Averaging the four lower bounds with weights $p_r$ gives
+\begin{equation}\label{nrlower}
+ G[h]\ge\mathfrak v[h]+
+ \sum_r p_r\langle J_r^*h,(H_--E_-)J_r^*h\rangle .
+\end{equation}
+Here and below $G[h]$ denotes the quadratic form. Also
+\begin{equation}\label{nrconditional}
+ \|(I-P_r)h\|^2\le c\eta(\min k_e)^{-1}
+                    (G[h]+E_-\|h\|^2).
+\end{equation}
+Indeed conditional variance on the product of the relative
+variables is bounded by the sum of the individual conditional
+variances, by successive orthogonal conditional projections.
+Use~\eqref{nrinternal}, the transformed kinetic form and
+positivity of the magnetic energy. The constant trial state
+gives $0\le E_-\le 2\sum_p u_p$.
+
+\paragraph{A physical trial lift.}
+Regard the four paths as unit quaternions. Put
+$z_e=\tfrac14\sum_r U_{er}$ and $M_e=z_e/|z_e|$ off its
+zero set. Choose a smooth function $\chi$ in $[0,1]$ equal
+to zero up to $1/2$ and one from $3/4$ on. Set
+\[
+ \xi=\prod_e\frac{\chi(|z_e|)}{\|\chi(|z_e|)\|_{L^2(\mu_e)}},
+ \qquad J f=\xi f(M).
+\]
+The expression extends smoothly by zero. The cutoff removes
+the singularity and is invariant under the endpoint actions.
+
+\newpage
+Each $M_e$ is Haar at fixed relative products: it is the
+reference link times a function of those products. The zero
+set has Haar measure zero by fixing three factors.
+Consequently $J$ is an isometry and intertwines the
+simultaneous derivatives and the old derivatives. Write
+$\mathcal P$ for the span of the old vacuum and the three
+excitations. On this space
+$\langle \mathcal T\rangle\le E_-+2.05v\le c \mathcal N$ for unit
+vectors. I claim, on unit $f\in\mathcal P$,
+\begin{align}
+ \mathfrak v[Jf]&\le c\delta,\qquad
+ \|(J_r-J)f\|\le c\sqrt\delta,\label{nrtrial}\\
+ |\langle f,(J_r^*J-I)f\rangle|&\le c\delta .
+                                                        \label{nroverlap}
+\end{align}
+
+For the first estimate, on the support of the cutoff the
+differential in one link of the normalized sum, in translated
+frames, is $\tfrac14 I+O(d_e)$. This follows by differentiating
+$z/|z|$ at a coincident quadruple and using smoothness where
+$|z|\ge1/2$; away from the diagonal compactness suffices.
+The derivative of the cutoff is bounded and supported where
+$d_e$ is bounded below. By~\eqref{nrinternal} its squared
+integral is $O(\eta)$ and the individual normalizers are
+$1+O(\eta)$. Integrating the vertical squares in
+\eqref{nrvariance} first over the Haar $M$ variables gives
+\[
+ \mathfrak v[Jf]\le c\eta\big(\langle f,\mathcal T f\rangle+
+                              \sum_e k_e\big).
+\]
+The other cutoff factors have squared integral one.
+
+For the overlaps write $U_{er}=M_e R_{er}$. On the support
+of $\xi$, $\operatorname{dist}(1,R_{er})\le c d_e$. The
+relative rotations are independent of $M$, and their law
+weighted by $\xi$ is invariant under inversion: it is a
+product of central measures by the two endpoint symmetries,
+and a unit quaternion is conjugate to its inverse. Thus
+$J_r^*J$ is self-adjoint. Its quadratic deficit is
+\[
+ (1-\mathbb E\xi)\|f\|^2+
+ \tfrac12\,\mathbb E\big[\xi\,\|f(\cdot R_r)-f\|_{\rm Haar}^2\big].
+\]
+
+\newpage
+The first term is $O(n\eta)$. Join each relative rotation to
+one by a shortest arc, integrate the derivatives of $f$ and
+use Cauchy--Schwarz over the $n$ edges. The second term is
+at most $cn\eta\sum_e\|\nabla_e f\|^2\le cn\eta \mathcal N^2$.
+This proves~\eqref{nroverlap}, including its polarized
+operator bound on $\mathcal P$. The norm difference
+in~\eqref{nrtrial} follows by isometry.
+
+\paragraph{The magnetic error.}
+Let $D_V=\sum_r p_r V(U_r)-V(M)$. For the mean path lift,
+\begin{equation}\label{nrmag}
+ \|D_V J\|\le c\sqrt\delta,\qquad
+ \|J^*D_V J\|\le c\delta .
+\end{equation}
+Indeed telescope a face product in one link at a time.
+Unitarity bounds its trace change by $c\sum_{e\in p} d_e$.
+Averaging its square with weight $\xi^2$ costs at most
+$cn^2\eta$. For the compressed term, at fixed $M$ each
+$R_{er}$ has mean a scalar times the identity under this
+weight, and the scalar differs from one by at most $c\eta$
+by the squared chord identity. The same holds for its inverse.
+Different edges are independent in the auxiliary probability.
+Simple boundaries therefore give at most $cn\eta$ change per
+face trace, even for a noncommuting product. Multiply by the
+sum of magnetic weights. This proves both estimates.
+The same estimates hold with first path as the reference,
+$J_1$ as lift, no cutoff, and $V(U_1)$ subtracted instead;
+in that case compare $U_{e1}^{-1}U_{er}$ directly.
+
+Let $H_0=H_--E_-$ in this argument. Simultaneous derivatives
+leave $\xi$ fixed and are skew in $\mu$. Integrating them by
+parts in~\eqref{nrvariance} gives
+\[
+ G[h,Jf]-\langle h,JH_0 f\rangle
+          =\mathfrak v[h,Jf]+\langle h,D_VJf\rangle .
+\]
+Consequently on $\mathcal P$ the compression of $G$ differs
+from $H_0$ by at most $c\delta$, and
+\begin{equation}\label{nrweak}
+ |G[h,Jf]-\langle h,JH_0 f\rangle|
+       \le c\sqrt\delta\,\|f\|\big(G[h]^{1/2}+\|h\|\big).
+\end{equation}
+The weak error is smaller after compression. Using only
+the first bound of~\eqref{nrmag} would lose this distinction.
+
+\newpage
+\paragraph{The true vacuum and the initial complement.}
+Let $d$ be the lowest eigenvalue of $G$, with normalized
+positive eigenfunction $\Omega$. Write $f_0$ for the old
+vacuum and $F$ for the three old excitation columns. By
+\eqref{nrlower} and the trial $J f_0$, $0\le d\le c\delta$.
+Moreover
+\begin{equation}\label{nrvac}
+ \|\Omega-J_r f_0\|\le c\sqrt\delta
+                \quad\text{for each }r .
+\end{equation}
+For at least one $r$ with $p_r\ge1/4$,
+\eqref{nrlower} and the old physical gap give
+$\|(I-|f_0\rangle\langle f_0|)J_r^*\Omega\|^2\le c\delta$.
+Equation~\eqref{nrconditional} bounds the squared norm
+outside $P_r$ by $c\delta$. Positivity fixes the sign of the
+overlap. The other paths follow from~\eqref{nrtrial}.
+
+Now let $\Pi=I-|\Omega\rangle\langle\Omega|$,
+$K=G-d$ on the true vacuum complement and
+\[
+ S=(F^*J_1^*\Pi J_1F)^{1/2},\qquad
+ \Phi=\Pi J_1F S^{-1}.
+\]
+By~\eqref{nrvac}, $S=I+O(\delta)$. For any physical unit
+$h\perp\Omega,\Phi$, all components of $J_r^*h$ in
+$\mathcal P$ have norm together at most $c\sqrt\delta$:
+the vacuum by~\eqref{nrvac}, the three old states by
+orthogonality to $J_1F$ and~\eqref{nrtrial}. Thus
+\[
+ G[h]\ge b_m\sum_r p_r(\|P_r h\|^2-c\delta)
+       \ge b_m(1-c\delta-c\eta \mathcal N G[h])
+\]
+by~\eqref{nrlower}--\eqref{nrconditional}. Solving for
+$G[h]$ and subtracting $d$ proves the first bound
+in~\eqref{nrbounds}. The estimate uses the old gap only on
+physical conditional means, not on coloured states.
+
+\paragraph{The correction in the original labels.}
+Put $N=\Phi^* J F$. The overlap estimate~\eqref{nroverlap}
+and the two vacuum overlaps of size $O(\sqrt\delta)$ show
+$N=I+O(\delta)$. Set
+\[
+                  J_*=\Pi JF N^{-1}.
+\]
+Then $\Phi^*J_*=I$ exactly. The same three-column trial
+$J_e=J_*$ is admissible at all three arguments in
+Proposition~\ref{faflux}.
+
+\newpage
+Since $G\Omega=d\Omega$ and $J$ is isometric, the compression
+estimate after~\eqref{nrmag} yields
+\[
+ J_*^*J_*=I+O(\delta),\qquad J_*^*KJ_*=D_m+O(\delta).
+\]
+Indeed projection off $\Omega$ changes the Gram matrix by a
+product of two vacuum overlaps, and does not change the form
+of $G-d$. This proves the bound on $\widehat R$, by taking
+column $i$ at energy $e_i$.
+
+For $h\perp\Omega,\Phi$, the pairing with $JF$ is at most
+$c\sqrt\delta\|h\|$ since the pairing with $J_1F$ vanishes.
+Use~\eqref{nrweak} and the new complement floor to obtain
+\[
+ |\langle h,(K-e)J_* a'\rangle|
+       \le c\sqrt\delta\,\|a'\|\,\langle h,Kh\rangle^{1/2}
+\]
+for every old argument $e$ and $a'\in\mathbb C^3$.
+Upon division by $\Omega$ the last square root is the norm
+of the gradient in the true fine vacuum probability. Riesz
+representation on the gradient space gives the flux in
+\eqref{fafluxeq} with the claimed bound. This completes the
+proof of~\eqref{nrbounds}. With $\delta_m\le g^2 2^{-m}$
+one takes $g$ small enough for $c_1g^2\le0.03v$ and applies
+Proposition~\ref{faflux} and Theorem~\ref{faadjust}.
+
+\paragraph{The size of the cancelled term.}
+For the original first-path isometry $\Phi$, the path
+kinetic energy is four times the old one. The last
+comparison in~\eqref{nrmag} gives, with $A=\Phi^*K\Phi$,
+\[
+ A-D_m=3S^{-1}F^*\mathcal T F S^{-1}+O(\delta).
+\]
+Here $S$ is kept on the kinetic term: the old kinetic energy
+need not be bounded by a constant independent of the cutoff.
+Combining~\eqref{fares} with~\eqref{nrbounds} gives the
+nonlinear response itself:
+\begin{equation}\label{nrcancel}
+ \Big(\langle B_k,(C-e_i)^{-1}B_i\rangle\Big)_{ki}
+       =3S^{-1}F^*\mathcal T F S^{-1}+O(\delta).
+\end{equation}
+This is three times a kinetic matrix with the indicated
+normalization, not three times the total excitation energy.
+The force is that of the full coupled Hamiltonian. Even when
+the individual entries are large the error is absolute.
+
+\newpage
+\paragraph{What the uniform statement costs.}
+For example choose the relative-face parameter at each step
+so that
+\begin{equation}\label{nrscale}
+ \eta_m\le\frac{g^2 2^{-m}}{n_m^2 \mathcal N_m^2}
+ \quad\text{with }\mathcal N_m\text{ the weight size in
+ Theorem~\ref{nrbundle}}.
+\end{equation}
+This choice uses only the old graph and coefficients, not a
+measured excitation. The old face words remain simple on
+replacing edges, so the construction can be iterated on
+finite graphs. The estimates used the number of links and
+the weight size explicitly. No fixed bound on the number
+of letters of every iterated word enters: for the finite
+electric box one can use that step's maximum length in
+Theorem~\ref{shlinktail}. The initial cluster hypothesis
+must still be supplied. This is a sequence of coupled
+Hamiltonians with a deliberately imposed hierarchy of face
+strengths.
+
+The cost is substantial. The new relative-face weight is
+$k_e/\eta_m^2$. With the usual weak-coupling assignment
+$k_e=z^2 a_e$ and relative-face weight $z^{-2}u_e$ at a
+fixed geometry, instead one has
+\[
+                   \eta_e=z^2\sqrt{a_e/u_e}.
+\]
+Even on a fixed graph with fixed positive $a_e$ and old
+magnetic coefficients proportional to $z^{-2}$, the size
+$\mathcal N$ is of order $z^{-2}$. Thus the sufficient error budget
+$n^2\mathcal N^2\eta$ does not become small on those scales. The
+strong-face proof cannot be used just by saying that the
+relative plaquettes become stiff at weak coupling. This
+failure of an upper estimate is not a lower bound on the
+physical error.
+
+There is a further geometric distinction. The parallel
+paths have common endpoints and independent relative
+variables before the old faces are included. Refining a
+three-dimensional mesh creates transverse connections between
+neighbouring groups of paths. Their cost cannot be put into
+the product probability by the argument above. In particular
+\eqref{nrcancel} is not a theorem about arbitrary physical
+refinements of $S^3_3$.
+
+\clearpage
+\subsection{A necessary check before taking the spatial limit}
+\label{sec:nrfree}
+
+The constants in~\eqref{faend} must be independent of small
+$g$. At any \emph{fixed} adjacent pair to which the test
+applies as $g\downarrow0$, the limiting free levels must
+therefore agree. This requirement is easy to miss if the
+mesh is already fine.
+
+\begin{prop}[Free matching at a fixed step]\label{nrnecessary}
+Assume the setting of Theorem~\ref{shstep} with the old
+three levels tending to $a$ and the shell bounds tending to
+zero, and suppose the new complement has the stated floor.
+Then the new three levels tend to $a$ as well. In particular
+a nonzero error in a limiting free level, however small at
+that fixed step, is not an $O(g^2)$ dressing.
+\end{prop}
+\begin{proof}
+Use the bound immediately after~\eqref{shordered}: the
+change is bounded by the budget plus a constant times the
+square of the old displacement and budget added together.
+Alternatively, under Theorem~\ref{faadjust} apply min--max
+and the Schur count directly on the physical space.
+\end{proof}
+
+This test is not an objection to a scheme starting at a
+resolution depending on $g$, or to a comparison that
+separately budgets spatial discretization error. The order
+of quantifiers is essential.
+
+\paragraph{A refinement at the usual powers of the coupling.}
+Keep the old graph fixed. Take $k_e=z^2 a_e$, the old
+potential $z^{-2}V_0$ and the relative-face coefficients
+$z^{-2}u_e$ with fixed positive data. These are the same
+Wilson interactions as in~\eqref{nrmodel}, allowing one
+relative coefficient per edge. Keep the same clock and
+take $z=g$ in this comparison. In the free problem the
+old electric tensor is $\diag(a_e)$ and write $Q_0$ for
+the quadratic Taylor term of $V_0$ at the identity in link
+coordinates, with gauge directions factored out. The old
+kinetic metric on tangent vectors is
+\[
+                 \|x\|_-^2=\sum_e |x_e|^2/a_e .
+\]
+The fine metric is the sum on four copies with weights
+$1/(4a_e)$. Orthogonality to the image of the incidence
+gradient is taken in these metrics. We use the same
+normal-coordinate convention on all links.
+
+\newpage
+\begin{theorem}[Sharing the magnetic energy]\label{nrharmonic}
+In this fixed-graph weak-coupling problem the following
+statements hold.
+\begin{enumerate}[label=(\roman*)]
+ \item If the four shares are unequal, the lowest limiting
+ physical excitation is strictly cheaper after refinement,
+ for every finite choice of positive relative coefficients.
+ \item For equal shares the coherent subspace carries the old
+ free operator exactly. Suppose the old free physical
+ cluster has the three levels $a$ with the next level
+ strictly above $b_m$, and the relative frequencies are
+ sufficiently high. At this fixed pair the full nonlinear
+ link theory admits the bounds in~\eqref{faend} with
+ $O_{\rm pair}(g^2)$ and $O_{\rm pair}(g)$ in place of the
+ two shell budgets. No uniformity in the pair is asserted.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $x_r$ for the four tangent fields. The new potential
+quadratic is
+\[
+ Q_+(x)=\sum_r p_r Q_0(x_r)+
+         \sum_e d_e'\sum_{r<s}|x_{er}-x_{es}|^2 ,
+\]
+with $d_e'>0$ including the fixed Taylor normalization.
+The coherent vector $(x,x,x,x)$ for a lowest positive
+old transverse mode has the old norm and old quadratic
+cost. Set $c_r=1/4-p_r$ and vary along
+$x_r=(1+\tau c_r)x$. This stays transverse: the linearized
+gauge directions are identical on the four copies. The
+derivative of the squared norm at zero vanishes while the
+derivative of the quadratic cost is
+\[
+         -2Q_0(x)\sum_r(p_r-1/4)^2 .
+\]
+The relative term has no linear variation. Thus for unequal
+shares a strictly smaller squared frequency is available.
+There are no extra zero directions since the relative form
+vanishes only on the diagonal and the old graph is simply
+connected. Colour has the adjoint action: one quantum is
+not a singlet and two in a lowest mode can be contracted to
+a singlet. The first free physical excitation is twice the
+lowest positive frequency on each graph. This proves the
+strict comparison once the harmonic limit is justified.
+
+In fact put $d=\sum_r c_r^2$ and
+$l=\sum_e d_e'|x_e|^2/Q_0(x)$. Since
+$\sum_{r<s}(c_r-c_s)^2=4d$ and $\sum_r p_rc_r^2\le d$,
+the cost ratio is at most $1-2\tau d+\tau^2 d(1+4l)$.
+The norm squared ratio is $1+\tau^2 d/4$. Taking
+$\tau=1/(1+4l)$ shows that the new lowest frequency is
+at most $\sqrt{1-d/(1+4l)}$ times the old one.
+
+For equal shares the coherent and zero-sum parts are
+orthogonal in both quadratic forms. The relative form is
+positive on the zero-sum part. Its frequencies can be
+raised above the window by fixed large $u_e$. The old
+physical cluster then persists in the free problem with
+the assumed separation.
+
+\newpage
+For clarity I give the fixed-graph justification for the
+nonlinear statement. Use the maximal-tree coordinates
+of Theorem~\ref{dvthm}. On both finite graphs there is
+one flat orbit and a positive Hessian on the chord space.
+At the identity the inverse of the induced kinetic tensor
+is the minimum of the link metric over gauge representatives:
+for the surjective linear chord map $P$ and link tensor
+$A$, minimizing $\langle x,A^{-1}x\rangle$ at $Px=y$ gives
+$\langle y,(PAP^*)^{-1}y\rangle$. This gives precisely the
+transverse metric used above.
+
+In exponential coordinates scaled by $z$, with the square
+root of the Haar density included, the leading operator
+is the harmonic oscillator. Fixed ordered eigenvalues
+converge on the residual singlets by the compactness
+argument of~\eqref{nrinternal}: the scaled potential
+controls squared distance divided by $z^2$, the kinetic
+tensor is elliptic at fixed graph, and the normal chart,
+cutoffs and compactness argument commute with conjugation.
+Thus no missing physical state enters a separated free
+window in this fixed-dimensional limit.
+
+On any fixed finite span of cutoff oscillator states the
+operator has the expansion in norm on those vectors
+\[
+             H(z)=H_{\rm osc}+z H_1+O_{\rm pair}(z^2).
+\]
+Indeed Taylor expand the smooth kinetic coefficients and
+density through first order and the potential through cubic
+order. The remainders acting on these vectors are bounded
+by $z^2$ times polynomial Gaussian norms; derivatives of a
+cutoff at a fixed chart radius cost exponentially little.
+The linear coefficient is odd under simultaneous inversion
+of all tangent coordinates: a linear metric term times two
+derivatives, a constant times one derivative, or a cubic
+potential. Thus its compression vanishes separately on
+the even vacuum and on the even three-state cluster.
+
+The cutoff vacuum has residual $O_{\rm pair}(z)$ and energy
+expectation within $O_{\rm pair}(z^2)$ of its free value.
+The fixed free separation and spectral convergence give the
+same quadratic bound for its eigenvalue: the squared residual
+divided by a fixed separation bounds the energy excess, by
+the spectral theorem. Its direction changes by
+$O_{\rm pair}(z)$. The three even trial states also have
+residuals $O_{\rm pair}(z)$ and compression error
+$O_{\rm pair}(z^2)$. Projection off the true vacuum and
+orthonormalization preserve those two orders since the
+vacuum overlaps are $O_{\rm pair}(z)$.
+
+\newpage
+Use these projected trial columns as $\Phi$, matching the
+old free labels by coherent inclusion. For each graph the
+projection of the trial cluster off the corresponding
+exact cluster has norm $O_{\rm pair}(z)$ by separation.
+The ordered cluster energies are within
+$O_{\rm pair}(z^2)$ of $a$: on the separated complement
+the expectation error is bounded by a constant times
+the squared residual, and the projections of the three
+columns span the true cluster with Gram matrix
+$I+O_{\rm pair}(z^2)$. The same projection bound shows
+that a unit vector orthogonal to the new trials and vacuum
+has only $O_{\rm pair}(z^2)$ squared mass in the true
+cluster. Hence the initial complement has the required
+floor for small $z$ at this fixed pair.
+
+In the notation of Proposition~\ref{faflux} choose $W_e=0$.
+Then $\|\widehat R\|=\|A-D_m\|=O_{\rm pair}(z^2)$
+and $\|B\|=O_{\rm pair}(z)$. The flux at time zero in
+Proposition~\ref{nrrelax} has norm at most
+$\|B\|/\sqrt\beta$, as required. The isometry here is a
+harmonic trial in the new physical space, not an assumption
+that the first path is already a good representation of
+the old state.
+\end{proof}
+
+\paragraph{Consequence for the sphere.}
+For the target $a=2/\sqrt3$ the test concerns the absolute
+frequency of the lowest transverse mode. A lattice with
+ordinary discretization error can fail the fixed-step test
+before nonlinear screening is relevant. One must specify
+how the free discretization is matched, or pay for that
+error separately. A gauge-invariant spectral construction
+retaining the correct free modes would avoid that particular
+obstruction, but still has to control the interaction.
+
+\begin{plain}
+For the strong relative-face family the full nonlinear
+response cancels the excess, uniformly at the stated cost.
+For a fixed balanced refinement at ordinary powers of the
+coupling it cancels to the required order with constants
+that can depend on the entire graph. These are different
+limits. Neither proves~\eqref{faend} at the physical
+running weights on a sequence of Berger refinements.
+\end{plain}
+
+What remains for Statement~\ref{b:m3} is the signed
+comparison~\eqref{nrtime} in that specified family, with
+a uniform initial complement floor or an independent
+exclusion argument. Increasing the relaxation time cannot
+supply the missing cancellation.

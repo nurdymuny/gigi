@@ -1,0 +1,258 @@
+\clearpage
+\subsection{Removing the square root before taking the tail}\label{sec:rootray}
+
+The square root in~\eqref{raypiecesdef} cannot be estimated by
+itself in the norm of Proposition~\ref{raypieces}. I want to know
+whether I need that norm for the sign. I divide the whole response
+by $\sqrt\eta$ first. The explicit square root becomes a constant,
+so it makes no contribution at all to the Taylor remainder.
+The polynomial to be compared on the real axis changes in the
+process. I recalculate its margin below.
+
+Let $c=13\pi/96$, $\omega=\exp(2\pi\mathrm i/3)$ and put
+\begin{equation}\label{rootphi}
+ \Phi(\eta)=\frac{Z(\eta)}{\sqrt\eta}-c,\qquad
+ \mathcal L=2\int_0^{\sqrt{7/10}}
+      e^{-43u^2/2}|\Phi(\omega u^2)|\,\dd u .
+\end{equation}
+In terms of the subtracted trace this reads
+\[
+ \Phi(\eta)=\frac1{\sqrt\eta}\left\{
+ A_*+\frac{\eta^{3/2}}2\partial_z\beta_2(1/\eta,0)
+ +\sum_{N\ge2}
+ \left[\eta^{3/2}N\{B_N(1/\eta,0)-\beta_0(1/\eta,0)\}
+              -P_{{\rm ax},N}(\eta)\right]\right\}.
+\]
+The bracket is summed at fixed nonzero $\eta$ with the original
+prescription. In particular this is not an estimate obtained by
+taking absolute values of the individual spin contributions.
+By Theorem~\ref{budgetsector} and Proposition~\ref{raypieces},
+\[
+ \Phi(\omega u^2)=-c+O\big(u(1+|\log u|)\big)
+            \qquad(u\downarrow0).
+\]
+Thus the integrand in~\eqref{rootphi} is continuous at zero with
+value $2c$ including the factor two. This limit does not specify
+the size of an interval on which it is accurate.
+
+\begin{theorem}[A sign test with a regular endpoint]\label{roottest}
+In the static prescription of Theorem~\ref{globalseries},
+\[
+ \boxed{\qquad\mathcal L\le0.73
+   \quad\Longrightarrow\quad
+   \mathcal D(t)<0\quad\hbox{for every }t>1.\qquad}
+\]
+For example, either $|\Phi(\omega r)|\le1.9$ or
+$|\Phi(\omega r)|\le1.5+15r$ throughout $0<r<7/10$ would suffice.
+No upper bound on $\mathcal R$ follows from the proof.
+\end{theorem}
+
+\paragraph{Why change the order of the operations?}
+For a term proportional to $\sqrt\eta$, the old squared integrand
+has order $r^{-3/2}$ at zero. The new integral can charge that term
+a finite amount even without exploiting its cancellation. What I
+must still retain is the cancellation of the constant $A_*$ against
+the trace. A nonzero constant inside the braces above would cost a
+logarithmically divergent integral.
+
+\newpage
+\begin{proof}
+\textit{The polynomial on the real axis.}
+Write $z=1-\eta$ and $A(z)=Y(1-z)$ as before. Use the branch
+positive on $z<1$. Put
+\[
+ B(z)=\frac{A(z)}{\sqrt{1-z}},\qquad
+ B_{42}(z)=\sum_{j=0}^{42}[z^j]B(z)\,z^j .
+\]
+Here $B(z)$ is a function, distinct from the scalar $P(1)$.
+For $4/5\le x<1$ put $h=1-x$ and define
+\[
+ v_k=4^{-k}\binom{2k}k,\quad
+ d_m=\sum_{k=0}^m v_k=(2m+1)v_m,\quad
+ L_m=\sqrt h\sum_{k=0}^m v_k x^k .
+\]
+The recursion $2kv_k=(2k-1)v_{k-1}$ gives the formula for $d_m$
+and $\sum_{k=0}^m k v_k=md_m/3$ by induction. In particular
+$0<L_m\le L_{m+1}<1$. Convolution, with no estimate on a
+coefficient beyond order 42, gives
+\[
+ \sqrt h B_{42}(x)=K_*L_{42}+\sum_{j=1}^{42}a_jx^j L_{42-j}.
+\]
+The first term in this sum is negative and the next three are
+positive. Since $x^j L_{42-j}$ decreases with $j$, their combined
+contribution is at most $-0.070xL_{41}$. Also $a_5<-0.0119$,
+$\sum_{j=6}^{36}a_j<-0.076$, and every $a_j$ for $5\le j\le42$
+is negative. These facts use the first five bounds and signs in
+Proposition~\ref{bendhead}, the sum in Proposition~\ref{signedcost}
+and Theorem~\ref{bintransfer}. Consequently
+\[
+ \frac{K_*-\sqrt h B_{42}(x)}{x^{43}}\ge
+ K_*(1-L_{42})+
+ 0.070\,\frac{L_{41}}{x^{42}}+
+ 0.0119\,\frac{L_{37}}{x^{38}}+
+ 0.076\,\frac{L_6}{x^7}.
+\]
+For each of these last three terms use $(1-h)^{-j}\ge1+jh$:
+\[
+ x^{-m-1}L_m\ge\sqrt h\,d_m\{1+(1+2m/3)h\}.
+\]
+Now $K_*>0.159$, $L_{42}\le d_{42}\sqrt h$, $d_{42}<7.4$ and
+$d_{41},d_{37},d_6$ exceed $7.2,6.8,2.9$, respectively.
+With $v=\sqrt h$ the margin therefore satisfies
+\begin{equation}\label{rootmargin}
+ \frac{K_*-\sqrt h B_{42}(x)}{x^{43}}
+ > 0.159-0.372v+17v^3>0.137 .
+\end{equation}
+Indeed the minimum of the cubic on $v\ge0$ occurs at
+$v=\sqrt{0.372/51}<0.086$.
+
+\newpage
+\textit{The remainder on the rays.}
+Use the contour of Proposition~\ref{outerray}, with outer radius
+$L=\sqrt{37}/4$. For fixed $x<1$ the small arc at one vanishes
+by Theorem~\ref{budgetsector}, since $B(z)\to0$ there. The
+constant $c$ can be removed before applying the tail formula:
+\[
+ \frac{\sqrt h}{x^{43}}\{B(x)-B_{42}(x)\}
+ =\frac{\sqrt h}{2\pi\mathrm i}
+   \int\frac{B(z)-c}{z^{43}(z-x)}\,\dd z .
+\]
+This is the Cauchy remainder of $B-c$, whose polynomial is
+$B_{42}-c$. On the outer arc $|A|<8000$, $|1-z|\ge3/4$ and
+$|z-x|>0.52$. The arc costs at most
+\[
+ \frac{\sqrt{0.2/0.75}\,(8000+c\sqrt{0.75})}
+ {0.52\,(1.52)^{42}}<0.00025 .
+\]
+On each ray $|z-x|^2=h^2+hr+r^2\ge3hr$ and
+$|z|^{-43}\le e^{-43r/2}$. The two ray contributions together
+cost no more than
+\begin{equation}\label{rootkernel}
+ \frac1{\pi\sqrt3}\int_0^{3/4}
+   e^{-43r/2}\left|Y(\omega r)-c\sqrt{\omega r}\right|
+      \frac{\dd r}{r}.
+\end{equation}
+The $\sqrt h$ in the real-axis question cancels the entire
+dependence on $h$ in this bound. Reflection accounts for the
+factor of two.
+
+Before the factor $1/(\pi\sqrt3)$, the part from $7/10$ to
+$3/4$ is below $20601 e^{-15}/14<0.0005$, by the pointwise
+estimate in Proposition~\ref{rayend}. Below $7/10$, use
+\[
+ Y-c\sqrt\eta=(I_*+P_{\rm ax})+H_0+\sqrt\eta\,\Phi .
+\]
+The last contribution is bounded by $\mathcal L$ upon putting
+$r=u^2$. For the other two, Proposition~\ref{raypieces} and
+$-\log r\le r^{-1/2}$ give the combined bound
+\[
+ \int_0^\infty e^{-21r}
+ (0.04+0.01r^{-1/2}+0.27r^{1/2}+0.92r^{3/2})\,\dd r
+ =\frac{0.04}{21}+\sqrt{\frac\pi{21}}
+ \left(0.01+\frac{0.27}{42}+\frac{3(0.92)}{4(21)^2}\right)
+ <0.009 .
+\]
+Only the positive majorant has been extended to infinity.
+
+\newpage
+\textit{Comparison.}
+Combining the arc and ray costs with~\eqref{rootmargin} yields,
+for $4/5\le x<1$,
+\begin{equation}\label{rootcomparison}
+ \frac{A(x)-K_*}{x^{43}}
+ <-0.137+0.00025+
+       \frac{\mathcal L+0.009+0.0005}{\pi\sqrt3}.
+\end{equation}
+For $\mathcal L\le0.73$ the right side is negative, already
+using $\pi\sqrt3>5.43$. Since $A(x)-K_*=(1-x)^{3/2}
+\mathcal D(1/(1-x))$, this is the desired sign. For $0<x<4/5$
+use Proposition~\ref{bincircle}.
+
+More generally, a bound $|\Phi(\omega r)|\le a+br$ on
+$0<r<7/10$, with $a,b\ge0$, gives by the two Gaussian moments
+\[
+ \mathcal L\le
+ 2\int_0^\infty e^{-43u^2/2}(a+bu^2)\,\dd u
+ =\sqrt{\frac{2\pi}{43}}\left(a+\frac{b}{43}\right).
+\]
+Both examples in the statement have $a+b/43\le1.9$, which
+gives a value below $0.73$.
+\end{proof}
+
+\paragraph{What a finite certificate would have to include.}
+Let $0=u_0<\cdots<u_m=\sqrt{7/10}$, and suppose
+$|\Phi(\omega u^2)|\le M_i$ on the \emph{whole} interval
+$[u_i,u_{i+1}]$. Then
+\[
+ \mathcal L\le 2\sum_{i=0}^{m-1}
+ M_i (u_{i+1}-u_i)e^{-43u_i^2/2}.
+\]
+In particular the first cell costs at most $2M_0u_1$. A bound
+of ten through $r=10^{-4}$ would cost at most $0.2$.
+This example is a sufficient allocation, not a bound proved
+for the trace. Neither an extrapolation to zero nor a value at
+the right endpoint encloses the first cell.
+
+\begin{plain}
+The new integral concerns the same tower but a different function
+and a different measure. A value for $\mathcal R$ cannot be read
+as a value for $\mathcal L$. The first result needed of the tower
+is now an absolute integral of a continuous function, rather than
+a squared integral with a singular weight. I have not proved its
+required upper bound. The arithmetic in
+\texttt{checks/root\_test.py} checks the constants in the
+implication, not the hypothesis.
+\end{plain}
+
+\clearpage
+\subsection{Where can the two tests be joined?}\label{sec:rootjoin}
+
+Suppose I can enclose the original trace down to a particular
+radius but cannot continue that enclosure uniformly to zero.
+I can keep the part already enclosed. The two integrals need not
+be estimated on the same interval.
+
+\begin{prop}[A movable division of the ray]\label{rootjoin}
+For $0<b<7/10$ let
+\[
+ M_b=\sup_{0<r\le b}|\Phi(\omega r)|,\qquad
+ \mathcal R_b=\int_b^{7/10}|Y(\omega r)|^2 Q(21r)
+                                    \frac{\dd r}{r^{5/2}} .
+\]
+Then
+\begin{equation}\label{rootsplit}
+ \mathcal L\le 2\sqrt b\,M_b+0.173+0.094\sqrt{\mathcal R_b}.
+\end{equation}
+In particular, for $b=3/250$, the two bounds
+\[
+ \boxed{\quad M_b\le2,\qquad \mathcal R_b\le1\quad}
+\]
+together imply $\mathcal D(t)<0$ for every $t>1$.
+\end{prop}
+\begin{proof}
+The first cell of~\eqref{rootphi} costs at most $2\sqrt b\,M_b$.
+On the remainder substitute $\sqrt\eta\,\Phi=Y-(I_*+P_{\rm ax})
+-H_0-c\sqrt\eta$ before taking absolute values. The middle two
+terms cost less than $0.009$ as above; the square root costs at most
+$c\sqrt{2\pi/43}<0.164$. For the remaining term, Cauchy--Schwarz
+in the original measure gives
+\begin{align*}
+ \int_b^{7/10}e^{-43r/2}|Y(\omega r)|\,\frac{\dd r}r
+ &\le\sqrt{\mathcal R_b}
+ \left(\int_b^{7/10}\frac{e^{-43r}r^{1/2}}{Q(21r)}\,\dd r\right)^{1/2}\\
+ &\le\sqrt{\mathcal R_b}
+       \left(\frac{\sqrt\pi}{2\cdot22^{3/2}}\right)^{1/2}.
+\end{align*}
+Use $Q(21r)\ge e^{-21r}$ and extend the majorant to infinity.
+The last factor is below $0.094$. At the indicated split,
+$4\sqrt{3/250}<0.44$ and $0.44+0.173+0.094<0.73$.
+Apply Theorem~\ref{roottest}.
+\end{proof}
+
+The choice $3/250$ has no spectral significance. The same calculation
+allows $M_b\le22$ at $b=10^{-4}$ if $\mathcal R_b\le1$ there.
+Moving the division reduces the precision required in the first
+cell but extends the interval on which the original trace must be
+enclosed. The integral on that interval must include the error between
+sample points and in the infinite-spin tail. No fitted continuation
+at smaller radii enters either implication.

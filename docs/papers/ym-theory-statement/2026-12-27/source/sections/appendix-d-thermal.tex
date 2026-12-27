@@ -1,0 +1,581 @@
+\clearpage
+\subsection{The first interaction coefficient in the trace ratio}\label{sec:thermcoeff}
+
+What changes when a virtual pair can be made and taken away
+again? There are three different places for the pair to leave a
+trace. It can change the vacuum energy, the energy charged to one
+occupied mode, or the interaction between occupied modes. Only
+the first of these disappears just by dividing the two partition
+functions.
+
+I use the magnetic and Coulomb vertices from the proof of
+Theorem~\ref{paircancel}, not the particle-number restriction
+in~\eqref{exclmodel}. This is a calculation of a coefficient.
+For a perturbative thermal calculation on the round three-sphere
+at large $N$ see~\cite{smallthermal}. Here the colour group is
+$SU(2)$, the metric is the fixed Berger metric, and I keep the
+singlet projection throughout.
+
+\paragraph{Conventions.}
+Use Yang--Mills energy units, $s=\tau/2$ for the heat time,
+$\epsilon^2=8g^2$, and volume-average spatial inner products.
+Let $H_0$ count all transverse oscillators, with vacuum energy
+zero. Write $V,W$ for the coefficients of $\epsilon,\epsilon^2$ in
+\[
+ \tfrac12\|\pi\|^2+
+ \tfrac12\|L A+\tfrac{\epsilon}{2}T(A,A)\|^2
+ +\tfrac{\epsilon^2}{2}\langle\rho,D^{-1}\rho\rangle .
+\]
+Here $D$ acts on mean-zero scalars. The additional scalar from
+the determinant at this order cancels. No independent finite
+quadratic change of the Hamiltonian is included.
+Write $c_\sigma(s)$ for the coefficient of $\epsilon^2$ in the
+formal log trace after dropping the term linear in time from the
+vacuum and using the loop prescription below. Thus the coefficient
+in the log ratio is
+\[
+                b_\sigma(s)=c_\sigma(s)-\tfrac12 c_\sigma(2s).
+\]
+Here the subscripted $b$ refers to the trace, not the magnetic
+weight in Corollary~\ref{dresscluster}. Odd first order vanishes
+by oscillator parity.
+
+\begin{theorem}[The thermal coefficient with pair creation]\label{thermcoeff}
+At every fixed $t>0$, $s>0$ the prescribed coefficient has a finite
+limit and
+\[
+ |b_\sigma(s)-b_0(s)|\le C_{t,s}\sqrt\sigma(1+|\log\sigma|),
+ \qquad 0<\sigma\le1 .
+\]
+The sum of absolute changes over $\sigma_m=4^{-m}$ is finite.
+The estimate is uniform for $s$ in a compact positive interval.
+No nonresonance hypothesis is imposed.
+\end{theorem}
+
+\paragraph{The trace before taking the ultraviolet limit.}
+Start with complete finite sets of spatial modes. Let $p,q$ label
+free singlets with energies $E_p,E_q$. The coefficient of the log
+trace before the vacuum subtraction is
+\begin{equation}\label{thduhamel}
+ -s\langle W\rangle_s+
+ \frac{s}{2 Z_0(s)}\sum_{p,q}
+ |\langle p,V q\rangle|^2
+ \frac{e^{-s E_p}-e^{-s E_q}}{E_q-E_p} .
+\end{equation}
+Here $Z_0$ and the average are free singlet quantities.
+Inserting the two vertices at ordered times and cycling under the
+trace gives this formula. The quotient on the diagonal is
+$s e^{-s E_p}$. In particular one must not insert an isolated
+axial pole from~\eqref{pole} into the thermal trace.
+
+\newpage
+Fix $h$ equal to half the smallest positive oscillator frequency.
+Resolve the normal ordered cubic into terms $V_\delta$ with
+$[H_0,V_\delta]=\delta V_\delta$. Let $V_{\rm far}$ use
+$|\delta|\ge h$ and keep $V_{\rm near}$ in the divided difference
+of~\eqref{thduhamel}. Each part commutes with global colour.
+For the far part put
+\[
+ S=\sum_{|\delta|\ge h} V_\delta/\delta,\qquad
+ W'=W+\tfrac12[S,V_{\rm far}].
+\]
+$S^*=-S$. In the free trace the far contribution is precisely
+the replacement of $W$ by $W'$, by interchanging $p,q$ in
+the second exponential. There is no cross term: the energy
+differences have disjoint supports. This is a coefficient
+identity, not the assertion that $S$ exponentiates uniformly.
+
+The commutator has degree at most four after normal ordering,
+since the uncontracted products cancel. Its scalar together with
+that of $W$ is removed from $c_\sigma$. A diagonal one-body
+coefficient of $W'$ is obtained by taking the expectation in one
+oscillator quantum and subtracting the vacuum expectation.
+This extraction can be done before colour projection. In the
+singlet trace, off-diagonal spatial one-body terms have zero
+average by the independent spatial occupation rotations, and
+the colour density on each spatial label is scalar by invariance.
+The one-quantum calculation is not a claim of a physical
+one-gluon state.
+
+\paragraph{Which terms require a regulator?}
+All near terms have an absolutely convergent thermal sum.
+Indeed the divided difference is bounded by
+$s e^{-s\min(E_p,E_q)}$, and at $|\delta|<h$ this is at most
+$s e^{sh} e^{-sE_p}$. Acting on a free state of energy $E$, a
+near monomial uses only frequencies at most $E+h$: each leg
+occurs on the incoming or outgoing side. The number and size
+of available matrix elements are bounded by a polynomial in
+$1+E$. The free heat trace absorbs any such polynomial.
+
+Here and below polynomial bounds follow from the linear growth
+of the frequencies, the $O_t((1+j)^2)$ multiplicities, and
+the polynomial bounds for the sup norms of normalized matrix
+coefficients and any fixed number of their derivatives. The latter
+follow by using normalized Peter--Weyl functions and the spin
+matrices for invariant derivatives. Occupation factors are
+bounded by powers of $1+E$ since there is a positive minimum
+frequency. One can first bound row and column sums in the full
+occupation basis on bounded energy spaces and then restrict
+to singlets. The free product over all oscillators converges
+at every positive time.
+
+The normal ordered quartic part is also summable in the trace.
+Each internal line of a single contraction between cubics has
+sector index at most the sum of the indices of the two other
+legs at that vertex, by the tensor product rule. The scalar
+inverse in the direct Coulomb term obeys the same restriction
+and is bounded off constants. On a diagonal energy block of
+the normal ordered quartic the annihilated and created quanta
+each have total energy at most the energy of that block.
+The denominators used here are at least $h$ in absolute value.
+This again gives polynomial bounds, and every fixed block
+stabilizes. No sharp sector limit is being used to assign
+a value to a divergent loop.
+
+It remains to determine a single type of term: the diagonal
+one-body coefficient, contracted against the thermal occupations.
+This is where a pair of arbitrarily high frequencies can return
+to a single occupied mode. I specify the regularization of this
+term after deriving its numerator.
+
+\newpage
+\paragraph{One external oscillator.}
+Take $U$ a real unit co-closed curl mode of one colour,
+of frequency $\omega$ and $k=\omega^2$. Take the spatial
+basis adapted to the left Casimir as well. The other real
+oscillator labels $a,d$ include colour, with frequencies
+$\Omega_a,\Omega_d$; write $\Delta=\Omega_a+\Omega_d$.
+At zero background let
+\[
+ B\xi=[U,\xi],\quad Q_a=\langle a,B D^{-1} B^* a\rangle,\qquad
+ V_{ad}=\langle a,H'_U d\rangle ,
+\]
+where $H$ is the magnetic Hessian, and the scalar restriction
+is understood in $B^*$. The prime is variation of the background,
+not differentiation in the coupling. Put
+$\chi_\pm={\bf1}_{|\Delta\pm\omega|\ge h}$.
+Before regularization, the one-body coefficient multiplied
+by $2\omega$ has the following lines:
+\begin{align}
+ &\sum_a\left\{\frac{(H''_{UU})_{aa}}{4\Omega_a}
+       +\frac{Q_a}{2}\left(\Omega_a+\frac{k}{\Omega_a}\right)\right\}
+                                                        \label{thdirect}\\
+ &\quad-\sum_{a,d}\frac{|V_{ad}|^2}{8\Omega_a\Omega_d}
+       \left\{\frac{\chi_+}{\Delta+\omega}
+                     +\frac{\chi_-}{\Delta-\omega}\right\}.
+                                                        \label{thexchange}
+\end{align}
+A fraction with indicator zero means zero, including at equality
+of the energies. The double sum is ordered.
+
+For the first magnetic term the two external coordinates give
+a change $1/\omega$ in squared position and the other two
+contract to $1/(2\Omega_a)$. The Taylor factor is $1/4$.
+Terms with three or four identical external colour legs vanish
+in the magnetic square. In the charge the two labels occur as
+$q_U p_a-q_a p_U$ times their contracted bracket. The changes
+of the two squares give respectively $\Omega_a/(2\omega)$
+and $\omega/(2\Omega_a)$. The mixed ordering terms have no
+change, since the expectation of $qp$ is independent of
+occupation. The factor $1/2$ in the Coulomb energy gives exactly
+the second term of~\eqref{thdirect}.
+
+The cubic containing $U$ is $q_U\sum V_{ad}q_aq_d/2$.
+Its three colours are distinct. Removing a quantum gives
+the denominator $\Delta-\omega$; adding another gives
+$\Delta+\omega$, with the squared creation factor two reduced
+to one by vacuum subtraction. A cubic without $U$ preserves
+its occupation and its squared contribution cancels. This
+gives~\eqref{thexchange}: the unordered pair amplitude squared
+without the external factor is
+$|V_{ad}|^2/(4\Omega_a\Omega_d(1+\delta_{ad}))$ as
+in~\eqref{pole}. Converting to an ordered sum gives the eight.
+In particular the $+$ sign in the denominator is needed even
+though the common vacuum shift has been removed.
+
+For the commutator sign, on a free state $p$ the diagonal of
+$[S,V_{\rm far}]/2$ is
+$\sum_q |(V_{\rm far})_{pq}|^2/(E_p-E_q)$ on the far terms.
+This contraction is first made in the oscillator algebra. A
+single external colour leg is a way to read the coefficient of
+a normal ordered quadratic, not an intermediate restriction of
+the physical trace to coloured states.
+
+\newpage
+\paragraph{The motion of the slice supplies part of Gauss' term.}
+Let $K$ denote the Hessian transferred from the moving slice
+by the polar isometry of~\eqref{exclmodel}, now on \emph{all}
+co-closed spatial modes, including the homogeneous ones.
+Use the direction $M=zU$ and $\Gamma_M=\dd_M$ on mean-zero
+scalars. Its range is removed; the residual constant colour
+action is imposed separately. At zero, $K'_U$ has entries
+$V_{ad}$. For the column $a(z)$ of the isometry,
+\[
+ a'(0)=-\Gamma D^{-1}B^*a,\quad
+ \|a'(0)\|^2=Q_a,\qquad
+ H'_U\Gamma=k B-H B.
+\]
+The first identity follows by differentiating orthogonality
+in the parallel frame. The last is the derivative of
+$H_M\Gamma_M=\Gamma'_{E(M)}$ at zero with $E'(0)=kU$.
+Since $H a'(0)=0$ and $\langle a,a''(0)\rangle=-Q_a$,
+\[
+ (K''_{UU})_{aa}=(H''_{UU})_{aa}
+                 +(2\Omega_a^2-4k)Q_a .
+\]
+In fact the mixed derivative gives $4(\Omega_a^2-k)Q_a$
+and normalization gives $-2\Omega_a^2 Q_a$. Hence for each
+internal mode, not just after a sum,
+\begin{equation}\label{thward}
+ \frac{(H''_{UU})_{aa}}{4\Omega_a}
+  +\frac{Q_a}{2}\left(\Omega_a+\frac{k}{\Omega_a}\right)
+ =\frac{(K''_{UU})_{aa}}{4\Omega_a}
+                   +\frac{3k Q_a}{2\Omega_a}.
+\end{equation}
+All scalar intermediate labels of the product are included.
+A truncation through the middle of a product need not preserve
+this identity. The factor three left in the contact is essential.
+
+\paragraph{Prescription for the vacuum contractions.}
+Multiply the two equal sides of~\eqref{thward} by
+$\operatorname{erfc}(\sqrt\sigma\,\Omega_a)$. For $\Delta>2\omega$
+replace the summand of~\eqref{thexchange}, including its sign, by
+\begin{equation}\label{thbubble}
+ -\frac{|V_{ad}|^2}{4\sqrt\pi}
+  \int_\sigma^\infty r^{1/2}\int_0^1
+  e^{-r[x\Omega_a^2+(1-x)\Omega_d^2-x(1-x)k]}\dd x\,\dd r .
+\end{equation}
+At zero lower limit this is the original summand, by the
+integral following~\eqref{dressdynamic}; both indicators are
+one in this range. For $\Delta\le2\omega$ retain the finite
+far summands exactly. This split is by external frequency,
+not by how close a measured level is to a resonance.
+It gives a prescription for a perturbative trace, not a
+construction of a gauge-invariant cutoff Hamiltonian.
+
+\newpage
+Use $\HH_U,\PP_U,\CC_U$ as in~\eqref{test} and its proper-time
+definitions, with $K$ as just specified, traces over all physical
+oscillators before colour projection of the thermal states,
+and $Q_a$ as above. In particular $\HH_U$ is the curvature of
+the oscillator energy \emph{before} logarithm subtraction.
+Splitting the exponential in~\eqref{thbubble}
+at first degree in $r x(1-x)k$ gives the regulated diagonal
+coefficient $m_U$ in the form
+\begin{equation}\label{thanswer}
+        2\omega m_U(\sigma)=
+  \HH_U(\sigma)-k\{\PP_U(\sigma)-\CC_U(\sigma)\}
+                  +{\cal E}_U(\sigma).
+\end{equation}
+Indeed the heat trace differentiated twice has a single insertion
+of $K''$ and a double insertion of $K'$ with the opposite sign.
+These give the first term of the regulated right side
+of~\eqref{thward} and the constant term of~\eqref{thbubble}.
+The linear term is $-k\PP_U$. In $\mathcal E_U$ I include the
+higher exponential remainder on the high pairs, and on the low
+pairs the exact far expression less the constant and linear
+heat terms already counted. No static term is paid twice.
+
+\paragraph{Uniformity in the occupied label.}
+For the thermal sum it does not suffice to prove cancellation
+for each fixed $U$. I use $O_U$ below for bounds by a constant
+times a \emph{fixed polynomial} in $1+\omega$, at fixed metric.
+The extensions of Theorems~\ref{movlog} and~\ref{dressshell}
+needed here are
+\begin{align}
+ \HH_U(\sigma)&=\beta k\log\sigma+H_U^{\rm fin}
+                                      +O_U(\sqrt\sigma),\nonumber\\
+ \PP_U(\sigma)-\CC_U(\sigma)&=\beta\log\sigma+Z_U^{\rm fin}
+                        +O_U(\sqrt\sigma(1+|\log\sigma|)),\label{thlogs}
+\end{align}
+with $H_U^{\rm fin},Z_U^{\rm fin}=O_U(1)$ and $\beta=(22/3)l$.
+Unlike the original homogeneous calculation, multiplication by
+$U$ now changes the left index.
+
+\begin{proof}
+\textit{Size and range of the insertions.}
+Let $p$ be the left sector of $U$ and $n=1+j$ for an internal
+sector. Then $1+p=O_t(1+\omega)$. In the invariant frame
+multiplication by $U$ has bandwidth $p$ by the product rule,
+with norm $O_U(1)$. The same holds for a fixed number of
+derivatives of its entries. In a word with a fixed number of
+such factors the internal $n$'s differ by at most $C p$.
+Above $2Cp+2$ they are comparable; below that threshold all
+dimensions and fixed powers of the labels cost only $O_U(1)$.
+Commuting a coefficient through one invariant derivative
+loses one order in $n$. For the scalar inverse use the inverse
+identity with constants removed; commutators with the constant
+projection have only low indices in these words.
+
+\newpage
+\textit{Static term.}
+In~\eqref{eq:heatcomp} take only the second variation at zero.
+The off-diagonal and scalar error insertions $X,Y$ vanish at
+zero and their first derivatives are $O_U(n^{-1})$ on high
+blocks. Only two such derivatives can occur in the term
+quadratic in the error. Its trace is bounded by
+$O_U(r^2)(1+\sum_{j\ge1} e^{-c_t r j^2})=O_U(r^{3/2})$.
+Here the number of neighbouring indices for a fixed row is
+polynomial in $p$, while the dimension of the row sector
+is $O_t(n^2)$. Both heat times together supply the exponential.
+
+In passing to the full differential operators, compressing
+the scalar Laplacian off constants and omitting the constant
+gauge columns from the completed one-form operator change the
+second trace derivatives only by $O_U(r)$. Indeed one may
+pad with a zero constant block; every difference insertion
+through order two then has at least one constant projection
+or factors through the constants. Only sectors $j\le C(1+p)$
+enter the resulting closed trace, and Duhamel supplies at
+least one factor $r$.
+
+For the term linear in $Y$, use the scalar heat derivative
+identity of Theorem~\ref{movlog} on the mean-zero domain.
+The direction is the magnetic gradient $E(zU)$, zero at $z=0$.
+Its first two derivatives are fixed differential polynomials
+in $U$. The second variation of the directional scalar heat
+trace is $O_U(r^{1/2})$ at zero heat time, since neither of
+the first two local coefficients sees the connection. The
+integral with weight $1/r$ is therefore bounded at zero; the
+mean-zero gap controls infinity. Thus the linear term with
+its outside factor is $O_U(r)$.
+
+For clarity on the constants in these local statements, in
+the parameter heat construction of Theorem~\ref{movlog} the
+unperturbed distance function, metric and heat kernels are
+fixed. The differentiated local coefficients and residual
+through any fixed order use finitely many derivatives of
+$U$ and at most the prescribed number of insertions. One
+can first divide each variation direction by its $C^m$ norm
+for $m$ larger than the order needed in that construction:
+the transport equations and the differentiated remainder
+bounds are then uniform, and multilinearity restores only a
+polynomial loss. Equivalently one differentiates at zero by
+Duhamel with first-order and zeroth-order insertions.
+The integrated density in~\cite[Eqs.~(4.26)--(4.28)]{HeatManual}
+is the one used in Theorem~\ref{movlog}, now integrated for
+a varying direction. Its magnetic second variation is
+$\|L U\|^2=k$ in the average norm. This gives the first
+line of~\eqref{thlogs}, including the $O_U(r)$ heat remainder
+before integration against $r^{-3/2}$.
+
+\newpage
+\textit{Electric terms.}
+Here only the principal terms are needed. Write $X_i$ for the
+invariant derivatives, $A_i=\ad_{U_i}$ for multiplication,
+$P$ for the vacuum slice projection, and
+$A_0=\Vol/(4\pi)^{3/2}$. Extend the heat operator at zero by
+the gauge completion. On high sectors it differs from the
+scalar heat operator times identity by
+$O_t(rn e^{-c_t r n^2})$ at time $r\le1$.
+The vertex is $P(-2\sum A_i X_i)P$ up to $O_U(1)$,
+by differentiation of the completed Hessian between vacuum
+projections. The commutators with multiplication have bounds
+\[
+ [D,A_i]=O_U(n),\qquad [D^{-1},A_i]=O_U(n^{-3}),
+ \qquad [P,A_i]=O_U(n^{-1})
+\]
+on the high indices. These follow from the product rule,
+the inverse identity and $P_{ik}=\delta_{ik}+X_iD^{-1}X_k$.
+The commutators with $X_i$ are those of Theorem~\ref{dressshell}.
+
+In the pair trace $I_U(r,x)$ move the multiplication factors
+together and combine the two scalar heat times. Commuting
+through heat at time $u r$ costs $O_U(ur n)$ for multiplication
+and $O_t(ur n^2)$ for a derivative, with the heat decay
+retained, by Duhamel. Thus the errors including multiplicity
+are bounded by
+\[
+ O_U(1)\left[1+\sum_{n\ge1}(n^3+r n^5)e^{-c_t r n^2}\right]
+ =O_U(r^{-2})
+\]
+uniformly in $0\le x\le1$. In the leading term the form trace
+of the projection is two up to order $n^{-1}$. A left-invariant
+scalar operator with smooth kernel has constant diagonal.
+Thus the remaining multiplication in its trace can be replaced
+by its volume average. The two derivatives contribute as in
+Theorem~\ref{dressshell}, and $\sum_i\avg{|U_i|^2}=1$.
+Consequently $I_U(r,x)=4\kb A_0 r^{-5/2}+O_U(r^{-2})$.
+
+For the contact, cycle one projection away and commute the
+component multipliers past the scalar inverse and the entries
+of $P$. Now an error of order $n^{-3}$ before multiplicity is
+acceptable. Including the heat replacement, the total error is
+bounded by
+\[
+ O_U(1)\left[1+\sum_{n\ge1}(n^{-1}+rn)e^{-c_t r n^2}\right]
+                   =O_U(1+|\log r|).
+\]
+The principal trace after colour contraction is
+\[
+ \kb\sum_{i,k}\avg{\langle U_i,U_k\rangle}
+ \tr_0\{(\delta_{ik}D^{-1}+X_iX_kD^{-2})e^{-rD}\}.
+\]
+The off-diagonal spatial traces vanish by half-turns. Integrating
+the scalar heat terms once and twice respectively gives
+$2A_0 r^{-1/2}$ and $-2A_0 r^{-1/2}/3$ to leading order
+on each diagonal. The trace is therefore
+$(4/3)\kb A_0 r^{-1/2}+O_U(1+|\log r|)$.
+The loss of a logarithm in this error compared with the
+homogeneous proof is harmless. With the heat weights of
+Theorem~\ref{dressshell}, the coefficients of $\log\sigma$
+in $\PP_U,\CC_U$ are $-2l/3,-8l$. This proves the second
+line of~\eqref{thlogs}. For both lines the estimates above
+time one follow from the positive free gaps and polynomial
+insertion bounds, using the completed one-form operator and
+the mean-zero scalar operator.
+
+\newpage
+\textit{The frequency remainder.}
+Put $b=x(1-x)$ and $w=x\Omega_a^2+(1-x)\Omega_d^2$.
+Then $w-b\Delta^2=(x\Omega_a-(1-x)\Omega_d)^2$. On high pairs
+$bk\le w/4$, so
+\[
+   e^{-rw}|e^{rbk}-1-rbk|\le \tfrac12 r^2 k^2 e^{-3rw/4}.
+\]
+The sum of squared vertices against the last heat factor is
+$O_U(r^{-5/2})$ near zero by the pair bound. With the outside
+$r^{1/2}$ this leaves a bounded integrand. The large-time
+tail decays exponentially.
+
+The low pairs have frequencies at most $2\omega$ and their
+retained denominators are bounded away from zero by $h$.
+Their number, the vertices and the full constant and linear
+integrals for each are polynomially bounded. The change of
+those two integrals at the lower endpoint costs $O_U(\sigma^{3/2})$.
+Thus $\mathcal E_U(0)=O_U(1)$ and
+$\mathcal E_U(\sigma)-\mathcal E_U(0)=O_U(\sigma)$.
+
+Substitution in~\eqref{thanswer} cancels the logarithms:
+\[
+ \beta k\log\sigma-k\beta\log\sigma=0,\qquad
+ |m_U(\sigma)-m_U(0)|=O_U(\sqrt\sigma(1+|\log\sigma|)).
+\]
+In the one-body contribution to $c_\sigma(s)$ multiply by
+$-s$ and by the free singlet expectation of the occupation
+of $U$. This expectation is at most
+$Z_{\rm all}(s)/(e^{s\omega}-1)$, where $Z_{\rm all}$ is the
+unprojected free partition product: the trace of the positive
+occupation on singlets is at most its full trace and
+$Z_0(s)\ge1$. This exponential bound absorbs the fixed
+polynomial and all spatial multiplicities. The same proof
+holds at $2s$. On a compact positive time interval use its
+lower endpoint in the exponential majorants and its upper
+endpoint in the outside time factors. The remaining terms were
+already
+accounted for in~\eqref{thduhamel}. This proves
+Theorem~\ref{thermcoeff}; the dyadic bound is a constant
+times $(1+m)2^{-m}$.
+\end{proof}
+
+\begin{plain}
+The scalar cancellation comes from comparing the two times.
+The second cancellation takes place at each occupied label,
+before summing its thermal weight. The Gauss energy is needed
+for the second one. At no point did I divide by the difference
+between two resonant energies.
+\end{plain}
+
+\newpage
+\paragraph{Why this does not yet prove~\eqref{exclup}.}
+The result bounds the first coefficient involving the interactions.
+It does not identify the above prescription with the Taylor
+coefficients of a specified family of physical transfer operators.
+Even that identification would not justify exchanging the
+small-coupling and ultraviolet limits.
+
+\paragraph{A test of the order of the limits.}
+At $t=3$ use the free singlet tower through integer $J$ in
+reduced units. Pick the normalized state made by squaring the
+neutral contracted transverse pair creation operator on the
+vacuum. Let $P_4$ be its rank-one projection. Its energy is
+$4v$. Change just this level by adding
+\[
+             -4v\,\frac{(Jg)^{2J}}{1+(Jg)^{2J}}\,P_4 .
+\]
+This bounded perturbation for each $J$ is real analytic near
+zero. At every fixed order the change of the Taylor coefficient
+of the log ratio vanishes for all sufficiently large $J$.
+The four retained states and all their heat matrix elements
+are unchanged. Nevertheless for every $g>0$ the changed level
+tends to zero. The ground-subtracted trace tends to at least
+two and the ratio has lower limit at least $\sqrt2$, by
+$S\le\mathcal R^2$. This violates~\eqref{exclup} at the explicit
+time. This example is not a Yang--Mills vertex. It shows why
+even order-by-order agreement would not answer the question.
+
+\paragraph{What an estimate at nonzero coupling must see.}
+Return to reduced units. Here is an exact way to keep the sign
+of the interaction in the physical question. At each cutoff
+suppose the physical Hamiltonians $H_\Lambda(y)$, $0\le y\le g$,
+are identified on a fixed space, including the prescribed running
+of bare parameters. Suppose the heat traces admit Duhamel
+differentiation and cyclicity, with the mixed traces below finite
+and the derivatives locally integrable up to $y=0$.
+Write $F(y,s)=\log\mathcal R_\Lambda(s)$ and use Gibbs averages
+at inverse temperature $u$. Set
+\[
+ C_y(u)=\langle H\dot H\rangle_u-
+                   \langle H\rangle_u\langle\dot H\rangle_u,
+ \qquad V_y(u)=\langle H^2\rangle_u-\langle H\rangle_u^2 ,
+ \qquad \dot H=\partial_y H .
+\]
+Only the energy-diagonal part of $\dot H$ contributes. An
+additive scalar and a commutator with $H$ have zero covariance
+when the traces exist and cycle. This statement requires
+neither differentiable labels at a crossing nor a uniformly
+small change of the eigenvectors.
+
+\newpage
+\begin{prop}[An exact signed comparison]\label{thcov}
+On $s\in[\tau/2,\tau]$ suppose, uniformly in the cutoff,
+\[
+ \int_s^{2s} C_y(u)\,\dd u\ \ge\
+ -c(y)\int_s^{2s} V_y(u)\,\dd u-s b(y)
+\]
+with nonnegative $b,c$ integrable near zero. Put
+$A(g)=\int_0^g c(y)\dd y$. Then for $A(g)\le\log 2$,
+\begin{equation}\label{thtransport}
+ F(g,\tau)\le F(0,\tau e^{-A(g)})+\tau^2\int_0^g b(y)\dd y .
+\end{equation}
+If the zero-coupling traces are those of the complete free
+truncations above, this suffices for~\eqref{exclup} at the
+explicit time.
+\end{prop}
+\begin{proof}
+Differentiating the two traces gives
+\[
+ \partial_y F=-s\int_s^{2s} C_y(u)\,\dd u,\qquad
+ \partial_s F=-\int_s^{2s} V_y(u)\,\dd u .
+\]
+For example the first derivative is
+$-s(\langle\dot H\rangle_s-\langle\dot H\rangle_{2s})$.
+Therefore $\partial_y F+s c(y)\partial_s F\le s^2 b(y)$.
+Integrate along $s(y)=\tau\exp(A(y)-A(g))$.
+The free truncated traces and their first time derivatives are
+uniformly bounded on this time interval by the full free heat
+sum at $\tau/4$ times a fixed constant. Their ground-subtracted
+denominators are at least one. Thus the time displacement costs
+$o(1)$ uniformly. The comparison of the finite free ratios with
+the full one at the end of Proposition~\ref{excltrace} gives
+the claim.
+\end{proof}
+
+At the level of the coefficient the comparison has the right
+size. In reduced variables the quadratic approximation to the
+log ratio adds $8y^2 b_\sigma(s/2)$. Its contribution to the
+first derivative is uniformly $O_{t,\tau}(y)$ at fixed regulator
+parameter $\sigma$, with the bound independent of that parameter.
+It would cost only an integrable term in $b(y)$. A bound on this
+coefficient is not a derivative bound for a family with a
+cutoff-dependent radius of validity.
+
+\begin{plain}
+What matters is the tendency to compress the excitation energies
+as the coupling is turned on. The last estimate permits even a
+common change of the energy scale: it is paid for by a change
+of time. I have not proved the required lower bound on the
+thermal covariance for the interacting cutoffs. The coefficient
+calculation and this signed comparison do not establish physical
+exclusion or Statement~\ref{b:m3}.
+\end{plain}

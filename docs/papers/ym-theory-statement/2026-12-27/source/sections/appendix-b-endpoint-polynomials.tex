@@ -1,0 +1,139 @@
+\clearpage
+\subsection{A polynomial at the far end of the tower}\label{sec:epcoeff}
+
+The exceptional integral in Theorem~\ref{wholejoin} came
+from four derivatives in the mesh. I now compute that order
+including the boundary terms, rather than pricing its second
+parameter derivative under the integral. The change of angle
+that does this works at every even order.
+
+Write $e=\eta=1/t$ and use the analytically continued
+zero-regulator averages $\beta_{2j}(1/e,0)$, i.e.\ the
+coefficients of $h^{2j}$ in the midpoint expansion of $B_N$
+at fixed $e$, $h=1/N$. They are asymptotic coefficients,
+not a claim of convergence of that expansion. Define
+\[
+ b_j(e)=e^{2j-1}e^{3/2}\beta_{2j}(1/e,0),\qquad j\ge1.
+\]
+
+\begin{theorem}[Polynomial moments]\label{epcoeff}
+Each $b_j$ is a polynomial over the rationals. In particular,
+$b_1=0$ and
+\begin{align}
+ b_2(e)&=\frac e{30}(8-59e+270e^2-191e^3-28e^4),\label{epfour}\\
+ b_3(e)&=\frac e{630}\big(-560+14782e-48992e^2+48625e^3
+   \nonumber\\
+   &\hspace{25mm}{}-6720e^4-8407e^5+1024e^6+248e^7\big).
+ \label{epsix}
+\end{align}
+On $|e|\le3/250$ this gives
+\[
+ |b_2(e)-4e/15|\le2.08|e|^2,\qquad
+ |b_3(e)+8e/9|\le25|e|^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Start on the positive axis. Use a scalar weight $v$ and the
+local formula for $f$ in Theorem~\ref{globalseries}. Put
+\[
+ d=1+(e-1)v^2,\quad p=\frac{\sqrt e\,v}{\sqrt d},
+ \quad E=e+(1-e)p^2=\frac e d,\qquad
+ l=\frac{h}{\sqrt{ed}} .
+\]
+Divide both squared matrices by $d$ and the field by
+$\sqrt d$. The key fact is that the squared links, including
+their dependence on the spacing, are now polynomials.
+
+\newpage
+Indeed the axial entry at relative slot $n$ is $p+2nel$,
+the transverse raising link times its reverse is
+\[
+ 1-p^2-2(2n+1)pl-(2n+1)^2 e l^2,
+\]
+and the zero-field scalar entry is
+\[
+ 1+4n(e-1)pl+\{4n^2(e-1)-1\}e l^2 .
+\]
+The three normalized structure constants including spacing
+are $2l,2el,2el$. Keep the full last line of~\eqref{scaledA}.
+At zero field and spacing both squares are the identity.
+Consequently there is an even local series $g$ such that
+\[
+ e^{3/2} f(v,h;1/e,0)=\sqrt E\,g(p,l,e),
+ \qquad g=\sum_{i\ge0}g_{2i}(p,e)l^{2i}.
+\]
+The direction weights for twice the field coefficient in
+$g$ are $e^2/4,-1/4$. Each $g_{2i}$ is polynomial: take
+Taylor coefficients of the inverses and roots about the
+identity, using the link pairs in closed products. The
+reflection of Theorem~\ref{globalseries} gives evenness.
+Equivalently put one in the forward link and the polynomial
+in the reverse link, and use the corresponding helicity
+basis. This avoids square roots even at a missing link.
+
+Since $\dd v=e E^{-3/2}\dd p$, the integrated term of
+$b_j$ is simply the mean of $E^{j-1}g_{2j}$. At the two
+ends $e\partial_v=E^{3/2}\partial_p$. Thus, with
+$c_m=2^{2m}B_{2m}(1/2)/(2m)!$ for the Bernoulli polynomials,
+\begin{align}
+ b_j={}&\frac12\int_{-1}^1 E^{j-1}g_{2j}\,\dd p
+   \nonumber\\
+ &+\frac12\sum_{m=1}^j c_m
+ \left[(E^{3/2}\partial_p)^{2m-1}
+       \big(E^{j-m+1/2}g_{2j-2m}\big)\right]_{-1}^1 .
+ \label{epmoment}
+\end{align}
+This is midpoint Euler--Maclaurin on the original interval,
+not on a uniform mesh in $p$. The boundary terms are
+polynomials too: the derivative sends $E^q A$ to
+$E^{q+1/2}(E A'+qE'A)$ and $E=1$ at either end.
+For $j=0$ the integral would have $E^{-1}$, which is why
+this argument does not remove the arccosine from $\beta_0$.
+
+\newpage
+The coefficient calculation holds for every fixed positive
+$e$, hence by continuation throughout the slit plane.
+No deformation through a zero of $d$ at negative $e$ is
+needed. The polynomial itself extends through zero.
+
+Here are details of the finite algebra for the two displayed
+polynomials. They also specify the exact check in
+\texttt{checks/endpoint\_constants.py}. Write $U_1,U_\pm$
+for the normalized axial and two link matrices above, with
+unit forward link. In helicity order $+,0,-$ use the
+column and row
+\[
+ (-U_-,U_1,U_+/2)^{\mathsf T},\qquad
+ (-U_+/2,U_1,U_-)
+\]
+before field insertion. The axial insertion selects the
+middle entry. The transverse insertion adds the field times
+$(-1,0,1/2)^{\mathsf T}$ and $(-1/2,0,1)$ respectively.
+The raising spin entries are two, the lowering entries one.
+Work modulo $l^7$ and the cube of the field. If $J$ denotes
+either normalized square minus identity, use
+\[
+ \sum_{\nu=0}^{8}\binom{1/2}{\nu}J^\nu
+\]
+for its root, and the geometric series to the same order
+for the scalar inverse. Higher powers have total degree
+greater than eight. Trace the difference at slot zero only,
+take the quadratic field coefficient and multiply the two
+directions by $e^2/2$ and $-1/2$. The result at order zero is
+\[
+ g_0=\tfrac12\{e^2(1-p^2)-(1+p^2)/2\}.
+\]
+In~\eqref{epmoment} replace $p^k$ in the mean by zero for
+odd $k$ and by $1/(k+1)$ otherwise. The boundary recurrence
+above and this rule give $0$, \eqref{epfour} and~\eqref{epsix}.
+Summing the moduli of the remaining monomials after factoring
+out $e^2$ gives the asserted constants.
+\end{proof}
+
+The same moments can be computed using the closed projector
+kernels of Theorem~\ref{firstpartials}. The two local diagonals
+need not be equated. At each fixed positive $e$ both midpoint
+sums equal the actual trace for all sufficiently large $N$,
+so uniqueness of the asymptotic coefficients gives the same
+$b_j$. I use the projector version for bounds below.

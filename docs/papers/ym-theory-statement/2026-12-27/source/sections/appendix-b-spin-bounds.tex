@@ -1,0 +1,231 @@
+\clearpage
+\subsection{The common remainder in the two tests}\label{sec:spinbounds}
+
+Set $e=\eta=\omega r$, $\xi=\sqrt e$, $b=3/250$, $E=[b,7/10]$.
+I subtract the three terms of~\eqref{spinsumrule} together:
+\begin{align}
+ \Psi&=\Sigma-\frac{\pi}{16e}+\frac{1}{6\xi}-\frac{5\pi}{16},
+       \label{centeredspin}\\
+ J_{\rm fin}&=\frac{\Pi}{\xi}+\frac{\pi}{16e}-\frac{1}{6\xi}
+                              +\frac{43\pi}{96}.\label{centeredpole}
+\end{align}
+Both functions tend to zero at the endpoint. The two quantities
+asked for in Proposition~\ref{rootjoin} involve the same sum:
+\begin{align*}
+ \Phi&=-c+J_{\rm fin}+\Psi,\\
+ Y&=(I_*+P_{\rm ax})+H_0+\xi(J_{\rm fin}+\Psi).
+\end{align*}
+Here $c=13\pi/96$. The norm is that of Proposition~\ref{raypieces}.
+
+\begin{prop}[Cost of the explicit terms]\label{centeredcost}
+At the fixed division $b=3/250$,
+\begin{equation}\label{centeredbounds}
+ M_b<0.48+\sup_{0<r\le b}|\Psi(\omega r)|,\qquad
+ \sqrt{\mathcal R_b}<0.52+\|\xi\Psi\|_E .
+\end{equation}
+In particular the two bounds $1.52$ and $0.48$, respectively,
+on the remaining supremum and norm would imply the global sign.
+\end{prop}
+\begin{proof}
+Write $D=1-e$ in this proof, and put
+\[
+ V=\frac{\arcsin\xi}{\xi\sqrt D}
+  =\int_0^1\frac{\dd v}{1-e(1-v^2)},\qquad
+ R=P(e)D^{-3/2}.
+\]
+Since $L=\pi/(2\xi\sqrt D)-V$, Theorem~\ref{poleclosed} gives
+\[
+ J_{\rm fin}=-\frac{\pi}{48e}
+  \left(R-3-\tfrac{43}2e\right)
+  +\frac{P(e)V/D-Q_0(e)/D-4}{24\xi}.
+\]
+This isolates the analytic and the square-root parts before
+estimating either. In particular I do not use an absolute bound on
+$\Pi/\xi$ near zero.
+
+\newpage
+Along the segment from $0$ to $e$, $|1-se|\ge1$ for $0\le s\le1$.
+The integral Taylor remainder of $D^{-j}$ for $j>0$ is therefore
+bounded by the modulus of the first omitted term. Use
+\begin{align*}
+ R&=(3+20e)D^{-1/2}+(-2e^2+38e^3)D^{-3/2},\\
+ Q_0(e)/D&=-1+14e-58e^2-36e^3/D.
+\end{align*}
+It follows that
+\[
+ |R-3-\tfrac{43}2 e-\tfrac{73}8e^2|
+ \le(15/16+60/8+3+38)r^3.
+\]
+Also $|V|\le1$, $|V-1|\le 2r/3$ and
+$|V-1-2e/3|\le 8r^2/15$ by the integral. Thus
+\[
+ |PV/D-Q_0/D-4-8e|
+ \le (3\cdot8/15+40/3+2+58+74r)r^2 .
+\]
+In particular
+\begin{equation}\label{smallJfin}
+ |J_{\rm fin}-\xi/3+(73\pi/384)e|
+ \le 3.13r^{3/2}+3.25r^2+3.09r^{5/2}.
+\end{equation}
+For $r\le b$, $|\xi|<0.11$, whence $|J_{\rm fin}|<0.05$.
+Together with $c<0.43$ this gives the first estimate.
+
+For $W_j=\|r^j\|_E$ put $\nu=2j-3/2>0$. Integration in the
+opposite order in the defining gamma integral gives
+\[
+ W_j^2\le\frac{\Gamma(\nu+3/2)}
+                 {\nu\,21^\nu\Gamma(3/2)} .
+\]
+For $j=1$ subtract at least
+$2\sqrt b\{1-(21b)^{3/2}/(3\sqrt\pi)\}>0.21$, by
+$Q(s)\ge1-4s^{3/2}/(3\sqrt\pi)$. Hence
+\[
+ W_1<0.534,\quad W_{3/2}<0.126,\quad W_2<0.037,\quad
+ W_{5/2}<0.014,\quad W_3<0.006 .
+\]
+The two displayed terms of $J_{\rm fin}$ in~\eqref{smallJfin}
+have nonpositive cross term, since $\arg\xi=\pi/3$. After
+multiplication by $\xi$ their combined norm is below
+$\sqrt{(0.534/3)^2+(0.60\cdot0.126)^2}<0.194$.
+Thus the cost apart from $\xi\Psi$ is less than
+$0.135+0.194+3.13(0.037)+3.25(0.014)+3.09(0.006)<0.52$,
+using Proposition~\ref{raypieces} for the first two groups.
+\end{proof}
+
+\clearpage
+\subsection{A finite inequality for the outer interval}\label{sec:spinfinite}
+
+For the second inequality of Proposition~\ref{rootjoin} one can
+avoid taking a supremum in the spin estimate near zero. I give
+a finite sufficient inequality, including the two errors that
+are absent from a list of values: the spins not included at a
+point and the intervals between points.
+
+At a given $r\in E$ use $K=\lceil8000/\sqrt r\rceil$.
+Let $\beta_{2j}$ be the coefficients of $h^{2j}$ in the
+midpoint expansion of $B_N(1/\eta,0)$, $h=1/N$.
+These are obtained by expanding the integrand and then applying
+the midpoint formula, as in~\eqref{betadef}. Only a finite expansion
+is used. Put
+\begin{align*}
+ T_K&=\sum_{j=2}^{11}\beta_{2j}
+ \left(\zeta(2j-1)-\sum_{N=1}^K N^{1-2j}\right),\\
+ \widetilde Y(\eta)
+ &=K_*+\Pi(\eta)+\eta^{3/2}
+ \left\{-\frac{13}{12}\beta_0+
+   \sum_{N=2}^K N(B_N-\beta_0)+T_K\right\}.
+\end{align*}
+Here $K_*=A_*+I_*$ is independent of $K$. All blocks and
+coefficients are at $(1/\eta,0)$.
+
+Divide $[\sqrt b,\sqrt{7/10}]$ into successive intervals
+$[a,d]$ by taking $d=\min(\sqrt{7/10},2a-0.107)$ and starting
+the next interval at $d$. Let $G$ be the sum of the 80-point
+Gauss--Legendre rules on these intervals applied to
+\[
+ 2s^{-4}Q(21s^2)|\widetilde Y(\omega s^2)|^2 .
+\]
+The subtraction inside $T_K$ is exact in this definition. It
+can equally be written using the Hurwitz zeta tail, avoiding
+subtraction of nearly equal numbers.
+
+\begin{prop}[Outer interval with errors included]\label{spinfinite}
+The rule uses at most 720 points and satisfies
+\[
+ \mathcal R_b\le(\sqrt G+0.001)^2+10^{-7}.
+\]
+Thus $G\le0.99$ would prove the outer inequality. This statement
+does not assign any numerical value to $G$.
+\end{prop}
+
+\newpage
+\begin{proof}
+\textit{Spin remainder.}
+In the notation of Theorem~\ref{throughcrossing} the angular
+factor is $2$, the radial factor $1/\sqrt r$, and
+$|w|=|(1-\xi)/(1+\xi)|<0.9$ on $E$.
+The local midpoint integrand used in that proof, multiplied by
+$\eta^{3/2}$, is bounded by $820\cdot 2^{5/2}<4640$ in the
+two disks of radius $H=\sqrt r/400$ in spacing and weight,
+centred at zero and any real weight in $[-1,1]$, respectively.
+The midpoint formula represents the true blocks for
+$N\ge\lceil500/\sqrt r\rceil$. The reflection in the proof
+of Theorem~\ref{throughcrossing} gives evenness in spacing.
+
+For $N>K$ we have $NH\ge20$. The spacing Taylor remainder
+after degree 22 costs at most $2\cdot4640(NH)^{-24}$. For
+the coefficient of $h^{2l}$, $0\le l\le11$, apply midpoint
+Euler--Maclaurin with $p=12-l$. Keep the terms of order
+strictly less than $2p$ in this formula. Its last boundary
+term and its integral remainder each cost, including $h^{2l}$,
+at most
+\[
+ 4\cdot4640\,\frac{(2p)!}{\pi^{2p}}(NH)^{-24}.
+\]
+Indeed use the periodic Bernoulli bound
+$4(2p)!/(2\pi)^{2p}$ from the Fourier series, mesh $2h$,
+and Cauchy's derivative bound
+$4640\,H^{-2l-2p}(2p)!$. For the boundary difference of
+derivatives of order $2p-1$ integrate the next derivative;
+the factor $1/2$ in the mean cancels the interval length.
+By~\eqref{betatwo} the coefficient at order two is zero.
+
+Since $2+8\sum_{p=1}^{12}(2p)!/\pi^{2p}<10^{13}$, summing
+with multiplicity $N$ gives
+\[
+ |Y-\widetilde Y|
+ \le \frac{4640\cdot10^{13}K^2}{22(KH)^{24}}
+ \le\frac{4640\cdot10^{13}\cdot74000^2}{22\cdot20^{24}}
+ <10^{-6}.
+\]
+This is an absolute bound. It does not rely on the size of the
+last included spin or on the accuracy of a fit.
+
+\newpage
+\textit{Quadrature remainder.}
+The distance $a-0.107$ doubles at each unshortened step,
+so nine intervals suffice. Work first with $Y$, not
+$\widetilde Y$: the cutoff is discontinuous. For each interval
+the filled Bernstein ellipse of parameter two lies within
+$3(d-a)/8$ of $[a,d]$ by the semiaxes. On it
+$\Re s>0.10$, $|s|<1.2$, $\Re s^2>0$.
+For both signs put $w=(1-\alpha^{\pm1}s)/(1+\alpha^{\pm1}s)$,
+$\alpha=\exp(\mathrm i\pi/3)$. The disk $|w|<0.9$ has centre
+$C\alpha^{\mp1}$ and radius $R$, $C=181/19$, $R=180/19$.
+The distance of a real point $x\in[a,d]$ to its boundary is at least
+\[
+ (Cx-1-x^2)/(2C)>0.4(x-0.107)
+\]
+by concavity and the endpoints $0.1095,0.837$.
+Thus the ellipse has clearance at least
+$0.025(0.1095-0.107)$, and
+\[
+ 1-|w|^2/0.81
+ =\frac{0.19(R^2-|s-C\alpha^{\mp1}|^2)}
+        {0.81|1+\alpha^{\pm1}s|^2}>10^{-5}.
+\]
+By~\eqref{binmean} and Cauchy--Schwarz, using
+$|1+w|^{-1}\le1.1$ in $Y=K_*+J(w)/(1+w)^6$, both
+$|Y(\omega^{\pm1}s^2)|$ are below $10^{15}$. Here $J(w)$
+is the circle function of Proposition~\ref{bincircle}.
+The continuation of $Q(21s^2)$ by the error function is
+bounded by $1+4\sqrt{21}|s|/\sqrt\pi<15$, by integration
+on the straight segment. Hence
+$2s^{-4}Q(21s^2)Y(\omega s^2)Y(\bar\omega s^2)$
+is analytic there and bounded by $10^{40}$. On the real
+interval it is the desired integrand after $r=s^2$.
+
+Truncate each Chebyshev series at degree 159. The uniform
+error is at most $4\cdot10^{40}2^{-160}$ by the geometric
+coefficient bound on that ellipse. The Gauss rules are positive,
+exact to degree 159, and the combined length is less than one.
+The total error is below $8\cdot10^{40}2^{-160}<10^{-7}$.
+Finally the change from $Y$ to $\widetilde Y$ at the nodes
+changes the square root of the positive sum by at most
+$10^{-6}\sqrt{2/b^2}<0.001$, by the triangle inequality.
+\end{proof}
+
+The finite inequality is sufficient only for the interval away
+from zero. Theorem~\ref{spincut} is why I cannot use the same
+truncation without a new remainder estimate at zero. Neither
+the finite sum nor the endpoint supremum has been certified here.

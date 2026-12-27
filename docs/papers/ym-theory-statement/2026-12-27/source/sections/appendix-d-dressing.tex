@@ -1,0 +1,738 @@
+\section{Uniform dressing in the vacuum chart}\label{app:dress}
+
+Statement~\ref{b:m3} asks two questions. How far do the low levels
+move when I admit more modes? Can a state I left out come down
+below them? The difference of two low levels can have a limit
+even when both levels move without bound. I therefore compare
+the individual levels, with a common choice of energy zero.
+
+I give a cutoff estimate for the local one-loop operator and a
+separate estimate at nonzero frequency. For the full Hamiltonian
+I give a sufficient test that counts states outside the chart.
+I do not assume the latter test follows from the former estimates.
+
+\subsection{What has to be matched}
+
+Fix $SU(2)$, $s=1$, $t>0$ and the reduced units of
+Section~\ref{sec:vacupdate}. Use all nonconstant sectors and
+the proper-time prescription of Appendix~\ref{app:vacuum}.
+On a sufficiently small fixed ball $|M|\le a$ let
+$\Gamma_M,D_M,H_M,P_M,K_M$ be the gradient, scalar Laplacian,
+magnetic Hessian, slice projection and compressed Hessian of
+Theorem~\ref{movlog}. Here $H_M$ denotes an operator, unrelated
+to the scalar approximation in~\eqref{eprawtrace}.
+Define the velocity form in a homogeneous direction $U$ by
+the same pair and contact integrals as at the origin, with
+\[
+ V_U=P_M\partial_U(P_M H_M P_M)P_M\big|_{\mathrm{ran}\,P_M},
+ \qquad B_U=\partial_U\Gamma_M,\quad
+ Q_U=P_M B_U D_M^{-1} B_U^* P_M .
+\]
+Thus $(K'_i)_{ad}$ is replaced by $(V_U)_{ad}$, $Q_{i,a}$
+by $(Q_U)_{aa}$, and the eigenbasis and frequencies are those
+at $M$. The derivative is the covariant derivative in the
+moving slice. The inverse on scalars never includes $j=0$.
+The extension away from the origin is a specified local
+quadratic velocity model; it is not a derivation of the full
+effective action. Polarize in $U$ to define matrices.
+
+Write $E_{\rm mag}=\tfrac12\sum_i|-c_i M_i+[M_j,M_k]|^2$
+with cyclic rows. Set
+\[
+ l=\frac{\Vol}{16\pi^2},\quad \beta=\frac{22}{3}l,\qquad
+ W_\sigma(M)=E_\sigma(M)-E_\sigma(0)
+                       -\beta\log\sigma\, E_{\rm mag}(M),
+ \qquad
+ Z_\sigma=\PP_\sigma-\CC_\sigma-\beta\log\sigma\, I .
+\]
+The subtracting terms are fixed before the comparison.
+
+\newpage
+\begin{theorem}[Electric and magnetic shells on the same ball]\label{dressshell}
+For $0<\sigma\le1$ there are finite forms $p,c$ and a function
+$W$ on this ball such that, uniformly in $M$,
+\begin{align}
+ \PP_\sigma(U,U)&=-\tfrac23 l\log\sigma\,|U|^2
+                         +p_M(U,U)+O_t(\sqrt\sigma)|U|^2,\nonumber\\
+ \CC_\sigma(U,U)&=-8l\log\sigma\,|U|^2
+                         +c_M(U,U)+O_t(\sqrt\sigma)|U|^2,\label{dresslogs}\\
+ \|W_\sigma-W\|_{C^2}+\|Z_\sigma-(p-c)\|_{C^0}
+                    &\le C_t\sqrt\sigma .\label{dressrate}
+\end{align}
+In particular the net velocity logarithm has the same sign
+and coefficient as the magnetic one in the Lagrangian.
+\end{theorem}
+
+\begin{proof}
+For the magnetic term use~\eqref{eq:heatcomp} before taking
+the two derivatives at zero. Its remainder and the bounded
+linear trace there have two bounded parameter derivatives
+after the indicated heat powers are removed. In the local
+one-form minus scalar calculation the only field-dependent
+term through order $r^{1/2}$ is
+$(44/3)\Vol(4\pi)^{-3/2}r^{1/2}E_{\rm mag}(M)$.
+Subtracting the value at zero thus leaves an $O_{C^2}(r)$
+remainder after this term. Integrate against
+$-r^{-3/2}/(4\sqrt\pi)$ to obtain the assertion for $W$.
+No assumption that a general projected operator is local is
+needed. Colour invariance gives $W_\sigma'(0)=W'(0)=0$.
+
+\textit{The reference heat trace.}
+Use real skew derivatives $X_i$ in the invariant orthonormal
+frame and put $D=-\sum X_i^2$ on fast scalars without colour.
+In this proof $\tr_0$ includes both spatial multiplicities but
+neither colour nor form components. Put $A=\Vol/(4\pi)^{3/2}$.
+Then
+\[
+ \tr_0 e^{-rD}=A r^{-3/2}+O_t(r^{-1/2}),\qquad
+ \tr_0 (-X_i^2)e^{-rD}=\tfrac12 A r^{-5/2}+O_t(r^{-3/2}).
+\]
+For the second identity multiply $-X_i^2$ in $D$ by $1+b$.
+The invariant metric has volume $\Vol/\sqrt{1+b}$.
+Differentiate the heat trace at $b=0$ and divide by $-r$.
+The metric family is elliptic on a compact parameter interval;
+the leading local heat coefficient~\cite[Eq.~(4.26)]{HeatManual}
+and remainder may be differentiated by the local parametrix
+with that parameter. The omitted constant has derivative zero.
+
+\newpage
+For different axes the corresponding trace of $X_i X_k$
+against a function of $D$ vanishes by a half-turn about axis
+$i$. The real trace conventions below are unchanged on
+complexifying entire blocks.
+
+\textit{Reduction to the principal terms.}
+Let $A_i=\ad_{U_i}$, so $\tr_{\rm col} A_i^*A_k
+=\kb\langle U_i,U_k\rangle$, $\kb=2$. Here $U_i$ means
+the $i$th colour row of $U$. For estimates take $|U|=1$.
+On spin index $j\ge1$, $\|X_i\|=O_t(j)$,
+$[X_i,X_k]=O_t(j)$, $[X_i,D]=O_t(j^2)$ and
+$D\ge c_t j^2$. In particular, with $P=P_0$,
+\[
+ P_{ik}=\delta_{ik}+X_iD^{-1}X_k,\qquad
+ [X_i,P]=O_t(1),\quad [D,P]=O_t(j).
+\]
+The estimates follow by commuting through the displayed
+products. Write $L_M=H_M+\Gamma_M\Gamma_M^*$. The vacuum
+list and the comparison in Theorem~\ref{movlog} give,
+after decreasing $a$ if necessary,
+\[
+ L_M\ge c_t j^2,\quad D_M\ge c_t j^2,\quad
+ L_M-DI=O_t(j),\quad P_M-P=O_t(j^{-1}).
+\]
+The first inequality follows also from the decomposition
+into the positive physical and scalar blocks at zero, then
+an $O_t(j|M|+|M|^2)$ perturbation. For estimates on the
+whole form block complete $K_M$ by
+\[
+ \widetilde K_M=P_M L_M P_M+(1-P_M)L_M(1-P_M).
+\]
+It has the same lower bound, and differs from $DI$ by
+$O_t(j)$ by the commutator estimates. Thus for $0\le u\le1$
+\[
+ \|e^{-ur\widetilde K_M}-e^{-urD}I\|
+ \le C_t urj e^{-c_turj^2}.
+\]
+All inserted operators are supported on the slice before
+replacement. Finally
+\[
+ V_U=P_M(-2\sum_i A_i X_i)P_M+O_t(1)
+\]
+as an extended operator. The principal derivative is that
+of the connection Laplacian in $L_M$; the differentiated
+gradient square vanishes between projections. Derivatives of
+$P_M$ cost $O_t(j^{-1})$ and meet the off-diagonal part
+of $L_M$, at most $O_t(j)$ since $[D,P_M]=O_t(j)$.
+
+\newpage
+\textit{Pair term.}
+The ordered heat sum in $\PP_\sigma$ is
+\[
+ I_U(r,x)=\operatorname{Tr}_f
+        V_U e^{-rx\widetilde K_M}V_U e^{-r(1-x)\widetilde K_M}.
+\]
+For $0<r\le1$ the replacements just proved cost, per block
+including multiplicity, at most
+$C_t(j^3+rj^5)e^{-c_t rj^2}$. This includes replacing
+$P_M$ by $P$ and commuting the remaining $P$ and $X_i$
+past a heat factor. Indeed Duhamel gives $O_t(urj)$ and
+$O_t(urj^2)$ respectively before the exponential. The
+two time fractions add to one, so there is no loss at $x=0,1$.
+Moving $X_i$ through $P$ loses just one order in $j$.
+The remaining form trace uses
+$\sum_i P_{ii}=2I+O_t(j^{-1})$, obtained by commuting
+$D^{-1}$ past $X_i$. As the sum of the errors is $O_t(r^{-2})$,
+\[
+ I_U(r,x)=8\kb\sum_i|U_i|^2
+       \tr_0(-X_i^2)e^{-rD}+O_t(r^{-2})
+    =4\kb A r^{-5/2}+O_t(r^{-2}) .
+\]
+The factors are the square of the two in the vertex, two
+polarizations, and the colour trace. The integral of $x(1-x)$
+is $1/6$. Consequently the coefficient in front of $1/r$
+in the pair integrand is $\kb A/(6\sqrt\pi)=2l/3$,
+with error $O_t(r^{-1/2})$.
+
+\textit{Gauss contact.}
+Put $S=D^{-1}$, $S_M=D_M^{-1}$ and let
+$J_U(r)=\operatorname{Tr}_f Q_U e^{-r\widetilde K_M}$.
+Cycle away one $P_M$ before changing the heat factor.
+The error of that change is bounded by
+$C_t\sum_j rj e^{-c_t rj^2}=O_t(1)$, since
+$B_U S_M B_U^*=O_t(j^{-2})$. We are left with
+\[
+ \operatorname{Tr}_f
+ B_U S_M B_U^*(I-\Gamma_M S_M\Gamma_M^*) e^{-rD}.
+\]
+Here a crude $O_t(j^{-3})$ error before taking the trace
+would cost a logarithm. I keep one more order.
+
+\newpage
+Write $\Gamma_M=X+B_M$ in column notation. Then
+\[
+ S_M=S-S(X^*B_M+B_M^*X)S+O_t(j^{-4})
+\]
+by the resolvent identity, including the quadratic term
+in $D_M$ in the error. In the preceding trace, terms of
+order $j^{-3}$ have one or three spatial derivatives,
+an odd number. Their leading trace vanishes in the following
+precise sense. Factor out the finite colour and row entries.
+Transpose the remaining real spatial trace, including both
+multiplicities. Each $X_i$ changes sign, $S$ and the heat
+factor are symmetric, and the word is reversed. Restoring
+the order by adjacent swaps costs one inverse power of $j$:
+\[
+ [X_i/j,X_k/j]=O_t(j^{-1}),\quad
+ [X_i/j,j^2 S]=O_t(j^{-1}),\quad
+ \|[X_i/j,e^{-rD}]\|\le C_t rj e^{-c_t rj^2}.
+\]
+The heat estimate retains exponential decay, and
+$rj^2$ is absorbed by reducing $c_t$. Thus twice the trace
+of any such word costs $O_t(j^{-4}j^2 e^{-c_t rj^2})$.
+No transposition of the colour matrices is needed.
+
+At order $j^{-2}$ the spatial trace has only equal axes.
+For each of them the nontrivial term is
+$\tr_0 S X_i S X_i e^{-rD}$. To replace it by
+$\tr_0 X_i^2 S^2 e^{-rD}$ one must gain \emph{two} orders.
+Twice the difference equals
+\[
+ \tr_0 [X_i,S][X_i,S e^{-rD}]
+\]
+by cyclicity. The same commutator bounds give the required
+summable error. All terms already of order $j^{-4}$ are
+summable as well. Hence
+\begin{align*}
+ J_U(r)
+ &=\kb\sum_i|U_i|^2\tr_0(S+X_i^2S^2)e^{-rD}+O_t(1)\\
+ &=\kb A(2-2/3)r^{-1/2}+O_t(1).
+\end{align*}
+Indeed integrate the scalar heat trace from $r$ to infinity
+for $S$; for $-X_i^2 S^2$ integrate the differentiated
+trace with weight $u-r$ on $u\ge r$. Its leading integral
+is $\tfrac12\int_r^\infty(u-r)u^{-5/2}\dd u
+=2/(3\sqrt r)$. The errors near zero are integrable and
+the fast trace decays at infinity.
+
+\newpage
+The contact is $3/(2\sqrt\pi)$ times the integral of
+$r^{-1/2}J_U(r)$ from $\sigma$ to infinity, by the
+complementary error function. Its integrand is therefore
+$8l/r+O_t(r^{-1/2})$. All large-time integrals converge
+uniformly by the fast lower bound. Integrating the two
+remainders to $\sigma$, and polarizing in the fixed
+nine-dimensional base, proves~\eqref{dresslogs} and
+\eqref{dressrate}.
+\end{proof}
+
+The sign matters. In these units
+\[
+ E_{\rm mag}(2gq)=16g^2 V_g(q),\qquad
+ V_g=\tfrac12\sum_i|\omega_iq_i-g[q_j,q_k]|^2 .
+\]
+The logarithm in half the energy therefore multiplies $V_g$
+by $\gamma\beta\log\sigma$, with $\gamma=8g^2$. The same
+logarithm multiplies the velocity metric, not its inverse.
+For an exact \emph{positive} common multiplier $Z$, the
+change $q'=\sqrt Z q$, $g'=g/\sqrt Z$ gives
+\[
+ -\frac1{2Z}\Delta_q+ZV_g(q)
+ \ \simeq\ -\tfrac12\Delta_{q'}+V_{g'}(q'),\qquad
+ 2gq=2g'q'.
+\]
+The boundary of a chart fixed in $M$ is carried into itself.
+This identity explains the common subtraction. I do not
+continue the bare linear expression $1+\gamma\beta\log\sigma$
+to arbitrarily small $\sigma$ at fixed $\gamma$ as a positive
+metric. In the next comparison the subtraction is made first.
+
+\begin{plain}
+A static curvature and a kinetic coefficient separately have
+a logarithmic cutoff dependence. The proof uses the same
+moving slice for both. In particular the cancellation is
+between two measurements of one direction. It is not a
+subtraction of the transverse energy from the axial energy,
+or of one charge sector from another.
+\end{plain}
+
+\clearpage
+\subsection{Individual levels, counted with multiplicity}\label{sec:chartdress}
+
+Take the Dirichlet ball $\mathcal O_g=\{q: |2gq|<a\}$ in the
+vacuum chart, on global colour singlets. Use Lebesgue measure in
+the nine components of the three rows. Write $h_g$ for the reduced form
+with kinetic term $\tfrac12\|\nabla\psi\|^2$ and potential $V_g$.
+I specify the ordering and the finite subtraction by the form
+\begin{align}
+ h_{g,\sigma}^{\rm loc}[\psi]
+ ={}&\frac12\int_{\mathcal O_g}
+   \langle\nabla\psi,(I+\gamma Z_\sigma(2gq))^{-1}
+                                      \nabla\psi\rangle\,\dd q
+       \nonumber\\
+ &+\int_{\mathcal O_g}
+      \{ V_g(q)+\tfrac12 W_\sigma(2gq)\}|\psi|^2\,\dd q .
+ \label{dressform}
+\end{align}
+This keeps the static and two-time-derivative terms only.
+Using the positive inverse instead of its linearization makes
+a form difference of order $g^4$ relative to $h_g$.
+The notation $\sigma=0$ in this form means the subtracted limit.
+
+\begin{theorem}[Uniform comparison in the local one-loop model]\label{dresslevels}
+For $0<g\le g_0(t)$ and $0\le\sigma\le1$ the forms are closed
+with compact resolvent. For every ordered eigenvalue, including
+repetitions, in reduced units,
+\begin{align*}
+ |E_j^{\rm loc}(g,\sigma)-E_j(g)|&\le C_t g^2 E_j(g),\\
+ |E_j^{\rm loc}(g,\sigma)-E_j^{\rm loc}(g,0)|
+                  &\le C_t g^2\sqrt\sigma\, E_j(g).
+\end{align*}
+Here $E_j(g)$ belongs to $h_g$ on the same ball. The same
+estimates with $E_j(g)+E_0(g)$ on the right hold for energies
+relative to the respective ground states. In particular the
+comparison error is $O(g^2/R)$ on a fixed dimensionless low
+window after restoring physical units.
+At a window boundary separated from the limiting oscillator
+spectrum the number of levels agrees for all sufficiently small
+$g$, uniformly in the cutoff.
+\end{theorem}
+
+The state count here concerns the chart. The Hilbert space of
+\eqref{dressform} contains no independent fast excitations.
+
+\newpage
+\begin{proof}
+The bracket is bounded by a constant times $|q|^2$. Choose
+$a$ small enough that
+$V_g(q)\ge(\min_i\omega_i)^2 |q|^2/8$ on the whole chart.
+By~\eqref{dressrate}, Taylor's theorem at zero gives
+\[
+ |W_\sigma(2gq)|\le C_t g^2|q|^2,\qquad
+ |W_\sigma(2gq)-W(2gq)|\le C_t g^2\sqrt\sigma\,|q|^2 .
+\]
+All $Z_\sigma$ are bounded. Choose $g_0$ so that
+$\gamma\sup_\sigma\|Z_\sigma\|\le1/2$. The inverse
+identity gives the same two bounds for the metric changes
+with the factor $|q|^2$ omitted. Consequently
+\[
+ |h_{g,\sigma}^{\rm loc}-h_g|\le C_t g^2 h_g,\qquad
+ |h_{g,\sigma}^{\rm loc}-h_{g,0}^{\rm loc}|
+                    \le C_t g^2\sqrt\sigma\,h_g
+\]
+as quadratic forms. Reduce $g_0$ once more for equivalence
+of the form norms. The domain is the invariant part of
+$H_0^1(\mathcal O_g)$ and its embedding in $L^2$ is compact.
+Apply min--max; for the second bound use
+$h_g\le2h_{g,0}^{\rm loc}$ and then the first comparison.
+No estimate of a difference of two divergent eigenvalues
+is being used.
+
+For the count, extend Dirichlet functions by zero. Bounded
+energies bound $\|\nabla\psi\|$ and $\||q|\psi\|$ uniformly,
+so local compactness and the tail bound give compactness
+in $L^2$ even as the balls grow. On every compact set
+$V_g\to V_0$. Lower semicontinuity on each such set and
+exhaustion give the lower min--max inequality for the
+oscillator; compactly supported approximations to its
+Hermite states give the upper one. This works also in
+each fixed symmetry space by averaging the cutoffs.
+The two form comparisons transfer the count to
+\eqref{dressform}.
+\end{proof}
+
+For $\sigma_m=4^{-m}$ the change between successive levels
+of cutoff is bounded by $C_{t,j}g^2 2^{-m}$, with $g$ already
+matched at the room scale. This is the summable estimate in
+Section~6 for this model. It is not an estimate on a sharp
+spin bin or a recursive integration of interacting shells.
+
+\newpage
+\paragraph{What the common shift is.}
+For $t>1$ put $v=1/\sqrt t$. Let $E_Q^{\rm exc}$ denote the
+excitation energy in the cluster at $2v$ with charge
+$Q=0,+2,-2$, not the ground energy for $Q=0$.
+Define in the transverse direction
+\[
+ b_\sigma=\HH_2(\sigma)/k_2-\beta\log\sigma,\qquad
+ d_\sigma=\PP_2(\sigma)-\CC_2(\sigma)-\beta\log\sigma .
+\]
+These are the coefficients in units of $\gamma$, not $g^2$.
+
+\begin{cor}[The first cluster in the chart]\label{dresscluster}
+Uniformly in $\sigma$ in the local model,
+\[
+ E_Q^{{\rm exc},{\rm loc}}(g,\sigma)-E_Q^{{\rm exc},{\rm red}}(g)
+       =\gamma v(b_\sigma-d_\sigma)+o_t(g^2).
+\]
+The coefficient has a finite limit with error $O_t(\sqrt\sigma)$.
+Consequently the neutral-minus-charge-two difference in this
+model is $-4(1+1/t)g^2+o_t(g^2)$.
+\end{cor}
+\begin{proof}
+In the harmonic limit the singlet cluster is the symmetric
+pair of two transverse quanta, one state per charge, and
+is separated from all other chart levels. The vacuum is
+simple too. On each of these isolated lines the first
+variation in the form perturbation gives its expectation
+in the reduced state up to $O_t(g^4)$. Indeed on a fixed
+isolating circle sandwich the resolvent by $(1+h_g)^{1/2}$
+on each side, writing $h_g$ also for the operator. The
+result is bounded uniformly by the spectral theorem.
+The perturbation between inverse weights has norm $O_t(g^2)$.
+Expand the resolvent through one insertion by a Neumann series;
+the integral for the simple eigenvalue gives the expectation,
+with a uniform quadratic remainder (equivalently take the
+ratio of the first two contour moments in the reduced state).
+
+The eigenfunctions of $h_g$ on those lines converge after
+choice of phase also in gradient and first spatial moment.
+In fact equality of the limiting energy forces equality in
+both lower semicontinuity inequalities in the preceding
+proof. The potential energy outside large balls is then
+uniformly small along the limit, and coercivity gives the
+same control of $|q|^2|\psi|^2$ there.
+
+\newpage
+Uniform convergence in~\eqref{dressrate} and continuity
+for $\sigma>0$ give equicontinuity of the subtracted
+Hessians and metrics at zero. In the expectation divided
+by $g^2$ one can thus use the Hessian and metric at zero
+and the limiting Hermite states, by first restricting to
+a fixed ball and then removing it. The transverse part of
+the perturbation through this order is
+\[
+ \frac{\gamma}2\sum_{i=2,3}
+                (b_\sigma v^2 |q_i|^2-d_\sigma |p_i|^2),
+ \qquad p_i=-\mathrm i\partial_{q_i}.
+\]
+Colour and the axial isometries make each transverse
+coefficient scalar. The axial expectation cancels against
+the vacuum. Each extra transverse quantum contributes
+$\gamma v(b_\sigma-d_\sigma)/2$, independently of the
+pairing. For the reduced levels apply Statement~\ref{b:origin}:
+the cutoff quasimodes there can be supported strictly inside
+this ball and the count just proved assigns them to these
+lines. This proves the result.
+\end{proof}
+
+\paragraph{The cost of keeping the external frequency.}
+The last corollary uses the local mass, not the inertia at the
+oscillation frequency. A separate calculation is possible for
+the quadratic response at the origin. In the integral for
+$\PP_i(\sigma)$ replace $r x(1-x)$ by
+\[
+       \frac{\exp(r x(1-x)\zeta)-1}{\zeta}
+\]
+leaving $r^{1/2}$ of the original $r^{3/2}$ outside. Denote
+the result by $\PP_i(\sigma,\zeta)$, so zero frequency gives
+the previous definition. Let $\Omega_*$ be the minimum fast
+frequency in Yang--Mills units. For $|\zeta|\le\rho<4\Omega_*^2$,
+\begin{equation}\label{dressdynamic}
+ \PP_i(\sigma,\zeta)-\PP_i(\sigma,0)
+  =\frac{\zeta}{4}\sum_{a,d}'\frac{|(K_i')_{ad}|^2}
+ {\Omega_a\Omega_d\Delta_{ad}^3(\Delta_{ad}^2-\zeta)}
+     +O_{t,\rho}(\sigma|\zeta|).
+\end{equation}
+Indeed the change in the displayed multiplier from its value
+at zero is $O_\rho(r^2|\zeta|)$ for $r\le1$.
+The heat sum is $O_t(r^{-5/2})$ by the pair estimate.
+Their product with $r^{1/2}$ is integrable even at zero.
+For $r\ge1$ the strict threshold gives exponential decay
+since $x(1-x)\le1/4$.
+
+\newpage
+Termwise integration is justified by the same majorant.
+For $a,b>0$ use
+\[
+ \int_0^1 \frac{\dd x}
+ {[xa^2+(1-x)b^2-x(1-x)\zeta]^{3/2}}
+       =\frac{2(a+b)}{ab((a+b)^2-\zeta)} .
+\]
+For a quadratic $Q=Ax^2+Bx+C$ the primitive is
+$2Q'/((4AC-B^2)\sqrt Q)$; use continuity at a removable
+exception. Subtract the value at zero and divide by $\zeta$,
+as in~\eqref{pole}, then subtract the zero-frequency inertia.
+This gives~\eqref{dressdynamic}, with complex derivatives
+controlled on smaller disks.
+
+In particular, for $t>1$, $k_2<\Omega_*^2$.
+For the transverse response the matched inverse function is
+\[
+ k_2-\zeta+\gamma
+ \{k_2 b_\sigma-\zeta(d_\sigma+
+             \PP_2(\sigma,\zeta)-\PP_2(\sigma,0))\}.
+\]
+On any fixed circle about $k_2$ inside the threshold disk
+the braces are uniformly bounded. For small enough $\gamma$
+there is exactly one zero inside by Rouch\'e's theorem.
+It is real on taking the circle centred at $k_2$, by
+conjugation, and equals
+\[
+ k_2\left[1+\gamma\{b_\sigma-d_\sigma
+       -(\PP_2(\sigma,k_2)-\PP_2(\sigma,0))\}\right]+O_t(\gamma^2).
+\]
+The zero converges with error $O_t(\gamma\sqrt\sigma)$
+by the derivative bound and the uniform convergence of
+the braces. Thus keeping the pair frequency changes a
+finite term but does not restore a logarithm. This argument
+does not put the resonant axial coordinate at $t=3$ inside
+the disk. The zero is a response pole, not a colour-singlet
+eigenvalue of the full field theory.
+
+\begin{plain}
+The common shift was invisible in a difference of the two
+levels. The individual bounds are stronger in the prescribed
+model. Neither the local form nor the response alone is
+the interacting Hamiltonian of Statement~\ref{b:m3}.
+\end{plain}
+
+\clearpage
+\subsection{Why the bare state is the wrong uniform comparison}\label{sec:barestate}
+
+How much does the fast ground state turn when I move a unit
+distance in a slow direction? This is a question about the
+norm of its derivative orthogonal to itself, not the phase
+of the state. A flat Berry connection does not answer it.
+
+\begin{prop}[The unweighted vacuum derivative]\label{dressbare}
+For a unit homogeneous direction $U$ at the origin,
+differentiate the normalized Gaussian fast ground state in
+the parallel slice frame, through complete sectors $1\le j\le J$.
+Write $\chi_J(U)$ for the squared norm of the orthogonal
+derivative. Then
+\[
+             c_t J\le\chi_J(U)\le C_t J
+\]
+for all sufficiently large $J$, with $c_t>0$ independent of
+$U$. This sector sum is a test of a positive norm, not a
+replacement regulator for the subtracted energy.
+\end{prop}
+\begin{proof}
+In a real oscillator frame the squared norm is
+\[
+ \chi_J(U)=\frac18\sum_{1\le j\le J}\sum_{a,d\ {\rm in}\ j}'
+ \frac{|(V_U)_{ad}|^2}{\Omega_a\Omega_d\Delta_{ad}^2}.
+\]
+Indeed differentiate the vacuum equation, project off the
+vacuum and use the pair amplitude preceding
+Theorem~\ref{resonance}. The factor $1/8$ converts the
+unordered amplitude square to an ordered sum, including
+identical oscillators.
+
+The per-block pair trace argument of Theorem~\ref{dressshell}
+at heat time zero, before summing in $j$, gives
+\[
+ \sum_{a,d\ {\rm in}\ j}' |(V_U)_{ad}|^2
+ =8\kb\sum_i |U_i|^2\tr_{0,j}(-X_i^2)+O_t(j^3).
+\]
+This does not use a Tauberian converse. In the spin
+$\ell=j/2$ representation the last trace is exactly
+$4\rho_i^2\ell(\ell+1)(j+1)^2/3$ with
+$\rho=(1/\sqrt t,1,1)$, by the Casimir and the left
+multiplicity. The numerator sum is therefore bounded
+above and below by positive multiples of $j^4$ at large $j$.
+So is every frequency denominator. Each sufficiently high
+block adds between two positive constants.
+\end{proof}
+
+\newpage
+The three weights on the same pair matrix elements are worth
+distinguishing. On a high block, omitting constant factors,
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{Quantity}&\text{weight after }(\Omega_a\Omega_d)^{-1}
+       &\text{order of the block}\\
+ \midrule
+ \text{Squared derivative of the fast vacuum}
+    &\Delta^{-2}&1\\
+ \text{Unsubtracted pair inertia at zero frequency}
+    &\Delta^{-3}&j^{-1}\\
+ \text{Pair inertia at fixed frequency minus its value at zero}
+    &\zeta/[\Delta^3(\Delta^2-\zeta)]&O_\zeta(j^{-3})\\
+ \bottomrule
+\end{array}
+\]
+In particular the norm problem is present before any issue
+with the convergence of the interacting expansion. In the
+product oscillator basis the mixed vertex
+$\sum_\alpha q_\alpha O_\alpha$, with $\alpha$ indexing
+orthonormal slow row and colour components, creates one
+slow quantum and a fast pair from the vacuum. The free inverse
+on this component replaces $\Delta$ in the first row by
+$\Delta+\Omega_\alpha^{\rm slow}$ in common frequency units,
+up to fixed oscillator normalizations. Different one-quantum
+slow labels are orthogonal. Contracting the labels gives
+an invariant state, not a cancellation of their squared norms.
+The squared norm of this first-order vector again grows
+linearly in $J$. This rules out a uniform first-order vector
+bound for this bare comparison. It does not rule out a
+cutoff-dependent identification of low states.
+
+\paragraph{Which free states must be excluded?}
+For use with Statement~\ref{b:m3} the space must not be
+restricted to left invariants. In reduced oscillator units
+put $u=\sqrt t$, $v=1/\sqrt t$, $d=\min(u,v)$, and let
+$f$ be the least fast frequency. For $t>1$,
+$f=\min(b,w)/2>d$ by Proposition~\ref{first}. For $t<1$
+the three rows of the vacuum list bound the fast frequencies
+below by
+\[
+ \frac{3}{2\sqrt t},\qquad
+ u+\frac1{2\sqrt t},\qquad
+ \frac{\sqrt{t+8}-\sqrt t}{2}
+\]
+respectively: an interior row requires $\ell\ge1$, and
+the $m^2$ term is nonnegative in the radicand. All three
+are strictly above $u$ when $t<1$.
+
+\newpage
+Thus in the whole free colour-singlet space the first
+excitation costs $2d$ and has multiplicity three if $t>1$,
+one if $t<1$. Indeed there is no one-adjoint singlet, and
+the colour contraction of a pair is unique and symmetric.
+The rest above the cluster is separated by at least
+\[
+ \epsilon_t=\min\{d,\ |u-v|,\ f-d\}>0 .
+\]
+One slow and one fast quantum need not be left invariant
+but cost at least $d+f$; three quanta cost at least $3d$.
+The two-slow comparison is immediate. In particular at
+$t=3$ the slow--fast distance allowed here is half the
+distance to a fast pair in Proposition~\ref{gap}. The
+larger distance in that proposition cannot simply be used
+for the exclusion in H2.
+
+\subsection{A sufficient test on the physical Hilbert space}\label{sec:dresstest}
+
+Here I separate the remaining interacting estimates from the
+spectral inference. Use common dimensionless reduced units.
+For instance take a window ending strictly between $2d$ and
+$2d+\epsilon_t$. Let $n$ include the vacuum and the first
+cluster. Write $L_g$ for the diagonal matrix of these $n$
+vacuum-relative chart energies, from the reduced operator
+or from~\eqref{dressform} at $\sigma=0$.
+The difference between these choices is $O_t(g^2)$.
+For each cutoff let $K_\Lambda$ denote the full physical
+operator in the same units with its ground energy subtracted.
+Put $T_\Lambda=e^{-\tau K_\Lambda}$ for a fixed $\tau>0$.
+Choose isometries $J_\Lambda$ from the $n$-dimensional space
+into the physical space. They may dress the trial vectors
+and must respect any symmetry labels to be compared.
+Put $P=J_\Lambda J_\Lambda^*$, $Q=I-P$ and
+\[
+ A_{\Lambda,k}=J_\Lambda^*T_\Lambda^k J_\Lambda,\qquad
+ A_*=e^{-\tau L_g}.
+\]
+All hypotheses below concern a positive contraction. In
+particular no action of the unbounded Hamiltonian on a bare
+trial state is required. The use of the physical ground energy
+is for gap comparison, not an assumption that the ground
+vector is known or unique.
+
+\newpage
+\begin{prop}[A two-time comparison and a separate count]\label{dresstest}
+Let $a_*$ be the exponential of minus $\tau$ times the upper
+energy boundary. Suppose $\lambda_{\min}(A_*)\ge a_*+2b$
+with $b>0$ independent of small $g$. Suppose uniformly in
+the starting cutoff
+\begin{align}
+ \|A_{\Lambda,k}-A_*^k\|&\le C g^2\quad(k=1,2),\label{twotimes}\\
+ \|Q T_\Lambda Q\|&\le a_*-b .\label{outsidechart}
+\end{align}
+For the latter inequality it suffices, when trace class, that
+$\operatorname{Tr}T_\Lambda-\tr A_{\Lambda,1}\le a_*-b$.
+Then the full window has exactly $n$ levels with multiplicity,
+within $O(g^2)$ of the reference in these units. If also
+$\tr A_{\Lambda,k}$ converges as the cutoff is removed for
+each fixed positive integer $k$, the individual ordered levels
+in the window converge.
+\end{prop}
+\begin{proof}
+Suppress $\Lambda$. With $B=QTJ$, $D=QTQ|_{Q}$,
+\[
+ B^*B=A_2-A_1^2,\qquad \|B\|^2\le3Cg^2 .
+\]
+This is the part missed by a single time. For small $g$,
+$A_1\ge(a_*+b)I$ and $D\le(a_*-b)I$.
+The trial subspace gives at least $n$ eigenvalues above $a_*$
+and its orthogonal complement gives at most $n$ at or above
+$a_*$. The mixed terms have finite rank. Completing the square
+at $\lambda\ge a_*$ reduces the count strictly above $\lambda$
+to the positive index of
+\[
+ A_1-\lambda I+B^*(\lambda-D)^{-1}B .
+\]
+The last term lies between zero and $(3Cg^2/b)I$.
+The ordered high eigenvalues therefore differ from those of
+$A_*$ by at most $(1+3/b)Cg^2$. Taking $-\log/\tau$ costs
+at most $1/(\tau a_*)$ in Lipschitz norm. This proves the
+comparison without a lower bound on level spacings
+\emph{inside} the cluster.
+
+\newpage
+For convergence let $\mu_\Lambda$ be the positive measure
+$\tr J_\Lambda^*\,\mathrm d E_{T_\Lambda} J_\Lambda$
+on $[0,1]$. Its mass is $n$. The moment hypothesis and
+polynomial approximation give a unique weak limit.
+For each normalized eigenvector above $a_*$,
+the lower block equation bounds the squared norm of its
+$Q$ component by $3Cg^2/b^2$. Hence its weight in this
+measure exceeds $1-1/(2n)$ for small $g$. The remaining
+spectrum lies at or below $a_*-b$ by the same complement
+bound. Take any convergent subsequence of the ordered
+upper $n$ eigenvalues, refining to make all their weights
+converge. In the isolated upper region each limit atom
+formed from $m$ such eigenvalues has weight in
+$(m-1/2,m]$. Its multiplicity is therefore determined by
+the weak limit, even at a collision. All subsequences give
+the same ordered list. This proves convergence. The trace
+sufficient condition follows from positivity on $Q$.
+\end{proof}
+
+\textbf{What the count requires.}
+At zero coupling the trace version of~\eqref{outsidechart}
+is attainable with a fixed sufficiently large $\tau$. In
+the free Fock space the one-particle multiplicities are
+$O_t(j^2)$ and the frequencies grow at least linearly, so the
+oscillator partition product is finite at every positive
+time. Restricting to singlets only reduces it. For the true
+free low subspace the remaining trace for $\tau\ge1$ is at most
+\[
+ e^{-(\tau-1)(2d+\epsilon_t)}
+                         \operatorname{Tr} e^{-K_{\rm free}} .
+\]
+This is $o(a_*)$ as $\tau$ grows. Thus at one suitably chosen
+time it would suffice to retain a strict margin in the full
+trace estimate, not a second-order evaluation of every omitted
+level. A trace over left invariants alone would not suffice.
+
+\begin{plain}
+Statement~\ref{b:m3} is still a conjecture. For the interacting
+theory the missing work is to construct the dressed identification,
+control the two compressions and the complementary states,
+and prove cutoff convergence. The one-loop argument proves
+none of those hypotheses for the physical transfer operator.
+It does give uniform control of the matched local operator to
+which that comparison can be made.
+\end{plain}

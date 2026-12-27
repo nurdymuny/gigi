@@ -1,0 +1,344 @@
+\clearpage
+\subsection{What can I bound on the ray itself?}\label{sec:raypieces}
+
+In Proposition~\ref{outerray} the estimate runs from a ray to
+an annulus. It does not run backwards. In particular, knowing the
+first terms of the annular integral tells me very little about
+the ray. I return to the trace. Put $\omega=e^{2\pi\mathrm i/3}$ and
+\[
+ \|G\|_E^2=\int_E |G(\omega r)|^2Q(21r)\,\frac{\dd r}{r^{5/2}},
+ \qquad \|G\|_*=\|G\|_{(0,3/4]} .
+\]
+Thus $\mathcal R=\|Y\|_*^2$. Using the decomposition following
+Proposition~\ref{bendbeta}, write
+\begin{equation}\label{raypiecesdef}
+ Y=(I_*+P_{\rm ax})+H_0+Z,\qquad Z=A_*+W_{\rm rem}.
+\end{equation}
+Here $A_*$ is the extreme axial constant, not the function $A(x)$.
+I continue each grouped term from positive $\eta$. In particular,
+the square root from the leading subtraction stays inside $Z$.
+
+\begin{prop}[Two contributions on the entire ray]\label{raypieces}
+For $0<r\le3/4$,
+\begin{align*}
+ |I_*+P_{\rm ax}(\omega r)|&\le r(0.04-0.01\log r),
+ &\|I_*+P_{\rm ax}\|_*&<0.09,\\
+ |H_0(\omega r)|&\le0.27r^{3/2}+0.92r^{5/2},
+ &\|H_0\|_*&<0.045 .
+\end{align*}
+In particular $\big|\sqrt{\mathcal R}-\|Z\|_*\big|<0.135$.
+The bound $\|Z\|_*\le11.65$ would imply $\mathcal R<139$.
+\end{prop}
+\begin{proof}
+For $a,b\ge0$,
+\[
+ |a+\omega b|^2=a^2-ab+b^2\ge\tfrac34\max(a^2,b^2).
+\]
+Write $c=2/\sqrt3$. The same inequality holds between this
+ray and the positive axis. In the notation of~\eqref{polepart}
+let $M=py+q$, $T=r y^2/M$, $L=M+\omega r y^2$.
+Subtract the limiting pole \emph{before} estimating:
+\[
+ |(1+\omega T)^{-5}-1|\le 8\min(T,1).
+\]
+Indeed, the geometric difference gives $T\sum_{i=1}^5c^i$,
+and the triangle inequality gives $1+c^5$. Both constants
+are below eight.
+
+\newpage
+Since $2j q\ge p^2$ for $j\ge3$,
+$(2+p/y)/(p+q/y)^j\le2/p^j$ by the binomial inequality.
+With $B_y=\min(1,p/(ry))$ this yields
+\begin{align*}
+ Ny^2|L^{-5}-M^{-5}|
+ &\le\frac{16}{p^5 y^2}\min(ry/p,1)
+   =\frac{16r}{p^6 y} B_y,\\
+ r Ny^2 |L|^{-4}
+ &\le c^4\frac{r Ny^2}{M^3\max(M,r y^2)}
+   \le\frac{2c^4r}{p^4 y} B_y .
+\end{align*}
+The first half step and the decreasing integral starting there
+give $\sum_{y=1/2,1,\ldots}B_y/y\le2(2+\log(2p/r))$.
+Counting both signs and the factor $1/32$, the total is at most
+\[
+ \frac r4\sum_{p=3,5,\ldots}
+ \left(\frac8{p^6}+\frac{16}{9p^4}\right)(2+\log(2p/r)).
+\]
+Use $\log(2p)\le0.8+p/3$ by the tangent at three. For
+$j=3,4,5,6$ the sums $Z_j$ of Proposition~\ref{bendpoles}
+are below $0.054,0.015,0.0046,0.0015$, respectively, by
+retaining $3,5,7$ and integrating the rest. This gives the
+first pointwise bound. These majorants also justify the
+subtraction by convergence on compact subsectors. Dropping
+$Q$ and integrating to one gives a squared norm at most
+$2(0.04)^2+8(0.04)(0.01)+16(0.01)^2=0.008$.
+
+For the other piece, the integral formulas in
+Proposition~\ref{bendbeta} give
+$|I_1|\le c^{1/2}\pi/4$ and
+$|I_2'|\le c^{3/2}\pi/16$ along the segment from zero.
+For the derivative the majorant is
+$c^{3/2}z^2/(4\sqrt{1-z^2})$. Integrating that derivative
+along the segment gives the claimed bound for $H_0$.
+For $\alpha>0$, interchange two positive integrals to get
+\[
+ \int_0^\infty Q(21r)r^{\alpha-1}\,\dd r
+ =\frac{\Gamma(\alpha+3/2)}{\alpha\,21^\alpha\Gamma(3/2)} .
+\]
+Use $\alpha=3/2,5/2,7/2$ in the square, with
+$\Gamma(3/2)>0.886$. The squared norm is below $0.045^2$.
+The triangle and reverse triangle inequalities finish the proof.
+\end{proof}
+
+\begin{plain}
+Neither a nonzero constant nor a nonzero multiple of $\sqrt\eta$
+has finite norm here. The two cancellations in~\eqref{raypiecesdef}
+are essential. A small cost for the poles does not bound the
+rest of the axial trace or the transverse trace.
+\end{plain}
+
+\clearpage
+\subsection{The outer end of the ray}
+
+\begin{prop}[A bound for the full trace on a subinterval]\label{rayend}
+Put $E=(0,7/10)$ and $E'=[7/10,3/4]$. Then
+\[
+ \|Y\|_{E'}^2<64,\qquad
+ \mathcal R<64+(\|Z\|_E+0.135)^2 .
+\]
+Thus $\|Z\|_E\le8.5$ suffices for $\mathcal R<139$.
+\end{prop}
+\begin{proof}
+Let $w=(1-\sqrt\eta)/(1+\sqrt\eta)$, $\theta=\arg w$,
+$\rho=0.9$, $q=|w/\rho|^2$ and $d=1+\sqrt r+r$.
+On $E'$,
+\[
+ q=\frac{1-\sqrt r+r}{\rho^2 d}\in(0.41,0.421),\qquad
+ \cos(2\theta)=1-\frac{6r}{1+r+r^2}<-0.91 .
+\]
+Both expressions decrease. The coefficients $j_m$ are real.
+Project the complex tail onto its own direction before applying
+Cauchy--Schwarz in~\eqref{binmean}. For any angle $\phi$,
+\[
+ \sum_{m\ge37} q^m\cos^2(m\theta-\phi)
+ \le\frac{q^{37}}2\left(\frac1{1-q}
+                 +\frac1{|1-qe^{2\mathrm i\theta}|}\right)
+ <1.23q^{37}.
+\]
+The last denominator is at least $1+0.91q$. Also
+$|w|<0.585$, so the recorded part of $J$ costs less than
+$14(0.585/0.583)^{36}<16$ by Proposition~\ref{outerray}.
+Since $|1+w|^{-6}=d^3/64$, this gives
+\[
+ |Y|\le 1+\frac{d^3}{64}\big(16+D_1\sqrt{1.23q^{37}}\big)
+ <20600 .
+\]
+For the tail use the left endpoint: $d^6q^{37}$ decreases since
+$6d'/d<4$ and $-37q'/q=37(1-r)/(\sqrt r(1+r+r^2))>4$.
+There $d<2.537$; for the head use $d<3$.
+
+Integration by parts gives
+$Q(s)\le e^{-s}(2\sqrt s+1/\sqrt s)/\sqrt\pi$.
+After multiplying by $r^{-5/2}$ the prefactor decreases,
+so the squared norm on $E'$ is bounded by
+\[
+ 20600^2\,(0.7)^{-5/2}\,4.5\,e^{-14.7}
+           (1-e^{-1.05})/21<64 .
+\]
+The costs on disjoint intervals add in squares. Apply
+Proposition~\ref{raypieces} on $E$.
+\end{proof}
+
+This estimate uses no sampled values of the tower, real or
+complex. It is a ceiling, not an estimate of the size of the
+response. The weight near zero is the part it does not control.
+
+\clearpage
+\subsection{Testing the sign on the ray without the annulus}
+
+The sign concerns a single real value at a time. If I take
+absolute values at every Taylor order and then put the orders
+back together, I pay for many changes that cannot all help at
+that value. Instead I compare the tail at the point in question
+with the same tail at one, while both are still under the integral.
+
+\begin{theorem}[A direct ray test]\label{raydirect}
+In the prescription of Theorem~\ref{globalseries},
+\[
+ \boxed{\quad \mathcal R\le840
+          \quad\Longrightarrow\quad \mathcal D(t)<0\quad(t>1).\quad}
+\]
+In particular $\|Z\|_*\le28.8$ or $\|Z\|_E\le27.7$ would
+suffice. I make no claim here about the bound of 31 for the
+annulus or the all-index comparison.
+\end{theorem}
+\begin{proof}
+Put $4/5\le x<1$, $h=1-x$ and
+$T(x)=\sum_{j\ge43}a_jx^{j-43}$.
+As in Theorem~\ref{outersign}, $T(1)=-S_{42}<0$.
+Use the contour of Proposition~\ref{outerray} in the variable
+$z$ and let $p(z)=1-15(z-1)$. Then
+\begin{equation}\label{rayjoint}
+ p(x)T(x)-T(1)
+ =\frac1{2\pi\mathrm i}\int
+ \frac{A(z)p(z)}{z^{43}}
+ \left(\frac1{z-x}-\frac1{z-1}\right)\dd z .
+\end{equation}
+Indeed the usual tail kernel at $x$ is $z^{-43}/(z-x)$.
+One may first take the second point below one and then take
+the limit by~\eqref{budgetsectorbound}, since the distance
+on the rays to this second point is at least $r$. Inserting
+the affine $p$ adds the same constant kernel $-15$ in both
+terms, which cancels exactly.
+
+Multiply~\eqref{rayjoint} by $x^{42}/p(x)$. The endpoint
+term helps the sign, since $p(x)=1+15h>0$.
+On the arc of radius $L=\sqrt{37}/4$ use $|A|<8000$,
+$|z-x|\ge L-1$, $|p(z)/(z-1)|\le15+4/3$ and
+$h x^{42}\le1/43$. Its cost is below
+\[
+ \frac{8000(15+4/3)}{43(0.52)(1.52)^{42}}<0.00014 .
+\]
+
+\newpage
+On either ray $|z-x|^2=h^2+hr+r^2$ and
+$|p(z)|^2=1-15r+225r^2$. Cauchy--Schwarz in the measure
+defining $\mathcal R$, after adding the two absolute integrals,
+bounds the square of the ray contribution by
+\[
+ \frac{\mathcal R\, x^{84} h^2}{\pi^2(1+15h)^2}
+ \int_0^{3/4}
+ \frac{r^{1/2}(1-15r+225r^2)(1+r+r^2)^{-43}}
+ {(h^2+hr+r^2)Q(21r)}\,\dd r .
+\]
+Since $Q(s)\ge e^{-s}$ by translating the defining integral
+and $\log(1+r+r^2)\ge r$, the factor multiplying
+$r^{1/2}/(h^2+hr+r^2)$ in the integrand is at most
+\[
+ (1-15r+225r^2)e^{-22r}\le(1+25r)^{-1}.
+\]
+For the last step subtract $(1+25r)(1-15r+225r^2)$ from
+the fourth Taylor polynomial of $e^{22r}$. The difference
+is at least $12r+r^2(392-3851r+9760r^2)\ge0$.
+
+Extend the positive majorant to infinity and put $r=hy$.
+For $b>0$,
+\[
+ \int_0^\infty\frac{y^{1/2}\,\dd y}{(1+y+y^2)(1+by)}
+ =\frac{\pi}{\sqrt3(1+\sqrt{3b}+b)} .
+\]
+Indeed, against $y^{-1/2}\dd y$ the rational part is
+\[
+ \frac1{1-b+b^2}
+ \left(\frac{b+y}{1+y+y^2}-\frac b{1+by}\right).
+\]
+The first two integrals, with numerators one and $y$, are
+equal by inversion and sum to $2\pi/\sqrt3$ by
+$v=\sqrt y-1/\sqrt y$. The last integral including its
+factor $b$ is $\pi\sqrt b$. Taking $b=25h$ now gives the
+squared cost
+\begin{equation}\label{raykernel}
+ \text{at most }\quad
+ \frac{\mathcal R\, x^{84} h^{3/2}}
+ {\pi\sqrt3(1+15h)^2(1+\sqrt{75h}+25h)} .
+\end{equation}
+
+\newpage
+Here is the uniform comparison. For $v=\sqrt h>0$,
+\begin{align*}
+ \frac{(1+15v^2)^2(1+\sqrt{75}v+25v^2)}v
+ &\ge v^{-1}+8.66+55v+259.8v^2+975v^3\\
+ &>27.5 .
+\end{align*}
+For the last inequality use the tangent to $1/v$ at $1/11$
+and to $v^3$ at $1/12$. The resulting quadratic has
+minimum
+\[
+ 22+8.66-\frac{1950}{1728}
+  -\frac{(66-2925/144)^2}{4(259.8)}>27.5 .
+\]
+Finally $h x^{84}\le h e^{-84h}\le1/(84e)$. At the stated
+budget the combined cost is less than
+\[
+ 0.00014+
+ \sqrt{\frac{840}{27.5\,\pi\sqrt3\,84e}}<0.1583 .
+\]
+Thus $x^{42}T(x)<0.1583$. The negative coefficients
+$a_{37},\ldots,a_{42}$ and~\eqref{budgethead} give
+$(A(x)-K_*)/x<0$. For $0<x<4/5$ use
+Proposition~\ref{bincircle}. The two remaining sufficient
+conditions follow from Propositions~\ref{raypieces}
+and~\ref{rayend}.
+\end{proof}
+
+\paragraph{What would a reversal cost?}
+If the ordering ever reverses or even ties at a finite
+$t>1$, the full ray cost must exceed 840. In particular
+the cost before $r=0.7$ must exceed 776, and the grouped
+remainder there must have norm greater than 27.7.
+The 139 in Proposition~\ref{outerray} is still a sufficient
+test. The larger number comes from changing the comparison,
+not from a larger estimate of the measured trace.
+
+There is a related cancellation on the real axis.
+With $F(t)=tY(1/t)$ one has
+\[
+ F'(t)=Y(\eta)-\eta Y'(\eta),\qquad
+ F''(t)=\eta^3Y''(\eta),\qquad A''(x)=t^3 F''(t).
+\]
+This identity retains the cancellation between the two
+derivative terms of $tY(1/t)$. The direct ray proof does
+not assume any numerical derivative bound.
+
+\clearpage
+\subsection{Can observations on the real axis decide this test?}
+
+\begin{prop}[The real sign does not fix the cost]\label{rayblind}
+In the class of holomorphic comparisons on the slit plane
+one can retain the real sign at \emph{every} stretch above
+one, the values at any finite list of such stretches, the
+first 50 Taylor orders at $x=0$, the strict norm bound in
+\eqref{binmean} and the sector rate~\eqref{budgetsectorbound},
+yet make the ray integral arbitrarily large.
+Here retaining the sign means preserving whatever sign the
+original function has, including its zeros.
+\end{prop}
+\begin{proof}
+Let $w_j\in(0,1)$ correspond to the specified stretches. Put
+\[
+ B(w)=200w^{100}(1-w),\qquad
+ P_*(w)=\prod_j(w-w_j)^2,\qquad
+ J_m(w)=J(w)\{1+P_*(w)B(w)^m\}.
+\]
+Define the comparison $\mathcal D_m$ by dividing $J_m$ by
+$(1-w^2)^3$ as before. The factor is positive on $[0,1)$
+and equals one at the specified points. Its deviation from one
+is uniformly small there:
+$\max_{[0,1]}B=(200/101)(100/101)^{100}<3/4$.
+On $|w|=0.9$ one has $|B|\le380(0.9)^{100}<1$, so the strict
+norm bound persists for large $m$. At zero the perturbation
+starts no earlier than order $100m$; at one it is
+$O(|1-w|^m)=O(|\eta|^{m/2})$ in the multiplier.
+Thus the sector rate holds for each $m\ge2$ with the same
+$K_*$, not necessarily with a common constant.
+
+At $r=10^{-4}$ on the ray, $|w|^2=9901/10101>0.98$ and
+$|1-w|>0.019$, whence $|B|>200(0.98)^{50}(0.019)>1$.
+There is a closed subinterval of positive length nearby on
+which $|B|\ge1+\epsilon$ and $|J P_*|$ is bounded away
+from zero, by isolated zeros. There
+\[
+ Y_m-Y=J P_* B^m/(1+w)^6
+\]
+grows uniformly in modulus, while the weight is strictly
+positive. This proves the assertion.
+\end{proof}
+
+\begin{plain}
+These comparisons are not Berger towers. The integral test
+needs information from the actual subtracted trace. The cost
+of $Z$ near zero is still open, as is the global sign.
+The arithmetic in these four results is checked in
+\texttt{checks/ray\_estimate.py}; the check does not evaluate
+the tower or its ray integral.
+\end{plain}

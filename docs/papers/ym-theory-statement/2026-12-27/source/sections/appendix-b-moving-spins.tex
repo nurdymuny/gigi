@@ -1,0 +1,354 @@
+\clearpage
+\subsection{The next term on the moving range}\label{sec:movingspins}
+
+Corollary~\ref{spinmoving} gives $43\pi/96$ by subtracting two
+limits of complete sums. I want to find the same number by starting
+inside the tower. For that purpose I first leave out the correction
+$H$. One must keep the term after $N\Delta(N\xi)$, including the
+part due to the two extreme weights. The next term does not decay
+to zero in the scaled variable.
+
+Write $\eta=\omega r$, $\xi=\alpha\sqrt r$ as in
+Theorem~\ref{spincut}. The positive ray is also allowed
+($\omega=\alpha=1$). For $y$ on either half-line put
+\begin{align}
+ F(y)&=-\frac y8\left(\frac\pi2-\arctan y\right)
+       -\frac{y^4-13y^2-24}{24(1+y^2)^2},\label{movingF}\\
+ B(y)&=F(y)+\frac16
+ =\frac18\int_0^1\frac{s^2}{y^2+s^2}\,\dd s
+       +\frac{15y^2+25}{24(1+y^2)^2}.\label{movingB}
+\end{align}
+The letter $B$ here denotes a profile, not a block $B_N$.
+The functions at zero are taken by continuity.
+
+\begin{theorem}[The second profile]\label{secondprofile}
+For each fixed $T>0$, uniformly for $2\le N\le T/\sqrt r$
+as $r\downarrow0$,
+\begin{equation}\label{secondprofileeq}
+ G_N=N\Delta(N\xi)+\xi F(N\xi)+O_T(\sqrt r/N).
+\end{equation}
+In particular
+\begin{equation}\label{movingmass}
+ \lim_{T\to\infty}\lim_{r\downarrow0}
+   \sum_{2\le N\le T/\sqrt r}
+   \left(G_N-N\Delta(N\xi)+\frac{\xi}{6}\right)
+ =\int_0^{\alpha\infty} B(y)\,\dd y=\frac{43\pi}{96}.
+\end{equation}
+\end{theorem}
+
+The centering in~\eqref{movingmass} is only on the indicated
+finite range. Adding $\xi/6$ at every spin up to infinity
+would produce a divergent sum. Neither the sum rule
+\eqref{spinsumrule} nor a numerical value of the full response
+is used to calculate~\eqref{movingmass}.
+
+\newpage
+\paragraph{The signed trace at one spin.}
+Use the scaled metric and operators of Theorem~\ref{stretchlimit}.
+Here $c=2\eta$, $S=S_2$, $E=E_2$, and $x$ is a transverse
+field. All traces in the proof are in one right spin, without
+left multiplicity. Differentiation in $x$ is at zero.
+Let $Z^{\rm s}$ denote the second derivative of the sum of
+frequencies with their curl signs attached. Signs can be carried
+as spectral jets as in Theorem~\ref{realrate}: the only opposite
+sign pairs reached by one transverse insertion are heavy and
+interior light, with adjacent scalar weights. For these the
+difference of the positive frequencies is, up to sign,
+$2+O_T(1/N)$ because adjacent $d_m$ differ by $O_T(1/N)$ and
+$|1+d_m|$ is bounded below. Only large $N$ need be treated;
+the finitely many smaller spins obey~\eqref{secondprofileeq}
+by the fixed-spin estimate of Theorem~\ref{spincut}.
+
+\begin{prop}[Cancellation at the two ends]\label{signedspin}
+On this range $Z^{\rm s}=O_T(N^{-2})$.
+\end{prop}
+\begin{proof}
+Use the notation $M,F_2,Q$ of~\eqref{rateward}, in particular
+$Q=\mathcal Q(0)$. With $p=rQ_m$ at a scalar slot and $p=rN$
+at an extreme, the finite-block identity is
+\begin{equation}\label{signedspintrace}
+ Z^{\rm s}=-c\tr(M Q^{-1} F_2 Q^{-1})
+               +O_T\left(|c|^2\sum_m p^{-2}\right).
+\end{equation}
+Indeed take $f(y)=y$ in~\eqref{ratelinear} in this one finite
+block. The trace of the full first-order operator has zero
+second derivative. The linear term uses $h(y)=1/y$ on the
+invertible block. In~\eqref{signeddiff} the quadratic terms
+cost $O_T(|c|^2/p^2)$ per slot: for two light states the spin
+product supplies $O_T(p)$, and a mixed pair has the gap just
+noted. The term with the scalar inverse costs at most the
+same amount. Replacing the deleted inverse by the full one
+in the derivative uses~\eqref{rateinverse}--\eqref{rateinserts}:
+the tested insertion costs $O_T(p^{-1/2})$ and the deleted
+one $O_T(|c|p^{-3/2})$. The bounds apply on the ray by the
+component estimates in Theorem~\ref{spincut}. The error in
+\eqref{signedspintrace} is $O_T(N^{-2})$ by the sum of
+$(1+\ell-|m|)^{-2}$.
+
+\newpage
+It remains to estimate the first trace in~\eqref{signedspintrace}.
+Write $U$ for the form block of $Q^{-1}$. Its off-diagonal
+column is $TD^{-1}$ in the operator notation of
+Theorem~\ref{stretchlimit}; the scalar diagonal is zero.
+Multiplying the two by two blocks, the cross terms cancel by
+cyclicity. Thus the negative trace in~\eqref{signedspintrace}
+before multiplication by $c$ is
+\[
+ \tr(SUSU)-2\tr(T_2D^{-1}T_2D^{-1}).
+\]
+In the helicity basis of~\eqref{psprojector} take an edge
+$m\to m+1$ of scalar weights. Put
+\[
+ a=cm,\quad b'=a+c,\quad X=c(\ell(\ell+1)-m(m+1)),\quad
+ d=2X+2a+a^2,\qquad f=2X-2b'+(b')^2.
+\]
+Here $d=d_m$, $f=d_{m+1}$. The curl has diagonal $(-a,-2,a)$
+and links $-\sqrt{X+2a},-\sqrt X$. Its null column is
+$(\sqrt{X+2a},-a,-\sqrt X)^{\mathsf T}$. Thus
+$U_m=(C_m+2P_m)/d$ with $P_m$ the physical projection,
+also on the surviving states at a boundary. In particular
+its axial diagonal is $-2a^2/d^2$. Both orders of the edge
+together give
+\begin{align*}
+ &\frac{-2a^2}{d^2}\frac{2-b'-2X/f}{f}
+ -\frac{2(b')^2}{f^2}\frac{2+a-2X/d}{d}\\
+ &\hspace{12mm}+\frac{2X}{df}
+     \{(1+2a/d)(1-2b'/f)-1\}\\
+ &\quad=\frac{2a}{d^2}-\frac{2b'}{f^2}
+ -\frac{2c}{d^2 f^2}
+  \{ab'(a^2+(b')^2-4c+4X+8)+2cX\}.
+\end{align*}
+The term in braces on the right is $O_T(p^2)$ since
+$a,b',X,c=O_T(p)$ and $p$ is bounded. Hence the last term
+costs $O_T(|c|/p^2)$. The first difference sums to
+$-4a/d^2$ with $a=c\ell$, $d=a(2+a)$. Each extreme adds
+$2a^2/((a+c)d^2)$ by its inverse $-1/(a+c)$.
+The two together cancel the boundary up to
+$-4ac/((a+c)d^2)$. This too costs $O_T(|c|/p^2)$.
+After multiplication by $c$ this proves the claim.
+\end{proof}
+
+\clearpage
+\paragraph{The heavy frequencies.}
+Write $T_1=A$, $T_2=B_0+x$, $T_3=B_3$ in the operator
+notation, $D_x=T^\flat T$, $R_x=\sqrt{1+D_x}$. In particular
+$\|A\|=O_T(1/N)$ and the two transverse entries are bounded.
+Let $W_{\rm h}$ be the positive frequency sum of the heavy
+branch. Write $y=N\xi$.
+
+\begin{prop}[The heavy correction]\label{heavyspin}
+On the same range,
+\[
+ 2W_{\rm h}''=(\tr 2R_x)''+
+                   \frac{4\eta N}{1+y^2}+O_T(N^{-2}).
+\]
+\end{prop}
+\begin{proof}
+First estimate the heavy eigenvalues of the full curl $C(x)$.
+Near those eigenvalues its transverse two by two block minus
+$\lambda$ is invertible. Eliminate the transverse components
+of a trial column $v$ in terms of its axial component $v_1$.
+If $(C-\lambda)v=E_1 q$, then
+\[
+ v_\perp=-(\lambda+c+S_1 A)^{-1}
+    (S_2T_2+S_3T_3)_{\perp 1}v_1 .
+\]
+Put $J_\lambda v_1=A v_2/\lambda+(S_2v)_1$.
+Since $\|A\|=O_T(1/N)$,
+$J_\lambda=-T_2/\lambda+O_T(1/N)$, also after one field
+derivative. The first row of $C^2+2C$ and the relation
+$T^\flat C=-cxE^\flat$ give exactly
+\[
+ (\lambda^2+2\lambda-D_x-cxJ_\lambda)v_1
+      =(A^2/\lambda-\lambda)q .
+\]
+Indeed the first row of $C^2+2C+TT^\flat$ is that of
+$D_x I+cxS_2$, by~\eqref{scaledA} in the rescaled metric.
+The multiplier of $q$ is invertible on the heavy contour.
+This justifies the determinant reduction including multiplicity.
+
+For clarity, the heavy contour can be chosen independently
+of $N$ at fixed $T$ for all sufficiently large $N$. The limiting
+values $1+d_m$ lie on the compact segment $1+\omega[0,T^2]$,
+off the negative real axis. Thus $\Re\sqrt{1+d_m}$ is bounded
+below. The roots $-1\pm\sqrt{1+d_m}$ are separated by a strip
+about $\Re\lambda=-1$; the remaining zero and extreme eigenvalues
+are on the right. A bounded rectangle on the left separates
+the heavy roots. Inverses on its boundary are uniformly
+bounded by the scalar factorization and the elimination above.
+
+\newpage
+In the next two displays retain field coefficients only through
+degree two. A trace error $O_T(N^{-2})$ bounds each such
+coefficient. Expand the reduced log determinant on the contour
+to first order in $cx$. The quadratic error is $O_T(N|c|^2)$
+and the replacement of $J_\lambda$ costs $O_T(|c|)$, both
+within this error. Writing $\tr_{\rm h}$ for the enclosed
+trace, the result is
+\begin{align*}
+ -\tr_{\rm h} C(x)
+ &=\tr(1+R_x)+\frac{cx}{2}
+       \tr\frac{B_0+x}{R_x(1+R_x)}+O_T(N^{-2}),\\
+ \tr_{\rm h}\log(-C(x))
+ &=\tr\log(1+R_x)+O_T(N|c|).
+\end{align*}
+In the first line, integration by parts in the argument
+principle leaves the trace of
+$cx(\lambda^2+2\lambda-D_x)^{-1}T_2/\lambda$ for the
+negative sum. The residue at $-1-R_x$ gives the displayed
+factor. Fractions under a trace here mean the indicated
+product, not commutation of its factors.
+
+Next restore the physical compression and the magnetic term.
+By~\eqref{signedcompression} the heavy sum is
+\[
+ W_{\rm h}(x)=-\tr_{\rm h} C(x)
+       +\frac{cx}{2}\,\partial_x\tr_{\rm h}\log(-C(x))
+       +O_T(N^{-2}).
+\]
+To see the error, work first on the compressed curl $B=PCP$
+in a moving frame. The first magnetic correction to $-B$ in
+the frequency trace is $-(cx/2)\tr_{\rm h}(S_P B^{-1})$.
+The other second-order terms cost $O_T(|c|^2\sum_m(1+p^{-1}))$
+by the heavy gap and the scalar inverse in~\eqref{signedcompression}.
+In passing from $B$ to $C$ the omitted off-diagonal columns are
+$-cxPE D^{-1/2}$, costing the same bound in a two-insertion
+trace, by the heavy contour. In the magnetic term only one
+derivative is needed: the replacement costs at most
+$O_T(|c|^2\sum_m p^{-1/2})$ by the same columns. The moving
+basis acts on the test $S$ on both sides of this comparison.
+These estimates are $O_T(N^{-2})$ by the slot count above.
+Finally $C'=-S$ gives the logarithmic derivative with the
+stated sign. The magnetic term thus contributes the same
+amount as the curl correction, not its negative.
+
+\newpage
+Put $f(d)=1/(\sqrt{1+d}(1+\sqrt{1+d}))$. The two contributions
+to $2W_{\rm h}''$ together are
+\[
+ 4c\,\partial_x\tr\big((B_0+x)f(D_x)\big)\big|_0 .
+\]
+For $v=2m/N$, put $L=y^2(1-v^2)$. Per scalar slot the
+differentiated trace is $f(L)+L f'(L)+O_T(1/N)$:
+the two neighbour squares of $B_0$ sum to $L/2+O_T(N^{-2})$
+and the first divided differences are $f'(L)+O_T(1/N)$.
+This includes the ends, where the missing link has zero
+coefficient. Since $(d f(d))'=1/(2(1+d)^{3/2})$,
+the midpoint mean is
+\[
+ \int_0^1\frac{\dd v}{2(1+y^2(1-v^2))^{3/2}}
+      +O_T(1/N)=\frac1{2(1+y^2)}+O_T(1/N).
+\]
+This proves Proposition~\ref{heavyspin}.
+\end{proof}
+
+\paragraph{From signed to positive frequencies.}
+Use Proposition~\ref{signedspin} and add twice the heavy and
+twice the extreme responses to the signed trace. At an extreme
+the first derivative is zero. With $z=2\eta\ell$, $w=z+c$ and
+$v=2+z$, the second derivative of the squared frequency is
+\[
+ 1+\frac{w^2-2c^2}{zv}-\frac{2(w+v+c)^2}{v(v^2-w^2)}
+       =-c+O_T(|c|^2/|z|),
+\]
+as in Theorem~\ref{realrate}. There are two extremes and
+$w=\eta(N+1)$, so the correction to the signed trace is
+$-4/(N+1)+O_T(N^{-2})$. Consequently
+\begin{equation}\label{movingtransverse}
+ Z_{2,N}=(\tr 2R_x)''
+       +\frac1N\left(\frac{4y^2}{1+y^2}-4\right)
+       +O_T(N^{-2}).
+\end{equation}
+The quantity $-4$ in parentheses is an end effect. It
+survives at the order at which the finite mass is measured.
+
+\clearpage
+\paragraph{Completion of Theorem~\ref{secondprofile}.}
+\begin{proof}
+Put $h=1/N$, $t_0=y^2$, $v=2m/N$, $L=t_0(1-v^2)$,
+$j=t_0^2v^2-t_0$, $d=L+h^2j$ and $g(d)=2\sqrt{1+d}$.
+The scalar trace in~\eqref{movingtransverse} has per-slot
+second derivative
+\[
+ 2g'(d)+\sum_{\pm} t_0(1-(v\pm h)^2)
+       (g')^{[1]}(d,d(v\pm2h)).
+\]
+All derivatives through any fixed order are uniformly bounded
+at fixed $T$ for small $h$, including the formal continuation
+one slot beyond the ends. The factors of missing links vanish.
+The order zero term is $U=2g'(L)+2L g''(L)$ and the order
+$h^2$ term is
+\begin{align*}
+ V={}&2(j-t_0)g''(L)
+  +(2Lj-4t_0L+8t_0^2v^2)g'''(L)
+       +\tfrac{16}3t_0^2v^2L g''''(L).
+\end{align*}
+Odd powers cancel. Thus the midpoint mean is
+\[
+ \int_0^1 U\,\dd v+
+ h^2\left(\int_0^1 V\,\dd v-\frac{U'(1)}6\right)+O_T(h^4).
+\]
+Here $U'(1)=4t_0$. In the integral of $V$ use
+$s=v/\sqrt{1+L}$ first at positive $t_0$, then continue.
+Writing $t_0=q$ for the following line, the integrand in $s$ is
+\[
+ \frac{q(20q^2s^4-11q^2s^2+q^2+18qs^2-3q+5)}
+      {2(1+q)^2}-\frac{q}{2(1+qs^2)} .
+\]
+The order zero mean is the one in Theorem~\ref{spincut}.
+Adding the correction in~\eqref{movingtransverse} gives
+\begin{align*}
+ Z_{2,N}
+  &=N\left(\frac{\arctan y}{y}+\frac1{1+y^2}\right)
+    +\frac1N\left(\frac{y^4-13y^2-24}{6(1+y^2)^2}
+                      -\frac y2\arctan y\right)
+    +O_T(N^{-2}).
+\end{align*}
+
+\newpage
+The axial term in $G_N$ after extraction is $O_T(\sqrt r/N)$
+by Theorem~\ref{spincut}. Expanding~\eqref{betaclosed} one
+order further gives
+\[
+ \eta\beta_0=-\frac\pi8+\frac{\pi}{16}\eta+O(|\xi|^3).
+\]
+The last error, multiplied by $N$, costs $O_T(\sqrt r/N)$.
+Substitution gives~\eqref{secondprofileeq}. The uniform
+summed error up to $T/\sqrt r$ is
+$O_T(\sqrt r(1+|\log r|))$. Hence the finite sum
+in~\eqref{movingmass} tends to $\int_0^{\alpha T}B(y)\,\dd y$
+by the ordinary Riemann sum with step $\xi$.
+
+Since $B(y)=O(|y|^{-2})$ uniformly between the two half-lines,
+the outer arc vanishes in the limit. There is no pole or branch
+cut in this sector. On the positive axis the two terms
+of~\eqref{movingB} contribute respectively
+\[
+ \frac18\int_0^1 \frac{\pi s}{2}\,\dd s=\frac{\pi}{32},
+ \qquad
+ \frac{15+25}{24}\frac\pi4=\frac{40\pi}{96}.
+\]
+The first interchange is of nonnegative integrands. This proves
+\eqref{movingmass}.
+\end{proof}
+
+\begin{plain}
+The centering can be read directly from the limit. For any
+constant $a$, replacing $\xi/6$ by $a\xi$ changes the inner
+limit by $(a-1/6)\alpha T$. Only $a=1/6$ gives a finite
+second limit. This fixes the height of the constant part
+but not the range of spins on which it can be used.
+\end{plain}
+
+For a quantitative distinction, fix $T>0$. By the same proof
+the sum of $G_N-N\Delta(N\xi)$ through $T/\sqrt r$ has a finite
+limit. But its complete sum, multiplied by $\xi$, tends to
+$-1/6$ by~\eqref{spinsumrule} and the Euler--Maclaurin calculation
+of Theorem~\ref{spincost} with $H=0$. Thus
+\begin{equation}\label{beyondmoving}
+ \lim_{r\downarrow0}\xi
+  \sum_{N>T/\sqrt r}\{G_N-N\Delta(N\xi)\}=-\frac16
+ \qquad\hbox{for every fixed }T>0 .
+\end{equation}
+This part is beyond every fixed multiple of the square-root
+scale. The assertion does not identify a second limiting profile.

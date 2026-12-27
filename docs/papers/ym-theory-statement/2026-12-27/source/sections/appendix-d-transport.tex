@@ -1,0 +1,566 @@
+\clearpage
+\subsection{Carrying the vacuum with the coordinates}\label{sec:vt}
+
+If a degree of freedom is in the same vacuum in two states,
+how many times should I pay for its response? The subtraction
+in~\eqref{dvcost} answers this only after the sum over intermediate
+states. I first give a frame in which the vacuum has no matrix
+elements at all. Then I give a class of link Hamiltonians where
+the subtraction can be completed uniformly, and a second family
+with the same free spectrum where it cannot.
+
+\paragraph{Fixing the ground state.}
+Use the compact group manifold and invariant extension in the
+proof of Theorem~\ref{dvthm}. Write
+$H_y=T_{a_y}+V_y$ with a smooth positive contravariant tensor
+$a_y$ and real smooth potential; $y$ varies in a compact
+subinterval of positive couplings. The measure $\nu$ is fixed.
+On the connected manifold the lowest eigenfunction $\Omega_y$
+can be chosen strictly positive and normalized. It is simple
+by positivity and the ground-state identity below, invariant
+by uniqueness, and smooth in the parameter by isolated
+eigenvalue perturbation and elliptic regularity. Put
+\[
+ \mu_y=\Omega_y^2\nu,\qquad
+ K_y=\Omega_y^{-1}(H_y-E_0)\Omega_y
+       =-\operatorname{div}_{\mu_y} a_y\,\dd .
+\]
+The identity follows by expanding the form on $\Omega_y f$
+and testing the ground equation against $\Omega_y |f|^2$.
+The vacuum is now $1$, but the measure still moves.
+
+Take the invariant, mean-zero solution
+\[
+ K_y\phi_y=2\dot\Omega_y/\Omega_y,\qquad X_y=a_y\,\dd\phi_y.
+\]
+The right side has mean zero by normalization. Then
+$\dot\mu_y+\operatorname{div}_{\mu_y}(X_y)\mu_y=0$, so the
+flow of $X_y$ sends the reference probability to $\mu_y$.
+It commutes with colour rotation. Pulling functions back by
+this flow identifies the singlet spaces unitarily, fixing $1$.
+
+There is an explicit equation for this choice of transport.
+Differentiating the original ground equation gives
+\begin{equation}\label{vtpoisson}
+ K_y^2\phi_y=-2\big(\Omega_y^{-1}\dot H_y\Omega_y-\dot E_0\big)
+ =\frac{8}{y^3}\left(W-\int W\,\dd\mu_y\right)
+ \quad\text{for \eqref{dvlink} with }y=z .
+\end{equation}
+Here $\dot H_y\Omega_y$ denotes application to the function.
+The last equality uses $\dot H_y=2H_y/y-4W/y^3$.
+There is no choice of a free oscillator width in this equation.
+
+\newpage
+\begin{prop}[A response estimate without an intermediate-state count]\label{vtrow}
+In this frame write $a=a_y$, $S=(\partial_y+{\cal L}_{X_y})a$,
+$J=(\partial_y+{\cal L}_{X_y})S$ in current coordinates.
+Let $f_i$ be the normalized eigenfunctions of $K_y$ in the
+singlet space, with energies $G_i=E_i-E_0$, $f_0=1$.
+Use the basis convention of Section~\ref{sec:dvsign}. Set
+\[
+ U_i=\int |a^{-1/2}S\,\dd f_i|^2\,\dd\mu_y,\qquad
+ V_i=\left[-\int J(\dd f_i,\dd\bar f_i)\,\dd\mu_y\right]_+ .
+\]
+The norm is in an orthonormal frame of the fixed product metric.
+For every $i>0$ the entire brace in~\eqref{dvcost} is at most
+\begin{equation}\label{vtbound}
+ V_i+\big\{2(1+G_i/h)+s(G_i+h)\big\}U_i .
+\end{equation}
+Neither a count of modes nor an inverse nearest spacing occurs.
+\end{prop}
+\begin{proof}
+The pulled-back form has fixed measure. Its first two derivatives
+are the pulled-back tensors $S,J$ acting on the two differentials.
+Thus $B_{0j}=C_{0j}=0$ for every $j$, including $j=0$, and
+$D_0=0$. In the vector field space with measure $\mu_y$ the
+vectors $a^{1/2}\dd f_j/\sqrt{G_j}$, $j>0$, are orthonormal by
+the eigenvalue equation. Bessel's inequality gives
+\[
+ \sum_{j>0}\frac{|B_{ji}|^2}{G_j}\le U_i .
+\]
+Only $G_j\ge G_i+h$ can increase $-D_i$ through the separated
+sum. There $G_j/(G_j-G_i)\le1+G_i/h$. On the near set
+$G_j\le G_i+h$. These are the two terms in~\eqref{vtbound}.
+\end{proof}
+
+Before a crossing, $p_0\ge R_*^{-2}$ gives
+$e^{-sG_1}\le R_*^2-1$. This bounds the inverse of $K_y$ on
+mean-zero singlets. It does not bound the differentiated
+transport in~\eqref{vtpoisson}. In fact for $a=y^2 A$ on a
+manifold of dimension $d_M>0$,
+\[
+ \tr(a^{-1}S)=2d_M/y-2\operatorname{div}_{A^{-1}}X_y .
+\]
+The last divergence integrates to zero in the volume of the
+metric $A^{-1}$. Thus $\sup |S|_a\ge 2/y$ in operator norm.
+This rules out a uniformly bounded absolute strain everywhere
+in this frame. It does not give a lower bound on $U_i$:
+the measure and the directions tested there are different.
+
+\newpage
+\subsection{A uniform subtraction and its limit of validity}\label{sec:vtcells}
+
+To separate the role of the interaction from the number of modes,
+consider finite cells meeting only at a common root vertex.
+Each is a simply connected complex as in~\eqref{dvlink}, chosen
+from a fixed finite list with fixed positive weights and at least
+one chord. Tree fixing leaves one simultaneous colour rotation,
+not an independent singlet constraint on each cell. In reduced
+units the Hamiltonian is
+\begin{equation}\label{vtcells}
+ H_\Lambda(y)=\sum_{k\in I_\Lambda}\omega_k L_k(\lambda_{k,\Lambda}y),
+ \qquad L_k(u)=u^2T_k+u^{-2}W_k .
+\end{equation}
+Each $I_\Lambda$ is a finite subset of one countable list. Assume
+$\omega_k\ge\omega_*>0$, $\sum_k e^{-b\omega_k}<\infty$ for every
+$b>0$, and $\lambda_{k,\Lambda}>0$ independent of $y$. A fixed
+cell of bounded $\omega_k$ and bounded $\lambda_{k,\Lambda}$
+is present at every cutoff. Its role is only to give a denominator
+for conditional averages. Each term may contain interacting
+links. There are no face or kinetic terms joining different cells.
+
+\begin{theorem}[Uniform response after removing the unexcited cells]\label{vtuniform}
+Suppose $\lambda_{k,\Lambda}\le L(1+\omega_k)^p$, $p\ge0$.
+There is a transported frame, a fixed $h>0$ and an energy basis
+in which, for $0<y\le1$ and $s$ in a compact positive interval,
+\begin{equation}\label{vtpoly}
+ |D_i-D_0|+
+ s\!\sum_{\substack{j>0\\ |E_i-E_j|<h}}
+     |B_{ij}-b_0\delta_{ij}|^2
+ \le C (E_i-E_0)^{2p+3}\qquad(i>0).
+\end{equation}
+In particular $\sup_{\Lambda,y}{\cal B}(y)<\infty$ at fixed $s$.
+The constants are independent of the number of cells and their
+largest frequency. The difference of the two responses is
+controlled here even before its positive part is taken.
+\end{theorem}
+
+This uses the local dilation of Theorem~\ref{dvthm}, not an
+estimate of the absolute strain in Proposition~\ref{vtrow}.
+The two frames need not give the same upper cost. In particular
+the theorem asserts existence of a frame, not a property of
+arbitrary rapidly moving bases.
+
+\newpage
+\begin{proof}
+\textit{One cell before the singlet restriction.}
+Use the elliptic extension on the full product of chord groups.
+Write $e_r(u)$ for its energies counted with multiplicity, with
+$r=0$ the simple invariant ground. Uniformly in the finite list,
+\begin{align}
+ &0\le e_0(u)\le C,\qquad e_1(u)-e_0(u)\ge\delta>0,\nonumber\\
+ &\sup_{u>0}\sum_r e^{-b(e_r(u)-e_0(u))}<\infty\quad (b>0).
+ \label{vtone}
+\end{align}
+For $u\le1$ the ground and heat estimates are those of
+Theorem~\ref{dvthm}, before restricting the heat trace.
+At zero the localization and compactness proof there applies
+without the singlet projection: the oscillator is positive in
+every direction and has a simple ground. For $u\ge1$ test with
+the constant function to bound $e_0$ by $C/u^2$ and use
+$L_k(u)\ge u^2 T_k$. The first positive kinetic eigenvalue is
+strictly positive on the connected product. Continuity and
+simplicity on compact positive intervals fill the gap between
+these estimates.
+
+Let $B^k,C^k$ be the two derivatives in $u$, using the cell
+dilation near zero and cutting the transport generator smoothly
+to zero between $u=1$ and $u=2$. For any normalized eigenvector
+of energy $e_r$,
+\begin{equation}\label{vtlocal}
+ \sum_l\frac{|B^k_{lr}|^2}{1+e_l}+|C^k_{rr}|
+             \le C(1+e_r)^2 .
+\end{equation}
+For small $u$ this is~\eqref{dvdual}--\eqref{dvcurv}; their
+form estimates did not use the singlet condition. On the
+transition interval both derivatives are order-two forms
+uniformly bounded relative to $1+L_k$. For $u\ge2$ they are
+$2L_k/u-4W_k/u^3$ and $2L_k/u^2+4W_k/u^4$, so the same bound
+holds. In the product transport the two insertions carry
+factors $\omega_k\lambda_{k,\Lambda}$ and
+$\omega_k\lambda_{k,\Lambda}^2$, respectively.
+
+\textit{Choosing simultaneous labels.}
+Both insertions commute with colour. Decompose each local
+space into irreducible colour representations with multiplicity
+spaces. Within each energy and colour type diagonalize the
+compression of $B^k$ on multiplicities. The local operators
+act as the identity on the representation factor times their
+multiplicity matrices. For each tuple of colour types fix an
+orthonormal basis of the invariant tensors, the same for all
+multiplicity labels. Discard tuples with no such tensor.
+
+\newpage
+This gives a singlet energy basis with $B$ diagonal within each
+total energy: a single off-diagonal insertion can change just one
+local multiplicity label, preserving its colour and the invariant
+tensor. At equal total energy this would require equal local
+energy. The diagonalization excluded that matrix element.
+
+\textit{The subtraction.}
+Take $0<h<\delta\omega_*$. A far off-diagonal entry of $B$
+identifies a unique changed cell. Its energy denominator is
+exactly the difference in that cell, in units $\omega_k$.
+Consequently $D_i$ is a sum of local rows, with the same
+threshold $h$ in total energy units. If the local label is the
+ground label, the entire row agrees with its vacuum row,
+including the available intermediate states: the insertion
+preserves the trivial colour type. Such a cell also makes no
+near off-diagonal transition, and cancels in $b_i-b_0$.
+This step would fail for a single insertion changing two cells.
+
+For an occupied cell suppress $k,\Lambda$ and put
+$G_k=\omega(e_r-e_0)$. Then $\omega(1+e_r)\le C G_k$ and
+$G_k\ge\delta\omega_*$. The elementary bounds
+\[
+ \frac{1+e_l}{\omega|e_l-e_r|}
+ \le \frac{1+e_r}{h}+\frac1\omega\quad\text{on the far set},
+ \qquad
+ 1+e_l\le1+e_r+h/\omega\quad\text{on the near set}
+\]
+and~\eqref{vtlocal} bound the absolute far row (including $C$),
+the corresponding vacuum row and the near sum of squares by
+\[
+ C\lambda^2(\omega+\omega^2)(1+e_r)^3
+       \le C G_k^{2p+3}.
+\]
+For the diagonal, the absolute local difference is at most
+$C G_k^{p+3/2}$. Sum these last bounds before squaring.
+Since $\sum G_k=E_i-E_0$ and both exponents exceed one,
+this proves~\eqref{vtpoly}, including exact resonances.
+
+\textit{The conditional trace.}
+For $s\ge s_0>0$, the full trace above the product vacuum at
+time $s/2$, including the vacuum, is bounded by
+\[
+ \prod_{k\in I_\Lambda}
+       (1+C_{s_0} e^{-s_0\delta\omega_k/4})\le C'_{s_0}.
+\]
+This splits each excited exponent in half and
+uses~\eqref{vtone} at $b=s_0\omega_*/4$. Projection to singlets
+can only decrease the trace. Half the heat time absorbs the
+power in~\eqref{vtpoly}. The fixed cell has a bounded first
+excited singlet energy above its vacuum by the oscillator
+limit and compactness in $u$. Exciting it alone bounds
+$\sum_{i>0}e^{-s(E_i-E_0)}$ below on the stated interval.
+This proves the assertion about~\eqref{dvcost}.
+\end{proof}
+
+\newpage
+\paragraph{The trace needs less than the response.}
+The polynomial condition controls derivatives. For the trace
+itself I can remove it altogether at large frequency.
+
+\begin{prop}[Uniform trace from bounded-frequency control]\label{vtband}
+For~\eqref{vtcells} suppose only that for every finite $M$,
+\begin{equation}\label{vtanchor}
+ \sup_{\Lambda,\, k\in I_\Lambda:\,\omega_k\le M}
+                  \lambda_{k,\Lambda}<\infty .
+\end{equation}
+For each fixed $s>0$ the ground-subtracted singlet traces
+converge to their own free values as $y\downarrow0$, uniformly
+in $\Lambda$. The same holds for the ratios. For the free lists
+of Proposition~\ref{thcov} this proves~\eqref{exclup} in this
+model, without any restriction on how fast the cutoff grows.
+\end{prop}
+\begin{proof}
+First place every cell with $\omega_k>M$ in its exact ground
+state. This is an invariant line in each cell, so the trace
+left over is exactly the singlet trace of the lower cells.
+The discarded trace is nonnegative and bounded by the
+unprojected trace with at least one high cell excited. By
+the product estimate above and a union bound this is at most
+\[
+             C_s\sum_{\omega_k>M} e^{-s\delta\omega_k/2}.
+\]
+The estimate holds also in the oscillator limit. Take $M$
+large first. Among the remaining finitely many possible cells
+all arguments $u=\lambda_{k,\Lambda}y$ tend to zero uniformly.
+
+For clarity, the convergence on a finite list respects the
+colour restriction. The dilation, localization and oscillator
+limits in the proof of Theorem~\ref{dvthm} commute with
+conjugation. Applied on each fixed colour type, the same
+min--max proof gives convergence there; equivalently the
+spectral space below a non-eigenvalue converges with its
+multiplicities. Indeed only finitely many limiting types occur
+below that bound, and their dimensions already exhaust the
+count from unrestricted convergence. Tensor these finite
+spaces and take the invariant tensors. The remaining energy
+tail is uniformly small by the half-time bound. This proves
+the trace claim. Both ground-subtracted denominators in the
+ratio comparison are at least one. Apply the claim at $s,2s$
+and the free comparison after Proposition~\ref{excltrace}.
+\end{proof}
+
+The proof did not require that the response of an arbitrarily
+high cell be small. It required that putting a particle there
+continue to cost at least a fixed fraction of its frequency.
+In a coupled system the step identifying the retained trace
+with the lower-cell trace requires a separate argument.
+
+\newpage
+\subsection{What the free spectrum does not fix}\label{sec:vtfailure}
+
+I now hold \emph{every} free frequency fixed at its prescribed
+value. I also hold fixed the dynamics of the two cheapest
+cells. The following construction changes the width in one
+other cell. It tests a possible deduction of~\eqref{exclup}
+from the free spectrum and the form of the link Hamiltonian,
+not the Yang--Mills conjecture on a Berger sphere.
+
+\paragraph{One loop.}
+Take a filled triangle with the three link coefficients equal.
+After tree fixing, a derivative on any edge gives a left or
+right translated derivative of the loop, with the same Casimir.
+Normalize $SU(2)$ as the unit three-sphere, and put
+$\cos\theta=\tfrac12\tr U$. The normalized cell is
+\begin{equation}\label{vtloop}
+ L(u)=u^2(-\Delta_{S^3})+\frac{1-\cos\theta}{2u^2}.
+\end{equation}
+In~\eqref{dvlink} with $z=y$ the coefficients for
+$\omega L(\lambda y)$ are $\omega\lambda^2/3$ on each edge
+and $\omega/(2\lambda^2)$ on the face. In particular these
+are positive and held fixed during differentiation at each
+cutoff. The tangent oscillator in coordinates scaled by $u$
+is $-\Delta+|q|^2/4$ in three dimensions, with unit frequency
+and adjoint colour action. Its spectrum is independent of
+$\lambda$.
+
+The single-plaquette spectral problem is classical
+\cite{treelinks,oneplaquette}. I need the following explicit
+strict inequality. Write $\Delta_{\rm rad}(u)$ for the first
+gap on class functions, measured from the true ground.
+With $u_*^2=1/\sqrt{12}$,
+\begin{equation}\label{vtboundrad}
+ \Delta_{\rm rad}(0)=2,\qquad
+ \Delta_{\rm rad}(u_*)<\frac{133}{48\sqrt3}.
+\end{equation}
+Zero denotes the oscillator limit. The ground is a class
+function by uniqueness. On class functions multiplication
+by $\sin\theta$ carries the radial Laplacian with minus sign
+to $-\partial_\theta^2-1$ with Dirichlet ends, by direct
+differentiation with density $\sin^2\theta$. Equivalently
+the normalized characters $\sin(n\theta)/\sin\theta$, $n\ge1$,
+give diagonal $n^2-1$ and $\cos\theta$ shifts to either
+neighbour with coefficient $1/2$, omitting index zero.
+At $u_*$ the operator is therefore a scalar plus
+$1/\sqrt{12}$ times the Jacobi matrix
+\[
+             M_{nn}=n^2,\qquad M_{n,n+1}=M_{n+1,n}=-3 .
+\]
+
+\newpage
+\paragraph{Two rational tests on the infinite matrix.}
+For $M-\xi$ the elimination pivots satisfy
+$d_1=1-\xi$, $d_n=n^2-\xi-9/d_{n-1}$. At $\xi=-7/6$ the
+first three are
+\[
+ 13/6,\qquad 79/78,\qquad 607/474 .
+\]
+The fourth exceeds ten, and so do all subsequent pivots by
+induction. Every finite leading section is positive after this
+shift. Finitely supported vectors are a form core since the
+off-diagonal part is bounded. Thus the bottom is at least
+$-7/6$. At $\xi=35/8$ the first four are
+\[
+ -27/8,\qquad55/24,\qquad307/440,\qquad
+ 93/8-3960/307<0 .
+\]
+There are two negative directions already in this section.
+By min--max the second eigenvalue is strictly below $35/8$.
+Subtracting and restoring the factor $1/\sqrt{12}$ proves
+\eqref{vtboundrad}. No truncation hypothesis on the unknown
+eigenvectors has entered the lower bound.
+
+\begin{theorem}[A failure with the full free frequency list]\label{vtfail}
+At $t=3$ there exist finite simply connected link complexes
+of the form~\eqref{dvlink} with the following properties.
+\begin{enumerate}
+ \item At every cutoff the free singlet spectrum, with
+ multiplicities, is that of the complete free spatial
+ truncation through $j=\Lambda\ge2$.
+ \item Four specified orthonormal singlets satisfy the retained
+ trace test~\eqref{excllow} uniformly as $y=g\downarrow0$.
+ \item Along a sequence $g_\Lambda\downarrow0$ an orthogonal
+ singlet has excitation energy below $11v/5$. The upper
+ test~\eqref{exclup} fails. In particular no bound on
+ \eqref{dvcost} uniform down to zero and over these cutoffs
+ can hold in any frames satisfying~\eqref{dvrelative} with
+ the free initial data.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Give each spatial label its own filled triangle, with triangles
+meeting only at the root. These complexes are contractible.
+Use its prescribed frequency for $\omega_k$. Include the
+two transverse and one axial slow labels. Each label contributes
+one adjoint oscillator in the limit. Projecting the product
+onto the simultaneous singlets gives exactly the claimed
+free multiplicities. There is no identification of the
+spatial interactions with those on the sphere.
+
+\newpage
+Set all $\lambda$ equal to one except for a single lowest fast
+label of frequency $f=(\sqrt{33}-3)v/2$, where
+$\lambda=\Lambda$. At each cutoff take the product ground
+state and the three first excited singlets of the two transverse
+cells tensored with all the other ground states. These are
+exact eigenvectors. Their three gaps tend to $2v$ independently
+of $\Lambda$, by the fixed two-cell oscillator limit.
+Their span gives the retained projection for~\eqref{excllow}.
+No assertion about overlaps with a prescribed physical chart
+is needed or made.
+
+At $g_\Lambda=u_*/\Lambda$ excite the radial singlet of the
+exceptional cell alone. It is orthogonal to all four vectors.
+Its excitation energy is bounded by
+\begin{equation}\label{vtentry}
+ f\Delta_{\rm rad}(u_*)<
+ \frac{11}{8}\,\frac{133}{48\sqrt3}\,v<\frac{11}{5}v .
+\end{equation}
+The first inequality uses $\sqrt{33}<23/4$, the second
+$7315^2<3\cdot4224^2$. Thus even the actual fifth level,
+counting from the ground, is below the edge for large $\Lambda$.
+
+To see the failure in the ratio itself put $x=2^{-40}$ and
+$a_*=2^{-88}$. The ground-subtracted trace $1+b$ along the
+sequence satisfies
+$\liminf b\ge b_*=3x^2+a_*$. For $b\le1$ the lower bound
+$(1+b)/\sqrt{1+b^2}$ is increasing, and for $b>1$ the ratio
+is at least $\sqrt{1+b}$. Consequently
+\[
+ \liminf_{\Lambda\to\infty}{\cal R}_\Lambda(\tau)
+ \ge 1+b_*-b_*^2
+ >1+3x^2+a_*/2
+ \ge {\cal R}_{\rm free}(\tau)+a_*/4 ,
+\]
+using the free tail in Proposition~\ref{exclratio}.
+The first-crossing inequality after~\eqref{dvrelative} now
+requires a cost integral at least $\log(1+2^{-14})$ including
+its factor $2\tau$, in an interval of length at most
+$u_*/\Lambda$. Hence the supremum of $\mathcal B$ up to the
+crossing is at least
+$\Lambda^2\log(1+2^{-14})/(\tau u_*^2)$.
+\end{proof}
+
+\begin{plain}
+The two families can differ in just one width. With all
+$\lambda=1$, the subtraction is uniform. With the stated drift, a
+fifth state enters. The change is in a fixed low label, not
+a crowd of high excitations. This is why an estimate for the
+physical cutoff has to use more than the list of frequencies.
+These complexes are not geometric refinements of the Berger
+sphere. In particular I have neither proved nor disproved
+\eqref{exclup} for the coupled Hamiltonian of Statement~\ref{b:m3}.
+\end{plain}
+
+\newpage
+\subsection{Following the exclusion threshold}\label{sec:vtcurve}
+
+For the coupled problem I can remove one more common response
+without assuming a product structure. Instead of fixing the
+temperature and waiting for a crossing, fix the value at which
+a crossing would occur. What motion of the temperature is
+needed to keep that reading?
+
+Use $t=3$, $s=\tau$ for the target and $R_*$ as in
+Section~\ref{sec:dvsign}. For a cutoff suppressed in the notation,
+define $s_*(y)$ and its reciprocal $A(y)$ by
+\begin{equation}\label{vtcontour}
+ {\cal R}(y,s_*(y))=R_*,\qquad A(y)=1/s_*(y).
+\end{equation}
+Assume a simple ground, at least one excitation, finite heat
+traces at all positive times, and the two trace differentiations
+used in~\eqref{dvheat}, jointly with time for $y>0$. These hold
+for~\eqref{dvlink} with a chord. The ratio ranges from at least
+$\sqrt2$ at zero time to one at infinite time, strictly decreasing
+by the energy variance identity of Proposition~\ref{thcov}.
+For infinite rank the zero-time limit follows from
+$\mathcal R^2\ge S$ with $S$ the ground-subtracted trace.
+Thus the curve is unique and smooth to the indicated order.
+The required direction at coupling $g$ is $A(g)\ge1/\tau$.
+
+All weights in this subsection are evaluated at $s=s_*(y)$.
+Write $G_i=E_i-E_0$, $D=\sum_{i>0} w_iG_i$, $k=s_*'/s_*$.
+Since $P_*=R_*^{-2}>1/2$, the weights of the excited states
+are positive, irrespective of how far the curve has moved.
+Differentiating~\eqref{vtcontour} gives
+\begin{equation}\label{vtslope}
+ k=-\frac{\sum_{i>0}w_i(b_i-b_0)}{D},\qquad
+ D\ge (1-p_0) A(y)c_*,
+ \quad c_*=(2-R_*^2)\log\frac1{R_*^2-1}>0 .
+\end{equation}
+Indeed $p_i/P_*\le R_*^2-1$ for $i>0$, and
+$e^{-s_*G_1}\le R_*^2-1$.
+For the bare link law~\eqref{dvlink}, $y=z$, this slope is
+\[
+ k=-\frac2y+\frac4{y^3}\,
+   \frac{\sum_{i>0}w_i(\langle W\rangle_i-\langle W\rangle_0)}{D}.
+\]
+The brackets are diagonal matrix elements. This is a signed
+comparison of excess magnetic energy with excitation energy.
+If the excess magnetic energy is half of each excitation
+energy, after the factor $y^{-2}$ is restored, the curve is
+stationary. The identity does not assume that partition.
+
+\newpage
+\begin{prop}[An acceleration bound at a single ratio]\label{vtaccel}
+In~\eqref{dvcost} use $s=s_*(y)$ and replace
+$B_{ij}-b_0\delta_{ij}$ by
+$B_{ij}-b_0\delta_{ij}+kG_i\delta_{ij}$, leaving $D_i$ and
+$h$ unchanged. Call the result $\mathcal B_\parallel(y)$.
+Then
+\begin{equation}\label{vtacc}
+             -A''(y)\le \mathcal B_\parallel(y)/c_* .
+\end{equation}
+For the free initial spectra of Proposition~\ref{thcov}, assume
+continuity to the corresponding free curve at zero with
+$A'(0+)=0$ and validity of twice integrating the inequality
+to zero. A sufficient condition for~\eqref{exclup} is, for
+all sufficiently small $g$,
+\begin{equation}\label{vtallow}
+ \sup_\Lambda \int_0^g(g-y)\mathcal B_{\parallel,\Lambda}(y)
+                 \,\dd y\ \le\ c_*\,2^{-21}/\tau .
+\end{equation}
+\end{prop}
+\begin{proof}
+Apply the curvature identity of Section~\ref{sec:dvsign} at
+unit time to $s_*H$, splitting at the instantaneous separation
+$s_*h$. No split is differentiated. The first insertion is
+$s_*(B+kH)$. The separated second response is
+$s_*(D_i+2kb_i+(s_*''/s_*)E_i)$, since the new first
+insertion has unchanged off-diagonal part apart from the
+factor $s_*$. Its weighted sum is
+\[
+ s_*\left\{\sum_{i>0}w_i(D_i-D_0)
+               +(s_*''/s_*-2k^2)D\right\}.
+\]
+Use $s_*''/s_*-2k^2=-A''/A$. The log ratio is constant, so
+the variance and near-pair bounds of~\eqref{dvdiff} yield
+$0\le (A''/A)D+(1-p_0)\mathcal B_\parallel$ after division
+by $s_*$. Apply~\eqref{vtslope}. In particular a pure dilation
+of all the gaps contributes zero to the corrected diagonal
+square. Its acceleration is still counted in $D_i-D_0$.
+
+For the initial margin put $\eta=2^{-21}$. At time $39\tau/40$
+the free count of Proposition~\ref{exclratio} with $x'=2^{-39}$
+gives $S_\infty^0\le1+4(x')^2=1+16x^2$: the same bound
+$B(x')\le4(x')^{27/20}$ applies and
+$2x' B+B^2+686(x')^3<(x')^2$. Convexity in time gives
+\[
+ S_\infty^0(\tau e^{-\eta})-S_\infty^0(\tau)
+ \le 640\eta x^2<a_*/8 .
+\]
+Thus every truncated free ratio at $\tau e^{-\eta}$ is below
+$R_*$, by Proposition~\ref{excltrace}. Hence
+$A(0)>e^\eta/\tau$. Integrating~\eqref{vtacc} with
+\eqref{vtallow} gives $A(g)>1/\tau$, as required.
+\end{proof}
+
+\begin{plain}
+Only one curve per cutoff has to be tested. I have not bounded
+its cost for the coupled modes. Equations~\eqref{vtacc} and
+\eqref{vtallow} separate the proved allowance from that missing
+estimate; they do not establish H2.
+\end{plain}

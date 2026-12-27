@@ -1,0 +1,544 @@
+\clearpage
+\subsection{The first states left out of the window}\label{sec:dressoutside}
+
+A question about four levels at $t=3$ turns on the fifth.
+A colour singlet need not be a spatial singlet. Contracting a
+slow colour index with a fast one is allowed. I first keep the
+fast particles as states, including their spatial multiplicities,
+and prove a uniform estimate for the first states so obtained.
+I then ask what comparison with the physical Hamiltonian would
+suffice. These are different steps.
+
+\paragraph{An operator for the comparison.}
+Use the ball, subtraction and reduced units of~\eqref{dressform}.
+Keep complete fast sectors $1\le j\le J$, independently of the
+proper time $\sigma$ in that form. This is a truncation of available
+excitations, not a prescription for the zero-point energy.
+On each sector identify the two slices by the isometry
+\[
+ U_M=P_M P_0(P_0 P_M P_0)^{-1/2},\qquad
+ F_M=\tfrac12(U_M^* K_M U_M)^{1/2},
+ \qquad {\cal A}_\alpha=U_M^*\partial_{q_\alpha}U_M .
+\]
+The inverse acts on $\mathrm{ran}\,P_0$, $M=2gq$.
+Use the direct sums of these maps. $F_M$ is in reduced units.
+All identifications commute with simultaneous colour rotation
+of base and fibre. Write $\dd\Gamma(B)$ for the sum of $B$
+on the individual factors of a symmetric tensor, zero on the vacuum.
+
+On the colour-invariant part of $L^2(\mathcal O_g)$ with values in
+the symmetric Fock space over the fixed fast slice, use the form
+\begin{equation}\label{exclmodel}
+ {\mathfrak c}_{J,\sigma}[\psi]
+ =h_{g,\sigma}^{\rm loc}[\psi;\nabla^{\cal A}]
+ +\int\langle\psi,\dd\Gamma(F_M)\psi\rangle\,\dd q,\qquad
+ \nabla^{\cal A}_\alpha=\partial_{q_\alpha}
+                         +\dd\Gamma({\cal A}_\alpha).
+\end{equation}
+The semicolon replaces just the derivative in~\eqref{dressform}.
+Take Dirichlet conditions and the form direct sum over particle
+numbers. The fast vacuum sector is exactly~\eqref{dressform}.
+
+This operator allows the fast frequencies and slice to move with
+the slow field. It preserves fast particle number. In particular
+it does not include the change of the Gaussian width as a
+pair-creating connection. It is a comparison operator, not an
+identity obtained by changing variables in Yang--Mills theory.
+
+\begin{theorem}[Uniform edge in the number-preserving comparison]\label{exclmode}
+Fix $t\ne1$. Take the ball sufficiently small, then $g$ sufficiently
+small. Let $E_0^{\rm c}$ be the ground energy of~\eqref{exclmodel}
+and $K^{\rm c}$ the operator less $E_0^{\rm c}$. Retain the vacuum
+and the cluster tending to $2d$, of total rank $n$ including the
+vacuum. Denote the remaining projection by $Q^{\rm c}$.
+For all $J\ge2$ and $0\le\sigma\le1$,
+\begin{equation}\label{excledge}
+ \inf\operatorname{spec}(K^{\rm c}|_{Q^{\rm c}})
+       =\min\{d+f,4d\}+O_t(g^2).
+\end{equation}
+Here $f$ is the least fast frequency of the entire free tower.
+For $t>1$ the minimum is $d+f$. In particular at $t=3$, $n=4$,
+and levels five through ten, counting the vacuum as level one, are
+\[
+             \frac{\sqrt{33}-1}{2}\,v+O(g^2).
+\]
+Level eleven is separated from these six by a fixed positive
+distance for small $g$. The error constants and the separation
+are independent of both cutoffs.
+\end{theorem}
+
+\newpage
+\begin{proof}
+\textit{Ordering at zero.}
+For $t>1$ use Proposition~\ref{first}. Then $f\le 3v/2$ and
+$f\le(\sqrt{t+8}-\sqrt t)/2<u$; the last comparison reduces to
+$t>1$. For $t<1$ the interior minimum is at $j=2,m=0$,
+and the two boundary minima are at $j=1$. Thus $J=2$ always
+suffices to realize $f$, and
+$f\le(\sqrt{t+8}-\sqrt t)/2<v$ by squaring.
+In either case
+\[
+            d<f<\max(u,v).
+\]
+One fast quantum requires a slow adjoint to make a singlet;
+the contraction at $d+f$ exists for every lowest spatial pair.
+Two fast quanta cost at least $2f>d+f$.
+
+With only slow particles, a pair involving a higher frequency
+costs more than $d+f$. Three particles in the cheapest directions
+cannot make a singlet: the invariant colour tensor is alternating,
+so the spatial tensor would have to alternate in three labels
+drawn from at most two. With a higher frequency the cost exceeds
+$d+f$. Four quanta at $4d$ do give a singlet, by squaring the
+contracted pair of creation operators in one cheapest direction.
+This proves the free ordering, including a possible tie.
+At $t=3$ the least fast spatial multiplicity is $j+1=3$ on
+$j=2,m=0$. There are two cheapest slow spatial labels.
+The invariant colour contraction has multiplicity one, not three.
+
+\textit{Uniform control of the moving frame.}
+Put $R_M=U_M^*K_M U_M$ on a single sector. The estimates used
+in Theorem~\ref{dressshell} give, in operator norm,
+\[
+ \|P_M-P_0\|\le C_t |M|/j,\quad
+ \|\partial_M P_M\|\le C_t/j,\quad
+ \|\partial_M^2 P_M\|\le C_t/j^2 .
+\]
+Indeed $\Gamma_M$ is affine of size $O_t(j)$, and each of the
+first two derivatives of $D_M^{-1}$ gains a power of $j^{-1}$
+from the inverse identity. Apply this to
+$I-\Gamma_M D_M^{-1}\Gamma_M^*$.
+The inverse square root in $U_M$ has a uniformly convergent
+binomial expansion about the identity, with its first two
+derivatives bounded by the same orders. In particular
+$U_0^*\partial_M U_0=0$ by $P_0 P'_0 P_0=0$. Consequently
+\[
+ \|{\cal A}_\alpha\|\le C_t g/j,\qquad
+ \|{\cal A}_\alpha\|\le C_t g^2 |q|/j^2.
+\]
+In $R_M=U_M^*L_M U_M$ the gauge completion drops out.
+$L_M$ and its first two derivatives have orders $j^2,j,1$.
+The same orders hold for $R_M$, and $R_M\ge c_t j^2 I$.
+
+Differentiate $4F_M^2=R_M$. The inverse of
+$X\mapsto F_M X+X F_M$ is
+$Y\mapsto\int_0^\infty e^{-s F_M}Y e^{-s F_M}\dd s$,
+of norm $O_t(j^{-1})$. Applying it twice gives
+\begin{equation}\label{exclfast}
+ \|F_M-F_0\|\le C_t|M|,\qquad
+ \|F_M-F_0-F'_0[M]\|\le C_t |M|^2/j .
+\end{equation}
+No eigenvector of a crossing branch is differentiated.
+
+\newpage
+\textit{Two or more fast particles.}
+The horizontal part is bounded below by the lowest scalar energy
+$e_g$ of~\eqref{dressform}, without a symmetry restriction.
+In fact the derivative of the fibre norm is the real projection
+of the covariant derivative onto the unit vector in the fibre.
+Apply Cauchy--Schwarz after the positive real metric square root,
+regularizing the norm at zero. The scalar Dirichlet ground state
+is simple and positive on the connected ball by ellipticity and
+the maximum principle. It is therefore colour invariant.
+This proves $E_0^{\rm c}=e_g$, since the vacuum attains it and
+$F_M\ge(f-C_t a)I$. On the $N$-particle sector the energy above
+$e_g$ is at least $N(f-C_t a)$. Choose $a$ so that
+$2(f-C_t a)>d+f$. This disposes of \emph{all} $N\ge2$, uniformly
+in the number of modes. For each finite $J$ the fixed-number
+Dirichlet forms have compact resolvent, and this last bound
+gives compact resolvent for the direct sum.
+
+\textit{Counting at zero and one fast particle.}
+At number zero use the count of Theorem~\ref{dresslevels}.
+At number one compare first with $h_g\otimes I+F_0$, using
+the scalar form before imposing invariance. The difference of
+forms on unit vectors is bounded by
+\[
+                 C_t g\,(h_g[\psi]+1).
+\]
+Indeed the metric and scalar-potential changes are relatively
+$O_t(g^2)$; the connection is $O_t(g)$ and~\eqref{exclfast}
+costs at most $C_t g|q|$, controlled by the scalar confinement.
+
+The comparison is equivariant. In the tensor sum, each fast
+spatial label carries one adjoint; its invariant sector selects
+the slow adjoint multiplicities. For any fixed energy bound
+only a fixed initial list of fast sectors can contribute, since
+$F_0\ge c_t j I$. The scalar compactness argument of
+Theorem~\ref{dresslevels} applies also to the slow adjoint type,
+by projecting with the colour character. Hence min--max gives
+the count in every fixed isolated cluster under consideration,
+uniformly in $J,\sigma$. In particular no other one-particle
+cluster lies below the mixed pair. The first-order bound alone
+would only give an $O_t(g)$ error relative to the tensor sum.
+
+\textit{Removing the linear error.}
+Use the free oscillator spaces for the vacuum, the first slow
+pair, the lowest slow--fast contraction and, when $4d\le d+f$,
+the four cheapest slow particles in the singlet space.
+Work separately at each number and energy. Each such space
+has definite slow parity. Multiply by an even radial cutoff
+equal to one on $|2gq|\le a/2$ and supported on $|2gq|<a$,
+then orthonormalize. All changes to free matrix elements are
+exponentially small in $1/g^2$. Write $S$ for this trial space,
+$\lambda$ for its absolute free energy and $H$ for the operator
+in the given number sector.
+
+For unit $\phi\in S$ one has
+\begin{align*}
+ \| (1+H)^{-1/2}(H-\lambda)\phi\|&\le C_t g,\\
+ |\langle\phi,(H-\lambda)\phi\rangle|&\le C_t g^2 .
+\end{align*}
+The first line is in form duality. The potential change is
+bounded by $C_t(g|q|^3+g^2|q|^4)$, the frequency change by
+$C_t g|q|$. All polynomial moments of the trial states and
+their derivatives are bounded. The kinetic change pairs a
+trial derivative with a test derivative controlled by the
+form norm. For the second line the cubic potential and the
+linear part $2g F'_0[q]$ are odd. The sharper connection bound
+and~\eqref{exclfast} make every remaining change $O_t(g^2)$
+on the trial space.
+
+\newpage
+Let $\Pi$ be the corresponding isolated spectral projection.
+On its complement $(1+s)/|s-\lambda|$ is uniformly bounded
+for spectral values $s$ of $H$. Therefore
+\[
+ \|(1+H)^{1/2}(1-\Pi)\phi\|\le C_t g .
+\]
+Replacing $\phi$ by $\Pi\phi$ in the second line costs
+$O_t(g^2)$ since the two spectral parts are form orthogonal.
+The projected trial space fills the cluster by the count,
+and the projection is uniformly invertible on $S$. Every
+level in the cluster thus differs from $\lambda$ by $O_t(g^2)$.
+Subtract the vacuum estimate. This proves~\eqref{excledge}.
+\end{proof}
+
+For $E_b\in(2d,\min\{d+f,4d\})$ and fixed $\tau>0$ this gives
+\[
+ \|Q^{\rm c}e^{-\tau K^{\rm c}}Q^{\rm c}\|
+     =\exp[-\tau(\min\{d+f,4d\}+O_t(g^2))].
+\]
+The trial space in Proposition~\ref{dresstest} can here be taken
+to be the actual low chart eigenvectors tensored with the fast
+vacuum. The bound persists on admitting the entire tower:
+the complete sectors in~\eqref{exclmodel} are nested reducing
+spaces, so the same lower bound holds on their form direct sum
+over mode occupations by sector. The local estimate is uniform
+also at $\sigma=0$. No such nesting is assumed for the physical
+cutoffs.
+
+\begin{plain}
+The multiplicity six describes the first states \emph{outside}
+the four-state window at $t=3$. It is a count of levels in a
+cluster, not a claim that they stay tied. The rotation of a
+one-particle slice is small in operator norm. The rotation of
+the full Gaussian vacuum in Proposition~\ref{dressbare} has a
+different norm and is not covered by this calculation.
+\end{plain}
+
+\subsection{Exclusion for the physical operator: two sufficient bounds}\label{sec:exclphys}
+
+I now return to the full operator. There is a simple obstruction
+to using the retained data alone. On adjoining an orthogonal
+singlet with energy $E_b/2$ above the ground and extending
+$J_\Lambda$ by zero into that summand, even the entire sequence
+$A_{\Lambda,k}$ stays unchanged. The multiplicity in the window
+increases. This is a counterexample to an inference from moments,
+not a proposed extra state of Yang--Mills theory.
+
+\paragraph{Counting before estimating the angle.}
+Write $T=T_\Lambda$, $A=A_{\Lambda,1}$, $B=QTJ_\Lambda$ and
+$a_*=e^{-\tau E_b}$. The subspace used to bound the number of
+levels need not be the one used in~\eqref{twotimes}.
+
+\begin{prop}[From a count to the compressed transfer operator]\label{exclcount}
+Suppose the spectral space of $K_\Lambda$ strictly below
+$E_c>E_b$ has dimension at most $n$. For
+$z=e^{-\tau E_c}<\lambda_{\min}(A)$,
+\begin{equation}\label{exclschur}
+ \|QTQ\|\le z+
+ \frac{\|A_{\Lambda,2}-A^2\|}{\lambda_{\min}(A)-z}.
+\end{equation}
+Thus a uniform count with fixed clearance and~\eqref{twotimes}
+imply~\eqref{outsidechart}, decreasing $b$ if necessary.
+\end{prop}
+\begin{proof}
+$T-zI$ has positive index at most $n$. Its compression
+$A-zI$ is positive definite of rank $n$. Completing the square
+in that block leaves
+\[
+        QTQ|_Q-zI-B(A-zI)^{-1}B^*\le0 .
+\]
+Use $B^*B=A_{\Lambda,2}-A^2$. Under~\eqref{twotimes} the
+numerator is $O(g^2)$ and the denominator stays away from zero.
+\end{proof}
+
+A lower bound on a compressed Hamiltonian does not by itself
+exponentiate to an upper bound on the compressed heat operator.
+The term in~\eqref{exclschur} pays for returning to the
+complement after a visit to the retained subspace.
+
+\newpage
+\paragraph{First route: a one-sided localization estimate.}
+Let $\mathfrak h_\Lambda$ be the unsubtracted physical form,
+and $e_{\rm tr}$ the energy of any normalized trial vector.
+Suppose a linear localization $\psi\mapsto(\xi,\zeta)$ from
+the physical form domain preserves squared norms in sum.
+The first part takes values in the form domain of $K^{\rm c}$
+and the second includes everything not represented in the chart.
+Write $P^{\rm c}=I-Q^{\rm c}$. It suffices to prove, only when
+$P^{\rm c}\xi=0$,
+\begin{equation}\label{excllocal}
+ \mathfrak h_\Lambda[\psi]-e_{\rm tr}\|\psi\|^2
+ \ge (1-\eta)\langle\xi,K^{\rm c}\xi\rangle
+           +E_{\rm out}\|\zeta\|^2-\delta\|\psi\|^2 ,
+\end{equation}
+where the bracket denotes the form, $0\le\eta<1$, and
+\[
+ \min\{(1-\eta)\inf\operatorname{spec}(K^{\rm c}|_{Q^{\rm c}}),
+                                  E_{\rm out}\}-\delta\ge E_c .
+\]
+Indeed $P^{\rm c}\xi=0$ imposes at most $n$ linear conditions.
+The true ground energy is at most $e_{\rm tr}$. Subtracting it
+can only improve the lower bound. Any spectral space of dimension
+greater than $n$ strictly below $E_c$ would meet this kernel,
+a contradiction. This proof of the count needs neither
+\eqref{twotimes} nor an estimate on the coupling out of the
+kernel. No invariance of the kernel is required.
+
+For example, at $t=3$ choose $E_b=11v/5$. Since
+$(\sqrt{33}-1)/2>2.37$, Theorem~\ref{exclmode} gives a
+comparison edge at least $2.36v$ for small $g$. The choices
+\[
+ \eta=1/20,\qquad \delta=v/40,\qquad E_{\rm out}\ge 2.25v
+\]
+would already give $E_c=2.21v$, since
+$0.95(2.36)-0.025=2.217$. These are allowances, not measured
+errors. To use them one must control the dressing, the
+localization cost and the exterior, all relative to the
+\emph{same} trial energy. A second gauge representative of the
+vacuum cannot simply be assigned a positive exterior cost.
+
+\paragraph{Second route: count all the states with a closed trace.}
+There is an alternative to constructing that localization.
+At a fixed positive time let
+\[
+ {\cal R}_\Lambda(\tau)
+   =\frac{Z_\Lambda(\tau)}{\sqrt{Z_\Lambda(2\tau)}},\qquad
+ Z_\Lambda(s)=\operatorname{Tr}_{\rm phys} e^{-s H_\Lambda},
+\]
+where $H_\Lambda$ is the physical Hamiltonian before subtracting
+its ground energy. Assume finite traces. A common additive
+constant in $H_\Lambda$ cancels exactly. Both traces must use
+the same Hamiltonian, all physical states and the actual trace
+normalization, with no arbitrary multiplicative constant.
+
+\begin{prop}[One scalar upper limit suffices for the missing count]\label{exclratio}
+Fix $t\ne1$ and $2d<E_b<2d+\epsilon_t$. Put
+$x=e^{-\tau d}$, $a_*=x^{E_b/d}$.
+For a sufficiently large \emph{fixed} $\tau$, suppose
+\begin{align}
+ \liminf_{g\downarrow0}\inf_\Lambda\tr A_{\Lambda,1}
+     &\ge 1+(n-1)x^2,\label{excllow}\\
+ \limsup_{g\downarrow0}\sup_\Lambda {\cal R}_\Lambda(\tau)
+     &\le {\cal R}_{\rm free}(\tau)+a_*/4 .\label{exclup}
+\end{align}
+The free ratio uses the whole free colour-singlet tower.
+The cutoffs range over the ones for which uniform exclusion is
+wanted. Then~\eqref{outsidechart} holds for small $g$ with a
+fixed positive margin. At $t=3$, $E_b=11v/5$, one admissible time
+is $\tau=40\log(2)/v$.
+\end{prop}
+
+\newpage
+Condition~\eqref{excllow} follows from just the first time
+in~\eqref{twotimes}. The new input~\eqref{exclup} is one-sided:
+no order-$g^2$ expansion of the physical partition function is
+required. A limit at each fixed cutoff with no uniformity in
+$\Lambda$ does not give that input.
+
+\begin{proof}
+Use $T$ with its ground energy subtracted. Set
+$S=\operatorname{Tr}T=1+y$, removing just one ground vector
+even if there are more. Positivity and contraction give
+\[
+ S\le {\cal R}_\Lambda^2,\qquad
+ {\cal R}_\Lambda=\frac{1+y}{\sqrt{\operatorname{Tr}T^2}}
+ \ge\frac{1+y}{\sqrt{1+y^2}}\ge 1+y-y^2
+                         \quad(0\le y\le1).
+\]
+Indeed the other squared eigenvalues sum to at most $y^2$.
+The last inequality uses $(1+s)^{-1/2}\ge1-s/2$.
+For the free space the trace past the retained cluster is
+$o(a_*)$ as $\tau\to\infty$, by the estimate after
+Proposition~\ref{dresstest}. Take $\tau$ so it is at most $a_*/4$.
+The free ratio is at most the free ground-subtracted trace.
+Consequently, for sufficiently small $g$ uniformly in the cutoffs,
+\[
+ {\cal R}_\Lambda\le 1+(n-1)x^2+5a_*/8,\qquad
+ \tr A_{\Lambda,1}\ge 1+(n-1)x^2-a_*/8 .
+\]
+Since $n\le4$, the first inequality gives $y\le 9x^2$ at
+sufficiently small $x$. Choose $x$ also so that $81x^4\le a_*/8$,
+possible since $E_b/d<3$. Thus
+\[
+ \|QTQ\|\le S-\tr A_{\Lambda,1}
+ \le {\cal R}_\Lambda+y^2-\tr A_{\Lambda,1}
+ \le 7a_*/8 .
+\]
+The small-$g$ choice comes \emph{after} fixing the time.
+
+\textit{An explicit time at $t=3$.}
+Here $x=2^{-40}$ and $a_*=2^{-88}$. In units of $v$,
+let $B(x)$ sum $x^{\rm frequency}$ over spatial modes other
+than the two cheapest slow ones, counting no colour. The
+three lowest fast labels cost $(\sqrt{33}-3)/2>27/20$.
+The four extreme $j=1$ labels cost $3/2$.
+
+For $j\ge3$, $\ell=j/2$, every label costs at least $(j+1)/2$.
+For the interior row the radicand in units of $v^2$ satisfies
+\[
+ 9+12\ell(\ell+1)-8m^2
+ \ge4\ell^2+28\ell+1\ge(2\ell+4)^2 ;
+\]
+subtract three from the square root and divide by two.
+The boundary rows satisfy the bound directly.
+There are $2(j+1)^2$ spatial labels on sector $j$. All remaining
+labels at $j=1,2$ and the axial slow one cost at least two.
+Overcounting those labels gives
+\[
+ B(x)\le 3x^{27/20}+4x^{3/2}
+       +x^2\left(27+2\sum_{k=4}^\infty k^2 4^{4-k}\right)
+       \le 4x^{27/20}.
+\]
+Here $\sqrt x\le1/4$ and the parentheses are less than $100$,
+by summing the geometric series and its first two derivatives.
+
+\newpage
+The one-particle trace including colour is
+$A(x)=3(2x+B(x))\le7x$. No single particle is a singlet.
+For two particles each unordered spatial pair has one colour
+contraction, so the omitted two-particle trace is at most
+$2xB+B^2$. From three particles on, bound the symmetric
+singlets by \emph{all} ordered tensors. The omitted trace divided
+by $a_*$ is at most
+\[
+ \frac{2xB+B^2+A^3/(1-A)}{x^{11/5}}
+ \le 8\cdot 2^{-6}+16\cdot 2^{-20}+686\cdot 2^{-32}<1/4.
+\]
+The other small-$x$ inequalities above hold immediately.
+\end{proof}
+
+\begin{plain}
+The last bound is analytic, not a fit. It supplies free headroom,
+not a measurement of the interacting ratio. At this choice of
+time the permitted absolute error is very small. The useful
+feature is that it is fixed as the cutoff is removed.
+\end{plain}
+
+\paragraph{Does the comparison pass the trace test?}
+A lower bound on the fifth level by itself says nothing about
+the number of highly excited states. To check the trace test I
+need one more estimate.
+
+\begin{prop}[No loss of trace in the comparison]\label{excltrace}
+Write $S_{J,\sigma}^{\rm c}(s)=\operatorname{Tr}e^{-s K^{\rm c}}$
+and $S_{J}^{0}(s)$ for the ground-subtracted free singlet trace
+through the same sectors. For every fixed $s>0$,
+\[
+ \lim_{g\downarrow0}\sup_{J\ge2,\ 0\le\sigma\le1}
+     |S_{J,\sigma}^{\rm c}(s)-S_J^0(s)|=0 .
+\]
+This holds also at $J=\infty$. In particular the comparison
+satisfies~\eqref{excllow}--\eqref{exclup} at the times above,
+taking the time sufficiently large in the general case.
+\end{prop}
+\begin{proof}
+On the $N$-particle space the norm of the connection coefficient
+is at most $C_t gN$. Use
+\[
+ (N+1)^{-1}\|\partial\psi\|^2
+  \le 2\|\nabla^{\cal A}\psi\|^2+C_t g^2 N\|\psi\|^2 .
+\]
+As $F_M\ge F_0/2$ on decreasing $a$ and $F_0\ge f I$, absorb
+the last cost in the fast energy for small $g$. The confinement
+and ellipticity of~\eqref{dressform} give the form lower bound
+\[
+ {\mathfrak c}_{J,\sigma}\ \ge\
+ c_t\left\{\frac{-\Delta_q}{N+1}+|q|^2+\dd\Gamma(F_0)\right\}
+\]
+for some $c_t>0$. For a trace upper bound, extend the comparison
+on the right to the whole base and remove the colour restriction,
+using min--max. The scalar oscillator trace at fixed positive
+time costs at most $C_{t,s}(1+N)^{9/2}$ by dilation. Subtracting
+$e_g$ costs a bounded factor. Half the fast exponential absorbs
+the polynomial in $N$; the sum of the other half is bounded by
+the free fast partition product, finite at every positive time.
+
+\newpage
+This bounds $S_{J,\sigma}^{\rm c}(s/2)$ uniformly. The trace
+from energies above $L$ at time $s$ therefore costs at most
+$C_{t,s}e^{-sL/2}$. Below $L$ only bounded particle numbers and
+bounded sector indices contribute: each individual sector
+occupation is preserved and $F_M|_j\ge c_t j I$. For those
+finitely many occupation lists the form comparison at number
+one works with a constant depending on the list, since the
+connection and the frequency differences are sums over its
+particles. The same oscillator compactness gives convergence
+of every fixed low count and its eigenvalues, choosing $L$
+off the free spectrum. Uniformity in $J$ follows since only
+finitely many truncations of these lists occur. Send $L$ to
+infinity after taking the small-coupling limit.
+
+For the ratio use the trace convergence at $\tau,2\tau$.
+Every finite free ratio is at most the full ground-subtracted
+free trace $S_\infty^0(\tau)$. Its difference from the full
+ratio is bounded above by
+\[
+ S_\infty^0(\tau)\big(1-S_\infty^0(2\tau)^{-1/2}\big)
+ \le \tfrac12 S_\infty^0(\tau)\big(S_\infty^0(\tau)-1\big)^2.
+\]
+The right side is $O(x^4)$, less than $a_*/4$ for sufficiently
+large time and also at the explicit time by the free bound
+$S_\infty^0(\tau)\le1+4x^2$. The retained trace converges
+by Theorem~\ref{exclmode} and the chart count.
+\end{proof}
+
+\textbf{What remains in Statement~\ref{b:m3}.}
+I have proved exclusion with the moving fast slice and every
+occupation number in~\eqref{exclmodel}. I have not bounded the
+interaction that changes these occupations or the states outside
+the chart for the physical Hamiltonian. One precise remaining
+target, given the retained first-time estimate, is the upper
+bound~\eqref{exclup}. In logarithms it concerns
+\[
+          \log Z_\Lambda(\tau)-\tfrac12\log Z_\Lambda(2\tau).
+\]
+Any contribution proportional to the length of the time interval
+cancels before estimation. A contribution from an extra low state
+need not cancel. Neither the local logarithm in
+Theorem~\ref{dressshell} nor a finite difference of two excitation
+energies bounds this expression. Exclusion alone would still
+leave the level shifts and their convergence to be proved.
+
+For the shell formulation of Section~6, let $m$ index successive
+cutoffs. Compare to~\eqref{exclmodel} at any corresponding
+$J_m\ge2,\sigma_m$. Write $l_m(s)$ for the physical log trace
+minus the comparison log trace, and put
+\[
+ r_m=l_m(\tau)-\tfrac12 l_m(2\tau),\qquad
+ h_m(s)=l_{m+1}(s)-l_m(s).
+\]
+Then for every last shell $M$,
+\[
+ r_M\le r_{m_0}+\sum_{m\ge m_0}
+             [h_m(\tau)-\tfrac12 h_m(2\tau)]_+ .
+\]
+If the right side has nonpositive upper limit as $g\downarrow0$,
+Proposition~\ref{excltrace} gives~\eqref{exclup} along these cutoffs.
+Indeed the physical ratio is the comparison ratio times $e^{r_M}$.
+For example, an initial $o(1)$ upper error and positive parts
+bounded by $C_t g^2 2^{-m}$ would suffice. No bound on the
+absolute value of either log trace increment is needed. The
+estimate of those positive parts in the physical theory is open.

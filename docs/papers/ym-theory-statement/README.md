@@ -1,5 +1,11 @@
 # The Lowest Note
 
+The [27 December 2026 working revision](2026-12-27/) contains the
+[407-page manuscript](2026-12-27/the-lowest-note.pdf) through D.49.
+[What the finer fields cost](../../research/what-the-finer-fields-cost-2026-12-27.md)
+separates the static sign question from the second-order refinement
+bound and the remaining fixed-coupling problem.
+
 The [26 December 2026 working revision](2026-12-26/) contains the
 [157-page manuscript](2026-12-26/the-lowest-note.pdf), source, arithmetic
 checks and archived evidence. Appendix B proves the weaker partial-sum

@@ -1,0 +1,385 @@
+\clearpage
+\subsection{The range proportional to stretch}\label{sec:linscale}
+
+Equation~\eqref{beyondmoving} locates a coefficient beyond all
+fixed multiples of $\sqrt{|t|}$. I now change the scale of the
+spin itself. Use $z=N\eta$, not $y=N\xi$. The pole of order
+$1/\xi$ is carried by a profile on this second scale.
+
+For $p\ge1$ write $R_p=(1+2pz+z^2)^{1/2}$, continued from
+the positive axis. In particular $R_1=1+z$. Put
+\[
+ {\cal M}f=\sum_{k=1}^\infty
+ \left(f(2k+1)-\frac12\int_{2k}^{2k+2} f(p)\,\dd p\right).
+\]
+Each difference is formed before summation. Define
+\begin{equation}\label{linprimitive}
+ {\cal P}(z)=1+z+\frac{z^2}{6}
+                +\frac{1-R_2^3}{6z}+{\cal M}R_p .
+\end{equation}
+The first cell has deliberately been left out of $\cal M$.
+On $\arg z=2\pi/3$ the polynomial under the square root
+vanishes at $p=1/2$, $|z|=1$. The spectrum contains no
+such slot. Integrating that cell before continuation would
+require a separate branch argument.
+
+\begin{theorem}[The second scale]\label{linscale}
+On either of the two rays, locally uniformly for $z$ away
+from zero and infinity, take $\eta=z/N$, $\xi=\sqrt\eta$.
+Then
+\begin{align}
+ \lim_{N\to\infty}\frac{G_N-N\Delta(N\xi)}{\xi}
+          &={\cal P}'(z),\label{linlimit}\\
+ {\cal P}'(z)&=-1/6+O(|z|)\quad(z\to0),\qquad
+ {\cal P}'(z)=O(|z|^{-2})\quad(|z|\to\infty),\nonumber\\
+ \int_0^{\omega\infty}{\cal P}'(z)\,\dd z&=-1/6 .\label{linmass}
+\end{align}
+Here $\omega=1$ or $\exp(2\pi\mathrm i/3)$.
+\end{theorem}
+
+The integral is an iterated limit of sums over
+$\epsilon/r\le N\le L/r$, first sending $r$ to zero at
+fixed $\epsilon,L$, then widening the interval. It gives
+the coefficient in~\eqref{beyondmoving} without using that
+equation to evaluate the integral.
+
+\newpage
+\paragraph{The physical response on this scale.}
+Use the right-block notation of Propositions~\ref{signedspin}
+and~\ref{heavyspin}. In this proof $z$ is confined to a compact
+subinterval of either open ray. Constants may depend on that
+interval. Set $k=\ell-|m|$ in an ordinary slot, $q=1+k$.
+At a fixed distance $k$ from either end,
+\[
+ d_m\longrightarrow z^2+2(2k+1)z,\qquad
+ 2\eta m\longrightarrow\pm z .
+\]
+Uniformly, $|d_m|\asymp q$, $|1+d_m|\asymp q$, and adjacent
+$d_m$ differ by $O(1)$. For large $k$ the first two bounds
+follow from $Q_m\asymp Nq$ and bounded $|\eta m|$; at bounded
+$k$ use the displayed limit and the factorization of $R_p^2$
+with two nonnegative real roots in $-z$. Physical frequencies
+are of order $\sqrt q$, including the two extremes with $q=1$.
+All slot projections are bounded. Indeed for large $q$ use
+\eqref{psprojector} and the gradient column, and for bounded
+$q$ use the nonzero limiting denominators. The only heavy
+frequency in an end slot is $2+2\eta\ell$.
+
+\begin{prop}[A cancellation at order $1/N$]\label{linheavy}
+At $\eta=z/N$,
+\[
+ Z_{2,N}=(\tr 2\sqrt{1+D_x})''+o(1/N).
+\]
+\end{prop}
+\begin{proof}
+First the signed trace is $O(N^{-2}(1+\log N))$.
+In~\eqref{signedspintrace} the per-slot error now costs
+$O(|c|^2/q)$, $c=2\eta$. For large $q$ the full inverse costs
+$O(q^{-1/2})$, the deleted insertion $O(|c|q^{-1/2})$,
+and the opposite-sign frequency difference is $2+O(q^{-1/2})$.
+Thus the divided difference of the signed square-root derivative
+costs at most $O(1/q)$, and the scalar column term costs
+$O(q^{-3/2})$. At bounded $q$ a conflicting frequency equality
+would require $R_{p+2}-R_p=\pm2$ for $p\ge1$. Squaring twice
+would give $p=-1$, since $R_p^2=(z-1)^2$ would follow.
+In the exact edge identity of Proposition~\ref{signedspin},
+$a,b'$ are bounded and $X=O(q)$. The remainder is therefore
+$O(|c|q^{-3})$ before the outer $c$, and the two boundary
+terms cancel to $O(|c|)$.
+
+\newpage
+The two extreme sign corrections are $-4/N+O(N^{-2})$:
+use the same rational expression as in~\eqref{movingtransverse}
+with $2\eta\ell$ now tending to $z$. To find the heavy correction
+I keep the full multiplier $J_\lambda$ of
+Proposition~\ref{heavyspin}. Write $a=2\eta m$, $l=\lambda+c$.
+Solving its two transverse equations gives the row multipliers
+\[
+ J_\lambda=j_a(\lambda)T_2+\tilde j_a(\lambda)T_3,\qquad
+ j_a=-\frac{l+a^2/\lambda}{l^2-a^2},\quad
+ \tilde j_a=-\frac{\mathrm i a(1+l/\lambda)}{l^2-a^2}.
+\]
+Here $S_i v=\mathrm i e_i\times v$ in Cartesian components.
+The multipliers act on the left. With $R=\sqrt{1+d}$ put
+\[
+ f_a(d)=\frac{j_a(-1-R)}{2R}+\frac{1}{2R(1+R)},\qquad
+ g_a(d)=\frac{\tilde j_a(-1-R)}{2R}.
+\]
+The first term in $f_a$ is the curl residue, the second the
+magnetic correction. Define $b_{mn}=(B_0)_{mn}(B_0)_{nm}$
+where $B_0=2\xi J_2$, and
+$d_{mn}^*=(B_0)_{mn}(B_3)_{nm}$ where $B_3=2\xi J_3$.
+The second product is antisymmetric in $m,n$. Only adjacent
+slots enter. The heavy correction, namely
+$2W_{\rm h}''-(\tr 2\sqrt{1+D_x})''$, equals
+\begin{align}
+ &4c\sum_m L_m+O(|c|^2(1+\log N)),\label{linres}\\
+ L_m={}& f_a(d_m)+2\sum_{n\sim m}
+ \{b_{mn}f_a^{[1]}(d_m,d_n)
+       +d^*_{mn}g_a^{[1]}(d_m,d_n)\}.\nonumber
+\end{align}
+In particular the multiplier $a$ is held at the starting
+row in both arguments, not evaluated anew at the other slot.
+
+To verify~\eqref{linres}, use the determinant expansion in
+Proposition~\ref{heavyspin} before approximating $J_\lambda$.
+The curl term is the residue of
+$-cx\tr((\lambda^2+2\lambda-D_x)^{-1}J_\lambda)$.
+Differentiation of $T_2$ gives the diagonal term, and
+differentiation of the resolvent inserts $2B_0$ between two
+scalar resolvents. Cyclically start at the multiplier. The
+residues at the two heavy roots are exactly the displayed
+divided difference. The logarithmic derivative contributes
+the same formula with multiplier $1/(2R(1+R))$ on $T_2$.
+
+\newpage
+Here are details justifying the errors in this expansion when
+the contour is no longer bounded independently of $N$.
+Compute residues for each closed string of at most two
+insertions, enclosing only its heavy roots. This is legitimate
+by linearity in the finite trace, since the other poles of a
+string are not heavy roots. For bounded $q$ this follows from
+the limiting list: $R_p=-R_{p'}$ would force $p=p'$ and
+then $R_p=0$. The heavy roots do not meet the extremes, and
+$1+R_p$ cannot equal $\tau z$ with $-1\le\tau\le1$. Indeed
+$(1-\tau^2)z=-2(p+\tau)$ would be required, and the exceptional
+$\tau=-1,p=1$ has the wrong branch. For large $q$ the linked
+heavy roots are $O(q^{-1/2})$ apart. On a circle of small
+fixed relative radius about one of them, $|\lambda|\asymp\sqrt q$,
+$|\lambda^2+2\lambda-d|\asymp q$ for each linked slot, and
+$|j_a|+|\tilde j_a|=O(q^{-1/2})$. For large $q$ the linked
+opposite roots lie on the other side of $\Re\lambda=-1$,
+since the square roots then have arguments close to
+$\arg(z)/2$. This last separation is not used at bounded
+$q$. Only the poles of the given string matter when the
+contour is moved.
+
+On that circle $J_\lambda=O(1)$ and its field derivative costs
+$O(q^{-1/2})$. The quadratic log determinant term therefore
+costs $O(|c|^2q^{-3/2})$ including contour length. For the
+magnetic logarithm the first derivative error before multiplication
+by $c$ is $O(|c|/q)$, since its contour has the additional
+factor $1/\lambda$. In the physical compression argument the
+off-diagonal columns cost $O(|c|q^{-1/2})$ and each curl
+resolvent $O(q^{-1/2})$. Thus the deletion error in the heavy
+sum and the magnetic test costs at most $O(|c|^2/q)$ per slot.
+For the magnetic square and second insertion in
+\eqref{signedcompression} use the divided differences of the
+signed branch on physical slots. These
+cost $O(1/q)$ even for a light and a heavy state, as in the
+signed trace estimate. For the heavy-only test use zero on
+the light state; the same divided-difference bound applies.
+These estimates also follow at bounded $q$ by compactness.
+Summation gives the stated error.
+
+\newpage
+For large $q$, $f_a(d)=1/d+O(q^{-3/2})$ and
+$g_a(d)=O(q^{-3/2})$. One derivative improves each remainder
+by $q^{-1}$ on linked arguments, by the same relative disks.
+Since $2\sum_{n\sim m}b_{mn}=d_m-a^2$ and
+$|d_{mn}^*|=O(q)$, the $1/d$ term in~\eqref{linres} cancels
+to $O(q^{-2})$:
+\[
+  1/d_m-2\sum_{n\sim m} b_{mn}/(d_md_n)=O(q^{-2}).
+\]
+Consequently $L_m=O(q^{-3/2})$ uniformly. We may sum the
+two end limits by domination.
+
+At one end write $d_k=z^2+2(2k+1)z$ for the limiting argument
+and $f_k$ for the limiting $f_{\pm z}(d_k)$ at $c=0$. The
+link to $k+1$ has $b_{k,k+1}\to z(k+1)$; the other has
+limit $zk$. Since $d_{k+1}-d_k=4z$, the part with $f$ tends to
+\[
+ f_k+\tfrac12\{k(f_k-f_{k-1})+(k+1)(f_{k+1}-f_k)\}.
+\]
+Its sum from $0$ to $K$ is $(K+1)(f_K+f_{K+1})/2$,
+which tends to $1/(4z)$. The $g$ terms cancel in the limiting
+sum by antisymmetry: the parameter $a$ is now constant on
+the end and the series is absolutely convergent. The two ends
+therefore give $1/(2z)$. It follows that~\eqref{linres} is
+$4/N+o(1/N)$. This cancels the two extreme corrections and
+proves the proposition.
+\end{proof}
+
+\paragraph{The remaining scalar sum.}
+Set $h=1/N$, $v=2m/N$, $Y=Nz$, $C_0=1+Y-\eta$,
+$D_0=Y(1-\eta)$ and $f(v)=(C_0-D_0v^2)^{-1/2}$.
+The scalar derivative formula used in Theorem~\ref{secondprofile}
+is linear in $f$ and its first divided difference in $d$.
+Split $f$ smoothly into a central part supported in $|v|<3/4$
+and an edge part $f_e$ supported in $|v|>1/2$, equal to $f$
+near the ends. Use an even fixed partition.
+
+\newpage
+For the central part $f_c$ the trace is the midpoint sum of
+\[
+ 2f_c-\frac{1-v^2}{(1-\eta)v}\,f_c'
+\]
+up to $O(N^{-3/2})$ in total. Indeed each derivative in $v^2$
+is $O(N^{-1/2})$ on this support. Expand the two neighbouring
+divided differences in $v^2$; their first displacements cancel
+up to $O(h^2)$ and the sum of the second-order errors costs
+$O(Nh^2/\sqrt N)$. The same bound covers midpoint integration.
+At zero use the even limit, also for a repeated central pair.
+
+For $f_e$ sum the first differences by parts. The coefficient
+of $f_e(v)$ is exactly
+\[
+ \frac{1-2\eta-1/(v^2-h^2)}{1-\eta}.
+\]
+In fact the coefficient of $f_e(v)-f_e(v+2h)$ before summation
+is $2(\ell(\ell+1)-m(m+1))/((1-\eta)(2m+1))$;
+both outer links vanish. Replacing $v^2-h^2$ by $v^2$ costs
+$O(N^{-3/2})$ since $\sum|f_e|=O(\sqrt N)$. This is the
+coefficient obtained by integrating the central expression by
+parts as well. With $u=1-2/N$ the combined continuous term is
+therefore
+\begin{align*}
+ I_N&=\frac N{1-\eta}\operatorname{fp}\int_0^u
+       (1-2\eta-v^{-2}) f(v)\,\dd v\\
+ &=\frac N{1-\eta}\left\{
+ \frac{1-2\eta}{\sqrt{D_0}}\arctan\frac{u\sqrt{D_0}}{R}
+                       +\frac{R}{C_0u}\right\},
+ \qquad R=\sqrt{C_0-D_0u^2}.
+\end{align*}
+The finite part adds $f(0)/\epsilon$ at the lower limit
+$\epsilon$. It is just integration by parts on the central
+piece, with no boundary at the cut $u$ since that piece has
+already vanished. For the edge piece we integrate its
+coefficient, not its derivative. Continue from positive $z$;
+on $0\le v\le u$ the polynomial under the root factors with
+nonnegative real factors in $-z$ for large $N$. Equivalently
+the arctangent is $\pi/2-\arctan(R/(u\sqrt{D_0}))$ on compact
+subintervals by continuation.
+
+\newpage
+Let $p=N(1-v)$ at the upper end, and let
+$\varphi(p)=(p+z)/R_p$. The two omitted outer midpoints
+together contribute $-4\varphi(1)/N+O(N^{-2})=-4/N+O(N^{-2})$.
+On $p\ge2$, the remaining midpoint error multiplied by $N$
+tends to $-4{\cal M}\varphi$, including both ends.
+Indeed the scaled edge summand
+\[
+ N\frac{1-2\eta-v^{-2}}{1-\eta}\,f_e(v)
+ \longrightarrow -2\varphi(p)
+\]
+has second $p$ derivative bounded by $C(1+p)^{-3/2}$.
+On the support its rational prefactor before $f_e$ is
+$O(1+p)$ with first two derivatives $O(1)$ and
+$O((1+p)^{-1})$. The square-root inverse costs
+$O((1+p)^{-1/2})$ with one power gained per derivative;
+cutoff derivatives cost $O(1/N)$. Extend the edge summand by
+zero before summing the midpoint errors. This proves domination
+of the cell differences, not of the values separately.
+
+In $I_N$, $R\to R_2$, and expansion of the last display for
+the arctangent gives
+\[
+ N\left(I_N-\frac{\pi}{2\xi}(1-\eta/2)\right)
+ \longrightarrow \frac{R_2(z^2-1)}{z^2}+\frac{R_2^3}{3z^2}.
+\]
+For the term linear in $R$ use
+$1/C_0-(1-2\eta)/D_0$ before taking its limit.
+By Proposition~\ref{linheavy} these three terms give all the
+transverse corrections at this order.
+
+\paragraph{Completion of Theorem~\ref{linscale}.}
+The axial response $Z_{1,N}$ is $O(\sqrt N)$ by the single
+and pair kernels, each $O(q^{-1/2})$ on large slots.
+$A_N$ and $P_{{\rm ax},N}$ cost $O(N^{-2})$ by
+\eqref{polepart} and $Q_m\gtrsim Nq$. Thus all axial terms
+in $G_N/\xi$ tend to zero on this scale.
+Now $\eta\beta_0=-\pi/8+\pi\eta/16-\xi^3/3+O(|\eta|^2)$
+and $\Delta(y)=1/(6y^3)+O(|y|^{-5})$. Hence the limit in
+\eqref{linlimit} is
+\[
+ \frac z3-\frac1{6z^2}-\frac{R_2(z^2-1)}{4z^2}
+       -\frac{R_2^3}{12z^2}+1+{\cal M}\varphi
+ ={\cal P}'(z).
+\]
+
+\newpage
+To see the endpoints of this primitive, note that
+$|R_p|^2\gtrsim 1+p|z|+|z|^2$ for $p\ge2$ in the closed
+sector between the rays and in a slightly larger sector.
+Factor $1+2pz+z^2$ into two factors $1+\lambda z$ with
+$\lambda>0$. The midpoint errors and their derivatives
+therefore converge normally on compact subsets off zero.
+With mesh two, one midpoint correction gives
+\[
+ {\cal M}R_p=\frac{z}{12R_2}
+    +O\left(\int_2^\infty\frac{3|z|^3}{|R_p|^5}\,\dd p\right)
+ =\frac{z}{12R_2}+O\left(\frac{|z|^2}{(1+|z|)^3}\right).
+\]
+For example subtract the endpoint derivative correction on
+each cell; the difference vanishes on quadratic polynomials
+and is bounded by a constant times the integral of the absolute
+third derivative there. The boundary derivative at infinity
+is zero. At zero the elementary part of~\eqref{linprimitive}
+is $-z/4+O(|z|^2)$, and at infinity it is
+$-1/4+O(|z|^{-1})$. Thus
+\[
+ {\cal P}(z)=-z/6+O(|z|^2)\quad(z\to0),\qquad
+ {\cal P}(z)=-1/6+O(|z|^{-1})\quad(|z|\to\infty).
+\]
+Cauchy's estimate on disks of radius proportional to $|z|$
+gives the derivative bounds and integration gives~\eqref{linmass}.
+Uniformity on each compact interval proves the Riemann sum assertion
+since $\xi^2=\eta$ is the step in $z$.\hfill$\square$
+
+\begin{plain}
+At the first scale the centered profile gives $43\pi/96$.
+At the second scale the profile starts at the value $-1/6$
+left by the first one and has integral $-1/6$. In particular
+the contribution in~\eqref{beyondmoving} is recovered on
+intervals of spins proportional to stretch in the stated
+iterated limit. This does not bound the separate errors between
+the scales. Cancellation of two uncontrolled errors is still
+possible.
+\end{plain}
+
+\clearpage
+\begin{cor}[One comparison on both scales]\label{bothscales}
+For the first interval of Proposition~\ref{rootjoin} put
+\[
+ D_N=\frac{{\cal P}((N-1)\eta)-{\cal P}((N-2)\eta)}{\eta},
+ \qquad
+ \widehat C_N=N\Delta(N\xi)+\xi B(N\xi)+\xi D_N ,
+\]
+where $\mathcal P(0)=0$. Use the cell average $D_N$, not
+the derivative at a single point. For $U_N=G_N-\widehat C_N$,
+the following statements hold:
+\begin{align*}
+ \Phi&=W+\sum_{N\ge2}U_N,\qquad
+       \sup_{0<r\le3/250}|W|<1/2,\\
+ \sum_{2\le N\le T/\sqrt r}|U_N|
+   &=O_T(\sqrt r(1+|\log r|)),\\
+ \sqrt r\sum_{\epsilon/r\le N\le L/r}|U_N|&=o(1)
+           \qquad(0<\epsilon<L<\infty).
+\end{align*}
+Here $W$ is exactly the sum bounded in Theorem~\ref{movbound}.
+\end{cor}
+\begin{proof}
+The derivative estimate at infinity ensures absolute convergence
+of the cell averages for fixed $r$. Their sum telescopes to
+$-1/(6\eta)$ by~\eqref{linmass}, just as for $-p_N/6$.
+Thus the change in the complete comparison is zero. The
+strict uniform margin follows from the numerical constants
+in Theorem~\ref{movbound}. On the first range
+$D_N=-1/6+O_T(Nr)$, which is all that was used for the
+absolute error estimate in that theorem. On the second,
+$D_N-\mathcal P'(N\eta)=o(1)$ uniformly by continuity on
+compact intervals. Also $B(N\xi)=O_{\epsilon,L}(r)$ there.
+Equation~\eqref{linlimit} therefore gives $U_N=o(\sqrt r)$
+uniformly, and there are $O_{\epsilon,L}(1/r)$ terms.
+\end{proof}
+
+\begin{plain}
+The factor $\sqrt r$ in the last line is essential to what
+has been proved. The sign test needs an unscaled estimate.
+One sufficient bound is $|\sum_{N\ge2} U_N|\le 3/2$ on
+$0<r\le3/250$. This must include the intervening spins,
+the part above $L/r$, and the error on the second scale
+without that factor. The outer integral is a separate
+requirement. Neither is supplied by the two limiting masses.
+\end{plain}

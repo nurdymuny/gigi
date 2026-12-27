@@ -5,8 +5,9 @@ docs/research/the-shell-form-of-the-signed-comparison-2026-12-27.md.
 Reproduce with python3 -I scripts/lowest_note_d11_lattice.py stage1|stage2|stage2b|explicit,
 python3 -I scripts/lowest_note_d11_two_chord.py check|converge|run disk|run sphere|refine disk|refine sphere,
 python3 -I scripts/lowest_note_d11_pert.py check|explicit, python3 -I scripts/lowest_note_d11_shells.py,
-python3 -I scripts/lowest_note_d11_refine.py check|fit refine_grid.log, and
-python3 -I scripts/lowest_note_d11_pert2.py check|extra|grid N (refine_grid.log is grid 1..10).
+python3 -I scripts/lowest_note_d11_refine.py check|fit refine_grid.log,
+python3 -I scripts/lowest_note_d11_pert2.py check|extra|grid N (refine_grid.log is grid 1..10), and
+python3 -I scripts/lowest_note_d11_pert3.py check|cubefock|box N|fitbox refine_box.log (refine_box.log is box 1..4).
 
 | file | sha256 |
 |---|---|
@@ -17,6 +18,10 @@ python3 -I scripts/lowest_note_d11_pert2.py check|extra|grid N (refine_grid.log 
 | `pert_explicit_time.log` | `223aa64c05cadaac2f914376d04c6c81c29bb875a610688d51b37932eda03230` |
 | `pert2_check.log` | `4dccf72f751e6751d8786374f2654c020fff165deaec78f946c693f177a23c2e` |
 | `pert2_extra.log` | `65e77c5c039df6f9957ef464b14db887dcb95d673d53bcc30a3c30c556f31a3d` |
+| `pert3_check.log` | `9d2f0a443d444267b1afdc016316c74e7c7233625f195a0ac3a3f89bfa9dbfdf` |
+| `pert3_cube_fock.log` | `1450aade04d11e75b99f32458343e087d806fd61b1c7f03c2e1b0ec6982b1461` |
+| `refine_box_fit.log` | `acb5f9287a94b11c296b9800bbfda101521fe7caf197829c595ecbedd8246e3c` |
+| `refine_box.log` | `b366880ab183031662b6680675a7ce0349986fdae1ca68707a641f74b90e73be` |
 | `refine_disk.log` | `3f4621006a6db6b67632da49518650af0c3a394536f1aeabbf228b4cf40a4dc7` |
 | `refine_fit.log` | `64477b6c7eafd3991b73bbb6dedf76ba109925f06693ef959357cfb24622d828` |
 | `refine_grid.log` | `a924fd30ddc9987d6aa0bcd92e631ce3f9ea3d55c7c36c297a0e38cb5a20e581` |
@@ -29,8 +34,9 @@ python3 -I scripts/lowest_note_d11_pert2.py check|extra|grid N (refine_grid.log 
 | `stage2_separate_cells.log` | `d98252736d9ce8ea2410ff2955583312fd9c3aced4a6dbf8a322ec5d91e363a0` |
 | `stage2b_drifting_width.log` | `d171f0ae2f6144fdb4e0dc88c66e596839b5f8bc64c137dbb2ea538ee3ece7cf` |
 | `scripts/lowest_note_d11_lattice.py` | `adc7d4f556bab6bc7e9b3ab3bd9deda222a9465e68bb56926dbf574357cba344` |
-| `scripts/lowest_note_d11_pert.py` | `0c3ef151f667f1f4a988b775e36c7dac7770b435653a71c2c7bc766abe55ee27` |
+| `scripts/lowest_note_d11_pert.py` | `c352b5e8fba175dd9ecccf936a069a2f3507bdf9eb297ddba8170b776e7701c7` |
 | `scripts/lowest_note_d11_pert2.py` | `53e4c59ac104bdb2375c4cf1aaf7e62bd9d452008d8c4342494028c3e048b52a` |
+| `scripts/lowest_note_d11_pert3.py` | `786c23b7c435a64a04374ff412ae52c6140e7bd64dc41caf8c7fccea24d20940` |
 | `scripts/lowest_note_d11_refine.py` | `0f7c1032c8da19761223d1ebde30571a9bbe72a576896648fba1780f3983141b` |
 | `scripts/lowest_note_d11_shells.py` | `8d18e690c7b48737c31bbb769e5fb3b6d179f66512c5b5ba503eb7b801c60646` |
 | `scripts/lowest_note_d11_two_chord.py` | `a8e07871cbbf67a9d9ce910de4ae3dac6626849c30341e7527ec94025eca0ec7` |

@@ -10,7 +10,7 @@ Written shell by shell, the open input of Proposition D.11 is **one number per s
 - **A running speed of light costs nothing.** It enters as a common dilation of the spectrum, which D.11 pays for with a change of time.
 - **At second order it holds**, from the summable coefficient changes of Theorem D.10.
 - **In the paper's cell family it reproduces D.14–D.16.** With bounded widths, every shell's drop is at most $3\times10^{-12}$ of the whole (D.13) allowance. D.16's drifting width puts 27 to 39 times the whole allowance into its own shell, and nothing anywhere else.
-- **Genuinely coupled shells fall off at the budget's rate.** In a genuine $2+1$-dimensional refinement, every shell adds a rise, not a drop, to the low singlet at second order. The rises shrink like $2^{-m}$ per dyadic shell (below).
+- **Genuinely coupled shells fall off.** In genuine refinements, every shell adds a rise, not a drop, to the low singlet at second order. In $2+1$ dimensions (up to $10\times10$) the rises shrink like $2^{-m}$ per dyadic shell. In $3+1$ dimensions (boxes up to $4\times4\times4$, 528 modes) they shrink by $0.73$ per dyadic shell so far; the asymptotic rate is not yet fixed (below).
 - **The refinement route needs the same estimate.** D.18–D.49 asks for the same thing in two-sided form. Downward displacement of the three levels, leakage, and a complement level coming down all lower the excess; upward displacement does not. Both routes stop at one shared input: the drop per shell at one nonzero coupling, uniformly in the shells.
 
 ## The identity
@@ -136,9 +136,43 @@ What the small lattices add is size, not uniformity. In every complex I can solv
 - anything beyond second order;
 - geometries other than this square.
 
+## The same test in 3+1 dimensions
+
+**The test.**
+- A box of $n\times n\times n$ cubes, again with every link $1$ and every face $2$.
+- In $3+1$ dimensions the bare coupling is dimensionless. At fixed size the physical lowest singlet gap is $G\thinspace L=n\thinspace G_0(n)+g_0^2\thinspace n\Delta(n)+O(g_0^4)$, so the second-order physical coefficient is $n\Delta(n)$.
+- Faces now carry up to four chords.
+- The cube's symmetry makes the lowest spatial mode threefold, so the lowest singlet level is a cluster of six.
+
+**Method.** I extended the engine to degenerate clusters: it forms the full second-order effective Hamiltonian on the cluster from bilinear forms.
+- It reproduces the Fock engine's cluster eigenvalues on the sphere (twofold) and on the tetrahedron with both spanning trees (threefold, pair creation included).
+- It also matches on the $1\times1\times1$ cube, the first test with four-chord faces: both engines give $-1.164562$, $-0.695812$ (twice) and $-0.570812$ (three times).
+- Each face shape is expanded once through order $z^4$ and relabelled. The cubic slices are summed by matrix products. Neither change alters any digit.
+
+| $n$ | modes | cluster of six: second-order shifts $\Delta$ | physical coefficient $n\cdot\overline\Delta$ | shell increment |
+|---|---|---|---|---|
+| 1 | 15 | $-1.1646,\ -0.6958\ (\times2),\ -0.5708\ (\times3)$ | $-0.7114$ | |
+| 2 | 84 | $-0.3951,\ -0.2136\ (\times3),\ -0.1951\ (\times2)$ | $-0.4753$ | $+0.236$ |
+| 3 | 243 | $-0.2246,\ -0.1110\ (\times3),\ -0.0885\ (\times2)$ | $-0.3673$ | $+0.108$ |
+| 4 | 528 | $-0.1528,\ -0.0686\ (\times3),\ -0.0487\ (\times2)$ | $-0.3040$ | $+0.063$ |
+
+- **Every refinement shell is a rise here too.** The coarse cube compresses most, and each refinement reduces the compression.
+  - Cluster mean: $-0.711$, $-0.475$, $-0.367$, $-0.304$.
+  - Most compressed singlet: $-1.165$, $-0.790$, $-0.674$, $-0.611$.
+  - Relative to the free gap, the compression per unit $g_0^2$ is $0.178$, $0.084$, $0.057$, $0.043$.
+  - No shell lowers the cluster, so for every shell computed the D.11 drop is zero at second order.
+- **The rises shrink, but the asymptotic rate is not fixed yet.**
+  - The increments are $+0.236$, $+0.108$, $+0.063$, falling in the ratios $0.46$ and $0.59$.
+  - Two forms fit $n=2,3,4$ equally well. A leading $1/n$ gives a continuum coefficient of about $-0.08$ (and predicts $-0.65$ at $n=1$, against $-0.71$). A leading $1/\sqrt n$ gives about $+0.11$ (rms $3\times10^{-4}$).
+  - The dyadic shells give $+0.236$ ($1\to2$) and $+0.171$ ($2\to4$), a ratio of $0.73$. That lies between $2^{-m/2}$ ($0.71$) and $2^{-m}$ ($0.5$), and $n\le4$ cannot decide which.
+  - Either way the shells are summable. Since all of them are rises, the drop budget is met trivially at this order.
+- **Comparison with the paper.** At second order the refinement route of D.39–D.49 proves summable costs at the rate $h^{1/10}$, that is $2^{-m/10}$ per dyadic step, on the Berger sphere with its own regulator. In this box the shells fall at least like $2^{-m/2}$. These are different geometries and regulators, so this suggests the proved rate has room; it is not a statement about the Berger computation.
+- **What would settle the rate.** $n=5$ (975 modes) is within reach of the same engine (roughly an hour); $n=6$ (1,620 modes) would take several hours.
+
 ## Files
 
 - `scripts/lowest_note_d11_shells.py`: the cell-family drops. Its log is `research/d11-small-lattices-20261227/shells_cell_family.log`, with hashes in that folder's README.
 - `scripts/lowest_note_d11_refine.py`: builds the gauge-fixed model of any graph from any spanning tree (`check`: $n=1,2$ with several trees, Fock engine).
 - `scripts/lowest_note_d11_pert2.py`: the scalable second-order engine (`check`, `extra`, `grid N`). Its logs are `pert2_check.log`, `pert2_extra.log` and `refine_grid.log`.
 - `refine_trees_fock.log` (from `lowest_note_d11_refine.py check`) and `refine_fit.log` (from `lowest_note_d11_refine.py fit refine_grid.log`).
+- `scripts/lowest_note_d11_pert3.py`: degenerate clusters and the $3+1$-dimensional box (`check`, `cubefock`, `box N`, `fitbox LOG`). Its logs are `pert3_check.log`, `pert3_cube_fock.log`, `refine_box.log` (boxes $n=1,\dots,4$) and `refine_box_fit.log`.

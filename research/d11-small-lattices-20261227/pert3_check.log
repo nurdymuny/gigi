@@ -1,0 +1,6 @@
+sphere           : multiplet d=2, cluster 3; new engine [-0.708333, -0.4375, -0.4375] vs Fock [-0.708333, -0.4375, -0.4375]  (Hermiticity 5.6e-17, linear terms 0.0e+00)
+tetrahedron      : multiplet d=3, cluster 6; new engine [-1.145833, -0.770833, -0.770833, -0.770833, -0.395833, -0.395833] vs Fock [-1.145833, -0.770833, -0.770833, -0.770833, -0.395833, -0.395833]  (Hermiticity 5.6e-16, linear terms 0.0e+00)
+tetrahedron_path : multiplet d=3, cluster 6; new engine [-1.145833, -0.770833, -0.770833, -0.770833, -0.395833, -0.395833] vs Fock [-1.145833, -0.770833, -0.770833, -0.770833, -0.395833, -0.395833]  (Hermiticity 4.4e-16, linear terms 0.0e+00)
+disk             : multiplet d=1, cluster 1; new engine [-0.613987] vs Fock [-0.613987]  (Hermiticity 0.0e+00, linear terms 0.0e+00)
+plaquette        : multiplet d=1, cluster 1; new engine [-0.3125] vs Fock [-0.3125]  (Hermiticity 0.0e+00, linear terms 0.0e+00)
+cube 1x1x1        : chords 5, spatial frequencies [2.0, 2.0, 2.0, 2.44949, 2.44949], d=3; cluster shifts [-1.164562, -0.695812, -0.695812, -0.570812, -0.570812, -0.570812]  (Fock cross-check: mode cubefock)

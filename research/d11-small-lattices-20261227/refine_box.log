@@ -1,0 +1,4 @@
+n=1: chords 5, modes 15, lowest spatial frequency 2.000000 (d=3), free singlet gap 4.000000, cluster shifts [-1.164562, -0.695812, -0.695812, -0.570812, -0.570812, -0.570812], mean -0.711437; n*mean -0.711437; 24.7s
+n=2: chords 28, modes 84, lowest spatial frequency 1.414214 (d=3), free singlet gap 2.828427, cluster shifts [-0.395113, -0.213554, -0.213554, -0.213554, -0.195113, -0.195113], mean -0.237667; n*mean -0.475334; 44.1s
+n=3: chords 81, modes 243, lowest spatial frequency 1.082392 (d=3), free singlet gap 2.164784, cluster shifts [-0.224552, -0.111032, -0.111032, -0.111032, -0.088473, -0.088473], mean -0.122432; n*mean -0.367297; 121.1s
+n=4: chords 176, modes 528, lowest spatial frequency 0.874032 (d=3), free singlet gap 1.748064, cluster shifts [-0.152773, -0.068611, -0.068611, -0.068611, -0.048659, -0.048659], mean -0.075987; n*mean -0.303950; 680.4s

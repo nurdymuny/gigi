@@ -117,7 +117,8 @@ def build(name, Nmax):
             vv = (z - z ** 3 * r2 / 6) * qv * sgn
             s1, v1 = Q
             # U = cos r + i sin r n.sigma: (s1 + i v1.sigma)(s0 + i v0.sigma) = (s1 s0 - v1.v0) + i (s1 v0 + s0 v1 - v1 x v0).sigma
-            Q = (sympy.expand(s1 * s0 - (v1.T * vv)[0]), (s1 * vv + s0 * v1 - v1.cross(vv)).applyfunc(sympy.expand))
+            trunc = lambda e: sympy.Add(*[t for t in sympy.Add.make_args(sympy.expand(e)) if sympy.degree(t, z) <= 4])
+            Q = (trunc(s1 * s0 - (v1.T * vv)[0]), (s1 * vv + s0 * v1 - v1.cross(vv)).applyfunc(trunc))   # orders above z^4 dropped
         Wpoly += b * (1 - Q[0])
     Wpoly = sympy.expand(Wpoly / z ** 2)
     Wc = [sympy.expand(Wpoly.coeff(z, k)) for k in range(3)]                   # W0, W1, W2 (higher orders dropped)

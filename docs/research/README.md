@@ -41,6 +41,8 @@ A running speed of light costs nothing (it is a common dilation). The form holds
 it reproduces D.14–D.16 exactly. It is also the one-sided form of what the refinement route (D.57)–(D.58) needs, so both routes stop at one shared estimate.
 A genuine 2+1-dimensional refinement test (one square subdivided up to 10 x 10, a validated second-order engine) shows that every refinement shell
 adds a rise, not a drop, to the lowest singlet. The rises shrink like 2^-m per dyadic shell, the budget's form.
+The 3+1-dimensional version (boxes up to 4 x 4 x 4, 528 modes, degenerate clusters, checked against the Fock engine on the cube) also
+shows only rises, shrinking by 0.73 per dyadic shell so far.
 Receipts in [`research/d11-small-lattices-20261227/`](../../research/d11-small-lattices-20261227/README.md).
 
 ## 24–25 December 2026: what the square root keeps

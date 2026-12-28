@@ -1,0 +1,512 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.96in,bottom=.98in,headheight=15pt,headsep=19pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,booktabs,tikz,fancyhdr}
+\definecolor{sea}{HTML}{005F5C}
+\definecolor{ink}{HTML}{16262B}
+\definecolor{copper}{HTML}{994420}
+\definecolor{rulegray}{HTML}{C6D5D2}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Two Windows, One Curve: Sharp Sampling Bounds for Compensated Radiation Measurements},pdfauthor={Bee Rosa Davis}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Two Windows, One Curve}
+\fancyhead[R]{\small Davis Geometric}
+\fancyfoot[L]{\small Bee Rosa Davis\quad/\quad Research draft}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{1.1em}
+\setlength\parskip{2pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.055}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\idea}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\RR}{\mathcal R}
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\begin{center}
+{\small\scshape Davis Geometric\qquad Research draft\qquad 28 December 2026}\\[12pt]
+{\LARGE\bfseries Two Windows, One Curve}\\[5pt]
+{\large Sharp sampling bounds for compensated radiation measurements}\\[10pt]
+{\large Bee Rosa Davis}
+\end{center}
+\begin{abstract}
+I study recovery of the change in a symmetric running average across a sixfold range of observation scales. One observer compares a window with its double, the other with its triple. Each reports one signed difference. On a normalized logarithmic interval the admissible comparisons are two complementary translations. For a curve with a known modulus of continuity, I express the exact worst-case uniform error of any finite design as a shortest-path distance. In the absence of reporting error I minimize this distance over all designs, including deterministic adaptive ones. The answer involves both the largest and the smallest gaps of a finite irrational rotation. The second gap enters because the ends of the observation interval represent different physical scales.
+
+For a Lipschitz bound \(K\), exactly thirteen noiseless reports are necessary and sufficient for uniform error at most \(K/20\). I give their scales and the reporting tolerance at which the minimum jumps from thirteen to seventeen. With a positive uniform error allowance per report, a finite design attains the minimax error of all comparisons. For a single noisy radiation record with error radius smaller than the signal radius, no finite design attains that limit. I give a schedule for any positive excess tolerance. The recovered quantity is a relative curve in a fixed angular channel, not its absolute level or an unrecorded tail.
+\end{abstract}
+
+\section{Introduction}
+I can ask an observer to leave the recorder on longer. I can also ask for a different calculation on the same record. Those requests have different costs, and they need not tell me the same thing.
+
+In \emph{What the Radiation Norm Does Not Control} \cite{note}, I combined two time windows so that a constant offset would cancel. The ratio of the widths determined the zeros of the measurement kernel. I now hold the largest available window fixed. If I can afford only a finite number of such calculations, which widths should I ask for? How much could the curve change between the answers without my knowing it?
+
+The distinction matters for the signed response I would keep with a tracked radiation plane. Even a perfect account of the plane does not tell me the cost of recovering that response. Here the cost is a count of scalar measurements. Sections 5--9 give exact counts for the curve model. Sections 11--14 start instead from a bound on the radiation itself.
+
+\sect{What counts as one measurement?}
+Fix a time origin, a real unit angular test and a shear coefficient \(c(u)\) in that test. All windows have the same centre. For \(U>0\) write
+\[
+ I_U=\int_{-U}^U c(u)\dd u,\qquad A(U)=\frac{I_U}{2U},\qquad
+ W_{r,U}=\frac{r I_U-I_{rU}}{r-1}.
+\]
+Here \(U\) is a half-width. The two allowed ratios are \(r=2,3\). In the units used for the sampling problem the report is
+\begin{equation}\label{eq:report}
+ D_r(U)=\frac{r-1}{2rU}\,W_{r,U}=A(U)-A(rU).
+\end{equation}
+One call returns this one number. The observer does not hand back the two raw integrals. If both ratios are requested at one starting width, that costs two calls. These are not counts of detector samples or independent recordings.
+
+\idea{The quantity to recover}
+Fix \(U_0>0\). Require \(U_0\le U<rU\le6U_0\). Put
+\begin{equation}\label{eq:coordinate}
+ x=\log_6(U/U_0),\quad \alpha=\log_6 2,\quad
+ \beta=\log_6 3=1-\alpha,\quad F(x)=A(U_0\,6^x)-A(U_0).
+\end{equation}
+I want a function \(\widehat F\) with \(\norm{\widehat F-F}_\infty\le\tau\) on the \emph{whole} interval \([0,1]\). The convention \(F(0)=0\) costs no measurement. The unknown \(A(U_0)\) has not been measured. A call at \(x\) returns
+\[
+ y=F(x)-F(x+h)+e,\qquad h\in\{\alpha,\beta\},\quad
+ 0\le x\le1-h,\quad |e|\le\delta .
+\]
+The error bound is per normalized report; signs can be adversarial. A raw error bound \(\eta\) on \(W_{r,U}\) instead gives \((r-1)\eta/(2rU)\) at that edge. No stochastic independence is assumed.
+
+\idea{Control between readings}
+Let \(\omega\) be continuous, nondecreasing and subadditive on \([0,\infty)\), with \(\omega(0)=0\). The model class consists of all anchored curves satisfying
+\begin{equation}\label{eq:mod}
+ |F(x)-F(z)|\le\omega(|x-z|).
+\end{equation}
+The most explicit case is \(\omega(s)=Ks\), \(K>0\). For differentiable data,
+\[
+ F'(x)=(\log 6)\left[\frac{c(U)+c(-U)}2-A(U)\right].
+\]
+Thus \(|c|\le C\) throughout the record gives the sufficient bound \(K=2C\log6\). This is a bound per unit of \emph{normalized log scale}. A different bound follows directly from the radiation norm in Section~\ref{sec:shared}.
+
+Without a quantitative constraint, answer every query by zero. After finitely many calls a smooth bump of arbitrary height fits between the finitely many endpoints. It and its negative give the same transcript. Smoothness alone cannot give a finite uniform guarantee.
+
+\sect{Why a factor of six?}
+Before counting readings, it helps to know what \emph{all} of them would determine. In this section only, allow a maximum half-width \(B>U_0\), so that \(0\le x\le L=\log_6(B/U_0)\). Keep the normalization in \eqref{eq:coordinate}.
+
+\idea{The continuous scale result}
+With exact access at every admissible start, a continuous running average is determined up to a constant if and only if \(L\ge1\). This is the two-period criterion of Alonso and Rosenblueth \cite{periods} in these coordinates. Here is a direct argument that also explains the finite design.
+
+On \([0,1)\), set \(T(x)=\{x+\alpha\}\), where braces mean fractional part. Then
+\[
+ T(x)=\begin{cases}
+ x+\alpha,&0\le x<\beta,\\
+ x-\beta,&\beta\le x<1.
+ \end{cases}
+\]
+The first move is a ratio-two call. The second reads a ratio-three call backwards. Identical reports for two curves make their difference invariant under \(T\). Since \(\alpha\) is irrational, every orbit is dense: a rational relation would give \(2^q=6^p\) for positive integers \(p,q\). Continuity on the interval gives constancy, including at 1. For \(L>1\) use overlapping translates of a unit interval.
+
+For \(0<L<1\), the arc \((L,1)\) is missing. Take a point in \((0,L)\) whose orbit avoids both endpoints, and follow the rotation both ways to the first visits to that missing arc. Only finitely many consecutive visible points intervene. Put disjoint translates of one sufficiently narrow smooth bump at these visible points. Its two adjacent translates lie entirely in the missing arc. On every available edge the two bump values agree, so this nonconstant function is invisible. It can be scaled to obey any positive Lipschitz bound.
+
+\idea{These curves can come from packets}
+For a smooth bump profile \(H(x)\) supported in \((0,L)\), extend \(H\) by zero and put \(a(U)=H(\log_6(U/U_0))\). Define the even shear for positive time by \(c(U)=(Ua(U))'\). Integration gives \(A(U)=a(U)\). More generally, extend a smooth profile past the observed interval and cut it off smoothly away from zero and infinity before differentiating. This realizes the profile on the observed scales. The argument does not prescribe a nonlinear source.
+
+\idea{The physical endpoints}
+A rotation is a way to list legal comparisons. It does not identify \(A(U_0)\) with \(A(6U_0)\). The latter difference is measurable by the route \(1\to2\to6\) or \(1\to3\to6\), in units of \(U_0\). In fact
+\[
+ D_2(U_0)+D_3(2U_0)=D_3(U_0)+D_2(3U_0).
+\]
+This is a consistency check for four readings. It cannot measure the common offset.
+
+\sect{The uncertainty of a given set of readings}
+A short extrapolation using the regularity bound has a cost. A measured difference also has a cost: the uncertainty in the report. Both costs are in the units of \(F\).
+
+For a finite design \(E\) of unordered pairs at separation \(\alpha\) or \(\beta\), allow two kinds of steps. A move from any \(x\) to any \(z\) costs \(\omega(|x-z|)\). A measured edge \(e\) can be crossed either way at cost \(\delta_e\), its error bound. Let \(d_E\) be the least total cost. This can be a pseudometric. Write \(\RR(E)\) for the infimum, over reconstructions from these readings, of the worst uniform error over \eqref{eq:mod} and all allowed errors.
+
+\begin{theorem}[Exact error for a fixed design]\label{th:metric}
+\[
+ \boxed{\displaystyle \RR(E)=\max_{0\le x\le1}d_E(0,x).}
+\]
+With at most \(n\) calls, deterministic adaptive selection has the same minimax error as the best fixed design.
+\end{theorem}
+\begin{proof}
+Two curves compatible with the same reports have half-difference \(h\) with \(h(0)=0\). Its change on any step is at most the cost of the step. Thus \(|h(x)|\le d_E(0,x)\). Take the midpoint of the pointwise feasible upper and lower envelopes. These envelopes have the same modulus as the candidates and the midpoint has uniform error at most the displayed radius.
+
+Conversely \(f(x)=d_E(0,x)\) has the required modulus by the triangle inequality. Its changes across measured edges are at most their error allowances. Both \(f\) and \(-f\) can therefore give all-zero reports. At a maximum of \(f\), no single answer can be closer than \(f(x)\) to both. An adaptive algorithm answering the all-zero transcript chooses a definite design. Apply the same argument to that design: both adversaries reproduce the transcript, query by query. A fixed design is itself an allowed strategy.
+\end{proof}
+
+\idea{Reconstruction from the actual readings}
+For a report \(y=F(u)-F(v)+e\), give the directed edge \(v\to u\) length \(y+\delta_e\) and \(u\to v\) length \(-y+\delta_e\). Keep the ordinary costs in both directions. If \(D\) denotes directed shortest distance, the feasible interval at \(x\) is exactly
+\begin{equation}\label{eq:envelope}
+ [-D(x,0),\,D(0,x)].
+\end{equation}
+Indeed the bounds follow along paths, and each endpoint function satisfies all constraints by the directed triangle inequalities. A negative cycle means inconsistent data. It suffices to include 0, 1, the query endpoints and \(x\); consecutive unmeasured steps collapse by subadditivity. This is the difference-constraint construction \cite{mit} with the modulus extension principle \cite{mcshane}. The worst case in Theorem~\ref{th:metric} needs no observations to be simulated.
+
+\sect{The exact number without reporting error}
+For \(N\ge1\) put \(P_N=\{\{j\alpha\}:0\le j<N\}\) on the unit circle. Denote its largest and smallest circular gaps by \(G_N,s_N\), including the gap back to zero. Set \(G_1=s_1=1\). Any consecutive block of \(N\) integer indices gives the same gaps up to rotation. In particular
+\[
+ s_N=\min_{1\le j<N}\dist(j\alpha,\mathbb Z)\qquad (N\ge2).
+\]
+Let \(R_n(\delta)\) be the best worst-case error using at most \(n\) calls with common error allowance \(\delta\).
+
+\begin{theorem}[Sharp sampling formula]\label{th:gap}
+For \(n\ge1\),
+\begin{equation}\label{eq:sharp}
+ \boxed{\displaystyle R_n(0)=
+ \omega\!\left(\min\left\{\frac{G_n}{2},
+    \max\left(\frac{G_{n+1}}2,s_{n+1}\right)\right\}\right).}
+\end{equation}
+Also \(R_0(0)=\omega(1)\). For \(0<\tau<\omega(1)\), let \(M\) be the first \(N\ge1\) with \(\omega(G_N/2)\le\tau\). The minimum is \(M-1\) calls if \(\omega(s_M)\le\tau\), and \(M\) otherwise.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+Write \(x_j=\{j\alpha\}\) for any integer \(j\). A step between consecutive indices has length \(\alpha\) or \(\beta\) on the physical interval. To sample a block of consecutive indices containing zero, follow the steps outwards from zero. At each step query the smaller coordinate, using the corresponding ratio. Reverse the sign of the difference when appropriate.
+
+\emph{Include the endpoint.} For \(n\ge2\) take \(x_0,\ldots,x_{n-1}\) at a cost of \(n-1\) calls. From \(x_1=\alpha\) reach 1 with one more call. The segment now has gaps at most \(G_n\), and every point is within \(G_n/2\) of a known value. One can equally centre the index block about zero and join 1 from \(x_1\) or \(x_{-1}\).
+
+\emph{Leave the endpoint unmeasured.} Take the \(n\) steps from zero in one direction. Choose the sign so that a point attaining \(s_{n+1}\) lies at \(1-s_{n+1}\). Interior gaps cost at most half the largest gap in distance. The final interval has a known value at only one end and costs its entire length \(s_{n+1}\). Apply \(\omega\) to these radii. For \(n=1\) this second construction alone suffices since \(s_2=\alpha<1/2\) and \(G_2=\beta\).
+\end{proof}
+
+The minimum-count rule follows from \eqref{eq:sharp}, monotonicity of \(G_N\) and density of the rotation. When \(M=1\) the single-call construction applies. The harder question is whether disconnected comparisons, followed by interpolation, can beat both designs.
+
+\sect{Why other placements cannot do better}\label{sec:lower}
+Take the graph on 0, 1 and the endpoints of the calls. Include every ordinary edge and every measured edge, distinguishing parallel edges. Choose one shortest-path tree from 0 for the nonnegative costs of Theorem~\ref{th:metric}. Zero lengths cause no difficulty: among shortest paths minimize the number of edges when choosing predecessors.
+
+Give the root index zero. Carry its index unchanged over ordinary edges. On a measured edge add one for displacement \(+\alpha\) or \(-\beta\), and subtract one for the reverse. If a vertex \(v\) has index \(m_v\), the total signed displacement of just its measured steps is \(m_v\alpha\) modulo one. All indices form a consecutive interval \(J\) containing zero. With \(n\) measured edges, \(|J|\le n+1\).
+
+The important point is that \emph{one tree serves every target}. Complete a path to \(x\) with a final ordinary step from a tree vertex. This suffices because after the last measured edge ordinary steps can be combined. The ordinary steps must cover at least the circular distance from \(x\) to the ideal point \(x_{m_v}\). There are at least \(|m_v|\) measured steps. Thus for common error allowance \(\delta\),
+\begin{equation}\label{eq:tree}
+ d_E(0,x)\ \ge\
+ \min_{m\in J}\left\{|m|\delta+\omega\big(\dist_{\T}(x,x_m)\big)\right\}.
+\end{equation}
+Here \(\dist_{\T}(s,t)=\min_{\ell\in\mathbb Z}|s-t-\ell|\). The inequality follows from subadditivity and monotonicity. Only this lower estimate has identified the endpoints of the interval.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:gap}]
+Set \(\delta=0\). If \(|J|\le n\), the midpoint of a largest circular gap gives error at least \(\omega(G_n/2)\) by \eqref{eq:tree}. If \(|J|=n+1\), the same argument gives at least \(\omega(G_{n+1}/2)\). There is a second restriction in this case.
+
+Every one of the \(n\) measured tree edges must introduce a distinct new index when traversed from parent to child. In particular no such edge ends at index zero. On a tree path followed by a last ordinary step to the physical endpoint 1, either there was no measured step, costing at least \(\omega(1)\), or the final index \(m\) is nonzero. In the latter case \(1\le |m|\le n\), so the ordinary steps cost at least \(\omega(s_{n+1})\). Taking the better of the two cases for \(|J|\) proves the lower bound.
+\end{proof}
+
+\idea{Regularity of the adversaries}
+For \(\omega(s)=Ks\) one can restrict to smooth anchored curves with the same slope bound without changing the finite-design supremum. Shrink the distance witness by \(1-\varepsilon\), extend it constantly beyond the interval, and mollify. Restore its shrunken values at the finitely many distinct endpoints and the anchor by fixed disjoint smooth bumps. Their derivative cost tends to zero with the mollification radius, so the slack suffices. Let \(\varepsilon\downarrow0\). Section 3 realizes these curves by smooth packets, without imposing a separate radiation budget.
+
+\sect{Which thirteen readings?}\label{sec:schedule}
+Take \(\omega(s)=Ks\), and fix the absolute tolerance \(\tau=K/20\). It is not a percentage of an unknown signal. Table~\ref{tab:route} specifies a design before seeing the curve. The entries are half-widths divided by \(U_0\). An arrow costs one reading; its direction specifies the order in which I recover the values. For a move from a smaller width to a larger one, subtract the report from the known value. For a move back, add it.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Route & Half-widths, in units of \(U_0\) & Calls\\ \midrule
+Positive indices & \(1\to2\to4\to4/3\to8/3\to16/3\to16/9\)&6\\[2pt]
+Negative indices & \(1\to3\to3/2\to9/2\to9/4\to9/8\to27/8\)&6\\[2pt]
+Physical endpoint & \(2\to6\)&1\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:route}
+{\small Table \thetable. Seven ratio-two calls and six ratio-three calls.}
+\end{center}
+
+\noindent In order of increasing width, the indices are
+\[
+ 0,-5,3,-2,6,1,-4,4,-1,-6,2,-3,5,\ \text{end}.
+\]
+The last entry means \(x=1\), not index 1. Write
+\[
+ u=8\alpha-3,\qquad v=2-5\alpha,\qquad w=u-v=13\alpha-5 .
+\]
+The sorted gaps are eight copies of \(v\) and five of \(u\). In what follows it suffices to use
+\begin{equation}\label{eq:bounds}
+\begin{aligned}
+ .38685280&<\alpha<.38685281, & .09482&<u<.09483,\\
+ .06573&<v<.06574, & .02908&<w<.02909.
+\end{aligned}
+\end{equation}
+For a rational certificate, use \(\log t=2\sum_{j=0}^{19}z^{2j+1}/(2j+1)+r\), \(z=(t-1)/(t+1)\), \(0<r\le2z^{41}/[41(1-z^2)]\), for \(t=2,3\), and divide \(\log 2\) by their sum with outward bounds.
+
+\begin{center}
+\begin{tikzpicture}[x=15.1cm,y=1cm,font=\small]
+ \def\aa{.3868528072}
+ \foreach \i/\j/\clr in {0/-5/sea,-5/3/copper,3/-2/sea,-2/6/copper,6/1/sea,1/-4/sea,-4/4/copper,4/-1/sea,-1/-6/sea,-6/2/copper,2/-3/sea,-3/5/copper,5/0/sea}{
+   \pgfmathsetmacro{\xx}{\i*\aa-floor(\i*\aa)}
+   \pgfmathsetmacro{\yy}{\j==0 ? 1 : \j*\aa-floor(\j*\aa)}
+   \draw[\clr,thick] (\xx,0)--({(\xx+\yy)/2},{12*(\yy-\xx)/2})--(\yy,0);
+   \node[below] at (\xx,-.02) {\(\i\)};
+ }
+ \draw[ink] (0,0)--(1,0);
+ \node[below] at (1,-.02) {end};
+ \foreach \i in {7,8,9,10,11}{
+   \pgfmathsetmacro{\xx}{\i*\aa-floor(\i*\aa)}
+   \draw[copper,densely dotted] (\xx,.12)--(\xx,.85);
+   \node[copper,above] at (\xx,.80) {\(+\i\)};
+ }
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fig:gaps}
+\begin{minipage}{.96\linewidth}\small
+Figure \thefigure. The horizontal coordinate is log scale. For exact reports the height is proportional to the remaining error radius. Five long gaps tie for the maximum. The labels above show which additional orbit points split them. They describe gap geometry, not a requirement to append five calls to Table~\ref{tab:route}.
+\end{minipage}
+\end{center}
+
+Removing index \(6\) leaves twelve consecutive indices and merges a long and a short gap. Thus \(G_{12}=u+v,\ G_{13}=u,\ s_{13}=v\). Theorem~\ref{th:gap} gives \(R_{12}(0)=Kv>K/20\). Table~\ref{tab:route} attains \(Ku/2<K/20\). In particular, these thirteen reports suffice for \emph{every} admissible curve, and twelve cannot guarantee that accuracy.
+
+\sect{When thirteen becomes seventeen}\label{sec:noise}
+Keep the same tolerance, but allow an error in each normalized difference. Additional calls can split a large gap without affecting the other gaps that tie with it. The question is whether changing the entire design helps.
+
+\begin{theorem}[A sharp change in the measurement count]\label{th:jump}
+For \(\omega(s)=Ks\) and \(0\le\delta\le K/1000\),
+\begin{equation}\label{eq:plateau}
+ R_{13}(\delta)=R_{14}(\delta)=R_{15}(\delta)=R_{16}(\delta)
+      =Ku/2+4\delta.
+\end{equation}
+Consequently, for tolerance \(K/20\), the minimum number of calls is
+\[
+ \boxed{\begin{cases}
+ 13,&0\le\delta\le\delta_*,\\
+ 17,&\delta_*<\delta\le K/1000,
+ \end{cases}\qquad
+ \delta_*=\dfrac K4\left(\dfrac1{20}-\dfrac u2\right).}
+\]
+In particular \(.000646K<\delta_*<.000648K\).
+\end{theorem}
+\begin{proof}[Proof of the plateau]
+At the nodes in Table~\ref{tab:route}, path costs from zero are at most \(|j|\delta\) and the physical endpoint costs at most \(2\delta\). Across a gap of length \(l\), given endpoint costs \(a,b\), the smaller of \(a+Kt\) and \(b+K(l-t)\) is at most \((a+b+Kl)/2\). The sum of the endpoint step counts is eight on every long gap and at most seven on every short one. This proves the upper bound.
+
+For the lower bound take \emph{any} design with at most sixteen calls. Enlarge \(J\) in \eqref{eq:tree} to seventeen consecutive indices containing zero. This can only lower the right side. Their circular gaps are a rotation of the gaps for \(-6,\ldots,10\). The added indices \(7,8,9,10\) lie respectively in the gaps starting at \(-6,-5,-4,-3\), each at distance \(w\) from its start. Each splits \(u\) into \(w,v\). The unsplit long gap, originally from \(-2\) to \(6\), therefore has endpoints of indices \(i,j\) with \(|i-j|=8\) after translation. All other gaps have length at least \(w\).
+
+At distance \(t=u/2+(|j|-|i|)\delta/(2K)\) from \(i\) along this gap the two endpoint costs in \eqref{eq:tree} agree. This is an interior point since \(8\delta<Ku\). Every circular route from it to another node passes one endpoint and travels at least \(w\) farther. Since \(Kw>16\delta\), even a zero-cost third node could not improve the minimum there. Thus at this point the cost is at least
+\[
+ Ku/2+(|i|+|j|)\delta/2\ \ge\ Ku/2+4\delta.
+\]
+This proves \eqref{eq:plateau}. The twelve-call lower bound persists under noise. The seventeen-call construction on the next page completes the count.
+\end{proof}
+
+\sect{A schedule and a certificate for noisy readings}\label{sec:general}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:jump}]
+Start at \(\lambda_0=1\) in units of \(U_0\). For \(j=0,\ldots,16\) take one reading joining \(\lambda_j\) to \(\lambda_{j+1}\), where
+\begin{equation}\label{eq:back}
+ \lambda_{j+1}=\begin{cases}3\lambda_j,&\lambda_j<2,\\ \lambda_j/2,&\lambda_j\ge2.\end{cases}
+\end{equation}
+In log coordinates these are \(x_0,x_{-1},\ldots,x_{-17}\). They have the same circular gaps as the block \(-6,\ldots,11\). Index 11 splits the last long gap of Figure~\ref{fig:gaps} at distance \(w\) from index \(-2\). Thus all gaps now have lengths \(v,w\). The rightmost node of the negative block is \(x_{-13}=1-w\), since no gap is shorter than \(w\).
+
+Two indices bounding a \(v\)-gap differ by 5, and those bounding a \(w\)-gap by 13: these lengths are respectively \(-5\alpha\) and \(13\alpha\) modulo one, with unique integer indices by irrationality. The sums of absolute indices are at most \(17+12=29\) and \(17+4=21\). The last interval is one-sided. Together the costs give
+\[
+ R_{17}(\delta)\ \le\
+ \max\left\{\frac{Kv+29\delta}{2},\frac{Kw+21\delta}{2},Kw+13\delta\right\}
+ < K/20 \qquad(0\le\delta\le K/1000).
+\]
+This is a different design, not the thirteen readings with four added. I claim sufficiency at seventeen, not optimality of this design's error among all seventeen-call designs.
+\end{proof}
+
+\idea{Checking any proposed list}
+For the Lipschitz class, sort all endpoints with 0 and 1 into \(z_0\le\cdots\le z_m\). Retain ordinary edges just between consecutive vertices, of lengths \(K(z_{i+1}-z_i)\), and every measured edge of length \(\delta_e\). Set \(d_i=d_E(0,z_i)\). Between adjacent vertices the distance is exactly the smaller of the two inward lines of slopes \(K,-K\). They meet in that interval since \(|d_i-d_{i+1}|\le K(z_{i+1}-z_i)\). Hence
+\begin{equation}\label{eq:finite}
+ \RR(E)=\tfrac12\max_{i<m}
+    \{d_i+d_{i+1}+K(z_{i+1}-z_i)\}.
+\end{equation}
+
+\idea{An exact finite design problem}
+For fixed \(n\) and common \(\delta\), enumerate the choices of step lengths, weak endpoint orders and rooted spanning trees on this graph. For each choice the coordinates satisfy linear order and difference conditions. Tree distances are affine in the coordinates. Minimize a variable bounding every expression in \eqref{eq:finite} with tree distances substituted. Any tree overestimates shortest distances; a shortest-path tree realizes equality. Thus the smallest of these linear program values is exactly \(R_n(\delta)\). Ties may be kept as separate vertices joined at zero cost. This is a finite characterization, not a claim of efficiency.
+
+\sect{A stopping rule when every report has an error bar}
+A price per comparison changes the value of a long chain. With \(\delta>0\) there is a finite list that achieves the same \emph{worst-case error} as access to all scales. This does not imply that every unmeasured reading can be predicted exactly.
+
+\begin{theorem}[The limiting error is attained]\label{th:floor}
+For the modulus class \eqref{eq:mod} let \(Q=\lfloor\omega(1)/\delta\rfloor\) and \(x_m=\{m\alpha\}\). The minimax error with every admissible reading available is \(\max_{x\in[0,1]}B_\delta(x)\), where
+\begin{equation}\label{eq:floor}
+ B_\delta(x)=\min\left\{
+ \omega(x),\ 2\delta+\omega(1-x),\
+ \min_{1\le |m|\le Q}\big[|m|\delta+\omega(|x-x_m|)\big]\right\}.
+\end{equation}
+Ignore an empty inner minimum. For \(Q\ge1\) at most \(2Q+1\) readings suffice. For \(Q=0\) none is necessary.
+\end{theorem}
+\begin{proof}
+Consider any path starting at 0 and ending at \(x\). Let \(z\) be the signed sum of measured displacements and \(k\) the number of measured steps. Its cost is at least \(k\delta+\omega(|x-z|)\). If \(z\le0\), walking directly is no dearer. If \(z\ge1\), at least two measured steps are needed and the route via 1 in \eqref{eq:floor} is no dearer. If \(0<z<1\), then \(z=x_m\) with \(0<|m|\le k\): each measured step is \(\pm\alpha\) modulo one. Paths with \(k>Q\) cost more than walking directly. This proves the lower estimate on path cost.
+
+Conversely the two chains \(0\to x_{\pm1}\to\cdots\to x_{\pm Q}\) and the extra call \(x_1\to1\) implement every candidate in \eqref{eq:floor} by a final ordinary step. When \(Q=0\) only direct walking matters. The resulting distance is therefore the distance even with every comparison allowed. Its two signs are compatible with the all-zero transcript for \emph{all} readings, by the same triangle inequality as in Theorem~\ref{th:metric}. This proves both assertions.
+\end{proof}
+
+\idea{Using the result}
+If \(\tau<\max B_\delta\), no number of these readings provides the guarantee. Otherwise the stated list suffices. In the Lipschitz case \eqref{eq:finite} and the finite minimization in Section~\ref{sec:general} give a stopping rule for finding the least count: check budgets from zero up to this finite upper limit. For exact reports use Theorem~\ref{th:gap} instead.
+
+The two physical endpoints have different prices in \eqref{eq:floor}: zero and two reports. Giving both price zero would amount to imposing a periodic boundary condition on a running average. No property of the radiation used here gives me that condition.
+
+\sect{The error in one common radiation record}\label{sec:shared}
+In \cite{note} the error is in the radiation \emph{before} any measurements. Suppose every observer reads the same perturbed field \(f+e\), with \(\norm e_{\mathcal H}\le\epsilon\), without further reporting error. Use the real part of the complex inner product in
+\[
+ f(\xi)=\int_{\R}e^{i\xi u}c(u)\dd u,\qquad
+ \norm f_{\mathcal H}^2=\int_0^\infty \xi|f(\xi)|^2\dd\xi .
+\]
+The scalar principal-series transform on \(\Re\Delta=1\) is the Fourier transform in \(\log \xi\) of \(\xi f(\xi)\); this is the radiative convention of \cite{note}, motivated by \cite{ps}. It is not a bound on the total integrated shear.
+
+For \(U=U_0\,6^x\) the representer of \(F(x)\) is
+\[
+ k_x(\xi)=\frac{\operatorname{sinc}(U\xi)-\operatorname{sinc}(U_0\xi)}{\pi\xi},
+ \qquad \operatorname{sinc}(v)=\frac{\sin v}{v}.
+\]
+The numerator vanishes quadratically at zero. Neither average needs to exist separately for data in the completion. Fourier inversion first on smooth packets and then continuity give \(F(x)=\langle f,k_x\rangle_{\mathcal H}\). In particular
+\begin{equation}\label{eq:psi}
+ \norm{k_x-k_y}_{\mathcal H}=\Psi(|x-y|),\qquad
+ \Psi(t)=\frac{\sqrt{J(6^t)}}{\pi},\qquad
+ J(r)=\int_0^\infty(\operatorname{sinc}z-\operatorname{sinc}(rz))^2\,\frac{\dd z}{z}.
+\end{equation}
+For \(r>1\), direct evaluation gives
+\[
+ J(r)=\frac{(r+1)^2\log(r+1)-(r-1)^2\log(r-1)}{2r}-\log(4r).
+\]
+Indeed put \(p(z)=\sin z-r^{-1}\sin(rz)\) and integrate \(p^2/z^3\) by parts twice. The resulting numerator over \(z\) is
+\[
+ \cos 2z+\cos(2rz)+\frac{(r-1)^2}{2r}\cos((r-1)z)
+                    -\frac{(r+1)^2}{2r}\cos((r+1)z).
+\]
+The coefficients sum to zero. The cosine difference integral gives the formula; \(J(1)=0\) by continuity. Differentiation gives \(J'(r)=(r^2-1)\log((r+1)/(r-1))/(2r^2)>0\). Subadditivity of \(\Psi\) follows from the triangle inequality with \eqref{eq:psi} extended to arbitrary log scales.
+
+\idea{A finite guarantee}
+If \(\norm f_{\mathcal H}\le R\), use either construction of Theorem~\ref{th:gap} with ordinary covering radius \(h\). At each reached node the common error telescopes to a single inner product. Use the nearest reached node for any target. Then
+\begin{equation}\label{eq:common}
+ \boxed{\displaystyle \norm{\widehat F-F}_\infty\le R\Psi(h)+\epsilon\Psi(1).}
+\end{equation}
+A call made late on a chain does not incur the common field error again. For example Table~\ref{tab:route} allows \(h=u/2\). This bound does not assert that thirteen is optimal for a Hilbert ball.
+
+\sect{What a tracked plane can and cannot certify}
+For this noise model there is a sharper answer for a \emph{fixed} list. It depends on the span of the measurement vectors, not on the order in which they are used.
+
+\begin{theorem}[Shared-record certificate]\label{th:gram}
+Let \(S\) be the real span of \(k_x-k_y\) over the queried pairs and let \(P\) be its orthogonal projector in \(\mathcal H\). With \(\norm f\le R\), \(\norm e\le\epsilon\) and exact readings on \(f+e\), the minimax uniform error for this list is
+\begin{equation}\label{eq:hilbert}
+ \boxed{\displaystyle
+ \max_{0\le x\le1}\ \max_{0\le t\le\min(R,\epsilon)}
+ \left[t\norm{Pk_x}+\sqrt{R^2-t^2}\,\norm{(1-P)k_x}\right].}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The readings determine precisely \(P(f+e)\). A clean field \(g\) can give the zero transcript if and only if \(\norm g\le R\) and \(\norm{Pg}\le\epsilon\), by choosing the error \(-Pg\). The half-difference of two fields giving the same data obeys these same bounds. Conversely every such \(g\) occurs with both signs at zero data.
+
+For a given \(x\), split \(g\) into its two orthogonal components. If \(\norm{Pg}=t\), Cauchy--Schwarz gives the bracket in \eqref{eq:hilbert}; aligning each component with the corresponding part of \(k_x\) attains the maximum. When a projected vector vanishes its budget may be left unused. The midpoint of the pointwise feasible envelopes attains the uniform upper bound, and the opposite signs at a maximizing \(x\) give the lower bound. The common modulus \(R\Psi\) ensures continuity of the envelopes.
+\end{proof}
+
+\idea{A certificate in the coordinates of Helike}
+If \(b_i\) are the measurement vectors, let \(G_{ij}=\langle b_i,b_j\rangle\), \(v_i(x)=\langle b_i,k_x\rangle\). Then \(\norm{Pk_x}^2=v(x)^\top G^\dagger v(x)\) with the Moore--Penrose inverse. All products follow by differencing
+\[
+ \langle k_x,k_y\rangle
+ =\tfrac12\big(\Psi(x)^2+\Psi(y)^2-\Psi(|x-y|)^2\big).
+\]
+This is independent of how an orthonormal basis of \(S\) is labelled. It is a projector for measurement directions, not a gravitational Hessian. The actual reconstruction still needs the signed readings. At zero common error the lost part is exactly \(R\max_x\norm{(1-P)k_x}\).
+
+\idea{An explicit reconstruction}
+Let \(y_i=\langle f+e,b_i\rangle\) with each \(b_i\) oriented as in the report. At a target \(x\), set \(B=\norm{Pk_x}\), \(C=\norm{(1-P)k_x}\). If \(B=0\) or \(\epsilon\ge R\), return zero. Otherwise use
+\[
+ \widehat F(x)=a\,v(x)^\top G^\dagger y,\qquad
+ a=\max\left\{0,1-\frac{\epsilon C}{B\sqrt{R^2-\epsilon^2}}\right\}.
+\]
+Indeed \(v^\top G^\dagger y=\langle f+e,Pk_x\rangle\). The error is at most
+\(R\sqrt{(1-a)^2B^2+C^2}+\epsilon a B\).
+When \(a>0\) this equals \(\epsilon B+\sqrt{R^2-\epsilon^2}\,C\), the maximum in \eqref{eq:hilbert} at \(t=\epsilon\). When \(a=0\) the unconstrained maximum \(R\sqrt{B^2+C^2}\) is feasible there. Thus the formula attains the certificate. It uses the error budget once, after combining the observations.
+
+The outer maximum need not be trusted to a plot. Its integrand after maximization in \(t\) is a supremum of functions with modulus \(R\Psi\), by the zero-transcript argument. On a grid of fill distance \(h_g\), the sampled maximum plus \(R\Psi(h_g)\) is an upper certificate, provided the evaluations themselves are enclosed.
+
+\sect{Can finitely many readings equal the entire record?}\label{sec:limit}
+In Theorem~\ref{th:floor} there was no reason to keep paying a fixed error allowance along an increasingly long chain. A common error behaves differently. Even if its norm is positive, there is information in arbitrarily small changes of window. The issue is the behaviour of \(k_x\) near the largest allowed scale.
+
+\begin{theorem}[The limit for one shared record]\label{th:limit}
+In the model of Theorem~\ref{th:gram} suppose \(0\le\epsilon<R\). The minimax error with all admissible reports is \(\epsilon\Psi(1)\). Every finite list has strictly greater error, even with deterministic adaptive placement. For any \(N\ge2\), a specified list of \(N\) reports and linear interpolation attain error at most
+\begin{equation}\label{eq:count}
+ \boxed{\displaystyle \epsilon\Psi(1)+R C_0 G_N,\qquad
+ C_0=\frac{\log 6}{2\pi}\sqrt{\frac{\log 2}{2}}\ .}
+\end{equation}
+If \(\epsilon\ge R\), zero reports already attain the best possible error \(R\Psi(1)\).
+\end{theorem}
+
+\begin{proof}[The full record and the strict lower bound]
+All ratios at all allowed starts recover the continuous relative curve of \(f+e\) by Section 3. The error is at most \(\epsilon\Psi(1)\). The fields \(\pm\min(R,\epsilon)k_1/\Psi(1)\), cancelled by their respective errors, give the lower bound at \(x=1\). Returning zero suffices for \(\epsilon\ge R\).
+
+Now take any finite list, or the list chosen on the all-zero transcript. Use its projector \(P\) from Theorem~\ref{th:gram}. If \(k_1\notin S\) and \(0<\epsilon<R\), the field \(\epsilon k_1/\Psi(1)\) has strict slack in both constraints \(\norm g\le R,\ \norm{Pg}\le\epsilon\). Scale it up slightly. If \(\epsilon=0\), use a nonzero multiple of \((1-P)k_1\) instead. Both arguments give a strictly larger error at 1.
+
+Suppose \(k_1\in S\). Put \(\phi(d)=\Psi(d)^2\), \(c_0=(\log6)^2/(2\pi^2)\). As \(d\downarrow0\), the expression for \(J'\) gives
+\begin{equation}\label{eq:cusp}
+ \phi(d)=c_0 d^2\log(1/d)+O(d^2).
+\end{equation}
+Indeed with \(L=\log6\), \(\phi'(d)=L\sinh(Ld)\log\coth(Ld/2)/\pi^2\). Thus \(\phi\) is continuously differentiable up to zero, with zero derivative there. By polarization every scalar product of \(k_x\) with a fixed vector in \(S\) is continuously differentiable. In a fixed finite orthonormal basis this gives \(\norm{P(k_{1-d}-k_1)}=O(d)\). But by orthogonality
+\[
+ \norm{(1-P)k_{1-d}}^2=\phi(d)-\norm{P(k_{1-d}-k_1)}^2
+ =c_0 d^2\log(1/d)+O(d^2).
+\]
+Use \(t=\epsilon\) in \eqref{eq:hilbert}. The first term is at least \(\epsilon\Psi(1)-O(d)\). The second, divided by \(d\), tends to infinity since \(R>\epsilon\). The sum strictly exceeds the full-record error for small enough \(d>0\). The opposite fields used in the lower bound both reproduce the zero transcript, so adaptive selection cannot attain the limit either.
+\end{proof}
+
+\sect{How many for a prescribed margin?}\label{sec:margin}
+Nearest-node reconstruction in \eqref{eq:common} loses a square root of a logarithm on small gaps by \eqref{eq:cusp}. Interpolating the two observations on either side of the gap removes that loss. The calculation does not assume a bounded derivative of the running average.
+
+\begin{proof}[The construction in Theorem~\ref{th:limit}]
+Reach the nodes \(x_0,\ldots,x_{N-1}\) and the physical endpoint 1 in \(N\) calls, as in Theorem~\ref{th:gap}. Sum signed reports along each path. At a node \(a\) this recovers \(\langle f+e,k_a\rangle\). Between consecutive nodes \(a,b\), put \(l=b-a\), \(x=a+sl\), \(0<s<1\). Use the convex combination with weights \(1-s,s\). Its common error costs at most \(\epsilon\Psi(1)\) by convexity. The squared norm of the remaining representer is exactly
+\begin{align*}
+ E^2&=\norm{k_x-(1-s)k_a-sk_b}^2\\
+    &=(1-s)\phi(sl)+s\phi((1-s)l)-s(1-s)\phi(l).
+\end{align*}
+Write \(L=\log 6\), \(c_0=L^2/(2\pi^2)\) and \(q(d)=\phi(d)/d^2\) for \(d>0\). Integrating the derivative used in \eqref{eq:cusp} gives
+\[
+ q(d)=\frac{L^2}{\pi^2}\int_0^1 y\,H(Ldy)\dd y,\quad
+ H(z)=\frac{\sinh z}{z}\log\coth(z/2).
+\]
+Since \((\log\coth(z/2))'=-1/\sinh z\), for \(z>0\)
+\[
+ -zH'(z)=1-\left(\cosh z-\frac{\sinh z}{z}\right)\log\coth(z/2)\le1.
+\]
+The bracket is positive since \(z\cosh z-\sinh z\) increases from zero. Integrate over \(rz\) to \(z\) for \(0<r<1\), then integrate in \(y\). This yields \(q(rl)-q(l)\le c_0\log(1/r)\). Consequently
+\begin{align*}
+ E^2&=l^2s(1-s)\big[s(q(sl)-q(l))+(1-s)(q((1-s)l)-q(l))\big]\\
+ &\le c_0 l^2s(1-s)\big[-s\log s-(1-s)\log(1-s)\big]
+ \le c_0 l^2(\log 2)/4.
+\end{align*}
+Apply Cauchy--Schwarz and \(l\le G_N\). This proves \eqref{eq:count}. The interpolation constant cannot be decreased for this single-gap representer bound: at \(s=1/2\), \(E^2=\phi(l/2)-\phi(l)/4\) and \(E^2/l^2\to c_0(\log2)/4\). Here \(q(d)-c_0\log(1/d)\) has a finite limit, by the displayed derivative and \(\log\coth(z/2)=\log(2/z)+O(z^2)\).
+\end{proof}
+
+\idea{Choosing the scales}
+If \(\tau\ge R\Psi(1)\), return zero without measuring. For \(\epsilon\Psi(1)<\tau<R\Psi(1)\), take the first \(N\ge2\) with \(G_N\le(\tau-\epsilon\Psi(1))/(RC_0)\). In units of \(U_0\), move from \(6^{x_j}\) to \(6^{x_{j+1}}\) for \(0\le j<N-1\), then request the pair \(2,6\). Density guarantees termination. Table~\ref{tab:route} works equally well at \(N=13\) since its gaps are the same. This count is sufficient; \eqref{eq:hilbert} can improve the certificate for a particular list.
+
+\sect{What the measurements cannot recover}
+A symmetric window removes the odd-in-time component. Compensation also removes the absolute level of the running average. The second observer does not resolve either ambiguity. A separate calibrated value of \(A(U_0)\) would restore the level; it still would not measure an unobserved tail.
+
+\idea{A sharp comparison with the memory target}
+For this paragraph alone, let \(B=6U_0\) and assume the absolute tail condition of \cite{note} with \(p=1\):
+\[
+ \int_{|u|>s}|c(u)|\dd u\le M/s \qquad(s>0).
+\]
+Use exact compensated observations and no additional amplitude budget. For \(m=\int_{\R}c(u)\dd u\), the worst-case error of the best procedure with all such observations is exactly \(4M/B\). Indeed \(2I_{B/2}-I_B\) has error at most twice the tail beyond \(B/2\). Conversely choose a smooth cutoff between zero and one equal to one on \([-B,B]\), supported in \([-D,D]\) for \(D>B\). Multiply it by \(\pm2M/D^2\). Both signals give all-zero compensated data. For \(0<s<D\), their tails are at most \(4M(D-s)/D^2\le M/s\). Their absolute integrals approach \(4M/B\) as \(D\downarrow B\). Thus even perfect knowledge of the relative curve cannot improve the one-call minimax bound for this different target.
+
+\idea{Relation to previous work}
+The soft measurement setting is discussed in \cite{psz,dpp,note}. The two-period principle \cite{periods}, gap geometry of rotations \cite{gaps}, Lipschitz extension \cite{mcshane}, difference constraints \cite{mit} and deterministic optimal recovery \cite{or} all precede this problem. The sampling argument here uses the restriction to two physical window ratios, the cost of reaching the far endpoint, and a single index interval for the shortest-path tree of an arbitrary design. I make no claim of priority for the underlying tools.
+
+\idea{Conclusions}
+Thirteen and seventeen count comparisons, not samples of a gravitational waveform. Equations \eqref{eq:sharp} and \eqref{eq:plateau} are minimax results for the declared curve classes. For a common noisy record, \eqref{eq:hilbert} evaluates a given design under a different physical prior. Here the full-record limit cannot be reached in finitely many comparisons when \(\epsilon<R\), but \eqref{eq:count} specifies how to come within any positive margin. Finding the minimum count at such a margin on the radiation ball remains open here.
+
+One must decide whether the observer's error is made once in the field or again with each answer. That decision changes even the question of whether a finite list can equal a continuous record. The bounds do not model detector cadence or the cost of evaluating the integrals. All examples in this draft are deductions from the inequalities. No new experiment or detector record enters them.
+
+\clearpage
+\section*{Reading the result in physical units}
+Suppose the smallest half-width is \(U_0\), given in seconds. The largest half-width is \(6U_0\); the total record has duration \(12U_0\). To use the first row of Table~\ref{tab:route}, multiply each entry by \(U_0\). The first three reported numbers are
+\[
+ D_2(U_0),\qquad D_2(2U_0),\qquad D_3(4U_0/3).
+\]
+The third edge is traversed backwards. With \(H(s)=A(sU_0)-A(U_0)\),
+\[
+ H(4/3)=-D_2(U_0)-D_2(2U_0)+D_3(4U_0/3).
+\]
+When the three errors are separately bounded by \(\delta\), the right-hand side has error at most \(3\delta\). If all three readings come from the same perturbed record instead, the error is at most \(\epsilon\Psi(\log_6(4/3))\). These are two different instruments for purposes of an error calculation, even when the printed numbers agree.
+
+For an absolute tolerance in the same units as the running average, specify the slope bound in \eqref{eq:coordinate} or the radiation budget before choosing a schedule. In particular \(K/20\) cannot be turned into a number of seconds or a percentage of memory without an additional calibration.
+
+\idea{A placement allowance}
+Suppose a device reports a difference of averages at actual log coordinates within \(\eta\) of the two requested coordinates, still in \([0,1]\), with additional error at most \(\delta\). Under \eqref{eq:mod}, the total discrepancy from the requested difference is at most \(\delta+2\omega(\eta)\). Using that larger allowance in Theorem~\ref{th:metric} is sufficient. This assumes the averages use their actual widths, not a raw integral divided by a nominal width.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{note} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf/docs/papers/celestial-memory/memory-note.pdf}{\emph{What the Radiation Norm Does Not Control}}, 28 December 2026, equations (1), (8)--(13). \href{https://github.com/nurdymuny/gigi/blob/7d4fc691a8095e248188a0de557bac8541683a97/docs/research/celestial-memory-results-2026-12-28.md}{Earlier calibration record}; it did not test these finite designs.
+\bibitem{ps} S. Pasterski and S.-H. Shao, \href{https://arxiv.org/abs/1705.01027}{\emph{A Conformal Basis for Flat Space Amplitudes}}, 2017, Sections 4 and 6.
+\bibitem{psz} S. Pasterski, A. Strominger and A. Zhiboedov, \href{https://arxiv.org/abs/1502.06120}{\emph{New Gravitational Memories}}, equation (4.5).
+\bibitem{dpp} L. Donnay, S. Pasterski and A. Puhm, \href{https://arxiv.org/abs/2202.11127}{\emph{Goldilocks Modes and the Three Scattering Bases}}, Section 4.2.2.
+\bibitem{periods} A. Alonso and J. F. Rosenblueth, \href{https://doi.org/10.2307/44153084}{\emph{Twice Periodic Measurable Functions}}, Real Analysis Exchange 25 (1999/2000), 387--388, Theorem 1.
+\bibitem{gaps} T. van Ravenstein, \href{https://doi.org/10.1017/S1446788700031062}{\emph{The Three Gap Theorem (Steinhaus Conjecture)}}, J. Austral. Math. Soc. Ser. A 45 (1988), 360--370.
+\bibitem{mcshane} E. J. McShane, \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{\emph{Extension of Range of Functions}}, Bull. Amer. Math. Soc. 40 (1934), 837--842.
+\bibitem{mit} MIT 6.046J, \href{https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/a9e76885a78c729f2375e14830caebf2_MIT6_046JS12_lec07.pdf}{\emph{All-Pairs Shortest Paths II}}, Lecture 7, Spring 2012, difference constraints.
+\bibitem{or} M. Ettehad and S. Foucart, \href{https://doi.org/10.1137/20M1328476}{\emph{Instances of Computational Optimal Recovery: Dealing with Observation Errors}}, SIAM/ASA J. Uncertainty Quantification 9 (2021), 1438--1456.
+\end{thebibliography}
+\endgroup
+
+\end{document}

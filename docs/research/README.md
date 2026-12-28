@@ -26,6 +26,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | [The zeros move with the window ratio](celestial-memory-results-2026-12-28.md) | Both endpoints passed: 162 kernel detections and 132 native plane matches on synthetic data. |
 | [What the spin-memory note implies, and what the first study tested](celestial-memory-sharpening-2026-12-28.md) | No error found in the note. Corrections for the next version; the three-lines exponent and its Δ = −1 prediction; why compensation is forced; window constants; Pythagorean commas in the joint kernel; the first study read as a calibration. |
 | [How close is the two-window reading to the best possible?](celestial-minimax-registration-2026-12-28.md) | Registration (not run): exact minimax constants for the spin memory and the first shear moment, certified by lower and upper bounds. |
+| [Two Windows, One Curve](celestial-finite-sampling-2026-12-28.md) | [Draft](../papers/celestial-memory/two-windows.pdf) and [source](../papers/celestial-memory/two-windows.tex). Sharp finite counts for the relative curve and a separate error bound for one shared radiation record. |
 
 ## 14 December 2026: the lattice bridge
 

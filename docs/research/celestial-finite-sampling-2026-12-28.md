@@ -4,7 +4,7 @@
 
 28 December 2026 | **Proved:** rates and finite sampling bounds | **Certified:** seven minimax intervals | **Computed:** synthetic calibrations
 
-[Paper (24-page draft)](../papers/celestial-memory/two-windows.pdf) |
+[Paper (research draft)](../papers/celestial-memory/two-windows.pdf) |
 [LaTeX and figure source](../papers/celestial-memory/two-windows.tex) |
 [First paper](../papers/celestial-memory/memory-note.pdf) |
 [Study registration](celestial-memory-registration-2026-12-28.md) |
@@ -200,17 +200,37 @@ This gives a sufficient count for any positive margin above the limit.
 **Open:** the minimum count at such a margin for this radiation-norm class.
 The thirteen-call lower bound is for the slope class, not for this class.
 
+Section 7.1 gives the rotation-gap recursion behind the count. In ratios
+of widths each of the five longest gaps splits as
+$(32/27)=(9/8)(256/243)$: a Pythagorean minor third into a whole tone and
+a limma. The same near returns control how close the two sets of kernel
+zeros come. The count also has to pay for the physical endpoint.
+
+## How much area can the same instrument recover?
+
 Neither observer can recover the absolute offset or the missing time tail
-from the relative curve. Page 17 treats the bounded-record full-area target separately.
+from the relative curve. In Section 11 I return to integrated shear with
+the absolute tail bound and no upper budget on the signal norm. For
+$B=6U_0$ the best effective ratio on a perfect record is
+$\min(6,1+1/p)$. At $p=1$ one call attains the exact error $4M/B$.
+
+For one noisy field, Theorem 11.2 minimizes the exact worst-case bias
+plus the common noise cost of a single compensated weight. Equation
+(11.4) gives converging bounds from finite schedules. At $p\ge1$ and
+any positive common noise radius, Theorem 11.3 rules out attainment
+by any finite list. For smaller $p$, (11.7) tests whether two endpoint
+comparisons already attain the optimum. This is a different target and
+signal class from the curve in Theorem 10.1.
+
 The [registered minimax study](celestial-minimax-registration-2026-12-28.md)
 concerns moment recovery, not the finite curve counts. No new numerical run
 was used to test these schedules.
 
 ## Computational record and reproduction
 
-Appendix A (pp. 19–21) records the two registered calibration checks and
-the arithmetic of the finite schedules. Figures 1, 6 and 7 use the calibration
-records. Figures 4 and 5 illustrate the sampling proof. Appendix B (pp. 22–24)
+Appendix A records the two registered calibration checks and
+the arithmetic of the finite schedules. Figures 1, 7 and 8 use the calibration
+records. Figures 4–6 illustrate the sampling proof. Appendix B
 verifies the bounds underlying Table 1 and Figures 2 and 3 without a new search.
 
 The [reader and rational checker](../papers/celestial-memory/sampling_record.py)

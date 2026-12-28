@@ -42,17 +42,21 @@
 \color{dgink}
 \maketitle
 \begin{abstract}
-I consider a real angular component of gravitational shear, observed with error at most \(\epsilon\) in the radiative norm. Completeness of the conformal basis does not make integrated shear continuous in that norm. If the integrated absolute shear outside \([-U,U]\) is at most \(MU^{-p}\) for every \(U>0\), the best worst-case error for the moment of order \(n=0,1\), \(p>n\), is
-\(C_{n,p}M^{(n+1)/(p+1)}\epsilon^{(p-n)/(p+1)}\).
-I give continuum bounds on seven constants using fixed piecewise linear witnesses and outward rational arithmetic. At \(p=1\), \(2.060960884\le C_{0,1}\le2.061523688\). A difference of two windows with ratio \(7.73594\) is within \(1.014\%\) of optimal. The first moment needs no additional subtraction. Its odd window is within \(2\%\) of optimal at all three exponents considered.
+Completeness of a representation does not imply stable recovery of every observable represented within it. I examine this distinction through gravitational spin memory, using the conformal basis of Pasterski and Shao and the radiative norm on a fixed angular component of gravitational shear. I construct radiation profiles that become arbitrarily close in that norm while retaining a fixed difference in integrated shear.
 
-A finite record poses a different problem. I recover the change in the running average from comparisons at ratios two and three over a sixfold range of widths. Shortest paths give the exact uncertainty of a design. Both extreme gaps of an irrational rotation enter the optimal count: for Lipschitz constant \(K\) and error \(K/20\), thirteen noiseless comparisons are necessary and sufficient. I identify the reporting tolerance at which the count jumps to seventeen. With a positive error allowance per report a finite list can attain the all-comparisons limit; with one common noisy field of smaller error radius than signal radius, it cannot.
+Under an absolute tail condition of order \(MU^{-p}\), I establish the minimax recovery rate for the zeroth and first temporal moments and give rigorous continuum enclosures for seven associated constants. The recovery exponents coincide with harmonic measures in the corresponding Mellin strip. At \(p=1\), a simple compensated two-window measurement lies within \(1.014\%\) of the optimal error for integrated shear.
+
+I then consider two observers restricted to comparisons at ratios two and three over a sixfold range of recording widths. I derive an exact shortest-path characterization of measurement uncertainty and a sharp sampling formula governed by the extreme gaps of an irrational rotation. The arithmetic controlling these gaps also governs the near-coincidence of the observers' Mellin zeros and reproduces classical intervals of Pythagorean tuning. For a prescribed Lipschitz tolerance of \(K/20\), thirteen exact comparisons are necessary and sufficient, with a sharp transition to seventeen under bounded reporting error.
+
+Finally, I determine the optimal recovery error when recording duration and radiative noise are simultaneously constrained. For a noiseless sixfold record, the optimal effective window ratio is \(\min\{6,1+1/p\}\). With common radiative noise, I establish an exact variational characterization, uniqueness of the optimal measurement weight and convergent finite-dimensional bounds. At \(p=1\), a single comparison is optimal in the absence of noise. For every \(p\ge1\), however, any positive common noise radius precludes attainment of the optimum by finitely many comparisons, even under deterministic adaptive selection.
 \end{abstract}
 
 \section{Introduction}
 The time integral of the shear enters the relative delay calculated by Pasterski, Strominger and Zhiboedov \cite{psz}. How much could that integral change if the radiation changed by less than the precision of the measurement? A second question arises as soon as I specify the length of the record. How many comparisons inside the record would determine the curve of running averages to a stated accuracy?
 
 The two questions have different answers. For the first I allow the observer to choose how long to look and specify what is allowed in the unobserved tail. In Sections~\ref{sec:moment} and~\ref{sec:brackets} I bound the error of any method from below and give measurements that nearly attain that bound. For the second I keep the time available fixed. Sections~\ref{sec:metric}--\ref{sec:floor} count signed comparisons under a regularity assumption. Sections~\ref{sec:shared} and~\ref{sec:limit} treat the case where every answer comes from the same imperfect field.
+
+I return to the integral in Section~\ref{sec:joint}. Suppose I have only a finite stretch of that imperfect field. Does the best measurement still consist of two boxes? The distinction turns on what happens at a single edge of a box.
 
 \subsection{The observation that led to this question}
 I keep the angular test and the time origin fixed. This isolates one signed temporal factor of the circulation in \cite[eq.~(4.5)]{psz}. The optical delay also depends on the oriented loop.
@@ -463,6 +467,52 @@ For a rational certificate, use \(\log t=2\sum_{j=0}^{19}z^{2j+1}/(2j+1)+r\), \(
 
 Removing index \(6\) leaves twelve consecutive indices and merges a long and a short gap. Thus \(G_{12}=u+v,\ G_{13}=u,\ s_{13}=v\). Theorem~\ref{th:gap} gives \(R_{12}(0)=Kv>K/20\). Table~\ref{tab:route} attains \(Ku/2<K/20\). In particular, these thirteen reports suffice for \emph{every} admissible curve, and twelve cannot guarantee that accuracy.
 
+\subsection{The intervals between the readings}\label{sec:tuning}
+On returning from log scale to ratios of widths, the lengths in Figure~\ref{fig:gaps} have familiar names in Pythagorean tuning \cite{tuning}:
+\[
+ 6^u=32/27\quad\text{(minor third)},\qquad
+ 6^v=9/8\quad\text{(whole tone)},\qquad
+ 6^w=256/243\quad\text{(limma)}.
+\]
+Each of the five long gaps splits in exactly the same way:
+\(32/27=(9/8)(256/243)\). The first four splits leave at least one minor third intact. The fifth changes the largest gap.
+
+\idea{Computing the staircase}
+Here is the subtractive form of the rotation-gap calculation \cite{sos,gaps}. Start with \(a=b=1\), \(A=\alpha,\ D=1-\alpha\). At a two-length stage \(N=a+b\) the successors of indices \(j=0,\ldots,N-1\) are
+\[
+ j+a\quad(j<b),\qquad j-b\quad(j\ge b),
+\]
+with forward lengths \(A=\{a\alpha\}\) and \(D=\{-b\alpha\}\), respectively. This holds at \(N=2\). If \(A>D\), index \(N+i\) splits the gap from \(i\) to \(i+a\) into \(A-D,D\), for \(0\le i<b\). The new successor rule replaces \(a\) by \(a+b\), \(A\) by \(A-D\). If \(D>A\), index \(N+i\) splits the gap from \(i+b\) to \(i\) into \(A,D-A\), for \(0\le i<a\); replace \(b\) by \(a+b\), \(D\) by \(D-A\). This proves the rule by induction, including the three lengths during a partial split. Theorem~\ref{th:gap} converts them into call counts.
+
+For example, the successive pairs \((a,b)=(8,5),(13,5),(13,18),(13,31)\) give \(13,18,31,44\) circular marks. At 31 the lengths are \(w\) and \(v-w=\log_6(2187/2048)\), the limma and the apotome. At 18 marks the unmeasured endpoint costs only \(w<v/2\); at 31 it costs \(w>(v-w)/2\). The physical endpoint is why simply counting the marks gives the wrong answer.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[reading,width=.94\linewidth,height=7.5cm,scaled y ticks=false,
+ xmin=11,xmax=44,ymin=.010,ymax=.072,
+ xtick={12,13,17,22,26,30,31,36,40,43},
+ ytick={.01454325,.01832473,.02908649,.03286798,.04741123,.06573596},
+ yticklabels={\(w/2\),\((v-w)/2\),\(w\),\(v/2\),\(u/2\),\(v\)},
+ xlabel={Number of exact comparisons \(n\)},ylabel={Optimal error \(R_n(0)/K\)}]
+ \addplot[rust,dashed] coordinates {(11,.05)(44,.05)};
+ \node[above left,rust,font=\footnotesize] at (axis cs:44,.05) {Tolerance \(1/20\)};
+ \addplot[water,thick,const plot,mark=*,mark size=1.9pt] coordinates
+ {(12,.06573596)(13,.04741123)(17,.03286798)(30,.02908649)(31,.01832473)(43,.01454325)};
+\end{axis}
+\end{tikzpicture}
+\caption{The noiseless staircase for a Lipschitz curve. Dots mark the first budget on each displayed step, starting at twelve. At thirty calls the endpoint costs \(w\); the next call reduces the error to \((v-w)/2\), in units of \(K\). Heights follow from \eqref{eq:sharp}; only integer budgets are used.}
+\label{fig:stairs}
+\end{figure}
+
+\idea{The same arithmetic in frequency}
+For positive integers \(m,n\), put \(\rho=(m+n)\alpha-n=\log_6(2^m/3^n)\). The two sets of positive zeros in Appendix~\ref{sec:records} satisfy
+\[
+ \left|\frac{2\pi n}{\log 2}-\frac{2\pi m}{\log 3}\right|
+ =\frac{2\pi\log 6}{\log 2\,\log 3}|\rho|.
+\]
+Thus the return at \(8+5\) gives the limma, and the returns at \(19+12\) and \(84+53\) give the Pythagorean and Mercator commas in absolute log length. These are selected close returns, not consecutive optimal budgets. The identity relates two locations of zeros; it says nothing by itself about the depth of a joint minimum or the effect of a reporting error.
+
 \subsection{When thirteen becomes seventeen}\label{sec:noise}
 Keep the same tolerance, but allow an error in each normalized difference. Additional calls can split a large gap without affecting the other gaps that tie with it. The question is whether changing the entire design helps.
 
@@ -699,37 +749,212 @@ Apply Cauchy--Schwarz and \(l\le G_N\). This proves \eqref{eq:count}. The interp
 \idea{Choosing the scales}
 If \(\tau\ge R\Psi(1)\), return zero without measuring. For \(\epsilon\Psi(1)<\tau<R\Psi(1)\), take the first \(N\ge2\) with \(G_N\le(\tau-\epsilon\Psi(1))/(RC_0)\). In units of \(U_0\), move from \(6^{x_j}\) to \(6^{x_{j+1}}\) for \(0\le j<N-1\), then request the pair \(2,6\). Density guarantees termination. Table~\ref{tab:route} works equally well at \(N=13\) since its gaps are the same. This count is sufficient; \eqref{eq:hilbert} can improve the certificate for a particular list.
 
-\section{What the measurements cannot recover}
+\section{The integral on a finite record}\label{sec:joint}
 A symmetric window removes the odd-in-time component. Compensation also removes the absolute level of the running average. The second observer does not resolve either ambiguity. A separate calibrated value of \(A(U_0)\) would restore the level; it still would not measure an unobserved tail.
 
-\idea{A sharp comparison with the memory target}
-For this paragraph alone, let \(B=6U_0\) and assume the absolute tail condition of \cite{note} with \(p=1\):
+I now want the full area \(L_0(c)\), not the curve \(F\). Take \(B=6U_0\), \(M,p>0\), and return to the class of Section~\ref{sec:moment}: \eqref{eq:tail}, integrability and finite radiative norm, with \emph{no} upper budget on the signal norm. Allow all reports \eqref{eq:report} on one field \(f+e\) with \(\norm e_{\mathcal H}\le\epsilon\), with no additional error per call. Write \(E_p(M,U_0,\epsilon)\) for the least worst-case absolute error. The distinction between a perfect record and a slightly imperfect one is already visible at \(p=1\).
+
+\subsection{When only the length limits the measurement}
+\begin{theorem}[The finite-record error]\label{th:finite-area}
+Put \(a_*=\max\{U_0,pB/(p+1)\}\). Then
+\begin{equation}\label{eq:finite-area}
+ E_p(M,U_0,0)=\frac{MB}{a_*^p(B-a_*)}
+ =\frac M{B^p}
+ \begin{cases}
+ 6^{p+1}/5,&0<p<1/5,\\
+ (p+1)^{p+1}/p^p,&p\ge1/5 .
+ \end{cases}
+\end{equation}
+The effective ratio is \(B/a_*=\min\{6,1+1/p\}\). It need not be a ratio available in a single call.
+\end{theorem}
+\begin{proof}
+At any \(U_0\le a<B\) the relative curve gives
 \[
- \int_{|u|>s}|c(u)|\dd u\le M/s \qquad(s>0).
+ \frac{2aB}{B-a}\big(A(a)-A(B)\big)=\frac{B I_a-a I_B}{B-a}.
 \]
-Use exact compensated observations and no additional amplitude budget. For \(m=\int_{\R}c(u)\dd u\), the worst-case error of the best procedure with all such observations is exactly \(4M/B\). Indeed \(2I_{B/2}-I_B\) has error at most twice the tail beyond \(B/2\). Conversely choose a smooth cutoff between zero and one equal to one on \([-B,B]\), supported in \([-D,D]\) for \(D>B\). Multiply it by \(\pm2M/D^2\). Both signals give all-zero compensated data. For \(0<s<D\), their tails are at most \(4M(D-s)/D^2\le M/s\). Their absolute integrals approach \(4M/B\) as \(D\downarrow B\). Thus even perfect knowledge of the relative curve cannot improve the one-call minimax bound for this different target.
+The error weight is zero inside \(a\), \(B/(B-a)\) between \(a\) and \(B\), and one beyond \(B\). Hence the error is at most \(MB/[a^p(B-a)]\). Maximizing \(a^p(B-a)\) gives \(a_*\).
+
+For the reverse bound put \(H=M/[2a_*^p(B-a_*)]\). I want every accessible average to be \(H\). Set the shear equal to \(H\) on \(U_0<|u|<B\), zero beyond \(B\), and put mass \(2HU_0\) in a nonnegative smooth bump within \(|u|<d<U_0\), where \(2HB\,d^p\le M\). For \(s\ge U_0\) the tail bound follows from the same maximum. For \(d\le s<U_0\) the tail is \(2H(B-U_0)\le MU_0^{-p}\); for \(s<d\) use the total mass. Concentrating the central mass matters when the unconstrained maximizer lies below \(U_0\).
+
+To stay in the radiative space, keep the plateau on the closed shell and taper smoothly to zero in collars of width \(h\) just inside \(U_0\) and just outside \(B\). Reduce the central bump by precisely the mass of the inner collar. The averages are still constant, and the increase in \(\sup_s s^p\tau_c(s)\) is at most \(4Hh(B+h)^p\). Rescale by \(M/[M+4Hh(B+h)^p]\). Both signs give zero comparisons, while their areas tend to \(\pm2HB\). This proves the lower bound against every estimator.
+\end{proof}
+
+With unrestricted inner widths the same argument uses a constant profile all the way to zero and gives the second line of \eqref{eq:finite-area} for every \(p>0\). At \(p=1\), the best measurement on the sixfold record is simply \(2I_{B/2}-I_B\), with error \(4M/B\). The ratio \(7.73594\) in Table~\ref{tab:brackets} answers a different question: there I could choose the duration and had to pay for noise.
+
+At \(p=2\) the best ratio is \(3/2\). Neither observer offers it, but
+\[
+ D_3(B/3)-D_2(B/3)=A(2B/3)-A(B).
+\]
+Multiplying by \(4B\) gives the optimal reading. Its error is \(27M/(4B^2)\), against \(8M/B^2\) for doubling. In general Section~\ref{sec:six} gives the required difference by continuity, without promising that a finite chain reaches the desired pair.
+
+\subsection{When both length and noise matter}\label{sec:both}
+Use \(U_0\) as the time unit. Write \(c(u)=MU_0^{-p-1}g(u/U_0)\) and
+\begin{equation}\label{eq:dimensionless}
+ \eta=\epsilon U_0^{p+1}/M,\qquad
+ E_p(M,U_0,\epsilon)=MU_0^{-p}\,\mathcal E_p(\eta).
+\end{equation}
+Indeed \(g\) has unit tail budget, its accessible widths run from 1 to 6, and the radiative norm scales as the height. Thus only one dimensionless noise parameter remains at each \(p\).
+
+Let \(\mathcal W\) consist of real, even, essentially bounded weights \(W\) with
+\[
+ W=1\ \text{on }(-1,1),\qquad W=0\ \text{off }[-6,6],\qquad \int_{\R} W=0
+\]
+up to null sets. Define
+\[
+ R_W(s)=\operatorname*{ess\,sup}_{0<u<s}|1-W(u)|,\qquad
+ b_p(W)=\int_1^\infty R_W(s)\,p s^{-p-1}\dd s .
+\]
+The running maximum allows a packet to place its mass wherever the discrepancy has been largest so far. The noise instead sees the entire signed weight at once.
+
+\begin{theorem}[Optimal error with one noisy finite record]\label{th:joint}
+For \(\eta>0\),
+\begin{equation}\label{eq:joint}
+ \boxed{\displaystyle \mathcal E_p(\eta)=
+ \min_{W\in\mathcal W}\{ b_p(W)+\eta N(W)\}.}
+\end{equation}
+Here \(N\) is given by \eqref{eq:dual}. The minimizing weight is unique up to null sets. The formula holds against nonlinear as well as linear recovery rules.
+
+For an explicit finite bound, reach \(N\ge2\) circular marks and the physical endpoint in \(N\) calls as in Theorem~\ref{th:limit}. In increasing order let their widths be \(1=t_0<\dots<t_N=6\), and set \(h=\max_j(t_j-t_{j-1})\). Let \(Q_N\) be the same minimum restricted to weights constant on the open cells between these widths and reflected about zero. Then
+\begin{equation}\label{eq:joint-grid}
+ \frac{Q_N}{(1+h)^p+\eta\,6^p\sqrt{10h/\pi}}
+ \ \le\ \mathcal E_p(\eta)\ \le\ Q_N,\qquad h\le6\log(6)\,G_N .
+\end{equation}
+In particular the two bounds converge to the same value.
+\end{theorem}
+
+\begin{proof}[Proof of the exact formula]
+Let \(S\) be the closed real span of all legal report vectors from Section~\ref{sec:shared}, and \(P\) its orthogonal projector. The data specify \(P(\widehat g+e)\) and nothing else. On the real vector space \(X\) of integrable packets of finite radiative norm and finite
+\(T(g)=\sup_{s>0}s^p\tau_g(s)\), use \(T\) as a norm. The two-sign and midpoint argument of Theorem~\ref{th:rate} gives
+\[
+ \mathcal E_p(\eta)=\sup\{|L_0(g)|:T(g)\le1,\ \norm{P\widehat g}_{\mathcal H}\le\eta\}.
+\]
+Indeed the minimum-norm perturbation hiding a field is \(-P\widehat g\). A single compensated box pair shows the supremum is finite.
+
+\emph{Why a linear rule suffices.}
+On the graph \((g,P\widehat g)\subset X\times S\), \(L_0(g)\) has exactly this norm for the product norm \(\max\{T(g),\norm z_{\mathcal H}/\eta\}\). Extend by Hahn--Banach without increasing the norm. The extension has the form \(\ell(g)+\langle z,k\rangle\), with \(k\in S\) and norm \(\norm\ell_{X^*}+\eta\norm k_{\mathcal H}\), since the two inputs are independent in the product. Thus the linear rule with vector \(k\) attains the radius. Its bias functional is \(\ell(g)=L_0(g)-\langle\widehat g,k\rangle\). This is the linear optimal-recovery argument in the present norms \cite{mr,or}.
+
+\emph{Which weights can occur?}
+On smooth tests supported in \((-7,7)\), \(T(g)\le7^p\norm g_1\). Hence the action of \(k\) there is integration against a bounded weight, by \(L^1\) duality. Limits of the report vectors on smooth tests are even, vanish off \([-6,6]\), annihilate a cutoff identically one on that interval and annihilate every mean-zero test inside \((-1,1)\). Thus \(W\) is even, supported as stated, compensated and constant on the core. Testing the bias on a unit mass within \((-d,d)\), of tail norm at most \(d^p\), forces that constant to be one.
+
+Conversely any \(W\in\mathcal W\) has representer \(\widehat W/(\pi\xi)\). Step averages on increasingly fine partitions of the shell preserve compensation. They converge in \(L^2\), hence in \(N\): for a compensated difference \(D\) on fixed support use \(|\widehat D(\xi)|\le \xi\int |uD(u)|\dd u\) near zero and Plancherel above one. Each step weight is a linear combination of normalized interval indicators with coefficients summing to zero. Their differences belong to \(S\) by the rotation argument and norm continuity in \eqref{eq:psi}. Hence the representer belongs to \(S\). It is unique: equality on compact smooth tests implies equality on Schwartz tests by smooth cutoff, and positive-frequency tests supported away from zero are dense in \(\mathcal H\) after extension by conjugate symmetry. Plancherel now identifies the action on all of \(X\).
+
+\emph{The exact bias.}
+Write \(\mu(\dd s)=p s^{-p-1}\dd s\) for \(s\ge1\). For a step weight let \(r_j\) be the running maximum of the absolute discrepancy through cell \(j\). With \(r_0=0\),
+\begin{equation}\label{eq:cell-bias}
+ b_p(W)=\sum_{j=1}^N r_j(t_{j-1}^{-p}-t_j^{-p})+
+               \max\{r_N,1\}\,6^{-p}.
+\end{equation}
+The bound for general \(W\) follows by integrating the increasing envelope as in \eqref{eq:runmax}: the radial mass on \([1,\infty)\) has every upper tail bounded by that of \(\mu\). At jumps either version of the envelope gives the same integral against these atomless measures.
+
+For equality, partition \([1,D]\) and assign the mass \(\mu([s_j,s_{j+1}])\) of each cell to a signed smooth unit bump multiplied by that mass, supported strictly inside \((0,s_j)\). Choose its sign and location to approach \(R_W(s_j)\), using a Lebesgue point; omit zero contributions. Moving mass inward preserves every tail inequality, even if the bumps overlap. These are finite sums of smooth packets. Refine the partition and let \(D\to\infty\); the lower sums tend to \(b_p(W)\). Noise can independently align with the representer. This proves \eqref{eq:joint}. The bias is convex, and equality in the triangle inequality for the noise norm requires proportional weights with the same orientation. The unit core fixes the factor, proving uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of the finite bounds]
+Take cell averages of the minimizing \(W\) to obtain \(W_h\). Compensation makes this a rule on the measured differences alone. Since \(R_{W_h}(s)\le R_W(s+h)\) for \(s\ge1\), comparison with \(R_W((1+h)s)\) gives \(b_p(W_h)\le(1+h)^p b_p(W)\).
+
+Put \(D=W_h-W\). Its primitive \(P_D(u)=\int_{-\infty}^u D(v)\dd v\) vanishes at every cell boundary, so \(\norm{P_D}_2\le h\norm D_2\). By Cauchy--Schwarz in \eqref{eq:dual} and Plancherel,
+\[
+ N(D)^2\le\pi^{-1}\norm D_2\norm{P_D}_2,\qquad
+ \norm D_2\le\sqrt{10}\,6^p b_p(W).
+\]
+For the second inequality, cell averaging is an orthogonal projection on the shell of length ten, and \(b_p(W)\ge6^{-p}\norm{1-W}_{L^\infty(1,6)}\). Use the triangle inequality and \(b_p(W)\le\mathcal E_p(\eta)\). The bound on \(h\) follows by differentiating \(6^x\). Since \(G_N\to0\), this proves \eqref{eq:joint-grid}.
+\end{proof}
+
+\subsection{Can two boxes still be optimal?}\label{sec:edges}
+At \(p=1\) a single call attains the perfect-record bound. I can improve that same reading at \emph{every} positive noise radius by dividing one of its jumps in two. The loss in tail control is quadratic in the distance moved. The saving in squared noise cost has an additional logarithm.
+
+\begin{theorem}[Finite lists and the area]\label{th:edge}
+Let \(\eta>0\). For \(p\ge1\), no finite list of legal comparisons attains \(\mathcal E_p(\eta)\), even with deterministic adaptive selection. For any \(p>0\), finite attainment is equivalent to the endpoint test \eqref{eq:endpoint-test} below. When it holds, the minimum count is two and the error is \(6/5+\eta N(W_0)\), where \(W_0=1\) on the core, \(-1/5\) on the shell and zero elsewhere.
+\end{theorem}
+\begin{proof}
+The graph argument for \eqref{eq:joint} applies to the span of any nonempty finite list: a single report, rescaled, already gives finite error. In this case the optimal linear weight is a step function. An adaptive procedure must cope with the opposite packets consistent with its all-zero branch; the fixed-list radius on that branch is a lower bound. With no reports the area is unbounded, by concentrating a smooth packet near zero.
+
+\emph{An interior jump.}
+For a compensated step weight with jumps \(d_i\) at distinct locations \(x_i\) on the full line, put \(m_{ij}=|x_i-x_j|\). Then
+\begin{equation}\label{eq:jump-energy}
+ \pi^2 N(W)^2=\sum_{i>j}d_i d_j m_{ij}^2\log m_{ij}.
+\end{equation}
+In fact \(\sum d_i=\sum x_i d_i=0\). In \eqref{eq:dual} integrate \(|\sum d_i e^{i\xi x_i}|^2/\xi^3\) by parts twice. The numerator vanishes to fourth order at zero; the cosine coefficients after differentiation sum to zero. The same logarithmic integral as in \eqref{eq:psi} gives \eqref{eq:jump-energy}. This also evaluates the finite convex problem in \eqref{eq:joint-grid} together with \eqref{eq:cell-bias}.
+
+Take a jump \(d\ne0\) at \(a\in(1,6)\). Move it to \(a-h\) or \(a+h\), with its reflection, keeping the order of all edges. Average the two resulting weights to obtain \(W_h\). This preserves the integral exactly. Neither displaced weight alone needs to be compensated. Its running discrepancy has the same successive levels with just one boundary moved. Thus its bias is a constant plus a fixed multiple of \((a\pm h)^{-p}\). By convexity,
+\[
+ b_p(W_h)\le b_p(W)+O(h^2).
+\]
+In \eqref{eq:jump-energy} interactions between formerly distinct sites change by \(O(h^2)\) by symmetric averaging. Each split site adds the interaction of its two half jumps. Counting both signs gives
+\[
+ \pi^2\big(N(W_h)^2-N(W)^2\big)
+ =2d^2 h^2\log(2h)+O(h^2).
+\]
+Since \(N(W)>0\), division by the sum of the norms proves strict improvement in \eqref{eq:joint} for sufficiently small \(h\) at every fixed \(\eta>0\).
+
+\emph{Only the two endpoints left.}
+Without an interior jump, compensation forces \(W_0=1\) on the core and \(-1/5\) on the shell. Put
+\[
+ \Phi_b(s)=(b+s)\log(b+s)+(b-s)\log|b-s|,\qquad
+ V(s)=\Phi_6(s)-6\Phi_1(s),\qquad
+ \bar V=\frac15\int_1^6 V(s)\dd s ,
+\]
+using \(0\log0=0\). Perturb the discrepancy \(1-W_0\) on the positive shell by \(tq(s)\), reflected evenly, where \(\int_1^6q=0\) and \(q\) is bounded. The first variation of \(\eta N\) at \(t=0\) is
+\[
+ -\theta\int_1^6 V(s)q(s)\dd s,\qquad
+ \theta=\frac{2\eta}{5\pi^2N(W_0)}.
+\]
+Indeed the bilinear kernel of \(\pi^2 N^2\) on compensated steps is \(-\log|s-u|\), by integrating twice over the intervals in \eqref{eq:jump-energy} (constant terms cancel). Its integral against \(W_0\) is \(V(s)/5\); the factor two counts the two half-lines. Approximation by cell averages extends the variation to bounded \(q\).
+
+Put \(\sigma(s)=1/5+\theta(V(s)-\bar V)\) on \([1,6]\), so \(\int_1^6\sigma=1\). I claim the exact test for optimality of \(W_0\) is
+\begin{equation}\label{eq:endpoint-test}
+ \sigma\ge0,\qquad \int_x^6\sigma(s)\dd s\le x^{-p}\quad(1\le x\le6).
+\end{equation}
+For small \(t>0\) the discrepancy stays above one on the shell. The right derivative of the whole objective is therefore
+\[
+ \int_1^\infty \left(\operatorname*{ess\,sup}_{1<u<\min(s,6)}q(u)\right)\mu(\dd s)
+ -\int_1^6 q(s)\sigma(s)\dd s .
+\]
+Adding a constant to \(q\) leaves this expression unchanged, so one may test arbitrary bounded \(q\) by centring. Under \eqref{eq:endpoint-test} the running maximum dominates \(q\) almost everywhere. Its integral under \(\mu\) is at least its integral under \(\sigma(s)\dd s\), by upper-tail comparison. Thus every derivative is nonnegative, sufficient by convexity. Conversely a negative indicator of any strictly interior interval forces its \(\sigma\)-mass to be nonnegative, since its running maximum is zero. The indicator of \((x,6)\) forces the tail inequality for \(1<x<6\). This proves the claim.
+
+The endpoint rule is \(12(A(1)-A(6))/5\) in normalized units, accessible in two calls via width two. A single legal call cannot give this weight, and the finite-span argument and uniqueness exclude any other one-call rule. The bias is \(6/5\).
+
+\emph{Why the test fails at \(p\ge1\).}
+Taking the right derivative of the tail comparison at equality at \(x=1\) gives \(\sigma(1)\ge p\). Using also \(\sigma(5)\ge0\) gives
+\[
+ \theta(V(1)-\bar V)\ge p-1/5,\qquad
+ \theta(\bar V-V(5))\le 1/5 .
+\]
+But \(V(1)-\bar V<4(\bar V-V(5))\). For an arithmetic check,
+\begin{align*}
+ 10\bar V&=144\log12-343\log7+175\log5+24\log2,\\
+ 13.3&<V(1)<13.4,\qquad -4.90<V(5)<-4.84,\qquad
+ -1.16<\bar V<-1.11 .
+\end{align*}
+These coarse intervals follow from the log series after \eqref{eq:bounds} with 100 terms and remainder at most \(2z^{201}/[201(1-z^2)]\). The two requirements contradict each other for \(p\ge1\). This rules out the last finite candidate.
+\end{proof}
+
+\idea{A range where the endpoint rule survives noise}
+For \(0<p\le1/5\), \eqref{eq:endpoint-test} reduces to \(\min\sigma\ge0\), which holds for sufficiently small positive \(\eta\). Indeed \(V''(s)=12/(36-s^2)+12/(s^2-1)>0\) on \((1,6)\), and \(V(1)>\bar V>V(6)\) by the same log bounds. Thus \(V-\bar V\) changes sign only once, from positive to negative. Its integral from \(x\) to 6 is nonpositive, so the tail of \(\sigma\) is at most \((6-x)/5\le x^{-p}\) by the maximization in Theorem~\ref{th:finite-area}.
+
+\begin{plain}
+With a perfect record and \(p=1\), one difference is as good as every difference. Give that same record any positive noise allowance and the statement fails. For a prescribed relative margin \(\gamma>0\), choose the schedule in \eqref{eq:joint-grid} once its denominator is at most \(1+\gamma\). This is a sufficient count, not necessarily the least one.
+\end{plain}
 
 \idea{Relation to previous work}
-The two-period principle \cite{periods}, rotation gaps \cite{sos,gaps}, extension \cite{mcshane}, difference constraints \cite{clrs} and optimal recovery \cite{mr,or} are classical. For statistical analogues of dilation and the modulus see \cite{low,don}; I use deterministic error. The sampling argument combines the physical endpoint cost with a single index interval for the shortest-path tree of any design.
+The two-period criterion \cite{periods}, rotation gaps \cite{sos,gaps}, extension \cite{mcshane}, difference constraints \cite{clrs} and optimal recovery \cite{mr,or} are classical. For statistical counterparts to the deterministic rates see \cite{low,don}.
 
 \subsection{Reading the result in physical units}
-Suppose the smallest half-width is \(U_0\), given in seconds. The largest half-width is \(6U_0\); the total record has duration \(12U_0\). To use the first row of Table~\ref{tab:route}, multiply each entry by \(U_0\). The first three reported numbers are
-\[
- D_2(U_0),\qquad D_2(2U_0),\qquad D_3(4U_0/3).
-\]
-The third edge is traversed backwards. With \(H(s)=A(sU_0)-A(U_0)\),
+If \(U_0\) is in seconds, the duration is \(12U_0\). Multiply the widths in Table~\ref{tab:route} by \(U_0\). With \(H(s)=A(sU_0)-A(U_0)\), the first three readings give
 \[
  H(4/3)=-D_2(U_0)-D_2(2U_0)+D_3(4U_0/3).
 \]
-When the three errors are separately bounded by \(\delta\), the right-hand side has error at most \(3\delta\). If all three readings come from the same perturbed record instead, the error is at most \(\epsilon\Psi(\log_6(4/3))\). These are two different instruments for purposes of an error calculation, even when the printed numbers agree.
+The third edge runs backwards. Errors bounded separately by \(\delta\) cost at most \(3\delta\); a shared error of radius \(\epsilon\) costs at most \(\epsilon\Psi(\log_6(4/3))\).
 
-For an absolute tolerance in the same units as the running average, specify the slope bound in \eqref{eq:coordinate} or the radiation budget before choosing a schedule. In particular \(K/20\) cannot be turned into a number of seconds or a percentage of memory without an additional calibration.
+The slope bound \(K\) is per unit of normalized log scale. A tolerance of \(K/20\) cannot be converted to seconds or a percentage of memory without further calibration.
 
 \idea{A placement allowance}
-Suppose a device reports a difference of averages at actual log coordinates within \(\eta\) of the two requested coordinates, still in \([0,1]\), with additional error at most \(\delta\). Under \eqref{eq:mod}, the total discrepancy from the requested difference is at most \(\delta+2\omega(\eta)\). Using that larger allowance in Theorem~\ref{th:metric} is sufficient. This assumes the averages use their actual widths, not a raw integral divided by a nominal width.
+If actual log coordinates lie in \([0,1]\) within \(\lambda\) of those requested, \eqref{eq:mod} lets me replace \(\delta\) by \(\delta+2\omega(\lambda)\) in Theorem~\ref{th:metric}. This assumes actual averaging widths, not raw integrals divided by nominal widths.
 
 \idea{Conclusions}
-For full memory at \(p=1\), the bracket is less than \(0.000563\) wide. A pair of boxes is within \(1.014\%\) of optimal. This is a statement about free data satisfying \eqref{eq:tail}, not detector sensitivity. An infinite-past inspiral \cite{nichols} need not have finite absolute shear integral.
+For full memory at \(p=1\) with unrestricted duration, the normalized bracket is less than \(0.000563\) wide. A pair of boxes is within \(1.014\%\) of optimal. This is a statement about free data satisfying \eqref{eq:tail}, not detector sensitivity. An infinite-past inspiral \cite{nichols} need not have finite absolute shear integral.
+
+For the same target on a sixfold record, \eqref{eq:finite-area} gives the exact noiseless error. With common noise, \eqref{eq:joint} and \eqref{eq:joint-grid} determine the optimum by converging bounds. Theorem~\ref{th:edge} decides when a finite list can attain it. Outside the endpoint case I do not have an elementary formula for the minimizing weight.
 
 For the relative curve, thirteen and seventeen count comparisons. Equations \eqref{eq:sharp} and \eqref{eq:plateau} are sharp for the stated curve classes. With a common noisy field, \eqref{eq:hilbert} gives the error of a fixed list. No finite list attains the full-record limit for \(\epsilon<R\), but \eqref{eq:count} gets within any positive margin. The minimum count at that margin remains open.
 
@@ -835,7 +1060,7 @@ No enumeration of sample sets is used as evidence of optimality. The lower bound
 \paragraph{Source record.}
 The \href{https://github.com/nurdymuny/gigi/blob/c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf/docs/research/celestial-memory-registration-2026-12-28.md}{registration} is pinned at \texttt{c2ae48bc}. The \href{https://github.com/nurdymuny/gigi/blob/7d4fc691a8095e248188a0de557bac8541683a97/scripts/celestial_memory.py}{study code} and \href{https://github.com/nurdymuny/gigi/tree/7d4fc691a8095e248188a0de557bac8541683a97/research/celestial-memory-20261228}{tables and replay instructions} are pinned at \texttt{7d4fc691}. The archived run used Python 3.12.10, NumPy 2.4.0 and SciPy 1.16.3. The executable digest is in \record{B.json}{B.json}.
 
-The accompanying \texttt{sampling-record.txt} lists the input digests and checks. The standard-library reader verifies the pre-scoring hashes, extracts the plotted coordinates and checks the reported maxima. It does not run the search or the engine. Figures~\ref{fig:windows}, \ref{fig:zeros} and~\ref{fig:planes} use the original records. Figures~\ref{fig:gaps} and~\ref{fig:jump} illustrate the proof.
+The accompanying \texttt{sampling-record.txt} lists the input digests and checks. The standard-library reader verifies the pre-scoring hashes, extracts the plotted coordinates and checks the reported maxima. It does not run the search or the engine. Figures~\ref{fig:windows}, \ref{fig:zeros} and~\ref{fig:planes} use the original records. Figures~\ref{fig:gaps}, \ref{fig:stairs} and~\ref{fig:jump} illustrate the proof.
 
 \clearpage
 \section{Certification of the archived witnesses}\label{sec:certificate}
@@ -912,6 +1137,7 @@ The quadrature check G1 and the ramped-window check G2 passed. The original grid
 
 \begingroup\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
 \bibitem{note} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf/docs/papers/celestial-memory/memory-note.pdf}{\emph{What the Radiation Norm Does Not Control}}, 28 December 2026, equations (1), (8)--(13). \href{https://github.com/nurdymuny/gigi/blob/7d4fc691a8095e248188a0de557bac8541683a97/docs/research/celestial-memory-results-2026-12-28.md}{Earlier calibration record}; it did not test these finite designs.
 \bibitem{ps} S. Pasterski and S.-H. Shao, \href{https://arxiv.org/abs/1705.01027}{\emph{A Conformal Basis for Flat Space Amplitudes}}, 2017, Sections 4 and 6.
 \bibitem{psz} S. Pasterski, A. Strominger and A. Zhiboedov, \href{https://arxiv.org/abs/1502.06120}{\emph{New Gravitational Memories}}, equation (4.5).
@@ -919,6 +1145,7 @@ The quadrature check G1 and the ramped-window check G2 passed. The original grid
 \bibitem{periods} A. Alonso and J. F. Rosenblueth, \href{https://doi.org/10.2307/44153084}{\emph{Twice Periodic Measurable Functions}}, Real Analysis Exchange 25 (1999/2000), 387--388, Theorem 1.
 \bibitem{sos} V. T. S\'os, \emph{On the distribution mod 1 of the sequence \(n\alpha\)}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. 1 (1958), 127--134.
 \bibitem{gaps} T. van Ravenstein, \href{https://doi.org/10.1017/S1446788700031062}{\emph{The Three Gap Theorem (Steinhaus Conjecture)}}, J. Austral. Math. Soc. Ser. A 45 (1988), 360--370.
+\bibitem{tuning} J. C. Baez, \href{https://math.ucr.edu/home/baez/tuning_book/}{\emph{The Mathematics of Tuning Systems}}, 2026, Pythagorean tuning and the discussion of Mercator's comma.
 \bibitem{mcshane} E. J. McShane, \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{\emph{Extension of Range of Functions}}, Bull. Amer. Math. Soc. 40 (1934), 837--842.
 \bibitem{clrs} T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, \emph{Introduction to Algorithms}, 3rd ed., MIT Press, 2009, Sec.~24.4, Difference constraints and shortest paths.
 \bibitem{mr} C. A. Micchelli and T. J. Rivlin, \href{https://doi.org/10.1007/978-1-4684-2388-4_1}{\emph{A Survey of Optimal Recovery}}, in \emph{Optimal Estimation in Approximation Theory}, Plenum Press, 1977, 1--54.
@@ -929,7 +1156,7 @@ The quadrature check G1 and the ramped-window check G2 passed. The original grid
 \bibitem{low} D. L. Donoho and M. G. Low, \href{https://doi.org/10.1214/aos/1176348665}{\emph{Renormalization Exponents and Optimal Pointwise Rates of Convergence}}, Ann. Statist. 20 (1992), 944--970.
 \bibitem{don} D. L. Donoho, \href{https://doi.org/10.1214/aos/1176325367}{\emph{Statistical Estimation and Optimal Recovery}}, Ann. Statist. 22 (1994), 238--270.
 \bibitem{reg} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/c2cba6b21b7a1502d46cee15a68f189cbc3ac560/docs/research/celestial-minimax-registration-2026-12-28.md}{\emph{How close is the two-window reading to the best possible?}} Registration and \href{https://github.com/nurdymuny/gigi/blob/c2cba6b21b7a1502d46cee15a68f189cbc3ac560/docs/research/celestial-memory-sharpening-2026-12-28.md}{sharpening note}, 28 December 2026.
-\bibitem{archive} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/276a8a4ce703597e48df7f8509180846ca5b266f/docs/research/celestial-minimax-results-2026-12-28.md}{\emph{Two windows are almost the best any reading can do}}, \href{https://github.com/nurdymuny/gigi/tree/276a8a4ce703597e48df7f8509180846ca5b266f/research/celestial-minimax-20261228}{fixed data and execution records}, 28 December 2026.
+\bibitem{archive} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/e1a14d0893e4210377aa9dc6f6a778d36d317186/docs/research/celestial-minimax-results-2026-12-28.md}{\emph{Two windows are almost the best any reading can do}, with correction}, \href{https://github.com/nurdymuny/gigi/tree/276a8a4ce703597e48df7f8509180846ca5b266f/research/celestial-minimax-20261228}{fixed data and execution records}, 28 December 2026.
 \end{thebibliography}
 \endgroup
 

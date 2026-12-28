@@ -1,0 +1,23 @@
+Exact rational bounds (brackets rounded outwards)
+alpha: [3868528072, 3868528073] / 10000000000
+u: [948224578, 948224579] / 10000000000
+v: [657359638, 657359639] / 10000000000
+w: [290864940, 290864941] / 10000000000
+R13(0)/K: [474112289, 474112290] / 10000000000
+delta*/K: [6471927, 6471928] / 10000000000
+13 calls: 5 u-gaps, 8 v-gaps; 17-index comparison: (-2,6) remains.
+17 calls: last node -13; endpoint and interior bounds < K/20.
+Checked finite arithmetic only. Optimality uses the tree proof.
+Archived calibration at 7d4fc691a8095e248188a0de557bac8541683a97
+24 search cells; 27 indexed zeros; 162 locations; 132 plane rows; 60 windows.
+Maximum discrepancies (location, plane, window): 2.90754087473033e-11 4.10403482031807e-13 5.551115123125783e-16
+0bdfa7a2ca3f8323491417e710619bf0132b049d16891a273bbed36f6f529e31 A.json
+18c33e6892a0133d615855326a74144063bbfbd608da7f5152546d5e22d5d3a3 angular.csv
+01aa2c013dde6da1268077e43108550e546b0c5d93db30a5e2c964fcf4375765 B.json
+35016642d4f34ee3000e9220e8b968cecf82d47fe93eff72d461058791bf916f before-scoring.json
+a0a29d39a0cccb058bc4e8cd4580036c3fa58884301311b0b86f28f4a41984cb minima.csv
+1b4da67f0b61f41e0c331e9dd61e3b56f6b0e6c44432348c047b946d09fbf8c9 planes.csv
+d507ef193244d3ff79cef67505fc1b5f8b7bb81b93cd8605a860125b057f7d46 search.csv
+ba653bbc45a3fc41bdf22ce554692fb953532c4ab6c3cb34bb793b03c37efbfe windows.csv
+58f3b469d3cd75ef5fd6b1b9368e69ba2559397334247e8163f5e483cfe3ecd0 zeros.csv
+Archived figure coordinates and arithmetic: PASS

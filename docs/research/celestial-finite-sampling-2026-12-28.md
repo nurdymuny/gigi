@@ -2,7 +2,7 @@
 
 28 December 2026 | **PROVED in the draft:** finite sampling bounds | **COMPUTED earlier:** synthetic calibration
 
-[Paper (16-page draft)](../papers/celestial-memory/two-windows.pdf) |
+[Paper (17-page draft)](../papers/celestial-memory/two-windows.pdf) |
 [LaTeX and figure source](../papers/celestial-memory/two-windows.tex) |
 [First paper](../papers/celestial-memory/memory-note.pdf) |
 [Study registration](celestial-memory-registration-2026-12-28.md) |
@@ -89,7 +89,7 @@ between the first and last averages.
 
 ## How much can be recovered?
 
-**Theorems 1 and 2, pp. 4–6.** Suppose $F$ has known modulus of continuity
+**Theorems 3.1 and 4.1, pp. 4–6.** Suppose $F$ has known modulus of continuity
 $\omega$. Assign each measured edge its error allowance and each unmeasured
 move of length $d$ the cost $\omega(d)$. The exact worst-case uniform error
 is the greatest shortest-path cost from the anchor to a target point.
@@ -109,7 +109,7 @@ $$
 The smallest gap enters because the last interval can have a known value at
 only one end. The lower bound covers disconnected lists of comparisons too.
 
-**Theorem 3, pp. 7–9.** Suppose the slope in normalized log scale is bounded
+**Theorem 5.1, pp. 6–8.** Suppose the slope in normalized log scale is bounded
 by $K>0$. Set the tolerance to $K/20$, an absolute error, not a percentage
 of the unknown curve. In units of $U_0$, each arrow below costs one report:
 
@@ -138,18 +138,18 @@ halve it. This replaces the earlier schedule.
 
 ## The distinction that changes the answer
 
-**Theorem 4, p. 10.** A positive error allowance on every report limits the
+**Theorem 6.1, p. 9.** A positive error allowance on every report limits the
 value of a long chain. With $Q=\lfloor\omega(1)/\delta\rfloor$, at most
 $2Q+1$ calls attain the same worst-case accuracy as all comparisons.
 
-**Theorems 5 and 6, pp. 11–14.** Now suppose all reports are exact functions
+**Theorems 7.1 and 8.1, pp. 10–13.** Now suppose all reports are exact functions
 of the same perturbed radiation record. Its error is paid once. The
 measurement vectors span a subspace; the projector and the signed data give
 an explicit reconstruction and a sharp error certificate for that list.
 
 Let $R$ bound the radiative norm of the signal, $\epsilon<R$ the norm of
 the common error, and $\Psi(d)$ the norm of the difference of two averaging
-kernels at log separation $d$ (equation 12). Every finite list has error
+kernels at log separation $d$ (equation 7.1). Every finite list has error
 strictly above $\epsilon\Psi(1)$, the all-scales limit. But for $N\ge2$
 the endpoint schedule and linear interpolation give
 
@@ -163,7 +163,32 @@ This gives a sufficient count for any positive margin above the limit.
 The thirteen-call lower bound is for the slope class, not for this class.
 
 Neither observer can recover the absolute offset or the missing time tail
-from the relative curve. Page 15 treats the full-area target separately.
+from the relative curve. Page 13 treats the full-area target separately.
 The [registered minimax study](celestial-minimax-registration-2026-12-28.md)
 concerns moment recovery, not the finite curve counts. No new numerical run
-was used for this draft.
+was used to test these schedules.
+
+## Computational record and reproduction
+
+Appendix A (pp. 15–17) records the two registered calibration checks and
+the separate arithmetic check of the finite schedules. Figures 1, 4 and 5
+use the archived rows. Figures 2 and 3 are consequences of the proof.
+
+The [reader and rational checker](../papers/celestial-memory/sampling_record.py)
+uses only the Python standard library. It verifies the candidate hashes,
+counts and numerical discrepancies, compares the figure coordinates with
+the archived rows and checks the finite inequalities at both ends of the
+enclosure of $\alpha$. The [record](../papers/celestial-memory/sampling-record.txt)
+includes the input digests. This does not rerun the original experiment.
+
+From `docs/papers/celestial-memory/` in a checkout:
+
+```text
+python -B sampling_record.py
+pdflatex -no-shell-escape two-windows.tex
+pdflatex -no-shell-escape two-windows.tex
+```
+
+The paper builds directly from its source, the [house style](../papers/celestial-memory/dgstyle.tex)
+and the [plot coordinates](../papers/celestial-memory/sampling-data.tex).
+Use `python -B sampling_record.py --write` only to regenerate the latter.

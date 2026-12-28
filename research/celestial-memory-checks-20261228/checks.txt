@@ -1,0 +1,51 @@
+1. Noise constant of 2 I_U - I_2U, equation (10)
+   integral (quadrature)      6.27897772140092
+   36 log 3 - 48 log 2        6.27897772517457
+   K                          0.797617361382362
+2. Mellin kernel (13) at U = 1: direct quadrature against the closed form
+   nu =      0.0: direct (0.88254240061 + 0.0j)   closed 0.88254240061
+   nu =      0.7: direct (0.83678387992 + 0.063127588533j)   closed (0.83678387975 + 0.063127588397j)
+   nu =      3.1: direct (0.10710316248 + 0.477487389j)   closed (0.10710316246 + 0.47748738905j)
+   nu =  9.06472: direct (-6.1207446633e-14 + 5.9697179856e-14j)   closed (-3.8299173079e-32 - 2.5544357255e-32j)
+3. W_U as a Mellin pairing, c = c_T with T = 3, U = 1
+   direct 0.0353314457762693   pairing 0.0353314457762693
+4. Principal sines of Section 5: raw and lifted (lambda = 1)
+   T =    10: raw 0.09714281774  T*raw 0.97142818  lifted 0.8954816276  (2/sqrt5 = 0.894427191)
+   T =   100: raw 0.009995729508  T*raw 0.99957295  lifted 0.8944383617  (2/sqrt5 = 0.894427191)
+   T =  1000: raw 0.0009999955239  T*raw 0.99999552  lifted 0.8944273028  (2/sqrt5 = 0.894427191)
+5. Magnetic quadrupole: norm three ways, and the normalized loop at pi/3
+   direct 30.159289474462   48 pi/5 30.159289474462   (1/2)<P2, L(L-2)P2> 30.159289474462
+   12 pi sin^2 cos / sqrt(48 pi/5) at pi/3 = 2.57425659243
+6. U* and E* of Section 7 against direct minimization (M = 1, eps = 1e-6)
+   p = 0.5: U* 11627.06948 (direct 11627.06948), E* 0.02782185744 (F(U*) 0.02782185744)
+   p = 1: U* 1583.498654 (direct 1583.498654), E* 0.002526052036 (F(U*) 0.002526052036)
+   p = 2: U* 171.1676931 (direct 171.1676931), E* 0.0002047894856 (F(U*) 0.0002047894856)
+   p = 3: U* 52.37079456 (direct 52.37079456), E* 5.569580663e-5 (F(U*) 5.569580663e-5)
+7. Noise constant of W_r = (r I_U - I_rU)/(r - 1): closed form against quadrature
+   r = 1.5: K 0.7988186551 (quadrature 0.7988180125), bias constant r/(r-1) = 3.0
+   r = 2: K 0.7976173614 (quadrature 0.7976173611), bias constant r/(r-1) = 2.0
+   r = 3: K 0.8268721482 (quadrature 0.8268721482), bias constant r/(r-1) = 1.5
+   r = 4: K 0.8576784227 (quadrature 0.8576784226), bias constant r/(r-1) = 1.3333333333333333
+   K is smallest at r = 1.73073446 (K = 0.7945261842)
+8. Best two-window ratio for the total error (p+1)(B M)^(1/(p+1)) (K eps/p)^(p/(p+1))
+   p = 0.5: r* 14.9684, constant 2.00466; r = 2: 2.78219 (38.8% above); semicircle lower 0.890899; midpoint 1.44778
+   p = 1: r* 7.73594, constant 2.08185; r = 2: 2.52605 (21.3% above); semicircle lower 0.8408964152537145; midpoint 1.46137
+   p = 2: r* 4.55127, constant 1.87532; r = 2: 2.04789 (9.2% above); semicircle lower 0.7937005259840998; midpoint 1.33451
+   p = 3: r* 3.57098, constant 1.67871; r = 2: 1.76126 (4.92% above); semicircle lower 0.7711054127039704; midpoint 1.22491
+9. Two-point profiles on [-1, 1] with unit mass: k^2 = ||phi_hat||_H^2
+   semicircle (2/pi) sqrt(1-u^2): 4 int J1^2/w = 1.999949144 (exact 2)
+   parabola (3/4)(1-u^2):         2.25
+10. Joint kernel of ratios 2 and 3 at the near-coincidences 3^n ~ 2^m
+   3^1/2^2 = 0.75: zeros at 9.06472 and 11.4384; minimum 1.3225 at nu = 10.85601 (leading order 1.3915)
+   3^2/2^3 = 1.125: zeros at 18.12944 and 17.15761; minimum 0.56512 at nu = 17.42946 (leading order 0.56971)
+   3^5/2^8 = 0.94921875: zeros at 45.3236 and 45.75361; minimum 0.25169 at nu = 45.63158 (leading order 0.25208)
+   3^12/2^19 = 1.01364326: zeros at 108.7766 and 108.6648; minimum 0.065539 at nu = 108.6967 (leading order 0.065546)
+   3^41/2^65 = 0.988602548: zeros at 371.6535 and 371.7481; minimum 0.055441 at nu = 371.7212 (leading order 0.055445)
+   3^53/2^84 = 1.00209031: zeros at 480.4302 and 480.4129; minimum 0.0101 at nu = 480.4179 (leading order 0.0101)
+   3^306/2^485 = 0.998978283: zeros at 2773.804 and 2773.813; minimum 0.0049445 at nu = 2773.81 (leading order 0.0049445)
+11. First-moment window int_{-U}^{U} u c du: noise constant (no subtraction needed)
+   K1 = 0.318309886184   1/pi = 0.318309886184
+12. Known upper control for the first moment: plain odd window at its best U
+   p = 1.5: (p pi/2)^(2/(p+1)) (p+1)/(pi (p-1)) = 3.1592867
+   p = 2: (p pi/2)^(2/(p+1)) (p+1)/(pi (p-1)) = 2.0483522
+   p = 3: (p pi/2)^(2/(p+1)) (p+1)/(pi (p-1)) = 1.3819766

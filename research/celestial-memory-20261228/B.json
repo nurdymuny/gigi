@@ -1,0 +1,29 @@
+{
+  "registration": "c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf",
+  "source_sha256": "69835ca95915ad10d656ccea934638d5d7a26545aaa2b3e1dd7bed09bee48c0e",
+  "python": "3.12.10",
+  "numpy": "2.4.0",
+  "scipy": "1.16.3",
+  "os": "Windows",
+  "machine": "AMD64",
+  "engine_sha256": "daf5a2d79868ac6e6a2b8f499bdbf64c8f93242b7f61c04931539548a6916ac3",
+  "tracking": {
+    "errors": {
+      "angular_error": 1.2889156408846247e-10,
+      "area_error": 5.551115123125783e-16,
+      "all_time_error": 0.0,
+      "plane_error": 4.10403482031807e-13
+    },
+    "raw_decreases_and_endpoint": true,
+    "suppression": true,
+    "moments": {
+      "1": 1.0,
+      "10": 1.0,
+      "100": 1.0,
+      "1000": 1.0
+    },
+    "native_matches": 132,
+    "windows": 60,
+    "passed": true
+  }
+}

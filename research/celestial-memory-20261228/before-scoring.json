@@ -1,0 +1,11 @@
+{
+  "registration": "c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf",
+  "source_sha256": "69835ca95915ad10d656ccea934638d5d7a26545aaa2b3e1dd7bed09bee48c0e",
+  "python": "3.12.10",
+  "numpy": "2.4.0",
+  "scipy": "1.16.3",
+  "os": "Windows",
+  "machine": "AMD64",
+  "minima_sha256": "a0a29d39a0cccb058bc4e8cd4580036c3fa58884301311b0b86f28f4a41984cb",
+  "search_sha256": "d507ef193244d3ff79cef67505fc1b5f8b7bb81b93cd8605a860125b057f7d46"
+}

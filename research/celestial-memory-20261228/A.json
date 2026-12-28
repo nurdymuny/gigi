@@ -1,0 +1,23 @@
+{
+  "registration": "c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf",
+  "source_sha256": "69835ca95915ad10d656ccea934638d5d7a26545aaa2b3e1dd7bed09bee48c0e",
+  "python": "3.12.10",
+  "numpy": "2.4.0",
+  "scipy": "1.16.3",
+  "os": "Windows",
+  "machine": "AMD64",
+  "search": {
+    "cells": 24,
+    "counts_ok": true,
+    "roots": 27,
+    "detections": 162,
+    "rejected": 0,
+    "max_error": 2.90754087473033e-11,
+    "max_spread": 2.9110935884091305e-11,
+    "max_depth": 1.400056148384976e-13,
+    "min_flank": 0.0026101420620763334,
+    "min_box": 0.02005374827963276,
+    "max_dc_error": 4.440892098500626e-16,
+    "passed": true
+  }
+}

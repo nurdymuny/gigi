@@ -1,3 +1,6 @@
+# Match the source bytes pinned in the celestial memory run record.
+/scripts/celestial_memory*.py text eol=lf
+
 # Preserve exact bytes of hash-pinned research sources and checkpoint artifacts.
 /research/ricci-checkpoint-20261117/** -text
 /research/ricci-pg-evidence-20261117/** -text

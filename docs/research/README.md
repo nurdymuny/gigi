@@ -23,6 +23,7 @@ papers cite some of these paths, so files are never renamed or moved.
 | --- | --- |
 | [What the Radiation Norm Does Not Control](../papers/celestial-memory/memory-note.pdf) | [Derivations](../papers/celestial-memory/memory-note.tex) for a signed Goldstone test and a compensated time window. |
 | [Does the zero belong to the radiation or the window?](celestial-memory-registration-2026-12-28.md) | Registration for the moving zeros and the Helike plane comparison. |
+| [The zeros move with the window ratio](celestial-memory-results-2026-12-28.md) | Both endpoints passed: 162 kernel detections and 132 native plane matches on synthetic data. |
 
 ## 14 December 2026: the lattice bridge
 

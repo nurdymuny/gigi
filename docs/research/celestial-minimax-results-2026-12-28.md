@@ -8,6 +8,16 @@
 | [Code](../../scripts/celestial_minimax.py)
 | [Receipts](../../research/celestial-minimax-20261228/)
 
+**Erratum, 28 December 2026.** For the first moment at $p=3/2$, the
+50-point check missed a tail excess between knots. At $U=759400000$ the
+[archived packet](../../research/celestial-minimax-20261228/packet_n1_p1.5_m24.csv)
+has $1.000019 < U^{3/2} \tau(U) < 1.000020$. Its score of 3.124487
+is not a valid lower certificate. After rescaling, the certified lower
+bound is **3.124427744**. The tables below preserve the historical
+numerical scores. For all seven continuum bounds use
+[Table 1 and Appendix B](../papers/celestial-memory/two-windows.pdf)
+and the [outward-rounded record](../papers/celestial-memory/minimax-proof.txt).
+
 I asked how much better than the compensated two-window reading any rule could do. Section 7 of the
 note measures spin memory with error tolerance ε, under the tail class ∫_{|u|>U}|c| ≤ M U^{−p}. The
 best worst-case error is C M^{1/(p+1)} ε^{p/(p+1)}, and the study computes C from both sides:
@@ -48,7 +58,7 @@ At p = 2 and 3 the true constant lies inside the bracket, so the excess is an up
 
 | p | lower bound | best window found | gap | plain odd window |
 |---:|---:|---:|---:|---:|
-| 1.5 | 3.124487 | 3.159253 | 1.10% | 3.15929 |
+| 1.5 | 3.124487 (see erratum) | 3.159253 | 1.10% | 3.15929 |
 | 2 | 2.032024 | 2.048352 | 0.80% | 2.04835 |
 | 3 | 1.354917 | 1.381977 | 1.96% | 1.38198 |
 

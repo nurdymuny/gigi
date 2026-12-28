@@ -1,8 +1,10 @@
 # Two Windows, One Curve
 
-28 December 2026 | **PROVED in the draft:** finite sampling bounds | **COMPUTED earlier:** synthetic calibration
+*The Geometry and Optimal Recovery of Gravitational Spin Memory*
 
-[Paper (17-page draft)](../papers/celestial-memory/two-windows.pdf) |
+28 December 2026 | **Proved:** rates and finite sampling bounds | **Certified:** seven minimax intervals | **Computed:** synthetic calibrations
+
+[Paper (24-page draft)](../papers/celestial-memory/two-windows.pdf) |
 [LaTeX and figure source](../papers/celestial-memory/two-windows.tex) |
 [First paper](../papers/celestial-memory/memory-note.pdf) |
 [Study registration](celestial-memory-registration-2026-12-28.md) |
@@ -10,7 +12,43 @@
 [Code](../../scripts/celestial_memory.py) |
 [Data and replay instructions](../../research/celestial-memory-20261228/README.md)
 
-I have one record. I can ask for the difference between an average and the
+## How well can I measure the full memory?
+
+The same record can be consistent with two different values of integrated
+shear. The question is how far apart those values can be. Assume the
+integrated absolute shear outside $[-U,U]$ is at most $MU^{-p}$ for every $U>0$,
+with an error radius $\epsilon$ in the radiative norm of the paper.
+For the moment of order $n=0,1$ and $p>n$, Theorem 2.1 gives the minimax error
+
+$$
+C_{n,p}M^{(n+1)/(p+1)}\epsilon^{(p-n)/(p+1)}.
+$$
+
+The spin-memory channel uses $n=0$. The first moment $n=1$ requires one
+more power of decay. The exponents of $\epsilon$ are the harmonic measures
+seen from the corresponding scalar Mellin poles. The proof uses dilation.
+
+**Theorem 3.1, Table 1 and Appendix B.** At $p=1$ the normalized area
+constant lies between 2.060960884 and 2.061523688. A compensated pair at
+ratio 7.73594 is within 1.014% of optimal. The two-box guarantee is within
+2.722% for all four tabulated area cases. A plain odd window is within 2%
+for all three first-moment cases. These are bounds on a deterministic
+free-field problem in one angular channel, not detector sensitivities.
+
+I used the fourteen fixed fine-grid CSVs from the
+[registered comparison](celestial-minimax-registration-2026-12-28.md).
+The [original results](celestial-minimax-results-2026-12-28.md) retain
+the sampled scores and unsuccessful predictions. The new
+[verifier](../papers/celestial-memory/certify.py) bounds the tail on
+every interval, corrects window means exactly and encloses both frequency
+integrals by rational arithmetic. The [record](../papers/celestial-memory/minimax-proof.txt)
+lists all seven outward intervals and the witness adjustments. The gap
+for the area case at $p=3$ is still above the registered 2% target.
+The shapes in Figure 3 are properties of these particular witnesses.
+
+## What if I cannot extend the record?
+
+The ratio 7.73594 cannot fit a sixfold range. I can ask for the difference between an average and the
 average over twice as much time. I can also ask for the difference when I
 triple the time. If I am allowed twelve answers, can I draw the curve between
 them? What would a thirteenth answer buy me?
@@ -89,7 +127,7 @@ between the first and last averages.
 
 ## How much can be recovered?
 
-**Theorems 3.1 and 4.1, pp. 4–6.** Suppose $F$ has known modulus of continuity
+**Theorems 5.1 and 6.1, pp. 8–10.** Suppose $F$ has known modulus of continuity
 $\omega$. Assign each measured edge its error allowance and each unmeasured
 move of length $d$ the cost $\omega(d)$. The exact worst-case uniform error
 is the greatest shortest-path cost from the anchor to a target point.
@@ -109,7 +147,7 @@ $$
 The smallest gap enters because the last interval can have a known value at
 only one end. The lower bound covers disconnected lists of comparisons too.
 
-**Theorem 5.1, pp. 6–8.** Suppose the slope in normalized log scale is bounded
+**Theorem 7.1, pp. 10–12.** Suppose the slope in normalized log scale is bounded
 by $K>0$. Set the tolerance to $K/20$, an absolute error, not a percentage
 of the unknown curve. In units of $U_0$, each arrow below costs one report:
 
@@ -138,18 +176,18 @@ halve it. This replaces the earlier schedule.
 
 ## The distinction that changes the answer
 
-**Theorem 6.1, p. 9.** A positive error allowance on every report limits the
+**Theorem 8.1, p. 13.** A positive error allowance on every report limits the
 value of a long chain. With $Q=\lfloor\omega(1)/\delta\rfloor$, at most
 $2Q+1$ calls attain the same worst-case accuracy as all comparisons.
 
-**Theorems 7.1 and 8.1, pp. 10–13.** Now suppose all reports are exact functions
+**Theorems 9.1 and 10.1, pp. 14–17.** Now suppose all reports are exact functions
 of the same perturbed radiation record. Its error is paid once. The
 measurement vectors span a subspace; the projector and the signed data give
 an explicit reconstruction and a sharp error certificate for that list.
 
 Let $R$ bound the radiative norm of the signal, $\epsilon<R$ the norm of
 the common error, and $\Psi(d)$ the norm of the difference of two averaging
-kernels at log separation $d$ (equation 7.1). Every finite list has error
+kernels at log separation $d$ (equation 9.1). Every finite list has error
 strictly above $\epsilon\Psi(1)$, the all-scales limit. But for $N\ge2$
 the endpoint schedule and linear interpolation give
 
@@ -163,16 +201,17 @@ This gives a sufficient count for any positive margin above the limit.
 The thirteen-call lower bound is for the slope class, not for this class.
 
 Neither observer can recover the absolute offset or the missing time tail
-from the relative curve. Page 13 treats the full-area target separately.
+from the relative curve. Page 17 treats the bounded-record full-area target separately.
 The [registered minimax study](celestial-minimax-registration-2026-12-28.md)
 concerns moment recovery, not the finite curve counts. No new numerical run
 was used to test these schedules.
 
 ## Computational record and reproduction
 
-Appendix A (pp. 15–17) records the two registered calibration checks and
-the separate arithmetic check of the finite schedules. Figures 1, 4 and 5
-use the archived rows. Figures 2 and 3 are consequences of the proof.
+Appendix A (pp. 19–21) records the two registered calibration checks and
+the arithmetic of the finite schedules. Figures 1, 6 and 7 use the calibration
+records. Figures 4 and 5 illustrate the sampling proof. Appendix B (pp. 22–24)
+verifies the bounds underlying Table 1 and Figures 2 and 3 without a new search.
 
 The [reader and rational checker](../papers/celestial-memory/sampling_record.py)
 uses only the Python standard library. It verifies the candidate hashes,
@@ -181,14 +220,21 @@ the archived rows and checks the finite inequalities at both ends of the
 enclosure of $\alpha$. The [record](../papers/celestial-memory/sampling-record.txt)
 includes the input digests. This does not rerun the original experiment.
 
+The minimax checker converts CRLF to LF before hashing its fourteen CSV
+inputs. The SHA-256 hashes in `minimax-proof.txt` therefore compare the
+same text across platforms. The package manifest instead hashes the
+exact bytes delivered, including their line endings.
+
 From `docs/papers/celestial-memory/` in a checkout:
 
 ```text
 python -B sampling_record.py
+python -I -B certify.py
 pdflatex -no-shell-escape two-windows.tex
 pdflatex -no-shell-escape two-windows.tex
 ```
 
 The paper builds directly from its source, the [house style](../papers/celestial-memory/dgstyle.tex)
-and the [plot coordinates](../papers/celestial-memory/sampling-data.tex).
-Use `python -B sampling_record.py --write` only to regenerate the latter.
+and the [sampling](../papers/celestial-memory/sampling-data.tex) and
+[moment](../papers/celestial-memory/minimax-data.tex) plot coordinates.
+Use `python -B sampling_record.py --write` only to regenerate the sampling coordinates.

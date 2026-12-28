@@ -12,7 +12,7 @@
 \definecolor{pine}{HTML}{116A55}
 \usepackage[colorlinks=true,linkcolor=water,citecolor=pine,urlcolor=water,
  pdfauthor={Bee Rosa Davis},pdftitle={Two Windows, One Curve},
- pdfsubject={Sharp sampling bounds for compensated radiation measurements}]{hyperref}
+ pdfsubject={The Geometry and Optimal Recovery of Gravitational Spin Memory}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \numberwithin{equation}{section}
 \newcommand{\dd}{\,d}
@@ -24,6 +24,7 @@
 \newcommand{\RR}{\mathcal R}
 \newcommand{\record}[2]{\href{https://github.com/nurdymuny/gigi/blob/7d4fc691a8095e248188a0de557bac8541683a97/research/celestial-memory-20261228/#1}{\texttt{#2}}}
 \input{sampling-data}
+\input{minimax-data}
 \pgfplotsset{reading/.style={axis lines=left,axis line style={draw=dgmuted,-},
  tick style={draw=dgmuted},ticklabel style={font=\footnotesize},
  label style={font=\small},tick align=outside,minor tick num=0,
@@ -34,27 +35,27 @@
 \widowpenalty=8000
 \clubpenalty=8000
 \title{Two Windows, One Curve\\[4pt]
-{\large\itshape Sharp sampling bounds for compensated radiation measurements}}
+{\large\itshape The Geometry and Optimal Recovery of Gravitational Spin Memory}}
 \author{Bee Rosa Davis}
 \date{Research draft\enspace $\cdot$ \enspace 28 December 2026}
 \begin{document}
 \color{dgink}
 \maketitle
 \begin{abstract}
-I study recovery of the change in a symmetric running average across a sixfold range of observation scales. One observer compares a window with its double, the other with its triple. Each reports one signed difference. On a normalized logarithmic interval the admissible comparisons are two complementary translations. For a curve with a known modulus of continuity, I express the exact worst-case uniform error of any finite design as a shortest-path distance. In the absence of reporting error I minimize this distance over all designs, including deterministic adaptive ones. The answer involves both the largest and the smallest gaps of a finite irrational rotation. The second gap enters because the ends of the observation interval represent different physical scales.
+I consider a real angular component of gravitational shear, observed with error at most \(\epsilon\) in the radiative norm. Completeness of the conformal basis does not make integrated shear continuous in that norm. If the integrated absolute shear outside \([-U,U]\) is at most \(MU^{-p}\) for every \(U>0\), the best worst-case error for the moment of order \(n=0,1\), \(p>n\), is
+\(C_{n,p}M^{(n+1)/(p+1)}\epsilon^{(p-n)/(p+1)}\).
+I give continuum bounds on seven constants using fixed piecewise linear witnesses and outward rational arithmetic. At \(p=1\), \(2.060960884\le C_{0,1}\le2.061523688\). A difference of two windows with ratio \(7.73594\) is within \(1.014\%\) of optimal. The first moment needs no additional subtraction. Its odd window is within \(2\%\) of optimal at all three exponents considered.
 
-For a Lipschitz bound \(K\), exactly thirteen noiseless reports are necessary and sufficient for uniform error at most \(K/20\). I give their scales and the reporting tolerance at which the minimum jumps from thirteen to seventeen. With a positive uniform error allowance per report, a finite design attains the minimax error of all comparisons. For a single noisy radiation record with error radius smaller than the signal radius, no finite design attains that limit. I give a schedule for any positive excess tolerance. The recovered quantity is a relative curve in a fixed angular channel, not its absolute level or an unrecorded tail. I include the archived synthetic calibrations and a separate rational check of the sampling schedules.
+A finite record poses a different problem. I recover the change in the running average from comparisons at ratios two and three over a sixfold range of widths. Shortest paths give the exact uncertainty of a design. Both extreme gaps of an irrational rotation enter the optimal count: for Lipschitz constant \(K\) and error \(K/20\), thirteen noiseless comparisons are necessary and sufficient. I identify the reporting tolerance at which the count jumps to seventeen. With a positive error allowance per report a finite list can attain the all-comparisons limit; with one common noisy field of smaller error radius than signal radius, it cannot.
 \end{abstract}
 
 \section{Introduction}
-I can ask an observer to leave the recorder on longer. I can also ask for a different calculation on the same record. Those requests have different costs, and they need not tell me the same thing.
+The time integral of the shear enters the relative delay calculated by Pasterski, Strominger and Zhiboedov \cite{psz}. How much could that integral change if the radiation changed by less than the precision of the measurement? A second question arises as soon as I specify the length of the record. How many comparisons inside the record would determine the curve of running averages to a stated accuracy?
 
-In \emph{What the Radiation Norm Does Not Control} \cite{note}, I combined two time windows so that a constant offset would cancel. The ratio of the widths determined the zeros of the measurement kernel. I now hold the largest available window fixed. If I can afford only a finite number of such calculations, which widths should I ask for? How much could the curve change between the answers without my knowing it?
-
-The distinction matters for the signed response I would keep with a tracked radiation plane. Counting comparisons is different from counting detector samples. In Sections~\ref{sec:metric}--\ref{sec:floor} I give exact counts under a bound on the variation of the curve. In Sections~\ref{sec:shared} and~\ref{sec:limit} I start instead with a bound on the radiation itself.
+The two questions have different answers. For the first I allow the observer to choose how long to look and specify what is allowed in the unobserved tail. In Sections~\ref{sec:moment} and~\ref{sec:brackets} I bound the error of any method from below and give measurements that nearly attain that bound. For the second I keep the time available fixed. Sections~\ref{sec:metric}--\ref{sec:floor} count signed comparisons under a regularity assumption. Sections~\ref{sec:shared} and~\ref{sec:limit} treat the case where every answer comes from the same imperfect field.
 
 \subsection{The observation that led to this question}
-In the spin-memory calculation of Pasterski, Strominger and Zhiboedov \cite{psz}, the time integral of the shear enters a circulation around an oriented loop. I keep a single real angular test fixed. A signed reading in that channel is not the entire optical delay. The question raised by the conformal description \cite{ps,dpp} is which of these readings are stable in the norm used to compare the radiation.
+I keep the angular test and the time origin fixed. This isolates one signed temporal factor of the circulation in \cite[eq.~(4.5)]{psz}. The optical delay also depends on the oriented loop.
 
 Consider two profiles, \(c_1\) and \(c_1-c_{100}\), where
 \[
@@ -71,7 +72,7 @@ The full areas are one and zero. Yet at half-width ten the combination \(2I_{10}
  xmin=.8,xmax=13000,ymin=-.05,ymax=1.08,xtick={1,10,100,1000,10000},
  xticklabels={1,10,100,1000,{10\,000}},ytick={0,.25,.5,.75,1},
  xlabel={Inner half-width \(U\) in narrow-pulse units},ylabel={\(2I_U-I_{2U}\)},
- legend style={at={(.03,.055)},anchor=south west}]
+ legend style={at={(.5,1.025)},anchor=south,legend columns=2,column sep=1.4em}]
 \addplot[water,thick,mark=*,mark size=2.2pt] coordinates {\WindowA};
 \addlegendentry{Narrow pulse \(c_1\)}
 \addplot[rust,thick,dashed,mark=square,mark size=3pt] coordinates {\WindowB};
@@ -82,10 +83,170 @@ The full areas are one and zero. Yet at half-width ten the combination \(2I_{10}
 \label{fig:windows}
 \end{figure}
 
-Figure~\ref{fig:windows} changes the amount of time observed. In what follows I fix the available time and vary the comparisons I ask for \emph{inside} it. The distinction is essential: even perfect recovery of the relative curve does not determine an unobserved tail.
+For the packets in Figure~\ref{fig:windows} the broad component becomes indistinguishable from zero in the radiative norm as \(T\) increases. Its area never changes. I first ask what additional information would make that area measurable.
+
+\section{Stability of a memory measurement}\label{sec:moment}
+Write \(c(u)\) for the real coefficient of a fixed unit angular test and use
+\[
+ f(\xi)=\int_{\R} e^{i\xi u}c(u)\dd u,\quad
+ \norm f_{\mathcal H}^2=\int_0^\infty \xi|f(\xi)|^2\dd\xi,\quad
+ L_n(c)=\int_{\R}u^n c(u)\dd u .
+\]
+The inner product on positive frequencies uses the real part. The measured record is \(y=f+e\) with \(\norm e_{\mathcal H}\le\epsilon\). For a magnetic test the zeroth moment enters spin memory. The first moment weights earlier and later arrivals with opposite signs. Neither number alone specifies the angular charge or the optical apparatus.
+
+\subsection{Where the missing information sits}
+The regulated difference in \cite[eqs.~(4.29)--(4.34)]{dpp} has, after the angular and normalization factors are removed, the temporal primitive
+\[
+ \frac{1}{2\pi i}\left(\frac{1}{u-iT}-\frac{1}{u+iT}\right)=c_T(u).
+\]
+Its derivative tends to \(\delta'\) as \(T\downarrow0\). In the opposite limit \(f_T(\xi)=e^{-T\xi}\) on positive frequencies, so \(\norm{f_T}_{\mathcal H}=1/(2T)\to0\). For \(b_T=c_1-c_T\),
+\[
+ \lim_{T\to\infty}\lim_{U\to\infty}I_U(b_T)=0,\qquad
+ \lim_{U\to\infty}\lim_{T\to\infty}I_U(b_T)=1 .
+\]
+The order of limits in the soft-mode construction and the accuracy of a finite observation are distinct issues. The same temporal profile exhibits both. In particular a complete representation of the radiative data \cite{ps} does not bound the error in \(f(0)\).
+
+\idea{Conventions}
+The local generator of \(h^G_{0,-2}\) is \(\bar Y^z\) in \cite[eq.~(4.26)]{dpp}, not the unbarred shadow generator. I use \(d^2z=2\,dx\,dy\), \(d\Omega=\gamma_{z\bar z}d^2z\), and the delta normalized against \(d^2z\). Large diffeomorphisms generally have nonzero pairings \cite[n.~21]{ps}. The stated moments use no gravitational prefactor. In translating to the pairing of \cite[eq.~(5.47)]{asym}, the two contributions combine before the factor \(1/(32\pi G)\) becomes \(1/(16\pi G)\). The estimates below are independent of that conversion.
+
+\subsection{Two residues and their error exponents}
+Assume \(c\in L^1(\R)\), \(f\in\mathcal H\), and
+\begin{equation}\label{eq:tail}
+ \tau_c(U):=\int_{|u|>U}|c(u)|\dd u\le M U^{-p}\quad(U>0).
+\end{equation}
+There is no additional bound on \(\norm f_{\mathcal H}\) here. The high-frequency part of \(\mathcal M f(\Delta)=\int_0^\infty \xi^{\Delta-1}f(\xi)\dd\xi\) converges absolutely for \(\Re\Delta<1\) by Cauchy--Schwarz. On the line itself use the \(L^2\) Fourier transform of \(\xi f(\xi)\) in \(\log\xi\).
+
+Take \(n=0,1\) and \(p>n\). For \(n<q<\min(p,n+1)\), integration of the tail gives a finite absolute \(q\)-moment. Subtract the Taylor polynomial through degree \(n\) from \(e^{i\xi u}\). The remainder is bounded by a constant times \(|\xi u|^q\), by Taylor's formula for \(|\xi u|\le1\) and direct comparison elsewhere. Integrating first in \(u\), then on \(0<\xi<1\), gives
+\begin{equation}\label{eq:residues}
+ \mathcal M f(\Delta)=
+ \sum_{j=0}^n\frac{i^j L_j(c)}{j!\,(\Delta+j)}
+ + H_q(\Delta),\qquad -q<\Re\Delta<1 ,
+\end{equation}
+where \(H_q\) is holomorphic. This identifies the scalar residues \(L_0\) and \(iL_1\). It does not identify the Mellin label of the scalar coefficient with every spin label of a gravitational wavefunction.
+
+\begin{theorem}[Error of a full moment]\label{th:rate}
+Let \(M,\epsilon>0\), \(n\in\{0,1\}\) and \(p>n\). The infimum over all estimators of the worst absolute error in recovering \(L_n\) is
+\begin{equation}\label{eq:rate}
+ C_{n,p} M^{(n+1)/(p+1)}\epsilon^{(p-n)/(p+1)},\qquad
+ 0<C_{n,p}<\infty .
+\end{equation}
+At unit budgets \(C_{n,p}\) equals the supremum of \(|L_n(c)|\) under \eqref{eq:tail} with \(\norm f_{\mathcal H}\le1\).
+\end{theorem}
+\begin{proof}
+Use the classical two-point and midpoint arguments of optimal recovery \cite{mr}. At unit budgets, \(c,-c\) from the indicated ball can both give \(y=0\). Conversely half the difference of two signals consistent with any one record belongs to that ball, by convexity, symmetry and the triangle inequality. The midpoint of the supremum and infimum of the consistent target values therefore attains the bound. Finiteness follows from the windows below; a small nonzero smooth bump away from zero proves positivity.
+
+For \(T=(M/\epsilon)^{1/(p+1)}\) put \(c(u)=\epsilon b(u/T)\). The resulting dilation \(f(\xi)=\epsilon T\widehat b(T\xi)\) multiplies the norm by \(\epsilon\), the tail budget by \(\epsilon T^{p+1}\), and the target by \(\epsilon T^{n+1}\). This carries the entire normalized observation problem bijectively to the stated one, including the errors.
+\end{proof}
+
+The exponent of \(\epsilon\) is the harmonic measure of the right edge of the strip \(-p<\Re\Delta<1\) as seen from \(-n\): the affine harmonic function is \((p+\Re\Delta)/(p+1)\). Moving from \(0\) to \(-1\) costs one power of decay. This is the geometry of the three-lines inequality, not an application of a bounded analytic theorem to a meromorphic function with only \(L^2\) data. The dilation proves the rate. At \(p=1\) an odd tail proportional to \(\operatorname{sgn}(u)|u|^{-2}\), smoothly cut off near the origin, satisfies \eqref{eq:tail} after scaling but has divergent first moment.
+
+\subsection{Why the reading has to subtract}
+For a real compactly supported piecewise smooth weight \(W\), the rule on smooth data is \(\int Wc\). Its noise cost per unit radius is
+\begin{equation}\label{eq:dual}
+ N(W)^2=\frac{1}{\pi^2}\int_0^\infty |\widehat W(\xi)|^2\,\frac{\dd\xi}{\xi}.
+\end{equation}
+Indeed the representer is \(\widehat W/(\pi\xi)\) by Plancherel. A nonzero integral of \(W\) makes \eqref{eq:dual} diverge at zero. With zero integral, the numerator is \(O(\xi^2)\) there and the high-frequency part is finite by Plancherel. Thus compensation is necessary and sufficient in this class. Among two nested boxes with unit central response it fixes both weights uniquely. It does not force every good rule to use boxes.
+
+For \(r>1\), \(W_{r,U}(c)=(rI_U-I_{rU})/(r-1)\) has weight one on the inner interval and \(-1/(r-1)\) on the surrounding shell. Put \(B_r=r/(r-1)\). At unit budgets the bias and noise together give
+\begin{align}
+ E_0(U,r)&=B_r U^{-p}+K_r U,\qquad
+ K_r=\frac{2 B_r}{\pi}\sqrt{J(r)},\label{eq:boxes}\\
+ \inf_{U>0} E_0(U,r)&=(p+1)B_r^{1/(p+1)}(K_r/p)^{p/(p+1)}.\nonumber
+\end{align}
+The discrepancy never exceeds \(B_r\) outside \(U\). A smooth nonnegative mass of size \((U+h)^{-p}\) just inside \((U,U+h)\), \(h<(r-1)U\), approaches that bias bound. The error can independently point along the representer. The integral \(J\) and its closed form are derived in \eqref{eq:psi}. Minimization here is in \(U\) only.
+
+For \(L_1\), take \(W(u)=u\,{\bf1}_{|u|\le U}\). Oddness already supplies the subtraction. Integrating the absolute tail gives bias at most \(U\tau_c(U)+\int_U^\infty\tau_c(s)\dd s\). The Fourier transform of this window is \(2iU^2(\sin x-x\cos x)/x^2\), \(x=U\xi\). With \(A=\sin x-x\cos x\),
+\[
+ \int_0^\infty A^2\frac{\dd x}{x^5}
+ =\frac12\int_0^\infty\frac{A\sin x}{x^3}\dd x
+ =-\frac14\left[\frac{\sin^2 x}{x^2}\right]_0^\infty=\frac14 .
+\]
+Thus at unit budgets
+\begin{equation}\label{eq:odd}
+ E_1(U)\le\frac{p}{p-1}U^{1-p}+\frac{U^2}{\pi},\qquad
+ U_{\rm best}^{p+1}=p\pi/2
+\end{equation}
+for the minimum of this upper bound. Both estimates hold on the whole class. For \(c\) as in \eqref{eq:tail}, \(f\) is bounded near zero and square integrable at infinity, so the original integrals agree with their continuous extensions.
+
+\section{How close can two windows come?}\label{sec:brackets}
+At \(p=1\), suppose one record is consistent with two shears of opposite sign. If each carries area \(2.06096\) in normalized units, their common record leaves at least that much uncertainty. I need only one such pair to rule out every more accurate proposal. Conversely, one window with guaranteed error \(2.06153\) shows that the unavoidable uncertainty is no larger. Neither argument needs the optimizer to have found the best packet or the best window.
+
+\begin{theorem}[Bounds for the moment constants]\label{th:cert}
+For the class in Theorem~\ref{th:rate}, the constants lie in the closed intervals of Table~\ref{tab:brackets}. For the four values of \(p\) shown, the stated two-box readings are within \(2.722\%\) of the best possible rule. For the three first moments in the table the odd readings are within \(2\%\).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Continuum bounds at \(M=\epsilon=1\). The interval is \([l,h]\). The gap is \(100(1-l/h)\); the last column bounds \(100(E_{\rm simple}/l-1)\). The two percentages have different denominators. All bounds round outwards.}
+\label{tab:brackets}
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+\(n\)& \(p\)& Lower \(l\)& Upper \(h\)& Gap (\%)& Simple rule & Excess (\%)\\\midrule
+0& \(1/2\)&1.995057323&1.995231887&0.00875& \(r=14.9684\)&0.48118\\
+0& 1&2.060960884&2.061523688&0.02731& \(r=7.73594\)&1.01348\\
+0& 2&1.839413661&1.875282585&1.91273& \(r=4.55127\)&1.95185\\
+0& 3&1.634242555&1.678710204&2.64892& \(r=3.57098\)&2.72100\\\midrule
+1& \(3/2\)&3.124427744&3.159253304&1.10234& Odd&1.11570\\
+1& 2&2.032023618&2.048352176&0.79716& Odd&0.80357\\
+1& 3&1.354915847&1.381976586&1.95812& Odd&1.99723\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The lower witnesses are the fixed fine-grid packets of \cite{archive}, interpreted as exact linear interpolants and divided by the factors specified in Appendix~\ref{sec:certificate}. That appendix checks \emph{every} radius in \eqref{eq:tail} and encloses the norm on the full frequency axis. Theorem~\ref{th:rate} then applies.
+
+For each upper witness take the corrected weight \(W\) of parity \((-1)^n\) from the same archive. Put \(R(s)=\max_{0\le v\le s}|v^n-W(v)|\). It vanishes near zero. By Tonelli,
+\begin{equation}\label{eq:runmax}
+ \left|L_n(c)-\int Wc\right|
+ \le\int R(|u|)|c(u)|\dd u
+ =\int_0^\infty \tau_c(s)\dd R(s)
+ \le\int_0^\infty s^{-p}\dd R(s).
+\end{equation}
+Add \eqref{eq:dual}'s noise cost. Appendix~\ref{sec:certificate} evaluates these two terms with rational enclosures. Finally, \eqref{eq:boxes} and \eqref{eq:odd} at the indicated ratios and widths give the simple-rule bounds. Dividing each by the lower witness bounds its relative excess over the unknown optimum. No part of the certificate assumes convergence of a discrete optimization problem.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[reading,width=.90\linewidth,height=5.4cm,
+ xmin=.24,xmax=3.26,ymin=0,ymax=43,xtick={.5,1,2,3},xticklabels={\(1/2\),1,2,3},
+ ytick={0,10,20,30,40},ylabel={Excess bound (\%)},xlabel={Tail exponent \(p\)},
+ legend style={at={(.98,.96)},anchor=north east}]
+\addplot+[ycomb,rust,very thick,mark=square*,mark size=2.5pt,mark options={fill=rust}] coordinates {\FixedTwo};
+\addlegendentry{Double the window}
+\addplot+[pine,only marks,mark=*,mark size=2.9pt,mark options={fill=pine}] coordinates {\ChosenPair};
+\addlegendentry{Ratio from Table~\ref{tab:brackets}}
+\end{axis}
+\end{tikzpicture}
+\caption{The price of the ratio for integrated shear. Each mark compares a guaranteed error with the same lower witness at that exponent. The inner width is chosen separately for each rule. These are upper limits on the excess, not measured error rates. Source: \texttt{minimax-proof.txt}.}
+\label{fig:relative}
+\end{figure}
+
+\idea{What changes when the target changes}
+At \(p=1\) doubling the window gives a bound of \(2.526053\); changing the ratio gives \(2.081849\). The lower witness is \(2.060960884\). One can therefore distinguish the cost of a particular choice of widths from the unavoidable cost of recovering memory. For \(L_1\), even the largest excess bound in the table rules out the registered proposal of a five per cent improvement over the odd window.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[reading,width=.90\linewidth,height=5.65cm,xmin=.1,xmax=100,
+ ymin=-.025,ymax=1.04,xtick={.1,1,10,100},xticklabels={0.1,1,10,100},ytick={0,.25,.5,.75,1},
+ xlabel={Radius \(U\) in normalized time},ylabel={Fraction outside \(U\)},
+ legend style={at={(.97,.96)},anchor=north east}]
+\addplot[water,thick] coordinates {\AreaTail};
+\addlegendentry{Area packet, \(n=0\)}
+\addplot[rust,thick,dashed] coordinates {\FirstTail};
+\addlegendentry{First-moment packet, \(n=1\)}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Same tail budget, different incentives. At \(p=2\) the plotted share is \(\int_{|u|>U}u^n c(u)\dd u/L_n(c)\), evaluated at the archived knots and joined for display. Normalization cancels the certification divisor. The two witnesses are different packets. This is evidence about their shape, not uniqueness or compact support of a continuum extremizer.}
+\label{fig:packet}
+\end{figure}
+
+The search found the area concentrated near the centre. For the first moment a small amplitude carried a long way contributes appreciably (Figure~\ref{fig:packet}). The distinction is also visible in the power of \(\epsilon\) in \eqref{eq:rate}. Exact extremizers and the exact constants are not determined by these enclosures.
 
 \begin{plain}
-If I am told how quickly the average can change, I can put an error bar on the space between two readings. If the readings themselves are uncertain, I also have to know whether the uncertainty came from one imperfect recording or entered afresh with every answer.
+At \(p=1\) my near-optimal pair uses an outer window more than seven times as wide as the inner one. I cannot fit that pair into a sixfold range. If I fix the duration and give one observer a ratio of two and the other a ratio of three, what can they tell me together?
 \end{plain}
 
 \section{What counts as one measurement?}
@@ -94,7 +255,7 @@ Fix a time origin, a real unit angular test and a shear coefficient \(c(u)\) in 
  I_U=\int_{-U}^U c(u)\dd u,\qquad A(U)=\frac{I_U}{2U},\qquad
  W_{r,U}=\frac{r I_U-I_{rU}}{r-1}.
 \]
-Here \(U\) is a half-width. The two allowed ratios are \(r=2,3\). In the units used for the sampling problem the report is
+Here \(U\) is a half-width. For this second problem the two allowed ratios are \(r=2,3\). In the units used for the sampling problem the report is
 \begin{equation}\label{eq:report}
  D_r(U)=\frac{r-1}{2rU}\,W_{r,U}=A(U)-A(rU).
 \end{equation}
@@ -167,7 +328,7 @@ With at most \(n\) calls, deterministic adaptive selection has the same minimax 
 \begin{proof}
 Two curves compatible with the same reports have half-difference \(h\) with \(h(0)=0\). Its change on any step is at most the cost of the step. Thus \(|h(x)|\le d_E(0,x)\). Take the midpoint of the pointwise feasible upper and lower envelopes. These envelopes have the same modulus as the candidates and the midpoint has uniform error at most the displayed radius.
 
-Conversely \(f(x)=d_E(0,x)\) has the required modulus by the triangle inequality. Its changes across measured edges are at most their error allowances. Both \(f\) and \(-f\) can therefore give all-zero reports. At a maximum of \(f\), no single answer can be closer than \(f(x)\) to both. An adaptive algorithm answering the all-zero transcript chooses a definite design. Apply the same argument to that design: both adversaries reproduce the transcript, query by query. A fixed design is itself an allowed strategy.
+Conversely \(f(x)=d_E(0,x)\) has the required modulus by the triangle inequality. Its changes across measured edges are at most their error allowances. Both \(f\) and \(-f\) can therefore give all-zero reports. At a maximum of \(f\), no single answer can be closer than \(f(x)\) to both. For the sequential question \cite{bakh}, the all-zero transcript fixes the design of any deterministic adaptive algorithm. Apply the same argument to that design: both adversaries reproduce the transcript, query by query. A fixed design is itself an allowed strategy.
 \end{proof}
 
 \idea{Reconstruction from the actual readings}
@@ -175,7 +336,7 @@ For a report \(y=F(u)-F(v)+e\), give the directed edge \(v\to u\) length \(y+\de
 \begin{equation}\label{eq:envelope}
  [-D(x,0),\,D(0,x)].
 \end{equation}
-Indeed the bounds follow along paths, and each endpoint function satisfies all constraints by the directed triangle inequalities. A negative cycle means inconsistent data. It suffices to include 0, 1, the query endpoints and \(x\); consecutive unmeasured steps collapse by subadditivity. This is the difference-constraint construction \cite{mit} with the modulus extension principle \cite{mcshane}. The worst case in Theorem~\ref{th:metric} needs no observations to be simulated.
+Indeed the bounds follow along paths, and each endpoint function satisfies all constraints by the directed triangle inequalities. A negative cycle means inconsistent data. It suffices to include 0, 1, the query endpoints and \(x\); consecutive unmeasured steps collapse by subadditivity. This is the difference-constraint construction \cite[Sec.~24.4]{clrs} with the modulus extension principle \cite{mcshane}. The worst case in Theorem~\ref{th:metric} needs no observations to be simulated.
 
 \section{The exact number without reporting error}
 For \(N\ge1\) put \(P_N=\{\{j\alpha\}:0\le j<N\}\) on the unit circle. Denote its largest and smallest circular gaps by \(G_N,s_N\), including the gap back to zero. Set \(G_1=s_1=1\). Any consecutive block of \(N\) integer indices gives the same gaps up to rotation. In particular
@@ -549,12 +710,7 @@ For this paragraph alone, let \(B=6U_0\) and assume the absolute tail condition 
 Use exact compensated observations and no additional amplitude budget. For \(m=\int_{\R}c(u)\dd u\), the worst-case error of the best procedure with all such observations is exactly \(4M/B\). Indeed \(2I_{B/2}-I_B\) has error at most twice the tail beyond \(B/2\). Conversely choose a smooth cutoff between zero and one equal to one on \([-B,B]\), supported in \([-D,D]\) for \(D>B\). Multiply it by \(\pm2M/D^2\). Both signals give all-zero compensated data. For \(0<s<D\), their tails are at most \(4M(D-s)/D^2\le M/s\). Their absolute integrals approach \(4M/B\) as \(D\downarrow B\). Thus even perfect knowledge of the relative curve cannot improve the one-call minimax bound for this different target.
 
 \idea{Relation to previous work}
-The soft measurement setting is discussed in \cite{psz,dpp,note}. The two-period principle \cite{periods}, gap geometry of rotations \cite{gaps}, Lipschitz extension \cite{mcshane}, difference constraints \cite{mit} and deterministic optimal recovery \cite{or} all precede this problem. The sampling argument here uses the restriction to two physical window ratios, the cost of reaching the far endpoint, and a single index interval for the shortest-path tree of an arbitrary design. I make no claim of priority for the underlying tools.
-
-\idea{Conclusions}
-Thirteen and seventeen count comparisons, not samples of a gravitational waveform. Equations \eqref{eq:sharp} and \eqref{eq:plateau} are minimax results for the declared curve classes. For a common noisy record, \eqref{eq:hilbert} evaluates a given design under a different physical prior. Here the full-record limit cannot be reached in finitely many comparisons when \(\epsilon<R\), but \eqref{eq:count} specifies how to come within any positive margin. Finding the minimum count at such a margin on the radiation ball remains open here.
-
-One must decide whether the observer's error is made once in the field or again with each answer. That decision changes even the question of whether a finite list can equal a continuous record. The bounds do not model detector cadence or the cost of evaluating the integrals. The synthetic computations in Appendix~\ref{sec:records} predate the finite designs. Their role is to check the measurement conventions, not to prove the optimal counts.
+The two-period principle \cite{periods}, rotation gaps \cite{sos,gaps}, extension \cite{mcshane}, difference constraints \cite{clrs} and optimal recovery \cite{mr,or} are classical. For statistical analogues of dilation and the modulus see \cite{low,don}; I use deterministic error. The sampling argument combines the physical endpoint cost with a single index interval for the shortest-path tree of any design.
 
 \subsection{Reading the result in physical units}
 Suppose the smallest half-width is \(U_0\), given in seconds. The largest half-width is \(6U_0\); the total record has duration \(12U_0\). To use the first row of Table~\ref{tab:route}, multiply each entry by \(U_0\). The first three reported numbers are
@@ -571,6 +727,11 @@ For an absolute tolerance in the same units as the running average, specify the 
 
 \idea{A placement allowance}
 Suppose a device reports a difference of averages at actual log coordinates within \(\eta\) of the two requested coordinates, still in \([0,1]\), with additional error at most \(\delta\). Under \eqref{eq:mod}, the total discrepancy from the requested difference is at most \(\delta+2\omega(\eta)\). Using that larger allowance in Theorem~\ref{th:metric} is sufficient. This assumes the averages use their actual widths, not a raw integral divided by a nominal width.
+
+\idea{Conclusions}
+For full memory at \(p=1\), the bracket is less than \(0.000563\) wide. A pair of boxes is within \(1.014\%\) of optimal. This is a statement about free data satisfying \eqref{eq:tail}, not detector sensitivity. An infinite-past inspiral \cite{nichols} need not have finite absolute shear integral.
+
+For the relative curve, thirteen and seventeen count comparisons. Equations \eqref{eq:sharp} and \eqref{eq:plateau} are sharp for the stated curve classes. With a common noisy field, \eqref{eq:hilbert} gives the error of a fixed list. No finite list attains the full-record limit for \(\epsilon<R\), but \eqref{eq:count} gets within any positive margin. The minimum count at that margin remains open.
 
 \clearpage
 \appendix
@@ -676,17 +837,99 @@ The \href{https://github.com/nurdymuny/gigi/blob/c2ae48bc31ba2fc6a2e4602ecf4e6d0
 
 The accompanying \texttt{sampling-record.txt} lists the input digests and checks. The standard-library reader verifies the pre-scoring hashes, extracts the plotted coordinates and checks the reported maxima. It does not run the search or the engine. Figures~\ref{fig:windows}, \ref{fig:zeros} and~\ref{fig:planes} use the original records. Figures~\ref{fig:gaps} and~\ref{fig:jump} illustrate the proof.
 
+\clearpage
+\section{Certification of the archived witnesses}\label{sec:certificate}
+The numerical study \cite{reg,archive} supplied candidate functions. The proof uses only the fourteen \texttt{m24} packet and window CSV files, the four decimal ratios in Table~\ref{tab:brackets} and the formulas below. The accompanying \texttt{certify.py} uses integer and rational arithmetic. The output \texttt{minimax-proof.txt} records the file digests, norm and tail checks, repairs, bias and noise by row. The source data are unchanged.
+
+\subsection{Between two knots}
+Read decimal entries as rationals, reflect by parity, interpolate linearly and extend by zero. The terminal samples are zero; odd functions vanish at the origin. For a packet \(g\), use the chord through \(|g(l)|,|g(r)|\) on each cell \([l,r]\), written \(A+Bu\). This majorizes \(|g|\) even across any sign change. Integrate the majorant from right to left, counting both sides of the origin. The resulting upper tail on the cell has the form
+\[
+ T(u)=C-2Au-Bu^2,\qquad C=T(r)+2Ar+Br^2 .
+\]
+The maximum of \(u^pT(u)\) occurs at an endpoint or at a root of
+\[
+ pC-2(p+1)Au-(p+2)Bu^2=0.
+\]
+A constant cell objective needs only endpoints. For a root enclosed in \([s,t]\) clipped to the cell, \(t^{2p}T(s)^2\) is an upper bound on the squared objective there. This uses monotonicity of \(T\), not a sampling resolution. Divide by the maximum of one, the upper norm and the upper tail ratio. Integrate the normalized piecewise polynomial \(u^ng(u)\) exactly for the lower endpoint.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Upper bounds for the divisors used on the packets and the two terms for the corrected windows. Rounding is done after each complete calculation; the displayed addends may sum to a larger number than the rounded total.}
+\label{tab:repairs}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+\(n\)& \(p\)&Packet divisor& Bias bound& Noise bound\\\midrule
+0&\(1/2\)&1.000000006695&1.338763031&0.656468856\\
+0&1&1.000000021422&1.046969386&1.014554303\\
+0&2&1.000000538479&0.625105180&1.250177405\\
+0&3&1.000000875324&0.419677564&1.259032641\\
+1&\(3/2\)&1.000019079031&2.527433775&0.631819529\\
+1&2&1.000000018797&1.365568141&0.682784036\\
+1&3&1.000000668461&0.690988316&0.690988271\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Making a window admissible}
+For an even window let \(a=\sum_j(x_{j+1}-x_j)(W_{j+1}+W_j)\) on the positive half, the full integral. At the first most negative knot \(i\) add \(-a/(x_{i+1}-x_{i-1})\) and reflect. The hat integral gives exact mean zero, with no change to the plateau at the origin. The largest change is below \(7\times10^{-16}\); its small size alone would not suffice. Odd windows need no adjustment.
+
+With \(e(u)=u^n-W(u)\), the running maximum \(R\) in \eqref{eq:runmax} stays constant on a cell unless \(|e(r)|>R(l)\), since \(|e|\) is convex there. In the latter case it rises on the final segment with slope \(b=(|e(r)|-\operatorname{sgn}(e(r))e(l))/(r-l)\), starting at \(z=r-(|e(r)|-R(l))/b\). Add \(b\int_z^r s^{-p}\dd s\), by powers or logarithms. The first cell has zero error. Beyond the last knot \(X\), the even case is constant; the odd case contributes \(R(X)^{1-p}/(p-1)\) since \(R(s)=\max(R(X),s)\).
+
+\subsection{No frequency cutoff}
+For either interpolant \(v\), now on both half-lines, let \(d_i\) be its slope jumps at \(x_i\), including endpoints. Then \(v''=\sum_i d_i\delta_{x_i}\). The sums \(\sum d_i x_i^j\) vanish for \(j=0,1\); the sum for \(j=2\) equals \(2\int v\), zero for the corrected windows. With \(m_{ij}=|x_i-x_j|\), omitting zero distances,
+\begin{align}
+ \norm{\widehat g}_{\mathcal H}^2
+ &=\sum_{i>j} d_i d_j m_{ij}^2\log m_{ij},\label{eq:cform}\\
+ N(W)^2&=-\frac{1}{12\pi^2}\sum_{i>j} d_i d_j m_{ij}^4\log m_{ij} .\label{eq:wform}
+\end{align}
+Here the jumps belong to the function on the left. To verify both identities write \(P(\xi)=|\sum_i d_i e^{i\xi x_i}|^2\). It vanishes to order at least four for packets, six for windows. For \(k=2,4\) respectively, integrate \(P(\xi)/\xi^{k+1}\) by parts \(k\) times. The boundary terms vanish at both ends and the result is \(1/k!\) times the integral of \(P^{(k)}(\xi)/\xi\). The cosine coefficients sum to zero by \(P^{(k)}(0)=0\). Subtract a common cosine at frequency one and use
+\(\int_0^\infty(\cos(m\xi)-\cos\xi)\dd\xi/\xi=-\log m\) for \(m>0\). Counting both orders and applying \eqref{eq:dual} proves the formulas.
+
+\subsection{Rounding certificate}
+The common scale is \(S=10^{72}\). Square and higher roots are enclosed by consecutive multiples of \(1/S\), checked by integer powers. For \(\pi\) use \(16\arctan(1/5)-4\arctan(1/239)\), with 64 terms per alternating series and the next term bounding the remainder.
+
+Clear the knot denominators by \(D\). For \(m=Dm_{ij}\) the constant \(\log D\) cancels by the moment checks. For an integer \(m\ge1\), put \(e=\lfloor\log_2 m\rfloor\), \(a=\lfloor256m/2^e\rfloor\). Compute
+\[
+ \log m=e\log2+\log(a/256)+\log(256m/(2^e a))
+\]
+using \(2\sum_{j=0}^{N-1} z^{2j+1}/(2j+1)\), \(z=(x-1)/(x+1)\) for each argument \(x\). The first two use \(z\le1/3,\ N=80\); the last uses \(z<1/512,\ N=15\). In units \(1/S\) the omitted tail is at most \(3S z^{2N+1}<1\). Starting with \(\lfloor Sz\rfloor\), each update multiplies by \(z^2\) and rounds down, so the accumulated power error is at most \(9/8\) units. Including division and the factor two, \(6N+1\) units enclose the total error of each logarithmic series.
+
+For \(b_i=\lfloor Sd_i\rfloor\), the product error in \(S^2d_i d_j\) is at most \(|b_i|+|b_j|+1\). If \(\ell\le S\log m\le h\), the error about \(b_i b_j\ell\) is at most
+\[
+ |b_i b_j|(h-\ell)+(|b_i|+|b_j|+1)h .
+\]
+Multiply by \(m^k\), sum the errors, divide by \(S^3D^k\), and apply the signed prefactor in \eqref{eq:cform} or \eqref{eq:wform}. The checker uses the same logarithm bounds for \eqref{eq:boxes} and the window integrals. No floating-point objective value enters Table~\ref{tab:brackets}.
+
+\subsection{What the registration recorded}
+The original study checked 50 points per cell. It missed a tail excess between knots. The continuum proof replaces that step, not the registered scores. The largest change is for \(n=1,p=3/2\): the inadmissible packet giving \(3.124487\) in the search record is rescaled, yielding \(3.124427744\) here. The search record reports values to six places, not outward enclosures.
+
+\begin{itemize}
+\item E1 missed its target: at \(n=0,p=3\) the gap exceeds \(2\%\) for the reported witnesses. This is not a lower bound on the gap achievable with other witnesses.
+\item E2 passed: each area lower witness exceeds the midpoint of the two registered controls. E3 failed: the odd rule already precludes a five per cent gain at the three stated exponents.
+\item E4 failed: the area search did not find the predicted long interval of active tail constraints. The contrast in Figure~\ref{fig:packet} was not a registered first-moment prediction.
+\end{itemize}
+The quadrature check G1 and the ramped-window check G2 passed. The original grid missed the semicircle check G3; a subsequent edge refinement was outside the registration. The archive retains all three execution logs, including an aborted solver and an intermediate run with a displaced plateau and sparse tail constraints. I used the final fixed files, not new optimizations. None of these calculations uses measured strain.
+
 \begingroup\small
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{note} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/c2ae48bc31ba2fc6a2e4602ecf4e6d0d55f9b4cf/docs/papers/celestial-memory/memory-note.pdf}{\emph{What the Radiation Norm Does Not Control}}, 28 December 2026, equations (1), (8)--(13). \href{https://github.com/nurdymuny/gigi/blob/7d4fc691a8095e248188a0de557bac8541683a97/docs/research/celestial-memory-results-2026-12-28.md}{Earlier calibration record}; it did not test these finite designs.
 \bibitem{ps} S. Pasterski and S.-H. Shao, \href{https://arxiv.org/abs/1705.01027}{\emph{A Conformal Basis for Flat Space Amplitudes}}, 2017, Sections 4 and 6.
 \bibitem{psz} S. Pasterski, A. Strominger and A. Zhiboedov, \href{https://arxiv.org/abs/1502.06120}{\emph{New Gravitational Memories}}, equation (4.5).
 \bibitem{dpp} L. Donnay, S. Pasterski and A. Puhm, \href{https://arxiv.org/abs/2202.11127}{\emph{Goldilocks Modes and the Three Scattering Bases}}, Section 4.2.2.
 \bibitem{periods} A. Alonso and J. F. Rosenblueth, \href{https://doi.org/10.2307/44153084}{\emph{Twice Periodic Measurable Functions}}, Real Analysis Exchange 25 (1999/2000), 387--388, Theorem 1.
+\bibitem{sos} V. T. S\'os, \emph{On the distribution mod 1 of the sequence \(n\alpha\)}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. 1 (1958), 127--134.
 \bibitem{gaps} T. van Ravenstein, \href{https://doi.org/10.1017/S1446788700031062}{\emph{The Three Gap Theorem (Steinhaus Conjecture)}}, J. Austral. Math. Soc. Ser. A 45 (1988), 360--370.
 \bibitem{mcshane} E. J. McShane, \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{\emph{Extension of Range of Functions}}, Bull. Amer. Math. Soc. 40 (1934), 837--842.
-\bibitem{mit} MIT 6.046J, \href{https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/a9e76885a78c729f2375e14830caebf2_MIT6_046JS12_lec07.pdf}{\emph{All-Pairs Shortest Paths II}}, Lecture 7, Spring 2012, difference constraints.
+\bibitem{clrs} T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, \emph{Introduction to Algorithms}, 3rd ed., MIT Press, 2009, Sec.~24.4, Difference constraints and shortest paths.
+\bibitem{mr} C. A. Micchelli and T. J. Rivlin, \href{https://doi.org/10.1007/978-1-4684-2388-4_1}{\emph{A Survey of Optimal Recovery}}, in \emph{Optimal Estimation in Approximation Theory}, Plenum Press, 1977, 1--54.
+\bibitem{bakh} N. S. Bakhvalov, \href{https://doi.org/10.1016/0041-5553(71)90017-6}{\emph{On the Optimality of Linear Methods for Operator Approximation in Convex Classes of Functions}}, USSR Comput. Math. Math. Phys. 11(4) (1971), 244--249.
 \bibitem{or} M. Ettehad and S. Foucart, \href{https://doi.org/10.1137/20M1328476}{\emph{Instances of Computational Optimal Recovery: Dealing with Observation Errors}}, SIAM/ASA J. Uncertainty Quantification 9 (2021), 1438--1456.
+\bibitem{asym} L. Donnay, S. Pasterski and A. Puhm, \href{https://arxiv.org/abs/2005.08990}{\emph{Asymptotic Symmetries and Celestial CFT}}, Section 5.
+\bibitem{nichols} D. A. Nichols, \href{https://arxiv.org/abs/1702.03300}{\emph{Spin memory effect for compact binaries in the post-Newtonian approximation}}, Phys. Rev. D 95 (2017), 084048.
+\bibitem{low} D. L. Donoho and M. G. Low, \href{https://doi.org/10.1214/aos/1176348665}{\emph{Renormalization Exponents and Optimal Pointwise Rates of Convergence}}, Ann. Statist. 20 (1992), 944--970.
+\bibitem{don} D. L. Donoho, \href{https://doi.org/10.1214/aos/1176325367}{\emph{Statistical Estimation and Optimal Recovery}}, Ann. Statist. 22 (1994), 238--270.
+\bibitem{reg} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/c2cba6b21b7a1502d46cee15a68f189cbc3ac560/docs/research/celestial-minimax-registration-2026-12-28.md}{\emph{How close is the two-window reading to the best possible?}} Registration and \href{https://github.com/nurdymuny/gigi/blob/c2cba6b21b7a1502d46cee15a68f189cbc3ac560/docs/research/celestial-memory-sharpening-2026-12-28.md}{sharpening note}, 28 December 2026.
+\bibitem{archive} B. R. Davis, \href{https://github.com/nurdymuny/gigi/blob/276a8a4ce703597e48df7f8509180846ca5b266f/docs/research/celestial-minimax-results-2026-12-28.md}{\emph{Two windows are almost the best any reading can do}}, \href{https://github.com/nurdymuny/gigi/tree/276a8a4ce703597e48df7f8509180846ca5b266f/research/celestial-minimax-20261228}{fixed data and execution records}, 28 December 2026.
 \end{thebibliography}
 \endgroup
 

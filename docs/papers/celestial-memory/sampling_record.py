@@ -116,7 +116,7 @@ def calibration(folder):
     print("24 search cells; 27 indexed zeros; 162 locations; 132 plane rows; 60 windows.")
     print("Maximum discrepancies (location, plane, window):", summary["max_error"],
           tracking["errors"]["plane_error"], tracking["errors"]["area_error"])
-    for name in sorted(folder.glob("*")):
+    for name in sorted(folder.glob("*"), key=lambda path: (path.name.lower(), path.name)):
         if name.suffix in {".csv", ".json"}:
             print(digest(name.name), name.name)
 

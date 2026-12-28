@@ -17,6 +17,13 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 28 December 2026: celestial spin memory
+
+| note | what it is |
+| --- | --- |
+| [What the Radiation Norm Does Not Control](../papers/celestial-memory/memory-note.pdf) | [Derivations](../papers/celestial-memory/memory-note.tex) for a signed Goldstone test and a compensated time window. |
+| [Does the zero belong to the radiation or the window?](celestial-memory-registration-2026-12-28.md) | Registration for the moving zeros and the Helike plane comparison. |
+
 ## 14 December 2026: the lattice bridge
 
 | note | what it is |

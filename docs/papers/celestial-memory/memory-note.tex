@@ -1,0 +1,322 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.98in,bottom=1in,headheight=15pt,headsep=20pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,graphicx,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{005F5C}
+\definecolor{ink}{HTML}{16262B}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={What the Radiation Norm Does Not Control},pdfauthor={Bee Rosa Davis}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape What the Radiation Norm Does Not Control}
+\fancyhead[R]{\small Davis Geometric}
+\fancyfoot[L]{\small Bee Rosa Davis\quad/\quad Research note}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{1.1em}
+\setlength\parskip{2pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.065}
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Bop}{\mathcal B}
+\newcommand{\Eop}{\mathcal E}
+\newcommand{\Kop}{\mathcal K}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\End}{\hfill\(\square\)}
+\newcommand{\topic}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\preprint}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/nurdymuny/gigi/blob/a437811062d8ae2c2601c3148ba3aa40f582f9a5/#1}{#2}}
+\newcommand{\partpage}[1]{\clearpage\section{#1}}
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\begin{center}
+{\small\scshape Davis Geometric\qquad Research note\qquad 28 December 2026}\\[13pt]
+{\LARGE\bfseries What the Radiation Norm Does Not Control}\\[6pt]
+{\large Tracking spin memory with a calibrated Goldstone pairing}\\[11pt]
+{\large Bee Rosa Davis}
+\end{center}
+\begin{abstract}
+I compare the conformal representation of free gravitational radiation with two questions from my geometric work: whether I have followed the same mode, and whether my reading of it is stable. In a fixed Bondi frame I use the renormalized superrotation pairing to express a smooth spin-memory circulation as a signed test of the radiation. I exhibit magnetic packets for which the radiative subspaces converge in principal angle while the memory difference stays fixed. The memory map is not even closable in the radiative norm. A joint record of radiation and calibrated pairings resolves this ambiguity for the chosen tests. For a finite observation I derive a compensated two-window reading. With radiative error at most \(\epsilon\) and an absolute tail bound \(M U^{-p}\), its worst-case error has order \(M^{1/(p+1)}\epsilon^{p/(p+1)}\). A matching lower bound holds already in one angular channel. These are linear measurement statements, not claims about a nonlinear scattering solution.
+\end{abstract}
+
+\section{Which comparison survived?}
+Suppose I give you two descriptions of a gravitational wave. You follow the same two polarization directions in both descriptions. You recover the wave to any tolerance I specify. Can you now tell me, to a comparable tolerance, how far two beams of light going round a loop in opposite directions will have fallen out of step?
+
+For the norm used here, the answer is no. What matters is how much shear I have integrated over the entire observation, in the particular angular direction the loop tests. A correction can be very broad, so low that it barely changes the shape I followed, and still cancel the entire reading.
+
+In \emph{Reading the Curve} I had to distinguish the accuracy of a recovered field from the accuracy of its action on a test variation. With Helike I had to distinguish the position of a level in a list from the identity of its eigenspace. Here the extra distinction is between following the field and controlling a particular boundary functional of the field.
+
+\topic{The proposed change}
+For a field represented in a finite plane I would keep three things: the plane in which I found it, the field's signed coordinates in that plane, and the response of the plane to a fixed family of boundary tests. A relabelling of basis vectors must leave the answer alone. Reversing the loop must not. A record containing only the size of the response would already fail that distinction.
+
+\topic{Scope and provenance}
+Sections 2 and 3 start from the published conformal basis, soft charge, memory mode and optical observable [1--5]. I give the change of test field explicitly. Sections 4--7 are my comparison and error analysis, with no priority claim. Section 8 separates consequences from proposed checks. All scales are in fixed reference units. No numerical experiment enters the arguments.
+
+\partpage{Completeness and the soft measurement}
+Let \(u\) be retarded time at future null infinity, \(C_{AB}\) real trace-free shear on the round unit sphere, and \(N_{AB}=\partial_u C_{AB}\) the Bondi news. I begin with smooth, decaying packets. In one real, unit angular channel let \(c\) be the shear and \(f(\omega)=\int_{\RR} e^{\iu\omega u}c(u)\dd u\), \(\omega>0\). Choose the normalization
+\begin{equation}
+ \norm f_{\HH}^2=\int_0^\infty\omega |f(\omega)|^2\dd\omega,\qquad
+ \mathcal M f(\Delta)=\int_0^\infty\omega^{\Delta-1}f(\omega)\dd\omega .
+\end{equation}
+On \(\Delta=1+\iu\nu\), put \(x=\log\omega\). This transform is the Fourier transform of \(e^xf(e^x)\). Plancherel gives
+\[
+ \norm f_{\HH}^2=\int_{\RR} |\mathcal M f(1+\iu\nu)|^2\,\frac{d\nu}{2\pi}.
+\]
+This is the radiative norm, not the integrated energy flux, which weights the shear by \(\omega^2\). The principal-series waves are generalized basis elements. Pasterski and Shao [1, \S6.3, n.~21] distinguish the nonzero-energy plane waves from large diffeomorphisms that can have nonzero products.
+
+\topic{Two operations in the recovery}
+First, Donnay, Pasterski and Puhm [2, (4.12), (4.16)] represent off-line primaries by regulated contour integrals. For \(\Re\Delta>1\), suppressing the common spacetime and spin labels, the formula is
+\[
+ h_\Delta=\lim_{\rho\downarrow0}\int_{1-\iu\infty}^{1+\iu\infty}
+ \rho^{z-\Delta}\Gamma(\Delta-z)h_z\,\frac{dz}{2\pi\iu}.
+\]
+For \(\Re\Delta<1\) the kernel is \(\rho^{\Delta-z}\Gamma(z-\Delta)\). These formulas use the analytic wavefunctions and the stated prescriptions. They are not bounded point evaluation on arbitrary \(L^2\) data.
+
+Second, in [3, (4.27)--(4.34)] they propose the \((\Delta,J)=(2,+2)\) primary or its \((0,-2)\) shadow for memory, with the conjugate choice for opposite helicity. With the angular factor suppressed, the regulated news difference is
+\begin{equation}
+ \frac{-1/(u-\iu\eta)^2+1/(u+\iu\eta)^2}{2\pi\iu}
+ =\partial_u\frac{\eta}{\pi(u^2+\eta^2)}
+ \ \longrightarrow\ \delta'(u).
+\end{equation}
+It has zeroth moment zero and first moment \(-1\). In their conventions the renormalized symplectic pairing with the \emph{distinct} superrotation Goldstone is
+\begin{equation}
+ \Omega_{\rm ren}\big(h^M_{2,+2}(w),h^G_{0,-2}(w')\big)
+ =\frac{4\pi^2}{3}\,\delta^{(2)}(w-w').
+\end{equation}
+Smearing both labels with dual test densities gives a local bilinear pairing, not a squared norm. Shadowing both partners gives the corresponding equal pairing; shadowing just one changes the kernel [3, (4.35)]. I use the smooth real charge form next.
+
+\topic{Why the first moment appears}
+The relevant Goldstone shear is linear in time, \(C^G_{zz}=-uD_z^3Y^z\). In [3, (4.34)] the surviving chiral term after renormalization is
+\[
+ 2\int du\,d^2z\,\gamma^{z\bar z}u(D_z^3Y^z)N_{\bar z\bar z}.
+\]
+For the localized pair the derivative of the generator contributes \(-2\pi\delta^{(2)}(z-w')\), the first moment contributes \(-2\pi\delta^{(2)}(z-w)/[3(1+z\bar z)^2]\), and \(\gamma^{z\bar z}=(1+z\bar z)^2/2\). After smearing in the labels this gives exactly (3). One must not square a delta function at coincident labels.
+
+\partpage{Choosing the Goldstone test for a loop}
+Fix a Bondi frame. Assume \(C,uN\) integrable in time, \(uC\to0\) at both ends, with angular regularity for the operations below. Write
+\[
+ S_{AB}=\int_{\RR} C_{AB}\dd u=-\int_{\RR}uN_{AB}\dd u .
+\]
+On the sphere let \(D\) be its connection, \(L=-D^AD_A\), and \(J\) positive quarter-turn on tangent vectors, \(J e_\theta=e_\phi\). Let \(\ang{\cdot}{\cdot}\) integrate the real tensor contraction over the sphere. Set
+\[
+ \Eop[h]=(D_AD_Bh)^{\rm TF},\qquad
+ \Bop[h]_{AB}=D_{(A}(J\nabla h)_{B)} .
+\]
+Parentheses include the factor \(1/2\); the rotated gradient is divergence-free. For a real test field \(Y\) put \((\Kop Y)_{zz}=D_z^3Y^z\), with the conjugate component and zero trace. Define the real pairing in soft-charge units by [2, (5.47)] plus its conjugate:
+\begin{equation}
+ \Pp_Y(C):=16\pi G_{\!N} Q_Y^{\rm soft}
+   =\int_{\RR} u\,\ang{\Kop Y}{N}\dd u=-\ang{\Kop Y}{S}.
+\end{equation}
+This strips the charge prefactor. With \(d\Omega=\gamma_{z\bar z}\,d^2z\), twice its \(zz\) term gives precisely the chiral integral on page 2. I use only the linear soft term, not the hard flux or total charge.
+
+\topic{An explicit test}
+For a smooth real stream function \(\psi\), let \(\bar\psi\) be its spherical average and put
+\begin{equation}
+ Y_\psi=2J\nabla L^{-1}(\psi-\bar\psi).
+ \qquad\text{Then}\qquad
+ \boxed{\ \Pp_{Y_\psi}(C)=\int_{S^2}(J\nabla\psi)^A D^BS_{AB}\dd\Omega.\ }
+\end{equation}
+To see the factor and sign, take an oriented conformal chart, \(J\partial_z=\iu\partial_z\). For \(Y=J\nabla q\), \(D_zY^z=-\iu Lq/2\). The upper and lower \(z\) indices in that derivative cancel in the next covariant differentiation. Thus
+\[
+ D_z^3Y^z=-\tfrac{\iu}{2}D_zD_zLq,\qquad
+ \Bop[h]_{zz}=-\iu D_zD_zh .
+\]
+Consequently \(\Kop Y_\psi=\Bop[\psi]\). Integration by parts on the closed sphere proves (5). In particular \(Y_\psi=2J\nabla\psi/[\ell(\ell+1)]\) on a single degree \(\ell>0\). \End
+
+\topic{From a smooth weight to an oriented path}
+Let \(\psi\) approach minus the indicator of a smooth region \(A\) by smoothing across its rim. Then \(J\nabla\psi\) tends weakly to \(Jn\,ds\) on \(\partial A\), \(n\) the outward normal. For smooth \(S\), (5) tends to \(\oint_{\partial A}D^BS_{AB}\,dx^A\). This is the numerator of the delay in [4, (4.5)], with the stated detector and slow-variation assumptions and divisor \(2\pi L_{\rm det}\). A sharp rim is a limit of tests, not a smooth Goldstone field. I do not claim uniform conditioning in that limit.
+
+\topic{Endpoint convention}
+An origin change \(u'=u-u_0\) shifts the first news moment by \(-u_0\int N\dd u\), zero here since \(C\) decays. This is not a treatment of arbitrary changes of Bondi frame. With nonzero endpoint shear or slow tails the integration by parts needs its own boundary prescription. The formula is for prescribed free data; it does not show that an isolated source with specified early and late charges realizes every such packet.
+
+\topic{Aperture cost}
+One integration by parts using the divergence on page 4, then another on the rotated gradients, gives
+\(\norm{\Bop[\psi]}_2^2=\tfrac12\ang{\psi}{L(L-2)\psi}\).
+This norm multiplies the temporal noise bound below for an unnormalized test. Sharpening the rim can therefore be expensive even when time resolution is excellent.
+
+\partpage{The blind direction in a complete description}
+A useful control for (5) is
+\[
+ D^B\Eop[h]_{AB}=-\tfrac12 D_A(L-2)h,\qquad
+ D^B\Bop[h]_{AB}=-\tfrac12 (J\nabla(L-2)h)_A .
+\]
+These follow by commuting derivatives, using \({\rm Ric}=\gamma\) and \(DJ=0\). The first vector is a gradient: its circulation vanishes. For \(h=P_2(\cos\theta)\), the second is \(-2J\nabla h\). Its circulation along increasing longitude at colatitude \(\theta\) is
+\begin{equation}
+ 12\pi\sin^2\theta\cos\theta .
+\end{equation}
+Indeed, the orthonormal off-diagonal entry of \(\Bop[h]\) is \(3\sin^2\theta/2\); integrating twice its square gives \(\norm{\Bop[h]}_2^2=48\pi/5\). Divide (6) by \(\sqrt{48\pi/5}\) for the unit tensor in the earlier model. The equator is blind even to this magnetic quadrupole. A zero at one loop is not absence of memory.
+
+\topic{Normalize the question before comparing packets}
+Let \(b\) be any smooth unit magnetic tensor of the form \(\Bop[\psi]\). Write \(c=\ang b C\) and \(m_b(C)=-\Pp_{Y_\psi}(C)=\int c\dd u\). The sign here makes a positive unit area in direction \(b\) read \(+1\). For \(T>0\) consider
+\begin{equation}
+ C_T=c_T b,\qquad c_T(u)=\frac{T}{\pi(u^2+T^2)},\qquad
+ f_T(\omega)=e^{-T\omega}\quad(\omega>0).
+\end{equation}
+The transform follows by closing the Fourier contour above. Therefore
+\[
+ \mathcal M f_T(\Delta)=\Gamma(\Delta)T^{-\Delta},\quad
+ \norm{f_T}_{\HH}=\frac1{2T},\quad m_b(C_T)=1 .
+\]
+The pole at \(\Delta=0\) of this scalar Mellin transform has residue one. It cancels in \(f_1-f_T\). This is an example of analytic continuation, not a derivation of the spin-two shadow transform.
+
+As \(T\downarrow0\), the news tends to (2) in time and the radiative norm diverges. As \(T\uparrow\infty\), the norm vanishes while the memory does not. These opposite limits answer different questions. In particular \(m_b\) is not closable in the radiative norm: its graph has \((0,1)\) in its closure as well as \((0,0)\).
+
+\topic{What the extra record costs}
+For orthonormal magnetic tests \(b_1,\ldots,b_k\), add \(c_T\sum_j a_j b_j\). This changes the readings by any prescribed vector \(a\) at norm cost \(\norm a/(2T)\). In the packet completion, the graph closure is the full product \(\HH_{\rm rad}\times\RR^k\): approximate the field by smooth packets, correct each discrepancy as above and choose \(T\) large enough at each step. Smooth packets with positive frequencies compactly supported away from zero are already dense. This is a statement about completion, not extra physical degrees of freedom assigned to an exact smooth wave.
+
+\topic{Even exact finite records}
+Let \(\phi\) be smooth, of integral one and supported in \((1,2)\). The correction \(b\,\phi(u/T)/T\) vanishes identically on any prescribed recording interval \([-U,U]\) once \(T>U\). Its news vanishes there too. Its norm is \(\norm{\widehat\phi}_{\HH}/T\), yet its integrated magnetic coefficient is one. No precision within that interval can expose the correction without an assumption on the unobserved times.
+
+\partpage{What I would keep in Helike}
+\topic{The comparison with the original work}
+In \emph{By Enough} and \emph{What the Gauge Cannot Reach} [7,8], the extreme charge \(\ell+2\) of the twist lies beyond the gauge range \(|q|\leq\ell+1\) in the relevant Berger sector, \(\ell=j/2\). Adding the gauge penalty does not move that eigenvector, but a rival can move past it. The tracking check [9] uses an orthogonal projector and the largest sine of the principal angles. It does not pick two arbitrary eigenvectors from a four-way tie.
+
+Here the test field for a large asymptotic diffeomorphism has a nonzero pairing (3). Removing every direction with a gauge description would remove the very test I need. The transverse trace-free components in a tangent frame rotate through twice the frame angle, just as the two real Helike components do. This matches a rotation law, not the two operators, their gauge groups, or their spectra. Electric and magnetic parity are global angular constructions, not two names for a choice of local axes.
+
+\topic{A signed record independent of a basis choice}
+Take a finite plane of admissible packets, with orthonormal frame \(X\) in the real radiative inner product. For complex Fourier data use the real part of the Hermitian product. With fixed tests, store
+\begin{equation}
+ P_X=XX^*,\qquad R_X=(m_{b_i}(X_j))_{ij},\qquad A_X=R_X X^* .
+\end{equation}
+Changing \(X\) to \(XO\) for orthogonal \(O\) replaces \(R_X\) by \(R_XO\) and leaves \(A_X\) unchanged. For a specified wave \(v=Xa\), \(A_Xv=R_Xa\). The signed state or coefficients must travel with the plane. A projector alone cannot distinguish \(v\) from \(-v\). Nor can a symplectic form replace a positive norm: \(\Omega(v,v)=0\).
+
+Report \(\norm{P_X-P_Z}\) and \(\norm{A_X-A_Z}\) separately in registered frames and units. The latter is an operator norm on the common ambient radiation space. Each finite map is bounded; there is no uniform bound over arbitrary planes. Keep the test directions fixed, or transform their coordinates too.
+
+\topic{An exact separation}
+Take \(e\) a unit electric tensor orthogonal to \(b\). Compare
+\[
+ V=\operatorname{span}\{e c_1,b c_1\},\qquad
+ V_T=\operatorname{span}\{e c_1,b(c_1-c_T)\},\quad T>1.
+\]
+Since \(\ang{f_s}{f_t}_{\HH}=(s+t)^{-2}\), the common angle is zero and the other sine is
+\[
+ \sqrt{\frac{ad-h^2}{a(a+d-2h)}}\sim T^{-1},\qquad
+ a=\tfrac14,\quad d=\tfrac1{4T^2},\quad h=(1+T)^{-2}.
+\]
+This is the Gram determinant divided by the product of squared lengths, then square-rooted. Yet \(A_{V_T}=0\) for this test and \(\norm{A_V}=2\), since \(2b c_1\) is unit. Thus even normalizing the two planes does not erase the distinction. These are packet planes, not eigenspaces of a postulated gravitational Hessian.
+
+\topic{If a single plane comparison is needed}
+Lift each column to \((X_j,\lambda R_X[:,j])\), with a stated conversion factor \(\lambda>0\), then orthonormalize the lifted columns together. For the example above the magnetic columns approach \((v,2\lambda)\) and \((v,0)\) for the same unit \(v\). The largest angle sine therefore tends to \(2\lambda/\sqrt{1+4\lambda^2}\), rather than zero. Its numerical size depends on the scale I chose. I prefer the two separate readings in (8).
+
+\partpage{Reading two windows together}
+In \emph{Reading the Curve} [6, \S\S4--7], I kept the original variation while changing the trial curvature. Exact fit on a minimal neighbourhood was not enough to control amplification. Here I keep \(b\), the physical angular test, fixed. What can be recovered if the temporal data are only accurate in the radiative norm?
+
+Let \(I_U(c)=\int_{-U}^U c(u)\dd u\). A single time window has nonzero response to a constant. Its Fourier kernel \(2\sin(U\omega)/\omega\) tends to \(2U\) at zero. The dual squared norm involves \(d\omega/\omega\), so even this finite integral is unbounded on unrestricted radiative data. This statement concerns the error metric, not a divergent integral for a given smooth packet. Indeed the dual norm on frequency bands \([\delta,1]\) diverges as \(\delta\downarrow0\); smooth cutoffs approximate those band tests.
+
+\topic{One exact constraint and one cancellation}
+Require a linear combination of \(I_U,I_{2U}\) to count every signal supported inside \([-U,U]\) once and a constant offset on the whole record zero times. Thus \(\alpha+\beta=1\), \(\alpha+2\beta=0\). The unique answer is
+\begin{equation}
+ W_U=2I_U-I_{2U}=\int w(u/U)c(u)\dd u
+ =-\int a_U(u)\,\partial_u c(u)\dd u ,
+ \qquad w=2{\bf1}_{[-1,1]}-{\bf1}_{[-2,2]} .
+\end{equation}
+Here \(a_U' = w(u/U)\) almost everywhere, with \(a_U=0\) outside the record. It equals \(u\) inside the central interval and falls linearly back to zero on the positive wing; extend oddly. This is a tapered approximation to the first moment, not a new asymptotic generator.
+\begin{center}
+\includegraphics[width=.94\linewidth]{windows.pdf}\\[-2pt]
+{\small\itshape Figure 1. The outer intervals subtract. The primitive returns to zero at both ends.}
+\end{center}
+The equality is integration by parts. In contrast,
+\(I_U=-\int_{-U}^{U}u\,\partial_uc\dd u+[uc]_{-U}^{U}\).
+Dropping the endpoint term silently changes a finite measurement.
+
+\topic{Noise price}
+For an error \(\delta f\) in the positive-frequency amplitude, Fourier inversion and Cauchy--Schwarz yield
+\begin{equation}
+ |\delta W_U|\le K U\norm{\delta f}_\HH,\qquad
+ K^2=\frac{1}{\pi^2}\int_0^\infty
+ \frac{|4\sin x-2\sin 2x|^2}{x^3}\dd x
+ =\frac{36\log3-48\log2}{\pi^2}.
+\end{equation}
+Indeed the real inverse uses \(1/\pi\) on positive frequencies and \(\widehat w_U=U\widehat w(U\omega)\). The numerator in (10) vanishes to sixth order at zero. For the constant, integrate \(4(2\sin x-\sin 2x)^2/x^3\) by parts twice. The remaining numerator over \(x\) is \(4\cos x+16\cos2x-36\cos3x+16\cos4x\). Use \(\int_0^\infty(\cos ax-\cos bx)\dd x/x=\log(b/a)\) for positive \(a,b\).
+
+\topic{Directly in Mellin coordinates}
+Let \(g_U(\omega)=\widehat w_U(\omega)/(\pi\omega)\). Then \(g_U\in\HH\) by (10) and
+\[
+ W_U=\Re\int_{\RR}\overline{\mathcal M g_U(1+\iu\nu)}\,
+       \mathcal M f(1+\iu\nu)\,\frac{d\nu}{2\pi}.
+\]
+This uses the phases. It does not require extrapolation to a pole.
+
+\partpage{How much time would be enough?}
+Fix the normalized channel \(c\) and the target \(m=\int_{\RR}c\dd u\). Suppose the clean signal satisfies an independently justified condition
+\begin{equation}
+ \int_{|u|>U}|c(u)|\dd u\le M U^{-p}\quad(U>0),\qquad p>0,\quad M>0 .
+\end{equation}
+The data have amplitude error at most \(\epsilon>0\) in (1). This is deterministic additive uncertainty, not white noise or a probabilistic confidence statement. The centre of the time window is fixed. Since \(1-w\) vanishes in the centre and has magnitude at most two elsewhere, (10) gives
+\begin{equation}
+ \big|W_U(c_{\rm obs})-m\big|
+ \le 2M U^{-p}+ K U\epsilon .
+\end{equation}
+For data known only in the completion, read \(W_U\) by the bounded Fourier pairing in (10). Balance truncation against amplification by minimizing the right side:
+\[
+ U_*=\left(\frac{2pM}{K\epsilon}\right)^{1/(p+1)},\qquad
+ E_*=(p+1)(2M)^{1/(p+1)}(K\epsilon/p)^{p/(p+1)} .
+\]
+If that observation interval is unavailable, (12) still applies at an available \(U\), not at an unobserved optimum. To report a sign, the interval centred at the measured value with this error radius must exclude zero. With no quantitative tail information, I would report a window measurement only.
+
+\topic{Why this power cannot be improved on the stated class}
+Choose a smooth nonnegative \(\phi\) supported in \((-1,1)\) with integral one. Write \(k=\norm{\widehat\phi}_\HH>0\). The two possible signals
+\[
+ c_\pm(u)=\pm\frac{a}{T}\phi(u/T),\qquad
+ T=(Mk/\epsilon)^{1/(p+1)},\qquad a=M T^{-p}
+\]
+satisfy (11): the tail is at most \(a\) for \(U<T\) and zero thereafter. Their radiative norms are \(ak/T=\epsilon\), by substitution in (1). Both can produce the same observed record, zero, by opposite admissible errors. Their target values are \(+a,-a\), so every rule has worst-case absolute error at least
+\[
+ a=k^{-p/(p+1)}M^{1/(p+1)}\epsilon^{p/(p+1)} .
+\]
+This matches the powers in (12), not its constant. The argument allows even the full noisy record. It holds on the declared class of free packets; physical constraints restricting that class could change the lower bound. \End
+
+For orthonormal \(b_i\), the vector of compensated noise errors costs at most \(KU\epsilon\) in Euclidean norm by Bessel's inequality, given the full radiative error bound.
+
+\topic{An exact signature of the window}
+In the last formula on page 6, write \(s=-1+\iu\nu\). Then
+\begin{equation}
+ \mathcal M g_U(1+\iu\nu)
+ =\frac{4U^{1-\iu\nu}}{\pi}(1-2^{-\iu\nu})
+  \Gamma(s)\sin(\pi s/2).
+\end{equation}
+Indeed the dimensionless kernel is \(4\sin x-2\sin 2x\). Integrate against \(x^{s-1}\) first for \(-1<\Re s<0\) using the sine Mellin integral (insert exponential damping and take its limit). The combined integrand is integrable for \(-3<\Re s<0\), so continue the identity. The pole at \(s=-1\) cancels: the value at \(\nu=0\) is \(4U\log2/\pi\).
+
+\partpage{Agreement, conflict and predictions}
+\topic{Agreement}
+The mode, its place in a list, and the part reached by a probe are different questions in the Helike studies [7--10]. On the celestial side completeness, the value of a soft charge and the stability of a detector reading are also different questions. In each case the test has to be specified before a small residual has a physical interpretation.
+
+\topic{Where the analogy fails}
+One cannot carry the Berger gauge projection across to null infinity unchanged. Nor can an accurate bulk fit alone recover these unbounded moments. The two windows use additional time coverage, unlike fitting more neighbours from an already stored mesh. The symmetric positive metric compares planes; the antisymmetric pairing supplies signed coordinates. Neither substitutes for the other.
+
+\topic{Where the readings converge}
+For a fixed finite set of tests, use \(U\to\infty\), \(U\epsilon\to0\) and uniformly vanishing absolute tails. Then (12) makes the paired readings converge. More precisely, for aligned orthonormal frames \(X_n\to X\) of fixed finite dimension, suppose the packet columns have errors at most \(\epsilon_n\) relative to the target columns and the same tail control on those targets. Then the window matrices \(R_n\to R_X\) entrywise and
+\[
+ \norm{R_nX_n^*-R_XX^*}\le\norm{R_n-R_X}+\norm{R_X}\norm{X_n-X}\to0.
+\]
+The alignment must rotate the response columns with the frame. At a change of dimension I would report the ambiguity, not assign a partner by rank.
+
+\topic{Predictions before computation}
+For (7), \(I_U=(2/\pi)\arctan(U/T)\). At fixed \(U\ll T\), the broad correction contributes \(2U/(\pi T)\) to leading order to the raw window, but only \(4(U/T)^3/\pi+O((U/T)^5)\) to the compensated one. Thus a short compensated record can look \emph{more} settled and still miss the cancellation. For \(c_1-c_T\), sending \(U\) to infinity first gives zero, whereas sending \(T\) to infinity first gives one. The tail constant for the broad pulse grows with \(T\): at \(p=1\), \(2T/\pi\) suffices. There is no contradiction with (12).
+
+A first check would hold the loop fixed, compare the circulation, the charge and the corrected time integral, then reverse the loop and rotate the computational basis separately. Only the former should reverse the signed reading. The electric control must vanish. For the magnetic quadrupole a second latitude away from the equator tests whether a null came from the loop.
+
+Equation (13) has zeros at \(\nu=2\pi n/\log2\) for nonzero integers \(n\). For \((r I_U-I_{rU})/(r-1)\), \(r>1\), the same calculation replaces \(4(1-2^{-\iu\nu})\) by \(2r(1-r^{-\iu\nu})/(r-1)\). Varying \(r\) moves the zeros; changing only \(U\) does not. These are zeros of the test kernel, not missing states. Isolated points have zero measure in the continuum; finite bins and truncation require their own analysis. No new test has been run.
+
+\medskip\hrule\smallskip
+{\footnotesize
+\noindent\textbf{Sources and technical anchors}\par
+\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}
+[1] S. Pasterski and S.-H. Shao, \preprint{1705.01027}{\emph{A Conformal Basis for Flat Space Amplitudes}}, \S\S4.2, 6.3.\par
+[2] L. Donnay, S. Pasterski and A. Puhm, \preprint{2005.08990}{\emph{Asymptotic Symmetries and Celestial CFT}}, \S\S4--5, App.~C.\par
+[3] Same authors, \preprint{2202.11127}{\emph{Goldilocks Modes and the Three Scattering Bases}}, \S4.2.2, esp.~(4.26)--(4.35).\par
+[4] S. Pasterski, A. Strominger and A. Zhiboedov, \preprint{1502.06120}{\emph{New Gravitational Memories}}, \S\S4--5.\par
+[5] D. A. Nichols, \preprint{1702.03300}{\emph{Spin memory effect for compact binaries in the post-Newtonian approximation}}.\par
+[6] B. R. Davis, \href{https://doi.org/10.5281/zenodo.24386756}{\emph{Reading the Curve, Not Counting the Points}}, v3, \S\S4--7, 9.\par
+[7] B. R. Davis, \href{https://doi.org/10.5281/zenodo.25068826}{\emph{By Enough, But Not Too Much}}, v2. \quad [8] \href{https://doi.org/10.5281/zenodo.24785729}{\emph{What the Gauge Cannot Reach}}, v1.0.\par
+[9] GIGI, \repo{e2e/probes/track_mode_helike.py}{\texttt{track\_mode\_helike.py}}, snapshot \texttt{a4378110}, esp.~lines 134--181.\par
+[10] B. R. Davis, \repo{docs/research/helike-quantum-probe-results-2026-11-23.md}{\emph{Helike in a published quantum Yang-Mills model}}, 23 Nov 2026. Finite-cutoff probes only.
+}
+\end{document}

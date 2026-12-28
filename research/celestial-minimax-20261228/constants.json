@@ -1,0 +1,181 @@
+{
+  "rows": [
+    {
+      "n": 0,
+      "p": 0.5,
+      "mesh": "12",
+      "lower": 1.994772636265119,
+      "upper": 1.9952345227869759,
+      "bias": 1.3389393523190185,
+      "noise": 0.6562951704679573,
+      "gap": 0.00023149485265104946,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=2 -> SLSQP 78 it, Positive directional derivative for linesearch"
+    },
+    {
+      "n": 0,
+      "p": 0.5,
+      "mesh": "24",
+      "lower": 1.995057336624785,
+      "upper": 1.9952318860431282,
+      "bias": 1.3387630304770424,
+      "noise": 0.6564688555660858,
+      "gap": 8.74832742821296e-05,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "coarser solution -> SLSQP 87 it, Positive directional derivative for linesearch"
+    },
+    {
+      "n": 0,
+      "p": 1.0,
+      "mesh": "12",
+      "lower": 2.060562703923615,
+      "upper": 2.061594019146982,
+      "bias": 1.0473541183425847,
+      "noise": 1.0142399008043976,
+      "gap": 0.0005002513655884169,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=7.736 -> SLSQP 68 it, Positive directional derivative for linesearch"
+    },
+    {
+      "n": 0,
+      "p": 1.0,
+      "mesh": "24",
+      "lower": 2.060960928430827,
+      "upper": 2.061523687767224,
+      "bias": 1.0469693854947189,
+      "noise": 1.0145543022725048,
+      "gap": 0.0002729822314126942,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=2 -> SLSQP 151 it, Positive directional derivative for linesearch"
+    },
+    {
+      "n": 0,
+      "p": 2.0,
+      "mesh": "12",
+      "lower": 1.8381758861183388,
+      "upper": 1.8753161723057294,
+      "bias": 0.6251054011385206,
+      "noise": 1.2502107711672088,
+      "gap": 0.019804813042126165,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=4.551 (start)"
+    },
+    {
+      "n": 0,
+      "p": 2.0,
+      "mesh": "24",
+      "lower": 1.8394146521404608,
+      "upper": 1.875282584376642,
+      "bias": 0.6251051798764252,
+      "noise": 1.250177404500217,
+      "gap": 0.01912668124527163,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=4.551 -> SLSQP 7 it, Positive directional derivative for linesearch"
+    },
+    {
+      "n": 0,
+      "p": 3.0,
+      "mesh": "12",
+      "lower": 1.6308488409387507,
+      "upper": 1.6787102037116624,
+      "bias": 0.41967756307639326,
+      "noise": 1.2590326406352692,
+      "gap": 0.02851079517303773,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=3.571 (start)"
+    },
+    {
+      "n": 0,
+      "p": 3.0,
+      "mesh": "24",
+      "lower": 1.6342439857204651,
+      "upper": 1.678710203711662,
+      "bias": 0.41967756307639315,
+      "noise": 1.2590326406352688,
+      "gap": 0.02648832293559726,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "two-box r=3.571 (start)"
+    },
+    {
+      "n": 1,
+      "p": 1.5,
+      "mesh": "12",
+      "lower": 3.115796179175846,
+      "upper": 3.1592533037715405,
+      "bias": 2.527433774942006,
+      "noise": 0.6318195288295345,
+      "gap": 0.013755504993478947,
+      "lower_status": "Positive directional derivative for linesearch",
+      "upper_source": "plain odd window -> SLSQP 9 it, Positive directional derivative for linesearch"
+    },
+    {
+      "n": 1,
+      "p": 1.5,
+      "mesh": "24",
+      "lower": 3.1244873554803467,
+      "upper": 3.1592533037715396,
+      "bias": 2.527433774942005,
+      "noise": 0.6318195288295345,
+      "gap": 0.011004482688896455,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "coarser solution (start)"
+    },
+    {
+      "n": 1,
+      "p": 2.0,
+      "mesh": "12",
+      "lower": 2.0142432606458667,
+      "upper": 2.048352175441844,
+      "bias": 1.3655681401662965,
+      "noise": 0.6827840352755475,
+      "gap": 0.016651880084351173,
+      "lower_status": "Positive directional derivative for linesearch",
+      "upper_source": "plain odd window (start)"
+    },
+    {
+      "n": 1,
+      "p": 2.0,
+      "mesh": "24",
+      "lower": 2.03202365657575,
+      "upper": 2.0483521754418432,
+      "bias": 1.3655681401662967,
+      "noise": 0.6827840352755467,
+      "gap": 0.007971538811469836,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "plain odd window (start)"
+    },
+    {
+      "n": 1,
+      "p": 3.0,
+      "mesh": "12",
+      "lower": 1.3462485669330664,
+      "upper": 1.3819765856925823,
+      "bias": 0.6909883150658613,
+      "noise": 0.6909882706267209,
+      "gap": 0.02585283942535879,
+      "lower_status": "Positive directional derivative for linesearch",
+      "upper_source": "plain odd window (start)"
+    },
+    {
+      "n": 1,
+      "p": 3.0,
+      "mesh": "24",
+      "lower": 1.3549167528711714,
+      "upper": 1.3819765856925825,
+      "bias": 0.6909883150658608,
+      "noise": 0.6909882706267217,
+      "gap": 0.019580529150463124,
+      "lower_status": "Optimization terminated successfully",
+      "upper_source": "plain odd window (start)"
+    }
+  ],
+  "signed_n1_p2_m12": 2.014243260645555,
+  "nonneg_n1_p2_m12": 2.0142432606458667,
+  "env": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "scipy": "1.10.1",
+    "os": "Darwin",
+    "machine": "x86_64"
+  }
+}

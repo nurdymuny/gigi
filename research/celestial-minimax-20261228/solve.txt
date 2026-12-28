@@ -1,0 +1,116 @@
+== solve {"python": "3.11.15", "numpy": "1.26.4", "scipy": "1.10.1", "os": "Darwin", "machine": "x86_64"}
+   lower n=0 p=0.5 m=12: 1.873061  (norm 1.000000000, worst tail ratio 0.909946428, 89 iterations, Optimization terminated successfully, 1s)
+   zero-mean drift before correction 2.69e-17
+   upper n=0 p=0.5 m=12: 2.064167  (bias 1.387566, noise 0.676602; start 2.742802; 63 iterations, Optimization terminated successfully, 1s)
+   bracket n=0 p=0.5 m=12: [1.873061, 2.064167] gap 0.0926
+   lower n=0 p=0.5 m=24: 1.932409  (norm 1.000000000, worst tail ratio 0.953429320, 142 iterations, Optimization terminated successfully, 10s)
+   zero-mean drift before correction -3.64e-17
+   upper n=0 p=0.5 m=24: 2.027943  (bias 1.362395, noise 0.665548; start 2.866483; 146 iterations, Optimization terminated successfully, 19s)
+   bracket n=0 p=0.5 m=24: [1.932409, 2.027943] gap 0.0471
+   lower n=0 p=1.0 m=12: 1.872220  (norm 1.000000000, worst tail ratio 0.826059897, 70 iterations, Optimization terminated successfully, 0s)
+   SLSQP: Positive directional derivative for linesearch; retrying with trust-constr
+   zero-mean drift before correction 1.31e-16
+   upper n=0 p=1.0 m=12: 2.173380  (bias 1.114615, noise 1.058765; start 2.558083; 20000 iterations, The maximum number of function evaluations is exceeded., 1154s)
+   bracket n=0 p=1.0 m=12: [1.872220, 2.173380] gap 0.1386
+   lower n=0 p=1.0 m=24: 1.964889  (norm 1.000000000, worst tail ratio 0.909288432, 113 iterations, Optimization terminated successfully, 3s)
+   SLSQP: Positive directional derivative for linesearch; retrying with trust-constr
+== The run above is the first execution. It stopped with a ValueError inside the trust-constr fallback at n=0, p=1, m=24, after SLSQP's line search failed for the window. Its bounds are superseded.
+== Implementation fixes before the rerun below (the method of bounds and the endpoints are unchanged):
+==  1. Packet tails are imposed at every node and every cell midpoint with their own bound U^-p, instead of the conservative u_(i+1)^-p. Admissibility still comes from the registered check on 50 points per cell and a final rescaling to max(norm, worst tail ratio) = 1. The conservative form cost O(cell width) and made the lower bound move 3-5% between grids.
+==  2. Windows are scored by the exact running-maximum bias of the piecewise-linear W (closed-form integration on each cell, with the log case at p = 1), not by the cellwise upper bound. The cellwise bound is kept as the solver's surrogate.
+==  3. Windows are optimized with W fixed to the target on [0, 0.05] and to zero beyond 200, for conditioning. This restricts the candidates, so it cannot invalidate an upper bound. Every start and every solver result is scored, and the best is kept; trust-constr is no longer used.
+==  4. Each cell runs inside its own error handler.
+== solve {"python": "3.11.15", "numpy": "1.26.4", "scipy": "1.10.1", "os": "Darwin", "machine": "x86_64"}
+   lower n=0 p=0.5 12: 1.994551  (134 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000340050; 95 iterations, Optimization terminated successfully, 1s)
+   upper n=0 p=0.5 12: 1.997671  (bias 1.321098, noise 0.676573; best from two-box r=14.97 -> SLSQP 46 it, Positive directional derivative for linesearch; 74 nodes, 1s)
+   bracket n0_p0.5_m12: [1.994551, 1.997671] gap 0.0016
+   lower n=0 p=0.5 24: 1.995036  (266 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000024038; 84 iterations, Optimization terminated successfully, 10s)
+   upper n=0 p=0.5 24: 1.995286  (bias 1.329758, noise 0.665528; best from coarser solution -> SLSQP 77 it, Positive directional derivative for linesearch; 146 nodes, 33s)
+   bracket n0_p0.5_m24: [1.995036, 1.995286] gap 0.0001
+   lower n=0 p=1 12: 2.059963  (86 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000532777; 77 iterations, Optimization terminated successfully, 0s)
+   upper n=0 p=1 12: 2.065445  (bias 1.007359, noise 1.058086; best from two-box r=2 -> SLSQP 102 it, Positive directional derivative for linesearch; 74 nodes, 2s)
+   bracket n0_p1_m12: [2.059963, 2.065445] gap 0.0027
+   lower n=0 p=1 24: 2.060838  (170 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000167087; 93 iterations, Optimization terminated successfully, 4s)
+   upper n=0 p=1 24: 2.061990  (bias 1.005179, noise 1.056811; best from two-box r=2 -> SLSQP 151 it, Positive directional derivative for linesearch; 146 nodes, 31s)
+   bracket n0_p1_m24: [2.060838, 2.061990] gap 0.0006
+   lower n=0 p=2 12: 1.838176  (74 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000017874; 116 iterations, Optimization terminated successfully, 0s)
+   upper n=0 p=2 12: 1.957795  (bias 0.786856, noise 1.170940; best from two-box r=4.551 (start); 74 nodes, 0s)
+   bracket n0_p2_m12: [1.838176, 1.957795] gap 0.0611
+   lower n=0 p=2 24: 1.839415  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000000000; 86 iterations, Optimization terminated successfully, 2s)
+   upper n=0 p=2 24: 1.955794  (bias 0.727651, noise 1.228143; best from two-box r=4.551 -> SLSQP 5 it, Optimization terminated successfully; 146 nodes, 1s)
+   bracket n0_p2_m24: [1.839415, 1.955794] gap 0.0595
+   lower n=0 p=3 12: 1.625533  (74 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.005990035; 109 iterations, Optimization terminated successfully, 0s)
+   upper n=0 p=3 12: 11.455009  (bias 10.081167, noise 1.373842; best from two-box r=2 (start); 74 nodes, 2s)
+   bracket n0_p3_m12: [1.625533, 11.455009] gap 0.8581
+   lower n=0 p=3 24: 1.633594  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000618916; 107 iterations, Optimization terminated successfully, 2s)
+   upper n=0 p=3 24: 3.955254  (bias 2.664248, noise 1.291007; best from two-box r=3.571 (start); 146 nodes, 2s)
+   bracket n0_p3_m24: [1.633594, 3.955254] gap 0.5870
+   lower n=1 p=1.5 12: 3.035996  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.036466177; 659 iterations, Optimization terminated successfully, 18s)
+   upper n=1 p=1.5 12: 3.164670  (bias 2.602875, noise 0.561795; best from plain odd window (start); 74 nodes, 0s)
+   bracket n1_p1.5_m12: [3.035996, 3.164670] gap 0.0407
+   lower n=1 p=1.5 24: 3.114833  (289 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.011151219; 831 iterations, Optimization terminated successfully, 164s)
+   upper n=1 p=1.5 24: 3.159086  (bias 2.537539, noise 0.621547; best from plain odd window (start); 146 nodes, 1s)
+   bracket n1_p1.5_m24: [3.114833, 3.159086] gap 0.0140
+   lower n=1 p=2 12: 1.949522  (90 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.041508216; 386 iterations, Optimization terminated successfully, 2s)
+   upper n=1 p=2 12: 2.068491  (bias 1.506696, noise 0.561795; best from plain odd window (start); 74 nodes, 0s)
+   bracket n1_p2_m12: [1.949522, 2.068491] gap 0.0575
+   lower n=1 p=2 24: 2.031917  (178 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000171265; 554 iterations, Optimization terminated successfully, 23s)
+   upper n=1 p=2 24: 2.052691  (bias 1.431190, noise 0.621501; best from plain odd window -> SLSQP 6 it, Positive directional derivative for linesearch; 146 nodes, 1s)
+   bracket n1_p2_m24: [2.031917, 2.052691] gap 0.0101
+   lower n=1 p=3 12: 1.322762  (74 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.023768686; 368 iterations, Optimization terminated successfully, 1s)
+   upper n=1 p=3 12: 1.406355  (bias 0.581753, noise 0.824602; best from plain odd window (start); 74 nodes, 1s)
+   bracket n1_p3_m12: [1.322762, 1.406355] gap 0.0594
+   lower n=1 p=3 24: 1.312163  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.032880479; 554 iterations, Optimization terminated successfully, 15s)
+   upper n=1 p=3 24: 1.387508  (bias 0.634487, noise 0.753021; best from plain odd window (start); 146 nodes, 7s)
+   bracket n1_p3_m24: [1.312163, 1.387508] gap 0.0543
+   lower n=1 p=2 12 signed: 1.949522  (90 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.041508216; 383 iterations, Optimization terminated successfully, 12s)
+   lower n=1 p=2 12: 1.949522  (90 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.041508216; 386 iterations, Optimization terminated successfully, 2s)
+== The second execution above completed. Its bounds are superseded for two implementation faults:
+==  (a) the zero-mean correction of window starts shifted every free node, plateau included. At p = 2 and 3 that put |1 - W| ~ 1e-2 on [0.05, U], which costs a bias of order 1e-2 * 0.05^-p (starts at 11.5 and 3.96);
+==  (b) for n = 1 the tail ratio between constraint points reached 1.01-1.04, and the final rescaling paid for it.
+== Fixes before the third execution: the correction acts only on the compensation lobe (W < 0); the window grids also contain the jump radii of the analytic controls, which are known before the study, at relative offsets of 1e-4; packet tails are imposed at the nodes and at the quarter points of every cell.
+== solve {"python": "3.11.15", "numpy": "1.26.4", "scipy": "1.10.1", "os": "Darwin", "machine": "x86_64"}
+   lower n=0 p=0.5 12: 1.994773  (134 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000040955; 92 iterations, Optimization terminated successfully, 2s)
+   upper n=0 p=0.5 12: 1.995235  (bias 1.338939, noise 0.656295; best from two-box r=2 -> SLSQP 78 it, Positive directional derivative for linesearch; 82 nodes, 2s)
+   bracket n0_p0.5_m12: [1.994773, 1.995235] gap 0.0002
+   lower n=0 p=0.5 24: 1.995057  (266 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000012854; 82 iterations, Optimization terminated successfully, 17s)
+   upper n=0 p=0.5 24: 1.995232  (bias 1.338763, noise 0.656469; best from coarser solution -> SLSQP 87 it, Positive directional derivative for linesearch; 154 nodes, 37s)
+   bracket n0_p0.5_m24: [1.995057, 1.995232] gap 0.0001
+   lower n=0 p=1 12: 2.060563  (86 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000171147; 78 iterations, Optimization terminated successfully, 1s)
+   upper n=0 p=1 12: 2.061594  (bias 1.047354, noise 1.014240; best from two-box r=7.736 -> SLSQP 68 it, Positive directional derivative for linesearch; 82 nodes, 4s)
+   bracket n0_p1_m12: [2.060563, 2.061594] gap 0.0005
+   lower n=0 p=1 24: 2.060961  (170 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000041020; 82 iterations, Optimization terminated successfully, 5s)
+   upper n=0 p=1 24: 2.061524  (bias 1.046969, noise 1.014554; best from two-box r=2 -> SLSQP 151 it, Positive directional derivative for linesearch; 154 nodes, 39s)
+   bracket n0_p1_m24: [2.060961, 2.061524] gap 0.0003
+   lower n=0 p=2 12: 1.838176  (74 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000017874; 118 iterations, Optimization terminated successfully, 0s)
+   upper n=0 p=2 12: 1.875316  (bias 0.625105, noise 1.250211; best from two-box r=4.551 (start); 82 nodes, 0s)
+   bracket n0_p2_m12: [1.838176, 1.875316] gap 0.0198
+   lower n=0 p=2 24: 1.839415  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000000000; 80 iterations, Optimization terminated successfully, 3s)
+   upper n=0 p=2 24: 1.875283  (bias 0.625105, noise 1.250177; best from two-box r=4.551 -> SLSQP 7 it, Positive directional derivative for linesearch; 154 nodes, 2s)
+   bracket n0_p2_m24: [1.839415, 1.875283] gap 0.0191
+   lower n=0 p=3 12: 1.630849  (74 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.001590226; 121 iterations, Optimization terminated successfully, 0s)
+   upper n=0 p=3 12: 1.678710  (bias 0.419678, noise 1.259033; best from two-box r=3.571 (start); 82 nodes, 0s)
+   bracket n0_p3_m12: [1.630849, 1.678710] gap 0.0285
+   lower n=0 p=3 24: 1.634244  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000203586; 83 iterations, Optimization terminated successfully, 2s)
+   upper n=0 p=3 24: 1.678710  (bias 0.419678, noise 1.259033; best from two-box r=3.571 (start); 154 nodes, 11s)
+   bracket n0_p3_m24: [1.634244, 1.678710] gap 0.0265
+   lower n=1 p=1.5 12: 3.115796  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.009664808; 677 iterations, Positive directional derivative for linesearch, 37s)
+   upper n=1 p=1.5 12: 3.159253  (bias 2.527434, noise 0.631820; best from plain odd window -> SLSQP 9 it, Positive directional derivative for linesearch; 76 nodes, 0s)
+   bracket n1_p1.5_m12: [3.115796, 3.159253] gap 0.0138
+   lower n=1 p=1.5 24: 3.124487  (289 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.007975713; 803 iterations, Optimization terminated successfully, 263s)
+   upper n=1 p=1.5 24: 3.159253  (bias 2.527434, noise 0.631820; best from coarser solution (start); 148 nodes, 1s)
+   bracket n1_p1.5_m24: [3.124487, 3.159253] gap 0.0110
+   lower n=1 p=2 12: 2.014243  (90 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.007576562; 379 iterations, Positive directional derivative for linesearch, 3s)
+   upper n=1 p=2 12: 2.048352  (bias 1.365568, noise 0.682784; best from plain odd window (start); 76 nodes, 0s)
+   bracket n1_p2_m12: [2.014243, 2.048352] gap 0.0167
+   lower n=1 p=2 24: 2.032024  (178 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000053793; 520 iterations, Optimization terminated successfully, 47s)
+   upper n=1 p=2 24: 2.048352  (bias 1.365568, noise 0.682784; best from plain odd window (start); 148 nodes, 2s)
+   bracket n1_p2_m24: [2.032024, 2.048352] gap 0.0080
+   lower n=1 p=3 12: 1.346249  (74 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.004719353; 358 iterations, Positive directional derivative for linesearch, 2s)
+   upper n=1 p=3 12: 1.381977  (bias 0.690988, noise 0.690988; best from plain odd window (start); 76 nodes, 0s)
+   bracket n1_p3_m12: [1.346249, 1.381977] gap 0.0259
+   lower n=1 p=3 24: 1.354917  (146 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.000094386; 459 iterations, Optimization terminated successfully, 20s)
+   upper n=1 p=3 24: 1.381977  (bias 0.690988, noise 0.690988; best from plain odd window (start); 148 nodes, 2s)
+   bracket n1_p3_m24: [1.354917, 1.381977] gap 0.0196
+   lower n=1 p=2 12 signed: 2.014243  (90 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.007576562; 403 iterations, Positive directional derivative for linesearch, 19s)
+   lower n=1 p=2 12: 2.014243  (90 nodes; before rescaling: norm 1.000000000, worst tail ratio 1.007576562; 379 iterations, Positive directional derivative for linesearch, 4s)

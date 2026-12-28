@@ -1,0 +1,17 @@
+ n    p      lower      upper      gap  d lower  d upper  E1
+ 0  0.5   1.995057   1.995232  0.0087%  0.0143%  0.0001%  pass
+ 0    1   2.060961   2.061524  0.0273%  0.0193%  0.0034%  pass
+ 0    2   1.839415   1.875283  1.9127%  0.0674%  0.0018%  pass
+ 0    3   1.634244   1.678710  2.6488%  0.2082%  0.0000%  FAIL
+ 1  1.5   3.124487   3.159253  1.1004%  0.2789%  0.0000%  pass
+ 1    2   2.032024   2.048352  0.7972%  0.8827%  0.0000%  pass
+ 1    3   1.354917   1.381977  1.9581%  0.6439%  0.0000%  pass
+   n=0 p=0.5: E2 pass (lower 1.9951 vs midpoint 1.44778), E4 FAIL (longest active run 5 nodes, span (0.5623413251903491, 0.8254041852680182)), packet edge 6.19
+   n=0 p=1: E2 pass (lower 2.0610 vs midpoint 1.46137), E4 FAIL (longest active run 4 nodes, span (1.0, 1.333521432163324)), packet edge 5.109
+   n=0 p=2: E2 pass (lower 1.8394 vs midpoint 1.33451), E4 FAIL (longest active run 3 nodes, span (1.333521432163324, 1.6155980984398746)), packet edge 3.831
+   n=0 p=3: E2 pass (lower 1.6342 vs midpoint 1.22491), E4 FAIL (longest active run 2 nodes, span (1.467799267622069, 1.6155980984398746)), packet edge 3.162
+   n=1 p=1.5: E3 FAIL (upper 3.159253 vs 0.95 x plain 3.001325; plain is 1.11% above the certified lower bound)
+   n=1 p=2: E3 FAIL (upper 2.048352 vs 0.95 x plain 1.945933; plain is 0.80% above the certified lower bound)
+   n=1 p=3: E3 FAIL (upper 1.381977 vs 0.95 x plain 1.312881; plain is 2.00% above the certified lower bound)
+positivity control: {'signed': 2.014243260645555, 'nonnegative': 2.0142432606458667, 'excess': -1.5476508963274682e-13, 'passed': True}
+E1 False E2 True E3 False E4 False

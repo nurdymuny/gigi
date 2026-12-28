@@ -1,0 +1,44 @@
+== gates {"python": "3.11.15", "numpy": "1.26.4", "scipy": "1.10.1", "os": "Darwin", "machine": "x86_64"}
+G1: quadratic forms against direct frequency quadrature
+   even packet: form 1.86054578545725  quadrature 1.86054578545725  relative 1.43e-15
+   odd packet: form 3.48269406408210  quadrature 3.48269406408209  relative 2.17e-15
+   even window: form 0.96769235331348  quadrature 0.96769235330990  relative 3.69e-12
+   odd window: form 9.24424274886549  quadrature 9.24424274886203  relative 3.75e-13
+G2: two-box r = 2 with ramps of width 1e-4 at p = 1
+   E 2.79771736 (2 + K = 2.79761736); bias 2.00010001; noise 0.79761736 (K = 0.79761736)
+G3: discretized semicircle packet on the fine grid
+== implementation fix: check_packet indexed past the tail array (IndexError in G3); tau now includes the zero at the last node. G1 and G2 above ran before the fix and are rerun below.
+== gates {"python": "3.11.15", "numpy": "1.26.4", "scipy": "1.10.1", "os": "Darwin", "machine": "x86_64"}
+G1: quadratic forms against direct frequency quadrature
+   even packet: form 1.86054578545725  quadrature 1.86054578545725  relative 1.43e-15
+   odd packet: form 3.48269406408210  quadrature 3.48269406408209  relative 2.17e-15
+   even window: form 0.96769235331348  quadrature 0.96769235330990  relative 3.69e-12
+   odd window: form 9.24424274886549  quadrature 9.24424274886203  relative 3.75e-13
+G2: two-box r = 2 with ramps of width 1e-4 at p = 1
+   E 2.79771736 (2 + K = 2.79761736); bias 2.00010001; noise 0.79761736 (K = 0.79761736)
+G3: discretized semicircle packet on the fine grid
+   p = 0.5: value 0.921424 vs control 0.890899 (relative 3.43e-02; raw norm 0.972617, worst tail ratio 0.346274)
+   p = 1.0: value 0.846263 vs control 0.840896 (relative 6.38e-03; raw norm 0.990847, worst tail ratio 0.201025)
+   p = 2.0: value 0.823880 vs control 0.793701 (relative 3.80e-02; raw norm 0.969229, worst tail ratio 0.104840)
+   p = 3.0: value 0.769453 vs control 0.771105 (relative 2.14e-03; raw norm 0.996161, worst tail ratio 0.063203)
+gates: G1 PASS, G2 PASS, G3 FAIL
+== G3 failed as registered (interpolation of the semicircle's square-root edge on the fixed grid: values 0.2-3.8% from control, raw norms 0.969-0.996). Implementation fix: evaluate the same packet with nodes clustered at its edge. Rerun below.
+== gates {"python": "3.11.15", "numpy": "1.26.4", "scipy": "1.10.1", "os": "Darwin", "machine": "x86_64"}
+G1: quadratic forms against direct frequency quadrature
+   even packet: form 1.86054578545725  quadrature 1.86054578545725  relative 1.43e-15
+   odd packet: form 3.48269406408210  quadrature 3.48269406408209  relative 2.17e-15
+   even window: form 0.96769235331348  quadrature 0.96769235330990  relative 3.69e-12
+   odd window: form 9.24424274886549  quadrature 9.24424274886203  relative 3.75e-13
+G2: two-box r = 2 with ramps of width 1e-4 at p = 1
+   E 2.79771736 (2 + K = 2.79761736); bias 2.00010001; noise 0.79761736 (K = 0.79761736)
+G3 as registered: semicircle interpolated on the fine grid
+   p = 0.5: value 0.921424 vs control 0.890899 (relative 3.43e-02; raw norm 0.972617, worst tail ratio 0.346274)
+   p = 1.0: value 0.846263 vs control 0.840896 (relative 6.38e-03; raw norm 0.990847, worst tail ratio 0.201025)
+   p = 2.0: value 0.823880 vs control 0.793701 (relative 3.80e-02; raw norm 0.969229, worst tail ratio 0.104840)
+   p = 3.0: value 0.769453 vs control 0.771105 (relative 2.14e-03; raw norm 0.996161, worst tail ratio 0.063203)
+G3 fix: the same fine grid plus 400 nodes clustered quadratically at the square-root edge u = T
+   p = 0.5: value 0.890898 vs control 0.890899 (relative 1.10e-06; raw norm 0.999998, 666 nodes)
+   p = 1.0: value 0.840896 vs control 0.840896 (relative 2.88e-07; raw norm 0.999998, 570 nodes)
+   p = 2.0: value 0.793700 vs control 0.793701 (relative 1.38e-06; raw norm 0.999998, 546 nodes)
+   p = 3.0: value 0.771105 vs control 0.771105 (relative 2.46e-07; raw norm 0.999998, 546 nodes)
+gates: G1 PASS, G2 PASS, G3_registered FAIL, G3 PASS

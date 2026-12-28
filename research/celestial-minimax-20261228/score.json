@@ -1,0 +1,136 @@
+{
+  "cells": [
+    {
+      "n": 0,
+      "p": 0.5,
+      "lower": 1.995057336624785,
+      "upper": 1.9952318860431282,
+      "gap": 8.74832742821296e-05,
+      "lower_change": 0.000142723212906537,
+      "upper_change": 1.3215207623762382e-06,
+      "E1": true,
+      "upper_source": "coarser solution -> SLSQP 87 it, Positive directional derivative for linesearch",
+      "E2": true,
+      "midpoint": 1.44778,
+      "E4": false,
+      "active_run": 5,
+      "active_span": [
+        0.5623413251903491,
+        0.8254041852680182
+      ],
+      "packet_edge": 6.189658188912603
+    },
+    {
+      "n": 0,
+      "p": 1.0,
+      "lower": 2.060960928430827,
+      "upper": 2.061523687767224,
+      "gap": 0.0002729822314126942,
+      "lower_change": 0.00019326007718856175,
+      "upper_change": 3.411504840677981e-05,
+      "E1": true,
+      "upper_source": "two-box r=2 -> SLSQP 151 it, Positive directional derivative for linesearch",
+      "E2": true,
+      "midpoint": 1.46137,
+      "E4": false,
+      "active_run": 4,
+      "active_span": [
+        1.0,
+        1.333521432163324
+      ],
+      "packet_edge": 5.10896977450693
+    },
+    {
+      "n": 0,
+      "p": 2.0,
+      "lower": 1.8394146521404608,
+      "upper": 1.875282584376642,
+      "gap": 0.01912668124527163,
+      "lower_change": 0.0006739104954411879,
+      "upper_change": 1.791054201061293e-05,
+      "E1": true,
+      "upper_source": "two-box r=4.551 -> SLSQP 7 it, Positive directional derivative for linesearch",
+      "E2": true,
+      "midpoint": 1.33451,
+      "E4": false,
+      "active_run": 3,
+      "active_span": [
+        1.333521432163324,
+        1.6155980984398746
+      ],
+      "packet_edge": 3.831186849557289
+    },
+    {
+      "n": 0,
+      "p": 3.0,
+      "lower": 1.6342439857204651,
+      "upper": 1.678710203711662,
+      "gap": 0.02648832293559726,
+      "lower_change": 0.0020818267741846697,
+      "upper_change": 2.220446049250313e-16,
+      "E1": false,
+      "upper_source": "two-box r=3.571 (start)",
+      "E2": true,
+      "midpoint": 1.22491,
+      "E4": false,
+      "active_run": 2,
+      "active_span": [
+        1.467799267622069,
+        1.6155980984398746
+      ],
+      "packet_edge": 3.1622776601683795
+    },
+    {
+      "n": 1,
+      "p": 1.5,
+      "lower": 3.1244873554803467,
+      "upper": 3.1592533037715396,
+      "gap": 0.011004482688896455,
+      "lower_change": 0.0027893917973798033,
+      "upper_change": 3.3306690738754696e-16,
+      "E1": true,
+      "upper_source": "coarser solution (start)",
+      "E3": false,
+      "plain": 3.15929,
+      "plain_over_lower": 0.011138673503865881
+    },
+    {
+      "n": 1,
+      "p": 2.0,
+      "lower": 2.03202365657575,
+      "upper": 2.0483521754418432,
+      "gap": 0.007971538811469836,
+      "lower_change": 0.008827332962842771,
+      "upper_change": 4.440892098500626e-16,
+      "E1": true,
+      "upper_source": "plain odd window (start)",
+      "E3": false,
+      "plain": 2.04835,
+      "plain_over_lower": 0.008034524288837552
+    },
+    {
+      "n": 1,
+      "p": 3.0,
+      "lower": 1.3549167528711714,
+      "upper": 1.3819765856925825,
+      "gap": 0.019580529150463124,
+      "lower_change": 0.006438770782020153,
+      "upper_change": 2.220446049250313e-16,
+      "E1": true,
+      "upper_source": "plain odd window (start)",
+      "E3": false,
+      "plain": 1.38198,
+      "plain_over_lower": 0.019974103258727505
+    }
+  ],
+  "E1": false,
+  "E2": true,
+  "E3": false,
+  "E4": false,
+  "positivity_control": {
+    "signed": 2.014243260645555,
+    "nonnegative": 2.0142432606458667,
+    "excess": -1.5476508963274682e-13,
+    "passed": true
+  }
+}

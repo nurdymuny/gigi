@@ -1,0 +1,351 @@
+\clearpage
+\subsection{An explicit uniform estimate above a moving cutoff}
+\label{sec:epbudget}
+
+I use the same comparison as Theorem~\ref{wholejoin}. The
+estimate below is absolute, including the comparison error
+of the cell averages. It holds on the entire radial interval,
+not just for all sufficiently small radii.
+
+\begin{theorem}[An effective upper tail]\label{epbudget}
+For $e=\omega r$, $\omega=1$ or $\exp(2\pi\mathrm i/3)$,
+$0<r\le3/250$, put $s=Nr$. Then
+\begin{equation}\label{epresult}
+ \boxed{\displaystyle\sum_{Nr\ge1024}|G_N-\widehat C_N|
+             \le 0.006\sqrt r <0.00066 .}
+\end{equation}
+\end{theorem}
+
+\paragraph{Remainder after the seventh moment.}
+For $s\ge1024$ on the integer meshes of Theorem~\ref{wholejoin}
+put $\lambda=1/s$ and
+\[
+ V_s(r)=\frac{e^{3/2}}r\{B_N(1/e,0)-\beta_0(1/e,0)\}.
+\]
+There are numbers $a_s,d_s$, independent of $r$ at fixed
+$s$, such that
+\begin{align}
+ V_s(r)&=\sum_{j=2}^7
+     \frac{\omega^{1-2j} b_j(e)}{s^{2j}}
+         +a_s+r d_s+E_s(r),\nonumber\\
+ |E_s(r)|&\le 2\cdot10^{39}\,r^2 s^{-16}.
+ \label{epmesh}
+\end{align}
+The large constant is accompanied by sixteen inverse powers
+of $s$. No estimate on $a_s,d_s$ is needed.
+
+To prove this, take midpoint Euler--Maclaurin on the full
+interval exactly as for~\eqref{fullEMtail}, now through order
+sixteen. Split the integrals into the two ends only after the
+formula has been applied. At each end use $f=f_\pm$ in the
+projector convention. In the integral of $f$ remove the
+spacing terms of degree below sixteen. In the inward
+derivative term of order $2m-1$ remove the terms of degree
+below $16-2m$, $1\le m\le8$. Leave the periodic integral
+intact. The removed coefficients are exactly those in
+\eqref{epmesh}, since $h=r/s$ and $b_1=0$.
+
+\newpage
+Write $M_0=10^5$, $X=1+x$. The following costs are in
+units of $M_0(80/s)^{16}$, before taking the end average.
+They are bounds also on the disks in the radial variable
+in~\eqref{epdisksizes}.
+\begin{itemize}
+\item The remaining integrand costs $2X^{-17/2}$ by the
+geometric remainder on the spacing disk, since
+$80/(s\sqrt X)<1/2$.
+\item The remaining boundary terms at $x=0$ cost at most
+\[
+ \frac8{32}\sum_{m=1}^8(2m-1)!(32/240)^{2m}.
+\]
+Use $|c_m|\le4/3^{2m}$ and the radius $1/32$ for the
+$(2m-1)$st derivative after taking the spacing remainder.
+\item The periodic integrand costs at most
+$4\cdot16!(32/240)^{16}X^{-33/2}$.
+Here the full mesh is $2/s$ in the new units; the periodic
+kernel after extracting $s^{-16}$ is bounded by $4/3^{16}$.
+Reflection leaves it unchanged at the second end even for
+odd $N$. In particular the kernel is fixed at fixed $s$.
+\end{itemize}
+Expand each of these remainder terms to first order in $r$
+at fixed $s,x$, not by moving the mesh. For a bound $C X^{-p}$
+on an integrand the second-order error up to $1/r$ is
+at most
+\[
+ C\,24^2 r^2\int_0^{1/r} X^{2-p}\,\dd x .
+\]
+This follows by Cauchy's estimate for half the second
+derivative at every intermediate radius. Extending the two
+Taylor coefficients to infinity costs at most
+$C r^{p-1}\{1/(p-1)+24/(p-2)\}$. Both $p$ are at least
+$17/2$. Thus $3\cdot24^2 r^2$ times each stated constant
+suffices, also for the boundary terms. The constant and
+linear terms define $a_s,d_s$. Restoring the units gives
+\eqref{epmesh} since
+\[
+ 3\cdot24^2 M_0\,80^{16}\left\{
+  2+\frac8{32}\sum_{m=1}^8(2m-1)!(32/240)^{2m}
+       +4\cdot16!(32/240)^{16}\right\}<2\cdot10^{39}.
+\]
+
+\newpage
+\paragraph{Removal of the two unpriced terms.}
+Let $T(s)=\mathcal P'(\omega s)+1/(6(\omega s)^2)$ as
+in Theorem~\ref{wholejoin}. By~\eqref{tailmesh} the exact
+conversion is
+\[
+ \frac{G_N}{\xi}=\frac{s}{\omega r}V_s(r)
+                   +\frac{A_N-P_{{\rm ax},N}}e .
+\]
+For the pole term I use
+\begin{equation}\label{epaxial}
+ \left|\frac{A_N-P_{{\rm ax},N}}e\right|\le r/s^2.
+\end{equation}
+Indeed $N^2 A_N<1/2$ and for an interior slot
+$q=1+\ell-|m|\ge2$, $Q_m\ge (N-1)q/2\ge Nq/2.1$.
+Use $|Q_m+e m^2|\ge(5/6)\max(Q_m,r m^2)$.
+With $J_i=2^{-i}+2^{1-i}/(i-1)$ the two terms in
+\eqref{polepart} satisfy
+\[
+ N^2 |P_{{\rm ax},N}|\le
+ \frac1{16}\left\{\frac{(2.1\cdot1.2)^5}4 J_5
+                 +2.1^3\cdot1.2^4 J_3\right\}<1/2 .
+\]
+The $J_i$ bound the sums from $q=2$ by the first term
+and the decreasing integral.
+
+For any fixed $s\ge1024$ send $N$ to infinity with $r=s/N$.
+Theorem~\ref{linrate} gives $G_N/\xi\to T(s)$. Thus
+the constant term of $V_s$ in~\eqref{epmesh} is zero
+and the linear coefficient is exactly $\omega T(s)/s$.
+This is an identification of coefficients, not an effective
+use of the fixed-band rate. Subtract these terms, including
+the constant and linear parts of every $b_j$. Equations
+\eqref{epfour}, \eqref{epsix}, \eqref{epcoefbound} and
+\eqref{epaxial} give
+\begin{align}
+ \left|G_N/\xi-T(s)\right|
+ &\le r\left\{\frac1{s^2}+\frac{2.08}{s^3}+\frac{25}{s^5}
+   +\sum_{j=4}^7\frac{10^4 C_j32^{2j}}{s^{2j-1}}
+   +\frac{2\cdot10^{39}}{s^{15}}\right\}.
+ \label{epper}
+\end{align}
+
+\newpage
+\paragraph{Cost of a cell instead of a derivative.}
+For $z=\omega s$ with $s\ge1024$,
+\begin{equation}\label{epcell}
+ |D_N-\mathcal P'(z)|\le400r/s^3.
+\end{equation}
+Here are details to keep the derivative estimate independent
+of the choice of band. Take $z_0$ on the ray with
+$|z_0|\ge1023$. On $|\zeta-z_0|\le |z_0|/8$,
+$|\zeta|>850$ and
+\[
+ |R_p|\ge0.6\big(|\zeta|^2+2p|\zeta|\big)^{1/2}
+                 \qquad(p\ge0).
+\]
+In fact $|\arg\zeta|\le2\pi/3+\arcsin(1/8)<130^\circ$;
+project $\zeta+2p$ on the bisector and allow for the additive
+one in $R_p^2$. At this large modulus the first cell can
+again be restored, now with
+$R_0=\zeta\sqrt{1+\zeta^{-2}}$. Use continuation from
+large positive $\zeta$ along the large arc. There is no
+zero in the first cell on that arc, and the roots for
+$p\ge2$ agree with those in~\eqref{linprimitive}.
+Therefore
+\[
+ \mathcal P(\zeta)=\frac{\zeta^2}{6}
+        +\frac{1-R_0^3}{6\zeta}+\mathcal M_0 R_p .
+\]
+On each cell the midpoint error after the endpoint derivative
+correction is zero on cubics. Its modulus is at most the
+integral of $|R_p^{(4)}|$ on that cell, where derivatives
+are in $p$: subtract the cubic Taylor polynomial at the
+centre and bound the value and derivative remainders on
+each half of length one. Thus
+\[
+ \left|\mathcal M_0 R_p-\frac{\zeta}{12R_0}\right|
+ \le 15|\zeta|^4\int_0^\infty |R_p|^{-7}\,\dd p
+ \le \frac{3\cdot0.6^{-7}}{|\zeta|^2}.
+\]
+The elementary terms and the derivative correction differ
+from $-1/6+1/(6\zeta)$ by at most $2/|\zeta|^2$, by
+expanding $(1+\zeta^{-2})^{3/2}$ and
+$(1+\zeta^{-2})^{-1/2}$. Hence
+$|\mathcal P(\zeta)+1/6|<1/|\zeta|$.
+
+\newpage
+Cauchy's formula now gives
+$|\mathcal P''(z_0)|\le160/|z_0|^3$.
+The cell lies at most $2r$ back from $z$.
+Since $320(1024/1023)^3<400$, this proves~\eqref{epcell}.
+
+\paragraph{Proof of Theorem~\ref{epbudget}.}
+For $y=N\xi$ one has $|y|^{-2}=r/s^2$. The integral in
+\eqref{movingB} gives $|B(y)|\le r/s^2$ on this range:
+bound $|y^2+v^2|$ below by $|y|^2-1$ for $0\le v\le1$.
+Also
+\[
+ \left|N\Delta(y)/\xi-\frac1{6z^2}\right|\le r/s^4 .
+\]
+Indeed expand $(\arctan(1/y)-y/(1+y^2))/4$ and sum the
+geometric majorant after the first nonzero term, using
+$|y|^{-2}<10^{-6}$.
+
+Subtract the comparison from~\eqref{epper}. To the braces
+there we must add at most $1/s^2+401/s^3$. For a decreasing
+positive function the mesh sum with factor $r$ is bounded
+by its integral from $K=1023$, since the first mesh point
+is at least $1024$. After multiplication by $|\xi|$ this gives
+\begin{align*}
+ \frac1{\sqrt r}\sum_{Nr\ge1024}|U_N|
+ &\le \frac2K+\frac{401+2.08}{2K^2}
+               +\frac{25}{4K^4}\\
+ &\quad+\sum_{j=4}^7
+     \frac{10^4 C_j32^{2j}}{(2j-2)K^{2j-2}}
+     +\frac{2\cdot10^{39}}{14K^{14}}<0.006 .
+\end{align*}
+The last comparison and the rational disk budgets are included
+in \texttt{checks/endpoint\_constants.py}.\hfill$\square$
+
+\begin{plain}
+On the complex ray it now suffices for the first inequality of
+Proposition~\ref{rootjoin} to prove
+$|\sum_{2\le N<1024/r}U_N|\le1.49934$
+throughout $0<r\le3/250$, by Corollary~\ref{bothscales}.
+This is finite at each radius but not a single finite list
+of spins. The numerical estimate on that moving range and the
+outer integral are still open.
+\end{plain}
+
+\clearpage
+\subsection{The original trace with a finite upper correction}
+\label{sec:epraw}
+
+The comparison of Theorem~\ref{epbudget} uses a primitive
+which itself contains an infinite series. To carry the
+remaining problem back to the original finite blocks I
+first determine the leading coefficient of every moment.
+
+\begin{prop}[The first two coefficients of each moment]\label{epslopes}
+For $j\ge2$ one has $b_j(0)=0$ and, with
+$\gamma_n=2^n n!\binom{1/2}{n}$,
+\begin{equation}\label{epslopeform}
+ b_j'(0)=(j-1)\left\{\frac13\binom{3/2}{j}
+ +\sum_{m=1}^j c_m\gamma_{2m-1}
+                   \binom{3/2-2m}{j-m}\right\}.
+\end{equation}
+In particular, writing $\nu_j=b_j'(0)$,
+\[
+ (\nu_2,\ldots,\nu_7)=
+ \left(\frac4{15},-\frac89,\frac{52}5,-\frac{3632}{15},
+                  \frac{580724}{63},-\frac{2583288}5\right).
+\]
+\end{prop}
+\begin{proof}
+Use the positive ray for identification. For any fixed
+$J\ge2$ repeat the calculation of~\eqref{epmesh} through
+order $2J+2$ instead of sixteen. The unintegrated spacing
+remainder costs $O_J(s^{-2J-2} X^{-J-3/2})$; its first
+parameter derivative gains a factor $24X$ in the bound.
+Both are integrable, and so are the periodic remainders
+and their first derivatives. The omitted tails in the
+constant terms are $o(r)$ at each fixed $s$. The endpoint
+terms have the same power of $s^{-1}$ by the spacing
+remainder. Thus both the constant and the linear coefficient
+of the residual are $O_J(s^{-2J-2})$. Only the first two
+coefficients, along $r=s/N$, are used.
+
+The limiting identification in the proof of
+Theorem~\ref{epbudget} now gives
+\[
+ 0=\sum_{j=2}^J b_j(0)s^{-2j}+O_J(s^{-2J-2}),\qquad
+ T(s)=\sum_{j=2}^J b_j'(0)s^{1-2j}+O_J(s^{-2J-1}).
+\]
+The first identity forces every constant term to vanish.
+
+\newpage
+For the second, expand the restored primitive of
+Theorem~\ref{epbudget} at positive infinity. The term
+of order $2m$ in the midpoint formula for $\mathcal M_0 R_p$
+is
+\[
+ -\frac{c_m}2\,\partial_p^{2m-1}R_p\big|_{p=0}
+ =-\frac{c_m}2\gamma_{2m-1}s^{2-2m}
+                          (1+s^{-2})^{3/2-2m}.
+\]
+The upper boundary derivatives vanish. These are asymptotic
+terms: the integral of the derivative of order $2J+2$ is
+$O_J(s^{-2J})$ by the root bound in the cell estimate.
+This holds on disks of radius $s/8$ for large $s$, so
+differentiating costs only an additional power of $1/s$.
+Equivalently apply the finite midpoint formula to an integer
+number of cells and pass to the limit in the discrepancy.
+
+The elementary term $1/(6s)$ in the primitive drops out
+of $T(s)$, and the elementary coefficient of $s^{2-2j}$
+is $-\binom{3/2}{j}/6$. Differentiating the combined
+expansion and comparing like powers proves~\eqref{epslopeform}.
+The first two slopes independently agree with the local
+matrix calculation in Theorem~\ref{epcoeff}.
+\end{proof}
+
+\begin{cor}[Six corrections, no infinite comparison sum]\label{epraw}
+Take $b=3/250$ and $0<r\le b$. For any integer
+$M\ge(1024/r)(b/r)^{1/14}$ set
+\begin{equation}\label{eprawtrace}
+ H_M(e)=\frac{\Pi(e)}{\xi}+\sum_{N=2}^{M-1}G_N(e)
+             +\frac1\xi\sum_{j=2}^7
+                \frac{\nu_j}{(2j-2)(Me)^{2j-2}}.
+\end{equation}
+Then on either ray
+\[
+ \boxed{\quad|\Phi(e)-H_M(e)|<0.004\sqrt r<0.00044.\quad}
+\]
+In particular a uniform bound $|H_M|\le1.99956$ on the
+rotated ray with this choice of cutoff would prove the
+first inequality of Proposition~\ref{rootjoin}.
+\end{cor}
+
+\newpage
+\begin{proof}
+The linear remainder in~\eqref{epmesh} satisfies
+$|d_s|\le3\cdot10^{37}s^{-16}$: in the budget on
+the second page of the proof replace $3\cdot24^2$ by
+$24$, since the integrals of $X^{1-p}$ are at most one.
+Using Proposition~\ref{epslopes}, the constant term $a_s$
+vanishes and
+\[
+ \left|T(s)-\sum_{j=2}^7\nu_j(\omega s)^{1-2j}\right|
+                        \le 3\cdot10^{37}s^{-15}.
+\]
+Keep the bound in~\eqref{epper} for $G_N/\xi-T(s)$.
+The last display adds, after dividing the error in $\Phi$
+by $\sqrt r$, at most
+\[
+ \frac{3\cdot10^{37}}{14r(Mr-r)^{14}}
+ \le\frac{3\cdot10^{37}}{14b K^{14}},\qquad K=1023,
+\]
+because $Mr-r\ge K(b/r)^{1/14}$. This explains the extra
+power in the cutoff. The decreasing rectangle bound for
+each inverse power replaces its sum over $N\ge M$ by
+the integral starting at $M$, with error at most its first
+modulus. After multiplication by $\xi$ the integrals give
+the last term in~\eqref{eprawtrace} exactly, since $\xi/e=1/\xi$.
+
+The total bound in units of $\sqrt r$ is therefore
+\begin{align*}
+ &\frac1K+\frac{2.08}{2K^2}+\frac{25}{4K^4}
+ +\sum_{j=4}^7\frac{10^4 C_j32^{2j}}{(2j-2)K^{2j-2}}\\
+ &\qquad +\frac{2\cdot10^{39}+3\cdot10^{37}/b}{14 K^{14}}
+ +\sum_{j=2}^7 \frac{|\nu_j|}{K^{2j-1}} <0.004 .
+\end{align*}
+\end{proof}
+
+The correction contains no fitted coefficient. The price is
+that the number of original blocks still grows without bound
+as $r$ decreases. No maximum of~\eqref{eprawtrace} over the
+whole interval is supplied by this calculation. In particular,
+an error bound for the replacement does not bound the value
+of the replacement itself.

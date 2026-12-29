@@ -1,0 +1,139 @@
+\clearpage
+\subsection{A summable comparison for the first interval}\label{sec:movingbound}
+
+There are two different requirements on the constant term of
+$F$. I need it to be $-1/6$ on the moving range in the limit,
+but I also need a summable expression at every nonzero stretch.
+Put $u=\sqrt r$, $b=3/250$, $c=13\pi/96$ and
+\[
+ p_N=\frac1{(1+(N-2)\eta)(1+(N-1)\eta)} .
+\]
+Then $\eta\sum_{N\ge2}p_N=1$ by telescoping, and
+$p_N=1+O_T(Nr)$ for $N\le T/u$. This choice is bookkeeping.
+It is not an assertion that the actual tower follows this
+function at $N$ of order $1/r$. Define
+\begin{align}
+ C_N&=N\Delta(N\xi)+\xi B(N\xi)-\xi p_N/6,\label{movcomp}\\
+ W&=\Pi/\xi+\sum_{N\ge2} C_N,\qquad
+ E=\sum_{N\ge2}(G_N-C_N),\qquad \Phi=W+E .\label{moverror}
+\end{align}
+
+\begin{theorem}[A uniform bound for the comparison]\label{movbound}
+On the complex ray, for every $0<r\le b$,
+\[
+ \left|W+c+\frac{11}{12}\xi+\frac{47\pi}{384}\eta\right|
+      \le1.05r,\qquad |W|<\frac12 .
+\]
+For every fixed $T>0$,
+\[
+ \sum_{2\le N\le T/u}|G_N-C_N|=O_T(u(1+|\log u|)).
+\]
+Moreover $E=O(u(1+|\log u|))$ without absolute values inside
+the full sum. In particular
+\begin{equation}\label{movsufficient}
+ \sup_{0<r\le b}|E(\omega r)|\le\frac32
+                  \quad\Longrightarrow\quad M_b\le2.
+\end{equation}
+\end{theorem}
+
+The estimate on the finite range is absolute. The complete
+sum has a signed estimate, obtained independently from the
+sector theorem. It would be incorrect to deduce an absolute
+estimate on the infinite range by letting $T$ increase.
+
+\newpage
+\begin{proof}
+The sums in~\eqref{moverror} converge absolutely at each fixed
+nonzero $\xi$ by Theorem~\ref{globalseries}, the axial extraction
+and the decay of the two profiles. The proof of
+Theorem~\ref{spincost} with $H=0$ gives
+\[
+ \sum_{N\ge2}N\Delta(N\xi)
+ =\frac{\pi}{16\eta}-\frac{13\pi}{96}+\frac{\xi}{2}+E_1,
+ \qquad |E_1|\le (85\pi/720+0.35u)r<0.41r .
+\]
+For the next sum the exact integral has already been found in
+Theorem~\ref{secondprofile}. Euler--Maclaurin now gives
+\begin{align*}
+ \xi\sum_{N\ge2} B(N\xi)
+  &=\frac{43\pi}{96}
+   -\xi\left(\frac{B(0)}2+B(\xi)\right)
+   -\frac{\eta}{12} B'(0)+E_2,\\
+ |E_2|&\le\frac{r^2}{720}
+          \int_0^\infty |B^{(4)}(\alpha v)|\,\dd v.
+\end{align*}
+Here $B(0)=7/6$, $B'(0)=-\pi/16$ and $B'''(0)=0$.
+For the derivative bound use
+\[
+ B(y)=\frac{1-y(\pi/2-\arctan y)}8
+       +\frac{5}{8(1+y^2)}+\frac{5}{12(1+y^2)^2}.
+\]
+The second derivative of the first summand is
+$1/(4(1+y^2)^2)$. Differentiating again and using
+$|1+\alpha^2 v^2|\ge(1+v^2)/2$, the fourth derivative
+of the full expression is bounded in modulus by
+\[
+ 16\frac{1+5v^2}{(1+v^2)^4}
+ +480\frac{1+10v^2+5v^4}{(1+v^2)^5}
+ +640\frac{3+42v^2+35v^4}{(1+v^2)^6}.
+\]
+Its integral is $1855\pi/2$ by the beta integrals in the proof
+of Theorem~\ref{spincost}. Also
+\[
+ |B(\xi)-7/6+\pi\xi/16|
+ \le r\left\{\frac{3}{4(1-b)}
+             +\frac{5(2+b)}{12(1-b)^2}\right\}<1.65r .
+\]
+For the arctangent use its integral on the straight segment.
+Consequently
+\[
+ \left|\xi\sum_{N\ge2}B(N\xi)-\frac{43\pi}{96}
+                    +\frac74\xi-\frac{13\pi}{192}\eta\right|
+ \le(1.65u+1855\pi r/1440)r<0.24r .
+\]
+
+\newpage
+The companion estimate for $\Pi/\xi$ follows
+from~\eqref{centeredpole} and~\eqref{smallJfin}:
+\[
+ \left|\frac{\Pi}{\xi}+\frac{\pi}{16\eta}
+   -\frac1{6\xi}+\frac{43\pi}{96}
+   -\frac{\xi}3+\frac{73\pi}{384}\eta\right|<0.40r .
+\]
+Adding the three bounds, the contribution $-1/(6\xi)$
+from the telescoping sum removes the remaining pole. The
+coefficient of $\xi$ is $1/3+1/2-7/4=-11/12$ and that of
+$\eta$ is $-47\pi/384$. This gives the first assertion.
+For the second put $a=11/12$, $d=47\pi/384$. Since
+$\arg\xi=\pi/3$,
+\[
+ |c+a\xi+d\eta|^2
+   =c^2+cau+a^2r+dr(-c+au+dr).
+\]
+The parenthesis is negative. With $c<0.426$, $au<0.101$
+and $u<0.11$, this gives
+\[
+ |W|<\sqrt{0.426^2+0.426(0.101)+0.101^2}
+                   +1.05(0.012)<0.5 .
+\]
+
+On $N\le T/u$ use~\eqref{secondprofileeq} and
+$B=F+1/6$. The absolute error per spin is
+$O_T(u/N+u^3 N)$, giving the stated sum. Finally
+$\Phi=-c+O(u(1+|\log u|))$ by Theorem~\ref{budgetsector}
+and Proposition~\ref{raypieces}. Subtract the expansion
+of $W$ to obtain the last asymptotic estimate. The implication
+\eqref{movsufficient} is the triangle inequality.
+\end{proof}
+
+\begin{plain}
+The contribution beyond every fixed spin in Corollary~\ref{spinmoving}
+has now been integrated explicitly after centering. That is why
+the comparison includes a term with integral $43\pi/96$. There is
+still no effective bound of $3/2$ for the error on the whole
+interval. A proof must bound the deviation from the comparison
+as the range moves past $T/u$, not just its limiting total.
+The other interval still requires a bound such as $G\le0.99$
+in Proposition~\ref{spinfinite}. Neither assertion follows
+from the asymptotic formula.
+\end{plain}

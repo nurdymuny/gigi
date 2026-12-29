@@ -1,0 +1,6 @@
+inputs
+   radial singlet gap of the unit cell: minimum 1.552982 at u = 0.59087
+   predicted threshold omega_c = 2.25 / Delta_min = 1.44883
+   W(f) = 27.000, W(1.5) = 0.1104, W(2) = 4.934e-11 allowances (f = 1.372281)
+   freeze check: U_FREEZE = 0.005: worst-case f-shell drop (lam = 1e4, U = 3) = 26.985671
+   freeze check: U_FREEZE = 0.01: worst-case f-shell drop (lam = 1e4, U = 3) = 26.992222

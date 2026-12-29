@@ -1,0 +1,177 @@
+\clearpage
+\subsection{Where the cancellation takes place}\label{sec:spinprofile}
+
+In the profile sum of Theorem~\ref{spincut} the weight is $N$.
+It accounts for the pole in $1/\eta$ but not the pole
+in $1/\xi$. I ask first whether changing the weight is enough.
+I then impose an extra condition: at each fixed spin the
+subtraction should become exact as $r$ tends to zero.
+
+Keep $\xi=\alpha\sqrt r$, $\alpha=\exp(\mathrm i\pi/3)$,
+$0<r\le b=3/250$. On the half-line $y=\alpha v$, $v\ge0$, put
+\[
+ H_{\rm w}(y)=-\tfrac23\Delta(y),\qquad
+ H_{\rm d}(y)=\tfrac23 y\Delta'(y)=-\frac{y}{3(1+y^2)^2}.
+\]
+The second choice is the linear term produced by moving the
+argument of $N\Delta(N\xi)$ by $2\xi/3$. For either choice put
+\begin{align*}
+ S_H&=\sum_{N\ge2}\{N\Delta(N\xi)+H(N\xi)\},\\
+ T_H&=\sum_{N\ge2}\{G_N-N\Delta(N\xi)-H(N\xi)\},\\
+ L_H&=\Pi/\xi+S_H,\qquad \Phi=L_H+T_H .
+\end{align*}
+These are identities at fixed nonzero $\xi$. No change has
+been made in the regularization of the tower.
+
+\begin{theorem}[Two exact costs at the inner end]\label{spincost}
+Among all constant shifts $N-a$ in the weight of $\Delta(N\xi)$,
+only $a=2/3$ makes $L_H$ bounded at zero. The two subtractions
+above have the following exact costs:
+\[
+\begin{array}{c|ccc}
+ H & \sup_{0<r\le b}|L_H| & T_H(0):=\lim_{r\downarrow0}T_H
+     & \lim_{r\downarrow0}(G_N-N\Delta(N\xi)-H(N\xi))\\ \hline
+ H_{\rm w} &11\pi/24&31\pi/96&\pi/12\\
+ H_{\rm d} & 7\pi/12&43\pi/96&0 .
+\end{array}
+\]
+For either choice,
+\begin{equation}\label{spininner}
+ M_b\le\frac{13\pi}{96}+\sup_{0<r\le b}|T_H-T_H(0)|.
+\end{equation}
+The first column of costs is for $L_H$, not for the full $\Phi$.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Write $u=\sqrt r$. Since $\Delta'=-1/(2(1+y^2)^2)$,
+integration by parts gives
+\[
+ \int_0^{\alpha\infty}\Delta(y)\,\dd y=\frac14,\qquad
+ \int_0^{\alpha\infty}H_{\rm w}(y)\,\dd y
+ =\int_0^{\alpha\infty}H_{\rm d}(y)\,\dd y=-\frac16.
+\]
+The first moment of $\Delta$ is $\pi/16$ by Theorem~\ref{spincut}.
+These convergences also follow from $\Delta(y)=O(|y|^{-3})$.
+Thus the integral of $(x-a)\Delta(\xi x)$ over $x\ge0$ is
+$\pi/(16\eta)-a/(4\xi)$. The boundary corrections are bounded,
+as shown below, so~\eqref{polesingular} forces $a=2/3$.
+
+For $F(x)=x\Delta(\xi x)+H(\xi x)$ use Euler--Maclaurin in the form
+\[
+ S_H=\int_0^\infty F(x)\,\dd x-\frac{F(0)}2-\frac{F'(0)}{12}
+       +\frac{F'''(0)}{720}-F(1)+E_H,\qquad
+ |E_H|\le\frac1{720}\int_0^\infty |F^{(4)}(x)|\,\dd x .
+\]
+The subtraction of $F(1)$ matters because the tower starts at
+two. To make the bound uniform, note that
+$|1+y^2|\ge(1+v^2)/2$ for $y=\alpha v$. The required derivatives are
+\begin{align*}
+ \Delta'''&=(2-10y^2)/(1+y^2)^4,\\
+ \Delta^{(4)}&=(-36y+60y^3)/(1+y^2)^5,\\
+ \Delta^{(5)}&=(-36+504y^2-420y^4)/(1+y^2)^6 .
+\end{align*}
+Consequently, with all integrals over $v\ge0$ and derivatives
+evaluated at $\alpha v$,
+\begin{align*}
+ \int(4|\Delta'''|+v|\Delta^{(4)}|)\,\dd v&\le40\pi+45\pi,\\
+ \int|\Delta^{(4)}|\,\dd v&\le32(36/8+60/24)=224,\\
+ \int v|\Delta^{(5)}|\,\dd v&\le64(36/10+504/40+420/60).
+\end{align*}
+These follow by integrating the rational majorants, or by
+$\int_0^\infty v^i(1+v^2)^{-j}\,\dd v
+=\tfrac12{\rm B}((i+1)/2,j-(i+1)/2)$.
+
+\newpage
+The first line costs $85\pi u^2$ in the derivative integral.
+For $H_{\rm w}$ the additional cost is at most $224(2/3)u^3$.
+For $H_{\rm d}$ use
+$H_{\rm d}^{(4)}=(2/3)(4\Delta^{(4)}+y\Delta^{(5)})$.
+In both cases
+\[
+ |E_H|\le (85\pi u^2+1590u^3)/720 .
+\]
+In the boundary terms use $\Delta(0)=\pi/8$, $\Delta'(0)=-1/2$,
+$\Delta''(0)=0$, $\Delta'''(0)=2$. At $x=1$ use
+\[
+ |\Delta(\xi)-\pi/8+\xi/2|\le0.35u^3,\qquad
+ |H_{\rm d}(\xi)+\xi/3|\le0.70u^3.
+\]
+Indeed $|(1+y^2)^{-2}-1|\le(2+b)|y|^2/(1-b)^2$ on the
+segment to $\xi$. The first estimate integrates this inequality.
+It follows that
+\[
+ S_H=\frac{\pi}{16\eta}-\frac1{6\xi}
+ -\frac{13\pi}{96}-\frac32H(0)
+ +\left(\frac12-\frac{13}{12}H'(0)\right)\xi+\epsilon_H,
+ \qquad |\epsilon_H|\le |E_H|+1.06u^3 .
+\]
+Here the third derivative at zero costs at most $4u^3/720$;
+for $H_{\rm w}$ the term at one is just $\Delta(\xi)/3$.
+
+Combining this expression with~\eqref{smallJfin} gives
+\[
+ L_H=-k_H+W_H,\qquad
+ \left|W_H-d_H\xi+\frac{73\pi}{384}\eta\right|\le1.2u^2 ,
+\]
+where $(k_H,d_H)$ equals $(11\pi/24,17/36)$ or
+$(7\pi/12,43/36)$ in the displayed order.
+In fact $u<0.11$ and
+\[
+ (85\pi+1590u)/720+1.06u+
+       3.13u+3.25u^2+3.09u^3<1.2 .
+\]
+Since $\Re\xi=u/2$ and $\Re\eta=-u^2/2$,
+$\Re W_H>(d_H/2-0.132)u$ and
+$|W_H|\le(d_H+0.198)u$. In each case
+$0.11(d_H+0.198)^2<2c(d_H/2-0.132)$.
+Thus $|-a+W_H|<a$ for every $a\ge c=13\pi/96$.
+Taking $a=k_H$ gives the asserted supremum by the limit at zero.
+
+\newpage
+Since $\Phi\to-c$, $T_H(0)=k_H-c$. Taking $a=c$ in the
+preceding comparison proves~\eqref{spininner}. Finally
+$G_N\to N\pi/8$ at fixed $N$: the two derivative terms in
+the proof of Theorem~\ref{spincut} are $O_N(\sqrt r)$ after
+the axial extraction. This proves the last column.
+\end{proof}
+
+\begin{cor}[Why a fixed list of spins cannot decide the remainder]
+\label{spinmoving}
+Let $H(\alpha v)$ be twice continuously differentiable for $v\ge0$,
+with the function and its first two derivatives absolutely
+integrable there. Suppose $\int_0^{\alpha\infty}H(y)\,\dd y=-1/6$.
+Use the same formula for $T_H$ with this $H$.
+Then the series for $T_H$ cannot have a uniformly vanishing tail
+as $r\downarrow0$. In particular it cannot have a summable
+majorant independent of $r$.
+\end{cor}
+\begin{proof}
+Euler--Maclaurin through the first derivative suffices:
+the error for $H(\xi x)$ is $O(u)$ by its integrable second
+derivative. Hence
+\[
+ \lim_{r\downarrow0}T_H=\frac{43\pi}{96}+\frac32H(0),\qquad
+ \lim_{r\downarrow0}\sum_{N=2}^K
+ \{G_N-N\Delta(N\xi)-H(N\xi)\}=-(K-1)H(0).
+\]
+If $H(0)\ne0$ the second answer diverges as $K$ grows.
+If $H(0)=0$ it stays zero, whereas the first answer is
+$43\pi/96$. Neither allows the limits to commute.
+\end{proof}
+
+\begin{plain}
+For the derivative subtraction, every fixed spin gives the
+correct limiting value zero for its own error. The sum of those
+errors nevertheless tends to $43\pi/96$. For every fixed $K$
+the entire constant is carried beyond $K$. This rules out a
+particular proof of uniform control. It does not preclude an
+estimate on a moving range of spins, and it gives no positive
+lower bound on the error of an extrapolation.
+\end{plain}
+
+The open estimates can now be stated entirely in terms of the
+blocks. A uniform bound $|T_H-T_H(0)|\le1.57$ for either choice
+on the first interval and $G\le0.99$ in Proposition~\ref{spinfinite}
+would prove both inequalities in Proposition~\ref{rootjoin}. The
+limiting constant does not supply the uniform bound.

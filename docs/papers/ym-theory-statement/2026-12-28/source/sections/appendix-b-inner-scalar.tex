@@ -1,0 +1,418 @@
+\clearpage
+\paragraph{Scalar estimate with the first cell omitted.}
+I use~\eqref{innerT} a second time. Omitting the first cell at
+each end is important: a continuous interpolation through it
+can have a zero of the radicand which is not a spectral point.
+Put
+\[
+ C=1+Y-e,\quad D=Y(1-e),\quad u_*=1-2h,\quad
+ R_*=\sqrt{C-Du_*^2},\quad J_0(Y)=\frac{Y+1/3}{(1+Y)^2}.
+\]
+Use $\mathcal M$ starting at two as in~\eqref{linprimitive}
+and $\varphi_z(a)=(a+z)/\sqrt{1+2az+z^2}$. Define
+\[
+ H_*=\frac1{1-e}\left\{\frac{1-2e}{\sqrt D}
+     \arctan\frac{u_*\sqrt D}{R_*}+\frac{R_*}{Cu_*}\right\}.
+\]
+For $|Y|\ge256$ I claim
+\begin{equation}\label{innerS}
+ \left|S_N-NH_*-\frac{J_0(Y)-4-4\mathcal M\varphi_z}{N}\right|
+          \le10^{45}/N^2 .
+\end{equation}
+Here $N>10^{20}$ by the range of~\eqref{innerper}.
+
+Use $f(u)=(C-Du)^{-1/2}$, $f_0=f(0)$, $f_1=f'(0)$.
+At each midpoint the braces in~\eqref{innerT} are
+$H(v)+h^2 J_1(v)$ within $10^{20}h^4$, where
+\begin{align*}
+ H(v)&=(1-2e)f(v^2)+f_0-\frac{f(v^2)-f_0}{v^2},\\
+ J_1(v)&=f_1-\frac{f(v^2)-f_0-v^2 f_1}{v^4}.
+\end{align*}
+For $|v|\le 4/5$ use the integral divided difference and
+$|f|\le10$ on disks of radius $10^{-3}$ in the argument.
+Elsewhere expand the denominator only and use the same
+bound for the actual midpoint values. In the interior
+$|v|\le u_*$ put $a=N(1-|v|)$. There
+\[
+ C-Dv^2=1-e+z^2+z(1-e)(2a-ha^2).
+\]
+Its modulus is at least $(1+sa+s^2)/5$: factor the polynomial
+at $e=0$ with $a\ge2$, $ha\le1$, then bound the perturbation.
+
+\newpage
+The variation of $J_1$ up to $u_*$ is below $10^{22}$.
+Use the central disks and, on the outer part, the bound
+$20s/(1+sa)^{3/2}$ for $|\partial_a f|$.
+Thus $h^2\sum J_1$ is $h\int_0^{u_*}J_1\,\dd v$ within
+$10^{24}h^2$, including the two omitted values. The integral is
+\[
+ \frac{R_*}{u_* C^2}\left(D+\frac{R_*^2}{3u_*^2}\right)
+  +f_1(u_*-1/u_*)-\frac{f_0}{3u_*^3}
+ =J_0(Y)-f_0/3+\epsilon,\qquad |\epsilon|\le10^{21}h .
+\]
+This follows by differentiation and $|R_*-1|\le10^6s$,
+$|R_*|\le10^4$, $s/|Y|=h$, $|C|\ge|Y|/2$. For the first
+bound on $R_*-1$ compare with $\sqrt{1+4z+z^2}$ on the
+continued branch; the perturbation is at most
+$10h(s+s^2)$.
+
+For $H$ use its integral on the same interval and the two
+actual outside values. Before division by $1-e$ the integral
+times $N$ is
+\[
+ N(1-e)H_*+N f_0(u_*-1/u_*).
+\]
+The second term combines with $2f_0(1+(1-h)^{-2})$
+to within $100h^2$ of zero. The rest of the two outside
+values is
+\[
+ \frac{2(1-2e-(1-h)^{-2})}{1+z-e}
+       =-4h+\epsilon',\qquad |\epsilon'|\le10^6h^2 .
+\]
+In particular this contribution does not require a square
+root on $0\le a<2$ between the nodes.
+
+\paragraph{The remaining midpoint error.}
+Scale the integrand to $NH$ on $[2,2N-2]$, now with
+$a=N(1-v)$. Midpoint discrepancy means midpoint sum minus
+half the integral. Subtract the inward endpoint derivatives
+divided by twelve. On each mesh-two cell the corrected error
+is bounded by ten times the integral of the absolute fourth
+derivative: subtract a cubic Taylor polynomial and use its
+integral remainder. Endpoint derivatives at internal edges
+cancel before estimation.
+
+\newpage
+On $2\le a\le N/4$ the part of $NH$ multiplying $f$ is
+$g_h(a)$ where
+\[
+ g_\tau(a)=\frac{-2z-a(2-a\tau)/(1-a\tau)^2}
+ {\sqrt{1-z\tau+z^2+z(1-z\tau)(2a-a^2\tau)}} .
+\]
+In particular $g_0=-2\varphi_z$. For $0\le\tau\le h$
+use complex disks of radii $10^{-5}/(1+a)$ in $\tau$
+and $10^{-5}(1+a)$ in $a$. On their product
+\[
+ |g_\tau|\le10^4(1+a),\qquad
+ |\partial_a^j(g_h-g_0)|\le10^{32} h(1+a)^{2-j}
+                   \quad(j=1,4)
+\]
+on the real interval for the second bound. Indeed
+$1+z^2+z(2a-a^2\tau)$ at the centres has modulus at least
+$(1+sa+s^2)/4$. The change in $2a-a^2\tau$ is below
+$10^{-4}(1+a)$ and $|z\tau|\le r+1024\cdot10^{-5}/(1+a)$
+on the disks. The radicand retains at least
+$(1+sa+s^2)/8$. Apply the two Cauchy estimates, including
+$j!$, and integrate in $\tau$.
+Thus the first derivative error at two and the fourth
+derivative integral error cost at most $10^{34}h$.
+
+The smooth part $N f_0(1+(1-ah)^{-2})$ contributes
+$2f_0$ within $100h$ to the inward derivative at two;
+its fourth derivative integral on this end is below
+$10^4h^2$. Use symmetry at the other end.
+On $N/4\le a\le7N/4$ use the entire divided difference
+in $H$. Its fourth derivative integral after scaling
+is below $10^{26}h^2$ by disks of radius $10^{-4}$ in $v$
+and the central $f$ bound. On $a\ge N/4$ the integral of
+$|g_0^{(4)}|$ is below $10^{28}h^2$ by the same $a$ disks
+with $\tau=0$. These comparisons apply to the integral
+remainders cell by cell, using the same translated Taylor
+kernel on each cell; the split at $N/4$ does not create a
+boundary term. For each $s>0$, $g_0'$ vanishes at infinity.
+
+\newpage
+It follows that the discrepancy of $NH$ is
+$-4\mathcal M\varphi_z+f_0/3$ within $10^{38}h$.
+The smooth endpoint derivative cancels the $-f_0/3$ in the
+$J_1$ integral. Division by $1-e$ in the correction terms
+costs less than $10^{25}h$ in these scaled units:
+$|e|\le1024h$ and $|\mathcal M\varphi_z|\le10^{20}$.
+For the latter bound apply the corrected formula to
+$\varphi_z$ on the half-line. At $\tau=0$ take the larger
+$a$ disks of radius $(1+a)/100$ for both the fourth
+derivative and the first derivative at two. The perturbation
+of $1+2az+z^2$ is then at most $0.03as$.
+This proves~\eqref{innerS}.
+
+\paragraph{Separating the variables.}
+Write $w=1/Y$, so $e=wz^2$, $h=wz$, and $A(q)$ and $a(e)$
+as in the proof of Theorem~\ref{join}. Put
+\[
+ V_*=\frac{K_*(w,z)-K_*(w,0)}{z^2},\quad
+ T=\frac{\sqrt{1+z^2-wz^2+4z(1-wz^2)(1-wz)}}{1-2wz},
+\]
+\[
+ K_*=\frac{T}{w(1-e)}
+ \left\{\frac1{1+w(1-e)}
+ -\frac{1-2e}{1-e}A\left(\frac{wT^2}{1-e}\right)\right\}.
+\]
+Then $H_*=\pi a(e)/(2y)+w^2 K_*$ by the complementary
+arctangent, continued from the positive ray. Indeed
+$|wT^2/(1-e)|<1/4$ on the actual range since
+$|w|\le1/256$, $|wz|=h$, $|wz^2|=r$. The same estimates
+hold throughout the intervening angular sector.
+The braces vanish at $w=0$. At $z=0$ the derivative of
+$T$ is $2+2w$, but the derivative in $T$ of $K_*$
+vanishes there:
+\[
+ \left.\partial_T\{T/(1+w)-T A(wT^2)\}\right|_{T=1}=0 .
+\]
+Thus the division by $z^2$, rather than by $z$, is justified.
+
+\newpage
+For use away from the common origin the following explicit
+mixed bound suffices:
+\begin{equation}\label{innermix}
+ |V_*(w,z)-V_*(0,z)-V_*(w,0)+V_*(0,0)|
+                 \le10^{35}/N .
+\end{equation}
+For $s\le1/16$ use $|w|\le1/64$, $|z|\le1/8$ as the
+larger bidisk. The radicand of $T$ differs from one by
+less than $0.54$; $|T|\le2$ and the argument of $A$
+has modulus below $1/4$. The maximum principle, first
+in $w$, then in $z$, gives $|K_*|\le10^4$,
+$|V_*|\le10^7$. Apply the mixed Cauchy bound on the
+half bidisk and use $|wz|=h$.
+For $1/16\le s\le1024$ instead fix $z$ and take
+$|w|\le1/(50(1+s)^2)$. The actual $w$ is in the
+half disk since $|w|(1+s)^2=|w|+2h+r$. The radicand
+differs from $1+4z+z^2$ by at most
+$(1+4s+s^2)/10$ and that polynomial has modulus at least
+$(1+4s+s^2)/4$. Thus $|T|\le3(1+s)$ and the argument of
+$A$ is below $1/4$ in modulus. On the boundary
+$|K_*|\le10^{14}$ and $|V_*|\le10^{18}$.
+Cauchy's estimate gives~\eqref{innermix} using
+$|w|\le16h$; for $V_*(w,0)$ use the first disk.
+
+The exact conversion is
+\[
+ X_N=L_{\rm ax}-NZ_{2,N}/4-(N/\xi)(e\beta_0+\Delta(y)).
+\]
+Here the half powers cancel just as after~\eqref{mixedjoin}:
+\begin{align*}
+ \frac{\pi N^2}{8y}(1-a(e))
+ &=\frac{\pi y}{16}+\frac{9\pi N\xi^3}{64}+E_1,\\
+ -\frac N\xi(e\beta_0+\pi/8)
+ &=-\frac{\pi y}{16}+\frac z3-\frac{25\pi N\xi^3}{64}+E_2 .
+\end{align*}
+$|E_1|+|E_2|\le10^{12}Nr^2$ by~\eqref{betaclosed}:
+expand in $\xi$ on $|\xi|=1/4$, using
+$\arccos\xi=\pi/2-\arcsin\xi$ and the geometric tail.
+The axial coefficient adds $16\pi/64$.
+
+\newpage
+At $z=0$, $H_*=\arctan(y)/y+1/(1+Y)$ with $w$ held
+fixed. Equations~\eqref{innertrans}, \eqref{innerax},
+\eqref{innerS} and~\eqref{innermix} now give
+$|X_N-A_1(y)-A_2(z)|\le10^{56}L_N/N$, where
+\begin{align*}
+ A_1(y)&=\frac1{1+Y}-\frac{J_0(Y)}4
+      -\frac{V_*(w,0)-V_*(0,0)}4,\\
+ A_2(z)&=1+\frac z3+\mathcal M\varphi_z-\frac{V_*(0,z)}4 .
+\end{align*}
+For fixed $z$ let $N$ increase with $e=z/N$.
+$A_1\to0$ and~\eqref{linlimit} identifies $A_2=\mathcal P'$.
+Now fix $y$ and put $e=Y/N^2$. Since $\mathcal P'(0)=-1/6$,
+\eqref{secondprofileeq} gives $A_1=B$. Neither limiting
+argument supplies a constant to the error bound.
+
+\paragraph{Bounded first scale.}
+For $|Y|\le256$ use the midpoint expansion in the proof
+of Theorem~\ref{secondprofile} with the following explicit
+remainder. Write $S_N=N I_0+I_2/N+E_3$ with $I_0,I_2$
+the order zero and order two scalar coefficients there.
+For $N\ge10^6$, $|E_3|\le10^{42}/N^3$.
+Indeed on complex disks of radius $10^{-5}$ in $v$ about
+$[-1,1]$ and $10^{-5}$ in $h$ about zero, each argument
+of $g'$ in the scalar stencil differs from $Y(1-v_{\rm real}^2)$
+by less than $0.02$, including the shifts $v\pm2h$.
+Use $|1+Y(1-v_{\rm real}^2)|\ge\sqrt3/2$.
+The analytic stencil is bounded by $10^4$ using the line
+integral for its divided differences. It is even in $h$.
+Cauchy's coefficient bound gives a tail below $10^{25}h^4$,
+a fourth $v$ derivative below $10^{26}$ for the constant
+coefficient and a second derivative below $10^{26}$ for
+the quadratic coefficient. The corrected midpoint estimate
+above gives the stated error. For $N<10^6$ use instead
+$|S_N|\le10^5N$ from the real-node stencil and
+$|I_0|+|I_2|\le10^{15}$ from the same disks.
+These bounds also give $|E_3|\le10^{42}/N^3$.
+
+\newpage
+After multiplication by $-N/4$ the error is below
+$10^{42}/N^2$. Use~\eqref{innertrans}, \eqref{innerax}
+and the displayed expansion of $e\beta_0$. Since
+$|z|\le256/N$, all terms beyond the constant order in
+$X_N$ together cost less than $10^{56} L_N/N$.
+The constant is $F(y)$ by~\eqref{secondprofileeq}, or by
+direct substitution in the scalar coefficients.
+
+\paragraph{The cell average and the sum.}
+For clarity, $|\mathcal P''|\le10^{30}$ on $0<s\le1024$.
+Here is one bound from~\eqref{linprimitive}. On a disk of
+radius $s/100$ about either ray,
+$|R_a|^2\ge(1+a s+s^2)/6$ for $a\ge2$ by factorization.
+The corrected midpoint formula used in Theorem~\ref{linscale}
+bounds $|\mathcal M R_a-z/(12R_2)|$ by
+$10^5s^2/(1+s)^3$ (integrate $3|z|^3/|R_a|^5$).
+For $s\le1/16$ expand $R_2^3$ at zero using
+$|4z+z^2|<0.26$ on these disks. This gives
+$|\mathcal P(z)+z/6|\le10^8s^2$.
+For larger $s$ the formula itself gives
+$|\mathcal P|\le10^{16}$. Two Cauchy derivatives prove
+the bound. Hence $|D_N-\mathcal P'(z)|\le2\cdot10^{30}r$,
+including the first cell by continuity. For $|Y|\le256$
+also $|\mathcal P'(z)+1/6|\le10^{30}s$.
+This proves~\eqref{innerper}.
+
+On the rotated ray apply Corollary~\ref{bothscales},
+Theorem~\ref{epbudget} and Corollary~\ref{epraw}:
+\[
+ \max(|H_M|,|\Phi|)
+ \le\frac12+\sqrt r\{0.010+
+       10^{60}(1+\log(1024/r))^2\}.
+\]
+The added term increases up to $10^{-140}$ and is below
+$0.00002$ there, since $\log(1024\cdot10^{140})<331$.
+This completes the proof of Theorem~\ref{innerblocks}.
+\hfill$\square$
+
+The interval $[10^{-140},3/250]$ remains. For instance the
+single integer $M=10^{155}$ meets~\eqref{eprawtrace}
+there. This is a finiteness statement, not a practical
+proposal for summation. No estimate of the maximum on
+that compact interval or on the separate outer segment in
+Proposition~\ref{rootjoin} follows from this argument.
+
+\clearpage
+\paragraph{One block on the entire interval.}
+The estimate in~\eqref{innerper} pays for all the spins at
+once. To see the cost of the first one I keep its four actual
+physical states. The term of order $\xi$ does not vanish.
+
+\begin{prop}[The first retained spin]\label{innerfirst}
+On either ray, $0<r\le3/250$,
+\[
+ \left|\frac{U_2}{\xi}-\frac49\right|\le 6r,\qquad
+             |U_2|<0.057 .
+\]
+This bounds a comparison error, not the unsubtracted $G_2$.
+\end{prop}
+\begin{proof}
+Put $H=2+e$, $w=3e$, $c=2e$, $d=eH$. The two heavy
+states have frequency $H$ and the extremes have frequency
+$w$. In each heavy column the squares of the axial and outer
+entries are $2/H,e/H$, by the two by two curl matrix.
+For a transverse insertion the heavy--heavy spin product is
+$4e/H^2$ (two equal amplitudes) and the heavy--extreme
+product is $1/H$. Thus with one heavy state and its associated
+extreme as the counting unit, the axial heavy term and the
+full transverse term are respectively
+\begin{align*}
+ A&=\frac e{H^2}+\frac{2(H^2-8)}{eH^3}
+                       -\frac{(H+1)^2e^2}{H^5},\\
+ T&=\frac{2+e/2}{H^2}+\frac{H^2-2c^2}{2H^3}
+       +\frac1{2w}+\frac{w^2-2c^2}{2wd}\\
+  &\hspace{8mm}-\frac{(2H+c)^2 e}{H^5}
+                        -\frac{(H+w+c)^2}{H^2w(H+w)} .
+\end{align*}
+Here~\eqref{pspair} counts both orders at the heavy--extreme
+edge. There are no interior light poles. The axial extremes
+after extraction give $-2/9$ in $X_2$. Clearing denominators,
+\[
+ e^2 A-T+\tfrac13=
+ \frac{e(-32+80e+544e^2+533e^3+157e^4+14e^5)}
+      {3(2+e)^5(1+2e)} ,
+\]
+of modulus at most $r/2$. In particular one must combine
+the $1/w$ terms before estimating their cost.
+
+\newpage
+Substitute~\eqref{movingF} and~\eqref{betaclosed}. With
+$b_0=(2e^2+2e-1)(1-e)^{-3/2}$ one gets
+\begin{align*}
+ U_2/\xi&=-2/9+e^2 A-T+I+J-(D_2+1/6),\\
+ I&=(1-e/2)\frac{\arctan(2\xi)}{2\xi}
+                   +\frac{e(11+4e)}{6(1+4e)^2},\\
+ J&=-\frac\pi{4\xi}(1+b_0-e/2)
+       +\frac12\left(b_0\frac{\arcsin\xi}{\xi}
+                                +\frac{2e^2+1}{1-e}\right).
+\end{align*}
+The linear terms of $I$ cancel, so $|I-1|\le21r^2$:
+after division by $r^2$ the bound is
+$(16/5+2/3)/(1-4r)+(84+176r)/(6(1-4r)^2)$.
+Also $|1+b_0-e/2|\le4r^2$, by the quadratic coefficient
+$25/8$ and the bound $4n$ from degree three on
+(the coefficients of $(1-e)^{-3/2}$ increase and are
+at most $n+1$). Since $|\arcsin\xi/\xi-1|\le0.17r$
+by its series, $|J|\le1.5r$.
+
+Finally $D_2=\mathcal P(e)/e$. In~\eqref{linprimitive},
+put $x=4e+e^2$. The elementary part differs from $-e/4$
+by at most $1.5r^2$: the terms of $(1+x)^{3/2}$ beyond
+degree two in $x$ cost at most $|x|^3/(16(1-|x|))$.
+In the midpoint term $|e/(12R_2)-e/12|\le r^2/4$ by
+the inverse-root series. For the remaining error use the
+corrected midpoint kernel on $[0,2]$,
+\[
+ (1-a)_+^2/2-(2-a)^3/12+(2-a)/12 .
+\]
+Its modulus is at most $1/12$ by reflection. As
+$|1+2ae+e^2|\ge0.49(1+2ar)$, the sum of these errors
+is at most
+\[
+ \frac1{12}\int_2^\infty
+      \frac{3r^3\,\dd a}{(0.49(1+2ar))^{5/2}}\le0.5r^2 .
+\]
+Thus $|D_2+1/6|\le3r$. The constant left is
+$-2/9-1/3+1=4/9$, and the errors sum to less than $6r$.
+\end{proof}
+
+\clearpage
+\begin{cor}[A compact test beginning at the second block]\label{innercompact}
+On the rotated ray throughout $0<r\le3/250$,
+\[
+ |W+U_2|<0.475 .
+\]
+It therefore suffices for $|H_M|<1.99956$ and the first
+inequality of Proposition~\ref{rootjoin} to prove
+\begin{equation}\label{innerremaining}
+ \left|\sum_{\substack{N\ge3\\Nr<1024}} U_N\right|
+ \le1.5234\qquad (10^{-140}\le r\le3/250).
+\end{equation}
+A stronger sufficient condition on that same range is
+\begin{equation}\label{innergoal}
+ N|X_N-B(y)-D_N|\le1.30\qquad(N\ge3,\ Nr<1024).
+\end{equation}
+\end{cor}
+\begin{proof}
+Put $u=\sqrt r$, $c_0=13\pi/96$, $a=11/12-4/9=17/36$,
+$d_0=47\pi/384$. By Theorem~\ref{movbound} and
+Proposition~\ref{innerfirst},
+\[
+ |W+U_2+c_0+a\xi+d_0e|\le1.05r+6ur.
+\]
+Since $\arg\xi=\pi/3$, the squared modulus of the polynomial is
+\[
+ c_0^2+c_0 a u+a^2 r+d_0 r(-c_0+a u+d_0r).
+\]
+The last term is negative. Use $c_0<0.4255$, $u<0.11$
+and $r\le0.012$ to get the first assertion.
+Theorems~\ref{epbudget} and~\ref{innerblocks} and
+Corollary~\ref{epraw} now give the reduction:
+\[
+ 0.475+1.5234+0.00066+0.00044=1.99950 .
+\]
+Finally~\eqref{innergoal} costs at most
+$1.30\sqrt r\log(512/r)$ in~\eqref{innerremaining}, by
+integration from $N=2$. This increases on the stated interval
+and is below $1.5234$ at its right end, using
+$\log(128000/3)<10.67$.
+\end{proof}
+
+The coefficient $1.30$ is a sufficient target, not an estimate
+deduced from Theorem~\ref{innerblocks}. The sum in
+\eqref{innerremaining} permits cancellation between spins;
+\eqref{innergoal} does not. Failure of the latter would
+not disprove the former.

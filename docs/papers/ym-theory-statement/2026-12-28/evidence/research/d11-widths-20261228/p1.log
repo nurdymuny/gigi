@@ -1,0 +1,22 @@
+P1/P2: worst case over widths (lam = 1e4, U = lam g = 3) against W(omega) = 2^(90 - 40 omega Delta_min)
+   omega = 1.30: measured 606.55, predicted 606.74 (refined Delta_min), ratio 0.9997; with the registered 1.55399: 585.09, ratio 1.0367
+   omega = 1.32: measured 256.36, predicted 256.45 (refined Delta_min), ratio 0.9996; with the registered 1.55399: 247.16, ratio 1.0372
+   omega = 1.34: measured 108.35, predicted 108.4 (refined Delta_min), ratio 0.9996; with the registered 1.55399: 104.41, ratio 1.0377
+   omega = 1.36: measured 45.794, predicted 45.816 (refined Delta_min), ratio 0.9995; with the registered 1.55399: 44.107, ratio 1.0382
+   omega = 1.38: measured 19.355, predicted 19.365 (refined Delta_min), ratio 0.9994; with the registered 1.55399: 18.633, ratio 1.0387
+   omega = 1.40: measured 8.1799, predicted 8.1852 (refined Delta_min), ratio 0.9994; with the registered 1.55399: 7.8711, ratio 1.0392
+   omega = 1.42: measured 3.4571, predicted 3.4597 (refined Delta_min), ratio 0.9993; with the registered 1.55399: 3.325, ratio 1.0397
+   omega = 1.44: measured 1.461, predicted 1.4623 (refined Delta_min), ratio 0.9991; with the registered 1.55399: 1.4046, ratio 1.0402
+   omega = 1.46: measured 0.61746, predicted 0.61808 (refined Delta_min), ratio 0.9990; with the registered 1.55399: 0.59336, ratio 1.0406
+   omega = 1.48: measured 0.26094, predicted 0.26124 (refined Delta_min), ratio 0.9988; with the registered 1.55399: 0.25066, ratio 1.0410
+   omega = 1.50: measured 0.11027, predicted 0.11042 (refined Delta_min), ratio 0.9986; with the registered 1.55399: 0.10589, ratio 1.0414
+   omega = 1.52: measured 0.046598, predicted 0.046672 (refined Delta_min), ratio 0.9984; with the registered 1.55399: 0.044731, ratio 1.0418
+   omega = 1.54: measured 0.019691, predicted 0.019727 (refined Delta_min), ratio 0.9982; with the registered 1.55399: 0.018896, ratio 1.0421
+   omega = 1.56: measured 0.0083202, predicted 0.0083381 (refined Delta_min), ratio 0.9979; with the registered 1.55399: 0.0079823, ratio 1.0423
+   omega = 1.58: measured 0.0035155, predicted 0.0035243 (refined Delta_min), ratio 0.9975; with the registered 1.55399: 0.003372, ratio 1.0426
+   omega = 1.60: measured 0.0014853, predicted 0.0014896 (refined Delta_min), ratio 0.9971; with the registered 1.55399: 0.0014245, ratio 1.0427
+   P1 (all ratios within 25%): refined PASS, registered value PASS
+   P2: measured crossing omega_c = 1.44880 (log-linear), predicted 1.44883: PASS; registered 1.4479: PASS
+   check omega = 1.3723: du 0.002 -> 26.9857, du 0.001 -> 26.9877; U = 10 -> 26.9857
+   check omega = 1.4500: du 0.002 -> 0.949807, du 0.001 -> 0.949881; U = 10 -> 0.949807
+   check omega = 1.5500: du 0.002 -> 0.0127998, du 0.001 -> 0.0128008; U = 10 -> 0.0127998

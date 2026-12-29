@@ -1,0 +1,1114 @@
+\clearpage
+\subsection{Refining the sphere without moving the homogeneous fields}
+\label{sec:bgmesh}
+
+At $t=3$ the free comparison can be made exact on a spatial
+mesh. I use the line integrals of the three invariant forms,
+not three measured energies. The same forms have to be
+represented in the electric metric and in the magnetic
+energy. Reproducing them only in the latter would leave the
+denominator of the frequency quotient uncontrolled.
+
+Here I give one discretization. The metric does not select a
+unique one. The meshes are tetrahedral decompositions of the
+Berger sphere itself. Their degrees of freedom are group
+elements on edges, with independent gauge transformations
+at the vertices. The price of the construction is a mass
+matrix, including interactions between different faces.
+This changes the regulator from the diagonal choice
+in~\eqref{dvlink}. I verify the operator input I use below
+rather than carrying over its electric tail estimate.
+
+I use Whitney forms and the subcomplex principle
+of~\cite{bgfeec}, and the comparison of simplicial face
+variables by parallel transport as in~\cite{bgsimplex}.
+The local correction, the low-mode comparison and the
+estimates on its use here are given below. I use
+Proposition~\ref{first} for the continuum spectrum;
+see also~\cite{curl}.
+
+\paragraph{The metric.}
+On unit quaternions $u$, let $\sigma^i$ be the three components
+of $\bar u\,\dd u$. Write
+\[
+ \theta=(\sqrt3\,\sigma^1,\sigma^2,\sigma^3),\qquad
+ g_3=\sum_i(\theta^i)^2,\quad
+ c=(2\sqrt3,2/\sqrt3,2/\sqrt3).
+\]
+In cyclic order $\dd\theta^i=-c_i\theta^j\wedge\theta^k$.
+Thus $\dd^*\theta^i=0$ and
+$\dd^*\dd\theta^i=c_i^2\theta^i$. Use volume divided by
+$\Vol=2\pi^2\sqrt3$ throughout this construction. The
+physical reduced oscillator frequency is half the positive
+square root of the spatial eigenvalue. In particular a
+factor of four belongs in the squared-frequency comparison.
+
+\newpage
+\paragraph{The mesh and its symmetries.}
+Take the boundary of $[-1,1]^4$. On each three-dimensional
+facet use the three free coordinates $y_i$. For dyadic
+$h=2^{-l}$ cut by the planes
+\[
+ y_i\in(h/2)\mathbb Z,\qquad y_i\pm y_j\in h\mathbb Z
+ \quad(i\ne j).
+\]
+In each cube of side $h$, fold its eight half-size cubes
+onto one by reflections in the middle planes. The remaining
+cuts order the three distances to the nearest outer corner
+planes. Thus the cells are tetrahedra of finitely many
+shapes; the cuts agree on shared facets and persist upon
+halving $h$. Radial projection gives nested cells on $S^3$.
+
+On each cell use the flat chord tetrahedron $K$ with the
+four \emph{unit} vertices, followed by $y\mapsto y/|y|$.
+This has the same spherical image: positive spans do not
+change on normalizing the vertices. The parametrizations
+agree on common faces. They need not be affine across
+levels. Radial projection on each original facet is a smooth
+embedding with uniformly nonsingular differential on the
+tangent planes. Taylor expansion on the finitely many
+shapes gives uniform shape regularity after normalization
+for all small $h$. The chord planes tend locally to tangent
+planes. The metric, its inverse and their first derivatives
+in orthonormal chord coordinates are uniformly bounded.
+Volumes, areas and lengths are comparable to $h^3,h^2,h$,
+respectively. Incidence and vertex-star overlap are bounded.
+
+Quaternion conjugations rotating axes $2,3$ through $\pi/2$
+and turning through $\pi$ about axis 2 are signed coordinate
+permutations. They preserve this triangulation and $g_3$.
+They generate a dihedral action on the transverse plane.
+Continuous translation symmetry is not assumed on the mesh.
+
+\paragraph{Cochains.}
+Write $\delta$ for the oriented coboundary, $R_p$ for
+integration and $W_p$ for Whitney interpolation. At degree
+zero these are sampling and affine interpolation. The
+subscripts on $R_p$ here indicate form degree, not a shell
+residual. All norms of forms below are for $g_3$.
+
+\newpage
+On each oriented $p$-simplex the basis form in barycentric
+coordinates is
+\[
+ p!\sum_{r=0}^p(-1)^r\lambda_{i_r}
+ \dd\lambda_{i_0}\wedge\cdots\widehat{\dd\lambda_{i_r}}
+ \cdots\wedge\dd\lambda_{i_p}.
+\]
+Thus $R_p W_p=I$, $\dd W_p=W_{p+1}\delta$, and on a
+tetrahedron the squared norm is comparable to $h^{3-2p}$
+times the sum of the squared local coefficients. These
+follow by restriction, differentiation using
+$\sum\lambda_i=1$, and scaling a positive definite
+reference Gram matrix. Tangential traces agree.
+
+\begin{prop}[A local coframe correction]\label{bglocal}
+For all sufficiently small $h$ there are maps $I_p$,
+$p=0,1,2$, using bounded patches, with $I_0=W_0$ and
+\begin{align}
+ R_p I_p&=1,\qquad \dd I_0=I_1\delta,\qquad
+                    \dd I_1=I_2\delta,\label{bgcomm}\\
+ I_1R_1\theta^i&=\theta^i,\qquad
+ I_2R_2\dd\theta^i=\dd\theta^i,\label{bgexact}\\
+ \|(I_p-W_p)x\|&\le Ch\|W_p x\|\quad(p=1,2).\label{bgsmall}
+\end{align}
+They commute with the indicated spatial symmetries.
+\end{prop}
+\begin{proof}
+Put $E_i=\theta^i-W_1R_1\theta^i$.
+The pullback of $\theta^i$ to the chord plane is a constant
+multiple of $y^T J_i\,\dd y/|y|^2$, with $J_i$ a constant
+skew matrix. The numerator belongs to the Whitney edge
+space: its coefficients are affine with skew linear part.
+Since the vertices have unit length,
+\[
+ 1-|y|^2=\sum_{\alpha<\beta}\lambda_\alpha\lambda_\beta
+                     |y_\alpha-y_\beta|^2 .
+\]
+Thus the change made by the denominator is $O(h^2)$ with
+first derivative $O(h)$. Edge interpolation is bounded in
+the sup norm with derivative cost $C/h$, directly from the
+basis. Hence on each cell
+$\|E_i\|_\infty+h\|\nabla E_i\|_\infty\le Ch^2$.
+
+\newpage
+For a face cochain $b$ at each vertex $v'$ fit the three
+coefficients $l_{v'i}(b)$ by least squares to
+\[
+ b_f=\sum_i l_{v'i}\int_f\dd\theta^i
+\]
+on all faces of tetrahedra in its star, using each face once.
+Already the three faces meeting $v'$ in one tetrahedron
+have a least singular value at least $c h^2$. Indeed the
+constant forms at the vertex give the three independent
+oriented area measurements, with uniformly conditioned
+rescaled matrix by shape regularity, and variation adds
+$O(h^3)$. Consequently
+$|l_{v'}|\le Ch^{-2}|b|_{\mathrm{star}}$ in Euclidean norms.
+Define
+\begin{align*}
+ T_0 b&=\sum_{v',i}\lambda_{v'}l_{v'i}(b) E_i,\qquad
+ T=(1-W_1R_1)T_0,\\
+ I_1 x&=W_1 x+T\delta x,\qquad I_2 b=W_2 b+\dd T b .
+\end{align*}
+The hat functions and tangential traces make $T$ conforming.
+The subtraction gives zero edge integrals even when
+multiplication by a hat function has changed them. Stokes
+on each triangle and $\delta^2=0$ give~\eqref{bgcomm}.
+On $b=R_2\dd\theta^j$ every fit returns the $j$th coordinate
+vector, so $T_0 b=E_j$ and $R_1 E_j=0$. This proves both
+equalities in~\eqref{bgexact}.
+
+On a cell $K$, writing $K^+$ for the union of its vertex
+stars, the bounds above give
+\[
+ \|Tb\|_{\infty,K}+h\|\nabla Tb\|_{\infty,K}
+                       \le C |b|_{K^+}.
+\]
+Here the right side is the Euclidean cochain norm; the
+edge interpolation subtraction obeys the same estimate.
+In $L^2$ this gives
+$\|Tb\|+h\|\nabla_{\rm br}Tb\|\le Ch^2\|W_2 b\|$,
+where the derivative is taken cell by cell. Since
+$\|W_2\delta x\|\le Ch^{-1}\|W_1 x\|$ this gives~\eqref{bgsmall}.
+The least-squares problem is unchanged under the signed
+orthogonal action on the coframe, and every other operation
+is natural under the cell isometries.
+\end{proof}
+
+\clearpage
+\subsection{The free window on every sufficiently fine mesh}
+\label{sec:bgwindow}
+
+Work on real edge cochains, for one colour first. Define
+the two forms by
+\begin{equation}\label{bgforms}
+ M(x,y)=\langle I_1x,I_1y\rangle,\qquad
+ Q(x,y)=\langle I_2\delta x,I_2\delta y\rangle .
+\end{equation}
+Let $\mathcal S_h=(\operatorname{im}\delta_0)^{\perp_M}$,
+where $\delta_0$ takes vertex values to edge differences.
+This removes the infinitesimal local gauge directions at
+zero. There are no further zero modes since $H^1(S^3)=0$
+in cohomology and $I_2$ is injective.
+
+\begin{theorem}[Exact retention and separation]\label{bgfree}
+The three cochains $r_i=R_1\theta^i$ are $M$-orthonormal
+in $\mathcal S_h$, with
+$Q(r_i,x)=c_i^2 M(r_i,x)$ for every $x$. Off $r_2,r_3$
+in $\mathcal S_h$, the Rayleigh quotient is at least
+\begin{equation}\label{bgnext}
+ \frac{\lambda_* - C h^2}{1+C h^2},\qquad
+ \lambda_*=(\sqrt{11}-\sqrt3)^2 .
+\end{equation}
+In particular the two lowest reduced frequencies are exactly
+$v=1/\sqrt3$. For all sufficiently fine levels every other
+one is above $4v/3$.
+\end{theorem}
+\begin{proof}
+By~\eqref{bgexact} the first assertion is integration by
+parts against $I_1x$ on the sphere. Interior traces cancel.
+Orthogonality to the discrete gradients follows by the
+same argument. It does not follow just from agreement of
+three diagonal matrix entries.
+
+For $Y=I_1x$ with $x\in\mathcal S_h$, take the continuous
+orthogonal decomposition $Y=u+\dd p$, $\dd^*u=0$ and
+$p$ of mean zero. The energy norm
+$N(Y)^2=\|Y\|^2+\|\dd Y\|^2$ controls $\|u\|_{H^1}$
+by the integrated Weitzenb\"ock identity with bounded Ricci
+term (equivalently by the Hodge estimate on a closed
+manifold). Indeed $\dd u=\dd Y$.
+
+\newpage
+The remaining gradient is small. In chord coordinates
+$W_1x$ has skew linear part, bounded in derivative by
+$C|\dd W_1x|$; passing to covariant derivatives adds
+$C|W_1x|$. The bound on $T\delta x$ and~\eqref{bgsmall}
+then give
+\[
+ \|\nabla_{\rm br}Y\|\le C N(Y),\qquad
+ \|p\|_{H^2_{\rm br}}\le C N(Y).
+\]
+The second estimate uses $\dd p=Y-u$ and the scalar
+Poincar\'e inequality. Each cell representative of $p$
+is continuous up to the boundary by the three-dimensional
+$H^2$ embedding. Their traces agree on common faces,
+including the vertices by continuity and the connected
+vertex stars. Thus a single nodal interpolant $p_h$ exists.
+The affine interpolation estimate is
+$\|\dd(p-p_h)\|\le Ch\|p\|_{H^2_{\rm br}}$:
+on a reference tetrahedron subtract the affine function
+matching the mean and mean derivatives, use Poincar\'e
+twice and bounded point evaluation, then scale back.
+Since $Y$ and $u$ are both orthogonal to $\dd p_h$,
+\begin{equation}\label{bggrad}
+ \|\dd p\|^2=\langle\dd p,\dd(p-p_h)\rangle,
+ \qquad \|\dd p\|\le Ch N(Y).
+\end{equation}
+
+If $Y$ is orthogonal to $\theta^2,\theta^3$, so is $u$.
+Proposition~\ref{first}, including the axial comparison,
+gives $\|\dd Y\|^2\ge\lambda_*\|u\|^2$.
+Use $\|u\|^2=\|Y\|^2-\|\dd p\|^2$ and absorb the derivative
+term. This proves~\eqref{bgnext}. Finally
+$\sqrt{\lambda_*}/(2v)=(\sqrt{33}-3)/2>4/3$.
+\end{proof}
+
+\paragraph{What survives subdivision.}
+For each $r_i$, summing the signed integrals on children
+gives the integral on the parent. The line segment of a
+chord projects to an arc of a great circle. Parametrized
+by round arclength it is $u_0\exp(sX)$, so the body
+velocity is constant. For a homogeneous, possibly
+noncommuting connection $A$ the exact holonomy along
+one such arc is $\exp\int_e A$. No commutativity between
+different edges is needed. The cochain correspondence
+does not identify the entire spaces at adjacent scales.
+
+\newpage
+\begin{cor}[The physical count before interaction]\label{bgcount}
+For the singlet oscillators of~\eqref{bgforms} the vacuum
+is simple. At $a=2v$ there are exactly three states.
+All remaining excitations are above $7v/3$, uniformly
+for $h$ sufficiently small. The free comparison
+in~\eqref{shmatch} has cost zero.
+\end{cor}
+\begin{proof}
+Each spatial oscillator transforms in the adjoint of
+colour $SU(2)$. A single quantum is not a singlet.
+For two quanta the unique invariant colour contraction
+is symmetric, so the three states are the symmetric square
+of the two-dimensional plane. In creation operators they
+are proportional to
+\[
+  b_2^\dagger\!\cdot b_2^\dagger|0\rangle,\qquad
+  b_2^\dagger\!\cdot b_3^\dagger|0\rangle,\qquad
+  b_3^\dagger\!\cdot b_3^\dagger|0\rangle .
+\]
+Any other pair costs more than $v+4v/3$, and higher
+occupations cost at least $3v$. No restriction to
+spatially invariant states has been made.
+
+Identify just these three normalized oscillator labels at
+the two meshes, placing all other modes in their respective
+free vacua. Take a finite occupation box containing these
+states and large enough that the exterior costs at least
+$L_m$ (total occupation above $L_m/v$ suffices). It reduces
+the free operator. The comparison has $X=D_m=aI$,
+$Y=0$ and $Z\ge(7v/3)I>b_0 I$.
+\end{proof}
+
+\begin{plain}
+The equality of the two frequencies comes from the invariant
+forms. The assertion that they are the \emph{lowest} two
+needs the gradient estimate~\eqref{bggrad}. The assertion
+that they give three, rather than two or six, physical
+excitations needs the colour constraint.
+\end{plain}
+
+The mesh threshold in this argument is existential. No
+particular coarse starting resolution is certified.
+
+\clearpage
+\subsection{A group-valued regulator for this comparison}
+\label{sec:bgoperator}
+
+I now specify a nonlinear Hamiltonian, not just the two
+quadratic forms. Fix an orientation of each edge. A link
+transforms by $U_{ij}\mapsto k_iU_{ij}k_j^{-1}$, and
+$U_{ji}=U_{ij}^{-1}$. In a smooth field use ordered
+transport $\dot U=U A(\dot\gamma)$, starting at the
+identity. Use $2\operatorname{Re}\tr(X^*Y)$ on matrices;
+the generators $-i\sigma_a^{\rm Pauli}/2$ are orthonormal.
+The face value is $U_f-1$, based at a chosen vertex with
+the oriented traversal of the triangle. Keeping the scalar
+part is important: $-1$ is not another zero.
+
+\paragraph{How colours are compared.}
+On $K$ choose a root vertex. For each input simplex of
+$I_p$ there, carry its value to the root by conjugation
+along a fixed short edge path from the root to its base.
+For $p=1$ the datum is $\dot U_e U_e^{-1}$ at the initial
+vertex. For $p=2$ it is the face value. Use paths in the
+bounded patch of the construction; no long tree is used.
+To fix these choices, order the vertices lexicographically
+in the original cube coordinates. Orient edges and faces
+by increasing order, base a face at its first vertex and
+root $K$ at its first vertex. Use the lexicographically
+first shortest path within the edge graph of $K^+$.
+After transport apply the real coefficients of
+$I_p|_K$ componentwise. Sum the squared integral norms
+over $K$. Average these \emph{energies} over the finite
+spatial group above, carrying all choices, orientations and
+paths with the mesh. Equivalently use one copy per group
+element in an orthogonal sum with averaged norm. At the
+identity, orientation changes are signed changes of
+cochain coordinates. At other fields one must actually
+invert a reversed edge or face.
+
+Write $M_1(U)$ for the resulting metric on right-translated
+link velocities, and $\mathcal V(U)$ for the magnetic sum.
+In the coupling coordinate $z$ corresponding to the reduced
+$g$ of Section~6, take on product Haar measure
+\begin{equation}\label{bgham}
+ H_h(z)=2z^2\nabla^* M_1(U)^{-1}\nabla
+                  +\frac{1}{32z^2}\mathcal V(U).
+\end{equation}
+Here $\nabla$ uses the velocity frame just specified and
+the adjoint includes derivatives of coefficients. The
+spatial volume has already been divided out. Indeed the
+action coupling is $g_{\rm YM}^2=8\Vol z^2$; halving the
+unreduced energy gives the factors $g_{\rm YM}^2/(4\Vol)$
+and $\Vol/(4g_{\rm YM}^2)$. This fixes the bare time unit
+without using a measured excitation.
+
+\newpage
+\begin{prop}[Admissibility and harmonic limit]\label{bgphysical}
+For all sufficiently fine meshes,~\eqref{bgham} is gauge
+invariant, elliptic at fixed $h,z>0$, with a unique positive
+vacuum and compact resolvent. Its zero magnetic set is one
+gauge orbit. At fixed $h$, its physical harmonic limit in
+the vacuum chart is precisely the singlet operator of
+Corollary~\ref{bgcount}. For any fixed pair of such meshes
+the initial and adjacent-window tests hold for small
+coupling with constants allowed to depend on the pair.
+\end{prop}
+\begin{proof}
+At a cell all transported data transform by one conjugation.
+In the Whitney part of a local norm the transported
+coefficients are individually rotated; the positive local
+Gram matrix still gives two-sided bounds on the sum of
+their squares. The perturbation on $K$ is bounded in norm
+by $Ch\,h^{(3-2p)/2}$ times the Euclidean coefficient norm
+on the patch, by the local estimates in the proof of
+Proposition~\ref{bglocal}. This argument takes absolute
+bounds before summing, so it also works for unrelated
+transport rotations on different cells. Bounded overlap
+and the triangle inequality give, uniformly in the links,
+\begin{equation}\label{bgell}
+ c h I\le M_1(U)\le C h I,\qquad
+ c h^{-1}\sum_f |U_f-1|^2\le\mathcal V(U)
+                  \le C h^{-1}\sum_f |U_f-1|^2.
+\end{equation}
+All faces must therefore be flat at a zero. Simple
+connectivity gives a single orbit by edge transport.
+Compact elliptic theory on the connected product gives
+the operator assertions before restriction. Uniqueness
+and positivity put the ground state in the physical space.
+
+The inverse velocity matrix need not have finite range.
+Its blocks at patch distance $d$ are bounded by
+$C h^{-1}\rho^d$ for some $\rho<1$: take adjacency to
+include every possible nonzero block, and expand the
+inverse in powers of $1-M_1/(Ch)$. Powers below $d$
+vanish there and the remaining series is geometric.
+This estimate alone says nothing about excitation energies.
+
+\newpage
+\paragraph{The physical chart.}
+Write $U=\exp X$ edge by edge, and use $\mathcal S_h$
+tensored with colour as a slice in $X$. For small $X$
+this is transverse to the orbit directions from vertex
+fields $q$ of mean zero, meaning $\int W_0q=0$. At the
+identity their derivative is $q_i-q_j$ and the remaining
+diagonal group acts by constant conjugation. The map from
+the product of the vertex group with this slice, divided
+by simultaneous constant change of frame, has invertible
+derivative along the zero section and maps that section
+bijectively to the flat orbit. The inverse function
+theorem and compactness give a tube at this fixed mesh:
+any double representations approaching the orbit would
+have a common limit in that quotient, contradicting local
+injectivity. The gauge-invariant functions are exactly
+the constant-colour invariants on the slice. Haar measure
+induces a smooth positive density there before this last
+restriction, by change of variables in the tube.
+
+Let $M_X$ be the full velocity metric pulled back by
+the exponential, $D_X q$ the infinitesimal vertex action
+in these coordinates for the mean-zero parameters. The
+velocity metric on the slice used on invariant functions is
+\begin{equation}\label{bgschur}
+ G_X=M_X|_{\mathcal S_h}
+      - L_X^*(D_X^*M_XD_X)^{-1}L_X,\qquad
+ L_X=D_X^*M_X|_{\mathcal S_h}.
+\end{equation}
+Indeed in the coordinates with the mean-zero orbit
+parameters the slice block of the inverse metric is this
+Schur complement's inverse. The differential of an invariant
+function kills the orbit coordinates, including the
+residual constant-colour directions within the slice.
+One must not invert the scalar operator on constant modes.
+
+At $X=0$, $L_0=0$ and $G_0=M|_{\mathcal S_h}$. With
+$X=2zx$ the leading operator is
+\[
+ H_0=-\tfrac12\Delta_{G_0}+\tfrac18 Q(x,x)
+\]
+with colour summed. In fact the differential of the face
+product is $\delta$, and derivatives of transport multiply
+a vanishing face value. The eigenfrequencies are therefore
+$\sqrt{\lambda}/2$, as used in Corollary~\ref{bgcount}.
+
+\newpage
+\paragraph{The limits used here.}
+At fixed mesh, the normal Hessian is positive by
+\eqref{bgell} and the removal of exact cochains. The
+potential controls squared normal distance in the tube
+and is bounded below away from zero off it. With the
+rescaling just given, bounded energy gives mass at most
+$C_h/A^2$ outside $|x|\le A$ for small $z$. On fixed
+balls the quadratic form bounds $H^1$, and its coefficients
+and the rescaled density, after a constant normalization,
+converge smoothly to their values at zero. Compactness and
+the tail estimate give the lower min--max bounds on each
+fixed finite eigenspace, retaining colour invariance;
+cutoff oscillator states give the upper bounds. This is a
+fixed-mesh limit, with no assertion of a common tube radius.
+
+On flattening the density, the order-$z$ term has odd
+parity: it is cubic multiplication or comes from a linear
+change of the kinetic coefficients in divergence form.
+The density contributes a scalar potential starting at
+order $z^2$ because its unscaled derivatives are smooth.
+Hence the even vacuum and the three even pair states
+each have zero first compression. The fixed-pair residual
+argument of Theorem~\ref{nrharmonic} now applies: the
+three excitation shifts are $O_h(z^2)$ and the trial
+residuals $O_h(z)$. The strict free margin above $2.30v$
+gives the requisite initial floor for small $z$ at each
+fixed mesh. Take $z=g+O_h(g^3)$ at each fixed step.
+
+For the finite projection in Theorem~\ref{shstep} one
+does not need a diagonal electric kinetic term. By
+\eqref{bgell}, $H_h\ge c z^2 h^{-1}\sum_e(-\Delta_e)$.
+The constant trial bounds the ground energy from above
+by $C z^{-2}h^{-4}$. Use the product electric box with
+every link label below $n$, projected off the true vacuum.
+In its complement inside the vacuum complement the
+excitation form is bounded below by
+$c z^2 h^{-1} n^2-C z^{-2}h^{-4}$. Choose $n$ to exceed
+any required floor, and enlarge the box by the three
+smooth trial columns and their images under $K$. The
+normalized extension in~\eqref{shanchor} then fixes
+the columns, preserves their compression and cannot
+increase the off-diagonal norm. It preserves a lower
+floor on their orthogonal complement. This proves the
+fixed-pair statement without applying~\eqref{shtail}.
+\end{proof}
+
+\clearpage
+\subsection{How hard can a homogeneous field drive a nonconstant one?}
+\label{sec:bgforce}
+
+The continuum product of constant rows has no nonconstant
+component. The mesh lacks that exact symmetry. A bound on
+each individual matrix element would still leave the
+number of modes to be paid for. I use a bound against a
+whole test field instead.
+
+Use $A$ for a homogeneous connection, $rA=R_1 A$, and
+$F_A=\dd A+A\wedge A$ with matrix multiplication.
+Let $\mathcal F_h(X)$ be the transported, reconstructed
+face differences of $\exp X$ in the averaged sum of
+Section~\ref{sec:bgoperator}. Compare to continuum fields
+in each copy, in the same smooth trivialization. The
+squared norm is $V_h(X)=\mathcal V(\exp X)$. Write
+$\|A\|$ for the Euclidean size of its nine coefficients
+and $[\!A,Y\!]=A\wedge Y+Y\wedge A$.
+
+\begin{theorem}[Uniform magnetic force against a full test field]\label{bgforce}
+For $\|A\|\le L$, $Y=I_1y$, with no smoothness or frequency
+restriction on the edge data $y$,
+\begin{align}
+ \|\mathcal F_h(rA)-F_A\|
+       &\le C_L h\|A\|^2,\label{bgface}\\
+ \|\mathcal F'_h(rA)y-\dd Y-[\!A,Y\!]\|
+       &\le C_L h\|A\|N(Y).\label{bgtest}
+\end{align}
+In particular if $Y$ is orthogonal to all homogeneous rows,
+\begin{equation}\label{bgpush}
+               |V'_h(rA)y|\le C_L h\|A\|^2 N(Y).
+\end{equation}
+The constants are independent of the mesh level.
+\end{theorem}
+\begin{proof}
+On a face let $a_1,a_2,a_3$ be the oriented integrals
+of $A$ in traversal order. Their sizes are $O(h\|A\|)$
+and their sum is $\int_f\dd A=O(h^2\|A\|)$. Inverse
+edges use the negative logarithm. To quadratic order
+the face product minus identity is
+\[
+ \sum_i a_i+\tfrac12(\sum_i a_i)^2+
+                  \tfrac12\sum_{i<j}[a_i,a_j] .
+\]
+The remainder is bounded by $C_L h^3\|A\|^3$ by the
+exponential series.
+
+\newpage
+Freeze $A$ at one vertex in chord coordinates. This
+changes the bracket sum by $O(h^3\|A\|^2)$ and turns
+the half sum into the integral of $A\wedge A$ for that
+constant form: the third edge is minus the sum of the
+first two. Unfreezing the integral has the same error.
+Transport changes the face value by at most
+$C_L h^3\|A\|^2$, since the path has bounded length in
+edges. Thus the linear term is exact, and the rest is
+$R_2(A\wedge A)$ up to $C_L h^3\|A\|^2$ per face.
+The $L^2$ error after reconstruction is $C_L h\|A\|^2$
+by the face scaling and $O(h^{-3})$ cells. In fact
+$A\wedge A$ is itself a linear combination of the
+$\dd\theta^i$ with colour coefficients. Both continuum
+terms are reproduced by~\eqref{bgexact}. This proves
+\eqref{bgface}, also coefficient by coefficient to any
+fixed Taylor order by the same power series.
+
+\paragraph{An arbitrary edge variation.}
+Use untransported $W_1 y=Y_0$ for the moment. In a chord
+cell $K$ freeze it at the barycentre, obtaining a constant
+form $B_K$. Put
+\[
+ m_K=h^{-3/2}(\|Y_0\|_{K}+\|\dd Y_0\|_{K}).
+\]
+The skew affine representation gives
+$|B_K|\le C m_K$, $\|Y_0-B_K\|_{\infty,K}\le Ch m_K$.
+The three oriented variations $y_i$ on a face in $K$
+are therefore the integrals of $B_K$ up to $Ch^2m_K$,
+and $\sum y_i=\int_f\dd Y_0=O(h^2m_K)$.
+These estimates do not differentiate the cochain data
+across cells.
+
+Differentiate the face product. The exact linear output
+is $(\delta y)_f$. The derivative of the half bracket
+sum is the integral of $[\!A_K,B_K\!]$ up to
+$C_L h^3\|A\|m_K$, by polarizing the constant triangle
+identity just used. Here $A_K$ is the frozen chord form.
+The differentiated square of the sum costs at most
+$C h^4\|A\|m_K$. Terms of order at least three before
+differentiation cost at most $C_L h^3\|A\|^2m_K$.
+
+\newpage
+Differentiating the transport introduces a sum of edge
+variations of size at most $C h\sum_{K'\subset K^+}m_{K'}$
+on a bounded enlargement of the patch, multiplying a face
+of size $C_L h^2\|A\|$. Rotating the differentiated face
+itself incurs the same order. This proves the local
+estimates for the transported outputs too.
+
+In each cell apply $W_2$ to the terms beyond $\delta y$.
+It reproduces the constant form $[\!A_K,B_K\!]$ exactly;
+the four errors cost $C_L h\|A\|$ times the patch sum
+of the $m_{K'}$ in sup norm. Replacing the constant form
+by $[\!A,Y_0\!]$ costs the same order. For the correction
+$I_2-W_2$ one only needs that the input beyond $\delta y$
+is at most $C_L h^2\|A\|$ times this patch sum, since
+the correction has relative order $h$ locally. The
+$\delta y$ term uses $I_2$ exactly, giving $\dd Y$.
+Finally $\|Y-Y_0\|\le Ch\|Y_0\|$. Summing squares with
+volume weights and bounded overlap proves~\eqref{bgtest};
+$N(Y_0)$ and $N(Y)$ are uniformly equivalent by
+\eqref{bgcomm} and~\eqref{bgsmall}.
+
+The derivative of the continuum magnetic norm squared is
+$2\langle F_A,\dd Y+[\!A,Y\!]\rangle$. It vanishes on
+the specified complement because the covariant adjoint
+sends a homogeneous curvature to a homogeneous one-form.
+Equivalently integrate the first term by parts and take
+the pointwise adjoint in the second. The two error bounds,
+$\|F_A\|\le C_L\|A\|$ and the product rule now give
+\eqref{bgpush}.
+\end{proof}
+
+\paragraph{Consistency beyond constant rows.}
+For a fixed smooth connection and variation, edge transport
+has first term $\int_e A$ with error $O(h^2)$, and the
+face difference is $\int_f F_A+O(h^3)$. For the latter,
+iterate the edge transport equation twice along the
+boundary, keeping $\oint A$ exact and freezing the
+quadratic term at one point. The orbit comparisons along
+the short paths change the orders of neither error.
+Reconstructing gives $O(h)$ errors in the velocity and
+curvature norms by scaling, constant reproduction of
+Whitney forms and~\eqref{bgsmall}. This is classical
+consistency on smooth data, not convergence of vacuum
+probabilities.
+
+\clearpage
+\subsection{The gauge projection and the one-fast term}
+\label{sec:bgelectric}
+
+The electric comparison has a separate requirement.
+A constant colour rotation is a constraint; it cannot be
+included in an inverse on vertex fields. On the other
+hand, discarding the other gauge directions before
+varying the metric can change the quadratic answer.
+
+Use $|x|_M=\|I_1x\|$, identify velocities and momenta
+at zero by $M$, and use the corresponding operator norm.
+Subscripts $s$ below mean all nine homogeneous directions,
+including the axial row. The fast space is their orthogonal
+complement in the slice. Derivatives in the next bounds
+are in the unscaled $X$ coordinates.
+
+\begin{prop}[Metric terms with homogeneous arguments]\label{bgkin}
+For unit homogeneous $A,B,C$ and arbitrary slice $y$,
+\begin{align}
+ \|G'_0[rA]\|&\le Ch,\qquad
+ |G'_0[y](rB,rC)|\le Ch |y|_M,\label{bgkinone}\\
+ \|(G^{-1})''_0[rA,rB]|_{s,s}\|&\le Ch^2 .\label{bgkintwo}
+\end{align}
+The first line holds for the inverse as well.
+\end{prop}
+\begin{proof}
+First ignore the orbit projection. Each differentiated
+short transport or exponential velocity frame costs at most
+a constant times the sum of the input edge magnitudes in
+its patch. A second derivative costs the product of two
+such sums. For homogeneous $rA$ these sums are $O(h)$.
+In a local bilinear form, the undifferentiated size is
+bounded by $Ch$ times the two patch cochain norms. These
+bounds follow by differentiating the fixed-length matrix
+products on the compact group, using the reconstruction
+bounds of~\eqref{bgell}. They give
+$\|M'_0[rA]\|\le Ch$ and
+$\|M''_0[rA,rB]\|\le Ch^2$. For the other estimate sum
+$Ch^3|y|_{K^+}$ over cells, now with Euclidean patch
+norms. By Cauchy--Schwarz and~\eqref{bgell} the result
+is at most $Ch |y|_M$.
+
+The subtraction in~\eqref{bgschur} starts at second order.
+For the norm of its second derivative on the indicated
+arguments it suffices to prove, with $q_h=W_0q$ of mean
+zero,
+\[
+ |\langle q,L'_0[rA]rB\rangle|\le Ch\|\dd q_h\|.
+\]
+
+\newpage
+One term is $M'_0[rA](D_0q,rB)$ and has this bound
+since $I_1D_0q=-\dd q_h$. The other term uses
+\[
+ (D'_0[rA]q)_{ij}=
+             \tfrac12[q_i+q_j,(rA)_{ij}]
+\]
+from differentiating $\log(e^{s q_i}e^{X_{ij}}e^{-s q_j})$
+first in $s$ and then in $X$. Its reconstruction differs
+from the one-form $[q_h,A]$ by at most
+$Ch(\|q_h\|+\|\dd q_h\|)$ in $L^2$.
+Indeed freeze $q_h$ and $A$ on a tetrahedron. For the
+frozen product $W_1$ is exact. Variation of the affine
+$q_h$ and the smooth $A$ costs $Ch$ times their local
+value and derivative bounds, using the reference affine
+inverse estimate for $q_h$. The $I_1-W_1$ correction
+has this order by~\eqref{bgsmall}. The pairing of
+$[q_h,A]$ with $B$ is zero since $\int q_h=0$.
+Scalar Poincar\'e on the fixed sphere proves the claim.
+
+Now $\langle q,D_0^*M D_0 q\rangle=\|\dd q_h\|^2$.
+Thus the two differentiated factors of $L$ in the second
+derivative of~\eqref{bgschur} cost $O(h^2)$ together in
+the correct inverse norm. Differentiating the inverse
+metric adds only products of the first derivatives, each
+$O(h)$ on an input $rA$. This proves both bounds.
+\end{proof}
+
+\paragraph{One fast oscillator.}
+After dilation and conjugation by the square root of the
+slice density, write at fixed $h$
+\[
+ H_h=H_0+zH_1+z^2H_2+\cdots
+\]
+on cutoff oscillator states. Here $H_1,H_2$ denote Taylor
+coefficients, not the numbered hypotheses of the main
+text. Let $P$ be the three-state projector of
+Corollary~\ref{bgcount}, $P_0$ the free vacuum projector,
+$K_0=H_0-\inf H_0$, and $Q_1$ the projection onto exactly
+one fast quantum with arbitrary homogeneous occupation.
+All operators in the next statement act on colour singlets.
+
+\newpage
+\begin{theorem}[Energy cost of a single nonconstant leg]\label{bgone}
+For $c_*=2.10v$,
+\begin{equation}\label{bgoneestimate}
+ \big\|(K_0-c_*)^{-1/2}_{Q_1}\,Q_1H_1(P+P_0)\big\|^2
+                  \le C h^2 .
+\end{equation}
+The inverse is restricted to the indicated range.
+Consequently this part of the second-order response,
+including subtraction of its vacuum term, costs at most
+$Ch^2$ in coefficient norm.
+\end{theorem}
+\begin{proof}
+Take an $M$-orthonormal real spatial eigenbasis on the
+fast space, with reduced frequencies $f_j>4v/3$. Include
+colour in the index. A field with coefficients $y_j$
+has $N(Y)^2=\sum(1+4f_j^2)|y_j|^2$.
+The part of the cubic magnetic polynomial with two slow
+entries and one fast entry has, for each fixed pair of
+unit slow labels, coefficients $l_j$ satisfying
+\[
+                  \sum_j\frac{|l_j|^2}{1+4f_j^2}\le Ch^2 .
+\]
+Indeed scale $A$ down to zero in~\eqref{bgpush} and
+polarize the quadratic term of the derivative. This is
+duality in the full energy norm. The kinetic cubic terms
+with one fast argument have coefficients $k_j$ with
+$\sum |k_j|^2\le Ch^2$, whether the fast argument is
+the coordinate or a momentum, by~\eqref{bgkinone}
+and its inverse version.
+
+There is no independent linear source. Each cubic tensor
+is invariant in three adjoint colour indices, hence a
+multiple of the alternating tensor for each choice of
+spatial indices. A contraction of two colour indices is
+zero, including those from derivative ordering or Gaussian
+normal ordering. The density potential starts at order
+two. Thus a purely fast cubic creates three fast quanta
+from the fast vacuum, not one. Only the two-slow,
+one-fast terms contribute here.
+
+\newpage
+A one-fast singlet needs at least one more quantum. Its
+denominator $K_0-c_*$ is at least
+$f_j+v-c_*\ge(7/40) f_j$. On the fast vacuum a coordinate
+costs a constant times $f_j^{-1/2}$ in norm and a momentum
+costs a constant times $f_j^{1/2}$. Only finitely many slow
+occupations occur, with bounds independent of the mesh.
+Orthogonality of the fast labels therefore bounds the
+left side of~\eqref{bgoneestimate} by a fixed multiple of
+\[
+        \sum_j |l_j|^2/f_j^2+\sum_j |k_j|^2 .
+\]
+The denominator bound is applied to the total singlet
+output, or equivalently after deleting the absent
+one-quantum-only component. Both sums are $O(h^2)$.
+Using $a$ and zero in place of $c_*$ can only decrease
+the two positive resolvent forms.
+\end{proof}
+
+For $h_m=h_0 2^{-m}$ this gives an absolutely summable
+contribution to the coefficient, even before taking the
+difference between meshes. It does not bound the term
+with \emph{two} fast quanta. A mesh can therefore preserve
+the homogeneous fields, with a vanishing cost for the
+failure of the one-fast selection rule, without yet giving
+the needed uniform dressing.
+
+\paragraph{Where the estimate enters.}
+The denominators in~\eqref{bgoneestimate} weight squared
+matrix elements, just as the second term of~\eqref{shmatch}
+does. But these are the free denominators and the first
+derivative of the interaction. I next use them in an
+adjacent-mesh result about the \emph{coefficient}, without
+an assumption that the Taylor remainder is uniform.
+
+\clearpage
+\subsection{Which part of the three-state shift is still missing?}
+\label{sec:bgvariation}
+
+For a fixed mesh define the Hermitian coefficient $S_h$
+on the three common labels by
+\begin{align}
+ B_E(P')&=P'H_2P'-
+   P'H_1(1-P')(K_0-E)^{-1}_{(P')^\perp}
+                      (1-P')H_1P',\nonumber\\
+ S_h&=B_a(P)-B_0(P_0) I_3 .\label{bgshift}
+\end{align}
+The rank-one answer is read as a scalar. The inverses
+are on physical states only. Use the trace direction of
+the symmetric square first and the two traceless directions
+next. Put
+\[
+ S_{\rm hom}=\diag(-16/3,0,0),\qquad
+ \alpha_h=\tfrac13\tr(S_h-S_{\rm hom}).
+\]
+The labels here do not require continuous axial symmetry
+of the lattice. In particular the two traceless directions
+need not have equal shifts at nonzero mesh spacing.
+
+\begin{theorem}[All but a common shift at degree two]\label{bgscalar}
+For the symmetric prescription~\eqref{bgham},
+\begin{equation}\label{bgscalarbound}
+        S_h=S_{\rm hom}+\alpha_h I_3+E_h,\qquad
+        \tr E_h=0,\qquad \|E_h\|\le Ch .
+\end{equation}
+No boundedness of $\alpha_h$ is assumed in the estimate.
+\end{theorem}
+\begin{proof}
+At fixed mesh, the Taylor coefficients on polynomials
+times the free Gaussian have the following form. The first
+is cubic in positions and momenta, up to reordering.
+The second is of degree at most four: a quartic potential,
+a quadratic change of inverse metric between two
+derivatives, and a constant from the density. In fact
+flattening a positive density $w$ in a divergence form
+cancels its first-order drift and adds the potential
+$w^{-1/2}\operatorname{div}(G^{-1}\partial\sqrt w)$
+times the kinetic prefactor in the original coordinates.
+The prefactor is proportional to $z^2$. Thus only the
+value at zero enters at degree two.
+
+\newpage
+\paragraph{All homogeneous external legs.}
+On $X=2z rA$ the continuum comparison from~\eqref{bgface}
+is
+\[
+ \frac{1}{32z^2}\|F_{2zA}\|^2
+   =\frac18\|\dd A+2z A\wedge A\|^2
+   =\frac12\sum_{i\ {\rm cyclic}}
+      |(c_i/2)A_i-z[A_j,A_k]|^2 .
+\]
+Its quadratic part is exact on the mesh. Its cubic and
+quartic coefficients are reproduced within $O(h)$ by
+the coefficient version of~\eqref{bgface}. The homogeneous
+kinetic cubic is $O(h)$, and the four-homogeneous-leg
+kinetic coefficient is $O(h^2)$ by~\eqref{bgkintwo}.
+At these degrees only a fixed finite number of homogeneous
+oscillator states is used, with the nonzero denominators
+bounded away from zero. Thus the all-slow answer, up to
+a common scalar, is the reduced answer of
+Statement~\ref{b:origin} within $O(h)$. The charge-two
+shift relative to the vacuum vanishes in the homogeneous
+calculation of Section~\ref{sec:origin4}. This identifies
+the displayed $S_{\rm hom}$.
+
+\paragraph{Which contraction can distinguish a pair?}
+For $H_1$ sort the intermediate states by fast occupation
+$0,1,2,3$. The colours forbid a contraction within a cubic,
+as in Theorem~\ref{bgone}. Distinct fast occupations cannot
+interfere through the free resolvent. Occupation zero
+is the homogeneous calculation. Occupation one contributes
+$O(h^2)$ by~\eqref{bgoneestimate}. Occupation three uses
+only fast labels and cancels with the vacuum.
+
+With two fast quanta each vertex has just one homogeneous
+leg. Removing a transverse quantum and adding a quantum
+lead to different total slow occupation. For fixed fast
+energy $\Delta$ the denominators are $\Delta-v$ for
+removal and $\Delta+\omega$ for addition, with $\omega$
+the frequency added. Both are positive. In the return
+to $P$, normal ordering gives only a constant and a
+one-body operator on the transverse indices. An axial
+addition can return only by axial removal. This is the
+occupation argument of Theorem~\ref{common}, without
+assuming an exact momentum selection rule.
+
+\newpage
+For $PH_2P$ any term containing fast labels must be
+contracted in the fast vacuum. This leaves a constant
+or a quadratic operator on the homogeneous modes.
+The same is true of any lower order terms generated by
+ordering. Between the two pair projections the nonconstant
+part is again one-body on the transverse indices.
+These arguments may use the full oscillator product
+basis when summing intermediate states, since the vertices
+and spectral projections preserve the colour singlet
+and the denominators just used do not vanish.
+
+Every resulting one-body matrix commutes with colour,
+the quarter-turn and the reflection. The colour adjoint
+is irreducible over the complex numbers. On the remaining
+plane a matrix commuting with a quarter-turn is a
+combination of the identity and the rotation generator;
+the reflection removes the generator. Thus the matrix
+is scalar and its number operator is two on $P$.
+The spatial symmetrization in Section~\ref{sec:bgoperator}
+is essential to this argument. A scalar on the two
+one-particle labels gives a common shift even though
+symmetry alone does not require a scalar on their
+symmetric square.
+
+Remove the trace of the discrepancy from $S_{\rm hom}$.
+The only remaining errors have norm at most $Ch+Ch^2$,
+up to an absolute factor for trace removal. No estimate
+of the potentially much larger common term entered this
+proof.
+\end{proof}
+
+\paragraph{Why this is a coefficient of the physical spectrum.}
+All assertions about Taylor remainders in what follows are
+at fixed mesh. In the tube use a smooth invariant cutoff
+equal to one on a smaller tube. On each fixed finite span
+of polynomial oscillator states the expansion through
+$H_2$ has norm error $O_h(z^3)$: Taylor expand the
+smooth kinetic coefficients and density potential and
+expand the magnetic energy through degree four. The
+remainders act by bounded polynomial Gaussian norms,
+and the cutoff derivatives are exponentially small.
+For $E=0,a$ the columns with first correction
+\[
+ P'-z(K_0-E)^{-1}_{(P')^\perp}(1-P')H_1P'
+\]
+are finite polynomial Gaussian combinations. Here the
+inverse acts only on the stated range. Their residual
+off the target cluster is $O_h(z^2)$ in norm.
+
+\newpage
+After orthonormalization the compression is the free
+energy times the identity plus $z^2 B_E(P')+O_h(z^3)$.
+Indeed the two mixed terms subtract twice the resolvent
+form, the first correction squared in $K_0-E$ adds one
+copy back, and the $E$ term is included in normalizing
+the Gram matrix. By the fixed-mesh separation in
+Proposition~\ref{bgphysical} these corrected trials miss
+the exact cluster by $O_h(z^2)$ in norm. Their compression
+changes by $O_h(z^4)$ upon projection to it and polar
+normalization: off the cluster the inverse distance to
+the free energy is bounded, so the shifted energy on
+the discarded components is at most a constant times
+the squared residual. The same estimate applies when
+only the exact vacuum is removed from the three trials.
+In particular $S_h$ describes the full cluster in these
+labels to order two, without matching individual
+interacting eigenvectors across a degeneracy.
+
+\paragraph{A separate check on the sign conventions.}
+With $X=2z rA$, the homogeneous potential in this
+calculation has the minus sign in the square of
+Statement~\ref{b:susy}: the Maurer--Cartan term is
+negative and the bracket term positive. The two transverse
+frequencies, the energy of their colour contraction and
+the coefficient of the neutral-minus-traceless difference
+are respectively $1/\sqrt3$, $2/\sqrt3$ and
+$-16/3+O(h)$ in reduced units. No sign is assigned to the
+common shift by these comparisons.
+
+\begin{plain}
+At this order a finite spatial regulator can be tested
+without assuming exact left translations. Their loss
+appears in a sum over one-fast states, not just in an
+individual vertex. Its smallness here is a consequence of
+the reconstruction and the scalar gauge projection.
+The two-fast term is not small by this argument. It is
+the same on the three states, which is enough for a
+difference of energies but not for their absolute motion
+above the vacuum.
+\end{plain}
+
+\clearpage
+\subsection{The remaining scalar in the adjacent comparison}
+\label{sec:bgcost}
+
+For this dyadic family let $h_m=h_0 2^{-m}$, starting
+sufficiently fine. Use the bare prescription above, or
+allow independently specified matching at fixed $h$ of
+the form
+\[
+ z_h(g)=g+O_h(g^3),\qquad
+ H_h^{\rm matched}=(1+\xi_h g^2+O_h(g^3))H_h(z_h(g)).
+\]
+The unit-speed bare comparison has $\xi_h=0$. The
+condition is an expansion at each fixed cutoff, not a
+uniform flow law. Write
+\[
+ \widetilde S_h=S_h+a\xi_h I_3,\qquad
+ \gamma_h=\alpha_h+a\xi_h .
+\]
+Here $\gamma_h$ is only a scalar shift coefficient, not
+the action coupling of Appendix~B. Changing the speed by
+fitting any of the three energies would defeat the test.
+
+\begin{cor}[Variation test at order two]\label{bgvariation}
+For the lift by the three corrected oscillator labels
+described below, let $d_m(g)$ be the left side of
+\eqref{shmatch}. At each fixed step,
+\begin{align}
+ \lim_{g\downarrow0}d_m(g)/g^2
+     &=\|\widetilde S_{h_{m+1}}-\widetilde S_{h_m}\|
+                       =:d_m^{(2)},\label{bgpaircost}\\
+ |\gamma_{h_{m+1}}-\gamma_{h_m}|&\le d_m^{(2)}
+      \le |\gamma_{h_{m+1}}-\gamma_{h_m}|+C h_m .\label{bgvariationeq}
+\end{align}
+Thus the degree-two costs are summable if and only if the
+scalar sequence has finite total variation. Such finite
+variation is also necessary for the actual uniform
+hypotheses of Theorem~\ref{shstep} for this family, even
+if a different admissible lift is used.
+\end{cor}
+
+\newpage
+\begin{proof}
+Use the polar projections of the old corrected trials
+to label the \emph{old} true cluster. In that frame the
+old energy matrix is
+$aI+g^2\widetilde S_{h_m}+O_m(g^3)$.
+On the new mesh use the corrected trials projected off the
+true vacuum and orthonormalized, not the unknown new
+excited states. Their compression is
+$aI+g^2\widetilde S_{h_{m+1}}+O_m(g^3)$ and their
+off-diagonal residual is $O_m(g^2)$. The gap to the
+remaining states gives the initial complement floor at
+fixed step for small $g$: a unit vector orthogonal to the
+vacuum and trials has squared projection $O_m(g^4)$ on
+the true cluster. Use the enlarged finite space of
+Proposition~\ref{bgphysical}. Its compression still has
+these bounds and $Z-c_*I$ has a positive lower bound.
+The squared leakage is therefore $O_m(g^4)$. Simultaneous
+unitary change back to old eigenvector coordinates does
+not change the norm. This proves~\eqref{bgpaircost}.
+
+The absolute normalized trace is a lower bound on the
+norm. The upper bound follows from~\eqref{bgscalarbound}
+on both meshes. For necessity under any successful lift,
+the ordered level bound after~\eqref{shordered} gives
+\[
+ \left|\tfrac13\sum_{i=1}^3(e_{m+1,i}-e_{m,i})\right|
+        \le \epsilon_m+C\,2^{-m}g^4
+\]
+with uniform constants under the hypotheses of
+Theorem~\ref{shstep}. Sum over any finite prefix, divide
+by $g^2$ and then take $g$ to zero. The absolute normalized
+trace difference at each step tends after division to
+$|\gamma_{h_{m+1}}-\gamma_{h_m}|$, since $S_{\rm hom}$
+is fixed. Every prefix is bounded by the same constant.
+This proves necessity without a uniform Taylor expansion.
+\end{proof}
+
+\newpage
+\paragraph{What the test does not say.}
+A bounded scalar is not enough for the absolute shell
+budget. Even convergence need not give finite variation.
+Conversely, finite variation at degree two does not
+control $\sum_m d_m(g)$: the constants in $O_m(g^3)$
+and even the allowed range of $g$ in a vacuum chart may
+depend on $m$. The finite-dimensional trial construction
+does not provide a single chart supporting the interacting
+vacuum at every resolution.
+
+In particular, Proposition~\ref{shcoeff} has a summable
+common coefficient in its specified proper-time
+prescription. It is not a computation of $\gamma_h$ for
+\eqref{bgham}. To transfer that conclusion one needs, for
+example, an independent matching of the speed and an
+estimate of the difference of the two common coefficients
+with summable increments. The metric and the magnetic
+terms must both enter that estimate.
+
+\paragraph{Position of the result.}
+The following conclusions concern the unsourced
+$t=3$, $SU(2)$ problem.
+\begin{itemize}
+ \item The spatial family is explicit. In the free
+ comparison its lowest frequencies, the count and the
+ exclusion margin hold through all sufficiently fine
+ levels. There is no fitted frequency and no cumulative
+ free discretization cost.
+ \item In the interacting calculation at degree two the
+ non-scalar part of the adjacent change is summable.
+ The one-fast cost alone is $O(h^2)$, including all the
+ nonconstant labels. The common shift has not been bounded.
+ \item For the full spectrum, the small-coupling estimates
+ at a fixed pair do not supply uniform exclusion or a
+ uniform bound on higher orders. The transfer to the
+ gauge-invariant spectral limit of Statement~\ref{b:m3}
+ is also open.
+\end{itemize}
+
+\begin{plain}
+The next quantity to compare is the mean of the three
+excitation shifts, measured from the actual vacuum and
+with the speed fixed independently. Subtracting one
+excitation from another would remove exactly the quantity
+still needed in~\eqref{shmatch}.
+\end{plain}

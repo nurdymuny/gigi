@@ -1,0 +1,5 @@
+Registration of the width test, recorded before any registered run.
+UTC time: 2026-12-29 00:04:17
+Worktree HEAD: 5e28b5b0e2563a06fa54c7616df0c12c55ca1a7c (uncommitted registration)
+SHA-256 of docs/research/which-widths-the-signed-comparison-needs-registration-2026-12-28.md:
+e4e3d80af29ffb4d01ca1c254731fd62e7c0fab9d49ac96c7a5e3229938bd813

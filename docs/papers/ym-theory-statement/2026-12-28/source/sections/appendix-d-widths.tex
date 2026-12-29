@@ -1,0 +1,131 @@
+\newpage
+\subsection{Which widths the signed comparison needs}\label{sec:dwidths}
+
+Theorem~\ref{vtfail} shows that the free frequency list cannot supply the
+uniform input of Proposition~\ref{thcov}: one cell whose width drifts with
+the cutoff brings a fifth state below the edge. For the trace,
+Proposition~\ref{vtband} needs bounded widths only at bounded frequency.
+Here I ask which widths the signed comparison itself has to control, in
+the cell family~\eqref{vtcells} at $t=3$. The answer is a computation,
+registered before it was run. It is not a proof.
+
+\paragraph{The measure of a shell.}
+Measure energies and frequencies in units of $v$, so that the explicit time
+is $\tau=40\log2/v$, and write
+the drop of a shell as $\tau\int_0^g[\Delta X_m]_-\,\dd y$ with
+$X=\langle\dot H\rangle_\tau-\langle\dot H\rangle_{2\tau}$, as in the proof of
+Proposition~\ref{thcov}. Only drops can raise the ratio. I measure them in
+units of the whole allowance $a_*/4=2^{-90}$ of~\eqref{exclup}. That
+allowance is the Boltzmann weight at the energy $9v/4$ at time $\tau$, just
+above the edge $11v/5$.
+
+\paragraph{Why the worst case is a Boltzmann weight.}
+Let $\Delta_{\rm rad}(u)$ be the first gap on class functions of the
+normalized cell~\eqref{vtloop}, as in~\eqref{vtboundrad}. It falls from $2$
+in the oscillator limit to a minimum and then grows:
+\[
+ \Delta_{\min}=\min_{u>0}\Delta_{\rm rad}(u)=1.55298
+ \qquad\text{at }u=0.5909 .
+\]
+At the explicit time a cell's excitations enter $X$ through their gap
+slopes times their Boltzmann weights, and the weights at $2\tau$ are the
+squares of those at $\tau$. While a gap compresses, $\tau$ times the negative
+part of the cell's increment, taken in its own variable $u=\lambda y$, is
+the rate at which that weight grows. So a shell's drop is at most the rise
+of the weight during compression. Whatever the width, that rise is at most
+the weight at the bottom of the compression:
+\begin{equation}\label{dwbound}
+ \text{drop of a cell of frequency }\omega
+ \ \le\ W(\omega)=2^{\,90-40\,\omega\Delta_{\min}}\ \text{allowances}.
+\end{equation}
+Beyond the bottom the gap rises again and rises are free, so the drop
+saturates once $\lambda g$ passes $0.591$. A wider cell fails at a smaller
+coupling, not by more.
+
+\paragraph{The registered test.}
+The table lists the six registered predictions and their outcomes. The
+engine uses the cell spectra in conjugation-spin sectors up to $4$ on a
+$700$-term radial basis, coupled to the global singlet at the root, with
+energies cut at $5v$. Two slow cells at $\omega=1$, $\lambda=1$ are held fixed
+as in Theorem~\ref{vtfail}.
+\begin{center}\small
+\begin{tabular}{@{}lp{0.55\textwidth}p{0.33\textwidth}@{}}
+\hline
+ & prediction & outcome\\
+\hline
+P1 & worst case over widths is $W(\omega)$ within $25\%$, for $1.30\le\omega\le1.60$
+   & ratios $0.9971$ to $0.9997$\\
+P2 & one allowance is reached within $\pm0.02$ of $\omega_c=9/(4\Delta_{\min})$
+   & $1.44880$ against $1.44883$\\
+P3 & at $f=(\sqrt{33}-3)/2$ and $g=0.3$, widths $4$ and $16$ agree within $10\%$
+   & $26.988$ and $26.988$; $W(f)=27.000$\\
+P4 & with $\lambda=\Lambda$ at $f$, one allowance is reached at $g_1=u_1/\Lambda$
+   & $u_1=0.496828$ for $\Lambda=4,\dots,1024$, spread $0.002\%$\\
+P5 & cells at $\omega=2,\dots,5$ with widths up to $10^6$ stay below $10^{-6}$ in total
+   & $4.7\times10^{-11}$; the cell at $3/2$: $0.110$\\
+P6 & with $\lambda_f\le L$, the drop stays below one allowance for $g<u_1/L$
+   & $0.56$ at $0.98\,u_1/L$; $1.77$ at $1.02\,u_1/L$\\
+\hline
+\end{tabular}
+\end{center}
+Drops of different cells add. With all three lowest fast labels at one
+width, the three shells are equal.
+
+\paragraph{The free list at $t=3$.}
+By the free count in the proof of Proposition~\ref{exclratio}, the threshold
+$\omega_c=1.4488$ separates the labels as follows.
+\begin{itemize}
+ \item \emph{Below it}: the two cheapest slow labels, held fixed in
+ Theorem~\ref{vtfail}, and the three lowest fast labels at
+ $(\sqrt{33}-3)/2=1.372$. Each of these three can reach
+ $W(f)=27$ allowances.
+ \item \emph{At $3/2$}: the four extreme $j=1$ labels. Each can use at most
+ $W(3/2)=0.110$ allowances, at any width.
+ \item \emph{From $2$ up}: every other label. Each can use at most
+ $W(2)=4.9\times10^{-11}$, and their sum stays below $10^{-8}$.
+\end{itemize}
+The hypothesis the comparison needs is therefore a bound on a finite set of
+low widths:
+\begin{equation}\tag{W}
+ \sup_\Lambda\ \max\bigl\{\lambda_{k,\Lambda}:\ \omega_k\Delta_{\min}<9/4\bigr\}
+ \ \le\ L .
+\end{equation}
+Under (W) the three fast labels share what the four labels at $3/2$ leave of
+the allowance at their worst. Their summed drops stay below one allowance
+for $g<0.469/L$, whatever every other width does. Theorem~\ref{vtfail} is
+the case $L=\infty$. Proposition~\ref{vtband} already gives~\eqref{exclup}
+in this model as $y\downarrow0$. The computation adds two things: the
+derivative form needs no width bound above $\omega_c$, and the coupling
+range is explicit.
+
+\evidence{Registered before running in the note
+\texttt{which-widths-\allowbreak the-signed-\allowbreak comparison-\allowbreak needs-\allowbreak registration-\allowbreak 2026-12-28.md}
+of \href{https://github.com/nurdymuny/gigi/tree/46d664afc788f17eca7e399096fbbf6dfc6bdc2b/docs/research}{revision \texttt{46d664af}}
+(SHA-256 \texttt{e4e3d80a\ldots}); results in the companion note of that
+commit. All six predictions passed. The registration used
+$\Delta_{\min}=1.55399$, read off a grid of step $0.02$, and both values pass.
+Moving the point below which the oscillator limit replaces the resolved
+cell from $0.005$ to $0.01$ changes the worst drop at $f$ by $0.02\%$.
+Halving the integration step changes no drop by more than $10^{-4}$ of
+itself. The scripts and logs are in \texttt{evidence/scripts} and
+\texttt{evidence/research/d11-widths-20261228} of this revision. The
+joint range $0.469/L$ was computed after the registered runs. Floating
+point throughout; no interval arithmetic.}
+
+\paragraph{What (W) asks of the coupled problem.}
+In a coupled refinement the high shells act on the low modes through the
+dressing, so the counterpart of (W) concerns dressed couplings. These cells
+do not interact, and the computation does not reach the dressing. What it
+does say is where the control has to sit: on the slow pair and the three
+lowest fast labels, uniformly in the cutoff, with every mode above $1.45v$
+left free. This is the open calibration input of the refinement route,
+needed for five modes rather than the whole tower. It does not
+establish~\eqref{exclup} for the coupled Hamiltonian of
+Statement~\ref{b:m3}.
+
+\begin{plain}
+Only the cells that could bring a fifth state down need a bound on their
+width. In the complexes of Theorem~\ref{vtfail} those are the three lowest
+fast labels; every other width is free. The drifting width there is the
+case of no bound at all.
+\end{plain}

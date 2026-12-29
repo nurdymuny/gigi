@@ -1,0 +1,416 @@
+\clearpage
+\subsection{Beyond the last fixed band}\label{sec:jointail}
+
+Let $s=Nr$ as above. The last fixed band does not reach the
+infinite tail. I use the midpoint formula once more, this time
+with distance from a scalar endpoint in units of $r$. One
+integral has only one immediately integrable parameter derivative.
+It is the same integral for every mesh after a fourth power is
+removed. I compare two meshes at the same $r$.
+
+\begin{theorem}[Absolute error over the whole tower]\label{wholejoin}
+For $\eta=r$ or $\eta=\omega r$ on the complex ray, the
+comparison of Corollary~\ref{bothscales} satisfies
+\begin{equation}\label{wholejoinbound}
+ \boxed{\displaystyle
+  \sum_{N\ge2}|G_N-\widehat C_N|
+    =O\big(\sqrt r(1+|\log r|)\big)\qquad(r\downarrow0).}
+\end{equation}
+In particular, for any spin cutoff, including one chosen as
+a function of $r$, the error of replacing the upper part by
+the comparison tends to zero uniformly in the cutoff.
+\end{theorem}
+
+The old estimate on the \emph{signed} sum would not imply
+this statement. On the other hand the conclusion is still
+asymptotic. Its constant has not been set to a numerical
+value.
+
+\paragraph{The local kernel at a rescaled end.}
+Use the finite local kernel $f(v,h;t,0)$ of
+Theorem~\ref{globalseries}, including both direction weights
+and no left multiplicity. Write $\lambda=1/s$ and put
+\[
+ f_\pm(x,\lambda,r)=\eta^{3/2}
+ f(\pm(1-rx),r\lambda;1/\eta,0),\qquad 0\le x\le1/r.
+\]
+These are the two halves of the same function in the original
+weight. The actual mesh in $x$ is $2\lambda$. We shall split
+the integrals, not round the number of cells on either half.
+
+\begin{prop}[Uniform local radii]\label{joinradii}
+For $r$ sufficiently small and $X=1+x$ the kernels are
+bounded by $C X^{-1/2}$ on complex disks of radii
+\[
+ \delta X,\qquad \delta\sqrt X,\qquad \delta/X
+\]
+in $x,\lambda,r$ respectively, centred at $(x,0,r)$,
+for an absolute $\delta>0$. This includes continuation to
+$r=0$ at fixed $x$. The kernels are even in $\lambda$.
+\end{prop}
+
+\newpage
+\begin{proof}
+Use the nine-slot expression before~\eqref{betadef}.
+Divide the gradient and the field by $\sqrt r$ and the two
+squared matrices by $r$. In these units the diagonal at
+zero spacing and field is
+\[
+ d_*=2x-rx^2+\omega(1-rx)^2 .
+\]
+Its modulus is comparable to $X$: project onto the bisector
+of the positive and rotated axes. This is uniform for
+$0\le rx\le1$ and for intermediate rotation angles. The
+axial gradient entries are $\sqrt\omega(v+2nr\lambda)$
+with $v=\pm(1-rx)$. The transverse squared links are
+\[
+ \frac{1-(v+(2n+1)r\lambda)^2}{r}
+      =2b-rb^2,\qquad b=x\mp(2n+1)\lambda .
+\]
+The curvature coefficients $hc_i/\sqrt r$ are
+$2\lambda/\sqrt\omega$ and $2r\lambda\sqrt\omega$.
+All have regular expressions at $r=0$. The direction factors
+after the field derivatives are proportional to $r/k_i$,
+since the root supplies $\sqrt r$ and differentiation twice
+costs $1/r$. Both $r/k_i$ are bounded and analytic.
+
+On the three disks take also a field disk of radius
+$\delta\sqrt X$ in the new units. The gradient entries cost
+$O(\sqrt X)$ and the expanded scalar square differs from
+$d_*$ at the centre by $O(\delta X)$: the change in $2b-rb^2$
+costs this much even at $x=0$. The same perturbation bound
+holds in operator norm for the extended form square. Indeed
+the linear spin terms in~\eqref{scaledA} cost
+$O(\delta X)$, the constant squares $O(\delta^2 X)$ and
+the moving-slice terms use a scalar inverse of size $O(1/X)$.
+Here the finite dimension is fixed. For small enough $\delta$
+the two root matrices are therefore bounded by $C\sqrt X$
+by the power series around $d_*$, with the branch continued
+from the positive axis. Cauchy's formula in the field gives
+the asserted $X^{-1/2}$ bound.
+
+As in Theorem~\ref{globalseries}, take the expanded scalar
+square and allow independent link amplitudes before inserting
+the link squares. The diagonal is even in each amplitude and
+is analytic through a missing link. Reflection gives evenness
+in $\lambda$. For the actual spacing with $s$ sufficiently
+large this local kernel agrees with the true midpoint trace:
+the charge window is unchanged, the end links are zero and
+the disks above permit continuation along the rotation.
+\end{proof}
+
+\newpage
+\paragraph{One common fourth-order term.}
+For $s\ge S$, where $S$ is a sufficiently large fixed
+constant, and $N=s/r$ an integer, define
+\[
+ F_s(r)=\frac{s^4}{r}\,\eta^{3/2}
+             \{B_N(1/\eta,0)-\beta_0(1/\eta,0)\}.
+\]
+I first show that on these meshes
+\begin{equation}\label{tailcommon}
+ F_s(r)=a_s+r b_s+J_*(r)+O(r^2),\qquad J_*(r)=o(r),
+\end{equation}
+with the same $J_*$ and the same error constant for every
+$s\ge S$. This assertion does not require an analytic
+continuation in the spin.
+
+For one end write $f=f_\pm$, $f_j=[\lambda^j]f$.
+For $i=0,1,2$ and $0\le k\le4$, Proposition~\ref{joinradii}
+gives
+\begin{equation}\label{fitail}
+ |\partial_r^i\partial_x^k f_j|
+       \le C_j X^{-1/2-j/2+i-k}.
+\end{equation}
+The bound with $j=0$ holds for $f$ itself when
+$0\le\lambda\le1/S$. The same bound with $j=2l$ holds for
+$(f-\sum_{j<2l}\lambda^j f_j)/\lambda^{2l}$, $1\le l\le3$,
+by the geometric remainder in the spacing disk. Increase
+$S$ once for all so that the disk ratio is at most $1/2$.
+
+Apply midpoint Euler--Maclaurin through order four on the
+\emph{full} interval. After rescaling, subtracting and
+dividing by $\lambda^4$, $F_s$ is the average over the two
+ends of the following expression:
+\begin{align}
+ &\int_0^{1/r}\frac{f-f_0-\lambda^2 f_2}{\lambda^4}\,\dd x
+ +\frac16\,\partial_x\!\left(\frac{f-f_0}{\lambda^2}\right)(0)
+ -\frac7{360}\partial_x^3 f(0)\nonumber\\
+ &\hspace{24mm}
+ +\int_0^{1/r}K_\lambda(x)\partial_x^4 f(x,\lambda,r)\,\dd x .
+ \label{fullEMtail}
+\end{align}
+Here $K_\lambda$ is a bounded periodic Bernoulli kernel
+of mesh $2\lambda$ independent of $r$.
+Indeed the inward derivative coefficients for mesh $2\lambda$
+are $\lambda^2/6$ and $-7\lambda^4/360$. The removed second
+coefficient, including the first boundary derivative, vanishes
+in the full mean by~\eqref{betatwo}. The periodic kernel is
+unchanged under reflection about the far endpoint because the
+number of cells is integral and the fourth Bernoulli polynomial
+is symmetric. There is no boundary contribution from the
+middle, even for odd $N$.
+
+\newpage
+In the first integral of~\eqref{fullEMtail} separate out
+$f_4$. For the rest, the $i$th parameter derivative costs
+$C X^{-7/2+i}$ for $i=0,1,2$ by~\eqref{fitail} with the
+sixth-order remainder. The periodic integral costs
+$C X^{-9/2+i}$ per unit length, since the kernel is fixed
+at fixed $s$. Expand these integrands through degree one
+in $r$ at fixed $x,\lambda$ before integrating. The segment
+$0\le r'\le r$ stays inside $r'x\le1$. The second derivative
+bounds are integrable uniformly. Extending the constant and
+linear terms to infinity costs $O(r^{5/2})$ or less. The
+boundary terms in~\eqref{fullEMtail} have ordinary Taylor
+remainders $O(r^2)$. No derivative of a moving integration
+endpoint or of the position of a mesh point has been used.
+
+For $f_4$ define $J_*(r)$ as the average over the two ends of
+\[
+  \int_0^{1/r} f_4(x,r)\,\dd x
+  -\int_0^\infty
+       \{f_4(x,0)+r\partial_r f_4(x,0)\}\,\dd x .
+\]
+Unlike the other terms, this difference need only be
+$O(r^{3/2})$ by direct estimation: the second derivative
+costs $C X^{-1/2}$ up to $1/r$, and the two omitted tails
+cost $O(r^{3/2})$. This proves~\eqref{tailcommon}. The
+coefficients $a_s,b_s$ are the constant and linear terms
+just integrated, including those of $f_4$. The exceptional
+difference is exactly independent of $s$ because $f_4$ is
+a coefficient at zero spacing, not the fourth derivative
+at an intermediate point.
+
+\paragraph{Proof of Theorem~\ref{wholejoin}.}
+From~\eqref{singlespin} the exact conversion is
+\begin{equation}\label{tailmesh}
+ \frac{G_N}{\xi}=\frac{F_s(r)}{\omega r s^3}
+                   +\frac{A_N-P_{{\rm ax},N}}{\eta}.
+\end{equation}
+The second term is $O(r/s^2)$. Indeed $A_N=O(N^{-2})$,
+and $|Q_m+\eta m^2|\gtrsim Q_m+r m^2$ in~\eqref{polepart}.
+Its two contributions are bounded by constants times
+$N^3\sum_m Q_m^{-5}$ and $N\sum_m Q_m^{-3}$ respectively.
+Both are $O(N^{-2})$ since $Q_m\gtrsim N(1+\ell-|m|)$.
+
+\newpage
+Fix any $s\ge S$ and let $r=s/N$. By
+Theorem~\ref{linrate} and the expansion
+\[
+ N\Delta(N\xi)/\xi=\frac1{6(\omega s)^2}+O(r/s^4),
+ \qquad
+ T(s)=\mathcal P'(\omega s)+\frac1{6(\omega s)^2},
+\]
+the left side of~\eqref{tailmesh} tends to $T(s)$.
+Since $J_*(r)=o(r)$, comparison of the coefficients in
+\eqref{tailcommon} gives, for every such $s$,
+\[
+ a_s=0,\qquad b_s=\omega s^3 T(s).
+\]
+Here the fixed-band estimate has only identified two
+functions. I have not taken its constant uniform in $s$.
+
+Now choose a second integer at the \emph{same} radius:
+$M=\lceil S/r\rceil$, $s_*=Mr$. This lies in $[S,S+1]$.
+On this single compact interval Theorem~\ref{linrate}
+and~\eqref{tailmesh} give
+\[
+ F_{s_*}(r)=r b_{s_*}+O_S(r^2(1+|\log r|)).
+\]
+Subtract~\eqref{tailcommon} there. Thus $J_*(r)$ itself is
+$O_S(r^2(1+|\log r|))$ for every sufficiently small $r$.
+Using this same difference for all meshes proves
+\begin{equation}\label{tailjoined}
+ \left|\frac{G_N}{\xi}-T(s)\right|
+ \le C_S\left\{\frac{r(1+|\log r|)}{s^3}
+                      +\frac r{s^2}\right\},\qquad s=Nr\ge S .
+\end{equation}
+Finally $B(N\xi)=O(r/s^2)$ by~\eqref{movingB}, and
+$D_N-\mathcal P'(z)=O(r/s^3)$ by Cauchy's estimate on
+the larger sector at infinity in Theorem~\ref{linscale}.
+Multiplying by $\sqrt r$ and summing on the mesh $s=Nr$
+gives $O_S(\sqrt r(1+|\log r|))$ above $S/r$, since
+$s^{-2}$ and $s^{-3}$ are integrable there. Below that
+cut use~\eqref{joinupto} with $L=S$.\hfill$\square$
+
+\begin{plain}
+Even if I select the spins after choosing the stretch, the
+absolute error on that selection tends to zero. On the complex
+ray, Corollary~\ref{bothscales} therefore gives $|\Phi|<2$
+on some initial interval. What remains is quantitative:
+the sum of errors must be controlled through $r=3/250$
+for this test. An absolute bound of $3/2$ would suffice.
+The outer integral is separate. Neither numerical bound,
+nor the global sign, follows from the rate alone.
+\end{plain}
+
+\clearpage
+\subsection{Where the two corrections balance}\label{sec:balance}
+
+The common value is $-1/6$. To locate the exchange I ask
+how $X_N$ approaches it. Keep the notation of
+Theorem~\ref{join}, in particular $w=1/(N^2\eta)$,
+$z=N\eta$. Put $a=|w|$, $s=|z|$.
+
+\begin{theorem}[Position and phase of the exchange]\label{balance}
+In the overlap, as $a+s\to0$ on either ray,
+\begin{equation}\label{balanceeq}
+ X_N+\frac16=\frac{2w+z}{3}
+            +O\left((a+s)^2+r\log N\right).
+\end{equation}
+The error is uniformly $o(a+s)$. The real part of the
+left side is positive on the real ray and negative on the
+rotated ray for sufficiently small $a+s$. In particular the
+two corrections never cancel in this limit.
+
+More precisely, with $u=Nr^{2/3}$ in any fixed compact
+subinterval of $(0,\infty)$,
+\begin{equation}\label{balancecurve}
+ r^{-1/3}(X_N+1/6)
+   = H_\omega(u)+O(r^{1/3}),\qquad
+ H_\omega(u)=\frac{2}{3\omega u^2}+\frac{\omega u}{3}.
+\end{equation}
+The leading terms have equal modulus at $u=\sqrt[3]2$.
+There $H_1=2\sqrt[3]2/3$ and
+$H_{\exp(2\pi\mathrm i/3)}=-\sqrt[3]2/3$.
+\end{theorem}
+\begin{proof}
+The integral in~\eqref{movingB} gives
+$B(y)=(1/24+15/24)w+O(a^2)$. To expand the other
+profile, only for small $|z|$ restore the first cell:
+\[
+ \mathcal P(z)=\frac{z^2}{6}
+       +\frac{1-(1+z^2)^{3/2}}{6z}+\mathcal M_0 R_p .
+\]
+Here $R_p=\sqrt{1+2pz+z^2}$. Its value at $p=1$ is $1+z$
+and half the integral from zero to two is
+$(R_2^3-R_0^3)/(6z)$. This identity does not pass
+through the spurious branch point at $|z|=1$.
+
+\newpage
+Subtract the first endpoint derivative correction on each
+cell as in Proposition~\ref{joinscalar}. Since the corrected
+rule is exact on cubics, on a slightly larger sector
+\[
+ \mathcal M_0 R_p=\frac{z}{12\sqrt{1+z^2}}
+       +O\left(\int_0^\infty
+                 \frac{|z|^4}{(1+p|z|)^{7/2}}\,\dd p\right)
+       =\frac z{12}+O(|z|^3).
+\]
+Thus $\mathcal P(z)=-z/6+z^2/6+O(|z|^3)$ and by Cauchy's
+estimate $\mathcal P'(z)=-1/6+z/3+O(s^2)$. Now
+\eqref{joinpoint} gives~\eqref{balanceeq} since $as=1/N$.
+The logarithmic error divided by $a+s$ is bounded by
+$\log N/N$, using $r=as^2$. On the positive ray the
+leading real part is $(2a+s)/3$; on the other it is
+$-(2a+s)/6$. Finally $a=r^{1/3}/u^2$ and $s=r^{1/3}u$,
+which gives~\eqref{balancecurve} including its stated error.
+\end{proof}
+
+On the rotated ray the imaginary part of $H_\omega$ is
+$\sqrt3(u-2/u^2)/6$. It changes sign once. On a fixed
+compact interval containing $\sqrt[3]2$ in its interior,
+the sign of the actual imaginary part agrees outside an
+$O(r^{1/3})$ neighbourhood in $u$, by the derivative bound
+$\sqrt3(1+4/u^3)/6\ge\sqrt3/6$. This does not assert an
+exact zero or a unique crossing on the integer mesh.
+
+For $0<u_1<u_2$ fixed, the centred sum in this range is
+\[
+ \sum_{u_1\le Nr^{2/3}\le u_2}
+ \big(G_N-N\Delta(N\xi)+\xi/6\big)
+   =\alpha r^{1/6}\int_{u_1}^{u_2} H_\omega(u)\,\dd u
+      +O_{u_1,u_2}(\sqrt r),\qquad \alpha=\sqrt\omega .
+\]
+Indeed the mesh in $u$ is $r^{2/3}$ and the profile is
+smooth there. The exchange is visible spin by spin, yet
+adds no new constant to the centred sum. The symbolic
+identities for these estimates are checked in
+\texttt{checks/matched\_scales.py}.
+
+\clearpage
+\subsection{One moving cutoff for the first mass}\label{sec:onecut}
+
+Theorem~\ref{secondprofile} takes two limits in a specified
+order. I can now let the spin cutoff move with the stretch.
+The position of the exchange and the point where the
+\emph{accumulated} change becomes order one are distinct.
+
+\begin{cor}[The range of the centred mass]\label{centredcut}
+Let $M=M(r)$ be an integer with $M\sqrt r\to\infty$ and
+$Mr\to0$. On either ray put
+\[
+ S_M=\sum_{N=2}^M\{G_N-N\Delta(N\xi)+\xi/6\}.
+\]
+Then
+\begin{align}
+ S_M={}&\frac{43\pi}{96}-\frac{2}{3M\xi}
+            +\frac{(M-1)^2\xi^3}{6}\nonumber\\
+  &+O\left((M\sqrt r)^{-3}+M^3r^{5/2}
+                +\sqrt r(1+|\log r|)\right).\label{cutofflaw}
+\end{align}
+In particular $S_M\to43\pi/96$ if and only if
+$Mr^{3/4}\to0$ under these hypotheses. If $Mr^{3/4}\to h$
+with $0<h<\infty$, the limit is instead
+\[
+ \frac{43\pi}{96}+\frac{\alpha^3 h^2}{6}.
+\]
+The extra term is positive on the real ray and negative on
+the rotated ray.
+\end{cor}
+\begin{proof}
+Sum the comparison in Corollary~\ref{bothscales} through
+$M$ and use Theorem~\ref{join} with $L=1$. There are
+$M-1$ summands, and the cell differences telescope:
+\[
+ S_M=\xi\sum_{N=2}^M B(N\xi)
+   +\frac{\mathcal P((M-1)\eta)+(M-1)\eta/6}{\xi}
+   +O\big(\sqrt r(1+|\log r|)\big).
+\]
+This is a partial sum identity with a uniform error; no
+limit of a complete signed sum is being subtracted.
+The expansion of $\mathcal P$ in Theorem~\ref{balance}
+gives the quadratic term in~\eqref{cutofflaw} and its
+error $O(M^3r^{5/2})$.
+
+\newpage
+The first sum differs from $\int_0^{M\xi}B(y)\,\dd y$
+by $O(\sqrt r)$, uniformly in $M$. Indeed $B$ is bounded
+at zero, and $B'$ is integrable on the ray by the explicit
+formula and its expansion at infinity. Integrating the
+first derivative on each cell bounds the right-endpoint
+error by $|\xi|\int_0^\infty|B'(\alpha v)|\,\dd v$.
+The missing first summand costs $O(\sqrt r)$. By
+\eqref{movingmass} and $B(y)=2/(3y^2)+O(|y|^{-4})$,
+\[
+ \int_0^{M\xi}B(y)\,\dd y
+    =\frac{43\pi}{96}-\frac{2}{3M\xi}
+            +O((M\sqrt r)^{-3}).
+\]
+This proves the formula. The error $O(M^3r^{5/2})$ is
+$o(M^2r^{3/2})$ because $Mr\to0$. All the other terms
+after the constant and the quadratic correction tend to
+zero. Hence convergence to the first mass requires as
+well as follows from $M^2r^{3/2}\to0$. This proves the
+two limit assertions.
+\end{proof}
+
+\paragraph{Two different balances.}
+At $u=Mr^{2/3}$ in a fixed compact subinterval of
+$(0,\infty)$, equation~\eqref{cutofflaw} becomes
+\[
+ S_M=\frac{43\pi}{96}
+    +r^{1/6}\left(\frac{\alpha^3 u^2}{6}
+                         -\frac{2}{3\alpha u}\right)
+    +O\big(\sqrt r(1+|\log r|)\big).
+\]
+The derivative of the parentheses is $\alpha H_\omega(u)$.
+On the positive ray the leading error of the accumulated
+sum vanishes at $u^3=4$, whereas the two local terms have
+equal size at $u^3=2$. Rounding either cutoff to the
+nearest integer moves $u$ by at most $r^{2/3}/2$, within
+the error shown. On the rotated ray cancellation of the
+accumulated terms would require $\alpha^4 u^3=4$, impossible
+for positive $u$. These are statements about the centred
+mass, not an error enclosure for the original sign test.

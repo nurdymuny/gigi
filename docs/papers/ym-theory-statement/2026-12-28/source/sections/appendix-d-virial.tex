@@ -1,0 +1,534 @@
+\clearpage
+\subsection{A physical test of the signed comparison}\label{sec:dvirial}
+
+A change in the coupling does two things at weak coupling. It
+changes the field and it changes the width of the region in
+which a wave function is concentrated. Differentiating at fixed
+link coordinates charges me for both. How much of that charge
+is only the movement of the coordinates?
+
+For this question I can work with a full Hamiltonian. I use
+the continuous-time lattice of Section~3, not a truncation of
+the oscillator vertices. It is important to specify the regulator:
+no identification of its limit with the spectral cutoff of
+Statement~\ref{b:m3} is assumed.
+
+\paragraph{A finite spatial regulator.}
+Take a finite connected, simply connected spatial cell complex
+with $SU(2)$ links, no external charges and faces of length at
+most a fixed $q_0$. A triangulated three-sphere is an example.
+On gauge-invariant functions, in fixed energy units, write
+\begin{equation}\label{dvlink}
+ H(z)=z^2 T+z^{-2}W,\qquad
+ T=\sum_e a_e(-\Delta_e),\qquad
+ W=\sum_p b_p(1-\tfrac12\tr U_p).
+\end{equation}
+$z$ is the bare coupling. The positive link and face weights
+include normalizations and spacing, held fixed during this
+derivative. A common time rescaling is treated below. Retain
+the full link Hilbert space subject to Gauss' law.
+
+Fix a rooted spanning tree. Each chord gives a based circuit.
+Let $N\ge2$ bound the following data:
+\begin{itemize}
+ \item the numbers of links and faces;
+ \item all $a_e,b_p$ and their reciprocals;
+ \item for each chord circuit, the number of conjugates of
+ oriented face words sufficient to express it in the free
+ group of the graph, allowing inverse orientations.
+\end{itemize}
+The last number is finite by simple connectivity. I do not
+bound it by the number of cells. It measures the cost of
+filling the circuit in this choice of coordinates.
+
+Write $F(z,s)=\log Z_z(s)-\tfrac12\log Z_z(2s)$, with the
+physical trace of~\eqref{dvlink}. The free reference $F(0,s)$
+will be the singlet oscillator ratio of this same lattice.
+
+\begin{theorem}[Finite lattice, with the size loss displayed]\label{dvthm}
+For $s$ in a compact interval $I\subset(0,\infty)$ and
+$0<z\le1$,
+\begin{align}
+ |\partial_z^2 F(z,s)|&\le C_I N^{28},\nonumber\\
+ |\partial_z F(z,s)|&\le C_I N^{28} z,\qquad
+ |F(z,s)-F(0,s)|\le C_I N^{28} z^2 .\label{dvresult}
+\end{align}
+Constants may depend on $q_0$ and the group metric. Consequently
+the hypothesis of Proposition~\ref{thcov} holds on this lattice
+in the bare coordinate with $c=0$ and
+$b(z)=C_\tau N^{28}z$. In a joint limit with $z N^{14}\to0$
+the log ratio approaches its own free value. The exponent is a
+sufficient loss, not a prediction for the physical response.
+\end{theorem}
+
+\newpage
+\begin{proof}
+\textit{The physical variables.}
+In maximal-tree coordinates~\cite{treelinks} the space is the
+simultaneous-conjugation invariant subspace on
+$G^m$, $G=SU(2)$, $m$ the number of chords, with product
+probability Haar measure $\nu$. Indeed one sets the tree links
+to the identity successively from the root. Conditional on the
+tree links, each chord undergoes left and right translations,
+preserving its Haar measure. The root rotation remains to be
+imposed. I do not divide by its orbits using singular coordinates.
+If $m=0$ the assertion is immediate.
+
+Let $r$ be product distance from the identity, and use a fixed
+bi-invariant metric on each factor. On these coordinates the
+electric form is
+\[
+     T=T_A=-\operatorname{div}_\nu A\,\dd,\qquad
+     c N^{-1} I\le A\le C N^3 I .
+\]
+Here $T_A$ denotes the differential operator of the form
+$\int A(\dd\psi,\dd\bar\psi)\dd\nu$. Each chord derivative
+acts on its own factor and gives the lower bound. At the tree
+representative, differentiating a tree link applies a left or
+right generator, or their signed sum, on each affected chord.
+The squared gradient on the links is gauge invariant, so
+computing it at this representative suffices. Summing the
+weighted squares gives the displayed upper bound.
+
+In the product frame each of these generator fields and its
+first two covariant derivatives have norm at most $C\sqrt m$:
+each component is a sum of at most two translated generators
+on its own factor. Thus $A$ and its first two derivatives have
+operator norms at most $C N^3$. We use the invariant extension
+of this elliptic form to all functions for upper trace estimates.
+
+The face cost is comparable to squared group distance from
+the identity on the entire compact group. The triangle inequality,
+invariance under conjugation and the chosen fillings give for
+each chord $i$
+\[
+ \operatorname{dist}(1,U_i)
+ \le N\max_p\operatorname{dist}(1,U_p)
+ \le C N^{3/2}\sqrt W .
+\]
+Conversely each face has at most $q_0$ chord factors after tree
+fixing. Hence
+\begin{equation}\label{dvcoerc}
+        cN^{-4}r^2\le W\le CN^2 r^2 .
+\end{equation}
+In particular the identity is the only zero and the Hessian
+there is positive. $W$ has derivatives through order four
+bounded by $C N^2$, since each face uses a bounded number
+of factors. These derivative estimates hold also in product
+exponential coordinates on a fixed small ball. Product charts
+there have uniformly bounded metric changes and derivatives,
+by the single-factor estimates applied componentwise.
+
+\newpage
+\textit{Heat bounds independent of the bare coupling.}
+For $s$ in any fixed compact positive interval, the physical
+ground energy and trace satisfy
+\[
+ E_0(z)\le C N^4,\qquad \log Z_z(s)\le C_I N\log(2N).
+\]
+For the first use a product of normalized radial bumps, one
+per chord, of radius a fixed small constant times $z$. This is
+a physical state. Each factor costs $O(z^{-2})$ in unweighted
+Dirichlet energy and $O(z^2)$ in squared distance.
+Use the bounds on $A$ and~\eqref{dvcoerc}.
+
+For the second, first remove the invariant-space restriction
+and use min--max with the lower scalar kinetic and potential
+bounds. The resulting product operator has a factor trace
+bounded by Golden--Thompson by
+\[
+ \operatorname{Tr}_G e^{-c s z^2(-\Delta_G)/N}
+ \int_G e^{-c s\,\operatorname{dist}(1,U)^2/(N^4 z^2)}\,\dd\nu_G
+ \le C_I (N^{3/2}z^{-3})(N^6 z^3).
+\]
+The heat kernel has constant diagonal. The first estimate
+follows by summing the $SU(2)$ Casimirs with squared
+multiplicities; the second follows by radial integration
+with density bounded by a constant times squared radius.
+Thus there is no $\log z$ loss. The use of min--max precedes
+the trace inequality; no order comparison of heat kernels
+with different metrics is required.
+
+In the Gibbs distribution for $H=H(z)$ the preceding estimates
+give $\langle e^{s H/2}\rangle_s=Z_z(s/2)/Z_z(s)\le e^{C_I N^4}$.
+Integrating the tail bound
+$\min(1,\exp(C_I N^4-sE/2))$ gives
+\begin{equation}\label{dvmom}
+           \langle(1+H)^k\rangle_s\le C_{I,k}N^{4k}
+           \qquad (k=1,2,3).
+\end{equation}
+These are moments of the absolute energy. This is one place
+where the price of the estimate grows with the regulator.
+
+\textit{Transport before differentiation.}
+Let $X$ be the radial vector $x\cdot\partial_x$ in product
+exponential coordinates near the identity, multiplied by a
+smooth cutoff in $r^2$ supported in the coordinate ball.
+It commutes with root conjugation. Put
+\[
+ D_X=X+\tfrac12\operatorname{div}_\nu X,\qquad
+ {\cal D}B=\partial_z B+z^{-1}[D_X,B] .
+\]
+$D_X$ generates unitary transport by the flow with its
+half-density multiplier. Locally in $z>0$, $\mathcal D$ is
+ordinary differentiation after conjugation by
+$\exp(\log(z/z_*)D_X)$ at a reference $z_*>0$.
+The identification need not have a limit at zero.
+
+\newpage
+For a symmetric contravariant tensor $B$ write
+\[
+ \phi_B=\tfrac12\operatorname{div}_\nu
+       (B\,\dd\operatorname{div}_\nu X),\qquad
+ [D_X,T_B]=T_{{\cal L}_X B}+\phi_B .
+\]
+Indeed the principal tensor is the Lie derivative. The
+commutator is real and symmetric, so the only remaining term
+is multiplication, determined by evaluation on the constant
+function. Write
+\[
+ R=2A+{\cal L}_X A,\qquad P=(X-2)W,\qquad
+ R_2=R+{\cal L}_X R,\qquad P_2=(X-3)P .
+\]
+The two transported derivatives are exactly
+\begin{align}
+ B_z={\cal D}H&=zT_R+z\phi_A+z^{-3}P,\label{dvfirst}\\
+ C_z={\cal D}^2H&=T_{R_2}+\phi_R+(1+X)\phi_A+z^{-4}P_2 .
+ \label{dvsecond}
+\end{align}
+In the inner coordinates $R=XA$ componentwise and
+$R_2=(X-1)R$. Thus the constant metric drops out of $R$ and
+the linear part drops out of $R_2$. The quadratic term of
+$W$ drops out of $P$ and the cubic drops out of $P_2$.
+These cancellations use the same dilation for both terms
+of the Hamiltonian.
+
+For tensors use $|B|_A=\|A^{-1/2}B A^{-1/2}\|$ in the product
+metric. Taylor's formula and~\eqref{dvcoerc} now give
+\begin{align*}
+ |R|_A&\le C N^4 r\le C N^6\sqrt W,&
+ |P|&\le C N^2 r^3\le C N^8 W^{3/2},\\
+ |R_2|_A&\le C N^4 r^2\le C N^8 W,&
+ |P_2|&\le C N^2 r^4\le C N^{10} W^2 .
+\end{align*}
+On the annulus and outside, $r$ is bounded away from zero,
+so the same bounds follow by increasing the constants.
+$X$ and its first four derivatives are bounded in multilinear
+operator norm independently of $m$, using the fixed radial
+cutoff. Taking a divergence costs at most $3m$ in these bounds.
+
+In particular
+\[
+ |\phi_A|+|\phi_R|+|X\phi_A|\le C N^5,\qquad
+ |\operatorname{div}_\nu(A\,\dd W)|\le C N^6 .
+\]
+The first estimate uses at most two traces of dimension $3m$
+and the $C^2$ bound on $A$; the second uses one such trace
+and the derivative bounds on $A,W$.
+
+\newpage
+\textit{The cost in an actual interacting eigenstate.}
+Let $U=z^{-2}W$ and let $\psi$ be a normalized eigenvector
+of energy $E$. Testing the equation against $U\psi$ and
+taking real parts gives
+\begin{align}
+ &z^2\int U A(\dd\psi,\dd\bar\psi)\dd\nu
+                      +\langle U^2\rangle_\psi \nonumber\\
+ &\qquad=E\langle U\rangle_\psi+
+       \tfrac12\langle\operatorname{div}_\nu(A\,\dd W)\rangle_\psi
+             \le E^2+C N^6 .\label{dvweight}
+\end{align}
+This identity is global; no estimate that drops the tails
+outside the coordinate ball has been used.
+
+For $\|(1+H)^{1/2}\varphi\|\le1$ the kinetic term of
+$\langle\varphi,B_z\psi\rangle$ is at most
+\[
+ C N^6
+ \left(z^2\int A(\dd\varphi,\dd\bar\varphi)\dd\nu\right)^{1/2}
+ \left(z^2\int U A(\dd\psi,\dd\bar\psi)\dd\nu\right)^{1/2}.
+\]
+For the potential term use
+$C N^8\|\sqrt U\varphi\|\,\|U\psi\|$. Applying~\eqref{dvweight}
+also to the expectation in~\eqref{dvsecond} gives
+\begin{align}
+ \|(1+H)^{-1/2}B_z\psi\|^2
+       &\le C N^{16}(1+E^2+N^6),\label{dvdual}\\
+ |\langle C_z\rangle_\psi|&\le C N^{10}(1+E^2+N^6).
+ \label{dvcurv}
+\end{align}
+Here the inverse weight in~\eqref{dvdual} is important. It
+allows the kinetic insertion to be tested as a form.
+
+\textit{The second derivative of the physical trace.}
+At positive $z$ differentiate the conjugated family. With
+$p_i=e^{-sE_i}/Z_z(s)$ and
+$L(a,b)=\int_0^1 a^{1-u} b^u\dd u$,
+\begin{align}
+ \partial_z\log Z_z(s)&=-s\langle B_z\rangle_s,\nonumber\\
+ \partial_z^2\log Z_z(s)&=-s\langle C_z\rangle_s+s^2{\cal V}_s(B_z),
+ \label{dvheat}\\
+ {\cal V}_s(B)&=\sum_{i,j} L(p_i,p_j)|B_{ij}|^2-
+                                  |\langle B\rangle_s|^2 .\nonumber
+\end{align}
+These are the two Duhamel derivatives on the singlet space.
+For fixed lattice and $z$ in a compact positive interval the
+conjugated family has smooth coefficients, a common $H^2$
+domain on the compact group and uniform ellipticity. The
+heat derivatives can be taken by the heat equation with
+insertions: in a cyclic product one heat interval has length
+at least $s/3$ and supplies arbitrary Sobolev smoothing,
+while each insertion costs at most two derivatives. The
+remaining heat factors are bounded on those fixed Sobolev
+spaces. This justifies the trace operations locally; the
+bounds below, not that argument, control approach to zero.
+
+\newpage
+The variance is nonnegative, by its diagonal and off-diagonal
+parts. For $E_i\le E_j$,
+\[
+ L(p_i,p_j)=p_i\frac{1-e^{-s(E_j-E_i)}}{s(E_j-E_i)}
+       \le C_I p_i\frac{1+E_i}{1+E_j}
+\]
+with the continuous value at equality. Thus
+\begin{align*}
+ {\cal V}_s(B_z)
+ &\le 2C_I\sum_i p_i(1+E_i)
+                 \|(1+H)^{-1/2}B_z\psi_i\|^2\\
+ &\le C_I N^{16}(N^{12}+N^{10}) .
+\end{align*}
+The last bound uses~\eqref{dvdual} and~\eqref{dvmom}.
+The curvature expectation costs at most $C_I N^{18}$.
+This proves the claimed second derivative bound at both times,
+enlarging the time interval for the second trace.
+
+\textit{Why the first derivative starts at zero.}
+This step can be done on each fixed lattice, since the second
+derivative already has its size bound. Put $x=zq$ in the inner
+coordinates. The limiting Hamiltonian on the invariant part
+of $L^2(\mathbb R^{3m})$ is
+\[
+ H_{\rm osc}=T_{A(0)}^{\rm flat}+
+                      \tfrac12 W''(0)[q,q].
+\]
+It is positive with compact resolvent. Use its singlet heat
+trace for $Z_0$. I give the convergence details because evenness
+of the Hamiltonian for $z\ne0$ alone would not exclude a cusp.
+
+For bounded-energy sequences, $\int r^2|\psi|^2\dd\nu=O_N(z^2)$
+by~\eqref{dvcoerc}. In the rescaled ball the bounded kinetic
+form gives local $H^1$ bounds, using the normalization
+$z^{3m/2}$ times the square root of the local Haar density
+at $zq$. The moment bound gives tightness in $q$ and vanishing
+mass outside the chart. Rellich compactness and the local
+limit of the coefficients give the lower min--max bound by
+exhaustion. For the upper one use compactly cut off oscillator
+states. The coordinates and cutoffs respect simultaneous
+conjugation. Thus each isolated oscillator cluster has its
+correct multiplicity for small $z$. Along subsequences the
+rescaled eigenvectors converge to an orthonormal basis of
+that cluster. The weak equation identifies the limits;
+interior elliptic estimates give strong local $H^1$ convergence.
+The trace tail above $E=L$ is bounded by
+$e^{-s L/2}Z_z(s/2)$, so the traces converge as well.
+
+\newpage
+In these same coordinates the form of $B_z$ tends locally to
+\[
+      T^{\rm flat}_{A'(0)[q]}+
+                  \tfrac16 W'''(0)[q,q,q].
+\]
+Indeed $R(zq)/z\to A'(0)[q]$ and $P(zq)/z^3$ tends to the
+cubic. The Haar density derivatives in the rescaled gradients
+vanish locally and $z\phi_A\to0$. Both limiting terms are odd
+under $q\mapsto-q$.
+
+The limiting expectation can be taken on the whole state.
+In fact on $r>Lz$ we have $U\ge c_N L^2$. The kinetic and
+potential terms of $B_z$ in absolute form density cost at
+most $C_N\sqrt U$ times the corresponding density of $H$.
+On this region $\sqrt U\le C_N U/L$, so~\eqref{dvweight}
+makes their integrated cost $O_{N,E}(1/L)$. The bounded
+zeroth-order term costs $O_N(z)$.
+The limiting odd form has zero trace on each oscillator
+eigenspace, since reflection preserves that space and the
+singlet constraint. Individual vectors at a degeneracy need
+not have definite parity. The trace of the cluster is what
+is used here.
+
+Finally the diagonal matrix elements of $B_z$ are bounded
+by $(1+E)^{1/2}$ times the norm in~\eqref{dvdual}. The heat
+trace at half time therefore bounds the tail of their weighted
+sum uniformly in $z$ at fixed lattice. This proves
+$\partial_z\log Z_z(s)\to0$. Integrating the already uniform
+second derivative estimate twice proves~\eqref{dvresult}.
+\end{proof}
+
+\paragraph{Which limit was taken?}
+Suppose the tuned operator at a cutoff has precisely the form
+$a(g)H(z(g))$ up to a scalar, with $a(g)>0$. The trace ratio
+then uses time $s=a(g)\tau$. If these times lie in a compact
+positive interval, the comparison is with the free lattice at
+that same time and the error is bounded by
+$C_I N^{28} z(g)^2$. There is no need to differentiate the
+running law for this conclusion. More general changes of the
+relative link or face weights are not a common time change.
+
+In particular one can remove a growing lattice along a path
+with $N^{14}z(g)\to0$ \emph{as far as the difference from
+its own free log ratio is concerned}. A separate free spectral
+comparison is needed even on such paths. The supremum
+in~\eqref{exclup} does not permit restricting the cutoffs
+at a given $g$. A bare coupling decaying only like an inverse
+square root of a logarithm of the number of links cannot pay
+this power of $N$. This is not evidence for actual growth
+at that rate.
+
+\newpage
+\subsection{Which transitions can compress the thermal spectrum?}\label{sec:dvsign}
+
+The absolute estimates in~\eqref{dvdual}--\eqref{dvcurv}
+charge the same price for either sign of a transition. There
+is an exact sign at the two temperatures of~\eqref{exclup}.
+For this calculation one may use any twice differentiable
+family with the trace identities~\eqref{dvheat} and absolutely
+convergent sums, in particular~\eqref{dvlink} at $z>0$.
+Use the same transported frame at both temperatures. Let
+\[
+ p_i=\frac{e^{-sE_i}}{Z_z(s)},\qquad
+ P_*=\sum_i p_i^2,\qquad q_i=p_i^2/P_*,\qquad w_i=p_i-q_i .
+\]
+The $q_i$ are the probabilities at $2s$. Here $B,C$ denote
+the two transported derivatives, and $b_i=B_{ii}$ in an energy
+basis. Diagonalize $B$ within each degenerate eigenspace.
+
+\paragraph{The sign of an off-diagonal transition.}
+In $\partial_z^2 F$, the ordered off-diagonal contribution
+of $B_{ij}$ is
+\begin{equation}\label{dvsignterm}
+ s^2 L(p_i,p_j)\left(1-\frac{p_i+p_j}{P_*}\right)|B_{ij}|^2.
+\end{equation}
+In particular every off-diagonal transition meeting a ground
+state contributes nonpositively to this part of the curvature.
+This is not a sign assertion about the $C$ term.
+\begin{proof}
+Subtract half of~\eqref{dvheat} at $2s$ from the identity at
+$s$. The logarithmic mean satisfies
+$2L(q_i,q_j)=(p_i+p_j)L(p_i,p_j)/P_*$, directly by the
+difference of squares and by continuity at equality.
+The assertion follows since $P_*\le\max_i p_i$.
+\end{proof}
+
+The decomposition depends on the transport. One cannot discard
+the change in $C$ when changing the frame for $B$. In particular
+the proposition does not say that a divergent norm of the bare
+vacuum derivative can just be dropped from both traces.
+
+\paragraph{Subtract common virtual transitions before estimating.}
+For any fixed energy separation $h>0$ set
+\[
+ D_i=C_{ii}-2\sum_{j:\, |E_j-E_i|\ge h}
+                    \frac{|B_{ij}|^2}{E_j-E_i}.
+\]
+These are exact interacting matrix elements. No expansion in
+the coupling is made. For a far pair the coefficient
+in~\eqref{dvsignterm} equals $s(w_i-w_j)/(E_j-E_i)$ times
+$|B_{ij}|^2$. Combining the two orders and using
+$\sum_i w_i=0$ gives, for any ground index $0$,
+\begin{align*}
+ \partial_z^2 F
+ ={}&-s\sum_{i\ne0}w_i(D_i-D_0)
+       +s^2\{\operatorname{Var}_p b-2\operatorname{Var}_q b\}\\
+ &+s^2\sum_{\substack{i\ne j\\|E_j-E_i|<h}}
+ L(p_i,p_j)\left(1-\frac{p_i+p_j}{P_*}\right)|B_{ij}|^2 .
+\end{align*}
+\newpage
+For the finite lattice, absolute summability of the separated
+row terms follows from~\eqref{dvdual}, since on the far set
+$|E_j-E_i|^{-1}\le C_h(1+E_i)/(1+E_j)$.
+No inverse small spacing appears. In particular, the upper
+bound
+\begin{align}
+ \partial_z^2 F\le{}&
+  s\sum_{i\ne0}[w_i(D_0-D_i)]_+
+     +s^2\sum_{i\ne0}p_i|b_i-b_0|^2 \nonumber\\
+ &+s^2\sum_{\substack{i\ne j,\ |E_j-E_i|<h\\p_i+p_j<P_*}}
+          L(p_i,p_j)|B_{ij}|^2
+ \label{dvdiff}
+\end{align}
+uses no unpaired absolute ground-state energy or far vacuum
+sum. It follows by centring the first variance at $b_0$ and
+discarding the nonpositive terms. A contribution common to
+every $D_i$ cancels exactly, regardless of its cutoff size.
+
+\paragraph{Before a first crossing.}
+Fix $s=\tau$ and write $R_*=\mathcal R_{\rm free}(\tau)+a_*/4$.
+At the explicit time of Proposition~\ref{exclratio}, $R_*<\sqrt2$.
+Until and including any first crossing of $R_*$ from below,
+\[
+ p_0\ge P_*=e^{-2F}\ge R_*^{-2}>1/2.
+\]
+Thus the ground state is simple and $0<w_i\le p_i$ for all
+excited indices. Only a decrease of $D_i$ relative to $D_0$
+can hurt in the first sum of~\eqref{dvdiff}. Moreover the
+last sum contains only excited indices. By
+$L(p_i,p_j)\le(p_i+p_j)/2$, define the following upper cost
+per excited state, averaged with the conditional probabilities:
+\begin{equation}\label{dvcost}
+ {\cal B}(y)=\sum_{i>0}\frac{p_i}{1-p_0}
+ \left\{[D_0-D_i]_+
+   +s\!\!\sum_{\substack{j>0\\|E_i-E_j|<h}}
+                |B_{ij}-b_0\delta_{ij}|^2\right\}.
+\end{equation}
+Here $y$ is the coupling coordinate actually differentiated.
+The diagonal in the inner sum includes the second term
+of~\eqref{dvdiff}. We get
+\[
+          F''\le s(1-p_0){\cal B}(y)\le 2s F{\cal B}(y).
+\]
+
+\newpage
+If $F(0,s)>0$ and $F'(0,s)=0$, then for $u$ up to that
+crossing, integrating $(\log F)''\le F''/F$ twice gives
+\begin{equation}\label{dvrelative}
+ F(u,s)\le F(0,s)\exp\left(2s\int_0^u
+                       (u-y){\cal B}(y)\,\dd y\right).
+\end{equation}
+The logarithm here is of $F$, itself a log ratio. The estimate
+is relative to the free \emph{excess above zero} in this log
+ratio. If there is just a single state in the Hilbert space
+then $F=0$ and there is nothing to exclude. The finite lattice
+with at least one chord satisfies the two initial conditions.
+In applying this reasoning to a different regulator, the
+initial conditions and the integrated trace identities need
+their own justification.
+
+For example, take the free truncations of
+Proposition~\ref{thcov} at $t=3$. With $x=2^{-40}$ and
+$a_*=2^{-88}$, the full free ground-subtracted trace $S$ is
+at most $1+4x^2$. The free ratio is at least $S-a_*/8$ by the
+last estimate in Proposition~\ref{excltrace}, and every truncated
+free ratio is at most $S$. Hence
+\[
+ \log R_*-F(0,s)\ge a_*/16,\qquad F(0,s)\le4x^2 .
+\]
+Indeed $R_*\ge S+a_*/8$ and $R_*<2$. Consequently a first
+crossing would require
+\[
+ 2s\int_0^u(u-y){\cal B}(y)\,\dd y
+ \ge\log\!\left(1+\frac{a_*}{64x^2}\right)
+ =\log(1+2^{-14}) .
+\]
+This is a necessary price for a crossing, not a bound on the
+actual price. It uses the free spectral starting point, not
+an assumption that every spatial lattice has those frequencies.
+
+\begin{plain}
+The thermal weights choose the occupied index $i$. They do
+not suppress the internal sum over distant $j$ in $D_i-D_0$.
+The outstanding issue is how much the same virtual process
+changes when there is an excitation present. The bounds here
+do not control that difference and the near transitions
+uniformly for the physical family of Statement~\ref{b:m3}.
+The upper bound in~\eqref{exclup} remains open.
+\end{plain}

@@ -1,0 +1,725 @@
+\clearpage
+\subsection{A signed budget is not a bound on the excess}\label{sec:budget}
+
+How much of the $0.0037$ in Proposition~\ref{excess} can the
+unknown part of the tower use? I can compute its net bending
+quite closely. There is a cancellation in that number which
+I cannot assume in a positive part.
+
+Use $x=1-\eta$, $\eta=1/t$, and the actual Taylor polynomial
+$P=K_*+\sum_{n=1}^{36}a_n x^n$ of Proposition~\ref{bendhead}.
+Write
+\[
+ T(x)=A(x)-P(x),\qquad B=P(1),\qquad
+ f(t)=tT(1-1/t),\qquad
+ \mathcal X=\int_0^{1/5} E(\eta)\,\dd\eta .
+\]
+Here $f$ is a real function of stretch, not a spectral test.
+The tail $T$ is not $W_{\rm rem}$ in Proposition~\ref{bendbeta}.
+
+\begin{prop}[What is left after the signed calculation]\label{signedcost}
+In the static prescription of Theorem~\ref{globalseries},
+\begin{equation}\label{budgetmass}
+ \int_1^\infty -f''(t)\,\dd t=B,\qquad
+                  0.0009<B<0.00155 .
+\end{equation}
+The integral is absolutely convergent. With
+$J_+=\int_1^\infty [f''(t)]_+\,\dd t$,
+\begin{equation}\label{budgetplus}
+ \mathcal X\le\int_5^\infty
+      [-f''(t)-1.5/t^2]_+\,\dd t
+       \le B+J_+ .
+\end{equation}
+Consequently $J_+\le0.00215$ would give
+$\mathcal X<0.0037$. For the sign alone, each implication
+\[
+ J_+\le0.1583\quad\Longrightarrow\quad
+ \sup_{t\ge1} f'(t)\le0.1583\quad\Longrightarrow\quad
+ \mathcal D(t)<0\quad(t>1)
+\]
+holds. These are sufficient tests, not estimates on $J_+$.
+\end{prop}
+\begin{proof}
+The derivatives have particularly simple forms:
+\[
+ f'=T+\eta T_x,\qquad f''=\eta^3 T_{xx},\qquad
+ \int_1^\infty |f''|\,\dd t=\int_0^1\eta |T_{xx}|\,\dd\eta .
+\]
+Here $x=1-\eta$ under the integral. At one, $f=f'=0$.
+At infinity $T\to-B$ and $\eta T_x\to0$ by
+Theorems~\ref{stretchlimit} and~\ref{signedend}.
+The last integral is finite by the same estimates (already
+the logarithmic bounds of Proposition~\ref{realcost} suffice).
+This gives the identity in~\eqref{budgetmass}.
+
+To bound the endpoint, $0.1589<A_*<0.15895$ by keeping
+the summands through 300 in Proposition~\ref{signededge} and
+bounding the remaining decreasing sum by integrals from 301
+and 300. I use a tighter elementary bound for $I_*$:
+\[
+                    0.0005<I_*<0.0009 .
+\]
+Indeed in the labels $p=2k+1$, $q=k(k+1)$ of
+Proposition~\ref{bendpoles},
+\[
+ 16 I_*=\sum_{k\ge1}\sum_{y=1/2,1,\ldots}
+ \left(\frac{2y^3}{(py+q)^5}+\frac{p y^2}{(py+q)^5}\right).
+\]
+For each of the two functions the sum differs from twice its
+integral by at most its maximum: at each positive height the
+superlevel interval contains twice its length in half-grid
+points up to one point of error. Integrate this statement
+over height. For the two functions together the centre and
+error are
+\[
+ \frac1{p^4q}+\frac1{6p^2q^2},\qquad
+ \frac{108}{3125}\left(\frac2{p^3q^2}+\frac1{p q^3}\right),
+\]
+by the substitution $py/q$. Keep $k=1,2$ for both bounds;
+for the upper bound also use $p\ge2k,\ q\ge k^2$ thereafter,
+and $\sum_{k\ge3}k^{-j}\le3^{-j}+3^{1-j}/(j-1)$.
+The coefficient intervals give
+$-0.1585<\sum_{n=1}^{36}a_n<-0.1583$. This proves the
+strict bounds on $B$.
+
+Two further finite comparisons on $4/5\le x\le1$ are
+\begin{equation}\label{budgethead}
+ \frac{K_*-P(x)}x>0.1583,\qquad
+ -\eta P_{xx}(x)+0.964\eta<0.27 .
+\end{equation}
+For the first use the upper endpoints of the $a_n$ and for
+the second the lower endpoints, before expanding at $x=1-\eta$.
+For either resulting polynomial $\sum c_j\eta^j$ use the
+36 Bernstein coefficients
+$\sum_{j=0}^k c_j\binom kj/(5^j\binom{35}j)$,
+$0\le k\le35$, on $[0,1/5]$.
+All finite comparisons here and below are reproduced by
+\texttt{checks/signed\_budget.py}, using the original
+intervals of Theorem~\ref{firstpartials}.
+
+By the two subtractions in Propositions~\ref{bendpoles}
+and~\ref{bendbeta},
+\[
+ -b_{\rm rem}=-\eta T_{xx}-\eta P_{xx}
+                   +b_{\rm ax}+\eta H_0'' .
+\]
+Aside from $-\eta T_{xx}$ the right side is bounded above by
+$0.27+0.039+0.16/\sqrt5<0.4$ by~\eqref{budgethead}.
+Use $L\ge1$, change variables in the positive part, and
+split~\eqref{budgetmass} into its positive and negative parts.
+This proves~\eqref{budgetplus}.
+Finally $f'(t)\le J_+$, and an upper bound $c$ on $f'$
+implies $T(x)=f(t)/t\le cx$. Apply~\eqref{budgethead}
+and then Theorem~\ref{avgdisk} for the smaller stretches.
+\end{proof}
+
+\begin{plain}
+The missing number in the first test is the total amount
+by which the slope goes up. The signed integral knows only
+where the slope starts and finishes. For the ordering I can
+instead ask how high the slope ever gets. I need not charge
+every recovery of ground already lost.
+\end{plain}
+
+\paragraph{A necessary round trip of the slope.}
+If a tie or reversal exists, then $J_+>0.1583$. The slope
+starts at zero, reaches a value greater than $0.1583$ and
+ends at $-B$. In particular
+\[
+ \int_1^\infty |f''(t)|\,\dd t=2J_++B>0.3175 .
+\]
+This is a necessary cost in the Taylor tail alone. It is not
+a lower bound on the clipped integral $\mathcal X$.
+
+\paragraph{An explicit upper bound at the far end.}
+Using the mixed estimate~\eqref{effbound} of
+Theorem~\ref{effectiveend} gives, for $a\ge10^{20}$,
+\[
+ \int_0^{1/a} E(\eta)\,\dd\eta
+ \le 2\cdot10^{300}\frac{2+\log a}{a}.
+\]
+Indeed the additional $0.039+0.321$ in the bound for
+$|b_{\rm rem}|$ is absorbed by $1.9L$, and the rest integrates
+directly. This is below $0.00355$ for $a=4\cdot10^{305}$
+and below $0.000143$ for $a=10^{307}$, using
+$\log 10<2.31$ and $\log 4<1.4$.
+For example, $0.00355$ on $5<t<10^{307}$ in measure
+$\dd t/t^2$ would suffice with the second bound. This use
+of Theorem~\ref{effectiveend} is separate from
+Propositions~\ref{signedcost} and~\ref{budgetgram}.
+
+\subsection{The cancellation between neighbouring orders}\label{sec:budgetgram}
+
+The coefficients to compare now are partial sums, but not in
+the variable $s$ of Theorem~\ref{firstpartials}. Put
+\[
+ S_n=K_*+\sum_{j=1}^n a_j,\qquad
+ M^2=\sum_{n\ge37}|S_n|^2 .
+\]
+Thus $S_{36}=B$. The next proposition is an implication even
+if the sum is infinite. Its proof does not use the sector
+argument that follows.
+
+\begin{prop}[Two budgets for the same coefficients]\label{budgetgram}
+For the continuous integrated excess of Proposition~\ref{excess},
+\[
+ \boxed{\displaystyle \mathcal X\le \frac{0.95}{4(1.45)}M^2 .}
+\]
+In particular $M\le0.15$ suffices for $\mathcal X<0.0037$.
+On the other hand $M\le3$ already suffices for
+$\mathcal D(t)<0$ for every $t>1$, without the excess test.
+\end{prop}
+\begin{proof}
+Suppose $M<\infty$. Summing the Taylor series once gives
+\begin{equation}\label{tailtransport}
+ T(x)=-B x^{37}+(1-x)\sum_{n\ge37}S_n x^n .
+\end{equation}
+For the value test drop the nonpositive term. Cauchy--Schwarz gives
+\[
+ T(x)/x\le M x^{36}\sqrt{(1-x)/(1+x)} .
+\]
+The square of the multiplier is at most
+$x^{71}(1-x)/2\le(71/72)^{71}/144$ since $2x\le1+x$.
+At $M=3$ this gives strictly less than $0.1583$ before
+squaring, as needed in~\eqref{budgethead}.
+
+For the curvature test write
+\[
+ p_n=n(n-1)(1-x)x^{n-2},\qquad q_n=p_n-p_{n+1}.
+\]
+Each $p_n$ is nonnegative of integral one on $[0,1]$.
+After applying $(1-x)\partial_x^2$ to~\eqref{tailtransport},
+the first term contributes $-B p_{37}$. Its maximum absolute
+size is below $0.00155(37)(35/36)^{35}<0.025$.
+Thus the estimate in~\eqref{budgetplus} before the change
+of variables gives
+\[
+ E(\eta)\le\left[-\sum_{n\ge37}S_n q_n(x)-1.45\right]_+ .
+\]
+Keeping the difference in $q_n$ matters. Its integral is zero.
+
+I claim that for finite real sequences supported on $n\ge37$,
+\begin{equation}\label{grampaid}
+ \int_0^1\left|\sum d_n q_n\right|^2\dd x
+                \le0.95\sum |d_n|^2 .
+\end{equation}
+Put $k=m+n$ and $R_m=\int q_n p_m$ at fixed $n$. Integrating
+the monomials gives
+\begin{align*}
+ R_m&=\frac{2n m(m-1)(n+3-2m)}{(k-3)(k-2)(k-1)k},\\
+ \int q_n q_m&=R_m-R_{m+1}
+   =\frac{4mn(6mn-k(k+1))}{(k-3)(k-2)(k-1)k(k+1)} .
+\end{align*}
+As $m$ increases the numerator sign in the last formula
+can only go from negative to positive to negative, allowing
+missing pieces. Thus $R_m$ first rises, then falls, then
+rises to zero. Any initial truncation costs at most twice
+the width of an interval containing all the $R_m$ and zero:
+extend the sequence at the left by the same formula down
+to $m=1$ for the shape, or sum the three monotone pieces
+starting at $m=37$. In the latter argument, if the first
+piece is rising and starts below zero, note that
+$R_m<0$ implies $m>(n+3)/2$, past the smaller turning
+index: $6mn-k(k+1)$ is positive at $m=(n+3)/2$ for
+$n\ge37$. Such a rising piece is already the final one.
+
+Explicitly, with $u=m/(k+3)$,
+\[
+ R_m=2(1-u)u^2(1-3u)
+       \frac{n}{n+3}\frac{m-1}m
+       \frac{(k+3)^4}{(k-3)(k-2)(k-1)k}.
+\]
+The positive factor after the polynomial is at most
+$C=(77/74)^3/(1-6/74)$: cancel one $1+3/k$ against
+$1+3/n$ and bound the product of the three lower factors
+by $1-6/k$. The range of the polynomial has width
+$2/(3\sqrt3)$, with extrema at $(3\pm\sqrt3)/6$.
+It contains zero. Consequently every absolute row sum
+of the Gram matrix is at most $4C/(3\sqrt3)<0.95$.
+Use symmetry and $2|d_nd_m|\le d_n^2+d_m^2$
+to obtain~\eqref{grampaid}. The estimate passes to the
+infinite series by convergence on $0<x<1$ and Fatou.
+Finally $[y-c]_+\le y^2/(4c)$ for $c>0$ by completing
+a square. Integrating with $c=1.45$ proves the proposition.
+\end{proof}
+
+\subsection{Is the new sum finite?}\label{sec:budgetsector}
+
+An estimate on a real radius does not in general bound the
+sum of squared Taylor coefficients. I give a separate sector
+argument for this issue. No numerical estimate of the norm
+is implied by its convergence.
+
+\begin{theorem}[The normalized partial sums at the long end]\label{budgetsector}
+With $Y(\eta)=K_*+\eta^{3/2}\mathcal D(1/\eta)$ and the
+branch from the positive axis,
+\begin{equation}\label{budgetsectorbound}
+ Y(\eta)=O\big(|\eta|(1+|\log|\eta||)\big)
+       \quad\big(\eta\to0,\ |\arg\eta|\le2\pi/3\big).
+\end{equation}
+In particular
+\[
+ a_n=O((1+\log n)/n^2),\qquad
+ S_n=O((1+\log n)/n),\qquad M^2<\infty .
+\]
+Here $\sum_{n\ge1} a_n=-K_*$ with absolute convergence.
+\end{theorem}
+
+\paragraph{Why a complex cutoff needs care.}
+I give the details of the proof. It suffices first to work on
+the ray $\eta=\lambda e^{\mathrm i\theta}$, $\theta=2\pi/3$,
+$0<\lambda\ll1$. I use no stretch derivatives on this ray.
+Continue algebraic adjoints in the fixed real-parameter formula
+without conjugating the parameter. All norms and all counts
+use $\lambda$ in place of the positive $\eta$ in
+Theorem~\ref{effectiveend}; write
+$V=\lambda^{-2}$, $p=\lambda d_*$, $b=p+\lambda^2(\ell+1)^2$,
+$A_b=\sqrt{1+b}$ and $L_0=1+|\log\lambda|$.
+The direction weights use the actual $c_1=2$, $c_2=2\eta$.
+
+There are two different cutoffs. The high one must recover
+the prescribed finite part. I take the rational function
+\[
+ \rho_*(y)=\left(1-\left(\frac{y}{1+y}\right)^{32}\right)^{64},
+ \qquad R=\lambda^{-512}.
+\]
+The low one is used only to split a convergent sum of field
+derivatives. I prescribe spectral values and jets for it,
+not a nonholomorphic change of the physical spectrum.
+For example, a cutoff in the absolute value of a complex
+frequency need not have bounded second divided differences
+on three coalescing frequencies. Below I construct a cutoff
+whose divided differences do stay bounded.
+
+\paragraph{Slots on the ray.}
+For $0\le\arg\eta\le\theta$, every positive scaled frequency
+$y$ (including the square root of the scalar eigenvalue)
+has argument in $[0,\arg\eta]$. Indeed multiply the
+unscaled list in Theorem~\ref{throughcrossing} by $\sqrt\eta$
+and use the argument inequality there. On scalar slots
+\[
+ d=4\eta(Q_m+\eta m^2),\qquad
+ |d|\asymp b,\qquad |1+d|\asymp1+b .
+\]
+For the last assertion factor $1+d=(1+\alpha\eta)(1+\beta\eta)$
+with $\alpha+\beta=4Q_m$, $\alpha\beta=4m^2$.
+Both roots in this factorization are nonnegative since
+$Q_m\ge |m|$. Use $|1+z|\ge(1+|z|)/2$ in the sector.
+Thus $|\sqrt{1+d}-1|\asymp b/\sqrt{1+b}$ by rationalizing;
+the other branch has size comparable to $\sqrt{1+b}$.
+The end formulas obey the same size bounds for $1+|y|$,
+including $y=2\eta(\ell+1)$ at the extremes. A bounded
+change of labels preserves comparability of $1+|y|$.
+
+All zero-field spectral projections used for $L,D,Q$ are
+uniformly bounded. Indeed the gradient columns have size
+$O(\sqrt b)$ before division by $\sqrt d$; for curl use
+the physical projector and $(C+P)/\sqrt{1+d}$ on the
+interior physical space, as in Theorem~\ref{realrate}.
+The entries of $C$ are $O(A_b)$. For $Q$ also use the
+two scalar-gradient columns with signs $\pm\sqrt d$.
+The constant spin is read directly. This is a bound on
+algebraic projections, not an assumption of orthogonality.
+
+\paragraph{Remove the upper cutoff.}
+Use the Mellin formula before~\eqref{effcut} with $\rho_*$
+and the branch of $y$ just specified. The resulting response
+$Y_R$ satisfies $Y-Y_R=O(\lambda)$ on the ray. Here are the
+changes needed in that contour argument.
+
+The continuation of $\mathcal Z(t,z)$ with $-1/4\le\Re z\le5/4$
+is holomorphic in $z$ also for $|\arg t|\le\theta$.
+In fact the unscaled frequency squares lie in
+$|\arg d|\le\theta$ and the local limiting scalar
+$1-u^2+\eta u^2$ lies in the same sector. The local expansion
+and the two zeta subtractions in Theorem~\ref{globalseries}
+therefore continue on the open slit plane by working on
+compact subsets, as in Theorem~\ref{throughcrossing}.
+Both possible residues vanish by continuation from real
+stretch, including the one at $z=1$.
+
+On the two vertical edges and on the high horizontal segments
+one has, with $P_z=10+|\Im z|$,
+\[
+ |\mathcal Z(t,z)|\le C\lambda^{-100} P_z^{16}
+                              \exp(\theta|\Im z|).
+\]
+Indeed the unscaled block squares after division by $N^2$
+have moduli between $c\lambda$ and $C/\lambda$ by the slot
+bounds (on an interior light slot $b/\sqrt{1+b}\gtrsim
+\lambda(\ell+1)$). Surround this annular sector by doubling
+the outer radius, halving the inner one and increasing its
+half angle by $1/P_z$. The projection bounds give resolvent
+norm $O(P_z/\lambda)$ there. The local limiting matrices
+are scalar. The same contour works for the field, local
+spacing and midpoint increments of radius
+$H=c'\lambda^5/P_z$, by the perturbation estimate from
+\eqref{scaledA} in the proof of~\eqref{effcut} and a
+Neumann series. The power on this contour now costs the
+additional factor $O(\exp(\theta|\Im z|))$.
+The rest of the estimate is unchanged: field extraction
+costs $H^{-2}$, the subtracted midpoint error costs
+$O(H^{-4}N^{-4})$ times that bound for $N\ge2/H$,
+and the finite sums and zeta terms have the same majorants.
+
+For $s=2z$, integrate the Mellin transform of $\rho_*$ by
+parts once and rotate the integral of $y^s\rho_*'(y)$ to
+angle $\operatorname{sgn}(\Im s)5\pi/6$. Its absolute value
+is $O(\exp(-5\pi|\Im s|/6))$ in this strip, since the
+derivative vanishes to order 31 at zero, decays as
+$O(|y|^{-65})$ and the pole at $-1$ is not crossed.
+The factor $\eta^{-z}$ costs at most another
+$\exp(\theta|\Im z|)$ apart from its modulus power.
+There is exponential decay left since $2\theta<5\pi/3$.
+Thus Mellin inversion on the right edge, first for each
+block and then by absolute summation, gives the trace
+with test $y\rho_*(y/R)$. The residue at zero gives $Y-K_*$
+and the left edge costs $O(\lambda^{-100}R^{-1/2})$.
+This proves the asserted cutoff error.
+
+\paragraph{A cutoff flat in the unwanted derivative.}
+On the fixed ray I need an odd, compactly supported test
+$g(y)$, equal to $y$ near zero, zero on the heavy branches,
+with bounded divided differences through order eight on the
+signed frequency list, including repeats. At the positive
+extremes its prescribed first derivative must be the derivative
+along their ray divided by the tangent of that ray. I use
+the same jets on the scalar-gradient pair and on the two
+coupled spins of~\eqref{rateward}. All bounds must be
+independent of $\lambda$. Here is a construction.
+
+Write $\omega=e^{\mathrm i\theta}$. Near a sufficiently small
+fixed transition annulus the positive frequencies are
+described by either of two maps
+\[
+ D=y^2\quad\hbox{(scalar)},\qquad
+ D=y(y+2)\quad\hbox{(physical light)}.
+\]
+In both cases, writing $D=4\omega(a+\omega v)$ in real
+coordinates, the relevant points lie on the curves
+\begin{equation}\label{budgetcurves}
+ v=v_k(a)=\frac{(a-\lambda k(k+1))^2}{(2k+1)^2},
+ \qquad a\ge\lambda k(k+1),\qquad k=0,1,\ldots .
+\end{equation}
+Indeed $a=\lambda Q_m$ and $v=\lambda^2m^2$ for
+$k=\ell-|m|$. For the physical extreme take $k=0$ and
+$a=\lambda(\ell+1)$. In particular $0\le v\le a^2$ and
+$|D|\asymp a$ at small $a$. Conversely small $|D|$ forces
+small $a$ by the sector estimate. The two families approach
+directions $\theta/2$ and $\theta$, respectively. They and
+their negatives have disjoint angular neighbourhoods on a
+sufficiently small annulus. The heavy frequencies stay out
+of the whole small disk. One may therefore work separately
+in these two charts, then reflect.
+
+I construct a smooth cutoff to the required finite order in
+the complex coordinate $z=D/(4\omega)=a+\omega v$.
+Begin with a smooth function of $a$ equal to one below a
+small fixed number and zero above twice that number. Extend
+from the real line by its Taylor polynomial of order 64 in
+the imaginary displacement (at $\Re z$, not at $a$).
+Call the result $U$. Here and below
+$\partial_{\bar z}=(\partial_{\Re z}+\mathrm i\partial_{\Im z})/2$.
+Thus $\partial_{\bar z}U$ and its derivatives of orders
+$j\le16$ are $O(v^{64-j})$ near the ray $v=0$, by
+cancellation of consecutive Taylor terms. The change is
+confined to a fixed compact band of positive $a$ in the
+region $0\le v\le a^2$, allowing fixed collars.
+
+The following correction makes these derivatives zero
+\emph{on} every curve. On this band $v_k$ has uniformly
+bounded derivatives. Where $v_k>0$, the next lower curve,
+if present, satisfies
+\[
+ v_k-v_{k+1}\ge
+ v_k\left(1-\frac{(2k+1)^2}{(2k+3)^2}\right)
+ \ge c\, v_k^{3/2}.
+\]
+The last step uses $\sqrt{v_k}\le a/(2k+1)$. The same
+separation below the last curve holds from $v=0$.
+The complex quadratic polynomial
+$\phi_k(z)=z+\omega v_k(z)$ is a uniform local chart near
+the real parameter interval: $|v_k'|\le2a$ there and we
+chose the band small. In particular the charts are injective
+on thin strips by the bound $|\phi_k'-1|<1/2$.
+Use disjoint strips $\phi_k(u+\mathrm i s)$ with
+$|s|<c_0 v_k(u)^2$ where $v_k(u)>0$ and $u>\lambda k(k+1)$.
+Indeed the displacement is at most $2c_0v_k^2$ and the
+graphs have uniformly bounded slopes in the fixed real
+coordinates. The strip width is also smaller than the
+distance in parameter to the initial endpoint, by the
+square in~\eqref{budgetcurves}. Take a common small $c_0$.
+
+In the inner half of each strip replace $U\circ\phi_k$ by
+\[
+ \sum_{j=0}^{32}\frac{(\mathrm i s)^j}{j!}
+       \left(\frac{\dd}{\dd u}\right)^j U(\phi_k(u)).
+\]
+Interpolate the difference to zero using a fixed smooth
+cutoff in $s/(c_0v_k(u)^2)$, zero already near both edges.
+Here is the uniformity check. On the strip $\Im\phi_k$
+is $O(v_k)$. At $s=0$ the difference of the two jets
+through order 16 is $O(v_k^{48})$, by replacing a normal
+derivative by $\mathrm i$ times a tangential derivative
+plus the $\partial_{\bar z}$ error. For derivatives of
+order $j\le12$ the same difference throughout the strip
+is $O(v_k^{48}+|s|^{17-j})$ by Taylor's formula with bounded
+derivatives. Each derivative of the interpolating cutoff
+costs at most a factor $C/v_k^2$ by the chain rule.
+Thus the correction through order 12 tends to zero at the
+cusps, with bound $O(v_k^{48-2j}+v_k^{34-2j})$ at order
+$j$. Extension by zero is $C^{12}$ with uniform bounds.
+At the centre of the strips the new $\partial_{\bar z}$
+vanishes with all derivatives through order ten. This holds
+also on the real ray. For each $\lambda$ only finitely many
+curves occur in the band.
+
+Pull back by the two holomorphic charts and multiply the
+cutoff by $y$. Glue with $y$ inside and zero outside,
+using a smooth angular partition constant on the smaller
+neighbourhoods of the two families. More explicitly, take
+the chart transitions at comparable small $|y|$, so inside
+either angular neighbourhood $\Re(D/(4\omega))$ is
+comparable to $|y|^2$ or $|y|$, respectively. Interpolate
+to an ordinary radial cutoff only off these neighbourhoods.
+Reflect by oddness. This gives $g$ as required, with
+$\partial_{\bar y}g$ vanishing through order ten on every
+spectral point, including the whole extreme ray where
+the cutoff varies. In particular the tangential derivative
+has the asserted normalization.
+
+For clarity, the divided differences are those of the
+values and their pure complex derivatives. The Cauchy
+integral with area density $-\partial_{\bar z}g(z)/\pi$
+and kernel $(z-y)^{-1}$ reproduces $g(y)$ by integrating
+on the complement of a small circle about $y$. For its
+order-$j$ divided difference use the product of $j+1$
+such denominators, with one numerator density, by partial
+fractions. At repeats this follows by the same small-circle
+formula for the pure derivatives, since the jets there are
+holomorphic through the required order. Uniform boundedness
+for $j\le8$ follows by bounding the numerator by $C$ times
+the tenth power of the distance to the nearest node on
+the fixed support. The construction is only a device for
+assigning jets in algebraic formulas. It is not a holomorphic
+compactly supported function.
+
+\paragraph{Using the jets.}
+For a squared frequency put
+\[
+ a(d)=y\rho_*(y/R)-g(y),\qquad y=\sqrt d
+\]
+on the sheet $0\le\arg d\le2\theta$, with the root in
+$[0,\theta]$ in argument. Use jets of this composition and
+zero jets through order eight at $d=0$. Near zero its size
+is $O(|d|^{33/2})$ with the corresponding derivative bounds.
+The unscaled and scaled roots agree after multiplication by
+$\sqrt\eta$ by the sector calculation above.
+For a string of order $j\le8$ on neighbouring labels the
+divided difference of $a$ costs
+\[
+ O\big(A_b^{1-2j}(1+A_b/R)^{-32}\big).
+\]
+For bounded arguments this follows from the area formula
+on a compact annulus for the cutoff part, with the same
+vanishing jets after pullback. Use a fixed angular extension
+off the sheet, which has an angular gap $2\pi-2\theta>0$.
+At zero the vanishing order of the difference permits a
+$C^{12}$ extension by this same angular cutoff. For large
+arguments their moduli are comparable to $A_b^2$ and the
+rational multiplier gives the displayed decay. If the nodes
+lie in a sufficiently small common disk use Cauchy's formula
+on a slightly larger one on the sheet extended into the gap.
+Otherwise order two nodes at distance at least $c A_b^2$
+first and last and apply the divided-difference recursion
+inductively. The corresponding estimate for $g$ is bounded
+on bounded slots and zero past a fixed size.
+
+All derivative identities used in the following calculation
+are finite spectral-jet identities at zero field. To justify
+their use without a varying nonholomorphic functional calculus,
+interpolate the prescribed jets by a polynomial on every
+finite set of nodes reached in a matrix entry. The multiplication,
+commutator and projection identities are exact for polynomials;
+the value of a string depends only on the listed jets.
+For a squared-to-signed substitution use composition of the
+jets, and for the Pauli difference use the same function
+at the two sets of nodes. No derivative of a spectral
+interpolant with respect to stretch is taken.
+
+\paragraph{The estimates after the split.}
+Here are the details linking the construction to the real
+proofs. For the smooth test $a$ use the diagonal commutation
+argument of~\eqref{effsmooth}. The scalar phase now acts
+by similarity, not unitarily, but the two diagonal factors
+still cancel. Only its first two field derivatives at zero
+are used. These are finite-band multipliers. The coordinate
+identities, including the extra commutation of $q_1$, are
+unchanged with complex coefficients. Consequently a pair of
+field insertions still supplies $|c_i|^2$ and four orders
+of decay. The net slot bound before left multiplicity is
+\[
+ C |c_i|^2 A_b^{-3}(1+A_b/R)^{-32}.
+\]
+The starting sums converge absolutely, also before moving
+the multipliers, because of the extra high-frequency decay.
+By~\eqref{effcount} the smooth $L,D$ traces cost
+$O(|c_i|^2 V L_0)$ and the full first-order $g(Q)$ trace
+costs $O(|c_i|^2 V)$, as in~\eqref{efffirst}.
+
+For the moving correction the linear kernel $a'(d)/d$ and
+its first divided difference have orders $-3,-5$ in $A_b$,
+with the extra decay at infinity. For the quadratic correction
+two column factors cost $O(|c_i|^4/|d_m|)$ and the divided
+difference of $a'$ has order $-3$. These statements also
+follow by the same jets, with at most two more powers lost
+at zero from $|d|^{33/2}$. Unlike a compact plateau the
+smooth difference need not vanish on small slots. Use
+$\sum_{b\le1}'|d_m|^{-1}=O(V)$ on \emph{all} positive-spin
+scalar columns there, as in the proof of~\eqref{effmiddle}.
+The constant spin is removed in the original frame.
+Thus the smooth contribution to $Y_R$ is $O(\lambda L_0)$.
+
+Let $Z_i$ now denote the two low responses with squared
+test $g(\sqrt d)$ in place of the real low test.
+On sufficiently small slots, including all bounded shifts,
+$g(y)=y$. At larger contributing sizes $b$ is bounded
+above and away from zero, so all scalar inverses and
+the needed divided differences are bounded. In the axial
+calculation the interior diagonal multiplier in
+Theorem~\ref{realrate} differs from one by $O(p)$ at small
+size: $|d_m|=O(p)$ and $|\eta|m^2/Q_m=O(p)$.
+After cancellation of the limiting term the slot cost is
+$O(\lambda d_*^{-2})$, also at an extreme by its affine
+formula. The other axial terms cost at most $O(\lambda^3/p^2)$
+by the scalar denominator and the light-heavy separation.
+Use~\eqref{effsmall} and count $O(V)$ intermediate slots.
+This gives $K_*+\eta^3Z_1/4=O(\lambda L_0)$.
+
+For the transverse trace use~\eqref{signeddiff} with $g$.
+For a mixed pair of heavy and light curl signs with a
+nonzero test there is a fixed gap to the heavy frequency.
+Extremes have no link to positive interior light slots;
+each couples only to the adjacent heavy slot. Thus the
+signed kernel can be used entry by entry: for an unlinked
+pair no quotient of conflicting sign choices is needed.
+For two interior light arguments use the bounded test jets
+off the small slots, or the exact square-root derivative
+on small slots. The axial row of an interior light projection
+is $O(\sqrt p)$ there on both sides, by the middle equation
+and its algebraic transpose. Hence the spin product costs
+$O(p)$ and the quadratic terms of~\eqref{signeddiff}
+cost $O(\lambda^2/p^2)$ per small slot. The quadratic
+deleted-block correction costs $O(\lambda^2/p)$ there.
+Throughout, a squared matrix element in a real trace
+means the product of its two algebraic entries on continuation,
+bounded by their absolute values.
+
+The remaining linear terms still combine as in~\eqref{ratelinear}
+because $g$ is odd with the corresponding jets. With
+$h(y)=g'(y)/y$ off zero, the exact identity~\eqref{rateward}
+holds by similarity and the same diagonal argument. The
+spin change is fixed independently of $\eta$. The weighted
+inverse estimate~\eqref{effinv} holds with $r=\sqrt p$:
+use the two light projection rows, the bounded heavy inverse,
+and the column $TD^{-1}$ with transverse size $O(1/r)$
+and axial size $O(1)$. The scalar diagonal vanishes exactly.
+Between inverse weights the transverse, axial and deleted
+insertions therefore cost respectively
+$O(1/r),O(1/p),O(\lambda/r^3)$. On small slots $h=1/y$.
+With the outer factors included the deleted term costs
+$O(\lambda^2/r^4)$; the two surviving Pauli costs are
+\[
+ O\left(\frac{\sqrt\lambda}{r}\frac{\lambda}{p}
+                 \frac{\sqrt\lambda}{r}\right),
+ \qquad
+ O\left(\frac{\sqrt\lambda}{r}
+                 \left(\frac{\sqrt\lambda}{r}\right)^3\right).
+\]
+Both are $O(d_*^{-2})$. Here two transverse insertions
+in the quadratic term have zero auxiliary trace before
+estimation. On intermediate slots use the endpoint divided
+differences of $h$ through order three, bounded by the
+cutoff construction away from zero, giving $O(\lambda^2)$
+per slot. Cut the small and large ranges by the starting
+label before the auxiliary trace, independently of its
+two indices. At spins $0,1/2$ the only $O(1/\lambda)$
+diagonal inverse at zero spin is transverse and drops out
+against $M$ of~\eqref{rateward}; the scalar zero is assigned
+zero. The other weighted entries give $O(1)$ in total
+with the exterior factors, exactly as in Theorem~\ref{realrate}.
+
+For the sign restoration at an extreme, $v=2+2\eta\ell$,
+$w=2\eta(\ell+1)$ still satisfy $|v-w|\ge1$ at small
+$\lambda$. The rational correction after the term $-c$
+has order $O(|c|^2/|w|)$ on the support as before.
+The only sum not covered by the slot estimates is again
+$\sum_{n\ge3}(1-1/n)g'(\eta n)$. On this ray
+$\partial_{\bar y}g=0$, so
+\[
+ \int_0^\infty g'(\omega v)\,\dd v
+       =\omega^{-1}\big(g(\omega\infty)-g(0)\big)=0 .
+\]
+The variation is uniformly bounded by the construction.
+The rectangle error and harmonic sum cost $O(L_0)$.
+All these estimates give $Z_2=O(L_0)$, and hence
+\[
+ Y=K_*+\eta^3 Z_1/4-\eta Z_2/4+O(\lambda L_0)
+                   =O(\lambda L_0)
+\]
+on the ray. Reflection gives the other ray.
+
+\paragraph{Between the rays and back to the coefficients.}
+The same subtracted block estimates used on the Mellin
+contour give polynomial growth at the vertex throughout
+the closed sector: at the removable point $z=0$ use a small
+circle in $z$ to avoid the zeta pole. Divide $Y$ by
+$\eta(1-\log\eta)$ at small radius and multiply by
+$\exp(-\epsilon/\sqrt\eta)$ with $\epsilon>0$.
+Since $\Re(1/\sqrt\eta)\ge1/(2\sqrt{|\eta|})$, the product
+tends to zero at the vertex. Apply the maximum principle
+on a sector truncated at a fixed small outer radius and
+then send $\epsilon$ to zero. This proves~\eqref{budgetsectorbound}.
+
+For $S_n$ take the coefficient of $x^n$ in $Y(1-x)/(1-x)$.
+For $a_n$, $n>0$, take the coefficient in $Y(1-x)$.
+Deform the coefficient contour in the slit $x$-plane of
+Theorem~\ref{throughcrossing} to the two segments
+$x=1-r\exp(\pm 2\pi\mathrm i/3)$ from $r=1/n$ to a small
+fixed radius, a connecting inner arc on the side containing
+$x<1$, and the long outer circle centred at zero through
+the two far ends. The outer contribution is exponentially
+small. On the segments $|x|^2=1+r+r^2$, so the two
+integrands are bounded by
+$C e^{-cnr}r^j(1+|\log r|)$ for $j=0,1$ respectively.
+On the inner arc $|x|^{-n-1}$ is bounded and its length is
+$O(1/n)$. Integration gives the stated coefficients.
+Absolute convergence and $Y(0)=0$ give the endpoint identity.
+This finishes the proof.\hfill$\square$
+
+\paragraph{A direct reading of the remaining norm.}
+The same estimate gives a boundary integral for the unknown
+number, without a Taylor truncation error on the right:
+\[
+ M^2=\frac1{2\pi}\int_{-\infty}^{\infty}
+ \left|\,tK_*+t^{-1/2}\mathcal D(t)
+     -\sum_{n=0}^{36}S_n(1-1/t)^n\,\right|^2
+                 \frac{\dd y}{1/4+y^2},\qquad t=1/2+\mathrm i y .
+\]
+In fact $x=1-1/t$ parametrizes the unit circle and the
+absolute angular differential is $\dd y/|t|^2$. On radial
+circles increasing to one the squared integrands in angle
+are dominated near angle zero by
+$C(1+|\log|\arg x||)^2$, by~\eqref{budgetsectorbound}.
+Integrate the squared Taylor series on each circle and
+pass to the limit. The endpoint subtraction is essential:
+the two large terms inside the modulus are to be combined
+before estimating the integral.
+
+\begin{plain}
+I now have a convergent sum for which $0.15$ in norm would
+settle the excess, while $3$ in the same norm would settle
+the order. Convergence gives neither number. The finite
+comparisons do not test the sector argument or estimate the
+uncomputed tail.
+\end{plain}

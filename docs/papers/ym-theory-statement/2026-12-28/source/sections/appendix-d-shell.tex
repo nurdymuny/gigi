@@ -1,0 +1,578 @@
+\clearpage
+\subsection{The first physical shell and the comparison at one energy}
+\label{sec:coupledshell}
+
+At $t=3$, the question for Statement~\ref{b:m3} is not which
+of two close notes is lower. It is how far the whole group can
+move and whether anything else can join it. Take $SU(2)$,
+$s=1$ in the vacuum chart, $g=g(R)$, and use the reduced units
+of this appendix. Set
+\[
+ v=1/\sqrt3,\qquad a=2v,\qquad b=11v/5 .
+\]
+I count excitations from the exact vacuum, with multiplicities.
+In the free physical space there are three at $a$. The next
+one costs $(\sqrt{33}-1)v/2>2.37v$ by the free count in
+Theorem~\ref{exclmode}. I do not restrict the competing states
+to spatial singlets.
+
+I distinguish three operations. Decreasing the proper time in
+a contraction changes a perturbative coefficient. Eliminating
+a band of a compressed interacting Hamiltonian changes a
+resolvent. Changing the spatial regulator changes the physical
+Hilbert space and Hamiltonian. A bound on either of the first
+two changes is not, by itself, a bound on the third.
+
+\paragraph{The oscillation frequency, not just zero frequency.}
+Take the fixed-slice vertices of Section~\ref{sec:thermcoeff},
+with its mean-zero scalar inverse, ordering and vacuum
+subtraction. Use its proper-time prescription on the fast
+contractions. Define
+\[
+ \omega=2v,\quad k=\omega^2=k_2,\quad
+ \delta p_\sigma=\PP_2(\sigma,k)-\PP_2(\sigma,0),\quad
+ G_\sigma=b_\sigma-d_\sigma-\delta p_\sigma ,
+\]
+where $b_\sigma,d_\sigma$ are the two weights of
+Corollary~\ref{dresscluster}, not a thermal trace.
+Here $\omega$ is in Yang--Mills units, while $a$ is the
+energy of two quanta in reduced units.
+
+\begin{prop}[The coupled second-order shell]\label{shcoeff}
+In charge order $0,+2,-2$ the complete
+degree-two correction to the excitation matrix, including
+the slow term, is
+\begin{equation}\label{shformula}
+  S_\sigma=g^2\diag(-16/3,0,0)+8g^2 v G_\sigma I_3 .
+\end{equation}
+For $\sigma_m=4^{-m}$, $m\ge0$,
+\[
+ \sup_{\sigma_m/4\le u\le\sigma_m}
+       \|S_u-S_{\sigma_m}\|\le Cg^2\,2^{-m}.
+\]
+This is an estimate of a coefficient, with the factor $g^2$
+included. There is no bound on the perturbation remainder in
+this assertion.
+\end{prop}
+
+\newpage
+\begin{proof}
+First take complete finite mode sets. In the vacuum-subtracted
+second-order expression in Theorem~\ref{common}, pure fast
+vertices cancel against the vacuum. A homogeneous pair cannot
+source a nonconstant leg. A slow--slow Coulomb charge is
+constant and is removed before the scalar inversion.
+Consequently the mixed terms act on one occupied quantum
+at a time. The determinant contributes only a constant at
+this order. Colour, transverse rotations and the reflection
+make the transverse quadratic scalar on each one-particle
+copy. The two-particle contraction therefore gets twice the
+same one-body coefficient, not its square. The slow term is
+the vacuum-chart calculation of Statement~\ref{b:origin}.
+
+To find that common term, take a unit transverse external
+direction $U$. Both internal legs of a mixed cubic are fast.
+The free minimum satisfies
+$\Omega_*/\omega=(\sqrt{33}-3)/2>1$ here. Hence
+$\Delta=\Omega_i+\Omega_j>2\omega$ on every such pair.
+There is no near-energy omission. In particular both fractions
+in~\eqref{thexchange} occur:
+\[
+ \frac{1}{\Delta-\omega}+\frac{1}{\Delta+\omega}
+       =\frac{2\Delta}{\Delta^2-k}.
+\]
+The second fraction survives subtraction of the vacuum.
+The products with a homogeneous field preserve the spatial
+sector, so the nonconstant part of~\eqref{thward} uses just
+the nonconstant scalar inverse, with no projection through
+the middle of a product.
+
+Let $m_U$ denote the fast part of the one-body coefficient
+per $\epsilon^2$ in Yang--Mills units. Apply~\eqref{thward}
+and~\eqref{thbubble} to the direct and exchange terms. The
+constant in the exponential in $r x(1-x)k$ supplies the
+magnetic double insertion. The rest, \emph{without} truncating
+the exponential, gives $-k\PP_2(\sigma,k)$ by the definition
+preceding~\eqref{dressdynamic}. Thus
+\[
+ 2\omega m_U=\HH_2(\sigma)-k\{\PP_2(\sigma,k)-\CC_2(\sigma)\}
+             =kG_\sigma .
+\]
+The two logarithms cancel. Two occupied quanta and the factor
+one half for reduced energy give $\epsilon^2 m_U=8g^2vG_\sigma$.
+This identifies the coefficient by contraction, without
+identifying a response pole with an exact eigenvalue.
+
+Finally~\eqref{dressrate} gives a limit with error
+$O(\sqrt\sigma)$ for $b_\sigma-d_\sigma$ and
+\eqref{dressdynamic} gives error $O(\sigma)$ for $\delta p_\sigma$.
+Compare both endpoints to the same limit. This also controls
+all intermediate proper times.
+\end{proof}
+
+The new information relative to a difference of charges is the
+size of the common term. A divergent shift of the whole group
+would have been invisible in that difference.
+
+\newpage
+\paragraph{The exact Hamiltonian at a fixed cutoff.}
+I now stop expanding in $g$. Let $H$ act on the whole
+physical space at this cutoff. Assume a simple vacuum
+$\Omega$, lower semiboundedness, self-adjointness and compact
+resolvent. Work with $K=H-E_0$ on $\Omega^\perp$.
+One actual operator with these properties is~\eqref{dvlink},
+including every plaquette and with the Gauss constraint
+imposed. No separation into cells or conservation of fast
+particle number is used below.
+
+Take a finite-rank orthogonal projection $P$ with range in
+$\operatorname{Dom}K$, $Q=I-P$, and write
+\[
+ A=PKP,\qquad B=QKP,\qquad C=QKQ
+\]
+on the indicated spaces, using the restricted closed form
+for $C$. The off-diagonal operator is bounded at this fixed
+cutoff. Suppose $C\ge L>a$. With $I_P$ also denoting inclusion
+when needed, set
+\[
+ U=-(C-a)^{-1}B,\quad J=I_P+U,\quad M=J^*J=I+U^*U,\quad
+ V=UM^{-1/2}.
+\]
+The high part of $Jx$ minimizes the form of $K-a$ at given
+$P$ component $x$. The same extension also changes the norm
+in which an energy is measured. Define the isometric compression
+\begin{equation}\label{shanchor}
+ T=M^{-1/2}J^*KJM^{-1/2}
+ =aI+M^{-1/2}\{A-aI-B^*(C-a)^{-1}B\}M^{-1/2}.
+\end{equation}
+
+\begin{theorem}[The remainder after matching the norm]\label{shnorm}
+For real $\lambda=a+d<L$, put
+$F(\lambda)=A-\lambda I-B^*(C-\lambda)^{-1}B$. Then
+\begin{align}
+ M^{-1/2}F(\lambda)M^{-1/2}
+   &= T-\lambda I-\mathcal R(\lambda),\label{shidentity}\\
+ \mathcal R(\lambda)&=d^2 V^*(C-\lambda)^{-1}V,\qquad
+ 0\le\mathcal R(\lambda)\le \frac{d^2}{L-\lambda}I .\nonumber
+\end{align}
+Let $I_j$ be disjoint energy intervals of $C$, with lower
+ends $L_j\ge L$. Insert $\mathbf1_{I_j}(C)$ in the resolvent
+to define $\mathcal R_j$. Then
+\begin{equation}\label{shbands}
+ \sum_j(L_j-\lambda)\mathcal R_j(\lambda)\le d^2 I .
+\end{equation}
+No uniform bound on $\|B\|$ or $\|U\|$ is required.
+\end{theorem}
+
+\newpage
+\begin{proof}
+The reduction is the Feshbach--Schur complement
+\cite{shellfeshbach}. For completeness, completing the square gives
+\[
+ \langle (x,y),(K-\lambda)(x,y)\rangle
+ =\langle x,F(\lambda)x\rangle+
+   \|(C-\lambda)^{1/2}(y+(C-\lambda)^{-1}Bx)\|^2
+\]
+as forms. This triangular change and the congruence by
+$M^{-1/2}$ preserve the number of negative directions and
+the nullity. Thus strict and non-strict counts both transfer.
+With $G=(C-a)^{-1}$ the exact resolvent identity reads
+\[
+ (C-\lambda)^{-1}=G+dG^2+d^2G(C-\lambda)^{-1}G .
+\]
+The linear coefficient in $F$ is $-I-B^*G^2B=-M$.
+After the congruence it is exactly $-I$, proving
+\eqref{shidentity}. Now $V^*V=I-M^{-1}\le I$. The spectral
+theorem on each interval and orthogonality give
+\[
+ \sum_j(L_j-\lambda)\mathcal R_j
+ \le d^2 V^*\Big(\sum_j\mathbf1_{I_j}(C)\Big)V
+ \le d^2 I .
+\]
+The same proof works for countably many intervals by monotone
+limits of quadratic forms.
+\end{proof}
+
+For an energy band starting at $L_j=8v\,2^j$ and
+$0\le\lambda\le b$, this proves
+\[
+ \|\mathcal R_j(\lambda)\|
+       \le \frac{|\lambda-a|^2}{5.8v}\,2^{-j}.
+\]
+If the level is within $Ag^2$ of $a$ the bound is
+$A^2g^4\,2^{-j}/(5.8v)$. This statement alone must not be
+used to put the level there. Below I give an induction
+that does not assume that location at the new cutoff.
+
+\paragraph{What the normalization buys.}
+At fixed $P$ the derivative of the eliminated term can be
+large. It is the squared norm of exactly the part of the
+state left out of $P$. It need not be estimated separately
+in the remainder. Its effect on $T$ has not been discarded:
+$M$ occurs on both sides of the matrix in~\eqref{shanchor}.
+In particular the estimate does not bound $T$ by the free
+Hamiltonian. A band in~\eqref{shbands} is a band of $C$,
+not a promise that a spatial harmonic with that label has
+that energy.
+
+\newpage
+\subsection{An electric cutoff inside the coupled link theory}
+\label{sec:shlink}
+
+Can the complement in Theorem~\ref{shnorm} actually be made
+expensive without knowing the excited states? On the full link
+Hamiltonian~\eqref{dvlink} the answer is yes. This is an
+\emph{internal} cutoff at a given spatial resolution. For work
+on local quantum-number truncation, including isolated
+eigenstates, see Tong et al.~\cite{shelltong}. I need the
+whole low spectral subspace, without an isolation hypothesis
+at its upper end.
+
+In this subsection $K=H-E_0$ includes the vacuum. Write
+$n_e=2j_e$ for the integer electric label on link $e$ and
+$-\Delta_e=c\,n_e(n_e+2)$ on that representation, with
+$c>0$ determined by the metric. For $n\ge0$ let
+\[
+ Q_e(n)=\mathbf1_{\{n_e\ge n\}},\quad
+ u_e=z^{-2}\sum_{p\ni e}b_p,\quad
+ l_e(n)=z^2a_ec\,n(n+2)-2u_e,\quad
+ \Pi_E=\mathbf1_{[0,E]}(K).
+\]
+Use $Q_e(n)=I$ for $n<0$. These projections respect Gauss'
+law. Take $q_0\ge1$ integral as in~\eqref{dvlink}.
+
+\begin{theorem}[Local electric tail of a full physical band]\label{shlinktail}
+On the gauge-invariant space, whenever $l_e(n)>E\ge0$,
+\begin{equation}\label{shtail}
+ \|Q_e(n)\Pi_E\|
+ \le \frac{u_e}{l_e(n)-E}\,\|Q_e(n-q_0)\Pi_E\| .
+\end{equation}
+If every incident face traverses $e$ just once, one can replace
+$2u_e$ by $u_e$ in $l_e$. Neither bound includes the vacuum
+energy of the rest of the lattice.
+\end{theorem}
+
+\begin{proof}
+Remove the electric term on $e$ and all faces meeting that
+link. Denote the ground energy on the remaining links, before
+gauge projection, by $E_{-e}$. Their scalar Schr\"odinger
+operator has a unique positive ground state by ellipticity on a
+compact connected product, also for a disconnected graph.
+It is gauge invariant by uniqueness and positivity. Extend it
+constantly on $e$. This is an admissible physical trial state.
+Each removed face term is between zero and $2z^{-2}b_p$.
+Thus $E_0\le E_{-e}+2u_e$. In the single-traversal case its
+trace part averages to zero by Haar integration over $e$, giving
+$E_0\le E_{-e}+u_e$.
+
+\newpage
+On $\operatorname{ran}Q_e(n)$, positivity of the same face
+terms gives $H\ge E_{-e}+z^2a_ec\,n(n+2)$ in form sense.
+Subtracting the trial bound proves the claimed local floor.
+It does not require an eigenstate to factor over the links.
+
+Write $Q=Q_e(n)$ for the moment. Only multiplication by
+\[
+ W_e=-z^{-2}\sum_{p\ni e} b_p\,\tfrac12\tr U_p
+\]
+can connect the two sides of $Q$; $\|W_e\|\le u_e$.
+A fundamental matrix entry or its dual changes $n_e$ by one
+up or down, omitting the negative label. This is the $SU(2)$
+tensor product rule, equivalently the character identity
+$2\cos\theta\sin((n+1)\theta)=\sin((n+2)\theta)+\sin(n\theta)$
+after division by $\sin\theta$. Each face has at most $q_0$
+such factors. Consequently $Q W_e(I-Q)$ vanishes on
+$n_e<n-q_0$.
+
+Let $C_e$ be the compression of $K$ to $Q$, $D$ its restriction
+to $\Pi_E$, and $X=Q|_{\operatorname{ran}\Pi_E}$. Then
+\[
+ C_eX-XD=-QW_e(I-Q)|_{\operatorname{ran}\Pi_E}=:Y.
+\]
+The electric projection preserves the kinetic domain and the
+potential is bounded. Since $C_e\ge l_e(n)>E\ge D$,
+\[
+ X=\int_0^\infty e^{-s C_e}\,Y\, e^{sD}\,\dd s .
+\]
+Indeed differentiate $e^{-sC_e}Xe^{sD}$ and integrate, using
+the strict separation at infinity. The integrand has norm
+at most $e^{-s(l_e(n)-E)}u_e\|Q_e(n-q_0)\Pi_E\|$.
+This proves~\eqref{shtail} in operator norm, without summing
+over eigenstates or dividing by any spacing inside the band.
+\end{proof}
+
+\paragraph{An explicit choice.}
+Let $N_\ell$ count links. Choose an integer $n_0\ge1$ so that
+\[
+       \min_e\{z^2a_ec\, n_0(n_0+2)-4u_e\}> E .
+\]
+For $n=n_0+h q_0$, $h\ge0$ integral, every factor in the
+$h+1$ iterations of~\eqref{shtail} is at most $1/2$.
+For the simultaneous box $P_n=\prod_e(I-Q_e(n))$,
+\begin{equation}\label{shbox}
+ \|(I-P_n)\Pi_E\|\le\eta_h:=\sqrt{N_\ell}\,2^{-h-1}.
+\end{equation}
+This uses the commuting projection inequality
+$I-P_n\le\sum_eQ_e(n)$, not independence of the links.
+
+\newpage
+\begin{cor}[Two uses of the same box]\label{shlinkbox}
+First take $E=2L$ with $L>a$ and $\eta_h^2\le1/2$.
+In the vacuum complement use for $P$ the orthogonal projection
+onto the image of $\operatorname{ran}P_n$ under
+$I-|\Omega\rangle\langle\Omega|$. Then $C\ge L$ in
+Theorem~\ref{shnorm}. Enlarging this trial space in the
+operator domain is allowed.
+
+Second, for arbitrary $E\ge0$, $\eta_h<1$, let
+$\lambda_i$ and $\lambda_i^{(n)}$ be the ordered eigenvalues
+of $H$ and its physical compression to $P_n$, starting at
+$i=0$. Put $U_{\rm tot}=z^{-2}\sum_p b_p$. For every
+$\lambda_i-E_0\le E$,
+\begin{equation}\label{shritz}
+ 0\le\lambda_i^{(n)}-\lambda_i
+ \le \frac{E\eta_h^2+U_{\rm tot}\eta_h}{1-\eta_h^2}.
+\end{equation}
+The same right side bounds the absolute error in each
+excitation after subtracting the respective vacua.
+\end{cor}
+
+\begin{proof}
+A vector $y$ in the first complement is orthogonal to the
+vacuum and to the original box. Taking the adjoint
+in~\eqref{shbox} gives $\|\Pi_{2L}y\|\le\eta_h\|y\|$.
+Thus $\langle K\rangle_y\ge 2L(1-\eta_h^2)$ for unit $y$.
+
+For the second claim take any unit vector $x$ in the span
+through level $i$. Write $p=P_nx$, $q=x-p$,
+$e_i=\lambda_i-E_0$. Then $\|p\|^2\ge1-\eta_h^2$,
+$\|Kx\|\le e_i$ and only the trace parts of the potential
+couple $p$ to $q$. Therefore
+\[
+ \langle p,Kp\rangle
+  =\operatorname{Re}\langle p,Kx\rangle-
+   \operatorname{Re}\langle p,Kq\rangle
+  \le e_i+U_{\rm tot}\eta_h .
+\]
+Projection is injective on this span. Divide and apply
+min--max in both directions. The two nonnegative eigenvalue
+errors are in the same interval, so subtracting them costs
+at most its length.
+\end{proof}
+
+At spatial step $m$ one can make~\eqref{shritz} at most
+$\delta_m=g^2 2^{-m}$, for $g>0$, by requiring
+$\eta_h\le\min\{1/2,\delta_m/[2(E+U_{\rm tot})]\}$ for
+$E>0$. This choice allows all weights and $z$ to run.
+The box grows with them. It gives a summable
+\emph{representation truncation error}, not convergence of
+the sequence of spatial lattices.
+
+\clearpage
+\subsection{A one-energy test for the physical shell}
+\label{sec:shstep}
+
+The following test does not ask for an upper bound on the
+full trace ratio in~\eqref{exclup}. It tests the rest of the
+physical space by a lower form bound instead. In particular
+it does not claim that four low levels determine that ratio.
+
+Let $H_m$ be the physical Hamiltonian at the $m$th spatial
+cutoff, in common reduced units after the coupling and speed
+have been fixed by the same prescription throughout. Assume
+the operator hypotheses of Theorem~\ref{shnorm}. Write
+$e_{m,1}\le e_{m,2}\le\cdots$ for the excitations, excluding
+the vacuum. Set
+\[
+ b_m=b+0.10v\,2^{-m},\qquad c_*=2.10v,\qquad L_m=8v\,2^m .
+\]
+On the \emph{new} vacuum complement at step $m+1$ choose
+$P$ as in Theorem~\ref{shnorm} with $C\ge L_m$. For links,
+Corollary~\ref{shlinkbox} supplies one such choice. In its
+normalized space split $T$ of~\eqref{shanchor} into three
+trial directions and the rest:
+\[
+ T=\begin{pmatrix}X&Y^*\\Y&Z\end{pmatrix},\qquad
+ D_m=\diag(e_{m,1},e_{m,2},e_{m,3}).
+\]
+Use an isometry from the previous three states to the trial
+directions. A change of basis transports $D_m$ too. Taking
+the new unknown eigenstates as the trial directions would
+not give an independent test.
+
+\begin{theorem}[Sufficient adjacent-cutoff estimates]\label{shstep}
+Assume $|e_{0,i}-a|\le C_0g^2$ for $i=1,2,3$ and
+$e_{0,4}\ge b_0$. Suppose at each step, given these three
+old levels in $[a-v/20,a+v/20]$ and $e_{m,4}\ge b_m$, one
+can make the above choice and prove
+\begin{align}
+ Z&\ge (b_m-0.03v\,2^{-m})I,\label{shrest}\\
+ \|X-D_m\|+\|(Z-c_* I)^{-1/2}Y\|^2
+        &\le \epsilon_m,\qquad
+ \sum_{m\ge0}\epsilon_m\le C_1 g^2 .\label{shmatch}
+\end{align}
+The nonnegative budgets and constants are uniform in the
+ending cutoff. For sufficiently small $g$ the first three
+excitations converge, remain within $O(g^2)$ of $a$, and
+$e_{m,4}\ge b_m$ at every step. In particular, if
+$\epsilon_m\le C_2g^2 2^{-m}$, then for $i=1,2,3$
+\[
+       |e_{m+1,i}-e_{m,i}|\le (C_2g^2+C_3g^4)2^{-m}.
+\]
+\end{theorem}
+
+\newpage
+\begin{proof}
+Write $\mu_i$ for the ordered eigenvalues of $T$. Given the
+old bounds, the first three eigenvalues of $X$ lie below
+$c_*$ for small $g$. Min--max on the three directions gives
+$\mu_i\le e_{m,i}+\|X-D_m\|$ for $i\le3$. For the reverse
+inequality eliminate $Z$ at $\mu_i<c_*$. Since
+\[
+ 0\le Y^*(Z-\mu_i I)^{-1}Y
+     \le Y^*(Z-c_*I)^{-1}Y ,
+\]
+the non-strict count gives $\mu_i\ge e_{m,i}-\epsilon_m$.
+This argument uses order with multiplicities, not a
+differentiable choice of eigenvectors.
+
+Next test the full operator at $b_{m+1}$. By~\eqref{shidentity}
+the loss on the entire normalized space is at most
+\[
+ \frac{(b_{m+1}-a)^2}{L_m-b_{m+1}}
+ \le\frac{0.09}{5.7}\,v\,2^{-m}<0.02v\,2^{-m}.
+\]
+On the complement of the three directions this leaves
+$T-b_{m+1}I-\mathcal R(b_{m+1})$ strictly positive:
+the available margin before that loss is
+$(0.10-0.03-0.05)v\,2^{-m}$. Thus at most three
+excitations can be at or below $b_{m+1}$. There are at least
+three by the isometric trial space in~\eqref{shanchor}.
+
+For $i\le3$ put $\lambda=e_{m+1,i}$. The same trial space
+and the non-strict count at $\lambda$ give
+\begin{equation}\label{shordered}
+ 0\le\mu_i-\lambda
+       \le\frac{(\lambda-a)^2}{L_m-\lambda}.
+\end{equation}
+If $\lambda\ge a$, then $|\lambda-a|\le|\mu_i-a|$.
+If $\lambda<a$, it follows that
+\[
+ a-\mu_i\ge(a-\lambda)\frac{L_m-a}{L_m-\lambda}
+         \ge\tfrac34(a-\lambda),
+\]
+since $\lambda\ge0$. This is the step that rules out a large
+downward displacement hiding behind the quadratic error.
+In both cases $|\lambda-a|\le(4/3)|\mu_i-a|$. In particular
+\[
+ |e_{m+1,i}-e_{m,i}|\le\epsilon_m+
+  \frac{16}{9(5.7v)}\,2^{-m}
+               (|e_{m,i}-a|+\epsilon_m)^2 .
+\]
+
+\newpage
+Take $A_0>C_0+C_1$ and put
+$C_3=16(A_0+C_1)^2/(9\cdot5.7v)$. Choose $g$ so that
+$(A_0+C_1)g^2<v/20$ and
+$2C_3g^2<A_0-C_0-C_1$. As long as the old deviations
+are bounded by $A_0g^2$, summing the last inequality from
+the initial step gives at most
+\[
+            (C_0+C_1)g^2+2C_3g^4<A_0g^2
+\]
+for the new deviation from $a$. Induction closes. Absolute
+summability proves convergence, and the pointwise budget
+gives the stated rate.
+\end{proof}
+
+\paragraph{What is needed for the original limit.}
+For a dyadic family this gives precisely the four-state
+conclusion in the indicated window: the three reduced
+vacuum-chart energies are themselves $a+O(g^2)$ by
+Statement~\ref{b:origin} and the local count. Restoring the
+physical scale gives $O(g^2/R)$. For a cutoff taking values
+between consecutive dyadic endpoints the same tests must
+hold uniformly from the lower endpoint to every intermediate
+cutoff, with the same vanishing budgets. The proof then
+bounds their distance to that endpoint and excludes the
+extra level there as well. Pointwise control on a chosen
+subsequence would not suffice. None of this orders two
+charges separated only at order $g^2$.
+
+\paragraph{Where the field estimate is missing.}
+Proposition~\ref{shcoeff} controls the coupled coefficient
+after the stated subtraction. Theorem~\ref{shnorm} removes
+the need to control the full dependence on the unknown
+excitation energy. Theorem~\ref{shlinktail} keeps all
+plaquettes but removes only high electric representations
+at fixed spatial resolution. No one of these compares
+two spatial Hamiltonians.
+
+To apply Theorem~\ref{shstep} I still need a specified
+gauge-invariant spatial family, the tuning and a lift of the
+old singlets to the new space. The starting count and
+\eqref{shrest}--\eqref{shmatch} must be proved for that family.
+In particular a cheap collective state of many moderate
+link spins is not excluded by~\eqref{shtail}. A sharp list
+of free angular momenta is not closed under gauge products,
+and proper time in a contraction does not specify such a
+Hamiltonian. Even a proof for a lattice refinement would
+require a transfer argument to assert the particular spectral
+limit in Statement~\ref{b:m3}. These are physical hypotheses
+still to be supplied, not consequences of the matrix identity.
+
+\newpage
+\paragraph{A test of the simplest lift in the link Hamiltonian.}
+Here is a way to see what~\eqref{shmatch} asks of the fields.
+Take two lattices as in~\eqref{dvlink}. In the ground-state
+coordinates of Section~\ref{sec:vt}, let $\mu_-,\mu_+$ be
+their exact vacuum probabilities before tree reduction.
+Write $\pi$ for multiplication of fine links along each
+coarse edge, using disjoint sets of links and no repetitions.
+Let $\nu=\pi_*\mu_+$ on the coarse variables. All functions
+below are gauge invariant.
+
+\begin{prop}[The cost of lifting an edge]\label{shlift}
+Let $f$ be a coarse excitation eigenfunction in these
+coordinates with energy $e$ and unit variance in $\mu_-$.
+Centre $f\circ\pi$ in $\mu_+$ and normalize it to obtain $u$.
+Its fine excitation energy expectation is exactly
+\begin{equation}\label{shraw}
+ A_u=\frac{\displaystyle\sum_E z_+^2
+       \Big(\sum_{\ell\in E} a_\ell^+\Big)
+                 \int|\nabla_E f|^2\,\dd\nu}
+              {\operatorname{Var}_\nu(f)} .
+\end{equation}
+Include $u$ in $P$, in the same ground-state coordinates.
+Put $S_u=\langle Bu,(C-a)^{-1}Bu\rangle$,
+$N_u=\|Uu\|^2$. For $x=M^{1/2}u/\sqrt{1+N_u}$,
+\begin{equation}\label{shscreen}
+ \langle x,(T-e)x\rangle
+   =\frac{A_u-e-S_u-(e-a)N_u}{1+N_u},
+ \qquad 0\le N_u\le S_u/(L-a).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The ground-state identity reduces the fine energy to the
+integral of the electric gradient square in $\mu_+$. Varying
+one factor of an ordered product acts on the product by a
+translated Lie algebra vector, up to conjugation and a possible
+sign for inverse orientation. Bi-invariance preserves its
+length. No other coarse edge uses that factor. Summing and
+pushing the measure forward gives~\eqref{shraw}; the smooth
+positive vacuum density gives nonzero variance. Now use
+\eqref{shanchor} and $(C-a)^{-2}\le (C-a)^{-1}/(L-a)$.
+\end{proof}
+
+For example, \emph{if} $\nu=\mu_-$ and each edge splits into
+two links of weight $2a_E^-$ apiece, then
+$A_u=4(z_+/z_-)^2e$. Thus even exact agreement of the
+vacuum probabilities would not make this bare lift an energy
+match at equal coupling. At a fixed pair of lattices,
+$S_u\le\|K_+u\|^2/(L-a)$ tends to zero as the electric box
+is enlarged with $L\to\infty$. That operation alone cannot
+repair the discrepancy. A useful lift must allow adjustment
+among the retained field variables too. This example assumes
+the stated weights and marginal; neither is inferred from a
+Berger refinement.

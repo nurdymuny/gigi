@@ -1,0 +1,923 @@
+\clearpage
+\subsection{An explicit last interval}\label{sec:effectiveend}
+
+An eventual estimate does not specify a single stretch at which
+one can start using it. Here I give a deliberately large endpoint.
+I use a compact cutoff in the \emph{scaled frequency}, not in the
+left spin. The number of frequency scales will enter the bound,
+not the number of modes below the cutoff. The constants in this
+argument are not estimates of the physical size of the response.
+
+\begin{theorem}[An effective outer interval]\label{effectiveend}
+In the prescription of Theorem~\ref{globalseries}, write
+$x=\log t$, $\eta=1/t$, $\Theta=\eta\partial_\eta$ and
+$Y=K_*+t^{-3/2}\mathcal D(t)$ as before. Then for $t\ge10^{20}$
+\begin{equation}\label{effbound}
+ \max_{0\le j\le2}|\Theta^j Y|
+        \le 10^{300}\eta(1+x).
+\end{equation}
+In particular
+\[
+ \mathcal D(t)<0\quad(t\ge10^{306}),\qquad
+ |b_{\rm rem}(1/t)|<\tfrac43 L(t)
+                 \quad(\log t\ge10^{154}).
+\]
+These are sufficient starting points, not the first points of
+validity. The first conclusion uses the value estimate directly.
+Waiting for the second conclusion would give a much worse bound.
+\end{theorem}
+
+\paragraph{Conventions and the cutoff.}
+In this proof a bracket bound $[A]\le B$ means the maximum of the
+norms of $A,\Theta A,\Theta^2 A$ at fixed labels is at most $B$.
+Use normalized Haar measure. All dimensions counted below include
+the left multiplicity once but not an additional colour factor.
+Write $V=\eta^{-2}$. Let $\rho(v)$ equal one for $v\le1$, zero
+for $v\ge2$, and on $[1,2]$ let
+\[
+ -\rho'(v)=\frac{49!}{24!^2}(v-1)^{24}(2-v)^{24}.
+\]
+It is $C^{24}$. For derivatives of order at most 12 the bound
+$10^{46}$ follows by expanding in $v-1$: the coefficient sum of
+$-\rho'$ is below $10^{25}$, and each differentiation costs at
+most 48. Use
+\[
+ R=\eta^{-512},\qquad
+ a_R(d)=\sqrt d\,\rho(\sqrt d/R),\qquad
+ f(y)=y\rho(32|y|).
+\]
+In every differentiation first fix $R$ at its value for the
+point being estimated. This is a bound on the derivatives of
+the original function by a family of local comparisons. There
+is no derivative of a moving spectral boundary.
+
+\paragraph{The cutoff error.}
+Put $\mathcal Z(t,z)=\sum_{N\ge2}N^{1-2z}B_N(t,z)$ by continuation
+as in Theorem~\ref{globalseries}. Its value at zero is $\mathcal D$.
+Let $Y_R$ be $K_*$ plus the scaled response
+$\eta^3\mathfrak D$ with the frequency test replaced by $a_R$
+on the squared frequencies. Then
+\begin{equation}\label{effcut}
+ [Y-Y_R]\le\eta .
+\end{equation}
+Here are explicit bounds to justify the removal of the cutoff.
+For $-1/4\le\Re z\le5/4$, put $P=10+|\Im z|$,
+$H=10^{-12}\eta^5/P$. On the two vertical edges of this strip
+and the horizontal segments at $|\Im z|\ge 2$,
+\[
+ [\mathcal Z(t,z)]\le10^{200}\eta^{-100}P^{16}.
+\]
+I give the details because a bound just on finite spin blocks
+does not suffice for this step.
+
+At zero field the true matrices $A,D$ of~\eqref{scaledA}
+are Hermitian with spectra in $[\eta/100,100/\eta]$.
+Use the frequency bounds in Theorem~\ref{throughcrossing}
+at real $\sqrt t$, or the explicit slot list. For the local
+nine-slot matrices take the centre at spacing zero, midpoint
+in $[-1,1]$ and zero field. Their values are scalar in the
+same interval. Allow the log stretch and the field variable
+of~\eqref{blockB} to change by complex increments of size
+$H$, and in the local case also the spacing and midpoint.
+The change of each matrix is at most $10^6 H\eta^{-3}$.
+Indeed the scalar change is at most $200H$, by the expanded
+scalar formula (the diagonal shifts are at most $8H$).
+In the local formula the three $X$ norms are at most $3$
+by the link formula, without differentiating a link. Both
+$T$ norms are at most 10, the scalar inverse costs $200/\eta$,
+and the structure constants cost $3/\sqrt\eta$.
+The term with two scalar inverses in~\eqref{scaledA} is
+then at most $4\cdot10^8 H^3\eta^{-3}$ in the local case.
+In a true block the last line vanishes at zero field:
+use $|h|\le1/2$, the true $X$ norms at most one, and
+$\|D^{-1}\|\le 4/\eta$ from $D\ge(1-h^2)\eta$ at zero.
+The terms linear in spacing in the local case, or their
+changes in the true case, cost at most $10^4 H/\eta$.
+These estimates give the stated perturbation bound.
+
+Surround the real interval by the contour at distance
+$\eta/(1000P)$. The resolvent costs at most $2000P/\eta$;
+the argument on the contour has magnitude at most $1/(5P)$.
+Thus the powers with exponent $1/2-z$ cost less than
+$10^{12}\eta^{-5}P$ by contour integration (length at most
+$10^3/\eta$). The local diagonal is even in each link as in
+Theorem~\ref{globalseries}. Cauchy in the field variable,
+the inverse direction weights and the normalized traces give
+the common bound $M=10^{16}\eta^{-6} P H^{-2}$ for $B_N$
+and the local integrand. Now use~\eqref{betadef} and the
+midpoint proof of Theorem~\ref{throughcrossing}:
+\[
+ |\beta_0|\le M,\quad |\beta_2|\le 2M H^{-2},\qquad
+ |B_N-\beta_0-N^{-2}\beta_2|\le 4M H^{-4}N^{-4}
+                       \quad(N\ge 2/H).
+\]
+Below the split the unsubtracted sum costs at most
+$20M H^{-3}$, and the $\beta_2$ subtraction at most
+$20M H^{-3}$ by summing $N^{-1/2}$. Above it one may sum
+$N^{-5/2}$. For either zeta factor use $10^6P^4$:
+Euler--Maclaurin at one through the fourth derivative gives
+this bound since $\Re(2z-1)\ge-3/2$ and the arguments are
+at least $1/2$ from the pole on these contours. Multiplication
+by $2H^{-2}$ for the two stretch derivatives still gives less
+than the stated bound for $\mathcal Z$.
+
+With $\widehat\rho(s)=\int_0^\infty v^{s-1}\rho(v)\,\dd v$,
+the Mellin integrand for $Y_R-K_*$ is
+\[
+ 2\widehat\rho(2z)\,\eta^{3/2}(R^2/\eta)^z\,\mathcal Z(t,z).
+\]
+The factor $\eta^{-z}$ comes from the metric rescaling, not
+from the field derivatives. Mellin inversion first applies on
+$\Re z=5/4$ by the absolute block estimate. On the stated
+contours $|2\widehat\rho(2z)|\le10^{120}P^{-22}$:
+integrate by parts 22 times, using the first derivative on
+$[1,2]$, the coefficient bound above and the product of the
+22 consecutive linear denominators. For $|\Im z|\le10$
+one integration on the vertical edges suffices. Move to
+$\Re z=-1/4$. The only residue is at zero by the heat
+continuation in Theorem~\ref{globalseries}. The two stretch
+derivatives cost at most another $100P^2$ including the
+product rule. The remaining integral is at most
+$10^{326}\eta^{-100}R^{-1/2}\le\eta$, also after differentiation.
+This proves~\eqref{effcut}.
+
+\paragraph{Counting with a fixed budget.}
+Use $d_*$ of~\eqref{endcount} and set
+\[
+ p=\eta d_*,\qquad b=p+\eta^2(\ell+1)^2,\qquad A_b=\sqrt{1+b}.
+\]
+The following estimates have room for the two extra weights
+at each spin. Sum over slots with multiplicity $N$:
+\begin{align}
+ \sum_{A_b\le U}'1&\le10^4 V U^3\quad (U\ge1),
+        &\sum_{A_b\le10^8 R}' A_b^{-3}
+               &\le10^{10}V(1+x),\label{effcount}\\
+ \sum_{p\le 10^8}'d_*^{-2}&\le10^6(1+x),
+        &\sum_{p>10^{-8}}'d_*^{-3}&\le10^{12}\eta .
+        \label{effsmall}
+\end{align}
+For the first, write $l=\ell+1\le U/\eta$.
+At most $4+4U^2/(\eta l)$ weights occur and $N\le2l$.
+For the others use dyadic shells, the first count and
+$\sum_{d_*\le H}'1\le 100 H^2$ for $H\ge1$ from
+\eqref{endcount} (sum $2l$ with half steps for each $k$).
+There are fewer than $10^3(1+x)$ frequency shells up to
+$10^8 R$, and fewer than $10(1+x)$ shells for the first
+sum in~\eqref{effsmall}. Constants below include the finite
+form or scalar rank separately.
+
+On scalar slots of positive spin, $b/10\le d_m\le8b$.
+Indeed $Q_m\ge\ell(1+\ell-|m|)$ and either
+$|m|\ge\ell/2$ or $p\ge\eta(\ell+1)^2/2$.
+For each frequency $\lambda$ of $\mathcal Q$ at zero field
+the explicit list gives
+\[
+ A_b/20\le (1+\lambda^2)^{1/2}\le10A_b .
+\]
+This includes the zero spin. Changes of at most 32 in either
+label change $b$ by a factor at most $4096$: apply the two
+ratios $33,65$ to the product in $p$. Consequently all
+squared frequencies $d$ encountered within these shifts
+satisfy
+\begin{equation}\label{efcomp}
+ 10^{-7}A_b^2\le 1+d\le10^7 A_b^2
+\end{equation}
+with $A_b$ at the starting slot.
+
+\paragraph{An effective replacement for the local smooth estimate.}
+Write $a(d)=a_R(d)-\sqrt d\,\rho(32\sqrt d)$, extended
+by zero for $d\le0$. I claim that for $B=L,D$ of
+Theorem~\ref{stretchlimit} on the full group, in direction $i$,
+\begin{align}
+ [(\operatorname{Tr} a(B))''] &\le10^{270}c_i^2 V(1+x),
+      \label{effsmooth}\\
+ [(\operatorname{Tr} f(\mathcal Q))''] &\le10^{270}c_i^2 V.
+      \label{efffirst}
+\end{align}
+The primes on these traces denote field derivatives. I use a
+finite algebra of coordinate multiplications in place of a
+parametrix. The derivative counts below also apply to
+$\Theta,\Theta^2$; no constant from a local heat expansion
+enters the estimates.
+
+First calculate the diagonal at the identity, which equals
+the full trace for a left-invariant kernel in probability Haar
+measure, after the fibre trace. Conjugate by the scalar phase
+of~\eqref{transphase} in direction two. Its value cancels on
+this diagonal, for every field and stretch. A field insertion
+on a first-order factor now uses the three multipliers
+\[
+ -\sqrt\eta\,q_3,\qquad 1-q_0,\qquad q_1
+\]
+instead of a constant coordinate. A constant magnetic insertion
+on $L$ already has factor $c_i$ and order zero. In direction one
+do not change frame. Apart from the phase, all the unperturbed
+differential factors are constant matrices or the scaled
+derivatives $2\eta J_1,2\sqrt\eta J_2,2\sqrt\eta J_3$.
+A logarithmic derivative preserves their orders and the displayed
+powers of $\eta$. The zero-field matrices themselves have no
+coordinate multiplications.
+
+For clarity, represent a differentiated matrix function by
+strings of resolvents $G=(z-B)^{-1}$ and insertions such as
+$G B' G B' G$ and $G B'' G$, with the corresponding convention
+for $\mathcal Q$. Resolve each resolvent spectrally and replace
+a product of $k+1$ scalar resolvents by the divided difference
+of order $k$ of the test. This notation does not require a
+holomorphic cutoff. The identities hold for simple fractions
+by partial fractions, and for repeated arguments by taking
+derivatives. Equivalently interpolate the finite list of
+spectral jets by a polynomial. For each matrix entry only
+finitely many labels are reached. The rule follows by
+differentiating the resolvent on the finite spectral clusters:
+one can surround the finitely many eigenvalues in a slightly
+enlarged support and use polynomial interpolation there, with
+jets through the derivative order. The error in the test on
+these clusters is of higher order by the spectral theorem.
+The outside clusters stay outside the support for sufficiently
+small parameter changes, by relative elliptic bounds at each
+fixed $\eta,R$. Thus the rule computes the actual derivatives.
+After expanding, every nonzero string meets the support and
+all sums below are finite.
+
+Move a multiplier $m$ vanishing at the identity to the left.
+The term reaching the evaluation point vanishes. Every other
+term uses an ordinary product commutator or
+\[
+ [G,m]=G[B,m]G .
+\]
+Commuting through a first-order factor replaces one derivative
+by differentiation of $m$. Through a resolvent it adds one
+resolvent and replaces one derivative in its operator by
+differentiation of $m$. In either case this lowers the total
+order by one, counting a resolvent as minus the order of its
+operator. Multiple differentiations use this rule one factor
+at a time. These are identities of finite-band entries before
+the divided-difference rule, so that moving through a resolvent
+does not require a gap between eigenvalues.
+
+A derivative of a quaternion coordinate is a signed quaternion
+coordinate times $\eta$ or $\sqrt\eta$, by the product rule on
+the group. A derivative of $q_1$ gives either $\eta q_0$ or a
+multiple of $\sqrt\eta\,q_2,\sqrt\eta\,q_3$; in the latter
+case move the remaining vanishing coordinate to the left
+again. Treat $1-q_0$ as
+$\big((1-q_0)^2+q_1^2+q_2^2+q_3^2\big)/2$.
+Thus each transverse field factor gains at least one $\eta$
+and one extra order of decay, with at most two commutations.
+This remains true when a derivative lands on a product, by
+expanding one commutator at a time. A magnetic insertion has
+both gains at the outset. In particular the two field
+derivatives on an operator of order two reduce the order by
+at least four in total, including the two usual field losses.
+On the first-order operator they also reduce it by at least
+four. The stretch derivatives cost no net order.
+
+Here are numerical details of a bound for these strings.
+For $k\le8$ the elementary chain rule gives
+\[
+ |a^{(k)}(d)|\le10^{82}(1+d)^{1/2-k},\qquad
+ |f^{(k)}(y)|\le10^{82}.
+\]
+For the first bound use the powers of $d\partial_d$ on
+$\sqrt d\,\rho(\sqrt d/R)$ on the transition, where the
+argument is between one and two; likewise for the lower cutoff.
+Below $d=1/1024$ the difference vanishes. More precisely,
+on either transition $d^k\partial_d^k$ acts after the factor
+$\sqrt d$ by $\prod_{j=0}^{k-1}((1+v\partial_v)/2-j)$
+on $\rho(v)$. Through eight steps the coefficient sum in
+$v^i\partial_v^i$ costs at most $16^8$. On the lower
+transition the conversion to $1+d$ costs at most $1025^8$.
+Indeed for eight derivatives of the cutoff one may use
+$10^{25}48^7$ before these factors and $2^8$ for the powers
+of $v$. These bounds also cover the uncut square root between
+the transitions.
+
+For the second-order operators the divided difference of order
+$k$ is thus at most $10^{136} A_b^{1-2k}$ by~\eqref{efcomp}
+on the segment of arguments. The bound uses the supremum
+of the $k$th derivative divided by $k!$, by iterated integration.
+The differential factors cost at most $A_b^{2k-4}$ apart from
+numerical factors. If the test is $f$ on the first-order
+operator, one spectral argument must be in its support, so
+$A_b\le10^4$. In that case the differential factors have
+degree at most $k-4$ and $10^{82} A_b^{k-4}\le10^{136}A_b^{-3}$
+for $k\le8$. For $a$ the starting size is at most $10^8R$.
+
+For reproducibility, the following is a coarse count of the
+numerical factors in this estimate.
+\begin{itemize}
+\item Four differentiations make at most four operator
+insertions. Each of at most four moves of a vanishing
+coordinate adds at most one. Thus $k\le8$. In unexpanded
+matrix notation the initial four differentiations cost at most
+$100^4$ in product-rule multiplicities: there are at most
+four resolvents and at most six operator factors before the
+last differentiation. Resolve $C,T$ as first-order matrix
+letters, keeping their constant matrices inside the letters.
+Allow $10^2$ per original insertion for the two products
+$C^2,TT^*$, the magnetic term and the choices of coordinate
+(the two first-order off-diagonal blocks for $\mathcal Q$
+are included in this allowance). A field letter can be
+expanded into at most twelve constant-matrix times coordinate
+products using the square identity above. At each coordinate
+move there are at most 25 places to commute, including
+resolvents; a new commutator of a second-order operator gives
+at most four product terms, with at most three frame
+directions to differentiate a coordinate. Thus $10^3$ per
+move suffices. With $12^2$, and even allowing $10^2$ per
+original differentiation for scalar factors, all these
+choices cost less than $10^{40}$.
+\item Use the orthonormal matrix coefficients
+$\sqrt N\,D^\ell_{ij}$ in probability measure.
+A quaternion coordinate is a linear combination of two
+fundamental coefficients, or their conjugates. Each product
+with one fundamental coefficient changes spin by $1/2$
+and each matrix weight by $1/2$, by the same two summands as
+in~\eqref{rateward}. Its row sum of absolute matrix entries
+is at most 8 (each entry is at most one); allow 16 also for
+$1-q_0$. No more than four coordinate letters remain.
+A differential letter has absolute row sum at most $10^5 A_b$
+by the ladder formula, including the shifts above: its entries
+are bounded by sums of the scaled links $\sqrt{2\eta(Q_m\pm m)}$,
+$2\eta |m|$ and 2, with at most eight entries in one row.
+The same bounds hold for $T,T^*$ and stretch derivatives.
+There are at most ten such letters: initially at most six
+after the two field losses, and a commutator with a resolvent
+can add at most one each time. The constant spin and insertion
+matrices cost at most 4 each, with at most eight such factors.
+\item For each resolvent sum first over the at most four
+eigenprojections in the conserved slot, of absolute row sum
+at most 4 each. This costs $16^9$ at most. The shifts used
+in~\eqref{efcomp} suffice: each differential or constant
+insertion changes total weight by at most one and each
+coordinate changes it by at most one half. Projection within a
+slot preserves it. At evaluation at the identity the starting
+matrix indices must agree; for a given right index there is
+only one starting left index. The two evaluation factors
+together are $\sqrt{NN'}\le4N$ as $|\ell-\ell'|\le2$.
+Allow 16 including the fibre trace. There is no second free
+left index.
+\end{itemize}
+The product
+$10^{40}16^4\,10^{50}4^8\,16^9\,16$ is below $10^{114}$.
+Together with the divided difference this gives at most
+$10^{250}c_i^2 N A_b^{-3}$ per starting slot.
+Use~\eqref{effcount} and, for the compact test, the first
+count at $10^4$. This proves~\eqref{effsmooth}--\eqref{efffirst}.
+The constant spin may now be removed: on the original frame
+its matrices have size at most four and bounded entries through
+the four derivatives (at most 100 each). The divided-difference
+bound there costs less than $10^{100}$ in total and
+$c_i^2 V\ge4$.
+
+\paragraph{Return to the physical space.}
+In the smooth test the price of passing from $L$ to $K\oplus D$
+is bounded by $10^{230} c_i^2 V(1+x)$ in brackets. I give the
+estimates for the two corrections in Theorem~\ref{stretchlimit}.
+For $g(d)=a'(d)/d$, extended by zero at zero, one has
+\[
+ |g^{(j)}(d)|\le10^{100}(1+d)^{-3/2-j}\qquad(0\le j\le3)
+\]
+by the preceding bounds and $d\ge1/1024$ on the support.
+The two terms in the linear correction after removing $2c_i^2$
+are $g(d_m)$ and $2|(T_i)_{mn}|^2 g^{[1]}(d_m,d_n)$.
+Use $[\,(T_i)_{mn}\,]\le\sqrt{d_n}$, $[d_n]\le4d_n$
+and the segment integral. The segment also has its two
+logarithmic derivatives bounded by four times its value.
+Thus both terms cost at most $10^{145} A_b^{-3}$ by~\eqref{efcomp}.
+
+For the quadratic term each scalar column of $X',Y'$ in
+Theorem~\ref{stretchlimit} costs at most
+$10^6 c_i^2/\sqrt{d_m}$ in brackets. Indeed the column
+$TD^{-1/2}$ and its two derivatives have norms at most 20
+by $[d_m]\le4d_m$ and the square sum of its three entries
+before normalization. Use this column and its adjoint for
+the physical projection. To project further onto the two
+physical frequencies, use the formula at the start of
+Theorem~\ref{realrate}; their projectors cost at most
+$10^8$ in brackets. In that formula the curl norm and its
+two derivatives are at most $20(1+\sqrt{d_m})$ on the
+interior slot, while the denominator is $\sqrt{1+d_m}$.
+At the ends the physical projection or the identity suffices.
+The frequency squares have bracket at most 100 times their
+value, by rationalizing the light frequency. The segment
+integral for the first divided difference of $a'$ therefore
+costs at most $10^{105} A_b^{-3}$, using derivatives through
+four and~\eqref{efcomp}. There is no unbounded column at
+zero to pay for: if $b<10^{-12}$ at the scalar column,
+all neighbouring scalar and light squares are below $1/1024$,
+so their divided differences vanish. For a heavy partner
+the column factor $1/d_m$ must still be paid. For $b\ge
+10^{-12}$ it is at most $10^{13}$, and on the smaller
+slots
+\[
+ \sum_{b<10^{-12}}'1/d_m
+       \le 10\eta^{-1}\sum_{d_*\le1/\eta}'d_*^{-1}
+       \le10^5 V
+\]
+by the first count used in~\eqref{effsmall}. In either case
+the stated total follows from~\eqref{effcount}: at most two
+shifts and four projections per column, with fewer than
+$10^6$ product and derivative factors even counting both
+orders and the derivatives of $c_i^2$. This argument uses
+fixed labels in the scalar basis, not a derivative
+of a choice of eigenvectors inside a degenerate level.
+
+Consequently, with $Z_i$ now using $\sqrt d\,\rho(32\sqrt d)$,
+\begin{equation}\label{effmiddle}
+ [Y_R-K_*-\eta^3 Z_1/4+\eta Z_2/4]
+                   \le10^{280}\eta(1+x).
+\end{equation}
+Here the smooth trace of $D$ is subtracted once, the two
+direction weights are $\eta^3/c_i^2$, and $\eta^3 V=\eta$.
+The logarithm in this estimate is the cost of the shells up
+to $R$. No separate infinite trace of a single direction
+was bounded.
+
+\paragraph{Low slots with numbers attached.}
+I use the identities of Theorems~\ref{realrate}
+and~\ref{signedend}, now only seeking a logarithmic bound
+also for the derivatives. The following working bounds are
+useful for checking the products. Take $r=\sqrt p$ for the
+starting slot. Every nonzero term with the low test starts
+at $p\le 10^3$: an argument meeting the support has
+$p\le1$ by the frequency list. In a product of length at most
+eight the neighbouring values of $p$ are within a factor
+256, including the shift to the two coupled spins. For a
+scalar and a light frequency, respectively, in this range,
+\[
+ p/256\le d\le10^9 p,\qquad
+ 10^{-9}p\le w\le10^9p,\qquad
+ [w]\le20w,\quad [w^{-1}]\le100/w .
+\]
+Use $d=4\eta(Q_m+\eta m^2)$, $\eta |m|\le p$ on its own
+slot and $w=d/(1+\sqrt{1+d})$; for the extreme $w=2p$
+on its own slot. In particular a low argument, or an active
+divided difference, can be counted before any splitting into
+inverse and smooth parts. Do not continue the split into
+inactive slots.
+
+I record some bounds on the ingredients. In a slot with
+positive spin the scalar inverse square root costs $10^3/r$,
+and the scalar inverse $10^5/p$, in brackets. The axial
+component of an interior light projector costs at most
+$10^{16}r$: multiply its middle row equation by
+$(2+w)^{-1}$, use the link bound $\sqrt{2\eta(Q_m\pm m)}
+\le10^5 r$ and the projector bound $10^8$ above.
+Thus, with $D_r$ as in Theorem~\ref{signedend},
+\begin{equation}\label{effinv}
+ [D_r Q^{-1}D_r],\ [D_r(Q^+)^{-1}D_r]\le10^{50}
+\end{equation}
+when the inverses in question are defined on the indicated
+positive spins. For the light part use
+$D_r P_{\rm light}^2 D_r/w$ with
+$[D_r P_{\rm light}]\le 10^{17}r$. The heavy part costs
+less than $10^{15}$. For the gradient and scalar use the
+column $TD^{-1}$, with transverse entries at most
+$10^5/r$ and axial entries at most $10^9$ in brackets.
+The scalar diagonal is zero. The fixed unitary change of
+spin for $Q^+$ acts only on the representation and auxiliary
+indices, with the common starting $r$ on both sides.
+All estimates here use ordinary Leibniz differentiation with
+at most the square of the number of factors as multiplier
+for two derivatives.
+
+\textit{Axial.}
+On $p\le10^{-8}$ in the starting axial slot one has
+$d\le 9p$ and $w<1/32$. Put
+\[
+ U=(1-w)^2\left(\frac{1+\sqrt{1+d}}2\right)^5
+                        (1+\eta m^2/Q_m)^{-5}.
+\]
+Then $[U-1]\le10^8 p$: use $[d]\le36p$,
+$\eta m^2/Q_m\le3p$ and the product rule.
+This is exactly the interior multiplier of
+Theorem~\ref{realrate}. Including the limiting term but
+before $N$, the diagonal cost in $K_*+\eta^3 Z_1/4$ is
+therefore at most $10^{11}\eta d_*^{-2}$ in brackets,
+since $m^2/Q_m^5\le 3^5 d_*^{-3}$.
+At the extremes the affine formula in Proposition~\ref{bendpoles}
+gives at most $\eta d_*^{-2}$ after the constant is removed.
+For the other terms, the single insertion~\eqref{motion}
+has at worst $10^{50}/p^2$ after the first square-root
+derivative, using $q_a\le 1/d_m$ and differentiating the
+projection instead of the vector. For a light-heavy pair the
+gap in the squares is at least one when the light argument
+is active; the divided difference of the square-root derivative
+costs at most $10^{20}/p$ there. With the vertex squared
+and projection factors this costs less than $10^{65}/p^2$.
+Multiplication by $\eta^3$ gives the required power.
+In the remaining active axial range $p>10^{-8}$ there is
+no need to use the cancellation. The two scalar derivatives
+of the low test and their stretch derivatives at an active
+argument have modulus at most $10^{130}$ by $w\ge10^{-17}$,
+the cutoff bounds and the derivatives of $w$. Use the
+diagonal or the separated light-heavy pair as just described.
+Even allowing $10^{60}$ for the two projectors, vertex and
+frame terms, the cost is at most $10^{200}\eta^3$ per slot.
+There are at most $10^8 V$ such slots by~\eqref{endcount}.
+For the omitted limiting terms use~\eqref{effsmall}.
+It follows that
+\[
+ [K_*+\eta^3 Z_1/4]\le10^{220}\eta(1+x).
+\]
+
+\textit{Transverse.}
+Use the signed decomposition through~\eqref{endlow}, retaining
+$S_f$. The only genuinely smooth full trace here is bounded
+by~\eqref{efffirst} after deleting spin zero:
+$[S_f]\le10^{272}$ because $c^2 V=4$, $c=2\eta$.
+For the rest I give a per-slot account before $N$.
+
+First consider the quadratic terms accompanying
+\eqref{ratelinear}. The deleted derivative has bracket
+at most $10^{15}c/r$ by its three blocks in~\eqref{softcurl},
+the isometries and the scalar bounds above. The quadratic
+trace correction uses the first divided difference of $f'$.
+On the contributing slots the frequency derivatives are
+at most $10^{15}$; two differentiations of the segment
+integral thus cost at most $10^{95}$ including the test.
+The two column factors and the two bounded spectral
+projections therefore give less than $10^{155}c^2/p$ per
+pair. For the $c^2$ terms in~\eqref{signeddiff} the following
+bounds suffice:
+\[
+ [l_a]\le 10^{75}/p,\qquad [q_a]\le 10^{18}/p,\qquad
+ \left[\frac{l_a-l_b}{w_a^2-w_b^2}\right]
+ \le 10^{130}/p^3
+\]
+in the last case for two adjacent interior light states.
+Indeed on positive light states use the segment integral in
+the squared variable of the derivative of
+$f'(\sqrt d)/(2\sqrt d)$, including its next two derivatives.
+The $k$th derivative, $k\le3$, is bounded by
+$10^{60} d^{-1/2-k}$ since a derivative of $f'$ is supported
+on the transition. Each differentiated segment argument
+costs at most 100 times itself. Inserting
+$\sqrt d\ge10^{-9}p$ gives the displayed allowance.
+For $q_a$ write the scalar element using the projector and
+$D^{-1}$. The transverse spin square for two light states
+costs at most $10^{80}p$ in brackets: insert the two
+projectors on opposite sides of $S_2$, use one axial row
+in each term and take the squared Hilbert--Schmidt norm
+of this matrix, of rank at most four. For a contributing
+light-heavy pair use instead the separated denominator
+at least one and the bound on $l_a$; derivatives of the
+heavy square are bounded by 100 times itself. There is
+no mixed-sign light pair. These estimates give less than
+$10^{220} c^2/p^2$ per term.
+
+For the remaining linear trace use~\eqref{ratedeleted} and
+the exact difference~\eqref{rateward}, not the size of
+$M\,\mathrm dh_Q[F_2]$ by itself. The following bounds on
+each insertion have the inverse weights $D_r^{-1}$ on both
+sides, with the same $r$ throughout each product:
+\[
+ \begin{array}{c|c}
+ \text{insertion}&\text{bracket bound}\\ \hline
+ M,F_2,F_3 & 4/r\\
+ F_1 & 10^4/p\\
+ \Delta & 10^{20}c/r^3\\
+ W & 10^5/\sqrt{d_*}
+ \end{array}
+\]
+The first two follow from the component pattern and $r^2\le
+10^3$; for $\Delta$ use $\max(1,1/p)$ times its ordinary
+bound. For $W$ use $\eta/p=1/d_*$ and
+$\sqrt\eta/r=1/\sqrt{d_*}$. Here the weights at auxiliary
+slots are scalar on the spin indices. The estimates apply
+to the ordinary field and stretch derivatives in the products
+as well, with any derivatives of the weights included by
+writing matched factors $D_r D_r^{-1}$ at every join.
+
+For $h=1/y+g$ split the active strings only, as in
+Theorem~\ref{signedend}. With the two outer factors $c$
+and $\sqrt\eta$, respectively, the inverse bounds are
+\[
+ \begin{array}{ll}
+ \text{deleted term:}&
+ c(4/r)(10^{20}c/r^3)(10^{50})^2,\\
+ \text{surviving quadratic term:}&
+ \sqrt\eta(4/r)(10^4/d_*)(4/\sqrt{d_*})(10^{50})^3,\\
+ \text{cubic remainder:}&
+ \sqrt\eta(4/r)(10^5/\sqrt{d_*})^3(10^{50})^4 .
+ \end{array}
+\]
+Each is below $10^{218}d_*^{-2}$ before the product-rule
+and path counts. In the middle line the transverse factor
+and axial factor are compulsory by the auxiliary trace.
+The terms with two transverse factors vanish identically
+before the stretch differentiation. For the cubic term
+only the inverse at the last place uses $Q^+$.
+
+For completeness, the smooth part $g=(f'-1)/y$ is zero
+near zero and its first five derivatives and its value
+are bounded by $10^{65}$, using $|y|\ge1/32$ away from
+that zero region. In a divided-difference string up to
+order three the two stretch derivatives can insert at most
+two more matrices, each of bracket norm at most $10^{15}$
+on these slots. This follows either by differentiating
+the spectral function or the resolvent product above, also
+when its last matrix is $Q^+$. The smooth deleted term has
+factors $c$ and $10^{15}c/r$; the other two have factors
+$\sqrt\eta$ and at most $100\eta^{3/2}$ from the ordinary
+insertions, after the Pauli trace in the quadratic term.
+Thus the smooth terms are below $10^{140} d_*^{-2}$
+before path counts, since $r\le\sqrt{1000}$. For this
+split the exact cubic remainder with endpoint spectral
+resolutions is used. The cancellation of the inverse and
+smooth parts outside the active range is exact, not a bound
+on two separately summed tails.
+
+At $\ell=0,1/2$ in~\eqref{rateward} the tested inverse
+difference uses one weighted inverse times $4/r$ on
+positive spins, times the outside $\sqrt\eta$. At zero
+spin the only possibly singular inverse is transverse
+diagonal, and makes zero contribution against the test.
+This remains true under the fixed auxiliary spin splitting.
+The scalar zero is assigned zero. The omitted fast linear
+term at spin $1/2$ has two inverse factors and two transverse
+insertions, compensated by $c$. These finitely many terms
+are bounded by $10^{150}$ including their smooth parts.
+
+Here a common multiplier $10^{40}$ suffices for the preceding
+low product counts. There are at most six spectral resolutions
+in a differentiated low string, each with at most eight
+choices in a conserved slot. Each of at most six insertions
+has at most three axial shifts and three direction choices.
+One can bound the trace by eight times the product of
+norms in the slot, without expanding matrix entries.
+Allow $10^6$ for product-rule factors and $10^6$ for the
+listed terms, their coefficients, the two orders and endpoint
+choices. Even $8^7 9^6\,10^{12}$ is below the allowance.
+Use~\eqref{effsmall} to sum $d_*^{-2}$; the same sum
+covers $\eta^2/p$ since $p\le10^3$.
+
+Finally, for the sign restoration use the exact rational
+expression at the end of Theorem~\ref{realrate}.
+After adding $c$ to the squared-frequency derivative,
+multiplication by $z$ gives a rational function vanishing
+through first order in $c$ at zero for fixed $z$.
+Its remaining denominator is $v(v^2-w^2)$ with $v=2+z$,
+$w=z+c$. For $w\le1/16$ the bracket after division
+by $c^2$ is less than $10^6$: the numerator before
+division is
+\[
+ (1+c)zv(v^2-w^2)+(w^2-2c^2)(v^2-w^2)-2z(w+v+c)^2 ,
+\]
+of degree at most five and coefficient sum in absolute
+value below 500, and the denominator exceeds seven.
+Thus after multiplication by $f'(w)/w$ the error costs
+at most $10^{75}d_*^{-2}$ using $w\le3z$.
+For the main sum $\sum_{n\ge3}(1-1/n)f'(\eta n)$ include
+also derivative order zero in the rectangle argument.
+Each of $(v\partial_v)^j f'(v)$, $0\le j\le2$, integrates
+to zero, has variation less than $10^{60}$ and supremum
+below $10^{60}$. The harmonic part costs at most
+$10^{60}(1+x)$ and there are only two missing initial terms.
+Together these estimates give
+\[
+ [Z_2]\le 10^{275}(1+x).
+\]
+
+\paragraph{The two thresholds.}
+Combine the two low bounds,~\eqref{effmiddle} and~\eqref{effcut}.
+The product-rule factors for the explicit powers of $\eta$
+are smaller than 100. This proves~\eqref{effbound}.
+For $x\ge306\log10$, $10^{300}(1+x)e^{-x}$ decreases from
+a value below $0.001<K_*$. For the pointwise test use
+$\eta Y''=(\Theta^2-\Theta)Y/\eta$ and
+Propositions~\ref{bendpoles} and~\ref{bendbeta}:
+\[
+ |b_{\rm rem}|\le 2\cdot10^{300}(1+x)+0.039+0.321
+      <\tfrac43(1+(x/30)^3)\qquad(x\ge10^{154}).
+\]
+This proves the theorem.\hfill$\square$
+
+\begin{plain}
+The first interval where I can use a bound need not be the
+first interval where the conclusion is true. In particular
+$10^{306}$ is not a prediction of a physical scale. It is the
+price of replacing the unspecified constants in the tail by
+explicit upper bounds. The unresolved sign question is now
+confined to a specified finite stretch interval.
+\end{plain}
+
+\subsection{Average the local estimate before paying for the angle}
+\label{sec:avgdisk}
+
+\begin{theorem}[A second extension of the finite interval]\label{avgdisk}
+With the same input as Theorem~\ref{longersign},
+\[
+ \boxed{\mathcal D(t)<0\qquad 1<t\le(31/13)^2 .}
+\]
+In particular this includes $5$ and $11/2$ without using
+a fitted value at either stretch.
+\end{theorem}
+\begin{proof}
+Return to the circle, notation and proof of
+Theorem~\ref{longersign}. I will use
+\[
+ |J(w)|<4.3\cdot10^{12}\qquad(|w|=9/10).
+\]
+The local radii are still $H=1/(400b)$ and the first high
+index is still $\lceil500b\rceil$.
+
+\textit{True blocks.}
+Keep $p(a)=a^{-1/2}+(1+3/a)/0.93$ on $N<100b$.
+On $100b\le N<\lceil500b\rceil$ use instead
+$p_s(a)=a^{-1/2}+2.22/a$.
+Indeed in the interior $R_r\ge1/(1.07b)$ by its formula
+in Theorem~\ref{throughcrossing}, whence
+$hr/R_r\le 1.07 b/100<0.205/a$.
+Separating the middle diagonal of the curl gives
+$\|L\|\le\sqrt2 R_r+2hr$: add the link norm $\sqrt X$
+and $|u|/r$ first. So the projector sum is at most
+\[
+ a+(\sqrt2+0.615)\sqrt a/0.93
+ \le a+2.22\sqrt a=p_s(a)a^{3/2}.
+\]
+The end projectors still obey the same bound.
+
+In the first range $\sum N\le0.033H^{-2}$ and
+$\sum Nh^2\le10$, so the pair bound $U_2$ costs at most
+$0.058 a^2 b^3 H^{-2}$ before projection.
+In the second range use
+$(X+Y)^2\le1.1X^2+11Y^2$ on the two terms
+$|W|+|V|$ and $h|\kappa_i|$ of the numerator instead.
+The resulting pair majorant is
+$(0.55 a^2+22h^2 a^4)b^3$. Here $\sum Nh^2<2$
+by the integral comparison from $100b-1$ to $500b$
+and $\sum N\le0.79H^{-2}$, so the corresponding factor is
+$0.463$. The old single bound suffices with $p(a)\le5.31$.
+
+Suppress the common factor $0.007(400)^2$ from the bound
+on the circle. Then the total true-block cost is at most
+\[
+ 6\left[5.31(4.1\cdot10^6)
+ +(0.058(2.4)^2+0.463(1.06)^2)(3.8\cdot10^8)\right].
+\]
+In fact use $a^{11/2}b^5$ for singles and $a^8b^5$ for
+pairs as in Theorem~\ref{longersign}. For $a<4$ both
+$a^{3/2}p(a)$ and $a^{3/2}p_s(a)$ increase; otherwise use
+$p(4)<2.4$, $p_s(4)<1.06$.
+
+\textit{Local terms.}
+In the complex midpoint estimate write
+$D_0=1-v_0^2+v_0^2/z^2$ as in
+Theorem~\ref{throughcrossing}. The gradient numerator is at most
+\[
+ D_*+6H(2+6H)+5H(2+5H)/r^2\le(a+0.64)|D_0|.
+\]
+To see the last inequality, the two extras together cost at
+most $0.031(1+1/r^2)/b$. Divide by $D_*/a$ and use
+$D_*\ge\min(1,1/r^2)$, $a(b+1/b)<19.1$.
+The link norm and the diagonal norm are each at most
+$\sqrt{a+0.64}|R_0|$ by the same bounds and
+$|hz/R_0|\le0.05$. Thus in the local projector estimate
+the bound $8a$ can be replaced by
+\[
+ 2.2(a+0.64)+2.9\sqrt{a+0.64}\le P:=3a+4.6 .
+\]
+Here $(1+0.05/0.69)/0.49<2.2$ and $2/0.69<2.9$.
+Keep the factor $1/|R_0|$ in the local majorant:
+it is now $6(P+P^2)b^2/|R_0|$.
+
+The integral mean of $1/|R_0|$ and its mean on any equal
+midpoint grid are both at most $1.58\sqrt a$. Indeed majorize
+by $\sqrt a(1-v_0^2)^{-1/2}$, a convex function of integral
+mean $\pi\sqrt a/2$. For bounds on derivatives taken at other
+real points of the same cell, changing the centre by at most
+$h\le H$ changes $D_0$ by less than $0.11|D_0|$ as in
+Theorem~\ref{throughcrossing}. Thus for the cell remainders
+one may pay $1/\sqrt{0.89}<1.07$ times the midpoint bound.
+This uses the same Cauchy radius at the changed real centre.
+In particular the previous high-sum factor $1.3$ becomes
+at most $1.4$. The explicit endpoint derivatives in the pole
+term are not averages: there use $b\sqrt a$ instead. Their
+factor in units of the averaged bound is at most $5bH/6$.
+The whole local multiplier is still below $7.2$, since
+\[
+ 1.4+0.79+13H^2/12+5(1+bH/6)<7.2 .
+\]
+
+The needed angular bound is
+\[
+ a^{7/2} b^4(P+P^2)\le 4.2(4.45)(1.25\cdot10^6).
+\]
+For $a\ge4$ use $P\le4.2a$ and maximize $a^{11/2}b^4$
+as before, at $b^2=19/3$ in the majorant. For $1\le a\le4$
+bound by $19.1^4(P+P^2)/\sqrt a$ and check the two endpoints:
+the latter expression is convex in $\log a$ by expansion.
+Thus the cost to add to the true blocks, with the same
+common factor suppressed, is at most
+$6(7.2)(1.58)(4.2)(4.45)(1.25\cdot10^6)$.
+Restoring the factor gives the asserted circle bound.
+
+\textit{The polynomial.} Use $w_0=9/22$, $v=w/w_0$ in
+the finite comparisons of Theorem~\ref{longersign}.
+The same Bernstein calculation now gives
+$J_{36}(w_0v)\le-1.05v^2$ on $[0,1]$. The Parseval
+tail is at most $1.04v^{37}$, using $w_0/(9/10)=5/11$.
+The rational comparisons are in \texttt{checks/averaged\_disk.py}.
+This proves strict negativity up to the stated stretch.
+\end{proof}
+
+\subsection{How much of a failure is needed?}\label{sec:excess}
+
+\begin{prop}[A finite test allowing exceptions]\label{excess}
+Put $h=1/5$ and define the excess by
+\[
+ E(\eta)=\big[-b_{\rm rem}(\eta)-1.9L(1/\eta)\big]_+,
+ \qquad [u]_+=\max(u,0).
+\]
+If $\mathcal D(t_0)\ge0$ at any $t_0>1$, put $\xi=1/t_0$.
+Let $I$ be the component containing $\xi$ of
+$\{\eta\in(10^{-306},h):Y(\eta)>0\}$. Then
+\begin{equation}\label{excesscost}
+ \boxed{\displaystyle
+ \int_I E(\eta)\,\dd\eta\ \ge\
+ \int_I\frac{G(\xi,\eta)}{\eta}E(\eta)\,\dd\eta
+ >0.0027 .}
+\end{equation}
+Here $G$ is the Dirichlet Green kernel of $-\partial^2$ on
+$(0,h)$, not on $I$. Without using Theorem~\ref{effectiveend},
+the same assertion holds with $(0,h)$ in the definition of $I$
+and $0.0037$ in place of $0.0027$.
+\end{prop}
+\begin{proof}
+First the better circle estimate gives
+\[
+ Y(h)<K_*-0.15 .
+\]
+Keep $J_{36}(w)<-1.15$ from~\eqref{fiveheight}. With
+$r_5=0.382/0.9$ the new tail bound is
+$4.3\cdot10^{12}r_5^{37}/\sqrt{1-r_5^2}<0.09$.
+Use $1.06>0.15(1.382)^6$.
+
+Write $(a,\delta)=(10^{-306},0.001)$ or $(0,0)$.
+In the first case $Y(a)<\delta$ by~\eqref{effbound};
+in the second $Y(0)=0$ by Theorem~\ref{stretchlimit}.
+In either case $\xi\in(a,h)$ by the corresponding sign
+intervals and $Y(\xi)\ge K_*$. On $I$ we have
+\[
+ -\eta Y''\le 1.94 +0.16\sqrt\eta+0.964\eta
+             +\frac{1.9}{30^3}|\log\eta|^3+E(\eta)
+\]
+by the same two subtractions as in Proposition~\ref{afterfive}.
+Compare with the nonnegative function, $z=\eta/h$,
+\begin{align*}
+ W(\eta)={}&\delta+(K_*-0.15)z+0.388z\log(1/z)\\
+ &+\tfrac43(0.16)h^{3/2}(z-z^{3/2})
+       +\tfrac12(0.964)h^2(z-z^2)\\
+ &+\frac{1.9}{30^3}\int_0^h G(\eta,s)
+              \frac{|\log s|^3}{s}\,\dd s
+       +\int_I G(\eta,s)\frac{E(s)}s\,\dd s .
+\end{align*}
+The last integral is continuous up to the endpoints:
+$G(\eta,s)\le s$ and $E$ is integrable by
+Theorem~\ref{signedend} (on a truncated interval continuity
+alone suffices). On $I$, $Y-W$ is convex and is nonpositive
+at the two ends, whether they are zeros of $Y$ or boundaries
+of $(a,h)$. Thus $Y(\xi)\le W(\xi)$.
+
+The second line costs less than $0.0077$ as before; the
+logarithmic integral with its coefficient costs less than
+$1.9(6)/30^3<0.00043$. Subtract $K_*$ before maximizing the
+first line. Apart from $\delta$ this gives at most
+\[
+ -0.1589+\max_{0\le z\le1}
+       \big(0.0089z+0.388z\log(1/z)\big)
+ =-0.1589+0.388\exp(0.0089/0.388-1)<-0.1589+0.147 .
+\]
+The final comparison uses the first six terms of the
+exponential at $1-0.0089/0.388$. The missing amount is
+therefore greater than
+$0.1589-0.147-0.0077-0.00043-\delta=0.00377-\delta$.
+This proves~\eqref{excesscost}.
+\end{proof}
+
+\begin{plain}
+The remainder can dip below the proposed line without changing
+the order of the two curvatures. Even a very deep dip would
+have to occupy enough of the interval. The measure here is
+$\dd\eta$, or $\dd t/t^2$ in increasing stretch, not $\dd t$.
+The necessary cost must be paid in a single positive component.
+I have not proved an upper bound on that cost.
+\end{plain}
+
+\paragraph{The interval at this stage.}
+By Theorems~\ref{effectiveend} and~\ref{avgdisk} the sign
+is undecided only in
+\[
+                    (31/13)^2<t<10^{306}.
+\]
+Equivalently the remaining interval in $\log t$ has length
+less than 704. Theorem~\ref{ordrange} below shortens this interval.
+A proof of the sign there need not control
+a derivative out to $\exp(10^{154})$.
+By Proposition~\ref{excess}, to settle this interval it
+would suffice to bound the total excess on $5<t<10^{306}$ by
+$0.0027$, even without imposing $Y>0$. No lower bound on
+the width of the dip alone follows without a depth bound.

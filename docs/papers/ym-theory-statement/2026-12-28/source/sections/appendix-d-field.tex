@@ -1,0 +1,701 @@
+\clearpage
+\subsection{Adjusting the fields at the old energies}\label{sec:fieldadjust}
+
+In Proposition~\ref{shlift} it cost too much to read a coarse
+field along a single subdivided edge in the example. Which
+degrees of freedom should move, and by how much? I first
+answer the variational question for the coupled operator.
+I then compute the field adjustment in the Berger vacuum
+expansion. The part that is small in norm need not be small
+in energy.
+
+\paragraph{Dividing the electric cost.}
+There is a simple check on any proposed lift. Suppose there
+are four copies $\pi_s$ of the coarse graph in the fine graph,
+each as in Proposition~\ref{shlift}, with disjoint link sets
+between copies. For example, in a periodic cubic mesh of
+even side at least six, use coarse vertices $2n+\delta$ with
+$\delta=000,011,101,110$ and straight paths of length two.
+Two offsets in this list differ in two positions, so for
+each edge direction they differ in at least one transverse
+position. No links are shared. This example concerns the
+electric form on a grid, not a discretization of the sphere.
+
+Suppose each copy has the same marginal $\mu_-$ and the
+summed electric coefficient of each lifted edge is four times
+the old one. For a centred coarse eigenfunction of unit
+variance put $f_s=f\circ\pi_s$. The fine Dirichlet form
+$\mathfrak k$ of Section~\ref{sec:vt} satisfies
+\[
+ \mathfrak k\Big[\sum_s w_s f_s\Big]=4e\sum_s |w_s|^2 .
+\]
+Indeed gradients from different copies have disjoint
+support in the link index. The vacuum probability need not
+be a product. Subject to $\sum_s w_s=1$, the unique minimum
+is at $w_s=1/4$. But for $\bar f=\sum_s f_s/4$,
+\begin{equation}\label{facopies}
+ \mathfrak k[\bar f]=e,\qquad
+ \|\bar f\|^2=1-\frac1{16}\sum_{s<r}\|f_s-f_r\|^2 .
+\end{equation}
+The second identity follows by expanding the squares.
+The positive form value ensures that $\bar f$ is nonzero.
+Consequently the Rayleigh quotient is strictly greater than
+$e$ unless all copies agree almost surely. For nonconstant
+$f$ they cannot agree: the finite vacuum has positive
+density and the four disjoint sets of Haar variables have
+full product support. Averaging has repaired the numerator
+but not the energy. This is why I keep the change of norm
+in the following argument.
+
+\newpage
+\paragraph{What forces a coarse reading out of its subspace?}
+Use the two link Hamiltonians of Proposition~\ref{shlift} and
+the exact ground-state coordinates. Write $\mu_+=\rho_+\,\dd H_+$
+and $\nu=\pi_*\mu_+=\rho_\nu\,\dd H_-$ with $H_\pm$ here
+denoting product Haar measures. Use smooth positive densities.
+In fact the product map pushes Haar to Haar and in each chain
+one can replace a single link by the product as a coordinate.
+Integration in the other variables gives the smooth positive
+marginal. All operators act in the physical spaces; derivatives
+may be taken before gauge projection.
+
+Write $p f=f\circ\pi$, $k_\ell=z_+^2a_\ell^+$,
+$\kappa_E=\sum_{\ell\in E}k_\ell$. Define the derivative along
+a coarse edge by
+\[
+ {\cal D}_E h=\kappa_E^{-1}
+       \sum_{\ell\in E} k_\ell R_{\ell E}\nabla_\ell h ,
+ \qquad \nabla_\ell(pf)=R_{\ell E}^*p(\nabla_E f).
+\]
+The orthogonal map $R_{\ell E}$ is the differential of the
+product in that factor in invariant frames, allowing inverses.
+Set
+\[
+ s_E={\cal D}_E\log\rho_+-p(\nabla_E\log\rho_\nu),\qquad
+ K_\nu=-\sum_E\kappa_E
+      \big(\Delta_E+\nabla_E\log\rho_\nu\cdot\nabla_E\big).
+\]
+\begin{prop}[The conditional force]\label{fascore}
+For the fine vacuum-transformed operator $K$ and smooth $f$,
+\begin{equation}\label{faexact}
+ Kpf=pK_\nu f-\sum_E\kappa_E\,s_E\cdot p(\nabla_E f),
+ \qquad {\mathbb E}_{\mu_+}(s_E\mid\pi)=0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+At fixed other links the map in one factor is an isometry.
+Thus $\Delta_\ell(pf)=p\Delta_E f$. The first-order term
+in $K$ is the drift $-\sum_\ell k_\ell\nabla_\ell\log\rho_+
+\cdot\nabla_\ell$. This gives the formula. To check the
+centering, for a smooth vector field $X$ on the coarse factor
+integrate $R_{\ell E}^*pX$ against $\nabla_\ell\rho_+$ in Haar
+measure. Integration by parts gives the integral of
+$-p(\operatorname{div}_E X)\rho_+$, since the isometry
+preserves divergence. Push down and integrate by parts again
+against $\rho_\nu$. The resulting integral is that of
+$X\cdot\nabla_E\log\rho_\nu$ in $\nu$. Allow $X$ to depend on
+all coarse links and average with weights $k_\ell/\kappa_E$.
+\end{proof}
+
+\newpage
+\paragraph{Relaxation at three energies.}
+Take the three old eigenfunctions, lift, centre in the new
+vacuum and orthonormalize by the positive inverse square root
+of their Gram matrix. This is possible for the product lift:
+a constant linear combination after pullback would already
+be constant in the old measure by equivalence of the two
+coarse measures. Denote the resulting isometry by
+$\Phi:\mathbb C^3\to\Omega^\perp$. A more general smooth
+trial isometry is allowed. Fix the old labels and put
+$D=D_m=\diag(e_1,e_2,e_3)$. Split the full fine $K$ on the
+vacuum complement, before any electric truncation, as
+\[
+ A=\Phi^*K\Phi,\qquad Q=I-\Phi\Phi^*,\qquad
+ B=QK\Phi,\qquad C=QKQ\big|_{\operatorname{ran}Q}.
+\]
+Use the form convention of Theorem~\ref{shnorm}. In particular
+$Q$ now includes the moderate spins. For a product lift,
+\eqref{faexact} separates $B$ into a coarse residual and a
+fluctuation orthogonal to \emph{all} coarse readings. The
+coarse residual cannot be discarded when the marginal or
+the electric coefficients change.
+
+\begin{theorem}[Adjustment before the electric cutoff]\label{faadjust}
+Suppose $C\ge\beta I$, $\beta>c_*>\max_i e_i=:e_{\max}$.
+Write $\phi_i=\Phi{\bf e}_i$, $B_i=B{\bf e}_i$ in the old
+basis. The unique minimizing correction at fixed old component
+to the form of $K-e_i$ is
+\begin{equation}\label{facorrect}
+ w_i=-(C-e_i)^{-1}B_i,\qquad W=(w_1,w_2,w_3),\qquad J=\Phi+W .
+\end{equation}
+Define the three by three residual and its norm by
+\begin{equation}\label{fares}
+ R_{ki}=A_{ki}-D_{ki}-\langle B_k,(C-e_i)^{-1}B_i\rangle,
+ \qquad r=\|R\|.
+\end{equation}
+If $3r\le\beta-e_{\max}$, the adjusted isometry
+$U=J(J^*J)^{-1/2}$ gives, in its splitting of the full $K$,
+\begin{equation}\label{fabudget}
+ Z\ge\beta I,\qquad
+ \|X-D\|+\|(Z-c_*I)^{-1/2}Y\|^2
+                 \le r+\frac{r^2}{\beta-c_*}.
+\end{equation}
+The same bounds hold for a choice of the finite compression
+in Theorem~\ref{shstep} for~\eqref{dvlink}.
+\end{theorem}
+The assumption on $C$ is a lower bound on the original
+complement, not a consequence of the electric tail estimate.
+It can be stronger than exclusion after correction.
+
+\newpage
+\begin{proof}
+For $w\in Q$ in the form domain the excess over the minimum
+of $\langle\phi_i+w,(K-e_i)(\phi_i+w)\rangle$ is
+$\|(C-e_i)^{1/2}(w-w_i)\|^2$, by completing the square.
+This is a constrained minimum of the shifted form, not
+minimization of an unconstrained Rayleigh quotient. The
+three equations give the single identity
+\[
+                 KJ=JD+\Phi R .
+\]
+There is no reason for $R$ to be Hermitian when the three
+energies differ. Set $S=(I+W^*W)^{1/2}\ge I$. For
+$X=U^*KU$, $Y=(I-UU^*)KU$, multiplication by $U^*$ gives
+\[
+ XS=SD+S^{-1}R,\qquad
+ (X-D)S+S(X-D)=S^{-1}R+R^*S^{-1}.
+\]
+Integrating the right side between two factors $e^{-sS}$
+from zero to infinity gives $X-D$. Its norm is at most
+$2r\int_0^\infty e^{-2s}\dd s=r$. Also
+$YS=(I-UU^*)\Phi R$, so $\|Y\|\le r$. No spacing within
+the three levels, nor an upper bound on $S$, occurs here.
+
+For $y\perp\operatorname{ran}U$ put $h=\Phi^*y$.
+Then $y-Jh\in Q$. Expand the nonnegative form of $K-\beta$
+on that vector. The mixed term before its factor $-2$ is
+$\operatorname{Re}\langle h,Rh\rangle$ because $y\perp J$,
+and the last term is at most
+$-(\beta-e_{\max}-r)\|Sh\|^2$. Hence
+\[
+ \langle y,(K-\beta)y\rangle
+     \ge (\beta-e_{\max}-3r)\|h\|^2\ge0 .
+\]
+This proves the lower bound without losing any of its margin.
+The weighted estimate follows.
+
+Finally take the electric space from Corollary~\ref{shlinkbox}
+for $L_m$ and enlarge it by the columns of $\Phi,W$, which are
+in the operator domain. Call its projection $P$. Both $U$
+and $KU$ take values in $P$. The high extension in
+\eqref{shanchor} is therefore zero on $U$ and its norm
+matrix fixes those columns. The isometry defining $T$ fixes
+$U$ and sends its orthogonal complement into $U^\perp$.
+It preserves $X$, cannot increase $\|Y\|$ and keeps the
+lower bound on $Z$.
+\end{proof}
+
+\newpage
+\paragraph{A field test for the signed cancellation.}
+For the input to Theorem~\ref{shstep} it suffices to take
+$\beta=b_m-0.03v\,2^{-m}$. Then $\beta-c_*\ge0.10v$
+and $\beta-e_{\max}\ge0.15v$ under the old induction bounds.
+A summable $r_m$ with sum $O(g^2)$ would suffice for both
+conclusions in~\eqref{fabudget}, given this initial
+complement bound. It is the \emph{difference}
+in~\eqref{fares} that must be small. Bounding its two terms
+separately by small numbers would miss the point.
+
+For example, if $\nu=\mu_-$ and $\kappa_E$ is four times the
+old coefficient for every edge, the raw lift is already
+orthonormal, $A=4D$ and
+\[
+ B_i=-\sum_E\kappa_E s_E\cdot p(\nabla_E f_i).
+\]
+In this particular case preservation of all three old levels
+with their lifted labels by~\eqref{facorrect} requires, for
+$R=0$, the exact matrix of responses
+\[
+ \langle B_k,(C-e_i)^{-1} B_i\rangle=3e_i\,\delta_{ki}.
+\]
+Indeed $R=0$ is equivalent to $KJ=JD$. A diagonal check for
+one state cannot replace this matrix equality.
+
+\paragraph{An exact control.}
+There is no general identity forcing that response. Subdivide
+each link in two, insert only a bivalent vertex, and use
+the old face words with each old link replaced by the product.
+Keep $z$ fixed, assign each half the weight $2a_E^-$ and
+multiply every face weight by four. The new Gauss law at a
+bivalent vertex makes a physical function depend on the
+two links only through their product: the middle gauge group
+acts transitively at fixed product. Haar pushes forward to
+Haar. The pullback is unitary on the physical spaces and
+conjugates the fine Hamiltonian to four times the old one,
+including the coupled magnetic term. Consequently the vacuum
+marginal agrees exactly, $B=0$ and $R=3D$. Even the first
+excitation costs four times its old energy.
+
+This control has no new physical loops. It is not a spatial
+refinement of the Berger field theory. It proves that neither
+subdivision nor agreement of vacuum probabilities supplies
+the required adjustment. To test a mechanism that really
+adds field modes, I return to the nonconstant modes of the
+sphere.
+
+\clearpage
+\subsection{The first adjustment on the Berger sphere}\label{sec:formratio}
+
+I now use the magnetic cubic of the vacuum expansion at
+$t=3$, $SU(2)$, with the Coulomb and determinant conventions
+of Section~\ref{sec:thermcoeff}. Start with finitely many
+complete sectors. This calculation is of perturbation
+coefficients. In particular it does not take a quotient by a
+putative continuum vacuum wavefunction.
+
+Use Yang--Mills units, $\epsilon^2=8g^2$, so the frequency
+of one transverse homogeneous quantum is $\omega=2/\sqrt3$.
+The excitation energy in question is $2\omega$ here, and
+$a=\omega$ after division by two. In free Gaussian coordinates
+$x$ for the slow oscillators and $y$ for the fast ones let
+\[
+ \mathcal L=\sum_\lambda\left(
+       -\tfrac12\partial_\lambda^2+
+       \Omega_\lambda q_\lambda\partial_\lambda\right)
+\]
+be the free Hamiltonian above its vacuum, conjugated by the
+vacuum. Inner products in this calculation use its Gaussian
+probability. A free member $f$ of the cluster is a linear
+combination of the three centred colour contractions of two
+transverse coordinates. It satisfies
+\[
+ \mathcal L f=2\omega f,\quad
+ \mathcal L\partial_\alpha f=\omega\partial_\alpha f,\quad
+ \sum_\alpha\|\partial_\alpha f\|^2=4\omega\|f\|^2
+\]
+with $\alpha$ running over the six transverse components.
+The last identity is Gaussian integration by parts.
+
+Write the mixed part of the coefficient of $\epsilon$ as
+$\sum_\alpha x_\alpha O_\alpha(y)$, temporarily including
+the axial components too. With $V_\alpha$ the first magnetic
+Hessian insertion in the unit direction $\alpha$,
+$O_\alpha=\tfrac12 y^T V_\alpha y$ with vacuum expectation
+removed. By homogeneity the two legs are in the same
+nonconstant sector $j$. Write $O_{\alpha,j,\Delta}$ for its
+Gaussian pair component of energy $\Delta=\Omega_i+\Omega_d$,
+grouping all equal energies in that sector. In a real basis,
+for any unit transverse direction $u$,
+\begin{equation}\label{fapair}
+ \|O_{u,j,\Delta}\|^2=
+ \frac18\sum_{i,d\text{ in }j:\,\Omega_i+\Omega_d=\Delta}
+               \frac{|(V_u)_{id}|^2}{\Omega_i\Omega_d}.
+\end{equation}
+This is the ordered version of the amplitude
+in~\eqref{pole}; $x_\alpha$ is a position, not a creation
+operator. No slow oscillator normalization is included in $O$.
+
+\newpage
+\begin{theorem}[The fast component relative to the vacuum]\label{faratio}
+Divide the excited wavefunction by the vacuum wavefunction
+of the \emph{same} finite expansion, order by order.
+The entire nonconstant-mode part of the first correction
+to $f$ in this ratio, per unit $\epsilon$, is
+\begin{equation}\label{faratioform}
+ w_f=\sum_j w_{f,j},\qquad
+ w_{f,j}=-\sum_{\alpha,\Delta}
+   \frac{(\partial_\alpha f)\,O_{\alpha,j,\Delta}}
+        {(\Delta+\omega)(\Delta-\omega)} ,
+\end{equation}
+where now only transverse components occur. Equivalently, to
+this order the transverse field read by $f$ must change by
+\[
+ x_\alpha\longmapsto x_\alpha-\epsilon
+       \sum_{j,\Delta}\frac{O_{\alpha,j,\Delta}}{\Delta^2-\omega^2}
+\]
+to account for the fast part. This is a correction of the
+observable on the fields, not a gauge transformation.
+\end{theorem}
+
+\begin{proof}
+Write the vacuum as $\Omega_0(1-\epsilon\varphi+ \cdots)$.
+The odd magnetic cubic $V$ has zero vacuum mean and
+$\mathcal L\varphi=V$. Thus the mixed contribution to $\varphi$
+is
+\[
+       \sum_{\alpha,j,\Delta}
+       \frac{x_\alpha O_{\alpha,j,\Delta}}{\Delta+\omega_\alpha}.
+\]
+Here $\omega_\alpha$ is the appropriate slow frequency.
+Conjugation by the perturbed vacuum and subtraction of its
+energy gives, at first order,
+$\mathcal L+\epsilon\nabla\varphi\cdot\nabla$.
+Indeed the product rule on $-\varphi f$ cancels the
+multiplication $V f$ and leaves the indicated positive drift.
+There is no term linear in $\epsilon$ from the Coulomb
+interaction or the determinant.
+
+The pure fast part of $\varphi$ differentiates only in
+directions where $f$ is constant. Its pure slow part stays
+in the slow calculation. Only the transverse derivatives of
+the mixed sum remain. Each product in~\eqref{faratioform}
+has free energy $\omega+\Delta$, hence energy
+$\Delta-\omega$ above the cluster. Inverting there gives
+the second denominator and the minus sign. Both denominators
+are nonzero since $\Delta\ge2\Omega_*>2\omega$. Parity kills
+the first-order cluster matrix. The result is unique in the
+fast space and is a physical singlet by equivariance of the
+contraction. No inversion at the axial resonance was used.
+\end{proof}
+
+\newpage
+\paragraph{How large is the correction?}
+For $\|f\|=1$ define
+\[
+ N_j=\|w_{f,j}\|^2,\qquad
+ B_j=\langle w_{f,j},(\mathcal L-2\omega)w_{f,j}\rangle .
+\]
+These are a squared norm and a positive cost of omitting the
+correction, not a signed energy shift of the physical levels.
+They are independent of the member of the cluster. In fact,
+for each $j,\Delta$ the Gram matrix of
+$O_{\alpha,j,\Delta}$ on the transverse directions is scalar:
+colour invariance gives the identity on the adjoint index
+and the axial isometries give the identity on the plane.
+The same argument applies to any quadratic sum with weights
+depending only on $j,\Delta$. By~\eqref{fapair} and the
+derivative identity this gives, with ordered pairs in $j$,
+\begin{equation}\label{facosts}
+ \binom{N_j}{B_j}=
+ \frac{\omega}{2}\sum_{i,d}
+ \frac{|(V_u)_{id}|^2}
+ {\Omega_i\Omega_d(\Delta^2-\omega^2)^2}
+      \binom{1}{\Delta-\omega}.
+\end{equation}
+
+\begin{theorem}[Norm and energy have different tails]\label{fatails}
+Put $\alpha_0=1-1/t=2/3$, $\kb=2$ and
+\[
+ I_p=\int_{-1}^1\frac{1-r^2}{(1-\alpha_0 r^2)^p}\,\dd r .
+\]
+As $j$ tends to infinity,
+\begin{align}
+ N_j&=\frac{\omega\kb}{16}I_3\,j^{-2}+O(j^{-3}),\label{fanorm}\\
+ B_j&=\frac{\omega\kb}{8}I_{5/2}\,j^{-1}+O(j^{-2})
+           =\frac{2}{3j}+O(j^{-2}).\label{faenergy}
+\end{align}
+In particular the first fast correction converges in the
+free Gaussian norm under the natural vacuum embeddings.
+Nevertheless,
+\begin{equation}\label{faoctave}
+ \sum_{J<j\le2J}N_j=O(J^{-1}),\qquad
+ \sum_{J<j\le2J}B_j=\tfrac23\log 2+O(J^{-1}).
+\end{equation}
+\end{theorem}
+
+This is different from the linear divergence in
+Proposition~\ref{dressbare}. The common movement of the
+vacuum has disappeared. Measuring the remaining correction
+only in norm would still miss a cost at every doubling.
+
+\newpage
+\begin{proof}
+Here are details of the large-block estimate, in particular
+why the two legs can be compared without assuming their
+frequencies equal. Write $K_0$ for the squared fast frequency
+operator on the slice, extended by the block completion of
+Theorem~\ref{dressshell}, and $D_0$ for the free scalar
+Laplacian. On sector $j$ one has
+\[
+ K_0=D_0 I+O(j),\quad
+ V_u=P_0(-2\sum_i\ad_{u_i}X_i)P_0+O(1),\qquad
+ \|[K_0,V_u]\|=O(j^2).
+\]
+The last bound follows from $[D_0,X_i]=O(j^2)$,
+$[D_0,P_0]=O(j)$, $\|V_u\|=O(j)$ and
+$\|D_0\|=O(j^2)$. The block dimension is $O(j^2)$.
+Thus, writing $h_{id}=(\Omega_i^2+\Omega_d^2)/2$,
+\[
+ \sum_{i,d}|(V_u)_{id}|^2(\Omega_i^2-\Omega_d^2)^2=O(j^6),
+ \qquad \sum_{i,d}|(V_u)_{id}|^2=O(j^4).
+\]
+All frequencies are comparable to $j$. Replacing each
+frequency in~\eqref{facosts} by $\sqrt{h_{id}}$ costs a
+relative factor bounded pairwise by
+$C|\Omega_i^2-\Omega_d^2|/j^2$, by uniform smoothness on
+rescaling by $j$. Cauchy--Schwarz bounds the weighted sum of
+these relative factors by $O(j^3)$. Dropping the fixed
+$\omega$ in the frequency weights (not the prefactor)
+costs at most the same order. Hence for
+$M_p=\sum_{i,d}|(V_u)_{id}|^2h_{id}^{-p}$,
+\[
+ N_j=\frac{\omega}{32}M_3+O(j^{-3}),\qquad
+ B_j=\frac{\omega}{16}M_{5/2}+O(j^{-2}).
+\]
+
+Take $u$ on row two. The per-block heat comparison in
+Theorem~\ref{dressshell} at pair fraction $1/2$ gives
+\[
+ \sum_{i,d}|(V_u)_{id}|^2e^{-s h_{id}}
+ =8\kb\,\tr_{0,j}(-X_2^2 e^{-sD_0})
+          +O((j^3+s j^5)e^{-c s j^2}).
+\]
+Integrating against $s^{p-1}/\Gamma(p)$ proves
+$M_p=8\kb\,\tr_{0,j}(-X_2^2D_0^{-p})+O(j^{3-2p})$.
+For $s\ge1$ even the separate traces contribute exponentially
+little.
+
+\newpage
+On the weight $m=-j/2,\ldots,j/2$, the eigenvalue of $D_0$
+is $j(j+2)-\alpha_0(2m)^2$. The diagonal of $-X_2^2$ is
+$[j(j+2)-(2m)^2]/2$, by the Casimir and equality of the
+two transverse diagonals. There are $j+1$ left copies.
+The Riemann sum in $r=2m/j$, of mesh $2/j$, gives
+\[
+ \tr_{0,j}(-X_2^2 D_0^{-p})
+ =\tfrac14 j^{4-2p} I_p+O(j^{3-2p}).
+\]
+The integrand and its first derivative are bounded since
+$1-\alpha_0 r^2\ge1/3$. Substitution
+$x=r/\sqrt{1-\alpha_0 r^2}$ gives
+\[
+ I_{5/2}=\int_{-\sqrt t}^{\sqrt t}(1-x^2/t)\,\dd x
+         =4\sqrt t/3 .
+\]
+This gives~\eqref{fanorm}--\eqref{faenergy}, including the
+left multiplicity and both transverse polarizations.
+Orthogonality of different pair sectors and summation prove
+\eqref{faoctave}.
+\end{proof}
+
+\paragraph{What counts as preserving the energy?}
+The expression $B_j$ has a direct variational meaning.
+At a fixed finite mode list use the perturbed vacuum for both
+the exact cluster frame and a trial frame. Align the frames
+at order zero, include the same first-order slow correction
+and choose no first-order rotation within the cluster.
+Suppose the trial ratio differs at order $\epsilon$ by
+$r_f$ in the mixed fast space of~\eqref{faratioform}. For
+example, doing nothing to the slow observable on a block
+means $r_f=-w_{f,j}$ there. In the ordinary wavefunction the
+first-order difference is $\Omega_0 r_f$: the vacuum
+correction is shared.
+
+Write $K_0^{\rm free}=\mathcal L/2$ in the Gaussian
+coordinates, in reduced units. Let $X$ be the compression to
+the orthonormalized trial frame and $X_{\rm ex}$ the cluster
+matrix for the correctly dressed frame at this same cutoff.
+Write $Y,Z$ for the off-diagonal and complementary operators
+for the trial frame, on the vacuum complement. The next
+calculation concerns the two losses due to the choice of
+frame, not a comparison of two Hamiltonians.
+
+\newpage
+\begin{prop}[The costs in the two terms of the shell test]\label{faloss}
+For a unit old vector $f$, denote the component of $r_f$ at
+$j,\Delta$ by $r_{f,j,\Delta}$. The homogeneous terms of
+degree two in $g$ in the indicated quadratic forms are
+\begin{align}
+ \langle f,(X-X_{\rm ex})f\rangle^{[2]}
+   &=4g^2\sum_{j,\Delta}(\Delta-\omega)
+                   \|r_{f,j,\Delta}\|^2,\label{falossx}\\
+ \langle f,Y^*(Z-c_*I)^{-1}Y f\rangle^{[2]}
+   &=4g^2\sum_{j,\Delta}
+        \frac{(\Delta-\omega)^2}{\Delta+\omega-2c_*}
+                   \|r_{f,j,\Delta}\|^2 .\label{falossy}
+\end{align}
+\end{prop}
+\begin{proof}
+At zero coupling the cluster is isolated on the full
+singlet vacuum complement. For formal coefficients at finite
+cutoff, split a trial vector into its projection onto the
+perturbatively invariant cluster and the orthogonal error.
+The latter starts with $\epsilon r_f$ in free Gaussian
+coordinates. The term from the projected component at
+degree two is the correct cluster shift less the normalization
+loss $a\epsilon^2\|r_f\|^2$: the order-zero matrix is $aI$
+and the order-one matrix vanishes. The complementary
+energy contributes $\epsilon^2\langle r_f,K_0^{\rm free}r_f\rangle$.
+This proves the first line. Equivalently one may expand
+the normalized forms and use the first-order eigenvector
+equation to cancel the cross terms.
+
+For the second line $Y$ vanishes at order zero. Its first
+term on $f$ is $\epsilon(K_0^{\rm free}-a)r_f$, by
+differentiating the orthogonal projection as well as the
+trial vector. Thus only the free inverse on the complement
+is needed. Each component has reduced energy
+$(\Delta+\omega)/2$. Substituting $\epsilon^2=8g^2$ gives
+both factors of four. The denominator is positive by the
+free edge of Theorem~\ref{exclmode}.
+\end{proof}
+
+The weight in the second line divided by the first is
+$1+2(c_*-a)/(\Delta+\omega-2c_*)$. It is bounded above,
+at least one, and $1+O(j^{-1})$ at high spin. The first
+loss is a positive excess over the correct compression;
+it does not fix the sign of $X-D_m$.
+
+\newpage
+\begin{cor}[Accuracy needed of the field adjustment]\label{fastatic}
+At the level of these coefficients, omitting the correction
+on $J<j\le2J$ costs, in \emph{each} line,
+\begin{equation}\label{faoctloss}
+             \frac83 g^2\log 2+O(g^2/J).
+\end{equation}
+Using a scalar multiple $h_j w_{f,j}$ instead, the two
+losses summed over sufficiently high blocks are finite
+precisely when
+\[
+                   \sum_j\frac{|1-h_j|^2}{j}<\infty
+\]
+for nonzero $g$. A simpler adjustment that suffices at
+this order is
+\begin{equation}\label{fastaticchange}
+ x_\alpha\longmapsto x_\alpha-
+       \epsilon\sum_{j,\Delta}\frac{O_{\alpha,j,\Delta}}{\Delta^2}.
+\end{equation}
+With this choice on $j>J$, each loss on that tail is at most
+$Cg^2J^{-4}$ in operator norm, uniformly in the ending block.
+\end{cor}
+
+\begin{proof}
+For scalar multiples substitute $r_{f,j}=(h_j-1)w_{f,j}$ in
+Proposition~\ref{faloss} and use~\eqref{faenergy} and the
+weight comparison. For~\eqref{fastaticchange} the relative
+error in each component is exactly $-\omega^2/\Delta^2$.
+It is $O(j^{-2})$ uniformly, and it is squared in both
+losses. Sum $C g^2 j^{-5}$ and take the supremum over the
+three-dimensional unit sphere.
+\end{proof}
+
+\paragraph{Why the numerator alone was insufficient.}
+A uniformly small but fixed relative error on every block
+would leave the first-order vector square summable. Its
+energy loss would still grow logarithmically. Conversely the
+zero-external-frequency adjustment in~\eqref{fastaticchange}
+is adequate for the high part of the \emph{trial vector}.
+It does not justify replacing the frequency in the actual
+level shift in~\eqref{shformula}. The low blocks have a
+finite dynamical contribution.
+
+\paragraph{Relation to Statement~\ref{b:m3}.}
+These are positive differences at the same finite list.
+The sharp block sums here do not regulate the signed energy.
+Proposition~\ref{shcoeff} controls the latter at degree two
+in its proper-time prescription. No identification of the
+two cutoffs or uniform bound on the higher orders is used.
+For the coupled spatial problem the binding question is
+whether the response in~\eqref{fares} cancels the excess
+$A-D$ with summable error while the complement stays high.
+The field correction and its required accuracy are now
+explicit at first order. That uniform assertion about the
+full Hamiltonian remains open.
+
+\clearpage
+\subsection{Testing a proposed adjustment with physical gradients}
+\label{sec:faflux}
+
+The inverse in~\eqref{fares} acts on a large space. Is there
+a way to check an approximate correction without solving for
+the new excited states? The link form gives a two-sided test.
+It still uses the fine vacuum and the original complement
+bound of Theorem~\ref{faadjust}.
+
+Return to the full coupled theory of~\eqref{dvlink}, in reduced
+units and ground-state coordinates. Write
+$\partial_k h=(\sqrt{k_\ell}\nabla_\ell h)_\ell$, so
+$\mathfrak k[h]=\|\partial_k h\|^2$ in $\mu_+$. At each
+distinct old energy $e$ choose a three-column trial correction
+$W_e$ in the form domain in $Q$, and put
+\[
+ J_e=\Phi+W_e,\qquad
+ T_e=J_e^*(K-e)J_e,\qquad
+ F_e=A-eI-B^*(C-e)^{-1}B .
+\]
+Here $T_e$ is a shifted form, not the compression in
+\eqref{shanchor}. Use the same $e$ on all three columns
+before extracting a column of the residual.
+
+\begin{prop}[A two-sided error bound]\label{faflux}
+Suppose a linear map $\Xi_e$ from the three old labels to
+square-integrable link vector fields satisfies
+\begin{equation}\label{fafluxeq}
+ \mathfrak k[h,J_e d]-e\langle h,J_e d\rangle
+          =\langle\partial_k h,\Xi_e d\rangle
+ \quad(h\in Q\text{ in the form domain},\ d\in\mathbb C^3).
+\end{equation}
+Then
+\begin{equation}\label{fafluxineq}
+       0\le T_e-F_e\le \frac{\beta}{\beta-e}\,\Xi_e^*\Xi_e .
+\end{equation}
+Form $\widehat R$ with column $i$ equal to
+$T_{e_i}{\bf e}_i$. With $\beta=b_m-0.03v\,2^{-m}$ as in~\eqref{shrest}, and the old energies in the induction
+window, one has
+\[
+               \|R\|\le\|\widehat R\|+
+                           15\sqrt3\max_i\|\Xi_{e_i}\|^2 .
+\]
+\end{prop}
+
+\begin{proof}
+Set $L_e=W_e+(C-e)^{-1}B$. Completion of the square gives
+$T_e-F_e=L_e^*(C-e)L_e$ as forms. Test~\eqref{fafluxeq}
+with $h=L_e d$. The left side is $\|(C-e)^{1/2}h\|^2$,
+while $\|\partial_k h\|^2\le
+\beta\|(C-e)^{1/2}h\|^2/(\beta-e)$. Apply Cauchy--Schwarz.
+Finally $\beta\ge2.2v$, $e_i\le2.05v$ imply
+$\beta/(\beta-e_i)\le44/3<15$. Use the sum of the three
+squared column bounds.
+\end{proof}
+
+\newpage
+\paragraph{What the field test requires.}
+Equation~\eqref{fafluxeq} is a weak divergence equation.
+To exhibit a flux one can work in the full link coordinates:
+if
+\[
+ (K-e)J_e d-\partial_k^*(\Xi_e d)
+       \ \in\ \operatorname{span}\{1,\phi_1,\phi_2,\phi_3\},
+\]
+in distributions, then~\eqref{fafluxeq} follows. Here
+$\partial_k^*$ uses the vacuum density, not Haar alone.
+A component perpendicular to the physical test functions
+also has no effect. Existence of some flux is not the issue.
+For example, on gradients from $Q$ the left side
+of~\eqref{fafluxeq} is a bounded conjugate-linear functional in the
+gradient norm by $C\ge\beta$. Riesz representation on their
+closure supplies a flux, but gives no small parameter by
+itself.
+
+A sufficient field estimate for step $m$ is therefore
+\begin{equation}\label{faend}
+ \|\widehat R_m\|\le C_1' g^2 2^{-m},\qquad
+ \max_i\|\Xi_{m,e_i}\|\le C_2' g\,2^{-m/2},
+\end{equation}
+with fixed constants. More generally the first bounds and
+the squares of the second bounds need only sum to $O(g^2)$.
+Indeed Proposition~\ref{faflux} bounds $r_m$ by the same
+summable budget up to a constant. For small $g$ it meets
+the margin of Theorem~\ref{faadjust}. That theorem then
+supplies~\eqref{shmatch} and preserves the input complement
+bound for~\eqref{shrest}. The flux certifies the accuracy of
+the variational estimate; the isometry for this implication
+is the exact corrected one of~\eqref{facorrect}.
+
+\begin{plain}
+There are two different reasons a proposed correction could
+fail. Its shifted energy could be wrong even after minimizing,
+or the proposed field could be far from the minimum.
+The matrix and the flux distinguish the two. The second
+error is charged quadratically. The first is not.
+\end{plain}
+
+I have not proved~\eqref{faend} for a sequence of spatial
+refinements. The Berger calculation supplies the first field
+to try, not a bound on the nonlinear vacuum drift. The
+physical comparison still requires a tuned family, its
+initial count, control of the complement and estimates
+through the intermediate cutoffs. In particular none of
+these steps follows from matching a single eigenvalue or
+from choosing the speed by the very excitation being tested.

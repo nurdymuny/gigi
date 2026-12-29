@@ -1,0 +1,13 @@
+P4: negative control, lam = Lambda on the cell at f: first coupling g_1 where the f-shell drop reaches one allowance
+   Lambda =      4: g_1 = 1.242048e-01, Lambda g_1 = 0.496819
+   Lambda =     16: g_1 = 3.105170e-02, Lambda g_1 = 0.496827
+   Lambda =     64: g_1 = 7.762932e-03, Lambda g_1 = 0.496828
+   Lambda =    256: g_1 = 1.940733e-03, Lambda g_1 = 0.496828
+   Lambda =   1024: g_1 = 4.851832e-04, Lambda g_1 = 0.496828
+   spread relative to Lambda = 1024: 4: -0.002%, 16: -0.000%, 64: -0.000%, 256: +0.000%, 1024: +0.000%
+   P4: PASS; u_1 = 0.496828
+P6: bounded dangerous width lam_f = L: drop at g = 0.98 u_1/L must be below one allowance (u_1 = 0.496828)
+   L = 1: drop at 0.98 u_1/L = 0.5627, at 1.02 u_1/L = 1.7689
+   L = 4: drop at 0.98 u_1/L = 0.5568, at 1.02 u_1/L = 1.7626
+   L = 16: drop at 0.98 u_1/L = 0.5564, at 1.02 u_1/L = 1.7621
+   P6: PASS

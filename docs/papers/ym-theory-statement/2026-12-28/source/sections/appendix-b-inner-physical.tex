@@ -1,0 +1,413 @@
+\clearpage
+\subsection{An effective interval at the singular end}\label{sec:innerinterval}
+
+The cutoff in~\eqref{eprawtrace} has no finite maximum on the
+interval of Proposition~\ref{rootjoin}. I first remove a neighbourhood
+of zero analytically. The constants below are deliberately large.
+The point of giving them is that the lower end of the interval
+left to check is now a specified positive number.
+
+\begin{theorem}[Lower and intermediate spins]\label{innerblocks}
+Write $e=\omega r$, $\xi=\sqrt e$, $h=1/N$, $y=N\xi$, $Y=y^2$,
+$z=Ne$, $s=|z|$, $L_N=1+\log N$. On either ray, for
+$0<r\le10^{-40}$, $N\ge2$ and $s\le1024$,
+\begin{equation}\label{innerper}
+ |X_N-B(y)-D_N|\le 10^{60}L_N/N .
+\end{equation}
+Here $X_N$, $B$ and the cell average $D_N$ are those of
+Section~\ref{sec:join}. On the rotated ray, for every cutoff
+of Corollary~\ref{epraw},
+\[
+ 0<r\le10^{-140}
+ \quad\Longrightarrow\quad
+ |\Phi(\omega r)|<0.501,\qquad |H_M(\omega r)|<0.501.
+\]
+\end{theorem}
+
+I prove the spin estimate first. There are two useful ways of
+doing the sums before estimating them. In the physical trace
+one can put back the zero eigenvalues of curl and subtract
+their contribution exactly. In the scalar trace one can move
+a divided difference off a pair of neighbours onto a single
+row. The latter operation has a central term even when the
+two neighbours have identical frequencies.
+
+Use $Z_{i,N}$ as in Theorem~\ref{spincut}, $S_N=(\tr
+2\sqrt{1+D_x})''$, and set
+\[
+ L_{\rm ax}=\frac{Ne^2}4Z_{1,N}+\frac{A_N-P_{{\rm ax},N}}e .
+\]
+The first estimates needed are
+\begin{align}
+ \left|Z_{2,N}-S_N+\frac4{N(1+Y)}\right|
+      &\le10^{54} L_N/N^2,\label{innertrans}\\
+ |L_{\rm ax}-\pi N\xi^3/4|&\le10^{45} L_N/N .\label{innerax}
+\end{align}
+All bounds through the proof of~\eqref{innerper} refer to the
+range of that equation. No lower bound on $s$ is imposed.
+
+\newpage
+\paragraph{Sizes and denominators.}
+Set $c=2e$, $\ell=(N-1)/2$, $v=2m/N$, $a=cm$, $q=1+\ell-|m|$,
+$p=sq$, $J=1+p$. Use $q=1$ at the two extremes. In a scalar row,
+\[
+ d=4eQ_m+a^2=Y(1-v^2)+z^2v^2-e,\quad
+ R=\sqrt{1+d},\qquad H=1+R .
+\]
+The heavy and interior light eigenvalues of curl are $-H,R-1$;
+the extremes have eigenvalue $-e(N+1)$. Direct bounds are
+\[
+ p\le4rQ_m\le4p,\quad |a|\le\min(p,1024),\quad
+ p/2\le|d|\le1030p,\quad
+ \tfrac12\sqrt J\le|R|\le33\sqrt J,\quad
+ \tfrac14\sqrt J\le|H|\le34\sqrt J .
+\]
+Indeed $Q_m\ge\ell q$, and $1+d$ is a product of two factors
+$1+\alpha e$ with $\alpha\ge0$ since $Q_m\ge|m|$. Use
+$|1+\alpha e|\ge(1+\alpha r)/2$ and continue each square root
+separately. Thus $R$ is in the sector from zero to $\arg\omega$.
+Adding two vectors in that sector retains at least half their
+combined lengths. The same estimates hold when interpolating
+$m^2$ between two rows (with the corresponding interpolated
+$4rQ_m$); adjacent $J$'s differ by at most a factor two.
+The bound for $R$ also holds on replacing $a^2$ by $\theta a^2$
+and $-e$ by $-\theta e$ in the second formula for $d$,
+$0\le\theta\le1$.
+
+For adjacent rows put $b'=a+c$, $X=c(\ell(\ell+1)-m(m+1))$,
+$f=d_{m+1}$, $R'=\sqrt{1+f}$. Then
+\begin{align*}
+ ((R-R')^2-4)((R+R')^2-4)
+ &=(d-f)^2-8(d+f)\\
+ &=(c^2-4c)(a+b')^2-32X+16c-4c^2 .
+\end{align*}
+Here $|X|\ge p/2$ for either row, by $X=c k(N-k)$,
+$k=\ell-m$, and $|X|\ge|c|$. The first term costs at most
+$40rs^2<|X|$. The modulus of the product exceeds $6p$.
+Since $|R-R'|\le100s/\sqrt J$ and $|R+R'|\le100\sqrt J$,
+\[
+ |2\pm(R-R')|^{-1}\le10^{13}.
+\]
+For $p\ge10^{-4}$ divide the product bound by the other
+factors, using $100s/\sqrt J\le3200$; below that value
+use the difference bound directly.
+
+\newpage
+\paragraph{Recovering the zero columns.}
+Write $S=S_2$, $E=E_2$, and let $\lambda_i$ denote a nonzero
+curl eigenvalue. With algebraic matrix products put
+\[
+ q_i=(ED^{-1}E^\flat)_{ii},\qquad
+ s_{ij}=S_{ij}S_{ji},\qquad U=C^{-1}\ \text{on physical columns},
+ \quad U=0\ \text{on gradients}.
+\]
+Indices in a multiple eigenspace can be summed by its projection.
+Differentiating $C(x)T(x)=-cxE$ at zero gives
+$ST=(C+c)E$ with the curl convention of
+Proposition~\ref{heavyspin}. Consequently
+$\sum_{j:\lambda_j=0}s_{ij}=(\lambda_i+c)^2 q_i$.
+In particular, with the pair sum over physical columns,
+\begin{align}
+ Z^{\rm s}={}&c\{\tr(SUSU)-2\tr(T_2D^{-1}T_2D^{-1})\}
+   -c^2\sum_i q_i/\lambda_i \nonumber\\
+ &-\frac{c^2}2\sum_{i,j}
+ \frac{s_{ij}}{\lambda_i\lambda_j(\lambda_i+\lambda_j)} .
+ \label{innersigned}
+\end{align}
+Indeed use signed frequencies in~\eqref{pspair} and expand
+$(\lambda_i+\lambda_j-c)^2$. The spin squares cancel except
+for the omitted gradients. Their contribution and the moving
+term give $(2\lambda_i+2c-c^2/\lambda_i)q_i$. Now
+$\sum\lambda_i q_i=-c\tr D^{-1}$ and
+$\sum q_i=\tr D^{-1}-\tr(T_2D^{-1}T_2D^{-1})$.
+
+For the heavy positive trace, write $\tr_{\rm h}$ for the
+continued heavy group of the \emph{full} curl. With $j$ now
+including the zero columns,
+\begin{align}
+ W_{\rm h}''={}&-(\tr_{\rm h} C)''
+ +c(\tr_{\rm h}\log(-C))''
+ -c^2\sum_{i\ {\rm h},j}
+       \frac{s_{ij}}{\lambda_i(\lambda_i^2-\lambda_j^2)}
+ +c^4\sum_{i\ {\rm h}}\frac{q_i}{\lambda_i^3}.
+ \label{innerheavy}
+\end{align}
+In the third term combine two heavy orders before evaluation:
+their combined multiplier without $-c^2$ is
+$-1/(\lambda_i\lambda_j(\lambda_i+\lambda_j))$.
+This convention includes ties by continuity.
+
+\newpage
+To check~\eqref{innerheavy}, put $\lambda=\lambda_i$,
+$\mu=\lambda_j$. For the signed heavy trace the single spin
+square and the squared-frequency variation have multiplier
+\[
+ \frac1\lambda\left(1+
+    \frac{(\lambda+\mu-c)^2}{\lambda^2-\mu^2}\right)
+ =\frac{2(1-c/\lambda)}{\lambda-\mu}
+       +\frac{c^2}{\lambda(\lambda^2-\mu^2)} .
+\]
+The first term gives the two full curl derivatives, with
+sign reversed for the positive trace. At a zero column the
+left side times $(\lambda+c)^2$ is
+$2\lambda+2c-c^2/\lambda+c^4/\lambda^3$.
+The actual spin square and moving term give the same expression
+without the last term. This proves the correction. Equivalently
+one can split equal levels in the divided differences and pass
+to the limit after summing the two orders.
+
+Here is an error account for these identities. In a scalar
+row the gradient projection has norm at most two by the
+bisector bound on $d$. The two physical projections have norms
+below $10^3$: use $(P\mp(C+P)/R)/2$ with $P$ the complement
+of the gradient and the entries of Proposition~\ref{signedspin}.
+At a missing root keep only the surviving projection.
+Thus $|q_i|\le10^5/p$, $|s_{ij}|\le10^8$ and
+$|R-1|^{-1}\le68\sqrt J/p$. For $p<10^{-4}$ two linked
+light columns satisfy $|s_{ij}|\le10^{10}p$: the axial row
+of each unit column is bounded by $10\sqrt p$ from the middle
+equation, and $S$ interchanges transverse and axial rows.
+This estimate also applies to the left columns, or follows
+from the symmetric projections in the helicity basis.
+Light frequencies are in the same sector as $R$. Indeed write
+$R=\sqrt{1+\alpha e}\sqrt{1+\beta e}$, $\alpha\ge\beta\ge0$.
+At $\alpha=\beta$ the light frequency is $\beta e$;
+increase $\alpha$ using the derivative
+$(e/2)\sqrt{1+\beta e}/\sqrt{1+\alpha e}$, also in the sector.
+
+\newpage
+Thus each of the last two terms in either~\eqref{innersigned}
+or~\eqref{innerheavy} costs in total at most
+$10^{35}|c|^2\sum(p^{-2}+p^{-1})$.
+For clarity, for two light columns the inverse product costs
+at most $10^7 J^{3/2}/p^3$ before the spin product.
+For mixed columns use $10^{13}$ for the inverse difference
+and $10^3/p$ for the two inverse frequencies together;
+in~\eqref{innerheavy} use the inverse sum of positive
+frequencies in place of the light inverse.
+The extreme only meets an end heavy column, with
+$H^2-(a+c)^2=(2-c)(2+2a+c)$ for $a=c\ell$.
+There are fewer than 50 ordered choices per row.
+The trace in braces in~\eqref{innersigned} uses the exact edge
+identity in Proposition~\ref{signedspin}: its last braces
+cost at most $10^{11}\min(p^2,p)$ by $|X|\le4p$,
+$|a|,|b'|\le\min(2p,1024)$. The telescoping boundary
+after the two extremes costs at most $100|c|/s^2$.
+The common sum satisfies
+\[
+ |c|^2\sum(p^{-2}+p^{-1})
+ \le \frac{8}{N^2}\left(1+s+\sum_{q=1}^N(q^{-2}+s/q)\right)
+ \le10^5 L_N/N^2 .
+\]
+In the extreme correction above~\eqref{movingtransverse}
+subtract $-c$ from the squared-frequency derivative and
+clear the denominator $a(2+a)(2-c)(2+2a+c)$.
+The numerator is exactly
+\[
+ -c^2(2a^3+a^2 c+10a^2+2ac+14a-c^2+4).
+\]
+Using $|2+a|,|2+2a+c|\ge(1+|a|)/2$ gives an error at most
+$10^6|c|^2/|a|$. Thus the two extremes in the conversion to
+positive frequencies give $-4/N$ within $10^8/N^2$.
+
+\paragraph{Residues.}
+For the two full curl traces of~\eqref{innerheavy} use the
+reduced determinant of Proposition~\ref{heavyspin} and
+the multipliers of~\eqref{linres}. For each trace string take
+the boundary of the union of disks of radius $10^{-5}\sqrt J$
+about its one or two heavy roots. This is a local computation
+of residues: a pole from an unrelated row is not inserted
+in this string.
+
+\newpage
+At a heavy centre $H^2-a^2=2H+4eQ_m$ has modulus at least
+$J/4$ by the sector bound. Changing the row in $a^2$ costs
+at most $5rs$. Movement round the disks changes the square
+by at most $0.002J$, including the shift by $c$.
+For a neighbouring centre allow the factor two in $J$.
+Consequently throughout the contour
+\[
+ |\lambda|\ge0.1\sqrt J,\qquad
+ |(\lambda+c)^2-a^2|\ge0.1J,\qquad
+ |(\lambda^2+2\lambda-d)^{-1}|\le10^6/J .
+\]
+For the last inequality use the distance to the heavy root
+and $|R+R'|\ge\sqrt J/4$ to the opposite one.
+The entries of $J_\lambda,J_\lambda'$ (field derivative)
+are bounded by $10^7,10^7/\sqrt J$ from the two rational
+multipliers in~\eqref{linres}, since $|B_i|\le2\sqrt p$
+entrywise. The part omitted after the first determinant
+variation is bounded per row by $10^{35}|c|^2/J$.
+Indeed the only quadratic product has two scalar resolvents
+and two $J_\lambda$'s; the logarithmic trace has the extra
+$1/\lambda$ and needs only the first variation with one
+field derivative (either $J_\lambda'$ or the insertion
+$2B_0$ between two resolvents). Include contour length divided
+by $2\pi$ at most $2\cdot10^{-5}\sqrt J$ and at most 50
+terms. Thus, including the zero-column corrections,
+\begin{equation}\label{innerres}
+ \left|Z_{2,N}-S_N+4/N-4c\sum_m L_m\right|
+      \le10^{43} L_N/N^2 .
+\end{equation}
+
+\paragraph{Moving a difference onto one row.}
+For a function $\psi$ of $u=v^2$, define
+\[
+ {\cal T}\psi=\sum_m\left\{\psi_m+
+        2\sum_{n\sim m} b_{mn}\frac{\psi_m-\psi_n}{d_m-d_n}\right\},
+ \qquad \psi_m=\psi(v^2).
+\]
+At equality differentiate with respect to $d$.
+For $f(u)=(1+Y-e-Y(1-e)u)^{-1/2}$, $S_N=2{\cal T}f$.
+
+\newpage
+\begin{prop}[Central subtraction]\label{innercentral}
+For both parities of $N$,
+\begin{equation}\label{innerT}
+ 2(1-e){\cal T}\psi
+ =\sum_m\left\{(1-2e)\psi(u)+\psi(h^2)
+                 -\frac{\psi(u)-\psi(h^2)}{u-h^2}\right\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Subtract the constant $\psi(h^2)$ first. In both orders of
+either edge its weight is $4b_{m,m\pm1}=Y(1-(v\pm h)^2)$.
+Away from $v=\pm h$ the coefficient of the remaining value is
+\[
+ 1+\frac{1/(v+h)-(v+h)-1/(v-h)+(v-h)}{4h(1-e)}
+ =\frac{1-2e-1/(v^2-h^2)}{2(1-e)} .
+\]
+A missing link has numerator zero. At $v=\pm h$ the
+subtracted value vanishes; the tied edge contributes
+$-\psi'(h^2)/(2(1-e))$ per row. Restore the constant.
+\end{proof}
+
+To apply this to~\eqref{innerres} define
+$\psi(u)=f_a(d)$ with $a^2=z^2u$, $d=Y(1-u)+z^2u-e$
+and $c=2e$ in~\eqref{linres}. Put
+$\psi_0(u)=1/(R_0(1+R_0))$, $R_0^2=1+Y(1-u)$.
+The following bounds keep the multiplier at the starting
+row until the two orders of each edge have been paired:
+\begin{align*}
+ |\sum L_m-{\cal T}\psi|&\le10^{22} r\sum_m p/J^2,\\
+ |\psi-\psi_0|&\le10^{14}(s^2+r)/J^2 .
+\end{align*}
+Indeed write $g_a=a\widetilde g$ and use $a^2,d,c$ as
+independent variables. On disks in $a^2,d$ of radii
+$10^{-5}J$ and in $c$ of radius $10^{-5}\sqrt J$ the
+bounds $|f_a|\le10^6/J$, $|\widetilde g|\le10^6/J^{3/2}$
+follow from the same denominators as for the contour.
+They hold also along both interpolations above, since
+the two adjacent $a^2$ differ by at most $5rs$.
+
+\newpage
+In the $b$ term changing the second argument's multiplier
+costs at most $10^{12}r/J^2$ before the link weight:
+$(a_m^2-a_n^2)/(d_m-d_n)=-e/(1-e)$, also by continuity
+at a tie. In the antisymmetric term use the difference
+between the two values of $a$ in the derivative in $d$.
+Since $|a_m-a_n|=2r$ and $|a|^2\le1024J$, Cauchy's estimate
+for the mixed derivative gives at most $10^{20}r/J^{5/2}$.
+Use $|b_{mn}|,|d^*_{mn}|\le 2p$. For the second bound,
+vary $d,a^2,c$ together; the $c$ derivative costs
+$10^{11}J^{-3/2}$ and $r\sqrt J\le2(r+s^2)$.
+On $0\le u\le9/16$ the latter comparison, including one
+$u$ derivative, costs at most
+$10^{24}(s^2+r)/(1+|Y|)^2$ by disks of radius $10^{-7}$
+in $u$ (here $1+|Y|(1-u)\ge7(1+|Y|)/16$).
+
+Now use~\eqref{innerT}. For $|v|>3/4$ the coefficient of
+$\psi(u)$ inside the braces has modulus at most
+$100(q/N+r)$, by $1-u\le4q/N$. The central value there
+has coefficient at most five. Thus
+\[
+ |{\cal T}\psi-{\cal T}\psi_0|\le10^{29} L_N/N.
+\]
+For the arithmetic use $Ns=|Y|$,
+$N(s^2+r)/(1+Ns)^2\le2/N$,
+$\sum_{q\le N}s/(1+sq)\le L_N$ and
+$\sum_{q\le N}1/(1+sq)^2\le1/s$.
+The first link error on the preceding page is likewise at
+most $2\cdot10^{22} L_N/N$.
+
+Finally replace $h^2$ by zero in the braces for $\psi_0$,
+and $e$ by zero, and take the midpoint integral.
+The first change costs at most $10^{21}/N$ by two bounded
+central derivatives (on the outer part just use the quotient).
+The $e$ change costs at most $10^{23}L_N/N$: use
+$|\psi_0|\le8/(1+|Y|(1-u))$ and sum the central and edge
+values as above.
+
+\newpage
+For the midpoint error the second derivative in $v$ of the
+braces at $e=h=0$ has integral below $10^{26}$.
+On $|v|\le3/4$ this follows from three derivatives in $u$
+on disks of radius $10^{-6}$, using the integral divided
+difference. Elsewhere differentiate
+$(1-v^{-2})\psi_0(v^2)+(1+v^{-2})\psi_0(0)$.
+Besides a bounded term, the majorant is $10^{20}$ times
+\[
+ \frac{|Y|}{(1+|Y|(1-v))^2}
+ +\frac{(1-v)|Y|^2}{(1+|Y|(1-v))^3}
+\]
+on the positive side, by the same root bounds. Both integrals
+are at most one. Integration by parts in the divided difference
+now gives, writing $d_0=Y(1-v^2)$, $f_0(d_0)=\psi_0(v^2)$,
+\[
+ \frac1N{\cal T}\psi_0
+ =\int_0^1 (f_0(d_0)+d_0 f_0'(d_0))\,\dd v
+      +\epsilon_N,\quad |\epsilon_N|\le10^{28}L_N/N^2 .
+\]
+The integrand is $(1+d_0)^{-3/2}/2$ with integral
+$1/(2(1+Y))$. Since $4c=8e$,~\eqref{innerres}
+proves~\eqref{innertrans}.
+
+\paragraph{The axial estimate.}
+Put $L=Y(1-v^2)$. I compare each scalar row, in units
+before multiplication by $Ne^2/4$, with $2/\sqrt L$.
+For $p\le1$ the error after extraction is below
+$10^{25}p^{-2}$. For the two interior diagonal pairs
+use Proposition~\ref{bendpoles}: the remaining numerator
+\[
+ 2R(d^3-3d^2-4d+16)-32-8d
+\]
+has modulus at most $10^9p^2$ (use $R-1=d/(1+R)$
+twice, $|d|\le5p$). Its multiplier in these units has
+modulus $|a^2/d^5|$. In the other pairs at least one
+root is heavy; use $|\lambda_{\rm light}|^{-1}\le100/p$,
+the sector bound on positive sums, and the projection
+bounds above. The single terms need at most one scalar and
+one frequency inverse.
+
+\newpage
+For $p\ge1$ the error in a scalar row is below $10^{30}/p$.
+Here are details of the leading coefficient, which is needed
+even with this large allowance. In an interior row each positive
+frequency $w$ satisfies
+\[
+ |w-\sqrt L|\le10^7,\quad |1/w-1/\sqrt L|\le10^9/p,
+ \qquad |w/d-1/\sqrt L|\le10^9/p .
+\]
+Use $|d-L|\le2\cdot10^6$, $|L|\ge p$, the sector bound
+on $R+\sqrt L$ and $|w|\ge\sqrt p/100$.
+In the singles the two leading weights are therefore
+$S_1^2/\sqrt L$ and $E_1 E_1^\flat/\sqrt L$, since the
+axial insertion does not change the scalar slot.
+They add to $I/\sqrt L$ on a rank two projection.
+The $-8/(wd)$ term costs at most $1600/p^{3/2}$
+before projection. The off-diagonal pair has bounded
+vertex ($|(-H)+(R-1)-2|=4$). For the combined diagonal
+pairs use the preceding numerator bounded now by
+$10^{13}p^{7/2}$, $|a|\le1024$ and $|d|\ge p/2$.
+The boundary rows have no light column and $p=s\le1024$;
+the single and heavy pair bounds there fit the stated
+allowance without claiming a rank two leading term.
+The two separate extremes leave $-N/(N+1)^2$ in
+$L_{\rm ax}$ after the $A_N$ correction.
+
+The leading midpoint sum differs from $\pi/\xi$ by at most
+$20/\sqrt s$: on each half compare the monotone
+$(1-v^2)^{-1/2}$ with its endpoint rectangles up to the
+last cell, and integrate that cell using $(1-v)^{-1/2}$.
+Multiplying by $Nr^2/4$ and using the common sum for
+$p^{-2}+p^{-1}$ proves~\eqref{innerax}.

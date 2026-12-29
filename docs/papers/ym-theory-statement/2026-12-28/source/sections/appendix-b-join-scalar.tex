@@ -1,0 +1,173 @@
+\clearpage
+\paragraph{The scalar part of the join.}
+For small $s$ the first cell is now safe to integrate:
+$1+2az+z^2$ stays away from zero on $0\le a\le2$. Let
+$\mathcal M_0$ be the mesh-two discrepancy of
+Theorem~\ref{linscale} starting at $a=0$ instead of two,
+and write $\varphi_z(a)=(a+z)/\sqrt{1+2az+z^2}$. Set
+\[
+ C=1+Y-\eta,\quad D=Y(1-\eta),\quad
+ R=\sqrt{C-D}=\sqrt{1+Z-\eta},\qquad
+ J(Y)=\frac{Y+1/3}{(1+Y)^2}.
+\]
+Here $C,D$ are scalar parameters only.
+
+\begin{prop}[The continuous part and the cell error]\label{joinscalar}
+Uniformly in the overlap of Theorem~\ref{join},
+\begin{align}
+ S_N&=N H(Y,Z)+\frac{J(Y)-4\mathcal M_0\varphi_z}{N}
+                    +O(N^{-2}),\label{joinS}\\
+ H(Y,Z)&=\frac1{1-\eta}
+ \left\{\frac{1-2\eta}{\sqrt D}
+     \arctan\frac{\sqrt D}{R}+\frac R C\right\}.\nonumber
+\end{align}
+The term $\mathcal M_0\varphi_z$ has a finite limit as $z\to0$
+on either ray.
+\end{prop}
+\begin{proof}
+Use the central and edge partition of Theorem~\ref{linrate}.
+On the central support every fixed derivative of
+$(C-Dv^2)^{-1/2}$ is uniformly bounded, since $|Y|\ge Y_0$.
+Through order $h^2$ the two integrated stencils therefore give
+\[
+ \frac{N}{1-\eta}\operatorname{fp}\int_0^1
+ (1-2\eta-v^{-2})(C-Dv^2)^{-1/2}\,\dd v
+ -\frac1{N(1-\eta)}\operatorname{fp}\int_0^1
+       \frac{\dd v}{v^4\sqrt{C-Dv^2}} .
+\]
+The first is $NH$ by the primitive used there. The second is
+$R(D+R^2/3)/(N(1-\eta)C^2)$, which is
+$J(Y)/N+O(N^{-2})$: the difference inside the factor
+$1/N$ is $O(s^2/|Y|)=O(s/N)$.
+
+\newpage
+The central remainder is $O(N^{-3})$ including midpoint
+integration. On the edge the coefficient expansion of
+$1/(v^2-h^2)$ after the second term costs $O(N^{-3})$
+in total. For that second term, replacing the edge sum by
+an integral costs $O(N^{-2})$ since the inverse root has
+uniformly bounded variation. In the variable $a=N(1-v)$ its
+size on the edge is $O((1+sa)^{-1/2})$ and its first
+derivative costs $O(s(1+sa)^{-3/2})$.
+
+For the leading edge discrepancy put $\tau=1/N$ and use
+the same edge cutoff as in Theorem~\ref{linrate}. Its
+scaled integrand at one end, before the cutoff, is
+\[
+ g_\tau(a)=
+ \frac{-2z+(1-(1-a\tau)^{-2})/\tau}{1-z\tau}
+ \{1-z\tau+z^2+z(1-z\tau)(2a-a^2\tau)\}^{-1/2}.
+\]
+The limiting expression is $g_0=-2\varphi_z$.
+Including the cutoff for $g_\tau$, for $0\le j\le4$,
+\[
+ |\partial_a^j(g_\tau-g_0)|\le
+       \frac{C_1}{N}(1+a)^{2-j}(1+sa)^{-1/2}.
+\]
+Indeed the polynomial in braces has magnitude comparable
+to $1+sa$ on the support, throughout the interpolation in
+$\tau$. Differentiating once in $\tau$ costs at most a
+factor $C_2(1+a)$, and each $a$ derivative gains an inverse
+power of $1+a$, using $s/(1+sa)\le1/(1+a)$. At the cutoff
+and beyond apply the separate bounds with $1+a\gtrsim N$.
+Thus the first derivative difference at zero and the
+integral of the fourth derivative difference cost $O(1/N)$.
+At infinity the first derivatives vanish for each $s>0$.
+The midpoint formula with its first derivative correction
+gives an error $O(1/N)$ in the scaled discrepancy. Undoing
+the factor $N$ and counting the two ends gives
+$-4\mathcal M_0\varphi_z/N$ in~\eqref{joinS}.
+Finally $\mathcal M_0\varphi_z$ is the derivative of
+$\mathcal M_0 R_a$ by normal convergence off zero.
+The first-cell discrepancy is analytic at zero; the rest
+has a limiting derivative by~\eqref{linprimitive} and
+Theorem~\ref{linscale}. The limiting discrepancy need not
+be calculated by summing the pointwise limits of the cells.
+\end{proof}
+
+\clearpage
+\paragraph{Completion of Theorem~\ref{join}.}
+\begin{proof}
+The arctangent in~\eqref{joinS} contains a part proportional
+to $Y^{-1/2}$. Remove it before considering the two variables
+together. Write
+\[
+ a(e)=\frac{1-2e}{(1-e)^{3/2}},\qquad
+ A(q)=\frac{\arctan\sqrt q}{\sqrt q},\quad A(0)=1 .
+\]
+Using $\eta=wZ$ and $R^2=1+(1-w)Z$ gives
+\begin{align*}
+ H(Y,Z)&=\frac{\pi}{2y}a(\eta)+w^2 K(w,Z),\\
+ K(w,Z)&=\frac{R}{w(1-\eta)}
+ \left\{\frac1{1+w(1-\eta)}
+ -\frac{1-2\eta}{1-\eta} A\left(\frac{wR^2}{1-\eta}\right)\right\}.
+\end{align*}
+Use $\arctan(\sqrt D/R)=\pi/2-\arctan(R/\sqrt D)$
+by continuation from the positive axis. The braces vanish at
+$w=0$ for every small $Z$. Hence $K$ is holomorphic on a
+bidisk about zero, with no $1/w$ singularity. So is
+\[
+ V(w,Z)=\frac{K(w,Z)-K(w,0)}{Z}.
+\]
+Choose $Y_0,s_0$ so the overlap stays in a smaller closed
+bidisk. Integrating the mixed derivative there gives
+\begin{equation}\label{mixedjoin}
+ V(w,Z)=V(w,0)+V(0,Z)-V(0,0)+O(|wZ|).
+\end{equation}
+This is where the two scales meet. The original coefficient
+of the regular difference is $N^2w^2=1/Z$, already included
+in $V$; the remaining mixed cost is just $r$.
+
+To see the cancellation of the half powers, note that
+$H(Y,0)=\arctan(y)/y+1/(1+Y)$.
+After subtracting the first profile, the three nonregular
+terms in $X_N$ are, by~\eqref{joinax} and~\eqref{betaclosed},
+\begin{align*}
+ \frac{\pi N\xi^3}{4},\qquad
+ \frac{\pi N^2}{8y}(1-a(\eta))
+   &=\frac{\pi y}{16}+\frac{9\pi N\xi^3}{64}+O(N|\xi|^5),\\
+ -\frac{N}{\xi}(\eta\beta_0+\pi/8)
+   &=-\frac{\pi y}{16}+\frac z3
+       -\frac{25\pi N\xi^3}{64}+O(N|\xi|^4).
+\end{align*}
+
+\newpage
+Thus the terms in $y$ and $N\xi^3$ cancel and the errors
+here are $O(1/N)$ since $Nr^2=s^2/N$. By
+\eqref{joinheavy}, \eqref{joinS} and~\eqref{mixedjoin},
+\[
+ X_N=A_1(y)+A_2(z)+O(\rho_N/N),
+\]
+where
+\begin{align*}
+ A_1(y)&=\frac1{1+Y}-\frac{J(Y)}4
+           -\frac{V(w,0)-V(0,0)}4,\\
+ A_2(z)&=\frac z3+\mathcal M_0\varphi_z-\frac{V(0,Z)}4 .
+\end{align*}
+The important facts are that $A_1\to0$ as $|y|\to\infty$
+and $A_2$ has a limit at zero. They allow identification by
+the two already proved limits, without extrapolating the
+errors of either theorem.
+
+First keep $z$ fixed and set $\eta=z/N$. By~\eqref{linlimit},
+$A_2(z)=\mathcal P'(z)$, so $A_2(0)=-1/6$. Next keep $y$
+fixed and set $\eta=y^2/N^2$. By~\eqref{secondprofileeq}
+$A_1(y)-1/6=F(y)$, that is $A_1=B$. This proves
+\eqref{joinpoint}.
+
+Near zero $\mathcal P''$ is bounded by Cauchy's estimate
+applied to the quadratic remainder of the primitive on a
+slightly larger sector. Thus $D_N=\mathcal P'(z)+O(r)$
+uniformly in the overlap. Summing the absolute errors gives
+\[
+ \sum_{\rm overlap}|U_N|
+ \le C\sqrt r\sum_{N\le s_0/r}
+       \left(\frac1N+r\log N+r\right)
+ =O\big(\sqrt r(1+|\log r|)\big).
+\]
+For $|Y|<Y_0$ use Corollary~\ref{bothscales} with
+$T=\sqrt{Y_0}$. For $s_0\le s\le L$ use Theorem~\ref{linrate}
+on this one fixed band when $L\ge s_0$.
+The three estimates now cover~\eqref{joinupto}, with no
+choice of a moving band edge in either earlier theorem.
+\end{proof}

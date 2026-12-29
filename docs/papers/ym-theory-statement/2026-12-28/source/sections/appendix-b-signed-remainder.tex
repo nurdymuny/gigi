@@ -1,0 +1,592 @@
+\clearpage
+\subsection{The one-sided test at the long end}\label{sec:signedend}
+
+Can the inequality at the end of Proposition~\ref{bendbeta}
+fail at stretches tending to infinity? The bound in
+Proposition~\ref{realcost} is one power of a logarithm too close
+to answer this: it allows the same cubic growth as the test,
+with an unknown coefficient. I will use the trace before
+estimating the two derivatives. In particular I do not
+differentiate the error term in Theorem~\ref{realrate}.
+
+\begin{theorem}[The signed test holds eventually]\label{signedend}
+Use the static prescription of Theorem~\ref{globalseries}, and set
+\[
+ \Theta=\eta\partial_\eta,\qquad
+ F(\eta)=Y(\eta)/\eta=tK_*+t^{-1/2}\mathcal D(t),\qquad t=1/\eta.
+\]
+At the long end,
+\begin{equation}\label{enddiff}
+ \Theta F=O(1),\qquad \Theta^2 F=O(1).
+\end{equation}
+
+Consequently $\eta Y''=(\Theta^2+\Theta)F=O(1)$ and
+\[
+ \boxed{\displaystyle
+ \lim_{t\to\infty}\frac{b_{\rm rem}(1/t)}{1+(\log t/30)^3}=0 .}
+\]
+In particular the one-sided inequality with $-4/3$ holds
+for all sufficiently large $t$, whether or not $Y$ is positive.
+This argument gives no effective starting point; see
+Theorem~\ref{effectiveend} for a separate estimate.
+\end{theorem}
+
+\paragraph{Where the gain is needed.}
+In this proof write $O_{[2]}(B)$ if the expression and its
+first two $\Theta$ derivatives are bounded by a constant times
+the indicated positive size $B$. The field derivatives defining
+$Z_i$ are still taken at zero. Fix the cutoff in
+Theorem~\ref{realrate}. By the exact scale change preceding
+\eqref{lightcount}, with $V=\eta^{-2}$,
+\begin{equation}\label{endparts}
+ F=\frac{K_*+\eta^3 Z_1/4}{\eta}-\frac14 Z_2+S,\qquad
+ S=V^{-1}\{\mathfrak D-Z_1/4+Z_2/(4\eta^2)\}.
+\end{equation}
+I first treat the two explicit terms. The assertion $S=O(1)$
+is already in~\eqref{softreduction}. I give a separate argument
+for its derivatives below, as well as a way of getting the
+signed test without differentiating the smooth traces.
+
+\paragraph{A summation rule.}
+For a starting slot set
+\[
+ d_*=(\ell+1)(1+(\ell-|m|)_+),\qquad r=\sqrt{\eta d_*}.
+\]
+This $r$ is not heat time. Under bounded label shifts $d_*$
+stays comparable. For bounded $b$ of~\eqref{ratecount} one
+has $b\asymp r^2$, since $b=r^2+\eta^2(\ell+1)^2$.
+The count with the left multiplicity $N$ gives, for $H\ge1$,
+\begin{equation}\label{endcount}
+ \sum_{d_*\le H}'1\le C H^2,\quad
+ \sum_{d_*\le H}' d_*^{-2}\sqrt{\eta d_*}\le C\sqrt{\eta H},
+ \quad \sum_{d_*>H}'d_*^{-3}\le C/H.
+\end{equation}
+For the first, fix $(\ell-|m|)_+=k$, sum $N$ through
+$\ell+1\le H/(1+k)$ and then sum $(1+k)^{-2}$.
+The other two follow by dyadic shells.
+
+Suppose a term before left multiplicity on $r\le r_0$ is
+$d_*^{-2}\phi_{\ell m}(r)$, with $\phi$ uniformly bounded
+through two ordinary derivatives on $[0,r_0]$. Its absolute sum
+can grow logarithmically. Each of its first two logarithmic
+derivatives, however, has absolute sum $O(1)$:
+$\Theta=(r/2)\partial_r$ on a fixed slot, so either derivative
+gains at least one $r$. Terms $O_{[2]}(\eta^2)$ per slot on
+$r_0\le r\le C$ also sum to $O_{[2]}(1)$.
+These divisions are estimates at the point of differentiation.
+No moving indicator is differentiated. On every compact positive
+parameter interval the low trace involves only finitely many
+spins, and the separately added limiting sums converge absolutely.
+
+\paragraph{Regularity on a small slot.}
+In the scaled frame of Theorem~\ref{stretchlimit} each
+transverse entry of $T$ at zero field is $r$ times a bounded
+constant and each axial entry is $r^2$ times one. This follows
+from the two ladder coefficients and $|m|\le\ell+1$.
+In any neighbouring scalar slot $d_m/r^2$ is smooth and
+bounded above and below, since
+\[
+ d_m/r^2=4(Q_m/d_*+r^2m^2/d_*^2).
+\]
+The same is true of $w/r^2$ on the light branch, including
+the extremes. These statements and the bounds below on smooth
+factors hold through any fixed finite number of $r$ derivatives,
+uniformly for small $r$. For example the physical projector
+is $1-TD^{-1}T^*$ and the light interior projector is the one
+in the axial proof of Theorem~\ref{realrate}. They extend
+smoothly to $r=0$ on a fixed labelled slot. The axial row of
+the light projector is $O(r)$ with a smooth quotient, by the
+middle equation. The extreme has no axial row. In the rest of
+the proof a power of $r$ factored out on a small slot means
+that its quotient is uniformly smooth in this sense.
+One can always take $r_0$ small enough to keep the finitely
+many neighbours in a product on the same side of the cutoff.
+
+\paragraph{The first term of~\eqref{endparts}.}
+On an interior small slot the diagonal contribution to
+$\eta^3 Z_1/4$ is its limiting term times $1+r^2\phi(r)$
+by the explicit multiplier in Theorem~\ref{realrate}:
+rationalize $w_m$ and use $Q_m\asymp d_*$.
+The limiting term before $N$ is $O(d_*^{-3})$.
+After cancellation with $I_*$ and division by $\eta$ the
+summation rule applies. At an extreme use the affine expression
+in Proposition~\ref{bendpoles} and cancel the constant using
+$A_*$. The remaining term divided by $\eta$ is constant on
+the small slot. Do not sum that expression out to infinite spin.
+For the other axial insertions~\eqref{motion} gives at worst
+$r^{-4}$ after multiplication by the first derivative of the
+square root, and a light-heavy pair costs at most $r^{-2}$.
+Multiplication by $\eta^2$ gives the required form.
+On $r_0\le r\le C$ all field kernels are bounded with their
+logarithmic derivatives. On the high tail only the limiting
+terms divided by $\eta$ remain, bounded in sum with their
+derivatives by~\eqref{endcount}. This proves the desired two
+derivative bounds for the first term.
+
+\paragraph{The second term: keep the signed trace.}
+Let $S_f=(\operatorname{Tr}_f f(\mathcal Q))''$, with the
+double prime here denoting the two field derivatives in
+direction two. I first prove that the two logarithmic
+derivatives of $Z_2-S_f$ are bounded. In the calculation
+of~\eqref{ratelinear} retain $S_f$ exactly. The remaining
+quadratic correction from the deleted blocks in
+\eqref{softcurl} has size $c^2$ times at most $r^{-2}$ on a
+small slot. Indeed each deleted derivative costs $c/r$,
+and the divided difference of $f'$ is smooth. The scalar
+projectors of the gradient pair use $TD^{-1/2}$, also smooth.
+In~\eqref{signeddiff}, after the linear terms have been
+combined exactly as in~\eqref{ratelinear}, the $c^2$ terms
+cost at most $c^2 r^{-4}$. In detail $l_a q_a$ costs
+$r^{-4}$. For two adjacent interior light states the
+divided difference is $-1/(2w_aw_b(w_a+w_b))$ and the
+transverse spin square supplies $r^2$. A light-heavy term
+costs at most $r^{-2}$ before the $c^2$. No extreme couples
+to another light state. Since $c=2r^2/d_*$ all these terms
+meet the summation rule.
+
+It remains to handle the exact expression
+\[
+ c\operatorname{Tr}_f M\,\mathrm dh_Q[F_2]
+       -c\operatorname{Tr}_f M\,\mathrm dh_Q[\Delta]
+\]
+of Theorem~\ref{realrate}. The powers of $b$ in that proof
+must now have smooth quotients, not just norm bounds.
+Use $D_r=\diag(r,r,1,1)$ in the order of~\eqref{rateinverse}.
+Then $D_r^{-1}QD_r^{-1}$ has uniformly smooth bounded entries:
+the transverse-transverse entries of $Q$ contain $r^2$,
+and a transverse to axial or scalar entry contains $r$.
+The inverse is uniformly bounded by~\eqref{rateinverse}, hence
+smooth with uniform bounds by the inverse identity. The same
+argument holds for $Q^+$ for $\ell\ge1$ by its fixed, stretch
+independent spin decomposition. Zero entries and absent rows
+are treated as in that proof.
+
+In the derivative with $\Delta$, the inverse part of $h$
+gives $-Q^{-1}\Delta Q^{-1}$. Between inverse weights $M$
+costs $r^{-1}$, and $\Delta$ costs $c r^{-3}$:
+before weights the deleted entries cost $c/r$ and the
+moving isometries are smooth. Thus the product with the
+outside $c$ costs $c^2r^{-4}$. For $g=h-1/y$ extended as in
+Theorem~\ref{realrate}, the ordinary matrix derivative costs
+only $c/r$ before the outside factor. Here and in the next
+paragraph smooth matrix functions on bounded slots cause
+no derivative singularity at a crossing: extend the scalar
+test smoothly with compact support on the required range
+and differentiate its Fourier formula. Products of a fixed
+number of insertions cost finitely many moments of the
+Fourier transform. This also applies to divided differences,
+or to the integral remainder in the matrix Taylor formula.
+
+For the first trace use~\eqref{rateward} on the full group
+before deleting anything. In spins $\ell\ge1$ move the
+quadratic term and the exact cubic remainder to the other
+side of that identity, multiplying by $c/(2\sqrt\eta)$.
+The Pauli trace leaves one axial and one transverse insertion
+in the quadratic term. On a small slot their weighted costs
+are $\eta/r^2$ and $\sqrt\eta/r$. Thus the inverse quadratic
+term with the test insertion costs at most
+\[
+ C\sqrt\eta\,r^{-1}(\eta/r^2)(\sqrt\eta/r)
+       = C d_*^{-2}.
+\]
+The inverse remainder in Theorem~\ref{realrate} has the
+same form since each weighted $W$ costs $O(d_*^{-1/2})$.
+For the smooth part the quadratic and cubic terms, with
+the outside factor, cost $O(\eta^2)$ with smooth quotients
+in $r$. The trace cancellation in the quadratic term is
+unchanged by differentiating: the matrix coefficients
+depend on $r$, the auxiliary Pauli trace does not.
+The Taylor remainder for the smooth part can equivalently
+be taken along the segment between $Q$ and $Q^+$ on each
+conserved total-weight slot; this is not used for the inverse.
+
+At $\ell=0,1/2$ the exact tested difference in~\eqref{rateward}
+is at worst $\eta^{-1/2}$ with smooth quotient, by the same
+weighted inverse bounds at positive spin. At spin zero the
+potential $\eta^{-1}$ part is transverse-transverse and
+$M$ has no such block. The scalar zero is assigned value zero
+throughout; the spin splitting is independent of $\eta$.
+The outside $\sqrt\eta$ thus suffices. The omitted fast linear
+term at $\ell=1/2$ with its factor $c$ is bounded with smooth
+quotient by the two transverse insertions.
+
+On the intermediate slots the spectra used for $h$ stay
+away from zero and all the $O_{[2]}(\eta^2)$ estimates
+follow by the same products with ordinary weights.
+For the cubic remainder here use the exact endpoint formula,
+or a smooth extension of $h$ agreeing near the two endpoint
+spectra. On sufficiently high slots $h$ vanishes at all
+reachable eigenvalues with all derivatives. These arguments
+account for the signed response minus $S_f$.
+
+\paragraph{The extremes after changing signs.}
+Use $z,v,w$ from the last step of Theorem~\ref{realrate}.
+After removing $-c$, the error in the squared-frequency
+formula there is $c^2/z$ times a smooth bounded factor on
+$0\le c\le2z$, $w$ small: multiply the formula by $z$ and
+use Taylor's formula in $c$ at fixed $z$. After multiplication
+by $f'(w)/w$ this has the required $d_*^{-2}$ form.
+For the main term the sum, apart from a constant factor, is
+\[
+ \sum_{n\ge3}(1-1/n) f'(\eta n).
+\]
+After either logarithmic differentiation the test becomes
+$g_j(v)=(v\partial_v)^j f'(v)$, $j=1,2$. It is supported
+away from zero and $\int_0^\infty g_j=0$ by integration by
+parts and $\int_0^\infty f'=0$. The sum without $1/n$ is
+bounded by the rectangle error, and the weighted sum is
+bounded since only $n\asymp1/\eta$ occur. This proves
+\begin{equation}\label{endlow}
+ \Theta^j(F-S+S_f/4)=O(1),\qquad j=1,2.
+\end{equation}
+
+\paragraph{A shorter proof of the signed conclusion.}
+Before taking a single stretch derivative of a smooth trace,
+we already know $S,S_f=O(1)$ by~\eqref{softreduction}
+and~\eqref{localsmooth}. Thus~\eqref{endlow} with $j=1$
+proves the following bounded increment:
+\begin{equation}\label{endincrement}
+ \sup_{|v|\le1}|F(e^{-x-v})-F(e^{-x})|=O(1)
+                  \qquad(x\to+\infty,\ v\ {\rm real}).
+\end{equation}
+This is stronger than the size bound $F(e^{-x})=O(1+x)$.
+In the rectangle of Proposition~\ref{realcost} apply the
+same maximum principle to the holomorphic function
+\[
+ G_x(z)=F(e^{-x-z})-F(e^{-x}).
+\]
+On the real diameter it is bounded independently of $x$.
+On the other sides it is at most $C e^{p x}$, increasing $p$
+if necessary. The harmonic majorant used there gives a bound
+independent of $x$ on $|z|=1/x$. Cauchy's inequalities now
+give $\Theta F=O(x)$ and $\Theta^2 F=O(x^2)$.
+This already gives $b_{\rm rem}=O((1+\log t)^2)$ by
+Propositions~\ref{bendpoles} and~\ref{bendbeta}. In particular
+the boxed limit follows even without~\eqref{enddiff}.
+The subtraction on the diameter gains the missing logarithm.
+
+\paragraph{Differentiating the smooth part.}
+For the stronger estimate~\eqref{enddiff} I need
+$S,S_f=O_{[2]}(1)$. I detail the parameter uniformity because
+an $O(1)$ error in a function need not stay bounded after two
+logarithmic derivatives.
+
+Fix a reference $\eta_0$ and vary $\eta=\eta_0 e^\tau$ for
+$|\tau|\le1/2$. Use the scaled frame, norms and charts at
+$\eta_0$. The three differentiations in the moving orthonormal
+frame differ from the reference vector fields by the constant
+factors $e^\tau,e^{\tau/2},e^{\tau/2}$. The volume ratio is the
+constant $e^{-2\tau}$, so a constant unitary identification
+suffices. All coefficient and ellipticity bounds used
+in~\eqref{localsmooth} hold also for two $\tau$ derivatives,
+with propagation speed bounded by a fixed constant in the
+reference metric. Use the phase in~\eqref{transphase} at
+the current $\eta$, not just at $\eta_0$. The displayed
+right side there retains its $O(\eta_0(1+R)^2)$ estimates
+through both $\tau$ derivatives: the quaternion coordinates
+are fixed functions of the point in these charts and only
+powers of $e^\tau$ vary. Gauge conjugation preserves the
+diagonal trace for every $\tau$. Thus in mixed derivatives
+every field insertion still gains its factor $c_i$.
+The two field derivatives together always gain $c_i^2$.
+
+Here is the change to the wave argument. A stretch insertion
+has order one for the first-order group, or two followed by a
+one-derivative gain for the sine propagator. Each costs at
+most one additional Sobolev derivative. Mixed insertions
+with a field derivative have no greater order. On every
+fixed Sobolev scale the differentiated waves of stretch order
+$j\le2$ therefore map $H^s$ to $H^{s-j}$ with polynomial
+time bounds, by Duhamel's formula in the same enlarged ball
+as in~\eqref{localsmooth}. For the velocity component of
+a wave use $H^{s-j-1}$. For the integrated kernel take extra
+elliptic powers to regain these derivatives. More explicitly,
+commute $(1+A)^m$ to time derivatives of the smooth weight
+before parameter differentiation, with $A=\mathcal Q^2$
+or the second-order operator. For source space $H^{-2}$,
+$m=3$ suffices for a target $H^2$ even after losing two
+derivatives. Derivatives of the elliptic power have order at
+most $2m$ and multiply lower variations of the integrated
+kernel, already bounded into $H^2$ by induction. The right
+side is thus bounded in $H^{2-2m}$, and elliptic regularity
+gives $H^2$. This gives the same polynomial time bounds
+with additional seminorms of the weight, hence summable
+bounds. The deleted constant block has bounded derivatives
+for smooth tests and costs $O_{[2]}(p)$ at small heat time
+$p$ after the field derivatives. Thus~\eqref{localsmooth}
+holds with $O_{[2]}$ bounds, in particular for $S_f$.
+
+For the small-time statement of Theorem~\ref{stretchlimit},
+the same Gaussian tail applies, and on the fixed chart the
+heat construction has uniform jets also in $\tau$. To see why
+the order of the remainder is unchanged, in the local
+parametrix each derivative of the squared distance is
+$O(\operatorname{dist}^2)$, by vanishing of its value and
+first spatial derivative on the diagonal for every metric.
+Differentiating the Gaussian therefore costs a polynomial
+in $\operatorname{dist}^2/p$, absorbed by widening the
+Gaussian bound. The transport coefficients and the residual
+after truncation have the same parameter bounds by the
+transport equations; in convolutions one differentiates
+the residual and parametrix factors and the constant volume
+ratio. The principal metric is independent of the field.
+This preserves the $O_{[2]}(V c_i^2 p^{3/2})$ local trace
+remainder. The common coefficient cancels identically for
+every $\tau$, hence also after the stretch derivatives.
+
+For the moving-slice correction use the two terms following
+\eqref{transphase} in the paragraph on passing to the slice.
+The scalar eigenbasis is fixed, with
+$|\Theta^j d_m|\le 4d_m$ for $j=1,2$. Each scalar entry of
+$T_i$ varies by a power of $e^\tau$. The linear correction
+at large heat times uses the bound for the two field
+derivatives of the scalar heat trace. In its Duhamel integral
+the two stretch derivatives only add factors bounded by a
+constant times $(1+p d_m+p d_n)^2$ on a coupled pair.
+The scalar neighbours are comparable, so a fixed enlargement
+of the heat time denominator absorbs these polynomials. The
+bound $C p\operatorname{Tr}_f e^{-c pD}$ for $p\ge1$, with
+some $c>0$, still integrates against $\dd p/p$ with cost
+$O(V)$. For $p\le1$ use the preceding differentiated local
+heat estimate.
+
+For the quadratic correction the column bounds after
+removing the factor $c_i^2$ are $O_{[2]}(d_m^{-1/2})$.
+Indeed $TD^{-1/2}$ and the physical projectors have bounded
+logarithmic derivatives. At small size this follows from
+the slot formulas above. At large size use the curl
+projector formula with denominator $1+w_m$ in the axial
+proof of Theorem~\ref{realrate}: the entries of the curl
+and their derivatives are $O(1+\sqrt{d_m})$, and the two
+physical frequencies have logarithmic derivatives bounded
+by a constant times their magnitudes. The end slots follow
+from their explicit list. Differentiating a heat divided
+difference in its segment integral therefore gives the same
+$p^2$ bound at small size and $C p^2 e^{-c p d_m}$ at
+large size, with a smaller $c$ if needed. This retains the
+$O_{[2]}(V c_i^4 p^{3/2})$ summed bound for $p\le1$.
+For a fixed Schwartz test the same argument uses bounded
+derivatives at small size and rapid decay at large size;
+in the linear term the denominators $1/d_m$ retain their
+order. The counts in Theorem~\ref{stretchlimit} are
+unchanged. These summable local bounds justify the mixed
+differentiations by first restricting to compact positive
+parameter intervals.
+
+The normalized heat difference on $0<p\le1$ thus remains
+$O_{[2]}(Vp)$ before division by $V$, integrable against
+$p^{-3/2}\dd p$. The remaining smooth test in the proof
+of~\eqref{softreduction} is fixed. This proves
+$S=O_{[2]}(1)$. Combining with~\eqref{endlow} proves
+\eqref{enddiff} and the theorem.\hfill$\square$
+
+\begin{plain}
+The estimate gains a power of the logarithm even in the shorter
+argument. It rules out failures of the one-sided test running
+off to infinity. It does not locate the last possible failure.
+A statement about the limit is not a certificate for the
+stretches between the two proofs.
+\end{plain}
+
+\subsection{A longer certified interval with the same coefficients}
+\label{sec:longersign}
+
+\begin{theorem}[Static ordering through five]\label{longersign}
+In the same prescription as Theorem~\ref{throughcrossing},
+\[
+ \boxed{\displaystyle \mathcal D(t)<0\quad
+                \left(1<t\le\left(\frac{61}{27}\right)^2\right).}
+\]
+The proof uses the same thirty-six outward coefficient intervals.
+It does not use any tower extrapolation.
+\end{theorem}
+\begin{proof}
+I keep the notation of Theorem~\ref{throughcrossing}, in
+particular $w=(\sqrt t-1)/(\sqrt t+1)$, $J=(1-w^2)^3\mathcal D$,
+the angular variables $a,b$, and $H=1/(400b)$.
+First I sharpen the bound on $|w|=9/10$ to
+\begin{equation}\label{endcircle}
+ |J(w)|<3.3\cdot10^{13}.
+\end{equation}
+
+\textit{The true blocks.} Keep the projector factor in the form
+\[
+ p(a)=a^{-1/2}+(1+3/a)/0.93 .
+\]
+The projector sum is bounded by $p(a)a^{3/2}$, also at the
+ends. The low-block sum therefore costs at most
+$6(p(a)+0.82p(a)^2)a^5 b^3 H^{-2}$, by the same $U_1,U_2$
+estimate. For $a\ge4$, $p(a)<2.4$. For $a<4$ use instead
+that both $a^3 p(a)$ and $a^3 p(a)^2$ increase with $a$;
+for the latter square $a+(a+3)\sqrt a/0.93$.
+
+\textit{The local analytic expansion.}
+For the local pair cost in units $b^2/|R_0|$, write
+$D=|(W+V)/R_0|\in[1.28,2.72]$. For equal signs the preceding
+majorant can be replaced by
+\[
+ \frac{(D+0.1)^2}{8(0.64)^2D}
+ \le\frac{2.72+0.2+0.01/1.28}{8(0.64)^2}<1.
+\]
+For opposite signs, $|(W-V)/R_0|\le0.72$, and the majorant
+is $0.82^2/(8(0.64)^2(1.28))<1$. The single cost was already
+less than one. Thus replace $M$ there by
+\[
+ M_0=432\,a^{5/2}b^3,
+ \qquad 6(8a+(8a)^2)b^2/|R_0|\le M_0 .
+\]
+For the half derivative in~\eqref{pslog} use
+\[
+ \left|V\frac{\log W-\log V}{W-V}-1\right|
+ \le\int_0^1\frac{0.72s}{0.64}\,\dd s
+ =\frac{0.36}{0.64}.
+\]
+This follows by integrating on the straight segment inside the
+local disk. The earlier $|\log V|,|\log W|<4$ now give
+multiplier at most five for either kernel. In~\eqref{betadef}
+the integral of the quadratic coefficient costs $5M_0 H^{-2}$,
+but the endpoint derivatives cost only $5M_0/(6H)$ by Cauchy's
+inequality in the midpoint variable. Combining the high sum,
+low subtractions and both finite terms costs at most
+\[
+ M_0 H^{-2}
+ \left(1.3+0.79+13H^2/12+5(1+H/6)\right)<7.2M_0 H^{-2}.
+\]
+
+\textit{The angular maximum.}
+Here $a(b+1/b)<19.1$. For $p>5$ maximize $a^p b^5$ by
+substituting $a=19.1b/(1+b^2)$ and taking $b^2=(p+5)/(p-5)$.
+This gives
+\[
+ a^8 b^5<3.8\cdot10^8,\qquad
+ a^{11/2} b^5<4.1\cdot10^6 .
+\]
+For the low blocks when $a<4$, freeze $a^3(p(a)+0.82p(a)^2)$
+at four and use $4^3(19.1)^5<3.8\cdot10^8$ for the resulting
+angular estimate. Since $|1-w^2|^3<0.007a^3$, the full
+bound for $|J|$ is
+\[
+ 0.007(400)^2\left[
+ 6(2.4+0.82(2.4)^2)\,3.8\cdot10^8
+ +7.2(432)\,4.1\cdot10^6\right]<3.3\cdot10^{13}.
+\]
+This proves~\eqref{endcircle}.
+
+\textit{Keep the signs before bounding the polynomial.}
+Set $w_0=17/44$, $v=w/w_0$, and let $J_{36}$ be the Taylor
+polynomial of $J$ in $w$ through degree 36. With $r=w_0/0.9$,
+Parseval and Cauchy--Schwarz give
+\[
+ |J(w)-J_{36}(w)|\le
+ 3.3\cdot10^{13}\frac{r^{37}}{\sqrt{1-r^2}} v^{37}
+ <0.95 v^{37}\qquad(0<v\le1).
+\]
+For the polynomial itself I obtain
+\begin{equation}\label{endhead}
+ J_{36}(w_0v)\le -v^2\qquad(0\le v\le1).
+\end{equation}
+Here are the finite certificate and its reproduction rule.
+For $m=k+2j\le36$, $k\ge1$, put
+\[
+ d_{km}=2^k(-1)^j\sum_{i=0}^{\min(3,j)}
+              \binom3i\binom{k+j-i-1}{j-i},
+\]
+and set $d_{km}=0$ for the other powers. These are the
+coefficients of $(1-w^2)^3(2w/(1+w^2))^k$.
+Write $[l_k,u_k]$ for the intervals of Theorem~\ref{firstpartials}.
+For each $1\le n\le36$, rational arithmetic gives
+\[
+ \frac{\binom n2}{\binom{36}2}+
+ \sum_{k=1}^n\max(l_k L_{nk},u_k L_{nk})<0,\qquad
+ L_{nk}=\sum_{m=k}^n
+   d_{km} w_0^m\frac{\binom nm}{\binom{36}m}.
+\]
+These are upper bounds on the degree-36 Bernstein coefficients
+of $J_{36}(w_0v)+v^2$; the zeroth coefficient is zero.
+Indeed $v^m$ has coefficients $\binom nm/\binom{36}m$ by
+the binomial formula. The basis polynomials are nonnegative
+on the unit interval. The script \texttt{checks/signed\_interval.py}
+checks the 36 comparisons and the scalar bounds above.
+This proves~\eqref{endhead}. Finally $-v^2+0.95v^{37}<0$ for
+$0<v\le1$, and $(1+w_0)/(1-w_0)=61/27$.
+\end{proof}
+
+\begin{prop}[What a reversal would require after five]\label{afterfive}
+In the notation of Proposition~\ref{bendbeta}, a tie or reversal
+at some $t>1$ requires a point, not necessarily the tie itself,
+where
+\[
+ \boxed{\displaystyle
+ t>5,\qquad Y(1/t)>0,\qquad b_{\rm rem}(1/t)<-\tfrac32 L(t).}
+\]
+The set of such points is a finite union of bounded open
+intervals, possibly empty. I have not proved that it is empty.
+\end{prop}
+\begin{proof}
+First the estimate at five is stronger than a sign:
+\begin{equation}\label{fiveheight}
+ Y(1/5)<K_*-0.075 .
+\end{equation}
+Indeed $w=(3-\sqrt5)/2$ lies between $0.38196$ and $0.382$.
+The same coefficient enclosures give $J_{36}(w)<-1.15$:
+for each $m$ sum the intervals $d_{km}[l_k,u_k]$ first,
+then multiply by $[0.38196^m,0.382^m]$ and sum over $m$.
+The tail bound from~\eqref{endcircle} is below $0.62$ there.
+Use $Y-K_*=J/(1+w)^6$ and $0.53>0.075(1.382)^6$.
+These comparisons are also in \texttt{checks/signed\_interval.py}.
+
+Put $h=1/5$, $z=\eta/h$. Suppose the indicated point does
+not exist. On $0<\eta<h$ where $Y>0$ we then have
+\[
+ -\eta Y''\le 1.55+0.16\sqrt\eta+0.964\eta
+                     +\frac{3}{2\cdot30^3}|\log\eta|^3 .
+\]
+Here I used $1.5+0.039<1.55$ and the polynomial majorant in
+Proposition~\ref{bendbeta}, not its uniform maximum.
+Apply the comparison in Proposition~\ref{bendrest} on this
+shorter interval with boundary line $(K_*-0.075)z$.
+Using its Green kernel $G$ with this $h$ gives
+\begin{align*}
+ Y(\eta)\le{}&(K_*-0.075)z+0.31z\log(1/z)\\
+ &+\tfrac43(0.16)h^{3/2}(z-z^{3/2})
+       +\tfrac12(0.964)h^2(z-z^2)\\
+ &+\frac{3}{2\cdot30^3}\int_0^h G(\eta,s)
+                   \frac{|\log s|^3}{s}\,\dd s .
+\end{align*}
+Indeed the four corrections vanish at both ends and have
+the stated negative weighted second derivative in sum.
+The comparison function is nonnegative, so only the positive
+components of $Y$ are needed. The second line is below
+$0.0077$ by $h^{3/2}<0.09$ and the maxima $4/27,1/4$.
+The last line is below $0.00034$ by $G\le s$ and the integral
+bound in Proposition~\ref{bendrest}. Subtracting $K_*$ and
+using $K_*>0.1589$ therefore gives
+\[
+ Y-K_*\le-0.1589+0.0839z+0.31z\log(1/z)+0.0077+0.00034<0 .
+\]
+The maximum of the two variable terms is
+$0.31\exp(0.0839/0.31-1)<0.15$, by the first six terms
+of the exponential series at the positive opposite argument.
+This proves the implication using Theorem~\ref{longersign}
+for the rest of the interval.
+
+Finally Theorem~\ref{signedend} excludes the displayed points
+for all sufficiently large $t$. At finite positive $\eta$
+the response is real analytic by Theorem~\ref{globalseries}.
+The pole sum is locally normally convergent in $\Re\eta>0$,
+by its majorants on compact subsets; the integrals for the
+leading subtraction are analytic there as well. Neither $Y$
+nor $b_{\rm rem}+\tfrac32 L$ is identically zero, by
+$Y(1/4)<0$ and the limit in Theorem~\ref{signedend}.
+Each therefore has only finitely many zeros on the remaining
+compact interval, including its endpoints.
+\end{proof}
+
+\begin{plain}
+The interval through five and the eventual estimate answer
+different questions. The first settles the ordering there.
+The second prevents a sequence of failures of the curvature
+test escaping to infinity. The intervening interval has not
+been certified. Even a failure of the sufficient test would
+not by itself be a reversal.
+\end{plain}

@@ -1,0 +1,10 @@
+P5: safe cells at any width (the f cell absent)
+   lam = 1 on all five: shell drops 0.00e+00, 2.56e-13, 2.36e-14, 0.00e+00, 0.00e+00; total 2.80e-13
+   lam = 100 on all five: shell drops 4.72e-11, 5.42e-17, 2.47e-17, 0.00e+00, 0.00e+00; total 4.72e-11
+   lam = 10000 on all five: shell drops 4.72e-11, 1.85e-20, 2.35e-20, 0.00e+00, 0.00e+00; total 4.72e-11
+   lam = 1e+06 on all five: shell drops 4.72e-11, 1.22e-20, 6.01e-25, 0.00e+00, 0.00e+00; total 4.72e-11
+   omega = 1.5 alone, lam = 1: drop 0.00000 allowances (W(1.5) = 0.11042)
+   omega = 1.5 alone, lam = 10: drop 0.11027 allowances (W(1.5) = 0.11042)
+   omega = 1.5 alone, lam = 100: drop 0.11027 allowances (W(1.5) = 0.11042)
+   omega = 1.5 alone, lam = 10000: drop 0.11027 allowances (W(1.5) = 0.11042)
+   P5: safe five PASS (worst total 4.72e-11); omega = 1.5 PASS

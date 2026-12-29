@@ -1,5 +1,12 @@
 # The Lowest Note
 
+The [28 December 2026 working revision](2026-12-28/) contains the
+[409-page manuscript](2026-12-28/the-lowest-note.pdf). It adds D.34 at the end of
+Appendix D: which cell widths the signed comparison D.11 has to control, a
+registered computation recorded in
+[Which widths the signed comparison needs](../../research/which-widths-the-signed-comparison-needs-2026-12-28.md).
+No earlier number or page changes.
+
 The [27 December 2026 working revision](2026-12-27/) contains the
 [407-page manuscript](2026-12-27/the-lowest-note.pdf) through D.49.
 [What the finer fields cost](../../research/what-the-finer-fields-cost-2026-12-27.md)

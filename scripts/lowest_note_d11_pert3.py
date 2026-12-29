@@ -238,10 +238,21 @@ def fitbox(logfile):
         print(f"{n[i]:2d} {n[i] * G0[i]:6.3f}   {D[i]:+.6f}     " + (f"{inc:+.6f}" if inc is not None else "         ") +
               "   " + (f"{rat:.3f}" if rat is not None else "     ") + f"    {Dmin[i]:+.6f}     {D[i] / (n[i] * G0[i]):+.6f}")
     sel = n >= 2
-    A = np.vstack([np.ones(sel.sum()), 1 / n[sel], 1 / n[sel] ** 2]).T; c = np.linalg.solve(A, D[sel]) if sel.sum() == 3 else np.linalg.lstsq(A, D[sel], rcond=None)[0]
-    print(f"form D_inf + a/n + b/n^2 through n >= 2: D_inf = {c[0]:+.4f}, a = {c[1]:+.4f}, b = {c[2]:+.4f}; predicts n=1: {c[0] + c[1] + c[2]:+.4f}")
-    B = np.vstack([np.ones(sel.sum()), n[sel] ** -0.5]).T; c2, *_ = np.linalg.lstsq(B, D[sel], rcond=None)
-    print(f"form D_inf + a/sqrt(n) through n >= 2: D_inf = {c2[0]:+.4f}, a = {c2[1]:+.4f}; rms {math.sqrt(np.mean((B @ c2 - D[sel]) ** 2)):.1e}")
+    for lab, Y in (("cluster mean", D), ("most compressed singlet", Dmin)):
+        A = np.vstack([np.ones(sel.sum()), 1 / n[sel], 1 / n[sel] ** 2]).T; c = np.linalg.lstsq(A, Y[sel], rcond=None)[0]
+        res = np.abs(A @ c - Y[sel]).max()
+        print(f"{lab}: form D_inf + a/n + b/n^2 on n >= 2: D_inf = {c[0]:+.4f}, a = {c[1]:+.4f}, b = {c[2]:+.4f}, max residual {res:.1e}")
+        B = np.vstack([np.ones(sel.sum()), n[sel] ** -0.5]).T; c2, *_ = np.linalg.lstsq(B, Y[sel], rcond=None)
+        print(f"{lab}: form D_inf + a/sqrt(n) on n >= 2: D_inf = {c2[0]:+.4f}, a = {c2[1]:+.4f}, max residual {np.abs(B @ c2 - Y[sel]).max():.1e}")
+        if sel.sum() >= 4:                                       # out-of-sample test: fit on the first three, predict the last
+            k = np.where(sel)[0]; f3 = k[:3]; last = k[-1]
+            A3 = np.vstack([np.ones(3), 1 / n[f3], 1 / n[f3] ** 2]).T; c3 = np.linalg.solve(A3, Y[f3])
+            B3 = np.vstack([np.ones(3), n[f3] ** -0.5]).T; c4, *_ = np.linalg.lstsq(B3, Y[f3], rcond=None)
+            print(f"{lab}: fitted on n = {int(n[f3[0]])}-{int(n[f3[-1]])}, the 1/n form predicts n = {int(n[last])} at "
+                  f"{c3[0] + c3[1] / n[last] + c3[2] / n[last] ** 2:+.5f}, the 1/sqrt(n) form at {c4[0] + c4[1] / math.sqrt(n[last]):+.5f}; actual {Y[last]:+.5f}")
+        for m_ in (1, 2, 3):
+            a_, b_ = 2 ** m_, 2 ** (m_ + 1)
+            print(f"      fitted dyadic shell {a_} -> {b_}: {c[1] * (1 / b_ - 1 / a_) + c[2] * (1 / b_ ** 2 - 1 / a_ ** 2):+.4f}")
     for a, b in ((1, 2), (2, 4)):
         if a in n and b in n: print(f"shell {a} -> {b}: {D[list(n).index(b)] - D[list(n).index(a)]:+.6f}")
 

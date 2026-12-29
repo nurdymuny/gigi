@@ -3,7 +3,18 @@
  2  5.657   -0.475334     +0.236103            -0.790226     -0.084028
  3  6.494   -0.367296     +0.108038   0.458    -0.673656     -0.056556
  4  6.992   -0.303948     +0.063348   0.586    -0.611092     -0.043469
-form D_inf + a/n + b/n^2 through n >= 2: D_inf = -0.0766, a = -1.0214, b = +0.4478; predicts n=1: -0.6502
-form D_inf + a/sqrt(n) through n >= 2: D_inf = +0.1103, a = -0.8281; rms 3.1e-04
+ 5  7.321   -0.263230     +0.040718   0.643    -0.573180     -0.035958
+cluster mean: form D_inf + a/n + b/n^2 on n >= 2: D_inf = -0.0778, a = -1.0149, b = +0.4396, max residual 9.0e-05
+cluster mean: form D_inf + a/sqrt(n) on n >= 2: D_inf = +0.1043, a = -0.8186, max residual 1.4e-03
+cluster mean: fitted on n = 2-4, the 1/n form predicts n = 5 at -0.26295, the 1/sqrt(n) form at -0.25997; actual -0.26323
+      fitted dyadic shell 2 -> 4: +0.1713
+      fitted dyadic shell 4 -> 8: +0.1063
+      fitted dyadic shell 8 -> 16: +0.0583
+most compressed singlet: form D_inf + a/n + b/n^2 on n >= 2: D_inf = -0.4106, a = -0.8473, b = +0.1760, max residual 3.3e-04
+most compressed singlet: form D_inf + a/sqrt(n) on n >= 2: D_inf = -0.1932, a = -0.8403, max residual 4.7e-03
+most compressed singlet: fitted on n = 2-4, the 1/n form predicts n = 5 at -0.57218, the 1/sqrt(n) form at -0.56348; actual -0.57318
+      fitted dyadic shell 2 -> 4: +0.1788
+      fitted dyadic shell 4 -> 8: +0.0977
+      fitted dyadic shell 8 -> 16: +0.0509
 shell 1 -> 2: +0.236103
 shell 2 -> 4: +0.171386

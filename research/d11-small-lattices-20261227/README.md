@@ -7,7 +7,7 @@ python3 -I scripts/lowest_note_d11_two_chord.py check|converge|run disk|run sphe
 python3 -I scripts/lowest_note_d11_pert.py check|explicit, python3 -I scripts/lowest_note_d11_shells.py,
 python3 -I scripts/lowest_note_d11_refine.py check|fit refine_grid.log,
 python3 -I scripts/lowest_note_d11_pert2.py check|extra|grid N (refine_grid.log is grid 1..10), and
-python3 -I scripts/lowest_note_d11_pert3.py check|cubefock|box N|fitbox refine_box.log (refine_box.log is box 1..4).
+python3 -I scripts/lowest_note_d11_pert3.py check|cubefock|box N|fitbox refine_box.log (refine_box.log is box 1..5).
 
 | file | sha256 |
 |---|---|
@@ -20,8 +20,8 @@ python3 -I scripts/lowest_note_d11_pert3.py check|cubefock|box N|fitbox refine_b
 | `pert2_extra.log` | `65e77c5c039df6f9957ef464b14db887dcb95d673d53bcc30a3c30c556f31a3d` |
 | `pert3_check.log` | `9d2f0a443d444267b1afdc016316c74e7c7233625f195a0ac3a3f89bfa9dbfdf` |
 | `pert3_cube_fock.log` | `1450aade04d11e75b99f32458343e087d806fd61b1c7f03c2e1b0ec6982b1461` |
-| `refine_box_fit.log` | `acb5f9287a94b11c296b9800bbfda101521fe7caf197829c595ecbedd8246e3c` |
-| `refine_box.log` | `b366880ab183031662b6680675a7ce0349986fdae1ca68707a641f74b90e73be` |
+| `refine_box_fit.log` | `b08947b17622adc7c58b99510502704d9e2793b0a05a676dfdaeb135ee4670c9` |
+| `refine_box.log` | `dff75e4ecaa935f73dab65c7df0f9b398e53ab8d706175cc105e61059445f183` |
 | `refine_disk.log` | `3f4621006a6db6b67632da49518650af0c3a394536f1aeabbf228b4cf40a4dc7` |
 | `refine_fit.log` | `64477b6c7eafd3991b73bbb6dedf76ba109925f06693ef959357cfb24622d828` |
 | `refine_grid.log` | `a924fd30ddc9987d6aa0bcd92e631ce3f9ea3d55c7c36c297a0e38cb5a20e581` |
@@ -36,7 +36,7 @@ python3 -I scripts/lowest_note_d11_pert3.py check|cubefock|box N|fitbox refine_b
 | `scripts/lowest_note_d11_lattice.py` | `adc7d4f556bab6bc7e9b3ab3bd9deda222a9465e68bb56926dbf574357cba344` |
 | `scripts/lowest_note_d11_pert.py` | `c352b5e8fba175dd9ecccf936a069a2f3507bdf9eb297ddba8170b776e7701c7` |
 | `scripts/lowest_note_d11_pert2.py` | `53e4c59ac104bdb2375c4cf1aaf7e62bd9d452008d8c4342494028c3e048b52a` |
-| `scripts/lowest_note_d11_pert3.py` | `786c23b7c435a64a04374ff412ae52c6140e7bd64dc41caf8c7fccea24d20940` |
+| `scripts/lowest_note_d11_pert3.py` | `d80b4dce834d4191071318fd707b7f61745ddca5e4594b4d79614527dfd8899a` |
 | `scripts/lowest_note_d11_refine.py` | `0f7c1032c8da19761223d1ebde30571a9bbe72a576896648fba1780f3983141b` |
 | `scripts/lowest_note_d11_shells.py` | `8d18e690c7b48737c31bbb769e5fb3b6d179f66512c5b5ba503eb7b801c60646` |
 | `scripts/lowest_note_d11_two_chord.py` | `a8e07871cbbf67a9d9ce910de4ae3dac6626849c30341e7527ec94025eca0ec7` |

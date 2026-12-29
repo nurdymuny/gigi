@@ -1,0 +1,6 @@
+edge: where the sliding pair reaches the core edge a = 1, i.e. eta = -b'(1)/N'(1) for b = 6/(a^p (6-a))
+   p = 0.3: pair reaches a = 1 at eta = 0.154791925564; Theorem 11.4 candidate at x = 1: 0.154791925564; certified lower edge eta_-(p) = 0.15480009..10
+   p = 0.5: pair reaches a = 1 at eta = 0.464375776693; Theorem 11.4 candidate at x = 1: 0.464375776693; certified lower edge eta_-(p) = 0.46513221..22
+   p = 0.7: pair reaches a = 1 at eta = 0.773959627821; Theorem 11.4 candidate at x = 1: 0.773959627821; certified lower edge eta_-(p) = 0.77567843..44
+   p = 1: pair reaches a = 1 at eta = 1.23833540451; Theorem 11.4 candidate at x = 1: 1.23833540451; certified lower edge eta_-(p) = none (p > p*)
+   ceiling eta_+ = 1.2045935192 (Theorem 11.4)

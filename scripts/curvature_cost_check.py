@@ -90,6 +90,36 @@ cof = field(B) + D*B
 check(second, bend + step**2 * inner(cof, cof))
 check((4*second.subs(step, step/2) - second)/3, bend)
 
+# Three new readings, with the center known. Keep the whole field polynomial.
+g = f - R(43, 2)
+check(81*g.subs(s, -step/3) + 64*g.subs(s, step/2) - 5*g.subs(s, step),
+      10*step**2*bend)
+
+
+def higher_coefficients(axial, trace, mixed_sq, det, xi):
+    k0 = trace - 2*axial
+    t0 = (3*trace - 8*axial)*det + (3*axial - trace)*(axial*trace + mixed_sq/3)
+    r0 = (det**2 - 10*mixed_sq*det/9 + axial**2*(trace**2 - 2*det)
+          + 2*axial*mixed_sq*trace/3 + mixed_sq**2/9)
+    return Matrix([t0 + xi, r0 + (k0 + 7*trace/3)*xi])
+
+
+# Set the second mixed entry to zero. In the note's notation e=d and ell=c.
+subfamily = f.subs(j, 0).expand()
+check(Matrix([sqrt(3)*subfamily.coeff(s, 3), 2*subfamily.coeff(s, 4)]),
+      higher_coefficients(a, q, h**2, b*d - c**2, h**2*d/3))
+
+# Only now impose the unit norm. Differentiate at fixed slope and bend.
+k0, Q, trace, xi = symbols("k0 Q trace xi", real=True)
+axial = (trace - k0)/2
+mixed_sq = R(3, 40)*(Q + R(14, 3) - 152*k0**2/27 - 3*(trace + k0/9)**2)
+det = (axial**2 + trace**2 - 1)/2 + 5*mixed_sq/9
+coeffs = higher_coefficients(axial, trace, mixed_sq, det, xi)
+jac = coeffs.jacobian([xi, trace]).det()
+check(jac.diff(xi), R(7, 3))
+room = 1 - axial**2 - 10*mixed_sq/9 - trace**2/2
+check(room.subs({Q: 0, trace: -k0/9}), R(11, 18) + 25*k0**2/162)
+
 N = diag(-2, 1, 1) / sqrt(6)
 P = eye(3) / sqrt(3)
 x, y = inner(B, N), inner(B, P)
@@ -110,4 +140,5 @@ reading(zero/transition*W + sqrt(1-(zero/transition)**2)*E, zero, 0)
 reading(N, 24*sqrt(2), R(98, 3))
 reading(N/(2*sqrt(2)) + sqrt(R(7, 8))*E, 12, 0)
 reading(N/(2*sqrt(2)) - P/3 + sqrt(R(55, 72))*E, 12, -R(4, 9))
-print("Exact identities verified: field, floor, chords, turn, slope cost and thresholds.")
+print("Exact identities verified: field, floor, chords, three readings, coefficient map,"
+      " turn, slope cost and thresholds.")

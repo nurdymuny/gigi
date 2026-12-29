@@ -63,6 +63,12 @@ The saving is $2/21$ of the cost above the floor. The answer for **every** feasi
 including the part where the quadratic price alone is no longer attainable, is in
 [The exact price](#the-exact-price).
 
+The triangle led to a second result. Suppose I let you choose where to put
+the marks. You know the starting energy, but not the direction. **Three new
+energy readings are necessary and sufficient** to recover the bend exactly
+in the worst case. At slope $12$, even if I tell you the slope, two readings
+can leave you with [two possible directions that bend opposite ways](#how-many-readings).
+
 ![Left: two curves of second variation against slope cross zero at 12 and at 12 times the square root of 21 over 19. Right: at a larger slope, the preferred correction reaches the available length and the circle of minimizers disappears.](figures/curvature-cost-2026-12-28.png)
 
 *Two different thresholds.* On the left, the question is whether the bend can still be
@@ -361,14 +367,17 @@ $$
  Q(B)=\frac{4C(h/2)-C(h)}{3}.
 $$
 
-Five exact readings of the energy suffice. This last step uses the quartic form.
-For an arbitrary smooth curve, no finite set of collinear marks can certify that
-the curve stays straight between them.
+That makes five values: the known center and four new readings, in two
+opposite pairs. For an arbitrary smooth curve no finite set of collinear marks
+can certify that the curve stays straight between them. Here the quartic form
+makes an exact answer possible. But did we need all five values, or did we
+pay for putting the marks in pairs? [We return to this question below.](#how-many-readings)
 
 ### Fourth route: keep the entries you can measure
 
 Write $x_i=B_{ii}$, $q=x_2+x_3$, $d=x_2-x_3$, $c=B_{23}=B_{32}$ and
 $(p_1,p_2)=(B_{21},B_{31})$. The slice forces $(B_{12},B_{13})=-3(p_1,p_2)$.
+In the first solution's notation, $(p_1,p_2)^T=-u/3$.
 In the unscaled entries the calculation reads
 
 $$
@@ -426,6 +435,37 @@ $$
 Each factor picks up $e^{-i\theta}$. Their product picks up $e^{-2i\theta}$.
 This coordinated turn is the twist in Helike. The downward bend measures a response
 of the energy. The double angle describes the directions that realize its floor.
+
+### Why the floor has zero slope
+
+We can now explain the agreement between the four answers without computing
+another derivative. Watch what one turn does to the six permitted directions:
+
+| Part of the direction | Response to a turn by $\theta$ |
+| --- | --- |
+| Longitudinal entry and transverse trace, equivalently the span of $N$ and $P=I_3/\sqrt3$ | Both stay fixed. |
+| Mixed entries, described by $u$ | The pair turns by $\theta$. |
+| Traceless transverse block, the Helike plane | The pair turns by $2\theta$. |
+
+The energy and the starting field stay fixed under this action. The first
+derivative of the energy therefore gives the same reading before and after a turn.
+But a quarter turn sends a Helike direction to its negative. Linearity says
+the reading changes sign. The only way it can do both is to be zero. A half
+turn gives the same argument for the mixed plane.
+
+The compressed Hessian commutes with every turn. It cannot mix different
+turning rates: a half turn separates the mixed plane from the other four
+directions, then a quarter turn separates the Helike plane from the fixed
+pair. On either turning plane it is symmetric and commutes with a plane
+quarter turn, so it is a scalar matrix. This is the symmetric, real version
+of Schur's lemma in these two dimensions.
+
+This explains both doubled eigenvalues. In the fixed plane, the line through
+$P$ is the only direction perpendicular to $N$. Symmetry allows
+that coupling. The entries of the Hessian tell us that it is nonzero and
+that the twice-turning plane is the lowest one.
+
+### Which way did I turn?
 
 | Turn of the two frames | Effect on the floor direction |
 | ---: | --- |
@@ -576,6 +616,35 @@ If all I demand is *some* positive slope, there is no cheapest direction. The
 infimum of the bend is $-14/3$, approached as $\sigma$ decreases to zero but
 never attained while climbing.
 
+### Why the circle disappears
+
+This is a classical **trust-region subproblem** after fixing $x$. The
+remaining vector $b=yP+H+Z$ has length $r$. We can minimize over the closed
+ball instead: at any interior point one could move in the Helike plane, where
+the quadratic form has negative curvature, so an interior minimum is impossible.
+See [Gay (1981)](https://doi.org/10.1137/0902016) and
+[Moré and Sorensen (1983)](https://doi.org/10.1137/0904038).
+
+In the order $P$, Helike, mixed, the part of $Q$ that depends on $b$ is
+
+$$
+ \langle b,K_r b\rangle+2\langle g_r,b\rangle,\qquad
+ K_r=(-2/3)\oplus(-14I_2/3)\oplus(22I_2/3),\qquad g_r=(\sigma/9)P .
+$$
+
+For $r>0$ the least shift making $K_r+\lambda I$ positive semidefinite is
+$\lambda=14/3$. At this shift the equation $(K_r+\lambda I)b=-g_r$ fixes
+$y=-\sigma/36$ and $Z=0$, leaving $H$ free. The shortest solution has
+length $\sigma/36$. It fits exactly when $\sigma/36\leq r$.
+
+In the terminology of [Adachi et al., Definition 4.2](https://people.maths.ox.ac.uk/nakatsukasa/publishedpdf/TRSrev2rev.pdf#page=10),
+this is the **hard case**: the optimal shifted matrix is singular. Spare
+length gives a circle; equality gives one solution even though the matrix is
+still singular. When the correction no longer fits, $y=-r$ requires the
+larger shift $\lambda=2/3+\sigma/(9r)$ and the shifted matrix is positive
+definite. The linear term stays orthogonal to the lowest plane throughout.
+What changes at the transition is how much length is left.
+
 ## How fast can the energy rise and still bend down?
 
 The quadratic part reaches zero before the circle collapses:
@@ -612,6 +681,292 @@ Both have slope $12$. In the second line I took $1/9$ of the squared length
 out of the deepest bending plane and gave it to a direction that does not go
 up at all. **The energy climbs just as fast, and now it bends down.**
 
+## How many readings?
+
+Give me the meter again. This time I know the starting field and I can choose
+the marks. At each signed position $s$ I get one number, $f_B(s)$. The same
+unknown permitted unit direction $B$ is used throughout. I get no derivative
+or matrix entries. I already know $f_B(0)=43/2$.
+
+Suppose I have made two readings. Both times you told me exactly the truth.
+Could I still be wrong about whether the energy bends up or down?
+
+**Yes, even at slope $12$.** To guarantee the exact bend I need three new
+readings. If I choose the first two at equal distances on opposite sides,
+I will need four. The saving comes from placing the marks differently.
+
+### Where to put the marks
+
+Write $f=f_B$, $Q=f''(0)$ and $\sigma=f'(0)$. The exact energy has the form
+
+$$
+ f(s)=\frac{43}{2}+\sigma s+\frac{Q}{2}s^2+\frac{T}{\sqrt3}s^3+\frac{R}{2}s^4 .
+$$
+
+Here $T=\sqrt3\langle L,\operatorname{cof} B\rangle$ and
+$R=\lVert\operatorname{cof}B\rVert_F^2$. Put the marks at $-h/3,h/2,h$ and set
+$g(s)=f(s)-43/2$. For any $h>0$,
+
+$$
+ \boxed{\displaystyle Q=
+ \frac{81g(-h/3)+64g(h/2)-5g(h)}{10h^2}.}
+$$
+
+The weights on degrees one through four, before dividing by $10h^2$, are
+
+$$
+\begin{aligned}
+ &(-27+32-5)h=0,\\
+ &(9+16-5)h^2=20h^2,\\
+ &(-3+8-5)h^3=0,\\
+ &(1+4-5)h^4=0 .
+\end{aligned}
+$$
+
+No limiting argument. The terms that could obscure the bend disappear exactly.
+
+**All working triples.** Suppose two candidate curves agree at zero and
+at three distinct nonzero positions $a,b,c$. Their difference must be
+
+$$
+ \lambda s(s-a)(s-b)(s-c).
+$$
+
+The second derivative of this difference at zero is $2\lambda(ab+ac+bc)$.
+Thus every triple satisfying
+
+$$
+ \boxed{\displaystyle \frac1a+\frac1b+\frac1c=0}
+$$
+
+recovers the bend: interpolate through the four values with a cubic and
+take its second derivative at zero. Whatever quartic part is missed cannot
+change that derivative. I prove below that this condition is also necessary
+for a fixed triple when the slope is unknown.
+
+Given two distinct nonzero positions and no slope information, the only possible third is
+$c=-ab/(a+b)$, provided it exists and is distinct from both. Two positions
+on the same side always give a third on the opposite side, nearer zero than
+either. An opposite pair $-h,h$ cannot be completed by **any** single third
+reading. For the chosen triple the check is simply $-3+2+1=0$.
+
+This cancellation for unrestricted polynomials is the four-node,
+second-derivative case of the superconvergence condition in
+[Sadiq and Viswanath, Theorem 6 of the preprint](https://arxiv.org/pdf/1102.3203#page=19).
+The question specific to the field is whether its constraints make the
+polynomial lower bound too pessimistic.
+
+### Can these quartics come from the field?
+
+A polynomial can be made to vanish at the positions we read. That observation
+alone proves nothing about the hidden direction. We need to show that the
+field can actually produce two such curves.
+
+I will show that for **each** slope $0<\sigma<12\sqrt{21/19}$ there is a
+zero-bend curve whose coefficient vector $(\sigma,Q,T,R)$ lies inside an
+open set of attainable vectors. We can then hold the slope fixed while
+changing the other three coefficients slightly and independently.
+
+Return now from the positions of the marks to the matrix entries.
+It suffices to take a subfamily of the original slice. Retain $a=B_{11}$,
+$q=\operatorname{tr}X$ and $k=q-2a$. Take $u=(\sqrt m,0)^T$ with $m>0$ and
+write $e=B_{33}$ and $\ell=B_{23}$. Then
+
+$$
+ B=\begin{pmatrix}
+ a &\sqrt m&0\\
+ -\sqrt m/3&q-e&\ell\\
+ 0&\ell&e
+ \end{pmatrix},\qquad
+ 2\ell^2=1-a^2-\frac{10m}{9}-(q-e)^2-e^2 .
+$$
+
+Use the positive root when the right-hand side is positive. These matrices
+satisfy the gauge condition and have unit length. The short calculation
+of the price gives
+
+$$
+ \sigma=8\sqrt3\,k,\qquad
+ Q=-\frac{14}{3}+\frac{152}{27}k^2+3(q+k/9)^2+\frac{40}{3}m .
+$$
+
+Thus $k,Q,q,e$ determine $a=(q-k)/2$, $m$ and then $\ell$. Wherever $m,\ell>0$
+they are free local coordinates.
+
+**Start at zero bend.** Fix a slope in the stated interval. Set $Q=0$ and
+take $q=-k/9$. Substitution gives
+
+$$
+ m=\frac{3}{40}\left(\frac{14}{3}-\frac{152}{27}k^2\right)>0,\qquad
+ 2(e-q/2)^2+2\ell^2=\frac{11}{18}+\frac{25}{162}k^2>0 .
+$$
+
+At slope $12$, for instance, $k=\sqrt3/2$, $m=1/30$ and the last expression
+is $157/216$. In every case there is an open interval of choices of $e$
+with $\ell>0$.
+
+**What the cubic and quartic see.** Write
+
+$$
+ \Delta=\det X=(a^2+q^2-1)/2+5m/9,\qquad \xi=me/3.
+$$
+
+The determinant follows from the norm equation. The cofactor in this family is
+
+$$
+ G=\operatorname{cof} B=\begin{pmatrix}
+ \Delta&\sqrt m\,e/3&-\sqrt m\,\ell/3\\
+ -\sqrt m\,e&ae&-a\ell\\
+ \sqrt m\,\ell&-a\ell&a(q-e)+m/3
+ \end{pmatrix}.
+$$
+
+Using the earlier formula for $L$ and $e^2+\ell^2=qe-\Delta$ gives
+
+$$
+\begin{aligned}
+ T&=T_0+\xi,\\
+ T_0&=(3q-8a)\Delta+(3a-q)(aq+m/3),\\
+ R&=R_0+(k+7q/3)\xi,\\
+ R_0&=\Delta^2-\frac{10m}{9}\Delta
+      +a^2(q^2-2\Delta)+\frac{2amq}{3}+\frac{m^2}{9}.
+\end{aligned}
+$$
+
+There is a picture in these equations. Hold $k,Q,q$ fixed. As $e$ varies,
+$(T,R)$ traces a line segment of slope $k+7q/3$. Change $q$ and the segment
+turns.
+
+To check that the turning segments cover an open set, use $\xi$ instead of
+$e$ since $m>0$. Differentiate at fixed $k,Q$, allowing $a$ and $m$ to
+depend on $q$ as above. Then
+
+$$
+ \det\frac{\partial(T,R)}{\partial(\xi,q)}
+ =\partial_q R_0-(k+7q/3)\partial_q T_0+\frac73\xi .
+$$
+
+The first two terms do not depend on $\xi$. The last one has nonzero
+coefficient, so at most one point in the open interval can make this
+determinant vanish. Choose any other point. Since the first two outputs are
+$8\sqrt3\,k$ and $Q$, the full derivative in $(k,Q,\xi,q)$ is nonsingular.
+By the inverse function theorem, all sufficiently small changes in the
+four coefficients are realized by permitted unit directions.
+
+### Two directions the meter cannot tell apart
+
+Pick any slope strictly inside the climbing window. Let $f_*$ be the zero-bend
+curve with that slope at the interior coefficient point just constructed.
+
+Run any deterministic two-call rule on $f_*$. Let $S$ contain its distinct
+nonzero positions, at most two. Define
+
+$$
+ p(s)=s^2\prod_{a\in S}(1-s/a),\qquad f_\pm(s)=f_*(s)\pm\varepsilon p(s).
+$$
+
+The polynomial $p$ has degree at most four. It vanishes at zero and at every
+queried position, has $p'(0)=0$ and $p''(0)=2$. For sufficiently small
+$\varepsilon>0$, the open set just proved contains the coefficients of
+**both** curves. They come from permitted unit directions. They have
+
+- the same background and exactly the same positive slope;
+- the same answer at every queried position;
+- bends $+2\varepsilon$ and $-2\varepsilon$.
+
+If the second position depends on the first answer, the identical first
+answer forces the same second position. Thus the conclusion holds even for
+adaptive placement and nonlinear reconstruction. Two readings cannot guarantee
+even the sign. The indistinguishable pair may depend on the rule.
+
+For a triple failing the reciprocal condition, repeat the argument with
+$p(s)=s(s-a)(s-b)(s-c)$. Here $p''(0)=2(ab+ac+bc)\ne0$. The slopes can
+differ, but both remain positive under a sufficiently small perturbation.
+This proves necessity for each fixed triple when only the background is known.
+
+It follows that the **minimum worst-case number of new energy readings is
+three**, already attainable by a fixed design. The lower bound is about
+exact recovery on all allowed inputs, not about one special curve.
+
+### How much bend can hide?
+
+With the symmetric pair $\pm h$ and the known center, the triangle calculation gave
+
+$$
+ C(h)=\frac{f(h)+f(-h)-2f(0)}{h^2}=Q+h^2R.
+$$
+
+If the squared singular values of $B$ are $b_1,b_2,b_3$, their sum is one
+and $R=\sum_{i<j}b_i b_j=(1-\sum_i b_i^2)/2$. Indeed an orthogonal change
+of bases leaves the squared cofactor norm unchanged, and for a diagonal
+matrix this is the sum of the squared pair products. Hence $0\le R\le 1/3$:
+
+$$
+ \boxed{\displaystyle C(h)-h^2/3\ \le Q\le\ C(h).}
+$$
+
+The **bias** $C(h)-Q$ is zero at $B=E_{11}$ and maximal at $B=I_3/\sqrt3$.
+These directions need not have the same two readings. The interval is a
+guarantee, not a claim that all its points are possible for every observed
+pair. Its midpoint has error at most $h^2/6$.
+
+The order cannot be improved with two calls if every nonzero mark must
+lie at least $h$ from the center. For $0<h\le1$, run the rule on $f_*$
+as before. For its set $S$ of distinct nonzero positions, use
+
+$$
+ p_h(s)=h^2s^2\prod_{a\in S}(1-s/a),\qquad
+ f_\pm=f_*\pm\varepsilon p_h .
+$$
+
+Since $|a|\ge h$ for every $a\in S$, the absolute coefficients of
+$s^2,s^3,s^4$ in $p_h$ are bounded by $h^2,2h,1$ respectively.
+This also covers fewer than two
+distinct nonzero positions. The coefficient neighborhood at $f_*$ therefore
+allows one fixed $\varepsilon>0$ independent of the positions, the rule and
+$h$. The two bends are now $\pm2\varepsilon h^2$. Any estimate has error at
+least $2\varepsilon h^2$ on one of them. Together with the midpoint estimate,
+this gives worst-case error of order $h^2$ for two calls with this spacing
+restriction, not an exact optimal constant.
+
+With no minimum spacing, two calls can approximate the bend uniformly to
+any prescribed positive accuracy in exact arithmetic. They still cannot
+recover it exactly. With the three-call formula, per-reading errors bounded
+by $\delta$ and an exact center give error at most $15\delta/h^2$ by summing
+the absolute weights. Exactness and noise tolerance are different questions.
+
+### What changes the count?
+
+| Information and allowable positions | Minimum exact meter readings |
+| --- | ---: |
+| Known center, free signed positions | 3 |
+| Known center and known slope strictly in the climbing window | 3 |
+| Known center, all new calls on one side | 4 |
+| Known center, first two calls already made at $-h,h$ | 4 off center, including the first pair |
+| Unknown additive energy offset, free signed positions | 4 |
+
+With known slope, subtract the constant and linear terms and divide by $s^2$: any three
+distinct nonzero samples determine the remaining quadratic. Without the
+slope, a one-sided triple or a triple containing an opposite pair fails the
+reciprocal test. Run the adaptive rule on $f_*$ and apply the same
+counterexample to the positions it chose; fill repeated or zero calls with arbitrary
+distinct positions obeying the restriction. Four distinct off-center
+positions plus the known center determine the quartic.
+
+If the meter adds the same unknown constant to every reading, measuring the
+center and the working triple suffices. Three values cannot suffice: run
+the rule on $f_*$ with offset zero, complete its positions to three distinct
+real numbers and form $p_0(s)=(s-a)(s-b)(s-c)$.
+At least one of $p_0,sp_0$ has a nonzero quadratic coefficient. Otherwise
+$a+b+c=ab+ac+bc=0$, forcing $a^2+b^2+c^2=0$. Perturb by that polynomial
+as above, assigning the change in the constant term to the offset. All
+three meter readings stay fixed, but the bend changes.
+
+So I can recover the bend with three marks of my choosing and a known
+center. But if you ask me *which way the field turned in the Helike plane*,
+you can give me every mark on the line and I still need that signed
+comparison.
+
 ## Scope and verification
 
 The [published Floor Theorem](https://doi.org/10.5281/zenodo.25068716) addresses
@@ -620,7 +975,9 @@ gauge-orthogonal slice at this one background, in the stated normalization. It
 does not optimize over higher harmonics or over curved paths. No quantum spectral
 gap follows from the calculation.
 
-The proofs are algebraic. The [identity check](../../scripts/curvature_cost_check.py)
-starts from the three cross products and compares coefficients exactly. The
-[figure source](../../scripts/curvature_cost_figure.py) draws both figures
-from the formulas. No fitted data or numerical minimization enter the bounds.
+The [identity check](../../scripts/curvature_cost_check.py) starts from the three
+cross products. It checks the algebra symbolically, including the three-reading
+weights, the cubic and quartic coefficients and the $7/3$ in the determinant.
+The open-set and adaptive arguments are given above. The
+[figure source](../../scripts/curvature_cost_figure.py) draws both figures from
+the formulas. No fitted data or numerical minimization enter the bounds.

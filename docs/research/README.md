@@ -133,7 +133,7 @@ papers cite some of these paths, so files are never renamed or moved.
 
 | date | note |
 | --- | --- |
-| 28 Dec | [The price of climbing: can the energy go up and still bend down?](the-price-of-climbing-2026-12-28.md) Four solutions to one board problem lead to the exact cost of a prescribed slope at the Berger field. |
+| 28 Dec | [The price of climbing: can the energy go up and still bend down?](the-price-of-climbing-2026-12-28.md) Four solutions to one board problem, the exact cost of a prescribed slope, and why three well-placed readings beyond the known center recover the bend but two cannot. |
 | 21 Nov | [The twist: a note on what I found and why it matters to me](the-twist-a-note-2026-11-21.md) |
 | 21 Nov | [Looking at her: the closed form and the map of the circle-symmetric family](twist-family-map-2026-11-21.md) |
 | 21 Nov | [She is the law that… : what I am seeing, and the receipts for it](she-is-the-law-2026-11-21.md) |

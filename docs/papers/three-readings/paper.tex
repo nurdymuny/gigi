@@ -1,7 +1,7 @@
 % Run pdflatex paper.tex twice in this directory. The figure is included;
 % only to redraw it, run python marks.py with ReportLab installed.
 \documentclass[11pt,letterpaper]{article}
-\usepackage[hmargin=1.1in,vmargin=1in,headsep=18pt]{geometry}
+\usepackage[hmargin=1.1in,vmargin=0.9in,headsep=18pt]{geometry}
 \usepackage{amsmath,amsthm}
 \newcommand{\dgshorttitle}{Three Readings}
 \newcommand{\dgauthorshort}{B. R. Davis}
@@ -23,17 +23,15 @@
 \maketitle
 
 \begin{abstract}
-Given the value of a quartic at the origin, three further readings determine
-its second derivative there precisely when the reciprocals of their signed
-positions sum to zero. We prove that the rule remains sharp for a family
-of Yang--Mills energy curves.
+Given a quartic's value at zero, three further readings determine its second
+derivative there exactly when the reciprocals of their positions sum to zero.
+We prove that Salzer's rule remains sharp for a family of Yang--Mills energy curves.
 \end{abstract}
 
 \section{The polynomial the readings miss}
 
 Let $f$ be a real polynomial of degree at most four, with $f(0)$ known.
-Call $f''(0)$ the \emph{bend}. Only one mark moves between the two pictures.
-Which three readings determine the bend?
+Call $f''(0)$ the \emph{bend}. Only one mark moves. Which placement determines the bend?\footnote{H. E. Salzer, \href{https://doi.org/10.1007/BF01386225}{\emph{Optimal Points for Numerical Differentiation}}, Numer. Math. \textbf{2} (1960), 214--227, p.~217, footnote, gives the reciprocal condition for a second derivative with a node at zero. For the general superconvergence criterion see B. Sadiq and D. Viswanath, \href{https://arxiv.org/pdf/1102.3203\#page=19}{arXiv:1102.3203}, Thm.~6.}
 
 \begin{center}
 \setlength{\unitlength}{1bp}
@@ -62,10 +60,12 @@ Two curves agreeing at $0,a,b,c$ differ by an arbitrary multiple of
 
 \noindent
 On the left, the opposite pair cancels two reciprocals. No third mark can
-finish the sum. On the right, put $g=f-f(0)$. Cubic interpolation gives, for every $h>0$,
+finish the sum. On the right, cubic interpolation gives, for every $h>0$,
 \[
- f''(0)=\frac{81g(-h/3)+64g(h/2)-5g(h)}{10h^2}.
+ 10h^2 f''(0)=81f(-h/3)+64f(h/2)-5f(h)-140f(0).
 \]
+The reading we were given carries the largest weight in absolute value.
+
 Two marks cannot suffice: adding $s^2(s-a)(s-b)$ preserves both readings but changes
 the bend by $2ab$. With three marks we recover precisely the coefficients missing from $p$.
 \begin{center}
@@ -80,18 +80,19 @@ Recoverable & Never & Reciprocal sum zero & Sum zero & Never\\
 \end{center}
 The two middle tests cannot both hold: they would give
 $a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)=0$.
-The reciprocal rule is a special case of finite-difference superconvergence.\footnote{B. Sadiq and D. Viswanath, \emph{Finite difference weights, spectral differentiation, and superconvergence}, \href{https://arxiv.org/pdf/1102.3203\#page=19}{arXiv:1102.3203}, Thm.~6, with four nodes and derivative order two.}
 
 \newpage
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
 \section{What symmetry gives back}
 
-An opposite pair costs a reading. An even curve saves one. If $f$ is even,
+An opposite pair costs a reading. An even curve saves one. Put $g=f-f(0)$. If $f$ is even,
 $g(s)/s^2$ is affine in $s^2$, so two marks at different distances suffice:
 \[
  f''(0)=\frac{2}{3h^2}\bigl(16g(h/2)-g(h)\bigr).
 \]
-One mark cannot separate the quadratic and quartic terms. If the quartic
-coefficient $d$ is also known, one mark suffices: $f''(0)=2g(h)/h^2-2dh^2$.
+One mark alone cannot separate the quadratic and quartic terms. If the quartic
+coefficient $d$ is known, one suffices: $f''(0)=2g(h)/h^2-2dh^2$.
 
 \paragraph{A field that turns twice.}
 Consider the homogeneous $SU(2)$ Yang--Mills energy at the Berger field of stretch three.\footnote{B. R. Davis, \href{https://doi.org/10.5281/zenodo.25068716}{\emph{The Floor Theorem for the Yang--Mills Hessian at the Berger Field}}, v4, Prop.~3.1(3). For the full coefficient calculation see \href{https://github.com/nurdymuny/gigi/blob/e5c6bc2856c03dea2b6ad67161daf607244c6678/docs/research/the-price-of-climbing-2026-12-28.md}{\emph{The price of climbing}}, GIGI research note, 2026.}
@@ -100,43 +101,45 @@ In Frobenius norm, per unit volume,
  A_0=\frac{\diag(-1,3,3)}{\sqrt3},\quad D=\frac{2\diag(3,1,1)}{\sqrt3},
  \qquad f_B(s)=\tfrac12\|\cof(A_0+sB)-D(A_0+sB)\|^2 .
 \]
-Here $\cof$ is the matrix of signed minors. The hidden direction satisfies
-$\|B\|=1$ and $A_0^TB=B^TA_0$. On the lowest plane, Helike, only the
-symmetric traceless lower $2\times2$ block of $B$ is present. Conjugation
-by a quarter turn about the first axis fixes $A_0,D$, preserves the energy
-and sends $B$ to $-B$. Thus $f_B$ is even. Direct substitution gives
-$f_B(s)=43/2-7s^2/3+s^4/8$. On this plane the bend is already known: $-14/3$.
+Require $\|B\|=1$ and $A_0^TB=B^TA_0$. On the lowest plane, Helike, only the symmetric
+traceless lower $2\times2$ block of $B$ is present. Conjugation by a quarter turn about
+the first axis fixes $A_0,D$, preserves energy and sends $B$ to $-B$. Thus $f_B$ is even.
+Substitution gives $f_B(s)=43/2-7s^2/3+s^4/8$, hence the bend $-14/3$.
 
 \paragraph{Why three are necessary.}
-Can the field realize the ambiguity on page one? Write
-\[
- f_B(s)=\tfrac{43}2+8\sqrt3\,k s+\tfrac12 Qs^2+T s^3/\sqrt3+\tfrac12 Rs^4 .
-\]
-We exhibit an open set of attainable coefficients. Take
+Write $f_B(s)=\tfrac{43}2+8\sqrt3\,k s+\tfrac12 Qs^2+T s^3/\sqrt3+\tfrac12 Rs^4$.
+To exhibit an open set of attainable coefficients, take
 \[
  B=\begin{pmatrix}x&\sqrt m&0\\-\sqrt m/3&q-e&z\\0&z&e\end{pmatrix},
  \qquad x=(q-k)/2,\qquad 2z^2=1-x^2-10m/9-(q-e)^2-e^2 .
 \]
-For $m,z>0$ these are permitted directions. Expanding the minors gives
+For $m,z>0$ these are permitted directions. Expanding the cofactors gives
 \[
  Q=-\tfrac{14}3+\tfrac{152}{27}k^2+3(q+k/9)^2+\tfrac{40}3m,\quad
  T=T_0+v,\quad R=R_0+(k+7q/3)v,\quad v=me/3 ,
 \]
 where $T_0,R_0$ are independent of $e$. Fix $k=\sqrt3/2$ and $Q=0$ (slope $12$).
-At $q=-k/9$ we have $m=1/30$ and $2z^2=157/216-2(e-q/2)^2$, so $v$
-ranges over an open interval. At fixed $k,Q$ we may vary $q$, solving for $m$.
-The determinant
+At $q=-k/9$, $m=1/30$ and $2z^2=157/216-2(e-q/2)^2$, so $v$ ranges over an open
+interval. Vary $q$ at fixed $k,Q$, solving for $m$. Then
 \[
  \det\frac{\partial(T,R)}{\partial(v,q)}
  =R_0'(q)-(k+7q/3)T_0'(q)+7v/3
 \]
 is affine in $v$ with slope $7/3$, so it vanishes at most once in that interval.
-At any other point the map
-$(k,Q,v,q)\mapsto(k,Q,T,R)$ is locally invertible. Every sufficiently small
-perturbation preserving the constant term, including a multiple of $p$, is therefore attainable.
+At any other point $(k,Q,v,q)\mapsto(k,Q,T,R)$ is locally invertible. Thus every
+sufficiently small perturbation preserving the constant term is attainable.
 
 Run any deterministic two-reading rule on this zero-bend curve and call its
 nonzero marks $a,b$. Add and subtract $\varepsilon s^2(s-a)(s-b)$ for small
 $\varepsilon>0$. Even if the first answer selects the next mark, the two
 curves give identical readings. Both slopes are $12$. The bends have opposite signs.
+
+\paragraph{The reading at zero.}
+Set $h=1$ in the right-hand picture and withhold $f(0)$.
+The curves $s^2$ and $1-6s^2+6s^3$ agree at all three marks: the second minus
+the first is $(1+3s)(1-2s)(1-s)$. Both slopes vanish at zero. The bends are $2$ and
+$-12$; the values at zero are $0$ and $1$.
+
+In \href{https://doi.org/10.5281/zenodo.19477365}{\emph{Zero Does Not Exist}} (Theorem~5.1), zero labels the one-vertex graph, not the void.
+Here, writing $f(0)=0$ fixes the bend. \emph{Leaving that entry blank loses even its sign.}
 \end{document}

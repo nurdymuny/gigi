@@ -9,7 +9,7 @@ Written shell by shell, the open input of Proposition D.11 is **one number per s
 - **It plugs into the paper's shell inequality.** The shell increments of the log ratio are coupling integrals of these drops. So small summed drops give (D.13) along the cutoffs, by the argument the paper already gives after Proposition D.9.
 - **A running speed of light costs nothing.** It enters as a common dilation of the spectrum, which D.11 pays for with a change of time.
 - **At second order it holds**, from the summable coefficient changes of Theorem D.10.
-- **In the paper's cell family it reproduces D.14–D.16.** With bounded widths, every shell's drop is at most $3\times10^{-12}$ of the whole (D.13) allowance. D.16's drifting width puts 27 to 39 times the whole allowance into its own shell, and nothing anywhere else.
+- **In the paper's cell family it reproduces D.14–D.16.** With bounded widths, every shell's drop is at most $3\times10^{-12}$ of the whole (D.13) allowance. D.16's drifting width puts 27 times the whole allowance into its own shell, and nothing anywhere else. *(Corrected 28 December: I first reported 27 to 39. The 39 was a grid artifact; see [Which widths the signed comparison needs](which-widths-the-signed-comparison-needs-2026-12-28.md).)*
 - **Genuinely coupled shells fall off like $2^{-m}$.** In genuine refinements every shell adds a rise, not a drop, to the low singlet at second order, in $2+1$ dimensions (squares up to $10\times10$) and in $3+1$ dimensions (boxes up to $5\times5\times5$, 975 modes). In both, the rises halve with each dyadic shell (below).
 - **The refinement route needs the same estimate.** D.18–D.49 asks for the same thing in two-sided form. Downward displacement of the three levels, leakage, and a complement level coming down all lower the excess; upward displacement does not. Both routes stop at one shared input: the drop per shell at one nonzero coupling, uniformly in the shells.
 
@@ -71,10 +71,11 @@ I computed the drops exactly in the cell family (D.38). Cells meet at the root, 
 |---|---|
 | all $\lambda=1$ | $0,\ 0,\ 0,\ 1.7\times10^{-12},\ 3.2\times10^{-12},\ 0,\ 0$ |
 | $\lambda=4$ on the cell at $f$ | **27**, $0,\ 0,\ 1.8\times10^{-12},\ 1.0\times10^{-12},\ 0,\ 0$ |
-| $\lambda=16$ on the cell at $f$ | **39**, $0,\ 0,\ 2.6\times10^{-12},\ 1.5\times10^{-13},\ 0,\ 0$ |
+| $\lambda=16$ on the cell at $f$ | **27** (first reported as 39; corrected below), $0,\ 0,\ 2.6\times10^{-12},\ 1.5\times10^{-13},\ 0,\ 0$ |
 
-- **Unexcited cells cancel.** An unexcited cell's energy derivative has the same expectation in every low state. A high cell enters only through its own excitations, which are exponentially suppressed. That is Theorem D.14's mechanism. (I ran the high cells at $\lambda=1$. Proposition D.15 shows that, for the trace itself, the cancellation needs no restriction on their widths; I have not checked how widely the derivative version extends.)
+- **Unexcited cells cancel.** An unexcited cell's energy derivative has the same expectation in every low state. A high cell enters only through its own excitations, which are exponentially suppressed. That is Theorem D.14's mechanism. (I ran the high cells at $\lambda=1$ here. The derivative version needs no restriction on their widths either: [Which widths the signed comparison needs](which-widths-the-signed-comparison-needs-2026-12-28.md) shows that only cells below frequency 1.449 can reach the allowance, at any width.)
 - **The drifting width fails at its own shell.** Its radial singlet comes down to $f\thinspace\Delta_{\rm rad}=2.13<2.2$ and compresses on the way. That one shell carries tens of times the allowance. Theorem D.16 is the limit $\lambda\to\infty$, where this happens at every $g>0$.
+- **Correction (28 December).** The $\lambda=16$ entry was 39 on a 61-point trapezoid grid in $y$: at that width the whole compression spans about four grid steps. Integrated in the cell's own variable $u=\lambda y$, both widths give 26.99, the saturation value $2^{90-40f\Delta_{\min}}=27.00$ with $\Delta_{\min}=1.55298$. The drop saturates once $\lambda g$ passes the bottom of the compression at $u=0.591$, so a wider cell fails at a smaller coupling, not by more.
 
 ## Relation to (D.57) and (D.58)
 

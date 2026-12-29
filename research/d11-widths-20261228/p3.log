@@ -1,0 +1,9 @@
+P3: the f-shell drop at g = 0.3 for lam = 4 and 16, two grids (base: the two slow cells)
+   lam = 4, du = 0.002: f-shell drop 26.98791 allowances
+   lam = 4, du = 0.001: f-shell drop 26.98821 allowances
+   lam = 16, du = 0.002: f-shell drop 26.98571 allowances
+   lam = 16, du = 0.001: f-shell drop 26.98769 allowances
+   agreement lam 4 vs 16: 0.00% (P3 needs <= 10%); against W(f) = 27.000: 1.000, 1.000 (needs within 25%)
+   P3: PASS
+   61-point y grid as in the 27 December table, lam = 4: 27.405
+   61-point y grid as in the 27 December table, lam = 16: 39.406

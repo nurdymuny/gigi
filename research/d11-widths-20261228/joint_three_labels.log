@@ -1,0 +1,5 @@
+Exploratory, run after the registered stages (28 December 2026), with scripts/lowest_note_d11_widths.py functions.
+allowance left per fast label after four labels at 3/2 at their worst = 0.1861
+   one label reaches its share at u = 0.46884 (u_1 = 0.496828 for a whole allowance)
+   three labels at width 16, g = 0.98 u_share/16: shell drops 0.1042, 0.1042, 0.1042; total 0.3125 (+ four labels at 3/2 at most 0.4417)
+   three labels at width 16, g = 1.02 u_share/16: shell drops 0.3299, 0.3299, 0.3299; total 0.9898 (+ four labels at 3/2 at most 0.4417)

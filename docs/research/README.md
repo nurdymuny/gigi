@@ -43,6 +43,14 @@ A genuine 2+1-dimensional refinement test (one square subdivided up to 10 x 10, 
 adds a rise, not a drop, to the lowest singlet. The rises shrink like 2^-m per dyadic shell, the budget's form.
 The 3+1-dimensional version (boxes up to 5 x 5 x 5, 975 modes, degenerate clusters, checked against the Fock engine on the cube) also
 shows only rises. An out-of-sample test fixes their rate at 2^-m per dyadic shell, the same as in 2+1 dimensions.
+
+[Which widths the signed comparison needs](which-widths-the-signed-comparison-needs-2026-12-28.md)
+(28 December; [registration](which-widths-the-signed-comparison-needs-registration-2026-12-28.md), all six predictions passed)
+asks which cell widths a hypothesis for D.11 must control. At the explicit time, the most a cell can add to the drops at any width
+is the Boltzmann weight at the bottom of its compression, 2^(90 - 40 omega Delta_min) allowances, measured to 0.3%.
+So only cells below frequency 1.449 need a width bound. At t = 3 those are the slow pair and the three lowest fast labels.
+A bound L on them gives the coupling range 0.469/L, and Theorem D.16 is the case L = infinity. It also corrects my 27 December table:
+the 39 there was a grid artifact, and both widths give 27.
 Receipts in [`research/d11-small-lattices-20261227/`](../../research/d11-small-lattices-20261227/README.md).
 
 ## 24–25 December 2026: what the square root keeps

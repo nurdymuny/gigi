@@ -17,6 +17,12 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 30 December 2026: the preface
+
+| note | what it is |
+| --- | --- |
+| [Coming back with a simpler question](preface-to-helike-2026-12-30.md) | Working notes for the preface to the Helike book: why the short papers are the doorways and the long ones keep the machinery; my mother's sewing machine, and why a computation is not a guarantee that the claim is true; who built the labyrinth; measuring the direction of an intention; and whether I am 359 degrees or zero |
+
 ## 14 December 2026: the lattice bridge
 
 | note | what it is |

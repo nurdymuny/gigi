@@ -17,6 +17,10 @@ papers cite some of these paths, so files are never renamed or moved.
 
 **Live status of today's runs:** [STATUS-live.md](STATUS-live.md)
 
+## 1 January 2027: what can I forget about a sector?
+
+- [Registration](sector-comparison-registration-2027-01-01.md). Can I give every competing block with sides the same centre and still certify the Berger floor? I predict a change at 5/2.
+
 ## 14 December 2026: the lattice bridge
 
 | note | what it is |

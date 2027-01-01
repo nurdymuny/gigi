@@ -20,8 +20,9 @@ papers cite some of these paths, so files are never renamed or moved.
 ## 1 January 2027: what can I forget about a sector?
 
 - [Registration](sector-comparison-registration-2027-01-01.md). Can I give every competing block with sides the same centre and still certify the Berger floor? I predict a change at 5/2.
-- [Results](sector-comparison-results-2027-01-01.md). At 9/4 I can see the loss in sector 14. All three predictions passed the finite tests. Sufficiency from 5/2 on the full interval remains open.
+- [First results](sector-comparison-results-2027-01-01.md). At 9/4 I can see the loss in sector 14. All three predictions passed the finite tests. That left sufficiency from 5/2 open.
 - [Second registration](sector-comparison-middle-registration-2027-01-01.md). Can a mixture of the three coordinates do worse than the middle one in the limit? I fix a quantitative prediction for all sectors.
+- [Why the comparison changes at 5/2](sector-comparison-middle-results-2027-01-01.md). On the registered interval the exact margin is 6 minus 15/t. At 5/2 each finite block passes but there is no uniform positive margin.
 
 ## 14 December 2026: the lattice bridge
 

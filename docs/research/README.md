@@ -20,6 +20,7 @@ papers cite some of these paths, so files are never renamed or moved.
 ## 1 January 2027: what can I forget about a sector?
 
 - [Registration](sector-comparison-registration-2027-01-01.md). Can I give every competing block with sides the same centre and still certify the Berger floor? I predict a change at 5/2.
+- [Results](sector-comparison-results-2027-01-01.md). At 9/4 I can see the loss in sector 14. All three predictions passed the finite tests. Sufficiency from 5/2 on the full interval remains open.
 
 ## 14 December 2026: the lattice bridge
 

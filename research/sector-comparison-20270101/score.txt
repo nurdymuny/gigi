@@ -1,0 +1,19 @@
+Exact rows without header or floating column, LF, SHA256: c9f1cfe714283a6e1c3c8fdab0153e10daefd22fd9dbdf6070d180684992b537
+Original and two-centre controls: 6226 each; sign and grid controls OK
+Direct comparisons: 297 maximum absolute error 4.973799150320701e-14
+t | common: negative singular | limit: negative singular | first sampled n and e entry
+9/4 | 110 0 | 0 0 | 7 -14272756/879471213
+12/5 | 22 0 | 0 0 | 14 -469604791/15686155420
+49/20 | 6 0 | 0 0 | 32 -1024247480582549708/13589908778033187145
+249/100 | 5 0 | 0 0 | 64 -37954143966766745841172/3295483658280538749354025
+5/2 | 0 0 | 0 0 | -
+251/100 | 0 0 | 0 0 | -
+8/3 | 0 0 | 0 0 | -
+3 | 0 0 | 0 0 | -
+7/2 | 0 0 | 0 0 | -
+4 | 0 0 | 0 0 | -
+9/2 | 0 0 | 0 0 | -
+P1 PASS
+P2 PASS
+P3 PASS
+exceptions.csv SHA256: 5e5dedf44a3465faec00bee95a53e5faf71c97d953977a28c6a268e7df80fa60

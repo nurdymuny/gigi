@@ -21,6 +21,7 @@ papers cite some of these paths, so files are never renamed or moved.
 
 - [Registration](sector-comparison-registration-2027-01-01.md). Can I give every competing block with sides the same centre and still certify the Berger floor? I predict a change at 5/2.
 - [Results](sector-comparison-results-2027-01-01.md). At 9/4 I can see the loss in sector 14. All three predictions passed the finite tests. Sufficiency from 5/2 on the full interval remains open.
+- [Second registration](sector-comparison-middle-registration-2027-01-01.md). Can a mixture of the three coordinates do worse than the middle one in the limit? I fix a quantitative prediction for all sectors.
 
 ## 14 December 2026: the lattice bridge
 

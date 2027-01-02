@@ -12,9 +12,7 @@
 //!
 //! - `d_0`: pure combinatorics on canonical edge orientation
 //!   `(tail, head)` — `(d_0 phi)[e] = phi[head] - phi[tail]`.
-//! - `delta_1`: barycentric dual edge length
-//!   `l_e* = (A_{v-}* + A_{v+}*) / (2 * l_e)`; no new accessor on
-//!   `LatticeWithMetric`.
+//! - `delta_1` uses the same weights as `hodge_star_1`.
 //! - `hodge_star_0`: `(star_0 phi)[v] = A_v* * phi[v]`.
 //! - `hodge_star_1`: `(star_1 u)[e] = (l_e* / l_e) * u[e]`.
 //! - `hodge_star_2`: `(star_2 omega)[c] = omega[c] / A_c`.
@@ -22,10 +20,8 @@
 //!   `d_0[e, v] = +1` if `v == canonical head`, `-1` if `v ==
 //!   canonical tail`.
 //!
-//! Phase 2 enforces NO tunable tolerances on algebraic identities
-//! (constant-input results are bit-identical `0.0`); only the
-//! sum-check of `A_v*` over the sphere is allowed a 1e-10 numerical
-//! envelope (sum of f64 accumulations).
+//! Constant-input differences are exactly zero. Arc lengths, areas
+//! and weighted sums allow for floating-point roundoff.
 
 #![cfg(feature = "lattice")]
 
@@ -38,15 +34,11 @@ use gigi::lattice::{Lattice, LatticeWithMetric};
 mod fixtures {
     use super::*;
 
-    /// C=1 cubed sphere — 8 vertices, 12 edges, 6 quad faces.
-    ///
-    /// The bare constructor returns `dual_face_areas = None` (Phase 1
-    /// punted on the dual mesh). For DEC tests that need the dual
-    /// (`delta_1`, `hodge_star_0`, `hodge_star_1`) we wrap the
-    /// constructor output in a fixture that re-bundles it through
-    /// `from_lattice_and_metric` with the symmetric C=1 dual face area
-    /// `A_v* = 4*pi/8 = pi/2` populated on each of the 8 corners.
     pub fn cubed_sphere_c1_with_dual() -> LatticeWithMetric {
+        cubed_sphere::build_with_dual(1).expect("C=1 with measured dual")
+    }
+
+    pub fn cubed_sphere_c1_area_only() -> LatticeWithMetric {
         let bare = cubed_sphere::build(1).expect("C=1 build");
         let lat = bare.lattice().clone();
         let dual = vec![std::f64::consts::PI / 2.0; lat.n_vertices];
@@ -325,21 +317,71 @@ mod hodge_star_0_tests {
 mod hodge_star_1_tests {
     use super::*;
 
-    /// Identity 12: on the C=1 cubed sphere with the fixture's
-    /// `A_v* = pi/2` and actual primal edge length `l_e = arccos(1/3)`
-    /// (great-circle arc between adjacent cube corners on the unit
-    /// sphere), the barycentric dual edge length is
-    /// `l_e* = (pi/2 + pi/2)/(2*l_e) = pi/(2*l_e)`, and the Hodge
-    /// ratio is `l_e* / l_e = pi/(2 * l_e^2)`. By full symmetry every
-    /// edge gets the same ratio, so `(star_1 u=1)[e]` is constant
-    /// across all 12 edges — bit-identical equality between entries,
-    /// and bit-identical equality to the formula computed against
-    /// `lwm.edge_lengths()` directly (so the test is robust to the
-    /// exact f64 form of `arccos(1/3)`).
     #[test]
-    fn hodge_star_1_of_constant_is_one_on_c1_by_symmetry() {
-        let lwm = fixtures::cubed_sphere_c1_with_dual();
+    fn c1_geometric_star_and_codifferential_on_each_unit_edge() {
+        let mesh = fixtures::cubed_sphere_c1_with_dual();
+        let lat = mesh.lattice();
+        // Adjacent unit corners have dot product 1/3. The adjacent
+        // face normals are perpendicular. Each corner owns 1/8 of S².
+        let primal = (1.0_f64 / 3.0).acos();
+        let dual = std::f64::consts::FRAC_PI_2;
+        for (e, &(tail, head)) in lat.edges.iter().enumerate() {
+            let mut unit = vec![0.0; lat.n_edges()];
+            unit[e] = 1.0;
+            let star = hodge_star_1(&mesh, &unit).unwrap();
+            assert!((mesh.dual_edge_lengths().unwrap()[e] - dual).abs() < 1e-12);
+            assert!((mesh.dual_face_areas().unwrap()[tail] - dual).abs() < 1e-12);
+            let delta = delta_1(&mesh, &unit).unwrap();
+            assert!((mesh.edge_lengths()[e] - primal).abs() < 1e-12);
+            assert!((star[e] * primal - dual).abs() < 1e-12, "edge {e}");
+            for (v, &value) in delta.iter().enumerate() {
+                let sign = if v == head {
+                    1.0
+                } else if v == tail {
+                    -1.0
+                } else {
+                    0.0
+                };
+                assert!((value - sign / primal).abs() < 1e-12, "edge {e}, vertex {v}");
+            }
+        }
+    }
+
+    #[test]
+    fn refined_sphere_partitions_area_and_preserves_weighted_adjoint() {
+        let mesh = cubed_sphere::build_with_dual(3).unwrap();
+        let areas = mesh.dual_face_areas().unwrap();
+        assert!(areas.iter().all(|&a| a > 0.0));
+        assert!((areas.iter().sum::<f64>() - 4.0 * std::f64::consts::PI).abs() < 1e-12);
+        let phi: Vec<_> = (0..areas.len()).map(|v| (v % 7) as f64).collect();
+        let lengths = mesh.dual_edge_lengths().unwrap();
+        let u: Vec<_> = (0..lengths.len()).map(|e| (e % 5) as f64 - 2.0).collect();
+        let grad = d_0(&mesh, &phi).unwrap();
+        let star = hodge_star_1(&mesh, &u).unwrap();
+        let delta = delta_1(&mesh, &u).unwrap();
+        for (e, &length) in lengths.iter().enumerate() {
+            assert!(length > 0.0);
+            assert_eq!(star[e], (length / mesh.edge_lengths()[e]) * u[e]);
+        }
+        let lhs: f64 = grad.iter().zip(star).map(|(d, w)| d * w).sum();
+        let rhs: f64 = (0..areas.len()).map(|v| phi[v] * delta[v] * areas[v]).sum();
+        assert!((lhs - rhs).abs() < 1e-12);
+    }
+
+    /// Compatibility for callers supplying areas alone.
+    #[test]
+    fn area_only_operators_use_the_original_estimate() {
+        let lwm = fixtures::cubed_sphere_c1_area_only();
+        assert!(lwm.dual_edge_lengths().is_none());
         let n_e = lwm.lattice().n_edges();
+        let mut unit = vec![0.0; n_e];
+        unit[0] = 1.0;
+        let flux = delta_1(&lwm, &unit).unwrap();
+        let (tail, head) = lwm.lattice().edges[0];
+        let inverse_square = (1.0_f64 / 3.0).acos().powi(-2);
+        assert!((flux[head] - inverse_square).abs() < 1e-12);
+        assert!((flux[tail] + inverse_square).abs() < 1e-12);
+
         let u = vec![1.0_f64; n_e];
         let out = hodge_star_1(&lwm, &u).expect("hodge_star_1 ok");
         // Expected per edge: (l_e* / l_e) * 1.0 where

@@ -11,8 +11,8 @@
 //! - E = 12 · C² edges (Euler V − E + F = 2 holds for all C ≥ 1).
 //! - `cell_areas[f]` = spherical excess of face `f` on the unit sphere.
 //! - `edge_lengths[e]` = great-circle arc length of edge `e` on the unit sphere.
-//! - `dual_face_areas` = `None` (Phase 1 leaves the dual mesh to Phase 2's
-//!   `lattice::dec` consumers).
+//! - [`build`] supplies the primal mesh. [`build_with_dual`] also measures
+//!   the dual areas and dual edge lengths for the DEC operators.
 //! - `topology = Some("S2")`.
 //!
 //! Vertex numbering convention (frozen as part of the A1 bit-identity
@@ -61,6 +61,17 @@ use std::collections::HashMap;
 /// The lattice is named `"cubed_sphere"` (matches the registry default).
 /// Use [`cubed_sphere`] directly if a custom name is required.
 pub fn build(panel_size: usize) -> Result<LatticeWithMetric, String> {
+    build_metric(panel_size, false)
+}
+
+/// Add a spherical median dual. Each face center is the normalized sum
+/// of its unit corners. Dual paths join adjacent centers via the shared
+/// edge midpoint. On refined meshes these paths can bend at the midpoint.
+pub fn build_with_dual(panel_size: usize) -> Result<LatticeWithMetric, String> {
+    build_metric(panel_size, true)
+}
+
+fn build_metric(panel_size: usize, dual: bool) -> Result<LatticeWithMetric, String> {
     if panel_size < 1 {
         return Err(format!(
             "cubed_sphere::build: panel_size must be >= 1 (got {panel_size})"
@@ -71,7 +82,7 @@ pub fn build(panel_size: usize) -> Result<LatticeWithMetric, String> {
             "cubed_sphere::build: panel_size must be <= 256 (got {panel_size})"
         ));
     }
-    Ok(cubed_sphere("cubed_sphere", panel_size))
+    Ok(construct("cubed_sphere", panel_size, dual))
 }
 
 /// Top-level constructor. Returns a fully-metric [`LatticeWithMetric`]
@@ -81,6 +92,10 @@ pub fn build(panel_size: usize) -> Result<LatticeWithMetric, String> {
 /// AURORA design lock is enforced by the registry's argument validator;
 /// callers reaching the bare constructor are trusted.
 pub fn cubed_sphere(name: &str, panel_size: usize) -> LatticeWithMetric {
+    construct(name, panel_size, false)
+}
+
+fn construct(name: &str, panel_size: usize, dual: bool) -> LatticeWithMetric {
     assert!(panel_size >= 1, "cubed_sphere: panel_size must be >= 1");
     let c = panel_size;
 
@@ -164,13 +179,34 @@ pub fn cubed_sphere(name: &str, panel_size: usize) -> LatticeWithMetric {
         .map(|c| (c[0], c[1], c[2]))
         .collect();
 
-    LatticeWithMetric::from_lattice_and_metric(
-        lattice,
-        cell_areas,
-        edge_lengths,
-        None,
-    )
-    .with_vertex_positions(positions)
+    let mesh = LatticeWithMetric::from_lattice_and_metric(lattice, cell_areas, edge_lengths, None)
+        .with_vertex_positions(positions);
+    if !dual {
+        return mesh;
+    }
+
+    let mut areas = vec![0.0; n_vertices];
+    let mut lengths = vec![0.0; mesh.lattice().n_edges()];
+    for face in &mesh.lattice().faces {
+        let mut sum = [0.0; 3];
+        for &v in face {
+            for (s, x) in sum.iter_mut().zip(vertex_coords[v]) {
+                *s += x;
+            }
+        }
+        let center = normalize(sum);
+        // Each incident face contributes one arc to the dual edge and
+        // one spherical triangle to each endpoint's dual cell.
+        for i in 0..face.len() {
+            let (v, w) = (face[i], face[(i + 1) % face.len()]);
+            let (a, b) = (vertex_coords[v], vertex_coords[w]);
+            let mid = normalize([a[0] + b[0], a[1] + b[1], a[2] + b[2]]);
+            lengths[emitted[&canonical_pair(v, w)]] += great_circle_arc(center, mid);
+            areas[v] += spherical_triangle_area(a, mid, center);
+            areas[w] += spherical_triangle_area(b, mid, center);
+        }
+    }
+    mesh.with_dual_metric(areas, lengths)
 }
 
 /// Canonical ordering for an undirected edge key. The forward direction

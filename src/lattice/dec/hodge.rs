@@ -5,16 +5,13 @@
 //! - [`hodge_star_0`]: `Form0 → Form2` weighted by dual cell area.
 //!   `(star_0 phi)[v] = A_v* * phi[v]`.
 //! - [`hodge_star_1`]: `Form1 → Form1` primal-to-dual edge ratio.
-//!   `(star_1 u)[e] = (l_e* / l_e) * u[e]` using the barycentric dual
-//!   edge length `l_e* = (A_{v-}* + A_{v+}*) / (2 * l_e)`.
+//!   `(star_1 u)[e] = (l_e* / l_e) * u[e]`.
+//!   See [`super::codifferential`] for the dual length conventions.
 //! - [`hodge_star_2`]: `Form2 → Form0` inverse cell area weighting.
 //!   `(star_2 omega)[c] = omega[c] / A_c`.
 //!
-//! Sign convention pinned against `src/discrete/hodge_complex.rs`. The
-//! dual edge length convention is documented in
-//! `src/lattice/dec/codifferential.rs`; this module reuses the same
-//! barycentric formula so `delta_1 = star_2 d_1 star_1` (or any of the
-//! standard codifferential factorizations) composes consistently.
+//! With incidence matrix D for d_0 and diagonal weights H0 and H1,
+//! the weighted adjoint is `delta_1 = H0^(-1) D^T H1`.
 
 use crate::lattice::dec::DecError;
 use crate::lattice::LatticeWithMetric;
@@ -52,8 +49,7 @@ pub fn hodge_star_0(lwm: &LatticeWithMetric, phi: &[f64]) -> Result<Vec<f64>, De
     Ok(out)
 }
 
-/// Hodge star on a 1-form: `(star_1 u)[e] = (l_e* / l_e) * u[e]` with
-/// `l_e* = (A_{v-}* + A_{v+}*) / (2 * l_e)` (barycentric dual edge).
+/// Hodge star on a 1-form with the same edge weights as [`super::delta_1`].
 ///
 /// Preconditions:
 /// - `u.len() == lwm.lattice().n_edges()`
@@ -88,11 +84,8 @@ pub fn hodge_star_1(lwm: &LatticeWithMetric, u: &[f64]) -> Result<Vec<f64>, DecE
     }
     let dual = lwm.dual_face_areas().ok_or(DecError::DualFaceAreasMissing)?;
     let mut out = Vec::with_capacity(n_e);
-    for (e, &(tail, head)) in lat.edges.iter().enumerate() {
-        let l_e = edge_lengths[e];
-        // Barycentric dual edge length.
-        let l_dual = (dual[tail] + dual[head]) / (2.0 * l_e);
-        out.push((l_dual / l_e) * u[e]);
+    for (e, &value) in u.iter().enumerate() {
+        out.push(super::edge_ratio(lwm, dual, e) * value);
     }
     Ok(out)
 }

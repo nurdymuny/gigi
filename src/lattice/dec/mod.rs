@@ -23,18 +23,12 @@
 //!
 //! - For canonical edge `e = (tail, head)`:
 //!   `(d_0 phi)[e] = phi[head] - phi[tail]`.
-//! - Barycentric dual edge length:
-//!   `l_e* = (A_{v-}* + A_{v+}*) / (2 * l_e)`. Computed inside the
-//!   module — no new accessor on [`LatticeWithMetric`]. See
-//!   [`codifferential`] doc-comment for the Phase 3 upgrade path.
+//! - For a cubed sphere with a geometric dual, use
+//!   [`crate::lattice::topology::cubed_sphere::build_with_dual`].
+//!   See [`codifferential`] for the area-only compatibility convention.
 //! - `Form0 / Form1 / Form2` are documented `Vec<f64>` (semantic
 //!   labeling via doc-comments, not newtype wrappers — matches
 //!   AURORA's consumption pattern).
-//!
-//! Phase 1/2 additivity: this module does NOT modify
-//! [`LatticeWithMetric`] or `src/discrete/hodge_complex.rs`. Only the
-//! single `pub mod dec;` line in `src/lattice/mod.rs` is the touch
-//! outside this directory.
 
 pub mod codifferential;
 pub mod d;
@@ -44,7 +38,21 @@ pub use codifferential::delta_1;
 pub use d::d_0;
 pub use hodge::{hodge_star_0, hodge_star_1, hodge_star_2};
 
+use crate::lattice::LatticeWithMetric;
 use thiserror::Error;
+
+/// Shared diagonal weight for the edge inner product and its adjoint.
+fn edge_ratio(mesh: &LatticeWithMetric, areas: &[f64], e: usize) -> f64 {
+    let primal = mesh.edge_lengths()[e];
+    let dual = match mesh.dual_edge_lengths() {
+        Some(lengths) => lengths[e],
+        None => {
+            let (tail, head) = mesh.lattice().edges[e];
+            (areas[tail] + areas[head]) / (2.0 * primal)
+        }
+    };
+    dual / primal
+}
 
 /// Structured error returned by every DEC operator in this module.
 ///

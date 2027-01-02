@@ -54,6 +54,8 @@ pub struct LatticeWithMetric {
     /// (e.g. cubed-sphere); None means downstream consumers must
     /// compute it themselves or refuse.
     dual_face_areas: Option<Vec<f64>>,
+    /// Optional measured dual paths in the same order as primal edges.
+    dual_edge_lengths: Option<Vec<f64>>,
     /// 3D Cartesian unit-sphere coordinates of each vertex, in
     /// vertex-id order. Populated by topology constructors that
     /// natively compute 3D positions (cubed-sphere, buckyball);
@@ -88,8 +90,23 @@ impl LatticeWithMetric {
             cell_areas,
             edge_lengths,
             dual_face_areas,
+            dual_edge_lengths: None,
             vertex_positions: Vec::new(),
         }
+    }
+
+    /// Attach the two parts of a dual constructed by a topology together.
+    pub(crate) fn with_dual_metric(mut self, areas: Vec<f64>, lengths: Vec<f64>) -> Self {
+        assert_eq!(areas.len(), self.lattice.n_vertices);
+        assert_eq!(lengths.len(), self.lattice.n_edges());
+        self.dual_face_areas = Some(areas);
+        self.dual_edge_lengths = Some(lengths);
+        self
+    }
+
+    /// Measured dual path lengths, if supplied by the topology.
+    pub fn dual_edge_lengths(&self) -> Option<&[f64]> {
+        self.dual_edge_lengths.as_deref()
     }
 
     /// Attach 3D unit-sphere Cartesian coordinates to this lattice,

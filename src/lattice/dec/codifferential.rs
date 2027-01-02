@@ -13,42 +13,17 @@
 //! - `sigma(e, v) = +1` if `v == edges[e].1` (head, matching the
 //!   `d_0[e, v] = +1 ⇔ v is head` sign convention).
 //! - `sigma(e, v) = -1` if `v == edges[e].0` (tail).
-//! - `l_e* = (A_{v-}* + A_{v+}*) / (2 * l_e)` is the **barycentric**
-//!   dual edge length, computed on the fly inside this module.
+//! - With measured dual lengths, `l_e*` is the path across edge `e`.
+//!   The diagonal weights define the discrete inner products above.
 //!
-//! ## Why barycentric (and the Phase 3 upgrade path)
+//! On the unit C=1 cubed sphere, adjacent corners have dot product 1/3.
+//! Thus `l_e = acos(1/3)`. The face centers lie on perpendicular axes,
+//! so `l_e* = pi/2` and the **ratio** is approximately 1.276.
 //!
-//! Phase 1's [`crate::lattice::LatticeWithMetric`] ships `edge_lengths`
-//! (primal `l_e`) and `dual_face_areas` (`A_v*`) but does NOT ship
-//! `dual_edge_lengths`. Rather than (a) requiring a Phase 3 extension
-//! to `metric.rs` or (b) demanding every topology constructor pre-
-//! compute `l_e*` and stuff it into a fifth accessor, Phase 2 computes
-//! the dual edge length on the fly here using the standard barycentric
-//! (median-dual) formula from Hirani 2003 §5.5 and Desbrun-Kanso-Tong
-//! 2005 §4.2:
-//!
-//! ```text
-//!     l_e* := (A_{v-}* + A_{v+}*) / (2 * l_e)
-//! ```
-//!
-//! This is:
-//!
-//! 1. **Exact** on the C=1 cubed sphere by symmetry: every
-//!    `A_v* = pi/2` and every `l_e = pi/2` give `l_e* = pi/2`, which
-//!    is the geodesic distance between adjacent cube-face centers.
-//! 2. **Boundary-preserving**: no new accessor on
-//!    `LatticeWithMetric`. Phase 1/2 additivity contract held.
-//! 3. **First-order correct** as the cubed-sphere refinement `C → ∞`
-//!    (the convergence story owed in a separate scope, joint with
-//!    AURORA).
-//!
-//! The exact **circumcentric** dual (each `l_e*` = great-circle
-//! distance between adjacent cell circumcenters) is a Phase 3 upgrade
-//! gated on adding `dual_edge_lengths: Option<Vec<f64>>` to
-//! [`crate::lattice::LatticeWithMetric`]. When Phase 3 lands, this
-//! module flips to consume the accessor when present and fall back to
-//! the barycentric formula when the constructor declines. The function
-//! signature is stable through that change.
+//! For meshes supplying only dual areas the legacy estimate is
+//! `(A_tail* + A_head*) / (2 l_e)`. At C=1 this gives about 1.276
+//! for the length and 1.037 for the ratio. Endpoint areas alone do
+//! not determine a geometric dual path.
 
 use crate::lattice::dec::DecError;
 use crate::lattice::LatticeWithMetric;
@@ -92,10 +67,7 @@ pub fn delta_1(lwm: &LatticeWithMetric, u: &[f64]) -> Result<Vec<f64>, DecError>
     // Accumulate signed flux contributions at each vertex.
     let mut acc = vec![0.0_f64; n_v];
     for (e, &(tail, head)) in lat.edges.iter().enumerate() {
-        let l_e = edge_lengths[e];
-        let l_dual = (dual[tail] + dual[head]) / (2.0 * l_e);
-        let ratio = l_dual / l_e;
-        let weighted = ratio * u[e];
+        let weighted = super::edge_ratio(lwm, dual, e) * u[e];
         // sigma(e, head) = +1; sigma(e, tail) = -1.
         acc[head] += weighted;
         acc[tail] -= weighted;
